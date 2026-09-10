@@ -8,7 +8,7 @@ from distance_diagram import DistanceDiagram
 from snaperz import height, sweep
 
 
-def experiment(n, order, max_steps, verify=True):
+def experiment(n, order, max_steps, verify=True, certificate=None):
     start = time.perf_counter()
     root = (n,) + (0,) * (n - 1)
     cycle, x = [], root
@@ -30,6 +30,9 @@ def experiment(n, order, max_steps, verify=True):
     construction_seconds = time.perf_counter() - start
     del cycle
     weighted = diagram.stats(expr)
+    if certificate is not None:
+        from distance_certificate import save
+        save(certificate, diagram, expr, p, midpoint)
     membership = diagram.membership(expr)
     unweighted = diagram.stats(membership)
     diagram.collect(expr)
@@ -63,8 +66,9 @@ def main():
     parser.add_argument("--order", choices=["forward", "reverse"], default="forward")
     parser.add_argument("--max-steps", type=int, default=200000)
     parser.add_argument("--no-verify", action="store_true")
+    parser.add_argument("--certificate", help="save the distance diagram and midpoint witness as JSON")
     args = parser.parse_args()
-    experiment(args.n, args.order, args.max_steps, not args.no_verify)
+    experiment(args.n, args.order, args.max_steps, not args.no_verify, args.certificate)
 
 
 if __name__ == "__main__":

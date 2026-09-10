@@ -14,6 +14,10 @@ class Expr:
     node: int
 
 
+class CertificateSizeExceeded(ValueError):
+    pass
+
+
 class DistanceDiagram:
     def __init__(self, n, order="forward"):
         if n < 1 or order not in ("forward", "reverse"):
@@ -188,16 +192,19 @@ class DistanceDiagram:
         transform = None
         return result
 
-    def precompose_sweep(self, expr, retain=(), observe=None):
+    def precompose_sweep(self, expr, retain=(), observe=None, node_limit=None):
         current = expr
         for i in reversed(range(self.n - 1)):
             current = self.precompose_gate(current, i)
             allocated = len(self.nodes)
+            current_size = len(self.reachable(current))
+            if node_limit is not None and current_size > node_limit:
+                raise CertificateSizeExceeded("intermediate exceeds the valid-certificate width bound")
             self.collect(expr, current, *retain)
             if observe:
                 observe({"gate": i, "allocated_nodes_before_gc": allocated,
                          "retained_nodes": len(self.nodes),
-                         "current_nodes": len(self.reachable(current))})
+                         "current_nodes": current_size})
         return current
 
     def verify(self, expr, period, midpoint=None, observe=None):
@@ -214,10 +221,17 @@ class DistanceDiagram:
             return False
         if self.evaluate(expr, root) != 0:
             return False
-        if any(a < 0 for node in self.reachable(expr) for a, _, _ in self.nodes[node][1]):
+        if any(not 0 <= a <= self.n for node in self.reachable(expr)
+               for a, _, _ in self.nodes[node][1]):
             return False
         expected = self.replace(self.shift(expr, -1), root, period - 1)
-        actual = self.precompose_sweep(expr, retain=(expected,), observe=observe)
+        try:
+            # Each coordinate cut is crossed once. A one-state correction to
+            # a global additive shift changes each residual width by at most 1.
+            actual = self.precompose_sweep(expr, retain=(expected,), observe=observe,
+                                          node_limit=metrics["nodes"] + self.n)
+        except CertificateSizeExceeded:
+            return False
         if actual != expected:
             return False
         if period % 2 == 0:
