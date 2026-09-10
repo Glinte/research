@@ -13,6 +13,11 @@ verification avoids global sweep powers, but the measured canonical diagrams
 remain approximately orbit-sized. A fast small-certificate constructor is
 still missing.
 
+**Size audit:** [Round 37](round37.md) makes the asymptotic certificate-size
+claim precise and checks a length-14 obstruction to a same-size modular phase
+lift. That narrower lift claim is false; subexponential certificate existence
+for every length remains unresolved.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument

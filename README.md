@@ -55,6 +55,14 @@ Verify a saved example independently of that simulation:
 uv run python distance_certificate.py certificates/round36-L24.json
 ```
 
+[Round 37](round37.md) targets the missing certificate-size claim. It disproves
+a same-size modular phase lift with a checked length-14 witness, but does not
+settle the all-length subexponential-size question:
+
+```sh
+uv run python size_obstruction.py certificates/round37-L14.json
+```
+
 `snaperz.py` supplies an independent scalar simulation for validation.
 
 The project is currently a local Git repository. Nothing has been pushed and
