@@ -1,5 +1,12 @@
 # Canonical Snaperz research ledger — consolidated after rounds 1–34
 
+**Continuation:** [Round 35](round35.md) tests an exact marked-interval BDD
+counter and formulates a sufficient three-cardinality-query interface. The
+tested global power compiler does not scale; no subexponential algorithm was
+found. Round 35 also narrows the phase-injectivity interpretation in §§48/55:
+it constrains dynamical quotients, not every possible counting algorithm.
+The rounds 1–34 ledger below is otherwise preserved as supplied.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument

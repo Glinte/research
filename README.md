@@ -15,6 +15,7 @@ This is a `uv` project. Run:
 uv sync --locked
 uv run pytest -q
 uv run python symbolic.py 7
+uv run python aggregate.py 7
 ```
 
 If the default uv cache is read-only, prefix commands with
@@ -33,6 +34,15 @@ descent, then evaluates the midpoint to recover the physical winner bit using
 the ledger's midpoint theorem. Construction does not enumerate the canonical
 orbit or the Catalan state space. Representation growth and construction time,
 including intermediate diagrams, determine whether this is useful.
+
+`aggregate.py` counts the resulting canonical set directly and avoids the last
+unused power. `interval_reduction.py` specifies a sufficient interface based
+on three exact cardinalities; it does not implement a fast counting oracle.
+
+Read [Round 35](round35.md) for the proofs, bounded experiments, and conclusions.
+The tested global BDD compiler does not scale: length 9 already exceeds the
+20-second budget, and several larger cases exhaust the 1 GiB address-space
+limit. This is not an asymptotic lower bound.
 
 `snaperz.py` supplies an independent scalar simulation for validation.
 
