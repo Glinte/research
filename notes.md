@@ -7,6 +7,12 @@ found. Round 35 also narrows the phase-injectivity interpretation in §§48/55:
 it constrains dynamical quotients, not every possible counting algorithm.
 The rounds 1–34 ledger below is otherwise preserved as supplied.
 
+**Further continuation:** [Round 36](round36.md) proves a polynomial checker
+for arithmetic distance diagrams using a one-cut width lemma. Local
+verification avoids global sweep powers, but the measured canonical diagrams
+remain approximately orbit-sized. A fast small-certificate constructor is
+still missing.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument

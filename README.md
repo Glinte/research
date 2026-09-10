@@ -44,6 +44,17 @@ The tested global BDD compiler does not scale: length 9 already exceeds the
 20-second budget, and several larger cases exhaust the 1 GiB address-space
 limit. This is not an asymptotic lower bound.
 
+[Round 36](round36.md) adds integer-offset distance diagrams and a polynomial
+certificate checker. Its one-cut width lemma bounds intermediate diagrams
+during local verification. The tested canonical diagrams remain approximately
+orbit-sized, and their current constructor explicitly simulates the orbit.
+
+Verify a saved example independently of that simulation:
+
+```sh
+uv run python distance_certificate.py certificates/round36-L24.json
+```
+
 `snaperz.py` supplies an independent scalar simulation for validation.
 
 The project is currently a local Git repository. Nothing has been pushed and
