@@ -64,3 +64,12 @@ def test_counter_does_not_call_reference_orbit_enumerator(monkeypatch):
     # Independent known regression: exercises the midpoint/winner branch.
     expected = reference_count(6)
     assert SymbolicCounter(6).count() == expected
+
+
+@pytest.mark.parametrize("order", ["coordinate", "reverse", "bitplane"])
+def test_early_mask_has_identical_total_transition(order):
+    # Compare the entire Boolean functions, including invalid encodings.
+    late = SymbolicCounter(5, order)
+    early = SymbolicCounter(5, order, mask_early=True)
+    for a, b in zip(late.powers[0], early.powers[0]):
+        assert a == early.bdd.copy(b, late.bdd)

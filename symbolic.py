@@ -13,7 +13,8 @@ from snaperz import catalan_number, height, sweep
 
 
 class SymbolicCounter:
-    def __init__(self, n, order="coordinate", backend="autoref", reordering=False):
+    def __init__(self, n, order="coordinate", backend="autoref", reordering=False,
+                 mask_early=False):
         if n < 1:
             raise ValueError("length must be positive")
         if backend == "cudd":
@@ -40,7 +41,8 @@ class SymbolicCounter:
         self.marker = self.equal(self.inputs[0], n)
         for row in self.inputs[1:]:
             self.marker &= self.equal(row, 0)
-        outputs = [row[:] for row in self.inputs]
+        outputs = [[bit & self.domain for bit in row] if mask_early else row[:]
+                   for row in self.inputs]
         for i in range(n - 1):
             a, b = outputs[i : i + 2]
             zero, one = self.equal(a, 0), self.equal(a, 1)
@@ -158,9 +160,10 @@ def main():
     parser.add_argument("--order", choices=["coordinate", "reverse", "bitplane"], default="coordinate")
     parser.add_argument("--backend", choices=["autoref", "cudd"], default="autoref")
     parser.add_argument("--reordering", action="store_true")
+    parser.add_argument("--mask-early", action="store_true")
     args = parser.parse_args()
     start = time.perf_counter()
-    counter = SymbolicCounter(args.n, args.order, args.backend, args.reordering)
+    counter = SymbolicCounter(args.n, args.order, args.backend, args.reordering, args.mask_early)
 
     def observe(row):
         print(json.dumps({**row, "seconds": time.perf_counter() - start}), flush=True)
