@@ -1,0 +1,1 @@
+{"n": 14, "period": 198, "cut": 9, "prefixes": [[2, 0, 2, 0, 2, 0, 2, 0, 4], [2, 0, 4, 0, 0, 1, 1, 0, 4]], "suffixes": [[0, 0, 1, 1, 0], [0, 2, 0, 0, 0]], "distances": [152, 146, 86, 114], "mixed_difference_mod_period": 34, "membership_nodes": 300, "integer_nodes": 323, "modular_nodes": 323, "same_size_modular_lift": false, "subexponential_size_claim": "unresolved"}

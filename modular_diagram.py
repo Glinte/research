@@ -34,5 +34,21 @@ class ModularDiagram(DistanceDiagram):
         result = super().evaluate(expr, state)
         return None if result is None else result % self.period
 
+    def stats(self, expr):
+        # Integer min/max of the summed edge offsets are not modular extrema.
+        ordinary = super().stats(expr)
+        return {key: ordinary[key] for key in ("nodes", "edges", "cardinality")}
+
+    def from_integer(self, source, expr):
+        """Convert a shared integer diagram without enumerating its states."""
+        if (source.n, source.order) != (self.n, self.order):
+            raise ValueError("incompatible coordinates")
+        converted = {0: Expr(0, 0)}
+        for node in sorted(source.reachable(expr), key=lambda v: source.nodes[v][0], reverse=True):
+            level, edges = source.nodes[node]
+            converted[node] = self.make(level, {a: self.shift(converted[child], weight)
+                                                for a, weight, child in edges})
+        return self.shift(converted[expr.node], expr.offset)
+
     def verify(self, *args, **kwargs):
         raise NotImplementedError("modular labels are not integer countdown certificates")
