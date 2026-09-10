@@ -1,0 +1,40 @@
+# Snaperz subexponential counting
+
+The objective is to compute the exact physical pulse count from the length in
+`exp(o(L))` time. No such algorithm has been established.
+
+`notes.md` preserves the supplied rounds 1–34 ledger. The earlier experiment
+files are not present in this checkout; statements there have not all been
+independently re-proved here.
+
+## Python environment
+
+This is a `uv` project. Run:
+
+```sh
+uv sync --locked
+uv run pytest -q
+uv run python symbolic.py 7
+```
+
+If the default uv cache is read-only, prefix commands with
+`UV_CACHE_DIR=/tmp/snaperz-uv-cache`.
+
+The experiment uses the pure Python `dd.autoref` backend. An optional
+`--backend cudd` accepts a separately installed CUDD binding. BDD substitution
+and configuration follow the [upstream dd documentation](https://github.com/tulip-control/dd).
+
+## Current experiment
+
+`symbolic.py` builds exact Boolean decision diagrams for the sweep, squares
+them, and doubles predicates for whether a marked state occurs in a time
+interval. It uses those predicates to locate the first return by binary
+descent, then evaluates the midpoint to recover the physical winner bit using
+the ledger's midpoint theorem. Construction does not enumerate the canonical
+orbit or the Catalan state space. Representation growth and construction time,
+including intermediate diagrams, determine whether this is useful.
+
+`snaperz.py` supplies an independent scalar simulation for validation.
+
+The project is currently a local Git repository. Nothing has been pushed and
+the parent research index has not registered an unpublished submodule pointer.
