@@ -1,0 +1,3 @@
+{"stage": "domain", "n": 24, "mode": "certificate", "domain": {"nodes": 1560, "edges": 2094, "cardinality": 942, "minimum": 0, "maximum": 0, "minimizers": 942}, "seconds": 0.01248180097900331}
+{"stage": "equations", "product_states": 2118, "product_edges": 2650, "variables": 534, "equations": 536, "rank": 534, "inconsistent": false, "nullity": 0, "seconds": 0.028248389018699527}
+{"stage": "synthesized", "verified": true, "period": 942, "epsilon": 0, "pulses": 919, "midpoint_subproblems": 4515, "nodes": 1560, "seconds": 0.11464653699658811}
