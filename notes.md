@@ -27,6 +27,15 @@ and 8 now have certificates constructed from the length alone, but the
 sufficient templates represent all Catalan-state functions and are
 exponential. The subexponential counting objective remains unresolved.
 
+**Selective construction:** [Round 39](round39.md) implements local node
+splits and coordinate windows, then tests a fixed shortlist of refinements.
+It constructs verified certificates from the length alone through length 14.
+The length-8 peak drops to 195 variables, while lengths 12 and 14 require
+3,726 and 9,030 variables. This improves the symbolic constructor but does
+not establish subexponential complexity or beat scalar orbit traversal on
+the tested instances. Larger-case resource limits and failed searches are
+recorded with the successes.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument

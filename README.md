@@ -76,5 +76,16 @@ uv run python refinement_experiment.py 8 --memory 5
 uv run python distance_certificate.py certificates/round38-L8-synthesized.json
 ```
 
+[Round 39](round39.md) tests selective node splits and coordinate-window
+refinement. A fixed shortlist constructs verified certificates from the
+length alone through length 14, reducing the length-8 peak from 1,429 to
+195 variables. Intermediate size and runtime still grow rapidly; this is
+an improvement to the symbolic constructor, not a subexponential bound.
+
+```sh
+uv run python window_refinement.py 12 --order shortlist --max-variables 5000
+uv run python distance_certificate.py certificates/round39-L14.json
+```
+
 The project is currently a local Git repository. Nothing has been pushed and
 the parent research index has not registered an unpublished submodule pointer.
