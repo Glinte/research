@@ -4,7 +4,6 @@ The domain remains an input. This is not a subexponential constructor for the
 canonical domain, and arithmetic level-set filtering can itself grow large.
 """
 
-from collections import defaultdict
 from fractions import Fraction
 from functools import lru_cache
 from math import gcd, lcm
@@ -30,6 +29,10 @@ def gate(a, b):
 
 
 def catalan_domain(n, color=None):
+    if n < 1 or color not in (None, 0, 1):
+        raise ValueError("positive length and color None, 0, or 1 required")
+    if n < 3 and color == 1:
+        raise ValueError("empty requested domain")
     diagram = DistanceDiagram(n)
 
     @lru_cache(None)
@@ -119,21 +122,49 @@ class ExactSystem:
 
 
 class Template:
-    def __init__(self, diagram, domain):
+    def __init__(self, diagram, domain, memory=0):
         if diagram.order != "forward":
             raise ValueError("streaming synthesis currently uses forward coordinate order")
+        if memory < 0:
+            raise ValueError("nonnegative memory required")
         self.diagram, self.domain = diagram, domain
+        self.cardinality = diagram.stats(domain)["cardinality"]
         self.features = {}
         self.branches = {}
-        for node in sorted(diagram.reachable(domain)):
-            edges = diagram.nodes[node][1]
-            self.branches[node] = {a: child for a, _, child in edges}
-            for a, _, _ in edges[1:]:
+        self.levels = {}
+        if memory == 0:
+            self.root = domain.node
+            for node in diagram.reachable(domain):
+                level, edges = diagram.nodes[node]
+                self.levels[node] = level
+                self.branches[node] = {a: child for a, _, child in edges}
+        else:
+            memo = {}
+
+            def refine(node, history):
+                if node == 0:
+                    return 0
+                key = node, history
+                if key in memo:
+                    return memo[key]
+                level, edges = diagram.nodes[node]
+                branches = {a: refine(child, (history + (a,))[-memory:]) for a, _, child in edges}
+                fresh = len(self.branches) + 1
+                self.branches[fresh] = branches
+                self.levels[fresh] = level
+                memo[key] = fresh
+                return fresh
+
+            self.root = refine(domain.node, ())
+            memo.clear()
+            refine = None
+        for node in sorted(self.branches):
+            for a in sorted(self.branches[node])[1:]:
                 self.features[node, a] = len(self.features)
         self.variables = len(self.features)
 
     def path_features(self, state):
-        node, result = self.domain.node, {}
+        node, result = self.root, {}
         for a in state:
             variable = self.features.get((node, a))
             if variable is not None:
@@ -147,16 +178,15 @@ class Template:
         # vectors may be scaled freely to integer functions.
         integers = [int(value * scale) for value in values]
         converted = {0: Expr(0, 0)}
-        for node in sorted(self.diagram.reachable(self.domain),
-                           key=lambda v: self.diagram.nodes[v][0], reverse=True):
-            level = self.diagram.nodes[node][0]
+        for node in sorted(self.branches, key=lambda v: self.levels[v], reverse=True):
+            level = self.levels[node]
             branches = {}
             for a, child in self.branches[node].items():
                 variable = self.features.get((node, a))
                 weight = integers[variable] if variable is not None else 0
                 branches[a] = self.diagram.shift(converted[child], weight)
             converted[node] = self.diagram.make(level, branches)
-        return converted[self.domain.node], scale
+        return converted[self.root], scale
 
     def equations(self, countdown=False):
         """Generate all path constraints via a polynomial streaming product.
@@ -166,10 +196,10 @@ class Template:
         equations span all complete-path equations, without listing those paths.
         """
         n = self.diagram.n
-        period = self.diagram.stats(self.domain)["cardinality"]
+        period = self.cardinality
         system = ExactSystem(self.variables)
         initial = {self.variables: 1} if countdown else {}
-        layer = {(self.domain.node, self.domain.node, None, True): initial}
+        layer = {(self.root, self.root, None, True): initial}
         product_states = product_edges = 0
 
         def alter(form, variable, amount):
