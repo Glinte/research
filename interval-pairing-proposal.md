@@ -1,7 +1,11 @@
 # Next bounded attempt: interval-pairing orbit counting
 
-Status: a proposed applicability test, not a Snaperz algorithm. No compact
-pairing representation or subexponential bound for Snaperz has been found.
+Status: the first applicability test is complete; see [Round 40](round40.md).
+The proposed increasing-child ECO order equals lexicographic order. Both it
+and the height-stratified variant provably require Omega(C_n) explicit
+pairings for the full-domain reversors. These encodings are rejected.
+The conditional reduction below remains valid, but no compact pairing
+representation or subexponential Snaperz algorithm has been found.
 
 ## Existing algorithmic ingredient
 
@@ -20,6 +24,11 @@ The important feature is that this algorithm need not enumerate the orbits
 or maintain a compact representation of powers of the generating maps.
 This supplies an actual fast counting algorithm once the pairing input is
 small. The unknown part here is constructing that input for Snaperz.
+
+The weighted output uses intervals of representatives with a shared orbit
+weight, rather than expanding one list entry per orbit. A singleton root
+marker identifies exactly one represented orbit, so the queries below do
+not require expanding the compressed output (Section 6, pp. 22–25).
 
 ## Exact reduction using the known reversor
 

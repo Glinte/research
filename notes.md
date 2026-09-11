@@ -36,6 +36,14 @@ not establish subexponential complexity or beat scalar orbit traversal on
 the tested instances. Larger-case resource limits and failed searches are
 recorded with the successes.
 
+**Interval-pairing audit:** [Round 40](round40.md) validates the conditional
+weighted AHT reduction, then proves that lexicographic / increasing-child
+ECO order and their height-stratified variants need Theta(C_n) sweep
+isometry pieces. Any full-domain two-involution factorization in these
+orders consequently needs Omega(C_n) explicit pairings. This rejects the
+proposed encodings, not AHT in all coordinates or subexponential counting
+itself. The tests reproduce the obstruction; they are not a new counter.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument
