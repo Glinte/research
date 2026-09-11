@@ -1,0 +1,107 @@
+# Priority reset: require an asymptotic mechanism
+
+User direction after Round 39: prioritize an exact subexponential counting
+algorithm, rather than multiplicative improvements to the symbolic constructor.
+
+The selective-refinement implementation remains a diagnostic tool. Further
+window ordering, rank acceleration, and larger instance benchmarks are not
+the lead research program. Round 39's improvements did not establish a
+subexponential representation or construction bound.
+
+## Lead target: balanced weighted renormalization
+
+Seek an exact decomposition of the canonical first-return computation into
+subproblems of at most half the spatial size, carrying boundary information
+that remains small under repeated composition. The output should retain
+elapsed-time weights and support the midpoint observable needed for epsilon.
+It need not describe every orbit state explicitly.
+
+A concrete sufficient theorem would give a uniform, recursively closed
+family of boundary problems with the following properties:
+
+1. The canonical problem is in the family.
+2. A size-n problem generates at most exp(O(sqrt(n) log n)) smaller problems,
+   each of size at most ceil(n/2).
+3. The boundary descriptions, their construction, and the combination of
+   their answers cost exp(O(sqrt(n) log n)) in total at that level, including
+   exact arithmetic. No transition-history or orbit enumeration is hidden
+   in this interface.
+4. Combination produces an exact first-return weight and the information
+   needed to locate/classify its midpoint; closure holds on the resulting
+   boundary problems, not just the original canonical state.
+
+These premises imply
+
+    T(n) <= exp(O(sqrt(n) log n)) * (T(ceil(n/2)) + poly(n)),
+
+and hence
+
+    T(n) = exp(O(sqrt(n) log n)) = exp(o(n)).
+
+The bound follows by summing sqrt(n/2^j) log(n/2^j) over recursion levels.
+This is a sufficient theorem target, NOT a discovered decomposition.
+
+An interface of O(sqrt(n)) bounded integer parameters could supply the
+required number of types, provided its update and weighted composition are
+also cheap and closed. A small instantaneous carrier is insufficient: the
+entire sequence of boundary interactions over a long excursion can contain
+far more information.
+
+## Why this is a new requirement on the existing structures
+
+The ledger's two-slot ECO monodromy theorem says that only two deficits can
+move after a base lap. It does not bound the number of different base states,
+cycles, or boundary contexts encountered while composing many lifts. The
+existing Xi recurrence reduces dimension by two and still traverses an
+expensive return cycle. Neither theorem yields the recurrence above.
+
+The one-off 16-cell reduction also fails closure: its image leaves the
+shielded family. Reopening that calculation without an enlarged closed
+boundary family would repeat a known dead route. A new attempt must track
+its boundary defects explicitly, and prove a size bound on their evolution.
+
+The unique-marker obstruction to small deterministic phase quotients does
+not by itself rule out weighted programs or grammars for whole excursions.
+Nevertheless, presenting such a grammar after orbit enumeration is not a
+constructor. Its derivation and every intermediate description must obey
+the same bound.
+
+The first research deliverable should therefore be an exact boundary
+composition identity and a closure argument, or a counterexample to a
+precisely defined proposed boundary summary. Larger benchmark successes are
+not a substitute for this deliverable. Tests on unrestricted generic states
+must not be mistaken for lower bounds on the narrower canonical family.
+
+## Two alternatives and their actual proof burdens
+
+* **Subexponential period bound.** Proving log(p_n)=o(n) would already make
+  direct simulation subexponential, including a second pass for the midpoint.
+  The ledger's finite-range growth fits do not establish or refute such a
+  theorem. There is currently no supporting structural bound, so this is a
+  separate, lower-priority mathematical possibility.
+* **A closed algebra for long-time aggregate queries.** Rooted predecessor
+  counts from Round 35 suffice. A uniform algebra that composes/doubles the
+  relevant queries with subexponential construction and intermediate sizes
+  would solve the problem. Naming a counting oracle or finding small final
+  diagrams does not provide that algebra. This route must exhibit closure
+  and its cost before becoming another compiler project.
+
+Width-controlled contraction is an example of a legitimate asymptotic
+mechanism: the Markov–Shi result has cost polynomial in expanded circuit size
+and exponential in width. It is not directly an algorithm for Snaperz, and
+an exponentially long expanded time axis would defeat its bound even if
+width were small. Both temporal compression and interaction width need
+control here. Primary reference:
+https://arxiv.org/abs/quant-ph/0511069
+
+Meet-in-the-middle alone also misses the objective: replacing exp(c n) by
+exp(c n/2) is still exponential. Generic matrix powering misses it if the
+matrix has Catalan dimension. Faster exact solvers miss it if their matrices
+remain exponential.
+
+## Rule for subsequent rounds
+
+Before implementing another lead approach, write down its proposed runtime
+recurrence, identify the missing structural lemma, and make that lemma the
+round's target. No currently established result in this repository supplies
+the balanced decomposition above; it remains a demanding research hypothesis.
