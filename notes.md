@@ -18,6 +18,15 @@ claim precise and checks a length-14 obstruction to a same-size modular phase
 lift. That narrower lift claim is false; subexponential certificate existence
 for every length remains unresolved.
 
+**Constructive audit:** [Round 38](round38.md) proves that all rational/real
+additive invariants on the minimal Catalan prefix-sum template are constant,
+uniformly in length, and establishes the same obstruction on the minimal
+root-color template. It gives polynomial exact weight synthesis for supplied
+templates and an end-to-end finite-memory refinement constructor. Lengths 6
+and 8 now have certificates constructed from the length alone, but the
+sufficient templates represent all Catalan-state functions and are
+exponential. The subexponential counting objective remains unresolved.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument

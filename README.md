@@ -65,5 +65,16 @@ uv run python size_obstruction.py certificates/round37-L14.json
 
 `snaperz.py` supplies an independent scalar simulation for validation.
 
+[Round 38](round38.md) proves an all-length obstruction to additive invariants
+on the minimal Catalan and root-color templates, and implements polynomial
+weight synthesis on supplied templates. Finite-memory refinement now builds
+verified length-6 and length-8 certificates from the length alone, but the
+successful templates have Catalan-scale size; no subexponential bound follows.
+
+```sh
+uv run python refinement_experiment.py 8 --memory 5
+uv run python distance_certificate.py certificates/round38-L8-synthesized.json
+```
+
 The project is currently a local Git repository. Nothing has been pushed and
 the parent research index has not registered an unpublished submodule pointer.
