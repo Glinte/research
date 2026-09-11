@@ -23,7 +23,8 @@ def test_window_language_and_equations(window):
     assert len(symbolic.pivots) == len(direct.pivots)
 
 
-def test_window_constructor_without_scalar_orbit(monkeypatch, tmp_path, capsys):
+@pytest.mark.parametrize('order', ['early', 'shortlist'])
+def test_window_constructor_without_scalar_orbit(monkeypatch, tmp_path, capsys, order):
     import snaperz
     from distance_certificate import verify_file
 
@@ -33,7 +34,7 @@ def test_window_constructor_without_scalar_orbit(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(snaperz, 'states', forbidden)
     monkeypatch.setattr(snaperz, 'sweep', forbidden)
     path = tmp_path / 'window.json'
-    result = construct(8, max_variables=400, output=path)
+    result = construct(8, max_variables=400, output=path, order=order)
     assert result['stage'] == 'solved'
     assert result['peak_variables'] < 250
     assert verify_file(path)['period'] == 30
@@ -47,3 +48,25 @@ def test_window_limits_and_validation(capsys):
         WindowTemplate(diagram, domain, 0, 2, 2)
     assert construct(8, max_variables=400, max_solves=1)['stage'] == 'solve_limit'
     assert construct(8, max_variables=20)['stage'] == 'variable_limit'
+
+
+def test_countdown_lift_when_domain_is_already_one_cycle():
+    from pathlib import Path
+    from distance_certificate import load
+    from template_synthesis import Template, first_state, select_value
+
+    diagram, labelled, _, _ = load(Path(__file__).parent / 'certificates' / 'round37-L14.json')
+    domain = diagram.membership(labelled)
+    diagram.collect(domain)
+    minimal, _ = Template(diagram, domain).equations(countdown=True)
+    assert minimal.inconsistent
+    template = WindowTemplate(diagram, domain, 2, 7, 12)
+    invariants, _ = template.equations()
+    assert len(invariants.pivots) == template.variables
+    countdown, _ = template.equations(countdown=True)
+    assert not countdown.inconsistent
+    expr, scale = template.instantiate(countdown.solution())
+    assert scale == 1
+    expr = diagram.shift(expr, -diagram.evaluate(expr, (14,) + (0,) * 13))
+    midpoint, _ = select_value(diagram, expr, 99)
+    assert diagram.verify(expr, 198, first_state(diagram, midpoint))

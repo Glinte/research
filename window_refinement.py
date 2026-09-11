@@ -66,8 +66,8 @@ class WindowTemplate(SelectiveTemplate):
 
 
 def construct(n, max_variables=2000, max_solves=2000, output=None, order='early'):
-    if order not in ('early', 'cost'):
-        raise ValueError('order must be early or cost')
+    if order not in ('early', 'cost', 'shortlist'):
+        raise ValueError('order must be early, cost, or shortlist')
     started = time.perf_counter()
     diagram, domain = catalan_domain(n, color=0)
     root = (n,) + (0,) * (n - 1)
@@ -140,6 +140,30 @@ def construct(n, max_variables=2000, max_solves=2000, output=None, order='early'
                 return finish('variable_limit', cardinality=cardinality)
             status, result = attempt(base)
             seen = {base.signature()}
+            if status is None and order == 'shortlist':
+                # A fixed, length-independent family motivated by the first
+                # bounded searches. It is a heuristic, not an unsat-core rule.
+                specs = [(j, 1, j + 2) for j in range(n - 2)]
+                specs += [(0, k, k + 2) for k in range(2, n - 2)]
+                specs += [(j, 1, n - 1) for j in range(n - 2)]
+                for spec in specs:
+                    try:
+                        template = WindowTemplate(diagram, domain, *spec, max_variables)
+                    except TemplateBudgetExceeded:
+                        rejected += 1
+                        continue
+                    constructed += 1
+                    peak_variables = max(peak_variables, template.variables)
+                    peak_nodes = max(peak_nodes, len(template.branches))
+                    peak_candidate_pool_nodes = max(peak_candidate_pool_nodes, len(template.branches))
+                    key = template.signature()
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    status, result = attempt(template)
+                    if status:
+                        break
+                emit('shortlist', iteration=iteration, solves=solves, status=status)
             if status is None:
                 for width in range(1, max(1, n-2)):
                     def generate():
@@ -167,12 +191,12 @@ def construct(n, max_variables=2000, max_solves=2000, output=None, order='early'
                     evaluated = 0
                     for template in candidates:
                         evaluated += 1
-                        if order == 'early':
+                        if order != 'cost':
                             peak_candidate_pool_nodes = max(peak_candidate_pool_nodes, len(template.branches))
                         status, result = attempt(template)
                         if status:
                             break
-                    if order == 'early':
+                    if order != 'cost':
                         candidates.close()
                     emit('search', iteration=iteration, width=width,
                          candidates=evaluated, solves=solves, status=status)
@@ -196,7 +220,7 @@ def main():
     parser.add_argument('--max-variables', type=int, default=2000)
     parser.add_argument('--max-solves', type=int, default=2000)
     parser.add_argument('--output')
-    parser.add_argument('--order', choices=['early', 'cost'], default='early')
+    parser.add_argument('--order', choices=['early', 'cost', 'shortlist'], default='early')
     args = parser.parse_args()
     construct(args.n, args.max_variables, args.max_solves, args.output, args.order)
 
