@@ -23,8 +23,8 @@ def test_window_language_and_equations(window):
     assert len(symbolic.pivots) == len(direct.pivots)
 
 
-@pytest.mark.parametrize('order', ['early', 'shortlist'])
-def test_window_constructor_without_scalar_orbit(monkeypatch, tmp_path, capsys, order):
+@pytest.mark.parametrize('order,modular', [('early', False), ('shortlist', False), ('shortlist', True)])
+def test_window_constructor_without_scalar_orbit(monkeypatch, tmp_path, capsys, order, modular):
     import snaperz
     from distance_certificate import verify_file
 
@@ -34,7 +34,7 @@ def test_window_constructor_without_scalar_orbit(monkeypatch, tmp_path, capsys, 
     monkeypatch.setattr(snaperz, 'states', forbidden)
     monkeypatch.setattr(snaperz, 'sweep', forbidden)
     path = tmp_path / 'window.json'
-    result = construct(8, max_variables=400, output=path, order=order)
+    result = construct(8, max_variables=400, output=path, order=order, modular=modular)
     assert result['stage'] == 'solved'
     assert result['peak_variables'] < 250
     assert verify_file(path)['period'] == 30

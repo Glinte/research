@@ -188,7 +188,7 @@ class Template:
             converted[node] = self.diagram.make(level, branches)
         return converted[self.root], scale
 
-    def equations(self, countdown=False):
+    def equations(self, countdown=False, system_factory=ExactSystem):
         """Generate all path constraints via a polynomial streaming product.
 
         A product node stores input/template positions, the sweep carrier and
@@ -197,7 +197,7 @@ class Template:
         """
         n = self.diagram.n
         period = self.cardinality
-        system = ExactSystem(self.variables)
+        system = system_factory(self.variables)
         initial = {self.variables: 1} if countdown else {}
         layer = {(self.root, self.root, None, True): initial}
         product_states = product_edges = 0

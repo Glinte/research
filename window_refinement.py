@@ -11,6 +11,7 @@ import resource
 import time
 
 from distance_certificate import save
+from modular_rank import PrimeSystem
 from refinement_experiment import combined_invariant
 from selective_refinement import SelectiveTemplate
 from snaperz import height
@@ -65,7 +66,7 @@ class WindowTemplate(SelectiveTemplate):
         self.window = (start, width, stop)
 
 
-def construct(n, max_variables=2000, max_solves=2000, output=None, order='early'):
+def construct(n, max_variables=2000, max_solves=2000, output=None, order='early', modular=False):
     if order not in ('early', 'cost', 'shortlist'):
         raise ValueError('order must be early, cost, or shortlist')
     started = time.perf_counter()
@@ -73,12 +74,15 @@ def construct(n, max_variables=2000, max_solves=2000, output=None, order='early'
     root = (n,) + (0,) * (n - 1)
     solves = peak_variables = peak_nodes = product_edges = constructed = rejected = 0
     peak_candidate_pool_nodes = 0
+    modular_passes = exact_passes = 0
 
     def emit(stage, **data):
         print(json.dumps(dict(stage=stage, **data)), flush=True)
 
     def finish(stage, **data):
-        result = dict(stage=stage, n=n, order=order, solves=solves, constructed=constructed,
+        result = dict(stage=stage, n=n, order=order, modular=modular,
+                      solves=solves, modular_passes=modular_passes, exact_passes=exact_passes,
+                      constructed=constructed,
                       rejected_by_budget=rejected, peak_variables=peak_variables,
                       peak_nodes=peak_nodes, peak_candidate_pool_nodes=peak_candidate_pool_nodes,
                       total_product_edges=product_edges,
@@ -88,12 +92,20 @@ def construct(n, max_variables=2000, max_solves=2000, output=None, order='early'
         return result
 
     def solve(template, countdown=False):
-        nonlocal solves, product_edges, peak_variables, peak_nodes
+        nonlocal solves, product_edges, peak_variables, peak_nodes, modular_passes, exact_passes
         if solves >= max_solves:
             raise TemplateBudgetExceeded('solve budget exceeded')
         solves += 1
         peak_variables = max(peak_variables, template.variables)
         peak_nodes = max(peak_nodes, len(template.branches))
+        if modular:
+            modular_passes += 1
+            system, stats = template.equations(countdown=countdown, system_factory=PrimeSystem)
+            product_edges += stats['product_edges']
+            if (not countdown and system.certifies_full_rank()) or (
+                    countdown and system.certifies_rational_inconsistency()):
+                return system
+        exact_passes += 1
         system, stats = template.equations(countdown=countdown)
         product_edges += stats['product_edges']
         return system
@@ -221,8 +233,9 @@ def main():
     parser.add_argument('--max-solves', type=int, default=2000)
     parser.add_argument('--output')
     parser.add_argument('--order', choices=['early', 'cost', 'shortlist'], default='early')
+    parser.add_argument('--modular', action='store_true', help='use one-sided prime-field rank certificates')
     args = parser.parse_args()
-    construct(args.n, args.max_variables, args.max_solves, args.output, args.order)
+    construct(args.n, args.max_variables, args.max_solves, args.output, args.order, args.modular)
 
 
 if __name__ == '__main__':
