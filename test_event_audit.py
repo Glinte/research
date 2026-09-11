@@ -98,3 +98,11 @@ def test_raw_gate_expansion_obstruction():
     assert x == (1, 1, 1)
     assert execute(x, (0, 1))[0][-1] == (2, 0, 1)
     assert execute(x, (1, 0))[0][-1] == (3, 0, 0)
+
+
+def test_event_guard_is_not_persistent():
+    x = (2, 1, 0)
+    after, event = gate(x, 0)
+    assert event == (0, "forward", 0)
+    assert gate(x, 1)[1] == (1, "reset", 0)
+    assert gate(after, 1)[1] == (1, "forward", 0)

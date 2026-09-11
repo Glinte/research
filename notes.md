@@ -44,6 +44,15 @@ orders consequently needs Omega(C_n) explicit pairings. This rejects the
 proposed encodings, not AHT in all coordinates or subexponential counting
 itself. The tests reproduce the obstruction; they are not a new counter.
 
+**Abelian event-count audit:** [Round 41](round41.md) constructs legal
+first-root-return gate words with n uses of each gate for every n>=3,
+beginning with the correct first sweep, while proving p_n>n. Thus balance
+and execution legality without the prescribed schedule do not identify
+the canonical period. It also rejects the direct carry/drain processors,
+unary nonnegative chip-output compilers, and fixed-multiplicity expansions
+of raw gates under explicit hypotheses. No compact abelian construction
+survived; arbitrary encodings and subexponential counting remain open.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument

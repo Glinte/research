@@ -1,7 +1,13 @@
 # Candidate next area: abelian networks and accumulated event counts
 
-Status: a bounded structural applicability test, not an algorithm or a
-claim that Snaperz is abelian. No compact faithful reformulation is known.
+Status: the bounded applicability audit is complete; see [Round 41](round41.md).
+The direct carry and drain processors violate both abelian axioms. The
+proposed balanced-return criterion admits legal first-root-return words
+with n uses per gate for every n>=3, although the canonical period is
+greater than n. A unary nonnegative chip compiler and fixed-multiplicity
+gate expansions also face proved obstructions. No compact faithful
+reformulation or subexponential algorithm was obtained. These results
+reject the specified constructions, not every possible abelian encoding.
 
 ## Why consider this after Round 40?
 
