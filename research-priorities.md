@@ -1,5 +1,13 @@
 # Priority reset: require an asymptotic mechanism
 
+**Correction after the user's novelty check:** the balanced-boundary proposal
+below is withdrawn as a recommended lead. It substantially overlaps the
+failed hierarchy, interface, and tree-compression routes in notes §§7, 38,
+49.1–49.4, and the existing open specifications in §55. No new structural
+ingredient has been identified that escapes their documented failures.
+The displayed recurrence is a sufficient-condition calculation, not evidence
+that a new decomposition exists or that this avenue deserves renewed work.
+
 User direction after Round 39: prioritize an exact subexponential counting
 algorithm, rather than multiplicative improvements to the symbolic constructor.
 
@@ -8,7 +16,7 @@ window ordering, rank acceleration, and larger instance benchmarks are not
 the lead research program. Round 39's improvements did not establish a
 subexponential representation or construction bound.
 
-## Lead target: balanced weighted renormalization
+## Withdrawn lead proposal: balanced weighted renormalization
 
 Seek an exact decomposition of the canonical first-return computation into
 subproblems of at most half the spatial size, carrying boundary information
@@ -47,7 +55,7 @@ also cheap and closed. A small instantaneous carrier is insufficient: the
 entire sequence of boundary interactions over a long excursion can contain
 far more information.
 
-## Why this is a new requirement on the existing structures
+## Overlap with previously attempted structures
 
 The ledger's two-slot ECO monodromy theorem says that only two deficits can
 move after a base lap. It does not bound the number of different base states,
@@ -101,7 +109,9 @@ remain exponential.
 
 ## Rule for subsequent rounds
 
-Before implementing another lead approach, write down its proposed runtime
-recurrence, identify the missing structural lemma, and make that lemma the
-round's target. No currently established result in this repository supplies
-the balanced decomposition above; it remains a demanding research hypothesis.
+Before recommending another lead approach, identify its closest previously
+attempted route and the precise new ingredient that escapes the recorded
+obstruction. A desired runtime recurrence and a restatement of its missing
+lemma are insufficient. Only after that novelty check should implementation
+or a new proof attempt be proposed. No such new ingredient has yet been
+identified for the balanced decomposition above.
