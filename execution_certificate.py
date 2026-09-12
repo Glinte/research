@@ -18,9 +18,11 @@ class ReturnObserver:
     Storage is at most O(s*n**2); sparse dictionaries avoid allocating zeros.
     """
 
-    def __init__(self, grammar):
+    def __init__(self, grammar, checkpoint=None):
         self.grammar = grammar
         self._tables = []
+        self.table_entries = 0
+        self.checkpoint = checkpoint
 
     def tables(self, node):
         grammar = self.grammar
@@ -48,6 +50,9 @@ class ReturnObserver:
                             if lo <= v <= hi}
                            for table, lo, hi in zip(result, summary.lower, summary.upper))
             self._tables.append(result)
+            self.table_entries += sum(len(table) for table in result)
+            if self.checkpoint is not None:
+                self.checkpoint()
         return self._tables[node]
 
     def count(self, node, state):

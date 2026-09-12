@@ -107,6 +107,9 @@ class ExecutionGrammar:
     def rules(self):
         return tuple(self._rules)
 
+    def __len__(self):
+        return len(self._rules)
+
     def _check_node(self, node):
         if not _integer(node) or not 0 <= node < len(self._rules):
             raise ValueError("invalid rule reference")
@@ -195,6 +198,46 @@ class ExecutionGrammar:
                 length -= left_summary.length
                 node = right
         return result
+
+    def prefix_node(self, node, length):
+        """Construct at most one new concatenation per level of a prefix."""
+        whole = self.summary(node)
+        if not _integer(length) or not 0 <= length <= whole.length:
+            raise ValueError("prefix length out of range")
+        result = self.empty
+        while length:
+            current = self.summary(node)
+            if length == current.length:
+                return self.concat(result, node)
+            _, left, right = self._rules[node]
+            size = self.summary(left).length
+            if length <= size:
+                node = left
+            else:
+                result = self.concat(result, left)
+                length -= size
+                node = right
+        return result
+
+    def compact(self, node):
+        """Copy only reachable rules; discarded construction work still counts."""
+        self._check_node(node)
+        reachable, pending = set(), [node]
+        while pending:
+            current = pending.pop()
+            if current in reachable:
+                continue
+            reachable.add(current)
+            rule = self._rules[current]
+            if rule[0] == "concat":
+                pending.extend(rule[1:])
+        result, references = ExecutionGrammar(self.n), {}
+        for current in sorted(reachable):
+            rule = self._rules[current]
+            if rule[0] == "concat":
+                rule = ("concat", references[rule[1]], references[rule[2]])
+            references[current] = result.add(rule)
+        return result, references[node]
 
     def to_dict(self, root):
         self._check_node(root)

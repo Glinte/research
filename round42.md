@@ -141,3 +141,43 @@ so this is not a claim about everything ever attempted.
 The algebra alone does not construct the root itinerary. A grammar made
 after simulating a cycle is diagnostic evidence only. Uniform construction
 and all intermediate sizes still need independent bounds.
+
+## 5. Bounded construction from length alone
+
+`execution_constructor.py` is a deterministic on-demand compiler. At level
+k it requests 2^k complete sweeps from a given state. It first checks
+previously constructed words of that level, most recent first. A word is
+reusable at any input satisfying its full guard box. On a miss it constructs
+the two half-words, or performs one literal sweep at level zero. All rules
+are hash-consed. Cache hits at different input states are counted separately
+from reuse of the identical anchored state.
+
+The driver doubles the root horizon until its exact marker count is positive.
+It locates the first marker inside the DAG and retains the prefix ending at
+that sweep boundary. Unreachable rules are removed from the saved certificate,
+but remain included in reported construction costs. The certificate is loaded
+afresh and checked by the separate extractor.
+
+**Completeness without caps.** For each fixed level the recursion terminates;
+every reused word is legal and has the requested sweep length. Otherwise the
+literal base step is the exact sweep. A horizon of at least C_n contains a
+root return. Thus the uncapped method constructs a correct return from n
+alone. This argument permits exponential work and is not a small-grammar
+claim. In particular the compiler performs explicit scalar gate operations
+on cache misses and must not be described as avoiding scalar simulation.
+
+The implementation caps rules, recursive work requests, guard checks,
+nonzero observer entries, and elapsed time. It reports every literal sweep
+and gate operation, reused sweeps, cache hits, attempted lookups, all retained
+intermediate rules, and observer entries. A literal sweep can add fewer than
+2n rules before its post-construction rule-limit check; one observer rule
+can add at most n(n+1) entries before its check. Elapsed-time checks are
+cooperative; the benchmark also uses an external subprocess timeout and
+a 1-GiB address-space limit. Saved certificates are emitted only on success.
+
+`benchmark_execution.py` runs the fixed even shortlist 8,12,16,20,24, followed
+by odd controls 9,13,17,21. It compares successful answers to independent
+scalar simulation, outside the constructor. No length is selected based on
+its measured period. The next question is whether word size can actually
+be subexponential on an infinite family; finite compiler success alone does
+not answer it.
