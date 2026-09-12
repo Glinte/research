@@ -45,18 +45,27 @@ class FixedMassGate:
         return a, self.mass - a
 
     def encode(self, a, b):
-        """Choose a valid initial mask in O(mass log mass), without orbit data.
+        """Choose a valid mask in O(log mass) arithmetic operations.
 
-        This enumerates fewer than 2*mass local masks, not Snaperz states.
+        Signed weights cover an integer interval of at least mass values.
+        Greedily represent a shifted residue using their absolute values.
         Distinct masks may decode to the same pair; scratch is not reset.
         """
         if (type(a) is not int or type(b) is not int
                 or a < 1 or b < 0 or a + b != self.mass):
             raise ValueError('positive first coordinate and fixed mass required')
-        for phase in range(1 << len(self.weights)):
-            if self.decode(phase) == (a, b):
-                return phase
-        raise AssertionError('the potential must cover every residue')
+        shift = sum(-w for w in self.weights if w < 0)
+        target = (1 - a + shift) % self.mass
+        phase = 0
+        for i in reversed(range(len(self.weights))):
+            weight = self.weights[i]
+            take = target >= abs(weight)
+            if take:
+                target -= abs(weight)
+            if take != (weight < 0):
+                phase |= 1 << i
+        assert target == 0
+        return phase
 
 
 def fixed_mass_gate(mass):

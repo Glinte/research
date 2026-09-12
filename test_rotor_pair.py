@@ -35,7 +35,7 @@ def test_initialization_and_repeated_calls_without_reset(mass):
 
 def test_reset_branch_can_change_the_encoding_on_return():
     gate = fixed_mass_gate(5)
-    phase = gate.encode(1, 4)
+    phase = 0
     masks = [phase]
     pairs = [gate.decode(phase)]
     for _ in range(5):
@@ -45,6 +45,18 @@ def test_reset_branch_can_change_the_encoding_on_return():
         pairs.append(gate.decode(phase))
     assert masks == [0, 1, 6, 7, 5, 3]
     assert pairs == [(1, 4), (5, 0), (4, 1), (3, 2), (2, 3), (1, 4)]
+
+
+@pytest.mark.parametrize('bits', [10, 32, 64, 127, 256])
+def test_large_binary_initialization_without_enumeration(bits):
+    from random import Random
+
+    rng = Random(bits)
+    for mass in [1 << bits, (1 << bits) - 1, (1 << (bits - 1)) + 1,
+                 rng.randrange(1 << (bits - 1), 1 << bits)]:
+        gate = fixed_mass_gate(mass)
+        for a in [1, 2, mass // 2, mass - 1, mass, rng.randrange(1, mass + 1)]:
+            assert gate.decode(gate.encode(a, mass - a)) == (a, mass - a)
 
 
 def test_reference_invocation_detects_a_trap():

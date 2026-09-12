@@ -74,12 +74,24 @@ argument applies to every bit configuration, so no hidden scratch
 condition or reset is needed for subsequent calls. Distinct masks may
 represent the same logical state.
 
-All residues occur: repeatedly invoke the halting gadget from any mask;
-the first s boundary potentials traverse all residues. Initialization
-can consequently select a mask by checking the fewer than 2s masks and
-evaluating P, in O(s log s) elementary arithmetic operations. This is
-polynomial in the occupancy bound s<=n, without enumerating a Snaperz
-orbit. Construction takes O(log s) operations and decoding O(log s).
+Initialization also takes O(log s) arithmetic operations, with no state
+enumeration. For a non-power of two, let p_i=floor(s/2^(k-i)), so that
+p_0=0 and p_(i+1)=2*p_i+b_i. The absolute weight is
+
+    |alpha_i| = p_i+b_i = p_(i+1)-p_i.
+
+The preceding absolute weights sum to p_i, and the new weight is at
+most p_i+1. Inductively their subset sums cover every integer from 0
+through s. For powers of two the usual binary weights cover 0 through
+s-1. In either case a descending greedy algorithm represents every
+integer in the covered interval: after deciding a weight, the remaining
+target lies between zero and the sum of the remaining weights.
+
+Let Z be the sum of the absolute values of the negative alpha_i.
+Represent T=(1-a+Z) mod s using the absolute weights, and complement
+the selected bit at each negative weight. The resulting signed sum is
+T-Z=1-a modulo s, as required. Construction, initialization and decoding
+each take O(log s) arithmetic operations on O(log s)-bit integers.
 One invocation has at most k*2^k token steps, by absence of a repeated
 token-and-memory configuration.
 
@@ -104,6 +116,8 @@ and initializer. `invoke` is a reference simulator retaining switch
 memory. Tests compare the actual token walk against the independent
 scalar Snaperz gate for every mask at every mass 2 through 128, and
 check repeated calls from every positive pair at selected masses.
+Initialization is also checked at masses with up to 256 binary digits,
+where enumeration is infeasible.
 
 ```sh
 .venv/bin/python -m pytest -q test_rotor_pair.py -W error
