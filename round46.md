@@ -263,6 +263,45 @@ Their independence of the arbitrary suffix is what makes their conclusions
 uniform in n. This does not amount to a method for constructing such
 certificates efficiently at an unbounded sequence of growing times.
 
+### Strategic check: the bridge distance is equivalent to the period
+
+Let b_n be the least nonnegative forward sweep distance from X_n to its
+target A_n^(n+24) K_n(X_n), and put c_n=n+732938. Since a=366482,
+
+    X_n = A_n^a E_n,
+    A_n^(n+24) K_n(X_n) = A_n^(26-n-a) E_n,
+    b_n = (-c_n) mod p_n,       0 <= b_n < p_n.            (10)
+
+In particular, if p_n>c_n, then
+
+    b_n = p_n-c_n,             p_n = b_n+c_n.              (11)
+
+The two computational tasks are equivalent up to polynomial overhead.
+Given p_n, modular arithmetic computes b_n. Given an oracle for b_n,
+first simulate at most c_n sweeps from E_n. If a return occurs, this
+already gives the primitive period. Otherwise p_n>c_n and (11) recovers
+it from the oracle. This initial scan takes O(n(n+732938)) gate operations.
+It requires no factorization and handles b_n=0 in the small-period case.
+This equivalence concerns the canonical period; recovering the physical
+midpoint bit remains a separate requirement when the period is even.
+
+Thus the uniformly constructible endpoints do not yet reduce the
+algorithmic difficulty of period counting. In the large-period regime,
+the bridge comprises the entire lap minus a known linear offset. The
+length-69 example hides this issue because its offset is a large fraction
+of that particular period. A generic variable-bridge solver would need
+essentially the same new ingredient as a period solver.
+
+Recommendation after this check: retain the cut and prefix theorems as
+tools, but stop treating the unspecified bridge theorem as the primary
+algorithmic lead. Reopen it if a specific scale-changing or weighted
+composition identity supplies new structure. A candidate-selection round
+should compare proposed identities against the recorded obstructions;
+no replacement approach is being endorsed solely by giving its missing
+lemma another name. The established shrinking-prefix and transport
+identities remain valid, but their existence alone is insufficient reason
+to invest in a general bridge simulator.
+
 ## 7. Reproduction
 
 ```sh

@@ -1,5 +1,15 @@
 # Priority reset: require an asymptotic mechanism
 
+**Strategic correction after Round 46:** the least forward distance b_n
+across the proposed bridge satisfies b_n=(-(n+732938)) mod p_n. For
+p_n>n+732938 it is exactly p_n-(n+732938); the complementary case is
+solvable by a polynomial-length scan. Bridge-distance computation and
+canonical period computation are therefore equivalent up to polynomial
+overhead. Uniform endpoint construction does not make the missing theorem
+an algorithmically smaller task. Retain the proved cut and prefix tools,
+but move primary effort to candidate selection until an explicit new
+identity supports a bridge construction. See Round 46, section 6.
+
 **Uniform extension attempt, Round 46:** gate cancellation proves an
 all-length reflection cut with shift r-1, and a fixed 81-step certificate
 extends the recovered prefix's phase law to q -> 82-r-q. A shrinking-prefix
