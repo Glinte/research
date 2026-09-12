@@ -1,5 +1,17 @@
 # Priority reset: require an asymptotic mechanism
 
+**User-authorized polynomial attempt, Round 43:** the user relaxed the
+objective to include polynomial-factor gains and authorized one bounded
+guard-index experiment. That run is complete. Indexing improves the existing
+grammar constructor by 2–3x where both modes finish, while complete indexed
+counting remains 88–241x slower than streaming scalar simulation on completed
+cases. Different-state reuse stays at 1–4 sweeps, with no observed growth in
+mean useful block length. See [Round 43](round43.md) for all successes and
+failures. Keep the implementation as a diagnostic and stop tuning this
+attempt. The lower bound permits a polynomial improvement in principle;
+this experiment supplies no evidence for one. A new proposal needs an
+argument addressing useful block length and total construction cost.
+
 **Update after Round 42:** ordered branch-word compression has now received
 both a positive calculus and an all-length size audit. Exact guards and
 root-marker counts compose in polynomial space, but any two Catalan states

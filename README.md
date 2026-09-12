@@ -101,5 +101,17 @@ uv run python execution_certificate.py certificates/round42-L20.json
 uv run python itinerary_obstruction.py --max-n 8
 ```
 
+[Round 43](round43.md) makes one bounded attempt at a polynomial-factor gain
+using indexed guard lookup. The index speeds up the old constructor by
+2–3x where both finish, but complete counting is still 88–241x slower than
+the new streaming scalar baseline. Different-state reuse spans only 1–4
+sweeps on completed cases. The fixed benchmark supplies no evidence of a
+polynomial speedup; indexed lookup remains opt-in.
+
+```sh
+uv run python execution_constructor.py 24 --lookup indexed --certificate /tmp/return24.json
+uv run python benchmark_guard_lookup.py
+```
+
 The project is currently a local Git repository. Nothing has been pushed and
 the parent research index has not registered an unpublished submodule pointer.

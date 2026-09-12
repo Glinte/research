@@ -63,6 +63,14 @@ therefore exist only on families whose periods already permit
 subexponential direct simulation. This does not lower-bound other counting
 representations. The bounded constructor and saved examples are diagnostics.
 
+**Polynomial-gain experiment:** [Round 43](round43.md) implements indexed
+guard lookup and a streaming scalar baseline, then runs one fixed comparison
+at the user's request. Indexing accelerates the grammar constructor by 2–3x
+where both modes finish, but complete indexed counts remain 88–241x slower
+than scalar simulation on completed cases. Different-state matches span
+only 1–4 sweeps. This bounded attempt found no polynomial counting gain;
+the general possibility remains open.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument
