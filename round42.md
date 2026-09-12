@@ -55,7 +55,80 @@ Compilation takes O(sn) integer operations and storage entries; prefix
 evaluation descends at most s rules and has the same polynomial bound.
 Input syntax validation prohibits cycles and forward references.
 
-## 2. Novelty and limits
+## 2. Exact root counting inside a compressed word
+
+There is a simpler extraction method than the planned compressed-string
+primitive-root algorithm. For nonnegative states of total mass n>=2, an
+ordinary sweep ends at R=(n,0,...,0) exactly when its gate zero uses the
+reset branch with right input n-1. The guard forces left input one, so all
+other coordinates are zero, and every remaining gate is idle. Conversely,
+only gate zero changes coordinate zero, and only this branch can make it n.
+
+Call this event a root marker. For a fixed word W its marker count is
+
+    H_W(x) = sum_i H_[W,i](x_i),    0<=x_i<=n.
+
+**Theorem.** These univariate tables have at most n(n+1) entries per
+grammar rule and are closed under exact concatenation.
+
+**Proof.** A gate-zero reset has the sole table entry H_1(n-1)=1; other
+terminal events have zero tables. For UV, add U's tables to the pullback
+of V's tables. An entry H_[V,i](v)=k becomes an entry of size k at
+
+    H_[UV,sigma_U(i)](v-c_U(i)).
+
+Drop arguments outside [0,n] and outside the composed legal box; they
+cannot be queried by a legal bounded execution. Add entries with the same
+coordinate and argument. The identity H_UV(x)=H_U(x)+H_V(F_U(x)) proves
+exactness on that box. The sparse implementation stores only nonzero
+entries, but its worst-case bound is still O(n^2). QED.
+
+**Corollary (exact count extraction).** Given a legal complete-sweep word
+from R to R of Q>0 sweeps, the marker count r is exactly Q/p_n. Hence
+
+    p_n=Q/r.
+
+The state dynamics is a permutation, and on its root cycle there is
+exactly one marked sweep per period. This proves minimality without integer
+factorization, supplied phase labels, or a primitive-string oracle. A
+second check descends the DAG to its first marker: if the left child's
+count is positive, descend left; otherwise apply that child's summary and
+descend right. The first marker's one-based event index must equal
+
+    (p_n-1)(n-1)+1.
+
+Prefix evaluation at (p_n/2)(n-1) events gives the midpoint when p_n is
+even. Its height determines epsilon and the physical pulse count by the
+existing midpoint theorem. At n=1 the answer is directly one pulse.
+
+The full verifier uses O(sn^2) integer operations and entries. Counts and
+offsets have O(log(N+n)) bits. Since log N=O(s) for a binary SLP, this is
+polynomial in the explicit grammar size and n, even for words containing
+astronomically many repetitions of the same root cycle.
+
+## 3. The planned no-hidden-cycle lemma also holds
+
+For this proof use the other affine extension of reset, (a,b)->(a+b,0),
+which agrees with the actual gate on its guard a=1. Its linear part sends
+input column i+1 to output i and fixes other columns. Every product is the
+matrix of an order-preserving, order-decreasing function on n indices.
+It satisfies M^n=M^(n+1), since each index either moves strictly left or
+has reached a fixed point.
+
+Write a fixed word's affine extension as F(x)=Mx+c. For t>=n, successive
+differences F^(t+1)(x)-F^t(x) equal M^n c. If x lies on a finite F-cycle
+of length k, periodicity gives k M^n c=0 and hence M^n c=0 over the integers.
+The orbit is then eventually fixed and, being periodic, fixed from its
+start. Thus a legal repetition of an identical block cannot conceal a
+nontrivial state cycle between block boundaries.
+
+This statement concerns the guarded word and this particular affine
+extension. The swap extension used by the implementation can have finite
+cycles on inputs that violate the guards. Confusing the two extensions
+would give an incorrect proof. The implemented extractor does not need
+this lemma: it uses exact marker counts instead.
+
+## 4. Novelty and limits
 
 The closest earlier approaches are affine-region powering (notes §49.3),
 canonical tree residual grammars (§7), and the schedule-free event-count
