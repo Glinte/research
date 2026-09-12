@@ -1,5 +1,17 @@
 # Priority reset: require an asymptotic mechanism
 
+**Next bounded test, Round 49:** target polynomial-size ARRIVAL encodings
+with small treewidth. Haslebacher's ICALP 2025 algorithm runs in
+2^O(w log^2 N), so quadratic switch count alone is not fatal under this
+additional solver theorem. Round 49 proves that threshold counting adds
+only constant treewidth, and our fixed-mass graphs realize the required
+lcm periods at width at most three. The new missing component is a
+faithful neighboring-cell interface with a proved width bound. Test two
+overlapping gates with persistent shared storage and a construction that
+extends to further cells; a joint-orbit table does not qualify. No such
+encoding is known. See [Round 49](round49.md) for the source, counting
+lemma, novelty check, and conditions for further work.
+
 **Completed component test, Round 48:** a positive pair gate at fixed mass
 s has a proved optimal ceil(log2 s)-switch construction, including reset,
 persistent scratch, and direct arithmetic initialization. But any one
@@ -8,7 +20,9 @@ needs at least ceil(log2 lcm(1,...,B))=Omega(B) reachable switches. This
 follows from the common recurrent period of rotor-router invocation maps,
 and allows nonunique encodings and scratch that never resets. Stop the
 private O(log n)-switch variable-mass component route: n independent
-universal components would exceed the ARRIVAL size budget. A surviving
+universal components would exceed the original size-only ARRIVAL budget.
+Round 49 identifies an additional treewidth-dependent solver that permits
+larger graphs, without invalidating this size lower bound. A surviving
 attempt would need an explicit globally scheduled or shared-memory
 invariant for which isolated repetition is invalid; none is constructed
 here. Do not promote that remaining possibility to a reduction or start

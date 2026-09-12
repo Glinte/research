@@ -2,6 +2,13 @@
 
 Date: 2026-09-14.
 
+**Later algorithmic-budget update:** [Round 49](round49.md) identifies a
+treewidth-dependent ARRIVAL solver that was omitted here. The size lower
+bound below remains valid, but polynomial-size components could still be
+useful if a faithful encoding has sufficiently small treewidth. Statements
+about exceeding the budget in this round refer to the original general
+2^O(sqrt(N) log N) solver.
+
 The first component of Round 47 has a positive answer at fixed mass:
 the positive Snaperz pair gate has an alternating-switch realization
 using exactly ceil(log2 s) switches for every fixed s>=2. This includes

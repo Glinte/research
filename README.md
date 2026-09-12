@@ -45,6 +45,13 @@ reusable gadget supporting every mass up to B needs Omega(B) switches.
 This rules out the private logarithmic-size variable-mass components;
 globally scheduled or shared-memory encodings remain unresolved.
 
+[Round 49](round49.md) identifies a different solver budget: ARRIVAL has
+a 2^O(w log^2 N) algorithm at treewidth w, and exact counting preserves
+width up to a constant. Polynomial-size encodings with sufficiently small
+treewidth could therefore survive the switch-count obstruction. The next
+proposed test is a compositional interface for overlapping pair gates;
+no faithful Snaperz encoding or width bound has been established.
+
 ## Python environment
 
 This is a `uv` project. Run:
