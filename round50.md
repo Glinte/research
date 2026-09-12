@@ -2,12 +2,11 @@
 
 Date: 2026-09-14.
 
-The authorized Round 49 experiment starts with actual cyclic registers
-made of paths of alternating switches. The local register supports both
-increment and decrement with persistent memory and treewidth one. The
-unresolved component is a rotor controller connecting these registers
-into the prescribed pair updates. A reference program that chooses its
-next operation outside the switch graph is not an ARRIVAL encoding.
+**Outcome: this bounded experiment did not produce a Snaperz encoding.**
+It is another negative result for the algorithmic objective. We built
+cyclic registers of treewidth one, proved a general obstruction to the
+first memory interface, and exhaustively rejected one larger candidate
+whose persistent auxiliary bit escapes that obstruction.
 
 The first exhaustive wiring test fails. A separate proof rules out every
 fixed-entry reusable encoding whose boundary memory is a unique data
@@ -61,6 +60,16 @@ self-loops and extra visits to the clock are allowed. Register interiors
 are fixed bidirected paths. The Python constructor is
 `shared_register_graph`.
 
+Every graph in this template has treewidth at most seven, independent of
+B. Put all six register endpoints, the clock, and the exit in one central
+bag. Attach one chain of bags {left endpoint, right endpoint, v, v+1}
+for each register's internal path. Each wire between interfaces is covered
+by the central bag, and all path edges and running-intersection conditions
+are covered by their chain. If A auxiliary switches also occupy the
+central bag, the construction has width at most 7+A. The implementation
+`shared_register_decomposition` supplies these bags explicitly. This is
+a bound for the three-register template, not an all-length composition.
+
 The first test uses B=3 and all five length-three Catalan states in both
 clock phases. This includes the actual changing masses on the canonical
 orbit without requiring isolated repetition of g_0 or arbitrary invalid
@@ -68,9 +77,10 @@ input orders. Both gates preserve this state set. Thus correctness on
 these ten encoded boundaries implies correctness of all successive
 scheduled invocations within this initial domain.
 
-An exhaustive failure would reject only this wiring template with this
-encoding and absence of auxiliary memory. It would not reject the larger
+This finite search by itself rejects only the specified wiring template
+and encoding without auxiliary memory. It does not reject the larger
 class of polynomial-size, small-treewidth scheduled encodings in Round 49.
+The separate theorem below has broader scope.
 
 `rotor_shared_search.cpp` completes this exhaustive test: none of the
 16,777,216 wirings works. The first four checks leave 11,470 candidates;
@@ -194,3 +204,79 @@ bit must take its prescribed next value after each call; it is not reset.
 This explicitly tests a memory interface outside section 4's theorem.
 It does not enumerate arbitrary auxiliary encodings or controllers with
 more switches. The search is implemented in `rotor_controller_search.cpp`.
+
+The exhaustive run finds **zero solutions among 3,486,784,401 wirings**.
+It examines 319,176,568 partial assignments. The numbers rejected at
+the first four canonical boundaries are respectively
+
+    3,473,158,537; 11,739,024; 0; 1,886,840.
+
+Their sum is exactly 9^10; no complete wiring remains unchecked. These
+are counts of complete wirings, with each failed partial assignment
+weighted by its number of completions. The saved result is
+`results/round50-one-auxiliary-search.json`.
+
+This rejects the stated one-bit assignment and endpoint-only wiring
+template. It does not reject every one-bit encoding, larger controllers,
+entry into register interiors, or different register representations.
+
+## 6. Independent algebraic filter and implementation checks
+
+As a second check, `rotor_controller_filter.py` searches graphs admitting
+an explicit potential modulo ten. Set the entry potential to one and
+the exit potential to zero. Along each bidirected register path, the
+vertex potential is affine in position. Its three slopes can be taken
+as lambda, lambda+2, lambda+2, matching the boundary phase formula up to
+the constant 3*lambda. The clock's even and odd targets must have
+potentials 2 and 0. If the auxiliary vertex has potential mu, its two
+targets must have potentials mu-4 and mu+4.
+
+Enumerating lambda, three path intercepts, and mu modulo ten gives
+100,000 assignments. Of these, 1,949 admit outgoing choices, yielding
+215,178 distinct wirings. All fail the boundary checks. The output is
+`results/round50-mod10-controller-search.json`.
+
+This filter is deliberately not used to claim exhaustive coverage of the
+one-bit template: a rotor-group character may need a larger denominator.
+The unrestricted native search in section 5 supplies that coverage.
+Tests independently check the potential equations on the actual graphs.
+
+Both native simulators have a single-wiring replay mode. The one-bit
+search also accepts a fixed routing prefix, allowing comparison of its
+lazy completion counts against direct Python enumeration of small
+complete domains. These checks cover actual memory transitions, loop
+detection, and the multiplicity accounting used in the exhaustive result.
+
+Reproduction:
+
+```sh
+c++ -O3 -std=c++17 -Wall -Wextra -pedantic rotor_shared_search.cpp -o /tmp/rotor-shared-search
+/tmp/rotor-shared-search > results/round50-shared-wiring-search.json
+c++ -O3 -std=c++17 -Wall -Wextra -pedantic rotor_controller_search.cpp -o /tmp/rotor-controller-search
+/tmp/rotor-controller-search > results/round50-one-auxiliary-search.json
+.venv/bin/python rotor_clock_obstruction.py > results/round50-clock-certificate.json
+.venv/bin/python rotor_controller_filter.py > results/round50-mod10-controller-search.json
+.venv/bin/python -m pytest -q test_rotor_register.py test_rotor_clock_obstruction.py test_rotor_controller_search.py -W error
+```
+
+The full native one-bit search is intentionally not part of the routine
+test suite; the suite replays individual graphs and checks smaller
+exhaustive domains.
+
+The final complete repository suite passes: 938 tests, with warnings
+treated as errors (`.venv/bin/python -m pytest -q -W error`).
+
+## 7. Research consequence
+
+Small treewidth remains a valid sufficient algorithmic mechanism from
+Round 49. We have not realized Snaperz in that model. The positive cyclic
+register primitive does not solve the controller or gate-composition
+problem.
+
+A surviving implementation must allow memory representations that depend
+jointly on the logical data and gate phase, or otherwise leave section
+4's interface. The tested one-bit assignment does this algebraically,
+but its allowed wirings fail. Further effort would need a concrete new
+representation or controller invariant; increasing a blind wiring search
+is not supported by these results. There is no demonstrated extension
+to a fourth cell and no subexponential pulse-count algorithm.

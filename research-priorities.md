@@ -1,6 +1,18 @@
 # Priority reset: require an asymptotic mechanism
 
-**Next bounded test, Round 49:** target polynomial-size ARRIVAL encodings
+**Completed shared-register test, Round 50:** no faithful encoding was
+obtained. Cyclic path registers implement increment/decrement at width
+one, but a unique phase-independent data code plus an independently
+encoded gate clock is impossible even on the length-three canonical
+orbit. The proof uses a four-boundary affine relation and rotor charge,
+not invalid gate orders. Exhaustive searches reject all 8^8 direct
+wirings and all 9^10 wirings for one specified persistent auxiliary-bit
+encoding that escapes the theorem. General small-treewidth encodings
+remain open. Stop these wiring templates; further work needs a concrete
+joint data/phase memory invariant or a different encoding, not a larger
+blind search or a full solver. See [Round 50](round50.md).
+
+**Width-based proposal, Round 49:** target polynomial-size ARRIVAL encodings
 with small treewidth. Haslebacher's ICALP 2025 algorithm runs in
 2^O(w log^2 N), so quadratic switch count alone is not fatal under this
 additional solver theorem. Round 49 proves that threshold counting adds

@@ -52,6 +52,13 @@ treewidth could therefore survive the switch-count obstruction. The next
 proposed test is a compositional interface for overlapping pair gates;
 no faithful Snaperz encoding or width bound has been established.
 
+[Round 50](round50.md) tests that interface. Cyclic registers work at
+treewidth one, but a separate unique data encoding and gate clock are
+provably insufficient even at length three. Both the direct wiring
+template and a specified persistent auxiliary-bit extension fail
+exhaustive searches. The general small-treewidth encoding remains open;
+this experiment supplies no Snaperz counting algorithm.
+
 ## Python environment
 
 This is a `uv` project. Run:

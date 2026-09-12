@@ -5,7 +5,8 @@ import pytest
 
 from rotor_pair import invoke
 from rotor_register import (path_register, register_step, register_value,
-                            shared_register_decode, shared_register_graph,
+                            shared_register_decode, shared_register_decomposition,
+                            shared_register_graph,
                             shared_register_mask)
 
 
@@ -65,3 +66,32 @@ def test_direct_entry_invocations_match_the_register_interface():
         phase = (1 << value) - 1
         assert register_step(graph, phase, 1) == invoke(graph, phase)
         assert register_step(graph, phase, -1) == invoke(replace(graph, start=4), phase)
+
+
+@pytest.mark.parametrize('bound', [2, 3, 7, 64])
+@pytest.mark.parametrize('auxiliary', [0, 1, 3])
+def test_decomposition_covers_every_allowed_routing_edge(bound, auxiliary):
+    bags, edges = shared_register_decomposition(bound, auxiliary)
+    assert max(map(len, bags)) - 1 <= 7 + auxiliary
+    assert len(edges) == len(bags) - 1
+    neighbors = [set() for _ in bags]
+    for a, b in edges:
+        neighbors[a].add(b)
+        neighbors[b].add(a)
+    vertices = set(range(3 * bound + 1 + auxiliary)) | {-1}
+    assert set().union(*bags) == vertices
+    for vertex in vertices:
+        containing = {i for i, bag in enumerate(bags) if vertex in bag}
+        reached = {next(iter(containing))}
+        pending = list(reached)
+        while pending:
+            i = pending.pop()
+            for j in (neighbors[i] & containing) - reached:
+                reached.add(j)
+                pending.append(j)
+        assert reached == containing
+    # The union covers every choice at every free port: all wirings.
+    for destination in range(8 + auxiliary):
+        graph = shared_register_graph(bound, (destination,) * (8 + 2 * auxiliary), auxiliary)
+        for source, targets in enumerate(zip(graph.even, graph.odd)):
+            assert all(any(source in bag and target in bag for bag in bags) for target in targets)

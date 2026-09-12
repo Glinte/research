@@ -89,3 +89,28 @@ def shared_register_decode(mask, bound):
     values = tuple(register_value((mask >> (cell * bound)) & ((1 << bound) - 1),
                                   bound + 1) for cell in range(3))
     return values, (mask >> (3 * bound)) & 1
+
+
+def shared_register_decomposition(bound, auxiliary_switches=0):
+    """Bags and tree edges of width <= 7+auxiliary_switches for every wiring.
+
+    The common exit is vertex -1. A central bag contains every interface
+    endpoint and control switch; each register interior is a private path.
+    This decomposes the template, not a working Snaperz implementation.
+    """
+    if (type(bound) is not int or bound < 2 or type(auxiliary_switches) is not int
+            or auxiliary_switches < 0):
+        raise ValueError('valid register bound and auxiliary count required')
+    endpoints = {v for cell in range(3) for v in (cell * bound, (cell + 1) * bound - 1)}
+    controls = set(range(3 * bound, 3 * bound + 1 + auxiliary_switches))
+    bags = [frozenset(endpoints | controls | {-1})]
+    edges = []
+    for cell in range(3):
+        left, right = cell * bound, (cell + 1) * bound - 1
+        previous = 0
+        for vertex in range(left, right):
+            current = len(bags)
+            bags.append(frozenset((left, right, vertex, vertex + 1)))
+            edges.append((previous, current))
+            previous = current
+    return tuple(bags), tuple(edges)

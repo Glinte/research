@@ -2,6 +2,13 @@
 
 Date: 2026-09-14.
 
+**Outcome of the authorized test:** [Round 50](round50.md) constructs the
+cyclic registers, proves an obstruction to a separated data/clock code,
+and rejects two precise wiring templates, including one with persistent
+auxiliary memory. No compositional Snaperz encoding was found. The
+width-dependent solver and counting lemma below remain applicable if a
+different faithful encoding is constructed.
+
 **Recommendation:** the next bounded algorithmic applicability test should
 allow polynomially many switches and target small treewidth. This is a
 revised ARRIVAL proposal supported by an additional solver theorem. No
