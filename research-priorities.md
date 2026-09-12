@@ -1,6 +1,20 @@
 # Priority reset: require an asymptotic mechanism
 
-**Next bounded applicability test, Round 47:** investigate a faithful,
+**Completed component test, Round 48:** a positive pair gate at fixed mass
+s has a proved optimal ceil(log2 s)-switch construction, including reset,
+persistent scratch, and direct arithmetic initialization. But any one
+fixed-entry, single-exit reusable gadget supporting all masses through B
+needs at least ceil(log2 lcm(1,...,B))=Omega(B) reachable switches. This
+follows from the common recurrent period of rotor-router invocation maps,
+and allows nonunique encodings and scratch that never resets. Stop the
+private O(log n)-switch variable-mass component route: n independent
+universal components would exceed the ARRIVAL size budget. A surviving
+attempt would need an explicit globally scheduled or shared-memory
+invariant for which isolated repetition is invalid; none is constructed
+here. Do not promote that remaining possibility to a reduction or start
+building a full solver. See [Round 48](round48.md) for proofs and scope.
+
+**Original applicability proposal, Round 47:** investigate a faithful,
 scheduled Snaperz encoding into O(n log n) ARRIVAL switches. That target
 has a proved 2^O(sqrt(N) log N) decision algorithm. A new threshold-counter
 lemma reduces exact marked-edge counts to a polynomial number of such

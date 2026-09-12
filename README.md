@@ -38,6 +38,13 @@ using small binary-counter gadgets, so a sufficiently small faithful
 encoding would inherit a known subexponential algorithm. The required
 Snaperz occupancy/control gadgets have not been constructed.
 
+[Round 48](round48.md) constructs and proves an optimal fixed-mass positive
+pair gate using ceil(log2 s) alternating switches, with direct arithmetic
+initialization and persistent memory. It also proves that one fixed-entry
+reusable gadget supporting every mass up to B needs Omega(B) switches.
+This rules out the private logarithmic-size variable-mass components;
+globally scheduled or shared-memory encodings remain unresolved.
+
 ## Python environment
 
 This is a `uv` project. Run:

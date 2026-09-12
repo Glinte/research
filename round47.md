@@ -2,6 +2,13 @@
 
 Date: 2026-09-14.
 
+**Outcome of the authorized component test:** [Round 48](round48.md)
+constructs the logarithmic-size fixed-mass gate, but proves a linear size
+lower bound for a reusable gadget supporting all masses up to n. The
+private variable-mass component route is closed at the proposed size.
+Shared or globally scheduled encodings remain open; the counting
+reduction below is unchanged.
+
 **Recommendation:** spend one bounded research round on whether the
 scheduled Snaperz computation admits a small, faithful ARRIVAL switch
 network. This is an applicability test, not an established reduction or

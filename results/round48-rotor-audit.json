@@ -1,0 +1,75 @@
+{
+  "all_graphs_up_to_three_switches": [
+    {
+      "switches": 1,
+      "graphs": 4,
+      "stopping": 3,
+      "nonstopping": 1,
+      "memory_masks": 6,
+      "recurrent_cycles": 3
+    },
+    {
+      "switches": 2,
+      "graphs": 81,
+      "stopping": 58,
+      "nonstopping": 23,
+      "memory_masks": 232,
+      "recurrent_cycles": 88
+    },
+    {
+      "switches": 3,
+      "graphs": 4096,
+      "stopping": 2856,
+      "nonstopping": 1240,
+      "memory_masks": 22848,
+      "recurrent_cycles": 6604
+    }
+  ],
+  "mass_bounds": [
+    {
+      "max_mass": 2,
+      "required_period_multiple": 2,
+      "minimum_reachable_switches": 1
+    },
+    {
+      "max_mass": 3,
+      "required_period_multiple": 6,
+      "minimum_reachable_switches": 3
+    },
+    {
+      "max_mass": 4,
+      "required_period_multiple": 12,
+      "minimum_reachable_switches": 4
+    },
+    {
+      "max_mass": 8,
+      "required_period_multiple": 840,
+      "minimum_reachable_switches": 10
+    },
+    {
+      "max_mass": 16,
+      "required_period_multiple": 720720,
+      "minimum_reachable_switches": 20
+    },
+    {
+      "max_mass": 32,
+      "required_period_multiple": 144403552893600,
+      "minimum_reachable_switches": 48
+    },
+    {
+      "max_mass": 64,
+      "required_period_multiple": 1182266884102822267511361600,
+      "minimum_reachable_switches": 90
+    },
+    {
+      "max_mass": 128,
+      "required_period_multiple": 13353756090997411579403749204440236542538872688049072000,
+      "minimum_reachable_switches": 184
+    },
+    {
+      "max_mass": 256,
+      "required_period_multiple": 16674490806895842671659008751776385350270324508909651849955453691538889375930032935391666564679008085339616000,
+      "minimum_reachable_switches": 363
+    }
+  ]
+}

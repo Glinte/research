@@ -9,6 +9,13 @@ the reset (1,s-1)->(s,0) and arbitrarily many calls with persistent memory.
 The graph depends on s. It does not yet implement changing pair mass,
 the a=0 branch, neighboring transactions, or a full Snaperz computation.
 
+The variable-mass version has a size obstruction under an explicitly
+reusable interface: one fixed-entry, single-exit gadget supporting every
+positive mass up to B needs at least ceil(log2 lcm(1,...,B))=Omega(B)
+reachable switches, even with persistent scratch and nonunique encodings.
+This closes the private O(log n)-switch pair-gadget route. It does not
+settle globally scheduled or shared-memory ARRIVAL encodings.
+
 ## 1. Model and fixed-mass construction
 
 A switch has two ordered successors and one bit. A token follows the
@@ -116,7 +123,7 @@ and initializer. `invoke` is a reference simulator retaining switch
 memory. Tests compare the actual token walk against the independent
 scalar Snaperz gate for every mask at every mass 2 through 128, and
 check repeated calls from every positive pair at selected masses.
-Initialization is also checked at masses with up to 256 binary digits,
+Initialization is also checked at large masses including s=2^256,
 where enumeration is infeasible.
 
 ```sh
@@ -124,7 +131,157 @@ where enumeration is infeasible.
 ```
 
 This is an infinite family of fixed-mass gadgets, not an infinite family
-of fast canonical pulse computations. The next interface question is
-whether one small fixed topology can support all masses up to n. A
-neighboring Snaperz gate changes the mass of a given pair, so choosing
-its topology once from its initial mass is insufficient.
+of fast canonical pulse computations. A neighboring Snaperz gate changes
+the mass of a given pair, so choosing its topology once from its initial
+mass is insufficient. The following theorem bounds the cost of supporting
+all masses with one fixed topology.
+
+## 4. Every recurrent invocation cycle has one common length
+
+**Interface.** Fix a finite graph of binary alternating switches, a single
+entry o, and a single exit. Each invocation injects one token at o and
+stops on reaching the exit, preserving all switch bits. No token remains
+inside between calls. Topology, entry, exit, and decoding are fixed.
+All auxiliary memory is included in the switch bits. We allow transient
+memory states and multiple encodings of a logical state.
+
+**Common-period lemma.** If indefinite repeated invocations halt from at
+least one initial memory state, then every recurrent cycle of the
+invocation map has the same primitive length D. With R entry-reachable
+switches, D<=2^R. More explicitly, let M_(u,v) count the two ports from
+reachable switch u to reachable switch v, and solve
+
+    (2I-M^T) h = e_o.
+
+Then D is the least common multiple of the denominators of h in reduced
+form. Unreachable memory bits have no effect on D.
+
+**Proof.** Over infinitely many completed invocations, the entry fires
+infinitely often. Alternation propagates infinitely many visits to every
+entry-reachable switch. Such a switch must have a path to the exit;
+otherwise some invocation would enter a region from which it cannot
+return. Conversely, this path condition guarantees termination from every
+memory configuration, by the infinite-visits argument of section 1.
+
+Discard unreachable switches and give the exit a deterministic return
+edge to o. The resulting directed multigraph is strongly connected.
+We use Pham's rotor-router theorem: on a strongly connected digraph,
+every recurrent rotor orbit traverses each outgoing edge of v exactly
+pi_v times, where pi is the primitive positive integer vector in the
+kernel of the transposed graph Laplacian. This vector is independent of
+the recurrent orbit. See [Pham, Theorem 1 and its proof](https://arxiv.org/pdf/1403.5875).
+Our next-port convention differs from its last-port convention only by
+relabeling each rotor phase.
+
+The exit has one edge, so a primitive closed orbit contains exactly
+pi_exit returns through it. These are precisely the invocation boundaries;
+a repeated boundary memory is the same closed-walk state at the exit.
+Thus the invocation period is D=pi_exit on every recurrent orbit.
+Conservation at the switches gives
+
+    (2I-M^T) pi_switches = pi_exit * e_o.
+
+The reduced matrix is invertible because all vertices reach the exit.
+Hence h=pi_switches/pi_exit. Primitivity of the whole integer vector
+implies that the lcm of these denominators is pi_exit. Finally a boundary
+memory cycle contains at most 2^R configurations. Restoring unreachable
+bits merely supplies fixed labels and cannot change any period. QED.
+
+`rotor_period.py` computes this D by exact rational elimination. It
+computes a switch-gadget period, not the Snaperz canonical period.
+
+## 5. Variable-mass lower bound
+
+**Theorem.** Suppose a gadget with the preceding interface has an
+invariant set of admitted memory states and a fixed decoder into positive
+pairs (a,b), with 2<=a+b<=B. Every such pair has an encoding, and every
+invocation decodes to G(a,b), with all subsequent isolated invocations
+also admitted and terminating. Then
+
+    lcm(1,...,B) divides D,
+    R >= ceil(log2 lcm(1,...,B)) >= B-log2(B+1).
+
+In particular the gadget needs Omega(B) reachable switches. The theorem
+does not assume a unique encoding, restoration of scratch, or immediate
+periodicity of an initial encoding.
+
+**Proof.** For each s in 2,...,B, repeatedly invoke any encoding of a
+positive mass-s pair. The logical states have primitive period s. The
+finite underlying memory eventually enters a recurrent cycle, of length
+D by section 4. Since the decoder is fixed, s divides D. Taking the lcm
+over s and using D<=2^R proves the first two assertions.
+
+For an elementary linear bound, put L=lcm(1,...,B). Every binomial
+coefficient C(B,j) divides L. Indeed, the exponent of a prime p in
+C(B,j) is
+
+    sum_(t>=1) (floor(B/p^t)-floor(j/p^t)-floor((B-j)/p^t)).
+
+Each summand is zero or one, and terms vanish when p^t>B. The exponent
+is therefore at most floor(log_p B), exactly the exponent of p in L.
+At least one of the B+1 binomial coefficients is at least 2^B/(B+1),
+because their sum is 2^B. Thus L>=2^B/(B+1), giving the claimed bound.
+This is an all-B argument, not a fit to finite experiments. QED.
+
+Some exact lower bounds are:
+
+| Maximum mass B | Bits for one fixed mass B | Required reachable switches for all masses <=B |
+| --- | ---: | ---: |
+| 8 | 3 | 10 |
+| 16 | 4 | 20 |
+| 32 | 5 | 48 |
+| 64 | 6 | 90 |
+| 128 | 7 | 184 |
+| 256 | 8 | 363 |
+
+These are necessary bounds, not constructions attaining the last column.
+Allowing the a=0 branch cannot remove an obstruction already present on
+the positive states.
+
+## 6. What this resolves, and what remains open
+
+The fixed-mass reset is implementable in logarithmic space. The proposed
+standalone variable-mass component is not: n private gadgets each required
+to support all masses up to n would already need Omega(n^2) switches.
+That size fails Round 47's budget sqrt(N) log N=o(n) for transferring the
+known ARRIVAL runtime. There is no reason to build a full solver for
+that component architecture.
+
+The lower bound has specific hypotheses. It does **not** apply directly
+to transactions that are valid only in a global clock schedule, enter
+through state-dependent ports, share memory with neighboring gates, or
+admit only a restricted canonical family. In such a design, repeating
+one isolated pair transaction may be invalid; our use of all its mass-s
+cycles would then be unjustified. Nor does the theorem rule out a
+one-shot reduction that computes the final answer without maintaining a
+reusable pair representation.
+
+Any continued ARRIVAL attempt must supply an explicit shared or scheduled
+invariant that escapes these hypotheses, while accounting for all control
+and memory switches. Merely calling the mass register binary does not
+evade the theorem. This round supplies no such invariant and no fast
+Snaperz pulse-count algorithm; the Round 47 counting reduction remains
+available if a sufficiently small faithful encoding is later found.
+
+## 7. Reproduction of the period audit
+
+```sh
+.venv/bin/python rotor_period.py > results/round48-rotor-audit.json
+.venv/bin/python -m pytest -q test_rotor_pair.py test_rotor_period.py -W error
+```
+
+The graph audit enumerates all 4,181 ordered switch graphs through three
+switches with entry 0 (arbitrary entries are covered by relabeling). It
+includes self-loops, duplicate port destinations, and unreachable traps.
+Of these, 2,917 have every reachable switch connected to the exit. For
+each, it simulates every initial memory mask and extracts every cycle of
+the invocation map. All 6,695 cycles have exactly the period calculated
+by the rational formula. The audit covers 23,086 initial masks.
+
+The 288 new tests also check the fixed-mass arithmetic invariant through
+mass 128, direct initialization through mass 2^256, repeated logical
+calls, and the exact lcm bounds. Finite tests check implementation and
+small cases; the proofs above establish the infinite-family statements.
+
+The complete repository suite passes: 848 tests with warnings treated
+as errors (`.venv/bin/python -m pytest -q -W error`).
