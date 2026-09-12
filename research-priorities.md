@@ -1,5 +1,17 @@
 # Priority reset: require an asymptotic mechanism
 
+**Update after Round 42:** ordered branch-word compression has now received
+both a positive calculus and an all-length size audit. Exact guards and
+root-marker counts compose in polynomial space, but any two Catalan states
+have different branch itineraries within 2n-3 sweeps. Consequently an
+ordinary grammar for a canonical return has Omega(p_n/n^2) rules. Even an
+infinite-family construction in this representation is subexponential only
+when direct simulation is already subexponential on that family. See
+[Round 42](round42.md), §§6–8. Do not promote cache tuning, binary repetition,
+or a different ordinary word compressor as an escape from this theorem.
+Stronger parameterized grammars would need new exact evaluation semantics;
+their name alone is not a surviving construction.
+
 **Correction after the user's novelty check:** the balanced-boundary proposal
 below is withdrawn as a recommended lead. It substantially overlaps the
 failed hierarchy, interface, and tree-compression routes in notes §§7, 38,

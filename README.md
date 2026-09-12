@@ -87,5 +87,19 @@ uv run python window_refinement.py 12 --order shortlist --max-variables 5000
 uv run python distance_certificate.py certificates/round39-L14.json
 ```
 
+[Round 42](round42.md) implements exact guarded execution grammars and a
+polynomial pulse-count extractor, including midpoint recovery and repeated
+returns. A bounded constructor builds verified examples from the length
+alone. It also proves an all-length obstruction: `2n-3` sweeps distinguish
+any two Catalan states, forcing `Omega(p_n/n^2)` rules in any ordinary word
+grammar for a canonical return. Such grammars cannot give subexponential
+counting by skipping an exponentially long orbit.
+
+```sh
+uv run python execution_constructor.py 20 --certificate /tmp/return20.json
+uv run python execution_certificate.py certificates/round42-L20.json
+uv run python itinerary_obstruction.py --max-n 8
+```
+
 The project is currently a local Git repository. Nothing has been pushed and
 the parent research index has not registered an unpublished submodule pointer.

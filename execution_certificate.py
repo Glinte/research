@@ -16,6 +16,9 @@ class ReturnObserver:
 
     Each table is meaningful on its corresponding summary's legal box.
     Storage is at most O(s*n**2); sparse dictionaries avoid allocating zeros.
+    A marker is the event (gate 0, reset, right input n-1). It signifies an
+    actual root return on nonnegative states of total mass n; verify_return
+    additionally enforces the canonical sweep schedule and initial root.
     """
 
     def __init__(self, grammar, checkpoint=None):

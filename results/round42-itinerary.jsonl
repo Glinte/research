@@ -1,0 +1,7 @@
+{"distinguishing_sweeps": 1, "length": 2, "max_common_sweeps": 0, "states": 2, "witness": [[2, 0], [1, 1]]}
+{"distinguishing_sweeps": 3, "length": 3, "max_common_sweeps": 2, "states": 5, "witness": [[1, 2, 0], [1, 1, 1]]}
+{"distinguishing_sweeps": 5, "length": 4, "max_common_sweeps": 4, "states": 14, "witness": [[2, 0, 2, 0], [2, 0, 1, 1]]}
+{"distinguishing_sweeps": 7, "length": 5, "max_common_sweeps": 6, "states": 42, "witness": [[1, 2, 1, 1, 0], [1, 2, 1, 0, 1]]}
+{"distinguishing_sweeps": 9, "length": 6, "max_common_sweeps": 8, "states": 132, "witness": [[2, 2, 1, 0, 1, 0], [2, 2, 1, 0, 0, 1]]}
+{"distinguishing_sweeps": 11, "length": 7, "max_common_sweeps": 10, "states": 429, "witness": [[4, 1, 0, 0, 1, 1, 0], [4, 1, 0, 0, 1, 0, 1]]}
+{"distinguishing_sweeps": 13, "length": 8, "max_common_sweeps": 12, "states": 1430, "witness": [[3, 1, 2, 0, 0, 1, 1, 0], [3, 1, 2, 0, 0, 1, 0, 1]]}

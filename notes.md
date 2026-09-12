@@ -53,6 +53,16 @@ unary nonnegative chip-output compilers, and fixed-multiplicity expansions
 of raw gates under explicit hypotheses. No compact abelian construction
 survived; arbitrary encodings and subexponential counting remain open.
 
+**Ordered-word audit:** [Round 42](round42.md) proves polynomial guarded
+compilation and exact root-marker counting for a supplied execution grammar.
+The sharper result is an all-length separation theorem: distinct Catalan
+states differ in their branch itineraries within 2n-3 sweeps. It forces
+Omega(p_n/n^2) rules in any ordinary canonical-return word grammar, even
+with arbitrary sharing or repeated laps. Subexponential word grammars
+therefore exist only on families whose periods already permit
+subexponential direct simulation. This does not lower-bound other counting
+representations. The bounded constructor and saved examples are diagnostics.
+
 Status labels:
 
 * **[T]** theorem-level mathematical argument
