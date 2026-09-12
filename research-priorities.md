@@ -1,5 +1,17 @@
 # Priority reset: require an asymptotic mechanism
 
+**Next bounded proposal, Round 51:** let the token's position select the
+gate, using permanently wired paths between distinct internal control
+milestones. Round 50's fixed-entry-per-gate charge contradiction does not
+apply unchanged. This is an untested interface, not a construction. A
+separate common-period corollary already rules out unique complete memory
+encodings implementing every Snaperz state even with such internal control:
+length four has cycles of lengths 3, 5, and 6. Require either a canonical-only
+invariant or multiple persistent auxiliary encodings, then prove a concrete
+shared-register transaction before a larger search. A compositional fourth
+cell, initialization, stopping/counting, and a width bound are still required.
+See [Round 51](round51.md) for the exact scope and stop conditions.
+
 **Completed shared-register test, Round 50:** no faithful encoding was
 obtained. Cyclic path registers implement increment/decrement at width
 one, but a unique phase-independent data code plus an independently

@@ -59,6 +59,13 @@ template and a specified persistent auxiliary-bit extension fail
 exhaustive searches. The general small-treewidth encoding remains open;
 this experiment supplies no Snaperz counting algorithm.
 
+[Round 51](round51.md) proposes carrying the gate schedule in the token's
+position, with direct paths between internal control milestones. It records
+why the fixed-entry obstruction does not immediately cover this interface,
+and why a separate period obstruction still requires canonical-only behavior
+or multiple persistent memory encodings. The transaction protocol remains
+unconstructed; this is the next bounded proposal, not a completed experiment.
+
 ## Python environment
 
 This is a `uv` project. Run:
