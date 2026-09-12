@@ -6,6 +6,7 @@ from snaperz import states, sweep
 
 def test_universal_affine_prefix_certificate():
     proof = certify_prefix_identity()
+    assert proof["checkpoints"] == 112
     assert proof["response_boundary"] == [0] * 29 + [1]
     assert proof["affine_trace"][-1] == [(1, 1)] + [(0, 1)] * 15
 

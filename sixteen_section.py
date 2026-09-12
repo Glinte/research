@@ -50,10 +50,12 @@ def certify_prefix_identity():
     """
     unit = (1,) * 16
     prefix = unit
+    checkpoints = 0
     for t in range(1, 436):
         prefix = sweep(prefix)
         if prefix[-1] != 0 or prefix == unit:
             raise AssertionError(("autonomous-prefix", t, prefix))
+        checkpoints += prefix[0] == 1
     export = sweep(prefix)
     if export[-1] != 1:
         raise AssertionError("the first active boundary is not a reset")
@@ -90,7 +92,18 @@ def certify_prefix_identity():
     expected = [(1, 1)] + [(0, 1)] * 15
     if a != expected:
         raise AssertionError("incorrect affine endpoint")
+    for row in trace:
+        k, b = row[0]
+        if k:
+            if k < 0 or k + b < 2:
+                raise AssertionError("parameter-dependent checkpoint count")
+        else:
+            checkpoints += b == 1
+    checkpoints += 1  # Only the last of the c drain sweeps is a checkpoint.
+    if checkpoints != 112:
+        raise AssertionError("incorrect outer checkpoint count")
     return {"isolated_sweeps": 435, "response_sweeps": 31,
+            "checkpoints": checkpoints,
             "first_export": export, "response_boundary": boundary,
             "affine_trace": trace}
 

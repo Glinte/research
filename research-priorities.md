@@ -1,5 +1,14 @@
 # Priority reset: require an asymptotic mechanism
 
+**Length-69 proof attempt, Round 44:** the user authorized deriving the
+phase-23 mechanism. The reflection side now has an all-tail factorization
+proved by fixed-prefix boundary checks. Two exact finite evaluations select
+phase 23 and derive the primitive period by reflection plus short
+non-return witnesses. The 780- and 834-return computations are still explicit;
+their closed symbolic derivation and an infinite-family mechanism remain
+open. See [Round 44](round44.md). This result does not reopen generic
+hierarchical compression without a closure theorem.
+
 **User-authorized polynomial attempt, Round 43:** the user relaxed the
 objective to include polynomial-factor gains and authorized one bounded
 guard-index experiment. That run is complete. Indexing improves the existing

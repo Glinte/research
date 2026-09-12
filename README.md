@@ -3,12 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-`notes.md` preserves the supplied rounds 1–34 ledger. The earlier experiment
-files are not present in this checkout; statements there have not all been
-independently re-proved here.
+`notes.md` preserves the supplied rounds 1–34 ledger. Earlier experiment
+files are available in the sibling [simulator submodule](../snaperz-extenders/research/README.md).
+Statements in the ledger have not all been independently re-proved here.
 
 The supplied [pulse table](data/README.md) is saved as a complete first-worksheet
 CSV export, with a separate exact-integer extract for the 12 gt counts.
+
+[Round 44](round44.md) derives a reflection factorization valid for every
+13-cell tail at the length-69 checkpoint, giving q -> 69-q modulo 129.
+An exact finite audit selects phase 23 and derives the primitive period
+1,125,011. The 834-return map is still explicitly evaluated; this is a
+computer-assisted finite proof, not a subexponential counting algorithm.
 
 ## Python environment
 
