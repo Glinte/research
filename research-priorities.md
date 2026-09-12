@@ -1,5 +1,18 @@
 # Priority reset: require an asymptotic mechanism
 
+**Next bounded applicability test, Round 47:** investigate a faithful,
+scheduled Snaperz encoding into O(n log n) ARRIVAL switches. That target
+has a proved 2^O(sqrt(N) log N) decision algorithm. A new threshold-counter
+lemma reduces exact marked-edge counts to a polynomial number of such
+decisions with O(N) graph size; it avoids treating arbitrary switching
+flows as actual run profiles. The occupancy/control encoding is missing.
+First construct or refute a reusable pair-gate gadget under a stated
+binary/complementary memory invariant, including scratch-state behavior.
+This specification falls outside Round 41's direct unary and fixed-count
+encodings, but that does not prove it implementable. Do not build a full
+ARRIVAL solver until a faithful encoding and acceptable size bound exist.
+See [Round 47](round47.md) for the proof, source, and stop conditions.
+
 **Strategic correction after Round 46:** the least forward distance b_n
 across the proposed bridge satisfies b_n=(-(n+732938)) mod p_n. For
 p_n>n+732938 it is exactly p_n-(n+732938); the complementary case is

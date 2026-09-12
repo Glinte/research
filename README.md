@@ -32,6 +32,12 @@ reflected target only at n=69, for all n>=57: a finite audit and a uniform
 prefix obstruction prove this. An extension must change the middle-return
 pattern; no subexponential algorithm follows.
 
+[Round 47](round47.md) selects a bounded applicability test for an ARRIVAL
+switch-network encoding. Exact edge counts reduce to destination decisions
+using small binary-counter gadgets, so a sufficiently small faithful
+encoding would inherit a known subexponential algorithm. The required
+Snaperz occupancy/control gadgets have not been constructed.
+
 ## Python environment
 
 This is a `uv` project. Run:
