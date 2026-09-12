@@ -1,5 +1,17 @@
 # Priority reset: require an asymptotic mechanism
 
+**Uniform extension attempt, Round 46:** gate cancellation proves an
+all-length reflection cut with shift r-1, and a fixed 81-step certificate
+extends the recovered prefix's phase law to q -> 82-r-q. A shrinking-prefix
+induction proves that every canonical length n>=64 reaches P after 780
+section returns, at sweep 366482. These supply two uniform ingredients.
+However, keeping the next 834 returns works only at n=69 for all n>=57:
+dual finite evaluations cover 57-255, and an E_256 prefix certificate
+excludes every larger length by one differing coordinate. Any further
+extension must change the bridge pattern and bound its construction cost;
+the failed fixed counts must not be presented as an induction. See
+[Round 46](round46.md) for proofs, exact scope, and reproduction.
+
 **Infinite-family audit, Round 45:** the 16-cell first-return identity gives
 467 M_r <= p_(16+r) <= (466+r) M_r, so explicit iteration of the reduced
 map has the same exponential-versus-subexponential period classification.

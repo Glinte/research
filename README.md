@@ -26,7 +26,11 @@ weighted reflection bridges remains missing.
 repairs the reflection factorization for every length. Gate cancellation
 gives a cut identity with no boundary assumptions; a fixed 81-step prefix
 certificate yields q -> 82-r-q for the recovered prefix and an r-cell tail.
-Canonical reachability and the long return remain separate requirements.
+A separate certificate proves canonical reachability of that prefix after
+780 returns for every length n>=64. But the next 834 returns reach the
+reflected target only at n=69, for all n>=57: a finite audit and a uniform
+prefix obstruction prove this. An extension must change the middle-return
+pattern; no subexponential algorithm follows.
 
 ## Python environment
 

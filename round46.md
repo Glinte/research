@@ -2,11 +2,17 @@
 
 Date: 2026-09-14.
 
-**Algebraic result:** the reflection factorization has an extension to
-every tail length, provided its time shift grows with that length. The
-fixed-shift counterexample in Round 45 does not apply to this statement.
-This is an infinite family of identities; constructing an infinite family
-of canonical return computations is a separate task.
+**Results:** the reflection factorization extends to every tail length
+with a length-dependent shift. A shrinking-prefix certificate also proves
+that the recovered checkpoint is reached after 780 section returns at
+every length n>=64. But the proposed bridge of another 834 returns closes
+against its reflected target **only at n=69, for all n>=57**. The negative
+statement combines a finite audit through 255 with a uniform certificate
+covering every larger length.
+
+Thus two parts of the construction extend to infinite families, while
+the fixed middle-return pattern is rigorously excluded as an infinite-family
+mechanism. No subexponential counting algorithm follows.
 
 ## 1. A gate-word identity with no boundary assumptions
 
@@ -126,4 +132,162 @@ d=r+80=n+24. The first test keeps the discovered 780 and 834 section
 counts fixed; these numbers are the hypothesis being tested, not an
 induction rule that has already been proved.
 
-The experiment and its outcome will be recorded here after verification.
+`bridge_extension.cpp` constructs the canonical checkpoint and endpoint
+using 780+834 first returns for each length. Its formula mode uses the
+proved 16-cell return; its literal mode finds every return by full sweeps.
+No period or pulse count is an input. `bridge_extension_audit.py` compares
+all coordinates and elapsed weights between the two modes, then tests
+the endpoint against A_n^(n+24) K_n(X_n).
+
+The finite sweep covers **every integer n=57,...,255**, in two batches:
+
+| Lengths | Same 56-cell checkpoint prefix P | Reflection bridge matches |
+| --- | --- | --- |
+| 57-160 | 62 and every length 64-160 | 69 |
+| 161-255 | Every length | None |
+
+There are 199 lengths and 321,186 section transitions per evaluation mode.
+The two modes agree byte for byte. At n=69 they independently recover
+a=366482, b=392004 and the return multiple 1125011. The same fixed P'
+appears at the endpoint only at n=69 in this range.
+
+These finite results alone would not exclude an infinite subsequence
+beyond 255. The next certificate closes that gap.
+
+## 5. A shrinking-prefix certificate for all suffixes
+
+Suppose u is a nonempty Catalan prefix whose coordinates are known, and
+the rest of the state is arbitrary. Perform one isolated sweep v=A(u).
+Its final coordinate is either zero or one, because v is Catalan with
+total mass equal to its length.
+
+* If the final coordinate is zero, keep v. The boundary gate is inactive.
+* If it is one, discard that last coordinate from the known prefix.
+  The boundary gate can alter it and the next coordinate, but cannot alter
+  anything to its left in this left-to-right sweep.
+
+The retained prefix is Catalan in either case. For the discard case, its
+length and total mass both decrease by one and all earlier prefix
+inequalities remain true. This argument also covers an empty suffix: when
+there is no boundary gate, discarding merely loses an unnecessary known
+coordinate. By induction, the retained vector is an exact prefix of
+**every** full trajectory initially extending u.
+
+As long as at least 16 coordinates remain known, every visit to the E_16
+section can be counted exactly and uniformly over the suffix. This is not
+assuming that a fixed interface stays shielded. The cut moves left when
+an unknown boundary interaction occurs.
+
+`prefix_certificate.py` carries out that finite computation and saves the
+drop times, endpoint, elapsed sweeps and section count. Its step rule is
+also tested against independent full trajectories for every Catalan
+prefix of lengths 1-6 and every suffix of lengths 0-4, over successive
+steps. Uniformity over unbounded suffixes follows from the induction,
+not from the small tests.
+
+### Uniform reachability of the checkpoint
+
+Start the certificate with E_64 and stop at section visit 780. It discards
+one coordinate at each sweep 436,...,443, leaving 56 known coordinates;
+none are discarded subsequently before the target. At sweep 366482 the
+retained prefix is exactly P. Therefore, for every Catalan Q, including
+the empty tail,
+
+    A^(366482)(E_64 || Q) = P || Q_new,
+
+where Q_new is Catalan of length 8+len(Q). This time is the 780th positive
+E_16 section return, independently of Q.
+
+In particular, for **every n>=64**, not just the measured range,
+
+    X_n = U_n^780(E_n) = A_n^366482(E_n) = P || Q_n.        (8)
+
+The certificate constructs the prefix and reachability time once. It does
+not identify Q_n with a phase on the isolated A_(n-56) canonical cycle;
+no such assertion is needed for the all-tail identity (6).
+
+### Uniform obstruction to the proposed bridge
+
+Start instead with E_256 and stop at section visit 1614. The certificate
+retains 172 coordinates throughout its final stage and reaches that visit
+at sweep 758356. Its endpoint begins
+
+    (1^16, 1,7,3,1,1,1,0,0,...).
+
+Consequently, for every n>=256, the state U_n^1614(E_n) has coordinate
+16 equal to **1** (indices start at zero). But (8) and the all-length
+reflection identity (6) imply that
+
+    A_n^(n+24) K_n(X_n)
+
+has prefix P', whose coordinate 16 is **3**. Hence the endpoints differ
+for every n>=256, without any assumption about the unknown tail Q_n or
+its cycle. The middle elapsed time in this range is also certified:
+758356-366482=391874 sweeps.
+
+Combining this with the finite audit proves the following exact
+computer-assisted theorem:
+
+    For every integer n>=57,
+    U_n^834(U_n^780(E_n)) = A_n^(n+24) K_n(U_n^780(E_n))
+      if and only if n=69.                               (9)
+
+This excludes the fixed 780/834 template even with the repaired reflection
+shift. It does not exclude bridges with a length-dependent return count,
+different checkpoints, or a different shift.
+
+## 6. What remains for an inductive construction
+
+There is now an explicit infinite family of canonical checkpoints (8)
+and a uniform reflected endpoint (6). Those were separate missing inputs
+in Round 45. The remaining missing ingredient is a rule for the forward
+bridge, including its exact elapsed weight and return minimality. Equation
+(9) shows that retaining 834 iterations cannot provide that rule.
+
+The whole X_n can be constructed by 366482 sweeps, which is O(n) gate
+operations with a fixed large constant. The reflected target takes
+O(n^2) gate operations using K and the indicated shift. Thus these two
+endpoints are uniformly constructible in polynomial time; it is their
+forward separation on the canonical cycle that remains uncomputed.
+
+The closest earlier attempts were fixed-prefix shielding and fixed padding.
+The two new ingredients here are a gate-word cancellation that transports
+the reflected cut, and an induction that discards uncertain boundary cells
+while retaining an exact prefix. Both have precise scope and certificates.
+Neither supplies a recurrence for changing middle-return patterns or a
+subexponential bound on their construction. No new hierarchy is being
+claimed solely from these identities.
+
+The certificates do replay finitely many sweeps at fixed sizes 64 and 256.
+Their independence of the arbitrary suffix is what makes their conclusions
+uniform in n. This does not amount to a method for constructing such
+certificates efficiently at an unbounded sequence of growing times.
+
+## 7. Reproduction
+
+```sh
+.venv/bin/python -m pytest -q -W error
+.venv/bin/python prefix_certificate.py
+.venv/bin/python bridge_extension_audit.py
+.venv/bin/python bridge_extension_audit.py --first-length 161 --last-length 255 \
+  --output results/round46-bridge-high.jsonl
+```
+
+The first bridge command covers 57-160. Each bridge command compiles its
+C++ evaluator in a temporary directory and independently recomputes both
+evaluation modes. Their saved records are observations of those fresh
+computations, not standalone proofs of arbitrary supplied endpoints.
+
+Artifacts:
+
+* `results/round46-prefix-certificates.json`: the two uniform-prefix
+  certificates, including all discarded-coordinate times.
+* `results/round46-bridge.jsonl` and `.summary.json`: lengths 57-160.
+* `results/round46-bridge-high.jsonl` and `.summary.json`: lengths 161-255.
+
+Validation: **543 tests pass** with warnings treated as errors. Both C++
+evaluation modes agree on every finite-audit record. A separate n=256
+control also agrees with both prefix certificates, including all 172
+retained endpoint coordinates and the exact section times. The C++
+program builds with `-Wall -Wextra -Werror`; Python compilation and
+`git diff --check` pass.
