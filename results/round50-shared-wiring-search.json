@@ -1,0 +1,9 @@
+{
+  "bound": 3,
+  "register_switches": 9,
+  "clock_switches": 1,
+  "auxiliary_switches": 0,
+  "wirings": 16777216,
+  "survivors_after_each_check": [16777216, 83924, 11470, 11470, 11470, 0, 0, 0, 0, 0, 0],
+  "solutions": []
+}
