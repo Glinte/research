@@ -68,3 +68,34 @@ def test_prefix_rule_construction_and_compaction():
 def test_invalid_limits(limits):
     with pytest.raises(ValueError):
         WordConstructor(4, **limits)
+
+
+@pytest.mark.parametrize("n", [*range(1, 19), 20])
+def test_indexed_lookup_preserves_construction_and_certificates(n):
+    linear = WordConstructor(n, lookup="linear")
+    indexed = WordConstructor(n, lookup="indexed")
+    first, second = linear.run(), indexed.run()
+    assert first["status"] == second["status"] == "verified"
+    assert linear.certificate == indexed.certificate
+    for key in ("period", "epsilon", "pulses", "literal_sweeps", "build_calls",
+                "cache_hits", "hits_by_level", "different_hits_by_level",
+                "constructed_rules", "different_reused_sweeps"):
+        assert first[key] == second[key]
+    assert second["guard_checks"] == second["cache_hits"]
+    assert second["guard_checks"] <= first["guard_checks"]
+    if n >= 3:
+        assert second["max_different_reuse_sweeps"] < 2 * n - 3
+    assert second["index_coordinate_probes"] <= n * second["index_queries"]
+
+
+@pytest.mark.parametrize("limits,status", [
+    ({"max_rules": 1}, "rule_limit"),
+    ({"max_guard_checks": 1}, "guard_limit"),
+    ({"max_table_entries": 1}, "table_limit"),
+    ({"max_build_calls": 1}, "build_limit"),
+])
+def test_indexed_constructor_obeys_limits(limits, status):
+    constructor = WordConstructor(12, lookup="indexed", **limits)
+    result = constructor.run()
+    assert result["status"] == status
+    assert constructor.certificate is None

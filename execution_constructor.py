@@ -13,6 +13,7 @@ import time
 
 from execution_certificate import ReturnObserver, verify_return
 from execution_word import ExecutionGrammar
+from guard_index import GuardIndex
 from snaperz import catalan_number
 
 
@@ -23,12 +24,15 @@ class ConstructionLimit(RuntimeError):
 class WordConstructor:
     def __init__(self, n, *, max_rules=10000, max_build_calls=100000,
                  max_guard_checks=500000, max_table_entries=1000000,
-                 timeout=30.0):
+                 timeout=30.0, lookup="linear"):
         if (any(type(v) is not int or v < 1 for v in
                 (max_rules, max_build_calls, max_guard_checks, max_table_entries))
                 or timeout <= 0):
             raise ValueError("resource limits must be positive")
+        if lookup not in ("linear", "indexed"):
+            raise ValueError("lookup must be linear or indexed")
         self.grammar = ExecutionGrammar(n)
+        self.lookup = lookup
         self.max_rules = max_rules
         self.max_build_calls = max_build_calls
         self.max_guard_checks = max_guard_checks
@@ -39,10 +43,16 @@ class WordConstructor:
         self.cache = defaultdict(list)
         self.cached = defaultdict(set)
         self.origins = {}
+        self.indexes = {}
+        self.exact_indexes = defaultdict(dict)
+        self.exact_queries = 0
+        self.hits_by_level = defaultdict(int)
+        self.different_hits_by_level = defaultdict(int)
         self.build_calls = self.guard_checks = self.literal_sweeps = 0
         self.literal_gates = self.cache_hits = self.different_state_hits = 0
         self.reused_sweeps = self.max_level = 0
         self.certificate = None
+        self.verification_seconds = 0.0
 
     def _budget(self):
         if time.monotonic() - self.started > self.timeout:
@@ -79,7 +89,18 @@ class WordConstructor:
         self.build_calls += 1
         self.max_level = max(self.max_level, level)
         self._budget()
-        for node in reversed(self.cache[level]):
+        if self.lookup == "linear":
+            candidates = reversed(self.cache[level])
+        elif 2**level >= 2 * self.grammar.n - 3:
+            # Round 42: this long an itinerary has only one Catalan input.
+            self.exact_queries += 1
+            node = self.exact_indexes[level].get(state)
+            candidates = () if node is None else (node,)
+        else:
+            index = self.indexes.get(level)
+            node = None if index is None else index.find(state)
+            candidates = () if node is None else (node,)
+        for node in candidates:
             self.guard_checks += 1
             self._budget()
             summary = self.grammar.summary(node)
@@ -87,7 +108,11 @@ class WordConstructor:
                 self.cache_hits += 1
                 self.reused_sweeps += 2**level
                 self.different_state_hits += int(self.origins[node] != state)
+                self.hits_by_level[level] += 1
+                self.different_hits_by_level[level] += int(self.origins[node] != state)
                 return node, summary.apply(state)
+            if self.lookup == "indexed":
+                raise AssertionError("index returned a word with invalid guards")
         return None
 
     def _register(self, level, state, node, end):
@@ -98,6 +123,14 @@ class WordConstructor:
             self.cached[level].add(node)
             self.cache[level].append(node)
             self.origins[node] = state
+            if self.lookup == "indexed":
+                if 2**level >= 2 * self.grammar.n - 3:
+                    self.exact_indexes[level][state] = node
+                else:
+                    if level not in self.indexes:
+                        self.indexes[level] = GuardIndex(self.grammar.n)
+                    summary = self.grammar.summary(node)
+                    self.indexes[level].add(node, summary.lower, summary.upper)
         return node, end
 
     def build(self, level, state):
@@ -146,14 +179,18 @@ class WordConstructor:
                     raise AssertionError("Catalan bound passed without a return")
             # Rebuild from the serialized public interface before verification.
             certificate = compact.to_dict(node)
+            verification_started = time.monotonic()
             independent, other = ExecutionGrammar.from_dict(certificate)
             result.update(verify_return(independent, other))
+            self.verification_seconds = time.monotonic() - verification_started
             self._budget()
             self.certificate = certificate
             result["status"] = "verified"
         except ConstructionLimit as error:
             result["status"] = str(error)
-        result.update({"build_calls": self.build_calls, "guard_checks": self.guard_checks,
+        indexes = [index.stats() for index in self.indexes.values()]
+        result.update({"lookup": self.lookup,
+                       "build_calls": self.build_calls, "guard_checks": self.guard_checks,
                        "literal_sweeps": self.literal_sweeps,
                        "literal_gate_steps": self.literal_gates,
                        "cache_hits": self.cache_hits,
@@ -162,6 +199,21 @@ class WordConstructor:
                        "max_level": self.max_level,
                        "constructed_rules": len(self.grammar),
                        "observer_entries": self.observer.table_entries,
+                       "hits_by_level": dict(self.hits_by_level),
+                       "different_hits_by_level": dict(self.different_hits_by_level),
+                       "different_reused_sweeps": sum(2**k * v for k, v in
+                                                      self.different_hits_by_level.items()),
+                       "max_different_reuse_sweeps": max((2**k for k, v in
+                                                          self.different_hits_by_level.items()
+                                                          if v), default=0),
+                       "index_boxes": sum(s["boxes"] for s in indexes),
+                       "index_queries": sum(s["queries"] for s in indexes),
+                       "index_coordinate_probes": sum(s["coordinate_probes"] for s in indexes),
+                       "index_posting_updates": sum(s["posting_updates"] for s in indexes),
+                       "index_posting_bits": sum(s["posting_bits"] for s in indexes),
+                       "exact_index_queries": self.exact_queries,
+                       "exact_index_entries": sum(len(index) for index in self.exact_indexes.values()),
+                       "verification_seconds": self.verification_seconds,
                        "elapsed_seconds": time.monotonic() - self.started})
         return result
 
@@ -174,6 +226,7 @@ def main():
     parser.add_argument("--max-guard-checks", type=int, default=500000)
     parser.add_argument("--max-table-entries", type=int, default=1000000)
     parser.add_argument("--timeout", type=float, default=30)
+    parser.add_argument("--lookup", choices=("linear", "indexed"), default="linear")
     parser.add_argument("--certificate", help="save a successful return grammar as JSON")
     args = parser.parse_args()
     try:
@@ -181,7 +234,7 @@ def main():
                                       max_build_calls=args.max_build_calls,
                                       max_guard_checks=args.max_guard_checks,
                                       max_table_entries=args.max_table_entries,
-                                      timeout=args.timeout)
+                                      timeout=args.timeout, lookup=args.lookup)
         result = constructor.run()
         if args.certificate and constructor.certificate is not None:
             with open(args.certificate, "w") as stream:
