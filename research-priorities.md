@@ -1,5 +1,15 @@
 # Priority reset: require an asymptotic mechanism
 
+**Infinite-family audit, Round 45:** the 16-cell first-return identity gives
+467 M_r <= p_(16+r) <= (466+r) M_r, so explicit iteration of the reduced
+map has the same exponential-versus-subexponential period classification.
+Padding the fixed 56-cell reflection prefix with arbitrary longer tails
+fails at tail length 388, even after the 93-sweep shift. The general
+reflection bridge gives a return multiple 2a+b+2(n-1)-d, but no unbounded
+length sequence with cheaply constructed bridges is known. Proving the
+canonical branch is sufficient; exhaustive uniqueness over all phases is
+unnecessary for period computation. See [Round 45](round45.md).
+
 **Length-69 proof attempt, Round 44:** the user authorized deriving the
 phase-23 mechanism. The reflection side now has an all-tail factorization
 proved by fixed-prefix boundary checks. Two exact finite evaluations select

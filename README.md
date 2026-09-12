@@ -16,6 +16,12 @@ An exact finite audit selects phase 23 and derives the primitive period
 1,125,011. The 834-return map is still explicitly evaluated; this is a
 computer-assisted finite proof, not a subexponential counting algorithm.
 
+[Round 45](round45.md) makes the infinite-family gap precise: the 16-cell
+identity holds at every length, but the resulting return map is a different
+dynamical system. Direct padding of the length-69 reflection prefix fails
+at length 444. A uniform construction of growing checkpoints and their
+weighted reflection bridges remains missing.
+
 ## Python environment
 
 This is a `uv` project. Run:
