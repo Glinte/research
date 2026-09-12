@@ -7,6 +7,9 @@ The objective is to compute the exact physical pulse count from the length in
 files are not present in this checkout; statements there have not all been
 independently re-proved here.
 
+The supplied [pulse table](data/README.md) is saved as a complete first-worksheet
+CSV export, with a separate exact-integer extract for the 12 gt counts.
+
 ## Python environment
 
 This is a `uv` project. Run:
