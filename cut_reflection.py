@@ -62,8 +62,8 @@ def triangle(state, *, inverse=False):
 def reflection(state):
     """K=C^-1 F, so K A=A^-1 K by the two conjugacies.
 
-    This definition does not use an orbit. Root anchoring is checked at the
-    lengths used by the phase-69 proof; no global uniqueness claim is needed.
+    This definition does not use an orbit. Round 46 proves root anchoring
+    at every length; no global uniqueness claim is needed.
     """
     if not is_catalan(state):
         raise ValueError("a nonempty Catalan state is required")
@@ -94,3 +94,35 @@ def certify_cut(prefix, tail_length, forward_steps):
     return {"reflected_prefix": reflected_prefix, "final_prefix": u,
             "inverse_boundary_checks": tail_length - 1,
             "forward_boundary_checks": forward_steps}
+
+
+def certify_transported_cut(prefix, extra_steps=0):
+    """Certify a reflection cut at time r-1+extra_steps for EVERY tail length r.
+
+    The gate-word identity A_(m+r)^(r-1) C_(m+r)^-1 splits at m
+    without a boundary condition. Its prefix operator is A_m^-1 C_m^-1.
+    Only the additional forward sweeps need zero-boundary checks.
+    See Round 46 for the word cancellation proof.
+    """
+    if (not is_catalan(prefix) or type(extra_steps) is not int
+            or extra_steps < 0):
+        raise ValueError("Catalan prefix and nonnegative extra time required")
+    initial = inverse_sweep(reflection(tuple(prefix)))
+    u = initial
+    for _ in range(extra_steps):
+        u = sweep(u)
+        if u[-1] != 0:
+            raise ValueError("extra forward sweep can couple across this cut")
+    return {"initial_prefix": initial, "final_prefix": u,
+            "forward_boundary_checks": extra_steps}
+
+
+def transported_reflection(prefix, tail, extra_steps=0):
+    """Compute A^(r-1+extra_steps) K(prefix||tail) using the certified cut."""
+    if not is_catalan(tail):
+        raise ValueError("a nonempty Catalan tail is required")
+    proof = certify_transported_cut(prefix, extra_steps)
+    u = reflection(tuple(tail))
+    for _ in range(len(tail) - 1 + extra_steps):
+        u = sweep(u)
+    return proof["final_prefix"] + u

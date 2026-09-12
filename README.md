@@ -22,6 +22,12 @@ dynamical system. Direct padding of the length-69 reflection prefix fails
 at length 444. A uniform construction of growing checkpoints and their
 weighted reflection bridges remains missing.
 
+[Round 46](round46.md) proves that a time shift growing with the tail length
+repairs the reflection factorization for every length. Gate cancellation
+gives a cut identity with no boundary assumptions; a fixed 81-step prefix
+certificate yields q -> 82-r-q for the recovered prefix and an r-cell tail.
+Canonical reachability and the long return remain separate requirements.
+
 ## Python environment
 
 This is a `uv` project. Run:
