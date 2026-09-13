@@ -5,6 +5,74 @@
   "zero_terminal_states": 757,
   "canonical_contact_checks": 8672,
   "observed_episode_ends": 4035,
+  "small_transients_from_width_436": [
+    {
+      "width": 436,
+      "prefix": [
+        1,
+        2,
+        2
+      ],
+      "cycle": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        3
+      ],
+      "entry_carry": 1,
+      "one_lap": 3,
+      "two_laps": 3,
+      "periodic_envelope": [
+        2,
+        3
+      ]
+    },
+    {
+      "width": 437,
+      "prefix": [
+        2,
+        2,
+        2
+      ],
+      "cycle": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0,
+        0,
+        4
+      ],
+      "entry_carry": 1,
+      "one_lap": 4,
+      "two_laps": 4,
+      "periodic_envelope": [
+        3,
+        4
+      ]
+    }
+  ],
   "contact_prediction": {
     "width": 250000,
     "contact": 56,

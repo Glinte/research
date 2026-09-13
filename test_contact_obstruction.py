@@ -52,6 +52,10 @@ def test_zero_delay_and_extinction_against_full_lasso_evolution():
         step = extend(parent)
         assert zero_delay(parent) == (step.sync_delay == 0)
         assert extinction(parent) == (step.child.mu == 0)
+        last = max(i for i, a in enumerate(parent.cycle) if a)
+        q = parent.cycle[last] - (parent.rho - last - 1)
+        if step.entry_carry not in (max(q - 1, 0), max(q, 0)):
+            assert step.child.mu >= parent.mu
         outcomes.add((parent.mu == 1, step.sync_delay == 0))
     assert len(outcomes) == 4
 

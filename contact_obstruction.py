@@ -80,10 +80,21 @@ def coherent_reentry():
 def audit(max_size=8, max_width=5000):
     catalogs = {n: cycle_catalog(n) for n in range(1, max_size + 1)}
     checked = ended = 0
+    small_transients = []
     forbidden = sum(wait is None for c in catalogs.values() for wait, _ in c.values())
     previous = None
     for m, current in enumerate(canonical_lassos(max_width)):
         child = extend(current).child if m < max_width else None
+        if m >= 436 and 0 < current.mu <= 3:
+            _, a = scan(current.prefix[0], current.prefix[1:])
+            _, b = scan(a, current.cycle)
+            _, c = scan(b, current.cycle)
+            last = max(i for i, v in enumerate(current.cycle) if v)
+            q = current.cycle[last] - (current.rho - 1 - last)
+            small_transients.append(dict(width=m, prefix=current.prefix,
+                                         cycle=current.cycle, entry_carry=a,
+                                         one_lap=b, two_laps=c,
+                                         periodic_envelope=[max(q - 1, 0), max(q, 0)]))
         for n, catalog in catalogs.items():
             p = tuple(current.at(i) for i in range(n))
             if p not in catalog:
@@ -117,6 +128,7 @@ def audit(max_size=8, max_width=5000):
                 catalog_states=sum(map(len, catalogs.values())),
                 zero_terminal_states=forbidden, canonical_contact_checks=checked,
                 observed_episode_ends=ended,
+                small_transients_from_width_436=small_transients,
                 contact_prediction=dict(width=250000, contact=56, prefix=prefix,
                                         first_loss_width=366776, **prediction),
                 coherent_reentry=reentry,

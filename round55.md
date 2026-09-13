@@ -71,3 +71,11 @@ canonical invariant excluding the explicit extinction configurations,
 or a certificate that transfers protection among contacts as they change.
 A proof keeping one contact permanently deep in the cap is ruled out.
 No subexponential pulse-counting consequence has been obtained.
+
+A precise sufficient next target is the three-cell barrier: whenever a
+canonical lasso at width m>=436 has mu=3, prove M_C^2(a)!=a. Since the
+preperiod can decrease only by one, this condition and mu_436=3 prove
+mu_m>=3 by induction. Both boundary states observed through width 5,000
+satisfy the stronger condition that a lies outside the two possible
+periodic carries. Classifying all future such states remains open; two
+examples do not justify the universal condition.

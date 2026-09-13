@@ -171,7 +171,43 @@ The entering carry 2 is fixed by the parent driver lap. This is a finite
 counterexample to permanence for general coherent power-of-two-period
 streams. Its initial stream is not the canonical all-ones stream.
 
-## 7. Reproduction and remaining target
+## 7. A concrete positive target: the three-cell barrier
+
+More generally, fix b>=1. Because mu can decrease only by one, the
+following condition proves mu_m>=b for every m>=M:
+
+1. mu_M>=b;
+2. whenever a canonical state at m>=M has mu_m=b, its entering carry a
+   satisfies M_C^2(a)!=a.
+
+This follows by induction: a state above the barrier cannot cross it in
+one step, and a state on the barrier cannot decrease under condition 2.
+
+Take M=436 and b=3. Initialization is verified by the independently
+reconstructed lasso. The remaining infinite statement concerns only
+canonical states with three transient symbols. It is stronger than
+nonemptiness, and is not proved here.
+
+A particularly simple sufficient check uses the last positive driver
+symbol r and its following z zeros. Put q=r-z as above. If
+
+    a not in {max(q-1,0), max(q,0)},
+
+then a is outside the entire image of M_C and cannot be periodic. Thus
+the front cannot decrease. This condition works at the two three-cell
+canonical states found from width 436 through 5,000:
+
+| Width | Transient | Entering a | Periodic carry envelope |
+| --- | --- | --- | --- |
+| 436 | (1,2,2) | 1 | {2,3} |
+| 437 | (2,2,2) | 1 | {3,4} |
+
+This is a check of two states, not a classification of all future boundary
+states. A useful next lemma would classify the reachable triples and
+rooted bulk phases at mu=3 and prove the two-lap mismatch there. It must
+remain valid if the bulk period doubles.
+
+## 8. Reproduction and remaining target
 
 `contact_obstruction.py` audits the contact rules against canonical
 streams, enumerates finite Catalan cycles, records the coherent reentry,
@@ -182,5 +218,6 @@ first disappears at width 366,776, regardless of future bulk changes.
 
 The checker and [focused tests](test_contact_obstruction.py) distinguish
 these statements from the unproved permanent-front target. The next
-positive proof needs either a changing contact certificate or another
-canonical invariant excluding the extinction configurations in section 5.
+positive proof needs either a changing contact certificate or a canonical
+invariant excluding section 5's extinction configurations. The boundary
+classification in section 7 is a more specific sufficient target.
