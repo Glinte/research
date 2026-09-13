@@ -3,6 +3,12 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [independent-review packet](review/README.md) states the exact problem,
+compares relevant literature, and supplies selected proofs and a standalone
+checker. External expert review is pending. A [shareable archive](review/snaperz-review.zip)
+and [unsent outreach draft](review/outreach.md) are prepared; the packet
+does not establish novelty or general hardness.
+
 `notes.md` preserves the supplied rounds 1–34 ledger. Earlier experiment
 files are available in the sibling [simulator submodule](../snaperz-extenders/research/README.md).
 Statements in the ledger have not all been independently re-proved here.

@@ -1,5 +1,16 @@
 # Priority reset: require an asymptotic mechanism
 
+**Current effort: recognition and independent review.** The
+[review packet](review/README.md) isolates the exact Catalan permutation,
+its counting target, and selected arguments. A definition-level comparison
+finds a specific difference from ordinary cumulative-coordinate whirling;
+it does not exclude other encodings. Obtain a specialist's identification,
+reference, or proof correction before interpreting the sequence of failed
+templates as evidence of frontier hardness. Materials and an unsent inquiry
+are prepared; no external review has yet occurred. The supplied long
+overview is [reconciled with later rounds](review/ledger-reconciliation.md),
+including the finite length-69 result and the remaining all-width gaps.
+
 **Completed token-position test, Round 52:** no transaction protocol was
 found. Path-register charge is linear in each occupancy. Together with
 full-sweep charge this rules out three such registers and two alternating
