@@ -39,7 +39,7 @@ derivation tree to the rule at whose child split it crosses. There are
 only q-1 crossing offsets at any fixed rule, and repeated instances of
 that rule have identical expansions.
 
-Let W encode a positive whole-sweep return from R_n to itself, and let
+For n>=3, let W encode a positive whole-sweep return from R_n to itself, and let
 s be its total number of grammar rules. Put b=2n-3 and q=b(n-1). If
 p_n>=b, the p_n length-q windows starting at the different sweep phases
 of the first root lap in WW all fit and are distinct by separation. A
@@ -52,7 +52,8 @@ s=Omega(p_n/n^2). This concerns ordinary binary concatenation grammars
 for the ordered branch word, even if supplied for free. It does not
 bound arithmetic circuits, stronger parameterized grammars, aggregate
 counts, or the intrinsic complexity of n -> T_n. In particular we have
-not proved that p_n grows exponentially.
+not proved that p_n grows exponentially. The finite n=2 case has p_2=2
+and is handled separately; its one-symbol windows do not use this bound.
 
 Repository provenance: Round 42, sections 6–7.
 
@@ -142,8 +143,11 @@ this theorem. Repository provenance: Round 50, sections 3–4.
 
 ### Token position as the clock, with path-register storage
 
-Now use three cyclic path registers of modulus B+1, B>=3. Occupancy a
-is a prefix of a one bits. Two alternating switches q_0,q_1 are visited
+Now use three cyclic path registers of modulus B+1, B>=3. Each has B
+switches indexed 0,...,B-1: even ports point left, odd ports point right,
+and the two outward endpoint ports have arbitrary destinations. Occupancy
+a is encoded by a one bits followed by B-a zero bits. Two alternating
+switches q_0,q_1 are visited
 exactly once per gate as successive milestones. Include their bits in
 memory; there is no additional changing boundary scratch.
 
@@ -185,7 +189,8 @@ To preserve width, merge the normal sinks into z and place z in every
 old decomposition bag (width increases by at most one). Attach the counter
 path to a bag containing the marked edge endpoints u,v, with bags
 {u,v,c_0}, then {v,c_i,c_(i+1)}, and {v,c_last,alarm}. All added bags
-have size at most three. Standard stopping preprocessing, where needed,
+have size at most three. For K=1, redirect straight to the alarm and add
+the bag {u,alarm}. Standard stopping preprocessing, where needed,
 adds at most another constant to width.
 
 Combining this construction with
