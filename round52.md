@@ -6,7 +6,7 @@ Date: 2026-09-14.
 out the path registers plus two milestone switches for every B>=3. An
 exhaustive finite search also rejects the B=3 template with one arbitrary
 persistent scratch switch. All 282,429,536,481 wirings fail by the fifth
-gate, the first reset. An independent Python replay verifies all 60,546
+gate, the (1,1)->(2,0) reset. An independent Python replay verifies all 60,546
 wirings that reach that gate correctly. The general token-position encoding
 remains open, but this template does not extend to a fourth cell.
 
@@ -153,6 +153,6 @@ c++ -O3 -std=c++17 -Wall -Wextra -pedantic rotor_position_search.cpp -o /tmp/rot
 `--code K` replays one complete base-nine wiring (least significant digit
 is the first port). `--prefix a,b,...` restricts the initial port labels.
 An optional `--seconds S` bounds exploratory runs; an interrupted result
-reports `completed: false` and is not an exhaustive rejection. Both saved
-search runs completed; the committed result includes the independent
-replay export.
+reports `completed: false` and is not an exhaustive rejection. Both full
+search runs completed. The committed result is from the run that generated
+the independently replayed export; the replay summary records its hash.

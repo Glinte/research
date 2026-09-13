@@ -63,8 +63,15 @@ this experiment supplies no Snaperz counting algorithm.
 position, with direct paths between internal control milestones. It records
 why the fixed-entry obstruction does not immediately cover this interface,
 and why a separate period obstruction still requires canonical-only behavior
-or multiple persistent memory encodings. The transaction protocol remains
-unconstructed; this is the next bounded proposal, not a completed experiment.
+or multiple persistent memory encodings. Round 52 carries out its bounded test.
+
+[Round 52](round52.md) proves that the path registers plus two gate
+milestones cannot implement the length-three canonical execution. A
+continuous-walk search also rejects all 9^12 endpoint wirings with one
+arbitrary persistent scratch bit at register bound three. Independent
+Python replay confirms all 60,546 candidates reaching the fifth gate fail
+its reset. These templates are closed; a general token-position encoding
+and a subexponential counting algorithm remain unconstructed.
 
 ## Python environment
 

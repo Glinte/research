@@ -2,10 +2,15 @@
 
 Date: 2026-09-14.
 
-**Status: a bounded applicability proposal, not a working encoding.** The
+**Completed follow-up:** [Round 52](round52.md) proves a new obstruction
+for the path registers and two milestones, then exhaustively rejects their
+endpoint-wiring extension with one unrestricted persistent scratch bit.
+No transaction protocol was found. The original proposal follows.
+
+**Status at proposal time: a bounded test, not a working encoding.** The
 next algorithmic test I recommend is an autonomous rotor walk whose token
 position selects the next Snaperz gate. Its chance of success is unknown.
-No new wiring search or compiler has been run for this proposal.
+No new wiring search or compiler had been run at that point.
 
 ## 1. Change the interface that caused the contradiction
 

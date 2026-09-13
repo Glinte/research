@@ -1,9 +1,22 @@
 # Priority reset: require an asymptotic mechanism
 
-**Next bounded proposal, Round 51:** let the token's position select the
+**Completed token-position test, Round 52:** no transaction protocol was
+found. Path-register charge is linear in each occupancy. Together with
+full-sweep charge this rules out three such registers and two alternating
+gate milestones for every register bound B>=3, even on the canonical
+length-three execution. At B=3, an exhaustive search also rejects all
+9^12 endpoint wirings with one additional persistent scratch switch, whose
+boundary values are unrestricted. All candidates fail by the fifth gate;
+independent Python replay checks all 60,546 survivors of the first four.
+Stop these templates. More controller memory, different registers, and
+other token-position interfaces remain open, but require a new explicit
+invariant before another search. No counting algorithm follows. See
+[Round 52](round52.md) for the proof, scope, and reproduction.
+
+**Proposal leading to Round 52, Round 51:** let the token's position select the
 gate, using permanently wired paths between distinct internal control
 milestones. Round 50's fixed-entry-per-gate charge contradiction does not
-apply unchanged. This is an untested interface, not a construction. A
+apply unchanged. At proposal time this interface was untested. A
 separate common-period corollary already rules out unique complete memory
 encodings implementing every Snaperz state even with such internal control:
 length four has cycles of lengths 3, 5, and 6. Require either a canonical-only
