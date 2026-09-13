@@ -1,0 +1,294 @@
+{
+  "domain_checks": [
+    {
+      "n": 1,
+      "states": 1
+    },
+    {
+      "n": 2,
+      "states": 2
+    },
+    {
+      "n": 3,
+      "states": 5
+    },
+    {
+      "n": 4,
+      "states": 14
+    },
+    {
+      "n": 5,
+      "states": 42
+    },
+    {
+      "n": 6,
+      "states": 132
+    },
+    {
+      "n": 7,
+      "states": 429
+    },
+    {
+      "n": 8,
+      "states": 1430
+    }
+  ],
+  "local_gate_inverse_and_coordinate_checks": 13466,
+  "physical_comparisons": [
+    {
+      "n": 1,
+      "period": 1,
+      "epsilon": 0,
+      "pulses": 1
+    },
+    {
+      "n": 2,
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3
+    },
+    {
+      "n": 3,
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3
+    },
+    {
+      "n": 4,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9
+    },
+    {
+      "n": 5,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9
+    },
+    {
+      "n": 6,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23
+    },
+    {
+      "n": 7,
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22
+    },
+    {
+      "n": 8,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23
+    },
+    {
+      "n": 9,
+      "period": 31,
+      "epsilon": 0,
+      "pulses": 23
+    },
+    {
+      "n": 10,
+      "period": 32,
+      "epsilon": 0,
+      "pulses": 23
+    },
+    {
+      "n": 11,
+      "period": 64,
+      "epsilon": 0,
+      "pulses": 54
+    },
+    {
+      "n": 12,
+      "period": 34,
+      "epsilon": 1,
+      "pulses": 57
+    },
+    {
+      "n": 13,
+      "period": 129,
+      "epsilon": 0,
+      "pulses": 117
+    },
+    {
+      "n": 14,
+      "period": 198,
+      "epsilon": 0,
+      "pulses": 185
+    },
+    {
+      "n": 15,
+      "period": 225,
+      "epsilon": 0,
+      "pulses": 211
+    },
+    {
+      "n": 16,
+      "period": 466,
+      "epsilon": 0,
+      "pulses": 451
+    },
+    {
+      "n": 17,
+      "period": 467,
+      "epsilon": 0,
+      "pulses": 451
+    },
+    {
+      "n": 18,
+      "period": 468,
+      "epsilon": 0,
+      "pulses": 451
+    },
+    {
+      "n": 19,
+      "period": 936,
+      "epsilon": 0,
+      "pulses": 918
+    },
+    {
+      "n": 20,
+      "period": 470,
+      "epsilon": 1,
+      "pulses": 921
+    },
+    {
+      "n": 21,
+      "period": 1874,
+      "epsilon": 1,
+      "pulses": 3728
+    },
+    {
+      "n": 22,
+      "period": 940,
+      "epsilon": 0,
+      "pulses": 919
+    },
+    {
+      "n": 23,
+      "period": 1875,
+      "epsilon": 0,
+      "pulses": 1853
+    },
+    {
+      "n": 24,
+      "period": 942,
+      "epsilon": 0,
+      "pulses": 919
+    }
+  ],
+  "n4_cycles": [
+    [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ]
+    ]
+  ],
+  "ordinary_whirling_mismatch": {
+    "state": [
+      2,
+      0,
+      1
+    ],
+    "zero_based_gate": 1,
+    "snaperz": [
+      2,
+      0,
+      1
+    ],
+    "inverse_whirling": [
+      2,
+      1,
+      0
+    ]
+  },
+  "scope": "Finite checks only; no external review or general complexity conclusion"
+}
