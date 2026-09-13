@@ -207,6 +207,12 @@ states. A useful next lemma would classify the reachable triples and
 rooted bulk phases at mu=3 and prove the two-lap mismatch there. It must
 remain valid if the bulk period doubles.
 
+[Round 56's boundary normal form](boundary_ancestry.md) now classifies
+decreasing caps when C[-1]=h+1 and M_C(h)=M_C(h+1)=h+1: at mu=3 only
+the root cap can decrease. Both displayed states lie in that sector and
+have non-root caps. Canonical closure at future boundary visits is still
+unproved; exact same-bulk root-cap counterexamples have noncanonical seeds.
+
 ## 8. Reproduction and remaining target
 
 `contact_obstruction.py` audits the contact rules against canonical

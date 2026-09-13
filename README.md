@@ -3,6 +3,15 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+[Round 56](round56.md) gives an all-period boundary normal form. In a
+specified bulk sector, a three-cell front decreases exactly when its cap
+is a root; both known canonical three-cell states avoid that case.
+[Exact ancestry](boundary_ancestry.md) distinguishes the empty canonical
+seed from other coherent histories, including shrinking states with the
+same rooted bulk. Proving that every future canonical three-cell boundary
+lies in this sector and avoids its root cap remains open. No faster
+counting algorithm follows.
+
 [Round 55](round55.md) proves that every fixed canonical carrier contact
 eventually disappears. A fixed cap contact can persist forever only if
 the cap returns to that contact's endpoint size infinitely often. The

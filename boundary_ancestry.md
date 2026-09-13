@@ -94,7 +94,7 @@ This works for every period; no power-of-two assumption is needed.
 **Theorem.** Fix an admissible normalized positive-front lasso whose
 rooted bulk satisfies (S).
 
-* For b=1 the front cannot decrease.
+* For b=1 no normalized admissible lasso has a bulk satisfying (S).
 * For b>=2 the front decreases if and only if
 
       K = F^(-1)(w || 1^(h+2))  for some w in C_(b-2),
@@ -191,3 +191,31 @@ Exact ancestry can test proposed boundary states and supplies short input
 descriptions with independently replayable finite histories. It does not
 compress an unbounded canonical history or establish closure of a finite
 boundary summary. Subexponential physical pulse counting remains open.
+
+## 7. Verification
+
+The finite audit enumerates all 8,734 primitive rooted mean-one cycles
+through period eight, including periods which are not powers of two.
+Of these, 1,296 satisfy (S). Across all their 12,876 admissible normalized
+three-cell lassos, exactly 1,296 decrease: one root cap per cycle, as the
+theorem states. The test suite also checks the general b-cell necessity
+on the existing exhaustive small lasso catalog and constructs every
+predicted cap through b=6 and bulk period seven.
+
+For the two same-bulk counterexamples, the saved 32-cell seeds replay to
+the full target lassos. A separate finite-gate implementation checks 35
+output symbols after each 436- or 437-step history, using a finite initial
+dependency cone. The canonical scan through width 5,000 finds only the
+two previously known three-cell states; this finite range is not used to
+assert an all-width classification.
+
+Reproduce:
+
+```sh
+python3 boundary_ancestry_audit.py > results/round56-ancestry.json
+.venv/bin/python -m pytest -q test_boundary_ancestry.py test_contact_obstruction.py test_transposed_caps.py test_cap_boundary.py -W error
+```
+
+The focused suite passes 81 tests. These checks support the written
+arguments; neither they nor the proofs have received external expert
+review or proof-assistant verification.

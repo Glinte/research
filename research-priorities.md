@@ -1,5 +1,34 @@
 # Priority reset: require an asymptotic mechanism
 
+**Current structural result, Round 56: a boundary normal form.**
+Let h=depth(C). If the actual rooted bulk has C[-1]=h+1 and both h and
+h+1 map to h+1 in one lap, a three-cell front decreases exactly when
+its cap is the root R_(h+3). More generally the decreasing b-cell caps
+in this sector have Catalan(b-2) explicit normal forms. This theorem
+holds at all periods. Both observed canonical three-cell states lie
+in the sector and have non-root caps. See [Round 56](round56.md) and
+[the proofs](boundary_ancestry.md).
+
+The missing invariant must now justify returns to the boundary. A
+sufficient theorem would put every future canonical three-cell boundary
+in this sector and exclude its root cap. Neither statement is proved;
+the sector already fails at the canonical four-cell state at width 441,
+so it cannot serve unchanged as an invariant of every width.
+
+Exact backward reconstruction characterizes the canonical empty seed.
+Two decreasing root caps with the exact rooted canonical bulks at widths
+436 and 437 trace to nonempty 32-cell seeds, with full forward replay.
+These reject a bulk-only claim at those widths; they do not exclude a
+joint cap/bulk predicate. The all-even symbol filter also admits the
+second example. An ancestry budget expiring is not a nonreachability
+certificate. Avoid another enumeration of the same initial boundaries;
+the next work needs a closure argument or a new joint invariant.
+
+Canonical lassos cannot repeat. Consequently bounded bulk period would
+force the transient length to tend to infinity. The required period
+bound and permanence from width 436 remain open, and no subexponential
+physical pulse-counting consequence follows from the current results.
+
 **Current structural effort, Round 55: permanent-front positivity.**
 The conjecture remains open. Every canonical carrier contact episode is
 finite, so no fixed contact can remain a strict interior cap contact
