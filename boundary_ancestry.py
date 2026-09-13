@@ -6,7 +6,7 @@ This supplies an exact reachability check with a finite budget, not a
 bounded-size invariant or a fast pulse-counting algorithm.
 """
 
-from transposed_caps import Lasso, is_catalan
+from transposed_caps import Lasso, is_catalan, scan
 
 
 def require_admissible(lasso):
@@ -14,6 +14,15 @@ def require_admissible(lasso):
         raise ValueError('a normalized lasso is required')
     if not is_catalan(lasso.cap) or lasso.h != lasso.cycle_depth:
         raise ValueError('an admissible Catalan stream is required')
+
+
+def high_carry_sector(cycle):
+    """Test sector (S): the last symbol and unique periodic carry are h+1."""
+    driver = Lasso((), cycle)
+    h = driver.cycle_depth
+    return (cycle[-1] == h + 1
+            and scan(h, cycle)[1] == h + 1
+            and scan(h + 1, cycle)[1] == h + 1)
 
 
 def predecessor(child):
