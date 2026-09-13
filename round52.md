@@ -1,6 +1,14 @@
 # Round 52: test the token-position controller
 
-Date: 2026-09-14. Work in progress.
+Date: 2026-09-14.
+
+**Outcome:** no working transaction protocol. A new charge argument rules
+out the path registers plus two milestone switches for every B>=3. An
+exhaustive finite search also rejects the B=3 template with one arbitrary
+persistent scratch switch. All 282,429,536,481 wirings fail by the fifth
+gate, the first reset. An independent Python replay verifies all 60,546
+wirings that reach that gate correctly. The general token-position encoding
+remains open, but this template does not extend to a fourth cell.
 
 ## 1. The simplest path-register controller is impossible
 
@@ -77,4 +85,74 @@ correct gate segments certify an indefinitely correct canonical execution
 for this template, even if scratch has an initial transient. Internal
 loops between milestones are failures.
 
-The unrestricted search and its outcome will be recorded here when complete.
+## 3. Exhaustive result and independent replay
+
+`rotor_position_search.cpp` follows the continuous walk and assigns a free
+port only when the token needs it. On failure, every completion of the
+remaining ports fails for the same reason, contributing 9^u wirings when
+u ports are unassigned. Its depth-first traversal restores both assignments
+and loop-detection marks when backtracking. Each segment checks the first
+milestone reached and the complete data/milestone bits. Scratch is retained
+without constraints. Internal loops are detected exactly by (vertex,memory).
+
+The search completes with zero solutions, covering all 9^12 wirings through
+20,422,036 partial assignments and 2,668,462,640 actual rotor steps. The
+recorded run took about 15.3 seconds; this is a bounded experiment timing,
+not an asymptotic speed claim.
+
+| Gates passed | Last required transition | Remaining complete wirings |
+| ---: | --- | ---: |
+| 0 | Initial 300 at q_0 | 282,429,536,481 |
+| 1 | g_0: 300 -> 210 | 1,412,605,170 |
+| 2 | g_1: 210 -> 210 | 181,209,960 |
+| 3 | g_0: 210 -> 120 | 22,984,344 |
+| 4 | g_1: 120 -> 111 | 60,546 |
+| 5 | g_0: 111 -> 201 | 0 |
+
+The fifth-gate failures export as 706 disjoint partial wirings, with zero
+to four unassigned ports. `audit_position_survivors.py` expands them into
+all 60,546 complete wirings and replays them with the separate Python
+simulator. It verifies that every one passes four gates and fails the
+fifth. Of these, 57,838 produce incorrect data/control bits and 2,708 hit
+the wrong milestone. The replay checks disjointness and records the export
+hash, failure counts, and observed scratch prefixes.
+
+This native search is unrestricted **within the stated endpoint-wiring
+template**: no potential modulus or auxiliary phase assignment filters it.
+It does not include extra controller switches, extra scratch, incoming
+access to register interiors, different register encodings, or additional
+intermediate visits to the marked control vertices. The theorem in section
+1 has a wider incoming-edge scope, but permits no changing scratch.
+
+Stop this template. Increasing its mass bound cannot yield a uniform
+family that includes its failed B=3 case with the same specification.
+Constructions with different small-case components or representations are
+not excluded. A successful alternative still needs the invariant,
+compositional fourth cell, initializer, stopping/counting mechanism, and
+width bound listed in Round 51. None has been established here, and no
+subexponential Snaperz counting consequence follows.
+
+## 4. Validation and reproduction
+
+The complete suite passes: **944 tests, warnings treated as errors**.
+New checks cover the finite charge certificate, the twenty-gate data/clock
+cycle, continuous traces against independently cut sink segments, native
+replays of 203 complete wirings, and lazy-search counts against six fully
+enumerated 9^3 subdomains. One subdomain reaches the reset branch; its
+export is independently expanded and checked. The 60,546-wiring replay is
+a separate completed audit, not a routine full-search unit test.
+
+```sh
+c++ -O3 -std=c++17 -Wall -Wextra -pedantic rotor_position_search.cpp -o /tmp/rotor-position-search
+/tmp/rotor-position-search --export-fifth /tmp/round52-fifth-failures.jsonl > results/round52-position-search.json
+.venv/bin/python audit_position_survivors.py /tmp/round52-fifth-failures.jsonl > results/round52-position-replay.json
+.venv/bin/python rotor_position.py > results/round52-path-charge-certificate.json
+.venv/bin/python -m pytest -q -W error
+```
+
+`--code K` replays one complete base-nine wiring (least significant digit
+is the first port). `--prefix a,b,...` restricts the initial port labels.
+An optional `--seconds S` bounds exploratory runs; an interrupted result
+reports `completed: false` and is not an exhaustive rejection. Both saved
+search runs completed; the committed result includes the independent
+replay export.
