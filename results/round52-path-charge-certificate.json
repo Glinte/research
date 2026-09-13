@@ -1,0 +1,44 @@
+{
+  "sweep_states": [
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      1,
+      2,
+      0
+    ]
+  ],
+  "occupancy_relation": [
+    1,
+    -1,
+    1,
+    -1
+  ],
+  "occupancy_balance": [
+    0,
+    0,
+    0
+  ],
+  "time_sum": -2,
+  "clock_sum": -2,
+  "required_period": 10,
+  "forced_zero_multiple": 8
+}
