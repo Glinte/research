@@ -1,24 +1,35 @@
 # Priority reset: require an asymptotic mechanism
 
-**Current structural effort, Round 54:** equal-size cap cancellation is
-proved, as is the stronger law K'=pi^(n-n') F(K) whenever n'<=n. A step
-avoids growth exactly when synchronization finishes in the periodic
-driver's initial zero run. These are all-width statements independent of
-a period-64 assumption. The reconstructed carrier dynamics agrees with
-the reported onsets through width 250,000, including mu_246200=4099, and
-recovers the 46-cell factor of period 304,508.
+**Current structural effort, Round 55: permanent-front positivity.**
+The conjecture remains open. Every canonical carrier contact episode is
+finite, so no fixed contact can remain a strict interior cap contact
+forever. A fixed cap contact k could persist only by reaching the cap's
+right endpoint, n=k, infinitely often. The 46-cell factor alone cannot
+justify keeping its two surrounding cuts forever deep in the cap.
 
-The next task is a joint invariant I(K,C), with C the actual rooted bulk
-cycle. A proof uniform over every admissible bulk realization of a cap
-is impossible: explicit power-of-two tails erode every cap under that
-enlarged relation. An autonomous zero-terminal prefix also need not remain
-inside the completed cap. Retain the true bulk evolution and phase; prove
-initialization, one-step closure, and exclusion of K=(). Future period
-doublings remain part of the obligation. See [Round 54](round54.md),
-[the cancellation theorem](cap_cancellation.md), and
-[the boundary obstruction's exact scope](cap_boundary.md). This is the
-user-authorized structural branch, with no demonstrated subexponential
-pulse-counting consequence.
+The next sufficient theorem is a three-cell barrier. Let a be the carry
+entering the actual rooted bulk C and M_C its one-lap map. Prove that
+every canonical state at width m>=436 with mu=3 has M_C^2(a)!=a. The
+preperiod drops only by one, and precisely when this equality holds;
+therefore the desired boundary classification and mu_436=3 would prove
+mu_m>=3 by induction. Both three-cell states found through width 5,000
+pass the stronger check that a lies outside M_C's two-value image
+envelope. This is finite evidence, not the boundary classification.
+
+Alternatively, track a certificate that transfers among changing
+contacts. Preserve canonical reachability and bulk phase in either
+approach, including possible period doubling. A coherent noncanonical
+period-8 example develops a front for 105 steps and then loses it, so
+coherence and power-of-two periods alone are insufficient. See
+[Round 55](round55.md) and [the proofs](contact_episodes.md).
+
+Round 54's equal-size cancellation and stronger shrinking law remain
+proved. It independently reconstructs canonical data through width
+250,000 and recovers the 46-cell factor. Its adversarial erosion result
+concerns an enlarged relation that freely replaces the bulk. See
+[the cancellation theorem](cap_cancellation.md) and
+[the earlier obstruction's scope](cap_boundary.md). This user-authorized
+structural branch has no demonstrated subexponential counting consequence.
 
 **Whirling follow-up, Round 53:** the original Round 14 audits already
 contain the guarded-swap factorization and failed rotating-frame approach.

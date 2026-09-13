@@ -3,6 +3,14 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+[Round 55](round55.md) proves that every fixed canonical carrier contact
+eventually disappears. A fixed cap contact can persist forever only if
+the cap returns to that contact's endpoint size infinitely often. The
+[proof](contact_episodes.md) also gives an exact two-lap bulk test for
+front extinction. Permanent-front positivity remains open; the next
+specific target is to exclude decreasing transitions from canonical
+states with exactly three transient cells.
+
 [Round 54](round54.md) proves the equal-size cap-cancellation conjecture:
 if the transient cap keeps its size, its update is exactly the opposite
 inverse sweep. More generally every shrinking update is that sweep followed
