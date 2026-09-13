@@ -41,6 +41,10 @@ The project index and its LLM-written summaries are updated automatically after
 changes land on `main`. Summaries are cached in `.summaries/`; delete a project's
 cached file to regenerate it on the next run.
 
+Automatic generation requires an `OPENAI_API_KEY` Actions secret. The optional
+`SUMMARY_CMD` repository variable selects another command or model; it defaults
+to `llm -s`.
+
 Run the update locally with:
 
 ```sh

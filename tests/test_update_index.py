@@ -17,6 +17,13 @@ update_index = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = update_index
 SPEC.loader.exec_module(update_index)
 
+RENDER_MODULE_PATH = Path(__file__).parents[1] / "render-readme-index.py"
+RENDER_SPEC = importlib.util.spec_from_file_location("render_readme_index", RENDER_MODULE_PATH)
+assert RENDER_SPEC and RENDER_SPEC.loader
+render_readme_index = importlib.util.module_from_spec(RENDER_SPEC)
+sys.modules[RENDER_SPEC.name] = render_readme_index
+RENDER_SPEC.loader.exec_module(render_readme_index)
+
 
 class UpdateIndexTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -112,6 +119,15 @@ class UpdateIndexTests(unittest.TestCase):
         )
         with self.assertRaises(RuntimeError):
             update_index.replace_index("no markers", "new")
+
+
+class RenderReadmeTests(unittest.TestCase):
+    def test_title_is_extracted_and_escaped(self) -> None:
+        title = render_readme_index.title_from_markdown("# Research & experiments\n")
+        page = render_readme_index.page_template(title, "<p>Body</p>")
+
+        self.assertIn("<title>Research &amp; experiments</title>", page)
+        self.assertIn("<p>Body</p>", page)
 
 
 if __name__ == "__main__":

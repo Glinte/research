@@ -205,7 +205,7 @@ def main() -> None:
     index = render_index(
         root,
         generate=not args.no_generate,
-        command=os.environ.get("SUMMARY_CMD", "llm -s"),
+        command=os.environ.get("SUMMARY_CMD") or "llm -s",
     )
     readme_path.write_text(
         replace_index(readme_path.read_text(encoding="utf-8"), index),
