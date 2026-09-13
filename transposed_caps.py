@@ -118,7 +118,11 @@ class Extension:
 
 
 def extend(parent):
-    """Apply one inverse sweep to the infinite carrier stream exactly."""
+    """Apply one inverse sweep to the infinite carrier stream exactly.
+
+    Supply a normalized parent when interpreting the synchronization fields.
+    The returned child is always normalized.
+    """
     if parent.mu:
         common, carry = scan(parent.prefix[0], parent.prefix[1:])
         driver = parent.cycle

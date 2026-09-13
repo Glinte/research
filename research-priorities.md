@@ -1,5 +1,25 @@
 # Priority reset: require an asymptotic mechanism
 
+**Current structural effort, Round 54:** equal-size cap cancellation is
+proved, as is the stronger law K'=pi^(n-n') F(K) whenever n'<=n. A step
+avoids growth exactly when synchronization finishes in the periodic
+driver's initial zero run. These are all-width statements independent of
+a period-64 assumption. The reconstructed carrier dynamics agrees with
+the reported onsets through width 250,000, including mu_246200=4099, and
+recovers the 46-cell factor of period 304,508.
+
+The next task is a joint invariant I(K,C), with C the actual rooted bulk
+cycle. A proof uniform over every admissible bulk realization of a cap
+is impossible: explicit power-of-two tails erode every cap under that
+enlarged relation. An autonomous zero-terminal prefix also need not remain
+inside the completed cap. Retain the true bulk evolution and phase; prove
+initialization, one-step closure, and exclusion of K=(). Future period
+doublings remain part of the obligation. See [Round 54](round54.md),
+[the cancellation theorem](cap_cancellation.md), and
+[the boundary obstruction's exact scope](cap_boundary.md). This is the
+user-authorized structural branch, with no demonstrated subexponential
+pulse-counting consequence.
+
 **Whirling follow-up, Round 53:** the original Round 14 audits already
 contain the guarded-swap factorization and failed rotating-frame approach.
 Do not propose those as new. The bounded check of four other/natural
@@ -9,7 +29,7 @@ the precise guarded/lazy variant if pursuing recognition. Further internal
 work needs a new identity or representation, not another generic whirling
 or defect-density experiment. See [Round 53](round53.md).
 
-**Current effort: recognition and independent review.** The
+**External review remains pending.** The
 [review packet](review/README.md) isolates the exact Catalan permutation,
 its counting target, and selected arguments. A definition-level comparison
 finds a specific difference from ordinary cumulative-coordinate whirling;

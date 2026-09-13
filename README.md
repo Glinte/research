@@ -3,6 +3,15 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+[Round 54](round54.md) proves the equal-size cap-cancellation conjecture:
+if the transient cap keeps its size, its update is exactly the opposite
+inverse sweep. More generally every shrinking update is that sweep followed
+by rightmost-peak deletions. The [proof](cap_cancellation.md) applies to all
+admissible ultimately periodic Catalan streams. A separate
+[boundary analysis](cap_boundary.md) shows why a permanent-front invariant
+must account for the actual bulk constraints. The canonical front remains
+open; it has been independently reconstructed here through width 250,000.
+
 The [independent-review packet](review/README.md) states the exact problem,
 compares relevant literature, and supplies selected proofs and a standalone
 checker. External expert review is pending. A [shareable archive](review/snaperz-review.zip)
