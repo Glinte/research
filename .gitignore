@@ -5,3 +5,6 @@ Thumbs.db
 *~
 .idea/
 .vscode/
+__pycache__/
+.pytest_cache/
+_site/

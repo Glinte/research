@@ -16,7 +16,7 @@ _Times shown are in UTC._
 <!-- BEGIN PROJECT INDEX -->
 ## 1 research project
 
-### [snaperz-p12](https://github.com/Glinte/snaperz-p12)
+### [Snaperz P=12](https://github.com/Glinte/snaperz-p12) (2026-09-11 04:10 UTC · standalone repository)
 
 _Summary pending._
 <!-- END PROJECT INDEX -->
