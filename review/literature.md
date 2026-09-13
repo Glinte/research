@@ -5,7 +5,7 @@ primary papers and author/institutional pages, not a comprehensive novelty
 survey. Searches under “Snaperz” did not establish a published identification.
 Absence of a search hit does not establish that the dynamics is new.
 
-## Closest definition: whirling, with a specific mismatch
+## Whirling: an old connection, with a specific mismatch
 
 [Joseph, Propp and Roby, *Whirling injections, surjections, and other
 functions between finite sets*](https://dmtcs.episciences.org/17067)
@@ -31,6 +31,55 @@ of every state through n=8 and checks this mismatch. This excludes the
 literal identification in these coordinates. It leaves open a different
 encoding, a lift, a section, or a modified whirling theory. Asking whether
 this precise variant is known is a concrete recognition question.
+
+### Prior work that the first review draft missed
+
+The sibling simulator already contains an extensive Round 14 investigation.
+[`r14b.c`](https://github.com/Glinte/snaperz-extenders/blob/ccf6ebc1d5f78ccb3f8624d66956df92dabc73ca/research/audit/r14b.c)
+studied bounded winching, defect density, rotating-frame states and binary
+linear complexity. An initially incorrect local factorization was repaired
+in [`r14d.c`](https://github.com/Glinte/snaperz-extenders/blob/ccf6ebc1d5f78ccb3f8624d66956df92dabc73ca/research/audit/r14d.c).
+Recovering that connection is not a new research direction.
+
+In cumulative coordinates its exact formula is G_i=W_i S_i. Here W_i
+cycles all legal left occupancies downward, and S_i swaps occupancies
+0 and 1 only when both are legal at the fixed pair mass. At a tight
+Catalan boundary S_i is the identity. Thus the zero case is frozen by
+removing it from the ordinary local cycle. At n=3 this changes the global
+action from separate cycles of lengths 2 and 3 into one five-cycle.
+
+### Bounded follow-up: changing the encoding does not fix the n=3 mismatch
+
+Round 53 tests cumulative coordinates, Dyck area sequences, preorder
+subtree endpoints, and noncrossing restricted-growth words. For each family
+it allows every order of its nonconstant coordinates and an independent
+forward/inverse choice at each coordinate, visiting each once per sweep.
+All four candidates fail at n=3. They share one obstruction, not four
+independent pieces of evidence for hardness.
+
+The complete five-state certificate is small. Read each table entry as a
+tuple of digits; the final column specifies the coordinates of two forward
+whirls u,v, indexed from zero.
+
+| Family | a | b | c | d | e | u,v |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cumulative | 0333 | 0133 | 0233 | 0223 | 0123 | 1,2 |
+| Area | 012 | 010 | 011 | 001 | 000 | 2,1 |
+| Subtree endpoints | 3223 | 3323 | 3123 | 3133 | 3333 | 1,2 |
+| Noncrossing RG | 123 | 121 | 122 | 112 | 111 | 2,1 |
+
+Cycling through each legal coordinate fibre in any row gives
+u=(a b c)(d e) and v=(b e)(c d). Hence
+
+    u v     = (a b d)(c e),
+    u^(-1)v = (a c e)(b d).
+
+Since v=v^(-1) and reversing a two-factor product gives a conjugate,
+every order/direction choice has cycle lengths 3 and 2. None is conjugate
+to A_3. This excludes the four named actions, not all whirling encodings,
+repeated-coordinate words, or larger lifts. A useful outside question is
+whether the **guarded/lazy action itself** is known or admits a stronger
+theory; another generic suggestion to try ordinary winching repeats old work.
 
 ## Winching and winching with zeros
 

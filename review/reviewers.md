@@ -12,7 +12,9 @@ about availability, interest, or willingness to review.
 
 The recommendation is an inference from those publications. Propp provides
 the most direct overlap with both recognition and the present rotor
-arguments. Start with one short inquiry and `problem.md`; make the proof
+arguments. The inquiry should mention the existing guarded/lazy-winching
+factorization and failed ordinary-winching comparisons. Start with one
+short inquiry and `problem.md`; make the proof
 appendix available without requiring a full audit. A suggested unsent
 message is in [outreach.md](outreach.md).
 

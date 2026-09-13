@@ -35,6 +35,17 @@ The archive was extracted separately and its checker output compared to
 the saved JSON. Archive entries, CRCs, local Markdown links, and repeatable
 archive construction were also checked.
 
+Follow-up after the user's reminder about previous whirling work:
+Round 53 adds 24 passing tests for four precise Catalan whirling actions,
+the recovered guarded-swap factorization, and a five-state certificate.
+All 32 order/direction choices in the named n=3 actions fail the Snaperz
+cycle fingerprint. The original `r14d.c` factorization routine was also
+rerun through n=8: 13,466 checks, zero failures. These results are recorded
+in source commit `dd1f9db`; their project test file and large fingerprint
+JSON are not part of the archive. The five-state proof itself appears in
+[the literature comparison](literature.md) and can be checked directly.
+The standard-library packet checker is unchanged.
+
 ## Lean source status
 
 The sibling `snaperz-p12` repository was inspected at commit

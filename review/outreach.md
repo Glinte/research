@@ -21,11 +21,13 @@ The main question is whether the period of (n,0,...,0) can be computed
 exactly from n in exp(o(n)) time. At n=3 its cycle is
 300,210,111,201,120; at n=4 the full permutation has cycle lengths 6,5,3.
 
-Your work on whirling prompted this inquiry. In cumulative coordinates,
-the local action cycles the positive differences but fixes a legal zero
-difference, so it differs from ordinary whirling on the whole coordinate
-fibre. Does this precise variant resemble a studied action or suggest a
-reference or specialist?
+Your work on whirling prompted this inquiry. We have already expressed
+each gate as ordinary inverse whirling composed with a guarded swap of
+the two lowest legal values. This freezes a legal zero difference and
+cycles the positive differences. Ordinary-winching comparisons and
+rotating-frame experiments have not yielded a counting shortcut.
+Does this particular guarded/lazy action resemble a studied system or
+suggest a reference or specialist?
 
 The attached packet starts with a short self-contained definition and
 includes runnable small checks. An optional appendix gives a branch-word

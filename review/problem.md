@@ -89,6 +89,9 @@ Here neighbors have their current values. In a slack coordinate fibre
 this fixes the bottom value and cycles the positive differences. This
 differs from ordinary whirling on the whole legal coordinate fibre; see
 [the definition-level comparison](literature.md).
+The project already studied its exact guarded-swap factorization and
+rotating-frame defects in Round 14. The recognition question concerns
+that modified action; ordinary winching is not a newly proposed approach.
 
 ## Results worth reviewing first
 

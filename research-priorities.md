@@ -1,5 +1,14 @@
 # Priority reset: require an asymptotic mechanism
 
+**Whirling follow-up, Round 53:** the original Round 14 audits already
+contain the guarded-swap factorization and failed rotating-frame approach.
+Do not propose those as new. The bounded check of four other/natural
+ordinary-whirling encodings rejects every order/direction choice at n=3;
+all share the same five-state diagram. Ask an outside specialist about
+the precise guarded/lazy variant if pursuing recognition. Further internal
+work needs a new identity or representation, not another generic whirling
+or defect-density experiment. See [Round 53](round53.md).
+
 **Current effort: recognition and independent review.** The
 [review packet](review/README.md) isolates the exact Catalan permutation,
 its counting target, and selected arguments. A definition-level comparison
