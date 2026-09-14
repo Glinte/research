@@ -240,6 +240,11 @@ its completion fibers through n=101.
 The audit also uses the separately tested short-cycle transfer algorithm.
 No external solver or guessed counting oracle is used.
 
+A separate mathematical review found no error in the checkpoint,
+completion formula, gap proposition, or budget handling. An additional
+1,500 randomized node/edge-budget checks at lengths 1 through 15 all
+contained the literal canonical period in the returned interval.
+
 Run:
 
 ```sh

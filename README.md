@@ -3,7 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [arithmetic return attempt](weighted-return-variants.md) tries
+The latest [four parallel relaxations](parallel-relaxations.md) produce
+exact short-cycle counting at growing width, arithmetic physical responses
+to guarded external drives, and two limitations on the tested routes.
+For period three, the all-state count has generating function
+(1-z^2)/(1-z-3z^4). Cheap prefix abstractions provably leave wide period
+bounds, and the current flat affine-repeat template can save only a
+polynomial factor near mass=width. All 149 new focused tests pass. None
+of these results selects and counts the canonical orbit subexponentially.
+
+The previous [arithmetic return attempt](weighted-return-variants.md) tries
 three variants: a symbolic large-mass branch, guarded affine repeats, and
 residue-class certification. At width 12 and mass M=518q+260, q>=0, it
 certifies the primitive period 105672q^2+108744q+27810 and the midpoint

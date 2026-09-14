@@ -12,6 +12,13 @@ Here width k and mass M are temporarily independent parameters. In
 particular, the displayed family M=518q+260 at k=12 contains no canonical
 instance. This distinction is essential to interpreting the result.
 
+**Follow-up:** the [parallel near-canonical audit](near-canonical-mass.md)
+proves p<=M(M-2)E for this flat affine-repeat template, where E counts
+explicit section returns. At M=L+O(1), it can save only a polynomial
+factor. This rules out obtaining the target bound on exponential-period
+families by merely improving flat motif discovery. The fixed-width
+large-mass formula below remains valid.
+
 ## 1. What was actually tried
 
 1. **One large-mass affine branch.** Accelerate injections exactly, then

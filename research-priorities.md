@@ -6,6 +6,38 @@ substitute for significant progress on this objective. The front/barrier
 branch below is historical work, not the current primary target. It has
 no demonstrated counting-time consequence.
 
+## Latest: four parallel relaxations
+
+All four branches are [completed and compared](parallel-relaxations.md).
+The exact temporal-flux transfer now counts all fixed-t cycles at every
+growing width in polynomial time; t=3 has a proved rational generating
+function. This supplies actual canonical state-space structure, but does
+not identify the canonical orbit or control costs when t grows.
+
+Prescribed physical drives now have exact long-input response formulas
+with composable ordered prefix guards. The all-zero canonical drive leaves
+that regime at its first reset. The separate open carry-chain theorem
+changes memory wiring and must not be applied to canonical sweeps.
+
+Two negative conclusions change priorities:
+
+- The tested flat affine accelerator obeys p<=M(M-2)E, with E explicit
+  section returns. At M=L+O(1), it saves only a polynomial factor even with
+  perfect motif discovery. Stop tuning this template as the primary
+  subexponential lead; a successor must construct motif bodies recursively
+  or use a different summary.
+- Prefix abstractions retaining k=o(L/log L) cells leave a logarithmic
+  period-bound gap at least L log4-o(L). Excluding any fixed set of short
+  periods also leaves Catalan exponential base four. Tighter constants in
+  these bounds do not meet the relaxed accuracy goal.
+
+The next meaningful construction must handle the canonical root while
+compressing long temporal structure, including reset events. The new
+transfer constraints and driven-block identities are concrete ingredients;
+they are not evidence that such a construction is already available.
+
+## Previous arithmetic attempt
+
 The [arithmetic return attempt](weighted-return-variants.md) now constructs
 a phase-skipping operation: exact injection powers, guarded affine motifs,
 and symbolic certification on residue classes. A separate verifier proves
