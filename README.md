@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [direct counting attempt](spacetime-counting.md) implements the
+The latest [arithmetic return attempt](weighted-return-variants.md) tries
+three variants: a symbolic large-mass branch, guarded affine repeats, and
+residue-class certification. At width 12 and mass M=518q+260, q>=0, it
+certifies the primitive period 105672q^2+108744q+27810 and the midpoint
+using 480 single returns and four arithmetic repeats. A separate checker
+verifies the infinite-family certificate; 98 focused tests pass. This
+family contains no canonical M=width instance. All 36 canonical benchmark
+cases produce zero guarded-loop jumps, so there is no demonstrated
+canonical acceleration or subexponential bound.
+
+The previous [direct counting attempt](spacetime-counting.md) implements the
 whole pulse counter using parallel gate layers and memoized space–time
 blocks. It passes 91 tests, but its cache necessarily uses Omega(p_L/L)
 distinct queries; benchmarks also remain close to orbit-sized storage.

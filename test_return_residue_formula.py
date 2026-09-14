@@ -90,6 +90,12 @@ def test_limit_is_not_a_formula():
         certificate(result)
 
 
+@pytest.mark.parametrize("width,mass,refinements", [(2, 10, 30), (12, 11, 30), (12, 260, -1)])
+def test_invalid_certification_parameters(width, mass, refinements):
+    with pytest.raises(ValueError):
+        certify(width, mass, max_refinements=refinements)
+
+
 @pytest.mark.parametrize("mutation", ["period", "weight", "prefix", "repetitions", "double_lap", "midpoint"])
 def test_checker_rejects_corrupted_certificates(formula, mutation):
     data = deepcopy(certificate(formula))

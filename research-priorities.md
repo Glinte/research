@@ -6,7 +6,24 @@ substitute for significant progress on this objective. The front/barrier
 branch below is historical work, not the current primary target. It has
 no demonstrated counting-time consequence.
 
-The [direct space–time counting attempt](spacetime-counting.md) implements
+The [arithmetic return attempt](weighted-return-variants.md) now constructs
+a phase-skipping operation: exact injection powers, guarded affine motifs,
+and symbolic certification on residue classes. A separate verifier proves
+a quadratic primitive-period formula and midpoint for every mass
+M=518q+260 at width 12. Its four repeated blocks represent a number of
+section returns linear in q, using a fixed certificate.
+
+This is a variable-mass result, not a canonical counting advance: the
+displayed family excludes M=width, and all 36 canonical experiments have
+zero guarded-loop jumps. Other widths and residues still exhaust budgets;
+moduli grow and no cost bound controls the number of motifs or cases.
+The next substantial target is induction on composed arithmetic blocks
+with changing boundaries, exact weights and midpoint access, and a
+representation-size bound applicable at M=width. Collecting more isolated
+fixed-width polynomials is insufficient. Nested induction is not yet
+implemented.
+
+The previous [direct space–time counting attempt](spacetime-counting.md) implements
 both the period and physical midpoint bit, without an assumed counting
 oracle. Its 91 tests pass, but the representation provably needs
 Omega(p_n/n) distinct queries. Completed benchmarks use about 1.69–3.79
@@ -18,8 +35,9 @@ There is currently no constructed, surviving mechanism giving the target
 bound. The next counting proposal must supply an explicit operation that
 skips between different phases, together with a way to control its cost.
 Renaming a return map, a full-state cache, or the unresolved period as that
-operation is insufficient. Arithmetic representations remain unexcluded;
-none has been constructed here. Likewise, failed templates do not prove
+operation is insufficient. The arithmetic construction above gives such
+an operation in restricted parameter families, with the all-width cost
+control still missing. Likewise, failed templates do not prove
 that all simple methods are impossible or that new mathematics is necessary.
 
 ## Earlier work and its remaining gaps

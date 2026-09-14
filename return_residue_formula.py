@@ -311,6 +311,8 @@ def replay(discovery, modulus):
 
 
 def certify(width, mass, max_explicit=10000, max_cycle=256, max_refinements=30):
+    if width < 3 or mass < width or max_refinements < 0:
+        raise ValueError("width>=3, mass>=width and a nonnegative refinement budget required")
     discovery = accelerated_count(width, mass, max_explicit=max_explicit,
                                   max_cycle=max_cycle, with_blocks=True)
     if discovery["status"] != "exact":
