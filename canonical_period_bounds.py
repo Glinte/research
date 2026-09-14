@@ -58,6 +58,13 @@ def elementary_lower(n):
     return n + 1
 
 
+def alternating_checkpoint(n):
+    """A_n^n R_n, obtained by the injection-power identity."""
+    if n < 1:
+        raise ValueError("positive length required")
+    return (2, 0) * (n // 2) + ((1,) if n % 2 else ())
+
+
 def prefix_bounds(n, width, max_nodes=100000, max_edges=1000000):
     if n < 1 or not 1 <= width <= n or max_nodes < 1 or max_edges < 1:
         raise ValueError("positive length, valid prefix width and positive budgets required")

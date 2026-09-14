@@ -2,7 +2,7 @@ from collections import Counter, defaultdict
 
 import pytest
 
-from canonical_period_bounds import (completion_count, exclude_short_cycles,
+from canonical_period_bounds import (alternating_checkpoint, completion_count, exclude_short_cycles,
                                      prefix_bounds, prefix_successors)
 from snaperz import reference_count, states, sweep
 
@@ -34,6 +34,9 @@ def test_bounds_and_refinement_monotonicity(n):
         last_lower, last_upper = result["period_lower"], result["period_upper"]
         if width >= n - 1:
             assert last_lower == last_upper == expected["period"]
+        if width < n:
+            assert result["period_upper"] >= completion_count(n - width, ())
+            assert result["abstract_shortest_return"] <= (n + 1)**width
 
 
 def test_budget_exhaustion_preserves_sound_bounds():
@@ -61,3 +64,13 @@ def test_excluded_cycles_using_literal_periodic_point_counts(n):
 def test_invalid_prefixes_have_no_completions():
     for prefix in ((0,), (1, 0), (5,), (2, -1), (1, 1, 1, 1, 1)):
         assert completion_count(4, prefix) == 0
+
+
+@pytest.mark.parametrize("n", [1, 2, 3, 4, 5, 12, 31, 64, 101])
+def test_alternating_checkpoint_and_its_large_completion_fibers(n):
+    current = (n,) + (0,) * (n - 1)
+    for _ in range(n):
+        current = sweep(current)
+    assert current == alternating_checkpoint(n)
+    for width in range(1, n):
+        assert completion_count(n, current[:width]) == completion_count(n - width, ())
