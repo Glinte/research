@@ -3,6 +3,13 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The latest [direct counting attempt](spacetime-counting.md) implements the
+whole pulse counter using parallel gate layers and memoized space–time
+blocks. It passes 91 tests, but its cache necessarily uses Omega(p_L/L)
+distinct queries; benchmarks also remain close to orbit-sized storage.
+This candidate is stopped. No subexponential improvement follows, and
+the carrier-front theorems below are not substitutes for the counting goal.
+
 [Round 56](round56.md) gives an all-period boundary normal form. In a
 specified bulk sector, a three-cell front decreases exactly when its cap
 is a root; both known canonical three-cell states avoid that case.

@@ -1,6 +1,30 @@
 # Priority reset: require an asymptotic mechanism
 
-**Current structural result, Round 56: a boundary normal form.**
+**Current objective: the complete exact pulse count in exp(o(n)) time.**
+The user has explicitly rejected further local structural results as a
+substitute for significant progress on this objective. The front/barrier
+branch below is historical work, not the current primary target. It has
+no demonstrated counting-time consequence.
+
+The [direct space–time counting attempt](spacetime-counting.md) implements
+both the period and physical midpoint bit, without an assumed counting
+oracle. Its 91 tests pass, but the representation provably needs
+Omega(p_n/n) distinct queries. Completed benchmarks use about 1.69–3.79
+queries per orbit step; seven of 22 cases exhaust a 250,000-query budget.
+Stop this exact-block cache template. This is a failed candidate, not an
+asymptotic advance.
+
+There is currently no constructed, surviving mechanism giving the target
+bound. The next counting proposal must supply an explicit operation that
+skips between different phases, together with a way to control its cost.
+Renaming a return map, a full-state cache, or the unresolved period as that
+operation is insufficient. Arithmetic representations remain unexcluded;
+none has been constructed here. Likewise, failed templates do not prove
+that all simple methods are impossible or that new mathematics is necessary.
+
+## Earlier work and its remaining gaps
+
+**Previous structural result, Round 56: a boundary normal form.**
 Let h=depth(C). If the actual rooted bulk has C[-1]=h+1 and both h and
 h+1 map to h+1 in one lap, a three-cell front decreases exactly when
 its cap is the root R_(h+3). More generally the decreasing b-cell caps
@@ -29,7 +53,7 @@ force the transient length to tend to infinity. The required period
 bound and permanence from width 436 remain open, and no subexponential
 physical pulse-counting consequence follows from the current results.
 
-**Current structural effort, Round 55: permanent-front positivity.**
+**Previous structural effort, Round 55: permanent-front positivity.**
 The conjecture remains open. Every canonical carrier contact episode is
 finite, so no fixed contact can remain a strict interior cap contact
 forever. A fixed cap contact k could persist only by reaching the cap's
