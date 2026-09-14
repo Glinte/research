@@ -1,0 +1,269 @@
+{
+  "scope": "Partial root relation enforces first two gates only; paired map is exact but not subexponential.",
+  "partial_relations": [
+    {
+      "width": 4,
+      "sweeps": 100,
+      "modulus": null,
+      "count": 1846804,
+      "bits": 21,
+      "automaton_states": 10,
+      "seconds": 0.00012731202878057957
+    },
+    {
+      "width": 4,
+      "sweeps": 10000,
+      "modulus": null,
+      "count": 1263885759426410739736874778909121296966407530921308984161521050071677834391718228809456855052147961782945943593488499779212941985594794754530045313906391230504620351679404350582219877375368459319740372967936262395072968385987366482513369896281913644680586139904905452235910069242751163760203915241529540493989824631509554088782002336459826918672466138392695891941374118795770296309910606649738258782707858102623611546008429474850299013319590307607903359629996287986881408190286038897005103401919914167250640928898170022133862444716182902194219514655181271656275230232527129889967267206696189672519035741506588508665985845195718108507932727982505476675120387000442765135922948110933495854977512410923721140249078547135715719432211034015611461905639521790134158953322092,
+      "bits": 2552,
+      "automaton_states": 10,
+      "seconds": 0.0009458998683840036
+    },
+    {
+      "width": 4,
+      "sweeps": 1000000000000,
+      "modulus": 1000000007,
+      "count": 988744826,
+      "bits": 30,
+      "automaton_states": 10,
+      "seconds": 0.0017279328312724829
+    },
+    {
+      "width": 8,
+      "sweeps": 1000000000000,
+      "modulus": 1000000007,
+      "count": 103232696,
+      "bits": 27,
+      "automaton_states": 36,
+      "seconds": 0.15040369285270572
+    },
+    {
+      "width": 12,
+      "sweeps": 1000000000000,
+      "modulus": 1000000007,
+      "count": 964102220,
+      "bits": 30,
+      "automaton_states": 78,
+      "seconds": 1.839880108134821
+    }
+  ],
+  "paired_counts": [
+    {
+      "status": "complete",
+      "width": 3,
+      "period": 5,
+      "paired_blocks": 1,
+      "seconds": 2.567889168858528e-05
+    },
+    {
+      "status": "complete",
+      "width": 4,
+      "period": 6,
+      "paired_blocks": 1,
+      "seconds": 1.246994361281395e-05
+    },
+    {
+      "status": "complete",
+      "width": 5,
+      "period": 13,
+      "paired_blocks": 2,
+      "seconds": 1.1617084965109825e-05
+    },
+    {
+      "status": "complete",
+      "width": 6,
+      "period": 14,
+      "paired_blocks": 2,
+      "seconds": 1.0154908522963524e-05
+    },
+    {
+      "status": "complete",
+      "width": 7,
+      "period": 28,
+      "paired_blocks": 4,
+      "seconds": 1.8368009477853775e-05
+    },
+    {
+      "status": "complete",
+      "width": 8,
+      "period": 30,
+      "paired_blocks": 4,
+      "seconds": 1.9419007003307343e-05
+    },
+    {
+      "status": "complete",
+      "width": 9,
+      "period": 31,
+      "paired_blocks": 4,
+      "seconds": 2.0551960915327072e-05
+    },
+    {
+      "status": "complete",
+      "width": 10,
+      "period": 32,
+      "paired_blocks": 4,
+      "seconds": 2.316501922905445e-05
+    },
+    {
+      "status": "complete",
+      "width": 11,
+      "period": 64,
+      "paired_blocks": 8,
+      "seconds": 4.7721900045871735e-05
+    },
+    {
+      "status": "complete",
+      "width": 12,
+      "period": 34,
+      "paired_blocks": 4,
+      "seconds": 2.663908526301384e-05
+    },
+    {
+      "status": "complete",
+      "width": 13,
+      "period": 129,
+      "paired_blocks": 16,
+      "seconds": 0.00011524418368935585
+    },
+    {
+      "status": "complete",
+      "width": 14,
+      "period": 198,
+      "paired_blocks": 24,
+      "seconds": 0.00017241016030311584
+    },
+    {
+      "status": "complete",
+      "width": 15,
+      "period": 225,
+      "paired_blocks": 28,
+      "seconds": 0.000206502852961421
+    },
+    {
+      "status": "complete",
+      "width": 16,
+      "period": 466,
+      "paired_blocks": 56,
+      "seconds": 0.0004288989584892988
+    },
+    {
+      "status": "complete",
+      "width": 17,
+      "period": 467,
+      "paired_blocks": 56,
+      "seconds": 0.0004758590366691351
+    },
+    {
+      "status": "complete",
+      "width": 18,
+      "period": 468,
+      "paired_blocks": 56,
+      "seconds": 0.0005035409703850746
+    },
+    {
+      "status": "complete",
+      "width": 19,
+      "period": 936,
+      "paired_blocks": 112,
+      "seconds": 0.0010242790449410677
+    },
+    {
+      "status": "complete",
+      "width": 20,
+      "period": 470,
+      "paired_blocks": 56,
+      "seconds": 0.0005579430144280195
+    },
+    {
+      "status": "complete",
+      "width": 21,
+      "period": 1874,
+      "paired_blocks": 224,
+      "seconds": 0.002231523161754012
+    },
+    {
+      "status": "complete",
+      "width": 22,
+      "period": 940,
+      "paired_blocks": 112,
+      "seconds": 0.0011833091266453266
+    },
+    {
+      "status": "complete",
+      "width": 23,
+      "period": 1875,
+      "paired_blocks": 224,
+      "seconds": 0.0025172261521220207
+    },
+    {
+      "status": "complete",
+      "width": 24,
+      "period": 942,
+      "paired_blocks": 112,
+      "seconds": 0.0013027989771217108
+    },
+    {
+      "status": "complete",
+      "width": 25,
+      "period": 3753,
+      "paired_blocks": 448,
+      "seconds": 0.005342896096408367
+    },
+    {
+      "status": "complete",
+      "width": 26,
+      "period": 4692,
+      "paired_blocks": 560,
+      "seconds": 0.006920151878148317
+    },
+    {
+      "status": "complete",
+      "width": 27,
+      "period": 5634,
+      "paired_blocks": 672,
+      "seconds": 0.01832133810967207
+    },
+    {
+      "status": "complete",
+      "width": 28,
+      "period": 7520,
+      "paired_blocks": 896,
+      "seconds": 0.011651465203613043
+    },
+    {
+      "status": "complete",
+      "width": 29,
+      "period": 11279,
+      "paired_blocks": 1344,
+      "seconds": 0.01812888798303902
+    },
+    {
+      "status": "complete",
+      "width": 30,
+      "period": 4702,
+      "paired_blocks": 560,
+      "seconds": 0.007859802804887295
+    },
+    {
+      "status": "block_limit",
+      "width": 31,
+      "partial_sweeps": 41851,
+      "paired_blocks": 5000,
+      "seconds": 0.08396020298823714
+    },
+    {
+      "status": "block_limit",
+      "width": 35,
+      "partial_sweeps": 41873,
+      "paired_blocks": 5000,
+      "seconds": 0.09070982690900564
+    },
+    {
+      "status": "block_limit",
+      "width": 50,
+      "partial_sweeps": 41966,
+      "paired_blocks": 5000,
+      "seconds": 0.12191659491509199
+    }
+  ]
+}
