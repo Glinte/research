@@ -18,3 +18,5 @@ git submodule update --init --recursive
 ## Projects
 
 - [snaperz-p12](https://github.com/Glinte/snaperz-p12)
+- [snaperz-extenders](https://github.com/Glinte/snaperz-extenders): C++ simulator
+  and earlier research experiments.

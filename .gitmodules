@@ -1,3 +1,6 @@
 [submodule "snaperz-p12"]
 	path = snaperz-p12
 	url = https://github.com/Glinte/snaperz-p12.git
+[submodule "snaperz-extenders"]
+	path = snaperz-extenders
+	url = https://github.com/Glinte/snaperz-extenders.git
