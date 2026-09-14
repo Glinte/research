@@ -1,0 +1,37 @@
+{"excluded_root_specializations": [], "gates": 0, "min_mass": 3, "period": [1, 2], "returns": 2, "seconds": 3.1e-05, "status": "formula", "threshold_excess": 0, "variant": "asymptotic_threshold", "width": 3}
+{"excluded_root_specializations": [], "gates": 3, "min_mass": 4, "period": [1, 2], "returns": 2, "seconds": 3e-05, "status": "formula", "threshold_excess": 0, "variant": "asymptotic_threshold", "width": 4}
+{"excluded_root_specializations": [], "gates": 20, "min_mass": 5, "period": [1, 8], "returns": 4, "seconds": 4.3e-05, "status": "formula", "threshold_excess": 0, "variant": "asymptotic_threshold", "width": 5}
+{"excluded_root_specializations": [], "gates": 70, "min_mass": 9, "period": [2, 12], "returns": 8, "seconds": 8.5e-05, "status": "formula", "threshold_excess": 3, "variant": "asymptotic_threshold", "width": 6}
+{"excluded_root_specializations": [], "gates": 104, "min_mass": 8, "period": [2, 14], "returns": 8, "seconds": 9.6e-05, "status": "formula", "threshold_excess": 1, "variant": "asymptotic_threshold", "width": 7}
+{"excluded_root_specializations": [], "gates": 142, "min_mass": 9, "period": [2, 14], "returns": 8, "seconds": 0.000114, "status": "formula", "threshold_excess": 1, "variant": "asymptotic_threshold", "width": 8}
+{"excluded_root_specializations": [], "gates": 172, "min_mass": 9, "period": [1, 22], "returns": 8, "seconds": 0.000131, "status": "formula", "threshold_excess": 0, "variant": "asymptotic_threshold", "width": 9}
+{"excluded_root_specializations": [], "gates": 418, "min_mass": 23, "period": [2, 30], "returns": 16, "seconds": 0.000286, "status": "formula", "threshold_excess": 13, "variant": "asymptotic_threshold", "width": 10}
+{"excluded_root_specializations": [], "gates": 992, "min_mass": 22, "period": [4, 62], "returns": 32, "seconds": 0.000719, "status": "formula", "threshold_excess": 11, "variant": "asymptotic_threshold", "width": 11}
+{"gates": 361241, "min_mass": 11570, "returns": 10000, "seconds": 0.275322, "status": "return_limit", "variant": "asymptotic_threshold", "width": 12}
+{"excluded_root_specializations": [], "gates": 4648, "min_mass": 22, "period": [14, 224], "returns": 112, "seconds": 0.003238, "status": "formula", "threshold_excess": 9, "variant": "asymptotic_threshold", "width": 13}
+{"excluded_root_specializations": [], "gates": 2994, "min_mass": 41, "period": [5, 140], "returns": 64, "seconds": 0.002107, "status": "formula", "threshold_excess": 27, "variant": "asymptotic_threshold", "width": 14}
+{"gates": 529400, "min_mass": 6582, "returns": 10000, "seconds": 0.435696, "status": "return_limit", "variant": "asymptotic_threshold", "width": 15}
+{"gates": 589937, "min_mass": 4341, "returns": 10000, "seconds": 0.509748, "status": "return_limit", "variant": "asymptotic_threshold", "width": 16}
+{"excluded_root_specializations": [], "gates": 6412, "min_mass": 17, "period": [1, 450], "returns": 112, "seconds": 0.003637, "status": "formula", "threshold_excess": 0, "variant": "asymptotic_threshold", "width": 17}
+{"excluded_root_specializations": [], "gates": 13786, "min_mass": 451, "period": [2, 466], "returns": 224, "seconds": 0.008269, "status": "formula", "threshold_excess": 433, "variant": "asymptotic_threshold", "width": 18}
+{"excluded_root_specializations": [], "gates": 29504, "min_mass": 450, "period": [4, 906], "returns": 448, "seconds": 0.028945, "status": "formula", "threshold_excess": 431, "variant": "asymptotic_threshold", "width": 19}
+{"gates": 701909, "min_mass": 9603, "returns": 10000, "seconds": 0.445788, "status": "return_limit", "variant": "asymptotic_threshold", "width": 20}
+{"gates": 745424, "min_mass": 446, "returns": 10000, "seconds": 0.490657, "status": "return_limit", "variant": "asymptotic_threshold", "width": 21}
+{"gates": 789083, "min_mass": 10943, "returns": 10000, "seconds": 0.544068, "status": "return_limit", "variant": "asymptotic_threshold", "width": 22}
+{"gates": 832880, "min_mass": 9122, "returns": 10000, "seconds": 0.59938, "status": "return_limit", "variant": "asymptotic_threshold", "width": 23}
+{"gates": 876977, "min_mass": 6097, "returns": 10000, "seconds": 0.659106, "status": "return_limit", "variant": "asymptotic_threshold", "width": 24}
+{"gates": 921216, "min_mass": 444, "returns": 10000, "seconds": 0.68217, "status": "return_limit", "variant": "asymptotic_threshold", "width": 25}
+{"gates": 965430, "min_mass": 9761, "returns": 10000, "seconds": 0.738899, "status": "return_limit", "variant": "asymptotic_threshold", "width": 26}
+{"gates": 1009664, "min_mass": 6428, "returns": 10000, "seconds": 0.800031, "status": "return_limit", "variant": "asymptotic_threshold", "width": 27}
+{"gates": 1054475, "min_mass": 8799, "returns": 10000, "seconds": 0.824153, "status": "return_limit", "variant": "asymptotic_threshold", "width": 28}
+{"gates": 1098536, "min_mass": 6421, "returns": 10000, "seconds": 0.880111, "status": "return_limit", "variant": "asymptotic_threshold", "width": 29}
+{"gates": 1144466, "min_mass": 7589, "returns": 10000, "seconds": 0.947763, "status": "return_limit", "variant": "asymptotic_threshold", "width": 30}
+{"gates": 1189520, "min_mass": 7256, "returns": 10000, "seconds": 0.972716, "status": "return_limit", "variant": "asymptotic_threshold", "width": 31}
+{"gates": 1234999, "min_mass": 8389, "returns": 10000, "seconds": 1.024591, "status": "return_limit", "variant": "asymptotic_threshold", "width": 32}
+{"gates": 1278260, "min_mass": 7644, "returns": 10000, "seconds": 1.144307, "status": "return_limit", "variant": "asymptotic_threshold", "width": 33}
+{"gates": 1324054, "min_mass": 7563, "returns": 10000, "seconds": 1.120794, "status": "return_limit", "variant": "asymptotic_threshold", "width": 34}
+{"gates": 1369648, "min_mass": 6391, "returns": 10000, "seconds": 1.185226, "status": "return_limit", "variant": "asymptotic_threshold", "width": 35}
+{"gates": 1600832, "min_mass": 7693, "returns": 10000, "seconds": 1.405719, "status": "return_limit", "variant": "asymptotic_threshold", "width": 40}
+{"gates": 1786292, "min_mass": 8059, "returns": 10000, "seconds": 1.654872, "status": "return_limit", "variant": "asymptotic_threshold", "width": 44}
+{"gates": 2070596, "min_mass": 7023, "returns": 10000, "seconds": 1.945491, "status": "return_limit", "variant": "asymptotic_threshold", "width": 50}
+{"gates": 2592760, "min_mass": 41531, "returns": 10000, "seconds": 1.588982, "status": "return_limit", "variant": "asymptotic_threshold", "width": 65}
