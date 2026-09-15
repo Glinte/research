@@ -6,6 +6,10 @@ substitute for significant progress on this objective. The front/barrier
 branch below is historical work, not the current primary target. It has
 no demonstrated counting-time consequence.
 
+**User direction, 15 September 2026:** keep the research internal. Outreach
+was declined and its draft deleted. Do not make external review the next
+research step unless the user changes this preference.
+
 ## Latest: arithmetic induction and its evaluation cost
 
 The [completed induction attempt](arithmetic-induction-closure.md) unifies
@@ -192,19 +196,19 @@ structural branch has no demonstrated subexponential counting consequence.
 contain the guarded-swap factorization and failed rotating-frame approach.
 Do not propose those as new. The bounded check of four other/natural
 ordinary-whirling encodings rejects every order/direction choice at n=3;
-all share the same five-state diagram. Ask an outside specialist about
-the precise guarded/lazy variant if pursuing recognition. Further internal
+all share the same five-state diagram. The precise guarded/lazy variant
+remains unidentified with a published model. Further internal
 work needs a new identity or representation, not another generic whirling
 or defect-density experiment. See [Round 53](round53.md).
 
-**External review remains pending.** The
+**Reference packet; outreach declined.** The
 [review packet](review/README.md) isolates the exact Catalan permutation,
 its counting target, and selected arguments. A definition-level comparison
 finds a specific difference from ordinary cumulative-coordinate whirling;
-it does not exclude other encodings. Obtain a specialist's identification,
-reference, or proof correction before interpreting the sequence of failed
-templates as evidence of frontier hardness. Materials and an unsent inquiry
-are prepared; no external review has yet occurred. The supplied long
+it does not exclude other encodings. The materials remain available for
+internal research; the outreach draft has been deleted. No external review
+has occurred, and failed templates alone do not establish novelty or
+general hardness. The supplied long
 overview is [reconciled with later rounds](review/ledger-reconciliation.md),
 including the finite length-69 result and the remaining all-width gaps.
 

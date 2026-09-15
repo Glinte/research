@@ -1,6 +1,7 @@
 # Snaperz recognition and proof-review packet
 
-Prepared 14 September 2026 with AI assistance. **External review is pending.**
+Prepared 14 September 2026 with AI assistance. **Research remains internal;
+outreach was declined on 15 September 2026.** No external review has occurred.
 The packet makes no claim of established novelty or general hardness.
 
 Start with [the problem statement](problem.md). It defines the entire finite
@@ -44,6 +45,4 @@ for these small checks. Provenance references to numbered research rounds
 identify longer source documents; those documents and large historical
 experiments are not bundled.
 
-A useful reviewer response can be one existing-model identification, a
-reference with matching hypotheses, or a counterexample to one stated
-argument. Reviewing every historical experiment is not the initial request.
+The packet is retained as technical reference material for internal research.

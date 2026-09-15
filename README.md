@@ -78,15 +78,15 @@ open; it has been independently reconstructed here through width 250,000.
 
 The [independent-review packet](review/README.md) states the exact problem,
 compares relevant literature, and supplies selected proofs and a standalone
-checker. External expert review is pending. A [shareable archive](review/snaperz-review.zip)
-and [unsent outreach draft](review/outreach.md) are prepared; the packet
-does not establish novelty or general hardness.
+checker. The user has chosen to keep the research internal; outreach is
+not planned. The [archive](review/snaperz-review.zip) retains the technical
+reference material. The packet does not establish novelty or general hardness.
 
 [Round 53](round53.md) recovers the older guarded/lazy-winching analysis
 that the initial review packet missed. Four specified ordinary-whirling
 encodings fail at length three for every coordinate order and choice of
 forward/inverse directions. They share one five-state obstruction. The
-outreach question now concerns the already-known guarded modification;
+remaining recognition question concerns the already-known guarded modification;
 this test supplies no new counting algorithm.
 
 `notes.md` preserves the supplied rounds 1–34 ledger. Earlier experiment

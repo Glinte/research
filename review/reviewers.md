@@ -1,6 +1,8 @@
-# Potential independent reviewers
+# Archived reviewer shortlist
 
-No one on this list has been contacted. These are proposed matches based
+The user declined outreach on 15 September 2026. This historical shortlist
+is retained for its research references, not as an active contact plan.
+No one on this list has been contacted. These were proposed matches based
 on public research sources checked on 14 September 2026, not statements
 about availability, interest, or willingness to review.
 
@@ -10,13 +12,6 @@ about availability, interest, or willingness to review.
 | **Nathan Williams** | His [research page](https://personal.utdallas.edu/~nxw170830/index.html) lists work on promotion/rowmotion, Catalan combinatorics, and inversion of sweep maps. | Check whether a known Catalan encoding or local action matches the cycle fingerprints. |
 | **Sebastian Haslebacher** | Author of [the ICALP 2025 ARRIVAL algorithm](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2025.95); its [published HTML](https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.95/LIPIcs.ICALP.2025.95.html) lists `sebastian.haslebacher@inf.ethz.ch`. | Check the marked-edge counting reduction and the treewidth-dependent implication, if that route remains relevant. |
 
-The recommendation is an inference from those publications. Propp provides
-the most direct overlap with both recognition and the present rotor
-arguments. The inquiry should mention the existing guarded/lazy-winching
-factorization and failed ordinary-winching comparisons. Start with one
-short inquiry and `problem.md`; make the proof
-appendix available without requiring a full audit. A suggested unsent
-message is in [outreach.md](outreach.md).
-
-This shortlist and the outreach draft are working materials alongside
-the shareable packet, and are excluded from its ZIP archive.
+The original recommendations were inferences from those publications.
+The outreach draft has been deleted. This historical shortlist is excluded
+from the packet's ZIP archive.
