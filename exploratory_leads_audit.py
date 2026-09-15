@@ -5,8 +5,10 @@ from time import perf_counter
 
 from exploratory_leads import (
     GateTables, driven_inverse_front, explicit_cycle, family_cycle,
-    mixed_sweep, order_audit, reduced_negative_family_count, subset_atlas,
+    mixed_sweep, order_audit, reduced_negative_family_count, signed_family_step,
+    subset_atlas,
 )
+from arithmetic_return_family import work_ledger
 
 
 def emit(record):
@@ -47,8 +49,25 @@ def main():
             emit(result)
 
     for width, d, amount in ((3, 4, 2), (64, 64, 56), (100, 100, 90),
+                              (100, 2**100, 90),
                               (1000000, 10**80 + 31, 999992)):
-        emit(reduced_negative_family_count(width, d, amount))
+        result = reduced_negative_family_count(width, d, amount)
+        if width <= 100 and d <= 1000:
+            root = (width,) + (0,) * (width - 1)
+            state, duration, work = root, 0, work_ledger()
+            for steps in range(1, 10001):
+                duration += state[0] + d - amount
+                state = signed_family_step(state, d, -amount, work)
+                if state == root:
+                    break
+            else:
+                raise AssertionError("literal modified-family control exceeded its budget")
+            assert duration == result["weighted_root_period"]
+            assert steps == result["statistics"]["family_states_visited"]
+            result["full_width_verification"] = {
+                "period_and_weight_agree": True, "family_steps": steps,
+                "gate_evaluations": work["gate_evaluations"]}
+        emit(result)
 
     for d, q in ((0, 2), (4, -2)):
         result = family_cycle(3, d, q)

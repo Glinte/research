@@ -43,6 +43,15 @@ def test_constructive_order_conjugacy_on_every_small_catalan_state(width):
                 mixed_sweep(state, order=order), word)
 
 
+def test_reordered_midpoint_requires_the_conjugacy_for_physical_observables():
+    state = (4, 0, 0, 0)
+    order = (2, 1, 0)
+    for _ in range(3):
+        state = mixed_sweep(state, order=order)
+    assert state == (1, 2, 1, 0)
+    assert apply_word(state, order_conjugator(order)) == (1, 1, 1, 1)
+
+
 @pytest.mark.parametrize("d", range(8))
 def test_parameter_uniform_zero_and_one_exponent_reductions(d):
     rng = Random(d)
