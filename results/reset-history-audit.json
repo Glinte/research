@@ -1,0 +1,614 @@
+{
+  "status": "conditional physical temporal relations, not canonical closure",
+  "multiscale_example": {
+    "history": {
+      "payload_runs": [
+        [
+          2,
+          1000000000000000000000000000000
+        ],
+        [
+          7,
+          1000000000000000000000000000001
+        ]
+      ],
+      "repetitions": 1000000000000000000000000000003,
+      "period_intervals": 2000000000000000000000000000001,
+      "period_time": 11000000000000000000000000000008,
+      "length": 11000000000000000000000000000041000000000000000000000000000024,
+      "stored_runs": 2
+    },
+    "choice_runs": [
+      [
+        0,
+        1000000000000000000000000000000
+      ],
+      [
+        1,
+        1000000000000000000000000000001
+      ]
+    ],
+    "initial_three_cells": [
+      1,
+      2,
+      2
+    ],
+    "stored_runs": 4
+  },
+  "checked_probes": [
+    {
+      "time": 0,
+      "state": [
+        1,
+        2,
+        2
+      ],
+      "flux": 1,
+      "fourth_demand": null
+    },
+    {
+      "time": 1,
+      "state": [
+        3,
+        0,
+        1
+      ],
+      "flux": 0,
+      "fourth_demand": null
+    },
+    {
+      "time": 2,
+      "state": [
+        2,
+        2,
+        0
+      ],
+      "flux": 0,
+      "fourth_demand": 0
+    },
+    {
+      "time": 2999999999999999999999999999999,
+      "state": [
+        2,
+        7,
+        0
+      ],
+      "flux": 0,
+      "fourth_demand": 0
+    },
+    {
+      "time": 3000000000000000000000000000000,
+      "state": [
+        1,
+        7,
+        1
+      ],
+      "flux": -5,
+      "fourth_demand": 5
+    },
+    {
+      "time": 11000000000000000000000000000007,
+      "state": [
+        2,
+        2,
+        2
+      ],
+      "flux": 1,
+      "fourth_demand": null
+    },
+    {
+      "time": 11000000000000000000000000000008,
+      "state": [
+        1,
+        2,
+        2
+      ],
+      "flux": 1,
+      "fourth_demand": null
+    },
+    {
+      "time": 11000000000000000000000000000041000000000000000000000000000023,
+      "state": [
+        2,
+        2,
+        2
+      ],
+      "flux": 1,
+      "fourth_demand": null
+    }
+  ],
+  "four_column_multiscale": {
+    "height_runs": [
+      [
+        5,
+        1000000000000000000000000000000
+      ],
+      [
+        7,
+        1000000000000000000000000000001
+      ]
+    ],
+    "repetitions": 1000000000000000000000000000003,
+    "period_time": 16000000000000000000000000000009,
+    "length": 16000000000000000000000000000057000000000000000000000000000027,
+    "stored_runs": 2,
+    "fifth_parity_compatible": true,
+    "closed_five_mass": null
+  },
+  "terminal_five_cell_closure": {
+    "height_runs": [
+      [
+        1000000000000000000000000000000,
+        1
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "repetitions": 1000000000000000000000000000003,
+    "period_time": 1000000000000000000000000000008,
+    "length": 1000000000000000000000000000011000000000000000000000000000024,
+    "stored_runs": 2,
+    "fifth_parity_compatible": true,
+    "closed_five_mass": 1000000000000000000000000000000
+  },
+  "canonical_window_certificate": {
+    "status": "universal_for_canonical_width_at_least_nine",
+    "proof": "sound eight-zero interval certificate plus within-return identity",
+    "windows": [
+      {
+        "section_phase": 0,
+        "physical_prefix_intervals": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "fifth_cell_entrance": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "window_kind": "RFRFF"
+      },
+      {
+        "section_phase": 4,
+        "physical_prefix_intervals": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "fifth_cell_entrance": [
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "window_kind": "FFRFR"
+      }
+    ]
+  },
+  "canonical_audit": [
+    {
+      "width": 4,
+      "status": "verified_literal_lap",
+      "period": 6,
+      "reset_intervals": 2,
+      "payload_runs": 2,
+      "active_choices": 1,
+      "carry_choices": 0,
+      "split_choices": 1,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 5,
+      "status": "verified_literal_lap",
+      "period": 13,
+      "reset_intervals": 4,
+      "payload_runs": 4,
+      "active_choices": 2,
+      "carry_choices": 0,
+      "split_choices": 2,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 6,
+      "status": "verified_literal_lap",
+      "period": 14,
+      "reset_intervals": 4,
+      "payload_runs": 4,
+      "active_choices": 2,
+      "carry_choices": 0,
+      "split_choices": 2,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 7,
+      "status": "verified_literal_lap",
+      "period": 28,
+      "reset_intervals": 8,
+      "payload_runs": 8,
+      "active_choices": 4,
+      "carry_choices": 0,
+      "split_choices": 4,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 8,
+      "status": "verified_literal_lap",
+      "period": 30,
+      "reset_intervals": 8,
+      "payload_runs": 8,
+      "active_choices": 4,
+      "carry_choices": 0,
+      "split_choices": 4,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 9,
+      "status": "verified_literal_lap",
+      "period": 31,
+      "reset_intervals": 8,
+      "payload_runs": 8,
+      "active_choices": 4,
+      "carry_choices": 0,
+      "split_choices": 4,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 10,
+      "status": "verified_literal_lap",
+      "period": 32,
+      "reset_intervals": 8,
+      "payload_runs": 8,
+      "active_choices": 4,
+      "carry_choices": 0,
+      "split_choices": 4,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 11,
+      "status": "verified_literal_lap",
+      "period": 64,
+      "reset_intervals": 16,
+      "payload_runs": 16,
+      "active_choices": 8,
+      "carry_choices": 0,
+      "split_choices": 8,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 12,
+      "status": "verified_literal_lap",
+      "period": 34,
+      "reset_intervals": 8,
+      "payload_runs": 8,
+      "active_choices": 4,
+      "carry_choices": 0,
+      "split_choices": 4,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 13,
+      "status": "verified_literal_lap",
+      "period": 129,
+      "reset_intervals": 32,
+      "payload_runs": 32,
+      "active_choices": 16,
+      "carry_choices": 0,
+      "split_choices": 16,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 14,
+      "status": "verified_literal_lap",
+      "period": 198,
+      "reset_intervals": 48,
+      "payload_runs": 48,
+      "active_choices": 24,
+      "carry_choices": 0,
+      "split_choices": 24,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 15,
+      "status": "verified_literal_lap",
+      "period": 225,
+      "reset_intervals": 56,
+      "payload_runs": 56,
+      "active_choices": 28,
+      "carry_choices": 0,
+      "split_choices": 28,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    },
+    {
+      "width": 16,
+      "status": "verified_literal_lap",
+      "period": 466,
+      "reset_intervals": 112,
+      "payload_runs": 112,
+      "active_choices": 56,
+      "carry_choices": 0,
+      "split_choices": 56,
+      "active_choice_runs": 1,
+      "scope": "history extracted by enumeration; not a fast canonical counter"
+    }
+  ],
+  "canonical_five_windows": [
+    {
+      "width": 6,
+      "status": "literal_window_audit",
+      "period": 14,
+      "patterns": {
+        "RFRFR": 1
+      },
+      "entrances": [
+        {
+          "prefix": [
+            1,
+            1
+          ],
+          "count": 1
+        }
+      ],
+      "guard_counterexamples": [],
+      "scope": "diagnostic literal pass; no sweep-count acceleration"
+    },
+    {
+      "width": 7,
+      "status": "literal_window_audit",
+      "period": 28,
+      "patterns": {
+        "FFRFR": 1,
+        "RFRFF": 1
+      },
+      "entrances": [
+        {
+          "prefix": [
+            3,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "prefix": [
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        }
+      ],
+      "guard_counterexamples": [],
+      "scope": "diagnostic literal pass; no sweep-count acceleration"
+    },
+    {
+      "width": 8,
+      "status": "literal_window_audit",
+      "period": 30,
+      "patterns": {
+        "FFRFR": 1,
+        "RFRFF": 1
+      },
+      "entrances": [
+        {
+          "prefix": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "count": 1
+        },
+        {
+          "prefix": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 1
+        }
+      ],
+      "guard_counterexamples": [],
+      "scope": "diagnostic literal pass; no sweep-count acceleration"
+    },
+    {
+      "width": 31,
+      "status": "literal_window_audit",
+      "period": 115318,
+      "patterns": {
+        "FFRFR": 3444,
+        "RFRFF": 3444
+      },
+      "entrances": [
+        {
+          "prefix": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "count": 3444
+        },
+        {
+          "prefix": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 3444
+        }
+      ],
+      "guard_counterexamples": [],
+      "scope": "diagnostic literal pass; no sweep-count acceleration"
+    },
+    {
+      "width": 35,
+      "status": "literal_window_audit",
+      "period": 201661,
+      "patterns": {
+        "FFRFR": 6020,
+        "RFRFF": 6020
+      },
+      "entrances": [
+        {
+          "prefix": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "count": 6020
+        },
+        {
+          "prefix": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 6020
+        }
+      ],
+      "guard_counterexamples": [],
+      "scope": "diagnostic literal pass; no sweep-count acceleration"
+    },
+    {
+      "width": 50,
+      "status": "literal_window_audit",
+      "period": 439822,
+      "patterns": {
+        "FFRFR": 13104,
+        "RFRFF": 13104
+      },
+      "entrances": [
+        {
+          "prefix": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "count": 13104
+        },
+        {
+          "prefix": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "count": 13104
+        }
+      ],
+      "guard_counterexamples": [],
+      "scope": "diagnostic literal pass; no sweep-count acceleration"
+    }
+  ]
+}
