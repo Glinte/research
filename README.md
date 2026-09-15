@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [arithmetic induction attempt](arithmetic-induction-closure.md)
+The latest [exploratory batch](exploratory-leads.md) tests guarded gates,
+gate directions and signed arithmetic parameters. A right-padding identity
+gives an actual subexponential weighted counter for a modified family with
+inverse sweep powers and mass equal to width. A simple attempted transfer
+to the original positive powers fails a small counterexample. An explicit
+root-preserving conjugacy also permits arbitrary fixed gate orders, with
+midpoint decoding. Finite atlases show that small direction changes often
+lengthen the root cycle sharply. None of these results supplies the original
+canonical subexponential counter.
+
+The previous [arithmetic induction attempt](arithmetic-induction-closure.md)
 puts several canonical return maps in the common form F_(d,q)=P_d A^q E
 and certifies successive reductions through 16 removed coordinates for
 arbitrary suffixes. This is not an indefinitely repeatable reduction.

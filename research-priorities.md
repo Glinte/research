@@ -10,7 +10,31 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: arithmetic induction and its evaluation cost
+## Latest: exploratory leads and a modified family with real reduction
+
+The user requested experiments and play with leads. The
+[completed exploratory batch](exploratory-leads.md) finds the exact identity
+F_(d,-r,m+r) iota_r = iota_r F_(d,0,m), with
+iota_r(a,z)=(a+r,z,0^r). It preserves the formal weights and reduces a
+modified mass-equals-width root problem to an arbitrarily smaller
+dimension. Taking that dimension to be ceil(sqrt(n)) gives a genuine
+subexponential counter for this inverse-power family using explicitly
+constructed Catalan tables.
+
+This is a positive control for the desired mechanism, not a solution of
+the original dynamics. The tempting reflection (d,q)->(d+2q,-q) fails
+already at dimension three. The canonical F_(31,435) has no established
+transfer to the easy family. Other embeddings or identities would need
+their own proof and construction-cost bound.
+
+The batch also proves a cheap root-preserving conjugacy for every fixed
+gate ordering. The physical midpoint must be decoded through that
+conjugacy. Direction changes are different dynamics: finite exhaustive
+atlases show that the original forward update often has a much shorter
+root cycle than its perturbed versions. Those observations justify
+further exploratory comparisons, not an asymptotic conclusion.
+
+## Previous: arithmetic induction and its evaluation cost
 
 The [completed induction attempt](arithmetic-induction-closure.md) unifies
 the canonical reductions in F_(d,q)=P_d A^q E, with E(a,z)=J^a(0,z).
