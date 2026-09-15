@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [four parallel relaxations](parallel-relaxations.md) produce
+The latest [deep arithmetic transfer attempt](arithmetic-flux-attempt.md)
+constructs exact nested summaries and proves an all-width eight-zero
+first-return section. Completed canonical counts at L=31,35,50 still need
+almost one nested leaf per section return, and a new arbitrary-depth
+fixed-guard grammar obstruction explains that failure. A modular variant
+changes branches arithmetically but lies outside the canonical Catalan
+domain. The eight-zero induced map does not close under the tested next
+reductions. All 234 new focused tests pass; no subexponential canonical
+constructor has been obtained.
+
+The previous [four parallel relaxations](parallel-relaxations.md) produce
 exact short-cycle counting at growing width, arithmetic physical responses
 to guarded external drives, and two limitations on the tested routes.
 For period three, the all-state count has generating function

@@ -101,3 +101,12 @@ canonical traces are marked incomplete and produce no period claim.
 
     .venv/bin/python -m pytest -q test_arithmetic_grammar_obstruction.py
     .venv/bin/python arithmetic_grammar_obstruction.py > results/arithmetic-grammar-audit.jsonl
+
+The separate complete audit at L=31,35,50 records N=27552,48160,104832
+returns and exactly one saturated visit in each lap. All nonsaturated
+length-(L-1) windows are distinct. Using those exact visit counts, the
+proved binary grammar lower bounds are respectively 949,1458,2182 rules.
+These are representation lower bounds, not period bounds or lower bounds
+for every possible counting algorithm.
+
+    .venv/bin/python arithmetic_grammar_obstruction.py --widths 31 35 50 --max-returns 120000 > results/arithmetic-grammar-complete.jsonl

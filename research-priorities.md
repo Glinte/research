@@ -6,7 +6,32 @@ substitute for significant progress on this objective. The front/barrier
 branch below is historical work, not the current primary target. It has
 no demonstrated counting-time consequence.
 
-## Latest: four parallel relaxations
+## Latest: deep arithmetic transfer attempt
+
+The [deep attempt](arithmetic-flux-attempt.md) now includes complete
+canonical period and midpoint checks at L=31,35,50. Exact nested summaries
+compose guards, weights, and root markers in O(L) arithmetic, but their
+constructor builds almost one leaf per Q return in all three cases.
+The largest reused block has one return. An arbitrary-depth grammar
+obstruction now covers this fixed-guard construction, including its
+variable saturated-injection leaves. Stop tuning that constructor.
+
+An independently reviewed all-width theorem gives first return from
+(H,0^8,z), H>=9, to the same section after H+22 sweeps, reducing canonical
+states to C_(L-8). Two exact five-sweep suffix identities also have proved
+canonical entrance guards. The induced map differs from every power of
+the original map already in reduced dimension three, and natural next
+zero-prefix doublings fail at actual roots. This fixed-depth reduction
+does not yet control the cost of an iterated reduction.
+
+A modular branch-changing loop was proved but its whole domain violates
+the third Catalan prefix constraint. A surviving successor needs such an
+arithmetic branch-changing operation on canonical admissible states and
+a family closed under suffix composition, with a bound on construction
+and iteration cost. No such family was obtained. The original counting
+goal remains open; 234 focused tests validate the components and limits.
+
+## Previous: four parallel relaxations
 
 All four branches are [completed and compared](parallel-relaxations.md).
 The exact temporal-flux transfer now counts all fixed-t cycles at every
