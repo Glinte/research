@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [deep arithmetic transfer attempt](arithmetic-flux-attempt.md)
+The latest [arithmetic induction attempt](arithmetic-induction-closure.md)
+puts several canonical return maps in the common form F_(d,q)=P_d A^q E
+and certifies successive reductions through 16 removed coordinates for
+arbitrary suffixes. This is not an indefinitely repeatable reduction.
+Its explicit evaluator still executes exactly p_L-1 sweeps per period
+when at least three coordinates remain. Two natural next-family
+extensions fail exact counterexamples; a large-exponent table variant
+pays exponential remaining state space. All 37 new focused tests and
+nine independent canonical period/midpoint audits pass. No subexponential
+canonical constructor has been obtained.
+
+The previous [deep arithmetic transfer attempt](arithmetic-flux-attempt.md)
 constructs exact nested summaries and proves an all-width eight-zero
 first-return section. Completed canonical counts at L=31,35,50 still need
 almost one nested leaf per section return, and a new arbitrary-depth

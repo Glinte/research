@@ -6,7 +6,36 @@ substitute for significant progress on this objective. The front/barrier
 branch below is historical work, not the current primary target. It has
 no demonstrated counting-time consequence.
 
-## Latest: deep arithmetic transfer attempt
+## Latest: arithmetic induction and its evaluation cost
+
+The [completed induction attempt](arithmetic-induction-closure.md) unifies
+the canonical reductions in F_(d,q)=P_d A^q E, with E(a,z)=J^a(0,z).
+Finite arbitrary-suffix certificates prove the chain
+F_(3,1) -> F_(5,0) -> F_(15,15) -> F_(31,435), removing a total of
+16 coordinates. The last parameters overlap the older sixteen-cell
+renormalization; the added result is a reusable normal form and verified
+reduction procedure, not a newly discovered standalone sixteen-cell map.
+
+The original asymptotic requirement is still unmet. The current evaluator
+executes exactly p_L-1 sweeps during the period pass, for remaining
+dimension at least three. Fewer family steps do not remove that cost.
+An explicit-state powering variant handles enormous exponents but costs
+the full Catalan state space of the remaining dimension.
+
+The next uniform zero-prefix weight fails on two admissible states with
+the same head. Allowing a state-dependent exponent also gives incorrect
+endpoints. A bounded search of 64 further zero prefixes finds no new
+certificate; its interval failures and resource limits do not prove that
+no such section exists.
+
+Stop treating additional fixed-depth reductions as an asymptotic result.
+A continuation must preserve richer endpoint information or find a
+different shrinking section, while controlling the construction and
+evaluation of the residual sweep powers. Reduction to o(L) coordinates
+could make a finite-state terminal solver useful, but no cheap sequence
+of reductions or midpoint reconstruction has been proved.
+
+## Previous: deep arithmetic transfer attempt
 
 The [deep attempt](arithmetic-flux-attempt.md) now includes complete
 canonical period and midpoint checks at L=31,35,50. Exact nested summaries
