@@ -1,0 +1,15 @@
+{"stage": "built", "n": 14, "order": "forward", "period": 198, "epsilon": 0, "pulses": 185, "enumeration_seconds": 0.00017073797062039375, "construction_seconds": 0.0020361801143735647, "trie_nodes": 1169, "weighted": {"nodes": 323, "edges": 483, "cardinality": 198, "minimum": 0, "maximum": 197, "minimizers": 1}, "membership": {"nodes": 300, "edges": 440, "cardinality": 198, "minimum": 0, "maximum": 0, "minimizers": 198}}
+{"stage": "gate", "gate": 12, "allocated_nodes_before_gc": 503, "retained_nodes": 503, "current_nodes": 323}
+{"stage": "gate", "gate": 11, "allocated_nodes_before_gc": 735, "retained_nodes": 576, "current_nodes": 323}
+{"stage": "gate", "gate": 10, "allocated_nodes_before_gc": 809, "retained_nodes": 566, "current_nodes": 323}
+{"stage": "gate", "gate": 9, "allocated_nodes_before_gc": 737, "retained_nodes": 515, "current_nodes": 323}
+{"stage": "gate", "gate": 8, "allocated_nodes_before_gc": 607, "retained_nodes": 450, "current_nodes": 323}
+{"stage": "gate", "gate": 7, "allocated_nodes_before_gc": 499, "retained_nodes": 445, "current_nodes": 323}
+{"stage": "gate", "gate": 6, "allocated_nodes_before_gc": 501, "retained_nodes": 435, "current_nodes": 323}
+{"stage": "gate", "gate": 5, "allocated_nodes_before_gc": 492, "retained_nodes": 401, "current_nodes": 323}
+{"stage": "gate", "gate": 4, "allocated_nodes_before_gc": 441, "retained_nodes": 375, "current_nodes": 323}
+{"stage": "gate", "gate": 3, "allocated_nodes_before_gc": 406, "retained_nodes": 365, "current_nodes": 323}
+{"stage": "gate", "gate": 2, "allocated_nodes_before_gc": 388, "retained_nodes": 351, "current_nodes": 323}
+{"stage": "gate", "gate": 1, "allocated_nodes_before_gc": 364, "retained_nodes": 337, "current_nodes": 323}
+{"stage": "gate", "gate": 0, "allocated_nodes_before_gc": 337, "retained_nodes": 324, "current_nodes": 323}
+{"stage": "verified", "verified": true, "verification_seconds": 0.008744773920625448, "max_allocated_nodes": 809, "max_current_nodes": 323}

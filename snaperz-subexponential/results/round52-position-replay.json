@@ -1,0 +1,34 @@
+{
+  "export_sha256": "b6c9ad9a2c006024189801cefa12d927474a1f19fa987ad8eec9f76806048ed3",
+  "partial_wirings": 706,
+  "independent_complete_replays": 60546,
+  "all_pass_first_four_gates_and_fail_fifth": true,
+  "failure_reasons": {
+    "wrong data or control bits": 57838,
+    "wrong milestone": 2708
+  },
+  "scratch_prefixes": {
+    "00000": 32112,
+    "00001": 8748,
+    "00010": 1044,
+    "00011": 2916,
+    "00100": 324,
+    "00101": 360,
+    "00110": 1044,
+    "00111": 4122,
+    "01000": 342,
+    "01010": 1632,
+    "01011": 1242,
+    "01100": 972,
+    "01110": 1044,
+    "01111": 4644
+  },
+  "partial_wirings_by_unassigned_ports": {
+    "0": 156,
+    "1": 320,
+    "2": 206,
+    "3": 20,
+    "4": 4
+  },
+  "elapsed_seconds": 2.1171006618533283
+}

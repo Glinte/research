@@ -1,0 +1,167 @@
+{
+  "tests": "208 passed in 13.41s",
+  "certificates": [
+    {
+      "path": "certificates/round39-L10.json",
+      "n": 10,
+      "verified": true,
+      "period": 32,
+      "epsilon": 0,
+      "pulses": 23
+    },
+    {
+      "path": "certificates/round39-L12.json",
+      "n": 12,
+      "verified": true,
+      "period": 34,
+      "epsilon": 1,
+      "pulses": 57
+    },
+    {
+      "path": "certificates/round39-L14.json",
+      "n": 14,
+      "verified": true,
+      "period": 198,
+      "epsilon": 0,
+      "pulses": 185
+    },
+    {
+      "path": "certificates/round39-L6.json",
+      "n": 6,
+      "verified": true,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23
+    },
+    {
+      "path": "certificates/round39-L8.json",
+      "n": 8,
+      "verified": true,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23
+    }
+  ],
+  "cases": [
+    {
+      "source": "results/round39-local.jsonl",
+      "name": "local-6-30",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-local.jsonl",
+      "name": "local-8-6",
+      "process_status": "ok",
+      "final_stage": "stalled"
+    },
+    {
+      "source": "results/round39-local.jsonl",
+      "name": "local-8-150",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-modular.jsonl",
+      "name": "modular-12",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-modular.jsonl",
+      "name": "modular-14",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-modular.jsonl",
+      "name": "modular-16",
+      "process_status": "timeout",
+      "final_stage": "domain"
+    },
+    {
+      "source": "results/round39-shortlist.jsonl",
+      "name": "shortlist-6",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-shortlist.jsonl",
+      "name": "shortlist-8",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-shortlist.jsonl",
+      "name": "shortlist-10",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-shortlist.jsonl",
+      "name": "shortlist-12",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-shortlist.jsonl",
+      "name": "shortlist-14",
+      "process_status": "timeout",
+      "final_stage": "shortlist"
+    },
+    {
+      "source": "results/round39-shortlist.jsonl",
+      "name": "shortlist-16",
+      "process_status": "timeout",
+      "final_stage": "domain"
+    },
+    {
+      "source": "results/round39-wide.jsonl",
+      "name": "wide-14",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-wide.jsonl",
+      "name": "wide-16",
+      "process_status": "timeout",
+      "final_stage": "domain"
+    },
+    {
+      "source": "results/round39-windows.jsonl",
+      "name": "window-6-400",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-windows.jsonl",
+      "name": "window-8-400",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-windows.jsonl",
+      "name": "window-10-600",
+      "process_status": "ok",
+      "final_stage": "stalled"
+    },
+    {
+      "source": "results/round39-windows.jsonl",
+      "name": "window-10-1200",
+      "process_status": "ok",
+      "final_stage": "solved"
+    },
+    {
+      "source": "results/round39-windows.jsonl",
+      "name": "window-12-600",
+      "process_status": "ok",
+      "final_stage": "stalled"
+    },
+    {
+      "source": "results/round39-windows.jsonl",
+      "name": "window-12-1200",
+      "process_status": "timeout",
+      "final_stage": "domain"
+    }
+  ]
+}

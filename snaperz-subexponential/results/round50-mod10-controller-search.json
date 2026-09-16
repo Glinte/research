@@ -1,0 +1,24 @@
+{
+  "bound": 3,
+  "auxiliary_switches": 1,
+  "potential_modulus": 10,
+  "potential_assignments_examined": 100000,
+  "compatible_potential_assignments": 1949,
+  "candidate_multiplicity": 231438,
+  "distinct_wirings": 215178,
+  "survivors_after_each_check": [
+    215178,
+    4123,
+    2479,
+    2479,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "solutions": [],
+  "scope": "Only graphs admitting the specified mod-10 potential"
+}

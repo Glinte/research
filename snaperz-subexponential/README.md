@@ -1,0 +1,279 @@
+# Snaperz subexponential counting
+
+The objective is to compute the exact physical pulse count from the length in
+`exp(o(L))` time. No such algorithm has been established.
+
+The latest [exploratory batch](exploratory-leads.md) tests guarded gates,
+gate directions and signed arithmetic parameters. A right-padding identity
+gives an actual subexponential weighted counter for a modified family with
+inverse sweep powers and mass equal to width. A simple attempted transfer
+to the original positive powers fails a small counterexample. An explicit
+root-preserving conjugacy also permits arbitrary fixed gate orders, with
+midpoint decoding. Finite atlases show that small direction changes often
+lengthen the root cycle sharply. None of these results supplies the original
+canonical subexponential counter.
+
+The previous [arithmetic induction attempt](arithmetic-induction-closure.md)
+puts several canonical return maps in the common form F_(d,q)=P_d A^q E
+and certifies successive reductions through 16 removed coordinates for
+arbitrary suffixes. This is not an indefinitely repeatable reduction.
+Its explicit evaluator still executes exactly p_L-1 sweeps per period
+when at least three coordinates remain. Two natural next-family
+extensions fail exact counterexamples; a large-exponent table variant
+pays exponential remaining state space. All 37 new focused tests and
+nine independent canonical period/midpoint audits pass. No subexponential
+canonical constructor has been obtained.
+
+The previous [deep arithmetic transfer attempt](arithmetic-flux-attempt.md)
+constructs exact nested summaries and proves an all-width eight-zero
+first-return section. Completed canonical counts at L=31,35,50 still need
+almost one nested leaf per section return, and a new arbitrary-depth
+fixed-guard grammar obstruction explains that failure. A modular variant
+changes branches arithmetically but lies outside the canonical Catalan
+domain. The eight-zero induced map does not close under the tested next
+reductions. All 234 new focused tests pass; no subexponential canonical
+constructor has been obtained.
+
+The previous [four parallel relaxations](parallel-relaxations.md) produce
+exact short-cycle counting at growing width, arithmetic physical responses
+to guarded external drives, and two limitations on the tested routes.
+For period three, the all-state count has generating function
+(1-z^2)/(1-z-3z^4). Cheap prefix abstractions provably leave wide period
+bounds, and the current flat affine-repeat template can save only a
+polynomial factor near mass=width. All 149 new focused tests pass. None
+of these results selects and counts the canonical orbit subexponentially.
+
+The previous [arithmetic return attempt](weighted-return-variants.md) tries
+three variants: a symbolic large-mass branch, guarded affine repeats, and
+residue-class certification. At width 12 and mass M=518q+260, q>=0, it
+certifies the primitive period 105672q^2+108744q+27810 and the midpoint
+using 480 single returns and four arithmetic repeats. A separate checker
+verifies the infinite-family certificate; 98 focused tests pass. This
+family contains no canonical M=width instance. All 36 canonical benchmark
+cases produce zero guarded-loop jumps, so there is no demonstrated
+canonical acceleration or subexponential bound.
+
+The previous [direct counting attempt](spacetime-counting.md) implements the
+whole pulse counter using parallel gate layers and memoized space–time
+blocks. It passes 91 tests, but its cache necessarily uses Omega(p_L/L)
+distinct queries; benchmarks also remain close to orbit-sized storage.
+This candidate is stopped. No subexponential improvement follows, and
+the carrier-front theorems below are not substitutes for the counting goal.
+
+[Round 56](round56.md) gives an all-period boundary normal form. In a
+specified bulk sector, a three-cell front decreases exactly when its cap
+is a root; both known canonical three-cell states avoid that case.
+[Exact ancestry](boundary_ancestry.md) distinguishes the empty canonical
+seed from other coherent histories, including shrinking states with the
+same rooted bulk. Proving that every future canonical three-cell boundary
+lies in this sector and avoids its root cap remains open. No faster
+counting algorithm follows.
+
+[Round 55](round55.md) proves that every fixed canonical carrier contact
+eventually disappears. A fixed cap contact can persist forever only if
+the cap returns to that contact's endpoint size infinitely often. The
+[proof](contact_episodes.md) also gives an exact two-lap bulk test for
+front extinction. Permanent-front positivity remains open; the next
+specific target is to exclude decreasing transitions from canonical
+states with exactly three transient cells.
+
+[Round 54](round54.md) proves the equal-size cap-cancellation conjecture:
+if the transient cap keeps its size, its update is exactly the opposite
+inverse sweep. More generally every shrinking update is that sweep followed
+by rightmost-peak deletions. The [proof](cap_cancellation.md) applies to all
+admissible ultimately periodic Catalan streams. A separate
+[boundary analysis](cap_boundary.md) shows why a permanent-front invariant
+must account for the actual bulk constraints. The canonical front remains
+open; it has been independently reconstructed here through width 250,000.
+
+The [independent-review packet](review/README.md) states the exact problem,
+compares relevant literature, and supplies selected proofs and a standalone
+checker. The user has chosen to keep the research internal; outreach is
+not planned. The [archive](review/snaperz-review.zip) retains the technical
+reference material. The packet does not establish novelty or general hardness.
+
+[Round 53](round53.md) recovers the older guarded/lazy-winching analysis
+that the initial review packet missed. Four specified ordinary-whirling
+encodings fail at length three for every coordinate order and choice of
+forward/inverse directions. They share one five-state obstruction. The
+remaining recognition question concerns the already-known guarded modification;
+this test supplies no new counting algorithm.
+
+`notes.md` preserves the supplied rounds 1–34 ledger. Earlier experiment
+files are available in the sibling [simulator submodule](../snaperz-extenders/research/README.md).
+Statements in the ledger have not all been independently re-proved here.
+
+The supplied [pulse table](data/README.md) is saved as a complete first-worksheet
+CSV export, with a separate exact-integer extract for the 12 gt counts.
+
+[Round 44](round44.md) derives a reflection factorization valid for every
+13-cell tail at the length-69 checkpoint, giving q -> 69-q modulo 129.
+An exact finite audit selects phase 23 and derives the primitive period
+1,125,011. The 834-return map is still explicitly evaluated; this is a
+computer-assisted finite proof, not a subexponential counting algorithm.
+
+[Round 45](round45.md) makes the infinite-family gap precise: the 16-cell
+identity holds at every length, but the resulting return map is a different
+dynamical system. Direct padding of the length-69 reflection prefix fails
+at length 444. A uniform construction of growing checkpoints and their
+weighted reflection bridges remains missing.
+
+[Round 46](round46.md) proves that a time shift growing with the tail length
+repairs the reflection factorization for every length. Gate cancellation
+gives a cut identity with no boundary assumptions; a fixed 81-step prefix
+certificate yields q -> 82-r-q for the recovered prefix and an r-cell tail.
+A separate certificate proves canonical reachability of that prefix after
+780 returns for every length n>=64. But the next 834 returns reach the
+reflected target only at n=69, for all n>=57: a finite audit and a uniform
+prefix obstruction prove this. An extension must change the middle-return
+pattern; no subexponential algorithm follows.
+
+[Round 47](round47.md) selects a bounded applicability test for an ARRIVAL
+switch-network encoding. Exact edge counts reduce to destination decisions
+using small binary-counter gadgets, so a sufficiently small faithful
+encoding would inherit a known subexponential algorithm. The required
+Snaperz occupancy/control gadgets have not been constructed.
+
+[Round 48](round48.md) constructs and proves an optimal fixed-mass positive
+pair gate using ceil(log2 s) alternating switches, with direct arithmetic
+initialization and persistent memory. It also proves that one fixed-entry
+reusable gadget supporting every mass up to B needs Omega(B) switches.
+This rules out the private logarithmic-size variable-mass components;
+globally scheduled or shared-memory encodings remain unresolved.
+
+[Round 49](round49.md) identifies a different solver budget: ARRIVAL has
+a 2^O(w log^2 N) algorithm at treewidth w, and exact counting preserves
+width up to a constant. Polynomial-size encodings with sufficiently small
+treewidth could therefore survive the switch-count obstruction. The next
+proposed test is a compositional interface for overlapping pair gates;
+no faithful Snaperz encoding or width bound has been established.
+
+[Round 50](round50.md) tests that interface. Cyclic registers work at
+treewidth one, but a separate unique data encoding and gate clock are
+provably insufficient even at length three. Both the direct wiring
+template and a specified persistent auxiliary-bit extension fail
+exhaustive searches. The general small-treewidth encoding remains open;
+this experiment supplies no Snaperz counting algorithm.
+
+[Round 51](round51.md) proposes carrying the gate schedule in the token's
+position, with direct paths between internal control milestones. It records
+why the fixed-entry obstruction does not immediately cover this interface,
+and why a separate period obstruction still requires canonical-only behavior
+or multiple persistent memory encodings. Round 52 carries out its bounded test.
+
+[Round 52](round52.md) proves that the path registers plus two gate
+milestones cannot implement the length-three canonical execution. A
+continuous-walk search also rejects all 9^12 endpoint wirings with one
+arbitrary persistent scratch bit at register bound three. Independent
+Python replay confirms all 60,546 candidates reaching the fifth gate fail
+its reset. These templates are closed; a general token-position encoding
+and a subexponential counting algorithm remain unconstructed.
+
+## Python environment
+
+This is a `uv` project. Run:
+
+```sh
+uv sync --locked
+uv run pytest -q
+uv run python symbolic.py 7
+uv run python aggregate.py 7
+```
+
+If the default uv cache is read-only, prefix commands with
+`UV_CACHE_DIR=/tmp/snaperz-uv-cache`.
+
+The experiment uses the pure Python `dd.autoref` backend. An optional
+`--backend cudd` accepts a separately installed CUDD binding. BDD substitution
+and configuration follow the [upstream dd documentation](https://github.com/tulip-control/dd).
+
+## Current experiment
+
+`symbolic.py` builds exact Boolean decision diagrams for the sweep, squares
+them, and doubles predicates for whether a marked state occurs in a time
+interval. It uses those predicates to locate the first return by binary
+descent, then evaluates the midpoint to recover the physical winner bit using
+the ledger's midpoint theorem. Construction does not enumerate the canonical
+orbit or the Catalan state space. Representation growth and construction time,
+including intermediate diagrams, determine whether this is useful.
+
+`aggregate.py` counts the resulting canonical set directly and avoids the last
+unused power. `interval_reduction.py` specifies a sufficient interface based
+on three exact cardinalities; it does not implement a fast counting oracle.
+
+Read [Round 35](round35.md) for the proofs, bounded experiments, and conclusions.
+The tested global BDD compiler does not scale: length 9 already exceeds the
+20-second budget, and several larger cases exhaust the 1 GiB address-space
+limit. This is not an asymptotic lower bound.
+
+[Round 36](round36.md) adds integer-offset distance diagrams and a polynomial
+certificate checker. Its one-cut width lemma bounds intermediate diagrams
+during local verification. The tested canonical diagrams remain approximately
+orbit-sized, and their current constructor explicitly simulates the orbit.
+
+Verify a saved example independently of that simulation:
+
+```sh
+uv run python distance_certificate.py certificates/round36-L24.json
+```
+
+[Round 37](round37.md) targets the missing certificate-size claim. It disproves
+a same-size modular phase lift with a checked length-14 witness, but does not
+settle the all-length subexponential-size question:
+
+```sh
+uv run python size_obstruction.py certificates/round37-L14.json
+```
+
+`snaperz.py` supplies an independent scalar simulation for validation.
+
+[Round 38](round38.md) proves an all-length obstruction to additive invariants
+on the minimal Catalan and root-color templates, and implements polynomial
+weight synthesis on supplied templates. Finite-memory refinement now builds
+verified length-6 and length-8 certificates from the length alone, but the
+successful templates have Catalan-scale size; no subexponential bound follows.
+
+```sh
+uv run python refinement_experiment.py 8 --memory 5
+uv run python distance_certificate.py certificates/round38-L8-synthesized.json
+```
+
+[Round 39](round39.md) tests selective node splits and coordinate-window
+refinement. A fixed shortlist constructs verified certificates from the
+length alone through length 14, reducing the length-8 peak from 1,429 to
+195 variables. Intermediate size and runtime still grow rapidly; this is
+an improvement to the symbolic constructor, not a subexponential bound.
+
+```sh
+uv run python window_refinement.py 12 --order shortlist --max-variables 5000
+uv run python distance_certificate.py certificates/round39-L14.json
+```
+
+[Round 42](round42.md) implements exact guarded execution grammars and a
+polynomial pulse-count extractor, including midpoint recovery and repeated
+returns. A bounded constructor builds verified examples from the length
+alone. It also proves an all-length obstruction: `2n-3` sweeps distinguish
+any two Catalan states, forcing `Omega(p_n/n^2)` rules in any ordinary word
+grammar for a canonical return. Such grammars cannot give subexponential
+counting by skipping an exponentially long orbit.
+
+```sh
+uv run python execution_constructor.py 20 --certificate /tmp/return20.json
+uv run python execution_certificate.py certificates/round42-L20.json
+uv run python itinerary_obstruction.py --max-n 8
+```
+
+[Round 43](round43.md) makes one bounded attempt at a polynomial-factor gain
+using indexed guard lookup. The index speeds up the old constructor by
+2–3x where both finish, but complete counting is still 88–241x slower than
+the new streaming scalar baseline. Different-state reuse spans only 1–4
+sweeps on completed cases. The fixed benchmark supplies no evidence of a
+polynomial speedup; indexed lookup remains opt-in.
+
+```sh
+uv run python execution_constructor.py 24 --lookup indexed --certificate /tmp/return24.json
+uv run python benchmark_guard_lookup.py
+```
+
+The project is currently a local Git repository. Nothing has been pushed and
+the parent research index has not registered an unpublished submodule pointer.

@@ -1,0 +1,496 @@
+# Priority reset: require an asymptotic mechanism
+
+**Current objective: the complete exact pulse count in exp(o(n)) time.**
+The user has explicitly rejected further local structural results as a
+substitute for significant progress on this objective. The front/barrier
+branch below is historical work, not the current primary target. It has
+no demonstrated counting-time consequence.
+
+**User direction, 15 September 2026:** keep the research internal. Outreach
+was declined and its draft deleted. Do not make external review the next
+research step unless the user changes this preference.
+
+## Latest: exploratory leads and a modified family with real reduction
+
+The user requested experiments and play with leads. The
+[completed exploratory batch](exploratory-leads.md) finds the exact identity
+F_(d,-r,m+r) iota_r = iota_r F_(d,0,m), with
+iota_r(a,z)=(a+r,z,0^r). It preserves the formal weights and reduces a
+modified mass-equals-width root problem to an arbitrarily smaller
+dimension. Taking that dimension to be ceil(sqrt(n)) gives a genuine
+subexponential counter for this inverse-power family using explicitly
+constructed Catalan tables.
+
+This is a positive control for the desired mechanism, not a solution of
+the original dynamics. The tempting reflection (d,q)->(d+2q,-q) fails
+already at dimension three. The canonical F_(31,435) has no established
+transfer to the easy family. Other embeddings or identities would need
+their own proof and construction-cost bound.
+
+The batch also proves a cheap root-preserving conjugacy for every fixed
+gate ordering. The physical midpoint must be decoded through that
+conjugacy. Direction changes are different dynamics: finite exhaustive
+atlases show that the original forward update often has a much shorter
+root cycle than its perturbed versions. Those observations justify
+further exploratory comparisons, not an asymptotic conclusion.
+
+## Previous: arithmetic induction and its evaluation cost
+
+The [completed induction attempt](arithmetic-induction-closure.md) unifies
+the canonical reductions in F_(d,q)=P_d A^q E, with E(a,z)=J^a(0,z).
+Finite arbitrary-suffix certificates prove the chain
+F_(3,1) -> F_(5,0) -> F_(15,15) -> F_(31,435), removing a total of
+16 coordinates. The last parameters overlap the older sixteen-cell
+renormalization; the added result is a reusable normal form and verified
+reduction procedure, not a newly discovered standalone sixteen-cell map.
+
+The original asymptotic requirement is still unmet. The current evaluator
+executes exactly p_L-1 sweeps during the period pass, for remaining
+dimension at least three. Fewer family steps do not remove that cost.
+An explicit-state powering variant handles enormous exponents but costs
+the full Catalan state space of the remaining dimension.
+
+The next uniform zero-prefix weight fails on two admissible states with
+the same head. Allowing a state-dependent exponent also gives incorrect
+endpoints. A bounded search of 64 further zero prefixes finds no new
+certificate; its interval failures and resource limits do not prove that
+no such section exists.
+
+Stop treating additional fixed-depth reductions as an asymptotic result.
+A continuation must preserve richer endpoint information or find a
+different shrinking section, while controlling the construction and
+evaluation of the residual sweep powers. Reduction to o(L) coordinates
+could make a finite-state terminal solver useful, but no cheap sequence
+of reductions or midpoint reconstruction has been proved.
+
+## Previous: deep arithmetic transfer attempt
+
+The [deep attempt](arithmetic-flux-attempt.md) now includes complete
+canonical period and midpoint checks at L=31,35,50. Exact nested summaries
+compose guards, weights, and root markers in O(L) arithmetic, but their
+constructor builds almost one leaf per Q return in all three cases.
+The largest reused block has one return. An arbitrary-depth grammar
+obstruction now covers this fixed-guard construction, including its
+variable saturated-injection leaves. Stop tuning that constructor.
+
+An independently reviewed all-width theorem gives first return from
+(H,0^8,z), H>=9, to the same section after H+22 sweeps, reducing canonical
+states to C_(L-8). Two exact five-sweep suffix identities also have proved
+canonical entrance guards. The induced map differs from every power of
+the original map already in reduced dimension three, and natural next
+zero-prefix doublings fail at actual roots. This fixed-depth reduction
+does not yet control the cost of an iterated reduction.
+
+A modular branch-changing loop was proved but its whole domain violates
+the third Catalan prefix constraint. A surviving successor needs such an
+arithmetic branch-changing operation on canonical admissible states and
+a family closed under suffix composition, with a bound on construction
+and iteration cost. No such family was obtained. The original counting
+goal remains open; 234 focused tests validate the components and limits.
+
+## Previous: four parallel relaxations
+
+All four branches are [completed and compared](parallel-relaxations.md).
+The exact temporal-flux transfer now counts all fixed-t cycles at every
+growing width in polynomial time; t=3 has a proved rational generating
+function. This supplies actual canonical state-space structure, but does
+not identify the canonical orbit or control costs when t grows.
+
+Prescribed physical drives now have exact long-input response formulas
+with composable ordered prefix guards. The all-zero canonical drive leaves
+that regime at its first reset. The separate open carry-chain theorem
+changes memory wiring and must not be applied to canonical sweeps.
+
+Two negative conclusions change priorities:
+
+- The tested flat affine accelerator obeys p<=M(M-2)E, with E explicit
+  section returns. At M=L+O(1), it saves only a polynomial factor even with
+  perfect motif discovery. Stop tuning this template as the primary
+  subexponential lead; a successor must construct motif bodies recursively
+  or use a different summary.
+- Prefix abstractions retaining k=o(L/log L) cells leave a logarithmic
+  period-bound gap at least L log4-o(L). Excluding any fixed set of short
+  periods also leaves Catalan exponential base four. Tighter constants in
+  these bounds do not meet the relaxed accuracy goal.
+
+The next meaningful construction must handle the canonical root while
+compressing long temporal structure, including reset events. The new
+transfer constraints and driven-block identities are concrete ingredients;
+they are not evidence that such a construction is already available.
+
+## Previous arithmetic attempt
+
+The [arithmetic return attempt](weighted-return-variants.md) now constructs
+a phase-skipping operation: exact injection powers, guarded affine motifs,
+and symbolic certification on residue classes. A separate verifier proves
+a quadratic primitive-period formula and midpoint for every mass
+M=518q+260 at width 12. Its four repeated blocks represent a number of
+section returns linear in q, using a fixed certificate.
+
+This is a variable-mass result, not a canonical counting advance: the
+displayed family excludes M=width, and all 36 canonical experiments have
+zero guarded-loop jumps. Other widths and residues still exhaust budgets;
+moduli grow and no cost bound controls the number of motifs or cases.
+The next substantial target is induction on composed arithmetic blocks
+with changing boundaries, exact weights and midpoint access, and a
+representation-size bound applicable at M=width. Collecting more isolated
+fixed-width polynomials is insufficient. Nested induction is not yet
+implemented.
+
+The previous [direct space–time counting attempt](spacetime-counting.md) implements
+both the period and physical midpoint bit, without an assumed counting
+oracle. Its 91 tests pass, but the representation provably needs
+Omega(p_n/n) distinct queries. Completed benchmarks use about 1.69–3.79
+queries per orbit step; seven of 22 cases exhaust a 250,000-query budget.
+Stop this exact-block cache template. This is a failed candidate, not an
+asymptotic advance.
+
+There is currently no constructed, surviving mechanism giving the target
+bound. The next counting proposal must supply an explicit operation that
+skips between different phases, together with a way to control its cost.
+Renaming a return map, a full-state cache, or the unresolved period as that
+operation is insufficient. The arithmetic construction above gives such
+an operation in restricted parameter families, with the all-width cost
+control still missing. Likewise, failed templates do not prove
+that all simple methods are impossible or that new mathematics is necessary.
+
+## Earlier work and its remaining gaps
+
+**Previous structural result, Round 56: a boundary normal form.**
+Let h=depth(C). If the actual rooted bulk has C[-1]=h+1 and both h and
+h+1 map to h+1 in one lap, a three-cell front decreases exactly when
+its cap is the root R_(h+3). More generally the decreasing b-cell caps
+in this sector have Catalan(b-2) explicit normal forms. This theorem
+holds at all periods. Both observed canonical three-cell states lie
+in the sector and have non-root caps. See [Round 56](round56.md) and
+[the proofs](boundary_ancestry.md).
+
+The missing invariant must now justify returns to the boundary. A
+sufficient theorem would put every future canonical three-cell boundary
+in this sector and exclude its root cap. Neither statement is proved;
+the sector already fails at the canonical four-cell state at width 441,
+so it cannot serve unchanged as an invariant of every width.
+
+Exact backward reconstruction characterizes the canonical empty seed.
+Two decreasing root caps with the exact rooted canonical bulks at widths
+436 and 437 trace to nonempty 32-cell seeds, with full forward replay.
+These reject a bulk-only claim at those widths; they do not exclude a
+joint cap/bulk predicate. The all-even symbol filter also admits the
+second example. An ancestry budget expiring is not a nonreachability
+certificate. Avoid another enumeration of the same initial boundaries;
+the next work needs a closure argument or a new joint invariant.
+
+Canonical lassos cannot repeat. Consequently bounded bulk period would
+force the transient length to tend to infinity. The required period
+bound and permanence from width 436 remain open, and no subexponential
+physical pulse-counting consequence follows from the current results.
+
+**Previous structural effort, Round 55: permanent-front positivity.**
+The conjecture remains open. Every canonical carrier contact episode is
+finite, so no fixed contact can remain a strict interior cap contact
+forever. A fixed cap contact k could persist only by reaching the cap's
+right endpoint, n=k, infinitely often. The 46-cell factor alone cannot
+justify keeping its two surrounding cuts forever deep in the cap.
+
+The next sufficient theorem is a three-cell barrier. Let a be the carry
+entering the actual rooted bulk C and M_C its one-lap map. Prove that
+every canonical state at width m>=436 with mu=3 has M_C^2(a)!=a. The
+preperiod drops only by one, and precisely when this equality holds;
+therefore the desired boundary classification and mu_436=3 would prove
+mu_m>=3 by induction. Both three-cell states found through width 5,000
+pass the stronger check that a lies outside M_C's two-value image
+envelope. This is finite evidence, not the boundary classification.
+
+Alternatively, track a certificate that transfers among changing
+contacts. Preserve canonical reachability and bulk phase in either
+approach, including possible period doubling. A coherent noncanonical
+period-8 example develops a front for 105 steps and then loses it, so
+coherence and power-of-two periods alone are insufficient. See
+[Round 55](round55.md) and [the proofs](contact_episodes.md).
+
+Round 54's equal-size cancellation and stronger shrinking law remain
+proved. It independently reconstructs canonical data through width
+250,000 and recovers the 46-cell factor. Its adversarial erosion result
+concerns an enlarged relation that freely replaces the bulk. See
+[the cancellation theorem](cap_cancellation.md) and
+[the earlier obstruction's scope](cap_boundary.md). This user-authorized
+structural branch has no demonstrated subexponential counting consequence.
+
+**Whirling follow-up, Round 53:** the original Round 14 audits already
+contain the guarded-swap factorization and failed rotating-frame approach.
+Do not propose those as new. The bounded check of four other/natural
+ordinary-whirling encodings rejects every order/direction choice at n=3;
+all share the same five-state diagram. The precise guarded/lazy variant
+remains unidentified with a published model. Further internal
+work needs a new identity or representation, not another generic whirling
+or defect-density experiment. See [Round 53](round53.md).
+
+**Reference packet; outreach declined.** The
+[review packet](review/README.md) isolates the exact Catalan permutation,
+its counting target, and selected arguments. A definition-level comparison
+finds a specific difference from ordinary cumulative-coordinate whirling;
+it does not exclude other encodings. The materials remain available for
+internal research; the outreach draft has been deleted. No external review
+has occurred, and failed templates alone do not establish novelty or
+general hardness. The supplied long
+overview is [reconciled with later rounds](review/ledger-reconciliation.md),
+including the finite length-69 result and the remaining all-width gaps.
+
+**Completed token-position test, Round 52:** no transaction protocol was
+found. Path-register charge is linear in each occupancy. Together with
+full-sweep charge this rules out three such registers and two alternating
+gate milestones for every register bound B>=3, even on the canonical
+length-three execution. At B=3, an exhaustive search also rejects all
+9^12 endpoint wirings with one additional persistent scratch switch, whose
+boundary values are unrestricted. All candidates fail by the fifth gate;
+independent Python replay checks all 60,546 survivors of the first four.
+Stop these templates. More controller memory, different registers, and
+other token-position interfaces remain open, but require a new explicit
+invariant before another search. No counting algorithm follows. See
+[Round 52](round52.md) for the proof, scope, and reproduction.
+
+**Proposal leading to Round 52, Round 51:** let the token's position select the
+gate, using permanently wired paths between distinct internal control
+milestones. Round 50's fixed-entry-per-gate charge contradiction does not
+apply unchanged. At proposal time this interface was untested. A
+separate common-period corollary already rules out unique complete memory
+encodings implementing every Snaperz state even with such internal control:
+length four has cycles of lengths 3, 5, and 6. Require either a canonical-only
+invariant or multiple persistent auxiliary encodings, then prove a concrete
+shared-register transaction before a larger search. A compositional fourth
+cell, initialization, stopping/counting, and a width bound are still required.
+See [Round 51](round51.md) for the exact scope and stop conditions.
+
+**Completed shared-register test, Round 50:** no faithful encoding was
+obtained. Cyclic path registers implement increment/decrement at width
+one, but a unique phase-independent data code plus an independently
+encoded gate clock is impossible even on the length-three canonical
+orbit. The proof uses a four-boundary affine relation and rotor charge,
+not invalid gate orders. Exhaustive searches reject all 8^8 direct
+wirings and all 9^10 wirings for one specified persistent auxiliary-bit
+encoding that escapes the theorem. General small-treewidth encodings
+remain open. Stop these wiring templates; further work needs a concrete
+joint data/phase memory invariant or a different encoding, not a larger
+blind search or a full solver. See [Round 50](round50.md).
+
+**Width-based proposal, Round 49:** target polynomial-size ARRIVAL encodings
+with small treewidth. Haslebacher's ICALP 2025 algorithm runs in
+2^O(w log^2 N), so quadratic switch count alone is not fatal under this
+additional solver theorem. Round 49 proves that threshold counting adds
+only constant treewidth, and our fixed-mass graphs realize the required
+lcm periods at width at most three. The new missing component is a
+faithful neighboring-cell interface with a proved width bound. Test two
+overlapping gates with persistent shared storage and a construction that
+extends to further cells; a joint-orbit table does not qualify. No such
+encoding is known. See [Round 49](round49.md) for the source, counting
+lemma, novelty check, and conditions for further work.
+
+**Completed component test, Round 48:** a positive pair gate at fixed mass
+s has a proved optimal ceil(log2 s)-switch construction, including reset,
+persistent scratch, and direct arithmetic initialization. But any one
+fixed-entry, single-exit reusable gadget supporting all masses through B
+needs at least ceil(log2 lcm(1,...,B))=Omega(B) reachable switches. This
+follows from the common recurrent period of rotor-router invocation maps,
+and allows nonunique encodings and scratch that never resets. Stop the
+private O(log n)-switch variable-mass component route: n independent
+universal components would exceed the original size-only ARRIVAL budget.
+Round 49 identifies an additional treewidth-dependent solver that permits
+larger graphs, without invalidating this size lower bound. A surviving
+attempt would need an explicit globally scheduled or shared-memory
+invariant for which isolated repetition is invalid; none is constructed
+here. Do not promote that remaining possibility to a reduction or start
+building a full solver. See [Round 48](round48.md) for proofs and scope.
+
+**Original applicability proposal, Round 47:** investigate a faithful,
+scheduled Snaperz encoding into O(n log n) ARRIVAL switches. That target
+has a proved 2^O(sqrt(N) log N) decision algorithm. A new threshold-counter
+lemma reduces exact marked-edge counts to a polynomial number of such
+decisions with O(N) graph size; it avoids treating arbitrary switching
+flows as actual run profiles. The occupancy/control encoding is missing.
+First construct or refute a reusable pair-gate gadget under a stated
+binary/complementary memory invariant, including scratch-state behavior.
+This specification falls outside Round 41's direct unary and fixed-count
+encodings, but that does not prove it implementable. Do not build a full
+ARRIVAL solver until a faithful encoding and acceptable size bound exist.
+See [Round 47](round47.md) for the proof, source, and stop conditions.
+
+**Strategic correction after Round 46:** the least forward distance b_n
+across the proposed bridge satisfies b_n=(-(n+732938)) mod p_n. For
+p_n>n+732938 it is exactly p_n-(n+732938); the complementary case is
+solvable by a polynomial-length scan. Bridge-distance computation and
+canonical period computation are therefore equivalent up to polynomial
+overhead. Uniform endpoint construction does not make the missing theorem
+an algorithmically smaller task. Retain the proved cut and prefix tools,
+but move primary effort to candidate selection until an explicit new
+identity supports a bridge construction. See Round 46, section 6.
+
+**Uniform extension attempt, Round 46:** gate cancellation proves an
+all-length reflection cut with shift r-1, and a fixed 81-step certificate
+extends the recovered prefix's phase law to q -> 82-r-q. A shrinking-prefix
+induction proves that every canonical length n>=64 reaches P after 780
+section returns, at sweep 366482. These supply two uniform ingredients.
+However, keeping the next 834 returns works only at n=69 for all n>=57:
+dual finite evaluations cover 57-255, and an E_256 prefix certificate
+excludes every larger length by one differing coordinate. Any further
+extension must change the bridge pattern and bound its construction cost;
+the failed fixed counts must not be presented as an induction. See
+[Round 46](round46.md) for proofs, exact scope, and reproduction.
+
+**Infinite-family audit, Round 45:** the 16-cell first-return identity gives
+467 M_r <= p_(16+r) <= (466+r) M_r, so explicit iteration of the reduced
+map has the same exponential-versus-subexponential period classification.
+Padding the fixed 56-cell reflection prefix with arbitrary longer tails
+fails at tail length 388, even after the 93-sweep shift. The general
+reflection bridge gives a return multiple 2a+b+2(n-1)-d, but no unbounded
+length sequence with cheaply constructed bridges is known. Proving the
+canonical branch is sufficient; exhaustive uniqueness over all phases is
+unnecessary for period computation. See [Round 45](round45.md).
+
+**Length-69 proof attempt, Round 44:** the user authorized deriving the
+phase-23 mechanism. The reflection side now has an all-tail factorization
+proved by fixed-prefix boundary checks. Two exact finite evaluations select
+phase 23 and derive the primitive period by reflection plus short
+non-return witnesses. The 780- and 834-return computations are still explicit;
+their closed symbolic derivation and an infinite-family mechanism remain
+open. See [Round 44](round44.md). This result does not reopen generic
+hierarchical compression without a closure theorem.
+
+**User-authorized polynomial attempt, Round 43:** the user relaxed the
+objective to include polynomial-factor gains and authorized one bounded
+guard-index experiment. That run is complete. Indexing improves the existing
+grammar constructor by 2–3x where both modes finish, while complete indexed
+counting remains 88–241x slower than streaming scalar simulation on completed
+cases. Different-state reuse stays at 1–4 sweeps, with no observed growth in
+mean useful block length. See [Round 43](round43.md) for all successes and
+failures. Keep the implementation as a diagnostic and stop tuning this
+attempt. The lower bound permits a polynomial improvement in principle;
+this experiment supplies no evidence for one. A new proposal needs an
+argument addressing useful block length and total construction cost.
+
+**Update after Round 42:** ordered branch-word compression has now received
+both a positive calculus and an all-length size audit. Exact guards and
+root-marker counts compose in polynomial space, but any two Catalan states
+have different branch itineraries within 2n-3 sweeps. Consequently an
+ordinary grammar for a canonical return has Omega(p_n/n^2) rules. Even an
+infinite-family construction in this representation is subexponential only
+when direct simulation is already subexponential on that family. See
+[Round 42](round42.md), §§6–8. Do not promote cache tuning, binary repetition,
+or a different ordinary word compressor as an escape from this theorem.
+Stronger parameterized grammars would need new exact evaluation semantics;
+their name alone is not a surviving construction.
+
+**Correction after the user's novelty check:** the balanced-boundary proposal
+below is withdrawn as a recommended lead. It substantially overlaps the
+failed hierarchy, interface, and tree-compression routes in notes §§7, 38,
+49.1–49.4, and the existing open specifications in §55. No new structural
+ingredient has been identified that escapes their documented failures.
+The displayed recurrence is a sufficient-condition calculation, not evidence
+that a new decomposition exists or that this avenue deserves renewed work.
+
+User direction after Round 39: prioritize an exact subexponential counting
+algorithm, rather than multiplicative improvements to the symbolic constructor.
+
+The selective-refinement implementation remains a diagnostic tool. Further
+window ordering, rank acceleration, and larger instance benchmarks are not
+the lead research program. Round 39's improvements did not establish a
+subexponential representation or construction bound.
+
+## Withdrawn lead proposal: balanced weighted renormalization
+
+Seek an exact decomposition of the canonical first-return computation into
+subproblems of at most half the spatial size, carrying boundary information
+that remains small under repeated composition. The output should retain
+elapsed-time weights and support the midpoint observable needed for epsilon.
+It need not describe every orbit state explicitly.
+
+A concrete sufficient theorem would give a uniform, recursively closed
+family of boundary problems with the following properties:
+
+1. The canonical problem is in the family.
+2. A size-n problem generates at most exp(O(sqrt(n) log n)) smaller problems,
+   each of size at most ceil(n/2).
+3. The boundary descriptions, their construction, and the combination of
+   their answers cost exp(O(sqrt(n) log n)) in total at that level, including
+   exact arithmetic. No transition-history or orbit enumeration is hidden
+   in this interface.
+4. Combination produces an exact first-return weight and the information
+   needed to locate/classify its midpoint; closure holds on the resulting
+   boundary problems, not just the original canonical state.
+
+These premises imply
+
+    T(n) <= exp(O(sqrt(n) log n)) * (T(ceil(n/2)) + poly(n)),
+
+and hence
+
+    T(n) = exp(O(sqrt(n) log n)) = exp(o(n)).
+
+The bound follows by summing sqrt(n/2^j) log(n/2^j) over recursion levels.
+This is a sufficient theorem target, NOT a discovered decomposition.
+
+An interface of O(sqrt(n)) bounded integer parameters could supply the
+required number of types, provided its update and weighted composition are
+also cheap and closed. A small instantaneous carrier is insufficient: the
+entire sequence of boundary interactions over a long excursion can contain
+far more information.
+
+## Overlap with previously attempted structures
+
+The ledger's two-slot ECO monodromy theorem says that only two deficits can
+move after a base lap. It does not bound the number of different base states,
+cycles, or boundary contexts encountered while composing many lifts. The
+existing Xi recurrence reduces dimension by two and still traverses an
+expensive return cycle. Neither theorem yields the recurrence above.
+
+The one-off 16-cell reduction also fails closure: its image leaves the
+shielded family. Reopening that calculation without an enlarged closed
+boundary family would repeat a known dead route. A new attempt must track
+its boundary defects explicitly, and prove a size bound on their evolution.
+
+The unique-marker obstruction to small deterministic phase quotients does
+not by itself rule out weighted programs or grammars for whole excursions.
+Nevertheless, presenting such a grammar after orbit enumeration is not a
+constructor. Its derivation and every intermediate description must obey
+the same bound.
+
+The first research deliverable should therefore be an exact boundary
+composition identity and a closure argument, or a counterexample to a
+precisely defined proposed boundary summary. Larger benchmark successes are
+not a substitute for this deliverable. Tests on unrestricted generic states
+must not be mistaken for lower bounds on the narrower canonical family.
+
+## Two alternatives and their actual proof burdens
+
+* **Subexponential period bound.** Proving log(p_n)=o(n) would already make
+  direct simulation subexponential, including a second pass for the midpoint.
+  The ledger's finite-range growth fits do not establish or refute such a
+  theorem. There is currently no supporting structural bound, so this is a
+  separate, lower-priority mathematical possibility.
+* **A closed algebra for long-time aggregate queries.** Rooted predecessor
+  counts from Round 35 suffice. A uniform algebra that composes/doubles the
+  relevant queries with subexponential construction and intermediate sizes
+  would solve the problem. Naming a counting oracle or finding small final
+  diagrams does not provide that algebra. This route must exhibit closure
+  and its cost before becoming another compiler project.
+
+Width-controlled contraction is an example of a legitimate asymptotic
+mechanism: the Markov–Shi result has cost polynomial in expanded circuit size
+and exponential in width. It is not directly an algorithm for Snaperz, and
+an exponentially long expanded time axis would defeat its bound even if
+width were small. Both temporal compression and interaction width need
+control here. Primary reference:
+https://arxiv.org/abs/quant-ph/0511069
+
+Meet-in-the-middle alone also misses the objective: replacing exp(c n) by
+exp(c n/2) is still exponential. Generic matrix powering misses it if the
+matrix has Catalan dimension. Faster exact solvers miss it if their matrices
+remain exponential.
+
+## Rule for subsequent rounds
+
+Before recommending another lead approach, identify its closest previously
+attempted route and the precise new ingredient that escapes the recorded
+obstruction. A desired runtime recurrence and a restatement of its missing
+lemma are insufficient. Only after that novelty check should implementation
+or a new proof attempt be proposed. No such new ingredient has yet been
+identified for the balanced decomposition above.

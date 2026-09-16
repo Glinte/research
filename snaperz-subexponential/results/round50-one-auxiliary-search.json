@@ -1,0 +1,12 @@
+{
+  "bound": 3,
+  "register_switches": 9,
+  "clock_switches": 1,
+  "auxiliary_switches": 1,
+  "auxiliary_boundary_bits": [0,0,0,0,0,1,1,1,1,0],
+  "wirings": 3486784401,
+  "partial_assignments_examined": 319176568,
+  "failures_by_first_failed_boundary": [3473158537, 11739024, 0, 1886840, 0, 0, 0, 0, 0, 0],
+  "solutions": 0,
+  "example_partial_wirings": []
+}

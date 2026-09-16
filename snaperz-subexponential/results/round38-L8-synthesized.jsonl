@@ -1,0 +1,4 @@
+{"stage": "invariants", "iteration": 0, "memory": 5, "domain": {"nodes": 36, "edges": 120, "cardinality": 1430, "minimum": 0, "maximum": 0, "minimizers": 1430}, "template_nodes": 2431, "product_states": 3862, "product_edges": 4861, "variables": 1429, "equations": 1430, "rank": 1351, "inconsistent": false, "nullity": 78, "seconds": 3.6009341559838504}
+{"stage": "restricted", "cardinality": 30, "basis_count": 78, "combined_weight_bits": 315, "level_set_subproblems": 171}
+{"stage": "invariants", "iteration": 1, "memory": 5, "domain": {"nodes": 60, "edges": 89, "cardinality": 30, "minimum": 0, "maximum": 0, "minimizers": 30}, "template_nodes": 147, "product_states": 178, "product_edges": 180, "variables": 29, "equations": 30, "rank": 29, "inconsistent": false, "nullity": 0, "seconds": 0.0017450680024921894}
+{"stage": "solved", "period": 30, "epsilon": 0, "pulses": 23, "midpoint_subproblems": 69, "certificate_nodes": 60}

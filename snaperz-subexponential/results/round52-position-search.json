@@ -1,0 +1,17 @@
+{
+  "bound": 3,
+  "register_switches": 9,
+  "milestone_switches": 2,
+  "auxiliary_switches": 1,
+  "auxiliary_boundary_values": "unconstrained",
+  "consecutive_gate_checks": 40,
+  "completed": true,
+  "wirings": 282429536481,
+  "covered_wirings": 282429536481,
+  "partial_assignments_examined": 20422036,
+  "walk_steps": 2668462640,
+  "elapsed_seconds": 15.2948,
+  "failures_by_first_failed_boundary": [281016931311, 1231395210, 158225616, 22923798, 60546, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "solutions": 0,
+  "example_partial_wirings": []
+}

@@ -1,0 +1,25 @@
+{"stage": "built", "n": 24, "order": "forward", "period": 942, "epsilon": 0, "pulses": 919, "enumeration_seconds": 0.0018014938104897738, "construction_seconds": 0.024546334985643625, "trie_nodes": 10187, "weighted": {"nodes": 1560, "edges": 2094, "cardinality": 942, "minimum": 0, "maximum": 941, "minimizers": 1}, "membership": {"nodes": 1560, "edges": 2094, "cardinality": 942, "minimum": 0, "maximum": 0, "minimizers": 942}}
+{"stage": "gate", "gate": 22, "allocated_nodes_before_gc": 2142, "retained_nodes": 2142, "current_nodes": 1560}
+{"stage": "gate", "gate": 21, "allocated_nodes_before_gc": 3319, "retained_nodes": 2800, "current_nodes": 1560}
+{"stage": "gate", "gate": 20, "allocated_nodes_before_gc": 4090, "retained_nodes": 2972, "current_nodes": 1560}
+{"stage": "gate", "gate": 19, "allocated_nodes_before_gc": 3855, "retained_nodes": 2976, "current_nodes": 1560}
+{"stage": "gate", "gate": 18, "allocated_nodes_before_gc": 4057, "retained_nodes": 2873, "current_nodes": 1560}
+{"stage": "gate", "gate": 17, "allocated_nodes_before_gc": 3959, "retained_nodes": 2862, "current_nodes": 1560}
+{"stage": "gate", "gate": 16, "allocated_nodes_before_gc": 3901, "retained_nodes": 2659, "current_nodes": 1560}
+{"stage": "gate", "gate": 15, "allocated_nodes_before_gc": 2794, "retained_nodes": 2657, "current_nodes": 1560}
+{"stage": "gate", "gate": 14, "allocated_nodes_before_gc": 2821, "retained_nodes": 2650, "current_nodes": 1560}
+{"stage": "gate", "gate": 13, "allocated_nodes_before_gc": 3113, "retained_nodes": 2577, "current_nodes": 1560}
+{"stage": "gate", "gate": 12, "allocated_nodes_before_gc": 3170, "retained_nodes": 2502, "current_nodes": 1560}
+{"stage": "gate", "gate": 11, "allocated_nodes_before_gc": 3106, "retained_nodes": 2390, "current_nodes": 1560}
+{"stage": "gate", "gate": 10, "allocated_nodes_before_gc": 2884, "retained_nodes": 2127, "current_nodes": 1560}
+{"stage": "gate", "gate": 9, "allocated_nodes_before_gc": 2395, "retained_nodes": 1856, "current_nodes": 1560}
+{"stage": "gate", "gate": 8, "allocated_nodes_before_gc": 2027, "retained_nodes": 1766, "current_nodes": 1560}
+{"stage": "gate", "gate": 7, "allocated_nodes_before_gc": 1885, "retained_nodes": 1752, "current_nodes": 1560}
+{"stage": "gate", "gate": 6, "allocated_nodes_before_gc": 1868, "retained_nodes": 1733, "current_nodes": 1560}
+{"stage": "gate", "gate": 5, "allocated_nodes_before_gc": 1840, "retained_nodes": 1690, "current_nodes": 1560}
+{"stage": "gate", "gate": 4, "allocated_nodes_before_gc": 1770, "retained_nodes": 1655, "current_nodes": 1560}
+{"stage": "gate", "gate": 3, "allocated_nodes_before_gc": 1716, "retained_nodes": 1635, "current_nodes": 1560}
+{"stage": "gate", "gate": 2, "allocated_nodes_before_gc": 1678, "retained_nodes": 1610, "current_nodes": 1560}
+{"stage": "gate", "gate": 1, "allocated_nodes_before_gc": 1633, "retained_nodes": 1584, "current_nodes": 1560}
+{"stage": "gate", "gate": 0, "allocated_nodes_before_gc": 1584, "retained_nodes": 1561, "current_nodes": 1560}
+{"stage": "verified", "verified": true, "verification_seconds": 0.08405825099907815, "max_allocated_nodes": 4090, "max_current_nodes": 1560}
