@@ -15,6 +15,40 @@ research step unless the user changes this preference.
 
 ## Next: exact canonical membership with efficient set counts
 
+The newest [infinite-family result](sparse-pair-obstruction.md) excludes
+exact canonical representations formed only from sound static pair tests
+of z_i=(x_i,prefix_mass_i). At every width 16q an explicit foreign state
+matches some canonical state at every pair of positions, including
+distant pairs. Arbitrary nonlinear tables, complete pair coverage, and
+random chaining do not help. The witness also passes chi=eta=0, but is
+nonerodible and misses I_16 above width sixteen. Keep that limitation
+explicit; the theorem is not an obstruction on the combined promise.
+
+The constructive priority is now the [sparse-scope graph theorem](sparse-scope-filters.md).
+Scopes may use raw cells or occupancy/prefix-mass pairs. Given tree bags
+covering all scopes and the physical path, their root-seeded least
+invariant domain and both counts cost poly(n,M,L) exp(O(k log(1+n/k))).
+The inverse sweep expands bags by only one neighbor on each side;
+prefix masses change by local flux. Thus k=o(n) suffices under canonical
+representability and a controlled scope/decomposition construction.
+The constructor does not discover that structural family for free.
+
+The local-window witnesses do not prove large graph width. At n=69,
+four raw coordinates or three augmented coordinates reject the selected
+negative. However, every augmented pair accepts this erodible I_16
+witness. At n=50 the selected nonerodible witness requires four positions
+even with prefix masses. Seek richer sparse scopes and prove that their
+combined graph has sublinear bags, or extend the pair obstruction to
+larger scopes or to an infinite family inside the combined promise.
+ML can suggest scope patterns; its full-lap labels remain diagnostic
+cost until an independent construction theorem replaces them.
+
+The finite graph audit has 96 constructor profiles, 83 complete and 45
+canonical (mostly small cases). Ten explicit layouts at n=17 and n=20
+are rejected against the certified suspension bound without computing
+those periods. Other capped cases are inconclusive. These are layout
+rejections, not lower bounds against every graph of that bag size.
+
 The newest [mass refinement](mass-bounded-filter-complexity.md) improves
 the sufficient static span to w=o(n), and the temporal tree target to
 b+h=o(n). Static synthesis costs poly(n) exp(O(w log(1+n/w))), with

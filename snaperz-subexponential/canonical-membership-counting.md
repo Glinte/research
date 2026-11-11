@@ -22,6 +22,14 @@ b+h=o(n), sufficient representation promises. The [finite span audit](window-hul
 finds large minima even with erodibility and section promises; an
 asymptotic representation theorem or obstruction is still missing.
 
+The [sparse-scope extension](sparse-scope-filters.md) now gives the same
+mass-sensitive cost with k equal to a supplied tree-bag size. It allows
+distant cells and their prefix masses, provided the bags also cover the
+physical coordinate path. Canonical representability with a uniformly
+constructible k=o(n) layout is a broader sufficient target. Pair-only
+augmented scopes already have an [infinite obstruction](sparse-pair-obstruction.md)
+on the full domain; richer scopes and the erodible suspension remain open.
+
 ## 1. Proof of the terminal-section parity identity
 
 The [root-anchored reflection](round46.md) is an explicitly defined

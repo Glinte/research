@@ -17,6 +17,22 @@ do not supply a fast constructor or an asymptotic counting algorithm.
 The general subexponential counting problem remains open. The results
 below separate soundness, rejection coverage, and counting cost.
 
+There is now an [infinite shared-blind-spot theorem](sparse-pair-obstruction.md)
+for all static pair tests of occupancies together with prefix masses,
+at every width 16q. It allows arbitrary distant positions and nonlinear
+pair predicates. The witnesses are nonerodible and fail I_16 above width
+sixteen; the theorem does not exclude filters restricted to that promise.
+
+The [sparse-scope constructor](sparse-scope-filters.md) supplies an exact
+counting and image-projection interface for richer distant-coordinate
+filters. Its total root-seeded cost depends on tree-bag size k in the
+graph containing the scopes and the physical path, rather than spatial
+span: poly(n,M,L) exp(O(k log(1+n/k))). Canonical representations with
+uniformly constructible k=o(n) layouts would suffice, but are unproved.
+The new finite diagnostics distinguish long-range blind spots from high
+coordinate arity; an individual hard negative can need only a few
+distant coordinates even when nearly full-length windows fail.
+
 The subsequent [survival theorem](temporal-filter-survival.md) proves
 that span at most three cannot isolate O_(16q) for any temporal horizon:
 34^q noncanonical states pass all those tests forever. That family is

@@ -3,6 +3,23 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [new pair-filter obstruction](sparse-pair-obstruction.md) holds at
+every width 16q: one foreign state passes every sound static test of
+two positions, even when each position includes both occupancy and
+prefix mass. It also passes the known root-color restrictions.
+Randomly chaining those pair tests cannot remove this shared blind spot.
+The witness is nonerodible and misses I_16 above width sixteen.
+
+The [sparse-scope constructor](sparse-scope-filters.md) permits richer
+distant-coordinate constraints. Given tree bags covering the scopes and
+the physical path, it constructs and counts the least invariant root
+domain in poly(n,M,L) exp(O(k log(1+n/k))) bit operations, for maximum
+bag size k. Prefix masses update by local inverse fluxes. A uniformly
+constructible canonical representation with k=o(n) would suffice;
+that structural promise is unproved. The finite audit also shows that
+the length-69 long-window witness is rejected by four raw coordinates
+or three augmented coordinates, while every augmented pair accepts it.
+
 The [mass-sensitive bound](mass-bounded-filter-complexity.md) improves
 the sufficient representation parameters to **o(n)**. Static window
 construction costs poly(n) exp(O(w log(1+n/w))); temporal tree construction
