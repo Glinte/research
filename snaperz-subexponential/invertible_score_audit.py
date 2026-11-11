@@ -10,8 +10,8 @@ from algebraic_membership import evaluate_word
 from algebraic_membership_audit import record
 from binary_sweep_transducer import encode_catalan
 from invertible_score_obstruction import (
-    _Partition, finite_group_partition_audit, indexed_state, is_ballot,
-    positive_height_context, verify_partition_record,
+    _Partition, amplify_sweep_edge, finite_group_partition_audit, indexed_state, is_ballot,
+    positive_height_context, reversible_padding, verify_partition_record,
 )
 from local_score_obstruction import sector_score_model
 from matrix_spectral_controls import block_diagonal, characteristic, identity, multiply, rational_rank
@@ -271,6 +271,57 @@ def recurrence_weight_controls():
     return rows
 
 
+def padding_controls(group_result):
+    group = BinaryGeneralLinear(3)
+    lookup = {matrix: i for i, matrix in enumerate(group.matrices)}
+    rows = []
+    for item in group_result['classes']:
+        u, v = lookup[tuple(item['u'])], lookup[tuple(item['v'])]
+        padding = reversible_padding(group, u, v)
+        rows.append({'u': item['u'], 'v': item['v'],
+                     'ordered_pairs_represented': item['simultaneous_conjugacy_class_size'],
+                     **{key: value for key, value in padding.items() if key not in ('blocks', 'images')}})
+    return {'pair_classes_checked': len(rows),
+            'ordered_pairs_covered': sum(row['ordered_pairs_represented'] for row in rows),
+            'maximum_padding_width': max(row['padding_width'] for row in rows), 'rows': rows}
+
+
+def amplification_control(group_result):
+    group = BinaryGeneralLinear(3)
+    lookup = {matrix: i for i, matrix in enumerate(group.matrices)}
+    counter = finite_validation_counterexample(group_result, nonconstant=True)
+    u, v = lookup[tuple(counter['u'])], lookup[tuple(counter['v'])]
+    state = tuple(counter['failure_state'])
+    accepted = set(counter['accepted_group_indices'])
+    padding = reversible_padding(group, u, v)
+    scale = Fraction(1, 1000)
+    literal = []
+    for t in range(6):
+        seen, loss = set(), Fraction(0)
+        for bits in product((0, 1), repeat=t):
+            example = amplify_sweep_edge(group, u, v, state, bits, padding)
+            assert example['source'] not in seen
+            seen.add(example['source'])
+            before = scale*int(example['before_group_value'] in accepted)
+            after = scale*int(example['after_group_value'] in accepted)
+            loss += (after-before)**2
+        assert loss == (1 << t)*scale*scale
+        literal.append({'padding_blocks': t, 'width': len(state)+t*padding['padding_width'],
+                        'distinct_literal_states': len(seen), 'squared_loss_on_family': loss})
+    t = 0
+    while (1 << t)*scale*scale < Fraction(1, 2):
+        t += 1
+    symbolic = [{'padding_blocks': count, 'width': len(state)+count*padding['padding_width'],
+                 'proved_distinct_states': 1 << count, 'total_invariance_loss_lower_bound': (1 << count)*scale*scale,
+                 'literal_family_states_enumerated': 0} for count in (t, 1000)]
+    assert symbolic[0]['total_invariance_loss_lower_bound'] >= Fraction(1, 2)
+    return {'base_state': state, 'readout_scale': scale,
+            'root_width': padding['root_width'], 'commutator_order': padding['commutator_order'],
+            'roots_per_padding_block': padding['roots_per_block'], 'padding_width': padding['padding_width'],
+            'literal_family_controls': literal, 'symbolic_family_bounds': symbolic,
+            'scope': 'Copies an invariance defect; no canonical score or fast canonical counter is claimed'}
+
+
 def audit(group_result=None):
     group_result = finite_group_partition_audit() if group_result is None else group_result
     return {'theorem': 'Eventual all-width invariance of uniform invertible matrix products with arbitrary polynomial readout forces width-only scores',
@@ -280,10 +331,12 @@ def audit(group_result=None):
             'finite_width_validation_counterexample': finite_validation_counterexample(group_result),
             'nonconstant_finite_width_control': finite_validation_counterexample(group_result, nonconstant=True),
             'width_coefficient_lifts': recurrence_weight_controls(),
+            'finite_group_padding_controls': padding_controls(group_result),
+            'exponential_error_amplification': amplification_control(group_result),
             'singular_transition_escape': singular_control(), 'nonpolynomial_readout_escape': nonlinear_readout_control(),
             'limitations': ['No claim for arbitrary width-dependent or position-dependent parameters',
                            'No claim for singular letter matrices or nonpolynomial readouts over infinite groups',
-                           'Canonical-only invariance does not meet the all-input hypothesis',
+                           'Canonical-only or other promised-domain invariance does not meet the all-input hypothesis',
                            'No canonical-period growth assumption or general counting lower bound']}
 
 

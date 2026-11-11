@@ -24775,6 +24775,4052 @@
       "both_lifted_transitions_invertible": true
     }
   ],
+  "finite_group_padding_controls": {
+    "pair_classes_checked": 197,
+    "ordered_pairs_covered": 28224,
+    "maximum_padding_width": 504,
+    "rows": [
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 21,
+        "root_width": 6,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 18,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 6,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 18,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          3
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 6,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 18,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          7,
+          3
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 12,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 21,
+        "root_width": 6,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 18,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 56,
+        "root_width": 9,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 56,
+        "root_width": 9,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          5
+        ],
+        "ordered_pairs_represented": 56,
+        "root_width": 9,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 12,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          3
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 12,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 12,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          2,
+          6
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 12,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          4,
+          3
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          1,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          1,
+          5
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          5,
+          6
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          6,
+          7
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          6,
+          3
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          1,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          1,
+          5
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          7,
+          6
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          4,
+          7
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          1,
+          2,
+          4
+        ],
+        "v": [
+          4,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 21,
+        "root_width": 6,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 18,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          1,
+          2,
+          4
+        ],
+        "v": [
+          5,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 56,
+        "root_width": 9,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          1,
+          2,
+          4
+        ],
+        "v": [
+          6,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 42,
+        "root_width": 12,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          1,
+          2,
+          4
+        ],
+        "v": [
+          6,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          1,
+          2,
+          4
+        ],
+        "v": [
+          7,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 24,
+        "root_width": 21,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 63,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          1,
+          2,
+          4
+        ],
+        "v": [
+          1,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 1,
+        "root_width": 3,
+        "commutator": 76,
+        "commutator_order": 1,
+        "roots_per_block": 2,
+        "padding_width": 9,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 84,
+        "root_width": 12,
+        "commutator": 125,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 84,
+        "root_width": 12,
+        "commutator": 92,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 6,
+        "commutator": 24,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 24,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 84,
+        "root_width": 6,
+        "commutator": 22,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 18,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          5,
+          3
+        ],
+        "ordered_pairs_represented": 84,
+        "root_width": 6,
+        "commutator": 54,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 18,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          5
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 125,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          3,
+          5
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 80,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 84,
+        "root_width": 12,
+        "commutator": 125,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 84,
+        "root_width": 12,
+        "commutator": 125,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 1,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 1,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 16,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 115,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 48,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          1,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 161,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 21,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 48,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          2,
+          5
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 103,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 48,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 8,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 48,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 54,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 54,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          3,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 24,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 48,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 22,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 54,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 125,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 92,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 27,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 125,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 54,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          3,
+          4
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 88,
+        "commutator_order": 2,
+        "roots_per_block": 2,
+        "padding_width": 54,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 14,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 48,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          4
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 1,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 48,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 5,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 24,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 3,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 5,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 10,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 139,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 19,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          3,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 28,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 48,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 28,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          1,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 154,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 55,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          4,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 47,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          5,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 123,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 3,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 136,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 45,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 6,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 7,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 98,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 504,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 23,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 53,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 3,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          5,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 136,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 1,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 84,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 1,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 84,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 59,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 113,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 41,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          1,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 162,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 62,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          1,
+          4
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 164,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 99,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 96,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 37,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 135,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 34,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 31,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 69,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 96,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 105,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 30,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 50,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 162,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 96,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 130,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 96,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 130,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 107,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 11,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 133,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 141,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 33,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 111,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 150,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 168,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 150,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 168,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 13,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 159,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 110,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 65,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 164,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 97,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          1,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 130,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 72,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 162,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 130,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 142,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 142,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 62,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          6,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 34,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          7,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 120,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 180,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          4
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 9,
+        "commutator": 59,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 36,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          6,
+          4
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 180,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          1,
+          5
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 59,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          4,
+          5
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 164,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          7,
+          5
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 109,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 49,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 120,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          3,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 146,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          3,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 46,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 18,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 114,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 162,
+        "commutator_order": 7,
+        "roots_per_block": 7,
+        "padding_width": 288,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 146,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 180,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 46,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 180,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 114,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          4,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 105,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          6,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 36,
+        "commutator": 135,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 144,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          6,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 34,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 82,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 49,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 34,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 129,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 84,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 96,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 61,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 39,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 56,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 133,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 168,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 107,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          5,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 129,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 13,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 116,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 147,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 84,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 134,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          3,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 30,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          6,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 163,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          2,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 120,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 153,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 252,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          1,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 134,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 168,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 111,
+        "commutator_order": 3,
+        "roots_per_block": 3,
+        "padding_width": 336,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 101,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 21,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 105,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          7,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 30,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 138,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 4,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 146,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 46,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          7,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 18,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          4,
+          3
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 12,
+        "commutator": 120,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 60,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 13,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          4,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 157,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          5,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 2,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 52,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 90,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 4,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 90,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          1,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 146,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 90,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          4,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 18,
+        "commutator": 46,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 90,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          6,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 116,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          2,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 82,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 13,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 116,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 71,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 27,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          6,
+          2,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 84,
+        "commutator": 82,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 420,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          4,
+          7,
+          1
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 42,
+        "commutator": 20,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 210,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          3,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 46,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          4,
+          5,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 146,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          1,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 49,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      },
+      {
+        "u": [
+          7,
+          3,
+          1
+        ],
+        "v": [
+          5,
+          6,
+          2
+        ],
+        "ordered_pairs_represented": 168,
+        "root_width": 63,
+        "commutator": 141,
+        "commutator_order": 4,
+        "roots_per_block": 4,
+        "padding_width": 315,
+        "literal_padding_sweeps": 2,
+        "group_word_evaluations": 4
+      }
+    ]
+  },
+  "exponential_error_amplification": {
+    "base_state": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0,
+      1
+    ],
+    "readout_scale": {
+      "numerator": 1,
+      "denominator": 1000
+    },
+    "root_width": 63,
+    "commutator_order": 4,
+    "roots_per_padding_block": 4,
+    "padding_width": 315,
+    "literal_family_controls": [
+      {
+        "padding_blocks": 0,
+        "width": 8,
+        "distinct_literal_states": 1,
+        "squared_loss_on_family": {
+          "numerator": 1,
+          "denominator": 1000000
+        }
+      },
+      {
+        "padding_blocks": 1,
+        "width": 323,
+        "distinct_literal_states": 2,
+        "squared_loss_on_family": {
+          "numerator": 1,
+          "denominator": 500000
+        }
+      },
+      {
+        "padding_blocks": 2,
+        "width": 638,
+        "distinct_literal_states": 4,
+        "squared_loss_on_family": {
+          "numerator": 1,
+          "denominator": 250000
+        }
+      },
+      {
+        "padding_blocks": 3,
+        "width": 953,
+        "distinct_literal_states": 8,
+        "squared_loss_on_family": {
+          "numerator": 1,
+          "denominator": 125000
+        }
+      },
+      {
+        "padding_blocks": 4,
+        "width": 1268,
+        "distinct_literal_states": 16,
+        "squared_loss_on_family": {
+          "numerator": 1,
+          "denominator": 62500
+        }
+      },
+      {
+        "padding_blocks": 5,
+        "width": 1583,
+        "distinct_literal_states": 32,
+        "squared_loss_on_family": {
+          "numerator": 1,
+          "denominator": 31250
+        }
+      }
+    ],
+    "symbolic_family_bounds": [
+      {
+        "padding_blocks": 19,
+        "width": 5993,
+        "proved_distinct_states": 524288,
+        "total_invariance_loss_lower_bound": {
+          "numerator": 8192,
+          "denominator": 15625
+        },
+        "literal_family_states_enumerated": 0
+      },
+      {
+        "padding_blocks": 1000,
+        "width": 315008,
+        "proved_distinct_states": 10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069376,
+        "total_invariance_loss_lower_bound": {
+          "numerator": 167423219872854268898191413915625282900219501828989626163085998182867351738271269139562246689952477832436667643367679191435491450889424069312259024604665231311477621481628609147204290704099549091843034096141351171618467832303105743111961624157454108040174944963852221369694216119572256044331338563584,
+          "denominator": 15625
+        },
+        "literal_family_states_enumerated": 0
+      }
+    ],
+    "scope": "Copies an invariance defect; no canonical score or fast canonical counter is claimed"
+  },
   "singular_transition_escape": {
     "dimension": 21,
     "zero_and_one_matrix_ranks": [
@@ -24839,7 +28885,7 @@
   "limitations": [
     "No claim for arbitrary width-dependent or position-dependent parameters",
     "No claim for singular letter matrices or nonpolynomial readouts over infinite groups",
-    "Canonical-only invariance does not meet the all-input hypothesis",
+    "Canonical-only or other promised-domain invariance does not meet the all-input hypothesis",
     "No canonical-period growth assumption or general counting lower bound"
   ]
 }

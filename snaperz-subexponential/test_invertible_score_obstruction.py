@@ -1,4 +1,5 @@
 import copy
+from fractions import Fraction
 import json
 from pathlib import Path
 import unittest
@@ -6,7 +7,8 @@ import unittest
 from algebraic_membership_audit import record
 from arithmetic_return_family import inverse_sweep
 from invertible_score_audit import (
-    context_controls, finite_validation_counterexample, nonlinear_readout_control,
+    amplification_control, context_controls, finite_validation_counterexample, nonlinear_readout_control,
+    padding_controls,
     recurrence_control, recurrence_weight_controls, singular_control, verify_group_certificate,
 )
 from invertible_score_obstruction import (
@@ -87,6 +89,26 @@ class InvertibleScoreTests(unittest.TestCase):
         result = recurrence_weight_controls()
         self.assertEqual(sum(row['literal_word_comparisons'] for row in result), 192)
         self.assertTrue(all(row['both_lifted_transitions_invertible'] for row in result))
+
+    def test_an_invariance_error_is_copied_to_distinct_catalan_states(self):
+        result = amplification_control(self.saved['finite_group_readout_partition'])
+        self.assertEqual(sum(row['distinct_literal_states'] for row in result['literal_family_controls']), 63)
+        self.assertEqual(result['symbolic_family_bounds'][0]['padding_blocks'], 19)
+        self.assertGreaterEqual(result['symbolic_family_bounds'][0]['total_invariance_loss_lower_bound'], Fraction(1, 2))
+        self.assertEqual(result['symbolic_family_bounds'][1]['literal_family_states_enumerated'], 0)
+
+    def test_padding_all_group_pairs_and_foreign_prefix_cycle(self):
+        result = padding_controls(self.saved['finite_group_readout_partition'])
+        self.assertEqual(result['ordered_pairs_covered'], 28224)
+        self.assertEqual(result['pair_classes_checked'], 197)
+        base = ((1, 2, 1, 0), (3, 0, 1, 0), (2, 2, 0, 0))
+        for n in range(4, 30):
+            x = base[0]+(1,)*(n-4)
+            for t in range(9):
+                self.assertEqual(x[:4], base[t % 3])
+                self.assertTrue(is_ballot(x, 0))
+                self.assertLess(x[0], n)
+                x = sweep(x)
 
     def test_incomplete_and_corrupted_finite_certificates_are_not_accepted(self):
         result = finite_group_partition_audit(1)

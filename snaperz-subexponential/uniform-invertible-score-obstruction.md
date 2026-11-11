@@ -21,6 +21,11 @@ forces sweep-invariance failures at infinitely many widths.
 For a finite group, the same conclusion holds for **any** readout into
 any set, not just a polynomial, character, or class function.
 
+There is also a quantitative version for finite groups with a fixed
+real-valued readout: even a **subexponential total invariance loss** at
+all large widths forces exact invariance, hence the same width-only
+conclusion. Constant positive error budgets do not bypass this version.
+
 This strengthens the [spectral obstruction](uniform-spectral-obstruction.md).
 The new ingredient is an insertion identity inside a prefix of positive
 Dyck height. It makes conjugacy invariance unnecessary.
@@ -28,7 +33,8 @@ Dyck height. It makes conjugacy invariance unnecessary.
 The conclusion excludes a broad uniform score architecture, not general
 counting. Singular letter matrices, position-dependent transitions,
 genuinely width-dependent parameters, nonlinear readouts over infinite
-groups, and invariance only on canonical cycles are outside the theorem.
+groups, and invariance only on canonical cycles or other promised domains
+(such as the erodible domain) are outside the theorem.
 The [quadratic score solver](invariant-score-counting.md) permits several
 of these escapes. In particular its coefficients may vary arbitrarily
 with n, and the sector score uses singular matrices.
@@ -175,7 +181,59 @@ therefore obtained by choosing sufficiently large nonnegative exponents
 in the desired residue classes. No polynomial assumption on f is
 needed. This proves the arbitrary-readout finite-group version.
 
-## 6. Consequences and limits for feature discovery
+## 6. Finite reversible features cannot hide a small invariance error
+
+Let U,V lie in a finite group and let f:G->R be a fixed readout. Define
+
+    I_n=sum_(x in C_n) (f(P(Ax))-f(P(x)))^2.
+
+Suppose one base edge x->Ax at width n_0 has nonzero score difference
+delta. There is an explicit constant D, depending only on U,V, such that
+
+    I_(n_0+D t) >= 2^t delta^2 for every t>=0.           (8)
+
+To construct D, put M=3*lcm(ord(U),ord(V)), let c=ord(C), and put
+q=max(2,c). Then c divides q and every root width aM is at least three.
+Its input product X_(aM) is the identity, while its swept product
+Y_(aM)=C. Form two blocks with q roots each:
+
+    B_0=R_M || R_(2M) || (R_M)^(q-2),
+    B_1=R_(2M) || R_M || (R_M)^(q-2).
+
+They are distinct Catalan blocks of equal width D=M(q+1). Every root
+ends in zero after its internal sweep, so all block boundaries are
+inert. Both blocks have group product identity before the sweep, and
+product C^q=identity afterward; both swept blocks end in zero.
+
+Prepend t independently selected B blocks to x. The 2^t resulting
+states are distinct, have width n_0+D t, and retain exactly the same
+input and output group products as x->Ax. Each contributes delta^2 to
+I at that width. This proves (8) using actual physical states, not
+multiple accepting paths or repeated weights.
+
+If log(max(1,I_n))=o(n), equation (8) is impossible for any delta!=0.
+Hence all sweep edges have zero error. The arbitrary-readout finite-group
+theorem then makes the score constant on each width. In particular, a
+fixed collection of permutation-automaton features with any fixed real
+decoder cannot meet the fully approximate certificate uniformly: take
+their finite direct-product group. Its fixed total error budget forces
+exact invariance, while root acceptance and the clock exclude a score
+constant on the entire domain.
+
+For that last exclusion, every width n>=4 has a foreign cycle: the
+three-state closed cycle through (1,2,1,0) ends in zero throughout, so
+it remains an independent balanced prefix after appending 1^(n-4).
+It cannot meet R_n. A width-constant score passing the Booleanity and
+root checks is at least 3/4 everywhere, so this foreign cycle alone
+contributes at least 27/16 to J, exceeding the robust budget 9/8.
+For the exactly normalized invariant-score route, it contributes at
+least three, exceeding J<1.
+
+The conclusion concerns total squared loss, not average or sampled error.
+It also requires fixed generators and a fixed readout across widths;
+arbitrary width-dependent models remain outside it.
+
+## 7. Consequences and limits for feature discovery
 
 A fixed linear combination of uniform invertible weighted automata is
 again such an automaton, by direct sum. Fixed polynomial combinations
@@ -216,7 +274,7 @@ lies outside the polynomial-readout theorem.
 No exponential growth of p_n, complexity conjecture, or ETH assumption
 enters any of these conclusions.
 
-## 7. Exact certificates and controls
+## 8. Exact certificates and controls
 
 [invertible_score_obstruction.py](invertible_score_obstruction.py)
 constructs and checks the physical positive-height contexts. The
@@ -257,11 +315,20 @@ singular sector automaton (transition ranks 6 and 14 in dimension 21),
 192 lifted word evaluations for polynomial, periodic, and exponential
 width coefficients, and unique decoding of 1,023 positive matrix words.
 
+The error-amplification constructor is checked on all 197 matrix-pair
+classes, again covering 28,224 ordered pairs; the largest constructed
+padding block has width 504. A scaled error of 1/1000 is copied literally
+onto 63 states in families with up to five padding blocks. At nineteen
+blocks, the proved family has 524,288 distinct states at width 5,993
+and total squared loss at least 8192/15625>1/2. That large family is
+counted by the construction proof, not enumerated. A further symbolic
+control records 2^1000 states at width 315,008.
+
 ```sh
 python invertible_score_audit.py results/uniform-invertible-score-obstruction.json
 python -m unittest test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
 ```
 
-All 33 focused tests pass. The all-field, all-dimension theorem follows
+All 35 focused tests pass. The all-field, all-dimension theorem follows
 from sections 1--5; the finite audits are independent controls rather
 than extrapolations to untested dimensions or widths.

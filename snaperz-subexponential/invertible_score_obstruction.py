@@ -7,6 +7,7 @@ certificate joins every pair in its independently computed full Dyck range.
 
 from collections import Counter
 from functools import lru_cache
+from math import lcm
 
 from arithmetic_return_family import inverse_sweep
 from interval_order import unrank
@@ -64,6 +65,55 @@ def positive_height_context(left, right, height, left_padding=2, right_padding=2
             'work': {'inverse_sweeps': 2, 'forward_sweeps': 4,
                      'inverse_gates': len(u)+len(v)-2,
                      'forward_gates': len(u)+len(v)+len(source)+len(inserted)-4}}
+
+
+def reversible_padding(group, u, v):
+    """Two distinct equal-width prefixes with identity products before/after A.
+
+The group supplies exact product, inverse, order, identity, and word tables.
+No readout or canonical orbit is used in this construction.
+"""
+    size = len(group.product)
+    if any(type(a) is not int or not 0 <= a < size for a in (u, v)):
+        raise ValueError('valid finite-group generator indices required')
+    c = group.product[group.product[group.product[group.inverse[u]][v]][u]][group.inverse[v]]
+    root_width = 3*lcm(group.orders[u], group.orders[v])
+    count = max(2, group.orders[c])
+    assert count % group.orders[c] == 0
+    small, large = root(root_width), root(2*root_width)
+    first = small+large+small*(count-2)
+    second = large+small+small*(count-2)
+    assert first != second and len(first) == len(second)
+    outputs = []
+    for state in (first, second):
+        after = sweep(state)
+        assert is_ballot(state, 0) and after[-1] == 0
+        assert group.word(u, v, state) == group.identity
+        assert group.word(u, v, after) == group.identity
+        outputs.append(after)
+    return {'root_width': root_width, 'commutator': c, 'commutator_order': group.orders[c],
+            'roots_per_block': count, 'padding_width': len(first),
+            'blocks': (first, second), 'images': tuple(outputs),
+            'literal_padding_sweeps': 2, 'group_word_evaluations': 4}
+
+
+def amplify_sweep_edge(group, u, v, state, bits, padding=None):
+    """One literal member of the exponentially large repeated-error family."""
+    state, bits = tuple(state), tuple(bits)
+    if not state or not is_ballot(state, 0):
+        raise ValueError('nonempty Catalan base state required')
+    if any(type(bit) is not int or bit not in (0, 1) for bit in bits):
+        raise ValueError('integer binary padding choices required')
+    padding = reversible_padding(group, u, v) if padding is None else padding
+    source = tuple(a for bit in bits for a in padding['blocks'][bit])+state
+    image = sweep(source)
+    expected = tuple(a for bit in bits for a in padding['images'][bit])+sweep(state)
+    assert image == expected and is_ballot(source, 0)
+    before, after = group.word(u, v, state), group.word(u, v, sweep(state))
+    assert group.word(u, v, source) == before and group.word(u, v, image) == after
+    return {'source': source, 'image': image, 'before_group_value': before, 'after_group_value': after,
+            'width': len(source), 'padding_choices': bits,
+            'literal_sweeps': 3, 'group_word_evaluations': 4}
 
 
 class _Partition:
