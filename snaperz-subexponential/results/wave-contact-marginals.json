@@ -1,0 +1,1038 @@
+{
+  "result": "Complete phase groups of cap-four waves have saturated contact lattices, including noncoprime products",
+  "component_checks": [
+    {
+      "width": 5,
+      "period": 7,
+      "distinct_phases": 7
+    },
+    {
+      "width": 6,
+      "period": 10,
+      "distinct_phases": 10
+    },
+    {
+      "width": 7,
+      "period": 13,
+      "distinct_phases": 13
+    },
+    {
+      "width": 8,
+      "period": 16,
+      "distinct_phases": 16
+    },
+    {
+      "width": 9,
+      "period": 19,
+      "distinct_phases": 19
+    },
+    {
+      "width": 10,
+      "period": 22,
+      "distinct_phases": 22
+    },
+    {
+      "width": 11,
+      "period": 25,
+      "distinct_phases": 25
+    },
+    {
+      "width": 12,
+      "period": 28,
+      "distinct_phases": 28
+    },
+    {
+      "width": 13,
+      "period": 31,
+      "distinct_phases": 31
+    },
+    {
+      "width": 14,
+      "period": 34,
+      "distinct_phases": 34
+    },
+    {
+      "width": 15,
+      "period": 37,
+      "distinct_phases": 37
+    },
+    {
+      "width": 16,
+      "period": 40,
+      "distinct_phases": 40
+    },
+    {
+      "width": 17,
+      "period": 43,
+      "distinct_phases": 43
+    },
+    {
+      "width": 18,
+      "period": 46,
+      "distinct_phases": 46
+    },
+    {
+      "width": 19,
+      "period": 49,
+      "distinct_phases": 49
+    },
+    {
+      "width": 20,
+      "period": 52,
+      "distinct_phases": 52
+    },
+    {
+      "width": 21,
+      "period": 55,
+      "distinct_phases": 55
+    },
+    {
+      "width": 22,
+      "period": 58,
+      "distinct_phases": 58
+    },
+    {
+      "width": 23,
+      "period": 61,
+      "distinct_phases": 61
+    },
+    {
+      "width": 24,
+      "period": 64,
+      "distinct_phases": 64
+    },
+    {
+      "width": 25,
+      "period": 67,
+      "distinct_phases": 67
+    },
+    {
+      "width": 26,
+      "period": 70,
+      "distinct_phases": 70
+    },
+    {
+      "width": 27,
+      "period": 73,
+      "distinct_phases": 73
+    },
+    {
+      "width": 28,
+      "period": 76,
+      "distinct_phases": 76
+    },
+    {
+      "width": 29,
+      "period": 79,
+      "distinct_phases": 79
+    },
+    {
+      "width": 30,
+      "period": 82,
+      "distinct_phases": 82
+    },
+    {
+      "width": 31,
+      "period": 85,
+      "distinct_phases": 85
+    },
+    {
+      "width": 32,
+      "period": 88,
+      "distinct_phases": 88
+    },
+    {
+      "width": 33,
+      "period": 91,
+      "distinct_phases": 91
+    },
+    {
+      "width": 34,
+      "period": 94,
+      "distinct_phases": 94
+    },
+    {
+      "width": 35,
+      "period": 97,
+      "distinct_phases": 97
+    },
+    {
+      "width": 36,
+      "period": 100,
+      "distinct_phases": 100
+    },
+    {
+      "width": 37,
+      "period": 103,
+      "distinct_phases": 103
+    },
+    {
+      "width": 38,
+      "period": 106,
+      "distinct_phases": 106
+    },
+    {
+      "width": 39,
+      "period": 109,
+      "distinct_phases": 109
+    },
+    {
+      "width": 40,
+      "period": 112,
+      "distinct_phases": 112
+    },
+    {
+      "width": 41,
+      "period": 115,
+      "distinct_phases": 115
+    },
+    {
+      "width": 42,
+      "period": 118,
+      "distinct_phases": 118
+    },
+    {
+      "width": 43,
+      "period": 121,
+      "distinct_phases": 121
+    },
+    {
+      "width": 44,
+      "period": 124,
+      "distinct_phases": 124
+    },
+    {
+      "width": 45,
+      "period": 127,
+      "distinct_phases": 127
+    },
+    {
+      "width": 46,
+      "period": 130,
+      "distinct_phases": 130
+    },
+    {
+      "width": 47,
+      "period": 133,
+      "distinct_phases": 133
+    },
+    {
+      "width": 48,
+      "period": 136,
+      "distinct_phases": 136
+    },
+    {
+      "width": 49,
+      "period": 139,
+      "distinct_phases": 139
+    },
+    {
+      "width": 50,
+      "period": 142,
+      "distinct_phases": 142
+    },
+    {
+      "width": 51,
+      "period": 145,
+      "distinct_phases": 145
+    },
+    {
+      "width": 52,
+      "period": 148,
+      "distinct_phases": 148
+    },
+    {
+      "width": 53,
+      "period": 151,
+      "distinct_phases": 151
+    },
+    {
+      "width": 54,
+      "period": 154,
+      "distinct_phases": 154
+    },
+    {
+      "width": 55,
+      "period": 157,
+      "distinct_phases": 157
+    },
+    {
+      "width": 56,
+      "period": 160,
+      "distinct_phases": 160
+    },
+    {
+      "width": 57,
+      "period": 163,
+      "distinct_phases": 163
+    },
+    {
+      "width": 58,
+      "period": 166,
+      "distinct_phases": 166
+    },
+    {
+      "width": 59,
+      "period": 169,
+      "distinct_phases": 169
+    },
+    {
+      "width": 60,
+      "period": 172,
+      "distinct_phases": 172
+    },
+    {
+      "width": 61,
+      "period": 175,
+      "distinct_phases": 175
+    },
+    {
+      "width": 62,
+      "period": 178,
+      "distinct_phases": 178
+    },
+    {
+      "width": 63,
+      "period": 181,
+      "distinct_phases": 181
+    },
+    {
+      "width": 64,
+      "period": 184,
+      "distinct_phases": 184
+    },
+    {
+      "width": 65,
+      "period": 187,
+      "distinct_phases": 187
+    },
+    {
+      "width": 66,
+      "period": 190,
+      "distinct_phases": 190
+    },
+    {
+      "width": 67,
+      "period": 193,
+      "distinct_phases": 193
+    },
+    {
+      "width": 68,
+      "period": 196,
+      "distinct_phases": 196
+    },
+    {
+      "width": 69,
+      "period": 199,
+      "distinct_phases": 199
+    },
+    {
+      "width": 70,
+      "period": 202,
+      "distinct_phases": 202
+    },
+    {
+      "width": 71,
+      "period": 205,
+      "distinct_phases": 205
+    },
+    {
+      "width": 72,
+      "period": 208,
+      "distinct_phases": 208
+    },
+    {
+      "width": 73,
+      "period": 211,
+      "distinct_phases": 211
+    },
+    {
+      "width": 74,
+      "period": 214,
+      "distinct_phases": 214
+    },
+    {
+      "width": 75,
+      "period": 217,
+      "distinct_phases": 217
+    }
+  ],
+  "full_product_checks": [
+    {
+      "widths": [
+        5
+      ],
+      "periods": [
+        7
+      ],
+      "width": 35,
+      "period": 7,
+      "rank": 7,
+      "free_rank": 28,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 7,
+        "3": 7,
+        "5": 7,
+        "7": 7,
+        "11": 7
+      },
+      "constructor_work": {
+        "input_groups": 1,
+        "selected_operations": 1255,
+        "rank_dictionary_copies": 0,
+        "rank_dictionary_scans": 1,
+        "peak_gcd_records": 1,
+        "physical_output_coordinates": 35,
+        "reduced_output_coordinates": 49,
+        "membership_input_coordinates": 1169
+      },
+      "integer_basis_work": {
+        "input_rows": 7,
+        "decoded_coordinates": 56,
+        "pivot_checks": 28,
+        "row_swaps": 0,
+        "row_subtractions": 4,
+        "subtracted_coordinates": 32,
+        "normalization_checks": 56,
+        "normalization_subtractions": 10,
+        "normalization_coordinates": 80,
+        "negated_coordinates": 24,
+        "peak_integer_bits": 2
+      },
+      "gcd_coefficients": {
+        "7": 1
+      }
+    },
+    {
+      "widths": [
+        6
+      ],
+      "periods": [
+        10
+      ],
+      "width": 60,
+      "period": 10,
+      "rank": 10,
+      "free_rank": 50,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 10,
+        "3": 10,
+        "5": 10,
+        "7": 10,
+        "11": 10
+      },
+      "constructor_work": {
+        "input_groups": 1,
+        "selected_operations": 1862,
+        "rank_dictionary_copies": 0,
+        "rank_dictionary_scans": 1,
+        "peak_gcd_records": 1,
+        "physical_output_coordinates": 60,
+        "reduced_output_coordinates": 100,
+        "membership_input_coordinates": 1700
+      },
+      "integer_basis_work": {
+        "input_rows": 10,
+        "decoded_coordinates": 110,
+        "pivot_checks": 55,
+        "row_swaps": 0,
+        "row_subtractions": 8,
+        "subtracted_coordinates": 88,
+        "normalization_checks": 165,
+        "normalization_subtractions": 26,
+        "normalization_coordinates": 286,
+        "negated_coordinates": 66,
+        "peak_integer_bits": 2
+      },
+      "gcd_coefficients": {
+        "10": 1
+      }
+    },
+    {
+      "widths": [
+        10
+      ],
+      "periods": [
+        22
+      ],
+      "width": 220,
+      "period": 22,
+      "rank": 22,
+      "free_rank": 198,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 22,
+        "3": 22,
+        "5": 22,
+        "7": 22,
+        "11": 22
+      },
+      "constructor_work": {
+        "input_groups": 1,
+        "selected_operations": 4710,
+        "rank_dictionary_copies": 0,
+        "rank_dictionary_scans": 1,
+        "peak_gcd_records": 1,
+        "physical_output_coordinates": 220,
+        "reduced_output_coordinates": 484,
+        "membership_input_coordinates": 4004
+      },
+      "integer_basis_work": {
+        "input_rows": 22,
+        "decoded_coordinates": 506,
+        "pivot_checks": 253,
+        "row_swaps": 0,
+        "row_subtractions": 24,
+        "subtracted_coordinates": 552,
+        "normalization_checks": 1771,
+        "normalization_subtractions": 150,
+        "normalization_coordinates": 3450,
+        "negated_coordinates": 414,
+        "peak_integer_bits": 3
+      },
+      "gcd_coefficients": {
+        "22": 1
+      }
+    },
+    {
+      "widths": [
+        5,
+        5
+      ],
+      "periods": [
+        7,
+        7
+      ],
+      "width": 70,
+      "period": 7,
+      "rank": 7,
+      "free_rank": 63,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 7,
+        "3": 7,
+        "5": 7,
+        "7": 7,
+        "11": 7
+      },
+      "constructor_work": {
+        "input_groups": 2,
+        "selected_operations": 4174,
+        "rank_dictionary_copies": 1,
+        "rank_dictionary_scans": 2,
+        "peak_gcd_records": 1,
+        "rank_gcd_updates": 1,
+        "physical_output_coordinates": 70,
+        "reduced_output_coordinates": 98,
+        "membership_input_coordinates": 2086,
+        "membership_gcds": 87,
+        "marginal_coordinates": 1218,
+        "marginal_comparisons": 609
+      },
+      "integer_basis_work": {
+        "input_rows": 7,
+        "decoded_coordinates": 105,
+        "pivot_checks": 28,
+        "row_swaps": 0,
+        "row_subtractions": 4,
+        "subtracted_coordinates": 60,
+        "normalization_checks": 56,
+        "normalization_subtractions": 10,
+        "normalization_coordinates": 150,
+        "negated_coordinates": 45,
+        "peak_integer_bits": 2
+      },
+      "gcd_coefficients": {
+        "7": 1
+      }
+    },
+    {
+      "widths": [
+        6,
+        8
+      ],
+      "periods": [
+        10,
+        16
+      ],
+      "width": 188,
+      "period": 80,
+      "rank": 24,
+      "free_rank": 164,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 24,
+        "3": 24,
+        "5": 24,
+        "7": 24,
+        "11": 24
+      },
+      "constructor_work": {
+        "input_groups": 2,
+        "selected_operations": 12788,
+        "rank_dictionary_copies": 1,
+        "rank_dictionary_scans": 4,
+        "peak_gcd_records": 3,
+        "rank_gcd_updates": 1,
+        "physical_output_coordinates": 188,
+        "reduced_output_coordinates": 2080,
+        "membership_input_coordinates": 5872,
+        "membership_gcds": 160,
+        "marginal_coordinates": 4160,
+        "marginal_comparisons": 320
+      },
+      "integer_basis_work": {
+        "input_rows": 80,
+        "decoded_coordinates": 2160,
+        "pivot_checks": 1812,
+        "row_swaps": 0,
+        "row_subtractions": 533,
+        "subtracted_coordinates": 14391,
+        "normalization_checks": 2300,
+        "normalization_subtractions": 106,
+        "normalization_coordinates": 2862,
+        "negated_coordinates": 3969,
+        "peak_integer_bits": 4
+      },
+      "gcd_coefficients": {
+        "10": 1,
+        "16": 1,
+        "2": -1
+      }
+    },
+    {
+      "widths": [
+        5,
+        12
+      ],
+      "periods": [
+        7,
+        28
+      ],
+      "width": 371,
+      "period": 28,
+      "rank": 28,
+      "free_rank": 343,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 28,
+        "3": 28,
+        "5": 28,
+        "7": 28,
+        "11": 28
+      },
+      "constructor_work": {
+        "input_groups": 2,
+        "selected_operations": 12022,
+        "rank_dictionary_copies": 1,
+        "rank_dictionary_scans": 3,
+        "peak_gcd_records": 2,
+        "rank_gcd_updates": 1,
+        "physical_output_coordinates": 371,
+        "reduced_output_coordinates": 980,
+        "membership_input_coordinates": 6020,
+        "membership_gcds": 108,
+        "marginal_coordinates": 3780,
+        "marginal_comparisons": 756
+      },
+      "integer_basis_work": {
+        "input_rows": 28,
+        "decoded_coordinates": 1008,
+        "pivot_checks": 406,
+        "row_swaps": 0,
+        "row_subtractions": 67,
+        "subtracted_coordinates": 2412,
+        "normalization_checks": 3654,
+        "normalization_subtractions": 381,
+        "normalization_coordinates": 13716,
+        "negated_coordinates": 1512,
+        "peak_integer_bits": 3
+      },
+      "gcd_coefficients": {
+        "28": 1
+      }
+    },
+    {
+      "widths": [
+        6,
+        10
+      ],
+      "periods": [
+        10,
+        22
+      ],
+      "width": 280,
+      "period": 110,
+      "rank": 30,
+      "free_rank": 250,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 30,
+        "3": 30,
+        "5": 30,
+        "7": 30,
+        "11": 30
+      },
+      "constructor_work": {
+        "input_groups": 2,
+        "selected_operations": 18482,
+        "rank_dictionary_copies": 1,
+        "rank_dictionary_scans": 4,
+        "peak_gcd_records": 3,
+        "rank_gcd_updates": 1,
+        "physical_output_coordinates": 280,
+        "reduced_output_coordinates": 3520,
+        "membership_input_coordinates": 8024,
+        "membership_gcds": 190,
+        "marginal_coordinates": 6080,
+        "marginal_comparisons": 380
+      },
+      "integer_basis_work": {
+        "input_rows": 110,
+        "decoded_coordinates": 3630,
+        "pivot_checks": 3105,
+        "row_swaps": 0,
+        "row_subtractions": 929,
+        "subtracted_coordinates": 30657,
+        "normalization_checks": 4495,
+        "normalization_subtractions": 278,
+        "normalization_coordinates": 9174,
+        "negated_coordinates": 6897,
+        "peak_integer_bits": 4
+      },
+      "gcd_coefficients": {
+        "10": 1,
+        "22": 1,
+        "2": -1
+      }
+    },
+    {
+      "widths": [
+        6,
+        10,
+        21
+      ],
+      "periods": [
+        10,
+        22,
+        55
+      ],
+      "width": 1435,
+      "period": 110,
+      "rank": 70,
+      "free_rank": 1365,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 70,
+        "3": 70,
+        "5": 70,
+        "7": 70,
+        "11": 70
+      },
+      "constructor_work": {
+        "input_groups": 3,
+        "selected_operations": 69983,
+        "rank_dictionary_copies": 4,
+        "rank_dictionary_scans": 11,
+        "peak_gcd_records": 7,
+        "rank_gcd_updates": 4,
+        "physical_output_coordinates": 1435,
+        "reduced_output_coordinates": 9570,
+        "membership_input_coordinates": 21906,
+        "membership_gcds": 570,
+        "marginal_coordinates": 33060,
+        "marginal_comparisons": 3420
+      },
+      "integer_basis_work": {
+        "input_rows": 110,
+        "decoded_coordinates": 9680,
+        "pivot_checks": 6085,
+        "row_swaps": 6,
+        "row_subtractions": 1639,
+        "subtracted_coordinates": 144232,
+        "normalization_checks": 57155,
+        "normalization_subtractions": 1601,
+        "normalization_coordinates": 140888,
+        "negated_coordinates": 22264,
+        "peak_integer_bits": 5
+      },
+      "gcd_coefficients": {
+        "10": 1,
+        "22": 1,
+        "2": -1,
+        "55": 1,
+        "5": -1,
+        "11": -1,
+        "1": 1
+      }
+    },
+    {
+      "widths": [
+        5,
+        12,
+        19
+      ],
+      "periods": [
+        7,
+        28,
+        49
+      ],
+      "width": 1302,
+      "period": 196,
+      "rank": 70,
+      "free_rank": 1232,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 70,
+        "3": 70,
+        "5": 70,
+        "7": 70,
+        "11": 70
+      },
+      "constructor_work": {
+        "input_groups": 3,
+        "selected_operations": 98176,
+        "rank_dictionary_copies": 2,
+        "rank_dictionary_scans": 6,
+        "peak_gcd_records": 3,
+        "rank_gcd_updates": 2,
+        "physical_output_coordinates": 1302,
+        "reduced_output_coordinates": 16464,
+        "membership_input_coordinates": 27405,
+        "membership_gcds": 828,
+        "marginal_coordinates": 46368,
+        "marginal_comparisons": 5796
+      },
+      "integer_basis_work": {
+        "input_rows": 196,
+        "decoded_coordinates": 16660,
+        "pivot_checks": 13489,
+        "row_swaps": 0,
+        "row_subtractions": 3530,
+        "subtracted_coordinates": 300050,
+        "normalization_checks": 57155,
+        "normalization_subtractions": 1135,
+        "normalization_coordinates": 96475,
+        "negated_coordinates": 26605,
+        "peak_integer_bits": 3
+      },
+      "gcd_coefficients": {
+        "28": 1,
+        "49": 1,
+        "7": -1
+      }
+    },
+    {
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "periods": [
+        7,
+        10,
+        13
+      ],
+      "width": 186,
+      "period": 910,
+      "rank": 28,
+      "free_rank": 158,
+      "membership_checks": 160,
+      "modular_ranks": {
+        "2": 28,
+        "3": 28,
+        "5": 28,
+        "7": 28,
+        "11": 28
+      },
+      "constructor_work": {
+        "input_groups": 3,
+        "selected_operations": 124075,
+        "rank_dictionary_copies": 4,
+        "rank_dictionary_scans": 8,
+        "peak_gcd_records": 4,
+        "rank_gcd_updates": 4,
+        "physical_output_coordinates": 186,
+        "reduced_output_coordinates": 27300,
+        "membership_input_coordinates": 31230,
+        "membership_gcds": 2970,
+        "marginal_coordinates": 59400,
+        "marginal_comparisons": 2970
+      },
+      "integer_basis_work": {
+        "input_rows": 910,
+        "decoded_coordinates": 28210,
+        "pivot_checks": 27760,
+        "row_swaps": 0,
+        "row_subtractions": 7888,
+        "subtracted_coordinates": 244528,
+        "normalization_checks": 3654,
+        "normalization_subtractions": 116,
+        "normalization_coordinates": 3596,
+        "negated_coordinates": 40176,
+        "peak_integer_bits": 4
+      },
+      "gcd_coefficients": {
+        "7": 1,
+        "10": 1,
+        "1": -2,
+        "13": 1
+      }
+    }
+  ],
+  "filter_inverse_checks": {
+    "words": 1080,
+    "constructor_recurrence_steps": 42660,
+    "verification_coordinates": 43740
+  },
+  "independent_reference_work": {
+    "contact_coordinates": 1052245,
+    "component_sweeps": 7952,
+    "component_gates": 399588,
+    "product_return_coordinates": 644705,
+    "product_sweeps": 1480,
+    "product_gates": 643225
+  },
+  "independent_integer_work": {
+    "candidate_coordinates": 142800,
+    "membership_coordinates": 2453394,
+    "modular_coordinates": 3664141,
+    "large_candidate_coordinates": 49852
+  },
+  "large_product": {
+    "widths": [
+      6,
+      10,
+      21,
+      14,
+      31,
+      65,
+      18,
+      41,
+      87,
+      133,
+      22,
+      51,
+      109,
+      167,
+      225,
+      30,
+      71,
+      153,
+      235,
+      317,
+      399,
+      34,
+      81,
+      175,
+      269,
+      363,
+      457,
+      645
+    ],
+    "periods": [
+      10,
+      22,
+      55,
+      34,
+      85,
+      187,
+      46,
+      115,
+      253,
+      391,
+      58,
+      145,
+      319,
+      493,
+      667,
+      82,
+      205,
+      451,
+      697,
+      943,
+      1189,
+      94,
+      235,
+      517,
+      799,
+      1081,
+      1363,
+      1927
+    ],
+    "width": 3981107,
+    "period": 2403527830,
+    "rank": 11434,
+    "free_rank": 3969673,
+    "head_coordinates": 12463,
+    "signed_combination_coefficients": [
+      2,
+      -3,
+      5,
+      -1
+    ],
+    "signed_combination_times": [
+      0,
+      1,
+      1234,
+      100000000000000000000000000000000000000000000000007
+    ],
+    "work": {
+      "input_groups": 28,
+      "selected_operations": 406430,
+      "rank_dictionary_copies": 554,
+      "rank_dictionary_scans": 591,
+      "peak_gcd_records": 37,
+      "rank_gcd_updates": 554,
+      "reduced_output_coordinates": 49852,
+      "membership_input_coordinates": 12463,
+      "membership_gcds": 378,
+      "marginal_coordinates": 336501,
+      "marginal_comparisons": 3885,
+      "coordinate_group_checks": 1624
+    },
+    "physical_sweeps": 0,
+    "literal_orbit_phases_traversed": 0,
+    "formula_contact_rows_constructed": 4
+  },
+  "symbolic_product": {
+    "widths": [
+      10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005,
+      10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006
+    ],
+    "period": 900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070,
+    "width": 600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000095,
+    "rank": 60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016,
+    "work": {
+      "input_groups": 2,
+      "selected_operations": 10,
+      "rank_dictionary_copies": 1,
+      "rank_dictionary_scans": 4,
+      "peak_gcd_records": 3,
+      "rank_gcd_updates": 1,
+      "coordinate_group_checks": 2
+    }
+  },
+  "source_sha256": {
+    "wave_contact_marginals.py": "103543018b922d7bd5da505e2f9e43c63c9eae60fd380f3498e7dd15f82a790b",
+    "test_wave_contact_marginals.py": "33b9b10a439ebc64c899b5f1ebd36e863129e4e82d984288e2bb19b75d07c1e8",
+    "wave_contact_marginal_audit.py": "3612e72fec95569f25c1ed91f86b266d113c212f1962616496f0375e590fa2ba",
+    "bounded_four_wave.py": "75703cef7af742028fdffdc92c33e8f0e7c3bd7b0ef1f09122834ab7c00d8407",
+    "bounded_three.py": "e1514df62450dbf0299346cb3a9709cc2edc6e0a2616a44c6d12df556eb559ae",
+    "contact_lattice.py": "95b20e6cf79f5320a56de1e7ddf27e5ee09802389d68a3306c4c20ecdb5ef57f",
+    "contact_product_lattice_audit.py": "dcb8b2d9b83067faafae98ed72c5217cf18d785727bfec5fe681e45ed96b6b54",
+    "phase_contact_torsion_audit.py": "746814c78eda3636faf9c396b4d5df5782e1fe20f624d6b52037f6eb9f3ad570",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "erasure_marginal_clock.py": "d141ee825e27a4bd0de84a29267c76e1c2babed4011ec23c69d4fd305cb3750a"
+  },
+  "limitations": [
+    "These silent wave products are nonerodible and do not settle the erodible contact conjecture.",
+    "The primitive periods come from the previously proved wave formula.",
+    "No general canonical period or subexponential counter is constructed.",
+    "Complete phase groups are required for the multi-period membership theorem.",
+    "The temporal filter inverse is an explicit verification helper and is not used by the symbolic constructor.",
+    "Selected-operation counts omit full integer bit costs and exploratory searches."
+  ]
+}
