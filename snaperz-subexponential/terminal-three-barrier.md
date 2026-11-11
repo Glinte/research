@@ -77,6 +77,10 @@ impossible at every width and every full state period.
 
 ## 3. Sharp erodible witnesses at every width
 
+The subsequent [erasure reduction](terminal-three-erasure.md) proves
+an exact half-width erasure endpoint after n sweeps for this family,
+and explains its initial clock jumps with all-width block identities.
+
 Let I_m=A_m^(-1). Define x_1=(1), and for n>=2 set
 
     x_n = I_(n-1)(x_(n-1)) || 1,       n = 2 (mod 3),

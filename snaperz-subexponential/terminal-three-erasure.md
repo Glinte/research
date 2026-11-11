@@ -110,3 +110,166 @@ count. Independent occupancy sweeps check the finite projection triangle,
 every intermediate erasure phase, and both endpoints. The formulas do
 not recognize an arbitrary state as x_n, nor compute its full ordinary
 period. A further reduction must handle the repeated B_q blocks.
+
+## 4. Three exact transformations of repeated blocks
+
+There is a useful sufficient condition for pairing blocks. Suppose D
+erases for the first time at h, and the ordinary trajectory of D||D
+has terminal zero at every positive time through h. Put E=A^h(D||D).
+Then, for every q>=0 and r in {0,1},
+
+    G^h(D^(2q+r)) = E^q.                                 (8)
+
+To prove this, consider one step. Whenever A(U) ends in zero, its
+boundary gate against any following Catalan word V is idle, giving
+
+    G(U||V) = A(U)||G(V).
+
+The same statement holds with several copies of U and an empty V.
+Apply it at each of the h steps, taking U=A^t(D||D) and using the
+eroding single D as the final V when r=1. This is an induction on time
+and on the number of pairs. No claim that D itself is silent is needed.
+
+The following finite certificates satisfy the hypothesis:
+
+| Input block | Width | First erasure time h | Output block |
+| --- | ---: | ---: | --- |
+| D_0=(1,2,0) | 3 | 6 | D_1=(4,0,0,2,0,0) |
+| D_1 | 6 | 16 | D_2=(5,0,0,1,0,1,1,0,1,2,1,0) |
+| D_2 | 12 | 59 | D_3 below |
+
+    D_3=(8,0,0,1,1,1,0,0,2,0,0,0,
+         0,2,1,4,0,0,0,0,2,2,0,0).
+
+Composing (8) proves the all-q identity
+
+    G^81((1,2,0)^q) = D_3^floor(q/8).                     (9)
+
+An extra terminal one in (1) merges after one step when q>=1; when
+q=0 it erases immediately. Consequently, for every n>=1,
+
+    G^(n+81)(x_n) = D_3^floor((n+1)/48).                 (10)
+
+For n>=47 this endpoint is nonempty, so
+
+    H(x_n)-n = 81 + H(D_3^floor((n+1)/48)).              (11)
+
+This proves affine plateaus of 48 consecutive widths at arbitrarily
+large n. It does not assume that the unknown values at the successive
+blocks are equal. Literal erasure of the fixed 24-cell D_3 takes 9907
+steps, giving the exact initial intervals:
+
+| Widths n | H(x_n)-n |
+| --- | ---: |
+| 1 | 0 |
+| 2--4 | 1 |
+| 5--10 | 6 |
+| 11--22 | 22 |
+| 23--46 | 81 |
+| 47--94 | 9988 |
+
+## 5. The fourth pairing fails, but a boundary-aware identity survives
+
+The doubled D_3 emits its first terminal one at time 9803, before the
+single D_3 has erased. Thus the zero-boundary hypothesis used in (8)
+fails. This is not merely an inconclusive sufficient test: after 9907
+erasure steps, D_3^2 and D_3^3 have distinct widths 36 and 60. The two
+inputs cannot be replaced by the same fourth-stage block as (8) would
+require.
+
+There is nevertheless another exact transformation. Define
+
+    X=(9,0,0,1,1,1,0,0,2,0,0,0,0,1,2,0,1,3,
+       0,1,2,0,1,1,0,1,2,1,0,2,0,0,2,2,0,0),
+    Y=(1,3,0,1,1,0,3,0,1,1,5,0,1,1,0,0,0,2,0,0,2,2,0,0).
+
+For every q>=2,
+
+    G^9907(D_3^q) = X || Y^(q-2).                        (12)
+
+For q=0 or 1 the endpoint is empty. This replaces the failed pairing
+by a distinct prefix and repeating tail; it does not eliminate the
+remaining erasure problem.
+
+Here the all-width proof uses the existing
+[binary sweep boundary identity](all-one-erasure-plateaus.md). Compose
+9907 copies of the four-state transducer, all initially N, and feed
+three copies of W(D_3), without terminal flushing. The emitted words
+have lengths 7,65,48. The first consists entirely of ones; the first
+two together equal W(X); the third equals W(Y). Most importantly,
+the complete 9907-state configurations after the second and third
+copies are identical. Hence every subsequent copy emits exactly W(Y).
+An infinite input tail of ones emits no zero, so deleting trailing
+ones recovers the finite erasure endpoint. These checked finite
+identities prove (12) at every q, rather than extrapolating from three
+observed occupancy endpoints.
+
+Combining (10) and (12), with q=floor((n+1)/48), gives
+
+    G^(n+9988)(x_n) = X || Y^(q-2),  n>=95.              (13)
+
+Its elapsed time and compressed endpoint use a constant number of
+integer operations once the fixed certificate has been checked. The
+same checkpoint is empty for n<95, but then it generally exceeds the
+first erasure time. For n>=95 the residual is nonempty, and therefore
+
+    H(x_n) = n+9988+H(X||Y^(q-2)).                       (14)
+
+The prefix X still survives 200,000 independently simulated erasure
+steps, retaining all 36 cells. Its exact erasure time is not computed.
+By balanced-prefix coupling, (14) gives H(x_n)>n+209988 for every
+n>=95. The bound is finite evidence about a fixed explicit state
+combined with an all-width theorem, not a claim about asymptotic growth.
+
+## 6. Cost and scope
+
+The pair constructor explicitly erases D and sweeps D||D, stopping if
+the pair emits or a supplied cap is reached. Its time is O(h|D|), and
+the successful certificate is independently replayed with tuple gates.
+A failure of the sufficient hypothesis makes no statement about other
+transformations. The fourth attempt records the first emission at 9803.
+
+The tail constructor pays for all three copies in the 9907-layer
+cascade. It checks equality of complete configurations, every emission,
+and the Dyck conditions on the decoded prefix and tail. A separate
+verifier replays the existing cascade implementation. Caps are explicit;
+construction is not treated as a free compiled power table.
+
+The queries in [terminal_three_erasure.py](terminal_three_erasure.py)
+return the endpoints of (10) and (13) without materializing the input
+witness or a long trajectory. Their validity is specific to the proved
+family. Equation (2) also supplies the ordinary terminal parity during
+the first n sweeps. Later erasure reductions do not, by themselves,
+supply the original ordinary endpoint or its skipped terminal parity.
+
+These identities explain the observed jumps and supply a concrete
+dimension-reducing erasure transformation. What remains is to handle
+the broader family X||Y^k with a controlled construction cost, or to
+find an analogous transformation for hard canonical return jobs. Merely
+compiling more fixed-time cascades does not establish subexponential
+counting.
+
+## 7. Verification
+
+All 33 related tests pass. The
+[charged audit](results/terminal-three-erasure.json) checks both diagonal
+endpoints and all three pair checkpoints through width 200, six full
+boundary checkpoints, and five independent first-erasure controls. It
+also agrees with all fifty previously saved witness clocks. The tests
+check every intermediate erasure phase through width 55, finite payload
+projection through width 70, generic small pair certificates, tampered
+certificates, explicit caps, and compressed queries at n=10^100+17.
+
+Constructing the three pair certificates uses 162 sweeps and 2166 gates;
+their independent replay has the same cost. The tail certificate uses
+29,721 layer dispatches and 1,424,520 binary transitions. Its separate
+replay charges the dispatches and the upper bound of 1,426,608 binary
+transitions. Literal independent controls total 395,203 erasure sweeps
+with 19,099,698 gates, and 20,100 ordinary sweeps with 2,666,600 gates.
+Witness construction, the failed fourth pairing, and source hashes are
+recorded separately in the audit.
+
+```sh
+python -m unittest test_erasure_block_transforms test_terminal_three_erasure test_terminal_three_barrier test_all_one_erasure test_eroding_prefix test_binary_sweep_transducer
+python terminal_three_erasure_audit.py
+```

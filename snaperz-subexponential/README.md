@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [terminal-pattern theorem](terminal-three-barrier.md) proves
+The latest [witness erasure reduction](terminal-three-erasure.md) computes
+an exact half-width endpoint after n steps for the sharp terminal family.
+Three certified block transformations then give
+G^(n+81)(x_n)=D^floor((n+1)/48), with |D|=24, proving affine erasure-clock
+plateaus across 48 consecutive widths at every scale. The next pairing
+fails, but a more general exact transformation survives: after n+9988
+steps the endpoint is a fixed 36-cell prefix followed by copies of a
+24-cell tail. Compressed queries need only integer arithmetic. All 33
+related tests and an independent audit through width 200 pass. The
+remaining prefix clock exceeds 200,000; the canonical counter is open.
+
+The preceding [terminal-pattern theorem](terminal-three-barrier.md) proves
 that a width-n trajectory matches any nonconstant three-periodic terminal
 word for at most n+1 observations. An explicit erodible family attains
 this bound at every width, with an O(n^2)-gate constructor. Hence terminal

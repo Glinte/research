@@ -16,7 +16,40 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest theorem: sharp finite terminal barrier and two compatible erodible lifts
+## Latest transformation: half-width erasure and a boundary prefix
+
+The [witness erasure theorem](terminal-three-erasure.md) proves
+A_n^n(x_n)=(120)^floor(n/3)||1^(n mod 3) and an explicit half-width
+periodic endpoint for G^n(x_n). A finite payload projection triangle
+reduces the first n erasure steps to a two-coordinate walk. This is a
+symbolic identity at every width, not a fitted clock recurrence. It
+also supplies the ordinary terminal visit count on that first interval.
+
+Three certified pairing rules, taking 6,16,59 steps, give
+G^(n+81)(x_n)=D^floor((n+1)/48), where |D|=24. This proves all-width
+affine clock plateaus of length 48. The next doubled block emits at
+9803 before the single block erases at 9907, and the corresponding
+pair/triple erasure endpoints actually differ. Do not infer an indefinitely
+iterable doubling rule from the first three successes.
+
+A broader transformation does survive: G^9907(D^q)=X||Y^(q-2) for q>=2,
+where |X|=36 and |Y|=24. It is certified by equality of full cascade
+configurations after copies two and three, with construction charged.
+Thus G^(n+9988)(x_n) has a compressed prefix/tail formula at every width.
+X remains at width 36 after 200,000 erasure steps. The reduction isolates
+that hard job; it does not evaluate its clock. All 33 related tests,
+both diagonal endpoints through width 200, and the charged audit pass.
+
+The next useful question is whether the prefix/tail family admits a
+further transformation with controlled cost, or whether this specific
+36-cell residual connects to already studied canonical jobs. Preserve
+boundary information when composing blocks. Do not substitute a larger
+fixed-time cascade catalogue for a complexity argument. The erasure
+macro does not automatically preserve the original ordinary endpoint
+or skipped terminal parity after its first n-step interval. The global
+canonical counting goal remains active and unmet.
+
+## Previous theorem: sharp finite terminal barrier and two compatible erodible lifts
 
 The [terminal-three theorem](terminal-three-barrier.md) is uniform over
 all widths and periods. A width-n trajectory cannot match a nonconstant
@@ -44,9 +77,9 @@ changed-arrow transformations. The period-21 spatial pumps remain valid.
 Twenty-five tests and all 23,713 states through width ten pass, including
 all 117 erodible cycles. The extremal transient constructor is checked
 through width 200. Its first fifty full erasure clocks are saved; they
-include H(x_46)=127 and H(x_47)=10035. The simple state constructor does
-not yet evaluate that clock. An exact transformation for the clocks of
-this recursive family is a concrete next target. Do not expand the
+include H(x_46)=127 and H(x_47)=10035. The subsequent transformation above
+explains these jumps and reduces the clock to a repeated-block problem.
+It does not compute all remaining clocks. Do not expand the
 literal compatibility catalogue as a proposed canonical algorithm.
 The active exact counting goal remains unmet.
 
