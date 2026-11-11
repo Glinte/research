@@ -1,0 +1,212 @@
+# Inverse block counting: exact clocks, but no hidden time saving
+
+**Result.** An exact counter can skip intervals in which a balanced
+prefix evolves independently of a small suffix. It recovers the complete
+canonical period and midpoint bit. Its recursive work obeys the identity
+
+    literal inverse sweeps + reused cached clock
+      = primitive period + midpoint replay.                    (1)
+
+Catalogue construction is additional work. Without memoization, the
+algorithm performs exactly as many literal inverse sweeps as the elapsed
+time it accounts for, although many sweeps use smaller states. This
+rules out an asymptotic time saving from this form of recursive block
+delegation alone. A supplied algebraic long-time rule, sufficiently large
+proved cache reuse, or a different counting mechanism would be needed.
+No exponential growth assumption about the canonical period is made.
+
+There is also an exact scalar fibre rule covering many section targets.
+At width 50 it proves 71669 of 71672 clocks, but the three exceptions
+account for 296356 of 439822 physical sweeps. High query coverage does
+not establish a useful solution to the long-wait problem.
+
+## 1. Independent inverse evolution before a prefix wakes
+
+Write I=A^-1. Suppose x=u||v is a balanced Catalan concatenation and
+u_last=0. An inverse sweep processes v before its boundary with u. The
+boundary gate has left argument zero and is therefore inert. Hence
+
+    I(u||v)=I(u)||I(v).
+
+If p is the first positive inverse time at which u has terminal one,
+then for every 0<=t<=p,
+
+    I^t(u||v)=I^t(u)||I^t(v).                                (2)
+
+The endpoint t=p is included: its boundary gate saw terminal zero at
+time p-1. The next sweep may interact and is not covered by (2).
+
+For a suffix of width at most b, enumerate its complete inverse cycle.
+This gives exact powers by reduction modulo the cycle length, and its
+next terminal-one time, if any. Across all suffixes up to width b the
+catalogue has at most sum_(j<=b) C_j states; b=O(log n) permits polynomial
+catalogue size. Construction, retained states, and coordinates are charged.
+
+To find a first inverse event of the whole state, recursively query the
+prefix up to the earlier of its event and the suffix's next event. If
+the suffix has no event, query the prefix with the caller's remaining
+budget, or without a time bound. A bounded query returns the exact state
+at its bound even when no event occurs. If the prefix wakes first, apply
+the next interacting step or find another justified cut.
+
+Unbounded prefix queries in the canonical counter are finite. Every
+canonical state is erodible, and every balanced prefix of an erodible
+state is erodible by [prefix monotonicity](eroding-prefix-invariant.md).
+Its ordinary cycle consequently meets the terminal-one section in both
+time directions. The implementation also has an explicit inverse-sweep budget;
+exhausting it returns no claimed count.
+
+## 2. Why the jumps preserve the complete count
+
+Start at R_n and iterate inverse jumps until its first return. During
+every jump justified by (2), the chosen proper balanced cut survives.
+R_n has no proper nonempty balanced prefix, so it cannot occur inside
+the skipped interval. Literal steps handle states without a usable cut.
+The first detected root return is therefore the primitive period p.
+
+For even p, replay exactly p/2 inverse steps using the same bounded
+queries. On the root cycle, I^(p/2)R_n=A^(p/2)R_n, so the terminal bit
+is the required physical midpoint epsilon. For odd p set epsilon=0.
+The pulse count is `(1+epsilon)p-n+1`.
+
+This is a complete counter interface. It does not assume a known period,
+discard midpoint work, or charge only the number of outer jumps. The
+reported event cache is built from scratch for each width and block cap.
+
+## 3. An exact easy scalar rule, and its expensive exceptions
+
+Let y be a terminal-one section target. Its full endpoint fibre size
+q(y) is the preceding inverse section gap. Let L be its maximal trailing
+run of ones.
+
+* Width one has q=1.
+* If L=1, the final inverse gate is `(0,1)` and q=1.
+* For L>=2, write y=u||1^L. If u is empty, or if
+  `(I^j u)_last=0` for 0<=j<=L-2, then q=2L-2.
+
+For the last claim, (2) gives
+
+    I^(L-1)y=I^(L-1)(u)||R_L.
+
+There is no section hit in those L-1 inverse sweeps. The root-append
+identity, with B(v)=I(v||1), then gives
+
+    I^j(v||R_L)=B^j(v)||R_(L-j), 0<=j<=L-1.
+
+Its last cell is zero until j=L-1, when it becomes one. The preceding
+section is thus exactly 2L-2 steps before y. Maximality of L ensures
+u_last=0 when u is nonempty, so at most L-2 inverse prefix steps need
+checking. In particular **every target ending in exactly two ones has
+fibre size two**, and q(1^n)=2n-2 for n>=2.
+
+The implementation returns an unknown result if the prefix condition
+fails. It does not assert that the clock must then exceed 2L-2.
+
+A charged literal canonical lap measures both successful queries and
+the physical clock mass they represent:
+
+| Width | Section queries | Unresolved queries | Clock in unresolved queries | Full period |
+| --- | ---: | ---: | ---: | ---: |
+| 16 | 2 | 1 | 436 | 466 |
+| 20 | 73 | 0 | 0 | 470 |
+| 28 | 78 | 1 | 6626 | 7520 |
+| 35 | 56320 | 93 | 116359 | 201661 |
+| 40 | 608 | 119 | 18896 | 21606 |
+| 50 | 71672 | 3 | 296356 | 439822 |
+
+At width 50 the unresolved clocks are **293552, 1402, 1402**. Their full
+canonical target states and phases from the all-one state are saved in
+the [audit](results/inverse-silence-counting.json). The easy rule covers
+about 99.996% of queries but only 32.6% of physical time. Feature evaluation
+uses 34 inverse prefix sweeps and 1398 gates there; obtaining the reference
+labels still requires the separately charged full lap.
+
+The largest target is exactly the pre-deletion endpoint of the previously
+saved width-50 lazy job. That job reaches the preceding section in 205
+inverse sweeps, independently checked here, and
+`205+293347=293552`. The new scalar formulation therefore exposes the
+same dominant canonical wait. The source artifact's hash, endpoint
+comparison, and 205-sweep verification are retained in the audit.
+
+For learning, report coverage of these expensive waits separately from
+unweighted accuracy. Any proposed scalar rule must be exact or lead to
+an exact conjecture, and a complete counter still needs endpoints or a
+proved aggregate substitute, plus a bound on iteration work.
+
+## 4. Clock conservation for recursive delegation
+
+Consider the computation forest of the root lap and midpoint replay.
+Each outer operation accounts for an elapsed interval of length d.
+An uncached block jump obtains d by recursively advancing a prefix for
+the same elapsed time. Its recursive children partition that interval.
+Leaves are of two kinds:
+
+* A literal inverse sweep accounts for one unit.
+* Reusing a cached exact event accounts for its stored duration d.
+
+Summing leaf weights proves (1). Cached jobs constructed during earlier
+root/replay intervals are already charged there. Nested reuse is handled
+by the same sum. Small-suffix cycle construction is outside this forest
+and adds work; it does not supply an uncharged prefix clock.
+
+This argument permits adaptive cuts, arbitrary suffix catalogue sizes,
+and exact bounded queries. It is not specific to the largest-suffix
+heuristic in the implementation. With no cache, the literal leaf count
+is exactly p plus the midpoint replay, so reducing widths inside the
+recursion can save at most a polynomial gate factor over direct simulation.
+
+More generally, if every noncached leaf is an analytic rule advancing at
+most P(n) time units and requiring at least one operation, then without
+reuse the number of leaf operations is at least p/P(n). Adding only
+polynomial-length local rules cannot change the subexponential status
+of direct orbit traversal. The easy rule above advances at most 2n-2.
+This is a bound relative to p, not a proof that p grows exponentially.
+
+Memoization is an escape from this accounting obstruction. To obtain a
+subexponential counter when p is larger, it would have to cover almost
+all elapsed clock while constructing and storing only subexponentially
+many distinct jobs. Neither that bound nor an algebraic long-time jump
+is supplied here. Small numbers of outer operations alone are insufficient.
+
+## 5. Full-counter measurements
+
+At width 50, the period plus midpoint replay is 659733. The audit records:
+
+| Suffix cap b | Outer lap operations | Literal inverse sweeps | Reused cached clock | Catalogue sweeps | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 296494 | 588065 | 71668 | 2 | 2.27 |
+| 4 | 296494 | 588060 | 71673 | 8 | 2.49 |
+| 8 | 296433 | 587828 | 71905 | 126 | 2.58 |
+| 10 | 296214 | 587566 | 72167 | 488 | 2.69 |
+
+Every literal/reused pair sums to 659733. The optimized forward scalar
+baseline uses 659733 sweeps and about 1.21 seconds in the same audit.
+The b=10 variant uses 27638124 gate evaluations versus 32326917 for that
+baseline, but tuple allocation, cut searches, and recursion cost time.
+These timings compare the implemented counters, not isolated mathematical
+gate costs.
+
+Storage also depends strongly on the cut choice. The b=4 run retains
+23800 event entries containing 2093400 state coordinates; b=10 retains
+198 entries and 11784 coordinates. A small suffix catalogue does not
+bound the event cache. No tested larger control beats the scalar baseline.
+
+[inverse_silence_counting.py](inverse_silence_counting.py) supplies the
+counter, bounded event queries, scalar rule, and explicit sweep budget.
+[inverse_silence_audit.py](inverse_silence_audit.py) verifies small counts
+with and without memoization, compares five suffix caps at six larger
+widths, and saves time-weighted scalar coverage. Four focused tests check
+complete counts and clock conservation, bounded events including shielded
+inputs, the scalar rule against full small endpoint fibres, and budget
+behavior. They also link the largest scalar exception to the earlier
+canonical-derived lazy job without replaying that job's entire long wait.
+
+```sh
+python inverse_silence_audit.py results/inverse-silence-counting.json
+python -m unittest test_inverse_silence_counting
+```
+
+The next useful target is a proved unbounded-time scalar or endpoint
+rule on the saved expensive queries, or an aggregate method that avoids
+their individual evaluation. Repeating the same prefix delegation with
+larger local catalogues has no demonstrated asymptotic mechanism.

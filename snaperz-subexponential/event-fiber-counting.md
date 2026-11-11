@@ -297,3 +297,11 @@ The exact universal small-bond binary relation is ruled out. Test
 endpoint extraction and fibre cardinalities separately; construction,
 domain validity, and run-iteration costs still need bounds before any
 replacement supports the original subexponential counting claim.
+
+The subsequent [inverse counting audit](inverse-silence-counting.md)
+proves a simple fibre formula on inactive-prefix targets, but measures
+the remaining expensive cases: three exceptions at canonical width 50
+account for 296356 sweeps. Its complete recursive counter obeys an exact
+clock-conservation law, so delegation to smaller prefixes alone supplies
+no elapsed-time saving. The saved expensive targets are more informative
+learning tests than the many easy short fibres.

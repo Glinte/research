@@ -226,6 +226,14 @@ batches whole positive/zero terminal-run pairs; width 50 still needs
 143344 endpoint queries with that refinement. Its whole-gap
 clock identity does not apply directly to the interior-phase jobs here.
 
+The [inverse block experiment](inverse-silence-counting.md) tests a
+different complete counter, using independent suffix cycles and recursive
+inverse prefix-event queries. Its exact accounting identity shows that
+literal sweeps plus reused cached clock equal the full period and midpoint
+replay. Moving to smaller recursive states alone does not skip elapsed
+time. The tested variants still lose to the scalar baseline; the audit
+also saves the few canonical scalar fibres that dominate physical time.
+
 This is a diagnosis and an exact composition implementation, not a general
 lower bound. A better implicit circuit, a new time-jump identity, or a
 different invariant language remains open. No exponential lower bound on

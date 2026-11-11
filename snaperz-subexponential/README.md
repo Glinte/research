@@ -3,7 +3,15 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [erodible event-rank theorem](erodible-event-rank.md) rules out
+The latest [inverse block counter](inverse-silence-counting.md) computes
+complete periods and midpoint bits, but its recursive work conserves
+elapsed clock: literal sweeps plus reused cached clock equal the period
+and midpoint replay. Decomposition alone therefore saves no elapsed-time
+work. An exact scalar rule covers 71669 of 71672 section queries at
+width 50, while the three exceptions still account for 296356 sweeps.
+The saved canonical targets make those exceptions explicit next tests.
+
+The preceding [erodible event-rank theorem](erodible-event-rank.md) rules out
 uniformly small exact spatial linear relations for first-event endpoints
 in aligned binary coordinates. At every n>=41, the rank is at least
 2^floor((n-27)/14), even when both states are erodible with chi=eta=0

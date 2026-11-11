@@ -15,6 +15,32 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [inverse block counter](inverse-silence-counting.md) now supplies a
+complete exact period-and-midpoint implementation using independent
+balanced suffix cycles and recursive prefix-event queries. Its exact
+ledger is `literal sweeps + reused cached clock = period + midpoint
+replay`, with catalogue work additional. Without memoization, recursive
+delegation only moves the same elapsed-time work to smaller widths.
+Adding analytic leaves with only polynomial-length advances still gives
+a p/poly(n) leaf-work lower bound. A long-time algebraic rule or a bound
+on substantial cache reuse is needed for an asymptotic improvement.
+
+The accompanying scalar fibre rule proves q=2L-2 for a trailing run of
+L>=2 ones when its prefix remains inactive for the first L-1 inverse
+steps; q=1 for a single trailing one. At width 50 it covers 71669 of
+71672 section queries, but the remaining clocks 293552,1402,1402 consume
+296356 of 439822 sweeps. Their full canonical targets are saved in
+`results/inverse-silence-counting.json`. Evaluate learned rules on these
+expensive exceptions separately from unweighted accuracy. A scalar rule
+still needs endpoint recovery or a proved aggregate replacement to yield
+the complete count. The tested inverse counter remains slower than the
+scalar baseline, even with suffix caps through ten; do not pursue larger
+catalogues alone as the missing asymptotic mechanism.
+The largest scalar target is the exact endpoint of the earlier width-50
+lazy wait: 205 inverse steps to its preceding section plus the saved
+293347-step forward wait give the same 293552-step fibre. The remaining
+bottleneck has not disappeared under the change of interface.
+
 The [erodible event-rank theorem](erodible-event-rank.md) now excludes
 uniform small exact matrix-product relations for first-event endpoints
 in aligned binary coordinates. For 5r+9<=k<=8r+16 and n>=4r+2k+9,
