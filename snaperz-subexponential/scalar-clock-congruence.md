@@ -210,3 +210,28 @@ binomial congruence, including its failure at degree M.
 ```sh
 python -m unittest test_scalar_clock_congruence
 ```
+
+## 6. Reproducible certificates and charged work
+
+[`scalar_clock_congruence_audit.py`](scalar_clock_congruence_audit.py)
+writes [`results/scalar-clock-congruence.json`](results/scalar-clock-congruence.json).
+It verifies 61 section pairs through width 1000, nine interior pairs
+through width 1000, and 64 instances of (2) through L=1000. The small
+certificates retain their complete inputs, endpoints, and positive-time
+terminal words. Larger certificates retain constructor parameters and
+hashes, so their size does not scale with every state visited.
+
+The audit charges 9258 inverse sweeps and 3350706 inverse gates. Every
+inverse step is independently checked by one forward sweep, charged
+separately with the same totals. Small-domain erasure checks consume
+another 699 sweeps and 7066 gates. Large-input membership is supplied by
+the root-concatenation proof and checked syntactically, with no uncharged
+membership search. All first hits are at most linear in the audited
+width; no long canonical label is claimed to have been computed.
+
+Six focused tests pass, including exact accounting and the first-hit
+terminal words in the small certificate. Reproduce the artifact with:
+
+```sh
+python scalar_clock_congruence_audit.py results/scalar-clock-congruence.json
+```

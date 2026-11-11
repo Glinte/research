@@ -3,7 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [support-factor theorem](support-factor-obstruction.md) rules
+The latest [scalar congruence theorem](scalar-clock-congruence.md) rules
+out exact section-clock formulas built from integer constants and +,-,*,
+regardless of degree or circuit size, even on erodible inputs with both
+root colors zero. Same-parity targets have opposite clock parities at
+every width n>=7. Interior waits also defeat every fixed residue
+alphabet. Arbitrary rational coefficients, exact division, and piecewise
+rules remain open. A separate positive control proves the exact clock
+q(R_2||R_2||1^L)=2L+7; it does not resolve the long canonical waits.
+
+The preceding [support-factor theorem](support-factor-obstruction.md) rules
 out every nonconstant exact autonomous model based only on current
 zero/nonzero positions: on erodible states from width three, and even
 with both root colors fixed from width five. Encoding and update may be

@@ -9,6 +9,7 @@ from cubic_boolean_invariants import second_color
 from eroding_prefix import ErasureClassifier
 from scalar_clock_congruence import (integer_valued_degree_bound, interior_witness,
                                      linear_clock_target, section_witness)
+from scalar_clock_congruence_audit import audit
 from snaperz import sweep
 from template_synthesis import prefix_color
 
@@ -102,6 +103,17 @@ class ScalarClockCongruenceTests(unittest.TestCase):
                 interior_witness(*args)
         with self.assertRaises(ValueError):
             linear_clock_target(2)
+
+    def test_certificate_work_and_first_hit_words(self):
+        result = audit(section_widths=(7, 15), interior_widths=(9,), linear_runs=(3,))
+        work = result['literal_verification_work']
+        self.assertEqual(work['inverse_sweeps'], 2 * (4 + 13) + 4 + 3 + 13)
+        self.assertEqual(work['forward_verification_sweeps'], work['inverse_sweeps'])
+        self.assertEqual(work['forward_verification_gates'], work['inverse_gates'])
+        self.assertGreater(result['independent_small_membership_work']['literal_sweeps'], 0)
+        for row in result['section_parity_pairs'][0]['witnesses']:
+            self.assertEqual(row['positive_time_terminal_word'],
+                             '0' * (row['verified_first_hit'] - 1) + '1')
 
 
 if __name__ == '__main__':

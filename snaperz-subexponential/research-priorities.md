@@ -15,6 +15,26 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [scalar congruence theorem](scalar-clock-congruence.md) now gives a
+direct erodible-domain obstruction for scalar clocks. At each n>=7,
+same-parity section inputs with chi=eta=0 have opposite clock parities.
+No integer-coefficient polynomial or circuit using only integer
+constants, addition, subtraction, and multiplication can represent q,
+regardless of size or degree. Odd-denominator rational expressions fail
+too. This is not the earlier real-polynomial degree theorem and does
+not exclude arbitrary rational coefficients, division by even numbers,
+or piecewise formulas. Increasing integer arithmetic degree alone is
+not a useful next experiment.
+
+For interior waits, a root-concatenation pair defeats every fixed
+occupancy residue modulus. A globally integer-valued polynomial formula
+requires degree Omega(n), with the global integrality condition stated
+explicitly. The same work proves q(R_2||R_2||1^L)=2L+7 for L>=3 as a
+positive clock control. Its linear horizon does not bypass clock
+conservation. The actual long canonical waits remain unsolved; candidate
+learning or symbolic rules need a richer arithmetic language and should
+be evaluated on those waits, not only on short root concatenations.
+
 The [support-factor theorem](support-factor-obstruction.md) excludes a
 broad nonlinear shortcut: an exact autonomous factor that sees only the
 current zero/nonzero mask must be constant on E_n for n>=3, and on the

@@ -14,6 +14,14 @@ constant loss, holds after restriction to chi=eta=0. These are
 **full-domain representation bounds**. The proof does not establish a
 degree bound on the erodible domain alone, or a counting-time lower bound.
 
+The later [scalar congruence theorem](scalar-clock-congruence.md) supplies
+an erodible-domain obstruction for a different formula class: integer
+polynomials of any degree, and odd-denominator rational expressions,
+cannot compute section clocks. It also gives a degree bound for
+globally integer-valued interior-wait polynomials. Arbitrary real or
+rational polynomial formulas on the erodible promise remain outside
+those conclusions; the scope distinction above still applies.
+
 ## 1. A trailing timer can only lose mass before its collapse
 
 Write I=A^-1, let q(y) be the first positive inverse terminal-one time,
