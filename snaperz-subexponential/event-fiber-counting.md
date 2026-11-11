@@ -169,6 +169,14 @@ The existing general first-event rank witnesses have nonerodible cores;
 the erodible fixed-power rank theorem concerns A^k, not F. Neither alone
 settles this particular relation interface.
 
+A direct transfer using root-appended power witnesses needs additional
+structure. Root appending preserves erodibility, but does not universally
+produce an all-one suffix at the next event: the erodible input
+`(1,2,0)||(5,0,0,0,0)` first hits the section at time 52, with endpoint
+`(2,0,1,2,0,1,1,1)`. Thus a common root suffix cannot simply be replaced
+by a common all-one event suffix in a spatial-rank proof. This negative
+control is recorded in `test_erodible_power_rank.py`.
+
 ## 4. A constant-size short-event relation
 
 Retain the terminal one in the output, so input and output are both

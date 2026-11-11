@@ -32,6 +32,11 @@ class ErodiblePowerRankTests(unittest.TestCase):
         parent, k = (1, 2, 0), 7
         self.assertEqual(classifier.classify(parent), (0, 6))
         self.assertEqual(literal_event(parent+(k,)+(0,)*(k-1), 500)[0], 306)
+        # Nor does every root suffix become an all-one suffix at the first
+        # event. That tempting transfer from power rank to event rank fails.
+        clock, endpoint = literal_event(parent+(5, 0, 0, 0, 0), 100)
+        self.assertEqual((clock, endpoint), (52, (2, 0, 1, 2, 0, 1, 1, 1)))
+        self.assertNotEqual(endpoint[-5:], (1,)*5)
 
     def test_independent_complete_powers_and_erodibility(self):
         classifier = ErasureClassifier()
