@@ -106,7 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
-The [boundary-return follow-up](quadratic-five-cell.md) now solves a
+The [complete five-cell classification](five-cell-dynamics.md) extends
+the arbitrary-binary-mass solver to every state of width at most five.
+A 73-box exact symbolic certificate proves that only two smaller embedded
+systems and the known quadratic family have unbounded head-one section
+cycles; all remaining section cycles have at most six states. Periods,
+membership, powers and terminal-one counts require no mass-sized orbit.
+The quadratic family accounts for every period above max(M+9,2M-4),
+and gives the exact maximum period for every M>=6. This is a complete
+fixed-width base case, not an unbounded-width canonical counter.
+
+The [boundary-return follow-up](quadratic-five-cell.md) solves a
 five-cell family whose physical periods are quadratic in binary mass.
 For P(a,b)=(1,1,a,1,b), its first return is addition by two modulo M-4,
 with two exceptional clock weights. Arithmetic residue counts give

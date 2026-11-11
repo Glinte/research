@@ -294,6 +294,29 @@ the bridge makes the tree-cut and particle descriptions interchangeable;
 new cut identities can be tested in either description without treating
 their two reversors as independent symmetries.
 
+## Constructive detour: complete five-cell arithmetic dynamics
+
+The [five-cell classification](five-cell-dynamics.md) now closes the
+whole arbitrary-mass domain. Its head-one map is E_4(id x A_3) at
+positive first tail coordinate, with an ordinary three-cell boundary.
+The other unbounded section cycles are an independent two-cycle/pair
+product and the already solved modular quadratic family. Every remaining
+section cycle has length in {1,2,3,4,6} and physical period at most M+9.
+
+An exact 73-box symbolic certificate proves coverage of the unbounded
+domain, the six-return constructor bound and the linear clock bound.
+The full solver supplies period, canonical orbit address, long powers
+and terminal-one counts in polynomial work in binary mass/time. For
+M>=7, exactly M^2+M-19 states have period above max(M+9,2M-4): the
+quadratic family is the entire long-period exception. The maximum period
+is its larger quadratic period for every M>=6.
+
+This is a positive classification beyond the former isolated family,
+and a useful solved base for induced maps. It does not remove the width
+dependence. A next constructive step should identify a reusable return
+family in higher width, rather than infer general closure from this
+finite-width success. The canonical subexponential objective remains open.
+
 ## Previous result: closed boundary returns and quadratic clock inversion
 
 The [complete four-cell classification](four-cell-dynamics.md) handles
