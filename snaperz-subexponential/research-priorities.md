@@ -16,7 +16,83 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest counting result: full forest profiles under shared budgets
+## Latest construction: exact first-contact guards, but no counter speedup
+
+The [reach-profile construction](reach-guard-profiles.md) supplies the
+previously missing finite zero-buffer guard. For a width-n ordinary
+power, store the first time its rightmost occupied cell reaches each
+position. A compact envelope keeps the starting reach and only newly
+reached levels. Composition appends new records; loop repetition reuses
+the first lap. During a proper-prefix completion, the nonempty growing
+suffix always contains the rightmost occupied cell, so its smaller
+profiles supply these times with known spatial and temporal shifts.
+Independent shield splits work similarly. All original marker histories
+and terminal counts remain exact.
+
+A zero cut c with prefix mass c<m<n gives the smaller completion
+v=x[:c]||0^(m-c), of width m. A stopping query constructs the first time
+v reaches position c. Before that time the boundary gate must have zero
+left input, proving exact independent evolution of the real prefix and
+deficient suffix. Factor the suffix into ordinary Catalan forest powers.
+The completed prefix supplies initial markers at or before c; beyond c
+all markers lie in the last forest component. The last nonempty component
+supplies rightmost reach. Thus the guarded transformation itself returns
+a full reach profile and closes recursively on smaller widths. A guard
+cannot skip the canonical root because its right suffix retains positive
+mass. No future contact clock or boundary word is supplied for free.
+
+The stopping evaluator consumes safe macros and truncates the first
+contacting macro by a paid ordinary power query if needed. Such a macro
+can still extend well beyond contact; its construction cost is included.
+The output bound is polynomial in width and logarithmic in time, not a
+bound on recursive construction. All caches, stopping tables and live
+guard/forest references share the same execution caps.
+
+At clock 53 of the designated width-34 source A, cut 19 has completed
+width 22 and first contact 174. The exact safe block spans 173 sweeps,
+32 pulls (18 positive) and 19 unit emissions across the earlier cut 17.
+Constructing its guard and suffix powers costs 22,535 selected operations,
+209 smaller sweeps and 3,799 gates versus 5,709 literal full-width gates.
+The guard still makes 174 stopping macros. This is a paid smaller-state
+reduction, not logarithmic construction of the clock.
+
+The full comparison rejects this policy as a replacement counter. Across
+nineteen cold powers, it uses 1,213,165 selected operations / 192,294 gates,
+versus 723,072 / 104,864 for the coupled engine; every individual control
+is worse on both measures. The ordinary reach-profile baseline costs
+1,249,205 / 237,840. Width 50 completes correctly but uses 79,886,561 and
+72,232,382 selected operations under the two cut policies, roughly twice
+the coupled totals. The three hard codes cost 86,777,112 operations versus
+39,850,902. Both width-69 attempts remain capped at outer clocks 68 and
+439,841. Retain the coupled engine as the performance baseline.
+
+Twenty-eight related tests pass. The audit checks 8,220 full profiles
+per small cut policy, all 2,806 initially unoccupied stopping thresholds,
+all 2,550 eligible small zero cuts (940 accepted), the nineteen cold
+powers, the long block's actual flux, 33 completed canonical counts,
+three full hard codes, huge stopping horizons and cleanup on caps.
+All 24 source and three fixture hashes match. Nested guard probing is
+valid but more expensive on the designated sources, so the default
+disables it during a guard construction; ordinary smaller recursion
+continues. Finite threshold/cut policies are explicit in the artifact.
+
+The guard is now constructed, but this implementation is not cheap
+enough. It extends the original completion/split engine and does not yet
+carry reach envelopes through the later floor, periodic-prefix and
+coupled-reset shortcuts. Thus the complete comparison does not isolate
+guard overhead from the loss of those accelerations. Next construct the
+same observation on the coupled engine: kernel interval reach times and
+the rightmost nonempty forest tree must both be tracked, including
+intervals when the entire right forest is empty. Retain shared budgets
+and measure the combined implementation before judging that route.
+
+The larger target remains a structural clock or compressed identity for
+these smaller stopping computations, with a controlled construction cost.
+Do not describe observer closure as a subexponential algorithm or spend
+another cycle only tuning guard thresholds and search breadth. The
+original counting goal remains active and unachieved.
+
+## Current performance baseline: full forest profiles under shared budgets
 
 The [complete-counter integration](coupled-profile-counter.md) closes the
 endpoint-only gap on whole native positive-color shields. When the joint
@@ -113,10 +189,10 @@ lattice need not preserve saturation. Every individual component still
 has a saturated rank-two lattice. These products are all nonerodible,
 so the general erodible conjecture and the canonical counting goal remain
 unachieved. Retain this as a completed structural detour. On the counting
-side, absorbing a zero buffer into a smaller completion still requires
-an exact first-contact clock; no cheap guard constructor was obtained.
-The next useful return transformation must construct that guard or avoid
-it, not assume it as an oracle.
+side, that checkpoint had no constructed first-contact guard for a zero
+buffer. The subsequent reach-profile result above supplies an exact
+constructor, but its whole-counter policy loses to the coupled engine.
+Its internal stopping cost is now the explicit unresolved part.
 
 ## Previous detour: wave contacts are consistent signed marginals
 

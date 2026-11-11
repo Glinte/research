@@ -211,3 +211,13 @@ enlarging retained kernel tables is already an unsuccessful memory policy
 on the completed width-50 workload. If no such identity emerges, the
 user-authorized mathematical detours remain worthwhile; the original
 subexponential counting objective is still unachieved.
+
+The subsequent [reach-profile construction](reach-guard-profiles.md)
+does construct finite zero-buffer guards through smaller stopping queries,
+preserving the complete profile. Its 173-sweep control absorbs multiple
+positive exchanges with all guard work paid. However, the whole variant
+loses to this coupled engine on all nineteen saved powers and roughly
+doubles selected work at width 50. Retain this engine as the performance
+baseline. That variant has not yet propagated reach observations through
+these coupled shortcuts, so a combined implementation remains to be
+measured; its stopping computations still need a cost bound.

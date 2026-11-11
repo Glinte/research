@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [complete-counter integration](coupled-profile-counter.md)
+The latest [first-contact construction](reach-guard-profiles.md) closes
+finite zero-buffer guards on smaller ordinary power profiles. Compact
+first-reaching records compose through completion jumps, and a stopping
+query constructs the guard without an external clock. A verified
+173-sweep block absorbs 32 pulls and 19 unit emissions using 3,799 gates
+versus 5,709 for literal replay. Twenty-eight related tests and the
+complete audit pass. However, this variant loses to the coupled engine
+on all nineteen saved powers and uses roughly twice its selected work
+at width 50. Retain the exact interface as a research tool; the remaining
+problem is compressing its constructed stopping computations.
+
+The current [coupled complete counter](coupled-profile-counter.md)
 uses deferred forest endpoints and the native floor's exact marker
 histories in full profiles. Recursive children, kernel construction,
 live forests and caches share one set of caps. At width 50, selected

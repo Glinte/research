@@ -195,6 +195,13 @@ when present. The `.reaches` property expands the compact envelope only
 for optional readout and independent verification; construction uses
 compact records directly.
 
+This variant extends the original completion/split engine. It does not
+yet propagate reach envelopes through the later joint-floor, periodic-
+prefix and coupled-reset implementations. The comparisons below concern
+these complete implementations; they do not isolate the guard's cost
+from the cost of losing those specialized accelerations. A combined
+implementation could have a different tradeoff.
+
 The default guard policy considers zero cuts at or beyond half width,
 selects the smallest completed mass, and takes the rightmost cut with
 that mass. It activates from width 12 and horizon 128, with guard horizons
@@ -348,12 +355,19 @@ The new interface does not prove a controlled branching rate, shorten
 every actual query, or remove the existing literal-iteration barriers.
 Its tested whole-counter policy loses to the coupled implementation.
 
-Keep the current coupled counter as the performance baseline. A useful
-next identity should compress the smaller stopping computations themselves,
-or derive a first-contact clock structurally on a substantial family.
-Merely broadening the guard search or tuning thresholds would not supply
-the missing subexponential argument. The original counting objective
-remains active and unachieved.
+Keep the current coupled counter as the performance baseline. The next
+concrete integration question is whether its paid prefix kernels and
+deferred forest can supply the same first-reaching envelopes without
+losing their existing savings. That needs exact range observations on
+kernel intervals and observation ownership by the rightmost nonempty
+tree, including times when the entire right forest is empty. Its costs
+must remain shared and explicit.
+
+Beyond that comparison, a useful new identity must compress the smaller
+stopping computations themselves or derive their contact clocks
+structurally. Merely broadening the guard search or tuning thresholds
+would not supply the missing subexponential argument. The original
+counting objective remains active and unachieved.
 
 ```sh
 python -m unittest test_reach_guard_profiles test_erasure_profiles test_coupled_profile_counter test_reset_coupling test_deferred_reset_coupling
