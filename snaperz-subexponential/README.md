@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [exact program search](return-program-search.md) rules out a
+The latest [boundary-word induction](boundary-word-induction.md) constructs
+exact dimension-reducing programs while preserving both state and clock.
+It derives the known reductions through four removed coordinates, then
+stops at an ordinary sweep power that enters the interior of the sweep
+tower. A bounded residual-table implementation counts cycles and recovers
+physical midpoints when their respective compilations succeed. A separate
+five-instruction embedding shows that even a short boundary program can
+contain the original smaller counting problem. The next requirement is
+controlled program construction and midpoint access through the tower
+interior; short syntax alone does not establish an asymptotic speedup.
+
+The preceding [exact program search](return-program-search.md) rules out a
 larger arithmetic normal form on the canonical orbit: at width 30, one
 forward or inverse exchange and three arbitrary integer sweep-power
 blocks cannot reach the next reduced return, in any order. A four-block

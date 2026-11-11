@@ -44,6 +44,23 @@ def direct(word, state):
 
 
 class BoundaryWordTests(unittest.TestCase):
+    def test_sweep_towers_partition_the_complete_domain(self):
+        for dimension in range(1, 7):
+            covered = set()
+            for state in states(dimension):
+                head, suffix = state[0], (0,)+state[1:]
+                current = boundary_encode(state, 0)
+                for level in range(head+1):
+                    self.assertEqual(current, (head+1-level,)+suffix)
+                    self.assertNotIn(current, covered)
+                    covered.add(current)
+                    suffix = sweep((suffix[0]+1,)+suffix[1:])
+                    current = sweep(current)
+                returned, clock = direct((Op("E"), Op("P")), state)
+                self.assertEqual(current, boundary_encode(returned, 0))
+                self.assertEqual(clock, head+1)
+            self.assertEqual(covered, set(states(dimension+1)))
+
     def test_every_uniform_boundary_rule_with_signed_clocks(self):
         for dimension in range(1, 7):
             for state in states(dimension):

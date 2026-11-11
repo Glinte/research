@@ -1,0 +1,1226 @@
+{
+  "scope": "exact finite checks; no canonical asymptotic bound",
+  "canonical_base_width_4": [
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 1,
+      "weighted_period": 2,
+      "residual_dimension": 1,
+      "base_cycle_steps": 1,
+      "midpoint_edge": {
+        "source_state": [
+          1
+        ],
+        "remaining_time": 1
+      },
+      "layers": [],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "1": {
+          "states_constructed": 1,
+          "gate_evaluations": 0,
+          "table_entry_operations": 4,
+          "maximum_clock_bits": 2
+        }
+      },
+      "width": 2,
+      "removed": 1,
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3,
+      "physical_midpoint": [
+        1,
+        1
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 1,
+        "midpoint_physical_sweeps": 1,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 2,
+      "weighted_period": 5,
+      "residual_dimension": 2,
+      "base_cycle_steps": 2,
+      "midpoint_edge": null,
+      "layers": [],
+      "midpoint_status": "no_positive_even_clock",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "2": {
+          "states_constructed": 2,
+          "gate_evaluations": 2,
+          "table_entry_operations": 8,
+          "maximum_clock_bits": 2
+        }
+      },
+      "width": 3,
+      "removed": 1,
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3,
+      "physical_midpoint": null,
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 0,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 2,
+      "weighted_period": 6,
+      "residual_dimension": 3,
+      "base_cycle_steps": 2,
+      "midpoint_edge": {
+        "source_state": [
+          3,
+          0,
+          0
+        ],
+        "remaining_time": 3
+      },
+      "layers": [],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "3": {
+          "states_constructed": 5,
+          "gate_evaluations": 21,
+          "table_entry_operations": 20,
+          "maximum_clock_bits": 3
+        }
+      },
+      "width": 4,
+      "removed": 1,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "physical_midpoint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 9,
+        "midpoint_physical_sweeps": 3,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 4,
+      "weighted_period": 13,
+      "residual_dimension": 4,
+      "base_cycle_steps": 4,
+      "midpoint_edge": null,
+      "layers": [],
+      "midpoint_status": "no_positive_even_clock",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 109,
+          "table_entry_operations": 56,
+          "maximum_clock_bits": 3
+        }
+      },
+      "width": 5,
+      "removed": 1,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "physical_midpoint": null,
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 0,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 4,
+      "weighted_period": 14,
+      "residual_dimension": 4,
+      "base_cycle_steps": 2,
+      "midpoint_edge": {
+        "source_state": [
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        "remaining_time": 1
+      },
+      "layers": [
+        {
+          "source_dimension": 5,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            }
+          ],
+          "source_steps": 2,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 2
+            }
+          ]
+        }
+      ],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 4,
+        "compiled_instructions": 4,
+        "state_evaluations": 1,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 151,
+          "table_entry_operations": 210,
+          "maximum_clock_bits": 4
+        }
+      },
+      "width": 6,
+      "removed": 1,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "physical_midpoint": [
+        1,
+        3,
+        0,
+        0,
+        1,
+        1
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 5,
+        "midpoint_physical_sweeps": 1,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 8,
+      "weighted_period": 28,
+      "residual_dimension": 4,
+      "base_cycle_steps": 4,
+      "midpoint_edge": {
+        "source_state": [
+          1,
+          3,
+          0,
+          0,
+          1,
+          1
+        ],
+        "remaining_time": 1
+      },
+      "layers": [
+        {
+          "source_dimension": 6,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            }
+          ],
+          "source_steps": 2,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 2
+            }
+          ]
+        },
+        {
+          "source_dimension": 5,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 2
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 3
+            }
+          ],
+          "source_steps": 1,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 2
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 3
+            }
+          ]
+        }
+      ],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 11,
+        "compiled_instructions": 10,
+        "state_evaluations": 2,
+        "decoded_coordinates": 5
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 109,
+          "table_entry_operations": 224,
+          "maximum_clock_bits": 4
+        }
+      },
+      "width": 7,
+      "removed": 1,
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22,
+      "physical_midpoint": [
+        1,
+        4,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 6,
+        "midpoint_physical_sweeps": 1,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 8,
+      "weighted_period": 30,
+      "residual_dimension": 4,
+      "base_cycle_steps": 2,
+      "midpoint_edge": {
+        "source_state": [
+          1,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "remaining_time": 1
+      },
+      "layers": [
+        {
+          "source_dimension": 7,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            }
+          ],
+          "source_steps": 2,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 2
+            }
+          ]
+        },
+        {
+          "source_dimension": 6,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 2
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 3
+            }
+          ],
+          "source_steps": 1,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 2
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 3
+            }
+          ]
+        },
+        {
+          "source_dimension": 5,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 3
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 3
+            }
+          ],
+          "source_steps": 2,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 3
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 5
+            },
+            {
+              "name": "P",
+              "exponent": 4
+            }
+          ]
+        }
+      ],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 20,
+        "compiled_instructions": 17,
+        "state_evaluations": 4,
+        "decoded_coordinates": 11
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 151,
+          "table_entry_operations": 434,
+          "maximum_clock_bits": 5
+        }
+      },
+      "width": 8,
+      "removed": 1,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "physical_midpoint": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 7,
+        "midpoint_physical_sweeps": 1,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "status": "unsupported_boundary_word",
+      "remaining_dimension": 5,
+      "reason": "A^5 at instruction 2 starts in mode 1",
+      "word": [
+        {
+          "name": "P",
+          "exponent": 3
+        },
+        {
+          "name": "E",
+          "exponent": 1
+        },
+        {
+          "name": "A",
+          "exponent": 5
+        },
+        {
+          "name": "P",
+          "exponent": 4
+        }
+      ],
+      "layers": [
+        {
+          "source_dimension": 8,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            }
+          ],
+          "source_steps": 2,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 1
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 2
+            }
+          ]
+        },
+        {
+          "source_dimension": 7,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 2
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 3
+            }
+          ],
+          "source_steps": 1,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 2
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "P",
+              "exponent": 3
+            }
+          ]
+        },
+        {
+          "source_dimension": 6,
+          "first": [
+            {
+              "name": "P",
+              "exponent": 3
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 3
+            }
+          ],
+          "source_steps": 2,
+          "word": [
+            {
+              "name": "P",
+              "exponent": 3
+            },
+            {
+              "name": "E",
+              "exponent": 1
+            },
+            {
+              "name": "A",
+              "exponent": 5
+            },
+            {
+              "name": "P",
+              "exponent": 4
+            }
+          ]
+        }
+      ],
+      "compiler_statistics": {
+        "compile_input_instructions": 18,
+        "compiled_instructions": 12,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "width": 9,
+      "removed": 1
+    }
+  ],
+  "certified_seeds": [
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 2,
+      "weighted_period": 14,
+      "residual_dimension": 4,
+      "base_cycle_steps": 2,
+      "midpoint_edge": {
+        "source_state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "remaining_time": 7
+      },
+      "layers": [],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 151,
+          "table_entry_operations": 112,
+          "maximum_clock_bits": 4
+        }
+      },
+      "width": 6,
+      "removed": 2,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "physical_midpoint": [
+        1,
+        3,
+        0,
+        0,
+        1,
+        1
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 37,
+        "midpoint_physical_sweeps": 7,
+        "decoding_inverse_sweeps": 1
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 4,
+      "weighted_period": 28,
+      "residual_dimension": 4,
+      "base_cycle_steps": 4,
+      "midpoint_edge": {
+        "source_state": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "remaining_time": 5
+      },
+      "layers": [],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 109,
+          "table_entry_operations": 98,
+          "maximum_clock_bits": 4
+        }
+      },
+      "width": 7,
+      "removed": 3,
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22,
+      "physical_midpoint": [
+        1,
+        4,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 34,
+        "midpoint_physical_sweeps": 5,
+        "decoding_inverse_sweeps": 2
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 2,
+      "weighted_period": 30,
+      "residual_dimension": 4,
+      "base_cycle_steps": 2,
+      "midpoint_edge": {
+        "source_state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "remaining_time": 15
+      },
+      "layers": [],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 151,
+          "table_entry_operations": 182,
+          "maximum_clock_bits": 5
+        }
+      },
+      "width": 8,
+      "removed": 4,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "physical_midpoint": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 111,
+        "midpoint_physical_sweeps": 15,
+        "decoding_inverse_sweeps": 3
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 1,
+      "weighted_period": 34,
+      "residual_dimension": 4,
+      "base_cycle_steps": 1,
+      "midpoint_edge": {
+        "source_state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "remaining_time": 17
+      },
+      "layers": [],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 151,
+          "table_entry_operations": 252,
+          "maximum_clock_bits": 6
+        }
+      },
+      "width": 12,
+      "removed": 8,
+      "period": 34,
+      "epsilon": 1,
+      "pulses": 57,
+      "physical_midpoint": [
+        1,
+        1,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 201,
+        "midpoint_physical_sweeps": 17,
+        "decoding_inverse_sweeps": 7
+      }
+    },
+    {
+      "status": "exact_canonical_count",
+      "source_iterations": 1,
+      "weighted_period": 470,
+      "residual_dimension": 4,
+      "base_cycle_steps": 1,
+      "midpoint_edge": {
+        "source_state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "remaining_time": 235
+      },
+      "layers": [],
+      "midpoint_status": "exact",
+      "midpoint_failure": null,
+      "compiler_statistics": {
+        "compile_input_instructions": 0,
+        "compiled_instructions": 0,
+        "state_evaluations": 0,
+        "decoded_coordinates": 0
+      },
+      "table_statistics": {
+        "4": {
+          "states_constructed": 14,
+          "gate_evaluations": 151,
+          "table_entry_operations": 378,
+          "maximum_clock_bits": 9
+        }
+      },
+      "width": 20,
+      "removed": 16,
+      "period": 470,
+      "epsilon": 1,
+      "pulses": 921,
+      "physical_midpoint": [
+        1,
+        1,
+        1,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "physical_access_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 4495,
+        "midpoint_physical_sweeps": 235,
+        "decoding_inverse_sweeps": 15
+      }
+    }
+  ],
+  "large_power_control": {
+    "status": "exact_word_cycle",
+    "source_iterations": 5,
+    "weighted_period": 50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000015,
+    "residual_dimension": 3,
+    "base_cycle_steps": 5,
+    "midpoint_edge": null,
+    "layers": [
+      {
+        "source_dimension": 4,
+        "first": [
+          {
+            "name": "A",
+            "exponent": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003
+          }
+        ],
+        "source_steps": 1,
+        "word": [
+          {
+            "name": "A",
+            "exponent": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003
+          }
+        ]
+      }
+    ],
+    "midpoint_status": "not_requested",
+    "midpoint_failure": null,
+    "compiler_statistics": {
+      "compile_input_instructions": 5,
+      "compiled_instructions": 1,
+      "state_evaluations": 0,
+      "decoded_coordinates": 0
+    },
+    "table_statistics": {
+      "3": {
+        "states_constructed": 5,
+        "gate_evaluations": 10,
+        "table_entry_operations": 2200,
+        "maximum_clock_bits": 333
+      }
+    }
+  },
+  "signed_word_audit": {
+    "dimension": 6,
+    "base_width": 3,
+    "alphabet": [
+      {
+        "name": "P",
+        "exponent": 1
+      },
+      {
+        "name": "P",
+        "exponent": -1
+      },
+      {
+        "name": "E",
+        "exponent": 1
+      },
+      {
+        "name": "E",
+        "exponent": -1
+      }
+    ],
+    "maximum_word_length": 5,
+    "counts": {
+      "words": 1364,
+      "exact_cycles": 386,
+      "unsupported_cycles": 978,
+      "positive_even_cycles": 68,
+      "exact_midpoints": 64,
+      "unsupported_midpoints": 4
+    },
+    "first_midpoint_gap": {
+      "word": [
+        {
+          "name": "P",
+          "exponent": 1
+        },
+        {
+          "name": "P",
+          "exponent": 1
+        },
+        {
+          "name": "E",
+          "exponent": 1
+        },
+        {
+          "name": "P",
+          "exponent": -1
+        }
+      ],
+      "result": {
+        "status": "exact_word_cycle",
+        "source_iterations": 8,
+        "weighted_period": 28,
+        "residual_dimension": 3,
+        "base_cycle_steps": 2,
+        "midpoint_edge": null,
+        "layers": [
+          {
+            "source_dimension": 6,
+            "first": [
+              {
+                "name": "P",
+                "exponent": 3
+              },
+              {
+                "name": "E",
+                "exponent": 1
+              },
+              {
+                "name": "A",
+                "exponent": -1
+              }
+            ],
+            "source_steps": 2,
+            "word": [
+              {
+                "name": "P",
+                "exponent": 3
+              },
+              {
+                "name": "E",
+                "exponent": 1
+              },
+              {
+                "name": "A",
+                "exponent": 1
+              }
+            ]
+          },
+          {
+            "source_dimension": 5,
+            "first": [
+              {
+                "name": "P",
+                "exponent": 4
+              },
+              {
+                "name": "E",
+                "exponent": 1
+              },
+              {
+                "name": "P",
+                "exponent": 1
+              }
+            ],
+            "source_steps": 1,
+            "word": [
+              {
+                "name": "P",
+                "exponent": 4
+              },
+              {
+                "name": "E",
+                "exponent": 1
+              },
+              {
+                "name": "P",
+                "exponent": 1
+              }
+            ]
+          },
+          {
+            "source_dimension": 4,
+            "first": [
+              {
+                "name": "P",
+                "exponent": 5
+              },
+              {
+                "name": "E",
+                "exponent": 1
+              },
+              {
+                "name": "A",
+                "exponent": 1
+              }
+            ],
+            "source_steps": 2,
+            "word": [
+              {
+                "name": "P",
+                "exponent": 5
+              },
+              {
+                "name": "E",
+                "exponent": 1
+              },
+              {
+                "name": "A",
+                "exponent": 5
+              },
+              {
+                "name": "P",
+                "exponent": 2
+              }
+            ]
+          }
+        ],
+        "midpoint_status": "unsupported_boundary_access",
+        "midpoint_failure": "A^-1 at instruction 2 starts in mode 1",
+        "compiler_statistics": {
+          "compile_input_instructions": 18,
+          "compiled_instructions": 12,
+          "state_evaluations": 2,
+          "decoded_coordinates": 0
+        },
+        "table_statistics": {
+          "3": {
+            "states_constructed": 5,
+            "gate_evaluations": 31,
+            "table_entry_operations": 120,
+            "maximum_clock_bits": 4
+          }
+        }
+      }
+    }
+  }
+}

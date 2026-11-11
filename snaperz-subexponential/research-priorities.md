@@ -13,7 +13,45 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: short arithmetic words need a richer recursive construction
+## Latest: exact boundary induction exposes the next closure obligation
+
+The [boundary-word compiler](boundary-word-induction.md) now constructs
+dimension-reduced programs from uniform identities, preserving endpoints
+and signed clocks without supplied trajectory labels. Starting from the
+proved one-zero physical return, it derives the two-, three-, and
+four-coordinate reductions. It stops at an ordinary A^5 power that enters
+the interior of the sweep tower. The larger certified seeds do not remove
+this issue: F_(31,435) still contains an unsupported ordinary power.
+
+The implementation counts a residual weighted permutation and recovers
+the physical midpoint where the necessary access compilations succeed.
+Table construction and binary powers are charged, and unsupported rules
+and exponential residual tables produce explicit incomplete results.
+An audit of 1,364 signed words finds 386 exact cycle reductions; four of
+the 68 positive, even-clock cases still lack midpoint access. Count and
+access closure must be checked separately.
+
+A uniform lift embeds the original smaller sweep, its root period, and
+its midpoint in a five-instruction P/E boundary program. Thus a short
+word or two-mode boundary controller can still contain the original
+counting problem. This is an exact reduction, not a hardness assumption
+or an exponential-period claim.
+
+The next target is **controlled induction through tower-interior powers**.
+The tower D((a,z),t)=(a+1-t,J^t(0,z)) identifies precisely what the current
+boundary rules omit. A useful extension must reduce the certified
+canonical programs to o(n) residual width with subexponential total
+program construction and midpoint-access work. Another finite seed or a
+compact top-level expression does not supply that bound.
+
+For ML-guided synthesis, rank verified composition rules by reduction
+depth, total generated size, and access closure; retain both state and
+clock verification. Use the known reductions as positive controls and
+the root-preserving lift as a control against superficial compression.
+No subexponential original counter or general impossibility proof has
+been obtained.
+
+## Previous: short arithmetic words need a richer recursive construction
 
 The [exact program search](return-program-search.md) supplies a new
 unconditional grammar obstruction on the actual canonical orbit. At
