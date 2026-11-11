@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [support-history theorem](support-history.md) proves that,
+The latest [binary-time theorem](binary-time-obstruction.md) addresses
+models that read elapsed time in binary rather than advancing one sweep
+at a time. Exact finite or linear root-return models need width at least
+the odd part of the canonical period, even with position-dependent
+transitions and queries restricted to 7p^2. The linear bound holds over
+every field; a separate characteristic-zero argument covers head output
+when the odd part is prime. Arithmetic programs and single-lap models
+remain outside this theorem. A charged single-lap column-diagram audit
+finds no useful compression in the larger sampled cases. No growth bound
+on canonical periods or subexponential counter follows.
+
+The preceding [support-history theorem](support-history.md) proves that,
 for n>=3, 2n-4 zero/nonzero masks determine the full Catalan state, with a
 polynomial-time decoder that also certifies ambiguity of shorter
 histories. Ordinary grammars of the complete mask trajectory therefore

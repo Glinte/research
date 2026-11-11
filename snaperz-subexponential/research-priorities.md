@@ -15,6 +15,33 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [binary-time theorem](binary-time-obstruction.md) closes a different
+explicit-model route from unary-time transfer: reading only O(log t)
+digits does not guarantee a small model. Exact finite or linear return
+models need at least the odd part q of the canonical period in width.
+This holds at one fixed input length, with position-dependent transitions,
+using queries below 7p^2. It covers both natural digit orders, not arbitrary
+bit permutations. The linear return bound holds over every field; for
+prime q, a separate circulant argument gives the same head-output bound
+in characteristic zero. Powers of two have small digit return machines,
+so retain q rather than incorrectly replacing it by the full period.
+No exponential growth of q is proved.
+
+Single-lap cell diagrams are outside that theorem. Their bounded oracle
+audit charges literal orbit generation, all diagram construction attempts,
+and reachable nodes with sharing across cells. The larger sampled results
+remain roughly orbit-sized in both natural digit orders, including clipped
+occupancies. This provides no reason to build a larger compiler for that
+representation. It is finite evidence, not an all-width lower bound.
+
+For the user's ML/invariant/embedding directions, retain the scalar target:
+learn or synthesize explicit arithmetic transformation rules that bypass
+the expensive saved waits, with exact verification and work-weighted
+evaluation. A rule language needs operations beyond integer +,-,* alone;
+an invariant must constrain clocks or enable such a transformation, and
+an embedding must make long-time composition cheaper to qualify. These
+are criteria for a new candidate, not a claim that one has been found.
+
 The [support-history theorem](support-history.md) makes the history
 escape precise. For n>=3, 2n-4 consecutive zero/nonzero masks distinguish
 all Catalan states. A new exact interval decoder reconstructs the state

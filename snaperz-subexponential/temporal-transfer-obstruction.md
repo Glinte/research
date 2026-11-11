@@ -20,6 +20,14 @@ is that these explicit transfers cannot improve the exponential versus
 subexponential classification of direct simulation when W is polynomial
 in L. We still do not know that canonical periods are exponential.
 
+The separate [binary-time obstruction](binary-time-obstruction.md) treats
+machines that read the digits of t rather than applying one fixed matrix
+t times. It forces width at least the part of p coprime to the input base,
+even for position-dependent transitions at a fixed digit length. That
+theorem needs a multiple-lap query horizon. The theorem here needs
+correctness only through the first return, but its full p bound must
+not be transferred unchanged to digit models.
+
 ## 1. First-return delay forces full Hankel rank
 
 Work over any field K. Fix a length L and a time-independent d-by-d

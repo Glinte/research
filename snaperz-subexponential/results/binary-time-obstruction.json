@@ -1,0 +1,746 @@
+{
+  "scope": "explicit digit model bounds and finite one-lap oracle diagrams",
+  "canonical_bounds": {
+    "source": "inverse-silence-counting.json",
+    "source_sha256": "bd00c484254d01bee1b72ae110b37ea9a0aa5a166774f674664f238af606a314",
+    "label_status": "verified periods reused; no period discovery in this component",
+    "new_physical_sweeps": 0,
+    "primality_method": "exact trial division through sqrt(q)",
+    "bounds": [
+      {
+        "width": 16,
+        "reference_period": 466,
+        "odd_part": 233,
+        "odd_part_is_prime": true,
+        "return_width_lower_bound_every_field": 233,
+        "head_width_lower_bound_characteristic_zero": 233,
+        "witness_input_bits": 18,
+        "maximum_cross_query_bound": 250320,
+        "sampled_identity_entries": [
+          {
+            "row": 0,
+            "column": 0,
+            "time": 131412,
+            "returns": true
+          },
+          {
+            "row": 0,
+            "column": 116,
+            "time": 131202,
+            "returns": false
+          },
+          {
+            "row": 0,
+            "column": 232,
+            "time": 131458,
+            "returns": false
+          },
+          {
+            "row": 116,
+            "column": 0,
+            "time": 190804,
+            "returns": false
+          },
+          {
+            "row": 116,
+            "column": 116,
+            "time": 190594,
+            "returns": true
+          },
+          {
+            "row": 116,
+            "column": 232,
+            "time": 190850,
+            "returns": false
+          },
+          {
+            "row": 232,
+            "column": 0,
+            "time": 250196,
+            "returns": false
+          },
+          {
+            "row": 232,
+            "column": 116,
+            "time": 249986,
+            "returns": false
+          },
+          {
+            "row": 232,
+            "column": 232,
+            "time": 250242,
+            "returns": true
+          }
+        ]
+      },
+      {
+        "width": 20,
+        "reference_period": 470,
+        "odd_part": 235,
+        "odd_part_is_prime": false,
+        "return_width_lower_bound_every_field": 235,
+        "head_width_lower_bound_characteristic_zero": null,
+        "witness_input_bits": 18,
+        "maximum_cross_query_bound": 251348,
+        "sampled_identity_entries": [
+          {
+            "row": 0,
+            "column": 0,
+            "time": 131130,
+            "returns": true
+          },
+          {
+            "row": 0,
+            "column": 117,
+            "time": 131386,
+            "returns": false
+          },
+          {
+            "row": 0,
+            "column": 234,
+            "time": 131172,
+            "returns": false
+          },
+          {
+            "row": 117,
+            "column": 0,
+            "time": 191034,
+            "returns": false
+          },
+          {
+            "row": 117,
+            "column": 117,
+            "time": 191290,
+            "returns": true
+          },
+          {
+            "row": 117,
+            "column": 234,
+            "time": 191076,
+            "returns": false
+          },
+          {
+            "row": 234,
+            "column": 0,
+            "time": 250938,
+            "returns": false
+          },
+          {
+            "row": 234,
+            "column": 117,
+            "time": 251194,
+            "returns": false
+          },
+          {
+            "row": 234,
+            "column": 234,
+            "time": 250980,
+            "returns": true
+          }
+        ]
+      },
+      {
+        "width": 28,
+        "reference_period": 7520,
+        "odd_part": 235,
+        "odd_part_is_prime": false,
+        "return_width_lower_bound_every_field": 235,
+        "head_width_lower_bound_characteristic_zero": null,
+        "witness_input_bits": 22,
+        "maximum_cross_query_bound": 4021568,
+        "sampled_identity_entries": [
+          {
+            "row": 0,
+            "column": 0,
+            "time": 2098080,
+            "returns": true
+          },
+          {
+            "row": 0,
+            "column": 117,
+            "time": 2102176,
+            "returns": false
+          },
+          {
+            "row": 0,
+            "column": 234,
+            "time": 2098752,
+            "returns": false
+          },
+          {
+            "row": 117,
+            "column": 0,
+            "time": 3056544,
+            "returns": false
+          },
+          {
+            "row": 117,
+            "column": 117,
+            "time": 3060640,
+            "returns": true
+          },
+          {
+            "row": 117,
+            "column": 234,
+            "time": 3057216,
+            "returns": false
+          },
+          {
+            "row": 234,
+            "column": 0,
+            "time": 4015008,
+            "returns": false
+          },
+          {
+            "row": 234,
+            "column": 117,
+            "time": 4019104,
+            "returns": false
+          },
+          {
+            "row": 234,
+            "column": 234,
+            "time": 4015680,
+            "returns": true
+          }
+        ]
+      },
+      {
+        "width": 35,
+        "reference_period": 201661,
+        "odd_part": 201661,
+        "odd_part_is_prime": true,
+        "return_width_lower_bound_every_field": 201661,
+        "head_width_lower_bound_characteristic_zero": 201661,
+        "witness_input_bits": 37,
+        "maximum_cross_query_bound": 121583637436,
+        "sampled_identity_entries": [
+          {
+            "row": 0,
+            "column": 0,
+            "time": 68719615648,
+            "returns": true
+          },
+          {
+            "row": 0,
+            "column": 100830,
+            "time": 68719545059,
+            "returns": false
+          },
+          {
+            "row": 0,
+            "column": 201660,
+            "time": 68719676131,
+            "returns": false
+          },
+          {
+            "row": 100830,
+            "column": 0,
+            "time": 95151595168,
+            "returns": false
+          },
+          {
+            "row": 100830,
+            "column": 100830,
+            "time": 95151524579,
+            "returns": true
+          },
+          {
+            "row": 100830,
+            "column": 201660,
+            "time": 95151655651,
+            "returns": false
+          },
+          {
+            "row": 201660,
+            "column": 0,
+            "time": 121583574688,
+            "returns": false
+          },
+          {
+            "row": 201660,
+            "column": 100830,
+            "time": 121583504099,
+            "returns": false
+          },
+          {
+            "row": 201660,
+            "column": 201660,
+            "time": 121583635171,
+            "returns": true
+          }
+        ]
+      },
+      {
+        "width": 40,
+        "reference_period": 21606,
+        "odd_part": 10803,
+        "odd_part_is_prime": false,
+        "return_width_lower_bound_every_field": 10803,
+        "head_width_lower_bound_characteristic_zero": null,
+        "witness_input_bits": 30,
+        "maximum_cross_query_bound": 890852452,
+        "sampled_identity_entries": [
+          {
+            "row": 0,
+            "column": 0,
+            "time": 536887494,
+            "returns": true
+          },
+          {
+            "row": 0,
+            "column": 5401,
+            "time": 536882272,
+            "returns": false
+          },
+          {
+            "row": 0,
+            "column": 10802,
+            "time": 536877050,
+            "returns": false
+          },
+          {
+            "row": 5401,
+            "column": 0,
+            "time": 713867462,
+            "returns": false
+          },
+          {
+            "row": 5401,
+            "column": 5401,
+            "time": 713862240,
+            "returns": true
+          },
+          {
+            "row": 5401,
+            "column": 10802,
+            "time": 713857018,
+            "returns": false
+          },
+          {
+            "row": 10802,
+            "column": 0,
+            "time": 890847430,
+            "returns": false
+          },
+          {
+            "row": 10802,
+            "column": 5401,
+            "time": 890842208,
+            "returns": false
+          },
+          {
+            "row": 10802,
+            "column": 10802,
+            "time": 890836986,
+            "returns": true
+          }
+        ]
+      },
+      {
+        "width": 50,
+        "reference_period": 439822,
+        "odd_part": 219911,
+        "odd_part_is_prime": true,
+        "return_width_lower_bound_every_field": 219911,
+        "head_width_lower_bound_characteristic_zero": 219911,
+        "witness_input_bits": 38,
+        "maximum_cross_query_bound": 252735567372,
+        "sampled_identity_entries": [
+          {
+            "row": 0,
+            "column": 0,
+            "time": 137439097136,
+            "returns": true
+          },
+          {
+            "row": 0,
+            "column": 109955,
+            "time": 137439359280,
+            "returns": false
+          },
+          {
+            "row": 0,
+            "column": 219910,
+            "time": 137439181602,
+            "returns": false
+          },
+          {
+            "row": 109955,
+            "column": 0,
+            "time": 195087184176,
+            "returns": false
+          },
+          {
+            "row": 109955,
+            "column": 109955,
+            "time": 195087446320,
+            "returns": true
+          },
+          {
+            "row": 109955,
+            "column": 219910,
+            "time": 195087268642,
+            "returns": false
+          },
+          {
+            "row": 219910,
+            "column": 0,
+            "time": 252735271216,
+            "returns": false
+          },
+          {
+            "row": 219910,
+            "column": 109955,
+            "time": 252735533360,
+            "returns": false
+          },
+          {
+            "row": 219910,
+            "column": 219910,
+            "time": 252735355682,
+            "returns": true
+          }
+        ]
+      }
+    ]
+  },
+  "power_of_two_positive_controls": [
+    {
+      "period_bit_length": 11,
+      "odd_part": 1,
+      "explicit_dfa_states": 11,
+      "power_of_two_accepted_and_half_rejected": true
+    },
+    {
+      "period_bit_length": 101,
+      "odd_part": 1,
+      "explicit_dfa_states": 101,
+      "power_of_two_accepted_and_half_rejected": true
+    },
+    {
+      "period_bit_length": 1001,
+      "odd_part": 1,
+      "explicit_dfa_states": 1001,
+      "power_of_two_accepted_and_half_rejected": true
+    }
+  ],
+  "single_lap_column_experiment": {
+    "scope": "one lap only; not subject to the multiple-lap residue theorem",
+    "outside_lap_value": -1,
+    "sharing": "global across cells within each cap/order build",
+    "node_counts_exclude": "terminals, roots, and stored occupancy tables",
+    "widths": [
+      {
+        "width": 16,
+        "period": 466,
+        "direction": "inverse",
+        "columns_sha256": "276373042e4db77ccaa4b848734ab5de0da5214e5cbf98768db8cbad8e216e10",
+        "literal_generation_work": {
+          "literal_inverse_sweeps": 466,
+          "literal_inverse_gates": 6990,
+          "stored_occupancy_bytes": 7456
+        },
+        "diagrams": [
+          {
+            "digit_order": "lsb",
+            "occupancy_cap": null,
+            "input_bits": 9,
+            "reachable_internal_nodes": 1925,
+            "nodes_per_period": 4.130901287553648,
+            "column_roots": 16,
+            "sampled_query_times_per_column": 257,
+            "work": {
+              "observed_column_entries": 7456,
+              "padding_entries": 736,
+              "node_attempts": 8176,
+              "intern_lookups": 6250,
+              "reachability_node_reads": 1925,
+              "validation_node_reads": 33770
+            }
+          },
+          {
+            "digit_order": "msb",
+            "occupancy_cap": null,
+            "input_bits": 9,
+            "reachable_internal_nodes": 1148,
+            "nodes_per_period": 2.463519313304721,
+            "column_roots": 16,
+            "sampled_query_times_per_column": 257,
+            "work": {
+              "observed_column_entries": 7456,
+              "padding_entries": 736,
+              "node_attempts": 8176,
+              "intern_lookups": 4322,
+              "reachability_node_reads": 1148,
+              "validation_node_reads": 29414
+            }
+          }
+        ]
+      },
+      {
+        "width": 28,
+        "period": 7520,
+        "direction": "inverse",
+        "columns_sha256": "5f83e63a93e5ee62a55fd9b2387d788b394be6af97c05b5a72edac840534ce20",
+        "literal_generation_work": {
+          "literal_inverse_sweeps": 7520,
+          "literal_inverse_gates": 203040,
+          "stored_occupancy_bytes": 210560
+        },
+        "diagrams": [
+          {
+            "digit_order": "lsb",
+            "occupancy_cap": null,
+            "input_bits": 13,
+            "reachable_internal_nodes": 37006,
+            "nodes_per_period": 4.921010638297872,
+            "column_roots": 28,
+            "sampled_query_times_per_column": 257,
+            "work": {
+              "observed_column_entries": 210560,
+              "padding_entries": 18816,
+              "node_attempts": 229348,
+              "intern_lookups": 167725,
+              "reachability_node_reads": 37006,
+              "validation_node_reads": 87713
+            }
+          },
+          {
+            "digit_order": "msb",
+            "occupancy_cap": null,
+            "input_bits": 13,
+            "reachable_internal_nodes": 10684,
+            "nodes_per_period": 1.4207446808510638,
+            "column_roots": 28,
+            "sampled_query_times_per_column": 257,
+            "work": {
+              "observed_column_entries": 210560,
+              "padding_entries": 18816,
+              "node_attempts": 229348,
+              "intern_lookups": 111060,
+              "reachability_node_reads": 10684,
+              "validation_node_reads": 72567
+            }
+          }
+        ]
+      },
+      {
+        "width": 31,
+        "period": 115318,
+        "direction": "inverse",
+        "columns_sha256": "2013fe056dd38905a22ba86c22506b1fe186206813148bff350664bb9db86ce9",
+        "literal_generation_work": {
+          "literal_inverse_sweeps": 115318,
+          "literal_inverse_gates": 3459540,
+          "stored_occupancy_bytes": 3574858
+        },
+        "diagrams": [
+          {
+            "digit_order": "lsb",
+            "occupancy_cap": null,
+            "input_bits": 17,
+            "reachable_internal_nodes": 546437,
+            "nodes_per_period": 4.73852304063546,
+            "column_roots": 31,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 3574858,
+              "padding_entries": 488374,
+              "node_attempts": 4063201,
+              "intern_lookups": 3297014,
+              "reachability_node_reads": 546437,
+              "validation_node_reads": 131733
+            }
+          },
+          {
+            "digit_order": "msb",
+            "occupancy_cap": null,
+            "input_bits": 17,
+            "reachable_internal_nodes": 153322,
+            "nodes_per_period": 1.3295582649716435,
+            "column_roots": 31,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 3574858,
+              "padding_entries": 488374,
+              "node_attempts": 4063201,
+              "intern_lookups": 2021187,
+              "reachability_node_reads": 153322,
+              "validation_node_reads": 109905
+            }
+          }
+        ]
+      },
+      {
+        "width": 35,
+        "period": 201661,
+        "direction": "inverse",
+        "columns_sha256": "a18bb2b34733f851727338490514b019c914a8e63cdba11f96e60636d245a21a",
+        "literal_generation_work": {
+          "literal_inverse_sweeps": 201661,
+          "literal_inverse_gates": 6856474,
+          "stored_occupancy_bytes": 7058135
+        },
+        "diagrams": [
+          {
+            "digit_order": "lsb",
+            "occupancy_cap": null,
+            "input_bits": 18,
+            "reachable_internal_nodes": 1057366,
+            "nodes_per_period": 5.243284522044421,
+            "column_roots": 35,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 7058135,
+              "padding_entries": 2116905,
+              "node_attempts": 9175005,
+              "intern_lookups": 8039618,
+              "reachability_node_reads": 1057366,
+              "validation_node_reads": 159278
+            }
+          },
+          {
+            "digit_order": "msb",
+            "occupancy_cap": null,
+            "input_bits": 18,
+            "reachable_internal_nodes": 244953,
+            "nodes_per_period": 1.2146771066294424,
+            "column_roots": 35,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 7058135,
+              "padding_entries": 2116905,
+              "node_attempts": 9175005,
+              "intern_lookups": 3962884,
+              "reachability_node_reads": 244953,
+              "validation_node_reads": 116703
+            }
+          }
+        ]
+      },
+      {
+        "width": 50,
+        "period": 439822,
+        "direction": "inverse",
+        "columns_sha256": "9dc6ad93da8619906f346dbfb1357dedaab01cc7a12ec4ba3735005c7f516971",
+        "literal_generation_work": {
+          "literal_inverse_sweeps": 439822,
+          "literal_inverse_gates": 21551278,
+          "stored_occupancy_bytes": 21991100
+        },
+        "diagrams": [
+          {
+            "digit_order": "lsb",
+            "occupancy_cap": null,
+            "input_bits": 19,
+            "reachable_internal_nodes": 2508068,
+            "nodes_per_period": 5.702461450313991,
+            "column_roots": 50,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 21991100,
+              "padding_entries": 4223300,
+              "node_attempts": 26214350,
+              "intern_lookups": 21485078,
+              "reachability_node_reads": 2508068,
+              "validation_node_reads": 239080
+            }
+          },
+          {
+            "digit_order": "msb",
+            "occupancy_cap": null,
+            "input_bits": 19,
+            "reachable_internal_nodes": 469328,
+            "nodes_per_period": 1.067086230338637,
+            "column_roots": 50,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 21991100,
+              "padding_entries": 4223300,
+              "node_attempts": 26214350,
+              "intern_lookups": 11781345,
+              "reachability_node_reads": 469328,
+              "validation_node_reads": 174694
+            }
+          },
+          {
+            "digit_order": "lsb",
+            "occupancy_cap": 1,
+            "input_bits": 19,
+            "reachable_internal_nodes": 1113955,
+            "nodes_per_period": 2.53274051775491,
+            "column_roots": 50,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 21991100,
+              "padding_entries": 4223300,
+              "node_attempts": 26214350,
+              "intern_lookups": 19475243,
+              "reachability_node_reads": 1113955,
+              "validation_node_reads": 231887
+            }
+          },
+          {
+            "digit_order": "msb",
+            "occupancy_cap": 1,
+            "input_bits": 19,
+            "reachable_internal_nodes": 335265,
+            "nodes_per_period": 0.7622742836874917,
+            "column_roots": 50,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 21991100,
+              "padding_entries": 4223300,
+              "node_attempts": 26214350,
+              "intern_lookups": 8064045,
+              "reachability_node_reads": 335265,
+              "validation_node_reads": 162911
+            }
+          },
+          {
+            "digit_order": "lsb",
+            "occupancy_cap": 2,
+            "input_bits": 19,
+            "reachable_internal_nodes": 1906400,
+            "nodes_per_period": 4.334480767219466,
+            "column_roots": 50,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 21991100,
+              "padding_entries": 4223300,
+              "node_attempts": 26214350,
+              "intern_lookups": 20820893,
+              "reachability_node_reads": 1906400,
+              "validation_node_reads": 238442
+            }
+          },
+          {
+            "digit_order": "msb",
+            "occupancy_cap": 2,
+            "input_bits": 19,
+            "reachable_internal_nodes": 398056,
+            "nodes_per_period": 0.9050388566283633,
+            "column_roots": 50,
+            "sampled_query_times_per_column": 258,
+            "work": {
+              "observed_column_entries": 21991100,
+              "padding_entries": 4223300,
+              "node_attempts": 26214350,
+              "intern_lookups": 10684550,
+              "reachability_node_reads": 398056,
+              "validation_node_reads": 172749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "full orbit traversal is charged before any column diagram is built",
+    "finite diagram sizes prove no all-width lower bound",
+    "the odd part of the canonical period has no proved exponential growth",
+    "implicit arithmetic and nonlinear models are not excluded",
+    "no subexponential counting algorithm has been obtained"
+  ]
+}

@@ -6,6 +6,7 @@ import unittest
 from binary_time_obstruction import (cross_query, digits, from_digits,
                                      is_prime_trial, parameters,
                                      power_two_return, witness)
+from binary_time_obstruction_audit import TimeDiagram, literal_columns
 from scalar_fibre_audit import modular_rank
 from snaperz import sweep
 
@@ -76,6 +77,23 @@ class BinaryTimeTests(unittest.TestCase):
             digits(4, 2, 2)
         with self.assertRaises(ValueError):
             from_digits((0, 2), 2)
+
+    def test_both_diagram_orders_and_caps_exhaustively_on_small_cycles(self):
+        for width in range(1, 10):
+            columns, work = literal_columns(width)
+            self.assertEqual(work['literal_inverse_sweeps'], len(columns[0]))
+            self.assertEqual(work['stored_occupancy_bytes'], width * len(columns[0]))
+            for order, cap in product(('msb', 'lsb'), (None, 1, 2)):
+                diagram = TimeDiagram(len(columns[0]), order)
+                for column in columns:
+                    diagram.append_column(column, cap)
+                self.assertEqual(diagram.reachable_count(), len(diagram.nodes))
+                for i, column in enumerate(columns):
+                    for time in range(1 << diagram.dimensions):
+                        expected = -1 if time >= len(column) else column[time]
+                        if cap is not None and expected >= 0:
+                            expected = min(expected, cap)
+                        self.assertEqual(diagram.evaluate(i, time), expected)
 
 
 if __name__ == '__main__':

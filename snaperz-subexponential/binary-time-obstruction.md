@@ -173,9 +173,63 @@ larger sampled tables remain approximately orbit-sized, so the data do
 not justify building a larger compiler. These measurements must not be
 presented as consequences of the different, multiple-lap theorem above.
 
+The [reproducible audit](results/binary-time-obstruction.json) stores these
+globally shared internal-node counts for exact occupancy columns:
+
+| Width | Primitive period | Least-significant first | Most-significant first |
+| --- | ---: | ---: | ---: |
+| 16 | 466 | 1,925 | 1,148 |
+| 28 | 7,520 | 37,006 | 10,684 |
+| 31 | 115,318 | 546,437 | 153,322 |
+| 35 | 201,661 | 1,057,366 | 244,953 |
+| 50 | 439,822 | 2,508,068 | 469,328 |
+
+Each build shares nodes across all cells, uses a distinct outside-lap
+terminal to pad to a power of two, and reduces equal children. A traversal
+from every column root confirms that all counted nodes are reachable.
+Terminal nodes, root references, and the original occupancy tables are
+excluded from these counts. These are the two natural time-bit orders,
+not an optimization over arbitrary permutations or a lower bound for all
+representations.
+
+At width 50, clipping values to zero/nonzero gives 1,113,955 / 335,265
+nodes in the two orders. Clipping to 0/1/at-least-2 gives
+1,906,400 / 398,056. Even these lossy column observations do not exhibit
+a large reduction at this width. The finite sizes do not prove how any
+of these representations scale at untested widths.
+
+Literal data generation costs 764,787 inverse sweeps and 32,077,322 pair
+gates over the five widths. Every diagram construction attempt, input
+entry, padding entry, reachability check, and sampled evaluator query is
+charged separately in the artifact; there are 184,237,560 node attempts
+across the fourteen diagram builds. No cached orbit or supplied period
+is used to construct the diagrams. The separate table of theorem bounds
+reuses previously verified periods with a source digest and zero new
+physical sweeps; it does not claim to rediscover them cheaply.
+
+## 6. Consequence for the research directions
+
+This closes one explicit time-digit representation, not the user's
+broader embedding proposal. A compact arithmetic description can contain
+integer registers or implicit operations that this model counts as many
+separate states. It still needs a demonstrated long-time composition or
+counting rule, including the cost of constructing its parameters.
+
+Learning remains useful as a source of explicit hypotheses about the
+saved long scalar waits. Judge a candidate by total exact clock bypassed
+and verification cost, rather than the fraction of easy queries it
+predicts. A new invariant must constrain the return clock, certify a
+useful arithmetic rule, or supply a restriction under which composition
+becomes cheaper. None of those positive mechanisms is established by
+this obstruction or the finite column experiment. ETH is not used.
+
 The witness constructors and focused tests are in
 `binary_time_obstruction.py` and `test_binary_time_obstruction.py`.
+The audit driver is `binary_time_obstruction_audit.py`. Six focused tests
+include exhaustive diagram evaluation on all small root laps through
+width nine, both digit orders, and all three occupancy caps.
 
 ```sh
 python -m unittest test_binary_time_obstruction
+python binary_time_obstruction_audit.py results/binary-time-obstruction.json
 ```
