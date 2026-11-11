@@ -1,5 +1,25 @@
 # Canonical anchors and symbolic block repairs for singular filters
 
+**Computer-assisted theorem.** At every even n>=20, any deterministic
+binary filter with at most three states that accepts both O_n and
+A_n^(-1)R_n accepts at least
+
+    8^(floor((n-4)/8)-2) = 2^(3n/8-O(1))               (T)
+
+distinct states with c=chi=eta=0 in S_0. No reversibility or invariance
+assumption is needed. The model and final decoder may vary with n.
+The decoder may also use n, the core, the two colors, the sector, and
+the root indicator: these agree between the candidates and the selected
+canonical anchor. Every sound canonical-membership filter must accept
+both anchors, so enumerating all its survivors cannot be subexponential.
+
+The proof combines a complete finite certificate check with the exact
+width-lifting argument in section 3. It does not infer an all-width
+claim from sampled orbit behavior. This is an enumeration obstruction,
+not a general membership or counting lower bound. In particular the
+survivors need not all be foreign states. For larger or singular models
+in general, the criterion below is sufficient and may be inconclusive.
+
 The [joint-sector survivor theorem](joint-sector-filter-obstruction.md)
 repairs candidates to the automaton state of O_n. A singular model can
 leave that state's component irreversibly, making that particular test
@@ -103,3 +123,71 @@ for three-state filters. Arbitrary initial states are covered by
 relabeling the tables; fewer states can be padded with unreachable
 states. A decoder and its transition tables may still be chosen
 independently at each width.
+
+## 4. Complete three-state certificate
+
+The [reproducible audit](canonical_anchor_filter_audit.py) checks all
+746 binary transition pairs on one, two, or three states, with initial
+state zero, at every even width 20,22,...,66. The
+[saved certificate summary](results/canonical-anchor-filter-obstruction.json)
+records each pair's fixed-block budgets, anchor choices, and loop lengths
+at all 24 widths, plus a digest of the complete reconstructed certificate
+stream. Every certificate is verified against the actual transition
+graph and exact block counts. All have g+h<=2:
+
+| Fixed blocks g+h | Verified cases |
+|---:|---:|
+| 0 | 14,016 |
+| 1 | 2,304 |
+| 2 | 1,584 |
+
+There are 17,904 cases in total. Of these, 16,416 use O_n and 1,488 use
+Z_n. Section 3 lifts each certificate by any nonnegative multiple of
+48 in width. Since n>=20 gives k=floor((n-4)/8)>=2, equation (3) with
+L=8 proves (T) at every required width. The transition-table enumeration
+and lifting proof cover width-dependent model choices as well.
+
+All 54 three-state models for which the previous all-one-component test
+was inconclusive are covered. A concrete example has transitions
+
+    zero=(0,1,1), one=(2,0,2), start=0.
+
+At width 36 its candidates end in state one, matching Z_36; O_36 ends
+in state zero. The old requirement to repair specifically to O_n's
+state cannot certify this family. The extra anchor matters, rather than
+merely increasing a simulation budget.
+
+## 5. Polynomial compiler and verification scope
+
+[canonical_anchor_filters.py](canonical_anchor_filters.py) implements
+the full block transition recurrence, exact counts of the O_4-prefixed
+family, witness extraction, anchor certificates, literal repaired
+candidates, and the 48-width lift. Explicit addition caps return a
+budget result, never a completed certificate. Neither construction nor
+verification traverses a canonical orbit or an erasure path.
+
+The finite audit independently enumerates all eight width-eight blocks
+to check every transition matrix. It also checks one literal repaired
+state for each of the 17,904 certificates. Unit tests compare complete
+transition multiplicities and reconstructed block witnesses with literal
+enumeration through block width fourteen, test the inverse-root identity,
+exercise certificate tampering and caps, and check lifted candidates.
+
+The five-state model
+
+    zero=(1,2,0,3,4), one=(1,2,3,4,0)
+
+has a separate symbolic control at block width 204. Its alphabet has
+2^101 members; the compiler performs 131,325 integer additions, without
+enumerating any alphabet member. It then reconstructs and literally
+checks one witness for each of the 25 supported state transitions. At
+n=1,000,000, a one-block loop and four fixed blocks certify at least
+2^494597 joint-promise survivors. No million-cell state is enumerated
+to obtain that bound.
+
+Eight focused tests and 71 related tests pass. The new compiler makes
+the certificate search polynomial in the supplied block width and model
+size. It does not construct a canonical membership rule, count the whole
+erodible-sector domain, or give the requested subexponential pulse
+counter. Symbolic aggregation remains available; the unresolved part is
+isolating the canonical contribution within such aggregate counts.

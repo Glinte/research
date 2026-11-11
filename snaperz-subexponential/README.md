@@ -70,6 +70,17 @@ also covers some singular models. The audit checks 10,240 literal
 survivors, and 71 related tests pass. Symbolically counting and correcting
 survivor sets remains the constructive priority.
 
+The [canonical-anchor extension](canonical-anchor-filter-obstruction.md)
+also handles **every filter with at most three states**, including singular
+ones: accepting O_n and A^(-1)R_n forces 8^(floor((n-4)/8)-2) joint-domain
+survivors at every even n>=20. A complete 17,904-case certificate audit
+and a proved 48-width lift establish the all-width statement. All 54
+previously inconclusive three-state models are covered. For larger models,
+the new sufficient graph test can target either anchor and use arbitrary
+padding loops. A polynomial recurrence compiles an entire exponential
+root-block alphabet without enumeration. Seventy-nine related tests pass;
+the result still concerns survivor enumeration, not symbolic counting.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

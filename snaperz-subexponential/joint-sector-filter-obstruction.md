@@ -136,6 +136,13 @@ The stronger task of constructing exponentially many *certified foreign*
 states inside this joint promise remains open. The observed scarcity
 of canonical states among words in U_1 and U_2 does not prove it.
 
+The [canonical-anchor follow-up](canonical-anchor-filter-obstruction.md)
+now compiles the full root-block alphabet polynomially and permits a
+second canonical target. It resolves all 54 singular three-state cases
+that this note's sufficient criterion leaves inconclusive: every filter
+with at most three states accepting both anchors has exponentially many
+joint-promise survivors. Larger singular models still need a certificate.
+
 ## 5. Implementation and independent controls
 
 [joint_sector_filters.py](joint_sector_filters.py) constructs and verifies

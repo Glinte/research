@@ -68,6 +68,15 @@ the sector predicate rejects these witnesses, although finite exact
 checks show that its erodible zero-color subset still contains foreign
 states. Do not infer an asymptotic bound from those finite checks.
 
+The later [joint-sector bound](joint-sector-filter-obstruction.md) does
+prove an exponential *survivor* count inside the full promise for small
+reversible automata. The [canonical-anchor extension](canonical-anchor-filter-obstruction.md)
+also covers every filter with at most three states, including singular
+ones, by a complete finite certificate and a proved width lift. Its
+symbolic block compiler makes the sufficient test polynomial in block
+width and model size for larger proposed filters. These are enumeration
+barriers; exact membership with symbolic aggregation remains open.
+
 The complementary [robust score-and-clock construction](robust-root-isolation.md)
 gives a more useful learning target: fixed positive budgets on total
 Booleanity, invariance, and off-root clock errors suffice for exact

@@ -143,6 +143,26 @@ passing related tests. Further filter discovery should target models
 whose accepted sets can be counted and corrected symbolically; merely
 reducing an exponential candidate list is insufficient for this route.
 
+The [canonical-anchor criterion](canonical-anchor-filter-obstruction.md)
+now supplies a polynomial compiler for that root-block language. It counts
+all transitions of an exponential alphabet by unique-composition dynamic
+programming and reconstructs repair witnesses without listing the blocks.
+The target may be the automaton output of either O_n or the explicit
+canonical predecessor (1,n-1,0^(n-2)); any closed padding loop is allowed.
+This resolves all 54 previously inconclusive three-state models. Complete
+finite certificates and a proved 48-width lift show that **all** filters
+with at most three states accepting both anchors retain
+8^(floor((n-4)/8)-2) joint-promise survivors for every even n>=20.
+
+This is a further enumeration obstruction, not an isolation theorem for
+canonical membership. For larger models the criterion remains sufficient,
+not universal. Use its polynomial compilation to test proposed global
+features against known canonical anchors without paying for their periods.
+The constructive gap is still an exactly countable representation that
+separates the canonical contribution. Merely computing the explicit
+root-composition subfamily's output histogram does not close that gap.
+Seventy-nine related tests pass, with 17,904 verified finite certificates.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of
