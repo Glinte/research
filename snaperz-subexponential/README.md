@@ -78,6 +78,23 @@ queue by sweep 260. Five tests and a
 [charged audit](results/inert-cut-clocks.json) verify these statements.
 No nonliteral waiting-time constructor or complete faster counter follows.
 
+The [inner-power experiment](return-terminal-cocycle.md) tests a different
+place to split: intermediate states inside the arithmetic return map can
+have shielded prefixes even when the physical input is erodible. A cold
+catalogue through width eight completes the hard width-42 first-event
+query at time 71,209, but saves only 11,448 gates, about 0.62%, after
+construction and eliminates no forward sweep evaluations. Close this
+bounded shortcut; expanding its catalogue is not the next step.
+
+The retained result is an exact integer terminal observable for every
+certified arithmetic family with at least two residual cells. An explicit
+tail-shift potential corrects individual excursions and telescopes over
+a full cycle, removing midpoint replay from this evaluator. Six tests,
+315 independent physical excursion checks, and complete counters through
+width 50 support the [charged audit](results/return-terminal-cocycle.json).
+The outer return loop and its literal inner work remain; no recursive
+closure or subexponential counting bound follows.
+
 The [rational-readout theorem](rational-readout-obstruction.md) rules out
 another proposed shortcut: a small rational linear update with an
 arbitrarily complicated rational decoder. If it reports exact recurring

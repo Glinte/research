@@ -148,6 +148,30 @@ for all later changing cuts. Close independent phase-coincidence search;
 the next construction must include actual interactions or compute the
 one-factor first hit without traversing it.
 
+The [intermediate shield experiment](return-terminal-cocycle.md) is now
+closed too. E can turn an erodible input into a shielded state, so the
+physical-domain cut obstruction did not itself exclude splitting inner
+ordinary powers. The bounded implementation tested that opportunity on
+the actual width-42 wait, paying for all small cycles through width eight.
+It saves 11,448 gates (about 0.62%) and eliminates no forward sweeps.
+Increasing this catalogue would resume the same construction-cost search.
+
+Retain its terminal cocycle for future transformations. For each certified
+removal R, the natural E/A/P terminal sum differs from physical visits by
+Psi_R(input)-Psi_R(output), where Psi_R sums the R-1 inverse-tail terminal
+values. This identity holds with at least two residual cells; the one-cell
+convention really fails at width 17. The correction telescopes on full
+cycles, so no midpoint replay is required. Endpoint, time and terminal
+count are now explicit together in the existing arithmetic family.
+Six tests and the saved audit cover 315 physical excursions, the hard
+first-event endpoint, and complete counts including widths 35 and 50.
+
+Do not mistake this bookkeeping completion for the missing acceleration.
+An accepted continuation must reduce the number of interior states read,
+including those used to discover the transformation. A large quotient in
+the outer return clock, small-prefix memoization, or more observables
+without such a constructor does not meet the current objective.
+
 The [rational-readout obstruction](rational-readout-obstruction.md) also
 closes the proposed small rational linearization, even with an arbitrary
 rational decoder degree and a nonperiodic latent orbit. Exact recurring
