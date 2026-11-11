@@ -1,0 +1,311 @@
+{
+  "scope": "exact information obstruction on erodible width-20 section inputs",
+  "pairs": {
+    "clock_and_period": {
+      "states": [
+        {
+          "reduced_state": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "physical_state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "core": 0,
+          "chi": 0,
+          "eta": 0,
+          "erasure_horizon": 468,
+          "state_period": 936,
+          "head_period": 468,
+          "first_deletion_time": 19,
+          "first_deletion_endpoint": [
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "midpoint_bit": 0,
+          "section_times": [
+            0,
+            468
+          ],
+          "maximum_head": 18,
+          "physical_cycle_sha256": "9816550d5bbf8f2e4cd6b14ff6665cd967388b640e3c4a9bd936f4ce4aeee7ac"
+        },
+        {
+          "reduced_state": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "physical_state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "core": 0,
+          "chi": 0,
+          "eta": 0,
+          "erasure_horizon": 468,
+          "state_period": 468,
+          "head_period": 468,
+          "first_deletion_time": 1,
+          "first_deletion_endpoint": [
+            17,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "midpoint_bit": 1,
+          "section_times": [
+            0
+          ],
+          "maximum_head": 18,
+          "physical_cycle_sha256": "cb54418bbfe4422b51d4eeeb51183f250da494130e6ec6aae0846e1c0027a0d1"
+        }
+      ],
+      "common_future_prefix_cells": 16,
+      "common_prefix_period": 468,
+      "common_prefix_cycle_sha256": "df4d2734e910fc0b19649f7f8137d17aedffb48341e99ed436aa6bc8d4bca581",
+      "comparison_sweeps": 936,
+      "entire_section_indicator_agrees": true
+    },
+    "midpoint_with_period_supplied": {
+      "states": [
+        {
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "physical_state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "core": 0,
+          "chi": 0,
+          "eta": 0,
+          "erasure_horizon": 467,
+          "state_period": 1872,
+          "head_period": 936,
+          "first_deletion_time": 1,
+          "first_deletion_endpoint": [
+            16,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "midpoint_bit": 0,
+          "section_times": [
+            0,
+            467,
+            936,
+            1403
+          ],
+          "maximum_head": 19,
+          "physical_cycle_sha256": "3c8de9906425abfbe46e251b50e8c6b9d6eb37280fc0c1157e5368fc9ff86e3b"
+        },
+        {
+          "reduced_state": [
+            1,
+            2,
+            1,
+            0
+          ],
+          "physical_state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "core": 0,
+          "chi": 0,
+          "eta": 0,
+          "erasure_horizon": 467,
+          "state_period": 1872,
+          "head_period": 936,
+          "first_deletion_time": 1,
+          "first_deletion_endpoint": [
+            16,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "midpoint_bit": 1,
+          "section_times": [
+            0,
+            467,
+            936,
+            1403
+          ],
+          "maximum_head": 19,
+          "physical_cycle_sha256": "687fac03efdc73bcda2048dbec397a59e9d206f18d6badae9f49f533ce319130"
+        }
+      ],
+      "common_future_prefix_cells": 16,
+      "common_prefix_period": 936,
+      "common_prefix_cycle_sha256": "ae77889b0310a8cab95eded0cca7d9812a285f49eca5272b8fc9fde932c15739",
+      "comparison_sweeps": 1872,
+      "entire_section_indicator_agrees": true
+    }
+  },
+  "work": {
+    "physical_sweeps": 5148,
+    "physical_gate_evaluations": 97812,
+    "phase_pair_comparisons": 2808,
+    "decoding": {
+      "family_steps": 0,
+      "full_sweeps": 0,
+      "tail_sweeps": 0,
+      "injection_sweeps": 0,
+      "gate_evaluations": 120,
+      "midpoint_physical_sweeps": 0,
+      "decoding_inverse_sweeps": 60
+    },
+    "erasure_classifier": {
+      "stored_states": 515,
+      "literal_sweeps": 514,
+      "literal_gate_evaluations": 7766
+    }
+  },
+  "limitations": [
+    "neither pair lies on the width-20 canonical root cycle",
+    "no growing-width hardness or erodible canonical-tail reduction is claimed",
+    "full-state algorithms and richer learned representations are not excluded",
+    "the root pulse formula is not asserted for these nonroot initial states"
+  ]
+}
