@@ -16,7 +16,48 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest closed family: all three-periodic windows and unique extremizers
+## Latest detour: a natural boundary for terminal correlations
+
+The [correlation theorem](terminal-correlation-boundary.md) proves that
+F_z(s)=sum_t E_z[B_0 B_t]s^t has the unit circle as a natural boundary
+for every 0<z<=1/4. Each finite cycle contributes nonnegative squared
+Fourier coefficients. Canonical root ramps force unbounded terminal
+periods and hence unbounded frequency orders. Rational terminal words
+bring entire primitive-root classes; elementary inclusion-exclusion
+makes their union dense. At an atom lambda, (1-r)F_z(r conjugate(lambda))
+tends to its positive mass, preventing cancellation of the singularity.
+
+Consequently the ensemble autocorrelation admits no finite recurrence
+with polynomial coefficients in time, even eventually and even over
+complex coefficients. This excludes D-finite/algebraic generating
+functions and finite signed weighted-automaton models of its cylinder
+law. The same natural-boundary proof applies to any positive mixture
+of canonical cycles alone, with uniform phase in each cycle. Constructing
+those phase averages is not a supplied free operation.
+
+The distinction of variables is essential: no theorem here says that
+p_n is non-P-recursive in n. Every fixed-width or bounded-width mixture
+still has rational temporal correlations. Neither a general counting
+lower bound nor exponential canonical period growth has been proved.
+
+A separate constructive certificate uses only 2m-2 root sweeps. The
+m-by-m observation matrix H_ij=b_(i+j) is antitriangular with ones on
+the antidiagonal. For the ensemble Gram matrix T_m=(c_|i-j|), this
+gives T_m >= z^m H^*H/C(z) and lambda_min(T_m)>=z^m/(C(z)4^(m-1)).
+At criticality the floor is 1/(8*16^(m-1)). No period oracle is used.
+
+The audit exhausts all 827 cycles through width ten, checks 110 exact
+correlation counts, independently reconstructs 24 canonical spectra,
+and verifies root minors through width 64. Two different exact spectral
+constructors agree. All 21 related tests pass. Construction work is
+charged separately from finite validation.
+
+This settles the proposed finite temporal recurrence for the ensemble;
+do not keep fitting its order. It does not supply the missing long
+canonical endpoint/clock/parity transformation. The counting objective
+remains active, and that constructive issue remains the main target.
+
+## Previous closed family: all three-periodic windows and unique extremizers
 
 The [three-periodic window theorem](terminal-three-windows.md) closes
 the single-frontier lead at every horizon. For beta_c(t)=1-[t+c=0 mod 3]
@@ -94,9 +135,10 @@ sampling at criticality.
 
 Canonical gaps 2n-2 prove unbounded primitive periods among the mixture's
 positive-weight components. This excludes finite-order Markov laws and
-every finite-state homogeneous HMM for this exact ensemble law. It is
-not a lower bound against general period algorithms, growing-state
-models, signed linear models, or canonical-only computations. Finite
+every finite-state homogeneous HMM for this exact ensemble law. The
+subsequent natural-boundary theorem above also excludes signed finite
+linear models and polynomial-coefficient temporal recurrences. Neither
+result bounds general period algorithms or growing-state models. Finite
 window convergence also does not imply convergence of finite-width
 period distributions or permit swapping width and time limits.
 

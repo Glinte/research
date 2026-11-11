@@ -80,6 +80,13 @@ primitive q-th root occurs with positive weight. The weights need not
 be equal. Irreducibility and positivity, rather than equality of
 weights, are what the argument needs.
 
+The same argument applies to any probability mixture of the canonical
+cycles alone, provided every width has positive weight and the phase
+within each cycle is uniform. No foreign cycles are needed to force
+unbounded frequency orders. This is a statement about that aggregate
+law; constructing its phase averages still requires information about
+the individual unknown canonical cycles.
+
 ## 3. Unbounded complete primitive classes are dense
 
 Here is an elementary density proof, including the number-theoretic
@@ -206,4 +213,32 @@ illustrate the theorem; the unbounded-order and density proofs above
 establish the natural boundary for every z, rather than extrapolating
 it from a list of observed periods.
 
+The [independent audit](terminal_correlation_audit.py), with
+[saved results](results/terminal-correlation-boundary.json), includes:
+
+* All 827 cycles on the 23,714 Catalan states through width ten,
+  including empty. Their literal construction uses 23,714 sweeps and
+  203,526 gates. Their spectra agree with an independent residue-energy
+  constructor. They exhibit 93 supported root orders and 4,460 distinct
+  frequencies; the largest circular angular gap is 1/381 of a turn.
+* 110 comparisons of the correlation polynomials with complete
+  finite-width counts. The inverse-cone compiler uses 708,888 gates;
+  the cycle spectral calculations use 242,636 pair contributions and
+  598,777 polynomial coefficient updates, separately charged.
+* Canonical cycles through width 24, explicitly constructed in 9,250
+  sweeps and 177,684 gates, with independent spectral controls. Their
+  histories are supplied to the spectrum calculation, not obtained
+  from an uncharged period or Fourier oracle.
+* Root observation certificates through width 64, constructed in
+  4,032 sweeps and 170,688 gates, with the same literal physical costs
+  paid separately for verification. No full periods are queried here.
+* Thirty exact Gram-matrix checks at three rational parameters,
+  thirty finite-mixture enclosures, and 4,096 inclusion-exclusion
+  checks for the primitive-root density lemma.
+
+All 21 tests pass when combined with the Boltzmann and three-periodic
+window suites. The finite checks verify the implementation and proof
+ingredients; they do not prove infinite density or a natural boundary.
+
     python -m unittest test_terminal_correlation
+    python terminal_correlation_audit.py

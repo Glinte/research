@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [three-periodic window classification](terminal-three-windows.md)
+The [terminal correlation theorem](terminal-correlation-boundary.md)
+connects the Catalan ensemble to a positive Fourier measure whose atoms
+are dense on the unit circle. Its correlation generating function has
+a natural boundary, excluding every finite polynomial-coefficient
+recurrence in time, including signed linear transfers. The argument
+also applies to positive mixtures of canonical cycles alone. Short
+root ramps independently certify nonsingular observation matrices of
+every size. This does not establish a recurrence obstruction for p_n
+as a function of n or a faster canonical counter. Exact finite checks
+cover 827 cycles through width ten and canonical widths through 24.
+
+The preceding [three-periodic window classification](terminal-three-windows.md)
 now gives closed formulas at every horizon. A k-bit two-one pattern
 has exactly C_(n-k) or C_(n-k+1)-C_(n-k) width-n realizations, depending
 on its phase. A finite carrier certificate proves a unique inverse

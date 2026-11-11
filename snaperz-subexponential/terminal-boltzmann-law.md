@@ -244,9 +244,13 @@ escape: Cesaro averaging its hidden initial distributions yields a
 stationary hidden initialization with the same finite output laws.
 
 This is an obstruction to a fixed finite model of the **ensemble law**,
-not to arbitrary counting algorithms, growing-state models, signed
-linear representations, or canonical-only computations. It does not
-settle the main research goal.
+not to arbitrary counting algorithms or growing-state models. The
+subsequent [correlation natural-boundary theorem](terminal-correlation-boundary.md)
+also excludes finite signed linear representations and every finite
+polynomial-coefficient recurrence in time for the ensemble correlation.
+It uses positivity of the cycle spectral measures and unbounded
+canonical root ramps. Neither theorem settles the main counting goal
+or proves a recurrence obstruction for p_n as a function of width.
 
 The missing canonical information is explicit even in the full-state
 Boltzmann model. The root R_n has the easy probability z^n/C(z), but
