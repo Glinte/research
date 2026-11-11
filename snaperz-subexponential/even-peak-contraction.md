@@ -68,7 +68,7 @@ Set z_m=(1,m-1,0^(m-2)) for m>=3, and z_1=(1). Define
 
 **Theorem.** B_m is a permutation of D_m, and
 
-    A_n^t(y) L(y) = L(B_m(y)),                          (3)
+    A_n^{t(y)}(L(y)) = L(B_m(y)),                       (3)
 
 where the exponent means t evaluated at y. There is no intermediate
 visit to S minus {R_n}. The number of terminal-one states on this
@@ -171,3 +171,45 @@ reason to keep expanding its budgets. The surviving constructive
 direction is an arithmetic or algebraic treatment of conditional maps
 such as (1), with independent clocks and observables; no closed recursive
 family or subexponential evaluation bound has yet been established.
+
+## 5. Verification and scope
+
+The implementation is `even_peak_contraction.py`; the reproducible audit
+is `eco_splice_probe.py`. The saved file
+`results/even-peak-contraction.json` includes eight source hashes.
+
+Complete even sectors through physical width twelve give 3,538 reduced
+states. Every state is checked against its literal one- or two-sweep
+physical excursion, including endpoint, first return, and the full
+terminal-one count. This costs 37,240 physical gate evaluations. Every
+reduced permutation has exactly one odd cycle. Computing the two
+determinant orders and leading coefficients from all its cycle factors
+recovers the correct canonical period and parity without selecting a
+canonical factor in the extraction. That finite catalogue is explicitly
+paid; it is not the missing succinct determinant algorithm.
+
+The matrix identity (5) has a separate check by rational Gaussian
+elimination on the actual signed matrices through width eight, at z=2
+and z=3/2. It does not reuse the cycle-product determinant formula.
+Nineteen canonical controls, all even widths through thirty and widths
+32, 40, 48, 50, agree with independent physical period/midpoint counters.
+The contracted counters execute 603,713 steps in total, exposing rather
+than hiding the retained long-cycle work.
+
+The five lower-cycle probes record upper-orbit discovery, extra scans
+for classifying joining events, completed lower cycles, and unfinished
+lower cycles separately. Neither an upper discovery cap nor a lower
+catalogue cap yields a claimed completed count.
+
+Reproduce the audit and the 25 focused and dependency tests with:
+
+```sh
+python eco_splice_probe.py
+python -m unittest test_even_peak_contraction test_mass_prefix test_local_score_obstruction
+```
+
+This transformation currently applies only to even physical widths.
+The original objective still concerns every width. Further work needs
+a recursively usable arithmetic or algebraic construction, with its
+total construction cost included; another finite catalogue or another
+single-coordinate reduction alone would not meet that objective.

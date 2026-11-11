@@ -1,0 +1,1491 @@
+{
+  "lower_cycle_probes": [
+    {
+      "width": 21,
+      "status": "complete",
+      "canonical_period": 1874,
+      "exceptional_ECO_edges": 67,
+      "distinct_projected_states": 1873,
+      "lower_states_constructed": 4681,
+      "closed_lower_cycle_lengths": [
+        470,
+        936,
+        1403,
+        1872
+      ],
+      "unfinished_lower_cycle_steps": 0,
+      "lower_state_cap": 300000,
+      "upper_discovery_sweeps": 1874,
+      "upper_discovery_gates": 37480,
+      "lower_atlas_sweeps": 4681,
+      "lower_atlas_gates": 88939,
+      "additional_join_classification_sweeps": 662,
+      "additional_join_classification_gates": 12578,
+      "projection_cells_read": 37480
+    },
+    {
+      "width": 24,
+      "status": "complete",
+      "canonical_period": 942,
+      "exceptional_ECO_edges": 93,
+      "distinct_projected_states": 941,
+      "lower_states_constructed": 79609,
+      "closed_lower_cycle_lengths": [
+        1405,
+        1871,
+        1875,
+        1876,
+        2811,
+        2811,
+        3743,
+        3748,
+        4216,
+        4675,
+        5149,
+        5157,
+        5624,
+        6088,
+        8903,
+        9365,
+        10292
+      ],
+      "unfinished_lower_cycle_steps": 0,
+      "lower_state_cap": 300000,
+      "upper_discovery_sweeps": 942,
+      "upper_discovery_gates": 21666,
+      "lower_atlas_sweeps": 79609,
+      "lower_atlas_gates": 1751398,
+      "additional_join_classification_sweeps": 471,
+      "additional_join_classification_gates": 10362,
+      "projection_cells_read": 21666
+    },
+    {
+      "width": 30,
+      "status": "lower_state_cap",
+      "canonical_period": 4702,
+      "exceptional_ECO_edges": 719,
+      "distinct_projected_states": 4701,
+      "lower_states_constructed": 300000,
+      "closed_lower_cycle_lengths": [
+        952,
+        2344,
+        10351,
+        11279,
+        13585,
+        15956,
+        25293,
+        36563,
+        60914,
+        80579
+      ],
+      "unfinished_lower_cycle_steps": 42184,
+      "lower_state_cap": 300000,
+      "upper_discovery_sweeps": 4702,
+      "upper_discovery_gates": 136358,
+      "lower_atlas_sweeps": 300000,
+      "lower_atlas_gates": 8400000,
+      "additional_join_classification_sweeps": 2351,
+      "additional_join_classification_gates": 65828,
+      "projection_cells_read": 136358
+    },
+    {
+      "width": 31,
+      "status": "lower_state_cap",
+      "canonical_period": 115318,
+      "exceptional_ECO_edges": 6901,
+      "distinct_projected_states": 113013,
+      "lower_states_constructed": 300000,
+      "closed_lower_cycle_lengths": [
+        4702,
+        36998,
+        57198,
+        58534,
+        63263,
+        78242
+      ],
+      "unfinished_lower_cycle_steps": 1063,
+      "lower_state_cap": 300000,
+      "upper_discovery_sweeps": 115318,
+      "upper_discovery_gates": 3459540,
+      "lower_atlas_sweeps": 300000,
+      "lower_atlas_gates": 8700000,
+      "additional_join_classification_sweeps": 25830,
+      "additional_join_classification_gates": 749070,
+      "projection_cells_read": 3459540
+    },
+    {
+      "width": 35,
+      "status": "lower_state_cap",
+      "canonical_period": 201661,
+      "exceptional_ECO_edges": 14719,
+      "distinct_projected_states": 195007,
+      "lower_states_constructed": 300000,
+      "closed_lower_cycle_lengths": [
+        8920,
+        121935
+      ],
+      "unfinished_lower_cycle_steps": 169145,
+      "lower_state_cap": 300000,
+      "upper_discovery_sweeps": 201661,
+      "upper_discovery_gates": 6856474,
+      "lower_atlas_sweeps": 300000,
+      "lower_atlas_gates": 9900000,
+      "additional_join_classification_sweeps": 58699,
+      "additional_join_classification_gates": 1937067,
+      "projection_cells_read": 6856474
+    }
+  ],
+  "complete_domains": [
+    {
+      "width": 2,
+      "full_Catalan_states_enumerated": 2,
+      "sector_states": 2,
+      "contracted_states": 1,
+      "literal_conjugacy_sweeps": 2,
+      "literal_conjugacy_gates": 2,
+      "cycle_length_and_sign": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "determinant_order_f": 0,
+      "determinant_order_g": 1,
+      "determinant_leading_f": 2,
+      "determinant_leading_g": -1,
+      "recovered_period": 2,
+      "recovered_epsilon": 1,
+      "next_deletion_fibre_histogram": {},
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 2,
+        "epsilon": 1,
+        "pulses": 3,
+        "length": 2,
+        "sweep_evaluations": 3,
+        "elapsed_seconds": 3.5259872674942017e-06
+      }
+    },
+    {
+      "width": 4,
+      "full_Catalan_states_enumerated": 14,
+      "sector_states": 6,
+      "contracted_states": 5,
+      "literal_conjugacy_sweeps": 6,
+      "literal_conjugacy_gates": 18,
+      "cycle_length_and_sign": [
+        [
+          5,
+          -1
+        ]
+      ],
+      "determinant_order_f": 0,
+      "determinant_order_g": 1,
+      "determinant_leading_f": 2,
+      "determinant_leading_g": -5,
+      "recovered_period": 6,
+      "recovered_epsilon": 1,
+      "next_deletion_fibre_histogram": {
+        "2": 1,
+        "3": 1
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "length": 4,
+        "sweep_evaluations": 9,
+        "elapsed_seconds": 4.28801286034286e-06
+      }
+    },
+    {
+      "width": 6,
+      "full_Catalan_states_enumerated": 132,
+      "sector_states": 24,
+      "contracted_states": 23,
+      "literal_conjugacy_sweeps": 24,
+      "literal_conjugacy_gates": 120,
+      "cycle_length_and_sign": [
+        [
+          13,
+          -1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "determinant_order_f": 2,
+      "determinant_order_g": 3,
+      "determinant_leading_f": 48,
+      "determinant_leading_g": -312,
+      "recovered_period": 14,
+      "recovered_epsilon": 1,
+      "next_deletion_fibre_histogram": {
+        "2": 1,
+        "1": 2,
+        "4": 2,
+        "3": 2,
+        "5": 1
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 14,
+        "epsilon": 1,
+        "pulses": 23,
+        "length": 6,
+        "sweep_evaluations": 21,
+        "elapsed_seconds": 1.3325014151632786e-05
+      }
+    },
+    {
+      "width": 8,
+      "full_Catalan_states_enumerated": 1430,
+      "sector_states": 110,
+      "contracted_states": 109,
+      "literal_conjugacy_sweeps": 110,
+      "literal_conjugacy_gates": 770,
+      "cycle_length_and_sign": [
+        [
+          29,
+          1
+        ],
+        [
+          14,
+          -1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          6,
+          -1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "determinant_order_f": 8,
+      "determinant_order_g": 7,
+      "determinant_leading_f": 139689984,
+      "determinant_leading_g": -9633792,
+      "recovered_period": 30,
+      "recovered_epsilon": 0,
+      "next_deletion_fibre_histogram": {
+        "2": 3,
+        "1": 11,
+        "4": 6,
+        "6": 3,
+        "3": 6,
+        "5": 5,
+        "7": 1
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 30,
+        "epsilon": 0,
+        "pulses": 23,
+        "length": 8,
+        "sweep_evaluations": 45,
+        "elapsed_seconds": 2.022800617851317e-05
+      }
+    },
+    {
+      "width": 10,
+      "full_Catalan_states_enumerated": 16796,
+      "sector_states": 546,
+      "contracted_states": 545,
+      "literal_conjugacy_sweeps": 546,
+      "literal_conjugacy_gates": 4914,
+      "cycle_length_and_sign": [
+        [
+          31,
+          1
+        ],
+        [
+          32,
+          -1
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          28,
+          -1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          6,
+          -1
+        ],
+        [
+          6,
+          -1
+        ],
+        [
+          6,
+          -1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          14,
+          -1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          14,
+          -1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "determinant_order_f": 26,
+      "determinant_order_g": 25,
+      "determinant_leading_f": 8844101944611672749053575168000,
+      "determinant_leading_g": -570587222233011145100230656000,
+      "recovered_period": 32,
+      "recovered_epsilon": 0,
+      "next_deletion_fibre_histogram": {
+        "2": 12,
+        "1": 54,
+        "4": 24,
+        "6": 15,
+        "8": 4,
+        "3": 24,
+        "5": 21,
+        "7": 9,
+        "9": 1
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 32,
+        "epsilon": 0,
+        "pulses": 23,
+        "length": 10,
+        "sweep_evaluations": 48,
+        "elapsed_seconds": 2.7761998353525996e-05
+      }
+    },
+    {
+      "width": 12,
+      "full_Catalan_states_enumerated": 208012,
+      "sector_states": 2856,
+      "contracted_states": 2855,
+      "literal_conjugacy_sweeps": 2856,
+      "literal_conjugacy_gates": 31416,
+      "cycle_length_and_sign": [
+        [
+          33,
+          -1
+        ],
+        [
+          64,
+          -1
+        ],
+        [
+          66,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          114,
+          1
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          106,
+          -1
+        ],
+        [
+          56,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          50,
+          1
+        ],
+        [
+          42,
+          1
+        ],
+        [
+          44,
+          1
+        ],
+        [
+          14,
+          -1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          26,
+          -1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          46,
+          1
+        ],
+        [
+          42,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          42,
+          -1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          30,
+          -1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          60,
+          1
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          84,
+          1
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          42,
+          -1
+        ],
+        [
+          30,
+          -1
+        ],
+        [
+          62,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          14,
+          -1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          44,
+          1
+        ],
+        [
+          44,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          42,
+          -1
+        ],
+        [
+          14,
+          -1
+        ],
+        [
+          42,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          88,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          18,
+          -1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "determinant_order_f": 100,
+      "determinant_order_g": 101,
+      "determinant_leading_f": 9267793813023397718744038641115214357074566044479628694758981431639834581732284381206448686078853686339447680380436480000000000,
+      "determinant_leading_g": -152918597914886062359276637578401036891730339733913873463523193622057270598582692289906403320301085824600886726277201920000000000,
+      "recovered_period": 34,
+      "recovered_epsilon": 1,
+      "next_deletion_fibre_histogram": {
+        "2": 55,
+        "1": 272,
+        "4": 110,
+        "6": 74,
+        "8": 29,
+        "10": 5,
+        "3": 110,
+        "5": 98,
+        "7": 50,
+        "9": 14,
+        "11": 1
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 34,
+        "epsilon": 1,
+        "pulses": 57,
+        "length": 12,
+        "sweep_evaluations": 51,
+        "elapsed_seconds": 3.265097620896995e-05
+      }
+    }
+  ],
+  "canonical_controls": [
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 2,
+        "period": 2,
+        "terminal_visits": 1,
+        "epsilon": 1,
+        "pulses": 3,
+        "work": {
+          "contracted_steps": 1,
+          "full_sweeps": 1,
+          "stopped_sweeps": 0,
+          "gate_evaluations": 0,
+          "state_scan_cells": 1
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 2,
+        "epsilon": 1,
+        "pulses": 3,
+        "length": 2,
+        "sweep_evaluations": 3,
+        "elapsed_seconds": 9.808980394154787e-06
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 4,
+        "period": 6,
+        "terminal_visits": 1,
+        "epsilon": 1,
+        "pulses": 9,
+        "work": {
+          "contracted_steps": 5,
+          "full_sweeps": 3,
+          "stopped_sweeps": 2,
+          "gate_evaluations": 9,
+          "state_scan_cells": 15
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "length": 4,
+        "sweep_evaluations": 9,
+        "elapsed_seconds": 4.898989573121071e-06
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 6,
+        "period": 14,
+        "terminal_visits": 3,
+        "epsilon": 1,
+        "pulses": 23,
+        "work": {
+          "contracted_steps": 13,
+          "full_sweeps": 7,
+          "stopped_sweeps": 6,
+          "gate_evaluations": 46,
+          "state_scan_cells": 65
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 14,
+        "epsilon": 1,
+        "pulses": 23,
+        "length": 6,
+        "sweep_evaluations": 21,
+        "elapsed_seconds": 1.658100518397987e-05
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 8,
+        "period": 30,
+        "terminal_visits": 2,
+        "epsilon": 0,
+        "pulses": 23,
+        "work": {
+          "contracted_steps": 29,
+          "full_sweeps": 15,
+          "stopped_sweeps": 14,
+          "gate_evaluations": 150,
+          "state_scan_cells": 203
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 30,
+        "epsilon": 0,
+        "pulses": 23,
+        "length": 8,
+        "sweep_evaluations": 45,
+        "elapsed_seconds": 1.82939984370023e-05
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 10,
+        "period": 32,
+        "terminal_visits": 8,
+        "epsilon": 0,
+        "pulses": 23,
+        "work": {
+          "contracted_steps": 31,
+          "full_sweeps": 16,
+          "stopped_sweeps": 15,
+          "gate_evaluations": 220,
+          "state_scan_cells": 279
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 32,
+        "epsilon": 0,
+        "pulses": 23,
+        "length": 10,
+        "sweep_evaluations": 48,
+        "elapsed_seconds": 2.2691994672641158e-05
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 12,
+        "period": 34,
+        "terminal_visits": 3,
+        "epsilon": 1,
+        "pulses": 57,
+        "work": {
+          "contracted_steps": 33,
+          "full_sweeps": 17,
+          "stopped_sweeps": 16,
+          "gate_evaluations": 279,
+          "state_scan_cells": 363
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 34,
+        "epsilon": 1,
+        "pulses": 57,
+        "length": 12,
+        "sweep_evaluations": 51,
+        "elapsed_seconds": 2.6819994673132896e-05
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 14,
+        "period": 198,
+        "terminal_visits": 12,
+        "epsilon": 0,
+        "pulses": 185,
+        "work": {
+          "contracted_steps": 197,
+          "full_sweeps": 99,
+          "stopped_sweeps": 98,
+          "gate_evaluations": 2151,
+          "state_scan_cells": 2561
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 198,
+        "epsilon": 0,
+        "pulses": 185,
+        "length": 14,
+        "sweep_evaluations": 297,
+        "elapsed_seconds": 0.00016803600010462105
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 16,
+        "period": 466,
+        "terminal_visits": 2,
+        "epsilon": 0,
+        "pulses": 451,
+        "work": {
+          "contracted_steps": 465,
+          "full_sweeps": 233,
+          "stopped_sweeps": 232,
+          "gate_evaluations": 5775,
+          "state_scan_cells": 6975
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 466,
+        "epsilon": 0,
+        "pulses": 451,
+        "length": 16,
+        "sweep_evaluations": 699,
+        "elapsed_seconds": 0.00043886498315259814
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 18,
+        "period": 468,
+        "terminal_visits": 218,
+        "epsilon": 0,
+        "pulses": 451,
+        "work": {
+          "contracted_steps": 467,
+          "full_sweeps": 234,
+          "stopped_sweeps": 233,
+          "gate_evaluations": 7352,
+          "state_scan_cells": 7939
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 468,
+        "epsilon": 0,
+        "pulses": 451,
+        "length": 18,
+        "sweep_evaluations": 702,
+        "elapsed_seconds": 0.0004913239972665906
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 20,
+        "period": 470,
+        "terminal_visits": 73,
+        "epsilon": 1,
+        "pulses": 921,
+        "work": {
+          "contracted_steps": 469,
+          "full_sweeps": 235,
+          "stopped_sweeps": 234,
+          "gate_evaluations": 8073,
+          "state_scan_cells": 8911
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 470,
+        "epsilon": 1,
+        "pulses": 921,
+        "length": 20,
+        "sweep_evaluations": 705,
+        "elapsed_seconds": 0.0005539119883906096
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 22,
+        "period": 940,
+        "terminal_visits": 192,
+        "epsilon": 0,
+        "pulses": 919,
+        "work": {
+          "contracted_steps": 939,
+          "full_sweeps": 470,
+          "stopped_sweeps": 469,
+          "gate_evaluations": 17955,
+          "state_scan_cells": 19719
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 940,
+        "epsilon": 0,
+        "pulses": 919,
+        "length": 22,
+        "sweep_evaluations": 1410,
+        "elapsed_seconds": 0.0011844079999718815
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 24,
+        "period": 942,
+        "terminal_visits": 58,
+        "epsilon": 0,
+        "pulses": 919,
+        "work": {
+          "contracted_steps": 941,
+          "full_sweeps": 471,
+          "stopped_sweeps": 470,
+          "gate_evaluations": 19596,
+          "state_scan_cells": 21643
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 942,
+        "epsilon": 0,
+        "pulses": 919,
+        "length": 24,
+        "sweep_evaluations": 1413,
+        "elapsed_seconds": 0.0013098639901727438
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 26,
+        "period": 4692,
+        "terminal_visits": 634,
+        "epsilon": 0,
+        "pulses": 4667,
+        "work": {
+          "contracted_steps": 4691,
+          "full_sweeps": 2346,
+          "stopped_sweeps": 2345,
+          "gate_evaluations": 108929,
+          "state_scan_cells": 117275
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 4692,
+        "epsilon": 0,
+        "pulses": 4667,
+        "length": 26,
+        "sweep_evaluations": 7038,
+        "elapsed_seconds": 0.007033581001451239
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 28,
+        "period": 7520,
+        "terminal_visits": 78,
+        "epsilon": 0,
+        "pulses": 7493,
+        "work": {
+          "contracted_steps": 7519,
+          "full_sweeps": 3760,
+          "stopped_sweeps": 3759,
+          "gate_evaluations": 176686,
+          "state_scan_cells": 203013
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 7520,
+        "epsilon": 0,
+        "pulses": 7493,
+        "length": 28,
+        "sweep_evaluations": 11280,
+        "elapsed_seconds": 0.011646778992144391
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 30,
+        "period": 4702,
+        "terminal_visits": 108,
+        "epsilon": 0,
+        "pulses": 4673,
+        "work": {
+          "contracted_steps": 4701,
+          "full_sweeps": 2351,
+          "stopped_sweeps": 2350,
+          "gate_evaluations": 127367,
+          "state_scan_cells": 136329
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 4702,
+        "epsilon": 0,
+        "pulses": 4673,
+        "length": 30,
+        "sweep_evaluations": 7053,
+        "elapsed_seconds": 0.007958841975778341
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 32,
+        "period": 6590,
+        "terminal_visits": 258,
+        "epsilon": 0,
+        "pulses": 6559,
+        "work": {
+          "contracted_steps": 6589,
+          "full_sweeps": 3295,
+          "stopped_sweeps": 3294,
+          "gate_evaluations": 189890,
+          "state_scan_cells": 204259
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 6590,
+        "epsilon": 0,
+        "pulses": 6559,
+        "length": 32,
+        "sweep_evaluations": 9885,
+        "elapsed_seconds": 0.01204053100082092
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 40,
+        "period": 21606,
+        "terminal_visits": 608,
+        "epsilon": 0,
+        "pulses": 21567,
+        "work": {
+          "contracted_steps": 21605,
+          "full_sweeps": 10803,
+          "stopped_sweeps": 10802,
+          "gate_evaluations": 781893,
+          "state_scan_cells": 842595
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 21606,
+        "epsilon": 0,
+        "pulses": 21567,
+        "length": 40,
+        "sweep_evaluations": 32409,
+        "elapsed_seconds": 0.04777268899488263
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 48,
+        "period": 115198,
+        "terminal_visits": 14078,
+        "epsilon": 0,
+        "pulses": 115151,
+        "work": {
+          "contracted_steps": 115197,
+          "full_sweeps": 57599,
+          "stopped_sweeps": 57598,
+          "gate_evaluations": 5205973,
+          "state_scan_cells": 5414259
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 115198,
+        "epsilon": 0,
+        "pulses": 115151,
+        "length": 48,
+        "sweep_evaluations": 172797,
+        "elapsed_seconds": 0.29949841898633167
+      }
+    },
+    {
+      "contraction": {
+        "status": "exact",
+        "width": 50,
+        "period": 439822,
+        "terminal_visits": 71672,
+        "epsilon": 0,
+        "pulses": 439773,
+        "work": {
+          "contracted_steps": 439821,
+          "full_sweeps": 219911,
+          "stopped_sweeps": 219910,
+          "gate_evaluations": 20577617,
+          "state_scan_cells": 21551229
+        }
+      },
+      "independent_counter": {
+        "status": "verified",
+        "period": 439822,
+        "epsilon": 0,
+        "pulses": 439773,
+        "length": 50,
+        "sweep_evaluations": 659733,
+        "elapsed_seconds": 1.190973254997516
+      }
+    }
+  ],
+  "limits": [
+    "No compact determinant evaluation is supplied.",
+    "The direct contracted counter executes p_n-1 steps.",
+    "Cycle-atlas probes pay for the upper orbit as discovery input.",
+    "No uniform recursive closure or subexponential algorithm is established."
+  ],
+  "source_sha256": {
+    "even_peak_contraction.py": "da55a4e73b5e904e757e8d8b6881f0948673dc56a9935b8903b7e9f82eba735f",
+    "eco_splice_probe.py": "7873bc8467bb2d12394c0079132d0211de648e2c06656d53d736470037899282",
+    "test_even_peak_contraction.py": "4893fdb741896e3f2b2b3af2fa97a02052466fb1ae51b179804f2c6b0bb50f64",
+    "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",
+    "mass_prefix.py": "dd2111a13305008a6d0fdb008b08080e3642925ae05554c62975825d7588dc94",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}
