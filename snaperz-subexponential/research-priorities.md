@@ -71,6 +71,17 @@ canonical domain. The new theorem does not bound canonical periods or
 exclude aggregate-only counting. A constant-size one-step machine alone
 does not provide the long-time mechanism the objective requires.
 
+The [spatial-rank theorem](binary-power-rank.md) also blocks replacing that
+table with an exact low-dimensional linear transfer along the binary word.
+For n>=8k+2, a central-binomial identity submatrix lies entirely within
+valid Catalan input/output pairs. Every separated linear representation
+at the indicated cut, including position-dependent matrix-product
+operators and weighted automata over any field, has dimension at least
+binomial(k,floor(k/2)). Thus exact low-bond universal power operators also
+become exponential during repeated squaring. Investigate nonlinear
+implicit composition or canonical/aggregate restrictions; scalar
+precision and signed linear combinations do not avoid this rank bound.
+
 The [ordered-sequence ML pilot](return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
 is now executed. Three frozen GRU runs give 55.67% ensemble accuracy and
 0.5827 mean-width AUC at widths 81--88; the matched tree baseline gives

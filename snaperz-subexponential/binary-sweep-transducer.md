@@ -17,6 +17,12 @@ unknown growth of the canonical period. It is **not** a general counting
 lower bound: the k-machine cascade itself remains an O(k)-size implicit
 circuit, and canonical-only algorithms are outside the theorem.
 
+The [spatial-rank follow-up](binary-power-rank.md) extends the obstruction
+to exact linear compression of the powered input/output relation. At
+n>=8k+2 it constructs a Catalan-only identity submatrix of size
+binomial(k,floor(k/2)), forcing exponential matrix-product bond dimension
+over every field. It also leaves nonlinear implicit evaluation open.
+
 ## 1. The binary embedding
 
 For a finite occupancy composition a=(a_0,...,a_z), use the word

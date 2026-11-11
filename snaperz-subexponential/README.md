@@ -13,6 +13,13 @@ An implicit k-layer cascade is still small; the theorem excludes its
 flattening into a universal transition table, not canonical-only counting
 or implicit algebraic evaluation.
 
+The [spatial-rank extension](binary-power-rank.md) also excludes exact
+linear compression of the universal powered relation. At n>=8k+2,
+an identity submatrix of valid Catalan input/output pairs forces bond
+dimension at least binomial(k,floor(k/2)) over every field. This covers
+position-dependent matrix-product operators and weighted automata;
+nonlinear circuits and scalar canonical counting remain outside it.
+
 The preceding [ordered-product theorem](ordered-product-invariants.md) extends
 the additive obstruction to every group, including noncommuting invertible
 matrices of unrestricted dimension. For n>=5, a full ordered product of
