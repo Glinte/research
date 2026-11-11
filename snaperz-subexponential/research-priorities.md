@@ -16,7 +16,27 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: closed boundary returns and quadratic clock inversion
+## Current result: the contact/particle reflection bridge
+
+The [reflection bridge](reflection-bridge.md) proves
+D_n=A_n^(n-1)K_n on the entire Catalan domain. The proof combines the
+positive suffix triangle's idle-separator lemma with the prime-contact
+recursion and the particle forest identity. It does not assume that
+root anchoring determines a reversor on foreign cycles.
+
+This transfers the newer fixed-point counts and polynomial rank
+constructors to the old contact K, at phase 1-n. It also gives the
+independent forward diagonal r_m(Kx)=r_m(A^(n-m)x). Both constructions
+have quadratic gate cost on Catalan words. Their product is the already
+known power A^(n-1), so using these two reflections together supplies
+no additional independent orbit symmetry. Seven dedicated tests cover
+all states through width nine and supplied ranks through width 32.
+
+Retain the bridge when moving between tree cuts and particle first
+passages. The next counting step must still identify the canonical
+partner endpoint and its clock; this identity alone solves neither.
+
+## Previous result: closed boundary returns and quadratic clock inversion
 
 The [complete four-cell classification](four-cell-dynamics.md) handles
 every nonnegative word of width at most four at binary mass and time.

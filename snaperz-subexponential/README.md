@@ -3,6 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [reflection bridge](reflection-bridge.md) proves on every Catalan
+state that the old contact/tree reflection K and particle reflection D
+satisfy D=A^(n-1)K. A separator lemma for the positive triangular gate
+word proves the identity by prime-component induction. Consequently
+particle m of K(x) is particle m of A^(n-m)x, and the existing fixed-point
+counts and rank constructors apply to K at phase 1-n. Seven dedicated
+tests compare all states through width nine, formal commutation traces,
+transferred ranks and larger structured inputs. This is a structural
+identification; it does not compute the canonical endpoint or clock.
+
 The [boundary-return follow-up](quadratic-five-cell.md) now solves a
 five-cell family whose physical periods are quadratic in binary mass.
 For P(a,b)=(1,1,a,1,b), its first return is addition by two modulo M-4,
