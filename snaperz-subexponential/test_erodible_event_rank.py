@@ -3,9 +3,11 @@ from itertools import product
 from pathlib import Path
 import unittest
 
+from arithmetic_return_family import inverse_sweep
 from binary_sweep_transducer import decode_composition, encode_catalan
 from erodible_event_rank import audit_width, rank_witness, root
 from eroding_prefix import ErasureClassifier
+from event_fiber_counting import endpoint_table
 from snaperz import states, sweep
 
 
@@ -67,6 +69,29 @@ class ErodibleEventRankTests(unittest.TestCase):
             self.assertGreaterEqual(r, 1)
             self.assertGreaterEqual(padding, 0)
             self.assertLess(padding, 14)
+
+    def test_full_fibre_sizes_and_preceding_section(self):
+        for k in range(1, 4):
+            source = (1, 1)+root(3)+root(k+1)
+            target = source
+            for _ in range(k):
+                target = sweep(target)
+            table, _ = endpoint_table(len(source))
+            self.assertEqual(sum(y == target for y in table.values()), 2*k)
+        for bits in ((0,), (1,), (1, 0, 1, 0)):
+            record = rank_witness(bits, padding=2)
+            target = decode_composition(record['output_head']+record['output_tail'])[:-1]
+            k = record['power']
+            section = target
+            for _ in range(2*k):
+                section = inverse_sweep(section)
+            self.assertEqual(section[-1], 1)
+            state = section
+            for time in range(1, 2*k+1):
+                state = sweep(state)
+                self.assertEqual(state[-1], int(time == 2*k))
+            self.assertEqual(state, target)
+            self.assertEqual(record['full_fibre_size'], 2*k)
 
     def test_saved_controls_and_invalid_parameters(self):
         saved = json.loads((Path(__file__).with_name('results')/'erodible-event-rank.json').read_text())

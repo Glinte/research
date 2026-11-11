@@ -1,6 +1,7 @@
 {
   "theorem": "For 5r+9<=k<=8r+16 and n>=4r+2k+9, the first-event relation has spatial rank at least 2^r on erodible input AND output pairs with both root colors zero",
   "clock_promise": "every witness has first-event time exactly k; supplying k does not remove the rank bound",
+  "scalar_control": "every target has full endpoint fibre size exactly 2k; the relation-rank bound does not force complicated scalar fibre counts on this family",
   "all_width_corollary": "For every n>=41, rank is at least 2^floor((n-27)/14)",
   "cut": "8r+16 aligned binary input/output positions",
   "controls": [
@@ -8,6 +9,7 @@
       "bits": 1,
       "width": 41,
       "delay": 14,
+      "full_fibre_size": 28,
       "middle_root_width": 14,
       "spatial_cut": 24,
       "identity_submatrix_size": 2,
@@ -17,6 +19,8 @@
         "inverse_gates": 119,
         "physical_sweeps": 60,
         "physical_gate_evaluations": 1864,
+        "fibre_inverse_sweeps": 56,
+        "fibre_inverse_gates": 2240,
         "root_membership_inverse_sweeps": 116,
         "root_membership_inverse_gates": 3408
       }
@@ -25,6 +29,7 @@
       "bits": 2,
       "width": 55,
       "delay": 19,
+      "full_fibre_size": 38,
       "middle_root_width": 19,
       "spatial_cut": 32,
       "identity_submatrix_size": 4,
@@ -34,6 +39,8 @@
         "inverse_gates": 492,
         "physical_sweeps": 160,
         "physical_gate_evaluations": 6808,
+        "fibre_inverse_sweeps": 152,
+        "fibre_inverse_gates": 8208,
         "root_membership_inverse_sweeps": 312,
         "root_membership_inverse_gates": 12364
       }
@@ -42,6 +49,7 @@
       "bits": 3,
       "width": 69,
       "delay": 24,
+      "full_fibre_size": 48,
       "middle_root_width": 24,
       "spatial_cut": 40,
       "identity_submatrix_size": 8,
@@ -51,6 +59,8 @@
         "inverse_gates": 1636,
         "physical_sweeps": 400,
         "physical_gate_evaluations": 21616,
+        "fibre_inverse_sweeps": 384,
+        "fibre_inverse_gates": 26112,
         "root_membership_inverse_sweeps": 784,
         "root_membership_inverse_gates": 39104
       }
@@ -59,6 +69,7 @@
       "bits": 4,
       "width": 83,
       "delay": 29,
+      "full_fibre_size": 58,
       "middle_root_width": 29,
       "spatial_cut": 48,
       "identity_submatrix_size": 16,
@@ -68,6 +79,8 @@
         "inverse_gates": 4864,
         "physical_sweeps": 960,
         "physical_gate_evaluations": 62912,
+        "fibre_inverse_sweeps": 928,
+        "fibre_inverse_gates": 76096,
         "root_membership_inverse_sweeps": 1888,
         "root_membership_inverse_gates": 113520
       }
@@ -76,6 +89,7 @@
       "bits": 5,
       "width": 97,
       "delay": 34,
+      "full_fibre_size": 68,
       "middle_root_width": 34,
       "spatial_cut": 56,
       "identity_submatrix_size": 32,
@@ -85,6 +99,8 @@
         "inverse_gates": 13488,
         "physical_sweeps": 2240,
         "physical_gate_evaluations": 172544,
+        "fibre_inverse_sweeps": 2176,
+        "fibre_inverse_gates": 208896,
         "root_membership_inverse_sweeps": 4416,
         "root_membership_inverse_gates": 310784
       }
@@ -93,6 +109,7 @@
       "bits": 6,
       "width": 111,
       "delay": 39,
+      "full_fibre_size": 78,
       "middle_root_width": 39,
       "spatial_cut": 64,
       "identity_submatrix_size": 64,
@@ -102,6 +119,8 @@
         "inverse_gates": 35648,
         "physical_sweeps": 5120,
         "physical_gate_evaluations": 453248,
+        "fibre_inverse_sweeps": 4992,
+        "fibre_inverse_gates": 549120,
         "root_membership_inverse_sweeps": 10112,
         "root_membership_inverse_gates": 815296
       }
@@ -110,6 +129,7 @@
       "bits": 7,
       "width": 125,
       "delay": 44,
+      "full_fibre_size": 88,
       "middle_root_width": 44,
       "spatial_cut": 72,
       "identity_submatrix_size": 128,
@@ -119,6 +139,8 @@
         "inverse_gates": 90944,
         "physical_sweeps": 11520,
         "physical_gate_evaluations": 1152256,
+        "fibre_inverse_sweeps": 11264,
+        "fibre_inverse_gates": 1396736,
         "root_membership_inverse_sweeps": 22784,
         "root_membership_inverse_gates": 2070528
       }
@@ -127,6 +149,7 @@
       "bits": 8,
       "width": 139,
       "delay": 49,
+      "full_fibre_size": 98,
       "middle_root_width": 49,
       "spatial_cut": 80,
       "identity_submatrix_size": 256,
@@ -136,6 +159,8 @@
         "inverse_gates": 225792,
         "physical_sweeps": 25600,
         "physical_gate_evaluations": 2854912,
+        "fibre_inverse_sweeps": 25088,
+        "fibre_inverse_gates": 3462144,
         "root_membership_inverse_sweeps": 50688,
         "root_membership_inverse_gates": 5125888
       }
@@ -146,6 +171,7 @@
       "bits": 3,
       "width": 70,
       "delay": 24,
+      "full_fibre_size": 48,
       "middle_root_width": 25,
       "spatial_cut": 40,
       "identity_submatrix_size": 8,
@@ -155,6 +181,8 @@
         "inverse_gates": 1636,
         "physical_sweeps": 400,
         "physical_gate_evaluations": 22000,
+        "fibre_inverse_sweeps": 384,
+        "fibre_inverse_gates": 26496,
         "root_membership_inverse_sweeps": 800,
         "root_membership_inverse_gates": 40400
       }
@@ -163,6 +191,7 @@
       "bits": 5,
       "width": 108,
       "delay": 34,
+      "full_fibre_size": 68,
       "middle_root_width": 45,
       "spatial_cut": 56,
       "identity_submatrix_size": 32,
@@ -172,6 +201,8 @@
         "inverse_gates": 13488,
         "physical_sweeps": 2240,
         "physical_gate_evaluations": 196480,
+        "fibre_inverse_sweeps": 2176,
+        "fibre_inverse_gates": 232832,
         "root_membership_inverse_sweeps": 5120,
         "root_membership_inverse_gates": 396320
       }
@@ -182,6 +213,7 @@
       "bits": 2,
       "width": 81,
       "delay": 32,
+      "full_fibre_size": 64,
       "middle_root_width": 32,
       "spatial_cut": 32,
       "identity_submatrix_size": 4,
@@ -191,6 +223,8 @@
         "inverse_gates": 492,
         "physical_sweeps": 264,
         "physical_gate_evaluations": 16376,
+        "fibre_inverse_sweeps": 256,
+        "fibre_inverse_gates": 20480,
         "root_membership_inverse_sweeps": 520,
         "root_membership_inverse_gates": 29056
       }
@@ -199,6 +233,7 @@
       "bits": 5,
       "width": 141,
       "delay": 56,
+      "full_fibre_size": 112,
       "middle_root_width": 56,
       "spatial_cut": 56,
       "identity_submatrix_size": 32,
@@ -208,6 +243,8 @@
         "inverse_gates": 13488,
         "physical_sweeps": 3648,
         "physical_gate_evaluations": 401344,
+        "fibre_inverse_sweeps": 3584,
+        "fibre_inverse_gates": 501760,
         "root_membership_inverse_sweeps": 7232,
         "root_membership_inverse_gates": 707840
       }
@@ -282,6 +319,7 @@
         1
       ],
       "power": 329,
+      "full_fibre_size": 658,
       "middle_root_width": 334,
       "width": 928,
       "cut": 528,
@@ -562,6 +600,8 @@
       "verification_work": {
         "physical_sweeps": 660,
         "physical_gate_evaluations": 501922,
+        "fibre_inverse_sweeps": 658,
+        "fibre_inverse_gates": 609966,
         "root_membership_inverse_sweeps": 1328,
         "root_membership_inverse_gates": 900720
       },
@@ -699,6 +739,7 @@
         1
       ],
       "power": 649,
+      "full_fibre_size": 1298,
       "middle_root_width": 654,
       "width": 1824,
       "cut": 1040,
@@ -1235,6 +1276,8 @@
       "verification_work": {
         "physical_sweeps": 1300,
         "physical_gate_evaluations": 1945442,
+        "fibre_inverse_sweeps": 1298,
+        "fibre_inverse_gates": 2366254,
         "root_membership_inverse_sweeps": 2608,
         "root_membership_inverse_gates": 3479728
       },

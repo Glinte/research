@@ -9,8 +9,9 @@ from itertools import product
 import json
 from pathlib import Path
 
+from arithmetic_return_family import inverse_sweep
 from binary_sweep_transducer import (
-    cascade_feed, cascade_final, decode_composition, encode_catalan, is_dyck,
+    cascade_feed, cascade_final, encode_catalan, is_dyck,
 )
 from cubic_boolean_invariants import second_color
 from erodible_power_obstruction import construct
@@ -42,7 +43,7 @@ def rank_witness(bits, power=None, padding=0):
     assert output_head == '1'*(2*m)
     for word in (input_head+input_tail, output_head+output_tail):
         assert len(word) == 2*width and is_dyck(word)
-    return {'bits': tuple(bits), 'power': k, 'middle_root_width': q,
+    return {'bits': tuple(bits), 'power': k, 'full_fibre_size': 2*k, 'middle_root_width': q,
             'width': width, 'cut': 2*m, 'prefix': prefix,
             'input_head': input_head, 'input_tail': input_tail,
             'output_head': output_head, 'output_tail': output_tail,
@@ -73,11 +74,19 @@ def verify(record):
         assert state[-1] == int(time == k)
     assert encode_catalan(state) == record['output_head']+record['output_tail']
     assert prefix_color(state[:3]) == second_color(state) == 0
+    backward = tuple(state)
+    for time in range(1, 2*k+1):
+        backward = inverse_sweep(backward)
+        assert backward[-1] == int(time == 2*k)
+        if time == k:
+            assert backward == source
     first = append_root_certificate(y, q)
     second = append_root_certificate(inner_initial, k+1)
     return {
         'physical_sweeps': 2+2*k,
         'physical_gate_evaluations': 2*(m-1)+k*(len(inner_initial)+len(source)-2),
+        'fibre_inverse_sweeps': 2*k,
+        'fibre_inverse_gates': 2*k*(len(source)-1),
         'root_membership_inverse_sweeps': first['inverse_sweeps']+second['inverse_sweeps'],
         'root_membership_inverse_gates': (first['inverse_gate_evaluations']
                                           +second['inverse_gate_evaluations']),
@@ -107,6 +116,7 @@ def audit_width(r, power=None, padding=0, all_crosses=True):
                 assert (target == row['output_head']+row['output_tail']) == (i == j)
                 crosses += 1
     return {'bits': r, 'width': records[0]['width'], 'delay': records[0]['power'],
+            'full_fibre_size': records[0]['full_fibre_size'],
             'middle_root_width': records[0]['middle_root_width'],
             'spatial_cut': records[0]['cut'], 'identity_submatrix_size': 2**r,
             'valid_cross_pairs_checked': crosses, 'work': work}
@@ -121,6 +131,7 @@ def audit():
     return {
         'theorem': 'For 5r+9<=k<=8r+16 and n>=4r+2k+9, the first-event relation has spatial rank at least 2^r on erodible input AND output pairs with both root colors zero',
         'clock_promise': 'every witness has first-event time exactly k; supplying k does not remove the rank bound',
+        'scalar_control': 'every target has full endpoint fibre size exactly 2k; the relation-rank bound does not force complicated scalar fibre counts on this family',
         'all_width_corollary': 'For every n>=41, rank is at least 2^floor((n-27)/14)',
         'cut': '8r+16 aligned binary input/output positions',
         'controls': [audit_width(r) for r in range(1, 9)],
