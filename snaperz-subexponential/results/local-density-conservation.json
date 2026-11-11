@@ -1,0 +1,492 @@
+{
+  "scope": "Uniform additive local densities; no canonical period bound",
+  "nearest_neighbors": {
+    "probe_mass_cap": 64,
+    "verified_catalan_transitions": 4034,
+    "scalar_verification_gates": 170692,
+    "stability_checks": [
+      {
+        "density_selector": 0,
+        "mass_cap": 9,
+        "words": 2002,
+        "epsilon": "14/19",
+        "maximum_charge_error_over_mass_epsilon": "2/7"
+      },
+      {
+        "density_selector": 1,
+        "mass_cap": 9,
+        "words": 2002,
+        "epsilon": "1/19",
+        "maximum_charge_error_over_mass_epsilon": "1/3"
+      },
+      {
+        "density_selector": 2,
+        "mass_cap": 9,
+        "words": 2002,
+        "epsilon": "25/19",
+        "maximum_charge_error_over_mass_epsilon": "59/200"
+      },
+      {
+        "density_selector": 3,
+        "mass_cap": 9,
+        "words": 2002,
+        "epsilon": "0",
+        "maximum_charge_error_over_mass_epsilon": "0"
+      }
+    ]
+  },
+  "locality_bridge": {
+    "supports": [
+      1,
+      6
+    ],
+    "word_widths": [
+      0,
+      6
+    ],
+    "word_mass_cap": 6,
+    "formal_profile_identity_checks": 10296,
+    "scalar_gates": 206241
+  },
+  "finite_mass_classifications": [
+    {
+      "support": 2,
+      "mass_cap": 12,
+      "test_width": 4,
+      "density_coordinates": 90,
+      "debruijn_vertices": 13,
+      "rank": 77,
+      "target_rank": 77,
+      "mass_and_gauge_only": true,
+      "tested_inputs": 105,
+      "source_gates": 420,
+      "replayed_rank": 77,
+      "input_bytes_sha256": "cb632d801e302817bbd38945e40fb50f84d3755cfda536bcafc8eee79e24881f",
+      "independent_scalar_gates": 308,
+      "compact_cycle_charges": [],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "support": 3,
+      "mass_cap": 4,
+      "test_width": 5,
+      "density_coordinates": 34,
+      "debruijn_vertices": 15,
+      "rank": 18,
+      "target_rank": 19,
+      "mass_and_gauge_only": false,
+      "tested_inputs": 126,
+      "source_gates": 630,
+      "replayed_rank": 18,
+      "input_bytes_sha256": "958fc9239d3fd1c8896cf5baf7860c4782035905c1b0516a3927f2f0cf34c3e1",
+      "independent_scalar_gates": 103,
+      "compact_cycle_charges": [
+        {
+          "phases": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              2,
+              2,
+              0
+            ]
+          ],
+          "one_extra_unit_witness": {
+            "before": [
+              1,
+              2,
+              1,
+              1,
+              0
+            ],
+            "after": [
+              3,
+              0,
+              2,
+              0,
+              0
+            ],
+            "charges": [
+              1,
+              0
+            ]
+          }
+        }
+      ],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "support": 3,
+      "mass_cap": 5,
+      "test_width": 5,
+      "density_coordinates": 55,
+      "debruijn_vertices": 21,
+      "rank": 34,
+      "target_rank": 34,
+      "mass_and_gauge_only": true,
+      "tested_inputs": 83,
+      "source_gates": 415,
+      "replayed_rank": 34,
+      "input_bytes_sha256": "04ca0bf22c0d0bd9960dddc4189774bc9900954d943d2a81fa6006124ae5297d",
+      "independent_scalar_gates": 170,
+      "compact_cycle_charges": [],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "support": 4,
+      "mass_cap": 6,
+      "test_width": 6,
+      "density_coordinates": 209,
+      "debruijn_vertices": 84,
+      "rank": 124,
+      "target_rank": 125,
+      "mass_and_gauge_only": false,
+      "tested_inputs": 924,
+      "source_gates": 5544,
+      "replayed_rank": 124,
+      "input_bytes_sha256": "94b52389dc7edf11659dcb4de14c86fa07f8dc9b9f5b95fd0368d216857f520f",
+      "independent_scalar_gates": 766,
+      "compact_cycle_charges": [
+        {
+          "phases": [
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              4,
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              3,
+              1,
+              0
+            ]
+          ],
+          "one_extra_unit_witness": {
+            "before": [
+              2,
+              3,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              3,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "charges": [
+              1,
+              0
+            ]
+          }
+        }
+      ],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "support": 4,
+      "mass_cap": 7,
+      "test_width": 6,
+      "density_coordinates": 329,
+      "debruijn_vertices": 120,
+      "rank": 209,
+      "target_rank": 209,
+      "mass_and_gauge_only": true,
+      "tested_inputs": 487,
+      "source_gates": 2922,
+      "replayed_rank": 209,
+      "input_bytes_sha256": "ef442e5c159985bc953511cee10f1e165be30a416844a0bf2978503824a4861d",
+      "independent_scalar_gates": 1254,
+      "compact_cycle_charges": [],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "support": 5,
+      "mass_cap": 10,
+      "test_width": 7,
+      "density_coordinates": 3002,
+      "debruijn_vertices": 1001,
+      "rank": 2001,
+      "target_rank": 2001,
+      "mass_and_gauge_only": true,
+      "tested_inputs": 4363,
+      "source_gates": 30541,
+      "replayed_rank": 2001,
+      "input_bytes_sha256": "c0c6b2d418b26a58d0bdb75cb6bf8290c917b4853ffa039014cced770dcd3700",
+      "independent_scalar_gates": 14007,
+      "compact_cycle_charges": [],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "support": 6,
+      "mass_cap": 12,
+      "test_width": 8,
+      "density_coordinates": 18563,
+      "debruijn_vertices": 6188,
+      "rank": 12373,
+      "target_rank": 12375,
+      "mass_and_gauge_only": false,
+      "tested_inputs": 125970,
+      "source_gates": 1007760,
+      "replayed_rank": 12373,
+      "input_bytes_sha256": "2d315f1fe767c25a2cb9f8d19c3deb633f545a0e186b0d7440e85f1a143c2cdb",
+      "independent_scalar_gates": 99074,
+      "compact_cycle_charges": [
+        {
+          "phases": [
+            [
+              1,
+              4,
+              4,
+              1,
+              2,
+              0
+            ],
+            [
+              5,
+              0,
+              3,
+              1,
+              2,
+              1
+            ],
+            [
+              4,
+              4,
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              4,
+              4,
+              1,
+              0,
+              1
+            ]
+          ],
+          "one_extra_unit_witness": {
+            "before": [
+              1,
+              4,
+              4,
+              1,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              5,
+              0,
+              3,
+              1,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "charges": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "phases": [
+            [
+              1,
+              5,
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              6,
+              0,
+              4,
+              0,
+              2,
+              0
+            ],
+            [
+              5,
+              5,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              5,
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              5,
+              1,
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              5,
+              1,
+              3,
+              1,
+              0
+            ]
+          ],
+          "one_extra_unit_witness": {
+            "before": [
+              6,
+              0,
+              4,
+              0,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              5,
+              5,
+              0,
+              0,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "charges": [
+              1,
+              0
+            ]
+          }
+        }
+      ],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "support": 6,
+      "mass_cap": 13,
+      "test_width": 8,
+      "density_coordinates": 27131,
+      "debruijn_vertices": 8568,
+      "rank": 18563,
+      "target_rank": 18563,
+      "mass_and_gauge_only": true,
+      "tested_inputs": 38956,
+      "source_gates": 311648,
+      "replayed_rank": 18563,
+      "input_bytes_sha256": "7d905bbb69a6e6c52352d1d250b74b72e89404cbcf6f78840e879b96688414e0",
+      "independent_scalar_gates": 148504,
+      "compact_cycle_charges": [],
+      "classification_fields": [
+        "F_2",
+        "Q",
+        "R"
+      ]
+    }
+  ],
+  "witness_reproduction": "modular_rank_certificate returns every selected input; this audit reconstructs its row using the scalar oracle and a different feature order and pivot direction. Input digests concatenate fixed-width byte tuples in generator order.",
+  "source_sha256": {
+    "local_density.py": "f7448f29dac63d5fe3a90f09c674a6ce4f71ab371a2ef0fd757fbce7ca41c60a",
+    "local_density_audit.py": "39381baa43a4dbdc5b63d995379d7c872c7450b0b634c12b5a9de5c341e1b985",
+    "test_local_density.py": "df0c0287224908638f7c78bf0b25bb366f4de6774b550e1ba7fc845e79e9ef0c",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb"
+  }
+}

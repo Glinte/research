@@ -635,6 +635,54 @@ closure question is the interaction of B and T through the remaining
 clock, with its construction cost included. Canonical coverage is still
 excluded, so do not promote this detour to the requested counter.
 
+A bounded continuation now follows X_120 through time 2,040. At the
+proved endpoint time 720, the original delay interval has a run of
+nineteen W blocks; by 2,040 none of its aligned six-cell blocks is D, W,
+or the third two-cell-shifted clock. The archived scalar replay uses
+997,560 gates. This only rejects persistence of that small aligned clock
+library in this example. It does not prove unbounded complexity or rule
+out a larger closed family. Do not continue by treating B and T as mere
+phases of the original input boundary.
+
+## Algebraic detour: local charges and extension across mass
+
+The [local-density theorem](local-density-conservation.md) proves that a
+uniform spatial sum of arbitrary nearest-neighbor densities, conserved
+by the one prescribed sweep on all Catalan states, is total mass times
+a constant. The pair density is mass plus a telescoping discrete gradient,
+over any abelian coefficient group. This uses only M(M-1)+2 explicitly
+constructed Catalan probes through mass M; it is neither a fixed-degree
+polynomial search nor a requirement that every gate separately conserve
+the observable.
+
+For real densities, a probe defect bounded by epsilon implies that two
+equal-mass words of mass m have charge difference at most 14m epsilon.
+This bounds uniformly almost-conserved local scores. It does not address
+average-case prediction, nonconserved false-positive filters, nonlocal
+invariants, boundary terms, or width-dependent features.
+
+The longer-window experiment has a constructive explanation too. Every
+compact mass-M cycle fitting in r cells defines an exact support-r charge
+on all finite words of mass at most M: count anchored windows belonging
+to the cycle. This observable is simply membership in a translated copy
+of that cycle when total mass is M. Four such charges explain completely
+the rank deficits at (r,M)=(3,4),(4,6),(6,12). At the next mass in each
+case, independent exact rank certificates leave only mass and gradients.
+Thus no choice of new density values can extend these charges on all
+finite words over F_2, Q or R, and none can be an all-width Catalan
+conservation law over those fields.
+Each zero extension already fails on a genuine Catalan transition with
+one extra unit. An exact invariant on an entire bounded data domain can
+therefore fail to represent an extensible law, not just overfit sampled
+transitions.
+
+Seven tests and the independent scalar/window/rank audit pass. Keep
+cross-mass extension as a discovery check. Do not extrapolate the finite
+rank results to all support sizes or occupancies; even the support-three
+all-mass classification remains unproved here. More fixed cutoffs would
+not supply that missing uniform argument. This is a completed mathematical
+detour, not a new canonical period algorithm or a general filter bound.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do

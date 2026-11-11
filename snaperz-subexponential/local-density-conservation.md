@@ -217,15 +217,18 @@ at most M: mass, gradients, and the listed compact-cycle indicators.
 This is a finite computation with an independently replayable rank
 certificate, not an all-support classification or an extrapolation.
 
-At each of the next cutoffs, M+1, the rank becomes E-V. **None of these
-extra charges can be extended to a conserved support-r density by
-choosing new values on the windows of mass M+1.** This is stronger than
+At each of the next cutoffs, M+1, the rank becomes E-V. Over F_2, Q or R,
+**none of these extra charges can be extended to a conserved support-r
+density by choosing new values on the windows of mass M+1.** This is stronger than
 merely finding a failure of their zero extensions. Any such extension
 would be mass plus a gradient at the larger cutoff, and its restriction
 would have the same property at the smaller cutoff, a contradiction.
 These are statements on all finite words; the locality bridge in section
 4 explains the larger Catalan test domain needed to impose them using
-only Catalan transitions.
+only Catalan transitions. In particular none of the four indicators over
+these fields is the restriction of an all-width Catalan conservation law,
+regardless of how its values above mass M are chosen: such a law would also be conserved
+on all finite words and contradict the next-cutoff certificate.
 
 The zero extensions already have genuine Catalan violations with just
 one extra unit. For example, the period-three density equals one before
@@ -241,3 +244,42 @@ Training and testing only at fixed mass cutoffs can mistake a complete
 compact orbit for an extensible conservation law. Future discovery work
 should test extension across mass, not just more states at the same mass.
 This does not rule out useful fixed-width filters or other ML approaches.
+
+## 6. Independent verification and the remaining question
+
+Seven tests pass. The [independent audit](results/local-density-conservation.json)
+replays 4,034 genuine Catalan probe transitions through mass 64 using the
+separate scalar sweep. Four exact rational densities check the stability
+inequalities on 2,002 finite words each. Another 10,296 formal window-profile
+identities check the locality bridge, for supports one through six.
+
+The rank verifier reconstructs every selected row from the scalar oracle,
+with a different window enumeration, coordinate ordering, and pivot
+direction. Its verified ranks are:
+
+| r | M | Verified rank | Mass/gauge target E-V | Extra dimensions |
+|---:|---:|---:|---:|---:|
+| 2 | 12 | 77 | 77 | 0 |
+| 3 | 4 | 18 | 19 | 1 |
+| 3 | 5 | 34 | 34 | 0 |
+| 4 | 6 | 124 | 125 | 1 |
+| 4 | 7 | 209 | 209 | 0 |
+| 5 | 10 | 2,001 | 2,001 | 0 |
+| 6 | 12 | 12,373 | 12,375 | 2 |
+| 6 | 13 | 18,563 | 18,563 | 0 |
+
+Rank-row construction uses 1,359,880 scalar gate evaluations; independent
+row replay, cycle checks, and extra-unit witnesses use 264,186 further
+scalar gates. These are the recorded gate counts for those steps, not
+time bounds for Gaussian elimination or the compact-cycle census. The
+audit stores source hashes and digests of the independently replayed
+witness inputs. Run `python local_density_audit.py` to regenerate it;
+`modular_rank_certificate` returns the actual independent input tuples.
+
+Compact cycles of exactly the cutoff mass do not explain every possible
+finite-rank deficit. For example r=3,M=3 has deficit two and only one such
+cycle. The complete classifications above are confined to the stated
+parameters. Nor do full ranks at selected cutoffs prove an all-mass result
+for support three or larger. The next algebraic theorem would need a
+uniform argument controlling arbitrarily large occupancies, rather than
+more finite cutoffs. No subexponential canonical counter follows here.

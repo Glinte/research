@@ -272,6 +272,26 @@ construction. The output has new boundary words; their subsequent
 interaction is still needed for a closed period computation. This remains
 a noncanonical family.
 
+A [bounded continuation](native-reflection.md#6-bounded-continuation-the-three-clock-words-do-not-persist)
+shows that the three simple aligned clock words disappear from the original
+delay interval in the tested 490-cell run. This does not exclude a broader
+compressed description. It motivates the user's suggested algebraic detour.
+
+The [local-density theorem](local-density-conservation.md) now classifies
+every uniform additive nearest-neighbor conserved density, allowing
+arbitrary nonlinear pair dependence and any abelian coefficient group:
+its spatial sum is just a multiple of total mass. A quantitative version
+bounds separation of equal-mass words by fourteen times their mass times
+the maximum conservation defect on an explicit polynomial probe set.
+For longer windows, compact silent cycles explain four exact finite-mass
+charges. These cannot extend to all-width conservation laws; a single
+extra unit already breaks their zero extensions. Exact rank certificates
+over F_2, Q and R classify the corresponding cutoffs and rule out repairs
+on the next mass when conservation is required on all finite words. Seven tests and an
+[independent audit](results/local-density-conservation.json) verify the
+results. This gives a concrete cross-mass validation test for invariant
+discovery, without ruling out other filters or producing a period bound.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one
