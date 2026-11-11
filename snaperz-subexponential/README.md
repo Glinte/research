@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [ring transport theorem](ring-transport.md) completely characterizes
+states whose zeros translate left every step. Adjusted occupancies turn
+this sector into labelled parallel exclusion, with conserved necklaces,
+an exact primitive period and linear-work endpoint/one-visit queries at
+binary-supplied times. Orbit membership and its exact time offset reduce
+to necklace matching and one modular equation. Six tests and an audit
+of 665,873 states verify the characterization, periods, counts and flux;
+a 100,003-cell query handles a ten-billion-step period without building
+the orbit. This sector has mass at least width and excludes the canonical
+ring embedding. At critical mass its only nonconstant states are the
+three phases of repeated (0,1,2). This is a proved transport connection,
+with collision dynamics outside the sector still unresolved.
+
 The [spatial-period theorem](ring-spatial-basin.md) proves that one ring
 step can only preserve or halve primitive spatial period. Its odd part
 is invariant, reducing all-one attraction at width N exactly to width

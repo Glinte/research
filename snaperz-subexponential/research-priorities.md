@@ -16,7 +16,40 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest reduction: spatial period and all-one basin powers
+## Latest detour: exact labelled transport and orbit membership
+
+The [rigid-zero theorem](ring-transport.md) characterizes the entire
+ring sector whose zero set translates left one cell per step. Zeros
+must have cyclic gaps at least three, and every positive site must
+have adjusted label x_i+[x_(i-1)=0]>=2. Failure has an exact witness
+within N steps. Inside the sector, zeros exchange positions with
+passive labels: this is a restricted labelled parallel exclusion map.
+
+If the zero pattern has period p, the cyclic label word has period d,
+and h=kp/N for k zeros, the primitive temporal period is
+p*d/gcd(d,h). Endpoints, one-visit counts, parity and first visits are
+computed in O(N) coordinate work with binary-time arithmetic. Exact
+orbit membership matches two necklaces and solves one congruence,
+including the relative phase that the separate invariants do not fix.
+The label substitution supplies a closed time evaluator, the ingredient
+absent from the earlier general ring and checkpoint constructions.
+
+The full audit covers 665873 input states, 3965 primitive cycles
+(counted by starting state), 48169 positive membership queries and
+59144 endpoint/count queries. Six tests include negative membership
+comparisons. A width-100003 query with period 10000500006 and time
+10^200+12345 constructs only linear arrays. Exact sector sizes and
+nonzero mean fluxes on periodic stationary measures are also proved.
+
+The limit is structural: every nontrivial transport member has mass
+at least its width. At criticality only repeated (0,1,2) occurs, and
+the canonical mass-N-1 embedding never belongs. This does not improve
+the canonical period algorithm. The direct boundary correction still
+has no long-time composition rule. A possible later collision study
+would need a new closed family that includes the ensuing zeros and
+labels; merely cataloguing more transport examples cannot fill that gap.
+
+## Previous reduction: spatial period and all-one basin powers
 
 The [spatial-period theorem](ring-spatial-basin.md) proves that primitive
 spatial period can only stay unchanged or halve under one ring step,

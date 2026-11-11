@@ -108,6 +108,33 @@ attained with one zero and a primitive label word. For instance
 `(0,1,2,...,2,B)`, B>2, has period N(N-1) for every N>=3.
 The proof establishes the primitive period, not only a return bound.
 
+### Orbit membership is one congruence
+
+Given a second state y of the same width, first match its zero pattern
+to a left rotation of H. If possible, let r in {0,...,p-1} be the
+unique matching phase. Match its adjusted label list to a right rotation
+of C, with shift s modulo d. Failure of either necklace match excludes
+orbit membership. The remaining possible times have the form r+pq,
+and the necessary and sufficient condition is
+
+    hq = s-a(r) (mod d).                                (8)
+
+It is solvable exactly when gcd(h,d) divides the right-hand side.
+After division, a modular inverse gives the least q in
+{0,...,d/gcd(h,d)-1}, and hence the least nonnegative orbit time.
+Linear period and rotation algorithms plus this congruence give O(N)
+coordinate work and a logarithmic-size integer calculation.
+
+Relative phase really matters. The two states
+
+    x=(0,1,3,0,1,2,2,2),
+    y=(0,1,2,0,2,2,2,2)
+
+have the same zero pattern and label necklace but different orbits.
+Here p=8, d=6, h=2, and the required label shift is odd. Both have
+period 24. The implementation returns a negative membership result
+without walking either orbit.
+
 ## 4. One-visits and first visits without replay
 
 An occupancy equals one exactly when it follows a zero and its adjusted
@@ -189,11 +216,31 @@ arrays are linear in explicit width. Large time and mass arithmetic is
 charged separately through its actual bit lengths; no unit-cost claim
 for unbounded integers is intended.
 
-Five tests in [test_ring_transport.py](test_ring_transport.py) check the
+Six tests in [test_ring_transport.py](test_ring_transport.py) check the
 recognizer and shell counts exhaustively on small mass shells, replay
 complete cycles through an independent padded ordinary inverse sweep,
 verify first visits, all query outputs and average flux, and exercise
-binary times up to 10^120 and occupancies up to 10^80.
+binary times up to 10^120 and occupancies up to 10^80. Membership is
+checked against every member of the same small shells, including
+negative cases and the relative-phase counterexample above.
+
+The [independent audit](results/ring-transport.json) checks every state
+at widths 1--9 and masses 0 through N+4: 665,873 inputs. It certifies
+661,908 exact first failure clocks, 1,955 transport states and 2,010
+fixed states. Full replay verifies 3,965 primitive periods and mean
+fluxes, 48,169 orbit-time queries, 59,144 endpoint/count/parity queries,
+11,867 first visits and 600 shell-count formulas. Its reference uses
+the middle copy of an ordinary inverse sweep on three copies, rather
+than the production transport formulas. Source hashes and both query
+and reference work are saved.
+
+A separate query uses N=100,003, a label 10^120, and time
+10^200+12,345. Its primitive period is 10,000,500,006. The query
+constructs only linear arrays, scans N observation phases and makes
+one progression-count query. The visit count is independently checked
+by the one-zero residue formula: with Q=floor((T-2)/N)+1 opportunities,
+exactly floor(Q/(N-1)) encounter the unique label different from two.
+It does not construct the ten-billion-step orbit.
 
 The closest previous work is the local ring formulation and its spatial
 period invariant. The new ingredient is the adjusted label (1), which

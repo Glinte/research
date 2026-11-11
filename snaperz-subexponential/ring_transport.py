@@ -10,7 +10,7 @@ from fractions import Fraction
 from math import comb, gcd
 
 from ring_dynamics import occupancy
-from ring_spatial_basin import primitive_word
+from ring_spatial_basin import least_rotation, primitive_word
 
 
 def rigid_zero_certificate(state, work=None):
@@ -153,6 +153,40 @@ class Transport:
             return Fraction(0)
         return Fraction(k * (sum(self.state) + k) - (n - k) ** 2,
                         n * (n - k))
+
+    def time_to(self, target):
+        """Least nonnegative orbit time, or None; no trajectory enumeration."""
+        target = occupancy(target)
+        n, k = self.width, self.zeros
+        self.work['membership_coordinates'] += len(target)
+        if len(target) != n:
+            return None
+        if k in (0, n):
+            return 0 if target == self.state else None
+        holes = tuple(int(a == 0) for a in target)
+        if sum(holes) != k:
+            return None
+        cargo = tuple(a + holes[(i - 1) % n] for i, a in enumerate(target) if a)
+
+        def left_shift(source, dest, period):
+            sx, rx = least_rotation(source, self.work)
+            sy, ry = least_rotation(dest, self.work)
+            self.work['necklace_comparison_coordinates'] += len(source)
+            return (rx - ry) % period if sx == sy else None
+
+        r = left_shift(self.holes, holes, self.hole_period)
+        s = left_shift(self.cargo, cargo, self.cargo_period)
+        if r is None or s is None:
+            return None
+        h = k * self.hole_period // n
+        d, wanted = self.cargo_period, (-s - self._crossings(r)) % self.cargo_period
+        g = gcd(h, d)
+        if wanted % g:
+            return None
+        modulus = d // g
+        q = 0 if modulus == 1 else (wanted // g) * pow(h // g, -1, modulus) % modulus
+        self.work['membership_congruences'] += 1
+        return r + self.hole_period * q
 
 
 def compile_transport(state, work=None):

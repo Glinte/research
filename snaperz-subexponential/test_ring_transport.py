@@ -81,6 +81,29 @@ class RingTransportTests(unittest.TestCase):
                 y = reference(y)
                 counts = [v + (a == 1) for v, a in zip(counts, y)]
 
+    def test_orbit_membership_and_relative_phase(self):
+        for n in range(1, 7):
+            for mass in range(n, n + 4):
+                members = [x for x in compositions(mass, n) if compile_transport(x) is not None]
+                for x in members:
+                    model = compile_transport(x)
+                    times, y = {}, x
+                    for t in range(model.period):
+                        times[y] = t
+                        self.assertEqual(model.time_to(y), t)
+                        y = reference(y)
+                    for y in members:
+                        self.assertEqual(model.time_to(y), times.get(y))
+        # Both necklaces agree, but the required cargo shift is odd and each
+        # complete zero-pattern circuit shifts cargo by two.
+        x = (0, 1, 3, 0, 1, 2, 2, 2)
+        y = (0, 1, 2, 0, 2, 2, 2, 2)
+        self.assertIsNotNone(compile_transport(y))
+        self.assertIsNone(compile_transport(x).time_to(y))
+        self.assertIsNone(compile_transport(x).time_to((1,)))
+        self.assertIsNone(compile_transport(x).time_to((1,) * len(x)))
+        self.assertIsNone(compile_transport((0, 1, 2)).time_to((0, 1, 3)))
+
     def test_critical_sector_and_one_zero_formula(self):
         for n in range(1, 201):
             self.assertEqual(sum(sector_count(n, n, k) for k in range(n + 1)),
