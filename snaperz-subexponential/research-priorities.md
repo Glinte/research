@@ -1,6 +1,9 @@
 # Priority reset: require an asymptotic mechanism
 
 **Current objective: the complete exact pulse count in exp(o(n)) time.**
+The user's active goal also permits a proof of impossibility for a broad
+class of methods. Representation bounds must state their scope and must
+not assume unproved exponential growth of the canonical period.
 The user has explicitly rejected further local structural results as a
 substitute for significant progress on this objective. The front/barrier
 branch below is historical work, not the current primary target. It has
@@ -10,7 +13,53 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Next work after the 6 November 2026 continuation
+## Latest: a bound for branch-changing sparse rational trajectory formulas
+
+The [new theorem](sparse-trajectory-obstruction.md) rules out compressing
+an orbit into a small explicit collection of sparse rational formulas
+for its coordinates. For N distinct states of mass M, the total chart
+support charge C satisfies N<=(M+1)C. Large binary-encoded exponents,
+changing gate branches, nonconsecutive parameter domains, and explicitly
+listed residue cases are allowed. A shared scalar-formula library gives
+a quadratic rather than linear size bound, with the same consequence
+for subexponential complexity.
+
+For the complete physical canonical lap, C>=p_L/(L+1). For charts of
+the certified F_(31,435) section endpoints, the lower bound loses only
+another polynomial factor. Therefore these representations are
+subexponential only when the period itself is subexponential and direct
+simulation already qualifies. This is an unconditional relative-to-period
+bound, not a proof that p_L is exponential or that all counting is hard.
+
+The new ingredient relative to the fixed-guard and flat affine obstructions
+is the bounded number of integer-level crossings of a sparse rational
+function. It handles branch-changing endpoint formulas and applies even
+when their discovery is free. A bounded-depth loop-tree corollary requires
+depth Omega(L/log L) to cover exponentially many steps with polynomial
+state mass and polynomial support/leaf counts. Arbitrary nesting is not
+excluded.
+
+The next arithmetic attempt must make a substantive escape: floor/mod or
+succinct branch selection, genuinely deep parameterized recursion with a
+cost bound, or aggregate return weights that do not reconstruct every
+intermediate endpoint. Do not start fitting more explicit polynomial or
+rational trajectory charts. A formula for the period as a function of L
+is also outside the theorem, but none has been constructed.
+
+The exact padding correction below remains a useful starting identity,
+but a list of sparse rational charts for its iterates is now ruled out as
+an asymptotic acceleration of long canonical orbits. The two remaining
+questions are how to select modular/reset behavior arithmetically on the
+canonical domain, and how to combine its elapsed weights and midpoint
+information without paying once per section endpoint. Naming those
+questions is not yet a candidate algorithm.
+
+Validation includes eight passing unit tests, 2,106 exact scalar-formula
+checks, 28 complete small canonical chart covers, three independently
+rerun period examples, and a floor/mod scope counterexample. The original
+goal remains active; no general impossibility result is claimed.
+
+## Previous: direct padding obstruction and the correction identity
 
 **Recommendation: concentrate on canonical-compatible dimension reduction,
 with one bounded algebraic experiment before another large search.** We

@@ -3,7 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [current priorities](research-priorities.md) focus on transferring the
+The latest [representation theorem](sparse-trajectory-obstruction.md) covers
+branch-changing sparse rational formulas for orbit coordinates. Any explicit
+chart cover of the canonical lap requires support charge at least p_L/(L+1),
+even with enormous binary-encoded exponents and free discovery. Such charts
+cannot make a long orbit subexponential to represent. Floor/mod, deep
+recursion, aggregate counting, and general arithmetic circuits remain outside
+the theorem; exponential canonical period growth is not assumed or proved.
+See the [current priorities](research-priorities.md) for the revised scope.
+
+The preceding work focuses on transferring the
 modified-family dimension reduction to the canonical dynamics. The latest
 [padding obstruction](exploratory-leads.md#5-direct-positive-power-padding-is-obstructed)
 rules out the direct transfer: for F_(31,435) at reduced width at least 436,

@@ -54,6 +54,11 @@ explicit-chart representation. Likewise, a factored or circuit description
 is not charged as its fully expanded sparse polynomial unless expansion
 is actually part of the representation.
 
+These are formulas in the iteration parameter after fixing all initial-state
+and instance parameters. A small rational or piecewise-rational *one-step
+recurrence* is not a chart for its iterates. The original local gate itself
+is already a small piecewise-affine recurrence.
+
 ## 2. The root-count lemma
 
 A nonzero sum of k distinct real powers of t has at most k-1 distinct
@@ -94,6 +99,21 @@ The theorem holds even when a chart is only asserted to be correct on
 a disconnected, adversarially chosen subset of its parameter values.
 No continuity of the *discrete state sequence* is assumed. The use of
 Rolle's theorem concerns the displayed real functions only.
+
+### Sharing a library of explicitly sparse scalar formulas
+
+Suppose H explicit chart headers instead reference a common library of
+scalar rational functions, with S total listed numerator/denominator terms.
+Each nonconstant chart charge is at most S, so the same proof gives
+
+    N <= (M+1) H max(1,S).
+
+Thus sharing scalar functions among explicit charts can weaken the linear
+size bound to a quadratic one in total library-plus-header size. It still
+cannot produce a subexponential representation when N is not subexponential
+and M is polynomial. This allows shared scalar-function references, not
+arithmetic circuits that hide exponentially many polynomial terms or
+programs that generate exponentially many chart headers.
 
 ### Index conventions, residues, and other bases
 
@@ -187,3 +207,41 @@ programs, sufficiently deep parameterized recursion, aggregate formulas
 that never reconstruct all endpoints, or a proof that p_L=exp(o(L)).
 These are boundaries of this theorem, not constructed counting algorithms.
 The original counting goal remains active.
+
+## 6. Exact finite audits
+
+The [checker](sparse_trajectory.py) uses rational arithmetic, combines equal
+monomials, detects constant rational functions by proportionality, and
+rejects sampled poles, nonintegral states, wrong mass, duplicate states,
+and mismatched endpoints. It verifies only the supplied finite samples;
+it is not a universal dynamics certificate or a proof of the root lemma.
+
+The [audit](sparse_trajectory_audit.py) and
+[saved output](results/sparse-trajectory-obstruction.json) report:
+
+- 2,106 scalar rational formulas, including 78 constant ones; 48,204 exact
+  nonpole evaluations and 468 excluded poles. Integer-level hits obey the
+  scalar bound in every case.
+- 28 covers of complete small canonical orbits, using 218 interpolated
+  charts and 1,174 state samples. Both consecutive windows and residue
+  partitions are checked. Interpolation is charged explicit discovery
+  from already-enumerated states, not presented as an accelerated solver.
+- Independently rerun physical periods at L=24,31,50, giving chart-charge
+  lower bounds 38, 3,604, and 8,624 respectively. These are examples of
+  the theorem, not asymptotic growth evidence.
+- An explicit scope counterexample: bit extraction lists 2^k distinct
+  Catalan states of width and mass 2k as pairs (1+b_i,1-b_i). The audit
+  checks k<=12. The formula uses floor/mod and lies outside the chart
+  class. These states are not asserted to form a Snaperz orbit. This
+  prevents incorrectly extending the theorem to all arithmetic formulas.
+
+Eight unit tests additionally cover a sharp affine example, huge binary
+exponents, removable poles, nonconsecutive parameters, signed/zero parameter
+domains, malformed claims, and a chart crossing physical gate branches.
+The code audits integer exponents; the proof above also covers real powers
+and real exponentials on their stated domains.
+
+Reproduce without third-party dependencies:
+
+    python3 -m unittest -q test_sparse_trajectory
+    python3 sparse_trajectory_audit.py > results/sparse-trajectory-obstruction.json

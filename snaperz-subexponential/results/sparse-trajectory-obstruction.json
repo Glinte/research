@@ -1,0 +1,341 @@
+{
+  "scope": "audit of a representation lower bound, not an accelerated counter",
+  "scalar": {
+    "formulas": 2106,
+    "constant_formulas": 78,
+    "nonpole_evaluations": 48204,
+    "excluded_poles": 468,
+    "integer_hits_in_0_through_4": 1240,
+    "scope": "finite exact checks of the scalar root-bound consequence"
+  },
+  "canonical_chart_covers": [
+    {
+      "width": 1,
+      "period": 1,
+      "partition": "consecutive_windows",
+      "charts": 1,
+      "charge": 1,
+      "stored_terms": 2,
+      "explicit_discovery_states": 1
+    },
+    {
+      "width": 1,
+      "period": 1,
+      "partition": "three_residue_classes",
+      "charts": 1,
+      "charge": 1,
+      "stored_terms": 2,
+      "explicit_discovery_states": 1
+    },
+    {
+      "width": 2,
+      "period": 2,
+      "partition": "consecutive_windows",
+      "charts": 1,
+      "charge": 1,
+      "stored_terms": 6,
+      "explicit_discovery_states": 2
+    },
+    {
+      "width": 2,
+      "period": 2,
+      "partition": "three_residue_classes",
+      "charts": 2,
+      "charge": 2,
+      "stored_terms": 7,
+      "explicit_discovery_states": 2
+    },
+    {
+      "width": 3,
+      "period": 5,
+      "partition": "consecutive_windows",
+      "charts": 1,
+      "charge": 4,
+      "stored_terms": 18,
+      "explicit_discovery_states": 5
+    },
+    {
+      "width": 3,
+      "period": 5,
+      "partition": "three_residue_classes",
+      "charts": 3,
+      "charge": 3,
+      "stored_terms": 19,
+      "explicit_discovery_states": 5
+    },
+    {
+      "width": 4,
+      "period": 6,
+      "partition": "consecutive_windows",
+      "charts": 1,
+      "charge": 5,
+      "stored_terms": 28,
+      "explicit_discovery_states": 6
+    },
+    {
+      "width": 4,
+      "period": 6,
+      "partition": "three_residue_classes",
+      "charts": 3,
+      "charge": 3,
+      "stored_terms": 32,
+      "explicit_discovery_states": 6
+    },
+    {
+      "width": 5,
+      "period": 13,
+      "partition": "consecutive_windows",
+      "charts": 3,
+      "charge": 10,
+      "stored_terms": 76,
+      "explicit_discovery_states": 13
+    },
+    {
+      "width": 5,
+      "period": 13,
+      "partition": "three_residue_classes",
+      "charts": 3,
+      "charge": 8,
+      "stored_terms": 74,
+      "explicit_discovery_states": 13
+    },
+    {
+      "width": 6,
+      "period": 14,
+      "partition": "consecutive_windows",
+      "charts": 3,
+      "charge": 7,
+      "stored_terms": 92,
+      "explicit_discovery_states": 14
+    },
+    {
+      "width": 6,
+      "period": 14,
+      "partition": "three_residue_classes",
+      "charts": 3,
+      "charge": 11,
+      "stored_terms": 102,
+      "explicit_discovery_states": 14
+    },
+    {
+      "width": 7,
+      "period": 28,
+      "partition": "consecutive_windows",
+      "charts": 5,
+      "charge": 18,
+      "stored_terms": 206,
+      "explicit_discovery_states": 28
+    },
+    {
+      "width": 7,
+      "period": 28,
+      "partition": "three_residue_classes",
+      "charts": 6,
+      "charge": 21,
+      "stored_terms": 228,
+      "explicit_discovery_states": 28
+    },
+    {
+      "width": 8,
+      "period": 30,
+      "partition": "consecutive_windows",
+      "charts": 5,
+      "charge": 21,
+      "stored_terms": 252,
+      "explicit_discovery_states": 30
+    },
+    {
+      "width": 8,
+      "period": 30,
+      "partition": "three_residue_classes",
+      "charts": 6,
+      "charge": 24,
+      "stored_terms": 268,
+      "explicit_discovery_states": 30
+    },
+    {
+      "width": 9,
+      "period": 31,
+      "partition": "consecutive_windows",
+      "charts": 6,
+      "charge": 22,
+      "stored_terms": 276,
+      "explicit_discovery_states": 31
+    },
+    {
+      "width": 9,
+      "period": 31,
+      "partition": "three_residue_classes",
+      "charts": 6,
+      "charge": 25,
+      "stored_terms": 319,
+      "explicit_discovery_states": 31
+    },
+    {
+      "width": 10,
+      "period": 32,
+      "partition": "consecutive_windows",
+      "charts": 6,
+      "charge": 18,
+      "stored_terms": 316,
+      "explicit_discovery_states": 32
+    },
+    {
+      "width": 10,
+      "period": 32,
+      "partition": "three_residue_classes",
+      "charts": 6,
+      "charge": 24,
+      "stored_terms": 369,
+      "explicit_discovery_states": 32
+    },
+    {
+      "width": 11,
+      "period": 64,
+      "partition": "consecutive_windows",
+      "charts": 11,
+      "charge": 42,
+      "stored_terms": 682,
+      "explicit_discovery_states": 64
+    },
+    {
+      "width": 11,
+      "period": 64,
+      "partition": "three_residue_classes",
+      "charts": 12,
+      "charge": 46,
+      "stored_terms": 789,
+      "explicit_discovery_states": 64
+    },
+    {
+      "width": 12,
+      "period": 34,
+      "partition": "consecutive_windows",
+      "charts": 6,
+      "charge": 20,
+      "stored_terms": 354,
+      "explicit_discovery_states": 34
+    },
+    {
+      "width": 12,
+      "period": 34,
+      "partition": "three_residue_classes",
+      "charts": 6,
+      "charge": 26,
+      "stored_terms": 444,
+      "explicit_discovery_states": 34
+    },
+    {
+      "width": 13,
+      "period": 129,
+      "partition": "consecutive_windows",
+      "charts": 22,
+      "charge": 83,
+      "stored_terms": 1621,
+      "explicit_discovery_states": 129
+    },
+    {
+      "width": 13,
+      "period": 129,
+      "partition": "three_residue_classes",
+      "charts": 24,
+      "charge": 96,
+      "stored_terms": 1841,
+      "explicit_discovery_states": 129
+    },
+    {
+      "width": 14,
+      "period": 198,
+      "partition": "consecutive_windows",
+      "charts": 33,
+      "charge": 129,
+      "stored_terms": 2556,
+      "explicit_discovery_states": 198
+    },
+    {
+      "width": 14,
+      "period": 198,
+      "partition": "three_residue_classes",
+      "charts": 33,
+      "charge": 149,
+      "stored_terms": 2943,
+      "explicit_discovery_states": 198
+    }
+  ],
+  "verified_period_examples": [
+    {
+      "physical_width": 24,
+      "verified_period": 942,
+      "physical_chart_charge_lower_bound": 38,
+      "sixteen_cell_section_charge_lower_bound": 1,
+      "literal_sweep_evaluations": 1413
+    },
+    {
+      "physical_width": 31,
+      "verified_period": 115318,
+      "physical_chart_charge_lower_bound": 3604,
+      "sixteen_cell_section_charge_lower_bound": 15,
+      "literal_sweep_evaluations": 172977
+    },
+    {
+      "physical_width": 50,
+      "verified_period": 439822,
+      "physical_chart_charge_lower_bound": 8624,
+      "sixteen_cell_section_charge_lower_bound": 26,
+      "literal_sweep_evaluations": 659733
+    }
+  ],
+  "modular_scope_counterexample": {
+    "scope": "floor/mod escape, not a Snaperz trajectory or counter",
+    "records": [
+      {
+        "width_and_mass": 2,
+        "distinct_states": 2
+      },
+      {
+        "width_and_mass": 4,
+        "distinct_states": 4
+      },
+      {
+        "width_and_mass": 6,
+        "distinct_states": 8
+      },
+      {
+        "width_and_mass": 8,
+        "distinct_states": 16
+      },
+      {
+        "width_and_mass": 10,
+        "distinct_states": 32
+      },
+      {
+        "width_and_mass": 12,
+        "distinct_states": 64
+      },
+      {
+        "width_and_mass": 14,
+        "distinct_states": 128
+      },
+      {
+        "width_and_mass": 16,
+        "distinct_states": 256
+      },
+      {
+        "width_and_mass": 18,
+        "distinct_states": 512
+      },
+      {
+        "width_and_mass": 20,
+        "distinct_states": 1024
+      },
+      {
+        "width_and_mass": 22,
+        "distinct_states": 2048
+      },
+      {
+        "width_and_mass": 24,
+        "distinct_states": 4096
+      }
+    ]
+  }
+}
