@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [total-clock obstruction](return-clock-lattice.md) excludes
+The latest [invariant theorem](modular-invariant-obstruction.md) closes the
+finite-characteristic gap in the earlier additive-prefix obstruction.
+For n>=5, every invariant additive path function on the Catalan prefix-sum
+graph is constant over any abelian group, including every composite modulus.
+The same holds on the minimal known root-color domain. Integer left-inverse
+certificates at lengths 5 and 6, plus explicit coprime cycles at every
+larger length, support the induction. Length 4 has a genuine parity
+exception. Nonlinear joint invariants and noncommutative embeddings remain
+open; this is not a general counting lower bound.
+
+The preceding [total-clock obstruction](return-clock-lattice.md) excludes
 every straight-line A/P/E program with its natural signed clock for the
 five- and seventeen-zero all-input return maps. It allows inverses,
 arbitrary powers, shared composition circuits, and arbitrary coordinate

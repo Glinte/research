@@ -259,6 +259,13 @@ values. Therefore `F` is constant. QED.
 The field restriction matters: the cycle-sum and `2(alpha-beta)=0` steps
 need characteristic zero. This does not rule out modular invariants.
 
+**Later resolution:** the [abelian-group extension](modular-invariant-obstruction.md)
+replaces the cycle-sum division by explicit coprime cycles and supplies
+integer base certificates. It proves constancy for every abelian target
+group at n>=5, including the root-color corollary below. The n=4 parity
+exception is real. The original characteristic-zero proof above remains
+as written; the extension has additional arguments and checked bases.
+
 ### The same obstruction after restricting to root color
 
 Let `D0_n={x:chi(x_0,x_1,x_2)=0}`; for `n<3`, use the full domain.

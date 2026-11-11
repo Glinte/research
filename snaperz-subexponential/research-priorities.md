@@ -21,6 +21,22 @@ Look for a conserved quantity whose level sets aid counting, or coordinates
 in which long-time updates compose cheaply. Charge the constructor and
 coordinate conversion; an easier supplied representation is insufficient.
 
+The new [abelian-group theorem](modular-invariant-obstruction.md) closes
+one concrete invariant-search gap. Additive path functions on the full
+Catalan prefix-sum graph, or the minimal root-color graph, are constant
+for n>=5 over every abelian coefficient group. This includes parity,
+composite moduli, and products of modular features. The actual n=4
+exception is checked. Four finite integer left-inverse certificates and
+explicit coprime-cycle constructions give an all-length proof, rather
+than extrapolation from sampled moduli.
+
+Changing only coefficients cannot rescue this invariant class. Prioritize
+joint nonlinear conserved quantities or ordered noncommutative products;
+conjugacy-invariant matrix products are one possible representation to
+test, not a claimed construction. Require any discovered invariant to
+help isolate/count the canonical component or simplify composable return
+updates. A constant on the whole domain supplies no such information.
+
 The [ordered-sequence ML pilot](return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
 is now executed. Three frozen GRU runs give 55.67% ensemble accuracy and
 0.5827 mean-width AUC at widths 81--88; the matched tree baseline gives
