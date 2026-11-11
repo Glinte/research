@@ -1,0 +1,31 @@
+{
+  "scope": "post hoc diagnostic; binary one-step return, not exact duration",
+  "features": "all 56 available reduced coordinates and state summaries",
+  "models": {
+    "unseen_larger_widths": {
+      "training_rows": 30601,
+      "test_rows": 62383,
+      "train_accuracy": 0.9999346426587367,
+      "test_accuracy": 0.5667088790215283,
+      "balanced_accuracy": 0.5830719573186054,
+      "roc_auc": 0.5985076333959011,
+      "positive_fraction": 0.44499302694644377,
+      "majority_baseline": 0.5550069730535563
+    },
+    "random_rows_same_widths": {
+      "training_rows": 94535,
+      "test_rows": 31365,
+      "train_accuracy": 0.9999788438144602,
+      "test_accuracy": 0.6739040331579786,
+      "balanced_accuracy": 0.6739463392670942,
+      "roc_auc": 0.7509067616039351,
+      "positive_fraction": 0.4958074286625219,
+      "majority_baseline": 0.5041925713374781
+    }
+  },
+  "limitations": [
+    "random-row split shares widths and orbits",
+    "post hoc use of earlier test widths",
+    "no mathematical impossibility follows from model failure"
+  ]
+}

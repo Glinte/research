@@ -19,9 +19,10 @@ def section(state):
     return None
 
 
-def induced_rows(visits, lap):
-    """Build first-return labels, including the last-to-root excursion."""
-    if lap["status"] != "complete":
+def induced_rows(visits, lap, include_censored=False):
+    """Build observed first returns; wrap to the root only on complete laps."""
+    complete = lap["status"] == "complete"
+    if not complete and not include_censored:
         return []
     if len(visits) != lap["visits"] or not visits:
         raise ValueError("missing section visits")
@@ -32,26 +33,27 @@ def induced_rows(visits, lap):
     if (any(v["width"] != width for v in visits) or times[0] != 0 or
             states[0] != (dimension,) + (0,) * (dimension - 1)):
         raise ValueError("wrong root or mixed widths")
-    if any(b <= a for a, b in zip(times, times[1:] + [period])):
+    ends = times[1:] + ([period] if complete else [])
+    if any(b <= a for a, b in zip(times, ends)):
         raise ValueError("nonincreasing visit times")
-    for i, state in enumerate(states):
-        if times[(i + 1) % len(times)] + (period if i + 1 == len(times) else 0) - times[i] != state[0] + 466:
+    for i, end_time in enumerate(ends):
+        if end_time - times[i] != states[i][0] + 466:
             raise ValueError("16-zero return weight mismatch")
     indices = [i for i, state in enumerate(states) if section(state) is not None]
     rows = []
-    for a, b in zip(indices, indices[1:] + [len(states)]):
+    for a, b in zip(indices, indices[1:] + ([len(states)] if complete else [])):
         end = b % len(states)
         duration = (period if b == len(states) else times[b]) - times[a]
         rows.append({"width": width, "time": times[a], "state": states[a],
                      "next_state": states[end], "family_steps": b - a,
                      "duration": duration, "offset": duration - states[a][0],
                      "intermediate_head_sum": duration - states[a][0] - 466 * (b - a)})
-    if sum(r["duration"] for r in rows) != period:
+    if complete and sum(r["duration"] for r in rows) != period:
         raise ValueError("induced section did not partition the physical lap")
     return rows
 
 
-def read_dataset(lines):
+def read_dataset(lines, include_censored=False):
     import json
     visits, rows, laps = [], [], []
     for line in lines:
@@ -59,7 +61,7 @@ def read_dataset(lines):
         if entry["kind"] == "visit":
             visits.append(entry)
         elif entry["kind"] == "lap":
-            rows.extend(induced_rows(visits, entry))
+            rows.extend(induced_rows(visits, entry, include_censored))
             laps.append(entry)
             visits = []
         else:

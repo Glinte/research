@@ -51,6 +51,15 @@ class LearningDataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             induced_rows(visits, {**lap, "period": lap["period"] + 1})
 
+    def test_censored_lap_keeps_only_observed_complete_excursions(self):
+        visits, lap = physical_visits(23)
+        capped = {**lap, "status": "capped", "period": None}
+        rows = induced_rows(visits, capped, include_censored=True)
+        self.assertEqual([r["duration"] for r in rows], [473, 935])
+        # Stop while outside the union: the next excursion is not observed.
+        truncated = induced_rows(visits[:3], {**capped, "visits": 3}, include_censored=True)
+        self.assertEqual([r["duration"] for r in truncated], [473])
+
     def test_feature_domain_and_no_floating_values(self):
         keys = None
         for dimension in range(2, 8):
