@@ -52,18 +52,12 @@ def advance_clocks(clocks, time):
     return tuple(answer)
 
 
-def retiming(state, work=None):
-    """D(x), with particle m read from I^(m-1)x; O(n^2) gate work.
-
-    Also count the first n-1 inverse source observations for the interval
-    correction. No period, full orbit, or root-membership information is used.
-    """
-    x = catalan(state)
-    n, y = len(x), [0] * len(x)
+def _particle_diagonal(x, work):
+    n, mass, y = len(x), sum(x), [0] * len(x)
     if work is None:
         work = Counter()
     visits = 0
-    for rank in range(1, n + 1):
+    for rank in range(1, mass + 1):
         total = 0
         for position, a in enumerate(x):
             total += a
@@ -71,12 +65,34 @@ def retiming(state, work=None):
             if total >= rank:
                 y[position] += 1
                 break
-        if rank < n:
+        if rank < mass:
             visits += x[-1]
             x = inverse_sweep(x)
             work['inverse_sweeps'] += 1
             work['inverse_gates'] += n - 1
-    return dict(dual=catalan(y), window_visits=visits)
+    return tuple(y), visits
+
+
+def retiming_word(state, work=None):
+    """D on any nonnegative word, including the empty word.
+
+    Width N and mass M are preserved. Construction costs max(M-1,0)
+    inverse sweeps, O(N*M) coordinate work; it is not polynomial in
+    binary mass. No Catalan condition or period is required.
+    """
+    x = tuple(state)
+    if any(type(a) is not int or a < 0 for a in x):
+        raise ValueError('nonnegative integer occupancies required')
+    return _particle_diagonal(x, work)[0]
+
+
+def retiming(state, work=None):
+    """D(x) on C_n; also count the first n-1 inverse terminal observations.
+
+    Exactly n-1 inverse sweeps, without period or membership information.
+    """
+    dual, visits = _particle_diagonal(catalan(state), work)
+    return dict(dual=catalan(dual), window_visits=visits)
 
 
 def crossings_from_supplied_dual_state(state, level):
