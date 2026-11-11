@@ -129,6 +129,25 @@ a separately derived nonliteral first-event formula or recursive
 constructor. Neither the small interface nor a long supplied cache
 label meets that requirement. No such constructor has been established.
 
+The [arbitrary-cut follow-up](inert-cut-clocks.md) tests a proposed
+alternative clock: allow unbalanced factors and seek a rare
+first interaction by combining their periods arithmetically. This
+does not occur. Isolated suffix head positivity is invariant, so its
+phase is irrelevant to the first contact. The left factor alone must
+first reach terminal occupancy one or two. Erodibility guarantees a
+finite hit; a forever-independent cut would retain a nonempty core.
+The literal-prefix B+Q barrier therefore extends to these cuts too.
+
+For the shared width-42 waiting input, all cuts retaining at most forty
+left cells permit at most 244 independent sweeps. Only the 41|1 cut
+covers the long wait, and its threshold construction performs the same
+71,209 source transitions. Its initial balanced cascade has collapsed
+into one width-42 queue by time 260. These are charged finite facts
+about that entrance, not a lower bound for interacting reductions or
+for all later changing cuts. Close independent phase-coincidence search;
+the next construction must include actual interactions or compute the
+one-factor first hit without traversing it.
+
 The [rational-readout obstruction](rational-readout-obstruction.md) also
 closes the proposed small rational linearization, even with an arbitrary
 rational decoder degree and a nonperiodic latent orbit. Exact recurring

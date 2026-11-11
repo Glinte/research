@@ -91,6 +91,15 @@ reducing the number of source transitions. The right factor still needs
 its own endpoint and terminal-parity evaluator if a full block summary
 is required.
 
+For any supplied safe length L<tau, the endpoint is given by (2), the
+elapsed clock is L, and the terminal-one parity is exactly
+
+    sum_(t=0..L-1) [(A^t v)_last=1] mod 2.
+
+The endpoint convention counts input states and excludes the final
+state. These identities retain the required observables; evaluating
+the right power and parity is additional work, not a free operation.
+
 Suppose a canonical counter uses only such independent product jumps
 and literal outer sweeps. Let B count all distinct prefix transitions
 constructed by literal evaluation, across every cut, mass, and cached
@@ -162,6 +171,28 @@ Every width-42 prefix sweep, cascade update, and independent reference
 sweep is charged in the saved result. The full reference separately
 checks the 260-sweep entrance and the first terminal event. Neither that
 reference nor the prefix construction is advertised as a fast counter.
+
+The [audit](inert_cut_audit.py) and
+[saved result](results/inert-cut-clocks.json) check 16,140 cuts on 2,838
+inputs: all Catalan states of widths 2--8, plus all nonnegative words
+of widths 2--5 and mass at most six. Of these cuts, 2,980 have certified
+permanent independence. Every such Catalan input is separately verified
+nonerodible. The small controls charge 64,279 prefix discovery sweeps,
+117,615 full validation sweeps, and 235,230 isolated-factor validation
+sweeps, plus the erasure classifier's work.
+
+Discovering all 41 width-42 cut clocks costs 71,977 prefix sweeps and
+2,860,867 gates. Their full-state comparisons are separate validation.
+The 260-tick cascade uses 2,600 queue updates, of which 826 have a
+nonempty input, and 10,356 local gates. Recomputing the remaining wait
+from its reconstructed entrance costs another 70,949 prefix sweeps;
+the old saved duration is not used as a stopping time. All eight listed
+code/proof sources are hashed. Five unit tests pass.
+
+Reproduce with:
+
+    python -m unittest test_inert_cut_clocks
+    python inert_cut_audit.py results/inert-cut-clocks.json
 
 Close phase-coincidence acceleration by independent product cuts here.
 The next constructive idea must either summarize actual boundary

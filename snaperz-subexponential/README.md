@@ -66,6 +66,18 @@ continuation must construct long excursions without reading their
 interior prefix states. Fifteen tests, complete controls through width
 50, and independent largest-jump replays support the implementation.
 
+The [unbalanced-cut test](inert-cut-clocks.md) closes a proposed escape:
+two isolated factors cannot delay their first interaction through a
+coincidence of cycle phases. The right head stays zero or positive,
+so the clock is the left factor's first terminal value at least two
+or one. The same literal-prefix work barrier applies. On the actual
+width-42 source, every cut with at most forty left cells allows at most
+244 independent sweeps; the 41|1 cut retains the original long clock.
+Its balanced queue cascade has already moved all mass into its final
+queue by sweep 260. Five tests and a
+[charged audit](results/inert-cut-clocks.json) verify these statements.
+No nonliteral waiting-time constructor or complete faster counter follows.
+
 The [rational-readout theorem](rational-readout-obstruction.md) rules out
 another proposed shortcut: a small rational linear update with an
 arbitrarily complicated rational decoder. If it reports exact recurring
