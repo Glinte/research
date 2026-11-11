@@ -1,13 +1,26 @@
 # Erodibility does not make exact sweep-power transducers small
 
-**Theorem.** For every r>=1, set k=5r+9. At every width n>=4r+10,
+**Theorem.** For every r>=1 and 5r+9<=k<=8r+16, at every width n>=4r+10,
 any deterministic subsequential transducer computing A_n^k on all
 erodible Catalan inputs with chi=eta=0 needs at least **2^r states**.
 Arbitrary output delay, transition emissions, and terminal emissions are
 allowed. The machine may depend on n and k.
 
 In particular, taking r=floor((n-10)/4) gives an exponential explicit
-state bound at a power k=Theta(n). This closes the erodible-domain escape
+state bound at a power k=Theta(n). The interval of exponents also gives
+a direct repeated-squaring consequence. For every n>=16, let k be the
+largest power of two not exceeding n and put r=floor((k-9)/5). Then
+
+    4r+10 <= (4k+14)/5 <= k <= n,
+    5r+9 <= k <= 5r+13 <= 8r+16.
+
+The compiled dyadic power therefore needs at least
+
+    2^floor((k-9)/5) >= 2^(n/10-3)
+
+states. Thus a universal deterministic repeated-squaring table already
+has exponential size by a dyadic exponent linear in n, even on this
+invariant erodible domain. This closes the erodible-domain escape
 for the preceding [deterministic power-compilation theorem](binary-sweep-transducer.md).
 It does not bound arbitrary computation time: these powers can be
 evaluated literally in O(n^2) gates. Nor does it establish a bound for a
@@ -77,7 +90,7 @@ Since B(x_sigma) ends in zero, its complete G word is
     01, followed by the complete G word of x_sigma.         (4)
 
 Thus y_sigma has width m=4r+8, first deletion time two, and erasure time
-at most k=5r+9. In particular `(A y_sigma)_last=0`.
+at most 5r+9<=k. In particular `(A y_sigma)_last=0`.
 
 Use these two fixed completions, at the same width m+2:
 
@@ -122,13 +135,14 @@ The following layers start with at least three more deletions. Every
 later idle in (3) is preceded by three deletions and followed by another
 deletion. Consequently every remaining nondeletion layer has a>=2.
 After the state empties, the remaining layers just reduce the run of
-ones by one each; the final run is still positive.
+ones by one each. Since k<=8r+16=2m, the final run is still positive,
+so each of these additional layers also has at least two incoming ones.
 
 At depth k all m coordinates of y_sigma have been deleted. Exactly one
 nondeletion layer, the first, consumed no boundary one. Hence feeding
 the input prefix W(y_sigma) through the k-layer cascade gives
 
-    emitted word = 1^a,       a=2m-k+1=3r+8,
+    emitted word = 1^a,       a=2m-k+1>=1,
     configuration = (N,R,q_3,...,q_k),  q_i in {S,R}.       (7)
 
 This follows from the explicit G word, not a guess that erodibility
@@ -142,9 +156,10 @@ every remaining layer. The latter emits a word starting with `0` through
 every remaining layer. Thus the two complete powered outputs have
 longest common prefix exactly
 
-    ell=a+1=3r+9,
+    ell=a+1=8r+18-k,
 
-and this prefix is `1^ell`, independent of sigma. Appended common ones
+which is 3r+9 at the smallest allowed k. This prefix is `1^ell`,
+independent of sigma. Appended common ones
 cannot change this already emitted disagreement.
 
 The first completed inputs in (5) are distinct. A^k is a permutation,
@@ -177,8 +192,9 @@ that an explicit k-layer cascade is already minimal.
 
 The [audit](erodible_power_obstruction.py) saves
 [certificates](results/erodible-power-obstruction.json) for every signature
-through r=10, with padding controls and individual r=64 and r=128
-witnesses. It independently replays ordinary physical powers, G deletion
+through r=10 at the smallest exponent, with padding and maximum-exponent
+controls, full dyadic-power controls at k=16,32,64, and individual r=64
+and r=128 witnesses. It independently replays ordinary physical powers, G deletion
 words, and the boundary identity (6), then checks the binary cascade
 configuration and the two output residuals. Constructor inverse sweeps,
 physical powers, prefix erasure, and membership-identity work are charged.

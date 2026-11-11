@@ -81,11 +81,30 @@ class ErodiblePowerObstructionTests(unittest.TestCase):
         self.assertEqual(classifier.classify(record['prefix']+(1, 1)), (0, 49))
         self.assertGreater(49, record['power'])
 
+    def test_exponent_interval_and_doubling_stage_cover_every_large_width(self):
+        for n in range(16, 1025):
+            power = 1 << (n.bit_length()-1)
+            r = (power-9)//5
+            self.assertLessEqual(4*r+10, n)
+            self.assertLessEqual(5*r+9, power)
+            self.assertLessEqual(power, 8*r+16)
+            self.assertGreaterEqual(10*r, n-30)
+        for r in (1, 3, 5):
+            for power in (5*r+9, 5*r+10, 8*r+16):
+                row = audit_width(r, padding=2, power=power)
+                self.assertEqual(row['distinct_output_residuals'], 2**r)
+                self.assertEqual(row['output_common_prefix_length'], 8*r+18-power)
+        for power in (13, 25, True, 14.5):
+            with self.assertRaises(ValueError):
+                construct((0,), power=power)
+
     def test_saved_large_certificates_and_input_validation(self):
         saved = json.loads(Path(__file__).with_name('results').joinpath(
             'erodible-power-obstruction.json').read_text())
         self.assertEqual(saved['controls'][-1]['distinct_output_residuals'], 1024)
         self.assertEqual(saved['controls'][-1]['width'], 50)
+        self.assertEqual(saved['doubling_controls'][-1]['power'], 64)
+        self.assertEqual(saved['doubling_controls'][-1]['distinct_output_residuals'], 2048)
         for record in saved['large_single_certificates']:
             generated = construct(record['bits'], padding=3)
             self.assertEqual(list(generated['prefix']), record['prefix'])

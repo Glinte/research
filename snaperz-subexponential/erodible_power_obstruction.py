@@ -24,12 +24,16 @@ from template_synthesis import prefix_color
 SEED = (1, 3, 0, 0, 1, 1, 1)  # U_7: seven consecutive G deletions.
 
 
-def construct(bits, padding=0):
+def construct(bits, padding=0, power=None):
     bits = tuple(bits)
     if not bits or any(bit not in (0, 1) for bit in bits):
         raise ValueError('nonempty binary signature required')
     if type(padding) is not int or padding < 0:
         raise ValueError('nonnegative integer padding required')
+    r = len(bits)
+    power = 5*r+9 if power is None else power
+    if type(power) is not int or not 5*r+9 <= power <= 8*r+16:
+        raise ValueError('power must lie between 5r+9 and 8r+16')
     work = {'inverse_sweeps': 0, 'inverse_gates': 0}
 
     def inverse(state):
@@ -54,10 +58,9 @@ def construct(bits, padding=0):
     # image ends in zero, making BOTH fixed two-cell completions erodible.
     prefix = inverse(birth(state))
     code = '01'+code
-    r = len(bits)
     return {'bits': bits, 'prefix': prefix, 'erasure_word': code,
-            'power': 5*r+9, 'width': 4*r+10+padding,
-            'input_cut': 8*r+16, 'output_common_prefix_length': 3*r+9,
+            'power': power, 'width': 4*r+10+padding,
+            'input_cut': 8*r+16, 'output_common_prefix_length': 8*r+18-power,
             'suffixes': ((1, 1)+(1,)*padding, (2, 0)+(1,)*padding),
             'construction_work': work}
 
@@ -109,11 +112,11 @@ def verify(record):
                      'membership_certificate_gates': 3*len(prefix)-1}}
 
 
-def audit_width(r, padding=0):
+def audit_width(r, padding=0, power=None):
     prefixes, residuals, codes = set(), set(), set()
     work = {}
     for bits in product((0, 1), repeat=r):
-        record = construct(bits, padding)
+        record = construct(bits, padding, power)
         checked = verify(record)
         prefixes.add(record['prefix'])
         codes.add(record['erasure_word'])
@@ -139,10 +142,14 @@ def audit():
         large.append({**record, 'verification_work': checked['work'],
                       'proved_state_bound': str(2**len(bits))})
     return {
-        'theorem': 'For k=5r+9 and n>=4r+10, every deterministic subsequential transducer for A_n^k on erodible inputs with chi=eta=0 needs at least 2^r states',
+        'theorem': 'For 5r+9<=k<=8r+16 and n>=4r+10, every deterministic subsequential transducer for A_n^k on erodible inputs with chi=eta=0 needs at least 2^r states',
+        'doubling_corollary': 'For n>=16 and the largest power of two k<=n, the bound is at least 2^floor((k-9)/5), hence at least 2^(n/10-3)',
         'seed': SEED,
         'controls': [audit_width(r) for r in range(1, 11)],
         'padded_controls': [audit_width(4, 1), audit_width(6, 7)],
+        'maximum_power_controls': [audit_width(r, power=8*r+16) for r in (3, 5, 7)],
+        'doubling_controls': [audit_width((k-9)//5, padding=k-(4*((k-9)//5)+10), power=k)
+                              for k in (16, 32, 64)],
         'large_single_certificates': large,
         'work_scope': 'inverse construction, physical powers, prefix erasure, and concrete membership identities are charged; binary verifier overhead is not included',
         'limitations': [
