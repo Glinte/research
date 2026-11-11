@@ -15,35 +15,41 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
-The [layout-independent rank theorem](layout-independent-rank.md) now
-closes the cell-order and binary-tree escapes for universal exact
-whole-cell power/event tables. Within one fixed power k=O(n), choosing
-the number of separated holes realizes every shift needed to move
-Omega(n) data sites across any balanced partition of a fixed window.
-A constant-weight family gives an exponential identity submatrix over
-every field. Every ordering of aligned input/output cell pairs and every
-binary tensor tree has such a cut. Position-dependent factors, signed
-weights, and changing the layout between dyadic powers do not remove
-the bound. Grouping up to floor(m/3) complete paired cells per block
-also leaves the cut argument intact. Exact ordered nondeterministic
-recognizers are covered too.
+The [bit-layout and tensor-interface theorem](bit-layout-rank.md) now
+closes arbitrary input/output bit-order escapes for universal exact
+power/event tables in fixed-width positional binary. The earlier
+[paired-cell construction](layout-independent-rank.md) transports values
+2 and 3; only one bit per data cell changes. Every order or binary tree
+of all individual bits therefore has a cut with an exponential identity
+minor over every field. Separating input from output, splitting bits of
+one occupancy, position-dependent factors, and choosing a different
+layout for each dyadic power do not remove this obstruction.
 
-This strengthens the earlier single physical-cut results. It does not
-cover a different grouping that separates or re-encodes input/output
-cells, input-dependent layouts, nonlinear implicit evaluation, or an
-erodible-only promise. The witnesses are full-domain Catalan states with
-chi=eta=0; their erodibility is not proved. The first-event extension has
-known delay k and output fibre clock exactly 2k, so this is not a scalar
-clock hardness theorem. Do not spend the next compiler effort merely
-permuting whole-cell variables or balancing a binary tensor tree for a
-universal exact table. A surviving construction must change another
-assumption or prove the narrower domain covers the actual counter calls.
+The same cut-factorization argument applies to any universal tensor
+network with each physical variable supplied at its own selector tensor.
+Every binary contraction tree has a balanced selector cut whose product
+of boundary dimensions is exponential. This bounds dense intermediates
+and explicit universal boundary-response tables, even on cyclic graphs.
+It does not force the graph description to be large or bound evaluation
+at one fixed input. Value-dependent simplification, conditional layouts,
+distributive rewrites, and implicit boundary functions remain outside.
+In particular, do not infer that slicing a small control variable and
+choosing a different representation per slice needs exponentially many
+slices. No such conditional-model bound is proved.
 
-The finite audit checks every balanced cut through sixteen window cells
-combinatorially and every physical signature/cross through eight window
-cells, plus larger scattered cuts and dyadic controls. Large matrix sizes
-are proved, not enumerated. No shortcut for the saved long scalar wait
-was obtained; its exact arithmetic computation remains the primary gap.
+The witnesses remain full-domain Catalan states with chi=eta=0 and
+unproved erodibility. Their common first-event delay is k=O(n), and all
+event-output fibre clocks are exactly 2k. This is not scalar-clock or
+canonical counting hardness. A genuinely different encoding, an implicit
+composition law, or a proved narrower domain can still change the problem.
+More layout tuning of the same universal explicit operator is not a
+promising next compiler experiment.
+
+The new finite audit checks sixty bit orders/trees and dyadic controls,
+219 physical signatures and 829 bit-spliced cross pairs, reusing the
+digest-identified exhaustive marker-cut audit. Large matrix sizes are
+proved, not enumerated. No shortcut for the saved long scalar wait was
+obtained; its exact arithmetic computation remains the primary gap.
 
 The [histogram theorem](histogram-obstruction.md) rules out a broad
 unordered embedding even on the canonical cycle: any exact autonomous

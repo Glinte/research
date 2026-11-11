@@ -3,15 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [layout-independent rank theorem](layout-independent-rank.md)
+The latest [bit-layout and tensor-interface theorem](bit-layout-rank.md)
 rules out subexponential universal exact power and first-event tables in
-every ordering and every binary tree of paired physical cells. A family
-of hole patterns moves independent data across any balanced split of a
-fixed window, forcing exponential rank over every field. Dyadic powers
-are covered too. All witnesses have both root colors, but erodibility is
+every ordering and every binary tree of individual positional-binary input
+and output bits. It also forces an exponential dense intermediate in
+every binary contraction order of an unchanged universal tensor network,
+including networks with cycles. The proof uses transported occupancies
+2 and 3, which differ in just one bit. Dyadic powers are covered too.
+The [paired-cell theorem](layout-independent-rank.md) supplies the physical
+construction. All witnesses have both root colors, but erodibility is
 unproved; their event-output scalar clocks are simply 2k. Different
-variable groupings, nonlinear evaluation, and restricted-domain scalar
-counting remain open.
+encodings, conditional or implicit evaluation, and restricted-domain
+scalar counting remain open. The network graph itself can be small;
+the bound concerns explicit interfaces, not arbitrary evaluation time.
 
 The preceding [histogram theorem](histogram-obstruction.md) rules out exact
 autonomous embeddings based on unordered occupancies even on the canonical

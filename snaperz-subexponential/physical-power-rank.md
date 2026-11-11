@@ -21,12 +21,16 @@ uses variable hole counts at a fixed power to force exponential rank
 for every ordering and every binary tree of paired physical cells.
 That extension closes these particular layout escapes while retaining
 the full-domain scope and the unproved erodibility qualification.
+The subsequent [bit-layout theorem](bit-layout-rank.md) covers arbitrary
+individual input/output bit orders and binary trees in positional binary,
+and every binary contraction order of an unchanged universal tensor
+network when dense or explicit universal interfaces are used.
 
 This is a different witness from the
 [erodible binary rank theorem](erodible-power-rank.md). **Erodibility of
 the present family is not proved.** The theorem does not exclude an
 erodible-only or canonical-only whole-cell representation, nonlinear
-implicit evaluation, other contraction orders, or scalar counting. The
+implicit evaluation, or scalar counting. The
 witness powers take polynomial time to evaluate literally; this is a
 representation-size obstruction, not an evaluation-time lower bound.
 The [guarded event extension](physical-event-rank.md) gives the same

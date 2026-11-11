@@ -209,3 +209,48 @@ Constructors and independent tests:
 ```sh
 python -m unittest test_bit_layout_rank
 ```
+
+## 6. Finite audit and work accounting
+
+The [saved audit](results/bit-layout-rank.json) tests all three relations
+against eight bit orders or trees at m=9 and m=18. These include input
+before output, output before input, high bit planes first, shuffled bits,
+balanced trees, and a comb tree. An order that places X_i next to Y_(m+i)
+aligns one displacement deliberately; selecting another hole count still
+produces a crossing family. Six larger cases use m=36, and six controls
+use dyadic powers at widths 256 and 1024.
+
+Across these sixty cases, the audit independently replays 219 physical
+signatures and checks 829 cross-spliced bit pairs. It checks that all
+unselected bits stay fixed, decodes every cross, checks Catalan validity,
+and compares with independently replayed forward/inverse endpoints.
+Every event signature also has its literal first-event delay and scalar
+minimum-clock certificate checked. Seven minors are enumerated completely;
+the larger ones are sampled, with their full size supplied by the proof.
+For example, at m=36 the matched-displacement order yields eighteen
+signature sites and a proved minor of size 48,620; two signatures and
+four crosses are replayed for each relation in that larger control.
+
+The earlier exhaustive check of 69,618 balanced marker cuts is reused
+with its source digest, not counted as a new run. New physical work is:
+
+| Work | Count |
+| --- | ---: |
+| Constructor inverse sweeps | 16,824 |
+| Constructor flux evaluations | 10,237,292 |
+| Independent inverse and forward verification gates | 20,474,584 |
+| Event forward sweeps / gates | 5,576 / 4,388,316 |
+| Scalar prefix sweeps / gates | 5,503 / 3,815,472 |
+| Encoding bits written | 2,408,940 |
+| Cross bits written, and separately decoded | 8,842,800 each |
+| Constant-bit comparisons | 1,708,350 |
+
+The JSON also records layout validation, tree traversal, routing, and
+domain checks per case. These are counted operation categories, not a
+complete instruction count or a runtime claim. The general-network
+conclusion follows from the cut-factorization proof; no arbitrary-network
+contraction benchmark is claimed.
+
+```sh
+python bit_layout_rank_audit.py results/bit-layout-rank.json
+```

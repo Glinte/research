@@ -21,6 +21,11 @@ occupancy i)`. Arbitrary permutations of these variables and arbitrary
 binary trees are allowed. Different nonlinear coordinates, separating
 input and output indices into a different grouping, arbitrary bit
 interleavings, and input-dependent layouts are outside the theorem.
+The later [bit-layout extension](bit-layout-rank.md) covers separate input
+and output occupancies and every order/tree of their positional-binary
+bits. It also bounds explicit universal contraction interfaces in general
+tensor networks. Nonlinear re-encoding and conditional evaluation remain
+outside that extension.
 The bounds concern explicit exact linear representations and finite
 recognizers, not literal evaluation time: every witness can be evaluated
 with polynomially many physical gates. Canonical counting remains open.
@@ -244,6 +249,9 @@ these paired whole-cell linear and finite-state representations. It
 does not exclude canonical-only or erodible-only tables, nonlinear
 implicit evaluation, a different input/output grouping, approximate models,
 or direct scalar rules. It supplies no shortcut for the saved long wait.
+The input/output grouping escape in ordinary positional binary is closed
+by the subsequent [bit-level theorem](bit-layout-rank.md); the other
+qualifications remain.
 No ETH assumption or exponential canonical-period claim is used.
 
 ## 7. Exact finite audits and accounting

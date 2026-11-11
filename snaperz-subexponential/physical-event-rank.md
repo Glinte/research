@@ -125,7 +125,11 @@ different variable groupings, nonlinear contractions, and scalar aggregates.
 The later [layout-independent extension](layout-independent-rank.md)
 rules out every ordering and every binary tree of paired whole cells
 for this universal exact endpoint interface. It still does not supply
-erodible-only or scalar hardness. These
+erodible-only or scalar hardness. The subsequent
+[bit-layout theorem](bit-layout-rank.md) extends this to individual
+positional-binary input/output variables and bounds explicit universal
+interfaces in every binary contraction order of a tensor network.
+Conditional simplification and different encodings remain open. These
 particular event clocks are linear in width and can be evaluated in
 polynomial time. No exponential canonical period or counting-time
 lower bound follows.
