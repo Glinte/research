@@ -16,7 +16,72 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: independent cuts leave linear native cores
+## Current result: coupled reset returns close on a Catalan forest
+
+The [reset-coupling construction](reset-coupling.md) provides the next
+exact transformation for actual hard powers. At a chosen cut, internally
+sweep the prefix. Terminal zero emits nothing, terminal at least two
+emits one unit, and terminal one requests the actual suffix head. Before
+that pull the prefix determines its own schedule and emits at most its
+initial surplus many units. The next payload is read from the computed
+suffix; the construction does not take a boundary word as an oracle.
+
+Every deficient suffix factors uniquely into Catalan words separated by
+fixed zeros at its descending record heights. Ordinary powers act on
+those components independently. Appending a final zero identifies them
+with an ordered plane forest. A unit arrival attaches the second tree
+as the first root's last child; clearing a head of degree c detaches its
+c children, preceded by the now-isolated root. This is an exact closed
+graft/detach/power family. All ordinary child queries have width at most
+the right block's width, strictly below the full source width.
+
+The open prefix map is injective across masses: its output terminal tells
+whether to add back a unit before applying A^-1. Its bounded graph has
+pull-ending chains and silent cycles, with no transient entering a cycle.
+Store chains backwards and extend them at their outer end; every prefix
+state is swept and stored once. For mass at most N and maximum prefix
+width B, K<=binom(N+B+1,B)-1, with O(B K) coordinate construction/storage
+apart from integer/dictionary costs. This bounds the kernel compiler,
+not subsequent return iteration or child queries. The balanced split
+used in the finite audit is not the B=o(N) asymptotic regime.
+
+The two designated width-34, horizon-435 powers fall from 66,393 selected
+operations each to 46,332 and 49,465, including all construction and
+suffix work. Gates fall from 14,959 each to 5,812 and 6,359. They process
+81 and 82 actual pulls, including zero-payload demands; their largest
+Catalan child width is fifteen. Across all nineteen cold residual powers,
+selected work falls from 1,120,158 to 802,724 (28.34%) and gates from
+244,864 to 101,194 (58.67%). Two controls are worse in selected work.
+These are selected powers, not full deletion-code or canonical counters.
+
+Eighteen related tests pass. The audit also checks 8,220 power queries on
+all Catalan states through eight, 4,110 independent forest factorizations,
+four longer cold controls, exact observations and compiler state counts.
+Constructor and tail engine have separate explicit caps, and their costs
+are added. The evaluator returns endpoint, clock and terminal count, but
+not all initial-prefix marker histories; no full-profile substitution or
+new width-69 count is claimed.
+
+There is a proved iteration barrier: without a quiet-cycle shortcut,
+H<=K R for H traversed sweeps, K explicitly compiled prefix states and
+R processed reset blocks. Thus this literal-kernel, explicit-return class
+costs Omega(sqrt(H)). No canonical phase has a permanently quiet proper
+prefix, since every proper cut is active during root expansion. A full
+canonical traversal therefore obeys the bound with H=p_n. This is a bound
+in the period, not an exponential lower bound in n; growth of p_n remains
+unproved. Variable cuts and free reuse of paid kernels do not remove it.
+
+Keep the forest reduction as an exact building block. Next seek a
+composable identity spanning several successive grafts, root detachments
+and child powers with the actual prefix controller included. Require an
+exact saving across multiple nonzero exchanges on a saved hard input,
+with guards and all child construction charged. Merely increasing the
+prefix width, merging zero-payload pulls or caching more literal chains
+does not address the proved iteration barrier. Do not present the finite
+power savings as a subexponential counter or stop at more barrier
+refinements. The original objective remains active and unachieved.
+
+## Previous result: independent cuts leave linear native cores
 
 The [autonomous-cut theorem](autonomous-cut-obstruction.md) identifies
 the exact limit of persistent contiguous factorization. A cut can be

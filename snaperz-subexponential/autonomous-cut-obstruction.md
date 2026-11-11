@@ -250,6 +250,12 @@ solution to the missing feedback problem. Further sharpening this fixed-
 cut obstruction is not the next target. The subexponential counting
 objective remains open.
 
+The [coupled-reset follow-up](reset-coupling.md) now constructs those
+individual returns using a Catalan forest, with cold savings on the two
+designated cores and the wider residual sample. It retains the actual
+feedback and has a linear compiler-state bound. Compressing successive
+returns, rather than merely evaluating each one, remains unresolved.
+
 ```sh
 python -m unittest test_autonomous_cut_obstruction test_periodic_prefix_profiles test_color_floor_profiles
 python autonomous_cut_audit.py

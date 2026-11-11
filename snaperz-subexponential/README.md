@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [coupled reset transformation](reset-coupling.md) now handles actual
+interacting cores. A prefix kernel constructs the zero/unit input schedule
+until its next pull, then reads the computed suffix head. The deficient
+suffix is an invariant forest of Catalan words: arrivals graft trees,
+pulls detach root children, and quiet gaps use smaller ordinary powers.
+The injective open prefix map lets every kernel state be swept and stored
+once. Across nineteen cold residual powers, selected work falls 28.34%
+and gates 58.67%; eighteen related tests pass. Two controls are worse,
+and no complete-counter integration is claimed. Explicit iteration still
+obeys H<=K R for K compiled states and R processed return blocks when
+there is no quiet-cycle answer. The next target is a proved composition
+of several coupled returns, beyond enumerating their individual pulls.
+
 The [independent-cut follow-up](autonomous-cut-obstruction.md) proves a
 coverage limit for autonomous prefix compilation. An explicit native
 family starts with occupancies at most three, but its finest permanent
