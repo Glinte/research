@@ -173,6 +173,36 @@ an ordinary sweep trajectory. This is a format separation, not a fast
 Snaperz constructor. A useful coordinate route must prove efficient local
 gate compatibility and construction, rather than assuming cheap merging.
 
+The [compressed coordinate certificate theorem](coordinate-lap-certificates.md)
+now proves probabilistic local compatibility without merging the streams.
+For every gate, three branch bits and nine nonnegative slack words encode
+its exact rule by linear identities. Polynomial fingerprints over an
+exactly constructed finite field check those identities in expected
+poly(g,n,lambda) time for total supplied grammar size g. A candidate must
+be fixed before the random point is sampled. False acceptance is at most
+2^(-lambda); correct certificates have no false rejection. Initial root,
+unique head-n occurrence, terminal-visit count, and alphabet/length bounds
+are checked exactly. A detected violation can be localized to an exact
+time and nonzero integer residual, without expansion.
+
+The audit verifies fourteen known canonical laps and rejects a width-sixteen
+false lap of length 35,357,590 whose only wrong transitions are its two
+joins between true cycles. The input has 20,940 grammar nodes and uses 598
+explicit source sweeps. Fixed evaluation at z=1 misses it by cancellation.
+An explicit family at widths divisible by four uses just the known root
+expansion prefix and a foreign three-cycle: O(n^2) grammar nodes describe
+Theta(C_n) frames with two bad transitions. Construction and verification
+are polynomial, whereas uniform transition sampling needs Omega(C_n)
+samples for constant rejection probability. This family is nonerodible
+and may fail aggregate tests; it is not a universal filter obstruction.
+Eight new tests bring the related total to 56. This establishes a useful
+global probabilistic filter, not a fast constructor or zero-error counter.
+The next coordinate target is to generate the full certificate directly
+from n in exp(o(n)) work: the branch/slack grammars are part of the charged
+output, and no efficient pointwise-combination closure is assumed. Learned
+or arithmetic proposals can use the verifier and its exact rejection
+witnesses; raising reference-simulation limits cannot establish this bound.
+
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an
 astronomical row. Do not raise that frontier cap or treat a larger fixed
@@ -180,8 +210,9 @@ lookahead as a general repair. Evaluating a supplied compressed family
 against a small suffix is now implemented and proved. The missing step
 is constructing small stopped boundary circuits with a validity proof
 that does not expand their joint support masks or enumerate exact entry
-states. Parameterized arithmetic proofs or separately compressed
-coordinates need explicit construction and compatibility bounds. Require
+states. Parameterized arithmetic proofs need a construction bound;
+separately compressed coordinates now have a probabilistic compatibility
+check but still need a construction bound for all auxiliary streams. Require
 w=o(n) and subexponential total work; the one-contraction theorem supplies
 the complete readout. Compression after a full reference lap does not
 meet this target. Alternatively, use

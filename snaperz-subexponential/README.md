@@ -77,6 +77,22 @@ Separate coordinate grammars also escape this theorem, but their joint
 mask word can require exponentially more grammar rules; efficient local
 compatibility checking needs its own argument.
 
+The [separate-coordinate verifier](coordinate-lap-certificates.md) now
+supplies that compatibility argument with one-sided probabilistic error.
+Additional compressed branch and nonnegative slack histories turn every
+sweep rule into a linear identity. Finite-field fingerprints check all
+time positions in polynomial time in the total supplied grammar size,
+without building joint masks. A detected mismatch can be localized to an
+exact integer counterexample. The audit rejects a 35,357,590-frame false
+lap with only two defective transitions using 20,940 grammar nodes.
+An explicit family at widths divisible by four has O(n^2)-node false
+certificates of length Theta(C_n), also with two defects. Polynomial-time
+fingerprint checks avoid the Omega(C_n) uniform samples needed for constant
+rejection probability.
+The construction of small true coordinate **and auxiliary** grammars is
+still open. This is a verifier with controllable false-positive error,
+not an established exact or subexponential canonical counter.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and
