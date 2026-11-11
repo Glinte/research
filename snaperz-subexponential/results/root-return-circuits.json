@@ -1,0 +1,1572 @@
+{
+  "description": "One stopped-prefix contraction recovers the primitive clock and parity",
+  "baseline_profiles": [
+    {
+      "status": "complete",
+      "width": 1,
+      "period": 1,
+      "epsilon": 0,
+      "pulses": 1,
+      "width_one_exception": true
+    },
+    {
+      "status": "complete",
+      "width": 2,
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3,
+      "horizon": 2,
+      "construction": {
+        "prefix_graph": {
+          "width": 2,
+          "prefix_width": 1,
+          "suffix_width": 1,
+          "kept_prefix_states": 3,
+          "kept_prefix_edges": 3,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 3,
+            "enumerated_prefix_states": 3
+          }
+        },
+        "horizon": 2,
+        "allocated_circuit_nodes": 7,
+        "reachable_circuit_nodes": 3,
+        "constructor_work": {
+          "symbolic_products": 6,
+          "symbolic_alternatives": 0,
+          "matrix_products": 2
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 2,
+        "modulus": 5,
+        "reachable_circuit_nodes": 3,
+        "work": {
+          "letter_state_checks": 4,
+          "triple_products": 1,
+          "entry_additions": 0,
+          "evaluated_nodes": 3,
+          "peak_matrix_rows": 6
+        },
+        "count_residue": 1,
+        "duration_residue": 2,
+        "terminal_sign_residue": 4
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 3,
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3,
+      "horizon": 5,
+      "construction": {
+        "prefix_graph": {
+          "width": 3,
+          "prefix_width": 1,
+          "suffix_width": 2,
+          "kept_prefix_states": 4,
+          "kept_prefix_edges": 5,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 5,
+            "enumerated_prefix_states": 4
+          }
+        },
+        "horizon": 5,
+        "allocated_circuit_nodes": 31,
+        "reachable_circuit_nodes": 11,
+        "constructor_work": {
+          "symbolic_products": 28,
+          "symbolic_alternatives": 3,
+          "matrix_products": 4
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 5,
+        "modulus": 11,
+        "reachable_circuit_nodes": 11,
+        "work": {
+          "letter_state_checks": 15,
+          "triple_products": 7,
+          "entry_additions": 1,
+          "evaluated_nodes": 11,
+          "peak_matrix_rows": 25
+        },
+        "count_residue": 1,
+        "duration_residue": 5,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 3,
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3,
+      "horizon": 5,
+      "construction": {
+        "prefix_graph": {
+          "width": 3,
+          "prefix_width": 2,
+          "suffix_width": 1,
+          "kept_prefix_states": 6,
+          "kept_prefix_edges": 6,
+          "work": {
+            "internal_prefix_gates": 5,
+            "candidate_edges": 6,
+            "enumerated_prefix_states": 6
+          }
+        },
+        "horizon": 5,
+        "allocated_circuit_nodes": 24,
+        "reachable_circuit_nodes": 8,
+        "constructor_work": {
+          "symbolic_products": 24,
+          "symbolic_alternatives": 0,
+          "matrix_products": 4
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 5,
+        "modulus": 11,
+        "reachable_circuit_nodes": 8,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 4,
+          "entry_additions": 0,
+          "evaluated_nodes": 8,
+          "peak_matrix_rows": 10
+        },
+        "count_residue": 1,
+        "duration_residue": 5,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 4,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "horizon": 14,
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 1,
+          "suffix_width": 3,
+          "kept_prefix_states": 5,
+          "kept_prefix_edges": 7,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 7,
+            "enumerated_prefix_states": 5
+          }
+        },
+        "horizon": 14,
+        "allocated_circuit_nodes": 228,
+        "reachable_circuit_nodes": 64,
+        "constructor_work": {
+          "symbolic_products": 158,
+          "symbolic_alternatives": 74,
+          "matrix_products": 6
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 3,
+        "suffix_states": 14,
+        "horizon": 14,
+        "modulus": 29,
+        "reachable_circuit_nodes": 64,
+        "work": {
+          "letter_state_checks": 56,
+          "triple_products": 54,
+          "entry_additions": 9,
+          "evaluated_nodes": 64,
+          "peak_matrix_rows": 266
+        },
+        "count_residue": 1,
+        "duration_residue": 6,
+        "terminal_sign_residue": 28
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 4,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "horizon": 14,
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 14,
+        "allocated_circuit_nodes": 284,
+        "reachable_circuit_nodes": 30,
+        "constructor_work": {
+          "symbolic_products": 236,
+          "symbolic_alternatives": 58,
+          "matrix_products": 6
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 14,
+        "modulus": 29,
+        "reachable_circuit_nodes": 30,
+        "work": {
+          "letter_state_checks": 25,
+          "triple_products": 23,
+          "entry_additions": 1,
+          "evaluated_nodes": 30,
+          "peak_matrix_rows": 60
+        },
+        "count_residue": 1,
+        "duration_residue": 6,
+        "terminal_sign_residue": 28
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 4,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "horizon": 14,
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 3,
+          "suffix_width": 1,
+          "kept_prefix_states": 7,
+          "kept_prefix_edges": 7,
+          "work": {
+            "internal_prefix_gates": 12,
+            "candidate_edges": 7,
+            "enumerated_prefix_states": 7
+          }
+        },
+        "horizon": 14,
+        "allocated_circuit_nodes": 41,
+        "reachable_circuit_nodes": 14,
+        "constructor_work": {
+          "symbolic_products": 42,
+          "symbolic_alternatives": 0,
+          "matrix_products": 6
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 14,
+        "modulus": 29,
+        "reachable_circuit_nodes": 14,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 10,
+          "entry_additions": 0,
+          "evaluated_nodes": 14,
+          "peak_matrix_rows": 12
+        },
+        "count_residue": 1,
+        "duration_residue": 6,
+        "terminal_sign_residue": 28
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 5,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "horizon": 42,
+      "construction": {
+        "prefix_graph": {
+          "width": 5,
+          "prefix_width": 1,
+          "suffix_width": 4,
+          "kept_prefix_states": 6,
+          "kept_prefix_edges": 9,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 9,
+            "enumerated_prefix_states": 6
+          }
+        },
+        "horizon": 42,
+        "allocated_circuit_nodes": 799,
+        "reachable_circuit_nodes": 364,
+        "constructor_work": {
+          "symbolic_products": 490,
+          "symbolic_alternatives": 316,
+          "matrix_products": 8
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 4,
+        "suffix_states": 42,
+        "horizon": 42,
+        "modulus": 85,
+        "reachable_circuit_nodes": 364,
+        "work": {
+          "letter_state_checks": 210,
+          "triple_products": 314,
+          "entry_additions": 117,
+          "evaluated_nodes": 364,
+          "peak_matrix_rows": 1974
+        },
+        "count_residue": 1,
+        "duration_residue": 13,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 5,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "horizon": 42,
+      "construction": {
+        "prefix_graph": {
+          "width": 5,
+          "prefix_width": 2,
+          "suffix_width": 3,
+          "kept_prefix_states": 15,
+          "kept_prefix_edges": 20,
+          "work": {
+            "internal_prefix_gates": 14,
+            "candidate_edges": 20,
+            "enumerated_prefix_states": 15
+          }
+        },
+        "horizon": 42,
+        "allocated_circuit_nodes": 9028,
+        "reachable_circuit_nodes": 1312,
+        "constructor_work": {
+          "symbolic_products": 4968,
+          "symbolic_alternatives": 4092,
+          "matrix_products": 8
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 3,
+        "suffix_states": 14,
+        "horizon": 42,
+        "modulus": 85,
+        "reachable_circuit_nodes": 1312,
+        "work": {
+          "letter_state_checks": 84,
+          "triple_products": 273,
+          "entry_additions": 57,
+          "evaluated_nodes": 1312,
+          "peak_matrix_rows": 2240
+        },
+        "count_residue": 1,
+        "duration_residue": 13,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 5,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "horizon": 42,
+      "construction": {
+        "prefix_graph": {
+          "width": 5,
+          "prefix_width": 3,
+          "suffix_width": 2,
+          "kept_prefix_states": 19,
+          "kept_prefix_edges": 22,
+          "work": {
+            "internal_prefix_gates": 36,
+            "candidate_edges": 22,
+            "enumerated_prefix_states": 19
+          }
+        },
+        "horizon": 42,
+        "allocated_circuit_nodes": 2970,
+        "reachable_circuit_nodes": 173,
+        "constructor_work": {
+          "symbolic_products": 1918,
+          "symbolic_alternatives": 1083,
+          "matrix_products": 8
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 42,
+        "modulus": 85,
+        "reachable_circuit_nodes": 173,
+        "work": {
+          "letter_state_checks": 25,
+          "triple_products": 111,
+          "entry_additions": 8,
+          "evaluated_nodes": 173,
+          "peak_matrix_rows": 245
+        },
+        "count_residue": 1,
+        "duration_residue": 13,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 5,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "horizon": 42,
+      "construction": {
+        "prefix_graph": {
+          "width": 5,
+          "prefix_width": 4,
+          "suffix_width": 1,
+          "kept_prefix_states": 14,
+          "kept_prefix_edges": 14,
+          "work": {
+            "internal_prefix_gates": 39,
+            "candidate_edges": 14,
+            "enumerated_prefix_states": 14
+          }
+        },
+        "horizon": 42,
+        "allocated_circuit_nodes": 97,
+        "reachable_circuit_nodes": 22,
+        "constructor_work": {
+          "symbolic_products": 112,
+          "symbolic_alternatives": 0,
+          "matrix_products": 8
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 42,
+        "modulus": 85,
+        "reachable_circuit_nodes": 22,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 18,
+          "entry_additions": 0,
+          "evaluated_nodes": 22,
+          "peak_matrix_rows": 16
+        },
+        "count_residue": 1,
+        "duration_residue": 13,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 6,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "horizon": 132,
+      "construction": {
+        "prefix_graph": {
+          "width": 6,
+          "prefix_width": 1,
+          "suffix_width": 5,
+          "kept_prefix_states": 7,
+          "kept_prefix_edges": 11,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 11,
+            "enumerated_prefix_states": 7
+          }
+        },
+        "horizon": 132,
+        "allocated_circuit_nodes": 1792,
+        "reachable_circuit_nodes": 899,
+        "constructor_work": {
+          "symbolic_products": 1050,
+          "symbolic_alternatives": 763,
+          "matrix_products": 9
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 5,
+        "suffix_states": 132,
+        "horizon": 132,
+        "modulus": 265,
+        "reachable_circuit_nodes": 899,
+        "work": {
+          "letter_state_checks": 792,
+          "triple_products": 1354,
+          "entry_additions": 600,
+          "evaluated_nodes": 899,
+          "peak_matrix_rows": 8316
+        },
+        "count_residue": 1,
+        "duration_residue": 14,
+        "terminal_sign_residue": 264
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 6,
+        "prefix_width": 2,
+        "suffix_width": 4,
+        "kept_prefix_states": 21,
+        "kept_prefix_edges": 30,
+        "work": {
+          "internal_prefix_gates": 20,
+          "candidate_edges": 30,
+          "enumerated_prefix_states": 21
+        }
+      },
+      "horizon": 132,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 10669,
+        "symbolic_alternatives": 9437,
+        "matrix_products": 7
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 6,
+        "prefix_width": 3,
+        "suffix_width": 3,
+        "kept_prefix_states": 27,
+        "kept_prefix_edges": 34,
+        "work": {
+          "internal_prefix_gates": 52,
+          "candidate_edges": 34,
+          "enumerated_prefix_states": 27
+        }
+      },
+      "horizon": 132,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 10787,
+        "symbolic_alternatives": 9300,
+        "matrix_products": 7
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "complete",
+      "width": 6,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "horizon": 132,
+      "construction": {
+        "prefix_graph": {
+          "width": 6,
+          "prefix_width": 4,
+          "suffix_width": 2,
+          "kept_prefix_states": 22,
+          "kept_prefix_edges": 24,
+          "work": {
+            "internal_prefix_gates": 63,
+            "candidate_edges": 24,
+            "enumerated_prefix_states": 22
+          }
+        },
+        "horizon": 132,
+        "allocated_circuit_nodes": 6681,
+        "reachable_circuit_nodes": 598,
+        "constructor_work": {
+          "symbolic_products": 3974,
+          "symbolic_alternatives": 2750,
+          "matrix_products": 9
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 132,
+        "modulus": 265,
+        "reachable_circuit_nodes": 598,
+        "work": {
+          "letter_state_checks": 25,
+          "triple_products": 216,
+          "entry_additions": 13,
+          "evaluated_nodes": 598,
+          "peak_matrix_rows": 585
+        },
+        "count_residue": 1,
+        "duration_residue": 14,
+        "terminal_sign_residue": 264
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 6,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "horizon": 132,
+      "construction": {
+        "prefix_graph": {
+          "width": 6,
+          "prefix_width": 5,
+          "suffix_width": 1,
+          "kept_prefix_states": 15,
+          "kept_prefix_edges": 15,
+          "work": {
+            "internal_prefix_gates": 56,
+            "candidate_edges": 15,
+            "enumerated_prefix_states": 15
+          }
+        },
+        "horizon": 132,
+        "allocated_circuit_nodes": 118,
+        "reachable_circuit_nodes": 25,
+        "constructor_work": {
+          "symbolic_products": 135,
+          "symbolic_alternatives": 0,
+          "matrix_products": 9
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 132,
+        "modulus": 265,
+        "reachable_circuit_nodes": 25,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 21,
+          "entry_additions": 0,
+          "evaluated_nodes": 25,
+          "peak_matrix_rows": 14
+        },
+        "count_residue": 1,
+        "duration_residue": 14,
+        "terminal_sign_residue": 264
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 7,
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22,
+      "horizon": 429,
+      "construction": {
+        "prefix_graph": {
+          "width": 7,
+          "prefix_width": 1,
+          "suffix_width": 6,
+          "kept_prefix_states": 8,
+          "kept_prefix_edges": 13,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 13,
+            "enumerated_prefix_states": 8
+          }
+        },
+        "horizon": 429,
+        "allocated_circuit_nodes": 5151,
+        "reachable_circuit_nodes": 2437,
+        "constructor_work": {
+          "symbolic_products": 2879,
+          "symbolic_alternatives": 2283,
+          "matrix_products": 14
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 6,
+        "suffix_states": 429,
+        "horizon": 429,
+        "modulus": 859,
+        "reachable_circuit_nodes": 2437,
+        "work": {
+          "letter_state_checks": 3003,
+          "triple_products": 6006,
+          "entry_additions": 2958,
+          "evaluated_nodes": 2437,
+          "peak_matrix_rows": 39897
+        },
+        "count_residue": 1,
+        "duration_residue": 28,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 7,
+        "prefix_width": 2,
+        "suffix_width": 5,
+        "kept_prefix_states": 28,
+        "kept_prefix_edges": 42,
+        "work": {
+          "internal_prefix_gates": 27,
+          "candidate_edges": 42,
+          "enumerated_prefix_states": 28
+        }
+      },
+      "horizon": 429,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 11142,
+        "symbolic_alternatives": 8983,
+        "matrix_products": 8
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 7,
+        "prefix_width": 3,
+        "suffix_width": 4,
+        "kept_prefix_states": 36,
+        "kept_prefix_edges": 48,
+        "work": {
+          "internal_prefix_gates": 70,
+          "candidate_edges": 48,
+          "enumerated_prefix_states": 36
+        }
+      },
+      "horizon": 429,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 11293,
+        "symbolic_alternatives": 8843,
+        "matrix_products": 8
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 7,
+        "prefix_width": 4,
+        "suffix_width": 3,
+        "kept_prefix_states": 31,
+        "kept_prefix_edges": 36,
+        "work": {
+          "internal_prefix_gates": 90,
+          "candidate_edges": 36,
+          "enumerated_prefix_states": 31
+        }
+      },
+      "horizon": 429,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 11278,
+        "symbolic_alternatives": 8809,
+        "matrix_products": 11
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 7,
+        "prefix_width": 5,
+        "suffix_width": 2,
+        "kept_prefix_states": 43,
+        "kept_prefix_edges": 50,
+        "work": {
+          "internal_prefix_gates": 168,
+          "candidate_edges": 50,
+          "enumerated_prefix_states": 43
+        }
+      },
+      "horizon": 429,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 11645,
+        "symbolic_alternatives": 8504,
+        "matrix_products": 12
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "complete",
+      "width": 7,
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22,
+      "horizon": 429,
+      "construction": {
+        "prefix_graph": {
+          "width": 7,
+          "prefix_width": 6,
+          "suffix_width": 1,
+          "kept_prefix_states": 29,
+          "kept_prefix_edges": 29,
+          "work": {
+            "internal_prefix_gates": 140,
+            "candidate_edges": 29,
+            "enumerated_prefix_states": 29
+          }
+        },
+        "horizon": 429,
+        "allocated_circuit_nodes": 351,
+        "reachable_circuit_nodes": 38,
+        "constructor_work": {
+          "symbolic_products": 406,
+          "symbolic_alternatives": 0,
+          "matrix_products": 14
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 429,
+        "modulus": 859,
+        "reachable_circuit_nodes": 38,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 34,
+          "entry_additions": 0,
+          "evaluated_nodes": 38,
+          "peak_matrix_rows": 24
+        },
+        "count_residue": 1,
+        "duration_residue": 28,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 8,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "horizon": 1430,
+      "construction": {
+        "prefix_graph": {
+          "width": 8,
+          "prefix_width": 1,
+          "suffix_width": 7,
+          "kept_prefix_states": 9,
+          "kept_prefix_edges": 15,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 15,
+            "enumerated_prefix_states": 9
+          }
+        },
+        "horizon": 1430,
+        "allocated_circuit_nodes": 9542,
+        "reachable_circuit_nodes": 5107,
+        "constructor_work": {
+          "symbolic_products": 5233,
+          "symbolic_alternatives": 4329,
+          "matrix_products": 16
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 7,
+        "suffix_states": 1430,
+        "horizon": 1430,
+        "modulus": 2861,
+        "reachable_circuit_nodes": 5107,
+        "work": {
+          "letter_state_checks": 11440,
+          "triple_products": 26598,
+          "entry_additions": 13799,
+          "evaluated_nodes": 5107,
+          "peak_matrix_rows": 174460
+        },
+        "count_residue": 1,
+        "duration_residue": 30,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 8,
+        "prefix_width": 2,
+        "suffix_width": 6,
+        "kept_prefix_states": 36,
+        "kept_prefix_edges": 56,
+        "work": {
+          "internal_prefix_gates": 35,
+          "candidate_edges": 56,
+          "enumerated_prefix_states": 36
+        }
+      },
+      "horizon": 1430,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 11158,
+        "symbolic_alternatives": 9050,
+        "matrix_products": 6
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 8,
+        "prefix_width": 3,
+        "suffix_width": 5,
+        "kept_prefix_states": 46,
+        "kept_prefix_edges": 64,
+        "work": {
+          "internal_prefix_gates": 90,
+          "candidate_edges": 64,
+          "enumerated_prefix_states": 46
+        }
+      },
+      "horizon": 1430,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 12260,
+        "symbolic_alternatives": 7979,
+        "matrix_products": 8
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 8,
+        "prefix_width": 4,
+        "suffix_width": 4,
+        "kept_prefix_states": 41,
+        "kept_prefix_edges": 50,
+        "work": {
+          "internal_prefix_gates": 120,
+          "candidate_edges": 50,
+          "enumerated_prefix_states": 41
+        }
+      },
+      "horizon": 1430,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 11509,
+        "symbolic_alternatives": 8650,
+        "matrix_products": 9
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 8,
+        "prefix_width": 5,
+        "suffix_width": 3,
+        "kept_prefix_states": 59,
+        "kept_prefix_edges": 74,
+        "work": {
+          "internal_prefix_gates": 232,
+          "candidate_edges": 74,
+          "enumerated_prefix_states": 59
+        }
+      },
+      "horizon": 1430,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 11970,
+        "symbolic_alternatives": 8305,
+        "matrix_products": 9
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "circuit_budget",
+      "prefix_graph": {
+        "width": 8,
+        "prefix_width": 6,
+        "suffix_width": 2,
+        "kept_prefix_states": 128,
+        "kept_prefix_edges": 155,
+        "work": {
+          "internal_prefix_gates": 635,
+          "candidate_edges": 155,
+          "enumerated_prefix_states": 128
+        }
+      },
+      "horizon": 1430,
+      "allocated_circuit_nodes": 20000,
+      "work": {
+        "symbolic_products": 13442,
+        "symbolic_alternatives": 7243,
+        "matrix_products": 9
+      },
+      "max_nodes": 20000,
+      "max_products": 1000000
+    },
+    {
+      "status": "complete",
+      "width": 8,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "horizon": 1430,
+      "construction": {
+        "prefix_graph": {
+          "width": 8,
+          "prefix_width": 7,
+          "suffix_width": 1,
+          "kept_prefix_states": 31,
+          "kept_prefix_edges": 31,
+          "work": {
+            "internal_prefix_gates": 180,
+            "candidate_edges": 31,
+            "enumerated_prefix_states": 31
+          }
+        },
+        "horizon": 1430,
+        "allocated_circuit_nodes": 425,
+        "reachable_circuit_nodes": 35,
+        "constructor_work": {
+          "symbolic_products": 496,
+          "symbolic_alternatives": 0,
+          "matrix_products": 16
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 1430,
+        "modulus": 2861,
+        "reachable_circuit_nodes": 35,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 32,
+          "entry_additions": 0,
+          "evaluated_nodes": 35,
+          "peak_matrix_rows": 16
+        },
+        "count_residue": 1,
+        "duration_residue": 30,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 12,
+      "period": 34,
+      "epsilon": 1,
+      "pulses": 57,
+      "horizon": 208012,
+      "construction": {
+        "prefix_graph": {
+          "width": 12,
+          "prefix_width": 11,
+          "suffix_width": 1,
+          "kept_prefix_states": 35,
+          "kept_prefix_edges": 35,
+          "work": {
+            "internal_prefix_gates": 340,
+            "candidate_edges": 35,
+            "enumerated_prefix_states": 35
+          }
+        },
+        "horizon": 208012,
+        "allocated_circuit_nodes": 778,
+        "reachable_circuit_nodes": 46,
+        "constructor_work": {
+          "symbolic_products": 875,
+          "symbolic_alternatives": 0,
+          "matrix_products": 25
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 208012,
+        "modulus": 416025,
+        "reachable_circuit_nodes": 46,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 43,
+          "entry_additions": 0,
+          "evaluated_nodes": 46,
+          "peak_matrix_rows": 16
+        },
+        "count_residue": 1,
+        "duration_residue": 34,
+        "terminal_sign_residue": 416024
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 16,
+      "period": 466,
+      "epsilon": 0,
+      "pulses": 451,
+      "horizon": 35357670,
+      "construction": {
+        "prefix_graph": {
+          "width": 16,
+          "prefix_width": 15,
+          "suffix_width": 1,
+          "kept_prefix_states": 467,
+          "kept_prefix_edges": 467,
+          "work": {
+            "internal_prefix_gates": 6524,
+            "candidate_edges": 467,
+            "enumerated_prefix_states": 467
+          }
+        },
+        "horizon": 35357670,
+        "allocated_circuit_nodes": 14405,
+        "reachable_circuit_nodes": 95,
+        "constructor_work": {
+          "symbolic_products": 17746,
+          "symbolic_alternatives": 0,
+          "matrix_products": 38
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 35357670,
+        "modulus": 70715341,
+        "reachable_circuit_nodes": 95,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 97,
+          "entry_additions": 0,
+          "evaluated_nodes": 95,
+          "peak_matrix_rows": 36
+        },
+        "count_residue": 1,
+        "duration_residue": 466,
+        "terminal_sign_residue": 1
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    },
+    {
+      "status": "complete",
+      "width": 20,
+      "period": 470,
+      "epsilon": 1,
+      "pulses": 921,
+      "horizon": 6564120420,
+      "construction": {
+        "prefix_graph": {
+          "width": 20,
+          "prefix_width": 19,
+          "suffix_width": 1,
+          "kept_prefix_states": 471,
+          "kept_prefix_edges": 471,
+          "work": {
+            "internal_prefix_gates": 8460,
+            "candidate_edges": 471,
+            "enumerated_prefix_states": 471
+          }
+        },
+        "horizon": 6564120420,
+        "allocated_circuit_nodes": 16854,
+        "reachable_circuit_nodes": 84,
+        "constructor_work": {
+          "symbolic_products": 21195,
+          "symbolic_alternatives": 0,
+          "matrix_products": 45
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "horizon": 6564120420,
+        "modulus": 13128240841,
+        "reachable_circuit_nodes": 84,
+        "work": {
+          "letter_state_checks": 8,
+          "triple_products": 83,
+          "entry_additions": 0,
+          "evaluated_nodes": 84,
+          "peak_matrix_rows": 22
+        },
+        "count_residue": 1,
+        "duration_residue": 470,
+        "terminal_sign_residue": 13128240840
+      },
+      "method": "explicit uniform prefix baseline; no subexponential bound"
+    }
+  ],
+  "completed_profiles": 21,
+  "incomplete_profiles": 11,
+  "independent_validation_sweeps": 1069,
+  "independent_validation_gates": 16824,
+  "horizon_controls": [
+    {
+      "decoded": {
+        "status": "no_return_by_horizon",
+        "width": 4,
+        "horizon": 1
+      },
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 1,
+        "allocated_circuit_nodes": 7,
+        "reachable_circuit_nodes": 0,
+        "constructor_work": {
+          "symbolic_products": 12,
+          "symbolic_alternatives": 0,
+          "matrix_products": 1
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 1,
+        "modulus": 3,
+        "reachable_circuit_nodes": 0,
+        "work": {
+          "letter_state_checks": 0,
+          "triple_products": 0,
+          "entry_additions": 0,
+          "evaluated_nodes": 0,
+          "peak_matrix_rows": 0
+        },
+        "count_residue": 0,
+        "duration_residue": 0,
+        "terminal_sign_residue": 0
+      }
+    },
+    {
+      "decoded": {
+        "status": "no_return_by_horizon",
+        "width": 4,
+        "horizon": 5
+      },
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 5,
+        "allocated_circuit_nodes": 64,
+        "reachable_circuit_nodes": 0,
+        "constructor_work": {
+          "symbolic_products": 72,
+          "symbolic_alternatives": 0,
+          "matrix_products": 4
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 5,
+        "modulus": 11,
+        "reachable_circuit_nodes": 0,
+        "work": {
+          "letter_state_checks": 0,
+          "triple_products": 0,
+          "entry_additions": 0,
+          "evaluated_nodes": 0,
+          "peak_matrix_rows": 0
+        },
+        "count_residue": 0,
+        "duration_residue": 0,
+        "terminal_sign_residue": 0
+      }
+    },
+    {
+      "decoded": {
+        "status": "complete",
+        "width": 4,
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "horizon": 6
+      },
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 6,
+        "allocated_circuit_nodes": 70,
+        "reachable_circuit_nodes": 9,
+        "constructor_work": {
+          "symbolic_products": 80,
+          "symbolic_alternatives": 0,
+          "matrix_products": 4
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 6,
+        "modulus": 13,
+        "reachable_circuit_nodes": 9,
+        "work": {
+          "letter_state_checks": 20,
+          "triple_products": 8,
+          "entry_additions": 0,
+          "evaluated_nodes": 9,
+          "peak_matrix_rows": 25
+        },
+        "count_residue": 1,
+        "duration_residue": 6,
+        "terminal_sign_residue": 12
+      }
+    },
+    {
+      "decoded": {
+        "status": "complete",
+        "width": 4,
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "horizon": 7
+      },
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 7,
+        "allocated_circuit_nodes": 94,
+        "reachable_circuit_nodes": 11,
+        "constructor_work": {
+          "symbolic_products": 101,
+          "symbolic_alternatives": 2,
+          "matrix_products": 5
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 7,
+        "modulus": 15,
+        "reachable_circuit_nodes": 11,
+        "work": {
+          "letter_state_checks": 20,
+          "triple_products": 6,
+          "entry_additions": 0,
+          "evaluated_nodes": 11,
+          "peak_matrix_rows": 30
+        },
+        "count_residue": 1,
+        "duration_residue": 6,
+        "terminal_sign_residue": 14
+      }
+    },
+    {
+      "decoded": {
+        "status": "complete",
+        "width": 4,
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "horizon": 12
+      },
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 12,
+        "allocated_circuit_nodes": 191,
+        "reachable_circuit_nodes": 22,
+        "constructor_work": {
+          "symbolic_products": 178,
+          "symbolic_alternatives": 30,
+          "matrix_products": 5
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 12,
+        "modulus": 25,
+        "reachable_circuit_nodes": 22,
+        "work": {
+          "letter_state_checks": 25,
+          "triple_products": 19,
+          "entry_additions": 1,
+          "evaluated_nodes": 22,
+          "peak_matrix_rows": 45
+        },
+        "count_residue": 1,
+        "duration_residue": 6,
+        "terminal_sign_residue": 24
+      }
+    },
+    {
+      "decoded": {
+        "status": "complete",
+        "width": 4,
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "horizon": 1000000
+      },
+      "construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 1000000,
+        "allocated_circuit_nodes": 15789,
+        "reachable_circuit_nodes": 8778,
+        "constructor_work": {
+          "symbolic_products": 8720,
+          "symbolic_alternatives": 7131,
+          "matrix_products": 26
+        }
+      },
+      "contraction": {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "horizon": 1000000,
+        "modulus": 2000001,
+        "reachable_circuit_nodes": 8778,
+        "work": {
+          "letter_state_checks": 25,
+          "triple_products": 390,
+          "entry_additions": 125,
+          "evaluated_nodes": 8778,
+          "peak_matrix_rows": 510
+        },
+        "count_residue": 1,
+        "duration_residue": 6,
+        "terminal_sign_residue": 2000000
+      }
+    }
+  ],
+  "source_sha256": {
+    "root_return_circuits.py": "6862bc8ed8e502cce14edf8c3796e7b8c1c13a95be07670d666628dc5dc15e6b",
+    "root_return_audit.py": "64fec4535d61e0503bba1a44e1346be73deb3796627a07aa3f038a18ea8c628b",
+    "symbolic_suffix_counting.py": "21572812ccf016bf9c2844f5190a27a5e7a754fff615cf89ff3081195a86fcf3",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "The baseline enumerates an explicit uniform controlled-prefix automaton",
+    "Every enumerated prefix state and every circuit node is charged",
+    "With a one-cell suffix the prefix enumeration has exactly p_n+1 states",
+    "Completed outputs do not establish a subexponential construction bound",
+    "Capped constructions are incomplete and do not report periods",
+    "Generic circuit evaluation returns residues; decoding requires the stopped-prefix certificate",
+    "The remaining target is a small proved horizon-specific circuit constructor"
+  ]
+}
