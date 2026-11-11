@@ -1,0 +1,530 @@
+{
+  "binary_tree_controls": {
+    "depth": 3,
+    "leaves": 8,
+    "complete_tree_endomorphisms": 16384,
+    "noninjective_maps": 16256,
+    "initial_state_checks": 131072,
+    "eventual_period_histogram": {
+      "1": 55296,
+      "2": 65024,
+      "4": 10624,
+      "8": 128
+    },
+    "starts_with_positive_transient": 83840,
+    "constructed_leaf_images": 131072,
+    "image_bit_evaluations": 393216,
+    "orbit_table_lookups": 350976,
+    "prefix_profile_checks": 686592
+  },
+  "sharp_bounds": {
+    "supplied_periods": 256,
+    "independent_factor_dp_candidates": 32640,
+    "arithmetic_work": {
+      "trial_divisions": 1291,
+      "modular_powers": 0,
+      "subset_lcms": 0,
+      "partition_candidates": 0
+    },
+    "odometer_increments": 32896,
+    "prefix_successors_checked": 91344,
+    "snaperz_periods_discovered": 0
+  },
+  "shared_models": {
+    "star_controls": [
+      {
+        "width": 2,
+        "domain_states": 2,
+        "generator_table_entries": 4,
+        "construction_gates": 2,
+        "supplied_star_check": {
+          "compatible": true,
+          "distinct_codes": 2,
+          "marked_trie_maximum_branching": 2,
+          "checked_prefix_successors": 16
+        }
+      },
+      {
+        "width": 3,
+        "domain_states": 5,
+        "generator_table_entries": 10,
+        "construction_gates": 15,
+        "supplied_star_check": {
+          "compatible": true,
+          "distinct_codes": 5,
+          "marked_trie_maximum_branching": 5,
+          "checked_prefix_successors": 40
+        }
+      },
+      {
+        "width": 4,
+        "domain_states": 14,
+        "generator_table_entries": 28,
+        "construction_gates": 70,
+        "supplied_star_check": {
+          "compatible": true,
+          "distinct_codes": 14,
+          "marked_trie_maximum_branching": 14,
+          "checked_prefix_successors": 112
+        }
+      },
+      {
+        "width": 5,
+        "domain_states": 42,
+        "generator_table_entries": 84,
+        "construction_gates": 294,
+        "supplied_star_check": {
+          "compatible": true,
+          "distinct_codes": 42,
+          "marked_trie_maximum_branching": 42,
+          "checked_prefix_successors": 336
+        }
+      },
+      {
+        "width": 6,
+        "domain_states": 132,
+        "generator_table_entries": 264,
+        "construction_gates": 1188,
+        "supplied_star_check": {
+          "compatible": true,
+          "distinct_codes": 132,
+          "marked_trie_maximum_branching": 132,
+          "checked_prefix_successors": 1056
+        }
+      },
+      {
+        "width": 7,
+        "domain_states": 429,
+        "generator_table_entries": 858,
+        "construction_gates": 4719,
+        "supplied_star_check": {
+          "compatible": true,
+          "distinct_codes": 429,
+          "marked_trie_maximum_branching": 429,
+          "checked_prefix_successors": 3432
+        }
+      }
+    ],
+    "width_four_scope_control": {
+      "sweep_only": {
+        "compatible": true,
+        "distinct_codes": 14,
+        "marked_trie_maximum_branching": 5,
+        "checked_prefix_successors": 56
+      },
+      "full_and_tail": {
+        "compatible": false,
+        "generator": 1,
+        "level": 1,
+        "conflicting_states": [
+          1,
+          2
+        ],
+        "checked_prefix_successors": 73
+      },
+      "supplied_encodings": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "construction_gates": 70,
+      "orbit_table_lookups": 14
+    },
+    "arithmetic_shared_bounds": [
+      {
+        "width": 4,
+        "first_informative_split_at_least": 14,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 6,
+        "first_informative_split_at_least": 132,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 8,
+        "first_informative_split_at_least": 1430,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 10,
+        "first_informative_split_at_least": 16796,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 16,
+        "first_informative_split_at_least": 35357670,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 35,
+        "first_informative_split_at_least": 3116285494907301262,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 50,
+        "first_informative_split_at_least": 1978261657756160653623774456,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 69,
+        "first_informative_split_at_least": 337485502510215975556783793455058624700,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      },
+      {
+        "width": 256,
+        "first_informative_split_at_least": 1838728806050447178945542295919013188631170099776194095631629802153953581076132688111479765113051517392441367036708073775588228430597313880732554755142,
+        "primitivity_holds": true,
+        "canonical_orbit_sweeps": 0,
+        "scope": "one nonconstant depth-preserving prefix model for A and P on all C_n",
+        "arithmetic_bit_time_lower_bound": false
+      }
+    ]
+  },
+  "escapes": {
+    "asynchronous_binary_period": 5,
+    "prefix_code": [
+      "0",
+      "10",
+      "110",
+      "1110",
+      "1111"
+    ],
+    "finite_ray_prefixes": [
+      "000000000",
+      "1000000000",
+      "11000000000",
+      "111000000000",
+      "111100000000"
+    ],
+    "replacement_steps": 5,
+    "supplied_large_radix": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007,
+    "radix_bits": 333,
+    "large_radix_table_materialized": false,
+    "large_radix_increment_calls": 1,
+    "large_radix_is_a_computed_snaperz_period": false
+  },
+  "reused_evidence": [
+    {
+      "previous_audit": "results/free-word-period-obstruction.json",
+      "previous_audit_sha256": "4f514247dd999b48f475562a415ba85d1e73968ce1751114cd37319fac030502",
+      "previous_source_hashes_verified": 7,
+      "new_snaperz_orbit_sweeps": 0,
+      "supplied_canonical_controls": [
+        {
+          "width": 3,
+          "supplied_period": 5,
+          "previously_charged_physical_sweeps": 5,
+          "previously_charged_physical_gates": 10,
+          "hierarchy_bound": {
+            "period": 5,
+            "period_is_supplied": true,
+            "prime_factorization": [
+              [
+                5,
+                1
+              ]
+            ],
+            "minimum_peak_branching": 5,
+            "minimum_sum_nontrivial_ratios": 5,
+            "attaining_radices": [
+              5
+            ],
+            "factorization_work": {
+              "trial_divisions": 1,
+              "modular_powers": 0,
+              "subset_lcms": 0,
+              "partition_candidates": 0
+            },
+            "canonical_orbit_sweeps": 0,
+            "arithmetic_bit_time_lower_bound": false
+          }
+        },
+        {
+          "width": 4,
+          "supplied_period": 6,
+          "previously_charged_physical_sweeps": 6,
+          "previously_charged_physical_gates": 18,
+          "hierarchy_bound": {
+            "period": 6,
+            "period_is_supplied": true,
+            "prime_factorization": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "minimum_peak_branching": 3,
+            "minimum_sum_nontrivial_ratios": 5,
+            "attaining_radices": [
+              2,
+              3
+            ],
+            "factorization_work": {
+              "trial_divisions": 2,
+              "modular_powers": 0,
+              "subset_lcms": 0,
+              "partition_candidates": 0
+            },
+            "canonical_orbit_sweeps": 0,
+            "arithmetic_bit_time_lower_bound": false
+          }
+        },
+        {
+          "width": 16,
+          "supplied_period": 466,
+          "previously_charged_physical_sweeps": 466,
+          "previously_charged_physical_gates": 6990,
+          "hierarchy_bound": {
+            "period": 466,
+            "period_is_supplied": true,
+            "prime_factorization": [
+              [
+                2,
+                1
+              ],
+              [
+                233,
+                1
+              ]
+            ],
+            "minimum_peak_branching": 233,
+            "minimum_sum_nontrivial_ratios": 235,
+            "attaining_radices": [
+              2,
+              233
+            ],
+            "factorization_work": {
+              "trial_divisions": 9,
+              "modular_powers": 0,
+              "subset_lcms": 0,
+              "partition_candidates": 0
+            },
+            "canonical_orbit_sweeps": 0,
+            "arithmetic_bit_time_lower_bound": false
+          }
+        },
+        {
+          "width": 35,
+          "supplied_period": 201661,
+          "previously_charged_physical_sweeps": 201661,
+          "previously_charged_physical_gates": 6856474,
+          "hierarchy_bound": {
+            "period": 201661,
+            "period_is_supplied": true,
+            "prime_factorization": [
+              [
+                201661,
+                1
+              ]
+            ],
+            "minimum_peak_branching": 201661,
+            "minimum_sum_nontrivial_ratios": 201661,
+            "attaining_radices": [
+              201661
+            ],
+            "factorization_work": {
+              "trial_divisions": 225,
+              "modular_powers": 0,
+              "subset_lcms": 0,
+              "partition_candidates": 0
+            },
+            "canonical_orbit_sweeps": 0,
+            "arithmetic_bit_time_lower_bound": false
+          }
+        },
+        {
+          "width": 50,
+          "supplied_period": 439822,
+          "previously_charged_physical_sweeps": 439822,
+          "previously_charged_physical_gates": 21551278,
+          "hierarchy_bound": {
+            "period": 439822,
+            "period_is_supplied": true,
+            "prime_factorization": [
+              [
+                2,
+                1
+              ],
+              [
+                219911,
+                1
+              ]
+            ],
+            "minimum_peak_branching": 219911,
+            "minimum_sum_nontrivial_ratios": 219913,
+            "attaining_radices": [
+              2,
+              219911
+            ],
+            "factorization_work": {
+              "trial_divisions": 235,
+              "modular_powers": 0,
+              "subset_lcms": 0,
+              "partition_candidates": 0
+            },
+            "canonical_orbit_sweeps": 0,
+            "arithmetic_bit_time_lower_bound": false
+          }
+        },
+        {
+          "width": 69,
+          "supplied_period": 1125011,
+          "previously_charged_physical_sweeps": 1125011,
+          "previously_charged_physical_gates": 76500748,
+          "hierarchy_bound": {
+            "period": 1125011,
+            "period_is_supplied": true,
+            "prime_factorization": [
+              [
+                353,
+                1
+              ],
+              [
+                3187,
+                1
+              ]
+            ],
+            "minimum_peak_branching": 3187,
+            "minimum_sum_nontrivial_ratios": 3540,
+            "attaining_radices": [
+              353,
+              3187
+            ],
+            "factorization_work": {
+              "trial_divisions": 178,
+              "modular_powers": 0,
+              "subset_lcms": 0,
+              "partition_candidates": 0
+            },
+            "canonical_orbit_sweeps": 0,
+            "arithmetic_bit_time_lower_bound": false
+          }
+        }
+      ]
+    },
+    {
+      "previous_audit": "results/sweep-tail-group.json",
+      "previous_audit_sha256": "7e2f41dc03b49f9a7aed84ad39c4b678b42a8f351556012a407d68ba690414be",
+      "previous_source_hashes_verified": 7,
+      "new_snaperz_orbit_sweeps": 0,
+      "previous_primitivity_pair_checks": 618,
+      "previous_primitivity_generator_edges": 404424,
+      "uses_alternating_containment": false
+    }
+  ],
+  "source_sha256": {
+    "hierarchical_clock_models.py": "b3dd3cfd0f62896bcc666ecf334ac176640e43d1ebc70f593c7ed48a748659c7",
+    "hierarchical_clock_audit.py": "061ba66646b948aaf102f37db314ed72d82812bff5c9dd8b8f6f7b9edccde6e6",
+    "test_hierarchical_clock_models.py": "363b7f21571aa172b855818aaa228f6cc84d2932b82b0962c49ddd85263a1bb4",
+    "hierarchical-clock-models.md": "1527b464b30383713d97800108128565a870a34fab86b4d1d7c2ec2a56bfa297",
+    "sweep-tail-group.md": "2b5c1f4d58cc9bf47fd6e1625600cf2f590c8524d46941cbd18beb05a89e5d53",
+    "sweep_tail_group.py": "a2392efa1c924fd6fc80b62c1776b34b86f8104fe1fb54abbc2253638939d82b",
+    "gate_group.py": "ef21ae1f4a9f0826b1469126ab96332e7ebac7d2d8c6b6b0a871a791a8cd4c90",
+    "free_word_period.py": "0e94db76b5ba67b38b553f7fdfa2ae3881fe536e12642101ff35b221824cc579",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "Shared full-domain and canonical-only models have different bounds.",
+    "Depth and prefix preservation are essential assumptions.",
+    "The first informative branch may itself have a succinct arithmetic rule.",
+    "No asymptotic lower bound on prime divisors of p_n is proved.",
+    "Supplied periods and orbit codes are not efficient Snaperz constructors.",
+    "No subexponential counter or general counting lower bound follows."
+  ]
+}

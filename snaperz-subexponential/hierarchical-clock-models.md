@@ -150,6 +150,12 @@ the single-orbit result does not rule out all binary tree representations
 or asynchronous transducers. The earlier transducer-power work still
 needs a separate evaluation bound; this example does not supply one.
 
+There is also a concrete full-domain scope control at width four. The
+three A-cycles have lengths 6, 5, and 3. Giving each its own mixed-radix
+phase produces a five-branch hierarchy for A alone on all fourteen
+states. The same codes fail prefix compatibility for P. The shared
+bound is fourteen, rather than five; it must not be applied to A alone.
+
 ## 5. Research decision
 
 Do not search for a shared small-radix hierarchy for A and P, or score a
@@ -165,12 +171,19 @@ counting objective remains open.
 
 ## Verification
 
-The implementation certifies necessary branching for supplied periods,
+The [implementation](hierarchical_clock_models.py) certifies necessary branching for supplied periods,
 checks prefix-period profiles, and implements the sharp odometer controls.
 It does not construct a Snaperz phase encoder. The audit exhausts all
-binary depth-three tree endomorphisms, including noninjective maps and
+16,384 binary depth-three tree endomorphisms, including noninjective maps and
 transients, checks explicit shared Catalan stars, and verifies the
 asynchronous five-cycle escape. Prior canonical and primitivity evidence
 is reused with its source hashes checked, rather than replaying large
 orbits. The proof above covers arbitrary depths and widths; these finite
 checks audit the implementation and scope.
+
+Reproduce the six focused tests and the charged audit with:
+
+```sh
+python -m unittest test_hierarchical_clock_models
+python hierarchical_clock_audit.py results/hierarchical-clock-models.json
+```

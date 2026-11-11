@@ -330,6 +330,19 @@ models, arithmetic, and reused period certificates. No interaction rule
 or accelerated return constructor is obtained. Close this variant too;
 guarded, state-dependent transformations remain a separate question.
 
+The [fixed-hierarchy test](hierarchical-clock-models.md) addresses a
+nonlinear tree model: encoded paths whose prefixes update autonomously.
+A shared nonconstant A/P model on all C_n must have C_n children at its
+first informative split, at every n>=2. Arbitrary depth and noninjective
+tree endomorphisms do not help; the proof uses existing primitivity.
+For a canonical-only cycle, only the largest-prime-factor branching bound
+follows. Both bounds are sharp in their stated representation models.
+Six tests and an [audit](results/hierarchical-clock-models.json) cover
+all 16,384 binary depth-three endomorphisms, sharp odometers, and a
+five-branch A-only model that fails for P at width four. Changing prefix
+depths or using arithmetic on a large radix escapes the hypothesis.
+No lower bound on general tree algorithms or canonical counting follows.
+
 The next [tree-cancellation test](split-return-product.md) identifies
 K=A^-1 F as a return map of two independent ordinary sweeps, where F is
 the leading-one return. First-prime splitting preserves the endpoint,

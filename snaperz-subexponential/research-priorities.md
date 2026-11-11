@@ -530,6 +530,32 @@ width-42 computation. Close noninvertible fixed-word variants too;
 neither another alphabet optimization nor a larger supplied-period
 audit is a constructive continuation.
 
+The [fixed-hierarchy result](hierarchical-clock-models.md) closes the
+proposal to support A and P by nonlinear updates of a common small-branch
+tree. Every prefix gives an invariant equivalence relation; primitivity
+forces the first informative level to distinguish all C_n states under
+one parent. Thus branching is at least C_n for every n>=2, even at
+unbounded depth and with globally noninjective updates. This is a new
+corollary of the existing primitivity theorem, not a new group theorem.
+
+Keep its scope explicit. On one canonical cycle, branching need only
+accommodate every prime divisor of p_n; no asymptotic prime-factor bound
+is known. Supplied mixed-radix odometers attain that condition. At width
+four, A alone has an exact five-branch hierarchy on all fourteen states,
+whereas the shared bound is fourteen. A binary prefix-replacement
+five-cycle changes depths and escapes the interface. Large-radix
+arithmetic can also be succinct, so the branching bound is not a general
+bit-complexity lower bound.
+
+Six tests and exhaustive controls of all 16,384 binary depth-three
+endomorphisms verify the implementation and scope; prior periods and
+primitivity checks are reused with their hashes checked. Do not spend
+another cycle optimizing fixed hierarchical codes or extending these
+representation obstructions. A productive tree continuation must actually
+reshape the representation or specialize to the canonical schedule and
+construct a long return without reading its interior states. No such
+constructor was obtained in this attempt.
+
 The [split-return calculation](split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.
