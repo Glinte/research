@@ -1,0 +1,5422 @@
+{
+  "finite_domains": [
+    {
+      "width": 2,
+      "states": 2,
+      "mean_levels": 1,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 2,
+      "maximum_mean": "5/2",
+      "maximum_mean_states": 2,
+      "upper_equality_states": 0,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 2,
+        "gate_evaluations": 2,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "mean_levels": 2,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 2,
+      "maximum_mean": "3",
+      "maximum_mean_states": 3,
+      "upper_equality_states": 0,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 5,
+        "injection_sweeps": 8,
+        "gate_evaluations": 21,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "mean_levels": 5,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 2,
+      "maximum_mean": "7/2",
+      "maximum_mean_states": 2,
+      "upper_equality_states": 0,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 14,
+        "injection_sweeps": 27,
+        "gate_evaluations": 109,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "mean_levels": 7,
+      "minimum_mean": "8/3",
+      "minimum_mean_states": 12,
+      "maximum_mean": "4",
+      "maximum_mean_states": 1,
+      "upper_equality_states": 1,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 42,
+        "injection_sweeps": 89,
+        "gate_evaluations": 482,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "mean_levels": 13,
+      "minimum_mean": "8/3",
+      "minimum_mean_states": 6,
+      "maximum_mean": "13/3",
+      "maximum_mean_states": 3,
+      "upper_equality_states": 3,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 132,
+        "injection_sweeps": 296,
+        "gate_evaluations": 2008,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "mean_levels": 27,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 2,
+      "maximum_mean": "14/3",
+      "maximum_mean_states": 6,
+      "upper_equality_states": 6,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 429,
+        "injection_sweeps": 1000,
+        "gate_evaluations": 8145,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "mean_levels": 49,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 4,
+      "maximum_mean": "5",
+      "maximum_mean_states": 10,
+      "upper_equality_states": 10,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 1430,
+        "injection_sweeps": 3431,
+        "gate_evaluations": 32597,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "mean_levels": 91,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 6,
+      "maximum_mean": "16/3",
+      "maximum_mean_states": 15,
+      "upper_equality_states": 15,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 4862,
+        "injection_sweeps": 11933,
+        "gate_evaluations": 129498,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "mean_levels": 182,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 16,
+      "maximum_mean": "17/3",
+      "maximum_mean_states": 18,
+      "upper_equality_states": 18,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 16796,
+        "injection_sweeps": 41989,
+        "gate_evaluations": 512269,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 11,
+      "states": 58786,
+      "mean_levels": 383,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 48,
+      "maximum_mean": "6",
+      "maximum_mean_states": 19,
+      "upper_equality_states": 19,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 58786,
+        "injection_sweeps": 149225,
+        "gate_evaluations": 2021324,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 12,
+      "states": 208012,
+      "mean_levels": 846,
+      "minimum_mean": "5/2",
+      "minimum_mean_states": 142,
+      "maximum_mean": "19/3",
+      "maximum_mean_states": 18,
+      "upper_equality_states": 18,
+      "table_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 208012,
+        "injection_sweeps": 534887,
+        "gate_evaluations": 7963877,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    }
+  ],
+  "full_domain_work": {
+    "enumerated_states": 290510,
+    "checked_static_cocycle_equations": 290510,
+    "table_gates": 10670332
+  },
+  "extremal_certificate": [
+    {
+      "parameters": [
+        0,
+        0,
+        0
+      ],
+      "input": [
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 5
+    },
+    {
+      "parameters": [
+        0,
+        0,
+        1
+      ],
+      "input": [
+        3,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 6
+    },
+    {
+      "parameters": [
+        0,
+        0,
+        2
+      ],
+      "input": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 7
+    },
+    {
+      "parameters": [
+        0,
+        0,
+        3
+      ],
+      "input": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 8
+    },
+    {
+      "parameters": [
+        0,
+        0,
+        4
+      ],
+      "input": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 9
+    },
+    {
+      "parameters": [
+        0,
+        1,
+        0
+      ],
+      "input": [
+        3,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 6
+    },
+    {
+      "parameters": [
+        0,
+        1,
+        1
+      ],
+      "input": [
+        3,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 7
+    },
+    {
+      "parameters": [
+        0,
+        1,
+        2
+      ],
+      "input": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 8
+    },
+    {
+      "parameters": [
+        0,
+        1,
+        3
+      ],
+      "input": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 9
+    },
+    {
+      "parameters": [
+        0,
+        1,
+        4
+      ],
+      "input": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 10
+    },
+    {
+      "parameters": [
+        0,
+        2,
+        0
+      ],
+      "input": [
+        3,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 7
+    },
+    {
+      "parameters": [
+        0,
+        2,
+        1
+      ],
+      "input": [
+        3,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 8
+    },
+    {
+      "parameters": [
+        0,
+        2,
+        2
+      ],
+      "input": [
+        3,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 9
+    },
+    {
+      "parameters": [
+        0,
+        2,
+        3
+      ],
+      "input": [
+        3,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 10
+    },
+    {
+      "parameters": [
+        0,
+        2,
+        4
+      ],
+      "input": [
+        3,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 11
+    },
+    {
+      "parameters": [
+        0,
+        3,
+        0
+      ],
+      "input": [
+        3,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 8
+    },
+    {
+      "parameters": [
+        0,
+        3,
+        1
+      ],
+      "input": [
+        3,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 9
+    },
+    {
+      "parameters": [
+        0,
+        3,
+        2
+      ],
+      "input": [
+        3,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 10
+    },
+    {
+      "parameters": [
+        0,
+        3,
+        3
+      ],
+      "input": [
+        3,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 11
+    },
+    {
+      "parameters": [
+        0,
+        3,
+        4
+      ],
+      "input": [
+        3,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 12
+    },
+    {
+      "parameters": [
+        0,
+        4,
+        0
+      ],
+      "input": [
+        3,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 9
+    },
+    {
+      "parameters": [
+        0,
+        4,
+        1
+      ],
+      "input": [
+        3,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 10
+    },
+    {
+      "parameters": [
+        0,
+        4,
+        2
+      ],
+      "input": [
+        3,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 11
+    },
+    {
+      "parameters": [
+        0,
+        4,
+        3
+      ],
+      "input": [
+        3,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 12
+    },
+    {
+      "parameters": [
+        0,
+        4,
+        4
+      ],
+      "input": [
+        3,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 4,
+      "width": 13
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        0
+      ],
+      "input": [
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 6
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        1
+      ],
+      "input": [
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 7
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        2
+      ],
+      "input": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 8
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        3
+      ],
+      "input": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 9
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        4
+      ],
+      "input": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 10
+    },
+    {
+      "parameters": [
+        1,
+        1,
+        0
+      ],
+      "input": [
+        4,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 7
+    },
+    {
+      "parameters": [
+        1,
+        1,
+        1
+      ],
+      "input": [
+        4,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 8
+    },
+    {
+      "parameters": [
+        1,
+        1,
+        2
+      ],
+      "input": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 9
+    },
+    {
+      "parameters": [
+        1,
+        1,
+        3
+      ],
+      "input": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 10
+    },
+    {
+      "parameters": [
+        1,
+        1,
+        4
+      ],
+      "input": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 11
+    },
+    {
+      "parameters": [
+        1,
+        2,
+        0
+      ],
+      "input": [
+        4,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 8
+    },
+    {
+      "parameters": [
+        1,
+        2,
+        1
+      ],
+      "input": [
+        4,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 9
+    },
+    {
+      "parameters": [
+        1,
+        2,
+        2
+      ],
+      "input": [
+        4,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 10
+    },
+    {
+      "parameters": [
+        1,
+        2,
+        3
+      ],
+      "input": [
+        4,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 11
+    },
+    {
+      "parameters": [
+        1,
+        2,
+        4
+      ],
+      "input": [
+        4,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 12
+    },
+    {
+      "parameters": [
+        1,
+        3,
+        0
+      ],
+      "input": [
+        4,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 9
+    },
+    {
+      "parameters": [
+        1,
+        3,
+        1
+      ],
+      "input": [
+        4,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 10
+    },
+    {
+      "parameters": [
+        1,
+        3,
+        2
+      ],
+      "input": [
+        4,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 11
+    },
+    {
+      "parameters": [
+        1,
+        3,
+        3
+      ],
+      "input": [
+        4,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 12
+    },
+    {
+      "parameters": [
+        1,
+        3,
+        4
+      ],
+      "input": [
+        4,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 13
+    },
+    {
+      "parameters": [
+        1,
+        4,
+        0
+      ],
+      "input": [
+        4,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 10
+    },
+    {
+      "parameters": [
+        1,
+        4,
+        1
+      ],
+      "input": [
+        4,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 11
+    },
+    {
+      "parameters": [
+        1,
+        4,
+        2
+      ],
+      "input": [
+        4,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 12
+    },
+    {
+      "parameters": [
+        1,
+        4,
+        3
+      ],
+      "input": [
+        4,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 13
+    },
+    {
+      "parameters": [
+        1,
+        4,
+        4
+      ],
+      "input": [
+        4,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 5,
+      "width": 14
+    },
+    {
+      "parameters": [
+        2,
+        0,
+        0
+      ],
+      "input": [
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 7
+    },
+    {
+      "parameters": [
+        2,
+        0,
+        1
+      ],
+      "input": [
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 8
+    },
+    {
+      "parameters": [
+        2,
+        0,
+        2
+      ],
+      "input": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 9
+    },
+    {
+      "parameters": [
+        2,
+        0,
+        3
+      ],
+      "input": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 10
+    },
+    {
+      "parameters": [
+        2,
+        0,
+        4
+      ],
+      "input": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 11
+    },
+    {
+      "parameters": [
+        2,
+        1,
+        0
+      ],
+      "input": [
+        5,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 8
+    },
+    {
+      "parameters": [
+        2,
+        1,
+        1
+      ],
+      "input": [
+        5,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 9
+    },
+    {
+      "parameters": [
+        2,
+        1,
+        2
+      ],
+      "input": [
+        5,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 10
+    },
+    {
+      "parameters": [
+        2,
+        1,
+        3
+      ],
+      "input": [
+        5,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 11
+    },
+    {
+      "parameters": [
+        2,
+        1,
+        4
+      ],
+      "input": [
+        5,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 12
+    },
+    {
+      "parameters": [
+        2,
+        2,
+        0
+      ],
+      "input": [
+        5,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 9
+    },
+    {
+      "parameters": [
+        2,
+        2,
+        1
+      ],
+      "input": [
+        5,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 10
+    },
+    {
+      "parameters": [
+        2,
+        2,
+        2
+      ],
+      "input": [
+        5,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 11
+    },
+    {
+      "parameters": [
+        2,
+        2,
+        3
+      ],
+      "input": [
+        5,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 12
+    },
+    {
+      "parameters": [
+        2,
+        2,
+        4
+      ],
+      "input": [
+        5,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 13
+    },
+    {
+      "parameters": [
+        2,
+        3,
+        0
+      ],
+      "input": [
+        5,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 10
+    },
+    {
+      "parameters": [
+        2,
+        3,
+        1
+      ],
+      "input": [
+        5,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 11
+    },
+    {
+      "parameters": [
+        2,
+        3,
+        2
+      ],
+      "input": [
+        5,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 12
+    },
+    {
+      "parameters": [
+        2,
+        3,
+        3
+      ],
+      "input": [
+        5,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 13
+    },
+    {
+      "parameters": [
+        2,
+        3,
+        4
+      ],
+      "input": [
+        5,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 14
+    },
+    {
+      "parameters": [
+        2,
+        4,
+        0
+      ],
+      "input": [
+        5,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 11
+    },
+    {
+      "parameters": [
+        2,
+        4,
+        1
+      ],
+      "input": [
+        5,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 12
+    },
+    {
+      "parameters": [
+        2,
+        4,
+        2
+      ],
+      "input": [
+        5,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 13
+    },
+    {
+      "parameters": [
+        2,
+        4,
+        3
+      ],
+      "input": [
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 14
+    },
+    {
+      "parameters": [
+        2,
+        4,
+        4
+      ],
+      "input": [
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 6,
+      "width": 15
+    },
+    {
+      "parameters": [
+        3,
+        0,
+        0
+      ],
+      "input": [
+        6,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 8
+    },
+    {
+      "parameters": [
+        3,
+        0,
+        1
+      ],
+      "input": [
+        6,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 9
+    },
+    {
+      "parameters": [
+        3,
+        0,
+        2
+      ],
+      "input": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 10
+    },
+    {
+      "parameters": [
+        3,
+        0,
+        3
+      ],
+      "input": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 11
+    },
+    {
+      "parameters": [
+        3,
+        0,
+        4
+      ],
+      "input": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 12
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        0
+      ],
+      "input": [
+        6,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 9
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        1
+      ],
+      "input": [
+        6,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 10
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        2
+      ],
+      "input": [
+        6,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 11
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        3
+      ],
+      "input": [
+        6,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 12
+    },
+    {
+      "parameters": [
+        3,
+        1,
+        4
+      ],
+      "input": [
+        6,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 13
+    },
+    {
+      "parameters": [
+        3,
+        2,
+        0
+      ],
+      "input": [
+        6,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 10
+    },
+    {
+      "parameters": [
+        3,
+        2,
+        1
+      ],
+      "input": [
+        6,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 11
+    },
+    {
+      "parameters": [
+        3,
+        2,
+        2
+      ],
+      "input": [
+        6,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 12
+    },
+    {
+      "parameters": [
+        3,
+        2,
+        3
+      ],
+      "input": [
+        6,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 13
+    },
+    {
+      "parameters": [
+        3,
+        2,
+        4
+      ],
+      "input": [
+        6,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 14
+    },
+    {
+      "parameters": [
+        3,
+        3,
+        0
+      ],
+      "input": [
+        6,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 11
+    },
+    {
+      "parameters": [
+        3,
+        3,
+        1
+      ],
+      "input": [
+        6,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 12
+    },
+    {
+      "parameters": [
+        3,
+        3,
+        2
+      ],
+      "input": [
+        6,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 13
+    },
+    {
+      "parameters": [
+        3,
+        3,
+        3
+      ],
+      "input": [
+        6,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 14
+    },
+    {
+      "parameters": [
+        3,
+        3,
+        4
+      ],
+      "input": [
+        6,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 15
+    },
+    {
+      "parameters": [
+        3,
+        4,
+        0
+      ],
+      "input": [
+        6,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 12
+    },
+    {
+      "parameters": [
+        3,
+        4,
+        1
+      ],
+      "input": [
+        6,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 13
+    },
+    {
+      "parameters": [
+        3,
+        4,
+        2
+      ],
+      "input": [
+        6,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 14
+    },
+    {
+      "parameters": [
+        3,
+        4,
+        3
+      ],
+      "input": [
+        6,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 15
+    },
+    {
+      "parameters": [
+        3,
+        4,
+        4
+      ],
+      "input": [
+        6,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 7,
+      "width": 16
+    },
+    {
+      "parameters": [
+        4,
+        0,
+        0
+      ],
+      "input": [
+        7,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 9
+    },
+    {
+      "parameters": [
+        4,
+        0,
+        1
+      ],
+      "input": [
+        7,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 10
+    },
+    {
+      "parameters": [
+        4,
+        0,
+        2
+      ],
+      "input": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 11
+    },
+    {
+      "parameters": [
+        4,
+        0,
+        3
+      ],
+      "input": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 12
+    },
+    {
+      "parameters": [
+        4,
+        0,
+        4
+      ],
+      "input": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        3,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 13
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        0
+      ],
+      "input": [
+        7,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 10
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        1
+      ],
+      "input": [
+        7,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 11
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        2
+      ],
+      "input": [
+        7,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 12
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        3
+      ],
+      "input": [
+        7,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 13
+    },
+    {
+      "parameters": [
+        4,
+        1,
+        4
+      ],
+      "input": [
+        7,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        4,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 14
+    },
+    {
+      "parameters": [
+        4,
+        2,
+        0
+      ],
+      "input": [
+        7,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 11
+    },
+    {
+      "parameters": [
+        4,
+        2,
+        1
+      ],
+      "input": [
+        7,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 12
+    },
+    {
+      "parameters": [
+        4,
+        2,
+        2
+      ],
+      "input": [
+        7,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 13
+    },
+    {
+      "parameters": [
+        4,
+        2,
+        3
+      ],
+      "input": [
+        7,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 14
+    },
+    {
+      "parameters": [
+        4,
+        2,
+        4
+      ],
+      "input": [
+        7,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 15
+    },
+    {
+      "parameters": [
+        4,
+        3,
+        0
+      ],
+      "input": [
+        7,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 12
+    },
+    {
+      "parameters": [
+        4,
+        3,
+        1
+      ],
+      "input": [
+        7,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 13
+    },
+    {
+      "parameters": [
+        4,
+        3,
+        2
+      ],
+      "input": [
+        7,
+        1,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 14
+    },
+    {
+      "parameters": [
+        4,
+        3,
+        3
+      ],
+      "input": [
+        7,
+        1,
+        4,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 15
+    },
+    {
+      "parameters": [
+        4,
+        3,
+        4
+      ],
+      "input": [
+        7,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        6,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 16
+    },
+    {
+      "parameters": [
+        4,
+        4,
+        0
+      ],
+      "input": [
+        7,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 13
+    },
+    {
+      "parameters": [
+        4,
+        4,
+        1
+      ],
+      "input": [
+        7,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 14
+    },
+    {
+      "parameters": [
+        4,
+        4,
+        2
+      ],
+      "input": [
+        7,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 15
+    },
+    {
+      "parameters": [
+        4,
+        4,
+        3
+      ],
+      "input": [
+        7,
+        1,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 16
+    },
+    {
+      "parameters": [
+        4,
+        4,
+        4
+      ],
+      "input": [
+        7,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output": [
+        7,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clock": 8,
+      "width": 17
+    }
+  ],
+  "lower_prefix_certificate": {
+    "physical_cycle": [
+      [
+        1,
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        4,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        3,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    "period": 5,
+    "section_phases": [
+      0,
+      2
+    ],
+    "section_prefixes": [
+      [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        3,
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "return_clocks": [
+      2,
+      3
+    ]
+  },
+  "canonical_profiles": [
+    {
+      "lower_width": 17,
+      "physical_width": 18,
+      "return_steps": 112,
+      "physical_period": 468,
+      "mean_clock": "117/28",
+      "upper_defect_sum": 1284,
+      "lower_defect_sum": 376,
+      "zero_upper_defect_states": 2,
+      "orbit_sha256": "77e4fad85a072ace52603ad4bd3af6537fa638ffa4e362903e28bbe77e1b5895",
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 112,
+        "injection_sweeps": 355,
+        "gate_evaluations": 7360,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "reference_sweeps": 468,
+      "reference_gates": 7956
+    },
+    {
+      "lower_width": 31,
+      "physical_width": 32,
+      "return_steps": 1568,
+      "physical_period": 6590,
+      "mean_clock": "3295/784",
+      "upper_defect_sum": 39814,
+      "lower_defect_sum": 5340,
+      "zero_upper_defect_states": 2,
+      "orbit_sha256": "173df041af6d2de3ea5e647300cb51449e888283f15ce17d2a32bedd0be63a5d",
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 1568,
+        "injection_sweeps": 5021,
+        "gate_evaluations": 196102,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "reference_sweeps": 6590,
+      "reference_gates": 204290
+    },
+    {
+      "lower_width": 49,
+      "physical_width": 50,
+      "return_steps": 104832,
+      "physical_period": 439822,
+      "mean_clock": "219911/52416",
+      "upper_defect_sum": 4551126,
+      "lower_defect_sum": 355484,
+      "zero_upper_defect_states": 2,
+      "orbit_sha256": "50fb196fb92c9d1b573a04b42cb120df8fbc0bc1dd27fa000d7c9eedbca2b3b6",
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 104832,
+        "injection_sweeps": 334989,
+        "gate_evaluations": 21006576,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "reference_sweeps": 439822,
+      "reference_gates": 21551278
+    }
+  ],
+  "minimum_mean_period_aliases": [
+    {
+      "width": 13,
+      "tail_period": 3,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      "return_period": 6,
+      "physical_period": 15,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 6,
+        "injection_sweeps": 9,
+        "gate_evaluations": 174,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 13,
+      "tail_period": 4,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "return_period": 8,
+      "physical_period": 20,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 8,
+        "injection_sweeps": 12,
+        "gate_evaluations": 232,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 14,
+      "tail_period": 3,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      "return_period": 6,
+      "physical_period": 15,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 6,
+        "injection_sweeps": 9,
+        "gate_evaluations": 189,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 14,
+      "tail_period": 4,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "return_period": 8,
+      "physical_period": 20,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 8,
+        "injection_sweeps": 12,
+        "gate_evaluations": 252,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 15,
+      "tail_period": 3,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "return_period": 6,
+      "physical_period": 15,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 6,
+        "injection_sweeps": 9,
+        "gate_evaluations": 204,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 15,
+      "tail_period": 4,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "return_period": 8,
+      "physical_period": 20,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 8,
+        "injection_sweeps": 12,
+        "gate_evaluations": 272,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 20,
+      "tail_period": 3,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "return_period": 6,
+      "physical_period": 15,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 6,
+        "injection_sweeps": 9,
+        "gate_evaluations": 279,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 20,
+      "tail_period": 4,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "return_period": 8,
+      "physical_period": 20,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 8,
+        "injection_sweeps": 12,
+        "gate_evaluations": 372,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 38,
+      "tail_period": 3,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "return_period": 6,
+      "physical_period": 15,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 6,
+        "injection_sweeps": 9,
+        "gate_evaluations": 549,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 38,
+      "tail_period": 4,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "return_period": 8,
+      "physical_period": 20,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 8,
+        "injection_sweeps": 12,
+        "gate_evaluations": 732,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 71,
+      "tail_period": 3,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "return_period": 6,
+      "physical_period": 15,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 6,
+        "injection_sweeps": 9,
+        "gate_evaluations": 1044,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    },
+    {
+      "width": 71,
+      "tail_period": 4,
+      "input": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "return_period": 8,
+      "physical_period": 20,
+      "clocks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "return_work": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 8,
+        "injection_sweeps": 12,
+        "gate_evaluations": 1392,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      }
+    }
+  ],
+  "caps": {
+    "return_steps": 200000,
+    "physical_sweeps": 1000000
+  },
+  "scope": [
+    "uniform inequalities and equality classification have a separate algebraic proof",
+    "the physical period still requires an unknown canonical return count and defect sum",
+    "all finite mean labels and canonical checks pay for full traversals",
+    "these identities do not establish a subexponential algorithm or a counting lower bound"
+  ],
+  "source_sha256": {
+    "checkpoint_clock_average.py": "e62766b65d373d1c1835a690a727d749a8efec75692c0cb80005d8d418821c41",
+    "checkpoint_clock_average_audit.py": "88e733803d9c35283849cb0fc9e7638ec6c1348e7ab299c514d18f5654fe2af2",
+    "recursive_invariant_obstruction.py": "ff8aa503426f85a8eff32a529c355b4e8b61979f11c5de6c9ee5c4a79f99200c",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "potential_factor.py": "f96642571cb293b59b384ff0a90f3dbefd342f4f7531a122653dccb48aab2339",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
+    "modular_invariant_obstruction.py": "510b9ca54b527db1a262a38a391589e04e256a4bc29d409598d48c67e57aea12"
+  }
+}

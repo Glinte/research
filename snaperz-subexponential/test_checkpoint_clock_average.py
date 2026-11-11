@@ -3,9 +3,11 @@ from fractions import Fraction
 
 from checkpoint_clock_average import (
     bounded_template_certificate, clock_defects, extremal_parameters,
-    extremal_states, first_zero, next_head, template,
+    extremal_states, first_zero, next_head, template, lower_prefix_certificate,
+    LOWER_PREFIX, LOWER_PARTNER,
 )
 from recursive_invariant_obstruction import leading_one_return
+from modular_invariant_obstruction import tiled_cycle_seed
 from snaperz import states, sweep
 
 
@@ -90,6 +92,38 @@ class CheckpointClockAverageTests(unittest.TestCase):
             clock_defects((0,2))
         with self.assertRaises(ValueError):
             template(0,1,0)
+
+    def test_minimum_mean_family_carries_unrestricted_tail_dynamics(self):
+        self.assertEqual(lower_prefix_certificate()['period'],5)
+        for m in range(7):
+            tails = [()] if m==0 else states(m)
+            for tail in tails:
+                y = tail
+                for _ in range(2):
+                    y = sweep(y)
+                first,clock = leading_one_return(LOWER_PREFIX+tail)
+                self.assertEqual((first,clock),(LOWER_PARTNER+y,2))
+                for _ in range(3):
+                    y = sweep(y)
+                second,clock = leading_one_return(first)
+                self.assertEqual((second,clock),(LOWER_PREFIX+y,3))
+                self.assertEqual(clock_defects(first)['lower_defect'],0)
+                self.assertEqual(clock_defects(second)['lower_defect'],0)
+
+    def test_identical_minimum_clock_streams_have_different_periods(self):
+        for m in (6,7,8,13,31,64):
+            for tail_period in (3,4):
+                x = initial = LOWER_PREFIX+tiled_cycle_seed(m,tail_period)
+                orbit,clocks = [],[]
+                for _ in range(2*tail_period):
+                    self.assertNotIn(x,orbit)
+                    orbit.append(x)
+                    self.assertEqual(clock_defects(x)['lower_defect'],0)
+                    x,duration = leading_one_return(x)
+                    clocks.append(duration)
+                self.assertEqual(x,initial)
+                self.assertEqual(clocks,[2,3]*tail_period)
+                self.assertEqual(sum(clocks),5*tail_period)
 
 
 if __name__=='__main__':

@@ -8,6 +8,11 @@ from itertools import product
 
 from recursive_invariant_obstruction import leading_one_return
 from sixteen_section import is_catalan
+from snaperz import sweep
+
+
+LOWER_PREFIX = (1,2,0,3,0,1,0)
+LOWER_PARTNER = (2,0,3,1,0,1,0)
 
 
 def first_zero(state):
@@ -73,3 +78,18 @@ def bounded_template_certificate():
         rows.append({'parameters':(u,v,w),'input':x,'output':y,
                      'clock':duration,'width':len(x)})
     return rows
+
+
+def lower_prefix_certificate():
+    """A terminal-zero physical 5-cycle lifts the minimum mean to all tails."""
+    initial = state = (1,)+LOWER_PREFIX
+    cycle = []
+    for _ in range(5):
+        cycle.append(state)
+        assert is_catalan(state) and state[-1]==0
+        state = sweep(state)
+    assert state==initial and len(set(cycle))==5
+    assert cycle[2]==(1,)+LOWER_PARTNER
+    assert [i for i,x in enumerate(cycle) if x[0]==1]==[0,2]
+    return {'physical_cycle':cycle,'period':5,'section_phases':[0,2],
+            'section_prefixes':[LOWER_PREFIX,LOWER_PARTNER],'return_clocks':[2,3]}
