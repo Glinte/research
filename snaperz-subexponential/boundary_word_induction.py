@@ -242,6 +242,29 @@ class Evaluator:
         return boundary_encode(output, following_mode), duration
 
 
+def locate_midpoint(evaluator, layers, cycle, total):
+    if any(weight <= 0 for _, weight in cycle):
+        raise ValueError("monotone physical access requires positive return weights")
+    remaining = total//2
+    for state, duration in cycle:
+        if remaining < duration:
+            break
+        remaining -= duration
+    for layer in reversed(layers):
+        if layer["source_steps"] == 2:
+            following, first_weight = evaluator.execute(layer["first"], state)
+            if not 0 < first_weight < duration:
+                raise ValueError("nonpositive source-step clock")
+            if remaining >= first_weight:
+                remaining -= first_weight
+                duration -= first_weight
+                state = boundary_encode(following, 1)
+                continue
+            duration = first_weight
+        state = boundary_encode(state, 0)
+    return {"source_state": state, "remaining_time": remaining}
+
+
 def count_word(word, dimension, base_width=4, midpoint=False, max_states=100000):
     """Count a supplied word's primitive root cycle and natural clock.
 
@@ -287,31 +310,18 @@ def count_word(word, dimension, base_width=4, midpoint=False, max_states=100000)
     iterations = len(cycle)
     for layer in layers:
         iterations *= layer["source_steps"]
-    located = None
+    located, midpoint_failure = None, None
+    midpoint_status = "not_requested" if not midpoint else "no_positive_even_clock"
     if midpoint and total > 0 and total % 2 == 0:
-        if any(weight <= 0 for _, weight in cycle):
-            raise ValueError("monotone physical access requires positive return weights")
-        remaining = total//2
-        for state, duration in cycle:
-            if remaining < duration:
-                break
-            remaining -= duration
-        for layer in reversed(layers):
-            if layer["source_steps"] == 2:
-                following, first_weight = evaluator.execute(layer["first"], state)
-                if not 0 < first_weight < duration:
-                    raise ValueError("nonpositive source-step clock")
-                if remaining >= first_weight:
-                    remaining -= first_weight
-                    duration -= first_weight
-                    state = boundary_encode(following, 1)
-                    continue
-                duration = first_weight
-            state = boundary_encode(state, 0)
-        located = {"source_state": state, "remaining_time": remaining}
+        try:
+            located = locate_midpoint(evaluator, layers, cycle, total)
+            midpoint_status = "exact"
+        except Unsupported as error:
+            midpoint_status, midpoint_failure = "unsupported_boundary_access", str(error)
     return {"status": "exact_word_cycle", "source_iterations": iterations,
             "weighted_period": total, "residual_dimension": residual_dimension,
             "base_cycle_steps": len(cycle), "midpoint_edge": located, "layers": layers,
+            "midpoint_status": midpoint_status, "midpoint_failure": midpoint_failure,
             "compiler_statistics": evaluator.stats,
             "table_statistics": {n: engine.stats for n, engine in evaluator.tables.items()}}
 
@@ -333,6 +343,9 @@ def canonical_count(width, removed=1, base_width=4, max_states=100000):
     if result["status"] != "exact_word_cycle":
         return result
     period, physical, work = result["weighted_period"], None, work_ledger()
+    if period % 2 == 0 and result["midpoint_edge"] is None:
+        result.update(status="canonical_midpoint_unsupported", period=period)
+        return result
     if result["midpoint_edge"] is not None:
         edge = result["midpoint_edge"]
         state, remaining = edge["source_state"], edge["remaining_time"]

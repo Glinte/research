@@ -162,6 +162,25 @@ class BoundaryWordTests(unittest.TestCase):
         self.assertEqual(result["midpoint_edge"],
                          {"source_state": state, "remaining_time": target-elapsed})
 
+    def test_period_success_does_not_silently_assert_midpoint_access(self):
+        word = (Op("P", 2), Op("E"), Op("P", -1))
+        result = count_word(word, 6, base_width=3, midpoint=True)
+        self.assertEqual(result["status"], "exact_word_cycle")
+        self.assertEqual(result["midpoint_status"], "unsupported_boundary_access")
+        self.assertIsNone(result["midpoint_edge"])
+        root = state = (6, 0, 0, 0, 0, 0)
+        elapsed = steps = 0
+        while True:
+            state, clock = direct(word, state)
+            self.assertGreater(clock, 0)
+            elapsed += clock
+            steps += 1
+            if state == root:
+                break
+        self.assertEqual(result["weighted_period"], elapsed)
+        self.assertEqual(result["source_iterations"], steps)
+        self.assertEqual(elapsed % 2, 0)
+
     def test_large_binary_powers_are_charged_at_small_base(self):
         exponent = 10**100+3
         result = count_word(lift_word((Op("A", exponent),)), 4, base_width=3)
