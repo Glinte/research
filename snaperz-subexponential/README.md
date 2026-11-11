@@ -106,6 +106,15 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [seven-cell nested channel](seven-cell-nested-channel.md) gives an
+exact first entrance to a section with only two large tail coordinates.
+One division removes both an unbounded controller lap and an unbounded
+number of such laps. Its explicit family has elapsed time
+9r^3+40r^2+9r+25 and terminal-one count 5r^2+4, with a directly constructed
+endpoint. Five tests include an unbounded symbolic proof and 525 literal
+first entrances. This handles one arbitrary-mass seven-cell family;
+coverage of the other seven-cell returns and growing width remains open.
+
 The [six-cell interval counter](six-cell-interval-counter.md) now computes
 the primitive period and terminal-one count of every six-cell state in
 polynomial work in binary mass. It constructs the induced interval map
@@ -125,9 +134,9 @@ The [six-cell arithmetic section](six-cell-arithmetic-section.md) compresses
 unbounded passages into exact endpoints, clocks and terminal-one counts.
 A 741-box proof reduces the remaining six-cell dynamics to a section with
 one free integer at fixed mass, plus smaller systems and short cycles.
-Its counter uses O(M polylog(M)) work; a residue-refined interval map with
-affine weights is the next route to faster orbit counting. This does not
-yet yield a polynomial-in-log(M) counter or a growing-width result.
+Its original counter uses O(M polylog(M)) work; the completed interval
+integration above replaces that section loop with polynomial work in
+log(M+2). Neither result settles growing width.
 Its [audit](results/six-cell-arithmetic-section.json) covers 1947792 states,
 53116 cycles and 232841 first passages, plus 741 binary box controls and
 four section returns with 2000-bit clocks. All 26 related tests and eleven

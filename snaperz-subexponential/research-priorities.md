@@ -339,6 +339,28 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: a nested seven-cell channel
+
+The [seven-cell passage theorem](seven-cell-nested-channel.md) removes
+two unbounded levels of repetition in one exact first-entrance calculation.
+For X(q,A,C)=(1,1,2,3,4q,A,C), q>=5, A>=14, C>=7, put
+j=floor((A-14)/5) and M=4q+A+C+7. The first entrance to head one with
+four tail coordinates <=6 has clock j[q(M+12)+5]+4q+(A-5j)+11,
+terminal count 5qj+4 and an explicit endpoint with only two large cells.
+A finite symbolic certificate proves normal eight-return shifts, a
+ten-return wrap and the final eight-return exit, including absence of
+earlier section visits. This yields cubic-time passages evaluated using
+one division and bounded binary arithmetic.
+
+The initial bounded exploration was incomplete: increasing its threshold
+and depth revealed longer controller loops rather than a finite complete
+classification. The useful next action is to find further parameterized
+controller identities and establish coverage, not to equate the finite
+probe with a seven-cell theorem. This family is not claimed canonically
+reachable at growing width. Fixed-width seven remains unsolved. Any
+interval integration must also account for higher-degree clock weights;
+the affine implementation alone does not do that.
+
 ## Constructive continuation: affine interval-orbit sums
 
 The [affine-weight extension](affine-interval-orbits.md) is now proved and
@@ -352,9 +374,9 @@ marker selection, plus a coarse component filter for a requested orbit.
 Five tests check complete small single-pairing domains, 2000 arbitrary
 systems against explicit orbit sums, signed weights and residue folds.
 Large controls use a 5001-bit interval, gcd mergers, reflections and a
-500-stage Fibonacci rotation. The pending construction is the actual
-six-cell interval compiler and its paid integration; no growing-width
-canonical counting bound follows yet.
+500-stage Fibonacci rotation. The six-cell interval compiler and its paid
+integration are now complete; no growing-width canonical counting bound
+follows yet.
 
 ## Constructive continuation: one-parameter six-cell return section
 
