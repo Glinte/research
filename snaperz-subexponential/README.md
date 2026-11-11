@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [surplus-one factorization](surplus-profiles.md) supplies an exact
+power transformation inside whole native color-one blocks. The first
+prefix height one beyond the first cell is permanent; completing that
+overfull prefix with a zero yields two smaller ordinary power problems.
+The saved width-34 request splits into widths 24 and 10. Across the three
+hard codes, literal gates fall by 12.2% and selected operations by 9.5%;
+both complete width-50 counter policies save about 10% of selected work.
+Twenty-one tests and the matched audit pass. Both width-69 attempts
+remain capped, with worse outer progress for the balanced policy. A
+separate constant-overhead embedding shows that the remaining no-split
+class can still carry arbitrary even-sector dynamics. Higher surplus
+cuts or a different core transformation remain to be constructed.
+
 The [hard-query audit and permanent-cut theorem](query-costs-and-barriers.md)
 identify the main cost of the three saved erasure jobs: 74--80% of literal
 gate work lies in power queries longer than 100 sweeps, commonly the

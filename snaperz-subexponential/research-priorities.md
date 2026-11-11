@@ -16,7 +16,57 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: permanent color-one cuts in the costly foreign powers
+## Current result: a surplus cut reduces actual hard power computations
+
+The [surplus-profile transformation](surplus-profiles.md) goes beyond
+balanced-prefix recursion. In a whole color-one block inside an even
+sector, H_2>=2 throughout the cycle. Height propagation then makes the
+first cut m>=2 with H_m=1 permanent, with a zero coordinate at that cut.
+It is odd. Writing x=q||y||0 with |q|=m gives the exact all-time identity
+
+    A^t(x) = A^t(q||0)[:-1] || A^t(y) || 0.
+
+Both factors are ordinary Catalan states in the corresponding even
+sectors. If m<n-1 their widths are smaller and sum to n. The outer
+terminal count is zero and the singleton marker, when present, deletes
+at time one. The new ingredient relative to the preceding analytic
+prefix kernels is an unbalanced inactive cut; neither factor needs a
+supplied period or a recognized waveform.
+
+This transformation has real coverage on the saved hard jobs. Their
+gate work falls from 13957944 to 12259599 and selected operations from
+58906834 to 53326948. The width-50 code supplies most of that saving;
+recognition costs slightly outweigh the gate saving on the other two.
+The complete width-50 counters use 49874404 versus 55468332 selected
+operations with largest cuts, and 46925010 versus 52564732 with balanced
+cuts. All completed outputs agree with independent references.
+
+The matched audit covers the same full small domains, 35 canonical
+attempts, hard codes, and huge-power controls as the baseline. Twenty-one
+tests pass with related suites. Both width-69 attempts remain capped:
+largest cuts hit 200000 records at outer clock 68; balanced cuts hit
+300 million selected operations at outer clock 73359. The latter's
+baseline reached 439841 before its record cap. The split does not give
+a uniform speedup and its extra recursive construction can be harmful.
+
+The no-split case m=n-1 remains substantial. Two explicit surplus-two
+silent buffers of width eight and primitive periods 16 and 18 embed
+every native ordinary trajectory as Q||x||00, at width n+10, in a whole
+color-one block with no proper surplus-one cut. For native even period p,
+gcd(lcm(16,p),lcm(18,p))=p; the 18-buffer's specified inner terminal parity
+also preserves epsilon. This is a reduction, not a lower bound, and
+endpoint powering is not silently identified with period finding.
+
+Next concrete test: determine whether the existing four-cell invariant
+can certify higher permanent height floors on the remaining costly
+cores, hence inactive cuts with greater surplus. A valid extension must
+derive its floor at every phase and reconstruct exact ordinary factors;
+finite observed zero columns do not suffice. Keep the current split as
+a verified transformation. Do not assume the remaining no-split class
+is easy, increase census/cap budgets without a new mechanism, or claim
+the current finite savings establish a subexponential recurrence.
+
+## Previous result: permanent color-one cuts in the costly foreign powers
 
 The [query-cost audit](query-costs-and-barriers.md) attributes every
 baseline operation to its owning recursive query, subtracting direct
