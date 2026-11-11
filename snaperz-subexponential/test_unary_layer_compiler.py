@@ -55,6 +55,11 @@ class LayerCompilerTests(unittest.TestCase):
         self.assertEqual(compiler.layers[-1].preperiod, 2)
         self.assertEqual(trace('0110', ('N',) * 4, 20).preperiod, 1)
 
+    def test_readout_uses_adjusted_flush_states(self):
+        compiler = LayerCompiler('10', 2)
+        self.assertEqual(compiler.configuration(1), ('R', 'T'))
+        self.assertEqual(compiler.ordinary(1).terminal_visits, 2)
+
     def test_previous_uniform_certificates(self):
         for time in (1, 3, 9, 23, 475):
             compiler, reference = LayerCompiler('10', time), discover(time, 100)

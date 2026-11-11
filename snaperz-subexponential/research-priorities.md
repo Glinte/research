@@ -16,7 +16,52 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest structure: dyadic spatial periods and resolved first residuals
+## Latest construction: output-aware layers with full ordinary readout
+
+The [layer compiler](unary-layer-compiler.md) closes the emitted-word
+interface for repeated binary inputs. At each temporal layer it feeds
+the previous prefix and loop as shared binary grammars, discovers a
+cycle on at most four local states, and constructs the next prefix and
+loop. Its aligned preperiod may be conservative; its period is primitive.
+No full input-copy configuration orbit is enumerated. Every grammar
+node, cached response, layer, and query is charged and capped.
+
+For a Catalan block D, neutral layers, and arbitrary binary-supplied
+copy count q, it computes G^t(D^q) and A^t(D^q) as compressed endpoints.
+Finite-word flushing also gives the exact terminal count: count R
+among adjusted layer states after earlier terminal outputs have arrived.
+Counting raw R states is wrong, already for one cell and two sweeps.
+The ordinary endpoint, elapsed time, and parity therefore all survive.
+D=(1) gives actual canonical O_n intervals and, using the known
+n-1-step expansion, corresponding root intervals at every width.
+
+Cold construction at time 9907 on the 24-cell block uses 61416 nodes
+and 371463 selected operations, compared with 29721 dispatches plus
+1424520 binary transitions for the old compiler. On all ones at the
+same time it uses 245154 nodes and 1293784 operations, versus 4755360
+dispatches and 8998736 transitions. These are heterogeneous counts,
+not a runtime or memory theorem. The enormous-width ordinary queries
+are charged too; the all-one time-9907 query adds almost 100000 nodes.
+
+All 24 related tests and 9408 independent physical interval comparisons
+pass. Charged scalar periods through width 24 serve as supplied-period
+controls, not a claimed period-discovery algorithm. Given the width-50
+time 439822, a 50000-node uniform compiler stops after 4027 completed
+layers. It returns no power at the requested time. The method still
+constructs every temporal layer and has no polynomial grammar bound.
+This uniform failure is not an impossibility theorem for width-specific
+algorithms.
+
+The next required advance is a genuine temporal transformation on the
+constructed prefix/loop family, including its boundary state and adjusted
+flush readout. Larger caches or substituting a supplied full period do
+not remove the missing clock construction. A bounded probe found no
+repeated (period, loop-state, literal loop-word) key in the first 9907
+all-one layers, so an immediate bulk-cycle shortcut is not supported by
+that range. Do not keep lengthening that search without a new structural
+reason. The global canonical counting goal remains active and unmet.
+
+## Previous structure: dyadic spatial periods and resolved first residuals
 
 The [cascade theorem](unary-dyadic-periods.md) proves that every repeated
 binary input induces a unary configuration walk with period 2^k,

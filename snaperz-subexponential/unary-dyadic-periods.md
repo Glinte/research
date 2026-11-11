@@ -142,6 +142,12 @@ spatial certificates. A useful further algorithm would have to build
 or compose the needed long-time certificate without work proportional
 to its time, while preserving the actual boundary data.
 
+The subsequent [layer compiler](unary-layer-compiler.md) retains emitted
+words as shared grammars and constructs each new layer using at most
+four local states. It also restores the ordinary endpoint and terminal
+count by exact finite-word flushing. Its actual grammar growth is
+charged, and its temporal loop still has one step per supplied sweep.
+
 ## 5. Verification
 
 The [saved audit](results/unary-dyadic-periods.json) includes the entire

@@ -18,6 +18,15 @@ and terminal-one parity. In particular D=(1) gives intervals on the
 actual canonical orbit through O_q, rather than only an erasure model.
 The empty-input count is zero.
 
+For n>=2, the known root expansion gives a direct canonical corollary:
+
+    A_n^(n-1+t)(R_n) = A_n^t(O_n),
+    terminal visits during that interval = 1 + visits from (1).
+
+Thus a binary-supplied enormous width also gives a compressed ordinary
+root interval after its initial expansion. This does not identify the
+first return to the root.
+
 Construction still adds t layers and charges every allocated grammar
 node. There is no proved polynomial bound on that grammar size, no
 logarithmic-time power construction, and no discovery of the canonical
@@ -166,3 +175,74 @@ the ordinary clock and parity readout intact, and without enumerating
 the full unary orbit. A further temporal transformation must act on
 this constructed state or a richer parameterized family while keeping
 its construction cost controlled.
+
+## 5. Construction measurements and independent verification
+
+The [charged audit](results/unary-layer-compiler.json) compares cold
+construction with the earlier whole-configuration unary walk. Both
+methods construct the result; no loop or emitted word is supplied free.
+
+| Input block / time | New grammar nodes | New selected operations | Old layer dispatches | Old binary transitions |
+| --- | ---: | ---: | ---: | ---: |
+| (1) / 23 | 133 | 906 | 368 | 736 |
+| (1) / 475 | 2195 | 14119 | 30400 | 60296 |
+| (1) / 9907 | 245154 | 1293784 | 4755360 | 8998736 |
+| (1,2,0) / 81 | 518 | 3375 | 648 | 3888 |
+| D_3, width 24 / 9907 | 61416 | 371463 | 29721 | 1424520 |
+
+These are different operation types, not a universal runtime ratio.
+Grammar nodes also carry metadata and memo tables, so smaller work
+counts do not by themselves prove smaller memory usage. All allocated
+nodes, including unreachable intermediates, remain charged.
+
+Each compiled case answers both ordinary and erasure queries at
+q=10^100+17. For example, the 475-step all-one interval has exactly
+436 terminal visits; the ordinary endpoint has q cells. Construction
+uses 14119 selected operations, and the two huge queries plus first/last
+coordinate controls add 11870 operations and 579 nodes. The 9907-step
+all-one queries add 576836 operations and 99689 nodes: query-time
+output construction is not assumed cheap. The width-24 block's huge
+ordinary interval has nine terminal visits, while its erasure endpoint
+has width 24q-12, agreeing with the earlier prefix/tail theorem.
+
+The audit checks 9408 physical intervals: every Catalan block through
+width six, six copy counts, and eight times. It separately compares
+raw outputs with the old unary certificates, and uses independent
+scalar gates for ordinary endpoints, erasure endpoints, and visits.
+For each enormous query, an independent finite-width input at the
+same proved cascade phase checks the count and first/last coordinates.
+This uses periodicity of the entire configuration, including the
+finite-word flush, rather than assuming that raw-output equality
+determines ordinary readout.
+
+At all widths 1--24, charged scalar traversal supplies the actual
+canonical period. Feeding that time to the new compiler returns O_n
+and the same complete terminal count. Its parity gives epsilon_n for
+n>=2; width one retains its known exception. These are supplied-period
+controls, not period discovery by the compiler.
+
+The hard control is explicit. Given time 439822, the known width-50
+period, a cold uniform compiler with a 50000-node cap completes only
+4027 layers before exhausting that cap. It returns no requested power
+or count. The aligned loop at this partial depth has period 32 and
+start 64, but that does not certify the missing 435795 layers. This
+also builds more than a width-specialized calculation would require;
+the failure is not a lower bound for all specialized methods.
+
+Seven new tests and the related monoid, all-one and binary-sweep suites
+give 24 passing tests. The audit's independent work totals 231039
+ordinary sweeps and 21793768 gates, 151403 erasure sweeps and 19847154
+gates, plus 9250 sweeps and 177684 gates to discover the small canonical
+control periods. Construction and query work are recorded separately,
+with ten source/fixture hashes. No long-time or subexponential conclusion is
+inferred from the successful fixed-time controls.
+
+A separately charged probe materializes the short bulk loops of the
+9907-layer all-one construction. All (period, loop-state, loop-word)
+keys are distinct in that range. This supplies no immediate temporal
+cycle to reuse; it is a finite control, not a general no-cycle theorem.
+
+```sh
+python -m unittest test_unary_layer_compiler test_unary_dyadic test_all_one_erasure test_binary_sweep_transducer
+python unary_layer_audit.py
+```

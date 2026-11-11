@@ -3,7 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [dyadic spatial-period theorem](unary-dyadic-periods.md) proves
+The latest [output-aware layer compiler](unary-layer-compiler.md) constructs
+repeated-input sweep powers without enumerating the complete unary orbit.
+Each new layer inspects at most four local states and carries its emitted
+words in a charged shared grammar. Queries return erasure endpoints and,
+after exact flushing, ordinary endpoints, elapsed time, and terminal-one
+counts. The all-one input gives actual canonical intervals at arbitrary
+width, including widths supplied in binary. All 24 related tests and
+9408 physical interval controls pass. Grammar growth and the explicit
+temporal layer loop remain: even a supplied width-50 period hits the
+50000-node cap after 4027 of 439822 layers. No complete counting speedup
+or subexponential bound is claimed.
+
+The preceding [dyadic spatial-period theorem](unary-dyadic-periods.md) proves
 that a depth-t sweep cascade driven by any repeated binary block has
 eventual input-copy period dividing 2^t. A complete 63-map monoid
 certificate and an induction give at most 5*2^(t-1)-1 configurations
