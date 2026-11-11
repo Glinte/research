@@ -13,6 +13,16 @@ prefix events. The exact clock ledger still excludes an asymptotic gain
 from uncached delegation alone. A small suffix catalogue does not bound
 the event cache; no subexponential complexity claim follows.
 
+A subsequent [steady-input clock encoding](forced-clock-latch.md) makes
+the construction issue exact. Append one cell and inject one unit before
+each inverse sweep: its eventual value is one plus the original wait.
+For erodible inputs, the entire driven system eventually has only its
+first coordinate growing. The frozen suffix is an injective deletion-gap
+code, but constructing it by traversal still pays for those gaps. The
+largest saved wait takes 293548 driven steps to capture 293547. A cheap
+constructor for these constants remains open; the eventual straight-line
+form alone supplies no counting acceleration or closed-orbit conjugacy.
+
 The preceding [invariant-learning pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
 trains on complete erodible cycles with both known colors fixed. Its
 learned score still varies substantially within held-out cycles, and

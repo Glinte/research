@@ -45,6 +45,25 @@ enumerating them. The original long clock is now independently computed
 by another exact mechanism, but its subexponential evaluation remains
 unresolved. Full-state conditional arithmetic remains open.
 
+The [steady-input reduction](forced-clock-latch.md) now gives a precise
+test for another proposed simplification. Under unit right input before
+each inverse sweep, an appended positive cell has value
+`b+min(t,tau_0(u))`. Its eventual constant therefore contains the entire
+original waiting time. Every erodible input eventually has a straight-line
+driven trajectory with an injective frozen deletion-gap suffix; obtaining
+that suffix is still a first-hit computation. The literal largest-job
+capture uses 293548 steps for the 293547-step wait. All normal forms and
+core identities were independently checked through width nine.
+
+Do not treat constant forcing, a compact eventual form, or an observed
+plateau as a cheap constructor. Computing its final coordinate at the
+binary-encoded horizon C_n in subexponential total work would solve the
+scalar query, so this remains a valid target if an independent arithmetic
+method appears. The construction only reduces the clock query; it does
+not transport the closed period and midpoint to the driven system. The
+bounded homogeneous-timer probe likewise supplies no general affine
+clock rule or reason for a larger parameter sweep.
+
 The [invariant pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
 has now executed the proposed multi-trajectory experiment. It fixes
 erodibility and both known colors, uses complete cycles, and penalizes

@@ -1,0 +1,818 @@
+{
+  "small_normal_forms": [
+    {
+      "width": 1,
+      "states": 1,
+      "core_counts": {
+        "0": 1
+      },
+      "distinct_erodible_frozen_tails": 1,
+      "max_transient": 0
+    },
+    {
+      "width": 2,
+      "states": 2,
+      "core_counts": {
+        "0": 2
+      },
+      "distinct_erodible_frozen_tails": 2,
+      "max_transient": 1
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "core_counts": {
+        "0": 5
+      },
+      "distinct_erodible_frozen_tails": 5,
+      "max_transient": 4
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "core_counts": {
+        "0": 11,
+        "4": 3
+      },
+      "distinct_erodible_frozen_tails": 11,
+      "max_transient": 5
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "core_counts": {
+        "0": 29,
+        "4": 3,
+        "5": 10
+      },
+      "distinct_erodible_frozen_tails": 29,
+      "max_transient": 12
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "core_counts": {
+        "0": 71,
+        "6": 45,
+        "4": 6,
+        "5": 10
+      },
+      "distinct_erodible_frozen_tails": 71,
+      "max_transient": 17
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "core_counts": {
+        "0": 193,
+        "6": 45,
+        "7": 156,
+        "4": 15,
+        "5": 20
+      },
+      "distinct_erodible_frozen_tails": 193,
+      "max_transient": 30
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "core_counts": {
+        "0": 558,
+        "8": 543,
+        "6": 90,
+        "7": 156,
+        "4": 33,
+        "5": 50
+      },
+      "distinct_erodible_frozen_tails": 558,
+      "max_transient": 71
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "core_counts": {
+        "0": 1574,
+        "8": 543,
+        "9": 2011,
+        "6": 225,
+        "7": 312,
+        "4": 87,
+        "5": 110
+      },
+      "distinct_erodible_frozen_tails": 1574,
+      "max_transient": 99
+    }
+  ],
+  "normal_form_construction_work": {
+    "peak_search_states": 136,
+    "peak_search_coordinates": 1224,
+    "inverse_sweeps": 174831,
+    "inverse_gates": 1229756
+  },
+  "independent_validation_work": {
+    "normal_form_state_comparisons": 277090,
+    "forced_sweeps": 322737,
+    "forced_gates": 2827866,
+    "decode_forward_sweeps": 50888,
+    "decode_forward_gates": 302945
+  },
+  "forward_core_classification_work": {
+    "stored_states": 6918,
+    "literal_sweeps": 6917,
+    "literal_gate_evaluations": 52362
+  },
+  "source_sha256": "c4f48b2c36eb2f308049148ffcbea548357f4d5204149fbc9a7b9c841f6816fc",
+  "normalization_work": {
+    "inverse_sweeps": 23,
+    "inverse_gates": 1127
+  },
+  "saved_clock_jobs": [
+    {
+      "index": 0,
+      "normalized_input": [
+        2,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        4,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_clock": 293547,
+      "reference_work": {
+        "inverse_sweeps": 293547,
+        "inverse_gates": 14383803
+      },
+      "reference_seconds": 0.917509239006904,
+      "capture": {
+        "clock": 293547,
+        "captured_value": 293548,
+        "work": {
+          "forced_sweeps": 293548,
+          "forced_gates": 14677400
+        }
+      },
+      "capture_seconds": 0.986342539996258
+    },
+    {
+      "index": 1,
+      "normalized_input": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_clock": 1393,
+      "reference_work": {
+        "inverse_sweeps": 1393,
+        "inverse_gates": 68257
+      },
+      "reference_seconds": 0.004310040007112548,
+      "capture": {
+        "clock": 1393,
+        "captured_value": 1394,
+        "work": {
+          "forced_sweeps": 1394,
+          "forced_gates": 69700
+        }
+      },
+      "capture_seconds": 0.004693970986409113
+    },
+    {
+      "index": 2,
+      "normalized_input": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_clock": 1393,
+      "reference_work": {
+        "inverse_sweeps": 1393,
+        "inverse_gates": 68257
+      },
+      "reference_seconds": 0.004388155997730792,
+      "capture": {
+        "clock": 1393,
+        "captured_value": 1394,
+        "work": {
+          "forced_sweeps": 1394,
+          "forced_gates": 69700
+        }
+      },
+      "capture_seconds": 0.0046412619994953275
+    }
+  ],
+  "homogeneous_timer_probe": [
+    {
+      "root_parts": [
+        2,
+        2
+      ],
+      "records": [
+        {
+          "trailing_ones": 3,
+          "clock": 13,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 4,
+          "clock": 15,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 5,
+          "clock": 17,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 6,
+          "clock": 19,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 7,
+          "clock": 21,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 8,
+          "clock": 23,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 9,
+          "clock": 25,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 10,
+          "clock": 27,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 11,
+          "clock": 29,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 12,
+          "clock": 31,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 13,
+          "clock": 33,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 14,
+          "clock": 35,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 15,
+          "clock": 37,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 16,
+          "clock": 39,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 17,
+          "clock": 41,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 18,
+          "clock": 43,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 19,
+          "clock": 45,
+          "status": "verified",
+          "excess_over_2L": 7
+        },
+        {
+          "trailing_ones": 20,
+          "clock": 47,
+          "status": "verified",
+          "excess_over_2L": 7
+        }
+      ]
+    },
+    {
+      "root_parts": [
+        3,
+        2
+      ],
+      "records": [
+        {
+          "trailing_ones": 3,
+          "clock": 17,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 4,
+          "clock": 19,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 5,
+          "clock": 21,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 6,
+          "clock": 23,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 7,
+          "clock": 25,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 8,
+          "clock": 27,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 9,
+          "clock": 29,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 10,
+          "clock": 31,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 11,
+          "clock": 33,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 12,
+          "clock": 35,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 13,
+          "clock": 37,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 14,
+          "clock": 39,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 15,
+          "clock": 41,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 16,
+          "clock": 43,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 17,
+          "clock": 45,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 18,
+          "clock": 47,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 19,
+          "clock": 49,
+          "status": "verified",
+          "excess_over_2L": 11
+        },
+        {
+          "trailing_ones": 20,
+          "clock": 51,
+          "status": "verified",
+          "excess_over_2L": 11
+        }
+      ]
+    },
+    {
+      "root_parts": [
+        2,
+        3
+      ],
+      "records": [
+        {
+          "trailing_ones": 3,
+          "clock": 4,
+          "status": "verified",
+          "excess_over_2L": -2
+        },
+        {
+          "trailing_ones": 4,
+          "clock": 23,
+          "status": "verified",
+          "excess_over_2L": 15
+        },
+        {
+          "trailing_ones": 5,
+          "clock": 29,
+          "status": "verified",
+          "excess_over_2L": 19
+        },
+        {
+          "trailing_ones": 6,
+          "clock": 92,
+          "status": "verified",
+          "excess_over_2L": 80
+        },
+        {
+          "trailing_ones": 7,
+          "clock": 16,
+          "status": "verified",
+          "excess_over_2L": 2
+        },
+        {
+          "trailing_ones": 8,
+          "clock": 45,
+          "status": "verified",
+          "excess_over_2L": 29
+        },
+        {
+          "trailing_ones": 9,
+          "clock": 182,
+          "status": "verified",
+          "excess_over_2L": 164
+        },
+        {
+          "trailing_ones": 10,
+          "clock": 159,
+          "status": "verified",
+          "excess_over_2L": 139
+        },
+        {
+          "trailing_ones": 11,
+          "clock": 196,
+          "status": "verified",
+          "excess_over_2L": 174
+        },
+        {
+          "trailing_ones": 12,
+          "clock": 803,
+          "status": "verified",
+          "excess_over_2L": 779
+        },
+        {
+          "trailing_ones": 13,
+          "clock": 1856,
+          "status": "verified",
+          "excess_over_2L": 1830
+        },
+        {
+          "trailing_ones": 14,
+          "clock": 1019,
+          "status": "verified",
+          "excess_over_2L": 991
+        },
+        {
+          "trailing_ones": 15,
+          "clock": 1280,
+          "status": "verified",
+          "excess_over_2L": 1250
+        },
+        {
+          "trailing_ones": 16,
+          "clock": 1002,
+          "status": "verified",
+          "excess_over_2L": 970
+        },
+        {
+          "trailing_ones": 17,
+          "clock": 1908,
+          "status": "verified",
+          "excess_over_2L": 1874
+        },
+        {
+          "trailing_ones": 18,
+          "clock": 5415,
+          "status": "verified",
+          "excess_over_2L": 5379
+        },
+        {
+          "trailing_ones": 19,
+          "clock": 16621,
+          "status": "verified",
+          "excess_over_2L": 16583
+        },
+        {
+          "trailing_ones": 20,
+          "clock": 7697,
+          "status": "verified",
+          "excess_over_2L": 7657
+        }
+      ]
+    },
+    {
+      "root_parts": [
+        4,
+        2
+      ],
+      "records": [
+        {
+          "trailing_ones": 3,
+          "clock": 23,
+          "status": "verified",
+          "excess_over_2L": 17
+        },
+        {
+          "trailing_ones": 4,
+          "clock": 26,
+          "status": "verified",
+          "excess_over_2L": 18
+        },
+        {
+          "trailing_ones": 5,
+          "clock": 52,
+          "status": "verified",
+          "excess_over_2L": 42
+        },
+        {
+          "trailing_ones": 6,
+          "clock": 85,
+          "status": "verified",
+          "excess_over_2L": 73
+        },
+        {
+          "trailing_ones": 7,
+          "clock": 344,
+          "status": "verified",
+          "excess_over_2L": 330
+        },
+        {
+          "trailing_ones": 8,
+          "clock": 122,
+          "status": "verified",
+          "excess_over_2L": 106
+        },
+        {
+          "trailing_ones": 9,
+          "clock": 228,
+          "status": "verified",
+          "excess_over_2L": 210
+        },
+        {
+          "trailing_ones": 10,
+          "clock": 313,
+          "status": "verified",
+          "excess_over_2L": 293
+        },
+        {
+          "trailing_ones": 11,
+          "clock": 467,
+          "status": "verified",
+          "excess_over_2L": 445
+        },
+        {
+          "trailing_ones": 12,
+          "clock": 1166,
+          "status": "verified",
+          "excess_over_2L": 1142
+        },
+        {
+          "trailing_ones": 13,
+          "clock": 759,
+          "status": "verified",
+          "excess_over_2L": 733
+        },
+        {
+          "trailing_ones": 14,
+          "clock": 1113,
+          "status": "verified",
+          "excess_over_2L": 1085
+        },
+        {
+          "trailing_ones": 15,
+          "clock": 313,
+          "status": "verified",
+          "excess_over_2L": 283
+        },
+        {
+          "trailing_ones": 16,
+          "clock": 7448,
+          "status": "verified",
+          "excess_over_2L": 7416
+        },
+        {
+          "trailing_ones": 17,
+          "clock": 1809,
+          "status": "verified",
+          "excess_over_2L": 1775
+        },
+        {
+          "trailing_ones": 18,
+          "clock": 10910,
+          "status": "verified",
+          "excess_over_2L": 10874
+        },
+        {
+          "trailing_ones": 19,
+          "clock": 34609,
+          "status": "verified",
+          "excess_over_2L": 34571
+        },
+        {
+          "trailing_ones": 20,
+          "clock": 1856,
+          "status": "verified",
+          "excess_over_2L": 1816
+        }
+      ]
+    }
+  ],
+  "timer_probe_work": {
+    "inverse_sweeps": 101142,
+    "inverse_gates": 2270195
+  },
+  "limitations": [
+    "eventual constants are constructed by explicit first-hit traversal",
+    "large jobs verify only the captured coordinate, not their full normal form",
+    "timer samples imply no all-length affine or non-affine classification",
+    "single-run timings are not statistical benchmarks",
+    "no new period, midpoint, or asymptotic counting bound"
+  ]
+}
