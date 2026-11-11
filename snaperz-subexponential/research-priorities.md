@@ -16,7 +16,53 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current detour: the bulk adding machine is universal
+## Current detour: subcritical zero entropy and mixing transport
+
+The [bulk entropy theorem](bulk-entropy.md) establishes two statements
+about the infinite-line inverse rule I:
+
+- Every jointly space/time stationary, spatially ergodic finite-mean law
+  at density rho<1 has zero temporal entropy, without independence.
+- Every density rho>1 admits a stationary mixing law with positive
+  temporal entropy, as well as a spatially ergodic zero-entropy law.
+
+For the second statement, let h be a binary sequence with at least two
+zeroes between ones, and set x_i=c(1-h_i)-h_(i-1), c>=2. The existing
+rigid-zero transport identity gives I x=S x exactly. A stationary
+three-state Markov law with free-choice probability alpha has
+
+    rho=c-(c+1)alpha/(1+2alpha),
+    h_mu(I)=H_b(alpha)/(1+2alpha).
+
+Choosing c=floor(rho)+1 and alpha=(c-rho)/(2rho-c+1) reaches every
+rho>1. At c=3, alpha=1/2 the density is two, mean mass current is zero,
+and temporal entropy is (log 2)/2 per sweep. The subsystem has
+topological entropy log lambda, with lambda^3-lambda^2-1=0, lambda>1.
+
+Below one, Birkhoff's negative drift gives permanent record separators
+and finite autonomous Catalan blocks. Every finite window has a periodic
+history; a bounded-period truncation proves zero entropy even when the
+expected period is infinite. Spatial ergodicity is needed if the only
+density assumption is an unconditional mean bound.
+
+Five dedicated tests and all 36 related tests pass. The
+[audit](results/bulk-entropy.json) checks 4266 independent inverse sweeps,
+6141 exact cylinder certificates, 843 density parameters and six affine
+local cones. All six source hashes verify.
+
+The critical density and the entropy of the supercritical geometric
+product law remain open. These correlated transport laws do not settle
+either question. Their powers are exact translations, so positive entropy
+does not imply a counting lower bound. This is a proved mathematical
+detour, with no canonical pulse-count improvement yet.
+
+A separate [singleton-prefix theorem](wave-prefix-color.md) rules out
+prepending one singleton to any phase of a cap-four wave as a route to
+the canonical orbit: eta is one throughout, while the canonical root
+has eta zero. The proof covers unsupported arrival phases as well.
+Longer prefixes and other canonical bridges remain outside its scope.
+
+## Previous detour: the bulk adding machine is universal
 
 The [universal odometer theorem](universal-odometer.md) resolves the
 prime-power question left in the bulk power result. The existing

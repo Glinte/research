@@ -12,6 +12,13 @@ width its only nonconstant states are rotations of `(0,1,2)^q`. Thus it
 does **not** contain the mass-N-1 embedding of canonical Catalan dynamics.
 This is a structural detour, not a subexponential canonical counter.
 
+With constant adjusted labels, the same local identity gives an
+[infinite symbolic shift subsystem](bulk-entropy.md). Its stationary
+mixing laws have positive temporal entropy at every density above one,
+including a density-two example with zero mean mass current. Exact
+translation makes this subsystem easy to fast-forward; its entropy is
+not a lower bound on canonical counting complexity.
+
 ## 1. The sector and its converse
 
 Write the ring rule as

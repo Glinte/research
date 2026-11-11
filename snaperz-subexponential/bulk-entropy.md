@@ -209,3 +209,26 @@ certificates, density parameters, the ring coding, and its transfer count.
 The tests verify the local identity independently with inverse gates,
 complete small ring counts, exact cylinder consistency and density
 formulas. The general measure-theoretic statements use the proofs above.
+
+## 6. Verification
+
+Five dedicated tests and all 36 related tests pass. The independent
+[audit](results/bulk-entropy.json) examines all 131070 binary ring
+candidates through width 16 and makes 4266 reference inverse-sweep
+checks, including a 1001-bit background occupancy. It also checks
+6141 exact cylinder certificates, 33 normalizations, 843 rational
+density parameters, and all six admissible affine local cones.
+The reference simulation cost is 173565 local inverse gates; it is
+verification work, not part of the symbolic construction.
+
+The report records six source hashes and an exact density-two,
+zero-current control. Reproduce it from this directory with
+
+```sh
+python bulk_entropy_audit.py
+python -m unittest test_bulk_entropy test_bulk_power test_bulk_renewal test_bulk_stationary test_ring_transport test_wave_prefix_color test_wave_arrival -q
+```
+
+These checks certify finite identities and the implementation. The
+infinite-volume entropy conclusions follow from the arguments above,
+not from extrapolating finite simulations.

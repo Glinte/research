@@ -3,6 +3,21 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [bulk entropy theorem](bulk-entropy.md) connects Snaperz to a symbolic
+gap shift. Every jointly stationary, spatially ergodic finite-mean law
+below density one has zero temporal entropy. Every density above one
+admits a mixing positive-entropy law, including a density-two example
+with zero mean current. Critical density and the supercritical geometric
+product law remain open. Five new tests and all 36 related tests pass;
+the [audit](results/bulk-entropy.json) includes 4266 independent inverse
+sweeps and exact cylinder certificates. The shift subsystem has trivial
+exact powers, so its positive entropy is not a complexity lower bound.
+
+The [singleton-prefix obstruction](wave-prefix-color.md) closes one
+specific canonical bridge: prepending one singleton to any phase of a
+cap-four traveling wave gives eta=1, whereas the canonical root has
+eta=0. Longer prefixes and other connections remain possible.
+
 The [universal odometer theorem](universal-odometer.md) resolves a
 mathematical detour: almost every subcritical geometric bulk orbit
 closure is addition by one on the full profinite integers. The existing

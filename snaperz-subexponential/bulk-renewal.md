@@ -17,6 +17,13 @@ stationary bulk law. The important new distinction is between a block
 sampled at a separator and the block containing a typical spatial cell.
 The latter is size-biased and has an explicit exact sampler.
 
+The [bulk entropy extension](bulk-entropy.md) removes independence from
+the pathwise decomposition and zero-entropy conclusion: joint stationarity,
+spatial ergodicity, and finite mean density below one suffice. It also
+constructs correlated mixing laws with positive temporal entropy at every
+density above one. Critical density and the entropy of the supercritical
+geometric product law remain open.
+
 ## 1. Descending records give the partition
 
 Set `S_0=0` and `S_(i+1)-S_i=X_i-1` for every integer i. For `rho<1`,

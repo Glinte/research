@@ -1,0 +1,277 @@
+{
+  "scope": "bulk shift subsystem; no geometric-law or critical entropy claim",
+  "local_affine_certificate": [
+    {
+      "holes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_affine": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_affine": [
+        1,
+        0
+      ],
+      "shifted_affine": [
+        1,
+        0
+      ]
+    },
+    {
+      "holes": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "input_affine": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_affine": [
+        1,
+        0
+      ],
+      "shifted_affine": [
+        1,
+        0
+      ]
+    },
+    {
+      "holes": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "input_affine": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "output_affine": [
+        1,
+        0
+      ],
+      "shifted_affine": [
+        1,
+        0
+      ]
+    },
+    {
+      "holes": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "input_affine": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "output_affine": [
+        1,
+        -1
+      ],
+      "shifted_affine": [
+        1,
+        -1
+      ]
+    },
+    {
+      "holes": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "input_affine": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "output_affine": [
+        0,
+        0
+      ],
+      "shifted_affine": [
+        0,
+        0
+      ]
+    },
+    {
+      "holes": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "input_affine": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "output_affine": [
+        0,
+        0
+      ],
+      "shifted_affine": [
+        0,
+        0
+      ]
+    }
+  ],
+  "checks": {
+    "binary_ring_candidates": 131070,
+    "encoded_ring_checks": 4266,
+    "reference_inverse_sweeps": 4266,
+    "reference_inverse_gates": 173565,
+    "cylinder_certificates": 6141,
+    "cylinder_queries": 30705,
+    "normalizations": 33,
+    "density_certificates": 843
+  },
+  "rings": [
+    {
+      "width": 1,
+      "states": 1
+    },
+    {
+      "width": 2,
+      "states": 1
+    },
+    {
+      "width": 3,
+      "states": 4
+    },
+    {
+      "width": 4,
+      "states": 5
+    },
+    {
+      "width": 5,
+      "states": 6
+    },
+    {
+      "width": 6,
+      "states": 10
+    },
+    {
+      "width": 7,
+      "states": 15
+    },
+    {
+      "width": 8,
+      "states": 21
+    },
+    {
+      "width": 9,
+      "states": 31
+    },
+    {
+      "width": 10,
+      "states": 46
+    },
+    {
+      "width": 11,
+      "states": 67
+    },
+    {
+      "width": 12,
+      "states": 98
+    },
+    {
+      "width": 13,
+      "states": 144
+    },
+    {
+      "width": 14,
+      "states": 211
+    },
+    {
+      "width": 15,
+      "states": 309
+    },
+    {
+      "width": 16,
+      "states": 453
+    }
+  ],
+  "zero_current_control": {
+    "alpha": "1/2",
+    "level": "3",
+    "mean_occupancy": "2",
+    "mean_flux": "0",
+    "entropy_weight": "1/2"
+  },
+  "trajectory_sha256": "7497492b4c58ce876072c586d93b200c9545ef8618cb29542d1c72e9e2fe5079",
+  "source_sha256": {
+    "bulk_entropy.py": "f705998095fced460e3bb53bf5352bab18a2f4d57062a874ea3d4aeab6b9bcd5",
+    "bulk_entropy_audit.py": "4699c8adde4b7c75353c9da308172d27fa5cd12b5caf82b829e3dc5f9e5166e1",
+    "test_bulk_entropy.py": "13a8439d957712e8db361cdfef76d0953adb557d4637658df209813234ecd08a",
+    "bulk_stationary.py": "b0c21d0eba51340926f72bae847509506ffcf71296f1ea82c263e343c01f1cbf",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}

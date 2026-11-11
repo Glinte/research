@@ -153,6 +153,12 @@ system has Kolmogorov--Sinai entropy zero for every q<1/2.
 This proof does not require bounded periods, finite expected periods,
 or the sparse condition a<1. The conclusion at q>=1/2 remains open here.
 
+The [bulk entropy extension](bulk-entropy.md) proves zero temporal entropy
+below density one without independence, under joint stationarity and
+spatial ergodicity. It also constructs correlated mixing laws with positive
+entropy at every density above one. Those constructions do not determine
+the entropy of the geometric product law at q>=1/2.
+
 ## 5. Rational pure point spectrum
 
 For a bounded local observable f, let E_K now mean that every renewal
