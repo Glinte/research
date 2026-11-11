@@ -106,12 +106,20 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [six-cell interval counter](six-cell-interval-counter.md) now computes
+the primitive period and terminal-one count of every six-cell state in
+polynomial work in binary mass. It constructs the induced interval map
+and selects its orbit using affine weights, without iterating either the
+section orbit or the ordinary cycle. A 1001-bit mass control has a 1002-bit
+number of section returns. This completes a fixed-width counting algorithm;
+the growing-width canonical problem remains open.
+
 The [affine interval-orbit counter](affine-interval-orbits.md) extends
 interval-pairing orbit sums to piecewise affine integer weights. Exact
 arithmetic-progression transfers preserve a four-piece growth bound,
 giving polynomial work in the binary interval and description sizes.
-The full counter and marked-orbit query are implemented and tested;
-integration with the six-cell section compiler is the next step.
+The full counter and marked-orbit query are implemented and tested, and
+are integrated with the six-cell section compiler.
 
 The [six-cell arithmetic section](six-cell-arithmetic-section.md) compresses
 unbounded passages into exact endpoints, clocks and terminal-one counts.

@@ -294,6 +294,29 @@ the bridge makes the tree-cut and particle descriptions interchangeable;
 new cut identities can be tested in either description without treating
 their two reversors as independent symmetries.
 
+## Constructive result: a polynomial binary-mass six-cell counter
+
+The [complete interval compiler](six-cell-interval-counter.md) is now
+implemented and connected to the affine interval-orbit algorithm. Its
+bounded symbolic return program constructs every endpoint isometry,
+clock and terminal-count weight, and checks whole-interval source/image
+partitions. A singleton marker selects the input orbit. The resulting
+six-cell period and terminal count take polynomial work in log(M+2),
+including construction; no O(M) section loop remains in the algorithm.
+
+The previous counter is used only for branches proved short or reducible
+to smaller solved systems. A runtime check excludes its unbounded section
+mode from these fallbacks. Twenty regression tests include complete small
+ordinary cycles, all pieces of a 1001-bit mass model, an independent
+product family with a 1002-bit number of section returns, and a coupled
+period-3657 cycle checked by literal gates.
+
+This is an actual successful compact interval-counting construction,
+outside the previously rejected full-domain orders. Its width is fixed
+at six; the next main question is whether the induced-section construction
+admits controlled growth as width increases. Fixed-width polynomial binary
+mass is not a canonical subexponential bound and does not complete the goal.
+
 ## Constructive continuation: affine interval-orbit sums
 
 The [affine-weight extension](affine-interval-orbits.md) is now proved and

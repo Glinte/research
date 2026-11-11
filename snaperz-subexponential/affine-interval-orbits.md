@@ -115,6 +115,10 @@ and merge edges whose integer intervals overlap. A sorted endpoint pass
 and disjoint-set structure find the component containing the marked point.
 Any actual orbit path lies in that component. This pruning preserves the
 marked orbit only; the unpruned `orbit_sums` API computes the full census.
+The marked algorithm repeats this check as pairings shrink. Once no
+pairing touches the marked point, its entire orbit weight has accumulated
+there and can be returned immediately. Removing other components cannot
+change the marked sum; it also cannot increase the pairing complexity.
 
 Two singleton marker coordinates can similarly decide membership in one
 orbit. This does not supply time-ordered random access for a generating

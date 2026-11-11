@@ -5,6 +5,7 @@ The affine transfer extension and its piece/bit bounds are proved in
 affine-interval-orbits.md. No interval is expanded into its points.
 """
 
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from math import gcd
@@ -185,24 +186,37 @@ def _contract(pairings, weights, size, output, output_size, work):
             covered[-1] = covered[-1][0], max(hi, covered[-1][1])
         else:
             covered.append((lo, hi))
+    weight_starts = [w.lo for w in weights]
+    def clip(lo, hi):
+        if lo > hi:
+            return []
+        index = max(0, bisect_right(weight_starts, lo) - 1)
+        pieces = []
+        while index < len(weights) and weights[index].lo <= hi:
+            w = weights[index]
+            if w.hi >= lo:
+                pieces.append(Weight(max(lo, w.lo), min(hi, w.hi), w.slope, w.offset))
+            index += 1
+        return pieces
     live, mapping, cursor, new_size = [], [], 1, 0
     for lo, hi in covered + [(size + 1, size)]:
         if cursor < lo:
-            for w in _clip(weights, cursor, lo - 1):
+            for w in clip(cursor, lo - 1):
                 _push(output, _recoordinate(w, 1, output_size + 1 - cursor))
             output_size += lo - cursor
             work['static_contractions'] += 1
         if lo <= hi:
             shift = new_size + 1 - lo
             mapping.append((lo, hi, shift))
-            for w in _clip(weights, lo, hi):
+            for w in clip(lo, hi):
                 _push(live, _recoordinate(w, 1, shift))
             new_size += hi - lo + 1
         cursor = hi + 1
+    starts = [lo for lo, _, _ in mapping]
     def coordinate(x):
-        for lo, hi, shift in mapping:
-            if lo <= x <= hi:
-                return x + shift
+        index = bisect_right(starts, x) - 1
+        if index >= 0 and mapping[index][0] <= x <= mapping[index][1]:
+            return x + mapping[index][2]
         raise AssertionError('pairing endpoint in a static interval')
     new_pairings = [Pairing(coordinate(g.a), coordinate(g.b), coordinate(g.c),
                            coordinate(g.d), g.sign) for g in pairings]
@@ -225,7 +239,7 @@ def _validate(size, pairings, weights):
     return dimension
 
 
-def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None):
+def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None, _marker=False):
     """Return a compressed affine list, one output coordinate per orbit.
 
     The input weights must partition [1,size]. Each output point represents
@@ -247,6 +261,15 @@ def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None):
         work['maximum_weight_pieces'] = max(work['maximum_weight_pieces'], len(weights))
         pairings = sorted(set(g for g in pairings if not g.identity),
                           key=lambda g: (g.d, -g.c, g.a, g.sign))
+        if _marker:
+            marked_weight, marked_point = _marked_point(weights)
+            kept = _root_component(pairings, marked_point)
+            work['component_prunes'] += 1
+            work['discarded_pairings'] += len(pairings) - len(kept)
+            pairings = kept
+            if not pairings:
+                return dict(orbits=1, weights=[Weight(1, 1, (0,) * dimension,
+                                                       marked_weight.at(marked_point))])
         pairings, weights, size, output_size = _contract(
             pairings, weights, size, output, output_size, work)
         if size == 0:
@@ -305,6 +328,31 @@ def _root_component(pairings, root):
     return [g for i, g in enumerate(pairings) if find(i) == component]
 
 
+def _marked_point(weights):
+    answer = None
+    for w in weights:
+        slope, offset = w.slope[-1], w.offset[-1]
+        if slope:
+            numerator = 1 - offset
+            if numerator % slope:
+                continue
+            point = numerator // slope
+            if not w.lo <= point <= w.hi:
+                continue
+        elif offset == 1:
+            if w.lo != w.hi:
+                raise AssertionError('more than one marked point')
+            point = w.lo
+        else:
+            continue
+        if answer is not None:
+            raise AssertionError('duplicate marked point')
+        answer = w, point
+    if answer is None:
+        raise AssertionError('marked point was lost')
+    return answer
+
+
 def marked_orbit_sum(size, pairings, weights, root, work=None, *, max_rounds=None):
     """Sum the supplied affine weights on one specified orbit only."""
     if type(root) is not int or not 1 <= root <= size:
@@ -321,26 +369,6 @@ def marked_orbit_sum(size, pairings, weights, root, work=None, *, max_rounds=Non
     work['input_pairings'] += len(pairings)
     pairings = _root_component(pairings, root)
     work['selected_pairings'] += len(pairings)
-    result = orbit_sums(size, pairings, marked, work, max_rounds=max_rounds)
-    answer = None
-    for w in result['weights']:
-        slope, offset = w.slope[-1], w.offset[-1]
-        if slope:
-            numerator = 1 - offset
-            if numerator % slope:
-                continue
-            point = numerator // slope
-            if not w.lo <= point <= w.hi:
-                continue
-        elif offset == 1:
-            if w.lo != w.hi:
-                raise AssertionError('more than one marked output orbit')
-            point = w.lo
-        else:
-            continue
-        if answer is not None:
-            raise AssertionError('duplicate marked orbit')
-        answer = w.at(point)[:-1]
-    if answer is None:
-        raise AssertionError('marked orbit was lost')
-    return answer
+    result = orbit_sums(size, pairings, marked, work, max_rounds=max_rounds, _marker=True)
+    weight, point = _marked_point(result['weights'])
+    return weight.at(point)[:-1]

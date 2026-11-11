@@ -191,9 +191,10 @@ in polynomial time in their descriptions and binary interval size
 are affine, so that theorem cannot simply be invoked unchanged. The
 subsequent [affine-weight extension](affine-interval-orbits.md) now proves
 and implements the needed orbit-sum operation. The whole interval compiler
-and its integration remain to be implemented and checked. No complete
-polynomial-in-log(M) six-cell implementation is claimed here, and no
-canonical subexponential result has been obtained.
+and its integration are now implemented and checked in the
+[six-cell interval counter](six-cell-interval-counter.md), completing
+polynomial binary-mass counting at this fixed width. No canonical
+subexponential result has been obtained as width grows.
 
 ## 5. Validation
 
