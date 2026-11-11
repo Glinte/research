@@ -477,6 +477,30 @@ need an actual composable boundary or a reduction of canonical return
 work. The goal is still an exact canonical counter, not a larger family
 of externally driven examples.
 
+The [oscillating-background follow-up](oscillator-chain-returns.md) now
+supplies two exact local first returns on five-cell three-cycle chains:
+`0w -> 1w` with clock 23 and `10w -> 01w` with clock 297. Complete constant
+prefix trajectories certify permanently inactive outgoing gates during
+each interval, so arbitrary suffixes are powered independently and all
+relative phase bits after the rewritten prefix are retained.
+
+The full binary phase families through seven blocks have been exhausted,
+with independent scalar replay and section recognition. Their maps agree
+under bit truncation through depth six. The apparent counter doubling
+fails at seven blocks: the last two bits have identical flip guards, so
+their XOR is invariant and the level has two 32-cycles. Their physical
+periods are 535,463 and 910,564. Do not extrapolate an all-width odometer,
+an exponential period lower bound, or an all-width compatible phase map
+from the first six levels.
+
+The two proved rewrites handle 24 of each cycle's 32 returns but only
+2,744 physical sweeps. The unresolved `11w` branch holds 532,719 or
+907,820 sweeps. A useful next transformation must act inside this branch
+and reduce its exact clock computation; another short-prefix phase
+catalogue or endpoint-only theorem misses the cost. These leading
+prefixes have chi=1 and cannot themselves be canonical. Any successful
+recursion also needs canonical coverage before becoming a main route.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do

@@ -15,6 +15,26 @@ from snaperz import sweep
 from oscillator_chain_returns import MACROS, decode, encode, local_return, phase_prefix
 
 
+def scalar_section(state):
+    """Independent recognition using the three explicit five-cell patterns."""
+    if state[0] != 3 or state[-1] != 0:
+        return None
+    patterns = ((2,2,0,1,0),(1,2,2,0,0),(3,0,1,1,0))
+    phases = []
+    for i in range(0,len(state)-1,5):
+        block = list(state[i:i+5])
+        if i == 0:
+            block[0] -= 1
+        try:
+            phases.append(patterns.index(tuple(block)))
+        except ValueError:
+            return None
+    differences = [(b-a) % 3 for a,b in zip(phases,phases[1:])]
+    if 1 in differences:
+        raise AssertionError('scalar reference found a nonbinary phase return')
+    return tuple(d//2 for d in differences)
+
+
 def local_certificates():
     certificates, work = [], Counter()
     for macro in MACROS:
@@ -84,8 +104,12 @@ def complete_level(blocks, max_sweeps=2000000):
         checks = {t:(bits,v) for t,bits,v in hits}
         scalar_visits = 0
         for t in range(period):
+            reference_bits = scalar_section(scalar)
+            work['reference_section_tests'] += 1
+            assert (reference_bits is not None) == (t in checks)
             if t in checks:
                 bits,v = checks[t]
+                assert reference_bits == bits
                 assert tuple(scalar) == encode(bits) and scalar_visits == v
             scalar_visits += scalar[-1]
             _advance(scalar)

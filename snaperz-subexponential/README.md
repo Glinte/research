@@ -191,6 +191,17 @@ This is a driven-block detour: the barrier prevents propagation through
 an arbitrarily long fixed background, and no canonical input constructor
 has been obtained.
 
+The [oscillator-chain follow-up](oscillator-chain-returns.md) moves to
+period-three backgrounds. Two suffix-isolating identities give exact
+phase rewrites `0w -> 1w` in 23 sweeps and `10w -> 01w` in 297 sweeps.
+Their certificates imply the rules for arbitrary chain length. Complete
+phase maps through seven blocks form a verified finite binary-tree
+automorphism, but the apparent doubling pattern fails at the seventh:
+two 32-state phase cycles have physical periods 535,463 and 910,564.
+The remaining `11w` returns contain more than 99 percent of those clocks.
+Five tests and independent replay certify these finite results; a recursive
+clock transformation and canonical coverage both remain missing.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one
