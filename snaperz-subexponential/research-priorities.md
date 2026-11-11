@@ -501,6 +501,17 @@ catalogue or endpoint-only theorem misses the cost. These leading
 prefixes have chi=1 and cannot themselves be canonical. Any successful
 recursion also needs canonical coverage before becoming a main route.
 
+A [fixed-cut audit](oscillator-chain-returns.md#a-fixed-cut-attempt-inside-11w)
+now tests the obvious implementation inside `11w`. At the 15-cell cut,
+`1100`, `11000`, and `110000` require respectively 10,108, 6,135, and
+23,853 nonzero boundary contacts in clocks 20,230, 13,313, and 55,429.
+Distinct prefix states remain comparable to those clocks. Every flux is
+checked against independent full-state mass changes. These finite
+controls do not support sparse-contact acceleration or a larger literal
+prefix cache. Keep the coupled reduction open, but require a transformation
+that spans several boundary interactions; do not merely enlarge this
+event catalogue.
+
 The [tree-contraction detour](gate-contraction-sign.md) gives an all-width
 global invariant without a cycle search. Contracting a positive gate pair
 to its combined occupancy minus one is a bijection between its local

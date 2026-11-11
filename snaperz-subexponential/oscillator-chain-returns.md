@@ -174,6 +174,38 @@ this a main counting route, a useful recursive clock rule would also need
 a connection to canonical returns. The present result is a bounded
 constructive detour and a counterexample to a specific extrapolation.
 
+### A fixed-cut attempt inside `11w`
+
+The next checked proposal separates the first fifteen cells and skips
+their quiet intervals between interactions with the suffix. The boundary
+flux can be computed exactly: sweep the isolated prefix, then emit one
+unit if its terminal is at least two; if its terminal is one, pull the
+old suffix head; otherwise the flux is zero. Independent full replay
+verifies the same flux from the prefix's change in mass.
+
+The [fresh cut audit](results/oscillator-hard-cut.json) gives:
+
+| Input bits | First-return clock | Nonzero boundary contacts | Distinct prefix states |
+| --- | ---: | ---: | ---: |
+| 11 | 788 | 0 | 788 |
+| 110 | 5,331 | 1,660 | 4,975 |
+| 1100 | 20,230 | 10,108 | 17,527 |
+| 11000 | 13,313 | 6,135 | 8,689 |
+| 110000 | 55,429 | 23,853 | 41,844 |
+
+The first row has only a zero beyond the cut. With further oscillator
+blocks, the boundary is active on a substantial fraction of the actual
+sweeps. These controls do not support a few-contact decomposition, and
+literal prefix-state caching still constructs much of the trajectory.
+This is finite evidence against that proposed implementation, not an
+asymptotic lower bound or a rejection of nonliteral coupled reductions.
+
+[oscillator_cut_audit.py](oscillator_cut_audit.py) charges 95,091 prefix
+sweeps (1,331,274 gates), 95,091 full source sweeps (2,963,595 gates),
+and the same full work again for independent scalar validation. A
+continuation needs to summarize several interacting boundary events
+together; expanding the same fixed-cut cache is not the next step.
+
 ## 5. Verification and accounting
 
 Five focused tests check the constant certificates, arbitrary-mass suffix

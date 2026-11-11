@@ -1,0 +1,410 @@
+{
+  "scope": "Exact finite controls for a fixed 15-cell split; no asymptotic claim",
+  "cases": [
+    {
+      "bits": [
+        1,
+        1
+      ],
+      "width": 16,
+      "cut": 15,
+      "clock": 788,
+      "endpoint_phases": [
+        0,
+        0,
+        0
+      ],
+      "endpoint_differences": [
+        0,
+        0
+      ],
+      "nonzero_contacts": 0,
+      "positive_contacts": 0,
+      "negative_contacts": 0,
+      "largest_interevent_gap": 788,
+      "trailing_gap": 788,
+      "distinct_prefix_states": 788,
+      "first_contacts": [],
+      "work": {
+        "prefix_sweeps": 788,
+        "prefix_gates": 11032,
+        "full_sweeps": 788,
+        "full_gates": 11820,
+        "scalar_sweeps": 788,
+        "scalar_gates": 11820
+      }
+    },
+    {
+      "bits": [
+        1,
+        1,
+        0
+      ],
+      "width": 21,
+      "cut": 15,
+      "clock": 5331,
+      "endpoint_phases": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "endpoint_differences": [
+        0,
+        0,
+        2
+      ],
+      "nonzero_contacts": 1660,
+      "positive_contacts": 927,
+      "negative_contacts": 733,
+      "largest_interevent_gap": 204,
+      "trailing_gap": 60,
+      "distinct_prefix_states": 4975,
+      "first_contacts": [
+        [
+          46,
+          -1,
+          46
+        ],
+        [
+          49,
+          1,
+          3
+        ],
+        [
+          51,
+          -2,
+          2
+        ],
+        [
+          54,
+          1,
+          3
+        ],
+        [
+          55,
+          -3,
+          1
+        ],
+        [
+          56,
+          1,
+          1
+        ],
+        [
+          57,
+          1,
+          1
+        ],
+        [
+          59,
+          -3,
+          2
+        ],
+        [
+          60,
+          1,
+          1
+        ],
+        [
+          61,
+          1,
+          1
+        ]
+      ],
+      "work": {
+        "prefix_sweeps": 5331,
+        "prefix_gates": 74634,
+        "full_sweeps": 5331,
+        "full_gates": 106620,
+        "scalar_sweeps": 5331,
+        "scalar_gates": 106620
+      }
+    },
+    {
+      "bits": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "width": 26,
+      "cut": 15,
+      "clock": 20230,
+      "endpoint_phases": [
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "endpoint_differences": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "nonzero_contacts": 10108,
+      "positive_contacts": 6870,
+      "negative_contacts": 3238,
+      "largest_interevent_gap": 198,
+      "trailing_gap": 60,
+      "distinct_prefix_states": 17527,
+      "first_contacts": [
+        [
+          46,
+          -1,
+          46
+        ],
+        [
+          49,
+          1,
+          3
+        ],
+        [
+          51,
+          -2,
+          2
+        ],
+        [
+          54,
+          1,
+          3
+        ],
+        [
+          55,
+          -3,
+          1
+        ],
+        [
+          56,
+          1,
+          1
+        ],
+        [
+          57,
+          1,
+          1
+        ],
+        [
+          59,
+          -3,
+          2
+        ],
+        [
+          60,
+          1,
+          1
+        ],
+        [
+          61,
+          1,
+          1
+        ]
+      ],
+      "work": {
+        "prefix_sweeps": 20230,
+        "prefix_gates": 283220,
+        "full_sweeps": 20230,
+        "full_gates": 505750,
+        "scalar_sweeps": 20230,
+        "scalar_gates": 505750
+      }
+    },
+    {
+      "bits": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "width": 31,
+      "cut": 15,
+      "clock": 13313,
+      "endpoint_phases": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "endpoint_differences": [
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "nonzero_contacts": 6135,
+      "positive_contacts": 4194,
+      "negative_contacts": 1941,
+      "largest_interevent_gap": 691,
+      "trailing_gap": 60,
+      "distinct_prefix_states": 8689,
+      "first_contacts": [
+        [
+          46,
+          -1,
+          46
+        ],
+        [
+          49,
+          1,
+          3
+        ],
+        [
+          51,
+          -2,
+          2
+        ],
+        [
+          54,
+          1,
+          3
+        ],
+        [
+          55,
+          -3,
+          1
+        ],
+        [
+          56,
+          1,
+          1
+        ],
+        [
+          57,
+          1,
+          1
+        ],
+        [
+          59,
+          -3,
+          2
+        ],
+        [
+          60,
+          1,
+          1
+        ],
+        [
+          61,
+          1,
+          1
+        ]
+      ],
+      "work": {
+        "prefix_sweeps": 13313,
+        "prefix_gates": 186382,
+        "full_sweeps": 13313,
+        "full_gates": 399390,
+        "scalar_sweeps": 13313,
+        "scalar_gates": 399390
+      }
+    },
+    {
+      "bits": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 36,
+      "cut": 15,
+      "clock": 55429,
+      "endpoint_phases": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "endpoint_differences": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nonzero_contacts": 23853,
+      "positive_contacts": 16105,
+      "negative_contacts": 7748,
+      "largest_interevent_gap": 691,
+      "trailing_gap": 60,
+      "distinct_prefix_states": 41844,
+      "first_contacts": [
+        [
+          46,
+          -1,
+          46
+        ],
+        [
+          49,
+          1,
+          3
+        ],
+        [
+          51,
+          -2,
+          2
+        ],
+        [
+          54,
+          1,
+          3
+        ],
+        [
+          55,
+          -3,
+          1
+        ],
+        [
+          56,
+          1,
+          1
+        ],
+        [
+          57,
+          1,
+          1
+        ],
+        [
+          59,
+          -3,
+          2
+        ],
+        [
+          60,
+          1,
+          1
+        ],
+        [
+          61,
+          1,
+          1
+        ]
+      ],
+      "work": {
+        "prefix_sweeps": 55429,
+        "prefix_gates": 776006,
+        "full_sweeps": 55429,
+        "full_gates": 1940015,
+        "scalar_sweeps": 55429,
+        "scalar_gates": 1940015
+      }
+    }
+  ],
+  "source_sha256": {
+    "oscillator_cut_audit.py": "a44bc490cff3cfca707291c71be94a804235b61cac8720c1150be5b35c7cf0c0",
+    "oscillator_chain_returns.py": "51b1e4b0638bb2b5231b9f3cc641c3b37f8c32bf7326f8877da355c58a85170d",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}
