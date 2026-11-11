@@ -331,8 +331,9 @@ or silence-padding search is not that constructor.
 The separate conjecture that silent mass is at most floor(w^2/4) is now
 disproved by the [delay-cell theorem](delay-cell-families.md). An ordinary
 width-thirteen nine-cycle has mass 43 and remains terminal-zero.
-The earlier census through width nine is still correct. Keep only the
-proved triangular upper bound; no replacement sharp capacity is asserted.
+The earlier census through width nine is still correct. The unforced
+head must attain one, sharpening the proved silent upper bound to
+1+(w-1)(w-2)/2 for w>=2; no replacement sharp capacity is asserted.
 
 The exact new interaction rule is a cell receiving the frontier
 (-d,1^d,0), with its required head d at phase zero. Its occupancy word
@@ -345,11 +346,17 @@ verify; middle cells need no temporal replay. At d=1 the mechanism
 specializes to the already known period-three background.
 
 This is an exact spatial transformation under a concrete periodic
-boundary promise, not a canonical boundary constructor. Keep the rule
-as a tool and investigate a new application only if that promise can
-be proved without reading the full hard interval. More fixed-period
-capacity tables or ordinary whirling recognition are not the main
-next action; the latter comparison has already been tested extensively.
+boundary promise. Every complete constructed cycle is noncanonical:
+its total mass is at least p+d, while its head never exceeds p. The known
+three-cell invariant also has chi=1 at every leading H||h phase, ruling
+out even a finite occurrence at the canonical left boundary. A larger
+receiver catalogue cannot overcome these exclusions. Keep the local
+rule as a tool; a canonical application needs an internal region and a
+different prefix certifying the signal without replaying the interval.
+Seven tests and an independent scalar audit cover 5,250 local phases,
+129 complete family cycles, and 96 nonsilent observation controls.
+More fixed-period capacity tables or ordinary whirling recognition are
+not the main next action; the latter comparison was tested extensively.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 

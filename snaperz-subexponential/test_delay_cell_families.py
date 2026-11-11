@@ -1,5 +1,6 @@
 import unittest
 
+from bounded_three import _chi
 from delay_cell_families import (CAPACITY_RECEIVER, DelayFamily,
                                 ReceiverBudgetExceeded, capacity_family,
                                 delay_value, input_flux)
@@ -7,6 +8,14 @@ from scalar_counter import _advance
 
 
 class DelayCellTests(unittest.TestCase):
+    def test_leading_delay_prefix_has_foreign_color(self):
+        for amplitude in range(1, 101):
+            period = amplitude+2
+            for phase in range(period):
+                prefix = (period-phase, 0 if phase == 0 else period-1,
+                          delay_value(amplitude, phase))
+                self.assertEqual(_chi(*prefix), 1)
+
     def test_local_signal_shift_at_all_phases(self):
         for amplitude in range(1, 101):
             period = amplitude+2

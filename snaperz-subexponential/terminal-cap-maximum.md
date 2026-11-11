@@ -60,6 +60,21 @@ For an unforced cycle its primitive period is at most this box size.
 In particular a permanently zero-terminal block cannot store arbitrarily
 large mass at a fixed width: its mass is at most w(w-1)/2.
 
+For **ordinary unforced** cycles there is a further improvement. If w>=2,
+
+    total mass <= 1+(w-1)b+(w-1)(w-2)/2.                 (3a)
+
+Indeed leading zeros remain zero. If the first occupied cell is not
+terminal, it stays positive and must attain one: while at least two,
+it loses exactly one per sweep until it reaches one. At that phase,
+bound the remaining cells by their staircase ceilings and sum them.
+If there are leading zeros the effective width is smaller, which only
+decreases the resulting bound. If only the terminal cell is occupied,
+its mass is at most b and also satisfies (3a). The zero state does too.
+Consequently the proved silent capacity is at most
+1+(w-1)(w-2)/2 for w>=2, and zero at w=1. This improvement uses the
+unforced head and is not asserted for general driven blocks.
+
 At b=0 the coordinate ranges are exactly permutation inversion codes.
 Starting with an ordered list of w labels, choose the x_i-th remaining
 label at position i, counting from zero. This is a bijection from the box
@@ -194,7 +209,7 @@ The [fresh scalar audit](results/terminal-cap-maximum.json) records:
 
 * All 27,131 ordinary states of widths one through six and masses zero
   through twelve, partitioned into 2,126 cycles. Every maximum inequality
-  passes; the evaluator accepts each cycle at its exact terminal cap and
+  and the unforced mass bound (3a) pass; the evaluator accepts each cycle at its exact terminal cap and
   rejects a one-lower cap whenever there is one.
 * Every state of the silent boxes through width nine: 409,113 candidates
   across all masses. The restricted partial graphs contain 2,242 cycles

@@ -67,6 +67,8 @@ class TerminalCapTests(unittest.TestCase):
                     maxima = tuple(map(max, zip(*orbit)))
                     self.assertTrue(all(a <= b+1 for a, b in zip(maxima, maxima[1:])))
                     self.assertLessEqual(mass, width*maxima[-1]+width*(width-1)//2)
+                    if width >= 2:
+                        self.assertLessEqual(mass, 1+(width-1)*maxima[-1]+(width-1)*(width-2)//2)
 
     def test_one_step_box_exit_is_terminal_violation(self):
         for width in range(1, 5):

@@ -132,6 +132,8 @@ fifty-seven respectively.
 This is a lower-bound family, not a formula for the maximum silent mass.
 The old census through width nine was correct but did not justify an
 all-width conjecture. No replacement sharp capacity is claimed here.
+The maximum-principle note now also proves the modest upper bound
+1+(w-1)(w-2)/2, using a phase when the first occupied cell equals one.
 
 ## 4. Discovery, implementation, and scope
 
@@ -145,12 +147,51 @@ That search is a discovery method, not part of the insertion theorem's
 constructor or a new subexponential transfer algorithm.
 
 The implementation is [delay_cell_families.py](delay_cell_families.py),
-with [six tests](test_delay_cell_families.py). They check the local
+with [seven tests](test_delay_cell_families.py). They check the local
 identity, full literal family cycles, the capacity counterexample,
 arbitrary-time coordinates at enormous width, nonsilent receiver
 observations, and invalid inputs or exhausted construction budgets.
 
-The main canonical objective is still open. This result supplies a
-proved interaction rule and corrects a false extrapolation. It does
-not assume that the canonical period grows exponentially, and it does
-not prove a broad impossibility result for canonical counting.
+There is a uniform exclusion for the **complete constructed cycles**.
+Their head is at most p, whereas their total mass is at least p+d>p:
+at phase zero H has mass p and the receiver has head d. Inserted cells
+only increase the mass by kd. Thus the head can never hold all the
+mass, and the cycle cannot contain a canonical root. Appending an inert
+zero tail to make a Catalan state does not change that conclusion.
+
+There is a stronger exclusion when at least one delay cell follows H:
+**even a finite occurrence of this leading three-cell pattern is absent
+from every canonical trajectory.** The established
+[three-cell invariant chi](round38.md#3-the-first-three-coordinate-projection)
+is one in the following cases:
+
+    a=1, b>=2, c>0; or a>=3, b=0, c>0; or a>=2, b>=2.
+
+For H(t)||h(t), phase zero gives (p,0,d), phases one through p-2 have
+a>=2 and b=p-1>=2, and the last phase gives (1,p-1,p-1). All have chi=1,
+whereas the canonical root has chi=0. This uses an existing invariant;
+it is not a new invariant or a lower bound on canonical counting.
+
+A canonical application would therefore need an **internal** delay
+region driven by a different prefix, with the boundary signal certified
+for the intended interval without replaying it. Enlarging this complete
+receiver catalogue, or placing this head at the canonical left boundary,
+cannot supply that application. The main counting objective remains open.
+
+## 5. Reproducible verification
+
+```sh
+python -m unittest test_delay_cell_families test_terminal_cap_blocks -v
+python delay_cell_audit.py
+python terminal_cap_audit.py
+```
+
+The [independent scalar audit](results/delay-cell-families.json) checks
+5,250 local phases and leading colors across amplitudes one through one hundred, all nine
+phases at 129 inserted lengths, and 96 nonsilent observation controls.
+It independently reconstructs initial states from the spatial pattern,
+checks a symbolic width exceeding 10^100, and reproduces the finite
+maximum-weight transfer certificate at period nine and width thirteen.
+That transfer has 4,055 frontiers and 4,647 weighted edges. Its search
+cost is separate from the nine-sweep, 63-gate receiver constructor;
+the counters do not claim to instrument failed temporal-walk branches.

@@ -141,8 +141,12 @@ disproves the tentative silent-mass capacity floor(w^2/4): a width-thirteen
 silent nine-cycle stores 43 units. An exact local rule shifts a periodic
 boundary signal by one tick per inserted cell. Together with a verified
 receiver, it gives silent nine-cycles of every width w>=10 and mass
-7w-48, with direct arbitrary-time coordinates. The receiver and its
-periodic signal are supplied; canonical coverage remains unresolved.
+7w-48, with direct arbitrary-time coordinates. The complete constructed
+cycles cannot contain a canonical root: their mass exceeds their head's
+maximum. The known three-cell color also excludes every leading delay
+pattern, even for a finite canonical interval. An internal application
+would need a different prefix supplying the signal. Seven tests and an
+independent scalar audit pass.
 
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped

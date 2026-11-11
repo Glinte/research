@@ -992,9 +992,9 @@
   "discovery": "Preliminary cap-box censuses, pulse padding experiments, and rejected maximum-mass templates informed the result. Their search costs are excluded from this fresh validation.",
   "source_sha256": {
     "terminal_cap_blocks.py": "5281c2ffe67c0eaf1b0bdc131c4d2d4edddc24a1001280a883b5087a9094e850",
-    "terminal_cap_audit.py": "2aec647798d553c728ec2074e4cb852c45c765fafd1ef074a48ed136e2141ae9",
-    "test_terminal_cap_blocks.py": "74ac3b49061fc73a9b3210976d0dff31f56677798c398d8168563a1d1009991a",
-    "terminal-cap-maximum.md": "3ba0e42cd24cc29dfb5dc73ed2b7846be85b1ab86f665c185d506e3fcd0d1c4f",
+    "terminal_cap_audit.py": "65eb8b1064a2c3252cc8b8b07ca361757a39a562b082e7266ceaf2e0943a2c75",
+    "test_terminal_cap_blocks.py": "8814cb22dca744357e64927fd9ed7b7ab776e73d1ac121520134f60fd8ed4cd8",
+    "terminal-cap-maximum.md": "de87cb19ffa1b3f8cbe2f9869612e8f2e08e13374984037fb1273866854ce119",
     "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
     "sector_cap_five_witnesses.py": "288b0c44028eafdd5fd44608d6de7ce50c4a00993ec66b64f50dc7ec3c2cf4b7",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
