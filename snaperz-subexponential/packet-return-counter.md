@@ -270,6 +270,11 @@ the controller (1,10) alternates with (2,00), giving
 P= (3k-5)+(3k-4)=6k-9\qquad(k\ge4).
 \]
 
+The [universal odometer follow-up](universal-odometer.md) uses
+k=(3^a+9)/6 to obtain exact primitive periods 3^a for every a>=3.
+Together with the single-wave family this realizes every finite cyclic
+factor and identifies the subcritical bulk adding machine completely.
+
 For m=3, A_3 has order two on all words of mass at most two. Starting
 from (3,000), the controller cycles are
 

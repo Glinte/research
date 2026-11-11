@@ -165,8 +165,10 @@ Finite Fourier averaging decomposes f 1_(E_K) into eigenfunctions whose
 eigenvalues are L_K-th roots of unity. As K tends to infinity these
 truncated functions approach f in L^2. Bounded local observables are
 dense in L^2, so roots-of-unity eigenfunctions span the whole space.
-This is rational pure point spectrum, with no assertion that every
-root of unity occurs. The invariant renewal geometry also means the
+This proves rational pure point spectrum. The later
+[universal-clock construction](universal-odometer.md#4-exact-bulk-point-spectrum)
+proves that every root of unity occurs when 0<q<1/2. The invariant
+renewal geometry also means the
 system is not temporally ergodic when 0<q<1/2.
 
 This extends the earlier [terminal-mixture spectral calculation](terminal-correlation-boundary.md)
@@ -212,9 +214,11 @@ Thus every finite window is periodic, while the full infinite
 configuration is almost surely **not** periodic. If it had period T,
 every component period would divide T, contradicting the unbounded L_k.
 This strengthens the earlier statement that a common period need not
-exist. It does not identify G with the full profinite completion of Z:
-that would require further information about prime powers in finite
-Snaperz periods. Nor does it provide a cheap constructor for L_k.
+exist. The later [universal odometer theorem](universal-odometer.md)
+identifies G with the full profinite completion of Z: traveling waves
+supply all prime powers except three, and the two-packet family supplies
+exact periods 3^a for every a>=3. It proves d divides L_(4d), without
+providing a cheap constructor for the full L_k.
 
 ## 7. Verification and scope
 

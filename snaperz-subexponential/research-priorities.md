@@ -16,7 +16,48 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: a complete branch-changing exchange base case
+## Current detour: the bulk adding machine is universal
+
+The [universal odometer theorem](universal-odometer.md) resolves the
+prime-power question left in the bulk power result. The existing
+two-packet family has period 6k-9, hence exact period 3^a at
+k=(3^a+9)/6 for every a>=3. The existing cap-four waves supply the
+other prime powers. A new compact constructor combines at most two
+silent blocks to give, for every modulus d, a Catalan cycle of width
+at most 4d whose period is divisible by d and whose occupancies remain
+at most five. It uses no source sweeps or integer factorization.
+
+Thus d divides L_(4d), where L_n is the lcm of all Catalan periods
+through width n. The subcritical geometric bulk orbit closures are
+addition by one on the full profinite integers, and their stationary
+point eigenvalues are exactly all roots of unity. The whole stationary
+system remains nonergodic because the renewal geometry is invariant.
+An analogous compact construction retains every factor of a supplied
+permutation order within four times its degree, including powers of
+three omitted by the older wave-only embedding.
+
+Six new tests and all 35 related tests pass, including complete small
+ordinary cycles, independent packet counts at huge binary parameters,
+and padding checks for the full-permutation order consequence. This is
+a proved connection between earlier finite families and the bulk theorem;
+it does not reduce a canonical return clock. Retain the compact witnesses
+as exact modular-clock examples, rather than treating the bulk result
+as a canonical counting algorithm.
+
+The [independent audit](results/universal-odometer.json) checks 265 complete
+ordinary cycles, including every modulus through 256 and exact periods
+3^3 through 3^7. Its 73080 reference sweeps / 5045978 gates are charged
+separately from construction. Compact controls reach a 4585-bit modulus
+and a 2997-bit physical width without expanding the state; the older
+packet counter independently confirms each packet period in seven shorter
+sweeps. All eight source hashes verify.
+
+The direction check also confirmed that the ternary even-sector map is
+prior work and that the general integer-contact conjecture is already
+refuted by the period-21 family. Historical entries below retain their
+chronological claims; consult their linked notes for the current status.
+
+## Previous result: a complete branch-changing exchange base case
 
 The [four-cell exchange theorem](four-cell-exchange.md) gives exact
 membership, primitive periods, long powers, input-head sums, terminal-one
@@ -548,7 +589,8 @@ closure is conjugate to addition by one on the inverse limit of cyclic
 groups with moduli L_k, the lcm of all cycle periods through width k.
 The L_k are unbounded, so the infinite state is almost surely aperiodic
 despite periodicity in every finite window. The group is independent of
-q in (0,1/2); identifying it with all profinite integers is not established.
+q in (0,1/2); its identification with all profinite integers is now
+proved by the [universal odometer theorem](universal-odometer.md).
 
 Six dedicated tests pass; the combined suite has sixteen tests. The audit
 checks 121256 queries on all 17577 small pointed sources, 36 exact partial

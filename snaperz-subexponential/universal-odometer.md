@@ -153,3 +153,29 @@ The result supplies explicit modular clocks and resolves the bulk group
 and eigenvalue questions. It leaves both canonical membership and the
 long canonical return clocks untouched. Any future use for counting
 must provide the actual coupling to those canonical computations.
+
+## 6. Verification
+
+Six dedicated tests check complete primitive cycles for every modulus
+1..100, exact three-power periods, independent product boundaries,
+all-one padding, invalid inputs and huge compact descriptions. All
+35 tests with the packet, wave and bulk suites pass.
+
+The [independent audit](results/universal-odometer.json) checks every
+modulus 1..256, the exact periods 3^3 through 3^7, and four permutation
+products. These 265 complete cycles require 73080 reference sweeps and
+5045978 reference gates. Each returns first at its claimed period,
+remains silent, and respects occupancy cap five. This reference work
+is separate from the compact constructor, which uses no source sweeps.
+
+Three compact controls reach a 4585-bit requested modulus and a
+2997-bit physical width without materializing a source. The independent
+packet counter verifies each three-part period in two controller returns,
+using seven shorter sweeps and five gates. Eight source hashes are saved.
+These checks validate the constructors; the all-modulus and infinite-bulk
+claims follow from the proofs above.
+
+Run from this project directory:
+
+    python -m unittest test_universal_clock test_packet_return_counter test_bounded_four_wave test_bulk_power test_bulk_renewal test_bulk_stationary -q
+    python universal_clock_audit.py

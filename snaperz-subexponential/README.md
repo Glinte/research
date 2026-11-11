@@ -3,6 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [universal odometer theorem](universal-odometer.md) resolves a
+mathematical detour: almost every subcritical geometric bulk orbit
+closure is addition by one on the full profinite integers. The existing
+two-packet periods 6k-9 supply exact powers 3^a; together with traveling
+waves they yield a silent cap-five cycle with period divisible by any
+requested modulus d at width at most 4d. A compact constructor needs no
+source simulation or factorization. Every root of unity occurs in the
+bulk point spectrum. Six new tests and 35 related tests pass. These
+are noncanonical witnesses; the canonical pulse-count problem is open.
+The [audit](results/universal-odometer.json) checks 265 complete cycles
+with 73080 reference sweeps, and compact controls up to a 4585-bit modulus.
+
 The [four-cell exchange classification](four-cell-exchange.md) supplies
 an exact branch-changing long-iterate primitive for E. Every positive-head
 word through width four has a canonical orbit address, binary-time powers,
