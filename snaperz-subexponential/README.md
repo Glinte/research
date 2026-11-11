@@ -234,6 +234,19 @@ a 942-step canonical orbit. That construction route is closed; useful
 continuation requires compressed histories or partial returns without
 materializing those smaller cycles.
 
+The [ordinary-extension classification](ordinary-payload-extensions.md)
+now exhausts the cycles that avoid those changed arrows. For a varying
+rightmost position, an active compatible lift exists exactly when every
+run at the maximum has even length. Iteration is a cyclic binary-word
+rule: the sole persistent case has maximum indicator 110110..., while
+all other active chains stop after at most two steps. Including isolated
+extensions, a chain can increase its primitive period by at most a factor of two.
+Closed descendant counting formulas use powers of 1+z+2z^2; persistent
+families have one additional geometric-series factor. Seven tests and
+independent graphs on 82,498 larger states verify the classification.
+These compatible families are a completed structural detour. Computing
+the canonical period still requires handling the changed arrows.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

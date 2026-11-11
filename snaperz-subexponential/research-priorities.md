@@ -567,6 +567,32 @@ or a demonstrated reduction inside an unconstructed long history before
 claiming algorithmic progress. The functional-graph and payload results
 remain worthwhile completed detours independently of that open problem.
 
+The [ordinary-extension follow-up](ordinary-payload-extensions.md)
+classifies every ordinary cycle compatible with deletion of its payload.
+A last-piston fall cannot be followed by a stay. This forces a unique
+active compatible lift exactly when the varying-height cycle has even
+maximum-run lengths. The induced binary-word operation has only one
+persistent pattern, 110110..., explaining the known infinite silent
+three-cycle extensions and the two successive period-five tail lifts
+without imposing an occupancy cap.
+
+All compatible extension chains preserve the seed period or double it
+once. A nonpersistent seed with terminal gap d and a available active
+steps has exact maximal extension depth 2d+a; a constant-height seed has
+depth 2d+1. Every descendant family has an explicit rational counting
+function using Q=1+z+2z^2, with 1/(1-z) only in the persistent case.
+Odd seed periods have separate exact period-p and period-2p counts.
+The infinite active chain has a closed rotating 0,1,2 coordinate tail.
+
+Seven tests and independent ordinary graphs through larger width eleven
+verify all 1,039 compatible cycles, including the absence of additional
+lifts. Actual extension trees check the coefficient formulas and exact
+finite depths. This completes another structural detour; compatibility
+excludes the canonical changed arrow at every width at least three.
+Do not treat these extensions as a canonical period amplifier, or their
+cycle-word criterion as a cheap membership test. A constructive counting
+continuation must transform computations that cross the changed arrows.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do

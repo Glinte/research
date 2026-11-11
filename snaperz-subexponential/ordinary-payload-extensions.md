@@ -132,8 +132,12 @@ extension at j>=m+2 changes it to n-j<=d-1 and has constant height.
 Starting from a cycle whose maximum word is not (110)^q, at most two
 active extensions are possible before the first isolated extension,
 and at most one after each isolated extension. There are at most d
-isolated extensions. Thus every chain from such a seed stops after at
-most 2d+2 extensions. This bound is only for nonpersistent seeds.
+isolated extensions. More precisely, a varying-height seed with a
+successive active extensions has maximum chain length 2d+a; a constant
+seed has maximum length 2d+1. Both are attained: take the available
+active steps first, then repeatedly choose the nearest isolated payload
+and its active extension. The upper bound 2d+2 is therefore uniform over
+nonpersistent seeds. These finite bounds do not apply to persistent seeds.
 
 No nonpersistent word can become persistent: (3) could have all one-runs
 of length two and zero-runs of length one only if the original word
@@ -186,3 +190,108 @@ indicator is one except at phase k-1 modulo three. Exact counts over
 a supplied duration are therefore obtained by counting one residue
 class modulo three. A full persistent cycle has period divisible by
 three and retains its original primitive period under all these lifts.
+
+## 6. Rational counting formulas for every compatible extension family
+
+Every compatible cycle has a unique parent cycle under payload deletion.
+Hence different extension branches never reconverge. Descendant counts
+can be computed from the seed's maximum-word type, gap d and period
+parity, without constructing any of its descendants.
+
+Let z count added width and put
+
+    Q=1+z+2z^2,          R=1+z,
+    S_a=1+z+...+z^a,     a in {0,1,2}.
+
+Write V_a for a nonpersistent varying-height seed with exactly a possible
+successive active extensions, C for a constant-height seed, and I for a
+persistent seed. The generating functions for the number of descendant
+states, divided by the seed period p, are
+
+| Seed type | Descendant states / p |
+| --- | --- |
+| V_a | S_a Q^d |
+| C | (1+2z) Q^d |
+| I | Q^d/(1-z) |
+
+These include the seed at z^0. If p is even, every descendant cycle has
+period p, so the same expressions also count descendant cycles.
+
+For odd p, keep the two possible primitive periods separate:
+
+| Seed type | Period-p descendant cycles | Period-2p descendant cycles |
+| --- | --- | --- |
+| V_a | S_a R^d | S_a (Q^d-R^d)/2 |
+| C | R^d | ((1+2z)Q^d-R^d)/2 |
+| I | R^d/(1-z) | (Q^d-R^d)/(2(1-z)) |
+
+All coefficients are integers: Q and R agree coefficientwise modulo two.
+
+**Derivation.** An isolated child has constant height, unchanged period,
+and each possible gap h=0,...,d-1 occurs exactly once. An active child
+of V_a has type V_(a-1); I has one active I child; a constant even-period
+seed has two V_0 children. Counting states in units of p, a constant
+odd-period seed has the same weight two for its one doubled-period child.
+If V_d denotes the state series for type V_0, these facts give
+
+    V_d=1+z sum_(h<d) C_h,       C_d=(1+2z)V_d.
+
+Subtract consecutive d values to obtain V_d=Q V_(d-1), with V_0=1.
+The active-chain factors S_a and 1/(1-z) follow immediately. For odd
+period-p descendants a constant active step is forbidden, so their
+corresponding recurrence uses R instead of Q. Subtracting these counts
+from the state-weighted total and dividing by two yields the doubled
+period column.
+
+For a persistent seed the coefficients stabilize once the added width
+is at least 2d. There are then exactly p*4^d descendant states at each
+width. If p is even they form 4^d cycles. If p is odd there are 2^d
+cycles of period p and (4^d-2^d)/2 cycles of period 2p. This is compatible
+with a unique infinite branch: each level can also contain finite
+branches that left it recently.
+
+The formulas permit coefficient extraction in polynomial arithmetic
+work in d, even when the requested added width is supplied as an enormous
+integer. The implementation retains both period classes. Supplying the
+seed period and word type is still a real premise, so these expressions
+do not compute unknown canonical periods from width alone.
+
+## 7. Implementation and independent checks
+
+`ordinary_payload_extensions.py` validates a supplied primitive cycle
+and constructs precisely its compatible lifts. Its binary-word analysis
+and descendant coefficient evaluator can also be used on separately
+supplied parameters. `PersistentExtension` stores a potentially enormous
+extension symbolically, with coordinate queries and a bounded explicit
+materializer. It verifies the input's instantaneous height phase; it
+does not certify an unspecified future history. Its long terminal count
+therefore states that continuing-height-pattern premise explicitly.
+
+Seven tests pass. They exhaust 16,369 nonzero cyclic binary words of
+length at most thirteen, comparing the predicted chain classification
+with repeated word transformations. Independent complete ordinary
+graphs cover 23,713 base states and 82,498 larger states through width
+eleven. Direct deletion along the larger cycles identifies exactly
+1,039 compatible cycles containing 25,950 states, all supplied by the
+extension classification. The fall constraint is checked at every base
+state. Graph construction uses 203,526 base gates and 791,386 larger
+gates; supplied-cycle validation is separately charged.
+
+Explicit descendant trees from all 134 seed cycles through width eight
+give 958 generation checks, involving 912 descendant cycles. The period
+classes, exact finite depths and generating-function coefficients all
+agree. A separate coefficient query at gap 100 and added width 10^100
+uses only polynomial coefficient arithmetic. That query supplies a seed
+type and period; it makes no claim that those particular parameters
+come from a constructed cycle.
+
+A genuine period-39 seed, combining a silent wave and a three-phase
+shield, is extended by up to 10,004 coordinates. Direct ordinary sweeps
+verify its entire resulting 39-cycle at seven extension lengths, using
+393,939 larger gates. A supplied wave product with a 316-bit period,
+followed by the shield, also supports 10^100+7 symbolic extensions and
+an endpoint query at time 10^120+11 without cycle discovery. The base
+endpoints use the previously proved wave formulas; their 10,908 output
+coordinates are counted separately. This checks the explicit family,
+not an unknown canonical computation. Detailed counts and eight source
+hashes are saved in `results/ordinary-payload-extensions.json`.
