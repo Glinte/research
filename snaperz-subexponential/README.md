@@ -19,8 +19,12 @@ uniform 2x2 encodings of the form M(a)=U^a V, while constructing an explicit
 four-cell bit and a 24x24 joint spectral encoding. Their root level set is
 exactly the previously known three-coordinate tower restriction; it is
 not a new reduction. At widths 7--11 the entire tested cubic feature class
-contains only functions of these two bits. The next invariant target is
-the already-reduced F_(31,435) map, with a new counting consequence required.
+contains only functions of these two bits. The
+[return-map cubic audit](return-cubic-invariants.md) now tests the
+already-reduced F_(31,435) map directly. At residual widths 10 and 11 the
+entire tested class contains only constants; at widths 8 and 9 its extra
+functions merely identify two isolated fixed points. No new useful root
+restriction or all-width exhaustion theorem follows.
 
 The preceding [abelian-group theorem](modular-invariant-obstruction.md)
 established the modular additive case using integer left inverses. Length

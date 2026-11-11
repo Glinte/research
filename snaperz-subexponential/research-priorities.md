@@ -43,9 +43,13 @@ this is a recovery control, not another reduction. Exact ranks at n=7--11
 exhaust all F_2 degree-at-most-three one-cell-indicator invariants and find
 only functions of those bits. No all-length exhaustion theorem is claimed.
 
-Next, apply invariant discovery to the certified F_(31,435) return map
-after removing the known 16-cell template. Seek additional information
-inside its canonical component or a more composable weighted return law.
+The [return-map audit](return-cubic-invariants.md) now applies this feature
+search to F_(31,435), after removing the known 16-cell template. At residual
+widths 10 and 11 only constant functions survive; at widths 8 and 9 the
+extra functions are two singleton fixed-point indicators. This is finite
+exhaustion over F_2 and does not exclude other invariant languages.
+Seek additional information inside the canonical component or a more
+composable weighted return law, using a structural reason to choose new features.
 Any candidate must justify its endpoint and clock, with construction and
 midpoint access charged. Do not enlarge the original-domain model merely
 to recover earlier stages of the existing tower hierarchy again.

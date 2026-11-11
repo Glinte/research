@@ -1,0 +1,4035 @@
+{
+  "map": "F_(31,435) = P^31 A^435 E; clock = input head + 466",
+  "feature_class": "F2 degree <=3 in [x_i=0], [x_i=1], [x_i=2]",
+  "ranks": [
+    {
+      "residual_width": 3,
+      "physical_width": 19,
+      "states": 5,
+      "features": 64,
+      "evaluation_rank": 5,
+      "difference_rank": 2,
+      "invariant_function_dimension": 3,
+      "root_return_steps": 2,
+      "root_physical_period": 936,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 936,
+        "epsilon": 0,
+        "pulses": 918,
+        "length": 19,
+        "sweep_evaluations": 1404,
+        "elapsed_seconds": 0.00106654099363368
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 5,
+          "cycles": 1,
+          "sweep_evaluations": 5,
+          "gate_evaluations": 10
+        },
+        "tail_power_table": {
+          "states": 5,
+          "cycles": 4,
+          "sweep_evaluations": 5,
+          "gate_evaluations": 5
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 8,
+          "gate_evaluations": 16,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 10
+      },
+      "feature_evaluations": 5,
+      "rank_xors": 2,
+      "literal_family_checks": 5,
+      "literal_family_check_work": {
+        "family_steps": 5,
+        "full_sweeps": 2175,
+        "tail_sweeps": 155,
+        "injection_sweeps": 8,
+        "gate_evaluations": 4521,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "seconds": 0.0016456269950140268
+    },
+    {
+      "residual_width": 4,
+      "physical_width": 20,
+      "states": 14,
+      "features": 175,
+      "evaluation_rank": 14,
+      "difference_rank": 7,
+      "invariant_function_dimension": 7,
+      "root_return_steps": 1,
+      "root_physical_period": 470,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 470,
+        "epsilon": 1,
+        "pulses": 921,
+        "length": 20,
+        "sweep_evaluations": 705,
+        "elapsed_seconds": 0.0005554920062422752
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 14,
+          "cycles": 3,
+          "sweep_evaluations": 14,
+          "gate_evaluations": 42
+        },
+        "tail_power_table": {
+          "states": 14,
+          "cycles": 8,
+          "sweep_evaluations": 14,
+          "gate_evaluations": 28
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 27,
+          "gate_evaluations": 81,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 28
+      },
+      "feature_evaluations": 14,
+      "rank_xors": 7,
+      "literal_family_checks": 14,
+      "literal_family_check_work": {
+        "family_steps": 14,
+        "full_sweeps": 6090,
+        "tail_sweeps": 434,
+        "injection_sweeps": 27,
+        "gate_evaluations": 19219,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 4,
+      "old_eta_changes": 6,
+      "seconds": 0.0023374760057777166
+    },
+    {
+      "residual_width": 5,
+      "physical_width": 21,
+      "states": 42,
+      "features": 376,
+      "evaluation_rank": 42,
+      "difference_rank": 28,
+      "invariant_function_dimension": 14,
+      "root_return_steps": 4,
+      "root_physical_period": 1874,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 1874,
+        "epsilon": 1,
+        "pulses": 3728,
+        "length": 21,
+        "sweep_evaluations": 2811,
+        "elapsed_seconds": 0.0023429860011674464
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 42,
+          "cycles": 6,
+          "sweep_evaluations": 42,
+          "gate_evaluations": 168
+        },
+        "tail_power_table": {
+          "states": 42,
+          "cycles": 18,
+          "sweep_evaluations": 42,
+          "gate_evaluations": 126
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 89,
+          "gate_evaluations": 356,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 84
+      },
+      "feature_evaluations": 42,
+      "rank_xors": 160,
+      "literal_family_checks": 42,
+      "literal_family_check_work": {
+        "family_steps": 42,
+        "full_sweeps": 18270,
+        "tail_sweeps": 1302,
+        "injection_sweeps": 89,
+        "gate_evaluations": 77342,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 16,
+      "old_eta_changes": 16,
+      "seconds": 0.009708395999041386
+    },
+    {
+      "residual_width": 6,
+      "physical_width": 22,
+      "states": 132,
+      "features": 694,
+      "evaluation_rank": 132,
+      "difference_rank": 97,
+      "invariant_function_dimension": 35,
+      "root_return_steps": 2,
+      "root_physical_period": 940,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 940,
+        "epsilon": 0,
+        "pulses": 919,
+        "length": 22,
+        "sweep_evaluations": 1410,
+        "elapsed_seconds": 0.0012573589920066297
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 132,
+          "cycles": 14,
+          "sweep_evaluations": 132,
+          "gate_evaluations": 660
+        },
+        "tail_power_table": {
+          "states": 132,
+          "cycles": 42,
+          "sweep_evaluations": 132,
+          "gate_evaluations": 528
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 296,
+          "gate_evaluations": 1480,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 264
+      },
+      "feature_evaluations": 132,
+      "rank_xors": 2736,
+      "literal_family_checks": 132,
+      "literal_family_check_work": {
+        "family_steps": 132,
+        "full_sweeps": 57420,
+        "tail_sweeps": 4092,
+        "injection_sweeps": 296,
+        "gate_evaluations": 304948,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 50,
+      "old_eta_changes": 42,
+      "seconds": 0.0226603979972424
+    },
+    {
+      "residual_width": 7,
+      "physical_width": 23,
+      "states": 429,
+      "features": 1156,
+      "evaluation_rank": 374,
+      "difference_rank": 352,
+      "invariant_function_dimension": 22,
+      "root_return_steps": 4,
+      "root_physical_period": 1875,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 1875,
+        "epsilon": 0,
+        "pulses": 1853,
+        "length": 23,
+        "sweep_evaluations": 1875,
+        "elapsed_seconds": 0.0017435519985156134
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 429,
+          "cycles": 29,
+          "sweep_evaluations": 429,
+          "gate_evaluations": 2574
+        },
+        "tail_power_table": {
+          "states": 429,
+          "cycles": 100,
+          "sweep_evaluations": 429,
+          "gate_evaluations": 2145
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 1000,
+          "gate_evaluations": 6000,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 858
+      },
+      "feature_evaluations": 429,
+      "rank_xors": 42920,
+      "literal_family_checks": 17,
+      "literal_family_check_work": {
+        "family_steps": 17,
+        "full_sweeps": 7395,
+        "tail_sweeps": 527,
+        "injection_sweeps": 41,
+        "gate_evaluations": 47251,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 164,
+      "old_eta_changes": 156,
+      "seconds": 0.015059095996548422
+    },
+    {
+      "residual_width": 8,
+      "physical_width": 24,
+      "states": 1430,
+      "features": 1789,
+      "evaluation_rank": 775,
+      "difference_rank": 772,
+      "invariant_function_dimension": 3,
+      "root_return_steps": 2,
+      "root_physical_period": 942,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 942,
+        "epsilon": 0,
+        "pulses": 919,
+        "length": 24,
+        "sweep_evaluations": 1413,
+        "elapsed_seconds": 0.0013359069998841733
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 1430,
+          "cycles": 79,
+          "sweep_evaluations": 1430,
+          "gate_evaluations": 10010
+        },
+        "tail_power_table": {
+          "states": 1430,
+          "cycles": 246,
+          "sweep_evaluations": 1430,
+          "gate_evaluations": 8580
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 3431,
+          "gate_evaluations": 24017,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 2860
+      },
+      "feature_evaluations": 1430,
+      "rank_xors": 436902,
+      "literal_family_checks": 17,
+      "literal_family_check_work": {
+        "family_steps": 17,
+        "full_sweeps": 7395,
+        "tail_sweeps": 527,
+        "injection_sweeps": 44,
+        "gate_evaluations": 55235,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 562,
+      "old_eta_changes": 494,
+      "root_fiber_size": 1428,
+      "nonconstant_basis": [
+        {
+          "terms": [
+            [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          ],
+          "support_size": 1,
+          "support_states": [
+            [
+              4,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              0
+            ]
+          ],
+          "support_is_fixed_points": true
+        },
+        {
+          "terms": [
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                0
+              ]
+            ]
+          ],
+          "support_size": 1,
+          "support_states": [
+            [
+              2,
+              1,
+              1,
+              0,
+              1,
+              3,
+              0,
+              0
+            ]
+          ],
+          "support_is_fixed_points": true
+        }
+      ],
+      "extraction_work": {
+        "kernel_vectors": 1017,
+        "kernel_backsubstitution_parity_tests": 785124,
+        "function_evaluation_parity_tests": 1454310,
+        "function_basis_xors": 0
+      },
+      "seconds": 0.26646050199633464
+    },
+    {
+      "residual_width": 9,
+      "physical_width": 25,
+      "states": 4862,
+      "features": 2620,
+      "evaluation_rank": 1336,
+      "difference_rank": 1333,
+      "invariant_function_dimension": 3,
+      "root_return_steps": 8,
+      "root_physical_period": 3753,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 3753,
+        "epsilon": 0,
+        "pulses": 3729,
+        "length": 25,
+        "sweep_evaluations": 3753,
+        "elapsed_seconds": 0.003611837004427798
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 4862,
+          "cycles": 188,
+          "sweep_evaluations": 4862,
+          "gate_evaluations": 38896
+        },
+        "tail_power_table": {
+          "states": 4862,
+          "cycles": 622,
+          "sweep_evaluations": 4862,
+          "gate_evaluations": 34034
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 11933,
+          "gate_evaluations": 95464,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 9724
+      },
+      "feature_evaluations": 4862,
+      "rank_xors": 3180123,
+      "literal_family_checks": 17,
+      "literal_family_check_work": {
+        "family_steps": 17,
+        "full_sweeps": 7395,
+        "tail_sweeps": 527,
+        "injection_sweeps": 45,
+        "gate_evaluations": 63209,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 1818,
+      "old_eta_changes": 1598,
+      "root_fiber_size": 4860,
+      "nonconstant_basis": [
+        {
+          "terms": [
+            [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ]
+          ],
+          "support_size": 1,
+          "support_states": [
+            [
+              4,
+              0,
+              0,
+              2,
+              0,
+              0,
+              3,
+              0,
+              0
+            ]
+          ],
+          "support_is_fixed_points": true
+        },
+        {
+          "terms": [
+            [],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                0
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                0
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                0
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                0
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                2
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                2
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                4,
+                2
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                1
+              ]
+            ]
+          ],
+          "support_size": 1,
+          "support_states": [
+            [
+              3,
+              0,
+              0,
+              3,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "support_is_fixed_points": true
+        }
+      ],
+      "extraction_work": {
+        "kernel_vectors": 1287,
+        "kernel_backsubstitution_parity_tests": 1715571,
+        "function_evaluation_parity_tests": 6257394,
+        "function_basis_xors": 0
+      },
+      "seconds": 1.1767956399999093
+    },
+    {
+      "residual_width": 10,
+      "physical_width": 26,
+      "states": 16796,
+      "features": 3676,
+      "evaluation_rank": 2076,
+      "difference_rank": 2075,
+      "invariant_function_dimension": 1,
+      "root_return_steps": 10,
+      "root_physical_period": 4692,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 4692,
+        "epsilon": 0,
+        "pulses": 4667,
+        "length": 26,
+        "sweep_evaluations": 7038,
+        "elapsed_seconds": 0.0069823910016566515
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 16796,
+          "cycles": 504,
+          "sweep_evaluations": 16796,
+          "gate_evaluations": 151164
+        },
+        "tail_power_table": {
+          "states": 16796,
+          "cycles": 1606,
+          "sweep_evaluations": 16796,
+          "gate_evaluations": 134368
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 41989,
+          "gate_evaluations": 377901,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 33592
+      },
+      "feature_evaluations": 16796,
+      "rank_xors": 18100517,
+      "literal_family_checks": 17,
+      "literal_family_check_work": {
+        "family_steps": 17,
+        "full_sweeps": 7395,
+        "tail_sweeps": 527,
+        "injection_sweeps": 46,
+        "gate_evaluations": 71185,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 6380,
+      "old_eta_changes": 5386,
+      "seconds": 2.542290334997233
+    },
+    {
+      "residual_width": 11,
+      "physical_width": 27,
+      "states": 58786,
+      "features": 4984,
+      "evaluation_rank": 3027,
+      "difference_rank": 3026,
+      "invariant_function_dimension": 1,
+      "root_return_steps": 12,
+      "root_physical_period": 5634,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 5634,
+        "epsilon": 0,
+        "pulses": 5608,
+        "length": 27,
+        "sweep_evaluations": 8451,
+        "elapsed_seconds": 0.008779373005381785
+      },
+      "construction_work": {
+        "ordinary_power_table": {
+          "states": 58786,
+          "cycles": 1218,
+          "sweep_evaluations": 58786,
+          "gate_evaluations": 587860
+        },
+        "tail_power_table": {
+          "states": 58786,
+          "cycles": 4208,
+          "sweep_evaluations": 58786,
+          "gate_evaluations": 529074
+        },
+        "exchange": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 149225,
+          "gate_evaluations": 1492250,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "power_lookups": 117572
+      },
+      "feature_evaluations": 58786,
+      "rank_xors": 92568880,
+      "literal_family_checks": 17,
+      "literal_family_check_work": {
+        "family_steps": 17,
+        "full_sweeps": 7395,
+        "tail_sweeps": 527,
+        "injection_sweeps": 47,
+        "gate_evaluations": 79163,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "old_chi_changes": 22818,
+      "old_eta_changes": 18222,
+      "seconds": 13.428271133001545
+    }
+  ],
+  "limitations": [
+    "full Catalan domain enumeration, not a fast counting algorithm",
+    "exhaustion only at the listed widths and over F2",
+    "no conclusion for higher degree, other fields, or other coordinates"
+  ]
+}
