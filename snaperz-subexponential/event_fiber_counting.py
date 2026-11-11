@@ -1,0 +1,114 @@
+"""Recover section clocks by counting first-event endpoint fibres.
+
+The theorem needs no orbit enumeration. This finite verifier deliberately
+enumerates the entire Catalan domain to construct its endpoint relation;
+that exponential cost is reported and is not a proposed fast constructor.
+"""
+
+from collections import Counter
+import json
+from pathlib import Path
+
+from scalar_counter import _advance, streaming_count
+from snaperz import catalan_number, states
+
+
+def endpoint_table(width, max_states=1000000):
+    if type(width) is not int or width < 1 or catalan_number(width) > max_states:
+        raise ValueError('positive width within the explicit domain budget required')
+    domain = list(states(width))
+    remaining, table = set(domain), {}
+    cycles = shielded_cycles = sweeps = 0
+    for initial in domain:
+        if initial not in remaining:
+            continue
+        state, orbit = list(initial), []
+        while tuple(state) in remaining:
+            key = tuple(state)
+            remaining.remove(key)
+            orbit.append(key)
+            _advance(state)
+            sweeps += 1
+        assert tuple(state) == initial
+        cycles += 1
+        section = [i for i, x in enumerate(orbit) if x[-1] == 1]
+        if not section:
+            shielded_cycles += 1
+            continue
+        # For each section target, assign the preceding positive-time
+        # interval, including the previous section state but not the target.
+        for i, target in enumerate(section):
+            previous = section[i-1] if i else section[-1]-len(orbit)
+            for phase in range(previous, target):
+                table[orbit[phase % len(orbit)]] = orbit[target]
+    assert len(set(table.values())) == catalan_number(width-1)
+    return table, {
+        'domain_states_constructed': len(domain), 'ordinary_cycles': cycles,
+        'shielded_cycles': shielded_cycles, 'physical_sweeps': sweeps,
+        'physical_gate_evaluations': sweeps*(width-1),
+        'endpoint_rows_retained': len(table),
+        'endpoint_coordinates_retained': 2*width*len(table),
+        'section_targets': len(set(table.values())),
+    }
+
+
+def count_from_table(width, table):
+    """Count from endpoint rows alone; no physical clocks are supplied."""
+    fibres = Counter(table.values())
+    initial = (1,)*width
+    state, elapsed, visits = initial, 0, {}
+    while state not in visits:
+        assert state[-1] == 1
+        visits[state] = elapsed
+        target = table[state]
+        elapsed += fibres[target]
+        state = target
+    if state != initial:
+        raise ValueError('the supplied endpoint relation is not a section permutation')
+    epsilon = 0
+    if elapsed % 2 == 0:
+        # A^(width-1) R_width is the all-one section state. The midpoint
+        # is positive exactly when its relative time is a section visit.
+        relative = (elapsed//2-(width-1)) % elapsed
+        epsilon = int(relative in set(visits.values()))
+    return {'width': width, 'period': elapsed, 'epsilon': epsilon,
+            'pulses': (1+epsilon)*elapsed-width+1,
+            'canonical_section_visits': len(visits),
+            'canonical_max_gap': max(fibres[table[x]] for x in visits),
+            'work': {'endpoint_rows_counted': len(table),
+                     'fibre_counters_retained': len(fibres),
+                     'section_endpoint_lookups': len(visits),
+                     'section_clocks_retained': len(visits)}}
+
+
+def audit(max_width=11):
+    rows = []
+    for n in range(1, max_width+1):
+        table, construction = endpoint_table(n)
+        counted = count_from_table(n, table)
+        physical = streaming_count(n)
+        assert physical['status'] == 'verified'
+        assert all(counted[key] == physical[key] for key in ('period', 'epsilon', 'pulses'))
+        rows.append({**counted, 'relation_constructor_work': construction,
+                     'independent_counter': {key: physical[key] for key in
+                         ('period', 'epsilon', 'pulses', 'sweep_evaluations')}})
+    return {
+        'theorem': 'For section input s and next positive terminal-one state y, the return clock equals the number of Catalan states whose next positive terminal-one state is y',
+        'rows': rows,
+        'limitations': [
+            'the implemented relation constructor enumerates every Catalan state',
+            'no compact full erodible event-relation constructor is supplied',
+            'the clock identity applies to section inputs, not arbitrary interior phases',
+            'a promised-domain relation must reject false preimages outside that promise before fibre counting is valid',
+            'the number of section returns is charged and has no subexponential bound here',
+        ],
+    }
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('output')
+    parser.add_argument('--max-width', type=int, default=11)
+    args = parser.parse_args()
+    Path(args.output).write_text(json.dumps(audit(args.max_width), indent=2)+'\n')

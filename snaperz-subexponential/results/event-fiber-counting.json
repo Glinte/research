@@ -1,0 +1,342 @@
+{
+  "theorem": "For section input s and next positive terminal-one state y, the return clock equals the number of Catalan states whose next positive terminal-one state is y",
+  "rows": [
+    {
+      "width": 1,
+      "period": 1,
+      "epsilon": 0,
+      "pulses": 1,
+      "canonical_section_visits": 1,
+      "canonical_max_gap": 1,
+      "work": {
+        "endpoint_rows_counted": 1,
+        "fibre_counters_retained": 1,
+        "section_endpoint_lookups": 1,
+        "section_clocks_retained": 1
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 1,
+        "ordinary_cycles": 1,
+        "shielded_cycles": 0,
+        "physical_sweeps": 1,
+        "physical_gate_evaluations": 0,
+        "endpoint_rows_retained": 1,
+        "endpoint_coordinates_retained": 2,
+        "section_targets": 1
+      },
+      "independent_counter": {
+        "period": 1,
+        "epsilon": 0,
+        "pulses": 1,
+        "sweep_evaluations": 1
+      }
+    },
+    {
+      "width": 2,
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3,
+      "canonical_section_visits": 1,
+      "canonical_max_gap": 2,
+      "work": {
+        "endpoint_rows_counted": 2,
+        "fibre_counters_retained": 1,
+        "section_endpoint_lookups": 1,
+        "section_clocks_retained": 1
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 2,
+        "ordinary_cycles": 1,
+        "shielded_cycles": 0,
+        "physical_sweeps": 2,
+        "physical_gate_evaluations": 2,
+        "endpoint_rows_retained": 2,
+        "endpoint_coordinates_retained": 8,
+        "section_targets": 1
+      },
+      "independent_counter": {
+        "period": 2,
+        "epsilon": 1,
+        "pulses": 3,
+        "sweep_evaluations": 3
+      }
+    },
+    {
+      "width": 3,
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3,
+      "canonical_section_visits": 2,
+      "canonical_max_gap": 4,
+      "work": {
+        "endpoint_rows_counted": 5,
+        "fibre_counters_retained": 2,
+        "section_endpoint_lookups": 2,
+        "section_clocks_retained": 2
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 5,
+        "ordinary_cycles": 1,
+        "shielded_cycles": 0,
+        "physical_sweeps": 5,
+        "physical_gate_evaluations": 10,
+        "endpoint_rows_retained": 5,
+        "endpoint_coordinates_retained": 30,
+        "section_targets": 2
+      },
+      "independent_counter": {
+        "period": 5,
+        "epsilon": 0,
+        "pulses": 3,
+        "sweep_evaluations": 5
+      }
+    },
+    {
+      "width": 4,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "canonical_section_visits": 1,
+      "canonical_max_gap": 6,
+      "work": {
+        "endpoint_rows_counted": 11,
+        "fibre_counters_retained": 5,
+        "section_endpoint_lookups": 1,
+        "section_clocks_retained": 1
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 14,
+        "ordinary_cycles": 3,
+        "shielded_cycles": 1,
+        "physical_sweeps": 14,
+        "physical_gate_evaluations": 42,
+        "endpoint_rows_retained": 11,
+        "endpoint_coordinates_retained": 88,
+        "section_targets": 5
+      },
+      "independent_counter": {
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "sweep_evaluations": 9
+      }
+    },
+    {
+      "width": 5,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "canonical_section_visits": 6,
+      "canonical_max_gap": 8,
+      "work": {
+        "endpoint_rows_counted": 32,
+        "fibre_counters_retained": 14,
+        "section_endpoint_lookups": 6,
+        "section_clocks_retained": 6
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 42,
+        "ordinary_cycles": 6,
+        "shielded_cycles": 2,
+        "physical_sweeps": 42,
+        "physical_gate_evaluations": 168,
+        "endpoint_rows_retained": 32,
+        "endpoint_coordinates_retained": 320,
+        "section_targets": 14
+      },
+      "independent_counter": {
+        "period": 13,
+        "epsilon": 0,
+        "pulses": 9,
+        "sweep_evaluations": 13
+      }
+    },
+    {
+      "width": 6,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "canonical_section_visits": 3,
+      "canonical_max_gap": 10,
+      "work": {
+        "endpoint_rows_counted": 87,
+        "fibre_counters_retained": 42,
+        "section_endpoint_lookups": 3,
+        "section_clocks_retained": 3
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 132,
+        "ordinary_cycles": 14,
+        "shielded_cycles": 6,
+        "physical_sweeps": 132,
+        "physical_gate_evaluations": 660,
+        "endpoint_rows_retained": 87,
+        "endpoint_coordinates_retained": 1044,
+        "section_targets": 42
+      },
+      "independent_counter": {
+        "period": 14,
+        "epsilon": 1,
+        "pulses": 23,
+        "sweep_evaluations": 21
+      }
+    },
+    {
+      "width": 7,
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22,
+      "canonical_section_visits": 8,
+      "canonical_max_gap": 12,
+      "work": {
+        "endpoint_rows_counted": 273,
+        "fibre_counters_retained": 132,
+        "section_endpoint_lookups": 8,
+        "section_clocks_retained": 8
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 429,
+        "ordinary_cycles": 29,
+        "shielded_cycles": 12,
+        "physical_sweeps": 429,
+        "physical_gate_evaluations": 2574,
+        "endpoint_rows_retained": 273,
+        "endpoint_coordinates_retained": 3822,
+        "section_targets": 132
+      },
+      "independent_counter": {
+        "period": 28,
+        "epsilon": 0,
+        "pulses": 22,
+        "sweep_evaluations": 42
+      }
+    },
+    {
+      "width": 8,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "canonical_section_visits": 2,
+      "canonical_max_gap": 16,
+      "work": {
+        "endpoint_rows_counted": 887,
+        "fibre_counters_retained": 429,
+        "section_endpoint_lookups": 2,
+        "section_clocks_retained": 2
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 1430,
+        "ordinary_cycles": 79,
+        "shielded_cycles": 37,
+        "physical_sweeps": 1430,
+        "physical_gate_evaluations": 10010,
+        "endpoint_rows_retained": 887,
+        "endpoint_coordinates_retained": 14192,
+        "section_targets": 429
+      },
+      "independent_counter": {
+        "period": 30,
+        "epsilon": 0,
+        "pulses": 23,
+        "sweep_evaluations": 45
+      }
+    },
+    {
+      "width": 9,
+      "period": 31,
+      "epsilon": 0,
+      "pulses": 23,
+      "canonical_section_visits": 16,
+      "canonical_max_gap": 16,
+      "work": {
+        "endpoint_rows_counted": 2851,
+        "fibre_counters_retained": 1430,
+        "section_endpoint_lookups": 16,
+        "section_clocks_retained": 16
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 4862,
+        "ordinary_cycles": 188,
+        "shielded_cycles": 87,
+        "physical_sweeps": 4862,
+        "physical_gate_evaluations": 38896,
+        "endpoint_rows_retained": 2851,
+        "endpoint_coordinates_retained": 51318,
+        "section_targets": 1430
+      },
+      "independent_counter": {
+        "period": 31,
+        "epsilon": 0,
+        "pulses": 23,
+        "sweep_evaluations": 31
+      }
+    },
+    {
+      "width": 10,
+      "period": 32,
+      "epsilon": 0,
+      "pulses": 23,
+      "canonical_section_visits": 8,
+      "canonical_max_gap": 18,
+      "work": {
+        "endpoint_rows_counted": 9892,
+        "fibre_counters_retained": 4862,
+        "section_endpoint_lookups": 8,
+        "section_clocks_retained": 8
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 16796,
+        "ordinary_cycles": 504,
+        "shielded_cycles": 250,
+        "physical_sweeps": 16796,
+        "physical_gate_evaluations": 151164,
+        "endpoint_rows_retained": 9892,
+        "endpoint_coordinates_retained": 197840,
+        "section_targets": 4862
+      },
+      "independent_counter": {
+        "period": 32,
+        "epsilon": 0,
+        "pulses": 23,
+        "sweep_evaluations": 48
+      }
+    },
+    {
+      "width": 11,
+      "period": 64,
+      "epsilon": 0,
+      "pulses": 54,
+      "canonical_section_visits": 20,
+      "canonical_max_gap": 20,
+      "work": {
+        "endpoint_rows_counted": 33038,
+        "fibre_counters_retained": 16796,
+        "section_endpoint_lookups": 20,
+        "section_clocks_retained": 20
+      },
+      "relation_constructor_work": {
+        "domain_states_constructed": 58786,
+        "ordinary_cycles": 1218,
+        "shielded_cycles": 591,
+        "physical_sweeps": 58786,
+        "physical_gate_evaluations": 587860,
+        "endpoint_rows_retained": 33038,
+        "endpoint_coordinates_retained": 726836,
+        "section_targets": 16796
+      },
+      "independent_counter": {
+        "period": 64,
+        "epsilon": 0,
+        "pulses": 54,
+        "sweep_evaluations": 96
+      }
+    }
+  ],
+  "limitations": [
+    "the implemented relation constructor enumerates every Catalan state",
+    "no compact full erodible event-relation constructor is supplied",
+    "the clock identity applies to section inputs, not arbitrary interior phases",
+    "a promised-domain relation must reject false preimages outside that promise before fibre counting is valid",
+    "the number of section returns is charged and has no subexponential bound here"
+  ]
+}
