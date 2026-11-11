@@ -20,6 +20,9 @@ even when almost every boundary word is eventually rejected.
 The circuit and its prefix-validity promise are inputs. Their efficient
 construction for the unknown canonical trajectory is still missing.
 This is not a subexponential canonical pulse counter.
+The bound also includes reading the encoded letters. If their integers
+have b bits, include a polynomial factor in b; for genuine period-T
+frontiers the established flux bound gives b=O(log(T+1)).
 
 ## 1. Only Catalan-many suffix configurations are needed
 
@@ -131,8 +134,9 @@ their residues in [0,M) are the exact counts. M need not be prime.
 Intermediate values need not satisfy B and are never expanded.
 
 There is a useful source of such a bound. Suppose the family is
-unambiguous and each of its words is certified by an actual k-cell
-temporal prefix with the same time-zero prefix u. Fix an initial suffix
+unambiguous and each word is the **exact flux and requirement word** of
+an actual k-cell temporal prefix with the same time-zero prefix u. Merely
+weakened constraints are not enough for this promise. Fix an initial suffix
 q. The full initial state (u,q) has one deterministic trajectory, hence
 at most one compatible boundary word of length T. Therefore each parity
 count is at most |Q_w|=C_(w+1). Taking
@@ -169,3 +173,78 @@ period, or reduce its determination to sufficiently few such counts.
 Supplying a full canonical lap and compressing it afterwards does not
 meet that requirement. Neither fixed-period counts nor this conditional
 suffix algorithm alone determine p_n.
+
+## 6. Generic rejection of an exponentially large stitched family
+
+The [implementation](symbolic_suffix_counting.py) evaluates the circuit
+algebra directly, using sparse matrices and explicit state, multiplication,
+and integer-size budgets. It contains no motif-specific acceptance rule.
+Modular answers are labelled as residues rather than silently promoted
+to exact counts.
+
+Here is a second application beyond the earlier motif family. Retain
+the first seventeen cells of the canonical loops at widths 18,19,20,
+all starting at their all-one states. Their periods are 468,936,470.
+Let U be the cut-seventeen boundary word for width eighteen repeated
+twice, V the corresponding width-nineteen word, and W the width-twenty
+word. The circuit
+
+    W (U+V)^r
+
+describes 2^r distinct valid seventeen-cell temporal prefixes of duration
+470+936r. All have the same initial prefix 1^17. The blocks U and V
+are different: their head histories have different maxima, and the
+initial prefix plus its last-cut flux uniquely determines its subsequent
+prefix states. Equal block lengths make the choice encoding injective.
+
+For every r>=1, the prefix visits head twenty exactly once, during W.
+Any full width-twenty completion would therefore visit R_20 exactly
+once. But its primitive period would have to be 470, while the supplied
+duration is larger than 470. If that duration is not a multiple of 470,
+closure fails; if it is, there would be more than one root visit.
+Thus every word has zero full completions. This is a variant of the
+previous stitching obstruction; its supplied period is **470+936r**,
+not the earlier theorem's 2p_n.
+
+For r=10^100 the generic counter independently returns zero using:
+
+* three suffix cells, hence fourteen suffix states;
+* 559 reachable circuit nodes;
+* 19944 scalar products and at most five-bit scalar values;
+* modulus 29, with the proved common-initial-prefix bound fourteen.
+
+The family contains 2^(10^100) words. Its construction pays 1874
+reference sweeps and scans 1874 boundary letters. The enormous repeated
+part is never expanded. This demonstrates family contraction with an
+actual full-prefix validity certificate, rather than using the symbolic
+counter only on formal boundary words with no left-side realization.
+
+## 7. Validation and remaining cost
+
+[Saved audit results](results/symbolic-suffix-counting.json) compare twenty
+fixed-prefix/suffix-width cases with the earlier complete spatial graphs.
+At the reference width, terminal parity also agrees with independent
+canonical counting. The width-twenty seventeen-cell boundary compresses
+from 470 supplied letters to 44 reachable circuit nodes; its three-cell
+suffix has one completion with odd terminal parity.
+
+The audit also evaluates the low/high motif choice family with
+10^100+1 independent choices, and a fixed boundary word of duration
+(10^100+6)(10^100+1), using 883 nodes and five suffix states. The latter
+has one suffix completion with odd terminal parity. These are supplied
+boundary problems, not claims of canonical trajectories of those lengths.
+The integer-growth control hits its explicit 128-bit budget in exact
+mode but completes modulo five, recovering its independently proved count
+of one. It therefore exercises the large-intermediate-value issue rather
+than assuming it away.
+
+Eight focused tests check the suffix-state bijection, full physical
+trajectory counts, word multiplicities, independent motif-prefix
+completions, fixed-period erodible counts, the stitched family, modular
+cancellation, and incomplete-budget reporting. Together with the existing
+contact and lookahead tests, **37 tests pass**. Five source hashes in the
+audit match the checked implementation and dependencies.
+
+The cost remains exponential in the remaining width. Efficiently producing
+the required prefix circuits, preserving their promises while eliminating
+more columns, and obtaining the unknown primitive period remain open.

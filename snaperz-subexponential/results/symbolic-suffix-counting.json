@@ -1,0 +1,689 @@
+{
+  "description": "Exact and modular suffix contractions of compressed boundary families",
+  "fixed_prefix_cross_checks": [
+    {
+      "reference_width": 3,
+      "prefix_width": 1,
+      "paid_reference_sweeps": 5,
+      "paid_reference_gates": 10,
+      "independent_parity_oracle_sweeps": 5,
+      "scanned_boundary_letters": 5,
+      "suffix_results": [
+        {
+          "status": "complete_exact",
+          "suffix_width": 1,
+          "suffix_states": 2,
+          "temporal_length": 5,
+          "reachable_circuit_nodes": 7,
+          "allocated_circuit_nodes": 8,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 6,
+            "scalar_products": 2,
+            "matrix_additions": 0,
+            "evaluated_nodes": 28,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 4
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 2,
+          "suffix_states": 5,
+          "temporal_length": 5,
+          "reachable_circuit_nodes": 7,
+          "allocated_circuit_nodes": 8,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 15,
+            "scalar_products": 22,
+            "matrix_additions": 0,
+            "evaluated_nodes": 56,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 8
+          },
+          "total": 1,
+          "even": 1,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 3,
+          "suffix_states": 14,
+          "temporal_length": 5,
+          "reachable_circuit_nodes": 7,
+          "allocated_circuit_nodes": 8,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 42,
+            "scalar_products": 138,
+            "matrix_additions": 0,
+            "evaluated_nodes": 112,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 16
+          },
+          "total": 1,
+          "even": 1,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 4,
+          "suffix_states": 42,
+          "temporal_length": 5,
+          "reachable_circuit_nodes": 7,
+          "allocated_circuit_nodes": 8,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 126,
+            "scalar_products": 784,
+            "matrix_additions": 0,
+            "evaluated_nodes": 224,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 32
+          },
+          "total": 1,
+          "even": 0,
+          "odd": 1
+        }
+      ]
+    },
+    {
+      "reference_width": 4,
+      "prefix_width": 2,
+      "paid_reference_sweeps": 6,
+      "paid_reference_gates": 18,
+      "independent_parity_oracle_sweeps": 6,
+      "scanned_boundary_letters": 6,
+      "suffix_results": [
+        {
+          "status": "complete_exact",
+          "suffix_width": 1,
+          "suffix_states": 2,
+          "temporal_length": 6,
+          "reachable_circuit_nodes": 9,
+          "allocated_circuit_nodes": 10,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 8,
+            "scalar_products": 6,
+            "matrix_additions": 0,
+            "evaluated_nodes": 36,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 4
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 2,
+          "suffix_states": 5,
+          "temporal_length": 6,
+          "reachable_circuit_nodes": 9,
+          "allocated_circuit_nodes": 10,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 20,
+            "scalar_products": 32,
+            "matrix_additions": 0,
+            "evaluated_nodes": 72,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 8
+          },
+          "total": 1,
+          "even": 0,
+          "odd": 1
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 3,
+          "suffix_states": 14,
+          "temporal_length": 6,
+          "reachable_circuit_nodes": 9,
+          "allocated_circuit_nodes": 10,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 56,
+            "scalar_products": 192,
+            "matrix_additions": 0,
+            "evaluated_nodes": 144,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 16
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 4,
+          "suffix_states": 42,
+          "temporal_length": 6,
+          "reachable_circuit_nodes": 9,
+          "allocated_circuit_nodes": 10,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 168,
+            "scalar_products": 1074,
+            "matrix_additions": 0,
+            "evaluated_nodes": 288,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 32
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        }
+      ]
+    },
+    {
+      "reference_width": 18,
+      "prefix_width": 17,
+      "paid_reference_sweeps": 468,
+      "paid_reference_gates": 7956,
+      "independent_parity_oracle_sweeps": 468,
+      "scanned_boundary_letters": 468,
+      "suffix_results": [
+        {
+          "status": "complete_exact",
+          "suffix_width": 1,
+          "suffix_states": 2,
+          "temporal_length": 468,
+          "reachable_circuit_nodes": 28,
+          "allocated_circuit_nodes": 29,
+          "initial_height": 1,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 8,
+            "scalar_products": 68,
+            "matrix_additions": 0,
+            "evaluated_nodes": 112,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 4
+          },
+          "total": 1,
+          "even": 1,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 2,
+          "suffix_states": 5,
+          "temporal_length": 468,
+          "reachable_circuit_nodes": 28,
+          "allocated_circuit_nodes": 29,
+          "initial_height": 1,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 20,
+            "scalar_products": 258,
+            "matrix_additions": 0,
+            "evaluated_nodes": 224,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 8
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 3,
+          "suffix_states": 14,
+          "temporal_length": 468,
+          "reachable_circuit_nodes": 28,
+          "allocated_circuit_nodes": 29,
+          "initial_height": 1,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 56,
+            "scalar_products": 970,
+            "matrix_additions": 0,
+            "evaluated_nodes": 448,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 16
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 4,
+          "suffix_states": 42,
+          "temporal_length": 468,
+          "reachable_circuit_nodes": 28,
+          "allocated_circuit_nodes": 29,
+          "initial_height": 1,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 168,
+            "scalar_products": 4644,
+            "matrix_additions": 0,
+            "evaluated_nodes": 896,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 32
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        }
+      ]
+    },
+    {
+      "reference_width": 20,
+      "prefix_width": 17,
+      "paid_reference_sweeps": 470,
+      "paid_reference_gates": 8930,
+      "independent_parity_oracle_sweeps": 470,
+      "scanned_boundary_letters": 470,
+      "suffix_results": [
+        {
+          "status": "complete_exact",
+          "suffix_width": 1,
+          "suffix_states": 2,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 44,
+          "allocated_circuit_nodes": 45,
+          "initial_height": 3,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 10,
+            "scalar_products": 42,
+            "matrix_additions": 0,
+            "evaluated_nodes": 176,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 4
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 2,
+          "suffix_states": 5,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 44,
+          "allocated_circuit_nodes": 45,
+          "initial_height": 3,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 25,
+            "scalar_products": 162,
+            "matrix_additions": 0,
+            "evaluated_nodes": 352,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 8
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 3,
+          "suffix_states": 14,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 44,
+          "allocated_circuit_nodes": 45,
+          "initial_height": 3,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 70,
+            "scalar_products": 820,
+            "matrix_additions": 0,
+            "evaluated_nodes": 704,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 16
+          },
+          "total": 1,
+          "even": 0,
+          "odd": 1
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 4,
+          "suffix_states": 42,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 44,
+          "allocated_circuit_nodes": 45,
+          "initial_height": 3,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 210,
+            "scalar_products": 5130,
+            "matrix_additions": 0,
+            "evaluated_nodes": 1408,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 32
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        }
+      ]
+    },
+    {
+      "reference_width": 20,
+      "prefix_width": 18,
+      "paid_reference_sweeps": 470,
+      "paid_reference_gates": 8930,
+      "independent_parity_oracle_sweeps": 470,
+      "scanned_boundary_letters": 470,
+      "suffix_results": [
+        {
+          "status": "complete_exact",
+          "suffix_width": 1,
+          "suffix_states": 2,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 40,
+          "allocated_circuit_nodes": 41,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 8,
+            "scalar_products": 36,
+            "matrix_additions": 0,
+            "evaluated_nodes": 160,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 4
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 2,
+          "suffix_states": 5,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 40,
+          "allocated_circuit_nodes": 41,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 20,
+            "scalar_products": 208,
+            "matrix_additions": 0,
+            "evaluated_nodes": 320,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 8
+          },
+          "total": 1,
+          "even": 0,
+          "odd": 1
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 3,
+          "suffix_states": 14,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 40,
+          "allocated_circuit_nodes": 41,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 56,
+            "scalar_products": 1222,
+            "matrix_additions": 0,
+            "evaluated_nodes": 640,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 16
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        },
+        {
+          "status": "complete_exact",
+          "suffix_width": 4,
+          "suffix_states": 42,
+          "temporal_length": 470,
+          "reachable_circuit_nodes": 40,
+          "allocated_circuit_nodes": 41,
+          "initial_height": 2,
+          "modulus": null,
+          "work": {
+            "letter_state_checks": 168,
+            "scalar_products": 6296,
+            "matrix_additions": 0,
+            "evaluated_nodes": 1280,
+            "maximum_integer_bits": 1,
+            "completed_evaluations": 32
+          },
+          "total": 0,
+          "even": 0,
+          "odd": 0
+        }
+      ]
+    }
+  ],
+  "huge_motif_choice_family": {
+    "binary_choices": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+    "results": [
+      {
+        "status": "complete_modular",
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "temporal_length": 60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006,
+        "reachable_circuit_nodes": 452,
+        "allocated_circuit_nodes": 453,
+        "initial_height": 1,
+        "modulus": 5,
+        "work": {
+          "letter_state_checks": 10,
+          "scalar_products": 892,
+          "matrix_additions": 0,
+          "evaluated_nodes": 1808,
+          "maximum_integer_bits": 3,
+          "completed_evaluations": 4
+        },
+        "total_residue": 1,
+        "even_residue": 0,
+        "odd_residue": 1
+      },
+      {
+        "status": "complete_modular",
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "temporal_length": 60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006,
+        "reachable_circuit_nodes": 452,
+        "allocated_circuit_nodes": 453,
+        "initial_height": 1,
+        "modulus": 11,
+        "work": {
+          "letter_state_checks": 25,
+          "scalar_products": 4450,
+          "matrix_additions": 2,
+          "evaluated_nodes": 3616,
+          "maximum_integer_bits": 4,
+          "completed_evaluations": 8
+        },
+        "total_residue": 0,
+        "even_residue": 0,
+        "odd_residue": 0
+      },
+      {
+        "status": "complete_modular",
+        "suffix_width": 3,
+        "suffix_states": 14,
+        "temporal_length": 60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006,
+        "reachable_circuit_nodes": 452,
+        "allocated_circuit_nodes": 453,
+        "initial_height": 1,
+        "modulus": 29,
+        "work": {
+          "letter_state_checks": 70,
+          "scalar_products": 17888,
+          "matrix_additions": 20,
+          "evaluated_nodes": 7232,
+          "maximum_integer_bits": 5,
+          "completed_evaluations": 16
+        },
+        "total_residue": 0,
+        "even_residue": 0,
+        "odd_residue": 0
+      },
+      {
+        "status": "complete_modular",
+        "suffix_width": 4,
+        "suffix_states": 42,
+        "temporal_length": 60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006,
+        "reachable_circuit_nodes": 452,
+        "allocated_circuit_nodes": 453,
+        "initial_height": 1,
+        "modulus": 85,
+        "work": {
+          "letter_state_checks": 210,
+          "scalar_products": 70436,
+          "matrix_additions": 134,
+          "evaluated_nodes": 14464,
+          "maximum_integer_bits": 7,
+          "completed_evaluations": 32
+        },
+        "total_residue": 0,
+        "even_residue": 0,
+        "odd_residue": 0
+      }
+    ],
+    "exact_recovery_bound": 1,
+    "bound_proof": "contact-profile-obstruction.md: only all-low has a one-cell suffix; others have none"
+  },
+  "integer_growth_control": {
+    "exact_capped": {
+      "status": "integer_budget",
+      "suffix_width": 1,
+      "suffix_states": 2,
+      "temporal_length": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+      "reachable_circuit_nodes": 440,
+      "allocated_circuit_nodes": 441,
+      "initial_height": null,
+      "modulus": null,
+      "work": {
+        "letter_state_checks": 4,
+        "scalar_products": 14,
+        "matrix_additions": 1,
+        "evaluated_nodes": 10,
+        "maximum_integer_bits": 129,
+        "completed_evaluations": 0
+      },
+      "max_products": 20000000,
+      "max_integer_bits": 128
+    },
+    "modular": {
+      "status": "complete_modular",
+      "suffix_width": 1,
+      "suffix_states": 2,
+      "temporal_length": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+      "reachable_circuit_nodes": 440,
+      "allocated_circuit_nodes": 441,
+      "initial_height": null,
+      "modulus": 5,
+      "work": {
+        "letter_state_checks": 4,
+        "scalar_products": 2622,
+        "matrix_additions": 4,
+        "evaluated_nodes": 1760,
+        "maximum_integer_bits": 3,
+        "completed_evaluations": 4
+      },
+      "total_residue": 1,
+      "even_residue": 0,
+      "odd_residue": 1
+    },
+    "exact_recovery_bound": 1,
+    "bound_proof": "symbolic-suffix-counting.md section 4: only the all-inactive word on suffix (1) contacts"
+  },
+  "huge_delayed_single_word": {
+    "status": "complete_exact",
+    "suffix_width": 2,
+    "suffix_states": 5,
+    "temporal_length": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006,
+    "reachable_circuit_nodes": 883,
+    "allocated_circuit_nodes": 884,
+    "initial_height": null,
+    "modulus": null,
+    "work": {
+      "letter_state_checks": 20,
+      "scalar_products": 11394,
+      "matrix_additions": 0,
+      "evaluated_nodes": 7064,
+      "maximum_integer_bits": 1,
+      "completed_evaluations": 8
+    },
+    "total": 1,
+    "even": 0,
+    "odd": 1
+  },
+  "stitched_rooted_family": {
+    "prefix_width": 17,
+    "reference_width": 20,
+    "suffix_width": 3,
+    "reference_period": 470,
+    "block_widths": [
+      18,
+      19
+    ],
+    "block_periods": [
+      468,
+      936
+    ],
+    "equal_block_length": 936,
+    "independent_binary_choices": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+    "paid_reference_sweeps": 1874,
+    "paid_reference_gates": 33734,
+    "scanned_boundary_letters": 1874,
+    "result": {
+      "status": "complete_modular",
+      "suffix_width": 3,
+      "suffix_states": 14,
+      "temporal_length": 9360000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000470,
+      "reachable_circuit_nodes": 559,
+      "allocated_circuit_nodes": 560,
+      "initial_height": 0,
+      "modulus": 29,
+      "work": {
+        "letter_state_checks": 84,
+        "scalar_products": 19944,
+        "matrix_additions": 16,
+        "evaluated_nodes": 8944,
+        "maximum_integer_bits": 5,
+        "completed_evaluations": 16
+      },
+      "total_residue": 0,
+      "even_residue": 0,
+      "odd_residue": 0
+    },
+    "exact_recovery_bound": 14,
+    "bound_proof": "common all-one initial prefix and unambiguous equal-length blocks; deterministic full dynamics"
+  },
+  "source_sha256": {
+    "symbolic_suffix_counting.py": "21572812ccf016bf9c2844f5190a27a5e7a754fff615cf89ff3081195a86fcf3",
+    "symbolic_suffix_audit.py": "2a7973466b7f869800825c508655adc1080b18848be3ee7ee13e341ffc6ab7b1",
+    "fixed_lookahead_obstruction.py": "b4f66fd554f004defcf43b709ffc4b8b831384604af49725bf0c184b0ed439e8",
+    "contact_prefix_completion.py": "3c3dbaff9071e1df0b5caf283c54a84d7f7d9402ed2c3708f14290fa20b8e65e",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "The generic modular evaluator returns residues; exact recovery uses the separately proved bounds",
+    "Addition counts derivations; distinct-word counting requires unambiguity",
+    "Canonical reference histories in the fixed-prefix and stitched cases are paid in full",
+    "Suffix-width cost remains exponential and input-circuit construction is not free",
+    "Parity is measured over the supplied word length, which need not be the primitive period",
+    "No small circuit constructor for unknown canonical histories or subexponential pulse counter is established"
+  ]
+}
