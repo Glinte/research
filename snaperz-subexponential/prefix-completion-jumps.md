@@ -117,3 +117,58 @@ The algorithm pays both E and P+D, as well as S. Keeping (3) and (4)
 separate prevents counting the same physical interval as a saving twice.
 Cache construction, state keys, event coordinates, lookups, and scans
 also require work and storage. No bound on their number is proved.
+
+## 4. Verification and cost
+
+`prefix_completion_jumps.py` implements the counter with one shared literal
+sweep cap. A cap exhaustion returns an unfinished computation, never a
+guessed period. It supports largest and near-half balanced cuts, with no
+cache, whole-query caching, or checkpoint caching. Six new tests and the
+two related suites pass (sixteen tests total). They also check every proper
+erodible-prefix split through width seven, first-prime returns including
+silent cycles, stored code views, and cap behavior. In particular the
+silent prime source (2,2,0,0) has period three, and the foreign prime source
+(4,0,0,1,0) has period eleven.
+
+The independent audit in `results/prefix-completion-jumps.json` checks all
+2056 prime first returns through width nine, and 42 complete canonical
+counts at widths 1--40, 50 and 69. Every endpoint, elapsed clock and
+terminal count agrees with scalar traversal. The small return checks
+execute 6222 source sweeps / 32153 gates, against 4518 reference sweeps /
+34135 gates. The fresh complete scalar controls execute 3147972 sweeps /
+154699956 gates. Source and prior-fixture hashes are recorded and verified.
+
+Here is the largest-cut checkpoint policy. Assembly sweeps include both
+smaller powers and singleton arrivals; all entries are literal work.
+
+| n | p_n | Scalar | Code construction | Assembly | Total sweeps | Gates |
+|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 3753 | 24 | 1077 | 867 | 1968 | 27404 |
+| 35 | 201661 | 3043 | 87568 | 107211 | 197822 | 4733945 |
+| 50 | 439822 | 9492 | 147018 | 283396 | 439906 | 16641580 |
+| 69 | 1125011 | 68 | 1124913 | 16066 | 1141047 | 63292723 |
+
+The 24-row ablation crosses both cut choices and all three cache modes
+at these four widths. Four default rows reuse the completed controls, so
+there are 62 actual full counter runs. Together they execute 12861953
+literal sweeps and 545983254 gates. The audit also records 3219650 code
+lookups inspecting 160170137 key coordinates and 476673 stored key
+coordinates across runs. Peak pending records and coordinates are maxima
+across runs (1003 and 52480), not sums. These are selected work and storage
+ledgers, not total bit-operation bounds.
+
+The width-50 construction saving is almost entirely consumed by assembly:
+the final count uses 84 more literal sweeps than a direct lap. At width 69,
+near-half cuts with checkpoints use 1081764 sweeps, versus p_69=1125011;
+the largest cuts hardly reuse any code. Single-run Python timings show
+no speed improvement on the width-35, width-50 or width-69 default controls.
+They are diagnostics, not stable benchmark claims.
+
+The exact jump is useful, but code caching alone is not a successful new
+counting route on these hard controls. The next construction should make
+the erasure-code query itself recursive. One candidate is to enrich every
+smaller ordinary power with the remaining lengths and deletion times of
+all initially balanced-prefix markers. Such a profile would reveal the
+full eroder's deletions inside a reconstructed interval. It must include
+nonerodible suffix states, paid composition and cycle discovery; no such
+implementation or complexity theorem is claimed by this experiment.

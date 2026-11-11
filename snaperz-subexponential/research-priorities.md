@@ -18,6 +18,31 @@ research step unless the user changes this preference.
 
 ## Current lead: separate completion assembly from deletion-time discovery
 
+The [proper-prefix completion counter](prefix-completion-jumps.md) now
+uses only smaller erasure-code and ordinary-power queries for each
+nonprime excursion. A surviving proper balanced prefix certifies that
+the interval cannot skip a prime state. This gives exact first-prime
+returns and full canonical counts, including a version that handles
+silent prime cycles. All 2056 prime returns through width nine and 42
+canonical controls pass independent checks.
+
+The cost separates sharply: scalar steps plus new code-construction
+sweeps plus reused code clock equal p_n, while suffix reconstruction is
+additional work. At width 50, checkpoint reuse reduces code construction
+to 147018 sweeps, but total literal work is 439906, versus p_50=439822.
+At width 69 the default still costs 1141047 sweeps. The full ablation
+does not establish a fast counter. Preserve the jump identity; another
+cache-policy refinement is not the next target.
+
+A constructive continuation is to enrich smaller powers with **erasure
+profiles**: remaining lengths and deletion-time lists for every initially
+balanced prefix. These can potentially propagate through the growing
+suffix assembly, allowing a completion jump to construct the full
+erasure code as well as the ordinary endpoint. Establish exact closure
+on nonerodible foreign suffixes, then charge the recursive calls and
+profile composition on saved hard jobs. Strictly smaller widths alone
+are not a runtime bound.
+
 The [assembly theorem](completion-from-deletion-code.md) replaces a
 weighted completion's full ordinary power by n arrivals into a growing
 closed suffix and ordinary powers at widths below n. Its arrival times

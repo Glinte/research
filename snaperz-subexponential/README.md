@@ -9,6 +9,17 @@ filter and automaton refinements. The existing filters remain available
 as supporting tools. A proposed reduction must preserve the endpoint,
 elapsed time, and terminal-visit parity, and pay for its construction.
 
+The latest [proper-prefix completion counter](prefix-completion-jumps.md)
+reconstructs nonprime excursions from smaller erasure codes and ordinary
+powers. A surviving proper balanced prefix proves that a jump cannot
+skip a prime return. Sixteen related tests, all 2056 prime returns through
+width nine, and 42 complete canonical controls pass. However, cached code
+construction plus suffix reconstruction still takes 439906 literal
+sweeps at width 50, versus period 439822. The next target is a power
+query enriched with balanced-prefix erasure profiles, so that jumps can
+also construct deletion codes recursively. No subexponential bound follows
+from the current width reduction or its cache savings.
+
 The user's latest steering also welcomes mathematical detours when the
 main counting route slows. The [bounded-three classification](bounded-three-cycles.md)
 is such a result: every ordinary cycle whose occupancies always remain
