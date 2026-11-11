@@ -3,6 +3,23 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The newest [survival theorem](temporal-filter-survival.md) distinguishes
+late rejection from permanent false positives. At every width 16q,
+34^q noncanonical states survive every individually sound consecutive-triple
+filter at every sweep time. Hence span at most three cannot isolate the
+canonical orbit at those widths, regardless of horizon. This exponential
+family is nonerodible and fails the sixteen-zero filter; it does not
+obstruct their combination. A separate erodible width-fourteen cycle
+survives adjacent-pair filters forever.
+
+An exact escape-horizon criterion and finite kernel audit now identify
+both kinds of failure. At widths 20 and 24, some erodible states inside
+the suspension need over 400 sweeps to violate the tested window filters.
+Joint temporal patterns retain more information: a four-value unary
+history separates the width-sixteen quiet cycle even though separate
+triple tests never do. Joint patterns on the induced section, with an
+efficient constructor and counting interface, are the next target.
+
 The latest [weak-filter work](lax-filter-cascades.md) follows the user's
 proposal to relax conserved invariants into allowed-value tests with false
 positives. On the reduced section, supplied pair-value filters checked

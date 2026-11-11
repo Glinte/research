@@ -88,6 +88,15 @@ rejection bound and efficient intersection counts; sampled error alone
 does not provide either. Alternatively, a proved subexponential-size
 sound superset already bounds the cost of literal canonical simulation.
 
+The [survival obstruction](temporal-filter-survival.md) now rules out
+span w<=3 for every temporal horizon at widths 16q: 34^q noncanonical
+states pass all such tests forever. They fail the existing erodibility
+and suspension filters, so the combined promise remains open. Joint
+temporal words are stronger than separate allowed-value checks; a
+four-value unary history distinguishes the base quiet cycle at width
+sixteen. A countable constructor for those joint patterns is the next
+candidate, not a consequence already supplied by the current compiler.
+
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees
 on occupancies and prefix sums. It also verifies invariance by a streaming

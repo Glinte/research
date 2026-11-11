@@ -62,6 +62,28 @@ is established. A separate sufficient route is a provably
 subexponential-size sound superset: that alone bounds the literal root
 simulation, even with false positives left in the set.
 
+The [survival follow-up](temporal-filter-survival.md) gives an exact test
+of the horizon hypothesis: the narrowest canonical window hull must
+contain no foreign cycle, and its longest finite escape time must fit
+the proposed horizon. At every width 16q, 34^q noncanonical states pass
+all single-time consecutive-triple tests forever. Span w<=3 therefore
+cannot work for any horizon on the full domain. These witnesses fail
+erodibility and the sixteen-zero suspension filter; do not substitute
+this result for an obstruction on the promised domain.
+
+The finite audit also finds erodible suspension witnesses requiring
+434 and 454 sweeps to fail span-four filters at widths 20 and 24.
+Prioritize the induced section map over long physical-time checks.
+Joint temporal patterns are a distinct, stronger feature family: at
+width sixteen, (1,1,4,3) at the eleventh coordinate never occurs on the
+canonical orbit but does occur on the quiet false cycle. All its unary
+histories of length at most three do occur canonically. The next concrete
+implementation target is exact counting and image projection for joint
+space-time window tables, using a column-wise sweep-constraint diagram.
+Count complete consistent diagrams once per input state and include the
+table-closure cost. The proposed compiler is not yet verified; do not
+reuse the independent-time constructor's complexity claim without proof.
+
 The [window-support constructor](window-support-constructor.md) now gives
 an asymptotic mechanism that includes construction. For consecutive-window
 tables of span w, exact symbolic image projection and monotone closure

@@ -17,6 +17,13 @@ do not supply a fast constructor or an asymptotic counting algorithm.
 The general subexponential counting problem remains open. The results
 below separate soundness, rejection coverage, and counting cost.
 
+The subsequent [survival theorem](temporal-filter-survival.md) proves
+that span at most three cannot isolate O_(16q) for any temporal horizon:
+34^q noncanonical states pass all those tests forever. That family is
+nonerodible and outside the sixteen-zero suspension. The same follow-up
+gives an exact escape-horizon criterion, finite erodible examples, and a
+joint temporal pattern that escapes the separate-time filter limitation.
+
 ## 1. Allowed values instead of conserved values
 
 Write O for the canonical orbit in C_n. A conventional invariant obeys
