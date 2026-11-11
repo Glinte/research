@@ -33,6 +33,15 @@ compatibility constraints. The general subexponential algorithm remains
 unknown. The all-width proof uses a finite exact certificate followed by
 a block-repetition identity; it does not extrapolate solver output.
 
+**Later phase-charge extension:** the
+[prefix-aware pair theorem](pair-charge-clock-obstruction.md) combines
+this cube with a twelve-state trade to obtain a time moment of four.
+Both trades also cancel pair observations augmented with prefix mass,
+because the underlying blocks have fixed mass. The resulting phase
+constraint holds in every abelian group and restricts nonlinear rotor
+data codes with autonomous clocks. It does not establish Boolean
+occupation failure when restricted to the canonical orbit.
+
 **Follow-up:** the [Boolean arc-exchange theorem](boolean-pair-obstruction.md)
 separately rejects Boolean pair-balance counting on the full Catalan
 domain at infinitely many widths, and on the erodible domain at width

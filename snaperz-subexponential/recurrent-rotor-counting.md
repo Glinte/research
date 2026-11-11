@@ -19,6 +19,13 @@ This excludes the interface with independent power-of-two clocks already
 at n=3, p_3=5, irrespective of graph size. General joint data/control codes,
 data-dependent clock activations, and nonlinear data charge remain open.
 
+**Nonlinear scope update:** the
+[prefix-aware pair theorem](pair-charge-clock-obstruction.md) now covers
+sums of arbitrary functions of two occupancies and their prefix masses,
+over any abelian group. At widths 16q,16q+1,16q+2 it gives
+p_n | lcm(4,M), using an integral fourteen-state relation. General joint
+encodings and higher-order interactions remain outside that extension.
+
 ## 1. Reusable simulation and internal observables
 
 Fix a finite graph of N binary alternating switches, an entry o, and one

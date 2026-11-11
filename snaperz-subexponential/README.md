@@ -180,6 +180,20 @@ interface uniformly, irrespective of size. An exhaustive small-graph
 traffic audit, paid canonical controls, and eight focused tests support
 the implementations; all 415 related tests pass.
 
+The [prefix-aware pair-charge theorem](pair-charge-clock-obstruction.md)
+now covers arbitrary nonlinear functions of one or two cells, each
+augmented with its prefix mass or Dyck height. On widths 16q,16q+1,16q+2,
+such data charge with autonomous clock period M requires
+p_n | lcm(4,M). A fourteen-state integer trade proves the result over
+every abelian group, without limiting encoding size. The same trade
+excludes real counting potentials of this additive pair form. Higher-order
+features escape the proof, but a paid third-order fit at width sixteen
+can memorize all 466 source states. It then passes 436 initial sweeps
+at every width 16q, q>=2, before failing on sweep 437. This uniform
+counterexample calls for validation across block interactions, beyond
+changing width inside a protected repeated-block prefix. Six focused
+tests and all 161 related tests pass; no fast constructor is supplied.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

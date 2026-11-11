@@ -923,6 +923,32 @@ case p_3=5. Do not resume that interface by adding larger independent clocks.
 Joint nonlinear data/control charge, or data-dependent clock activations,
 remain outside the theorem.
 
+The [prefix-aware pair-charge extension](pair-charge-clock-obstruction.md)
+rules out a tempting nonlinear repair. Replace affine occupancies by a
+sum of arbitrary functions of one or two augmented cells (occupancy and
+prefix mass), with any distances and any abelian coefficient group.
+At every width 16q+r, r in {0,1,2}, an integral fourteen-state relation
+has time moment four and cancels all these features. Hence the data's
+constant charge increment h satisfies 4h=0, and autonomous clocks still
+must supply p_n | lcm(4,M). Their period must carry all odd prime powers
+of p_n, not merely those missing from n. No graph size or unique-code
+assumption is used. Prefix-sum or Dyck-height nonlinearities alone do
+not repair this additive pair interface.
+
+The same relation excludes real scalar counting potentials of the form
+alpha*root_indicator + V(Ax)-V(x)=1 when V uses those features. This is
+also a warning about how to evaluate higher-order learning: at width
+sixteen, three-occupancy indicators have row rank 466 on the canonical
+orbit and can interpolate arbitrary labels. A paid exact phase fit has
+458 terms. Transferred to the first sixteen cells at every width 16q,
+q>=2, it passes 436 initial unit-increment tests before failing on sweep
+437. A proved block lift and an eighteen-cell two-step cone establish
+that failure uniformly, without computing the larger periods. The fit
+uses the complete source orbit and is not an algorithmic improvement.
+Future ML validation must cross block interactions and other changes in
+the observed dynamics; holding out widths while staying inside this
+common prefix is insufficient. Six focused tests and 161 related tests pass.
+
 A useful next construction should target those surviving interfaces,
 including shared occupancy and changing pair mass, with internal markers
 or compact telescoping marker certificates. It must avoid silently
