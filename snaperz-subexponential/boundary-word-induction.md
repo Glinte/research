@@ -18,6 +18,13 @@ former succeeds and the latter encounters a missing rule.
 Implementation: [boundary_word_induction.py](boundary_word_induction.py).
 Finite results: [boundary-word-induction.json](results/boundary-word-induction.json).
 
+The subsequent [positive-word ceiling](boundary-depth-ceiling.md) proves
+that every positive source word containing E stops within three
+successive inductions under these primitive rules, even with unbounded
+length and powers. Signed words escape that bound. Iterated lifts give
+arbitrary depth without removing the original residual sweep problem,
+so depth must not be used alone as a learning reward.
+
 ## 1. Two boundary copies and the full tower
 
 Write A for the ordinary left-to-right sweep, P(a,z)=(a,A(z)),

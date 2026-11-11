@@ -13,7 +13,42 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: the root action can be tiny while its coordinates remain expensive
+## Latest: change the rule language before scaling program learning
+
+The [positive-word ceiling](boundary-depth-ceiling.md) proves that no
+positive A/P/E word containing E admits more than three successive
+inductions under the current primitive rules. The bound allows arbitrary
+word length, arbitrary positive A/P powers, and optional leading-tail
+conjugacy at each level. The obstruction is an unavoidable interior
+ordinary power; a longer positive source word does not avoid it.
+An explicit complete residual table still has at least C_(m-3) entries
+for an m-dimensional source. This excludes that compiler-plus-table
+method, not all positive formulas or every exact counting algorithm.
+
+The symbolic audit checks all 28,501 positive words through unit length
+nine, with and without conjugacy. Signed examples reach depths four and
+five. Existing lifts L^k(A) reach arbitrary depth with every source-step
+factor equal to one, retaining the original smaller A problem. Both are
+controls for a learning objective: positivity is a real restriction, and
+depth alone can reward padding instead of progress on a fixed instance.
+
+The next ML experiment should rank proposed **new transformation rules**
+that act on a certified canonical return, particularly rules that pass
+through the tower interior. Require an explicit domain, endpoint, clock,
+and evaluator; first screen finite instances, then seek a uniform proof.
+Keep midpoint access as a separate obligation. Compare total construction
+and evaluation costs on the same original width, including any table or
+search used to obtain a candidate. Neither a low prediction error nor
+an increased induction depth is the success criterion.
+
+Use the known 2/3/4/8/16-coordinate reductions as recovery controls and
+the lift family as a padding control. Reserve untouched widths only after
+fixing the candidate rule; the earlier ML test widths are already used.
+Another positive-word enumeration with these same rules is exhausted as
+an asymptotic direction. Signed identities, whole-word rules, and other
+coordinates remain open, and the main counting objective remains open.
+
+## Previous: the root action can be tiny while its coordinates remain expensive
 
 The [canonical tower restriction](canonical-tower-restriction.md) proves
 that the preceding full-domain interval obstruction disappears on the

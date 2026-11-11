@@ -1,0 +1,605 @@
+{
+  "positive": [
+    {
+      "maximum_unit_word_length": 9,
+      "normalize_tail": false,
+      "words": 28501,
+      "depth_histogram": {
+        "0": 25622,
+        "1": 1798,
+        "2": 933,
+        "3": 148
+      }
+    },
+    {
+      "maximum_unit_word_length": 9,
+      "normalize_tail": true,
+      "words": 28501,
+      "depth_histogram": {
+        "0": 25622,
+        "1": 1798,
+        "2": 933,
+        "3": 148
+      }
+    }
+  ],
+  "signed_controls": [
+    {
+      "successful_levels": 4,
+      "source_step_factor": 4,
+      "maximum_instructions": 4,
+      "layers": [
+        {
+          "input_instructions": 3,
+          "output_instructions": 2,
+          "source_steps": 1
+        },
+        {
+          "input_instructions": 2,
+          "output_instructions": 4,
+          "source_steps": 2
+        },
+        {
+          "input_instructions": 3,
+          "output_instructions": 3,
+          "source_steps": 1
+        },
+        {
+          "input_instructions": 2,
+          "output_instructions": 4,
+          "source_steps": 2
+        }
+      ],
+      "residual_word": [
+        [
+          "A",
+          -5
+        ],
+        [
+          "E",
+          -1
+        ],
+        [
+          "P",
+          -7
+        ]
+      ],
+      "status": "unsupported",
+      "reason": "A^-5 at instruction 0 starts in mode 0"
+    },
+    {
+      "successful_levels": 5,
+      "source_step_factor": 4,
+      "maximum_instructions": 4,
+      "layers": [
+        {
+          "input_instructions": 4,
+          "output_instructions": 4,
+          "source_steps": 1
+        },
+        {
+          "input_instructions": 3,
+          "output_instructions": 2,
+          "source_steps": 1
+        },
+        {
+          "input_instructions": 2,
+          "output_instructions": 4,
+          "source_steps": 2
+        },
+        {
+          "input_instructions": 3,
+          "output_instructions": 3,
+          "source_steps": 1
+        },
+        {
+          "input_instructions": 2,
+          "output_instructions": 4,
+          "source_steps": 2
+        }
+      ],
+      "residual_word": [
+        [
+          "A",
+          -5
+        ],
+        [
+          "E",
+          -1
+        ],
+        [
+          "P",
+          -7
+        ]
+      ],
+      "status": "unsupported",
+      "reason": "A^-5 at instruction 0 starts in mode 0"
+    }
+  ],
+  "lift_controls": [
+    {
+      "lift_levels": 0,
+      "input_instructions": 1,
+      "trace": {
+        "successful_levels": 0,
+        "source_step_factor": 1,
+        "maximum_instructions": 1,
+        "layers": [],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 1,
+      "input_instructions": 5,
+      "trace": {
+        "successful_levels": 1,
+        "source_step_factor": 1,
+        "maximum_instructions": 5,
+        "layers": [
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 2,
+      "input_instructions": 7,
+      "trace": {
+        "successful_levels": 2,
+        "source_step_factor": 1,
+        "maximum_instructions": 7,
+        "layers": [
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 3,
+      "input_instructions": 13,
+      "trace": {
+        "successful_levels": 3,
+        "source_step_factor": 1,
+        "maximum_instructions": 13,
+        "layers": [
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 4,
+      "input_instructions": 25,
+      "trace": {
+        "successful_levels": 4,
+        "source_step_factor": 1,
+        "maximum_instructions": 25,
+        "layers": [
+          {
+            "input_instructions": 23,
+            "output_instructions": 13,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 5,
+      "input_instructions": 49,
+      "trace": {
+        "successful_levels": 5,
+        "source_step_factor": 1,
+        "maximum_instructions": 49,
+        "layers": [
+          {
+            "input_instructions": 47,
+            "output_instructions": 25,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 23,
+            "output_instructions": 13,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 6,
+      "input_instructions": 97,
+      "trace": {
+        "successful_levels": 6,
+        "source_step_factor": 1,
+        "maximum_instructions": 97,
+        "layers": [
+          {
+            "input_instructions": 95,
+            "output_instructions": 49,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 47,
+            "output_instructions": 25,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 23,
+            "output_instructions": 13,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 7,
+      "input_instructions": 193,
+      "trace": {
+        "successful_levels": 7,
+        "source_step_factor": 1,
+        "maximum_instructions": 193,
+        "layers": [
+          {
+            "input_instructions": 191,
+            "output_instructions": 97,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 95,
+            "output_instructions": 49,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 47,
+            "output_instructions": 25,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 23,
+            "output_instructions": 13,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 8,
+      "input_instructions": 385,
+      "trace": {
+        "successful_levels": 8,
+        "source_step_factor": 1,
+        "maximum_instructions": 385,
+        "layers": [
+          {
+            "input_instructions": 383,
+            "output_instructions": 193,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 191,
+            "output_instructions": 97,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 95,
+            "output_instructions": 49,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 47,
+            "output_instructions": 25,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 23,
+            "output_instructions": 13,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 9,
+      "input_instructions": 769,
+      "trace": {
+        "successful_levels": 9,
+        "source_step_factor": 1,
+        "maximum_instructions": 769,
+        "layers": [
+          {
+            "input_instructions": 767,
+            "output_instructions": 385,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 383,
+            "output_instructions": 193,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 191,
+            "output_instructions": 97,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 95,
+            "output_instructions": 49,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 47,
+            "output_instructions": 25,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 23,
+            "output_instructions": 13,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    },
+    {
+      "lift_levels": 10,
+      "input_instructions": 1537,
+      "trace": {
+        "successful_levels": 10,
+        "source_step_factor": 1,
+        "maximum_instructions": 1537,
+        "layers": [
+          {
+            "input_instructions": 1535,
+            "output_instructions": 769,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 767,
+            "output_instructions": 385,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 383,
+            "output_instructions": 193,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 191,
+            "output_instructions": 97,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 95,
+            "output_instructions": 49,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 47,
+            "output_instructions": 25,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 23,
+            "output_instructions": 13,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 11,
+            "output_instructions": 7,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 5,
+            "output_instructions": 5,
+            "source_steps": 1
+          },
+          {
+            "input_instructions": 3,
+            "output_instructions": 3,
+            "source_steps": 1
+          }
+        ],
+        "residual_word": [
+          [
+            "A",
+            1
+          ]
+        ],
+        "status": "unsupported",
+        "reason": "A^1 at instruction 0 starts in mode 0"
+      }
+    }
+  ],
+  "scope": "symbolic compiler controls; no new canonical counting algorithm"
+}

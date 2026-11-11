@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [canonical restriction](canonical-tower-restriction.md) shows
+The latest [positive-word ceiling](boundary-depth-ceiling.md) proves that
+the primitive boundary compiler admits at most three successive reductions
+of any positive A/P/E word containing an exchange, regardless of length
+or exponent size. Its complete residual-table fallback therefore remains
+exponential. Signed words escape this ceiling, but iterated lifts can add
+arbitrary depth while retaining the original smaller sweep problem.
+Learning should propose new interior identities or certified canonical
+signed rules, with construction, evaluation, and midpoint costs included.
+This is a compiler-class obstruction, not a lower bound on pulse counting.
+
+The preceding [canonical restriction](canonical-tower-restriction.md) shows
 that the full-domain tower obstruction vanishes on the root cycle.
 Only one outer column survives in each parent group, so a compatible
 ordering gives a two-piece root action at every width. Constructing that
