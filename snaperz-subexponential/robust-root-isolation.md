@@ -45,6 +45,13 @@ deterministic automata with q=o(sqrt(n)) states and singular models
 passing the stated graph test. The existing sector-bit/root-marker
 architecture is excluded at every even width n>=6.
 
+The [root-composition extension](erodible-block-filter-obstruction.md)
+retains the score collision inside c=chi=eta=0 at even widths for small
+reversible automata. It permits those core/color flags as extra score
+inputs and still leaves the clock unrestricted. Its witnesses are
+outside the canonical sectors, so it does not establish the same
+exclusion inside the full erodible-sector promise.
+
 ## 1. The certificate
 
 Let s be a real-valued score and h a real-valued potential on C_n. Put

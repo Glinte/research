@@ -1,5 +1,12 @@
 # Balanced-block repairs force nearly Catalan-sized false-positive families
 
+The [erodible follow-up](erodible-block-filter-obstruction.md) replaces
+the shielded guard by a root-composition guard and restricts every block
+accordingly. At even widths it forces 2^(n-o(n)) collisions inside
+c=chi=eta=0 for q=o(sqrt(n)) reversible automata. Those witnesses fail
+the sector filter; the full erodible-sector promise remains outside that
+extension. The larger 4^(n-o(n)) family below is on the full domain.
+
 **Theorem.** Let a deterministic automaton with q states read the binary
 Catalan encoding W(x)=1^(x_0)0 ... 1^(x_(n-1))0. Suppose both letter
 transitions are permutations. The automaton and its acceptance rule may

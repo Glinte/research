@@ -60,6 +60,14 @@ actually distinguish them or count and correct survivors symbolically.
 Failure of this sufficient graph test is inconclusive, not evidence of
 successful canonical recognition.
 
+The [erodible block construction](erodible-block-filter-obstruction.md)
+also defeats small reversible automata after the known core/color
+prefilters: its even-width witnesses all have c=chi=eta=0 and match O_n's
+automaton state. The combined erodible-sector promise remains separate;
+the sector predicate rejects these witnesses, although finite exact
+checks show that its erodible zero-color subset still contains foreign
+states. Do not infer an asymptotic bound from those finite checks.
+
 The complementary [robust score-and-clock construction](robust-root-isolation.md)
 gives a more useful learning target: fixed positive budgets on total
 Booleanity, invariance, and off-root clock errors suffice for exact

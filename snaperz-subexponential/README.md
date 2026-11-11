@@ -50,6 +50,15 @@ same collisions exclude both score-and-clock certificates for scores
 depending on those automaton states, even with a separate root marker
 and arbitrary clocks. Fifty-three focused tests pass.
 
+The [erodible-domain extension](erodible-block-filter-obstruction.md)
+replaces shielded prefixes by a bad-sector root composition. At even
+widths, q=o(sqrt(n)) reversible filters still retain 2^(n-o(n)) false
+positives inside c=chi=eta=0. All free and repair blocks preserve that
+promise by the root-append theorem. The sector filter rejects this new
+family, so the combined erodible-sector domain remains an explicit gap.
+Independent erasure controls, 9,216 constructed promised false positives,
+and 62 focused tests accompany the proof.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

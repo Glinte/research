@@ -206,6 +206,18 @@ subexponential counter that first enumerates this entire refined domain.
 Symbolic membership, further invariants, a smaller canonical restriction,
 and aggregate-only counting are not excluded.
 
+The later root-append theorem gives a stronger elementary size bound:
+append an arbitrary root composition of width n-4 to (1,1,1,1). Its
+unique root factorization gives 2^(n-5) distinct states in the same
+erodible joint-color domain for every n>=5. At even n>=8, instead fix
+the six-cell prefix (1,1,1,1,2,0); it violates the canonical sectors, so
+all 2^(n-7) root-composition completions are explicitly noncanonical.
+The [block-repair follow-up](erodible-block-filter-obstruction.md) further
+forces 2^(n-o(n)) such promised-domain false positives through any
+reversible q=o(sqrt(n))-state filter accepting O_n. Adding the sector
+filter rejects that particular family; no all-width bound inside the
+full combined promise is inferred.
+
 The later [power-transducer theorem](erodible-power-obstruction.md) goes
 beyond enumeration size. A different reverse-erasure family gives two
 common erodible completions for every encoded prefix and proves that

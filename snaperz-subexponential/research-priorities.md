@@ -104,6 +104,25 @@ default graph condition and remain inconclusive for that configuration.
 Fifty-three focused tests and reproducible literal families accompany
 the theorem. The general singular/growing-model problem remains open.
 
+The [root-composition extension](erodible-block-filter-obstruction.md)
+now supplies exponentially many collisions even after erodibility and
+both known root colors are imposed. At even widths a six-cell guard
+(1,1,1,1,2,0) excludes both canonical sectors while remaining erodible.
+Restricting free and repair blocks to root compositions preserves
+c=chi=eta=0 and yields 2^(n-o(n)) foreign states for reversible automata
+with q=o(sqrt(n)). Exact recognition on this promise requires
+q>sqrt(n/6), and the same collisions exclude scores based on these
+automaton states plus core/color/root flags, independently of the clock.
+
+The sector filter does reject this family. The full erodible-sector
+promise therefore remains the next restriction needing a distinct proof
+or a constructive counting method. It is not already canonical: exact
+finite checks retain 44 states at n=8 versus period 30, and 500 states
+at n=12 versus period 34, unchanged by adding the known root colors at
+those widths. These finite numbers do not prove an exponential gap.
+Neither the shielded guards nor the bad-sector root guard can simply
+be used under the full joint promise. Sixty-two focused tests pass.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of

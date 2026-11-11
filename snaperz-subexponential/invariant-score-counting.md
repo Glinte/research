@@ -136,6 +136,13 @@ only on the sector bit, root marker, and n fails this certificate at every
 even n>=6, for **every** clock. The positive width-four control remains
 valid; additional score features remain outside that restriction.
 
+The [erodible-domain version](erodible-block-filter-obstruction.md) shows
+that adding erasure-core and known-color flags does not rescue a score
+read from a q=o(sqrt(n))-state reversible automaton at even widths.
+The constructed foreign states and O_n agree on all those features.
+The sector flag distinguishes this family, so an erodible-sector
+restriction or additional singular features are not excluded by it.
+
 This does not supersede the fully approximate certificate: exact
 invariance can be a stronger representation demand. The two routes have
 different assumptions and should be compared on actual feature families.
