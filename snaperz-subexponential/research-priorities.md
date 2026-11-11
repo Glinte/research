@@ -16,7 +16,71 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current transformation: family reversal and exact half-lap counting
+## Current structure: recursive reflection endpoints and an exact cycle census
+
+The [fixed-point recursion](reflection-fixed-points.md) completes the
+endpoint-construction part of the previous proposal, but does not select
+the canonical endpoint or compute its clock. D exchanges head mass and
+initial positive-run length. On positive-head words L and J=A L commute,
+so K=LJ commutes with D. Peeling K from a D-fixed state with head a>=2
+reduces it to (1,0,z), where z is an AD-fixed parked forest of mass
+n-2a+1 and 2a-3 separators. Conversely every such forest reconstructs a
+unique fixed state. H=A^-1 D has an even simpler construction: remove
+one head unit to obtain a D-fixed forest with one separator.
+
+For f_n=|Fix(D)|, h_n=|Fix(H)| and g(M,k,s) the fixed-forest count at
+phase s, the proved recursions are
+
+    h_n=g(n-1,1,0),
+    f_n=sum_(a>=2) g(n-2a+1,2a-3,1),  n>=2,
+    g(M,k,s)=sum_j b(j,s) g(M-j,k-1,s+j).
+
+Here b(j,s) chooses f_j or h_j by phase parity. Phase advances with
+preceding mass. These yield polynomial-time fixed-point membership,
+counting, ranking and unranking, with literal phase powers charged.
+Their algebraic generating functions follow from a quartic:
+
+    t(1-2U+2U^2)^2=U(1-U)(1-2U)^2,    U(0)=0.
+
+The even part of F is 1+2U(x^2)^2/(1-2U(x^2)) and its odd part is
+U(x^2)/x. H differs from F by 2U(x^2). Exact coefficient extraction
+uses O(n^2) integer operations. Independent forest tables agree through
+width 200, and counts through width 1000 have been computed exactly.
+
+Both endpoint types are covered. C_d-fixed states are fixed forests
+under their head. The edge involution satisfies
+F_(d,q) C_d=P^d A^q D P^-d. Consequently the number of family cycles
+preserved by C_d is
+
+    (|Fix(C_d)|+|Fix(A^q D)|)/2.
+
+It depends only on d and q modulo two. This is a count of path components
+in the graph of the two involutions; it does not give their lengths or
+weights, identify which other endpoint is paired with the root, or count
+all F cycles (some are exchanged in pairs by the reversor).
+
+The candidate sets have exponential growth rate 2 sqrt(2), proved from
+the generating functions. At the actual residual width 34, C_31 has
+22580402265772 fixed states, and F_(31,435) has 14720822736828 preserved
+cycles. The canonical cycle has only 936 states. Its known half-lap
+endpoint has rank 9474616509235 in the new ordering; unranking that
+supplied number is easy, but it was obtained after the charged traversal.
+Do not enumerate these candidates or treat their ranks as a clock oracle.
+
+Eight new tests and twenty-eight related tests pass. The audit covers
+118570 state/phase cases, 17577 deficient words, 72 full small family
+instances (6251 cycles), 36 supplied-rank queries through width 200, and
+six known canonical endpoints. All nine source hashes verify.
+
+The next substantive direction is a common recursive description of
+the two involutions' paths, carrying the clock. Matched head/run peeling
+may extend beyond fixed states, but compatible coordinates for both
+involutions have not been constructed. The older lexicographic/ECO
+interval-pairing obstruction still applies to those old orders; a new
+order needs its own construction and complexity proof. The fixed-point
+recursion alone does not bypass that requirement.
+
+## Previous transformation: family reversal and exact half-lap counting
 
 The [family reversal theorem](family-reversal.md) supplies a parameter-
 dependent involution for the entire induced family. On a nonnegative

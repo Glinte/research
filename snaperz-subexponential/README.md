@@ -3,6 +3,22 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [recursive fixed-point theorem](reflection-fixed-points.md) counts
+and constructs both reflection endpoint sets without orbit traversal.
+Their generating functions are algebraic; all counts through width n
+take O(n^2) integer arithmetic operations. Exact ranking data can be
+built in polynomial work. It also counts the F_(d,q) cycles preserved
+by C_d: (|Fix(C_d)|+|Fix(A^q D)|)/2, depending only on the parities of
+d and q. This counts a specified class of cycles, not their lengths.
+At residual width 34 there are 22580402265772 C_31-fixed candidates,
+while the canonical family cycle has 936 states. Their exponential
+growth rate 2 sqrt(2) excludes listing all candidates as a subexponential
+method; implicit use of the recursion remains open. Eight new tests
+and an audit of 118570 membership cases, 72 complete small family
+instances, and 36 large supplied-rank constructions verify the result.
+Twenty-eight related tests pass. Canonical membership and the elapsed
+clock to its particular endpoint remain unresolved.
+
 The [family reversor](family-reversal.md) extends particle retiming to
 arbitrary mass and proves that C_d(a,z)=(a,A^d D(z)) reverses every
 F_(d,q), independently of q. It preserves the head and zero-prefix

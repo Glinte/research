@@ -82,6 +82,16 @@ positive word's transformed head equals one plus the transformed head
 of its tail. In particular, D-fixed head one forces the second coordinate
 to be zero. Such a word is not Catalan unless its width is one.
 
+More explicitly, on C_n let ell(x) be the number of initial positive
+coordinates, using ell=n for the all-one state. Then
+
+    head(Dx)=ell(x),       ell(Dx)=head(x).
+
+The first identity follows by recursing to the first zero, or through
+the all-one word; the second follows from D^2=id. Thus D exchanges two
+concrete combinatorial statistics, rather than merely preserving its
+own implicitly defined fixed set.
+
 Suppose a D-fixed Catalan word x has head a>=2. Its second coordinate is
 positive. The inverse K^-1 is therefore legal and has positive head
 a-1. Since K is injective and commutes with D, this inverse image is
@@ -274,3 +284,41 @@ The next construction must retain a relation to that root path and its
 clock. The new recursion and algebraic cycle census are usable structural
 information; expanding their exponentially many endpoint candidates is
 not a productive replacement for the half-lap traversal.
+
+## 7. Independent audit
+
+The [saved audit](results/reflection-fixed-points.json) records nine
+source hashes and keeps construction work separate from literal orbit
+verification. Its checks cover:
+
+* Every Catalan source through width ten at five signed phases: 118570
+  state/phase cases, including 3878 fixed members and 114692 correctly
+  rejected nonmembers. Every fixed-set rank is generated and inverted.
+* 17577 arbitrary words of mass at most width through width eight,
+  using independent suffix inequalities to identify forests; 27668
+  parked state/phase cases and 4020 exact fixed-forest ranks.
+* Complete permutations at 72 family instances through width nine:
+  55336 source/parameter cases and 6251 cycles. Literal cycle labels
+  agree with the preserved-cycle formula; both reflection fixed sets
+  agree with their recursive generators and ranks.
+* Agreement between independent forest recurrences and algebraic
+  coefficients through width 200. Coefficients through width 1000 obey
+  Catalan-domain bounds and all four cycle-census integrality checks.
+  The width-1000 D/H counts have 447 digits, and C_d counts have 448.
+* 36 supplied-rank queries at widths 64,100,200, including both endpoint
+  types. Construction plus inverse ranking uses 1127748 local gates;
+  independent verification is charged separately. No period is supplied
+  or discovered for these queries.
+* Six actual canonical half-lap endpoints, including original widths
+  50 and 69, ranked and reconstructed exactly. Their original discovery
+  work is retained: these are not cold canonical endpoint algorithms.
+
+At residual width 34, the hard F_(31,435) family has exactly
+14720822736828 cycles preserved by C_31. This is an aggregate theorem,
+verified by the recursive/algebraic formulas, not a literal enumeration
+of those cycles. At residual width 53 the corresponding count is
+2760155747643202707176. Neither count gives the root cycle's length.
+
+Eight dedicated unittest tests pass. The combined fixed-point,
+family-reversal, crossing-duality and common-reversal suites pass
+twenty-eight tests.
