@@ -40,6 +40,15 @@ merge states, or retain genuine width dependence in the learned model.
 This does not exclude arbitrary weighted automata or invariance on a
 separately promised domain.
 
+For finite reversible architectures, the
+[fixed-width extension](fixed-width-reversible-obstruction.md) also
+covers independently fitted decoders and bounded changes to generators.
+Any sound Boolean filter in this bounded class retains exponentially
+many false positives, so a fixed cascade followed by survivor enumeration
+cannot give a subexponential counter. Learning singular transitions,
+growing architectures, or a symbolic method of counting and correcting
+the survivors remains outside the obstruction.
+
 The complementary [robust score-and-clock construction](robust-root-isolation.md)
 gives a more useful learning target: fixed positive budgets on total
 Booleanity, invariance, and off-root clock errors suffice for exact

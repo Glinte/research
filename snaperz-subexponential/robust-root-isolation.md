@@ -29,6 +29,13 @@ so a bounded global loss forces exact invariance and a width-only score.
 Arbitrary width-dependent models and singular automata are outside that
 result; average or sampled losses are not the quantities in this theorem.
 
+The [fixed-width strengthening](fixed-width-reversible-obstruction.md)
+removes the shared-decoder restriction for finite groups. Even a decoder
+fitted independently at every width must become nearly constant under
+this total-error budget, and therefore fails the clock budget at large
+widths. Its explicit bounds also cover some slowly growing reversible
+models; they do not cover general singular weighted automata.
+
 ## 1. The certificate
 
 Let s be a real-valued score and h a real-valued potential on C_n. Put

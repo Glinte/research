@@ -1,5 +1,13 @@
 # Uniform invertible automata cannot supply nontrivial conserved scores
 
+The [fixed-width follow-up](fixed-width-reversible-obstruction.md) removes
+the fixed-readout restriction for finite groups: arbitrary decoders at
+one sufficiently large width obey a quantitative oscillation bound.
+It also proves exponential false-positive counts for sound Boolean
+filters from bounded reversible architectures, without assuming filter
+invariance. The polynomial-readout theorem over arbitrary fields below
+retains its uniform-model scope.
+
 **Theorem.** Fix a field K, matrices U,V in GL_d(K), and any polynomial
 scalar function f of the matrix entries. None may depend on the width.
 For a Catalan state x of width n, put

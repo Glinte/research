@@ -24,9 +24,20 @@ any fixed real decoder with even subexponential total invariance loss
 is forced to be exactly invariant and therefore width-only: a single
 nonzero error can be copied onto 2^t distinct states at widths n_0+D t.
 This includes fixed collections of permutation-automaton features.
-Singular automata, arbitrary width-dependent models, and promised-domain
-invariance remain candidates. All 28,224 GL(3,F_2) matrix pairs have
+Singular automata and promised-domain invariance remain candidates.
+All 28,224 GL(3,F_2) matrix pairs have
 replayable arbitrary-readout certificates; 35 related tests pass.
+
+The [fixed-width follow-up](fixed-width-reversible-obstruction.md) removes
+the common-decoder restriction for finite groups. At every sufficiently
+large individual width, small total invariance loss forces every decoder
+to be nearly constant. More directly, any sound Boolean filter using a
+bounded reversible finite-state architecture retains exponentially many
+false positives. Thus a fixed finite cascade of these filters followed
+by survivor enumeration cannot count in exp(o(n)) time, even with models
+refitted at each width. Symbolic survivor counting and larger growing
+or singular architectures remain open. Replayable residue certificates,
+fixed-width error replication, and 45 focused tests accompany the proof.
 
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot

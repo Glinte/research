@@ -120,6 +120,14 @@ coefficients are allowed here. The uniform sector control below has
 singular transitions. No claim is made that singularity alone produces
 useful canonical features.
 
+For finite reversible features, the
+[fixed-width theorem](fixed-width-reversible-obstruction.md) also covers
+arbitrary width-dependent fitted coefficients or decoders. At a single
+sufficiently large width, exact invariance already forces a constant
+score. Singular features and larger growing architectures remain
+available to the solver; arbitrary coefficient fitting alone does not
+repair a bounded reversible architecture.
+
 This does not supersede the fully approximate certificate: exact
 invariance can be a stronger representation demand. The two routes have
 different assumptions and should be compared on actual feature families.

@@ -51,15 +51,30 @@ covered. The 21-state sector model escapes by using singular letter
 matrices, with ranks 6 and 14. Thirty-five focused tests and complete
 finite-group readout certificates accompany the proof.
 
+The [fixed-width extension](fixed-width-reversible-obstruction.md) now
+transfers those constraints to a single large width. Width-residue
+forests and neutral root prefixes prove
+osc(s_n)^2 <= (m-1) I_n / 2^t, where t grows linearly with n for a fixed
+finite group. The readout may vary arbitrarily with n. An explicit bound
+B<=2^(48m^3) also permits changing generators in a bounded group and
+excludes some slowly growing finite-group models from both certificates.
+
+There is a direct consequence for the user's false-positive cascade idea:
+every sound Boolean filter from a bounded reversible finite-state model
+retains exp(Omega(n)) false positives. No invariance or clock condition
+is assumed on the filter itself. On foreign cycles its crossing loss
+satisfies I<=2F; the oscillation bound then forces exponentially many
+accepted foreign states unless every state is accepted, a case with an
+independent exponential foreign-prefix family. This rules out a fixed
+finite cascade followed by survivor enumeration, even if refitted at
+each width. It does not rule out symbolic aggregation of its survivors.
+
 Prioritize global automata that can merge or discard partial states,
-products of local filters with controlled representation size, or
-genuinely width-dependent models. The new theorem supplies no positive
-canonical feature family. A useful further question is whether group
-constraints can be transferred to one large width: augment by a width
-residue counter, obtain a finite basis of sweep constraints, and lift
-each edge with group-neutral root prefixes. A proved width bound and
-coverage of width-dependent readouts are still outstanding; neither is
-claimed by the current uniform theorem.
+products of local filters with controlled representation size, or growing
+architectures whose combined finite group is not bounded. Merely changing
+the decoder at each width is insufficient for fixed reversible features.
+The new theorem supplies no positive canonical feature family. Its
+certificates are computed without canonical orbits; 45 focused tests pass.
 
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
