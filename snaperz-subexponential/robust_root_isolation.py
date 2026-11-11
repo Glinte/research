@@ -66,9 +66,11 @@ permutations with foreign fixed points must use the default one.
              'root_acceptance': root_value > Fraction(1, 2),
              'clock_isolation': clock_residual < clock_budget}
     combined = booleanity+invariance+clock_residual+(root_value-1)**2
+    threshold_error = Fraction(56, 9)*booleanity if flags['booleanity'] else None
     return {'checks': flags, 'canonical_certified': all(flags.values()),
             'combined_loss': combined, 'combined_budget_certified': combined <= BOOLEAN_BUDGET,
-            'count_error_bound': Fraction(56, 9)*booleanity if flags['booleanity'] else None,
+            'threshold_count_error_bound': threshold_error,
+            'count_error_bound': threshold_error if all(flags.values()) else None,
             'minimum_foreign_cycle_length': minimum_foreign_cycle_length,
             'clock_budget': clock_budget,
             'accepted_foreign_mass_bound': Fraction(16, 9)*clock_residual

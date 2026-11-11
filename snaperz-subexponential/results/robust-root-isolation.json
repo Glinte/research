@@ -61,7 +61,8 @@
           "combined_budget_certified": true,
           "combined_loss": 0,
           "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": 0,
         "combined_loss": 0,
@@ -161,7 +162,8 @@
           "combined_budget_certified": true,
           "combined_loss": 0,
           "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": 0,
         "combined_loss": 0,
@@ -265,7 +267,8 @@
           "combined_budget_certified": true,
           "combined_loss": 0,
           "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": 0,
         "combined_loss": 0,
@@ -407,7 +410,8 @@
             "numerator": 10
           },
           "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": {
           "denominator": 17,
@@ -580,8 +584,9 @@
             "denominator": 59412944,
             "numerator": 513427553
           },
-          "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": {
           "denominator": 59412944,
@@ -670,8 +675,9 @@
           },
           "combined_budget_certified": false,
           "combined_loss": 2,
-          "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": 0,
         "combined_loss": 2,
@@ -733,8 +739,9 @@
           },
           "combined_budget_certified": false,
           "combined_loss": 13,
-          "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": 13,
         "combined_loss": 13,
@@ -793,8 +800,9 @@
           },
           "combined_budget_certified": false,
           "combined_loss": 1,
-          "count_error_bound": 0,
-          "minimum_foreign_cycle_length": 2
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": 0
         },
         "clock_residual": 0,
         "combined_loss": 1,
@@ -860,7 +868,8 @@
             "numerator": 328
           },
           "count_error_bound": null,
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": null
         },
         "clock_residual": {
           "denominator": 25,
@@ -999,7 +1008,11 @@
             "denominator": 65536,
             "numerator": 847
           },
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": {
+            "denominator": 65536,
+            "numerator": 847
+          }
         },
         "clock_residual": {
           "denominator": 1024,
@@ -1154,7 +1167,11 @@
             "denominator": 3145728,
             "numerator": 66619
           },
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": {
+            "denominator": 3145728,
+            "numerator": 66619
+          }
         },
         "clock_residual": {
           "denominator": 4096,
@@ -1309,7 +1326,11 @@
             "denominator": 1806336,
             "numerator": 37379
           },
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": {
+            "denominator": 1806336,
+            "numerator": 37379
+          }
         },
         "clock_residual": {
           "denominator": 12544,
@@ -1464,7 +1485,11 @@
             "denominator": 76866453504,
             "numerator": 1844342605
           },
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": {
+            "denominator": 76866453504,
+            "numerator": 1844342605
+          }
         },
         "clock_residual": {
           "denominator": 369664,
@@ -1619,7 +1644,11 @@
             "denominator": 803965221292032,
             "numerator": 19457186649397
           },
-          "minimum_foreign_cycle_length": 2
+          "minimum_foreign_cycle_length": 2,
+          "threshold_count_error_bound": {
+            "denominator": 803965221292032,
+            "numerator": 19457186649397
+          }
         },
         "clock_residual": {
           "denominator": 53465344,

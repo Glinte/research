@@ -41,6 +41,7 @@ class RobustRootTests(unittest.TestCase):
         rows = countercontrols()
         self.assertEqual(len(rows), 4)
         self.assertTrue(all(row['result']['canonical_counts'] is None for row in rows))
+        self.assertTrue(all(row['result']['certificate']['count_error_bound'] is None for row in rows))
         self.assertFalse(loss_certificate(0, Fraction(1, 2), 1, 0, 2)['canonical_certified'])
         self.assertFalse(loss_certificate(0, 0, 1, Fraction(9, 8), 2)['canonical_certified'])
 
