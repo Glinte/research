@@ -16,7 +16,57 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: coupled reset returns close on a Catalan forest
+## Current result: defer forest powers until their next contact
+
+The [deferred forest construction](deferred-reset-coupling.md) batches
+child computations across successive coupled returns. At global time t,
+each component stores (y,s), representing A^(t-s)y. A graft materializes
+only the first two trees; a pull materializes only the first. Other trees
+retain their timestamps. When an edit consumes the last tree, flush its
+terminal observations through t and date its replacement at t. The
+successive last-tree intervals partition post-sweep times 1,...,H exactly.
+The prefix controller and every demanded payload remain constructed.
+
+If the suffix initially has mass M and N nonempty trees, with U unit
+arrivals and total pulled payload C, the number Q of positive-duration
+nonempty child queries obeys Q<=min(3U+M,N+U+C)<=2U+M+N. Each nonempty
+component instance is queried at most once before consumption or final
+output; zero pulls only inspect empty trees. There are still exactly
+2U+P+F materialization checks for P pulls and F final components. The
+live forest uses at most m+1 records and m coordinates at suffix width m.
+All child construction, surgery, clocks and empty checks remain paid.
+This bounds query count, not answer cost or the number of controller
+returns. The old H<=K R barrier is unchanged.
+
+On nineteen cold residual powers, selected operations fall from 802,724
+to 658,271 (18.00%) relative to eager reset coupling; gates fall from
+101,194 to 97,746 (3.41%). The two designated width-34 powers now cost
+29,130 and 34,565 selected operations, with longest deferred child powers
+413 and 393. Their exact controller ledgers agree with eager evaluation.
+Three quiet controls have 13--15 more selected operations, and six other
+controls have more gates. Fewer child queries do not guarantee less
+recursive gate work on each input. Four longer cold controls also agree.
+Twenty-three related tests pass, and the audit checks 8,220 small queries,
+mass/query/record bounds, terminal clocks, caps and independent references.
+No complete canonical counter integration or new width-69 run is claimed.
+
+The attempted repeated controller segment has a precise failure. At
+clock 53 of source A, its seventeen-cell prefix q with 00||3110||0 on
+the right returns after 208 sweeps as q||00||1300||0, silent at that
+outgoing boundary. But the second proposed lap from 1300 reaches a
+positive terminal at sweep 205. Exhausting all fourteen four-cell Catalan
+inputs finds only the first silent return. This specific finite guard
+family does not close; the finite table is never used by the new solver.
+
+Retain deferred evaluation as the cheaper forest implementation on these
+inputs. The next substantive target remains a rule skipping several
+actual controller returns, including feedback and the complete clock.
+Do not describe batching child work as removing explicit return iteration,
+or pursue the failed 208-loop by merely enlarging its literal catalogue.
+If no parameterized return identity emerges, take a mathematical detour
+as the user permits. The original counting goal remains unachieved.
+
+## Previous result: coupled reset returns close on a Catalan forest
 
 The [reset-coupling construction](reset-coupling.md) provides the next
 exact transformation for actual hard powers. At a chosen cut, internally

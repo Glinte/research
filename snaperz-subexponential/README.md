@@ -3,6 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [deferred forest evaluator](deferred-reset-coupling.md) now batches
+ordinary child powers across multiple boundary exchanges. Each tree keeps
+its own timestamp and is evaluated only when touched or returned in the
+endpoint; terminal observations are flushed when the last tree changes.
+Across the same nineteen cold powers, selected work falls another 18.00%
+and gates 3.41%. Twenty-three related tests pass. A proved query bound
+depends on initial suffix mass and unit arrivals, without multiplying by
+every untouched tree. The exact same prefix controller still processes
+every return, so its iteration barrier remains. A proposed 208-sweep
+controller loop fails on its second lap; the bounded check is retained.
+No full canonical counter integration or new period is claimed.
+
 The [coupled reset transformation](reset-coupling.md) now handles actual
 interacting cores. A prefix kernel constructs the zero/unit input schedule
 until its next pull, then reads the computed suffix head. The deficient

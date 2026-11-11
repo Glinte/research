@@ -20,6 +20,11 @@ iteration of the coupled returns: without a quiet-cycle answer, a
 traversal of H sweeps requires H<=K R, where K is the number of compiled
 prefix states and R the number of processed return blocks.
 
+The [deferred follow-up](deferred-reset-coupling.md) keeps this controller
+and batches untouched child trees across several returns, with exact
+terminal observations. It reduces the measured forest work further,
+while retaining the same K, R and iteration barrier.
+
 ## 1. Every deficient suffix is an invariant forest
 
 Let
