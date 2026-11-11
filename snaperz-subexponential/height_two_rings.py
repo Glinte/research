@@ -57,7 +57,7 @@ def recognize(state, work=None):
         raise ValueError('mass equal to width required')
     seen, history = {}, []
     for time in range(19):
-        if max(parking(x)['odometer']) > 2:
+        if max(parking(x, work=work)['odometer']) > 2:
             return None
         if x in seen:
             split = seen[x]
@@ -68,8 +68,7 @@ def recognize(state, work=None):
         seen[x] = time
         history.append(x)
         if time < 18:
-            x = ring_inverse(x)
+            x = ring_inverse(x, work=work)
             if work is not None:
                 work['ring_sweeps'] += 1
-                work['ring_coordinates'] += len(x)
     raise AssertionError('height-two theorem violated: no return or exit in 18 sweeps')

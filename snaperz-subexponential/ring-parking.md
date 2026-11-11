@@ -19,6 +19,13 @@ The parking coordinates are computable in O(N) coordinate work. They do
 not supply the unknown endpoint or elapsed time of a Snaperz trajectory.
 The canonical period and its subexponential computation remain open.
 
+The [height-two follow-up](height-two-rings.md) now uses these coordinates
+for an exact restricted counter: every critical ring whose height stays
+at most two reaches period 1, 3 or 10, and eighteen sweeps recognize
+the class. Height three already supports unbounded wave periods. The
+all-width classification has a fixed finite graph certificate; it does
+not identify the ring dynamics with the pinned ordinary boundary.
+
 ## 1. The separate abelian process
 
 Place x_i particles at vertex i of the directed N-cycle. A site containing

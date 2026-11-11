@@ -16,7 +16,52 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current detour: subcritical zero entropy and mixing transport
+## Current result: an exact critical-ring class with a sharp height threshold
+
+The [height-two theorem](height-two-rings.md) classifies all critical
+ring trajectories whose normalized parking height stays at most two.
+Their eventual primitive periods are exactly 1, 3 and 10. Nonconstant
+cycles are reached within five steps; the all-one fixed point within
+fifteen. Eighteen sweeps suffice to find a return or reject the height
+bound, uniformly in width. This yields exact binary-time endpoint and
+occupancy-one queries in linear coordinate work plus time arithmetic.
+
+The proof is computer-assisted, with a reproducible fixed finite
+certificate. Repeated preimages of the legal height alphabet {0,1,2},
+followed by exact cyclic-language reductions, stabilize after eighteen
+rounds at a graph of 74 vertices and 80 edges. One component satisfies
+J^3=id on all of its 347 seven-cell cones; twelve other components are
+explicit spatial cycles of width at most ten. Their full time traces
+prove the stated periods and transients. Graph construction is not
+repeated for queries and is independent of the requested ring width.
+
+The threshold is sharp: every phase of the existing cap-four wave has
+parking height at most three, with height three attained, and its
+primitive period is 3N-8. The silent final zero makes it a ring orbit
+as well. Its known exact powers still work, so this is not a hardness
+claim for height three.
+
+Six dedicated tests and all 43 related tests pass. The
+[audit](results/height-two-rings.json) compares 159570 initial height
+words through width twelve with independent inverse gates, checks
+14352 wave phases, and makes a 3322-bit-time query on a 100065-cell
+word. It charges 312219 reference sweeps / 13629759 gates separately
+from construction; all eleven source hashes verify.
+
+For an infinite jointly stationary height lift bounded in {0,1,2},
+the same graph proves J^30=id almost surely and zero temporal entropy
+at density one. This excludes the critical geometric product law,
+whose spatial height fluctuations are unbounded. General critical
+entropy and the canonical pulse counter remain open. The ordinary
+canonical dynamics also have a pinned boundary, so a ring period
+cannot be substituted into the physical pulse formula.
+
+A useful next direction is to seek exact transformations for the
+height-three regime beyond the solved waves, including interactions
+and their boundary clocks. The height-two result supplies a proved
+base case, not a reduction from arbitrary canonical states.
+
+## Previous detour: subcritical zero entropy and mixing transport
 
 The [bulk entropy theorem](bulk-entropy.md) establishes two statements
 about the infinite-line inverse rule I:

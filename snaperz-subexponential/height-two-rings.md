@@ -193,3 +193,27 @@ is the explicit graph fixed point, the 347 local identities, and the
 twelve small periodic controls. Independent finite rings test the
 implementation, while the graph-language proof explains why the
 certificate covers widths beyond those enumerated.
+
+## 7. Independent audit
+
+Six dedicated tests and all 43 related tests pass. The
+[saved audit](results/height-two-rings.json) contains the full 74-vertex
+graph, every construction round, the 347 local-cone checks and all
+83 states in the twelve small temporal controls.
+
+Separately, all 159570 normalized height words with maximum at most
+two through width twelve are compared against ordinary inverse gates
+on three repeated copies. That reference has no eighteen-sweep cutoff.
+Together with 14352 height-three wave phases and the large control,
+the audit charges 312219 reference sweeps and 13629759 inverse gates.
+Constructor work is recorded separately.
+
+A 100065-cell concatenation of three different silent blocks is
+recognized in three ring sweeps. Exact endpoint and occupancy-one
+queries use a 3322-bit time. Eleven source hashes accompany the report.
+Reproduce the certificate and census from this directory with
+
+```sh
+python height_two_audit.py
+python -m unittest test_height_two_rings test_ring_parking test_ring_dynamics test_ring_transport test_bounded_three test_bounded_four_wave test_bulk_entropy -q
+```

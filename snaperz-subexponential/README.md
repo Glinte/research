@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [height-two ring theorem](height-two-rings.md) gives an exact
+all-width critical-density class: if normalized parking height stays
+at most two, the eventual primitive period is 1, 3 or 10. Eighteen
+sweeps suffice to recognize the class or reject it, followed by exact
+binary-time endpoint and occupancy-one queries. A finite graph proof
+stabilizes at 74 vertices; six new tests and 43 related tests pass.
+The [audit](results/height-two-rings.json) checks all 159570 height-two
+inputs through width twelve and a 100065-cell, 3322-bit-time control.
+Height three already permits the unbounded periods 3N-8 of our waves.
+This is a sharp height threshold for rings, not a canonical counter.
+
 The [bulk entropy theorem](bulk-entropy.md) connects Snaperz to a symbolic
 gap shift. Every jointly stationary, spatially ergodic finite-mean law
 below density one has zero temporal entropy. Every density above one

@@ -210,6 +210,12 @@ The tests verify the local identity independently with inverse gates,
 complete small ring counts, exact cylinder consistency and density
 formulas. The general measure-theoretic statements use the proofs above.
 
+A [critical-density follow-up](height-two-rings.md#5-consequence-for-stationary-bulk-laws)
+handles stationary laws admitting a height lift in {0,1,2}: thirty
+updates act as the identity almost surely, so their temporal entropy
+is zero. This is a bounded-height assumption, not just density one;
+the critical geometric product law remains outside the result.
+
 ## 6. Verification
 
 Five dedicated tests and all 36 related tests pass. The independent

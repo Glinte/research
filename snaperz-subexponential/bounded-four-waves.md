@@ -36,6 +36,12 @@ desired kind of nonliteral long-time construction on a restricted domain.
 Implementation: [bounded_four_wave.py](bounded_four_wave.py).
 Checks: [test_bounded_four_wave.py](test_bounded_four_wave.py).
 
+Every phase also has prefix height at most three, and the phase with a
+leading four attains height three. The final zero makes these ring
+orbits too. The [height-two ring classification](height-two-rings.md)
+therefore has a sharp threshold: height two permits only eventual
+periods 1, 3 and 10, while these height-three periods grow with width.
+
 ## 1. The initial state and exact endpoint formula
 
 Use zero-based spatial coordinates in this note. Let B_(k,s) be the
