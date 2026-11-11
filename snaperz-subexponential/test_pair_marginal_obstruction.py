@@ -3,9 +3,10 @@ import unittest
 
 from pair_marginal_obstruction import (
     BASE_WIDTH, BOUNDED_DELTA, BOUNDED_DENOMINATOR, HORIZON, INTEGER_DELTA,
+    INTEGER_TOTAL_DELTA, INTEGER_TOTAL_DENOMINATOR,
     canonical_cycle, cumulative_profile, direct_stationarity,
     histogram_residual, initial_history, lift_state, occupation_numerators,
-    verify_pair_trade, verify_seed,
+    verify_pair_trade, verify_pair_trade_by_column_types, verify_seed,
 )
 
 
@@ -32,6 +33,7 @@ class PairMarginalTests(unittest.TestCase):
             for delta, denominator, removed in (
                 (INTEGER_DELTA, 1, 36),
                 (BOUNDED_DELTA, BOUNDED_DENOMINATOR, Fraction(91544, 287)),
+                (INTEGER_TOTAL_DELTA, INTEGER_TOTAL_DENOMINATOR, 316),
             ):
                 weights = occupation_numerators(orbit, delta, denominator)
                 direct_stationarity(orbit, weights)
@@ -40,6 +42,27 @@ class PairMarginalTests(unittest.TestCase):
                 if denominator > 1:
                     self.assertLessEqual(max(weights), denominator)
 
+    def test_terminal_parity_does_not_reject_the_integer_undercount(self):
+        for n, removed_terminal in ((16, 0), (17, 36), (18, 18)):
+            orbit = canonical_cycle(n)
+            weights = occupation_numerators(orbit, INTEGER_DELTA, 1)
+            true_terminal = sum(x[-1] for x in orbit)
+            false_terminal = sum(w*x[-1] for x, w in zip(orbit, weights))
+            self.assertEqual(true_terminal-false_terminal, removed_terminal)
+            self.assertEqual(true_terminal % 2, false_terminal % 2)
+            rescaled = occupation_numerators(orbit, INTEGER_TOTAL_DELTA, INTEGER_TOTAL_DENOMINATOR)
+            self.assertGreater(min(rescaled), 0)
+            self.assertLessEqual(max(rescaled), INTEGER_TOTAL_DENOMINATOR)
+            self.assertEqual(Fraction(sum(rescaled), INTEGER_TOTAL_DENOMINATOR), len(orbit)-316)
+            scaled_terminal = Fraction(sum(w*x[-1] for x, w in zip(orbit, rescaled)),
+                                       INTEGER_TOTAL_DENOMINATOR)
+            self.assertEqual(true_terminal-scaled_terminal, {16: 0, 17: 316, 18: 158}[n])
+            self.assertEqual(true_terminal % 2, scaled_terminal % 2)
+            if n == 16:
+                bounded = occupation_numerators(orbit, BOUNDED_DELTA, BOUNDED_DENOMINATOR)
+                self.assertEqual(sum(w*x[-1] for x, w in zip(orbit, bounded)),
+                                 BOUNDED_DENOMINATOR*true_terminal)
+
     def test_lift_formula_against_every_sweep_of_larger_blocks(self):
         base = initial_history(BASE_WIDTH)
         for n in (32, 33, 34, 48, 49, 50, 64, 65, 66):
@@ -47,6 +70,8 @@ class PairMarginalTests(unittest.TestCase):
             self.assertEqual(actual, [lift_state(x, n, t) for t, x in enumerate(base)])
             verify_pair_trade(actual, INTEGER_DELTA)
             verify_pair_trade(actual, BOUNDED_DELTA)
+            verify_pair_trade_by_column_types(actual, INTEGER_DELTA)
+            verify_pair_trade_by_column_types(actual, BOUNDED_DELTA)
 
     def test_a_three_cell_observation_detects_the_cube(self):
         history = initial_history(BASE_WIDTH)

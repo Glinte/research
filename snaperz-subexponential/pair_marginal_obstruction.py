@@ -6,7 +6,7 @@ and Fractions. The all-width lift is proved in pair-marginal-obstruction.md.
 
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 
 from snaperz import sweep
 
@@ -37,6 +37,8 @@ BOUNDED_DELTA = (
     (378, -86), (379, -66), (394, -9), (398, 232), (406, -55), (414, -14),
     (420, -41), (426, 55), (430, -232),
 )
+INTEGER_TOTAL_DENOMINATOR = 91544
+INTEGER_TOTAL_DELTA = tuple((t, 316*value) for t, value in BOUNDED_DELTA)
 CUBE_BLOCKS = (
     ((2, 0, 2, 0, 2), (2, 0, 4, 0, 0)),
     ((1, 1, 0, 2, 3, 1), (1, 1, 0, 4, 0, 2)),
@@ -124,6 +126,31 @@ def verify_pair_trade(history, delta, require_parity=True):
             'signed_states': len(delta), 'exact_zero_residuals': True}
 
 
+def verify_pair_trade_by_column_types(history, delta):
+    """Check every pair via identical coordinate histories on the support.
+
+    This avoids repeating identical checks for repeated physical blocks.
+    It consumes a supplied history; it does not construct an orbit faster.
+    """
+    width = len(history[0])
+    if any(len(x) != width for x in history) or sum(v for _, v in delta):
+        raise ValueError('uniform widths and zero total charge required')
+    types = Counter(tuple(history[t][i] for t, _ in delta) for i in range(width))
+    queries = 0
+    for left, right in combinations_with_replacement(types, 2):
+        residual = Counter()
+        for a, b, (_, coefficient) in zip(left, right, delta):
+            residual[a, b] += coefficient
+        if any(residual.values()):
+            raise ValueError('nonzero coordinate-type pair marginal')
+        queries += 1
+    return {'physical_coordinates': width, 'distinct_coordinate_types': len(types),
+            'coordinate_signature_entries': width*len(delta),
+            'type_pair_histogram_queries': queries,
+            'signed_histogram_updates': queries*len(delta),
+            'exact_zero_residuals': True}
+
+
 def verify_seed():
     history = initial_history(BASE_WIDTH)
     orbit = canonical_cycle(BASE_WIDTH)
@@ -142,7 +169,9 @@ def verify_seed():
     result = {'base_period': len(orbit), 'independent_sweeps': HORIZON,
               'cube': cube, 'profiles': {}}
     for name, delta, denominator in [('integer', INTEGER_DELTA, 1),
-                                      ('bounded', BOUNDED_DELTA, BOUNDED_DENOMINATOR)]:
+                                      ('bounded', BOUNDED_DELTA, BOUNDED_DENOMINATOR),
+                                      ('bounded_integer_totals', INTEGER_TOTAL_DELTA,
+                                       INTEGER_TOTAL_DENOMINATOR)]:
         profile = cumulative_profile(delta, denominator)
         checks = verify_pair_trade(history, delta)
         if profile['minimum_weight'] < 0 or profile['mass_removed'] <= 0:
@@ -153,6 +182,10 @@ def verify_seed():
     bounded = result['profiles']['bounded']
     if bounded['maximum_weight'] > 1 or bounded['mass_removed'] != Fraction(91544, 287):
         raise AssertionError('incorrect bounded fractional certificate')
+    integral = result['profiles']['bounded_integer_totals']
+    if (integral['maximum_weight'] > 1 or integral['minimum_weight'] <= 0
+            or integral['mass_removed'] != 316):
+        raise AssertionError('incorrect rescaled integer-total certificate')
     return result
 
 
