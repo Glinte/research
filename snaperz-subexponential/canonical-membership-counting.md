@@ -66,6 +66,13 @@ Building the recognizer from an already enumerated orbit still pays for
 that enumeration. An invariant superset containing R_n also fails the
 contract: its counts can include other cycles.
 
+The subsequent [threshold-tree pilot](countable-membership-learning.md)
+implements one concrete polynomial counting interface: decision trees
+on occupancies and prefix sums. It also verifies invariance by a streaming
+input/output product calculation. Its first learned candidate fails
+classification on held-out widths, including the saved hard pair. The
+interface is available; an exact canonical predicate is still missing.
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact

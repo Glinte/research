@@ -55,6 +55,28 @@ The endpoint/run counters also drop their section-time/interval lists.
 The scalar width-50 run saves 219911 sweeps. These are verified finite
 savings; no subexponential membership constructor or counter is proved.
 
+The first [countable supervised pilot](countable-membership-learning.md)
+has now been run. Integer occupancy/prefix-threshold trees support exact
+two-count aggregation in O(L n^3) additions and exact sweep-invariance
+checking in O(L^2 n^4), for L accepting leaves. Both constructions avoid
+state enumeration once the tree is supplied. The known chi=0 tree passes
+the full width-50 invariant check, so the verifier has a nontrivial
+large-domain positive control.
+
+The learned predicate is not useful yet: its selected 128-leaf tree has
+31.45% balanced held-out error and reverses the saved width-50 hard pair.
+All negatives in this experiment are erodible and inside the suspension,
+so the old filters cannot repair these errors. Its raw accepted-set count
+is wrong at all 26 tested widths; these raw counts do not include an
+intersection with the promise domain. Explicit sweep-edge witnesses show
+noninvariance at every tested width. Larger leaf caps worsen validation.
+
+Do not scale this same fit or promote classification accuracy to a
+counting result. Reuse the exact counter and verifier for a new structural
+candidate, such as a proved recursive membership decomposition. Even a
+successful invariance check must be supplemented by root isolation and a
+cheap constructor; it may otherwise count a union of unrelated cycles.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof

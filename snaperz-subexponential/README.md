@@ -14,6 +14,17 @@ so the remaining membership problem is substantive. The new one-lap
 scalar control saves 219911 sweeps at width 50; an efficiently constructed,
 countable canonical membership representation remains the target.
 
+The first [countable membership-learning pilot](countable-membership-learning.md)
+now tests this direction directly. Occupancy/prefix-threshold trees admit
+polynomial exact set counts and sweep-invariance verification, both
+implemented and checked. A supervised tree trained against erodible
+noncanonical states inside the sixteen-zero suspension fails on held-out
+widths and reverses the saved canonical/lookalike pair. Its output changes
+on valid sweep edges. The counting machinery verifies the known color
+invariant on the full width-50 domain, but no new exact membership rule
+emerges. The next candidate needs a new structural hypothesis; increasing
+this model's size alone is not supported by the experiment.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):
