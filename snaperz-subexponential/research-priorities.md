@@ -16,6 +16,48 @@ research step unless the user changes this preference.
 ## Next: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact
+[robust score-and-clock certificate](robust-root-isolation.md). For
+
+    B=sum s^2(s-1)^2,       I=sum (sA-s)^2,
+    J=sum_(x!=R) (hA-h-s)^2,
+
+the fixed bounds B<=9/256, I<1/2, s(R)>1/2, J<9/8 certify exact
+canonical threshold membership. The cubic 3s^2-2s^3 has total counting
+error at most 7/32, including on the terminal-one section. These are
+global sums, not empirical losses. Four moments and sweep correlations
+evaluate them in polynomial time in the supplied automata encodings.
+No orbit labels are needed by the compiler.
+
+The new synthesis target separates the score complexity from the clock
+complexity. For rational linear feature families with q score and m
+clock coefficients, eliminate all m clock coefficients by exact normal
+equations. The minimum clock loss is quadratic in the score coefficients.
+Only four degree-at-most-four inequalities remain. Theoretical synthesis
+and count extraction cost 2^O(q) poly(n,S), where S is the total feature
+encoding. Thus q=o(n), S=exp(o(n)), and a uniform feasible-family
+construction suffice; m does not enter the exponent. General nonlinear
+real feasibility is still unimplemented, but symbolic elimination and
+independent rational verification are implemented.
+
+Next work should target uniformly constructed score features, then fit
+the clock exactly rather than learn both models numerically. Search for
+ordered or nonlocal features beyond the known colors, without building
+them from a paid canonical lap. Keep the total feature-construction cost
+and the number q of score coefficients explicit. Numerical learning can
+propose coefficients; the full-domain rational checks must certify them.
+Forty-three focused tests pass. The width-four known-color family
+s=1-theta*chi with complete unary clocks is excluded without orbit
+labels: its minimum J over both parameter blocks is 95/17>9/8.
+
+The older augmented-pair obstruction does not transfer automatically:
+for an exact canonical score it gives J>=4/5601, below the new tolerance.
+This neither supplies a passing pair clock nor excludes one. The paid
+width-four canonical-score control does show that positive clock error
+can suffice: unary clocks have minimum J=10/17, which certifies counts
+although no exact unary clock exists. Its root flux rounds to the wrong
+period, so use the cubic score readout, not the fitted root flux.
+
+The preceding constructive target was a compact
 [potential with a certified membership gap](amplified-potential-counting.md).
 For loss E<=c/C_n with fixed c<1, a degree-O(n) polynomial sharpens
 the normalized score. The implemented symmetric-power transfer sums it
@@ -61,8 +103,9 @@ this potential-certificate interface, not every possible threshold
 classifier. The finite fits are synthesis controls, not a reason to
 enlarge pair tables. Seek richer ordered features or a compact nonlinear
 matrix architecture, with construction and coefficient costs charged.
-Thirty-three focused tests pass. General nonlinear real feasibility remains
-theoretical; a small floating-point loss is not a certificate.
+These exclusions concern the one-potential routes just described.
+General nonlinear real feasibility remains theoretical; a small
+floating-point loss is not a certificate.
 
 The preceding constructive route is [algebraic membership synthesis](algebraic-membership-synthesis.md).
 For a d-state real weighted automaton f, compile the exact Catalan sums

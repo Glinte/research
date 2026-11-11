@@ -38,6 +38,12 @@ membership and counting loss certificates, even when positive error is
 allowed. The bound concerns that certificate interface, not arbitrary
 approximate classifiers or counting formulas.
 
+In particular, the later [robust two-model certificate](robust-root-isolation.md#8-the-older-pair-potential-exclusion-does-not-automatically-transfer)
+has a separate score s and off-root clock loss J=sum_(x!=R)(hA-h-s)^2.
+For exact canonical s, the same trade only gives J>=4/5601, below its
+allowed J<9/8. No exclusion of that certificate follows from this bound;
+existence of a passing augmented-pair clock also remains unproved.
+
 ## 1. A fourteen-state integral certificate
 
 Put B_t=A_16^t(1^16). The following signed coefficients d_t have total

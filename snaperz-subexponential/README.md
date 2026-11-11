@@ -3,8 +3,35 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [amplified-potential construction](amplified-potential-counting.md)
-now turns a supplied compact membership score into exact counts. A
+The [robust score-and-clock certificate](robust-root-isolation.md) now
+allows fixed positive global error budgets. A nearly Boolean score s
+with small sweep-invariance error, root acceptance, and a separate
+approximate clock h identifies the canonical cycle exactly. Cubic
+readouts recover both counts within 7/32, so rounding gives the full
+physical pulse count. These are total errors over every Catalan state,
+not average or sampled errors. Their exact evaluation costs polynomial
+work in the supplied weighted-automaton encodings.
+
+For linear feature families, every clock coefficient can be eliminated
+exactly before searching for the score. With q score coefficients and
+total feature encoding S, the remaining problem has four polynomial
+inequalities of degree at most four. A theoretical real-feasibility
+algorithm therefore gives cost 2^O(q) poly(n,S). Uniformly constructed
+families with q=o(n), S=exp(o(n)), and a feasible certificate would
+suffice. The compiler, exact clock elimination, and rational verifier
+are implemented; the general multivariate feasibility solver is not.
+
+Forty-three focused tests pass. A width-four control certifies the count
+using a unary clock family containing no exact clock for the supplied
+score. That score still pays for its canonical orbit. A separate,
+label-free calculation excludes the complete known-color score family
+with unary clocks at width four. The next target is a uniformly cheap
+score feature family, with clock fitting performed exactly. No such
+family has been established. The older pair-potential loss floor does
+not automatically exclude this two-model certificate.
+
+The preceding [amplified-potential construction](amplified-potential-counting.md)
+turns a supplied compact membership score into exact counts. A
 d-state potential with loss E<=c/C_n for fixed c<1 has a certified
 score gap. An explicit degree-O(n) polynomial sharpens that score,
 and symmetric powers aggregate it using binom(5d+2+K,K) multisets
@@ -16,11 +43,11 @@ The [earlier direct-rounding criterion](approximate-potential-counting.md)
 requires the stronger loss E<3/(C_n(C_n^2-1)), but has polynomial cost
 in the model size. Both routes are implemented. Amplification recovers
 the counts in two positive-loss controls that fail direct rounding;
-these controls still pay for their source orbits. Thirty-three focused
-tests pass. The augmented-pair loss floor at widths 16q,16q+1,16q+2
-remains too large for either route. The next target is a richer compact
-architecture meeting the weaker fixed-gap loss budget, with its full
-construction cost charged.
+these controls still pay for their source orbits. The augmented-pair
+loss floor at widths 16q,16q+1,16q+2 remains too large for both of these
+one-potential routes. This exclusion concerns their normalized-derivative
+score and loss E, rather than an independently represented score and
+the new off-root clock loss J.
 
 The preceding [algebraic membership construction](algebraic-membership-synthesis.md)
 provides a constructive route from compact static models to the exact

@@ -12,6 +12,25 @@ polynomial in the supplied tree size and width. The learned tree fails
 both classification and exact verification. No subexponential membership
 constructor or counter follows.
 
+The latest [robust score-and-clock construction](robust-root-isolation.md)
+gives a more useful learning target: fixed positive budgets on total
+Booleanity, invariance, and off-root clock errors suffice for exact
+canonical counting. The cubic score readout has error at most 7/32.
+These losses can be evaluated exactly over the whole Catalan domain;
+small training error or small average error does not meet the contract.
+
+For linear score and clock features, the clock can be fitted exactly
+and eliminated symbolically before searching score coefficients. The
+remaining problem consists of four inequalities of degree at most four.
+With q score coefficients and total encoding S, theoretical synthesis
+costs 2^O(q) poly(n,S), independent of the number of clock coefficients
+in the exponent. Exact elimination and rational re-verification are
+implemented; general multivariate feasibility is not. The next target
+is a uniformly constructed family with q=o(n), S=exp(o(n)), and a
+feasible certificate. Passing controls still use orbit-derived score
+features. A label-free calculation already excludes the known-color
+score family with unary clocks at width four.
+
 The subsequent [algebraic weighted-automaton route](algebraic-membership-synthesis.md)
 offers exact full-domain losses without an enumerated positive training
 orbit. It compiles Booleanity, sweep invariance, and root acceptance from
@@ -19,7 +38,8 @@ tensor moments, and an optional clock-potential equation excludes every
 foreign accepted cycle. A model-size theorem would then give a uniform
 real-algebraic synthesis bound. This is a different architecture from
 the threshold-tree pilot below; no successful small canonical model is
-claimed, and a small numerical loss remains insufficient.
+claimed. Its exact equations are distinct from the proved positive
+global error budgets in the robust extension above.
 
 The [single-potential refinement](potential-only-counting.md) supplies an
 implemented exact solver for rational linear feature families. Its
@@ -27,8 +47,8 @@ full-domain loss is a positive semidefinite quadratic, assembled from
 second moments without orbit labels. Rational normal equations either
 synthesize a certified clock potential or exclude the entire feature
 span. Small unary and pair controls validate the method; the known pair
-obstruction still applies. The useful next learning target is a richer
-compact feature family for this exact objective.
+obstruction still applies to this exact objective. That obstruction
+does not automatically exclude the approximate two-model certificate.
 
 The [approximate-potential criterion](approximate-potential-counting.md)
 now permits positive minimum loss: E<3/(C_n(C_n^2-1)) suffices for exact

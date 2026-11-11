@@ -16,6 +16,19 @@ if its representation also supports efficient cardinality. A fast test
 of one supplied state alone does not provide such an aggregation algorithm.
 The subexponential constructor remains open.
 
+The [robust score-and-clock theorem](robust-root-isolation.md) now permits
+positive global errors without a loss threshold shrinking with C_n.
+Nearly Boolean, nearly invariant scores can be certified canonical by
+an approximate off-root clock equation. A cubic polynomial then recovers
+both counts within 7/32. All losses and readouts are exactly countable
+from supplied weighted automata; threshold-set enumeration is unnecessary.
+For linear feature families, exact elimination removes every clock
+coefficient from the nonlinear search. A uniformly feasible family with
+q=o(n) score coefficients and subexponential total encoding would suffice
+via a 2^O(q) poly(n,S) real-feasibility algorithm. The reduction and
+rational verification are implemented; the general nonlinear solver and
+the required uniform feature family remain missing.
+
 The [algebraic synthesis theorem](algebraic-membership-synthesis.md)
 now supplies an automatic constructor under a different representation
 promise: a real weighted canonical indicator of dimension d can be

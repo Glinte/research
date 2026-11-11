@@ -17,6 +17,14 @@ encoding size can be counted in exp(o(n)) time. Constructing such a
 model from n remains open. This is a stronger conditional counting
 route, not an unconditional Snaperz algorithm.
 
+The subsequent [robust two-model certificate](robust-root-isolation.md)
+uses an independently represented score and approximate clock. Fixed
+global error budgets then suffice, and a cubic readout replaces the
+degree-O(n) amplifier. Verification is polynomial in the supplied model
+encodings. Its stronger global score-error condition differs from the
+pointwise gap proved here; neither route supplies a uniformly cheap
+model constructor.
+
 ## 1. A score with a certified uniform gap
 
 Use the normalized potential difference

@@ -13,6 +13,12 @@ multisets of automaton states. This costs subexponential work for a
 supplied o(n)-state model of subexponential encoding size. The direct
 rounding method below remains useful for larger, more accurate models.
 
+The later [robust score-and-clock theorem](robust-root-isolation.md)
+allows independently represented scores and clocks with fixed positive
+global error budgets. A cubic score readout suffices for exact counts.
+Its off-root clock loss J differs from E below, so the pair-potential
+floor in section 6 does not automatically exclude that newer interface.
+
 Let N=|C_n| be the Catalan number, and use the definitions from the
 [exact potential construction](potential-only-counting.md):
 
