@@ -76,6 +76,10 @@ def compile_profile(source, three_lower=12, extra_transfers=False):
         initial[index] = low, high
         if residue is not None:
             residues[index] = residue
+    if extra_transfers and initial[1] == (1, 1) and initial[3] == (0, 0):
+        from seven_boundary_separated import compile_separated
+        pieces, work = compile_separated(tuple(initial), residues, 36)
+        return CornerCertificate(pieces, work)
     try:
         pieces, work = compile_domain(tuple(initial), residues, modulus=36 if extra_transfers else MODULUS,
                                      cap=OPERATION_CAP, use_outer=True, thin_lower=2, three_lower=three_lower,

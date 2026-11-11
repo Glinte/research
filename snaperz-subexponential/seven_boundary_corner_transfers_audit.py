@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 from itertools import product
 import json
+from math import lcm
 from pathlib import Path
 
 from five_cell_audit import reference_sweep, require
@@ -15,6 +16,13 @@ from seven_boundary_numeric import first_return
 
 
 OPTIONS = dict(three_lower=0, extra_transfers=True)
+
+
+def independent_separated_counts(c):
+    # Direct product-cycle arithmetic, independent of native polynomials.
+    period = lcm(6, c+1)
+    return dict(endpoint=(1, 1, 1, 1, 0, c, 1), elapsed=period,
+                terminal_visits=period//(c+1), head_one_returns=period//3)
 
 
 def ordinary_passage(source, head_returns, work=None):
@@ -98,9 +106,12 @@ def audit():
             native['ordinary_controls'] += 1
             original = tuple(low+piece.modulus*2**1000 if high is None else low for low, high in piece.box)
             point = tuple(original[i] for i in (1, 3, 4))
-            require(piece.apply(original) == first_return(*point, thin_lower=2, **OPTIONS),
+            reference = (independent_separated_counts(point[2]) if point[:2] == (1, 0)
+                         else first_return(*point, thin_lower=2, **OPTIONS))
+            require(piece.apply(original) == reference,
                     'native extra-transfer binary control')
             native['binary_controls'] += 1
+            native['binary_product_formula_controls'] += point[:2] == (1, 0)
 
     families = []
     for c in (1, 4):
@@ -125,7 +136,8 @@ def audit():
     directory = Path(__file__).resolve().parent
     files = set(json.loads((directory/'results/seven-boundary-three-extension.json').read_text())['source_sha256'])
     files.update(('seven_boundary_corner_transfers.py', 'seven_boundary_corner_transfers_audit.py',
-                  'test_seven_boundary_corner_transfers.py'))
+                  'test_seven_boundary_corner_transfers.py', 'seven_boundary_separated.py',
+                  'test_seven_boundary_separated.py'))
     return dict(source_sha256={name: hashlib.sha256((directory/name).read_bytes()).hexdigest() for name in sorted(files)},
                 certificates=certificates, transfer_controls=dict(controls), transfer_work=dict(transfer_work),
                 ordinary_replays=len(cases), ordinary_events=dict(events), ordinary_work=dict(ordinary_work),
