@@ -16,7 +16,36 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: complete period-21 normal form and synchronizing prefixes
+## Latest detour: genuine modular contact relations on erodible cycles
+
+The [contact-torsion classification](period21-contact-torsion.md) supplies
+new modular relations, not only rational rank deficiency. At width 17,
+an erodible 21-cycle has integer contact index two and satisfies
+C_2+C_6+C_9+C_16=1 modulo two at every phase. Across all widths, exactly
+ten erodible period-21 cycles have contact torsion: eight Z/2, one Z/8,
+one Z/20. All have width at most 29. A common determinant-one minor in
+the first 23 particle profiles proves that every repeated family with
+k>=1 has rank 21 and no torsion; together with the finite remainder this
+gives quotient Z^(n-21) for every member at every width n>=30.
+
+Fresh complete graphs and exact integer certificates at every smaller
+temporal period show that 21 is minimal for erodible contact torsion.
+The width-17 minimum is only inside this period, not among all larger
+periods. Full-rank canonical contact lattices retain the earlier unit
+minor theorem. The displayed modular statistics are constant on their
+specified foreign cycles, not globally conserved on Catalan states, and
+do not automatically yield a canonical filter.
+
+The phase-reset continuation was checked against prior work before
+expanding it: canonical completion maps often have several image phases,
+and both head-only and terminal-only observability already fail on
+erodible inputs. Do not re-propose those shortcuts without a new domain
+or extra information. The new constructive question is to explain and
+transport modular contact relations through local particle compatibility
+without needing an entire temporal history. The original exact counting
+goal remains active and unmet.
+
+## Previous detour: complete period-21 normal form and synchronizing prefixes
 
 The [all-width classification](period21-normal-form.md) closes the existing
 period-21 branch. Its complete 48,560-frontier graph has only 156 successful

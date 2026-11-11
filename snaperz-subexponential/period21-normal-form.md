@@ -7,6 +7,11 @@ This note gives a computer-assisted classification at **every width**,
 including exact counts, compressed states and full completion queries.
 The canonical subexponential counting objective remains open.
 
+The subsequent [contact-lattice classification](period21-contact-torsion.md)
+finds exactly ten torsion cycles in this complete catalogue, including
+full-rank modular relations at width 17. A common unit minor determines
+the contact quotient of every repeated family at once.
+
 ## The classification
 
 There are a common ten-particle history B, a common 21-particle history W,

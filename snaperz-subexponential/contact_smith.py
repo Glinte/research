@@ -163,13 +163,23 @@ def smith(matrix, max_work=10000000):
 
 def verify(matrix, certificate):
     """Check the integer identity, diagonal divisibility and unimodularity."""
+    m, n = len(matrix), len(matrix[0]) if matrix else 0
+    if any(len(row) != n or any(type(x) is not int for x in row) for row in matrix):
+        return False
     u, d, v = (certificate[key] for key in ('left', 'normal', 'right'))
+    for value, rows, columns in ((u, m, m), (d, m, n), (v, n, n)):
+        if len(value) != rows or any(len(row) != columns or any(type(x) is not int for x in row)
+                                      for row in value):
+            return False
     if abs(determinant(u)) != 1 or abs(determinant(v)) != 1:
         return False
     if multiply(multiply(u, matrix), v) != d:
         return False
     diagonal = certificate['diagonal']
-    if any(x <= 0 for x in diagonal) or any(b % a for a, b in zip(diagonal, diagonal[1:])):
+    if (len(diagonal) > min(m, n) or any(type(x) is not int or x <= 0 for x in diagonal)
+            or any(b % a for a, b in zip(diagonal, diagonal[1:]))
+            or certificate['rank'] != len(diagonal) or certificate['free_rank'] != n - len(diagonal)
+            or certificate['torsion'] != [x for x in diagonal if x > 1]):
         return False
     return all(value == (diagonal[i] if i == j and i < len(diagonal) else 0)
                for i, row in enumerate(d) for j, value in enumerate(row))

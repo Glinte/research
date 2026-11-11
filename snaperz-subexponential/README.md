@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [period-21 classification](period21-normal-form.md) describes
+The latest [contact-torsion result](period21-contact-torsion.md) finds a
+width-17 erodible 21-cycle where the number of balanced prefixes among
+lengths 2,6,9,16 is always odd. Its contact matrix has full rational rank
+and integer index two. The complete period-21 catalogue has exactly ten
+torsion cycles: eight with Z/2, one Z/8 and one Z/20. A shared unit minor
+proves that every sufficiently wide member instead has torsion-free
+quotient Z^(n-21). Fresh all-width graphs at every smaller temporal period
+prove that 21 is the first period permitting erodible contact torsion.
+These congruences are orbit-specific; the canonical counting goal remains
+open.
+
+The preceding [period-21 classification](period21-normal-form.md) describes
 every erodible state fixed by 21 sweeps at every width. Apart from 66
 bounded exceptional cycles and the singleton, there is one ten-particle
 prefix, one repeatable 21-particle block, and 92 possible endings. State

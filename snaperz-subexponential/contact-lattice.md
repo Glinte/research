@@ -6,6 +6,13 @@ that it can, at unbounded widths. Both the general period-at-least-width
 statement and the stronger integer contact conjecture below are false.
 The theorem on every erodible cycle containing a prime state remains valid.
 
+The [period-21 torsion classification](period21-contact-torsion.md) now
+also shows that erodible contact lattices need not be saturated: width-17
+cycles can have full rational contact rank and integer index two.
+Erasure does not prevent modular contact relations. The period-21
+catalogue has ten torsion cycles in total, with groups Z/2, Z/8 and
+Z/20; at every width n>=30 its contact quotient is instead Z^(n-21).
+
 The [contact-product follow-up](contact-product-lattices.md) now proves
 the conjecture on every erodible cycle whose occupancies remain at most
 four, using unit minors and the existing complete all-width classification.

@@ -63,6 +63,13 @@ class SmithTests(unittest.TestCase):
         result = smith(matrix)
         result['right'][0][0] += 1
         self.assertFalse(verify(matrix, result))
+        result = smith(matrix)
+        result['left'] = [[1]]
+        result['normal'] = [result['normal'][0]]
+        self.assertFalse(verify(matrix, result))
+        result = smith(matrix)
+        result['free_rank'] += 1
+        self.assertFalse(verify(matrix, result))
 
 
 if __name__ == '__main__':
