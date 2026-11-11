@@ -159,7 +159,7 @@ also improve composition or dimension reduction beyond those controls.
 
 ## Proposed next experiment: mechanistic intuition
 
-**Status: proposed, not trained.** The purpose is to obtain a mathematical
+**Status: executed; results below.** The purpose is to obtain a mathematical
 hypothesis about a useful return decomposition. Prediction accuracy is a
 diagnostic along the way. The existing failures concern particular feature
 sets and exact model classes; they do not make approximate learning useless
@@ -231,6 +231,74 @@ For the later program-ranking stage,
 provides a precedent for generated proposals evaluated by executable
 checks. Neither source supplies evidence that these methods will discover
 a Snaperz counting algorithm; that is the experiment's open question.
+
+## Sequence pilot: ordered inputs did not yield a usable mechanism
+
+The frozen [pilot](return_sequence_learning.py) was committed as `9e712b5`
+before the new dataset was generated. It trains three bidirectional GRUs,
+each with 10,305 parameters and 12 epochs, on the same 30,601 complete-lap
+returns at widths 18--48. Validation at 49--56 selects epochs 5, 6, and 6.
+The comparator is the existing 96-tree Extra Trees configuration, fitted
+to identical rows with identical uniform per-return weights. No architecture
+or checkpoint was selected using the new labels.
+
+Literal simulation at widths 81--88 costs 8,000,000 physical sweeps and
+supplies 7,851 completed excursions. Every lap is capped at one million
+sweeps, so these are initial trajectory segments, not full-cycle samples.
+These widths are held out from this experiment; their aggregate counts
+had already appeared elsewhere in the research.
+
+| Predictor | New-segment accuracy | Mean per-width ROC AUC |
+| --- | ---: | ---: |
+| Global majority baseline | 51.62% | 0.5000 |
+| GRU ensemble | 55.67% | 0.5827 |
+| Matched tree baseline | 55.78% | 0.5757 |
+| Head/mode only, post hoc | 52.31% | 0.5191 |
+| Head/mode/first contact, post hoc | 53.94% | 0.5361 |
+
+The GRU seed test AUCs are 0.5821, 0.5833, and 0.5834. The ensemble's
+mean per-width accuracy is 55.65%, versus a per-width majority baseline
+of 52.79%. Its even/odd mean AUCs are 0.5838/0.5815. The slightly better
+ranking score than the tree model is not evidence of an algorithmic gain.
+The [post hoc ablation](return_sequence_ablation.py) indicates that the
+signal is not fully explained by head, mode, and first contact alone.
+It reuses the test data and is not another independent evaluation.
+
+The fixed perturbation protocol produces 91 valid adjacent-sibling swaps,
+preferring changes after the first eight reduced coordinates. They preserve
+the degree multiset, head, and section mode. Exact one-F-step evaluation
+changes the binary return event in 16 pairs. The GRU score moves in the
+correct direction for only 6 of those pairs; the tree score does so for 7.
+The largest GRU score change among the label-changing pairs is below 0.009.
+The perturbed states have not been shown to lie on the canonical orbit.
+Thus this diagnostic finds no reliable account of the effects of those
+suffix changes. It does not show that all ordered models fail: selected
+GRU training accuracies are only about 58--59%, and the budget was limited.
+
+The [full result](results/return-sequence-learning.json) retains every epoch,
+seed, width, perturbation, source/data digest, clock ledger, and package
+version. Python independently verifies 32 new excursions, including their
+endpoints and durations. Eight focused tests check the original label
+pipeline, padding and batch-order independence, lossless occupancy input,
+and valid subtree swaps exhaustively through Catalan dimension eight.
+The run took about 128 seconds after data generation. This is an empirical
+negative result for the bounded pilot, not a lower bound on counting or ML.
+
+The user's next suggestions are to seek additional invariants and embed
+states in a structure with simpler dynamics. Those provide new targets for
+discovery: a verified conserved quantity or composable transformed update
+would be more useful than further tuning this event classifier. No new
+return rule or subexponential counter has been obtained here.
+
+Reproduce the pilot with Python 3.14.8, CPU PyTorch 2.9.1, NumPy 2.5.4,
+and scikit-learn 1.8.0:
+
+```sh
+/tmp/snaperz-head-export states 1000000 $(seq 81 88) > /tmp/snaperz-sequence-test.jsonl
+python return_sequence_learning.py /tmp/snaperz-return-states.jsonl /tmp/snaperz-sequence-test.jsonl results/return-sequence-learning.json
+python return_sequence_ablation.py /tmp/snaperz-return-states.jsonl /tmp/snaperz-sequence-test.jsonl results/return-sequence-ablation.json
+python -m unittest test_return_sequence_learning test_return_learning -v
+```
 
 ## Reproduction and scope
 

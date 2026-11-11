@@ -1,0 +1,304 @@
+{
+  "scope": "post hoc ablation on already-used test widths; no new holdout",
+  "training": "same 30601 returns and uniform weights as frozen pilot",
+  "models": {
+    "head_mode": {
+      "validation": {
+        "samples": 32916,
+        "accuracy": 0.5390691457042168,
+        "majority_baseline": 0.5212358731316077,
+        "widths": 5,
+        "auc_widths": 5,
+        "mean_width_auc": 0.5054726899483099,
+        "mean_width_accuracy": 0.5083872089224373,
+        "mean_width_majority_baseline": 0.5485908964401196,
+        "by_width": [
+          {
+            "width": 50,
+            "samples": 400,
+            "accuracy": 0.5125,
+            "roc_auc": 0.5064943221786755,
+            "majority_baseline": 0.5349999999999999
+          },
+          {
+            "width": 51,
+            "samples": 25055,
+            "accuracy": 0.5501895829175814,
+            "roc_auc": 0.5378220876105492,
+            "majority_baseline": 0.5454799441229295
+          },
+          {
+            "width": 52,
+            "samples": 1468,
+            "accuracy": 0.5102179836512262,
+            "roc_auc": 0.5148371452294687,
+            "majority_baseline": 0.5640326975476839
+          },
+          {
+            "width": 54,
+            "samples": 5127,
+            "accuracy": 0.5082894480202848,
+            "roc_auc": 0.5122790653623785,
+            "majority_baseline": 0.5580261361419934
+          },
+          {
+            "width": 56,
+            "samples": 866,
+            "accuracy": 0.4607390300230947,
+            "roc_auc": 0.45593082936047763,
+            "majority_baseline": 0.5404157043879907
+          }
+        ],
+        "parity": {
+          "0": {
+            "widths": 4,
+            "auc_widths": 4,
+            "mean_width_auc": 0.4973853405327501,
+            "mean_width_accuracy": 0.49793661542365136,
+            "mean_width_majority_baseline": 0.549368634519417
+          },
+          "1": {
+            "widths": 1,
+            "auc_widths": 1,
+            "mean_width_auc": 0.5378220876105492,
+            "mean_width_accuracy": 0.5501895829175814,
+            "mean_width_majority_baseline": 0.5454799441229295
+          }
+        }
+      },
+      "test": {
+        "samples": 7851,
+        "accuracy": 0.523118074130684,
+        "majority_baseline": 0.5162399694306458,
+        "widths": 8,
+        "auc_widths": 8,
+        "mean_width_auc": 0.5190937901736334,
+        "mean_width_accuracy": 0.5223835981077614,
+        "mean_width_majority_baseline": 0.527874091816463,
+        "by_width": [
+          {
+            "width": 81,
+            "samples": 1021,
+            "accuracy": 0.524975514201763,
+            "roc_auc": 0.5202188099808062,
+            "majority_baseline": 0.5102840352595495
+          },
+          {
+            "width": 82,
+            "samples": 981,
+            "accuracy": 0.5066258919469928,
+            "roc_auc": 0.5076201372997712,
+            "majority_baseline": 0.5158002038735984
+          },
+          {
+            "width": 83,
+            "samples": 1024,
+            "accuracy": 0.5400390625,
+            "roc_auc": 0.5277835012210013,
+            "majority_baseline": 0.5078125
+          },
+          {
+            "width": 84,
+            "samples": 909,
+            "accuracy": 0.49834983498349833,
+            "roc_auc": 0.5026530169438035,
+            "majority_baseline": 0.5676567656765676
+          },
+          {
+            "width": 85,
+            "samples": 1025,
+            "accuracy": 0.5346341463414634,
+            "roc_auc": 0.5160272522316668,
+            "majority_baseline": 0.5082926829268293
+          },
+          {
+            "width": 86,
+            "samples": 927,
+            "accuracy": 0.517799352750809,
+            "roc_auc": 0.5146266720561001,
+            "majority_baseline": 0.5490830636461704
+          },
+          {
+            "width": 87,
+            "samples": 1035,
+            "accuracy": 0.5507246376811594,
+            "roc_auc": 0.5477791147849744,
+            "majority_baseline": 0.5140096618357488
+          },
+          {
+            "width": 88,
+            "samples": 929,
+            "accuracy": 0.5059203444564048,
+            "roc_auc": 0.5160418168709444,
+            "majority_baseline": 0.55005382131324
+          }
+        ],
+        "parity": {
+          "0": {
+            "widths": 4,
+            "auc_widths": 4,
+            "mean_width_auc": 0.5102354107926548,
+            "mean_width_accuracy": 0.5071738560344262,
+            "mean_width_majority_baseline": 0.5456484636273942
+          },
+          "1": {
+            "widths": 4,
+            "auc_widths": 4,
+            "mean_width_auc": 0.5279521695546121,
+            "mean_width_accuracy": 0.5375933401810964,
+            "mean_width_majority_baseline": 0.5100997200055319
+          }
+        }
+      }
+    },
+    "head_mode_first_contact": {
+      "validation": {
+        "samples": 32916,
+        "accuracy": 0.5492465670190788,
+        "majority_baseline": 0.5212358731316077,
+        "widths": 5,
+        "auc_widths": 5,
+        "mean_width_auc": 0.5310336189975284,
+        "mean_width_accuracy": 0.532008359227482,
+        "mean_width_majority_baseline": 0.5485908964401196,
+        "by_width": [
+          {
+            "width": 50,
+            "samples": 400,
+            "accuracy": 0.5275,
+            "roc_auc": 0.5091071249120692,
+            "majority_baseline": 0.5349999999999999
+          },
+          {
+            "width": 51,
+            "samples": 25055,
+            "accuracy": 0.5576132508481341,
+            "roc_auc": 0.5749581360283973,
+            "majority_baseline": 0.5454799441229295
+          },
+          {
+            "width": 52,
+            "samples": 1468,
+            "accuracy": 0.5245231607629428,
+            "roc_auc": 0.5278655268719807,
+            "majority_baseline": 0.5640326975476839
+          },
+          {
+            "width": 54,
+            "samples": 5127,
+            "accuracy": 0.520382289838112,
+            "roc_auc": 0.5215906121616664,
+            "majority_baseline": 0.5580261361419934
+          },
+          {
+            "width": 56,
+            "samples": 866,
+            "accuracy": 0.5300230946882217,
+            "roc_auc": 0.5216466950135292,
+            "majority_baseline": 0.5404157043879907
+          }
+        ],
+        "parity": {
+          "0": {
+            "widths": 4,
+            "auc_widths": 4,
+            "mean_width_auc": 0.5200524897398113,
+            "mean_width_accuracy": 0.525607136322319,
+            "mean_width_majority_baseline": 0.549368634519417
+          },
+          "1": {
+            "widths": 1,
+            "auc_widths": 1,
+            "mean_width_auc": 0.5749581360283973,
+            "mean_width_accuracy": 0.5576132508481341,
+            "mean_width_majority_baseline": 0.5454799441229295
+          }
+        }
+      },
+      "test": {
+        "samples": 7851,
+        "accuracy": 0.5394217297159597,
+        "majority_baseline": 0.5162399694306458,
+        "widths": 8,
+        "auc_widths": 8,
+        "mean_width_auc": 0.5360943541240419,
+        "mean_width_accuracy": 0.539548201846928,
+        "mean_width_majority_baseline": 0.527874091816463,
+        "by_width": [
+          {
+            "width": 81,
+            "samples": 1021,
+            "accuracy": 0.515181194906954,
+            "roc_auc": 0.5126429942418427,
+            "majority_baseline": 0.5102840352595495
+          },
+          {
+            "width": 82,
+            "samples": 981,
+            "accuracy": 0.5259938837920489,
+            "roc_auc": 0.517921780736426,
+            "majority_baseline": 0.5158002038735984
+          },
+          {
+            "width": 83,
+            "samples": 1024,
+            "accuracy": 0.54296875,
+            "roc_auc": 0.5449328449328449,
+            "majority_baseline": 0.5078125
+          },
+          {
+            "width": 84,
+            "samples": 909,
+            "accuracy": 0.5533553355335533,
+            "roc_auc": 0.5387522930350909,
+            "majority_baseline": 0.5676567656765676
+          },
+          {
+            "width": 85,
+            "samples": 1025,
+            "accuracy": 0.5404878048780488,
+            "roc_auc": 0.5313404472473571,
+            "majority_baseline": 0.5082926829268293
+          },
+          {
+            "width": 86,
+            "samples": 927,
+            "accuracy": 0.5318230852211435,
+            "roc_auc": 0.5328019101155281,
+            "majority_baseline": 0.5490830636461704
+          },
+          {
+            "width": 87,
+            "samples": 1035,
+            "accuracy": 0.5565217391304348,
+            "roc_auc": 0.5720078028072169,
+            "majority_baseline": 0.5140096618357488
+          },
+          {
+            "width": 88,
+            "samples": 929,
+            "accuracy": 0.55005382131324,
+            "roc_auc": 0.5383547598760288,
+            "majority_baseline": 0.55005382131324
+          }
+        ],
+        "parity": {
+          "0": {
+            "widths": 4,
+            "auc_widths": 4,
+            "mean_width_auc": 0.5319576859407684,
+            "mean_width_accuracy": 0.5403065314649964,
+            "mean_width_majority_baseline": 0.5456484636273942
+          },
+          "1": {
+            "widths": 4,
+            "auc_widths": 4,
+            "mean_width_auc": 0.5402310223073153,
+            "mean_width_accuracy": 0.5387898722288594,
+            "mean_width_majority_baseline": 0.5100997200055319
+          }
+        }
+      }
+    }
+  }
+}

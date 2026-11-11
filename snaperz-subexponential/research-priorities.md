@@ -13,30 +13,28 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Next: use ML to propose mechanisms worth proving
+## Next: invariants and transformed coordinates
 
-The user's current suggestion is to use machine learning for intuition.
-Pursue a bounded experiment that learns which ordered suffix structures
-distinguish short and long canonical returns, then extracts a falsifiable
-branch or composition conjecture. An approximate predictor can be useful
-for this purpose; it need not itself be an exact counter. This direction
-does not depend on ETH or #ETH.
+The user suggests looking for additional invariants and embedding states
+in a structure with simpler dynamics. Both remain viable research themes.
+Look for a conserved quantity whose level sets aid counting, or coordinates
+in which long-time updates compose cheaply. Charge the constructor and
+coordinate conversion; an easier supplied representation is insufficient.
 
-The [proposed experiment](return-learning.md#proposed-next-experiment-mechanistic-intuition)
-compares a small shared sequence model with the existing tree baseline,
-uses entire widths as the split unit, and follows predictive patterns with
-valid state perturbations and exact replay. The previous 57.52% versus
-50.72% result is a reason to investigate the signal, not evidence that a
-particular neural architecture will transfer. Existing test widths are now
-development data; a new test manifest must be fixed before evaluation.
+The [ordered-sequence ML pilot](return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
+is now executed. Three frozen GRU runs give 55.67% ensemble accuracy and
+0.5827 mean-width AUC at widths 81--88; the matched tree baseline gives
+55.78% and 0.5757. Exact subtree swaps change the return event in 16 of 91
+pairs, but the GRU score moves correctly in only six. No composable return
+rule emerges. Simple boundary-only ablations explain some, but not all,
+of the finite predictive signal. The limited training budget and low GRU
+training accuracy do not establish an architectural impossibility.
 
-The first useful output is an explicit hypothesis about when a long
-excursion can be summarized or when a reduction applies, accompanied by
-exact examples and attempted counterexamples. Later algorithm claims still
-require a proved endpoint and physical clock, composition, and charged
-construction work. The exact linear-model and total-clock obstructions
-below constrain those claims; they do not rule out approximate learning
-as a source of ideas. The experiment is proposed, not yet trained.
+Use ML to suggest explicit invariant or transformation hypotheses, then
+verify them independently. Approximate prediction can help discovery;
+exactness is required when a conjecture becomes a counting component.
+This direction does not depend on ETH or #ETH. Widths 81--88 have now been
+used and cannot serve as untouched tests for an adapted model.
 
 ## Latest theorem: a new clock primitive or input-dependent control is necessary
 
