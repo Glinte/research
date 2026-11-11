@@ -290,6 +290,36 @@ sum of return gaps. Require an actual canonical construction or a new
 scope-correct theorem; more generic checker infrastructure or larger
 reference-orbit fits are not the missing result.
 
+The [dense-clock history bound](dense-clock-obstruction.md) now narrows
+the first of those representation escapes. A chart whose full support
+mask is any function of interval tests on r shared rotation clocks has
+at most H-1+product_j max(1,2He_j) distinct canonical states, where
+H=2n-4 for n>=3 and e_j counts the circle boundaries on clock j. This
+works on one lap, with arbitrary real speeds and free nonlinear decoding
+of the test bits. Pulling boundaries back through H steps bounds the
+possible short histories; support separation makes their canonical
+starting states distinct. The same method, with an affine hyperplane
+arrangement bound, handles coordinate formulas using affine terms and
+floors with r shared slopes and polynomially many offsets.
+
+With polynomially many boundaries or offsets, r=o(n/log n), and a
+subexponential number of charts, either representation forces p_n to be
+subexponential already. An existence theorem in that regime would solve
+the counting objective by literal simulation, but no such theorem is
+proved. Enlarging clock periods or allowing irrational speeds does not
+provide an escape. The single-lap binary-time diagram experiments were
+already performed and remain approximately orbit-sized at tested widths;
+this new theorem is not a lower bound on those diagrams. Native bit
+extraction, unrestricted arithmetic decoding, and many clock directions
+can hide too many boundaries for this argument. The binary counter control
+uses either n/2 clocks or exponentially many one-clock boundaries.
+
+Six focused tests and a paid 726-sweep canonical control audit accompany
+the proof; 30 related tests pass. Subsequent work must supply a canonical
+existence/construction theorem or a scalar aggregation mechanism beyond
+these clock charts. Another generic checker or repetition of the existing
+bit-order benchmark would leave the same missing step.
+
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an
 astronomical row. Do not raise that frontier cap or treat a larger fixed

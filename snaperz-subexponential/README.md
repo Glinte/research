@@ -135,6 +135,21 @@ result remains missing. Dense modular predicates and weighted return
 descriptions are outside the theorem. An exact mass-capacity filter and
 positive/negative audits accompany the proof; 75 related tests pass.
 
+The [dense-clock obstruction](dense-clock-obstruction.md) now covers a
+different escape: a few shared clocks decoded through dense interval
+tests, even with arbitrary real speeds. Put H=2n-4 for n>=3. If clock j
+has e_j decoding boundaries, a contiguous chart has at most
+H-1+product_j max(1,2He_j) distinct canonical states. Short support
+histories separate states, while a low-dimensional rotation has too few
+such histories. The argument concerns a single lap and allows an arbitrary
+decoder of the interval-test bits. It also extends to affine coordinate
+formulas with multiple floors and shared slopes. Polynomially many
+boundaries/offsets and o(n/log n) clock directions, in subexponentially
+many charts, would already force a subexponential period. Arbitrary
+bit extraction can hide exponentially many boundaries and remains outside
+the theorem. Six new tests and a charged audit accompany the result;
+30 related tests pass. No canonical construction theorem has been found.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

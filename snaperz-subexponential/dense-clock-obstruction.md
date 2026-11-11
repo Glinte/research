@@ -178,3 +178,64 @@ No exponential growth of the actual canonical period is assumed or proved.
 The result excludes the specified representations as a way to bypass a
 non-subexponential lap with subexponential resources; it does not establish
 an unconditional lower bound for the counting problem. ETH is not used.
+
+## 4. Exact bounds and reproducible checks
+
+[`dense_clock_obstruction.py`](dense_clock_obstruction.py) implements the
+two conditional bounds and the optional exact rational pullback union.
+The API labels successful capacity checks `not_excluded`, never accepted
+or verified. A boundary-union work cap returns `inconclusive` without a
+capacity. Formula evaluation uses no physical sweeps or common-period
+enumeration. The bit cost is polynomial in the explicit input and output
+integer lengths; the rational refinement additionally charges H E
+boundary translations.
+
+The [audit](results/dense-clock-obstruction.json) checks thirteen actual
+canonical laps: widths 1--12 and 16. It verifies distinct cyclic support
+windows and forms an interval description from the paid support word.
+It also checks a general one-slope floor expansion of each coordinate
+word. Both reference constructions consume the complete lap; their
+726 discovery sweeps are charged, together with all scans, translations,
+window entries, and floor evaluations. They establish implementation
+controls, not a cheap canonical description constructor.
+
+Reusing six previously verified periods with a source digest gives these
+necessary one-clock parameters. Each chart in the last column has only
+two circle boundaries, with arbitrary clock speed and decoder.
+
+| Width | Reused period | Minimum boundaries for one chart | Minimum two-boundary charts |
+| ---: | ---: | ---: | ---: |
+| 16 | 466 | 8 | 4 |
+| 28 | 7,520 | 72 | 30 |
+| 35 | 201,661 | 1,528 | 613 |
+| 50 | 439,822 | 2,291 | 919 |
+
+These are necessary lower bounds, not descriptions attaining the counts.
+The earlier single-floor chart theorem is stronger in its narrower model.
+No new large canonical period is computed in this audit.
+
+A clock with denominator 10^100+7 and two boundaries at width 64 has
+248 distinct pulled-back boundaries for H=124. Its chart capacity is
+619 states, so it cannot describe a proposed 2^64-frame primitive
+canonical lap. That proposed horizon is hypothetical. The computation
+uses 248 rational boundary translations, not a scan of either huge number.
+
+The binary-counter controls use widths 8 through 256. The two smallest
+are expanded and checked; the larger examples use the explicit binary
+encoding proof. Both the many-clock and exponential-boundary one-clock
+presentations survive the capacity bound. They are Catalan words, with
+no Snaperz trajectory claim.
+
+Six focused tests include rational clocks with negative speeds,
+coincident boundaries, distinct values on point strata, multiple sample
+points within each open arc, the signed floor pullback identity,
+canonical support separation, the counterexample boundary accounting,
+and work caps. The focused tests plus the support-history, binary-time,
+single-floor, and sparse-pulse tests give **30 passing tests**. All seven
+source/reference hashes in the saved audit match.
+
+```sh
+python3 dense_clock_audit.py results/dense-clock-obstruction.json
+python3 -m unittest -q test_dense_clock_obstruction test_support_history \
+  test_binary_time_obstruction test_modular_clock test_sparse_pulse_mass_obstruction
+```

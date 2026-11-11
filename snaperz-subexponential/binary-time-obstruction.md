@@ -30,6 +30,13 @@ implicit matrices, or a compiler restricted to one lap. In particular
 the query horizon matters: a first-lap table is outside the residue
 witness proved here. The original counting problem remains open.
 
+A later [dense-clock history bound](dense-clock-obstruction.md) does apply
+to one lap, but to a different format: interval tests on shared rotation
+clocks, or affine formulas with shared floor slopes. It uses short support
+histories, not root-return residue queries. Arbitrary time-bit diagrams
+can conceal exponentially many interval boundaries, so their lower bound
+does not follow from that result either.
+
 ## 1. A residue identity matrix with short digit strings
 
 Fix a base b and write p=sq, where every prime dividing s divides b and
