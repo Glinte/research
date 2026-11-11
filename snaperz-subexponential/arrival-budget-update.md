@@ -1,0 +1,63 @@
+# Updated ARRIVAL budget: quadratic size is now sufficient
+
+The user supplied a newer preprint after the earlier ARRIVAL investigation.
+Its primary arXiv text was checked on 7 November 2026.
+
+Ghorbani, Lopes, and Mnich, [ARRIVAL in cube-root subexponential time](https://arxiv.org/abs/2610.28241),
+20 October 2026, Theorem 1.1, gives deterministic time
+`2^O(N^(1/3) log^(2/3) N)` for Multi-ARRIVAL with at most `2^N` tokens.
+The model has binary token counts, absorbing terminals, and a path from
+every nonterminal to a terminal. It computes terminal totals; arbitrary
+switching flows are not necessarily actual edge-use profiles. Definition
+5.3 and Proposition 5.4 supply the unit-increment and input-monotonicity
+properties used by its guessing maps.
+
+## 1. Consequence for this research
+
+Substitution in that bound gives the sufficient size condition
+
+    N(n) (log N(n))^2 = o(n^3).
+
+In particular a faithful O(n^2)-vertex construction gives
+
+    2^O(n^(2/3) log^(2/3) n) = exp(o(n)).
+
+Construction, token bit lengths, the number of solver calls, and exact
+readout must also stay within the desired total work. The existing
+[marked-edge threshold reduction](round47.md#2-exact-edge-counts-reduce-to-destination-decisions)
+uses polynomially many single-token calls on O(N) switches. It therefore
+transfers the new solver bound to exact marked-edge counts without
+identifying a feasible switching flow with the actual trajectory.
+The [section parity theorem](canonical-membership-counting.md) now makes
+elapsed clock and section-count parity sufficient for the pulse answer.
+
+The threshold constructions must meet the solver's sink-reachability
+promise. For a known terminating run, vertices having no directed path
+to a sink are never visited. They can be removed and their incoming
+ports redirected to a sink without changing that run. This is a static
+graph reachability computation. The counter detour preserves the run
+until its alarm, and adds paths to a sink. No orbit knowledge is needed
+for this cleanup.
+
+## 2. Which earlier conclusions change
+
+The [variable-mass component bound](round48.md) still requires
+Omega(n) reachable switches per independent universal pair gadget.
+It excludes logarithmic gadgets, but a resulting quadratic total is
+no longer outside the general solver budget. A matching constructive
+upper bound and a compositional interface are still needed. A lower
+bound of Omega(n^2) is not an O(n^2) construction.
+
+The failed scheduled-register interfaces in rounds 50--52 remain
+failed: their charge and common-period arguments do not depend on the
+solver exponent. The new budget does not repair their correctness.
+Likewise, the [queue obstruction](queue-arrival-obstruction.md) excludes
+the direct additive-token interface regardless of size, and the raw
+arrival-time replacement is nonmonotone as well.
+
+The remaining ARRIVAL target is a genuinely scheduled construction
+with shared occupancies, changing neighboring pair masses, and a
+proved joint data/control invariant. An isolated fixed-mass gate or an
+orbit-sized transaction table does not meet that target. The membership
+counting direction remains independently open; no ARRIVAL reduction
+has been established here.
