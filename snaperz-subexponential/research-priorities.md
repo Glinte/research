@@ -448,6 +448,24 @@ representation-class obstruction or a larger small-domain audit the
 default continuation; the constructive target remains an actual return
 identity with accounted endpoint, elapsed time, and terminal parity.
 
+The subsequent [free-group test](free-word-period-obstruction.md) makes
+one canonical-only check outside that algebraic-action contract. A
+fixed automorphism acting on a finite orbit of word conjugacy classes
+must have that orbit's period dividing its homology action modulo three.
+The known width-50 period forces at least 109,955 free generators;
+width 69 forces at least 470. Actual-word encodings lose one in these
+bounds via a fixed-marker construction. The full-domain two-sweep model
+also needs exponential rank, independently of canonical period growth.
+
+The new ingredient is Handel--Mosher's periodic-conjugacy theorem, not
+an assumption that abelianization distinguishes encoded words. This
+handles infinite generated groups and compressed noncommutative words.
+Seven tests and charged literal controls verify the arithmetic and scope.
+It gives no canonical acceleration: the large-period inputs are supplied
+and independently replayed. Close fixed word automorphisms here; do not
+continue with tighter matrix-order bounds or a different fixed alphabet.
+Parameterized return transformations remain outside these results.
+
 The [split-return calculation](split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.

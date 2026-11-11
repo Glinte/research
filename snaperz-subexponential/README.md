@@ -272,6 +272,20 @@ matrix-degree bound, not a general counting lower bound. Close this
 shared algebraic representation branch; canonical-only transformations
 and nonalgebraic return rules remain outside it.
 
+The [free-group word test](free-word-period-obstruction.md) considers a
+nonalgebraic alternative: fixed reversible substitutions on words or
+conjugacy classes, with arbitrary compression and decoding. Periodic
+conjugacy dynamics factors through homology modulo three. Even on the
+canonical orbit alone, this requires rank at least 109,955 at width 50
+and 470 at width 69. A shared full-domain A/P model has exponential rank
+for all sufficiently large widths, without a canonical-period growth
+assumption. Seven tests and a
+[hashed audit](results/free-word-period-obstruction.json) check matrix
+orders, word models, marker encodings, and independently counted periods.
+This closes the fixed-automorphism attempt; context-dependent word
+programs and nonperiodic latent models remain open. No faster return
+constructor is supplied.
+
 The next [tree-cancellation test](split-return-product.md) identifies
 K=A^-1 F as a return map of two independent ordinary sweeps, where F is
 the leading-one return. First-prime splitting preserves the endpoint,

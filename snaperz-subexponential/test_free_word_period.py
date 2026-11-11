@@ -51,6 +51,19 @@ class FreeWordPeriodTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 period_rank_certificate(invalid)
 
+    def test_exhaustive_small_matrix_orders(self):
+        from free_word_period_audit import matrix_controls
+        result = matrix_controls()
+        self.assertEqual(result['invertible_matrices'], 11282)
+        self.assertEqual(result['exact_dimension_comparisons'], 400)
+
+    def test_word_models_markers_and_infinite_order_control(self):
+        from free_word_period_audit import word_controls
+        result = word_controls(max_width=4)
+        self.assertEqual(result['marker_input_pairs'], 289)
+        self.assertEqual(result['marker_input_words'], 161)
+        self.assertEqual(len(result['infinite_order_control_after_five_steps']), 11)
+
 
 if __name__ == '__main__':
     unittest.main()

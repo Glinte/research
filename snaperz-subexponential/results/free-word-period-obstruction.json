@@ -1,0 +1,674 @@
+{
+  "external_theorem": "Handel--Mosher, Subgroup decomposition Part II, Theorem 4.1",
+  "external_source": "https://arxiv.org/pdf/1302.2379",
+  "matrix_controls": {
+    "matrix_candidates": 19767,
+    "invertible_matrices": 11282,
+    "matrix_products": 113949,
+    "exact_dimension_comparisons": 400,
+    "element_orders": {
+      "0": [
+        1
+      ],
+      "1": [
+        1,
+        2
+      ],
+      "2": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "3": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        13,
+        26
+      ]
+    }
+  },
+  "word_controls": {
+    "marker_input_words": 161,
+    "marker_equivariance_checks": 483,
+    "marker_input_pairs": 289,
+    "tuple_equivariance_checks": 867,
+    "cyclic_automorphism_word_checks": 1550,
+    "cyclic_automorphisms": [
+      {
+        "period": 2,
+        "explicit_free_group_rank": 1,
+        "necessary_rank": 1
+      },
+      {
+        "period": 3,
+        "explicit_free_group_rank": 2,
+        "necessary_rank": 2
+      },
+      {
+        "period": 4,
+        "explicit_free_group_rank": 3,
+        "necessary_rank": 2
+      },
+      {
+        "period": 5,
+        "explicit_free_group_rank": 4,
+        "necessary_rank": 4
+      },
+      {
+        "period": 6,
+        "explicit_free_group_rank": 5,
+        "necessary_rank": 2
+      },
+      {
+        "period": 7,
+        "explicit_free_group_rank": 6,
+        "necessary_rank": 6
+      },
+      {
+        "period": 8,
+        "explicit_free_group_rank": 7,
+        "necessary_rank": 2
+      },
+      {
+        "period": 9,
+        "explicit_free_group_rank": 8,
+        "necessary_rank": 4
+      },
+      {
+        "period": 10,
+        "explicit_free_group_rank": 9,
+        "necessary_rank": 4
+      },
+      {
+        "period": 11,
+        "explicit_free_group_rank": 10,
+        "necessary_rank": 5
+      }
+    ],
+    "supplied_basis_models_catalan_states": 622,
+    "supplied_basis_models_generator_checks": 1244,
+    "supplied_basis_models_table_gates": 6286,
+    "supplied_basis_models_enumerate_domain": true,
+    "infinite_order_control_after_five_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ]
+  },
+  "canonical_controls": [
+    {
+      "width": 3,
+      "literal_period": 5,
+      "terminal_visits": 2,
+      "literal_sweeps": 5,
+      "literal_gates": 10,
+      "rank_certificate": {
+        "period": 5,
+        "period_is_supplied": true,
+        "prime_factorization": [
+          [
+            5,
+            1
+          ]
+        ],
+        "prime_power_orders": [
+          {
+            "prime": 5,
+            "exponent": 1,
+            "modulus": 5,
+            "order": 4,
+            "order_factorization": [
+              [
+                2,
+                2
+              ]
+            ],
+            "full_power_residue": 1,
+            "proper_power_witnesses": [
+              {
+                "prime_divisor": 2,
+                "residue": 4
+              }
+            ]
+          }
+        ],
+        "three_exponent": 0,
+        "least_mod_three_matrix_dimension": 4,
+        "conjugacy_encoding_rank_at_least": 4,
+        "actual_word_encoding_rank_at_least": 3,
+        "minimizing_blocks": [
+          {
+            "requirement_mask": 1,
+            "degree": 4,
+            "jordan_size": 1
+          }
+        ],
+        "arithmetic_work": {
+          "trial_divisions": 7,
+          "modular_powers": 3,
+          "subset_lcms": 1,
+          "partition_candidates": 1
+        },
+        "arithmetic_budget": 1000000,
+        "work_units_are_bit_operations": false,
+        "canonical_orbit_sweeps": 0,
+        "free_group_realization_constructed": false
+      }
+    },
+    {
+      "width": 4,
+      "literal_period": 6,
+      "terminal_visits": 1,
+      "literal_sweeps": 6,
+      "literal_gates": 18,
+      "rank_certificate": {
+        "period": 6,
+        "period_is_supplied": true,
+        "prime_factorization": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "prime_power_orders": [
+          {
+            "prime": 2,
+            "exponent": 1,
+            "modulus": 2,
+            "order": 1,
+            "order_factorization": [],
+            "full_power_residue": 1,
+            "proper_power_witnesses": []
+          }
+        ],
+        "three_exponent": 1,
+        "least_mod_three_matrix_dimension": 2,
+        "conjugacy_encoding_rank_at_least": 2,
+        "actual_word_encoding_rank_at_least": 1,
+        "minimizing_blocks": [
+          {
+            "requirement_mask": 1,
+            "degree": 1,
+            "jordan_size": 2
+          }
+        ],
+        "arithmetic_work": {
+          "trial_divisions": 2,
+          "modular_powers": 1,
+          "subset_lcms": 1,
+          "partition_candidates": 2
+        },
+        "arithmetic_budget": 1000000,
+        "work_units_are_bit_operations": false,
+        "canonical_orbit_sweeps": 0,
+        "free_group_realization_constructed": false
+      }
+    },
+    {
+      "width": 16,
+      "literal_period": 466,
+      "terminal_visits": 2,
+      "literal_sweeps": 466,
+      "literal_gates": 6990,
+      "rank_certificate": {
+        "period": 466,
+        "period_is_supplied": true,
+        "prime_factorization": [
+          [
+            2,
+            1
+          ],
+          [
+            233,
+            1
+          ]
+        ],
+        "prime_power_orders": [
+          {
+            "prime": 2,
+            "exponent": 1,
+            "modulus": 2,
+            "order": 1,
+            "order_factorization": [],
+            "full_power_residue": 1,
+            "proper_power_witnesses": []
+          },
+          {
+            "prime": 233,
+            "exponent": 1,
+            "modulus": 233,
+            "order": 232,
+            "order_factorization": [
+              [
+                2,
+                3
+              ],
+              [
+                29,
+                1
+              ]
+            ],
+            "full_power_residue": 1,
+            "proper_power_witnesses": [
+              {
+                "prime_divisor": 2,
+                "residue": 232
+              },
+              {
+                "prime_divisor": 29,
+                "residue": 37
+              }
+            ]
+          }
+        ],
+        "three_exponent": 0,
+        "least_mod_three_matrix_dimension": 232,
+        "conjugacy_encoding_rank_at_least": 232,
+        "actual_word_encoding_rank_at_least": 231,
+        "minimizing_blocks": [
+          {
+            "requirement_mask": 3,
+            "degree": 232,
+            "jordan_size": 1
+          }
+        ],
+        "arithmetic_work": {
+          "trial_divisions": 21,
+          "modular_powers": 6,
+          "subset_lcms": 3,
+          "partition_candidates": 4
+        },
+        "arithmetic_budget": 1000000,
+        "work_units_are_bit_operations": false,
+        "canonical_orbit_sweeps": 0,
+        "free_group_realization_constructed": false
+      }
+    },
+    {
+      "width": 35,
+      "literal_period": 201661,
+      "terminal_visits": 56320,
+      "literal_sweeps": 201661,
+      "literal_gates": 6856474,
+      "rank_certificate": {
+        "period": 201661,
+        "period_is_supplied": true,
+        "prime_factorization": [
+          [
+            201661,
+            1
+          ]
+        ],
+        "prime_power_orders": [
+          {
+            "prime": 201661,
+            "exponent": 1,
+            "modulus": 201661,
+            "order": 16805,
+            "order_factorization": [
+              [
+                5,
+                1
+              ],
+              [
+                3361,
+                1
+              ]
+            ],
+            "full_power_residue": 1,
+            "proper_power_witnesses": [
+              {
+                "prime_divisor": 5,
+                "residue": 88440
+              },
+              {
+                "prime_divisor": 3361,
+                "residue": 243
+              }
+            ]
+          }
+        ],
+        "three_exponent": 0,
+        "least_mod_three_matrix_dimension": 16805,
+        "conjugacy_encoding_rank_at_least": 16805,
+        "actual_word_encoding_rank_at_least": 16804,
+        "minimizing_blocks": [
+          {
+            "requirement_mask": 1,
+            "degree": 16805,
+            "jordan_size": 1
+          }
+        ],
+        "arithmetic_work": {
+          "trial_divisions": 288,
+          "modular_powers": 8,
+          "subset_lcms": 1,
+          "partition_candidates": 1
+        },
+        "arithmetic_budget": 1000000,
+        "work_units_are_bit_operations": false,
+        "canonical_orbit_sweeps": 0,
+        "free_group_realization_constructed": false
+      }
+    },
+    {
+      "width": 50,
+      "literal_period": 439822,
+      "terminal_visits": 71672,
+      "literal_sweeps": 439822,
+      "literal_gates": 21551278,
+      "rank_certificate": {
+        "period": 439822,
+        "period_is_supplied": true,
+        "prime_factorization": [
+          [
+            2,
+            1
+          ],
+          [
+            219911,
+            1
+          ]
+        ],
+        "prime_power_orders": [
+          {
+            "prime": 2,
+            "exponent": 1,
+            "modulus": 2,
+            "order": 1,
+            "order_factorization": [],
+            "full_power_residue": 1,
+            "proper_power_witnesses": []
+          },
+          {
+            "prime": 219911,
+            "exponent": 1,
+            "modulus": 219911,
+            "order": 109955,
+            "order_factorization": [
+              [
+                5,
+                1
+              ],
+              [
+                21991,
+                1
+              ]
+            ],
+            "full_power_residue": 1,
+            "proper_power_witnesses": [
+              {
+                "prime_divisor": 5,
+                "residue": 153695
+              },
+              {
+                "prime_divisor": 21991,
+                "residue": 243
+              }
+            ]
+          }
+        ],
+        "three_exponent": 0,
+        "least_mod_three_matrix_dimension": 109955,
+        "conjugacy_encoding_rank_at_least": 109955,
+        "actual_word_encoding_rank_at_least": 109954,
+        "minimizing_blocks": [
+          {
+            "requirement_mask": 3,
+            "degree": 109955,
+            "jordan_size": 1
+          }
+        ],
+        "arithmetic_work": {
+          "trial_divisions": 386,
+          "modular_powers": 7,
+          "subset_lcms": 3,
+          "partition_candidates": 4
+        },
+        "arithmetic_budget": 1000000,
+        "work_units_are_bit_operations": false,
+        "canonical_orbit_sweeps": 0,
+        "free_group_realization_constructed": false
+      }
+    },
+    {
+      "width": 69,
+      "literal_period": 1125011,
+      "terminal_visits": 791548,
+      "literal_sweeps": 1125011,
+      "literal_gates": 76500748,
+      "rank_certificate": {
+        "period": 1125011,
+        "period_is_supplied": true,
+        "prime_factorization": [
+          [
+            353,
+            1
+          ],
+          [
+            3187,
+            1
+          ]
+        ],
+        "prime_power_orders": [
+          {
+            "prime": 353,
+            "exponent": 1,
+            "modulus": 353,
+            "order": 352,
+            "order_factorization": [
+              [
+                2,
+                5
+              ],
+              [
+                11,
+                1
+              ]
+            ],
+            "full_power_residue": 1,
+            "proper_power_witnesses": [
+              {
+                "prime_divisor": 2,
+                "residue": 352
+              },
+              {
+                "prime_divisor": 11,
+                "residue": 140
+              }
+            ]
+          },
+          {
+            "prime": 3187,
+            "exponent": 1,
+            "modulus": 3187,
+            "order": 118,
+            "order_factorization": [
+              [
+                2,
+                1
+              ],
+              [
+                59,
+                1
+              ]
+            ],
+            "full_power_residue": 1,
+            "proper_power_witnesses": [
+              {
+                "prime_divisor": 2,
+                "residue": 3186
+              },
+              {
+                "prime_divisor": 59,
+                "residue": 9
+              }
+            ]
+          }
+        ],
+        "three_exponent": 0,
+        "least_mod_three_matrix_dimension": 470,
+        "conjugacy_encoding_rank_at_least": 470,
+        "actual_word_encoding_rank_at_least": 469,
+        "minimizing_blocks": [
+          {
+            "requirement_mask": 1,
+            "degree": 352,
+            "jordan_size": 1
+          },
+          {
+            "requirement_mask": 2,
+            "degree": 118,
+            "jordan_size": 1
+          }
+        ],
+        "arithmetic_work": {
+          "trial_divisions": 205,
+          "modular_powers": 13,
+          "subset_lcms": 3,
+          "partition_candidates": 4
+        },
+        "arithmetic_budget": 1000000,
+        "work_units_are_bit_operations": false,
+        "canonical_orbit_sweeps": 0,
+        "free_group_realization_constructed": false
+      }
+    }
+  ],
+  "shared_certificates": [
+    {
+      "width": 5,
+      "catalan_states": 42,
+      "alternating_containment_certified": true,
+      "conjugacy_encoding_rank_at_least": 7,
+      "actual_word_encoding_rank_at_least": 6,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 6,
+      "catalan_states": 132,
+      "alternating_containment_certified": false,
+      "conjugacy_encoding_rank_at_least": null,
+      "actual_word_encoding_rank_at_least": null,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 7,
+      "catalan_states": 429,
+      "alternating_containment_certified": true,
+      "conjugacy_encoding_rank_at_least": 21,
+      "actual_word_encoding_rank_at_least": 20,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 11,
+      "catalan_states": 58786,
+      "alternating_containment_certified": true,
+      "conjugacy_encoding_rank_at_least": 243,
+      "actual_word_encoding_rank_at_least": 242,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 16,
+      "catalan_states": 35357670,
+      "alternating_containment_certified": false,
+      "conjugacy_encoding_rank_at_least": null,
+      "actual_word_encoding_rank_at_least": null,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 50,
+      "catalan_states": 1978261657756160653623774456,
+      "alternating_containment_certified": true,
+      "conjugacy_encoding_rank_at_least": 44477653465040,
+      "actual_word_encoding_rank_at_least": 44477653465039,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 69,
+      "catalan_states": 337485502510215975556783793455058624700,
+      "alternating_containment_certified": true,
+      "conjugacy_encoding_rank_at_least": 18370778494941796439,
+      "actual_word_encoding_rank_at_least": 18370778494941796438,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 128,
+      "catalan_states": 44718285453094622775889522153971216184032648852520635911693306722980765510,
+      "alternating_containment_certified": true,
+      "conjugacy_encoding_rank_at_least": 6687173203461580953511640722589378754,
+      "actual_word_encoding_rank_at_least": 6687173203461580953511640722589378753,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    },
+    {
+      "width": 512,
+      "catalan_states": 8735388990446336861645545517507472085799820388046270944280873098254919506065184492770144522559286667341460885026546984021457118269739759958479286517790674585714767741726261407456450946200956255414870413460486861822417888981969009626728274722326798172548612952268321179985759259811556339598184725061547590,
+      "alternating_containment_certified": true,
+      "conjugacy_encoding_rank_at_least": 93463302907859707532247774409730386737632452353800072667286594874102205658227220178209662745026207207427190697660822194796761676133741053167869719922572,
+      "actual_word_encoding_rank_at_least": 93463302907859707532247774409730386737632452353800072667286594874102205658227220178209662745026207207427190697660822194796761676133741053167869719922571,
+      "factorial_materialized": false,
+      "canonical_orbit_sweeps": 0,
+      "scope": "shared nonconstant full-domain A/P encoding by fixed free-group automorphisms"
+    }
+  ],
+  "literal_factorial_checks": 196,
+  "nonperiodic_escape": {
+    "literal_word_steps": 31,
+    "supplied_decoder_period": 1000000000000000000000000000000000000000000000000000000000007,
+    "finite_latent_orbit": false,
+    "snaperz_period_discovered": false,
+    "giant_words_materialized": false
+  },
+  "source_sha256": {
+    "free_word_period.py": "0e94db76b5ba67b38b553f7fdfa2ae3881fe536e12642101ff35b221824cc579",
+    "free_word_period_audit.py": "19be945314f6d0203acacbec0a8397ea2b429456a08357351422752d1fab67da",
+    "test_free_word_period.py": "e741476295300e60cec50f4328bbb269ed7c02b70da5ab27fc467ebbfc8ab587",
+    "free-word-period-obstruction.md": "8bc4207af156d3e5f19384c1003e3393c3416704363631ed98ab30ae761d37f1",
+    "sweep_tail_group.py": "a2392efa1c924fd6fc80b62c1776b34b86f8104fe1fb54abbc2253638939d82b",
+    "gate_group.py": "ef21ae1f4a9f0826b1469126ab96332e7ebac7d2d8c6b6b0a871a791a8cd4c90",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "The external periodic-conjugacy theorem is not proved by finite controls.",
+    "Matrix-order feasibility does not construct a free-group realization.",
+    "Known canonical periods are independently traversed, not accelerated.",
+    "Shared uniform rank bounds are not canonical-only counting bounds.",
+    "No general counting lower bound or exponential canonical-period growth is proved.",
+    "Arithmetic operation counts are not bit-operation or runtime estimates."
+  ]
+}

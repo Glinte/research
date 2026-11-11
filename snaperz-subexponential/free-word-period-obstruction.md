@@ -101,8 +101,8 @@ For example, p_50=439822=2*219911 and
 The factor 2 fits in the same irreducible block. Therefore d>=109955.
 For p_69=1125011=353*3187 the orders are 352 and 118. Separate blocks
 cost 470, whereas a single block costs lcm(352,118)=20768, so d>=470.
-These claims will be checked against independent literal canonical
-counts in the audit; their construction does not discover p_50 or p_69.
+The audit checks these inputs against independent literal canonical
+counts; the certificate construction does not discover p_50 or p_69.
 
 ## 3. Actual words cost at most one additional generator in the proof
 
@@ -120,6 +120,13 @@ of those length-two forms. Hence [w t]=[v t] implies w=v.
 The map is equivariant because t is fixed. Any conjugacy rank lower
 bound b therefore gives the actual-word bound d>=b-1. This is deliberately
 one-sided; it does not assert that the extra generator is necessary.
+
+For an ordered k-tuple of words, all updated by the same automorphism,
+use k distinct fixed markers and encode it as
+[w_1 t_1 ... w_k t_k]. This cyclically reduced word contains t_k exactly
+once, so equality up to cyclic rotation aligns that marker and recovers
+every w_i. The same argument bounds d+k. Thus adding polynomially many
+word registers does not escape the uniform exponential rank bound below.
 
 ## 4. A uniform exponential bound for shared full/tail models
 
@@ -175,6 +182,45 @@ arbitrarily supplied q gives a q-periodic output. This is not an exact
 finite equivariant encoding of a q-cycle, and it does not construct the
 unknown Snaperz period. Context-dependent substitutions and parameterized
 return identities likewise are not ruled out by the theorems above.
+
+## 6. Verification and construction cost
+
+The [audit](free_word_period_audit.py) and
+[saved result](results/free-word-period-obstruction.json) contain:
+
+- Exhaustive enumeration of GL_d(F_3) for d=1,2,3: 11,282 invertible
+  matrices and 113,949 matrix products. Their literal orders give 400
+  independent comparisons with the minimum-dimension certificates.
+- Marker injectivity on all 161 reduced rank-two words of length at
+  most four, and on all 289 pairs of words of length at most two;
+  substitution checks verify the equivariance of both constructions.
+- Explicit order-q automorphisms on q-1 generators for 2<=q<=11,
+  with 1,550 whole-word return checks. Matrix feasibility is not
+  promoted to a free-group construction at the smaller claimed rank.
+- Shared basis models for 622 Catalan states at widths 3--7, including
+  inner conjugations, with 1,244 generator checks and 6,286 gate calls
+  to build their supplied permutation tables. A five-cycle control has
+  infinite order on actual words but finite order on encoded conjugacy
+  classes; the proof admits that case.
+- Independent canonical counts at widths 3,4,16,35,50,69: a total of
+  1,766,971 literal sweeps and 104,915,518 local gate calls. These are
+  validation costs, not an accelerated counting algorithm.
+
+| Width | Independently counted p_n | Necessary conjugacy rank |
+| --- | --- | --- |
+| 3 | 5 | 4 |
+| 4 | 6 | 2 |
+| 16 | 466 | 232 |
+| 35 | 201661 | 16805 |
+| 50 | 439822 | 109955 |
+| 69 | 1125011 | 470 |
+
+The supplied-period certificates at widths 50 and 69 use respectively
+400 and 225 charged arithmetic operations, excluding the literal
+validation counts above. These unit arithmetic counts do not pay for
+bit complexity or finding the input period. The saved result hashes all seven code/proof
+dependencies. Seven unit tests cover caps, arithmetic, group-certificate
+scope, and the independent matrix and word controls.
 
 Close the bounded fixed-automorphism attempt here. The result does not
 justify a further alphabet-size or matrix-order optimization project.
