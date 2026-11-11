@@ -265,8 +265,9 @@ the terminal coordinate and reverses A,
       = min {t>=1 : (A^-t x)_last=1},                       (6)
 
 with both sides infinite when the cycle is shielded. It measures the
-previous terminal event along the original orbit. For a state outside
-the terminal-one section, its forward and backward waiting times add
+previous terminal event along the original orbit. On a cycle meeting
+the terminal-one section, a state outside that section has forward and
+backward waiting times that add
 to the length of the terminal-free gap containing it. Reversal does
 not itself compute that gap or turn it into a new invariant.
 

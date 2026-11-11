@@ -54,6 +54,12 @@ completely. Its zero fiber further reduces the old joint root colors,
 and its pullback to F_(31,435) retains 3997 of 4862 states at residual
 width nine. This is more information than the preceding cubic search.
 
+Reflection does not produce a second core invariant: the transported
+cut theorem now proves `c(Kx)=c(x)` at every width. The reflected
+first-deletion time is exactly the backward wait to a terminal-one state.
+Intersecting the two zero fibers adds no information, and reversal alone
+does not calculate a long terminal-free gap.
+
 The root erasure time H(R_n) satisfies H(R_n)<=p_n, and H(R_n)-n+1 is
 nondecreasing. No exponential growth theorem follows from the finite
 samples. A compact representation of erasure/deletion-time data is worth
@@ -71,11 +77,29 @@ finite bases have replayable noncommutative word-elimination certificates;
 the proof does not infer group triviality from abelianization. Changing
 matrix dimension or commutativity cannot rescue exact full-product invariance.
 
-Spectral invariants remain viable. The
-[matrix controls](spectral-matrix-embeddings.md) exclude the uniform 2x2
-power-word language M(a)=U^a V, but an explicit 12x12 construction encodes
-the known color in its characteristic polynomial. Spectrum preservation
-does not imply conjugacy, as an exact rank witness shows.
+Spectral invariants remain viable outside the newly excluded uniform
+power-word language. The [all-dimension theorem](uniform-spectral-obstruction.md)
+shows that for fixed invertible U,V over any field, every conserved
+polynomial class function of `U^(x_1)V ... U^(x_n)V` is constant at each
+width, provided invariance holds on all Catalan states at all widths.
+Root-prefix padding extracts a commutator; invertible recurrences extend
+its readout invariance to a normal subgroup, and conjugacy invariance
+then removes the full commutator subgroup. The finite-group version
+covers arbitrary class functions. Do not retry this all-input invariant
+language merely with larger fixed matrices or a spectral parameter.
+
+Canonical-only invariance, width-dependent factors, singular factors,
+and more general M(a) remain outside the new theorem. The earlier
+[matrix controls](spectral-matrix-embeddings.md) exclude even singular 2x2
+power-word factors, while an explicit position-dependent 12x12 construction
+encodes the known color in its characteristic polynomial. Spectrum
+preservation does not imply conjugacy, as an exact rank witness shows.
+
+Sweeps plus cyclic rotations at balanced cuts connect the full domain
+through width twelve in a separate finite audit. An all-width connectivity
+proof would exclude every cyclic invariant, a stronger statement than
+the power-word theorem. No such proof is established; the matrix theorem
+does not rely on extrapolating that graph observation.
 
 The [cubic discovery experiment](cubic-boolean-invariants.md) recovers a
 second four-cell invariant eta with a uniform category proof. A 24x24

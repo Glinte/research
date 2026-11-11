@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [lazy deletion counter](lazy-deletion-counting.md) avoids
+The latest [spectral obstruction](uniform-spectral-obstruction.md) rules
+out informative conserved polynomial class functions of the uniform
+product `U^(x_1) V ... U^(x_n) V` for invertible U,V in **every fixed finite
+dimension over every field**. Long root prefixes and an invertible
+recurrence force invariance under the commutator subgroup, making the
+readout constant at each width. The finite-group version covers arbitrary
+conjugacy-invariant readouts. This requires fixed factors across widths
+and invariance on all Catalan inputs; canonical-only, width-dependent,
+singular, and position-dependent constructions remain outside its scope.
+The independent GL(3,F_2) audit classifies all 28224 ordered pairs.
+
+The preceding [lazy deletion counter](lazy-deletion-counting.md) avoids
 materializing most unused event coordinates and implements an exact
 composition law for driven queues. At width 50 it retains only 114 stream
 nodes and 286 stream event coordinates, plus separately charged controls

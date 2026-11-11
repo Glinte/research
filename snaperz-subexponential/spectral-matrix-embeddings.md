@@ -15,6 +15,14 @@ that remaining direction:
 Thus spectral invariant discovery is a nonempty target, but its simplest
 uniform 2x2 power-word realization is exhausted by a direct theorem.
 
+The subsequent [all-dimension theorem](uniform-spectral-obstruction.md)
+now excludes informative conserved polynomial class functions in this
+uniform power-word language for fixed **invertible** U,V of any finite
+dimension over any field. It uses invariance on all Catalan states across
+all widths, root-prefix padding, and an invertible recurrence argument.
+The 2x2 result below retains its stronger singular-factor and width-two-only
+scope. Position-dependent spectral encodings remain outside both results.
+
 ## 1. The uniform two-generator obstruction
 
 Fix two 2x2 matrices U,V over a field K, independently of n, and define
