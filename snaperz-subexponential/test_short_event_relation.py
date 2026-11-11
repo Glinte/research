@@ -72,7 +72,7 @@ class ShortEventRelationTests(unittest.TestCase):
         self.assertEqual(saved['relation_states'], STATE_COUNT)
         self.assertEqual(STATE_COUNT, 56)
         self.assertEqual(count_preimages(encode_catalan((4, 0, 0, 0)))[0], 0)
-        for invalid in ('', '01', '11'):
+        for invalid in ('', '01', '11', '1x'):
             with self.assertRaises(ValueError):
                 count_preimages(invalid)
 

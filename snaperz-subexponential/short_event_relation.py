@@ -56,7 +56,8 @@ def final(state):
 
 def relation_value(source, target):
     """One exactly when target is the full state at the first short event."""
-    if not source or len(source) != len(target) or not is_dyck(source) or not is_dyck(target):
+    if (not source or len(source) != len(target) or set(source+target)-set('01')
+            or not is_dyck(source) or not is_dyck(target)):
         raise ValueError('equal nonempty Dyck words required')
     counts = {state: 1 for state in INITIAL}
     for i, (a, b) in enumerate(zip(source, target)):
@@ -74,7 +75,7 @@ def count_preimages(target):
     A height counter enforces the source Dyck promise. Integer path
     counts have O(n) bits; there are at most O(n*56) live counters.
     """
-    if not target or not is_dyck(target):
+    if not target or set(target)-set('01') or not is_dyck(target):
         raise ValueError('nonempty Dyck target required')
     counts = {(0, state): 1 for state in INITIAL}
     work = {'layers': len(target), 'state_visits': 0, 'transition_extensions': 0,
