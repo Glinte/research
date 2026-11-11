@@ -162,6 +162,19 @@ No new hard count or long-time reduction follows. Further work must
 construct the defining coefficients without first computing the clock;
 more fitted recurrences or readout refinements alone are insufficient.
 
+The [exchange-map reduction](exchange-sweep-embedding.md) checks a possible
+base operation for further return-map elimination. Fixed Catalan prefixes
+of three and six cells embed A^2 and A^3 into E=F_(0,0). The lcm of their
+exchange periods is p_n; the odd-stride internal terminal parity gives
+epsilon_n. Both inputs are constructed in O(n), without an orbit table.
+Thus a general exchange counter would already solve the requested count.
+These embedded inputs are outside E's own canonical root orbit, so a
+solver restricted to that orbit remains outside the reduction. Literal
+evaluation of the two inputs takes at least 2p_n injection sweeps.
+Five tests and a [hashed audit](results/exchange-sweep-embedding.json)
+verify the endpoints, complete internal traces, and readout. This closes
+using E as an assumed easy power primitive; it supplies no acceleration.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

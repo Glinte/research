@@ -286,6 +286,26 @@ optimize the root isolator as the next counting step. The unresolved
 target remains a constructive long-return transformation or implicit
 elimination with an actual cost advantage.
 
+The [exchange-map embedding](exchange-sweep-embedding.md) tests another
+possible base operation for arithmetic elimination. E=F_(0,0), with
+prefixes (2,1,0) and (3,2,1,0,0,0), contains A^2 and A^3 respectively.
+Five constant prefix sweeps prove this for arbitrary Catalan suffixes.
+The two exchange periods have lcm p_n, and the three-stride internal
+terminal trace preserves epsilon_n because it covers an odd number of
+ordinary laps. One E-power query also supplies any ordinary A-power,
+up to one final sweep.
+
+This uses the existing inert-boundary mechanism to test the new base
+operator; it is not an independent acceleration principle. The inputs
+are explicitly constructed but are outside the larger E-root cycle.
+Do not infer an obstruction to a canonical-only E solver, or to every
+parameterized return family, from this reduction. Conversely, a generic
+E-period/power routine cannot be treated as already cheap. Literal
+traversal of the two embedded cycles uses at least 2p_n injection sweeps.
+Do not expand the fixed-prefix catalogue or benchmark larger literal
+exchange orbits. Further work needs a proved special entrance restriction
+or an actual nonliteral evaluator for the retained dynamics.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

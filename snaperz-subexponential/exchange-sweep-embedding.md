@@ -130,3 +130,19 @@ terminal samples, power-reduction queries, and complete canonical counts
 through width eighteen against the independent midpoint counter.
 
 No subexponential algorithm follows from these finite checks or identities.
+
+The separate audit checks both embeddings on every Catalan input through
+width eight, including the empty suffix: 4112 cases. It also traverses
+both embedded canonical cycles through source width eighteen and compares
+the recovered answer with the independent physical midpoint counter.
+All prefix, embedded, and source sweeps and gate evaluations are charged.
+Consequences for previously saved larger periods are labelled as theorem
+applications, with zero new cycle replays; their prior source hashes and
+original computation costs are retained.
+
+Reproduce from this directory:
+
+```sh
+python -m unittest test_exchange_embedding
+python exchange_embedding_audit.py > results/exchange-sweep-embedding.json
+```
