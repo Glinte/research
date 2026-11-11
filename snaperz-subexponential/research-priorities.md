@@ -13,7 +13,7 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Next: invariants on the already-reduced return map
+## Next: implicit composition or a new invariant language
 
 The user suggests looking for additional invariants and embedding states
 in a structure with simpler dynamics. Both remain viable research themes.
@@ -53,6 +53,23 @@ composable weighted return law, using a structural reason to choose new features
 Any candidate must justify its endpoint and clock, with construction and
 midpoint access charged. Do not enlarge the original-domain model merely
 to recover earlier stages of the existing tower hierarchy again.
+
+The [binary embedding theorem](binary-sweep-transducer.md) now gives an
+exact four-state sweep and a uniform obstruction to explicitly compiling
+its powers. Every deterministic subsequential transducer for A_n^k on
+all promised Catalan inputs needs at least 2^k states when n>=7k+2, even
+with arbitrary emission delay and terminal outputs. The proof constructs
+2^k distinguishable equal-length prefixes with two common valid completions;
+it does not infer exponential growth from finite minimized-machine counts.
+
+Stop trying to flatten the binary cascade into a small universal state
+table: repeated squaring already hits exponential size at k=Theta(n).
+The implicit k-layer cascade is small, and its direct evaluation at these
+times is polynomial. A surviving composition proposal must exploit that
+implicit form algebraically, change coordinates, or specialize to a proved
+canonical domain. The new theorem does not bound canonical periods or
+exclude aggregate-only counting. A constant-size one-step machine alone
+does not provide the long-time mechanism the objective requires.
 
 The [ordered-sequence ML pilot](return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
 is now executed. Three frozen GRU runs give 55.67% ensemble accuracy and

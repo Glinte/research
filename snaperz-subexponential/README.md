@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [ordered-product theorem](ordered-product-invariants.md) extends
+The latest [binary embedding theorem](binary-sweep-transducer.md) gives an
+exact four-state sweep, then proves that every deterministic subsequential
+transducer for A_n^k on the promised Catalan domain needs at least 2^k
+states when n>=7k+2. The witnesses have one fixed width and allow arbitrary
+output delay. Thus explicit binary-transducer compilation becomes
+exponential already at k=Theta(n), including along repeated squaring.
+An implicit k-layer cascade is still small; the theorem excludes its
+flattening into a universal transition table, not canonical-only counting
+or implicit algebraic evaluation.
+
+The preceding [ordered-product theorem](ordered-product-invariants.md) extends
 the additive obstruction to every group, including noncommuting invertible
 matrices of unrestricted dimension. For n>=5, a full ordered product of
 prefix-sum edge labels that is exactly conserved by the sweep must be

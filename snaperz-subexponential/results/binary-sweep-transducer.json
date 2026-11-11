@@ -1,0 +1,116 @@
+{
+  "theorem": "Every deterministic subsequential transducer for A_n^k needs >=2^k states when n>=7k+2",
+  "scope": "full output on every Catalan input at the supplied fixed width",
+  "finite_composition_words_checked": 8191,
+  "catalan_states_checked": 23713,
+  "exhaustive_witness_audits": [
+    {
+      "power": 1,
+      "physical_width": 9,
+      "distinct_witnesses": 2,
+      "literal_power_comparisons": 4,
+      "literal_sweep_evaluations": 4,
+      "literal_gate_evaluations": 32
+    },
+    {
+      "power": 2,
+      "physical_width": 16,
+      "distinct_witnesses": 4,
+      "literal_power_comparisons": 8,
+      "literal_sweep_evaluations": 16,
+      "literal_gate_evaluations": 240
+    },
+    {
+      "power": 3,
+      "physical_width": 23,
+      "distinct_witnesses": 8,
+      "literal_power_comparisons": 16,
+      "literal_sweep_evaluations": 48,
+      "literal_gate_evaluations": 1056
+    },
+    {
+      "power": 4,
+      "physical_width": 30,
+      "distinct_witnesses": 16,
+      "literal_power_comparisons": 32,
+      "literal_sweep_evaluations": 128,
+      "literal_gate_evaluations": 3712
+    },
+    {
+      "power": 5,
+      "physical_width": 37,
+      "distinct_witnesses": 32,
+      "literal_power_comparisons": 64,
+      "literal_sweep_evaluations": 320,
+      "literal_gate_evaluations": 11520
+    },
+    {
+      "power": 6,
+      "physical_width": 44,
+      "distinct_witnesses": 64,
+      "literal_power_comparisons": 128,
+      "literal_sweep_evaluations": 768,
+      "literal_gate_evaluations": 33024
+    },
+    {
+      "power": 7,
+      "physical_width": 51,
+      "distinct_witnesses": 128,
+      "literal_power_comparisons": 256,
+      "literal_sweep_evaluations": 1792,
+      "literal_gate_evaluations": 89600
+    },
+    {
+      "power": 8,
+      "physical_width": 58,
+      "distinct_witnesses": 256,
+      "literal_power_comparisons": 512,
+      "literal_sweep_evaluations": 4096,
+      "literal_gate_evaluations": 233472
+    },
+    {
+      "power": 9,
+      "physical_width": 65,
+      "distinct_witnesses": 512,
+      "literal_power_comparisons": 1024,
+      "literal_sweep_evaluations": 9216,
+      "literal_gate_evaluations": 589824
+    },
+    {
+      "power": 10,
+      "physical_width": 72,
+      "distinct_witnesses": 1024,
+      "literal_power_comparisons": 2048,
+      "literal_sweep_evaluations": 20480,
+      "literal_gate_evaluations": 1454080
+    }
+  ],
+  "large_constructed_samples": [
+    {
+      "signature": "SRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSR",
+      "power": 64,
+      "width": 450,
+      "control_word": "1011011001011001011001011001011001011001011001011001011001011001011111111111111111111111111111111",
+      "certified_lower_bound": "18446744073709551616"
+    },
+    {
+      "signature": "SSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRRSSRR",
+      "power": 128,
+      "width": 898,
+      "control_word": "1101011111110101111101011100111111110000000111010000111100010111110111010101001111010101111101110001010101110101111100111101110111111100011111010111110111001100111111011111110100111101010111011",
+      "certified_lower_bound": "340282366920938463463374607431768211456"
+    },
+    {
+      "signature": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "power": 128,
+      "width": 898,
+      "control_word": "11111111110101000000010101010000110011110001010011110011110000001111111111000000000101010111000011001111000101001111110011000000111111111100000000010101110100001100111100010100110101110011000011111111110000000000110011010100110011110001010011001100110101001",
+      "certified_lower_bound": "340282366920938463463374607431768211456"
+    }
+  ],
+  "limitations": [
+    "no canonical-period or general counting lower bound",
+    "implicit cascades, circuits, and canonical-only algorithms are outside the theorem",
+    "one supplied witness is constructed in polynomial work without enumerating the family"
+  ]
+}
