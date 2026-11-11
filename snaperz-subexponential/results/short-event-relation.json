@@ -1,0 +1,183 @@
+{
+  "relation_states": 56,
+  "one_sweep_relation_states": 7,
+  "scope": "exact first-event relation truncated to clocks one and two; padded terminal one retained",
+  "fibre_counts": [
+    {
+      "width": 1,
+      "section_targets_checked": 1,
+      "dynamic_program_work": {
+        "state_visits": 3,
+        "transition_extensions": 2,
+        "peak_live_counters": 2
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 1,
+        "ordinary_cycles": 1,
+        "shielded_cycles": 0,
+        "physical_sweeps": 1,
+        "physical_gate_evaluations": 0,
+        "endpoint_rows_retained": 1,
+        "endpoint_coordinates_retained": 2,
+        "section_targets": 1
+      }
+    },
+    {
+      "width": 2,
+      "section_targets_checked": 1,
+      "dynamic_program_work": {
+        "state_visits": 12,
+        "transition_extensions": 12,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 2,
+        "ordinary_cycles": 1,
+        "shielded_cycles": 0,
+        "physical_sweeps": 2,
+        "physical_gate_evaluations": 2,
+        "endpoint_rows_retained": 2,
+        "endpoint_coordinates_retained": 8,
+        "section_targets": 1
+      }
+    },
+    {
+      "width": 3,
+      "section_targets_checked": 2,
+      "dynamic_program_work": {
+        "state_visits": 41,
+        "transition_extensions": 40,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 5,
+        "ordinary_cycles": 1,
+        "shielded_cycles": 0,
+        "physical_sweeps": 5,
+        "physical_gate_evaluations": 10,
+        "endpoint_rows_retained": 5,
+        "endpoint_coordinates_retained": 30,
+        "section_targets": 2
+      }
+    },
+    {
+      "width": 4,
+      "section_targets_checked": 5,
+      "dynamic_program_work": {
+        "state_visits": 149,
+        "transition_extensions": 146,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 14,
+        "ordinary_cycles": 3,
+        "shielded_cycles": 1,
+        "physical_sweeps": 14,
+        "physical_gate_evaluations": 42,
+        "endpoint_rows_retained": 11,
+        "endpoint_coordinates_retained": 88,
+        "section_targets": 5
+      }
+    },
+    {
+      "width": 5,
+      "section_targets_checked": 14,
+      "dynamic_program_work": {
+        "state_visits": 549,
+        "transition_extensions": 540,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 42,
+        "ordinary_cycles": 6,
+        "shielded_cycles": 2,
+        "physical_sweeps": 42,
+        "physical_gate_evaluations": 168,
+        "endpoint_rows_retained": 32,
+        "endpoint_coordinates_retained": 320,
+        "section_targets": 14
+      }
+    },
+    {
+      "width": 6,
+      "section_targets_checked": 42,
+      "dynamic_program_work": {
+        "state_visits": 2044,
+        "transition_extensions": 2016,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 132,
+        "ordinary_cycles": 14,
+        "shielded_cycles": 6,
+        "physical_sweeps": 132,
+        "physical_gate_evaluations": 660,
+        "endpoint_rows_retained": 87,
+        "endpoint_coordinates_retained": 1044,
+        "section_targets": 42
+      }
+    },
+    {
+      "width": 7,
+      "section_targets_checked": 132,
+      "dynamic_program_work": {
+        "state_visits": 7674,
+        "transition_extensions": 7584,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 429,
+        "ordinary_cycles": 29,
+        "shielded_cycles": 12,
+        "physical_sweeps": 429,
+        "physical_gate_evaluations": 2574,
+        "endpoint_rows_retained": 273,
+        "endpoint_coordinates_retained": 3822,
+        "section_targets": 132
+      }
+    },
+    {
+      "width": 8,
+      "section_targets_checked": 429,
+      "dynamic_program_work": {
+        "state_visits": 29007,
+        "transition_extensions": 28710,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 1430,
+        "ordinary_cycles": 79,
+        "shielded_cycles": 37,
+        "physical_sweeps": 1430,
+        "physical_gate_evaluations": 10010,
+        "endpoint_rows_retained": 887,
+        "endpoint_coordinates_retained": 14192,
+        "section_targets": 429
+      }
+    },
+    {
+      "width": 9,
+      "section_targets_checked": 1430,
+      "dynamic_program_work": {
+        "state_visits": 110253,
+        "transition_extensions": 109252,
+        "peak_live_counters": 6
+      },
+      "independent_full_relation_constructor_work": {
+        "domain_states_constructed": 4862,
+        "ordinary_cycles": 188,
+        "shielded_cycles": 87,
+        "physical_sweeps": 4862,
+        "physical_gate_evaluations": 38896,
+        "endpoint_rows_retained": 2851,
+        "endpoint_coordinates_retained": 51318,
+        "section_targets": 1430
+      }
+    }
+  ],
+  "limitations": [
+    "a short-event fibre count is min(2,gap), not the full clock when the gap exceeds two",
+    "the constant relation does not encode the full erodible first-event map",
+    "the first-event deterministic table lower bound does not imply a spatial linear-rank lower bound"
+  ]
+}
