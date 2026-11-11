@@ -186,5 +186,9 @@ A successful rule needs additional state information or a stronger
 restriction on the actual jobs it evaluates. The canonical-only and
 simultaneously section-aligned cases remain distinct open possibilities;
 they must be proved sufficient for the counter's auxiliary calls.
+The subsequent [actual-job audit](lazy-deletion-counting.md#5-canonical-origin-does-not-imply-a-canonical-auxiliary-cycle)
+finds that two dominant jobs are not on the root cycles at their own
+widths, despite originating in a canonical parent count. A same-width
+canonical-only rule would not cover those jobs.
 No subexponential pulse-counting algorithm or general computational
 lower bound follows from these interface counterexamples.

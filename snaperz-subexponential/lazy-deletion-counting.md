@@ -207,3 +207,50 @@ alias shifts, deep dependencies, shielded internal queues and discovered
 cycles, complete counts and midpoint bits, the existing prefix-cycle
 theorem, and budget failures. A budget failure gives no counting or
 termination conclusion.
+
+## 5. Canonical origin does not imply a canonical auxiliary cycle
+
+The [job-scope audit](deletion_job_scope.py) replays the three dominant
+width-50 jobs as ordinary closed systems at their own widths. It also
+drains each under G and independently counts its cycle with the certified
+F_(31,435) return family. The complete-period agreement is checked, not
+inferred from a short observed prefix.
+
+| Auxiliary width | First deletion wait | Ordinary period | Maximum head over the full cycle | On the same-width root cycle? | Erasure time |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 50 | 293,347 | 439,822 | 50 | Yes | 366,482 |
+| 42 | 71,209 | 228,794 | 28 | No | 73,100 |
+| 48 | 70,737 | 540,550 | 32 | No | 70,968 |
+
+The maximum-head checks prove the two negative membership claims: a
+width-n root has head n, and the audit traverses the entire primitive
+cycle. All three inputs are erodible, have chi=eta=0, and lie in the
+sixteen-zero suspension. Their primitive terminal periods equal their
+full state periods; no terminal alias is claimed on these three cycles.
+
+The independent return laps have respectively 936, 487, and 1,150 section
+steps, with total physical durations agreeing with the table. All forward
+ordinary, erasure, normalization, and return-family work is recorded in
+[the saved result](results/deletion-job-scope.json). The physical-lap audit
+takes 1,209,166 sweeps and the erasure audit another 510,550. It also stores
+the supplied terminal words to check their periods. This is a diagnosis
+of the required input class, not a cheaper evaluator.
+
+The two noncanonical waits total 141,946 sweeps, about 32.2% of the lazy
+counter's 441,312 auxiliary sweeps. A first-deletion rule valid only for
+canonical cycles at its input width would therefore leave substantial
+work uncovered. Canonical origin at parent width 50 is a different
+promise from canonical membership at widths 42 or 48.
+
+Any learning or symbolic-rule experiment for this evaluator should sample
+its actual auxiliary jobs and preserve their parent/driver context. A
+root-cycle-only training domain would omit these inputs. The exact
+[root-restriction counterexamples](root-terminal-observation.md) also show
+that the existing colors and erodibility do not make terminal history
+alone sufficient on the larger domain. A narrower sufficient description
+of the actual jobs remains to be proved.
+
+```sh
+python deletion_job_scope.py results/deletion-job-scope.json
+python -m unittest test_deletion_job_scope
+```
