@@ -1,0 +1,1705 @@
+{
+  "scope": "finite exact observation quotients on erodible root-color and sixteen-zero return domains",
+  "joint_root_colors": [
+    {
+      "width": 4,
+      "joint_color_states": 6,
+      "ordinary_cycles": 1,
+      "work": {
+        "lower_states_constructed": 1,
+        "domain_constructor_sweeps": 4,
+        "cycle_sweeps": 6,
+        "terminal_prefix_membership_lookups": 1,
+        "peak_live_orbit_states": 6,
+        "previous_erodible_states": 5,
+        "literal_gates": 30
+      },
+      "erodible_cycles": 1,
+      "erodible_physical_states": 6,
+      "distinct_terminal_necklaces": 1,
+      "infinite_history_classes": 6,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 6,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 6,
+        "retained_primitive_word_bits": 6,
+        "retained_cycle_representatives": 1,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 5,
+      "joint_color_states": 13,
+      "ordinary_cycles": 1,
+      "work": {
+        "lower_states_constructed": 2,
+        "domain_constructor_sweeps": 9,
+        "cycle_sweeps": 13,
+        "terminal_prefix_membership_lookups": 6,
+        "peak_live_orbit_states": 13,
+        "previous_erodible_states": 6,
+        "literal_gates": 88
+      },
+      "erodible_cycles": 1,
+      "erodible_physical_states": 13,
+      "distinct_terminal_necklaces": 1,
+      "infinite_history_classes": 13,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 13,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 13,
+        "retained_primitive_word_bits": 13,
+        "retained_cycle_representatives": 1,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 6,
+      "joint_color_states": 34,
+      "ordinary_cycles": 3,
+      "work": {
+        "lower_states_constructed": 5,
+        "domain_constructor_sweeps": 24,
+        "cycle_sweeps": 34,
+        "terminal_prefix_membership_lookups": 13,
+        "peak_live_orbit_states": 14,
+        "previous_erodible_states": 13,
+        "literal_gates": 290
+      },
+      "erodible_cycles": 2,
+      "erodible_physical_states": 27,
+      "distinct_terminal_necklaces": 2,
+      "infinite_history_classes": 27,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 14,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 27,
+        "retained_primitive_word_bits": 27,
+        "retained_cycle_representatives": 2,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 7,
+      "joint_color_states": 98,
+      "ordinary_cycles": 6,
+      "work": {
+        "lower_states_constructed": 14,
+        "domain_constructor_sweeps": 70,
+        "cycle_sweeps": 98,
+        "terminal_prefix_membership_lookups": 34,
+        "peak_live_orbit_states": 28,
+        "previous_erodible_states": 27,
+        "literal_gates": 1008
+      },
+      "erodible_cycles": 3,
+      "erodible_physical_states": 69,
+      "distinct_terminal_necklaces": 3,
+      "infinite_history_classes": 69,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 28,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 69,
+        "retained_primitive_word_bits": 69,
+        "retained_cycle_representatives": 3,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 8,
+      "joint_color_states": 300,
+      "ordinary_cycles": 14,
+      "work": {
+        "lower_states_constructed": 42,
+        "domain_constructor_sweeps": 216,
+        "cycle_sweeps": 300,
+        "terminal_prefix_membership_lookups": 98,
+        "peak_live_orbit_states": 53,
+        "previous_erodible_states": 69,
+        "literal_gates": 3612
+      },
+      "erodible_cycles": 6,
+      "erodible_physical_states": 167,
+      "distinct_terminal_necklaces": 6,
+      "infinite_history_classes": 167,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 30,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 167,
+        "retained_primitive_word_bits": 167,
+        "retained_cycle_representatives": 6,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 9,
+      "joint_color_states": 957,
+      "ordinary_cycles": 29,
+      "work": {
+        "lower_states_constructed": 132,
+        "domain_constructor_sweeps": 693,
+        "cycle_sweeps": 957,
+        "terminal_prefix_membership_lookups": 300,
+        "peak_live_orbit_states": 120,
+        "previous_erodible_states": 167,
+        "literal_gates": 13200
+      },
+      "erodible_cycles": 11,
+      "erodible_physical_states": 519,
+      "distinct_terminal_necklaces": 11,
+      "infinite_history_classes": 519,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 31,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 519,
+        "retained_primitive_word_bits": 519,
+        "retained_cycle_representatives": 11,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 10,
+      "joint_color_states": 3146,
+      "ordinary_cycles": 81,
+      "work": {
+        "lower_states_constructed": 429,
+        "domain_constructor_sweeps": 2288,
+        "cycle_sweeps": 3146,
+        "terminal_prefix_membership_lookups": 957,
+        "peak_live_orbit_states": 269,
+        "previous_erodible_states": 519,
+        "literal_gates": 48906
+      },
+      "erodible_cycles": 22,
+      "erodible_physical_states": 1483,
+      "distinct_terminal_necklaces": 22,
+      "infinite_history_classes": 1483,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 32,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 1483,
+        "retained_primitive_word_bits": 1483,
+        "retained_cycle_representatives": 22,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 11,
+      "joint_color_states": 10582,
+      "ordinary_cycles": 194,
+      "work": {
+        "lower_states_constructed": 1430,
+        "domain_constructor_sweeps": 7722,
+        "cycle_sweeps": 10582,
+        "terminal_prefix_membership_lookups": 3146,
+        "peak_live_orbit_states": 334,
+        "previous_erodible_states": 1483,
+        "literal_gates": 183040
+      },
+      "erodible_cycles": 44,
+      "erodible_physical_states": 4748,
+      "distinct_terminal_necklaces": 44,
+      "infinite_history_classes": 4748,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 64,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 4748,
+        "retained_primitive_word_bits": 4748,
+        "retained_cycle_representatives": 44,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 12,
+      "joint_color_states": 36244,
+      "ordinary_cycles": 504,
+      "work": {
+        "lower_states_constructed": 4862,
+        "domain_constructor_sweeps": 26520,
+        "cycle_sweeps": 36244,
+        "terminal_prefix_membership_lookups": 10582,
+        "peak_live_orbit_states": 794,
+        "previous_erodible_states": 4748,
+        "literal_gates": 690404
+      },
+      "erodible_cycles": 96,
+      "erodible_physical_states": 15182,
+      "distinct_terminal_necklaces": 96,
+      "infinite_history_classes": 15182,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 34,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 15182,
+        "retained_primitive_word_bits": 15182,
+        "retained_cycle_representatives": 96,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 13,
+      "joint_color_states": 125970,
+      "ordinary_cycles": 1234,
+      "work": {
+        "lower_states_constructed": 16796,
+        "domain_constructor_sweeps": 92378,
+        "cycle_sweeps": 125970,
+        "terminal_prefix_membership_lookups": 36244,
+        "peak_live_orbit_states": 1025,
+        "previous_erodible_states": 15182,
+        "literal_gates": 2620176
+      },
+      "erodible_cycles": 191,
+      "erodible_physical_states": 48847,
+      "distinct_terminal_necklaces": 191,
+      "infinite_history_classes": 48847,
+      "ambiguous_history_classes": 0,
+      "maximum_history_class_size": 1,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 129,
+      "examples": {},
+      "signature_work": {
+        "input_word_bits": 48847,
+        "retained_primitive_word_bits": 48847,
+        "retained_cycle_representatives": 191,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 14,
+      "joint_color_states": 443156,
+      "ordinary_cycles": 3290,
+      "work": {
+        "lower_states_constructed": 58786,
+        "domain_constructor_sweeps": 325584,
+        "cycle_sweeps": 443156,
+        "terminal_prefix_membership_lookups": 125970,
+        "peak_live_orbit_states": 1749,
+        "previous_erodible_states": 48847,
+        "literal_gates": 9993620
+      },
+      "erodible_cycles": 452,
+      "erodible_physical_states": 156145,
+      "distinct_terminal_necklaces": 448,
+      "infinite_history_classes": 156003,
+      "ambiguous_history_classes": 102,
+      "maximum_history_class_size": 3,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 198,
+      "examples": {
+        "different_cycles": {
+          "first": {
+            "state": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              1,
+              3,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "alignment_sweeps": 19,
+            "aligned_state": [
+              5,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              1,
+              0,
+              1,
+              1,
+              1,
+              2,
+              0
+            ],
+            "state_period": 40,
+            "terminal_period": 40
+          },
+          "second": {
+            "state": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              1,
+              3,
+              0,
+              0,
+              1,
+              3,
+              0,
+              0,
+              1
+            ],
+            "alignment_sweeps": 17,
+            "aligned_state": [
+              2,
+              0,
+              3,
+              0,
+              0,
+              3,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              2,
+              0
+            ],
+            "state_period": 40,
+            "terminal_period": 40
+          },
+          "common_terminal_word": "0000000000000000000001111110000000111111"
+        }
+      },
+      "signature_work": {
+        "input_word_bits": 156145,
+        "retained_primitive_word_bits": 156003,
+        "retained_cycle_representatives": 448,
+        "retained_section_representatives": 0
+      }
+    },
+    {
+      "width": 15,
+      "joint_color_states": 1574948,
+      "ordinary_cycles": 8440,
+      "work": {
+        "lower_states_constructed": 208012,
+        "domain_constructor_sweeps": 1158924,
+        "cycle_sweeps": 1574948,
+        "terminal_prefix_membership_lookups": 443156,
+        "peak_live_orbit_states": 3732,
+        "previous_erodible_states": 156145,
+        "literal_gates": 38274208
+      },
+      "erodible_cycles": 916,
+      "erodible_physical_states": 510110,
+      "distinct_terminal_necklaces": 912,
+      "infinite_history_classes": 509968,
+      "ambiguous_history_classes": 102,
+      "maximum_history_class_size": 3,
+      "section_history_classes": 0,
+      "section_aliases": 0,
+      "canonical_cycle_has_a_terminal_alias": false,
+      "canonical_terminal_period": 225,
+      "examples": {
+        "different_cycles": {
+          "first": {
+            "state": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1,
+              1,
+              1,
+              3,
+              0,
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            "alignment_sweeps": 16,
+            "aligned_state": [
+              1,
+              3,
+              0,
+              0,
+              2,
+              0,
+              3,
+              0,
+              0,
+              2,
+              0,
+              1,
+              1,
+              2,
+              0
+            ],
+            "state_period": 31,
+            "terminal_period": 31
+          },
+          "second": {
+            "state": [
+              2,
+              0,
+              2,
+              0,
+              1,
+              1,
+              1,
+              1,
+              4,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "alignment_sweeps": 17,
+            "aligned_state": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              4,
+              0,
+              0,
+              0,
+              2,
+              0,
+              1,
+              1,
+              2,
+              0
+            ],
+            "state_period": 31,
+            "terminal_period": 31
+          },
+          "common_terminal_word": "0001000111111111111111111111111"
+        }
+      },
+      "signature_work": {
+        "input_word_bits": 510110,
+        "retained_primitive_word_bits": 509968,
+        "retained_cycle_representatives": 912,
+        "retained_section_representatives": 0
+      }
+    }
+  ],
+  "sixteen_zero_return": {
+    "rows": [
+      {
+        "residual_width": 1,
+        "physical_width": 17,
+        "return_states": 1,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 1,
+            "cycles": 1,
+            "sweep_evaluations": 1,
+            "gate_evaluations": 0
+          },
+          "tail_power_table": {
+            "states": 1,
+            "cycles": 1,
+            "sweep_evaluations": 1,
+            "gate_evaluations": 0
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 0,
+            "gate_evaluations": 0,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 2
+        },
+        "physical_work": {
+          "physical_sweeps": 467,
+          "physical_gates": 7472,
+          "peak_live_orbit_states": 467,
+          "return_cycles": 1,
+          "physical_section_states_checked": 1
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "erodible_cycles": 1,
+        "erodible_physical_states": 467,
+        "distinct_terminal_necklaces": 1,
+        "infinite_history_classes": 467,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 1,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 467,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 467,
+          "retained_primitive_word_bits": 467,
+          "retained_cycle_representatives": 1,
+          "retained_section_representatives": 1
+        }
+      },
+      {
+        "residual_width": 2,
+        "physical_width": 18,
+        "return_states": 2,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 2,
+            "cycles": 1,
+            "sweep_evaluations": 2,
+            "gate_evaluations": 2
+          },
+          "tail_power_table": {
+            "states": 2,
+            "cycles": 2,
+            "sweep_evaluations": 2,
+            "gate_evaluations": 0
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 2,
+            "gate_evaluations": 2,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 4
+        },
+        "physical_work": {
+          "physical_sweeps": 935,
+          "physical_gates": 15895,
+          "peak_live_orbit_states": 468,
+          "return_cycles": 2,
+          "physical_section_states_checked": 2
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "erodible_cycles": 2,
+        "erodible_physical_states": 935,
+        "distinct_terminal_necklaces": 2,
+        "infinite_history_classes": 935,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 2,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 468,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 935,
+          "retained_primitive_word_bits": 935,
+          "retained_cycle_representatives": 2,
+          "retained_section_representatives": 2
+        }
+      },
+      {
+        "residual_width": 3,
+        "physical_width": 19,
+        "return_states": 5,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 5,
+            "cycles": 1,
+            "sweep_evaluations": 5,
+            "gate_evaluations": 10
+          },
+          "tail_power_table": {
+            "states": 5,
+            "cycles": 4,
+            "sweep_evaluations": 5,
+            "gate_evaluations": 5
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 8,
+            "gate_evaluations": 16,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 10
+        },
+        "physical_work": {
+          "physical_sweeps": 2339,
+          "physical_gates": 42102,
+          "peak_live_orbit_states": 936,
+          "return_cycles": 3,
+          "physical_section_states_checked": 5
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 120,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 120
+        },
+        "erodible_cycles": 3,
+        "erodible_physical_states": 2339,
+        "distinct_terminal_necklaces": 3,
+        "infinite_history_classes": 2339,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 5,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 936,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 2339,
+          "retained_primitive_word_bits": 2339,
+          "retained_cycle_representatives": 3,
+          "retained_section_representatives": 5
+        }
+      },
+      {
+        "residual_width": 4,
+        "physical_width": 20,
+        "return_states": 14,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 14,
+            "cycles": 3,
+            "sweep_evaluations": 14,
+            "gate_evaluations": 42
+          },
+          "tail_power_table": {
+            "states": 14,
+            "cycles": 8,
+            "sweep_evaluations": 14,
+            "gate_evaluations": 28
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 27,
+            "gate_evaluations": 81,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 28
+        },
+        "physical_work": {
+          "physical_sweeps": 6084,
+          "physical_gates": 115596,
+          "peak_live_orbit_states": 1872,
+          "return_cycles": 7,
+          "physical_section_states_checked": 13
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 600,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 300
+        },
+        "erodible_cycles": 6,
+        "erodible_physical_states": 6084,
+        "distinct_terminal_necklaces": 6,
+        "infinite_history_classes": 6084,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 13,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 470,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 6084,
+          "retained_primitive_word_bits": 6084,
+          "retained_cycle_representatives": 6,
+          "retained_section_representatives": 13
+        }
+      },
+      {
+        "residual_width": 5,
+        "physical_width": 21,
+        "return_states": 42,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 42,
+            "cycles": 6,
+            "sweep_evaluations": 42,
+            "gate_evaluations": 168
+          },
+          "tail_power_table": {
+            "states": 42,
+            "cycles": 18,
+            "sweep_evaluations": 42,
+            "gate_evaluations": 126
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 89,
+            "gate_evaluations": 356,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 84
+        },
+        "physical_work": {
+          "physical_sweeps": 17787,
+          "physical_gates": 355740,
+          "peak_live_orbit_states": 2809,
+          "return_cycles": 14,
+          "physical_section_states_checked": 38
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 2340,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 780
+        },
+        "erodible_cycles": 11,
+        "erodible_physical_states": 17787,
+        "distinct_terminal_necklaces": 11,
+        "infinite_history_classes": 17787,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 38,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 1874,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 17787,
+          "retained_primitive_word_bits": 17787,
+          "retained_cycle_representatives": 11,
+          "retained_section_representatives": 38
+        }
+      },
+      {
+        "residual_width": 6,
+        "physical_width": 22,
+        "return_states": 132,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 132,
+            "cycles": 14,
+            "sweep_evaluations": 132,
+            "gate_evaluations": 660
+          },
+          "tail_power_table": {
+            "states": 132,
+            "cycles": 42,
+            "sweep_evaluations": 132,
+            "gate_evaluations": 528
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 296,
+            "gate_evaluations": 1480,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 264
+        },
+        "physical_work": {
+          "physical_sweeps": 50099,
+          "physical_gates": 1052079,
+          "peak_live_orbit_states": 6548,
+          "return_cycles": 35,
+          "physical_section_states_checked": 107
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 8520,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 2130
+        },
+        "erodible_cycles": 24,
+        "erodible_physical_states": 50099,
+        "distinct_terminal_necklaces": 24,
+        "infinite_history_classes": 50099,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 107,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 940,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 50099,
+          "retained_primitive_word_bits": 50099,
+          "retained_cycle_representatives": 24,
+          "retained_section_representatives": 107
+        }
+      },
+      {
+        "residual_width": 7,
+        "physical_width": 23,
+        "return_states": 429,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 429,
+            "cycles": 29,
+            "sweep_evaluations": 429,
+            "gate_evaluations": 2574
+          },
+          "tail_power_table": {
+            "states": 429,
+            "cycles": 100,
+            "sweep_evaluations": 429,
+            "gate_evaluations": 2145
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 1000,
+            "gate_evaluations": 6000,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 858
+        },
+        "physical_work": {
+          "physical_sweeps": 168111,
+          "physical_gates": 3698442,
+          "peak_live_orbit_states": 10292,
+          "return_cycles": 77,
+          "physical_section_states_checked": 359
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 32700,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 6540
+        },
+        "erodible_cycles": 52,
+        "erodible_physical_states": 168111,
+        "distinct_terminal_necklaces": 52,
+        "infinite_history_classes": 168111,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 359,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 1875,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 168111,
+          "retained_primitive_word_bits": 168111,
+          "retained_cycle_representatives": 52,
+          "retained_section_representatives": 359
+        }
+      },
+      {
+        "residual_width": 8,
+        "physical_width": 24,
+        "return_states": 1430,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 1430,
+            "cycles": 79,
+            "sweep_evaluations": 1430,
+            "gate_evaluations": 10010
+          },
+          "tail_power_table": {
+            "states": 1430,
+            "cycles": 246,
+            "sweep_evaluations": 1430,
+            "gate_evaluations": 8580
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 3431,
+            "gate_evaluations": 24017,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 2860
+        },
+        "physical_work": {
+          "physical_sweeps": 543700,
+          "physical_gates": 12505100,
+          "peak_live_orbit_states": 18261,
+          "return_cycles": 203,
+          "physical_section_states_checked": 1161
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 122760,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 20460
+        },
+        "erodible_cycles": 120,
+        "erodible_physical_states": 543700,
+        "distinct_terminal_necklaces": 120,
+        "infinite_history_classes": 543700,
+        "ambiguous_history_classes": 0,
+        "maximum_history_class_size": 1,
+        "section_history_classes": 1161,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 942,
+        "examples": {},
+        "signature_work": {
+          "input_word_bits": 543700,
+          "retained_primitive_word_bits": 543700,
+          "retained_cycle_representatives": 120,
+          "retained_section_representatives": 1161
+        }
+      },
+      {
+        "residual_width": 9,
+        "physical_width": 25,
+        "return_states": 4862,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 4862,
+            "cycles": 188,
+            "sweep_evaluations": 4862,
+            "gate_evaluations": 38896
+          },
+          "tail_power_table": {
+            "states": 4862,
+            "cycles": 622,
+            "sweep_evaluations": 4862,
+            "gate_evaluations": 34034
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 11933,
+            "gate_evaluations": 95464,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 9724
+        },
+        "physical_work": {
+          "physical_sweeps": 1872088,
+          "physical_gates": 44930112,
+          "peak_live_orbit_states": 28083,
+          "return_cycles": 496,
+          "physical_section_states_checked": 3997
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 471765,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 67395
+        },
+        "erodible_cycles": 287,
+        "erodible_physical_states": 1872088,
+        "distinct_terminal_necklaces": 286,
+        "infinite_history_classes": 1871149,
+        "ambiguous_history_classes": 939,
+        "maximum_history_class_size": 2,
+        "section_history_classes": 3997,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 3753,
+        "examples": {
+          "different_cycles": {
+            "first": {
+              "state": [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                2,
+                0,
+                1,
+                1,
+                0
+              ],
+              "alignment_sweeps": 907,
+              "aligned_state": [
+                10,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                2,
+                1,
+                1,
+                0,
+                2,
+                1,
+                0,
+                1,
+                2,
+                1,
+                0,
+                2,
+                0
+              ],
+              "state_period": 939,
+              "terminal_period": 939
+            },
+            "second": {
+              "state": [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "alignment_sweeps": 441,
+              "aligned_state": [
+                5,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                3,
+                1,
+                0,
+                0,
+                2,
+                1,
+                0,
+                1,
+                2,
+                1,
+                0,
+                2,
+                0
+              ],
+              "state_period": 939,
+              "terminal_period": 939
+            },
+            "common_terminal_word": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101000000000000000001010101010101010101"
+          }
+        },
+        "signature_work": {
+          "input_word_bits": 1872088,
+          "retained_primitive_word_bits": 1871149,
+          "retained_cycle_representatives": 286,
+          "retained_section_representatives": 3997
+        }
+      },
+      {
+        "residual_width": 10,
+        "physical_width": 26,
+        "return_states": 16796,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 16796,
+            "cycles": 504,
+            "sweep_evaluations": 16796,
+            "gate_evaluations": 151164
+          },
+          "tail_power_table": {
+            "states": 16796,
+            "cycles": 1606,
+            "sweep_evaluations": 16796,
+            "gate_evaluations": 134368
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 41989,
+            "gate_evaluations": 377901,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 33592
+        },
+        "physical_work": {
+          "physical_sweeps": 6613294,
+          "physical_gates": 165332350,
+          "peak_live_orbit_states": 62290,
+          "return_cycles": 1326,
+          "physical_section_states_checked": 14118
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 1853280,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 231660
+        },
+        "erodible_cycles": 739,
+        "erodible_physical_states": 6613294,
+        "distinct_terminal_necklaces": 738,
+        "infinite_history_classes": 6612355,
+        "ambiguous_history_classes": 939,
+        "maximum_history_class_size": 2,
+        "section_history_classes": 14118,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 4692,
+        "examples": {
+          "different_cycles": {
+            "first": {
+              "state": [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                2,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              "alignment_sweeps": 492,
+              "aligned_state": [
+                3,
+                1,
+                0,
+                0,
+                3,
+                1,
+                0,
+                0,
+                3,
+                1,
+                0,
+                0,
+                3,
+                1,
+                0,
+                0,
+                1,
+                2,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                0
+              ],
+              "state_period": 939,
+              "terminal_period": 939
+            },
+            "second": {
+              "state": [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              "alignment_sweeps": 26,
+              "aligned_state": [
+                6,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                1,
+                2,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                0
+              ],
+              "state_period": 939,
+              "terminal_period": 939
+            },
+            "common_terminal_word": "000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111000110001100011000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+          }
+        },
+        "signature_work": {
+          "input_word_bits": 6613294,
+          "retained_primitive_word_bits": 6612355,
+          "retained_cycle_representatives": 738,
+          "retained_section_representatives": 14118
+        }
+      },
+      {
+        "residual_width": 11,
+        "physical_width": 27,
+        "return_states": 58786,
+        "return_table_work": {
+          "ordinary_power_table": {
+            "states": 58786,
+            "cycles": 1218,
+            "sweep_evaluations": 58786,
+            "gate_evaluations": 587860
+          },
+          "tail_power_table": {
+            "states": 58786,
+            "cycles": 4208,
+            "sweep_evaluations": 58786,
+            "gate_evaluations": 529074
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 149225,
+            "gate_evaluations": 1492250,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 117572
+        },
+        "physical_work": {
+          "physical_sweeps": 23254389,
+          "physical_gates": 604614114,
+          "peak_live_orbit_states": 90441,
+          "return_cycles": 3198,
+          "physical_section_states_checked": 49638
+        },
+        "decoding_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 7132860,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 792540
+        },
+        "erodible_cycles": 1754,
+        "erodible_physical_states": 23254389,
+        "distinct_terminal_necklaces": 1753,
+        "infinite_history_classes": 23253687,
+        "ambiguous_history_classes": 234,
+        "maximum_history_class_size": 4,
+        "section_history_classes": 49638,
+        "section_aliases": 0,
+        "canonical_cycle_has_a_terminal_alias": false,
+        "canonical_terminal_period": 5634,
+        "examples": {
+          "hidden_state_phase": {
+            "state": [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              1,
+              0,
+              3,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "alignment_sweeps": 88,
+            "aligned_state": [
+              2,
+              0,
+              4,
+              0,
+              0,
+              1,
+              1,
+              0,
+              2,
+              3,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              1,
+              0,
+              3,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            "state_period": 468,
+            "terminal_period": 234,
+            "other_state": [
+              2,
+              0,
+              4,
+              0,
+              0,
+              1,
+              1,
+              0,
+              4,
+              0,
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              1,
+              0,
+              3,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            "primitive_terminal_word": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011"
+          },
+          "different_cycles": {
+            "first": {
+              "state": [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                1,
+                0,
+                3,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "alignment_sweeps": 88,
+              "aligned_state": [
+                2,
+                0,
+                4,
+                0,
+                0,
+                1,
+                1,
+                0,
+                2,
+                3,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                2,
+                0,
+                2,
+                1,
+                0,
+                3,
+                0,
+                0,
+                1,
+                2,
+                0
+              ],
+              "state_period": 468,
+              "terminal_period": 234
+            },
+            "second": {
+              "state": [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                1,
+                0,
+                2,
+                1,
+                2,
+                0,
+                0,
+                0
+              ],
+              "alignment_sweeps": 140,
+              "aligned_state": [
+                8,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                3,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                2,
+                1,
+                0,
+                3,
+                0,
+                0,
+                1,
+                2,
+                0
+              ],
+              "state_period": 468,
+              "terminal_period": 234
+            },
+            "common_terminal_word": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011"
+          }
+        },
+        "signature_work": {
+          "input_word_bits": 23254389,
+          "retained_primitive_word_bits": 23253687,
+          "retained_cycle_representatives": 1753,
+          "retained_section_representatives": 49638
+        }
+      }
+    ],
+    "erasure_classifier_work": {
+      "stored_states": 4892898,
+      "literal_sweeps": 4892897,
+      "literal_gate_evaluations": 124628200
+    }
+  },
+  "limitations": [
+    "these invariant supersets do not characterize the canonical cycle",
+    "rotated cycle aliases and aliases at simultaneously aligned section states are reported separately",
+    "full domain and physical cycle enumeration are charged; this is not a faster counter",
+    "no all-width canonical observability or period theorem follows"
+  ]
+}
