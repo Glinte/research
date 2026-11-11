@@ -98,8 +98,63 @@ The random-row result is deliberately not evidence of an all-width rule.
 It shows some learnable finite signal, with substantially weaker transfer.
 Fixed absolute coordinates and unnormalized statistics are plausible
 contributors: larger-width coordinates may never occur in training.
-The next experiment should use relative positions and local ordered motifs,
-then evaluate at new widths not used to choose that representation.
+This motivated the relative-position experiment below, evaluated at new
+widths not used to choose that representation.
+
+## Follow-up: relative positions and ordered motifs
+
+The [follow-up](return_relative_learning.py) compares the absolute-coordinate
+model with 137 relative-position features and a 473-feature extension
+including frequencies of ordered words of lengths two, three, and four.
+Symbols are grouped as 0, 1, 2, and at least 3 for those word counts. The
+relative features read both ends, all 16 spatial bins, and normalized
+Catalan height profiles. They inspect the entire input even beyond the
+maximum training width. No future sweeps are used to form features.
+
+Training remains at widths 18--48; the binary model gives equal weight to
+each return, matching the preceding binary diagnostic. Mean per-width ROC
+AUC on validation widths 49--56 selects the representation before any
+model is scored at fresh widths 73--80. All use the same 96-tree Extra
+Trees configuration. The absolute model is selected.
+
+The new dataset replays 5,000,000 physical sweeps at each of those eight
+widths. All eight laps are capped, yielding 40,799 *completed observed*
+excursions. An unfinished final excursion is omitted, and no capped lap
+is wrapped artificially to its root. These are early orbit segments,
+not complete-cycle samples.
+
+| Representation | Validation mean-width AUC | Fresh accuracy | Fresh mean-width AUC |
+| --- | ---: | ---: | ---: |
+| Absolute coordinates and summaries | 0.5665 | 57.52% | 0.5991 |
+| Relative positions and profiles | 0.5271 | 52.51% | 0.5472 |
+| Relative positions plus ordered motifs | 0.5497 | 53.07% | 0.5510 |
+
+The fresh majority-class baseline is 50.72%. Relative positioning and
+motif counts do not improve transfer in this experiment. All three models
+fit the training data almost perfectly, so fitting ability alone is a
+poor reason to increase model capacity. These measurements say nothing
+about the impossibility of another architecture or representation.
+
+First-contact features have high training impurity importance in each
+model, but this is not a sufficient statistic or a causal conclusion. In
+the already independently verified width-23 example, both mode-one inputs
+have exactly the same first prime Catalan factor `(1)`, yet their return
+durations are 935 and 467. Thus even retaining the complete first factor
+does not close this return map. The earlier contact and autonomous-prefix
+results also do not supply a canonical counting decomposition.
+
+The [full follow-up results](results/return-relative-learning.json) include
+all width scores, digests, parameters, and validation costs. Python checks
+32 fresh excursions independently against the arithmetic family evaluator
+(77 F steps and 2,174,357 local gates). Feature schemas and motif frequency
+normalization are checked on all 1,250 section states through dimension 8.
+
+The next ML target should be discovery/ranking of exact transformation
+rules, with an explicit full-state evaluator and construction-cost score.
+The present results do not justify promoting a learned duration predictor
+into an exact counting component. Known 2/3/4/8/16-coordinate reductions
+provide positive controls for a program-search experiment; a new rule must
+also improve composition or dimension reduction beyond those controls.
 
 ## Reproduction and scope
 
@@ -108,6 +163,8 @@ g++ -O3 -std=c++17 -Wall -Wextra -pedantic head_history_export.cpp -o /tmp/snape
 /tmp/snaperz-head-export states 30000000 $(seq 18 72) > /tmp/snaperz-return-states.jsonl
 uv run --no-project --with scikit-learn==1.8.0 python return_learning_audit.py /tmp/snaperz-return-states.jsonl results/return-learning.json
 uv run --no-project --with scikit-learn==1.8.0 python return_learning_diagnostic.py /tmp/snaperz-return-states.jsonl results/return-learning-diagnostic.json
+/tmp/snaperz-head-export states 5000000 $(seq 73 80) > /tmp/snaperz-return-states-fresh.jsonl
+uv run --no-project --with scikit-learn==1.8.0 python return_relative_learning.py /tmp/snaperz-return-states.jsonl /tmp/snaperz-return-states-fresh.jsonl results/return-relative-learning.json
 python -m unittest test_return_learning -v
 ```
 

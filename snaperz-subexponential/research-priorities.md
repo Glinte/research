@@ -13,7 +13,43 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: prove canonical correlation bounds before building a compiler
+## Latest: use learning to discover exact transformations
+
+The user proposed machine learning as a source of intuition. The first
+[controlled experiments](return-learning.md) are now complete. They use
+exact F_(31,435) return transitions, whole-width train/validation/test
+splits, and additional untouched widths 73--80. State summaries, fixed
+prefixes, relative positions, and ordered local motifs have not produced
+a useful exact duration rule or a closed sufficient statistic.
+
+On 40,799 completed excursions at the fresh widths, the selected binary
+return-event model scores 57.52% against a 50.72% majority baseline.
+Relative features and local motifs score about 53%. Almost perfect
+training fits do not transfer. Capped laps are explicitly labeled, and
+no unobserved last-to-root return is manufactured. The finite prediction
+failure is not an impossibility result for ML or counting.
+
+The next learning effort should propose or rank **exact transformation
+and composition rules**, with full-state verification and honest operation
+counts. Recover the known 2/3/4/8/16-coordinate reductions as positive
+controls. Score any new candidate on its ability to support further
+dimension reduction or controlled long-time composition. Do not count
+an unevaluated A^t oracle, supplied period, or orbit-enumerated lookup as
+a fast constructor. Reserve new widths for confirmation after discovery.
+
+The first-contact feature deserves mathematical attention only if it
+leads to such a rule: the existing canonical width-23 witness already has
+the same complete first prime factor but different return durations.
+Neither its importance score nor another small feature catalogue closes
+the dynamics. Avoid spending the next round merely increasing predictor
+capacity or proving another obstruction to the same summaries.
+
+The original subexponential counting objective remains open. The
+canonical composition and period-growth questions below still apply;
+the conditional generic-complexity argument is not the basis for choosing
+the next learning experiment.
+
+## Previous: prove canonical correlation bounds before building a compiler
 
 The [correlated-counting reduction](correlated-fibre-counting.md) closes a
 gap left by the compact product representation. For r control bits, a

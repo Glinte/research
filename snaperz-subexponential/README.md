@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [correlated-counting result](correlated-fibre-counting.md) shows
+The latest [learning experiments](return-learning.md) test whether suffix
+features reveal a simpler return rule after removing the known 16-cell
+template. Exact-duration models barely beat a single-step baseline on
+held-out widths. A binary return-event model reaches 57.52% accuracy on
+fresh widths 73--80, against a 50.72% majority baseline; relative positions
+and ordered motif counts perform worse. All labels come from exact
+physical simulation, with unfinished returns excluded. No closed learned
+state description or counting algorithm follows. The next ML target is
+exact transformation discovery with explicit evaluation-cost accounting,
+rather than scaling these duration predictors.
+
+The preceding [correlated-counting result](correlated-fibre-counting.md) shows
 that a generic nonlinear constraint compiler also needs a structural
 restriction. Pairwise exclusions between actual future hold decisions
 make a uniform fibre count exactly independent-set counting. Under #ETH,

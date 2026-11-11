@@ -55,6 +55,50 @@ def relative_features(state, motifs=False):
     return result
 
 
+def validate_fresh(rows, laps):
+    """Check sampled labels with the independent Python family evaluator."""
+    from arithmetic_return_family import Family, work_ledger
+
+    by_width = {}
+    for row in rows:
+        by_width.setdefault(row["width"], []).append(row)
+    work, checked = work_ledger(), 0
+    for lap in laps:
+        data = by_width[lap["width"]]
+        if lap["status"] != "complete":
+            assert data[-1]["time"] + data[-1]["duration"] < lap["literal_sweeps"]
+        for i in sorted({0, 1, len(data)//2, len(data)-1}):
+            row = data[i]
+            state, elapsed = row["state"], 0
+            for step in range(row["family_steps"]):
+                state, duration = Family(31, 435).step(state, work)
+                elapsed += duration
+                assert (section(state) is not None) == (step + 1 == row["family_steps"])
+            assert state == row["next_state"] and elapsed == row["duration"]
+            checked += 1
+    return {"independently_checked_returns": checked, "python_family_work": work,
+            "capped_laps_have_no_artificial_wrap": True}
+
+
+def validate_feature_domain():
+    from snaperz import states
+
+    keys, count = None, 0
+    for dimension in range(2, 9):
+        for state in states(dimension):
+            if section(state) is None:
+                continue
+            values = relative_features(state, True)
+            assert keys is None or tuple(values) == keys
+            keys, count = tuple(values), count + 1
+            for length in (2, 3, 4):
+                total = sum(value for key, value in values.items()
+                            if key.startswith("motif_") and len(key) == 6 + length)
+                assert abs(total - int(dimension - 1 >= length)) < 1e-12
+    return {"catalan_section_states_through_dimension_8": count,
+            "same_feature_schema": True, "motif_frequencies_normalized": True}
+
+
 def run(old_path, fresh_path):
     import numpy as np
     import sklearn
@@ -131,6 +175,8 @@ def run(old_path, fresh_path):
             "old_dataset_sha256": hashlib.sha256(Path(old_path).read_bytes()).hexdigest(),
             "fresh_dataset_sha256": hashlib.sha256(Path(fresh_path).read_bytes()).hexdigest(),
             "fresh_laps": laps, "fresh_physical_sweeps": sum(l["literal_sweeps"] for l in laps),
+            "independent_validation": validate_fresh(fresh, laps),
+            "feature_domain_check": validate_feature_domain(),
             "results": results,
             "limitations": ["new widths are capped prefixes, not complete cycles",
                             "only completed observed excursions are labeled; no wrap on capped laps",
