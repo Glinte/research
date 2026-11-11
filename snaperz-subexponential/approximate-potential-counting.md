@@ -84,6 +84,27 @@ same absolute-error certificate. For an observable bounded in absolute
 value by B, splitting positive and negative parts is always valid;
 the [0,1] statement alone suffices for the two counts here.
 
+### Membership has a weaker sufficient loss target
+
+There is also a pointwise bound
+
+    |g(x)-f(x)|^2 <= N E/4 for every x.                  (4a)
+
+On a root cycle of length m, the two paths from the root to phase t
+give energy at least u_t^2/t+u_t^2/(m-t). Therefore
+u_t^2<=t(m-t)E_C/m<=m E_C/4. On a nonroot cycle, write a value as
+the average of its differences from all possible anchors and apply
+the same path estimate. This proves (4a), including singleton cycles.
+
+Thus E<1/N certifies exact canonical membership by the rule g(x)>1/2.
+Evaluating this rule needs two evaluations of h and one sweep; it does
+not require finding an orbit phase. This target is much weaker than
+the sufficient counting target (2). Even when thresholding g is an
+exact membership test, simply summing its unrounded values can give
+the wrong integer. The sharpness family below supplies an actual
+width-four example with E=2/35<1/14 but P=7 instead of p_4=6.
+Both counts require their own rounding checks.
+
 ## 3. A stronger test using the actual readouts
 
 Let q be the nearest integer to a rational readout z, with either fixed
@@ -203,6 +224,8 @@ at each step, while the denominator in (9) grows linearly. Since the
 right side of the rounding test (5) is at most one, **no potential in
 this augmented-pair class can pass either loss-based rounding test** at
 any stated width, regardless of coefficient values or table size.
+Already N times (9) exceeds one at n=16 and thereafter, so these
+potentials cannot meet even the weaker membership condition E<1/N.
 
 The conclusion is about this certificate interface. It does not say a
 pair formula can never output the right two numbers by coincidence or
@@ -216,3 +239,42 @@ subexponential Snaperz counter. The next constructive target can be an
 approximately correct compact potential, with the explicit global loss
 budget above. The quantitative pair-feature obstruction shows that this
 relaxation still requires a richer architecture at infinitely many widths.
+
+## 8. Implementation and verification
+
+[approximate_potential.py](approximate_potential.py) wraps the existing
+exact compiler and linear-family solver. It uses rational comparisons
+throughout, exposes separate membership and count certificates, rejects
+equality at a rounding boundary, and returns no pulse count unless both
+readouts pass. Failed tests are inconclusive. Its pair-family bound is
+computed from the fourteen-entry integer trade without orbit enumeration.
+
+The [saved audit](results/approximate-potential-counting.json) includes:
+
+* 200 independent permutation-cycle checks, with 183 mixed-cycle cases
+  and 4931 literal states. These check the pointwise, period, and
+  terminal error bounds; 107 cases certify both integer readouts.
+* Twenty sharpness controls, including exact rounding ties and a wrong
+  integer period at loss 12/(p(p^2-1)).
+* Perturbed Snaperz models at widths 1,2,4,8,12 (width one has zero
+  loss), plus a width-four affine family whose exact minimum is positive
+  but whose rounded counts are certified. These controls explicitly pay
+  for the source canonical orbit; they are not fast constructors.
+* A width-four model with certified threshold membership on all fourteen
+  states and period readout seven, whereas the true period is six. Its
+  count certificate correctly fails.
+* Direct augmented-pair cancellation and the new residual dual identity
+  at widths 16,17,18,32,33,34,64,130. The finite prefix simulations are
+  charged separately from the uniform bound calculation.
+* A constant-model control at width fifty whose average loss is 2/C_50,
+  whose period readout is one, and which receives no count certificate.
+
+```sh
+python approximate_potential_audit.py results/approximate-potential-counting.json
+python -m unittest test_approximate_potential test_potential_counter test_algebraic_membership test_binary_power_rank
+```
+
+Twenty-six focused tests pass. They include foreign-cycle contamination,
+exact-arithmetic input validation, resource-cap failures, a positive
+minimum that succeeds by rounding, and a positive minimum that remains
+inconclusive. No general nonlinear feasibility solver is implemented.

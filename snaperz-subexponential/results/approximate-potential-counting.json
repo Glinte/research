@@ -1,0 +1,1170 @@
+{
+  "constant_average_loss_control": {
+    "average_loss": {
+      "denominator": 989130828878080326811887228,
+      "numerator": 1
+    },
+    "compiler_work": {
+      "dp_layers": 500,
+      "peak_dp_entries": 265,
+      "root_neighbor_gate_evaluations": 147,
+      "update_limit": 2000000,
+      "weighted_path_updates": 50086
+    },
+    "counts_certified": false,
+    "loss": 2,
+    "readout": 1,
+    "width": 50
+  },
+  "independent_cycle_checks": {
+    "cases": 200,
+    "certified_cases": 107,
+    "literal_states": 4931,
+    "mixed_cycle_cases": 183,
+    "seed": 20261108
+  },
+  "limits": "No new uniform feature constructor or general nonlinear solver. Positive model controls pay for the full canonical orbit. A failed readout-dependent rounding test is inconclusive.",
+  "membership_without_count_control": {
+    "comparison_states": 14,
+    "compiler_work": {
+      "dp_layers": 40,
+      "peak_dp_entries": 8,
+      "root_neighbor_gate_evaluations": 9,
+      "update_limit": 2000000,
+      "weighted_path_updates": 543
+    },
+    "constructor_orbit_sweeps": 6,
+    "counts_certified": false,
+    "fast_constructor": false,
+    "loss": {
+      "denominator": 35,
+      "numerator": 2
+    },
+    "membership_certified": true,
+    "period_readout": 7,
+    "true_period": 6,
+    "width": 4
+  },
+  "paid_model_controls": [
+    {
+      "compiler_work": {
+        "dp_layers": 10,
+        "peak_dp_entries": 1,
+        "root_neighbor_gate_evaluations": 0,
+        "update_limit": 2000000,
+        "weighted_path_updates": 34
+      },
+      "constructor_work": {
+        "encoded_bits": 2,
+        "orbit_gates": 0,
+        "orbit_sweeps": 1
+      },
+      "counts": {
+        "epsilon": 0,
+        "period": 1,
+        "pulses": 1,
+        "terminal_one_visits": 1
+      },
+      "dimension": 3,
+      "fast_constructor": false,
+      "loss": 0,
+      "rounding_certificate": {
+        "all_certified": true,
+        "canonical_counts": {
+          "epsilon": 0,
+          "period": 1,
+          "pulses": 1,
+          "terminal_one_visits": 1
+        },
+        "cycle_constant": 0,
+        "loss": 0,
+        "membership_certified": true,
+        "membership_squared_error_bound": 0,
+        "readouts": {
+          "period": {
+            "candidate": 1,
+            "certified": true,
+            "distance_to_other_integer": 1,
+            "readout": 1
+          },
+          "terminal_one_visits": {
+            "candidate": 1,
+            "certified": true,
+            "distance_to_other_integer": 1,
+            "readout": 1
+          }
+        },
+        "squared_error_bound": 0,
+        "state_count": 1,
+        "uniform_half_unit_bound": true,
+        "width": 1
+      },
+      "scale_perturbation": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "synthesized_gauge": false,
+      "width": 1
+    },
+    {
+      "compiler_work": {
+        "dp_layers": 20,
+        "peak_dp_entries": 2,
+        "root_neighbor_gate_evaluations": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 110
+      },
+      "constructor_work": {
+        "encoded_bits": 8,
+        "orbit_gates": 2,
+        "orbit_sweeps": 2
+      },
+      "counts": {
+        "epsilon": 1,
+        "period": 2,
+        "pulses": 3,
+        "terminal_one_visits": 1
+      },
+      "dimension": 8,
+      "fast_constructor": false,
+      "loss": {
+        "denominator": 512,
+        "numerator": 1
+      },
+      "rounding_certificate": {
+        "all_certified": true,
+        "canonical_counts": {
+          "epsilon": 1,
+          "period": 2,
+          "pulses": 3,
+          "terminal_one_visits": 1
+        },
+        "cycle_constant": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "loss": {
+          "denominator": 512,
+          "numerator": 1
+        },
+        "membership_certified": true,
+        "membership_squared_error_bound": {
+          "denominator": 1024,
+          "numerator": 1
+        },
+        "readouts": {
+          "period": {
+            "candidate": 2,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 32,
+              "numerator": 31
+            },
+            "readout": {
+              "denominator": 32,
+              "numerator": 65
+            }
+          },
+          "terminal_one_visits": {
+            "candidate": 1,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 32,
+              "numerator": 31
+            },
+            "readout": {
+              "denominator": 32,
+              "numerator": 33
+            }
+          }
+        },
+        "squared_error_bound": {
+          "denominator": 1024,
+          "numerator": 1
+        },
+        "state_count": 2,
+        "uniform_half_unit_bound": true,
+        "width": 2
+      },
+      "scale_perturbation": {
+        "denominator": 32,
+        "numerator": 1
+      },
+      "synthesized_gauge": false,
+      "width": 2
+    },
+    {
+      "compiler_work": {
+        "dp_layers": 40,
+        "peak_dp_entries": 8,
+        "root_neighbor_gate_evaluations": 9,
+        "update_limit": 2000000,
+        "weighted_path_updates": 543
+      },
+      "constructor_work": {
+        "encoded_bits": 48,
+        "orbit_gates": 18,
+        "orbit_sweeps": 6
+      },
+      "counts": {
+        "epsilon": 1,
+        "period": 6,
+        "pulses": 9,
+        "terminal_one_visits": 1
+      },
+      "dimension": 37,
+      "fast_constructor": false,
+      "loss": {
+        "denominator": 1229312,
+        "numerator": 1
+      },
+      "rounding_certificate": {
+        "all_certified": true,
+        "canonical_counts": {
+          "epsilon": 1,
+          "period": 6,
+          "pulses": 9,
+          "terminal_one_visits": 1
+        },
+        "cycle_constant": {
+          "denominator": 2,
+          "numerator": 455
+        },
+        "loss": {
+          "denominator": 1229312,
+          "numerator": 1
+        },
+        "membership_certified": true,
+        "membership_squared_error_bound": {
+          "denominator": 351232,
+          "numerator": 1
+        },
+        "readouts": {
+          "period": {
+            "candidate": 6,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 1568,
+              "numerator": 1563
+            },
+            "readout": {
+              "denominator": 1568,
+              "numerator": 9413
+            }
+          },
+          "terminal_one_visits": {
+            "candidate": 1,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 1568,
+              "numerator": 1567
+            },
+            "readout": {
+              "denominator": 1568,
+              "numerator": 1569
+            }
+          }
+        },
+        "squared_error_bound": {
+          "denominator": 351232,
+          "numerator": 65
+        },
+        "state_count": 14,
+        "uniform_half_unit_bound": true,
+        "width": 4
+      },
+      "scale_perturbation": {
+        "denominator": 1568,
+        "numerator": 1
+      },
+      "synthesized_gauge": false,
+      "width": 4
+    },
+    {
+      "compiler_work": {
+        "dp_layers": 80,
+        "peak_dp_entries": 42,
+        "root_neighbor_gate_evaluations": 21,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4255
+      },
+      "constructor_work": {
+        "encoded_bits": 480,
+        "orbit_gates": 210,
+        "orbit_sweeps": 30
+      },
+      "counts": {
+        "epsilon": 0,
+        "period": 30,
+        "pulses": 23,
+        "terminal_one_visits": 2
+      },
+      "dimension": 283,
+      "fast_constructor": false,
+      "loss": {
+        "denominator": 133811712320000,
+        "numerator": 1
+      },
+      "rounding_certificate": {
+        "all_certified": true,
+        "canonical_counts": {
+          "epsilon": 0,
+          "period": 30,
+          "pulses": 23,
+          "terminal_one_visits": 2
+        },
+        "cycle_constant": {
+          "denominator": 2,
+          "numerator": 487367595
+        },
+        "loss": {
+          "denominator": 133811712320000,
+          "numerator": 1
+        },
+        "membership_certified": true,
+        "membership_squared_error_bound": {
+          "denominator": 374298496000,
+          "numerator": 1
+        },
+        "readouts": {
+          "period": {
+            "candidate": 30,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 16359200,
+              "numerator": 16359171
+            },
+            "readout": {
+              "denominator": 16359200,
+              "numerator": 490776029
+            }
+          },
+          "terminal_one_visits": {
+            "candidate": 2,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 8179600,
+              "numerator": 8179599
+            },
+            "readout": {
+              "denominator": 8179600,
+              "numerator": 16359201
+            }
+          }
+        },
+        "squared_error_bound": {
+          "denominator": 374298496000,
+          "numerator": 681633
+        },
+        "state_count": 1430,
+        "uniform_half_unit_bound": true,
+        "width": 8
+      },
+      "scale_perturbation": {
+        "denominator": 16359200,
+        "numerator": 1
+      },
+      "synthesized_gauge": false,
+      "width": 8
+    },
+    {
+      "compiler_work": {
+        "dp_layers": 120,
+        "peak_dp_entries": 57,
+        "root_neighbor_gate_evaluations": 33,
+        "update_limit": 2000000,
+        "weighted_path_updates": 8785
+      },
+      "constructor_work": {
+        "encoded_bits": 816,
+        "orbit_gates": 374,
+        "orbit_sweeps": 34
+      },
+      "counts": {
+        "epsilon": 1,
+        "period": 34,
+        "pulses": 57,
+        "terminal_one_visits": 3
+      },
+      "dimension": 581,
+      "fast_constructor": false,
+      "loss": {
+        "denominator": 59910581797041078935552,
+        "numerator": 1
+      },
+      "rounding_certificate": {
+        "all_certified": true,
+        "canonical_counts": {
+          "epsilon": 1,
+          "period": 34,
+          "pulses": 57,
+          "terminal_one_visits": 3
+        },
+        "cycle_constant": 750039132804143,
+        "loss": {
+          "denominator": 59910581797041078935552,
+          "numerator": 1
+        },
+        "membership_certified": true,
+        "membership_squared_error_bound": {
+          "denominator": 1152060108013789184,
+          "numerator": 1
+        },
+        "readouts": {
+          "period": {
+            "candidate": 34,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 346151937152,
+              "numerator": 346151937119
+            },
+            "readout": {
+              "denominator": 346151937152,
+              "numerator": 11769165863201
+            }
+          },
+          "terminal_one_visits": {
+            "candidate": 3,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 346151937152,
+              "numerator": 346151937149
+            },
+            "readout": {
+              "denominator": 346151937152,
+              "numerator": 1038455811459
+            }
+          }
+        },
+        "squared_error_bound": {
+          "denominator": 1152060108013789184,
+          "numerator": 14422997381
+        },
+        "state_count": 208012,
+        "uniform_half_unit_bound": true,
+        "width": 12
+      },
+      "scale_perturbation": {
+        "denominator": 346151937152,
+        "numerator": 1
+      },
+      "synthesized_gauge": false,
+      "width": 12
+    }
+  ],
+  "pair_dual_controls": [
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 15,
+      "loss_lower_bound": {
+        "denominator": 18950487,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 55284275958,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 1904,
+        "scope_checks": 136
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 6316829,
+        "numerator": 9822870095106894956740
+      },
+      "state_count": 35357670,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 5925,
+        "literal_sweeps": 395,
+        "pair_feature_evaluations": 47520
+      },
+      "width": 16
+    },
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 16,
+      "loss_lower_bound": {
+        "denominator": 18950495,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 47522430254,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 2142,
+        "scope_checks": 153
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 3790099,
+        "numerator": 290538668813050819279228
+      },
+      "state_count": 129644790,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 6336,
+        "literal_sweeps": 396,
+        "pair_feature_evaluations": 53992
+      },
+      "width": 17
+    },
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 17,
+      "loss_lower_bound": {
+        "denominator": 18950503,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 856033893602,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 2394,
+        "scope_checks": 171
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 1722773,
+        "numerator": 6604114262805102553052200
+      },
+      "state_count": 477638700,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 6749,
+        "literal_sweeps": 397,
+        "pair_feature_evaluations": 60894
+      },
+      "width": 18
+    },
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 31,
+      "loss_lower_bound": {
+        "denominator": 18950615,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 2640353145487,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 7392,
+        "scope_checks": 528
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 18950615,
+        "numerator": 114179235507567534859285136754972576674842050726796
+      },
+      "state_count": 55534064877048198,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 12741,
+        "literal_sweeps": 411,
+        "pair_feature_evaluations": 204352
+      },
+      "width": 32
+    },
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 32,
+      "loss_lower_bound": {
+        "denominator": 18950623,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 2503917315803,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 7854,
+        "scope_checks": 561
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 8681,
+        "numerator": 2923658888784477416038723880852938550962524715220
+      },
+      "state_count": 212336130412243110,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 13184,
+        "literal_sweeps": 412,
+        "pair_feature_evaluations": 218064
+      },
+      "width": 33
+    },
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 33,
+      "loss_lower_bound": {
+        "denominator": 18950631,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 3617796741225,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 8330,
+        "scope_checks": 595
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 2707233,
+        "numerator": 51167318611810984359123949905926682439162660143090760
+      },
+      "state_count": 812944042149730764,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 13629,
+        "literal_sweeps": 413,
+        "pair_feature_evaluations": 232254
+      },
+      "width": 34
+    },
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 63,
+      "loss_lower_bound": {
+        "denominator": 18950871,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 156004489479417,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 29120,
+        "scope_checks": 2080
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 18950871,
+        "numerator": 33353972597579303009281408890401916096862895949783549778268344589877631536064405806514250105954300359218700
+      },
+      "state_count": 368479169875816659479009042713546950,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 27909,
+        "literal_sweeps": 443,
+        "pair_feature_evaluations": 895104
+      },
+      "width": 64
+    },
+    {
+      "constructor_orbit_sweeps": 0,
+      "dual_residual_sum": -4,
+      "excludes_membership_certificate": true,
+      "excludes_rounding_certificate": true,
+      "initial_residual_coefficient": 4,
+      "initial_residual_count": 129,
+      "loss_lower_bound": {
+        "denominator": 18951399,
+        "numerator": 8
+      },
+      "observed_prefix_energy": 34609174500936977,
+      "pair_cancellation": {
+        "cancels": true,
+        "histogram_insertions": 119210,
+        "scope_checks": 8515
+      },
+      "second_tail_squared_norm": 37900734,
+      "squared_error_budget_lower_bound": {
+        "denominator": 15149,
+        "numerator": 182113254342942150774076300089244883118379280285604977785376789759502204245954900186371155301070722647405845445265479757420783126199662112858048147167007927919929675319391925596398948793590592319593500482178292529438883880
+      },
+      "state_count": 699138751524213124094312216825551629561424593205010237977696200916445964684,
+      "tail_length": 379,
+      "time_moment": 4,
+      "trade_entries": 14,
+      "validation_work": {
+        "literal_gates": 65661,
+        "literal_sweeps": 509,
+        "pair_feature_evaluations": 4276350
+      },
+      "width": 130
+    }
+  ],
+  "positive_minimum_synthesis_control": {
+    "compiler_work": {
+      "compiler_work": {
+        "dp_layers": 40,
+        "peak_dp_entries": 35,
+        "root_neighbor_gate_evaluations": 9,
+        "update_limit": 2000000,
+        "weighted_path_updates": 995
+      },
+      "rational_verification_work": {
+        "dp_layers": 40,
+        "peak_dp_entries": 35,
+        "root_neighbor_gate_evaluations": 9,
+        "update_limit": 2000000,
+        "weighted_path_updates": 995
+      },
+      "solver_work": {
+        "elimination_entry_updates": 0,
+        "free_parameters": 1,
+        "maximum_solution_coefficient_bits": 1,
+        "normal_equation_rank": 0
+      }
+    },
+    "constructor_work": {
+      "encoded_bits": 48,
+      "orbit_gates": 18,
+      "orbit_sweeps": 6
+    },
+    "counts": {
+      "epsilon": 1,
+      "period": 6,
+      "pulses": 9,
+      "terminal_one_visits": 1
+    },
+    "dimension": 37,
+    "fast_constructor": false,
+    "loss": {
+      "denominator": 1229312,
+      "numerator": 1
+    },
+    "rounding_certificate": {
+      "all_certified": true,
+      "canonical_counts": {
+        "epsilon": 1,
+        "period": 6,
+        "pulses": 9,
+        "terminal_one_visits": 1
+      },
+      "cycle_constant": {
+        "denominator": 2,
+        "numerator": 455
+      },
+      "loss": {
+        "denominator": 1229312,
+        "numerator": 1
+      },
+      "membership_certified": true,
+      "membership_squared_error_bound": {
+        "denominator": 351232,
+        "numerator": 1
+      },
+      "readouts": {
+        "period": {
+          "candidate": 6,
+          "certified": true,
+          "distance_to_other_integer": {
+            "denominator": 1568,
+            "numerator": 1563
+          },
+          "readout": {
+            "denominator": 1568,
+            "numerator": 9413
+          }
+        },
+        "terminal_one_visits": {
+          "candidate": 1,
+          "certified": true,
+          "distance_to_other_integer": {
+            "denominator": 1568,
+            "numerator": 1567
+          },
+          "readout": {
+            "denominator": 1568,
+            "numerator": 1569
+          }
+        }
+      },
+      "squared_error_bound": {
+        "denominator": 351232,
+        "numerator": 65
+      },
+      "state_count": 14,
+      "uniform_half_unit_bound": true,
+      "width": 4
+    },
+    "scale_perturbation": {
+      "denominator": 1568,
+      "numerator": 1
+    },
+    "synthesized_gauge": true,
+    "width": 4
+  },
+  "sharpness_controls": [
+    {
+      "certified": true,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 100,
+        "numerator": 49
+      },
+      "explicit_phase_values": 2,
+      "loss": {
+        "denominator": 5000,
+        "numerator": 2401
+      },
+      "period": 2,
+      "readout": {
+        "denominator": 100,
+        "numerator": 249
+      },
+      "squared_error_bound": {
+        "denominator": 10000,
+        "numerator": 2401
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "explicit_phase_values": 2,
+      "loss": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "period": 2,
+      "readout": {
+        "denominator": 2,
+        "numerator": 5
+      },
+      "squared_error_bound": {
+        "denominator": 4,
+        "numerator": 1
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": 1,
+      "explicit_phase_values": 2,
+      "loss": 2,
+      "period": 2,
+      "readout": 3,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": -1,
+      "explicit_phase_values": 2,
+      "loss": 2,
+      "period": 2,
+      "readout": 1,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": true,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 100,
+        "numerator": 49
+      },
+      "explicit_phase_values": 3,
+      "loss": {
+        "denominator": 20000,
+        "numerator": 2401
+      },
+      "period": 3,
+      "readout": {
+        "denominator": 100,
+        "numerator": 349
+      },
+      "squared_error_bound": {
+        "denominator": 10000,
+        "numerator": 2401
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "explicit_phase_values": 3,
+      "loss": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "period": 3,
+      "readout": {
+        "denominator": 2,
+        "numerator": 7
+      },
+      "squared_error_bound": {
+        "denominator": 4,
+        "numerator": 1
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": 1,
+      "explicit_phase_values": 3,
+      "loss": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "period": 3,
+      "readout": 4,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": -1,
+      "explicit_phase_values": 3,
+      "loss": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "period": 3,
+      "readout": 2,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": true,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 100,
+        "numerator": 49
+      },
+      "explicit_phase_values": 6,
+      "loss": {
+        "denominator": 25000,
+        "numerator": 343
+      },
+      "period": 6,
+      "readout": {
+        "denominator": 100,
+        "numerator": 649
+      },
+      "squared_error_bound": {
+        "denominator": 10000,
+        "numerator": 2401
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "explicit_phase_values": 6,
+      "loss": {
+        "denominator": 70,
+        "numerator": 1
+      },
+      "period": 6,
+      "readout": {
+        "denominator": 2,
+        "numerator": 13
+      },
+      "squared_error_bound": {
+        "denominator": 4,
+        "numerator": 1
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": 1,
+      "explicit_phase_values": 6,
+      "loss": {
+        "denominator": 35,
+        "numerator": 2
+      },
+      "period": 6,
+      "readout": 7,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": -1,
+      "explicit_phase_values": 6,
+      "loss": {
+        "denominator": 35,
+        "numerator": 2
+      },
+      "period": 6,
+      "readout": 5,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": true,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 100,
+        "numerator": 49
+      },
+      "explicit_phase_values": 17,
+      "loss": {
+        "denominator": 4080000,
+        "numerator": 2401
+      },
+      "period": 17,
+      "readout": {
+        "denominator": 100,
+        "numerator": 1749
+      },
+      "squared_error_bound": {
+        "denominator": 10000,
+        "numerator": 2401
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "explicit_phase_values": 17,
+      "loss": {
+        "denominator": 1632,
+        "numerator": 1
+      },
+      "period": 17,
+      "readout": {
+        "denominator": 2,
+        "numerator": 35
+      },
+      "squared_error_bound": {
+        "denominator": 4,
+        "numerator": 1
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": 1,
+      "explicit_phase_values": 17,
+      "loss": {
+        "denominator": 408,
+        "numerator": 1
+      },
+      "period": 17,
+      "readout": 18,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": -1,
+      "explicit_phase_values": 17,
+      "loss": {
+        "denominator": 408,
+        "numerator": 1
+      },
+      "period": 17,
+      "readout": 16,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": true,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 100,
+        "numerator": 49
+      },
+      "explicit_phase_values": 100,
+      "loss": {
+        "denominator": 833250000,
+        "numerator": 2401
+      },
+      "period": 100,
+      "readout": {
+        "denominator": 100,
+        "numerator": 10049
+      },
+      "squared_error_bound": {
+        "denominator": 10000,
+        "numerator": 2401
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "explicit_phase_values": 100,
+      "loss": {
+        "denominator": 333300,
+        "numerator": 1
+      },
+      "period": 100,
+      "readout": {
+        "denominator": 2,
+        "numerator": 201
+      },
+      "squared_error_bound": {
+        "denominator": 4,
+        "numerator": 1
+      }
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": 1,
+      "explicit_phase_values": 100,
+      "loss": {
+        "denominator": 83325,
+        "numerator": 1
+      },
+      "period": 100,
+      "readout": 101,
+      "squared_error_bound": 1
+    },
+    {
+      "certified": false,
+      "constructor_supplied_period": true,
+      "delta": -1,
+      "explicit_phase_values": 100,
+      "loss": {
+        "denominator": 83325,
+        "numerator": 1
+      },
+      "period": 100,
+      "readout": 99,
+      "squared_error_bound": 1
+    }
+  ],
+  "theorem": "Small positive global loss certifies exact period and terminal count by rounding; augmented-pair potentials have an inverse-linear loss floor at widths 16q,16q+1,16q+2"
+}

@@ -183,6 +183,7 @@ def solve_linear_family(width, model, max_updates=2000000):
             'width': width, 'dimension': model.dimension,
             'parameters': parameters, 'minimum_loss': minimum,
             'readout_at_minimum': verified['period_readout'],
+            'terminal_readout_at_minimum': verified['terminal_readout'],
             'canonical_counts': verified.get('canonical_counts'),
             'compiler_work': compiled['work'], 'solver_work': solver_work,
             'rational_verification_work': verified['work']}
