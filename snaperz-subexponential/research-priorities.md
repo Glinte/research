@@ -15,6 +15,26 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [whole-cell power theorem](physical-power-rank.md) closes the natural
+physical-cell encoding escape for universal exact spatial linear power
+tables. The inverse sweep has a radius-one flux formula on the original
+occupancies. Separated holes move left while carrying 2/3 data entries
+right; 2r holes transfer r independent bits across a fixed physical cut.
+For n>=61 this gives rank at least 2^floor((n-24)/37), over every field,
+with both known colors zero. A dyadic-power bound is 2^(n/74-2).
+It does not prove erodibility of the witness family. Distinguish this
+full-domain physical result from the erodible binary result below.
+
+The [whole-cell first-event extension](physical-event-rank.md) similarly
+gives rank at least 2^floor((n-32)/49) for n>=81. Every input has the
+same supplied delay and, at sufficiently large widths, starts exactly
+in the sixteen-zero section. All output fibre clocks nevertheless equal
+2k. Thus changing the universal endpoint relation from binary bits to
+whole cells does not avoid exponential explicit rank, while scalar clock
+rules, nonlinear implicit updates, and a proved erodible-only restriction
+remain possible. The transport intervals are only linear in width;
+adding them as traversal leaves alone is subject to clock conservation.
+
 The [inverse block counter](inverse-silence-counting.md) now supplies a
 complete exact period-and-midpoint implementation using independent
 balanced suffix cycles and recursive prefix-event queries. Its exact
@@ -117,8 +137,9 @@ min(2,gap), so it cannot be extrapolated to a long clock. This positive
 control demonstrates that the deterministic event-selector obstruction
 does not itself imply an erodible event-relation rank bound. The new
 long-event theorem establishes rank separately. Its spatial conclusion
-remains specific to aligned binary coordinates; no physical-cell linear
-rank extension was established. The deterministic bounds do extend to
+remains specific to aligned binary coordinates on the erodible promise.
+The new physical-cell rank theorem above has a broader Catalan domain;
+its erodible-only extension is unproved. The deterministic bounds do extend to
 whole-cell input/output because the two completion heads differ.
 
 The [deletion-code counter](deletion-code-counting.md) now supplies an

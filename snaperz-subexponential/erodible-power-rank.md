@@ -24,6 +24,12 @@ outside the theorem. The erodible first-deletion endpoint relation is
 a separate interface, now handled by the [two-root event-rank
 extension](erodible-event-rank.md), including a supplied-clock promise.
 
+The later [whole-cell power theorem](physical-power-rank.md) proves an
+exponential rank bound in the natural physical-cell order on the broader
+Catalan joint-color domain. It uses a different transport family whose
+erodibility is unproved; it is not a whole-cell extension of the erodible
+promise proved here.
+
 ## 1. Appending a root preserves the erasure core
 
 Let I=A^-1, B(x)=I(x||1), R_h=(h,0^(h-1)), and R_0=empty. For every

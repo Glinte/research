@@ -1,0 +1,193 @@
+{
+  "theorem": "For r>=1, k>=6r+1 and n>=6k+13r+20, the first-event relation has whole-cell spatial rank >=2^r at cut 2k+2r+9",
+  "promise": "all cross inputs and outputs Catalan with chi=eta=0; every input first event exactly k; complete erodibility not asserted",
+  "linear_power": "n>=81 permits rank>=2^floor((n-32)/49), with k=6r+2 supplied",
+  "scalar_separation": "Every target has fibre clock exactly 2k despite the endpoint-relation rank",
+  "controls": [
+    {
+      "bits": 1,
+      "delay": 8,
+      "width": 81,
+      "physical_cut": 27,
+      "identity_submatrix_size": 2,
+      "cross_pairs_checked": 4,
+      "every_input_on_sixteen_zero_section": false,
+      "all_output_fibre_clocks": 16,
+      "work": {
+        "constructor_inverse_sweeps": 16,
+        "constructor_flux_evaluations": 960,
+        "literal_first_event_sweeps": 16,
+        "literal_first_event_gates": 1280,
+        "scalar_clock_prefix_sweeps": 14,
+        "scalar_clock_prefix_gates": 994
+      }
+    },
+    {
+      "bits": 2,
+      "delay": 14,
+      "width": 130,
+      "physical_cut": 41,
+      "identity_submatrix_size": 4,
+      "cross_pairs_checked": 16,
+      "every_input_on_sixteen_zero_section": false,
+      "all_output_fibre_clocks": 28,
+      "work": {
+        "constructor_inverse_sweeps": 56,
+        "constructor_flux_evaluations": 5432,
+        "literal_first_event_sweeps": 56,
+        "literal_first_event_gates": 7224,
+        "scalar_clock_prefix_sweeps": 52,
+        "scalar_clock_prefix_gates": 5928
+      }
+    },
+    {
+      "bits": 3,
+      "delay": 20,
+      "width": 179,
+      "physical_cut": 55,
+      "identity_submatrix_size": 8,
+      "cross_pairs_checked": 64,
+      "every_input_on_sixteen_zero_section": true,
+      "all_output_fibre_clocks": 40,
+      "work": {
+        "constructor_inverse_sweeps": 160,
+        "constructor_flux_evaluations": 21440,
+        "literal_first_event_sweeps": 160,
+        "literal_first_event_gates": 28480,
+        "scalar_clock_prefix_sweeps": 152,
+        "scalar_clock_prefix_gates": 23864
+      }
+    },
+    {
+      "bits": 4,
+      "delay": 26,
+      "width": 228,
+      "physical_cut": 69,
+      "identity_submatrix_size": 16,
+      "cross_pairs_checked": 256,
+      "every_input_on_sixteen_zero_section": true,
+      "all_output_fibre_clocks": 52,
+      "work": {
+        "constructor_inverse_sweeps": 416,
+        "constructor_flux_evaluations": 71136,
+        "literal_first_event_sweeps": 416,
+        "literal_first_event_gates": 94432,
+        "scalar_clock_prefix_sweeps": 400,
+        "scalar_clock_prefix_gates": 80000
+      }
+    },
+    {
+      "bits": 5,
+      "delay": 32,
+      "width": 277,
+      "physical_cut": 83,
+      "identity_submatrix_size": 32,
+      "cross_pairs_checked": 1024,
+      "every_input_on_sixteen_zero_section": true,
+      "all_output_fibre_clocks": 64,
+      "work": {
+        "constructor_inverse_sweeps": 1024,
+        "constructor_flux_evaluations": 212992,
+        "literal_first_event_sweeps": 1024,
+        "literal_first_event_gates": 282624,
+        "scalar_clock_prefix_sweeps": 992,
+        "scalar_clock_prefix_gates": 241056
+      }
+    },
+    {
+      "bits": 6,
+      "delay": 38,
+      "width": 326,
+      "physical_cut": 97,
+      "identity_submatrix_size": 64,
+      "cross_pairs_checked": 4096,
+      "every_input_on_sixteen_zero_section": true,
+      "all_output_fibre_clocks": 76,
+      "work": {
+        "constructor_inverse_sweeps": 2432,
+        "constructor_flux_evaluations": 595840,
+        "literal_first_event_sweeps": 2432,
+        "literal_first_event_gates": 790400,
+        "scalar_clock_prefix_sweeps": 2368,
+        "scalar_clock_prefix_gates": 677248
+      }
+    },
+    {
+      "bits": 7,
+      "delay": 44,
+      "width": 375,
+      "physical_cut": 111,
+      "identity_submatrix_size": 128,
+      "cross_pairs_checked": 16384,
+      "every_input_on_sixteen_zero_section": true,
+      "all_output_fibre_clocks": 88,
+      "work": {
+        "constructor_inverse_sweeps": 5632,
+        "constructor_flux_evaluations": 1588224,
+        "literal_first_event_sweeps": 5632,
+        "literal_first_event_gates": 2106368,
+        "scalar_clock_prefix_sweeps": 5504,
+        "scalar_clock_prefix_gates": 1810816
+      }
+    },
+    {
+      "bits": 8,
+      "delay": 50,
+      "width": 424,
+      "physical_cut": 125,
+      "identity_submatrix_size": 256,
+      "cross_pairs_checked": 65536,
+      "every_input_on_sixteen_zero_section": true,
+      "all_output_fibre_clocks": 100,
+      "work": {
+        "constructor_inverse_sweeps": 12800,
+        "constructor_flux_evaluations": 4083200,
+        "literal_first_event_sweeps": 12800,
+        "literal_first_event_gates": 5414400,
+        "scalar_clock_prefix_sweeps": 12544,
+        "scalar_clock_prefix_gates": 4666368
+      }
+    }
+  ],
+  "padded_control": {
+    "bits": 4,
+    "delay": 26,
+    "width": 237,
+    "physical_cut": 69,
+    "identity_submatrix_size": 16,
+    "cross_pairs_checked": 256,
+    "every_input_on_sixteen_zero_section": true,
+    "all_output_fibre_clocks": 52,
+    "work": {
+      "constructor_inverse_sweeps": 416,
+      "constructor_flux_evaluations": 74880,
+      "literal_first_event_sweeps": 416,
+      "literal_first_event_gates": 98176,
+      "scalar_clock_prefix_sweeps": 400,
+      "scalar_clock_prefix_gates": 83600
+    }
+  },
+  "minimum_delay_control": {
+    "bits": 3,
+    "delay": 19,
+    "width": 173,
+    "physical_cut": 53,
+    "identity_submatrix_size": 8,
+    "cross_pairs_checked": 64,
+    "every_input_on_sixteen_zero_section": true,
+    "all_output_fibre_clocks": 38,
+    "work": {
+      "constructor_inverse_sweeps": 152,
+      "constructor_flux_evaluations": 19760,
+      "literal_first_event_sweeps": 152,
+      "literal_first_event_gates": 26144,
+      "scalar_clock_prefix_sweeps": 144,
+      "scalar_clock_prefix_gates": 21888
+    }
+  },
+  "limitations": [
+    "not an erodible-only or canonical-only relation bound",
+    "not a scalar-clock representation or counting-time lower bound",
+    "nonlinear implicit evaluation and other contraction orders remain open"
+  ]
+}

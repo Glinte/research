@@ -3,7 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [inverse block counter](inverse-silence-counting.md) computes
+The latest [whole-cell power theorem](physical-power-rank.md) rules out
+universal exact small-bond power tables even when each variable is a
+complete physical occupancy. A local inverse-sweep rule transports
+independent bits across a fixed cell cut, forcing rank exponential in
+width. The [first-event extension](physical-event-rank.md) gives the same
+obstruction with a supplied event time. Both promises include chi=eta=0;
+erodibility of these new witnesses is unproved. Their scalar fibre clocks
+are simple, so this does not rule out scalar counting or nonlinear models.
+
+The preceding [inverse block counter](inverse-silence-counting.md) computes
 complete periods and midpoint bits, but its recursive work conserves
 elapsed clock: literal sweeps plus reused cached clock equal the period
 and midpoint replay. Decomposition alone therefore saves no elapsed-time

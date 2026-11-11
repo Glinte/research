@@ -210,7 +210,10 @@ Six focused tests independently use tuple gates to check the root-delay
 lemma on all small two-step prefixes, replay complete first events,
 check erodibility by full deletion for small timer examples, verify all
 width parameters, and compare saved cross-pair audits. No test infers a
-canonical counting-time bound or a physical-cell spatial-rank bound.
+canonical counting-time bound or an erodible physical-cell spatial-rank
+bound. The later [whole-cell event theorem](physical-event-rank.md) handles
+the broader Catalan joint-color domain; erodibility of that new family
+is not asserted.
 The scalar control is checked both against complete small Catalan endpoint
 tables and by forward replay from the preceding section state.
 

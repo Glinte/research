@@ -57,6 +57,12 @@ a separate two-root timer that preserves erodibility and gives an
 exponential spatial-rank bound even with the clock supplied. It does not
 alter the domain or claim erodibility for the universal guard below.
 
+The [whole-cell event extension](physical-event-rank.md) now combines the
+same universal guard with a different physical transport family. It
+proves exponential rank at an aligned physical-cell cut too, with known
+delay, and shows that every guarded endpoint has scalar fibre clock 2k.
+That extension retains the finite-event promise rather than erodibility.
+
 ## 1. A guard and timer with no hidden constructor
 
 For any Catalan x of width m and k>=1, form

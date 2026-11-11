@@ -23,6 +23,8 @@ erodible-only or canonical-only whole-cell representation, nonlinear
 implicit evaluation, other contraction orders, or scalar counting. The
 witness powers take polynomial time to evaluate literally; this is a
 representation-size obstruction, not an evaluation-time lower bound.
+The [guarded event extension](physical-event-rank.md) gives the same
+type of whole-cell obstruction for a single first event with known time.
 
 ## 1. The inverse sweep is already a local cellular rule
 
