@@ -188,10 +188,12 @@ Agol, Hass and Thurston's weighted orbit-counting theorem applies to
 explicit interval pairings with piecewise constant weights, and runs
 in polynomial time in their descriptions and binary interval size
 ([primary paper, Section 6](https://arxiv.org/pdf/math/0205057)). Our clocks
-are affine, so that theorem cannot simply be invoked unchanged. A checked
-affine-weight extension, or a compact reduction to constant weights, is
-the next concrete construction. No polynomial-in-log(M) six-cell counter
-is claimed here, and no canonical subexponential result has been obtained.
+are affine, so that theorem cannot simply be invoked unchanged. The
+subsequent [affine-weight extension](affine-interval-orbits.md) now proves
+and implements the needed orbit-sum operation. The whole interval compiler
+and its integration remain to be implemented and checked. No complete
+polynomial-in-log(M) six-cell implementation is claimed here, and no
+canonical subexponential result has been obtained.
 
 ## 5. Validation
 

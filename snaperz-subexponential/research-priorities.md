@@ -294,6 +294,23 @@ the bridge makes the tree-cut and particle descriptions interchangeable;
 new cut identities can be tested in either description without treating
 their two reversors as independent symmetries.
 
+## Constructive continuation: affine interval-orbit sums
+
+The [affine-weight extension](affine-interval-orbits.md) is now proved and
+implemented. Periodic weight transfers use arithmetic-progression sums;
+shared endpoint residues keep the live piece count within m+4s after s
+transfers. Coefficient bit lengths remain polynomial. The unchanged AHT
+pairing schedule then supplies polynomial total work in k,m,d,B,log N.
+The implementation includes the complete pairing algorithm and singleton
+marker selection, plus a coarse component filter for a requested orbit.
+
+Five tests check complete small single-pairing domains, 2000 arbitrary
+systems against explicit orbit sums, signed weights and residue folds.
+Large controls use a 5001-bit interval, gcd mergers, reflections and a
+500-stage Fibonacci rotation. The pending construction is the actual
+six-cell interval compiler and its paid integration; no growing-width
+canonical counting bound follows yet.
+
 ## Constructive continuation: one-parameter six-cell return section
 
 The [six-cell section](six-cell-arithmetic-section.md) replaces a growing
