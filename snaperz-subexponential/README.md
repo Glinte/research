@@ -202,6 +202,20 @@ identities. The requirement is arbitrary local schedules; a representation
 only of the prescribed full sweep, or nonlinear return arithmetic, remains
 outside this theorem. No growth assumption on p_n is used.
 
+The [two-sweep strengthening](sweep-tail-group.md) requires only the
+ordinary sweep A and the tail sweep P that omits the first gate. Their
+joint action is transitive and primitive at every width. A small-support
+first-gate power and the classical minimum-degree bound imply that this
+pair generates at least Alt(C_n) at every sufficiently large width.
+Thus any nonconstant shared linear encoding already needs c_n-1
+coordinates over every field; affine encodings need c_n-2. The audit
+certifies the full Catalan bound at widths 50 and 69 without period
+inputs. Five new tests and a [hashed audit](results/sweep-tail-group.json)
+check the fibre identities, composite block witnesses, and support bounds.
+This closes the shared linear A/P contract; it does not cover A alone,
+one fixed return schedule, nonlinear updates, or canonical-only algorithms.
+Do not extend this branch merely to classify exceptional small widths.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

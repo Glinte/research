@@ -344,6 +344,25 @@ must exploit its prescribed schedule, use nonlinear updates, or aggregate
 the return computation without maintaining this shared linear state.
 The canonical period and pulse-count problem remains open.
 
+The [two-sweep theorem](sweep-tail-group.md) now substantially weakens that
+linear-model contract: only the full sweep A and the tail sweep P are
+required as independent operators. Their joint group is primitive at
+every width and contains Alt(C_n) at every sufficiently large width.
+Consequently a nonconstant common linear encoding has dimension at least
+c_n-1 over every field, with the same exponential consequence for affine
+updates. This is a theorem about the actual two Snaperz operators and
+uses no assumption about p_n. It does not cover the pair A and the
+leading-one return F, nor does it cover only the prescribed canonical
+composition. Tail P must not be confused with the stopped sweep.
+
+Close this algebraic embedding branch here. Classifying the remaining
+small groups or sharpening the eventual threshold is not the next task.
+The primary target remains a nonlinear, schedule-specific transformation
+of a long return computation, with endpoint, clock, terminal parity, and
+constructor cost explicit. A tree coordinate change alone does not meet
+that target; an identity must reduce a hard canonical computation without
+traversing its long interior first.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

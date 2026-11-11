@@ -191,3 +191,31 @@ target remains a nonlinear or schedule-specific long-return reduction
 that preserves endpoint, elapsed time, and terminal-one parity and has
 a charged construction cost. Neither joint transitivity nor the group
 bound supplies such a reduction or proves exponential growth of p_n.
+
+## 6. Verification
+
+The [bounded audit](results/sweep-tail-group.json) checks the two section
+identities and joint transitivity through width 9, and all root-pair
+block closures through width 7, including composite widths. It contains
+618 primitivity pair checks and 390 independently replayed divisor
+witnesses through width 128. First-gate cycle tables through width 10
+check the support power and its upper bound independently of the
+primitivity implementation. The audit enumerates 32,662 state records
+in total, including repeated/lower-width domains; it performs no
+canonical-period traversal.
+
+Arithmetic certificates give D>=c_50-1, approximately 1.98*10^27, at
+width 50 and D>=c_69-1, approximately 3.37*10^38, at width 69. These
+are dimensions for the specified shared linear model, not pulse counts.
+At widths where neither sufficient certificate applies, the program
+returns an unknown bound rather than claiming the group is smaller.
+The all-width eventual result follows from Section 3, not these samples.
+
+Five new tests and the six existing gate-group tests pass:
+
+    python -m unittest test_sweep_tail_group test_gate_group
+    python sweep_tail_group_audit.py > results/sweep-tail-group.json
+
+The audit records hashes of the implementation, tests, proof, and reused
+sources. Jordan's theorem, the minimum-degree theorem, and the prime
+number theorem are mathematical inputs rather than computational tests.
