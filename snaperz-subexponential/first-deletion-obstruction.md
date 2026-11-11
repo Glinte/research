@@ -244,3 +244,12 @@ python -m unittest test_first_deletion_obstruction test_binary_power_rank test_b
 The original subexponential counting problem remains open. The next
 first-deletion attempt needs a genuine canonical/erodible restriction
 or an algebraic evaluator that retains the nonlinear implicit structure.
+
+The subsequent [reverse-erasure construction](erodible-power-obstruction.md)
+proves a deterministic fixed-power bound already inside c=chi=eta=0,
+using two erodible completions instead of this guard. For first-deletion
+endpoints, it currently supplies finite certificates through width 58;
+all-r injectivity of the normalized output pairs remains unproved.
+Thus the erodible stopping-event question is still open despite the new
+fixed-power theorem. The guards above cannot be assumed to preserve its
+erodible witnesses.

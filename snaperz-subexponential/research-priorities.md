@@ -63,6 +63,18 @@ remove the exponential representation bounds.
 In particular, some guarded inputs have a shielded core, so do not apply
 this bound to the saved canonical-derived waits without a further proof.
 
+A new [reverse-erasure construction](erodible-power-obstruction.md)
+supplies a more precise next proof target. It gives two fixed completions
+of each encoded prefix, both erodible with chi=eta=0. Unlike the earlier
+guard, it carries an erodibility certificate through every construction
+step. For fixed powers it already proves an exponential deterministic
+transducer bound on this restricted domain. For first-deletion endpoints,
+removing each output pair's common prefix gives 2^r distinct normalized
+pairs through r=12; these are finite certificates only. Prove all-r
+injectivity of those pairs, or find its failure, before claiming the
+stopping-event extension. Common prefixes vary and can contain zeros,
+so the fixed-power proof's all-one-prefix argument cannot be reused.
+
 The [terminal-observation experiment](terminal-observation.md) also shows
 why erodibility alone is not a sufficient state summary. A conjectured
 injective terminal-history factor passes through width eleven but fails
@@ -191,12 +203,23 @@ with arbitrary emission delay and terminal outputs. The proof constructs
 2^k distinguishable equal-length prefixes with two common valid completions;
 it does not infer exponential growth from finite minimized-machine counts.
 
+The [erodible-domain extension](erodible-power-obstruction.md) now proves
+at least 2^r states for 5r+9<=k<=8r+16 and n>=4r+10, with all inputs
+satisfying c=chi=eta=0. Taking the largest power of two k<=n gives a bound
+of at least 2^(n/10-3). This applies at an actual repeated-squaring stage.
+The witnesses have polynomial constructors and two common erodible
+completions. Their encoded prefixes have linear erasure time, but no such
+bound is claimed for the completed inputs. This strengthens deterministic
+power compilation only; neither the first-event nor spatial-rank bound
+has yet been extended to erodible inputs at all widths.
+
 Stop trying to flatten the binary cascade into a small universal state
 table: repeated squaring already hits exponential size at k=Theta(n).
 The implicit k-layer cascade is small, and its direct evaluation at these
 times is polynomial. A surviving composition proposal must exploit that
 implicit form algebraically, change coordinates, or specialize to a proved
-canonical domain. The new theorem does not bound canonical periods or
+smaller domain covering the actual jobs. Erodibility and the known colors
+alone do not suffice for small deterministic power tables. These theorems do not bound canonical periods or
 exclude aggregate-only counting. A constant-size one-step machine alone
 does not provide the long-time mechanism the objective requires.
 

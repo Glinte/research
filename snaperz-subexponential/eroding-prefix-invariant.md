@@ -194,6 +194,14 @@ subexponential counter that first enumerates this entire refined domain.
 Symbolic membership, further invariants, a smaller canonical restriction,
 and aggregate-only counting are not excluded.
 
+The later [power-transducer theorem](erodible-power-obstruction.md) goes
+beyond enumeration size. A different reverse-erasure family gives two
+common erodible completions for every encoded prefix and proves that
+exact deterministic power tables need exponentially many states even
+inside c=chi=eta=0. The proof allows arbitrary output delays and reaches
+dyadic exponents of linear size. This still does not exclude implicit
+composition or a smaller domain proved sufficient for the actual counter.
+
 ## 7. What was checked and what remains
 
 The [classifier](eroding_prefix.py) follows the exact G functional graph,

@@ -17,6 +17,15 @@ unknown growth of the canonical period. It is **not** a general counting
 lower bound: the k-machine cascade itself remains an O(k)-size implicit
 circuit, and canonical-only algorithms are outside the theorem.
 
+The [erodible-domain follow-up](erodible-power-obstruction.md) now proves
+an exponential deterministic state bound even when c=chi=eta=0 is
+promised. For 5r+9<=k<=8r+16 and n>=4r+10 it needs at least 2^r states.
+At the largest dyadic power k<=n this is at least 2^(n/10-3), directly
+covering a repeated-squaring stage. Its reverse-erasure witnesses avoid
+the nonerodible guards, and still permit arbitrary delayed emissions.
+This does not extend the spatial-rank or stopping-event theorem below
+to the erodible domain.
+
 The [spatial-rank follow-up](binary-power-rank.md) extends the obstruction
 to exact linear compression of the powered input/output relation. At
 n>=8k+2 it constructs a Catalan-only identity submatrix of size
