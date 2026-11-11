@@ -15,6 +15,12 @@ delegation alone. A supplied algebraic long-time rule, sufficiently large
 proved cache reuse, or a different counting mechanism would be needed.
 No exponential growth assumption about the canonical period is made.
 
+The later [surplus-prefix implementation](surplus_silence_counting.py)
+removes the requirement that a cut be balanced. Its exact extension and
+section-marker counting argument are given below. This enlarges the
+opportunities for memoization; it does not remove clock conservation or
+establish an asymptotic bound on the number of different prefix queries.
+
 There is also an exact scalar fibre rule covering many section targets.
 At width 50 it proves 71669 of 71672 clocks, but the three exceptions
 account for 296356 of 439822 physical sweeps. High query coverage does
@@ -215,3 +221,80 @@ The next useful target is a proved unbounded-time scalar or endpoint
 rule on the saved expensive queries, or an aggregate method that avoids
 their individual evaluation. Repeating the same prefix delegation with
 larger local catalogues has no demonstrated asymptotic mechanism.
+
+## 6. Exact extension to surplus prefixes and deficient suffixes
+
+The balanced hypothesis in (2) is unnecessary. Let u and v be any
+nonempty nonnegative words, with u_last=0. The inverse boundary gate
+still does nothing, so
+
+    I(u||v)=I(u)||I(v).
+
+If d is the first positive time with `(I^d u)_last>0`, this remains true
+through and including time d. The event must test **positive**, not
+equal to one: an unbalanced prefix may end with several units. If no
+such event exists, the identity holds forever. A caller with a finite
+horizon only needs the identity up to that horizon.
+
+The [generalized counter](surplus_silence_counting.py) chooses zero cuts
+before suffixes of width at most b and mass at most B. It enumerates
+only encountered complete suffix cycles, then recurses on the prefix
+up to the earlier of its first positive terminal event and the suffix's
+first positive terminal event. Arbitrary nonnegative fixed-mass words
+are permuted by each inverse gate, so these cycles are well-defined even
+outside the Catalan domain. The table can contain at most
+
+    sum_(j=1)^b binomial(B+j,j) = binomial(B+b+1,b)-1
+
+states. Taking B=b gives O(4^b) states, hence polynomial catalogue size
+for b=O(log n). This counts all weak compositions of mass at most B,
+not only balanced Catalan suffixes. Constructor sweeps, stored
+coordinates, recursive calls, input checks, and cut searches are charged.
+
+For a finite-event input, an unlimited recursive prefix request remains
+finite. Such a request occurs only when the standalone suffix has no
+positive terminal event. If the prefix were silent forever too, the
+boundary would remain inert forever and the whole state would have no
+event, contradicting the caller's promise. Bounded requests need no
+erodibility assumption. An explicit work cap reports failure without
+claiming an event time or count.
+
+### The return marker must change
+
+An unbalanced jump can pass through R_n: its suffix may be all zero
+throughout the interval. The balanced-cut root-exclusion argument no
+longer applies. Instead, start at the known canonical state `M=1^n`,
+which equals `A^(n-1) R_n`, and repeatedly request the next positive
+terminal event. Every interval has terminal zero strictly before its
+endpoint, so it cannot hide M. The first observed return to M is the
+primitive period p.
+
+For even p, the physical midpoint is reached from M after
+
+    t_mid = (n-1+p/2) mod p
+
+inverse sweeps. A bounded replay supplies its terminal bit epsilon.
+Odd periods use epsilon=0. Thus the same exact pulse formula is recovered,
+including cases where t_mid=0. No period is supplied to the constructor;
+the formula is used only after the first section-marker return is found.
+
+The elapsed-work ledger remains
+
+    literal sweeps + reused cached clock = p + t_mid,
+
+with the midpoint term zero for odd p and catalogue construction extra.
+Without memoization every unit of physical elapsed time is still
+represented by one literal leaf sweep, possibly at a smaller width.
+Allowing surplus prefixes alone does not bypass this obstruction. Any
+improvement must come from reusable exact prefix events or a new
+analytic leaf. No bound on event-cache size or subexponential total
+work is proved by the small suffix-catalogue bound.
+
+Five tests independently check all bounded events on small arbitrary
+nonnegative words, the unbalanced boundary identity, complete canonical
+counts through width eighteen, the shifted midpoint, positive-versus-one
+events, cold-cache clock accounting, and budget failure.
+
+```sh
+python -m unittest test_surplus_silence_counting
+```
