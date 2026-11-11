@@ -1,0 +1,286 @@
+{
+  "finite_erodible_certificate": {
+    "states": 196,
+    "terminal_states": 73,
+    "marginals_checked": 105,
+    "width": 14,
+    "true_period": 198,
+    "true_terminal_states": 12,
+    "removed": 165,
+    "added": 163,
+    "canonical_states_retained": 33,
+    "all_states_erodible": true,
+    "erasure_verification_work": {
+      "stored_states": 422,
+      "literal_sweeps": 421,
+      "literal_gate_evaluations": 4883
+    }
+  },
+  "finite_erodible_parity_certificate": {
+    "states": 126,
+    "terminal_states": 44,
+    "marginals_checked": 105,
+    "width": 14,
+    "true_period": 198,
+    "true_terminal_states": 12,
+    "true_epsilon": 0,
+    "false_epsilon": 0,
+    "removed": 145,
+    "added_arc_states": 47,
+    "added_cycle_states": 26,
+    "added_cycle_terminal_states": 3,
+    "raw_count": 100,
+    "raw_terminal_states": 41,
+    "canonical_states_retained": 53,
+    "all_states_erodible": true,
+    "erasure_verification_work": {
+      "stored_states": 307,
+      "literal_sweeps": 306,
+      "literal_gate_evaluations": 3396
+    }
+  },
+  "base_certificate": {
+    "states": 288,
+    "terminal_states": 2,
+    "marginals_checked": 136,
+    "width": 16,
+    "true_period": 466,
+    "true_terminal_states": 2,
+    "removed": 268,
+    "added": 90,
+    "auxiliary_cycle_periods": [
+      28,
+      328
+    ],
+    "auxiliary_erasure_core": 16,
+    "independent_sweeps": 435
+  },
+  "lift_replays": [
+    {
+      "width": 16,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 0,
+      "marginals_checked": 136,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 17,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 178,
+      "marginals_checked": 153,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 18,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 89,
+      "marginals_checked": 171,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 32,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 0,
+      "marginals_checked": 528,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 33,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 178,
+      "marginals_checked": 561,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 34,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 89,
+      "marginals_checked": 595,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 48,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 0,
+      "marginals_checked": 1176,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 49,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 178,
+      "marginals_checked": 1225,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 50,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 89,
+      "marginals_checked": 1275,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 64,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 0,
+      "marginals_checked": 2080,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 65,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 178,
+      "marginals_checked": 2145,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 66,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 89,
+      "marginals_checked": 2211,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 128,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 0,
+      "marginals_checked": 8256,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 129,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 178,
+      "marginals_checked": 8385,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 130,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 89,
+      "marginals_checked": 8515,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 1024,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 0,
+      "marginals_checked": 524800,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 1025,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 178,
+      "marginals_checked": 525825,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    },
+    {
+      "width": 1026,
+      "removed": 268,
+      "added": 90,
+      "count_deficit": 178,
+      "terminal_deficit": 89,
+      "marginals_checked": 526851,
+      "canonical_history_sweeps": 435,
+      "modification_edge_sweeps": 358
+    }
+  ],
+  "complete_root_controls": [
+    {
+      "width": 32,
+      "true_period": 6590,
+      "false_count": 6412,
+      "true_terminal_count": 258,
+      "false_terminal_count": 258,
+      "true_epsilon": 0,
+      "false_epsilon": 0,
+      "removed_canonical_states": 268,
+      "added_canonical_states": 0,
+      "literal_root_sweeps": 6590,
+      "literal_root_gates": 204290,
+      "stored_root_cycle": false
+    },
+    {
+      "width": 50,
+      "true_period": 439822,
+      "false_count": 439644,
+      "true_terminal_count": 71672,
+      "false_terminal_count": 71583,
+      "true_epsilon": 0,
+      "false_epsilon": 1,
+      "removed_canonical_states": 268,
+      "added_canonical_states": 0,
+      "literal_root_sweeps": 439822,
+      "literal_root_gates": 21551278,
+      "stored_root_cycle": false
+    }
+  ],
+  "scope": [
+    "infinite family: Boolean sets on the full Catalan domain",
+    "infinite family includes nonerodible added states",
+    "erodible Boolean counterexample proved only at width fourteen",
+    "Boolean occupations restricted to the canonical orbit remain open",
+    "no period-growth assumption or optimizer output used in proof"
+  ],
+  "source_sha256": {
+    "boolean_pair_obstruction.py": "3e2309a8bfc3dfbf7f2af48688e151742e2fb8d34df716fbb0b63b5b83c1539b",
+    "boolean_pair_audit.py": "ecb199fb949d2fa584f9fa4d2f8a0705f9bf23368392c751377ec65e945e886f",
+    "pair_marginal_obstruction.py": "ed52d2a6c6fd0a406df05119b86a910c1348d3b61c32db2d352ec243ba82731a",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "eroding_prefix.py": "62397b30a39195d6c17b882dcf4582e90592a86c51e3961c79085cc13319cd8e",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}
