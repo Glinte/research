@@ -185,10 +185,35 @@ this matrix, but its accepted lists are correspondingly large.
 
 ## Verification and next target
 
-The companion audit will check exact ranks over the rationals and small
-finite fields, nonsymmetric sound matrices, balanced hash equality cases,
-dependent chains, and exact collision probabilities. Physical witnesses
-come from the independently audited combined-promise construction.
+[relaxed_power_filters.py](relaxed_power_filters.py) checks exact ranks
+over the rationals and characteristics 2, 3, and 5. The
+[saved audit](results/relaxed-power-filter-tradeoff.json) covers every
+sound Boolean matrix of sizes one through four (4165 matrices), another
+54 nonsymmetric matrices, and 20 balanced-hash equality cases. It makes
+16972 exact rank calculations, loading 314508 matrix entries and
+performing 190583 elimination entry updates. These are audit work
+counters, not claimed bit-operation bounds.
+
+Exact hash collision checks enumerate 70510 row matrices at widths at
+most four, including 23132 full-rank maps and 345122 nonzero-difference
+checks. Symbolic controls at label widths 128 and 1024 enumerate no
+labels. In particular, repeating eight independent tests 128 times
+leaves dimension 256 and 2^120 candidates among 2^128 labels; using 64
+independent tests gives dimension and candidate count both 2^64.
+
+The physical control reconstructs four combined-promise witnesses at
+width 1403 and power 927, verifies their section ancestry and full
+powered outputs, and checks all sixteen cross-pairs. The ledger records
+455292 constructor inverse gates, 482916 prefix-erasure gates, and
+5198616 physical power gates. The hashes act on these supplied labels,
+not on arbitrary physical inputs. Tests additionally check field-dependent
+rank, uneven row budgets, dependent chains, and randomized mixtures with
+nonconstant dimensions.
+
+```sh
+python relaxed_power_filters.py results/relaxed-power-filter-tradeoff.json
+python -m unittest test_relaxed_power_filters test_filtered_power_rank
+```
 
 The remaining productive filter target is an efficiently countable
 canonical set, or a symbolic method that handles many surviving endpoints

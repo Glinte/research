@@ -1,0 +1,1771 @@
+{
+  "theorem": "On N combined-promise power witnesses, every sound Boolean spatial filter of real dimension D has D*average_survivors>=N; over any field D*(2*average_survivors-1)>=N",
+  "exhaustive_controls": [
+    {
+      "size": 1,
+      "sound_matrices_checked": 1,
+      "rational_rank_histogram": {
+        "1": 1
+      },
+      "tight_real_bound_count": 1
+    },
+    {
+      "size": 2,
+      "sound_matrices_checked": 4,
+      "rational_rank_histogram": {
+        "1": 1,
+        "2": 3
+      },
+      "tight_real_bound_count": 2
+    },
+    {
+      "size": 3,
+      "sound_matrices_checked": 64,
+      "rational_rank_histogram": {
+        "1": 1,
+        "2": 27,
+        "3": 36
+      },
+      "tight_real_bound_count": 2
+    },
+    {
+      "size": 4,
+      "sound_matrices_checked": 4096,
+      "rational_rank_histogram": {
+        "1": 1,
+        "2": 153,
+        "3": 1950,
+        "4": 1992
+      },
+      "tight_real_bound_count": 5
+    }
+  ],
+  "nonsymmetric_random_controls": [
+    {
+      "size": 6,
+      "accepted_pairs": 10,
+      "false_positive_pairs": 4,
+      "average_survivors": [
+        5,
+        3
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 10,
+      "false_positive_pairs": 4,
+      "average_survivors": [
+        5,
+        3
+      ],
+      "maximum_survivors": 3,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 9,
+      "false_positive_pairs": 3,
+      "average_survivors": [
+        3,
+        2
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 12,
+      "false_positive_pairs": 6,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 3,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 12,
+      "false_positive_pairs": 6,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 3,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 10,
+      "false_positive_pairs": 4,
+      "average_survivors": [
+        5,
+        3
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 20,
+      "false_positive_pairs": 14,
+      "average_survivors": [
+        10,
+        3
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 5,
+      "finite_field_ranks": {
+        "2": 5,
+        "3": 5,
+        "5": 5
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 18,
+      "false_positive_pairs": 12,
+      "average_survivors": [
+        3,
+        1
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 5,
+      "finite_field_ranks": {
+        "2": 5,
+        "3": 5,
+        "5": 5
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 15,
+      "false_positive_pairs": 9,
+      "average_survivors": [
+        5,
+        2
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 5,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 22,
+      "false_positive_pairs": 16,
+      "average_survivors": [
+        11,
+        3
+      ],
+      "maximum_survivors": 5,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 21,
+      "false_positive_pairs": 15,
+      "average_survivors": [
+        7,
+        2
+      ],
+      "maximum_survivors": 5,
+      "rational_rank": 5,
+      "finite_field_ranks": {
+        "2": 5,
+        "3": 5,
+        "5": 5
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 16,
+      "false_positive_pairs": 10,
+      "average_survivors": [
+        8,
+        3
+      ],
+      "maximum_survivors": 5,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 31,
+      "false_positive_pairs": 25,
+      "average_survivors": [
+        31,
+        6
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 4,
+      "finite_field_ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 36,
+      "false_positive_pairs": 30,
+      "average_survivors": [
+        6,
+        1
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 1,
+      "finite_field_ranks": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 33,
+      "false_positive_pairs": 27,
+      "average_survivors": [
+        11,
+        2
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 3,
+      "finite_field_ranks": {
+        "2": 3,
+        "3": 3,
+        "5": 3
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 30,
+      "false_positive_pairs": 24,
+      "average_survivors": [
+        5,
+        1
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 4,
+      "finite_field_ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 33,
+      "false_positive_pairs": 27,
+      "average_survivors": [
+        11,
+        2
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 3,
+      "finite_field_ranks": {
+        "2": 3,
+        "3": 3,
+        "5": 3
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 6,
+      "accepted_pairs": 35,
+      "false_positive_pairs": 29,
+      "average_survivors": [
+        35,
+        6
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 2,
+      "finite_field_ranks": {
+        "2": 2,
+        "3": 2,
+        "5": 2
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 19,
+      "false_positive_pairs": 10,
+      "average_survivors": [
+        19,
+        9
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 20,
+      "false_positive_pairs": 11,
+      "average_survivors": [
+        20,
+        9
+      ],
+      "maximum_survivors": 5,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 13,
+      "false_positive_pairs": 4,
+      "average_survivors": [
+        13,
+        9
+      ],
+      "maximum_survivors": 3,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 13,
+      "false_positive_pairs": 4,
+      "average_survivors": [
+        13,
+        9
+      ],
+      "maximum_survivors": 3,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 9,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 23,
+      "false_positive_pairs": 14,
+      "average_survivors": [
+        23,
+        9
+      ],
+      "maximum_survivors": 5,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 9,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 17,
+      "false_positive_pairs": 8,
+      "average_survivors": [
+        17,
+        9
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 9,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 37,
+      "false_positive_pairs": 28,
+      "average_survivors": [
+        37,
+        9
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 29,
+      "false_positive_pairs": 20,
+      "average_survivors": [
+        29,
+        9
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 39,
+      "false_positive_pairs": 30,
+      "average_survivors": [
+        13,
+        3
+      ],
+      "maximum_survivors": 7,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 35,
+      "false_positive_pairs": 26,
+      "average_survivors": [
+        35,
+        9
+      ],
+      "maximum_survivors": 7,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 31,
+      "false_positive_pairs": 22,
+      "average_survivors": [
+        31,
+        9
+      ],
+      "maximum_survivors": 6,
+      "rational_rank": 9,
+      "finite_field_ranks": {
+        "2": 9,
+        "3": 9,
+        "5": 9
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 45,
+      "false_positive_pairs": 36,
+      "average_survivors": [
+        5,
+        1
+      ],
+      "maximum_survivors": 7,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 7,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 77,
+      "false_positive_pairs": 68,
+      "average_survivors": [
+        77,
+        9
+      ],
+      "maximum_survivors": 9,
+      "rational_rank": 4,
+      "finite_field_ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 73,
+      "false_positive_pairs": 64,
+      "average_survivors": [
+        73,
+        9
+      ],
+      "maximum_survivors": 9,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 72,
+      "false_positive_pairs": 63,
+      "average_survivors": [
+        8,
+        1
+      ],
+      "maximum_survivors": 9,
+      "rational_rank": 5,
+      "finite_field_ranks": {
+        "2": 5,
+        "3": 5,
+        "5": 5
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 72,
+      "false_positive_pairs": 63,
+      "average_survivors": [
+        8,
+        1
+      ],
+      "maximum_survivors": 9,
+      "rational_rank": 5,
+      "finite_field_ranks": {
+        "2": 5,
+        "3": 5,
+        "5": 5
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 69,
+      "false_positive_pairs": 60,
+      "average_survivors": [
+        23,
+        3
+      ],
+      "maximum_survivors": 9,
+      "rational_rank": 7,
+      "finite_field_ranks": {
+        "2": 7,
+        "3": 7,
+        "5": 7
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 9,
+      "accepted_pairs": 71,
+      "false_positive_pairs": 62,
+      "average_survivors": [
+        71,
+        9
+      ],
+      "maximum_survivors": 9,
+      "rational_rank": 6,
+      "finite_field_ranks": {
+        "2": 6,
+        "3": 6,
+        "5": 6
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 30,
+      "false_positive_pairs": 18,
+      "average_survivors": [
+        5,
+        2
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 11,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 11,
+        "5": 11
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 30,
+      "false_positive_pairs": 18,
+      "average_survivors": [
+        5,
+        2
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 12,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 24,
+      "false_positive_pairs": 12,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 3,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 12,
+        "3": 12,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 24,
+      "false_positive_pairs": 12,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 3,
+      "rational_rank": 11,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 11,
+        "5": 11
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 32,
+      "false_positive_pairs": 20,
+      "average_survivors": [
+        8,
+        3
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 10,
+      "finite_field_ranks": {
+        "2": 10,
+        "3": 10,
+        "5": 10
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 32,
+      "false_positive_pairs": 20,
+      "average_survivors": [
+        8,
+        3
+      ],
+      "maximum_survivors": 5,
+      "rational_rank": 11,
+      "finite_field_ranks": {
+        "2": 10,
+        "3": 11,
+        "5": 11
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 65,
+      "false_positive_pairs": 53,
+      "average_survivors": [
+        65,
+        12
+      ],
+      "maximum_survivors": 8,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 12,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 56,
+      "false_positive_pairs": 44,
+      "average_survivors": [
+        14,
+        3
+      ],
+      "maximum_survivors": 7,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 11,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 65,
+      "false_positive_pairs": 53,
+      "average_survivors": [
+        65,
+        12
+      ],
+      "maximum_survivors": 8,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 11,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 64,
+      "false_positive_pairs": 52,
+      "average_survivors": [
+        16,
+        3
+      ],
+      "maximum_survivors": 8,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 12,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 63,
+      "false_positive_pairs": 51,
+      "average_survivors": [
+        21,
+        4
+      ],
+      "maximum_survivors": 9,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 11,
+        "3": 11,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 61,
+      "false_positive_pairs": 49,
+      "average_survivors": [
+        61,
+        12
+      ],
+      "maximum_survivors": 8,
+      "rational_rank": 12,
+      "finite_field_ranks": {
+        "2": 12,
+        "3": 11,
+        "5": 12
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 126,
+      "false_positive_pairs": 114,
+      "average_survivors": [
+        21,
+        2
+      ],
+      "maximum_survivors": 12,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 129,
+      "false_positive_pairs": 117,
+      "average_survivors": [
+        43,
+        4
+      ],
+      "maximum_survivors": 12,
+      "rational_rank": 11,
+      "finite_field_ranks": {
+        "2": 10,
+        "3": 11,
+        "5": 11
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 125,
+      "false_positive_pairs": 113,
+      "average_survivors": [
+        125,
+        12
+      ],
+      "maximum_survivors": 11,
+      "rational_rank": 11,
+      "finite_field_ranks": {
+        "2": 10,
+        "3": 10,
+        "5": 11
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 132,
+      "false_positive_pairs": 120,
+      "average_survivors": [
+        11,
+        1
+      ],
+      "maximum_survivors": 12,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 125,
+      "false_positive_pairs": 113,
+      "average_survivors": [
+        125,
+        12
+      ],
+      "maximum_survivors": 12,
+      "rational_rank": 10,
+      "finite_field_ranks": {
+        "2": 10,
+        "3": 10,
+        "5": 10
+      },
+      "real_bound_is_tight": false
+    },
+    {
+      "size": 12,
+      "accepted_pairs": 130,
+      "false_positive_pairs": 118,
+      "average_survivors": [
+        65,
+        6
+      ],
+      "maximum_survivors": 12,
+      "rational_rank": 7,
+      "finite_field_ranks": {
+        "2": 7,
+        "3": 7,
+        "5": 7
+      },
+      "real_bound_is_tight": false
+    }
+  ],
+  "tight_hash_controls": [
+    {
+      "bits": 1,
+      "row_masks": [],
+      "size": 2,
+      "accepted_pairs": 4,
+      "false_positive_pairs": 2,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 1,
+      "finite_field_ranks": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 1,
+      "row_masks": [
+        1
+      ],
+      "size": 2,
+      "accepted_pairs": 2,
+      "false_positive_pairs": 0,
+      "average_survivors": [
+        1,
+        1
+      ],
+      "maximum_survivors": 1,
+      "rational_rank": 2,
+      "finite_field_ranks": {
+        "2": 2,
+        "3": 2,
+        "5": 2
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 2,
+      "row_masks": [],
+      "size": 4,
+      "accepted_pairs": 16,
+      "false_positive_pairs": 12,
+      "average_survivors": [
+        4,
+        1
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 1,
+      "finite_field_ranks": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 2,
+      "row_masks": [
+        1
+      ],
+      "size": 4,
+      "accepted_pairs": 8,
+      "false_positive_pairs": 4,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 2,
+      "finite_field_ranks": {
+        "2": 2,
+        "3": 2,
+        "5": 2
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 2,
+      "row_masks": [
+        1,
+        2
+      ],
+      "size": 4,
+      "accepted_pairs": 4,
+      "false_positive_pairs": 0,
+      "average_survivors": [
+        1,
+        1
+      ],
+      "maximum_survivors": 1,
+      "rational_rank": 4,
+      "finite_field_ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 3,
+      "row_masks": [],
+      "size": 8,
+      "accepted_pairs": 64,
+      "false_positive_pairs": 56,
+      "average_survivors": [
+        8,
+        1
+      ],
+      "maximum_survivors": 8,
+      "rational_rank": 1,
+      "finite_field_ranks": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 3,
+      "row_masks": [
+        1
+      ],
+      "size": 8,
+      "accepted_pairs": 32,
+      "false_positive_pairs": 24,
+      "average_survivors": [
+        4,
+        1
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 2,
+      "finite_field_ranks": {
+        "2": 2,
+        "3": 2,
+        "5": 2
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 3,
+      "row_masks": [
+        1,
+        2
+      ],
+      "size": 8,
+      "accepted_pairs": 16,
+      "false_positive_pairs": 8,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 4,
+      "finite_field_ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 3,
+      "row_masks": [
+        1,
+        2,
+        4
+      ],
+      "size": 8,
+      "accepted_pairs": 8,
+      "false_positive_pairs": 0,
+      "average_survivors": [
+        1,
+        1
+      ],
+      "maximum_survivors": 1,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 4,
+      "row_masks": [],
+      "size": 16,
+      "accepted_pairs": 256,
+      "false_positive_pairs": 240,
+      "average_survivors": [
+        16,
+        1
+      ],
+      "maximum_survivors": 16,
+      "rational_rank": 1,
+      "finite_field_ranks": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 4,
+      "row_masks": [
+        1
+      ],
+      "size": 16,
+      "accepted_pairs": 128,
+      "false_positive_pairs": 112,
+      "average_survivors": [
+        8,
+        1
+      ],
+      "maximum_survivors": 8,
+      "rational_rank": 2,
+      "finite_field_ranks": {
+        "2": 2,
+        "3": 2,
+        "5": 2
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 4,
+      "row_masks": [
+        1,
+        2
+      ],
+      "size": 16,
+      "accepted_pairs": 64,
+      "false_positive_pairs": 48,
+      "average_survivors": [
+        4,
+        1
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 4,
+      "finite_field_ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 4,
+      "row_masks": [
+        1,
+        2,
+        4
+      ],
+      "size": 16,
+      "accepted_pairs": 32,
+      "false_positive_pairs": 16,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 4,
+      "row_masks": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "size": 16,
+      "accepted_pairs": 16,
+      "false_positive_pairs": 0,
+      "average_survivors": [
+        1,
+        1
+      ],
+      "maximum_survivors": 1,
+      "rational_rank": 16,
+      "finite_field_ranks": {
+        "2": 16,
+        "3": 16,
+        "5": 16
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 5,
+      "row_masks": [],
+      "size": 32,
+      "accepted_pairs": 1024,
+      "false_positive_pairs": 992,
+      "average_survivors": [
+        32,
+        1
+      ],
+      "maximum_survivors": 32,
+      "rational_rank": 1,
+      "finite_field_ranks": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 5,
+      "row_masks": [
+        1
+      ],
+      "size": 32,
+      "accepted_pairs": 512,
+      "false_positive_pairs": 480,
+      "average_survivors": [
+        16,
+        1
+      ],
+      "maximum_survivors": 16,
+      "rational_rank": 2,
+      "finite_field_ranks": {
+        "2": 2,
+        "3": 2,
+        "5": 2
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 5,
+      "row_masks": [
+        1,
+        2
+      ],
+      "size": 32,
+      "accepted_pairs": 256,
+      "false_positive_pairs": 224,
+      "average_survivors": [
+        8,
+        1
+      ],
+      "maximum_survivors": 8,
+      "rational_rank": 4,
+      "finite_field_ranks": {
+        "2": 4,
+        "3": 4,
+        "5": 4
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 5,
+      "row_masks": [
+        1,
+        2,
+        4
+      ],
+      "size": 32,
+      "accepted_pairs": 128,
+      "false_positive_pairs": 96,
+      "average_survivors": [
+        4,
+        1
+      ],
+      "maximum_survivors": 4,
+      "rational_rank": 8,
+      "finite_field_ranks": {
+        "2": 8,
+        "3": 8,
+        "5": 8
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 5,
+      "row_masks": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "size": 32,
+      "accepted_pairs": 64,
+      "false_positive_pairs": 32,
+      "average_survivors": [
+        2,
+        1
+      ],
+      "maximum_survivors": 2,
+      "rational_rank": 16,
+      "finite_field_ranks": {
+        "2": 16,
+        "3": 16,
+        "5": 16
+      },
+      "real_bound_is_tight": true
+    },
+    {
+      "bits": 5,
+      "row_masks": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "size": 32,
+      "accepted_pairs": 32,
+      "false_positive_pairs": 0,
+      "average_survivors": [
+        1,
+        1
+      ],
+      "maximum_survivors": 1,
+      "rational_rank": 32,
+      "finite_field_ranks": {
+        "2": 32,
+        "3": 32,
+        "5": 32
+      },
+      "real_bound_is_tight": true
+    }
+  ],
+  "collision_probability_controls": [
+    {
+      "bits": 1,
+      "output_bits": 1,
+      "row_matrices_tested": 2,
+      "full_rank_maps": 1,
+      "nonzero_difference_checks": 1,
+      "collision_probability": [
+        0,
+        1
+      ],
+      "collision_counts": [
+        0
+      ]
+    },
+    {
+      "bits": 2,
+      "output_bits": 1,
+      "row_matrices_tested": 4,
+      "full_rank_maps": 3,
+      "nonzero_difference_checks": 9,
+      "collision_probability": [
+        1,
+        3
+      ],
+      "collision_counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bits": 2,
+      "output_bits": 2,
+      "row_matrices_tested": 16,
+      "full_rank_maps": 6,
+      "nonzero_difference_checks": 18,
+      "collision_probability": [
+        0,
+        1
+      ],
+      "collision_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "bits": 3,
+      "output_bits": 1,
+      "row_matrices_tested": 8,
+      "full_rank_maps": 7,
+      "nonzero_difference_checks": 49,
+      "collision_probability": [
+        3,
+        7
+      ],
+      "collision_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "bits": 3,
+      "output_bits": 2,
+      "row_matrices_tested": 64,
+      "full_rank_maps": 42,
+      "nonzero_difference_checks": 294,
+      "collision_probability": [
+        1,
+        7
+      ],
+      "collision_counts": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "bits": 3,
+      "output_bits": 3,
+      "row_matrices_tested": 512,
+      "full_rank_maps": 168,
+      "nonzero_difference_checks": 1176,
+      "collision_probability": [
+        0,
+        1
+      ],
+      "collision_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "bits": 4,
+      "output_bits": 1,
+      "row_matrices_tested": 16,
+      "full_rank_maps": 15,
+      "nonzero_difference_checks": 225,
+      "collision_probability": [
+        7,
+        15
+      ],
+      "collision_counts": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "bits": 4,
+      "output_bits": 2,
+      "row_matrices_tested": 256,
+      "full_rank_maps": 210,
+      "nonzero_difference_checks": 3150,
+      "collision_probability": [
+        1,
+        5
+      ],
+      "collision_counts": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "bits": 4,
+      "output_bits": 3,
+      "row_matrices_tested": 4096,
+      "full_rank_maps": 2520,
+      "nonzero_difference_checks": 37800,
+      "collision_probability": [
+        1,
+        15
+      ],
+      "collision_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ]
+    },
+    {
+      "bits": 4,
+      "output_bits": 4,
+      "row_matrices_tested": 65536,
+      "full_rank_maps": 20160,
+      "nonzero_difference_checks": 302400,
+      "collision_probability": [
+        0,
+        1
+      ],
+      "collision_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "large_symbolic_controls": [
+    {
+      "bits": 128,
+      "row_tests": 8,
+      "independent_tests": 8,
+      "labels": "340282366920938463463374607431768211456",
+      "represented_dimension": "256",
+      "survivors_per_label": "1329227995784915872903807060280344576",
+      "false_positive_pairs": "452312848583266388373324160190187139711553510679219989815756580099142451200",
+      "dimension_times_survivors": "340282366920938463463374607431768211456",
+      "explicit_label_enumeration": false
+    },
+    {
+      "bits": 128,
+      "row_tests": 1024,
+      "independent_tests": 8,
+      "labels": "340282366920938463463374607431768211456",
+      "represented_dimension": "256",
+      "survivors_per_label": "1329227995784915872903807060280344576",
+      "false_positive_pairs": "452312848583266388373324160190187139711553510679219989815756580099142451200",
+      "dimension_times_survivors": "340282366920938463463374607431768211456",
+      "explicit_label_enumeration": false
+    },
+    {
+      "bits": 128,
+      "row_tests": 64,
+      "independent_tests": 64,
+      "labels": "340282366920938463463374607431768211456",
+      "represented_dimension": "18446744073709551616",
+      "survivors_per_label": "18446744073709551616",
+      "false_positive_pairs": "6277101735386680763495507056286727952638980837032266301440",
+      "dimension_times_survivors": "340282366920938463463374607431768211456",
+      "explicit_label_enumeration": false
+    },
+    {
+      "bits": 1024,
+      "row_tests": 1016,
+      "independent_tests": 16,
+      "labels": "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+      "represented_dimension": "65536",
+      "survivors_per_label": "2743062034396844341627968125593604635037196317966166035056000994228098690879836473582587849768181396806642362668936055872479091931372323951612051859122835149807249350355003132267795098895967012320756270631179897595796976964454084495146379250195728106130226298287754794921070036903071843030324651025760256",
+      "false_positive_pairs": "493118378773666493236005808848113280646424906459281677736363913383860094282041792193560812553755393427867400526762359916597283312232832658311281622107670335702985799671951234310153163915857728680359766210694390385082889078409114931668672093787783362893396695740300064741326536430985501229973638902647863368843881298156659080900733588128846363160434674667754623208068953035925058035237738784293957390806525216646734199017742459581788057414152133379432422251237060696875948985693010589338582068830980087164828410914896108367963856089868139096769909099359475680611174169701967643167246313450079261835379567839150080",
+      "dimension_times_survivors": "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+      "explicit_label_enumeration": false
+    }
+  ],
+  "physical_witness_control": {
+    "bits": 2,
+    "physical_width": 1403,
+    "power": 927,
+    "cross_pairs": 16,
+    "scope": "Hashes on supplied witness labels, not universal physical filters",
+    "hash_controls": [
+      {
+        "rows": [],
+        "size": 4,
+        "accepted_pairs": 16,
+        "false_positive_pairs": 12,
+        "average_survivors": [
+          4,
+          1
+        ],
+        "maximum_survivors": 4,
+        "rational_rank": 1,
+        "finite_field_ranks": {
+          "2": 1,
+          "3": 1,
+          "5": 1
+        },
+        "real_bound_is_tight": true
+      },
+      {
+        "rows": [
+          1
+        ],
+        "size": 4,
+        "accepted_pairs": 8,
+        "false_positive_pairs": 4,
+        "average_survivors": [
+          2,
+          1
+        ],
+        "maximum_survivors": 2,
+        "rational_rank": 2,
+        "finite_field_ranks": {
+          "2": 2,
+          "3": 2,
+          "5": 2
+        },
+        "real_bound_is_tight": true
+      },
+      {
+        "rows": [
+          1,
+          1
+        ],
+        "size": 4,
+        "accepted_pairs": 8,
+        "false_positive_pairs": 4,
+        "average_survivors": [
+          2,
+          1
+        ],
+        "maximum_survivors": 2,
+        "rational_rank": 2,
+        "finite_field_ranks": {
+          "2": 2,
+          "3": 2,
+          "5": 2
+        },
+        "real_bound_is_tight": true
+      },
+      {
+        "rows": [
+          1,
+          2
+        ],
+        "size": 4,
+        "accepted_pairs": 4,
+        "false_positive_pairs": 0,
+        "average_survivors": [
+          1,
+          1
+        ],
+        "maximum_survivors": 1,
+        "rational_rank": 4,
+        "finite_field_ranks": {
+          "2": 4,
+          "3": 4,
+          "5": 4
+        },
+        "real_bound_is_tight": true
+      }
+    ],
+    "physical_verification_work": {
+      "prefix_erasure_sweeps": 3704,
+      "prefix_erasure_gates": 482916,
+      "physical_sweeps": 3708,
+      "physical_gates": 5198616,
+      "section_checkpoint_checks": 4,
+      "inverse_sweeps": 1836,
+      "inverse_gates": 455292
+    }
+  },
+  "exact_rank_work": {
+    "rank_calls": 16972,
+    "matrix_entries_loaded": 314508,
+    "elimination_entry_updates": 190583
+  },
+  "work_scope": "Rank calls, matrix entries loaded, and elimination entry updates are counted, not CPU or bit-operation bounds. Hash-map enumeration and collision checks are reported separately. Large symbolic controls enumerate no labels.",
+  "limitations": [
+    "The final acceptance predicate must have the stated spatial linear representation.",
+    "The enumeration bound charges all surviving endpoints, not an early-stopping verifier.",
+    "The universal compiler and its distribution are shared across queries.",
+    "No canonical-membership or general scalar-counting lower bound is claimed."
+  ]
+}
