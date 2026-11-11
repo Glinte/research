@@ -16,7 +16,56 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: a surplus cut reduces actual hard power computations
+## Current result: both native colors construct independent endpoint factors
+
+The [joint-color floor](color-floor-profiles.md) proves the sharp all-time
+bound H_3>=kappa=2 chi+eta in the even sectors. The proof is a direct
+parity-and-color case analysis, independently checked by 197 finite
+prefix categories. For kappa>0, the first rightward occurrences of
+levels kappa-1,...,0 are permanent inactive cuts. Completing the leading
+prefix with kappa-1 zeros, removing a separator zero at each subsequent
+height drop, and retaining the final suffix gives independent ordinary
+Catalan factors whose widths sum to the original width.
+
+This generalizes both the prior surplus-one split and the balanced
+silent-prefix split. It supplies exact full profiles: the final suffix
+provides terminal visits and outer markers, and the only initial markers
+before the certified silent prefix have sizes one or two with explicit
+short deletion codes. Native nonzero-color code queries can return a
+shield immediately. Consequently every erodible even-sector state has
+chi=eta=0. The converse fails at the displayed silent native eight-cycle
+starting (1,1,1,3,1,1,0,0); no complete membership test is claimed.
+
+The complete factor-transition audit checks 23713 Catalan states through
+width ten, including 384 recognized inputs and 126 nontrivial splits.
+Sixteen tests pass with related suites. The matched profile audit retains
+the original domains, policies, caps, cold controls and independent
+references. All 33 completed canonical controls and all three hard codes
+match. Their selected work totals 52491743, versus 53326948 for surplus
+splitting and 58906834 originally; gates total 11858496 versus 12259599
+and 13957944. There are 2240 level-three splits across those hard jobs.
+Their shield-code certificates remain zero: the saving comes from powers.
+
+The complete n=50 counters use 49069893 selected operations with largest
+cuts and 45794933 with balanced cuts. The n=69 largest run hits the
+record cap at outer clock 68; the balanced run hits the sweep cap at
+outer clock 439841. No period is returned for either. Recognition costs
+still outweigh the small gate saving on some controls, and the remaining
+factor can retain the whole source width. No subexponential recurrence
+or uniform speedup follows.
+
+The known colors give a sharp H_3 floor, so the next step must add
+information. Test an exact, capped prefix-reachability graph on the
+remaining costly core inputs, extracting a persistent height floor from
+the component containing the supplied prefix. Every real cyclic prefix
+trajectory must stay in that component. A positive floor can then feed
+the proved inactive-cut factorization. Charge graph construction and
+every boundary choice; cap exhaustion is inconclusive. Inspect existing
+prefix-projection work first, and do not expand window sizes merely to
+refine membership filters. The new criterion is an additional exact
+endpoint factor on a hard input, with a justified construction cost.
+
+## Previous result: a surplus cut reduces actual hard power computations
 
 The [surplus-profile transformation](surplus-profiles.md) goes beyond
 balanced-prefix recursion. In a whole color-one block inside an even

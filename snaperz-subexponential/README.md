@@ -3,6 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [joint-color height floor](color-floor-profiles.md) extends the surplus
+factorization: every even-sector state has H_3>=2 chi+eta at all times.
+The first descending crossings of every lower height are permanent,
+yielding independent ordinary Catalan factors and exact marker profiles.
+A nonzero color also certifies a silent balanced prefix, so native
+erodibility requires both colors zero. The strengthened counter uses
+10.9% fewer selected operations on the three hard codes than the original,
+versus 9.5% for the surplus-one version. Sixteen tests and the matched
+audit pass. Both width-69 attempts remain capped. The known-bit floor
+is sharp; the next test is whether exact prefix reachability supplies
+stronger cuts on the remaining costly cores.
+
 The [surplus-one factorization](surplus-profiles.md) supplies an exact
 power transformation inside whole native color-one blocks. The first
 prefix height one beyond the first cell is permanent; completing that
