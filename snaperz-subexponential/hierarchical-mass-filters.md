@@ -1,5 +1,10 @@
 # Hierarchical mass filters: an exact constructor and an infinite blind spot
 
+**Sharper bound.** The [mass-sensitive analysis](mass-bounded-filter-complexity.md)
+improves the cost to poly(n,b) exp(O(k log(1+n/k))) for k=min(n,b+1).
+Thus b=o(n) is sufficient under canonical representability on a supplied
+tree. The original estimates below remain valid upper bounds.
+
 **Results.** Nested block masses and short boundary words admit an exact
 root-seeded invariant-domain constructor with bit cost
 
@@ -161,7 +166,7 @@ The [static-count identity](canonical-membership-counting.md) then gives
 the pulse count from the set size and terminal-one parity; n=1 is handled
 directly.
 
-A uniform representation with b=o(n/log n), and an efficiently supplied
+A uniform representation with b=o(n), using the mass bound, and an efficiently supplied
 tree, would therefore yield the desired subexponential counter. Fixed b
 would give a polynomial counter. Neither representation theorem is
 proved; sections 5-6 exclude important small choices.
@@ -312,10 +317,10 @@ python hierarchical_filter_audit.py results/hierarchical-mass-filters.json
 ~~~
 
 The new constructive requirement is a canonical representation with
-b=o(n/log n), or a richer feature class with equally controlled
+b=o(n), or a richer feature class with equally controlled
 image projection. The [temporal extension](temporal-tree-filters.md) now
 constructs joint block histories in exp(O((b+h+1) log(n+1))) bit work.
-Its remaining representation target is b+h=o(n/log n); b=1,h=13 still
+Its mass-refined representation target is b+h=o(n); b=1,h=13 still
 has an exponential quiet-product obstruction on the aligned tree.
 An efficiently countable erodibility restriction remains open. Static
 block masses, even at every scale and placement, are insufficient by

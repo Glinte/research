@@ -1,5 +1,12 @@
 # Temporal filter construction has an additive light-cone cost
 
+**Mass refinement.** [Bounding interface mass](mass-bounded-filter-complexity.md)
+sharpens the total cost to poly(n,b,h) exp(O(k log(1+n/k))), where
+k=min(n,b+h+1). The implementation rejects over-mass contexts before
+expanding them. The bounds below remain valid, with sufficient
+representation target b+h=o(n). Cone translation similarly makes
+static span s=o(n) sufficient.
+
 **Results.** Joint histories of hierarchical block masses and b boundary
 cells have an exact root-seeded constructor with total bit cost
 
@@ -9,7 +16,7 @@ where the observed inverse-sweep times are 0,...,h. The exponent is
 additive in boundary span and horizon. Block lengths and tree depth do
 not enter it. This includes synthesis, exact set counting, terminal-one
 counting, and invariant closure. Canonical representability with
-b+h=o(n/log n) would give the desired counter; that promise remains open.
+b+h=o(n) would give the desired counter with the mass refinement; that promise remains open.
 
 There is also a simplification of the earlier joint-window approach.
 Any invariant domain represented by forward space-time windows of spatial
@@ -19,7 +26,7 @@ span w and horizon h is representable by **static** windows of span
 
 The least root-containing invariant static domain at span s is contained
 in the least joint-window domain. Thus the existing static constructor
-already gives an additive-cost route when w+h=o(n/log n). The older
+already gives an additive-cost route when w+h=o(n), using the mass refinement. The older
 w(h+1) area condition is sufficient but unnecessarily restrictive.
 
 Temporal correlations improve finite tree domains, but the known quiet
@@ -209,7 +216,7 @@ the least static domain, then
     O_n subset S_s subset J_w,h.                          (9)
 
 The root-only static constructor needs no supplied joint tables to use
-this conclusion. A proof that w+h=o(n/log n) suffices for canonical joint
+this conclusion. A proof that w+h=o(n) suffices for canonical joint
 windows would therefore yield a subexponential algorithm automatically.
 
 There is also an exact representability statement: for any invariant
@@ -272,7 +279,7 @@ erodibility restriction, and other feature families remain open.
 ## 7. Audit and research consequence
 
 The [saved audit](results/temporal-tree-filters.json) has 26 temporal-tree
-construction profiles: 22 complete and 16 match the independently
+construction profiles: 23 complete and 16 match the independently
 computed canonical count. Some improvements are:
 
 | n | b | h | Static tree domain | Temporal tree domain | p_n |
@@ -281,6 +288,7 @@ computed canonical count. Some improvements are:
 | 6 | 1 | 1 | 84 | 14 | 14 |
 | 7 | 1 | 1 | 258 | 69 | 28 |
 | 8 | 0 | 1 | 1430 | 300 | 30 |
+| 8 | 1 | 1 | 300 | 196 | 30 |
 | 8 | 2 | 1 | 300 | 196 | 30 |
 
 Four further choices are rejected without traversing their root cycles:
@@ -299,17 +307,20 @@ All seven cone-dominance comparisons complete. Examples include:
 
 Eighteen supplied-table translations agree with complete Catalan
 enumeration, including the original terminal counts. They examine
-138,965 candidate window words and use 18,790 inverse-gate evaluations.
+2,856 mass-bounded candidate window words and use 18,790 inverse-gate evaluations.
+The earlier coordinate-cube enumeration tried 138,965 candidates.
+Pruning over-mass contexts also brings (8,1,1) within its three-million
+work cap; it previously remained inconclusive at that cap.
 Reference cycles at widths 1..12 cost 260 sweeps and 2080 gates and are
 used only for labels or the explicitly supplied translation tables.
 Root-seeded constructors do not read those cycles. The obstruction
 certificate uses 390 separately counted base sweeps.
 
-Fifteen focused tests pass. They check literal cut-cone histories,
+Sixteen focused tests pass. They check literal cut-cone histories,
 complete-domain counts and projections, absence of context multiplicity,
 h=0 agreement, least closure, late rejection, caps, terminal readout
 after rotation, base temporal certificates, and repeated-block products.
-The JSON records per-round work, all caps, table hashes, and twelve
+The JSON records per-round work, all caps, table hashes, and thirteen
 source hashes.
 
 ~~~sh
@@ -317,8 +328,8 @@ python -m unittest test_temporal_tree_filters test_temporal_tree_obstruction tes
 python temporal_tree_audit.py results/temporal-tree-filters.json
 ~~~
 
-The remaining sufficient targets are b+h=o(n/log n) for temporal trees,
-or a sublinear static window span s=o(n/log n). The constructor does not
+The remaining sufficient targets are b+h=o(n) for temporal trees,
+or a sublinear static window span s=o(n). The constructor does not
 prove either representation theorem. Its small fixed parameter failures
 also do not exclude those asymptotic regimes. Unrestricted subexponential
 counting remains open.

@@ -4,12 +4,17 @@
 within the Catalan domain, by arbitrary constraints on consecutive windows
 of length w. Then its two required counts can be computed **from n and w
 alone**, without supplying those constraints or first traversing the root orbit,
-in exp(O(w log(n+1))) bit operations and space.
+in poly(n) exp(O(w log(1+n/w))) bit operations and space.
 
-Consequently a proof of such representations with w=o(n/log n) would
+Consequently a proof of such representations with w=o(n) would
 give the requested subexponential pulse counter. The construction cost
 is included; this is stronger than assuming that a countable predicate
 has already been supplied.
+
+The sharper cost uses the [bounded-mass interface analysis](mass-bounded-filter-complexity.md):
+a w-tuple has at most binomial(n+w,w) possibilities, not (n+1)^w.
+The original, looser estimates below remain valid; the refinement
+includes every fixed-point round and requires no code change here.
 
 **The representation hypothesis is not proved for Snaperz.** Without it,
 the same algorithm constructs and counts the least invariant window
@@ -203,7 +208,7 @@ Nor do the experiments with arbitrary four-coordinate supports prove a
 small consecutive span: arity and span are different restrictions.
 
 The next mathematical target is a sublinear span bound with the strength
-w=o(n/log n), or an all-width lower bound excluding that regime. Unlike
+w=o(n), or an all-width lower bound excluding that regime. Unlike
 the earlier supplied-tree counting implication, representation existence
 alone now suffices within this class: the constructor is automatic.
 Learning may suggest suitable ordered coordinates or window scopes, but

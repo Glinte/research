@@ -15,6 +15,23 @@ research step unless the user changes this preference.
 
 ## Next: exact canonical membership with efficient set counts
 
+The newest [mass refinement](mass-bounded-filter-complexity.md) improves
+the sufficient static span to w=o(n), and the temporal tree target to
+b+h=o(n). Static synthesis costs poly(n) exp(O(w log(1+n/w))), with
+the analogous expression for k=min(n,b+h+1) on trees. Cone enumeration
+now visits only bounded-mass words; recursive context assembly rejects
+mass above n before expanding it. Both changes are verified.
+
+The [finite span audit](window-hull-spans.md) is stronger evidence against
+assuming local exactness from random negatives: minimum spans are 25 at
+n=27, 34 at n=40, 45 at n=50, and 65 at n=69. The minima at 27, 40,
+and 69 also hold inside
+the combined erodible and sixteen-zero suspension promise. These are
+finite results, not a uniform linear-span lower bound. The next structural
+target is an infinite-family correlation obstruction, or different global
+features with a proved countable interface. A random chain of individually
+sound local filters cannot reject their shared blind-spot witnesses.
+
 The user proposes faster canonical orbit membership tests. The new
 [static-count identity](canonical-membership-counting.md) makes this
 route sufficient without phase coordinates: if p is the canonical set
@@ -87,7 +104,7 @@ directly. Final carrier checks and backward coaccessibility ensure exact
 counts and image projections. Root-seeded table closure gives the least
 invariant represented domain, with synthesis and bit costs bounded by
 exp(O(w(h+1) log(n+1))). The newer inverse-cone theorem below reduces
-the representation target to static span s=o(n/log n); the old joint
+the representation target to static span s=o(n) after the mass refinement; the old joint
 area condition is sufficient but no longer the best known criterion.
 
 The richer class strictly improves some finite domains: at width eight,
@@ -133,7 +150,7 @@ subtree counting. The inverse sweep changes block masses through local
 boundary fluxes, so a downward context pass computes image features
 exactly. Root-seeded closure costs exp(O((b+1) log(n+1))) bit operations,
 including construction, independently of block lengths and tree depth.
-Canonical representability with b=o(n/log n) would suffice for counting;
+Canonical representability with b=o(n) suffices after the mass refinement;
 fixed b would give a polynomial counter. Neither promise is established.
 
 The same investigation rules out mass-only static filters much more
@@ -151,7 +168,7 @@ boundary and mass histories. Initial cut cones determine all observed
 times, giving total construction and counting cost
 exp(O((b+h+1) log(n+1))). Context-conditioned counts glue unique input
 words, and coaccessible static support restricts interface guesses.
-The sufficient representation target is b+h=o(n/log n), still unproved.
+The mass-refined sufficient representation target is b+h=o(n), still unproved.
 Finite successes include exact isolation at n=5,b=0,h=1 and n=6,b=1,h=1;
 larger completed domains still contain foreign cycles.
 
@@ -169,7 +186,7 @@ local terminal test preserving the original count; invariance makes
 A^h D=D. Thus the least static root domain S_s is contained in the least
 joint domain J_(w,h). At n=12,w=4,h=2, this improves 3576 states to the
 canonical 34. The optimal cone span over joint-window representations
-equals the optimal static span. Seek a static s=o(n/log n) theorem
+equals the optimal static span. Seek a static s=o(n) theorem
 instead of treating joint window area as an independent missing bound.
 Neither cone compiler covers the induced exchange map.
 
@@ -179,7 +196,7 @@ tables of span w, exact symbolic image projection and monotone closure
 from the root take exp(O(w log n)) bit operations. The result is the least
 invariant window-representable domain containing the root. It equals O_n
 if and only if O_n has that representation. Therefore an existence proof
-with w=o(n/log n) would yield the desired counter automatically, without
+with w=o(n) would yield the desired counter automatically via the mass bound, without
 an orbit-trained table or an additional synthesis algorithm.
 
 This remains conditional: no sublinear span bound is proved. Span three

@@ -16,6 +16,12 @@ if its representation also supports efficient cardinality. A fast test
 of one supplied state alone does not provide such an aggregation algorithm.
 The subexponential constructor remains open.
 
+The [mass-sensitive constructor bounds](mass-bounded-filter-complexity.md)
+now make static span w=o(n), or hierarchical boundary plus horizon
+b+h=o(n), sufficient representation promises. The [finite span audit](window-hull-spans.md)
+finds large minima even with erodibility and section promises; an
+asymptotic representation theorem or obstruction is still missing.
+
 ## 1. Proof of the terminal-section parity identity
 
 The [root-anchored reflection](round46.md) is an explicitly defined
@@ -71,7 +77,7 @@ For consecutive-window representations, the new
 conditional result. Given n and a span w, it constructs the least invariant
 window domain containing R_n in exp(O(w log n)) bit operations. If O_n
 is window-representable at that span, minimality forces equality, and
-the algorithm obtains both counts in (2). A span bound w=o(n/log n)
+the algorithm obtains both counts in (2). With the mass refinement, a span bound w=o(n)
 would therefore settle the counting goal within this class without a
 separate synthesis hypothesis. The required span bound remains unproved.
 Absent that promise, its completed counts describe an invariant superset.
@@ -117,7 +123,7 @@ The [hierarchical alternative](hierarchical-mass-filters.md) supplies
 exact counts and inverse-image projections for nested block-mass and
 boundary-word tables. Its root-seeded closure has total bit cost
 exp(O((b+1) log(n+1))), regardless of block lengths or tree depth.
-Representability with b=o(n/log n) would therefore suffice for the two
+Representability with b=o(n), using the mass refinement, would suffice for the two
 canonical counts. Static adjacent-mass filters already have an
 all-placement false positive at every width 16q; short-boundary aligned
 trees force exponentially many foreign states after invariant closure.
@@ -128,11 +134,11 @@ The [temporal/cone follow-up](temporal-tree-filters.md) now supplies a
 tree-history constructor at total cost exp(O((b+h+1) log(n+1))). It also
 proves that any invariant joint-window domain at (w,h) is definable by
 static windows of span min(n,w+2h). The least static domain is contained
-in the least joint domain, so local representability with w+h=o(n/log n)
+in the least joint domain, so local representability with w+h=o(n)
 already suffices via the static constructor. For supplied noninvariant
 predicates the translation gives A^h D; a separate inverse-cone terminal
 test preserves the original second count. Temporal tree representability
-with b+h=o(n/log n), and static span s=o(n/log n), remain unproved.
+with b+h=o(n), and static span s=o(n), remain unproved.
 
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees

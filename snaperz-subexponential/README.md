@@ -3,11 +3,22 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [mass-sensitive bound](mass-bounded-filter-complexity.md) improves
+the sufficient representation parameters to **o(n)**. Static window
+construction costs poly(n) exp(O(w log(1+n/w))); temporal tree construction
+has the analogous bound for k=min(n,b+h+1). Total mass limits the possible
+interface words, and the implementation now prunes impossible contexts.
+The [exact span audit](window-hull-spans.md) nevertheless finds minimum
+static spans 25 at n=27, 34 at n=40, 45 at n=50, and 65 at n=69.
+The bounds at 27, 40, and 69 survive the combined erodible and
+sixteen-zero suspension promise.
+These finite checks do not prove an asymptotic obstruction.
+
 The [temporal tree constructor](temporal-tree-filters.md) now retains
 joint histories of block masses and boundary words. Its total bit cost
 is exp(O((b+h+1) log(n+1))), including root-seeded synthesis and both
 set counts. The inverse dependence cones make the exponent additive
-in boundary span b and horizon h. A b+h=o(n/log n) representation
+in boundary span b and horizon h. With the mass refinement, a b+h=o(n) representation
 theorem remains missing. One boundary cell and thirteen history steps
 still force exponentially many quiet states in the specified aligned
 tree class; the witnesses are nonerodible.
@@ -17,7 +28,7 @@ defined by joint windows (w,h) is definable by static windows of span
 min(n,w+2h). The least static domain is contained in the least joint
 domain. At width twelve, the latter has 3576 states for (4,2), while
 the span-eight static constructor recovers the canonical 34. The
-remaining local-window target is a static span s=o(n/log n).
+remaining local-window target is a static span s=o(n).
 
 The new [hierarchical filter constructor](hierarchical-mass-filters.md)
 counts and closes domains defined by nested block masses and b boundary
@@ -32,7 +43,7 @@ every placement. For trees built from balanced sixteen-cell blocks,
 retaining at most five boundary cells forces at least 2^q foreign states
 after invariant closure. These witnesses are nonerodible, so the combined
 erodibility promise remains open. Nine tests and a separate audit pass;
-a b=o(n/log n) representation theorem or richer countable features are
+a b=o(n) representation theorem or richer countable features are
 still needed.
 
 The new [section-transition obstruction](section-transition-rank.md)
@@ -50,7 +61,7 @@ builds and counts invariant domains defined by space-time patches, keeping
 correlations between sweep times. It needs only n, spatial span w, and
 horizon h, with direct bit cost exp(O(w(h+1) log(n+1))). The newer cone
 translation above improves the sufficient representation condition to
-w+h=o(n/log n), using the static constructor. No such representation
+w+h=o(n), using the mass-sensitive static constructor. No such representation
 bound is proved; completion alone proves only an invariant superset.
 
 At width eight, span three and horizon four isolate all 30 canonical
@@ -117,7 +128,7 @@ From n and window span w alone, it constructs the least invariant domain
 defined by consecutive-window constraints and containing the root, in
 exp(O(w log n)) bit operations. If O_n has such a representation, the
 constructed domain is exactly O_n and its two counts give the pulse
-answer. Thus a proof of w=o(n/log n) would suffice; no such span bound
+answer. With the mass refinement, w=o(n) suffices; no such span bound
 is established. Completion alone does not prove root isolation.
 The implementation also rejects small spans by exceeding an independent
 period upper bound: at width 50 it rules out span three without following

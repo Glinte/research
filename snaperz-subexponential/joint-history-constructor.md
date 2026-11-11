@@ -19,7 +19,8 @@ the least invariant represented domain containing the root, possibly
 including other cycles. Completion alone is not an exactness certificate.
 
 The later [inverse-cone compilation](temporal-tree-filters.md#5-joint-windows-reduce-to-static-windows)
-improves the sufficient condition to w+h=o(n/log n). Every invariant
+and [mass-sensitive bound](mass-bounded-filter-complexity.md) improve the
+sufficient condition to w+h=o(n). Every invariant
 joint-window domain is static-window representable at span min(n,w+2h),
 so the root-only static constructor already applies at that cost. Its
 least domain is contained in the joint constructor's domain. Formula (1)
@@ -248,7 +249,7 @@ ten-million-work-unit caps; none is a representation rejection.
 ## 5. What remains to be proved
 
 The improved asymptotic missing condition is a static window span
-s=o(n/log n), equivalently a joint representation whose cone span
+s=o(n), equivalently a joint representation whose cone span
 min(n,w+2h) has that bound. Condition (2) remains sufficient. Finding a
 few successful patches or a small learned table does not prove either
 condition. ML can suggest patterns; the static or joint constructor
