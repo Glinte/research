@@ -156,3 +156,39 @@ evaluates its optimal restricted approximation, and supplies the global
 sector automaton. Literal verification and the saved audit accompany
 the construction. No large canonical orbit is an input to the theorem
 or its binomial-tail calculator.
+
+The [audit](results/local-score-obstruction.json) checks the sector
+automaton on all 6,917 Catalan states through width nine and 1,406 cube
+vertices against explicitly paid complete canonical cycles. Literal
+erasure checks through width sixteen use 2,709 sweeps. Forty-four
+restricted projection problems attain the stated bound and satisfy
+all their normal equations, including nonsymmetric character directions.
+
+| Width n | Free bits r | Minimum interaction order not excluded by (1) |
+| ---: | ---: | ---: |
+| 16 | 6 | 5 |
+| 32 | 14 | 10 |
+| 64 | 30 | 19 |
+| 128 | 62 | 37 |
+| 256 | 126 | 72 |
+| 1024 | 510 | 272 |
+| 10000 | 4998 | 2553 |
+
+These are necessary bounds, not successful model constructions. The
+large-width calculations use exact binomial sums and no orbit sweeps.
+At equality in (1), this squared-error argument is inconclusive.
+
+The uniform sector model and unary-clock synthesis certify p_4=6,
+v_4=1 with J=10/17 and no orbit-derived features or training labels.
+At width six the same clock family fails, and the sector itself already
+contains ten foreign states. Exact aggregation through width 64 checks
+Booleanity and invariance of this global feature; it does not certify
+canonical membership there.
+
+```sh
+python local_score_audit.py results/local-score-obstruction.json
+python -m unittest test_local_score_obstruction test_robust_root_isolation test_amplified_potential test_approximate_potential test_potential_counter test_algebraic_membership test_binary_power_rank
+```
+
+All 51 focused tests pass. Resource caps raise an inconclusive exception;
+they never produce a certificate or an exclusion.

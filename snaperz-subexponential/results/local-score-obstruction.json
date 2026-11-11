@@ -1,0 +1,1410 @@
+{
+  "theorem": "Sublinear augmented-cell interaction order cannot meet the robust score certificate",
+  "sector_controls": [
+    {
+      "width": 1,
+      "literal_states": 1,
+      "accepted_states": 0,
+      "literal_sweeps": 0,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 2,
+      "literal_states": 2,
+      "accepted_states": 2,
+      "literal_sweeps": 2,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 3,
+      "literal_states": 5,
+      "accepted_states": 0,
+      "literal_sweeps": 0,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 4,
+      "literal_states": 14,
+      "accepted_states": 6,
+      "literal_sweeps": 6,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 5,
+      "literal_states": 42,
+      "accepted_states": 0,
+      "literal_sweeps": 0,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 6,
+      "literal_states": 132,
+      "accepted_states": 24,
+      "literal_sweeps": 24,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 7,
+      "literal_states": 429,
+      "accepted_states": 0,
+      "literal_sweeps": 0,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 8,
+      "literal_states": 1430,
+      "accepted_states": 110,
+      "literal_sweeps": 110,
+      "automaton_dimension": 21
+    },
+    {
+      "width": 9,
+      "literal_states": 4862,
+      "accepted_states": 0,
+      "literal_sweeps": 0,
+      "automaton_dimension": 21
+    }
+  ],
+  "cube_controls": {
+    "rows": [
+      {
+        "width": 6,
+        "cube_states_checked": 2,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 14,
+        "literal_erasure_checked": true,
+        "minimum_order_not_excluded": 1
+      },
+      {
+        "width": 8,
+        "cube_states_checked": 4,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 30,
+        "literal_erasure_checked": true,
+        "minimum_order_not_excluded": 2
+      },
+      {
+        "width": 10,
+        "cube_states_checked": 8,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 32,
+        "literal_erasure_checked": true,
+        "minimum_order_not_excluded": 3
+      },
+      {
+        "width": 12,
+        "cube_states_checked": 16,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 34,
+        "literal_erasure_checked": true,
+        "minimum_order_not_excluded": 3
+      },
+      {
+        "width": 14,
+        "cube_states_checked": 32,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 198,
+        "literal_erasure_checked": true,
+        "minimum_order_not_excluded": 4
+      },
+      {
+        "width": 16,
+        "cube_states_checked": 64,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 466,
+        "literal_erasure_checked": true,
+        "minimum_order_not_excluded": 5
+      },
+      {
+        "width": 20,
+        "cube_states_checked": 256,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 470,
+        "literal_erasure_checked": false,
+        "minimum_order_not_excluded": 6
+      },
+      {
+        "width": 24,
+        "cube_states_checked": 1024,
+        "canonical_cube_states": 1,
+        "comparison_orbit_sweeps": 942,
+        "literal_erasure_checked": false,
+        "minimum_order_not_excluded": 7
+      }
+    ],
+    "erasure_work": {
+      "stored_states": 2710,
+      "literal_sweeps": 2709,
+      "literal_gate_evaluations": 33445
+    }
+  },
+  "orthogonal_projection_controls": [
+    {
+      "dimension": 1,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "literal_cube_values": 2
+    },
+    {
+      "dimension": 1,
+      "degree": 1,
+      "squared_error": 0,
+      "literal_cube_values": 2
+    },
+    {
+      "dimension": 2,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "literal_cube_values": 4
+    },
+    {
+      "dimension": 2,
+      "degree": 1,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "literal_cube_values": 4
+    },
+    {
+      "dimension": 2,
+      "degree": 2,
+      "squared_error": 0,
+      "literal_cube_values": 4
+    },
+    {
+      "dimension": 3,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 7,
+        "denominator": 8
+      },
+      "literal_cube_values": 8
+    },
+    {
+      "dimension": 3,
+      "degree": 1,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "literal_cube_values": 8
+    },
+    {
+      "dimension": 3,
+      "degree": 2,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 8
+      },
+      "literal_cube_values": 8
+    },
+    {
+      "dimension": 3,
+      "degree": 3,
+      "squared_error": 0,
+      "literal_cube_values": 8
+    },
+    {
+      "dimension": 4,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 15,
+        "denominator": 16
+      },
+      "literal_cube_values": 16
+    },
+    {
+      "dimension": 4,
+      "degree": 1,
+      "squared_error": {
+        "numerator": 11,
+        "denominator": 16
+      },
+      "literal_cube_values": 16
+    },
+    {
+      "dimension": 4,
+      "degree": 2,
+      "squared_error": {
+        "numerator": 5,
+        "denominator": 16
+      },
+      "literal_cube_values": 16
+    },
+    {
+      "dimension": 4,
+      "degree": 3,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "literal_cube_values": 16
+    },
+    {
+      "dimension": 4,
+      "degree": 4,
+      "squared_error": 0,
+      "literal_cube_values": 16
+    },
+    {
+      "dimension": 5,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 31,
+        "denominator": 32
+      },
+      "literal_cube_values": 32
+    },
+    {
+      "dimension": 5,
+      "degree": 1,
+      "squared_error": {
+        "numerator": 13,
+        "denominator": 16
+      },
+      "literal_cube_values": 32
+    },
+    {
+      "dimension": 5,
+      "degree": 2,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "literal_cube_values": 32
+    },
+    {
+      "dimension": 5,
+      "degree": 3,
+      "squared_error": {
+        "numerator": 3,
+        "denominator": 16
+      },
+      "literal_cube_values": 32
+    },
+    {
+      "dimension": 5,
+      "degree": 4,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 32
+      },
+      "literal_cube_values": 32
+    },
+    {
+      "dimension": 5,
+      "degree": 5,
+      "squared_error": 0,
+      "literal_cube_values": 32
+    },
+    {
+      "dimension": 6,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 63,
+        "denominator": 64
+      },
+      "literal_cube_values": 64
+    },
+    {
+      "dimension": 6,
+      "degree": 1,
+      "squared_error": {
+        "numerator": 57,
+        "denominator": 64
+      },
+      "literal_cube_values": 64
+    },
+    {
+      "dimension": 6,
+      "degree": 2,
+      "squared_error": {
+        "numerator": 21,
+        "denominator": 32
+      },
+      "literal_cube_values": 64
+    },
+    {
+      "dimension": 6,
+      "degree": 3,
+      "squared_error": {
+        "numerator": 11,
+        "denominator": 32
+      },
+      "literal_cube_values": 64
+    },
+    {
+      "dimension": 6,
+      "degree": 4,
+      "squared_error": {
+        "numerator": 7,
+        "denominator": 64
+      },
+      "literal_cube_values": 64
+    },
+    {
+      "dimension": 6,
+      "degree": 5,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 64
+      },
+      "literal_cube_values": 64
+    },
+    {
+      "dimension": 6,
+      "degree": 6,
+      "squared_error": 0,
+      "literal_cube_values": 64
+    },
+    {
+      "dimension": 7,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 127,
+        "denominator": 128
+      },
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 7,
+      "degree": 1,
+      "squared_error": {
+        "numerator": 15,
+        "denominator": 16
+      },
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 7,
+      "degree": 2,
+      "squared_error": {
+        "numerator": 99,
+        "denominator": 128
+      },
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 7,
+      "degree": 3,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 7,
+      "degree": 4,
+      "squared_error": {
+        "numerator": 29,
+        "denominator": 128
+      },
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 7,
+      "degree": 5,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 7,
+      "degree": 6,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 128
+      },
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 7,
+      "degree": 7,
+      "squared_error": 0,
+      "literal_cube_values": 128
+    },
+    {
+      "dimension": 8,
+      "degree": 0,
+      "squared_error": {
+        "numerator": 255,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 1,
+      "squared_error": {
+        "numerator": 247,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 2,
+      "squared_error": {
+        "numerator": 219,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 3,
+      "squared_error": {
+        "numerator": 163,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 4,
+      "squared_error": {
+        "numerator": 93,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 5,
+      "squared_error": {
+        "numerator": 37,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 6,
+      "squared_error": {
+        "numerator": 9,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 7,
+      "squared_error": {
+        "numerator": 1,
+        "denominator": 256
+      },
+      "literal_cube_values": 256
+    },
+    {
+      "dimension": 8,
+      "degree": 8,
+      "squared_error": 0,
+      "literal_cube_values": 256
+    }
+  ],
+  "uniform_global_feature_controls": [
+    {
+      "width": 2,
+      "feature_constructor_orbit_sweeps": 0,
+      "score_dimension": 21,
+      "result": {
+        "width": 2,
+        "score_dimension": 21,
+        "potential_dimension": 6,
+        "status": "certified",
+        "family_clock_status": "meets_clock_budget",
+        "parameters": [
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        "minimum_clock_loss": 0,
+        "result": {
+          "booleanity": 0,
+          "invariance": 0,
+          "root_value": 1,
+          "moments": {
+            "1": 2,
+            "2": 2,
+            "3": 2,
+            "4": 2
+          },
+          "terminal_moments": {
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "cubic_cardinality": 2,
+          "cubic_terminal_count": 1,
+          "raw_cardinality": 2,
+          "raw_terminal_count": 1,
+          "clock_residual": 0,
+          "optimal_root_flux": 2,
+          "potential_second_moment": 1,
+          "potential_correlation": 0,
+          "score_potential_moment": -1,
+          "score_potential_correlation": -1,
+          "combined_loss": 0,
+          "canonical_certified": true,
+          "certificate": {
+            "checks": {
+              "booleanity": true,
+              "invariance": true,
+              "root_acceptance": true,
+              "clock_isolation": true
+            },
+            "canonical_certified": true,
+            "combined_loss": 0,
+            "combined_budget_certified": true,
+            "threshold_count_error_bound": 0,
+            "count_error_bound": 0,
+            "minimum_foreign_cycle_length": 2,
+            "clock_budget": {
+              "numerator": 9,
+              "denominator": 8
+            },
+            "accepted_foreign_mass_bound": 0
+          },
+          "canonical_counts": {
+            "period": 2,
+            "terminal_one_visits": 1,
+            "epsilon": 1,
+            "pulses": 3
+          }
+        },
+        "canonical_counts": {
+          "period": 2,
+          "terminal_one_visits": 1,
+          "epsilon": 1,
+          "pulses": 3
+        },
+        "score_compiler_work": {
+          "weighted_path_updates": 190,
+          "dp_layers": 32,
+          "peak_dp_entries": 17,
+          "update_limit": 2000000
+        },
+        "clock_compiler_work": {
+          "weighted_path_updates": 150,
+          "dp_layers": 16,
+          "peak_dp_entries": 7,
+          "update_limit": 2000000
+        },
+        "solver_work": {
+          "normal_equation_rank": 1,
+          "free_parameters": 4,
+          "elimination_entry_updates": 18,
+          "maximum_solution_coefficient_bits": 1
+        },
+        "rational_verification_work": {
+          "weighted_path_updates": 130,
+          "dp_layers": 16,
+          "peak_dp_entries": 5,
+          "update_limit": 2000000
+        }
+      }
+    },
+    {
+      "width": 4,
+      "feature_constructor_orbit_sweeps": 0,
+      "score_dimension": 21,
+      "result": {
+        "width": 4,
+        "score_dimension": 21,
+        "potential_dimension": 15,
+        "status": "certified",
+        "family_clock_status": "meets_clock_budget",
+        "parameters": [
+          0,
+          {
+            "numerator": -5,
+            "denominator": 17
+          },
+          {
+            "numerator": -22,
+            "denominator": 17
+          },
+          {
+            "numerator": -49,
+            "denominator": 17
+          },
+          0,
+          {
+            "numerator": 12,
+            "denominator": 17
+          },
+          {
+            "numerator": -14,
+            "denominator": 17
+          },
+          {
+            "numerator": -30,
+            "denominator": 17
+          },
+          0,
+          {
+            "numerator": 12,
+            "denominator": 17
+          },
+          {
+            "numerator": -6,
+            "denominator": 17
+          },
+          0,
+          0,
+          0
+        ],
+        "minimum_clock_loss": {
+          "numerator": 10,
+          "denominator": 17
+        },
+        "result": {
+          "booleanity": 0,
+          "invariance": 0,
+          "root_value": 1,
+          "moments": {
+            "1": 6,
+            "2": 6,
+            "3": 6,
+            "4": 6
+          },
+          "terminal_moments": {
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "cubic_cardinality": 6,
+          "cubic_terminal_count": 1,
+          "raw_cardinality": 6,
+          "raw_terminal_count": 1,
+          "clock_residual": {
+            "numerator": 10,
+            "denominator": 17
+          },
+          "optimal_root_flux": {
+            "numerator": 92,
+            "denominator": 17
+          },
+          "potential_second_moment": {
+            "numerator": 776,
+            "denominator": 17
+          },
+          "potential_correlation": {
+            "numerator": 9742,
+            "denominator": 289
+          },
+          "score_potential_moment": {
+            "numerator": -97,
+            "denominator": 17
+          },
+          "score_potential_correlation": {
+            "numerator": -97,
+            "denominator": 17
+          },
+          "combined_loss": {
+            "numerator": 10,
+            "denominator": 17
+          },
+          "canonical_certified": true,
+          "certificate": {
+            "checks": {
+              "booleanity": true,
+              "invariance": true,
+              "root_acceptance": true,
+              "clock_isolation": true
+            },
+            "canonical_certified": true,
+            "combined_loss": {
+              "numerator": 10,
+              "denominator": 17
+            },
+            "combined_budget_certified": false,
+            "threshold_count_error_bound": 0,
+            "count_error_bound": 0,
+            "minimum_foreign_cycle_length": 2,
+            "clock_budget": {
+              "numerator": 9,
+              "denominator": 8
+            },
+            "accepted_foreign_mass_bound": {
+              "numerator": 160,
+              "denominator": 153
+            }
+          },
+          "canonical_counts": {
+            "period": 6,
+            "terminal_one_visits": 1,
+            "epsilon": 1,
+            "pulses": 9
+          }
+        },
+        "canonical_counts": {
+          "period": 6,
+          "terminal_one_visits": 1,
+          "epsilon": 1,
+          "pulses": 9
+        },
+        "score_compiler_work": {
+          "weighted_path_updates": 478,
+          "dp_layers": 64,
+          "peak_dp_entries": 21,
+          "update_limit": 2000000
+        },
+        "clock_compiler_work": {
+          "weighted_path_updates": 846,
+          "dp_layers": 32,
+          "peak_dp_entries": 34,
+          "update_limit": 2000000
+        },
+        "solver_work": {
+          "normal_equation_rank": 8,
+          "free_parameters": 6,
+          "elimination_entry_updates": 1020,
+          "maximum_solution_coefficient_bits": 6
+        },
+        "rational_verification_work": {
+          "weighted_path_updates": 813,
+          "dp_layers": 32,
+          "peak_dp_entries": 34,
+          "update_limit": 2000000
+        }
+      }
+    },
+    {
+      "width": 6,
+      "feature_constructor_orbit_sweeps": 0,
+      "score_dimension": 21,
+      "result": {
+        "width": 6,
+        "score_dimension": 21,
+        "potential_dimension": 28,
+        "status": "inconclusive",
+        "family_clock_status": "infeasible_for_clock_budget",
+        "parameters": [
+          0,
+          {
+            "numerator": -3456501564860826910,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -3679536241816674575,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -3956185907746700266,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -16983328170801914741,
+            "denominator": 7058293572462251548
+          },
+          {
+            "numerator": -722887598833194073,
+            "denominator": 271472829710086598
+          },
+          0,
+          {
+            "numerator": -1691928171745264023,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -2028126317080904731,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -8833430099238832761,
+            "denominator": 7058293572462251548
+          },
+          {
+            "numerator": -219166910563507458,
+            "denominator": 160415763010505717
+          },
+          {
+            "numerator": -5355936781795139559,
+            "denominator": 3529146786231125774
+          },
+          0,
+          {
+            "numerator": -150389455585548801,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -410685428185279149,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -1101134107188823041,
+            "denominator": 3529146786231125774
+          },
+          {
+            "numerator": -643763642135833578,
+            "denominator": 1764573393115562887
+          },
+          0,
+          {
+            "numerator": 191996989223369589,
+            "denominator": 3529146786231125774
+          },
+          {
+            "numerator": -97409412835998621,
+            "denominator": 3529146786231125774
+          },
+          {
+            "numerator": -100740762002884728,
+            "denominator": 1764573393115562887
+          },
+          0,
+          {
+            "numerator": 40398207344805582,
+            "denominator": 1764573393115562887
+          },
+          {
+            "numerator": -11221724262445995,
+            "denominator": 1764573393115562887
+          },
+          0,
+          0,
+          0
+        ],
+        "minimum_clock_loss": {
+          "numerator": 71100441007813088437,
+          "denominator": 3529146786231125774
+        },
+        "result": {
+          "booleanity": 0,
+          "invariance": 0,
+          "root_value": 1,
+          "moments": {
+            "1": 24,
+            "2": 24,
+            "3": 24,
+            "4": 24
+          },
+          "terminal_moments": {
+            "1": 3,
+            "2": 3,
+            "3": 3
+          },
+          "cubic_cardinality": 24,
+          "cubic_terminal_count": 3,
+          "raw_cardinality": 24,
+          "raw_terminal_count": 3,
+          "clock_residual": {
+            "numerator": 71100441007813088437,
+            "denominator": 3529146786231125774
+          },
+          "optimal_root_flux": {
+            "numerator": 13599081861733930139,
+            "denominator": 3529146786231125774
+          },
+          "potential_second_moment": {
+            "numerator": 19415132004421374657145536212287342231705,
+            "denominator": 12454877038765483361001143851407099076
+          },
+          "potential_correlation": {
+            "numerator": 2976409395185280064088206504046706938975,
+            "denominator": 1916134929040843594000175977139553704
+          },
+          "score_potential_moment": {
+            "numerator": -280109143636420181465,
+            "denominator": 3529146786231125774
+          },
+          "score_potential_correlation": {
+            "numerator": -280109143636420181465,
+            "denominator": 3529146786231125774
+          },
+          "combined_loss": {
+            "numerator": 71100441007813088437,
+            "denominator": 3529146786231125774
+          },
+          "canonical_certified": false,
+          "certificate": {
+            "checks": {
+              "booleanity": true,
+              "invariance": true,
+              "root_acceptance": true,
+              "clock_isolation": false
+            },
+            "canonical_certified": false,
+            "combined_loss": {
+              "numerator": 71100441007813088437,
+              "denominator": 3529146786231125774
+            },
+            "combined_budget_certified": false,
+            "threshold_count_error_bound": 0,
+            "count_error_bound": null,
+            "minimum_foreign_cycle_length": 2,
+            "clock_budget": {
+              "numerator": 9,
+              "denominator": 8
+            },
+            "accepted_foreign_mass_bound": {
+              "numerator": 568803528062504707496,
+              "denominator": 15881160538040065983
+            }
+          },
+          "canonical_counts": null
+        },
+        "canonical_counts": null,
+        "score_compiler_work": {
+          "weighted_path_updates": 1018,
+          "dp_layers": 96,
+          "peak_dp_entries": 25,
+          "update_limit": 2000000
+        },
+        "clock_compiler_work": {
+          "weighted_path_updates": 2524,
+          "dp_layers": 48,
+          "peak_dp_entries": 74,
+          "update_limit": 2000000
+        },
+        "solver_work": {
+          "normal_equation_rank": 19,
+          "free_parameters": 8,
+          "elimination_entry_updates": 8512,
+          "maximum_solution_coefficient_bits": 64
+        },
+        "rational_verification_work": {
+          "weighted_path_updates": 2485,
+          "dp_layers": 48,
+          "peak_dp_entries": 74,
+          "update_limit": 2000000
+        }
+      }
+    },
+    {
+      "width": 8,
+      "feature_constructor_orbit_sweeps": 0,
+      "score_dimension": 21,
+      "result": {
+        "width": 8,
+        "score_dimension": 21,
+        "potential_dimension": 1,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "moments": {
+          "1": 110,
+          "2": 110,
+          "3": 110,
+          "4": 110
+        },
+        "terminal_moments": {
+          "1": 12,
+          "2": 12,
+          "3": 12
+        },
+        "cubic_cardinality": 110,
+        "cubic_terminal_count": 12,
+        "raw_cardinality": 110,
+        "raw_terminal_count": 12,
+        "clock_residual": 109,
+        "optimal_root_flux": 1,
+        "potential_second_moment": 0,
+        "potential_correlation": 0,
+        "score_potential_moment": 0,
+        "score_potential_correlation": 0,
+        "combined_loss": 109,
+        "canonical_certified": false,
+        "certificate": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": false
+          },
+          "canonical_certified": false,
+          "combined_loss": 109,
+          "combined_budget_certified": false,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "clock_budget": {
+            "numerator": 9,
+            "denominator": 8
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 1744,
+            "denominator": 9
+          }
+        },
+        "canonical_counts": null,
+        "work": {
+          "weighted_path_updates": 2563,
+          "dp_layers": 192,
+          "peak_dp_entries": 30,
+          "update_limit": 2000000
+        }
+      }
+    },
+    {
+      "width": 16,
+      "feature_constructor_orbit_sweeps": 0,
+      "score_dimension": 21,
+      "result": {
+        "width": 16,
+        "score_dimension": 21,
+        "potential_dimension": 1,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "moments": {
+          "1": 86526,
+          "2": 86526,
+          "3": 86526,
+          "4": 86526
+        },
+        "terminal_moments": {
+          "1": 7752,
+          "2": 7752,
+          "3": 7752
+        },
+        "cubic_cardinality": 86526,
+        "cubic_terminal_count": 7752,
+        "raw_cardinality": 86526,
+        "raw_terminal_count": 7752,
+        "clock_residual": 86525,
+        "optimal_root_flux": 1,
+        "potential_second_moment": 0,
+        "potential_correlation": 0,
+        "score_potential_moment": 0,
+        "score_potential_correlation": 0,
+        "combined_loss": 86525,
+        "canonical_certified": false,
+        "certificate": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": false
+          },
+          "canonical_certified": false,
+          "combined_loss": 86525,
+          "combined_budget_certified": false,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "clock_budget": {
+            "numerator": 9,
+            "denominator": 8
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 1384400,
+            "denominator": 9
+          }
+        },
+        "canonical_counts": null,
+        "work": {
+          "weighted_path_updates": 10991,
+          "dp_layers": 384,
+          "peak_dp_entries": 67,
+          "update_limit": 2000000
+        }
+      }
+    },
+    {
+      "width": 32,
+      "feature_constructor_orbit_sweeps": 0,
+      "score_dimension": 21,
+      "result": {
+        "width": 32,
+        "score_dimension": 21,
+        "potential_dimension": 1,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "moments": {
+          "1": 136657509918,
+          "2": 136657509918,
+          "3": 136657509918,
+          "4": 136657509918
+        },
+        "terminal_moments": {
+          "1": 11124755664,
+          "2": 11124755664,
+          "3": 11124755664
+        },
+        "cubic_cardinality": 136657509918,
+        "cubic_terminal_count": 11124755664,
+        "raw_cardinality": 136657509918,
+        "raw_terminal_count": 11124755664,
+        "clock_residual": 136657509917,
+        "optimal_root_flux": 1,
+        "potential_second_moment": 0,
+        "potential_correlation": 0,
+        "score_potential_moment": 0,
+        "score_potential_correlation": 0,
+        "combined_loss": 136657509917,
+        "canonical_certified": false,
+        "certificate": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": false
+          },
+          "canonical_certified": false,
+          "combined_loss": 136657509917,
+          "combined_budget_certified": false,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "clock_budget": {
+            "numerator": 9,
+            "denominator": 8
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 2186520158672,
+            "denominator": 9
+          }
+        },
+        "canonical_counts": null,
+        "work": {
+          "weighted_path_updates": 46183,
+          "dp_layers": 768,
+          "peak_dp_entries": 147,
+          "update_limit": 2000000
+        }
+      }
+    },
+    {
+      "width": 64,
+      "feature_constructor_orbit_sweeps": 0,
+      "score_dimension": 21,
+      "result": {
+        "width": 64,
+        "score_dimension": 21,
+        "potential_dimension": 1,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "moments": {
+          "1": 913899931477435889535582,
+          "2": 913899931477435889535582,
+          "3": 913899931477435889535582,
+          "4": 913899931477435889535582
+        },
+        "terminal_moments": {
+          "1": 70956023048640039202464,
+          "2": 70956023048640039202464,
+          "3": 70956023048640039202464
+        },
+        "cubic_cardinality": 913899931477435889535582,
+        "cubic_terminal_count": 70956023048640039202464,
+        "raw_cardinality": 913899931477435889535582,
+        "raw_terminal_count": 70956023048640039202464,
+        "clock_residual": 913899931477435889535581,
+        "optimal_root_flux": 1,
+        "potential_second_moment": 0,
+        "potential_correlation": 0,
+        "score_potential_moment": 0,
+        "score_potential_correlation": 0,
+        "combined_loss": 913899931477435889535581,
+        "canonical_certified": false,
+        "certificate": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": false
+          },
+          "canonical_certified": false,
+          "combined_loss": 913899931477435889535581,
+          "combined_budget_certified": false,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 2,
+          "clock_budget": {
+            "numerator": 9,
+            "denominator": 8
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 14622398903638974232569296,
+            "denominator": 9
+          }
+        },
+        "canonical_counts": null,
+        "work": {
+          "weighted_path_updates": 189911,
+          "dp_layers": 1536,
+          "peak_dp_entries": 307,
+          "update_limit": 2000000
+        }
+      }
+    }
+  ],
+  "large_width_bounds": [
+    {
+      "width": 16,
+      "fixed_pairs": 2,
+      "cube_dimension": 6,
+      "interaction_order": 3,
+      "cube_states": 64,
+      "canonical_cube_states": 1,
+      "squared_error_floor": {
+        "numerator": 11,
+        "denominator": 32
+      },
+      "robust_squared_error_budget": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "excludes_robust_certificate": true,
+      "all_witnesses_erodible": true,
+      "all_witnesses_have_known_root_colors": true,
+      "orbit_sweeps": 0,
+      "binomial_tail_terms": 3,
+      "minimum_order_not_excluded": 5
+    },
+    {
+      "width": 32,
+      "fixed_pairs": 2,
+      "cube_dimension": 14,
+      "interaction_order": 7,
+      "cube_states": 16384,
+      "canonical_cube_states": 1,
+      "squared_error_floor": {
+        "numerator": 1619,
+        "denominator": 4096
+      },
+      "robust_squared_error_budget": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "excludes_robust_certificate": true,
+      "all_witnesses_erodible": true,
+      "all_witnesses_have_known_root_colors": true,
+      "orbit_sweeps": 0,
+      "binomial_tail_terms": 7,
+      "minimum_order_not_excluded": 10
+    },
+    {
+      "width": 64,
+      "fixed_pairs": 2,
+      "cube_dimension": 30,
+      "interaction_order": 15,
+      "cube_states": 1073741824,
+      "canonical_cube_states": 1,
+      "squared_error_floor": {
+        "numerator": 57414019,
+        "denominator": 134217728
+      },
+      "robust_squared_error_budget": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "excludes_robust_certificate": true,
+      "all_witnesses_erodible": true,
+      "all_witnesses_have_known_root_colors": true,
+      "orbit_sweeps": 0,
+      "binomial_tail_terms": 15,
+      "minimum_order_not_excluded": 19
+    },
+    {
+      "width": 128,
+      "fixed_pairs": 2,
+      "cube_dimension": 62,
+      "interaction_order": 31,
+      "cube_states": 4611686018427387904,
+      "canonical_cube_states": 1,
+      "squared_error_floor": {
+        "numerator": 129570552036628963,
+        "denominator": 288230376151711744
+      },
+      "robust_squared_error_budget": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "excludes_robust_certificate": true,
+      "all_witnesses_erodible": true,
+      "all_witnesses_have_known_root_colors": true,
+      "orbit_sweeps": 0,
+      "binomial_tail_terms": 31,
+      "minimum_order_not_excluded": 37
+    },
+    {
+      "width": 256,
+      "fixed_pairs": 2,
+      "cube_dimension": 126,
+      "interaction_order": 63,
+      "cube_states": 85070591730234615865843651857942052864,
+      "canonical_cube_states": 1,
+      "squared_error_floor": {
+        "numerator": 1234932145226143893115871675333964451,
+        "denominator": 2658455991569831745807614120560689152
+      },
+      "robust_squared_error_budget": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "excludes_robust_certificate": true,
+      "all_witnesses_erodible": true,
+      "all_witnesses_have_known_root_colors": true,
+      "orbit_sweeps": 0,
+      "binomial_tail_terms": 63,
+      "minimum_order_not_excluded": 72
+    },
+    {
+      "width": 1024,
+      "fixed_pairs": 2,
+      "cube_dimension": 510,
+      "interaction_order": 255,
+      "cube_states": 3351951982485649274893506249551461531869841455148098344430890360930441007518386744200468574541725856922507964546621512713438470702986642486608412251521024,
+      "canonical_cube_states": 1,
+      "squared_error_floor": {
+        "numerator": 12631181508732351310787588170821955914660882552428147726839888702175566427950825322424811974358358076773940639319991776247900166392285691912581951285027,
+        "denominator": 26187124863169134960105517574620793217733136368344518315866330944769070371237396439066160738607233257207093473020480568073738052367083144426628220715008
+      },
+      "robust_squared_error_budget": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "excludes_robust_certificate": true,
+      "all_witnesses_erodible": true,
+      "all_witnesses_have_known_root_colors": true,
+      "orbit_sweeps": 0,
+      "binomial_tail_terms": 255,
+      "minimum_order_not_excluded": 272
+    },
+    {
+      "width": 10000,
+      "fixed_pairs": 2,
+      "cube_dimension": 4998,
+      "interaction_order": 2499,
+      "cube_states": 35311675803485650920880241675403683341722404379613527920342202146427954246067687813952228157917788159333900802107841520691050959517494834583992796431659980857762944462966349752969499911282926767343374553157830938138277803843211008987725133988715183354613351393891684200391396851366174910124762712424868089475226404392844154557054108553295380247889169281624662945551043515457734809794215335345823504560056459673181399036751286060820268818907373834773453299741683908401582422755960613531458972164218283495321810245002209518417055451066108227723507697255054860144549622066834942059718069975539355076811892627605961467218149183972951454681949108938254629521660339003212825636681705752312554582004562976835061362465795816409496965549627761590746365487396820279784976807001096485720238489704138641906324021729221443707233612485340604147168831735083140275916139245655551708618554952770468101232375870497844185094956499697852969950679395971374643778824867935867310279267557599525844653808198427572748164111210723877957588933288005201039480022510452987970114176378867087361545682935581921497319401905177381469579691622092087241253868749466029941360358339232003086027941433834098389469803734251086892052166489679441014823398221878573210889261772291219120779153922971550953249388922542973042433438806117258118769699457725330394985031834302673594320859980570068515199558696685108723364530049585275258453126680011652472790175071000525245113241009947176083825654834399465513048070092870283041036796628542272729297977344,
+      "canonical_cube_states": 1,
+      "squared_error_floor": {
+        "numerator": 545518225473025764477478451609612904350241572380029486836902977998996248009854134643057633117082191143663931902646627693178172918817988966990589256304538007903282587665896875305301917651453620433111326706123054931124099010791743402974739266276885130751188619236929533640115393152436143649772522095364182453713457499992890770865386938730490937509891635437510810364280813843320587076147183033581588862005013466271462164252981345964019224153776240283058000570090897916695093730030250778578026241282878360762704516920988649044735408149464623255346820802047707387203727052157504814509266563012504619591873883927760785253233643315718616710968978085626681915324665425944411690974845242619100417906451515978421591493952869248240844915013761492968240874360037613042658815698945121705071141164599598403283319378037978455270871364749070148063884254024330638905929534430415074942760291738210754144910960557676359365841127063189851695480325833283365653327122560320936662807213749598816284509678695074187980942617430006886236073732823363144654585935178095665428858980081218264740099621881559497697816155856153167910177128862277177406540240453044982011291079500244446228190937945922950490028076346891981999690710280484431963340950786334064164904271658591354538420311029836227626603249025427140177229318359157898840313565552173218745730772420877283952306318198046514352395718887485767228793109312974685932881542441456652253857374407248436763365822710015228698729022892215252531479722908248816751689054229607834936615271,
+        "denominator": 1103489868858926591277507552356365104428825136862922747510693817075873570189615244186007129934930879979184400065870047521595342484921713580749774888489374401805092014467698429780296872227591461479480454786182216816821181370100344030866410437147349479831667231059115131262231151605192965941398834763277127796100825137276379829907940892290480632746536540050770717048470109858054212806069229229556984517501764364786918719898477689400633400590855432336670415616927622137549450711123769172858092880131821359228806570156319047450532982845815882116359615539220464379517175689588591939366189686735604846150371644612686295850567161999154732958810909654320457172551885593850400801146303304759767330687642593026095667577056119262796780173425867549710823921481150633743280525218784265178757452803254332559572625679038170115851050390166893879599025991721348133622379351426735990894329842274077128163511745953057630784217390615557905310958731124105457618088277122995853446227111174985182645431506200861648380128475335121186174654165250162532483750703451655874066068011839596480048302591736935046791231309536793170924365363190377726289183398420813435667511198101000096438373169807315574670931366695346465376630202802482531713231194433705412840289430384100597524348560092860967289043403829467907576044962691164316211553108053916574843282244821958549822526874392814641099986209271409647605141564049539851826660208750364139774692970968766413909788781560849252619551713574983297282752190402196345032399894641946022790561792
+      },
+      "robust_squared_error_budget": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "excludes_robust_certificate": true,
+      "all_witnesses_erodible": true,
+      "all_witnesses_have_known_root_colors": true,
+      "orbit_sweeps": 0,
+      "binomial_tail_terms": 2499,
+      "minimum_order_not_excluded": 2553
+    }
+  ],
+  "scope": "Arbitrary sums of functions of at most k (occupancy,prefix-mass) cells; any clock",
+  "limitations": [
+    "A global sector automaton escapes the additive-score obstruction",
+    "Foreign cycles remain in the sector; no uniform canonical construction",
+    "The lower-bound calculation uses no orbit; finite comparison audits explicitly do"
+  ]
+}
