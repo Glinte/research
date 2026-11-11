@@ -191,3 +191,54 @@ constructive target is therefore a controlled, horizon-specific circuit
 or a richer arithmetic construction, with all prefix promises proved.
 The one-contraction theorem closes the period-readout gap; it does not
 provide that missing small constructor or settle the original problem.
+
+## 6. Implementation and independent verification
+
+The [implementation](root_return_circuits.py) constructs and trims the
+controlled prefix graph, compiles its stopped language, evaluates the
+clock/parity triples modulo 2H+1, and decodes only complete constructor
+certificates. It accepts n and the spatial split, with no period argument
+or supplied orbit. Prefix-state, edge, circuit-node, multiplication, and
+matrix-storage caps return explicit incomplete results without a period.
+Intermediate matrices are released after their final circuit use.
+
+The [saved audit](results/root-return-circuits.json) has 32 constructor
+profiles: 21 complete and eleven capped by the 20000-node circuit budget.
+Independent reference simulation agrees on every completed period,
+epsilon, and pulse count. The validation oracle pays 1069 sweeps and
+16824 gates separately; its results are not inputs to the constructor.
+
+Selected completed cases are:
+
+| n | Prefix cells | Horizon C_n | Prefix states | Allocated / reachable circuit nodes | Recovered p_n | epsilon_n | Pulses |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 4 | 132 | 22 | 6681 / 598 | 14 | 1 | 23 |
+| 8 | 1 | 1430 | 9 | 9542 / 5107 | 30 | 0 | 23 |
+| 16 | 15 | 35357670 | 467 | 14405 / 95 | 466 | 0 | 451 |
+| 20 | 19 | 6564120420 | 471 | 16854 / 84 | 470 | 1 | 921 |
+
+The last contraction uses only 83 triple products, but its prefix
+constructor has already enumerated 471 states. With one suffix cell,
+the missing coordinate is determined by total mass, so the prefix
+enumeration contains exactly p_n canonical phases plus the stopped state.
+Those cases are not faster period algorithms. At n=7 with five prefix
+cells, the graph has 43 states but compilation already exceeds the
+20000-node budget. Increasing this cap is not the proposed next step.
+
+Separate horizon controls at width four use H=1,5,6,7,12,1000000. The
+first two report no return yet; every later one recovers the primitive
+clock six, odd terminal parity, and nine pulses. Thus padding changes
+neither the first-return clock nor its terminal parity.
+
+Six focused tests compare every retained prefix edge with projections
+of independently enumerated full Catalan transitions through width seven,
+check end-to-end counts and horizon controls, exercise weighted
+multiplicities, and verify all incomplete-budget paths. Together with
+the existing symbolic-suffix, contact, and lookahead tests, **43 tests
+pass**. Four source hashes in the audit match the checked implementation.
+
+The open asymptotic requirement is now one construction problem: produce
+the certified stopped prefix circuit for H=C_n in exp(o(n)) total work,
+with g=exp(o(n)) and w=o(n). The period and parity then follow from one
+contraction. The explicit uniform-automaton baseline does not supply
+that construction bound.

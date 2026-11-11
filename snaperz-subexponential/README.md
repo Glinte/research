@@ -52,8 +52,19 @@ conditions, and terminal parity can be counted in exp(O(w)) times a
 polynomial in the supplied circuit size. A proved final-count bound
 allows modular evaluation without enormous intermediate integers. The
 generic engine rejects 2^(10^100) stitched prefix choices using fourteen
-suffix states. Constructing the needed canonical circuits with w=o(n),
-and determining the unknown primitive period, remain open.
+suffix states. Constructing the needed canonical circuits with w=o(n)
+remains open.
+
+The [stopped-prefix reduction](root-return-circuits.md) now removes the
+separate period-query gap. Stop each prefix path at its first root return
+and pad to horizon C_n. A single suffix contraction, retaining the number
+of real steps and terminal parity, recovers p_n and the complete pulse
+count. An automatic finite constructor verifies the interface, but its
+explicit prefix automaton and circuit can grow exponentially. A small
+uniform automaton cannot improve the asymptotic class of simulation by
+the existing transfer-rank bound. The remaining target is a proved small
+circuit constructor for the single horizon C_n, with every intermediate
+construction cost charged.
 
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite

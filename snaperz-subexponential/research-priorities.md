@@ -115,16 +115,46 @@ cases agree with the earlier complete spatial graphs; independent full
 trajectories and the integer-growth control are also checked. All 37
 focused tests pass. The counter uses no motif-specific acceptance rule.
 
+The [stopped-prefix construction theorem](root-return-circuits.md) now
+closes the remaining period-readout gap. For k=n-w prefix cells, the
+prefix (n,0^(k-1)) identifies the full root by total mass. Stop on its
+first positive return and pad to H=C_n. A clock/parity matrix algebra
+on C_(w+1) suffix states has one compatible word and reads (1,p_n,
+(-1)^epsilon_n). Evaluation modulo 2H+1 recovers the exact clock with
+O(n)-bit integers. Root anchoring removes the need for contact
+inclusion-exclusion. A sound, unambiguous circuit covering the canonical
+stopped path, constructed in exp(o(n)) work with w=o(n), would therefore
+give the complete requested pulse count in one contraction.
+
+The automatic baseline builds a controlled prefix graph and compiles
+its padded first-return language by noncommutative matrix powering.
+Its inputs are n and the split, with no supplied period. The audit has
+21 complete profiles and eleven circuit-budget outcomes. At width twenty,
+the horizon is 6564120420 and the recovered result is p=470, epsilon=1,
+pulses=921. The 84-node final circuit costs 471 enumerated prefix states
+and 16854 allocated nodes to obtain; this is not a fast constructor.
+With one suffix cell, prefix enumeration has exactly p_n+1 states.
+Six new tests bring the focused total to 43, all passing.
+
+Any single uniform prefix automaton of S states yields a one-step
+root-return transfer of dimension at most S C_(w+1). The existing rank
+theorem forces S C_(w+1)>=p_n+1. Thus S=exp(o(n)) and w=o(n) would imply
+that direct simulation is already subexponential. Do not raise the
+baseline's circuit cap or seek a small uniform state table as the main
+repair. The surviving target is a circuit constructed for the single
+horizon C_n, or a richer arithmetic construction, without flattening it
+into a small one-step automaton.
+
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an
 astronomical row. Do not raise that frontier cap or treat a larger fixed
 lookahead as a general repair. Evaluating a supplied compressed family
 against a small suffix is now implemented and proved. The missing step
-is constructing small verified prefix circuits, preserving their promises
-while eliminating columns, and relating these counts to the unknown
-primitive period. Require w=o(n), subexponential total circuit construction,
-and a controlled number of period/counting queries. Compression after
-a full reference lap does not meet this target. Alternatively, use
+is constructing small verified stopped prefix circuits and preserving
+their promises while eliminating columns. Require w=o(n) and
+subexponential total circuit construction; the one-contraction theorem
+now supplies the complete readout. Compression after a full reference
+lap does not meet this target. Alternatively, use
 constraints with growing spatial scope and prove a bound on construction
 and counts.
 Neither an all-period acyclicity proof nor a successful pumpable erodible

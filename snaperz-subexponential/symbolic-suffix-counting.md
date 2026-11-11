@@ -175,6 +175,13 @@ Supplying a full canonical lap and compressing it afterwards does not
 meet that requirement. Neither fixed-period counts nor this conditional
 suffix algorithm alone determine p_n.
 
+The subsequent [stopped-prefix theorem](root-return-circuits.md) supplies
+that period reduction: use a first-root-return family padded to C_n and
+retain a real-step clock as well as terminal parity. One contraction then
+recovers the primitive period and pulse count. A small, verified circuit
+constructor remains the missing hypothesis; the explicit uniform prefix
+automaton baseline has a separate rank obstruction.
+
 ## 6. Generic rejection of an exponentially large stitched family
 
 The [implementation](symbolic_suffix_counting.py) evaluates the circuit
