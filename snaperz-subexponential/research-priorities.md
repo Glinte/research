@@ -13,7 +13,40 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: use learning to discover exact transformations
+## Latest: short arithmetic words need a richer recursive construction
+
+The [exact program search](return-program-search.md) supplies a new
+unconditional grammar obstruction on the actual canonical orbit. At
+physical width 30, no program with at most one exchange (forward or
+inverse) and at most three arbitrary integer powers of ordinary/tail
+sweeps reaches the normalized next 17-zero return. Exponents may be
+arbitrary input-dependent functions, and the operation order may vary.
+There is no restriction on the physical clock in this obstruction.
+
+A four-power witness reaches the endpoint and uses fewer gates to execute
+than the reference step. Finding it by orbit enumeration costs much more
+than the reference, and supplies neither a general constructor nor its
+physical weight. At width 29 a three-block endpoint program similarly
+has a head-plus-exponent sum of 20 but a physical duration of 479.
+The physical clock must therefore be retained independently of execution
+length in a general search language.
+
+An exact signature learner also rejects 4,784,350,561 fixed parameter
+assignments in one four-power topology against all 39 canonical returns
+at widths 18--29. That result covers only its explicitly listed finite
+library; it is not an all-parameter obstruction. The known reductions
+through 16 removed coordinates remain verified positive controls.
+
+Continue only with a **recursive constructor** for richer, independently
+weighted programs: allow additional exchanges or power blocks, then test
+whether the program and weight can be produced from the input and remain
+controlled under further induction. Charge any orbit-table construction
+or supplied endpoint used during discovery. Do not promote isolated short
+words, fitted parameters, or another finite obstruction into a counting
+algorithm. There is still no growing-width program-depth bound, canonical
+exponential period bound, or subexponential counter.
+
+## Previous: use learning to discover exact transformations
 
 The user proposed machine learning as a source of intuition. The first
 [controlled experiments](return-learning.md) are now complete. They use

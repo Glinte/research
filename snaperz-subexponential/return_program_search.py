@@ -115,6 +115,11 @@ def literal_word(state, word):
         if op == "E":
             state = exchange(state, work)
             continue
+        if op == "Einverse":
+            state, gates = undo_exchange(state)
+            work["gate_evaluations"] += gates
+            work["inverse_exchange_calls"] = work.get("inverse_exchange_calls", 0) + 1
+            continue
         exponent = instruction["exponent"]
         action = sweep if exponent >= 0 else inverse_sweep
         for _ in range(abs(exponent)):
@@ -131,16 +136,26 @@ def literal_word(state, word):
     return state, work
 
 
-def topology_audit(sample, max_powers=2, max_states=1000000, patterns=None):
+def topology_audit(sample, max_powers=2, max_states=1000000, patterns=None, inverse_exchange=False):
     a, p, work = PowerOrbits("A", max_states), PowerOrbits("P", max_states), work_ledger()
     levels = {"": {tuple(sample["input"])}}
+    inverse_search_gates = 0
 
     def endpoints(pattern):
+        nonlocal inverse_search_gates
         if pattern not in levels:
             before = endpoints(pattern[:-1])
             op = pattern[-1]
-            levels[pattern] = ({exchange(x, work) for x in before} if op == "E"
-                               else (a if op == "A" else p).close(before))
+            if op == "E" and inverse_exchange:
+                output = set()
+                for x in before:
+                    value, gates = undo_exchange(x)
+                    output.add(value)
+                    inverse_search_gates += gates
+                levels[pattern] = output
+            else:
+                levels[pattern] = ({exchange(x, work) for x in before} if op == "E"
+                                   else (a if op == "A" else p).close(before))
         return levels[pattern]
 
     all_patterns = patterns is None
@@ -157,9 +172,13 @@ def topology_audit(sample, max_powers=2, max_states=1000000, patterns=None):
             for position in range(len(pattern)-1, -1, -1):
                 op = pattern[position]
                 if op == "E":
-                    current, gates = undo_exchange(current)
-                    inverse_gates += gates
-                    word.append({"operator": "E"})
+                    if inverse_exchange:
+                        current = exchange(current, work)
+                        word.append({"operator": "Einverse"})
+                    else:
+                        current, gates = undo_exchange(current)
+                        inverse_gates += gates
+                        word.append({"operator": "E"})
                 else:
                     index = a if op == "A" else p
                     number, _ = index.info(current)
@@ -182,11 +201,13 @@ def topology_audit(sample, max_powers=2, max_states=1000000, patterns=None):
             record.update(witness_program=word, witness_execution_work=execution,
                           witness_cost_optimal=False)
         records.append(record)
-    return {"scope": "all integer exponents; exactly one E and at most the stated number of A/P blocks",
-            "max_power_blocks": max_powers, "all_topologies_within_bound": all_patterns,
+    return {"scope": "all integer exponents; one exchange in the indicated orientation and at most the stated number of A/P blocks",
+            "max_power_blocks": max_powers, "exchange_orientation": -1 if inverse_exchange else 1,
+            "all_topologies_within_bound": all_patterns,
             "patterns": records, "A_orbits": a.statistics(), "P_orbits": p.statistics(),
             "exchange_work": work, "witness_backtrack_probes": backtrack_probes,
-            "witness_inverse_exchange_gate_evaluations": inverse_gates}
+            "witness_inverse_exchange_gate_evaluations": inverse_gates,
+            "search_inverse_exchange_gate_evaluations": inverse_search_gates}
 
 
 def phase_arrays(sample, bound, max_states=1000000):

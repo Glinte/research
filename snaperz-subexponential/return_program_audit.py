@@ -34,7 +34,10 @@ def audit():
     samples = {m: root_sample(m) for m in (7, 12, 13)}
     topology = [{"sample": samples[m], "audit": topology_audit(samples[m], powers)}
                 for m, powers in ((7, 2), (13, 3))]
+    inverse_topology = [{"sample": samples[m], "audit": topology_audit(samples[m], powers, inverse_exchange=True)}
+                        for m, powers in ((7, 2), (13, 3))]
     assert all(not p["contains_target"] for case in topology for p in case["audit"]["patterns"])
+    assert all(not p["contains_target"] for case in inverse_topology for p in case["audit"]["patterns"])
     four = topology_audit(samples[13], 4, patterns=["AEAPA"])
     assert four["patterns"][0]["contains_target"]
     parameters = {(u, w) for u in range(468) for w in range(468-u)}
@@ -69,13 +72,14 @@ def audit():
             "operator_convention": "program words list application order from left to right",
             "known_universal_controls": controls,
             "integer_power_topology_obstructions": topology,
+            "inverse_exchange_topology_obstructions": inverse_topology,
             "four_block_endpoint_witness": four,
             "independent_physical_checks": [physical_check(samples[m]) for m in (7, 12, 13)],
             "constant_clock_parameter_filter": filters,
             "variable_clock_parameter_counterexample": {"sample": samples[12], "audit": variable_audit},
             "shortest_three_block_endpoint_programs": endpoint_programs,
             "fixed_four_block_synthesis": learned,
-            "limitations": ["one exchange only in the unbounded-exponent obstruction",
+            "limitations": ["at most one exchange, in either direction, in the unbounded-exponent obstruction",
                             "larger words, more exchanges, and other coordinate changes remain possible",
                             "fixed-parameter synthesis only excludes the explicit finite library",
                             "orbit tables are charged discovery work and can have exponential size",

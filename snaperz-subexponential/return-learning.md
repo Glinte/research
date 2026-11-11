@@ -149,8 +149,9 @@ all width scores, digests, parameters, and validation costs. Python checks
 (77 F steps and 2,174,357 local gates). Feature schemas and motif frequency
 normalization are checked on all 1,250 section states through dimension 8.
 
-The next ML target should be discovery/ranking of exact transformation
-rules, with an explicit full-state evaluator and construction-cost score.
+These results motivated the subsequent
+[exact transformation search](return-program-search.md), with an explicit
+full-state evaluator and construction-cost score.
 The present results do not justify promoting a learned duration predictor
 into an exact counting component. Known 2/3/4/8/16-coordinate reductions
 provide positive controls for a program-search experiment; a new rule must

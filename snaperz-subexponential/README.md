@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [learning experiments](return-learning.md) test whether suffix
+The latest [exact program search](return-program-search.md) rules out a
+larger arithmetic normal form on the canonical orbit: at width 30, one
+forward or inverse exchange and three arbitrary integer sweep-power
+blocks cannot reach the next reduced return, in any order. A four-block
+word does reach it, but its orbit-based discovery costs more than direct
+evaluation. A signature learner also rejects about 4.8 billion fixed
+parameter choices in one four-block topology on 39 exact canonical
+transitions. The remaining target is a recursive program constructor with
+an independent physical clock, not a list of fitted endpoint shortcuts.
+
+The preceding [learning experiments](return-learning.md) test whether suffix
 features reveal a simpler return rule after removing the known 16-cell
 template. Exact-duration models barely beat a single-step baseline on
 held-out widths. A binary return-event model reaches 57.52% accuracy on

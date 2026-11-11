@@ -235,8 +235,9 @@
         "physical_width": 24
       },
       "audit": {
-        "scope": "all integer exponents; exactly one E and at most the stated number of A/P blocks",
+        "scope": "all integer exponents; one exchange in the indicated orientation and at most the stated number of A/P blocks",
         "max_power_blocks": 2,
+        "exchange_orientation": 1,
         "all_topologies_within_bound": true,
         "patterns": [
           {
@@ -347,7 +348,8 @@
           "decoding_inverse_sweeps": 0
         },
         "witness_backtrack_probes": 0,
-        "witness_inverse_exchange_gate_evaluations": 0
+        "witness_inverse_exchange_gate_evaluations": 0,
+        "search_inverse_exchange_gate_evaluations": 0
       }
     },
     {
@@ -401,8 +403,9 @@
         "physical_width": 30
       },
       "audit": {
-        "scope": "all integer exponents; exactly one E and at most the stated number of A/P blocks",
+        "scope": "all integer exponents; one exchange in the indicated orientation and at most the stated number of A/P blocks",
         "max_power_blocks": 3,
+        "exchange_orientation": 1,
         "all_topologies_within_bound": true,
         "patterns": [
           {
@@ -673,13 +676,501 @@
           "decoding_inverse_sweeps": 0
         },
         "witness_backtrack_probes": 0,
-        "witness_inverse_exchange_gate_evaluations": 0
+        "witness_inverse_exchange_gate_evaluations": 0,
+        "search_inverse_exchange_gate_evaluations": 0
+      }
+    }
+  ],
+  "inverse_exchange_topology_obstructions": [
+    {
+      "sample": {
+        "input": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "output": [
+          1,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "duration": 474,
+        "family_steps": 1,
+        "old_family": [
+          31,
+          435
+        ],
+        "removed": 1,
+        "evaluation_work": {
+          "family_steps": 1,
+          "full_sweeps": 435,
+          "tail_sweeps": 33,
+          "injection_sweeps": 7,
+          "gate_evaluations": 3290,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "physical_width": 24
+      },
+      "audit": {
+        "scope": "all integer exponents; one exchange in the indicated orientation and at most the stated number of A/P blocks",
+        "max_power_blocks": 2,
+        "exchange_orientation": -1,
+        "all_topologies_within_bound": true,
+        "patterns": [
+          {
+            "application_order": "E",
+            "endpoints": 1,
+            "contains_target": false
+          },
+          {
+            "application_order": "AE",
+            "endpoints": 28,
+            "contains_target": false
+          },
+          {
+            "application_order": "EA",
+            "endpoints": 28,
+            "contains_target": false
+          },
+          {
+            "application_order": "EP",
+            "endpoints": 14,
+            "contains_target": false
+          },
+          {
+            "application_order": "PE",
+            "endpoints": 1,
+            "contains_target": false
+          },
+          {
+            "application_order": "AAE",
+            "endpoints": 28,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEA",
+            "endpoints": 238,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEP",
+            "endpoints": 130,
+            "contains_target": false
+          },
+          {
+            "application_order": "APE",
+            "endpoints": 130,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAA",
+            "endpoints": 28,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAP",
+            "endpoints": 130,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPA",
+            "endpoints": 148,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPP",
+            "endpoints": 14,
+            "contains_target": false
+          },
+          {
+            "application_order": "PAE",
+            "endpoints": 28,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEA",
+            "endpoints": 28,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEP",
+            "endpoints": 14,
+            "contains_target": false
+          },
+          {
+            "application_order": "PPE",
+            "endpoints": 1,
+            "contains_target": false
+          }
+        ],
+        "A_orbits": {
+          "states": 238,
+          "cycles": 10,
+          "sweep_evaluations": 238,
+          "gate_evaluations": 1428
+        },
+        "P_orbits": {
+          "states": 130,
+          "cycles": 18,
+          "sweep_evaluations": 130,
+          "gate_evaluations": 650
+        },
+        "exchange_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "witness_backtrack_probes": 0,
+        "witness_inverse_exchange_gate_evaluations": 0,
+        "search_inverse_exchange_gate_evaluations": 3318
+      }
+    },
+    {
+      "sample": {
+        "input": [
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "output": [
+          1,
+          2,
+          1,
+          3,
+          0,
+          0,
+          0,
+          2,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "duration": 480,
+        "family_steps": 1,
+        "old_family": [
+          31,
+          435
+        ],
+        "removed": 1,
+        "evaluation_work": {
+          "family_steps": 1,
+          "full_sweeps": 435,
+          "tail_sweeps": 33,
+          "injection_sweeps": 13,
+          "gate_evaluations": 6218,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "physical_width": 30
+      },
+      "audit": {
+        "scope": "all integer exponents; one exchange in the indicated orientation and at most the stated number of A/P blocks",
+        "max_power_blocks": 3,
+        "exchange_orientation": -1,
+        "all_topologies_within_bound": true,
+        "patterns": [
+          {
+            "application_order": "E",
+            "endpoints": 1,
+            "contains_target": false
+          },
+          {
+            "application_order": "AE",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "EA",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "EP",
+            "endpoints": 34,
+            "contains_target": false
+          },
+          {
+            "application_order": "PE",
+            "endpoints": 1,
+            "contains_target": false
+          },
+          {
+            "application_order": "AAE",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEA",
+            "endpoints": 13901,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "APE",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAA",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPA",
+            "endpoints": 5451,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPP",
+            "endpoints": 34,
+            "contains_target": false
+          },
+          {
+            "application_order": "PAE",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEA",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEP",
+            "endpoints": 34,
+            "contains_target": false
+          },
+          {
+            "application_order": "PPE",
+            "endpoints": 1,
+            "contains_target": false
+          },
+          {
+            "application_order": "AAAE",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "AAEA",
+            "endpoints": 13901,
+            "contains_target": false
+          },
+          {
+            "application_order": "AAEP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "AAPE",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEAA",
+            "endpoints": 13901,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEAP",
+            "endpoints": 235410,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEPA",
+            "endpoints": 164571,
+            "contains_target": false
+          },
+          {
+            "application_order": "AEPP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "APAE",
+            "endpoints": 164571,
+            "contains_target": false
+          },
+          {
+            "application_order": "APEA",
+            "endpoints": 201178,
+            "contains_target": false
+          },
+          {
+            "application_order": "APEP",
+            "endpoints": 89873,
+            "contains_target": false
+          },
+          {
+            "application_order": "APPE",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAAA",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAAP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAPA",
+            "endpoints": 164571,
+            "contains_target": false
+          },
+          {
+            "application_order": "EAPP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPAA",
+            "endpoints": 5451,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPAP",
+            "endpoints": 146479,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPPA",
+            "endpoints": 5451,
+            "contains_target": false
+          },
+          {
+            "application_order": "EPPP",
+            "endpoints": 34,
+            "contains_target": false
+          },
+          {
+            "application_order": "PAAE",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "PAEA",
+            "endpoints": 13901,
+            "contains_target": false
+          },
+          {
+            "application_order": "PAEP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "PAPE",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEAA",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEAP",
+            "endpoints": 4162,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEPA",
+            "endpoints": 5451,
+            "contains_target": false
+          },
+          {
+            "application_order": "PEPP",
+            "endpoints": 34,
+            "contains_target": false
+          },
+          {
+            "application_order": "PPAE",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "PPEA",
+            "endpoints": 129,
+            "contains_target": false
+          },
+          {
+            "application_order": "PPEP",
+            "endpoints": 34,
+            "contains_target": false
+          },
+          {
+            "application_order": "PPPE",
+            "endpoints": 1,
+            "contains_target": false
+          }
+        ],
+        "A_orbits": {
+          "states": 238667,
+          "cycles": 1268,
+          "sweep_evaluations": 238667,
+          "gate_evaluations": 2864004
+        },
+        "P_orbits": {
+          "states": 298175,
+          "cycles": 5356,
+          "sweep_evaluations": 298175,
+          "gate_evaluations": 3279925
+        },
+        "exchange_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "witness_backtrack_probes": 0,
+        "witness_inverse_exchange_gate_evaluations": 0,
+        "search_inverse_exchange_gate_evaluations": 5723676
       }
     }
   ],
   "four_block_endpoint_witness": {
-    "scope": "all integer exponents; exactly one E and at most the stated number of A/P blocks",
+    "scope": "all integer exponents; one exchange in the indicated orientation and at most the stated number of A/P blocks",
     "max_power_blocks": 4,
+    "exchange_orientation": 1,
     "all_topologies_within_bound": false,
     "patterns": [
       {
@@ -741,7 +1232,8 @@
       "decoding_inverse_sweeps": 0
     },
     "witness_backtrack_probes": 219,
-    "witness_inverse_exchange_gate_evaluations": 24
+    "witness_inverse_exchange_gate_evaluations": 24,
+    "search_inverse_exchange_gate_evaluations": 0
   },
   "independent_physical_checks": [
     {
@@ -1842,7 +2334,7 @@
     ]
   },
   "limitations": [
-    "one exchange only in the unbounded-exponent obstruction",
+    "at most one exchange, in either direction, in the unbounded-exponent obstruction",
     "larger words, more exchanges, and other coordinate changes remain possible",
     "fixed-parameter synthesis only excludes the explicit finite library",
     "orbit tables are charged discovery work and can have exponential size",

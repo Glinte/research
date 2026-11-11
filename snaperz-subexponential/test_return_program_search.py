@@ -93,9 +93,10 @@ class ReturnProgramTests(unittest.TestCase):
 
     def test_four_power_blocks_are_necessary_and_sufficient_at_width_30(self):
         sample = root_sample(13)
-        audit = topology_audit(sample, 3)
-        self.assertEqual(len(audit["patterns"]), 49)
-        self.assertTrue(all(not r["contains_target"] for r in audit["patterns"]))
+        for inverse in (False, True):
+            audit = topology_audit(sample, 3, inverse_exchange=inverse)
+            self.assertEqual(len(audit["patterns"]), 49)
+            self.assertTrue(all(not r["contains_target"] for r in audit["patterns"]))
         word = [{"operator": "A", "exponent": 33}, {"operator": "E"},
                 {"operator": "A", "exponent": 70}, {"operator": "P", "exponent": 2},
                 {"operator": "A", "exponent": -3}]
@@ -103,6 +104,17 @@ class ReturnProgramTests(unittest.TestCase):
         self.assertEqual(endpoint, sample["output"])
         self.assertEqual(work["gate_evaluations"], 1318)
         self.physical_return_check(sample)
+
+    def test_inverse_exchange_program_witnesses(self):
+        for dimension in range(1, 7):
+            root = (dimension,) + (0,)*(dimension-1)
+            target, _ = undo_exchange(sweep(root))
+            sample = {"input": root, "output": target}
+            audit = topology_audit(sample, 1, patterns=["AE"], inverse_exchange=True)
+            self.assertTrue(audit["patterns"][0]["contains_target"])
+            word = audit["patterns"][0]["witness_program"]
+            self.assertEqual(word[-1]["operator"], "Einverse")
+            self.assertEqual(literal_word(root, word)[0], target)
 
     def test_signature_synthesis_against_exhaustive_programs(self):
         cases = []
