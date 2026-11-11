@@ -48,6 +48,8 @@ back the last marked unit and gives P_m. If an earlier reset has already
 moved all marked mass to the left, the two alternatives coincide. If the
 marked unit moves right, its next clipped occupancy is one, and all later
 gates again commute with clipping. No third output is possible.
+At the last retained coordinate the Catalan bound leaves at most one
+marked unit, so the omitted terminal boundary gate adds no further case.
 
 Both alternatives are realized by explicit completions of width m+1:
 
@@ -154,6 +156,19 @@ edges by explicit completions; verify the exceptional-edge condition;
 construct every binary-composition endpoint through retained width twelve;
 and check the exact-head refinement and sound budget handling.
 
+The [reproducible audit](mass_prefix_audit.py) builds complete closures
+through m=11 and compares selected projections of complete canonical laps.
+At m=10, the memoryless closure contains 10,264 states in 202 A-cycles.
+The audited width-20 and width-30 canonical laps project into only two of
+those cycles. This finite comparison motivated the attempt; it is not a
+bound on projections of all larger canonical orbits. The lower bound
+2^(m-2) comes from the constructive proof, not from extrapolating the census.
+
+The audit also checks one 127-step composition path at m=128 and refuses
+to build its full closure against a million-state budget, using the proved
+2^126 lower bound before any graph expansion. Complete operation counts
+and the sample are in [the raw results](results/mass-prefix-obstruction.json).
+
 Do not build the proposed explicit, memoryless ECO interface as a counting
 compiler. A successor must retain temporal compatibility of the deleted
 fibres, or represent and manipulate the reachable sets implicitly with a
@@ -164,4 +179,5 @@ Run:
 
 ```sh
 python3 -m unittest -v test_mass_prefix.py
+python3 mass_prefix_audit.py > results/mass-prefix-obstruction.json
 ```

@@ -54,6 +54,7 @@ def completion(state, hold=False, extra=1):
     if type(extra) is not int or extra < 1:
         raise ValueError("a positive number of extra cells required")
     if hold:
+        state = tuple(state)
         last = max(i for i, value in enumerate(state) if value)
         lifted = state[:last] + (state[last] + 1,) + state[last + 1:] + (0,)
     else:
@@ -110,21 +111,23 @@ def root_closure(width, state_budget=100000):
     if lower > state_budget:
         return {"status": "state_budget_lower_bound", "width": width,
                 "proved_state_lower_bound": lower, "state_budget": state_budget,
-                "states": (), "state_expansions": 0}
+                "states": (), "state_expansions": 0, "gate_evaluations": 0}
     root = (width,) + (0,) * (width - 1)
-    seen, pending, expansions = {root}, deque([root]), 0
+    seen, pending, expansions, gates = {root}, deque([root]), 0, 0
     while pending:
         current = pending.popleft()
         expansions += 1
+        gates += width - 1 + max(i for i, value in enumerate(current) if value)
         for following in successors(current):
             if following not in seen:
                 if len(seen) == state_budget:
                     return {"status": "state_budget", "width": width,
                             "proved_state_lower_bound": max(lower, len(seen) + 1),
                             "state_budget": state_budget, "states": tuple(sorted(seen)),
-                            "state_expansions": expansions}
+                            "state_expansions": expansions, "gate_evaluations": gates}
                 seen.add(following)
                 pending.append(following)
     return {"status": "closed", "width": width,
             "proved_state_lower_bound": lower, "state_budget": state_budget,
-            "states": tuple(sorted(seen)), "state_expansions": expansions}
+            "states": tuple(sorted(seen)), "state_expansions": expansions,
+            "gate_evaluations": gates}

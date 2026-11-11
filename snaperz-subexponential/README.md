@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [controller bound](return-controller-bounds.md) allows arbitrary
+The latest [mass-prefix theorem](mass-prefix-obstruction.md) gives an
+unconditional exponential obstruction to an explicit memoryless ECO
+interface. Retaining the first m units of mass produces an exact two-choice
+successor relation, but its root-reachable closure contains at least
+2^(m-2) states after just m-1 abstract steps. Recording the exact head and
+time does not eliminate the construction. A balanced decomposition cannot
+build this full interface in subexponential time. This does not establish
+exponential canonical periods or exclude implicit, history-sensitive
+methods; each local edge is realizable, while most combined histories are
+spurious for the canonical root.
+
+The preceding [controller bound](return-controller-bounds.md) allows arbitrary
 successor permutations with K controller states. If all modes retain the
 same head-plus-constant duration, a prime decrease in consecutive physical
 periods forces K at least the larger period. At removed width 34 this is

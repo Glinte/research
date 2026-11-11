@@ -13,7 +13,31 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: controllers must change the duration rule
+## Latest: retain ECO history or use an implicit interface
+
+**New asymptotic obstruction:** the
+[mass-prefix/ECO quotient](mass-prefix-obstruction.md) has exactly the
+successors A_m and P_m (the latter stops before the last occupied cell).
+Each edge has an explicit larger Catalan completion. Nevertheless, allowing
+a new completion at every step reaches all 2^(m-2) positive compositions
+after m-1 steps from the projected root. The same branching survives an
+exact-root prelude and retaining the exact physical head and time.
+
+Thus an explicit root-closed catalogue for a balanced mass-prefix interface
+requires exp(Omega(N)) entries, independently of canonical period growth.
+This rules out the attempted memoryless ECO compiler, including reachability
+pruning within that quotient. It does not rule out implicit set operations
+or a history-sensitive interface that enforces compatibility of deleted
+fibres across time. It also does not prove exponentially many distinct
+base cycles. The small finite canonical projection census must not be
+promoted into an all-width cycle bound.
+
+The next positive proposal must specify how it retains that compatibility
+and prove a bound on its intermediate descriptions. Merely enumerating the
+two locally exact alternatives is now excluded as a balanced explicit
+construction. The original counting objective remains open.
+
+## Previous: controllers must change the duration rule
 
 The [controller theorem](return-controller-bounds.md) sharpens the proposed
 escape from the period-signature obstruction. For arbitrary permutations
