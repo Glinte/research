@@ -233,6 +233,16 @@ Complete checks through width twelve still force every state at widths
 3--12, but that duration-only observation is not an all-width theorem.
 Direct static counting and return-specific arithmetic remain open.
 
+The [checkpoint-average follow-up](checkpoint-clock-averages.md) derives
+exact nonnegative clock defects and proves 5/2 <= mean(c) <= (n+7)/3
+for the leading-one return on C_n, n>=2. Upper equality has only 125
+states across widths 5--17. Lower equality contains an invariant family
+with arbitrary tail dynamics: two returns execute A^5 on the tail.
+Identical minimum-mean clock streams can therefore have different full
+periods at every n>=13. The physical witnesses are shielded and outside
+the canonical orbit; neither the mean bounds nor their classification
+provide the missing canonical aggregates.
+
 The [prefix-flow theorem](prefix-flow-obstruction.md) now excludes a
 natural aggregate alternative: minimizing stationary flow between
 observed prefixes. Keeping k leading cells admits a spurious return of

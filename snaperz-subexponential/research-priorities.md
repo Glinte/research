@@ -442,6 +442,21 @@ cheap constructor. A new approach should compute static canonical counts
 directly or use a scheduled/return-only interface, without assuming that
 a shared rooted integer counter can be compressed by a potential.
 
+The user's renewed orbit-average suggestion led to an exact
+[checkpoint clock defect](checkpoint-clock-averages.md), with
+5/2 <= mean(c) <= (n+7)/3 for the leading-one return on C_n. Every
+upper-equality cycle is a rotation of three parameters in {0,...,4};
+there are only 125 such states, at widths 5 through 17. This finite
+support cannot give the missing all-width duration-only factor bound.
+The lower equality class is large and contains unrestricted A^5 tail
+dynamics, so even globally minimum mean and the entire clock stream
+do not determine the full period. Its physical witnesses are shielded,
+not canonical. Do not replace the unknown canonical return count and
+defect sum by a fitted homomesy: the width-50 audit still pays for
+104832 return steps and its upper defect is positive at all but two.
+A useful new cocycle must supply a canonical aggregate without that
+traversal and retain enough information to determine the count.
+
 The [prefix-flow obstruction](prefix-flow-obstruction.md) rejects one
 aggregate relaxation outside that deterministic-factor interface.
 Stationary edge counts between k-cell prefixes admit an erodible-witness

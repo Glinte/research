@@ -169,6 +169,14 @@ This only yields the all-width bound
 
 which is linear, not exponential. It must not be promoted to (5).
 
+The [checkpoint clock-average theorem](checkpoint-clock-averages.md)
+now gives universal mean bounds 5/2 and (n+7)/3, and classifies all
+upper-equality cycles. Their state count is at most nineteen at any
+one width, but that level is empty for n>=18, so it cannot yield an
+all-width factor bound through (7). The lower-equality class instead
+contains arbitrary tail dynamics. These mean results do not close the
+duration-only representation question.
+
 ## 5. Verification and research consequence
 
 The [implementation](potential_factor.py) builds and independently
