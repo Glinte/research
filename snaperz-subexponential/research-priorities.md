@@ -399,6 +399,33 @@ objective is still unachieved.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 
+The latest structural detour is the complete
+[erodible cap-four classification](capped-erodible-four.md). It starts
+from the unresolved full cap-four wave domain but uses the erodible
+contact promise to obtain a finite theorem: exactly 28 nonempty cycles,
+715 states, maximum width twenty, and maximum primitive period 53.
+The width-twenty cycle has period 43; absence at widths fourteen through
+nineteen does not propagate by itself. A conjectured width-thirteen cutoff
+was explicitly rejected by this larger example.
+
+The proof constructs successive capped prefix graphs with one arbitrary
+right neighbour. Every physical erodible cycle projects into a cyclic
+SCC that touches surplus zero at every retained cut. Discarding components
+without those contacts is sound at every depth. At depth 25 no component
+survives; exact terminal closure at smaller widths gives the complete
+catalogue. The independent verifier reconstructs all edges, checks SCCs
+by two-way reachability and an acyclic quotient, and recomputes contacts.
+It verifies 865,010 candidate vertices across the finite certificate.
+
+Six tests, complete independent Catalan enumeration through width twelve,
+and literal erasure and long-power checks for the catalogue pass. The
+catalogue supports exact endpoint/time/terminal-count queries after fixed
+715-sweep initialization. This is a finite-domain constructive theorem,
+not a canonical count or an escape-time bound for transient capped phases.
+Close this classification rather than enlarging its census. The full
+cap-four domain remains unclassified; the main algorithmic milestone
+below is unchanged.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do

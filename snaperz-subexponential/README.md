@@ -159,6 +159,15 @@ persistent auxiliary state; seven tests and 2,303 exhaustive small-map
 controls pass. This constrains recurrent replay encodings, while the
 one-shot least-fixed-point route used by ARRIVAL remains open.
 
+The [erodible cap-four classification](capped-erodible-four.md) is another
+completed structural detour: across all widths there are exactly 28
+nonempty cycles and 715 states whose entire ordinary orbit stays capped
+by four and erodes to empty. Maximum width twenty and maximum period 53
+are both sharp. A finite prefix-contact certificate exhausts at depth
+25, with an independent edge and component verifier; the supplied
+complete catalogue supports exact long-time queries. This does not
+bound general cap-four cycles or transient capped canonical intervals.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one
