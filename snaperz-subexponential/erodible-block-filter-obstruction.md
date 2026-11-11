@@ -137,3 +137,62 @@ from every witness here. Further work on the combined erodible-sector
 domain must use another noncanonical certificate; the shielded prefixes
 from the preceding theorem and the bad-sector guard here cannot simply
 be reused under that stronger promise.
+
+## 5. Verification and the remaining joint-domain gap
+
+[erodible_block_filters.py](erodible_block_filters.py) specializes the
+balanced-block constructor. The shared verifier checks the proof type:
+an erodible certificate must use the exact six-cell sector guard, even
+block and total widths, and root compositions for **all** free and
+repair blocks. Supplying an arbitrary Catalan or merely erodible block
+is rejected. A separate point-witness verifier checks the factorization,
+known colors, sector exclusion, and equality of the automaton output.
+
+The [saved audit](results/erodible-block-filter-obstruction.json) verifies:
+
+* All 1,024 root compositions through width ten, including the empty
+  state, and 43 guarded states at even widths six through twelve by
+  independent literal erasure. The memoized control pays for 5,089
+  erasure sweeps; that cost is not hidden in the construction theorem.
+* Every binary transition pair through three states, plus all 576
+  four-state permutation pairs. All reversible cases and 685 singular
+  cases pass; twenty singular three-state models are inconclusive for
+  this guard and alphabet.
+* 9,216 literal constructed false positives, including a five-state
+  reversible model whose phase graph has 25 vertices. Every witness
+  has a root-factor certificate of erodibility, both root colors zero,
+  a bad sector pair, and the same automaton state as O_n. Their large
+  erasure paths and canonical orbits are not traversed.
+* Symbolic family bounds with no family enumeration. At width 1,000,000,
+  any reversible seven-state automaton accepting O_n retains at least
+  2^986013 of these promised-domain false positives.
+
+The stronger erodible-sector domain is checked separately by explicitly
+enumerating the listed small Catalan domains and paying for complete
+root cycles. At all applicable widths in this table, adding the known
+two root colors leaves the counts unchanged:
+
+| n | Erodible states in the sector | Canonical period | Foreign states |
+|---:|---:|---:|---:|
+| 2 | 2 | 2 | 0 |
+| 4 | 6 | 6 | 0 |
+| 6 | 14 | 14 | 0 |
+| 8 | 44 | 30 | 14 |
+| 10 | 150 | 32 | 118 |
+| 12 | 500 | 34 | 466 |
+
+For example, (1,1,1,1,1,3,0,0) is an erodible root composition in the
+canonical sector and both root-color zero sets, but is outside the
+width-eight canonical cycle. This finite control does not make its
+extensions noncanonical at all widths. The table inspects 226,386
+Catalan states and uses 118 canonical sweeps plus 3,889 memoized erasure
+sweeps. It is separate from the orbit-free constructor and proves no
+asymptotic bound inside the full joint promise.
+
+```sh
+python erodible_block_filter_audit.py results/erodible-block-filter-obstruction.json
+python -m unittest test_erodible_block_filters test_balanced_block_filters test_fixed_width_reversible test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
+```
+
+All 62 focused tests pass, including odd-width rejection, invalid repair
+alphabets, changed promise flags, and the independent erasure controls.
