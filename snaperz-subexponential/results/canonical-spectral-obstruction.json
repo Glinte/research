@@ -1,0 +1,638 @@
+{
+  "theorem": "canonical root-edge trace conservation through width d^2 forces fixed unitary factors to commute",
+  "scope": "trace or full spectrum, fixed factors across widths; arbitrary polynomial readouts are not covered",
+  "exact_orthogonal_controls": [
+    {
+      "dimension": 2,
+      "group_order": 8,
+      "ordered_pairs": 64,
+      "certificate_maximum_width": 4,
+      "commuting_pairs": 40,
+      "noncommuting_pairs": 24,
+      "first_failure_width_counts": {
+        "2": 24
+      },
+      "representative_failures": [
+        {
+          "u": [
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "v": [
+            [
+              0,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "width": 2,
+          "root_trace": 2,
+          "first_image_trace": -2
+        }
+      ]
+    },
+    {
+      "dimension": 3,
+      "group_order": 48,
+      "ordered_pairs": 2304,
+      "certificate_maximum_width": 9,
+      "commuting_pairs": 480,
+      "noncommuting_pairs": 1824,
+      "first_failure_width_counts": {
+        "2": 1536,
+        "3": 96,
+        "6": 192
+      },
+      "representative_failures": [
+        {
+          "u": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "v": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 2,
+          "root_trace": 3,
+          "first_image_trace": -1
+        },
+        {
+          "u": [
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "v": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 3,
+          "root_trace": -3,
+          "first_image_trace": 1
+        },
+        {
+          "u": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "v": [
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 6,
+          "root_trace": 3,
+          "first_image_trace": -1
+        }
+      ]
+    },
+    {
+      "dimension": 4,
+      "group_order": 384,
+      "ordered_pairs": 147456,
+      "certificate_maximum_width": 16,
+      "commuting_pairs": 7680,
+      "noncommuting_pairs": 139776,
+      "first_failure_width_counts": {
+        "2": 104448,
+        "3": 7680,
+        "4": 20736,
+        "6": 5376,
+        "8": 1536
+      },
+      "representative_failures": [
+        {
+          "u": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "v": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 2,
+          "root_trace": 4,
+          "first_image_trace": 0
+        },
+        {
+          "u": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ]
+          ],
+          "v": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 3,
+          "root_trace": -2,
+          "first_image_trace": 2
+        },
+        {
+          "u": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "v": [
+            [
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 4,
+          "root_trace": 4,
+          "first_image_trace": 0
+        },
+        {
+          "u": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "v": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 6,
+          "root_trace": 4,
+          "first_image_trace": 0
+        },
+        {
+          "u": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ]
+          ],
+          "v": [
+            [
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ]
+          ],
+          "width": 8,
+          "root_trace": 1,
+          "first_image_trace": -1
+        }
+      ]
+    }
+  ],
+  "binary_three_dimensional_control": {
+    "group_order": 168,
+    "ordered_pairs": 28224,
+    "unipotent_commutator_pairs": 13608,
+    "all_width_constant_spectrum_pairs": 2856,
+    "first_root_edge_failure_width_counts": {
+      "2": 19320,
+      "3": 5040,
+      "4": 336,
+      "6": 672
+    },
+    "representative_failures": [
+      {
+        "u": [
+          4,
+          2,
+          1
+        ],
+        "v": [
+          5,
+          2,
+          1
+        ],
+        "row_encoding": "bit masks over F_2",
+        "width": 2,
+        "root_spectrum": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "first_image_spectrum": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          4,
+          1
+        ],
+        "row_encoding": "bit masks over F_2",
+        "width": 3,
+        "root_spectrum": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "first_image_spectrum": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "u": [
+          6,
+          3,
+          1
+        ],
+        "v": [
+          7,
+          3,
+          1
+        ],
+        "row_encoding": "bit masks over F_2",
+        "width": 4,
+        "root_spectrum": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "first_image_spectrum": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "u": [
+          5,
+          2,
+          1
+        ],
+        "v": [
+          2,
+          6,
+          1
+        ],
+        "row_encoding": "bit masks over F_2",
+        "width": 6,
+        "root_spectrum": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "first_image_spectrum": [
+          1,
+          1,
+          0,
+          1
+        ]
+      }
+    ],
+    "unipotence_is_not_sufficient": {
+      "u": [
+        4,
+        2,
+        1
+      ],
+      "v": [
+        6,
+        3,
+        1
+      ],
+      "row_encoding": "bit masks over F_2",
+      "width": 2,
+      "root_spectrum": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "first_image_spectrum": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "commutator": [
+        7,
+        1,
+        2
+      ],
+      "commutator_spectrum": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "limitations": [
+    "no general counting lower bound",
+    "unipotent nonidentity commutators are possible for nonunitary factors",
+    "finite-dimensional approximate training losses do not prove the uniform error hypothesis"
+  ]
+}
