@@ -1,7 +1,8 @@
 import unittest
 
 from boolean_pair_obstruction import (
-    BLOCKS_14, BLOCKS_16, cube_vertices, finite_erodible_certificate,
+    BLOCKS_14, BLOCKS_14_PARITY, BLOCKS_16, cube_vertices, finite_erodible_certificate,
+    finite_erodible_parity_certificate,
     lift_block, lift_changes, trace_arc, verify_base, verify_boolean_subset,
     verify_lift, verify_marginal_charge,
 )
@@ -21,6 +22,14 @@ class BooleanPairTests(unittest.TestCase):
         self.assertEqual(result['terminal_states'], result['true_terminal_states'])
         self.assertEqual(result['auxiliary_cycle_periods'], [28, 328])
 
+    def test_erodibility_and_correct_parity_are_still_insufficient(self):
+        result = finite_erodible_parity_certificate()
+        self.assertEqual((result['states'], result['true_period']), (126, 198))
+        self.assertEqual((result['terminal_states'], result['true_terminal_states']), (44, 12))
+        self.assertEqual(result['false_epsilon'], result['true_epsilon'])
+        self.assertEqual((result['raw_count'], result['added_cycle_states']), (100, 26))
+        self.assertTrue(result['all_states_erodible'])
+
     def test_lift_replays_actual_sweeps(self):
         for n in (16, 17, 18, 32, 33, 34, 48, 49, 50, 64, 65, 66):
             row = verify_lift(n)
@@ -37,7 +46,7 @@ class BooleanPairTests(unittest.TestCase):
             self.assertEqual(result['states'], len(orbit)-178)
 
     def test_cubes_have_pair_balance_but_not_triple_balance(self):
-        for blocks in (BLOCKS_14, BLOCKS_16):
+        for blocks in (BLOCKS_14, BLOCKS_14_PARITY, BLOCKS_16):
             vertices = cube_vertices(blocks)
             charge = {x: -(-1)**i.bit_count() for i, x in enumerate(vertices)}
             verify_marginal_charge(charge)

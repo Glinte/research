@@ -25,9 +25,16 @@ BLOCKS_16 = (
     ((0, 0, 1, 3, 1, 3, 0, 0, 0, 0),
      (0, 0, 1, 5, 1, 1, 0, 0, 0, 0)),
 )
+BLOCKS_14_PARITY = (
+    ((1, 1, 1, 1, 3, 1, 0, 0, 1, 1), (4, 1, 1, 1, 1, 1, 1, 0, 0, 0)),
+    ((1, 1), (2, 0)),
+    ((1, 1), (2, 0)),
+)
+PARITY_CYCLE_START = (1, 1, 1, 1, 3, 0, 1, 0, 3, 1, 0, 0, 1, 1)
 # Binary indices of start/end cube vertices, and number of included states.
 ADDED_ARCS_14 = ((3, 4, 63), (5, 2, 3), (6, 1, 97))
 ADDED_ARCS_16 = ((3, 2, 24), (5, 4, 66))
+ADDED_ARCS_14_PARITY = ((1, 5, 15), (2, 6, 15), (4, 3, 17))
 REMOVED_INTERVALS_16 = ((66, 76), (108, 366))  # half-open, from all ones
 
 
@@ -106,8 +113,8 @@ def verify_boolean_subset(subset):
             'marginals_checked': queries}
 
 
-def verify_cube_boundary(vertices, removed, added):
-    expected = {x: -(-1)**i.bit_count() for i, x in enumerate(vertices)}
+def verify_cube_boundary(vertices, removed, added, sign=-1):
+    expected = {x: sign*(-1)**i.bit_count() for i, x in enumerate(vertices)}
     actual = state_boundary(removed, added)
     if actual != expected:
         raise ValueError('arc boundary is not the signed cube')
@@ -136,6 +143,43 @@ def finite_erodible_certificate():
                    sum(x[-1] for x in orbit), 'removed': len(removed),
                    'added': len(added), 'canonical_states_retained': 33,
                    'all_states_erodible': True,
+                   'erasure_verification_work': classifier.statistics()})
+    return result
+
+
+def finite_erodible_parity_certificate():
+    """A 126-state erodible Boolean set with the correct terminal parity."""
+    vertices = cube_vertices(BLOCKS_14_PARITY)
+    orbit = canonical_cycle(14)
+    removed = trace_arc(vertices[0], vertices[7], 145)
+    if len(orbit) != 198 or removed != orbit[27:172]:
+        raise ValueError('incorrect canonical arc')
+    arcs = [trace_arc(vertices[a], vertices[b], length)
+            for a, b, length in ADDED_ARCS_14_PARITY]
+    added = sum(arcs, [])
+    if set(added) & set(orbit) or len(set(added)) != 47:
+        raise ValueError('added arcs overlap each other or the canonical orbit')
+    verify_cube_boundary(vertices, removed, added, sign=1)
+    subset = (set(orbit)-set(removed)) | set(added)
+    raw = verify_boolean_subset(subset)
+    cycle = trace_arc(PARITY_CYCLE_START, PARITY_CYCLE_START, 26)
+    if set(cycle) & (subset | set(orbit)) or sum(x[-1] for x in cycle) != 3:
+        raise ValueError('parity-correcting cycle is not disjoint or has wrong count')
+    subset |= set(cycle)
+    result = verify_boolean_subset(subset)
+    classifier = ErasureClassifier()
+    if any(classifier.classify(x)[0] for x in subset):
+        raise ValueError('certificate contains a nonerodible state')
+    true_terminal = sum(x[-1] for x in orbit)
+    if result['terminal_states'] % 2 != true_terminal % 2:
+        raise ValueError('terminal parity changed')
+    result.update({'width': 14, 'true_period': len(orbit),
+                   'true_terminal_states': true_terminal, 'true_epsilon': true_terminal % 2,
+                   'false_epsilon': result['terminal_states'] % 2,
+                   'removed': len(removed), 'added_arc_states': len(added),
+                   'added_cycle_states': len(cycle), 'added_cycle_terminal_states': 3,
+                   'raw_count': raw['states'], 'raw_terminal_states': raw['terminal_states'],
+                   'canonical_states_retained': 53, 'all_states_erodible': True,
                    'erasure_verification_work': classifier.statistics()})
     return result
 
@@ -176,15 +220,17 @@ def verify_base():
 
 
 def lift_block(state, width, time):
+    if type(width) is not int:
+        raise ValueError('integer width required')
     q, r = divmod(width, 16)
-    if type(width) is not int or q < 1 or r not in (0, 1, 2) or len(state) != 16:
+    if q < 1 or r not in (0, 1, 2) or len(state) != 16:
         raise ValueError('width 16q+r, q>=1, r in {0,1,2}, required')
     tail = () if r == 0 else (1,) if r == 1 else (1, 1) if time % 2 == 0 else (2, 0)
     return tuple(state)*q+tail
 
 
 def lift_changes(width):
-    """O(width) finite arc modification; does not construct the root orbit."""
+    """Finite arc modification and pair checks, without the full root orbit."""
     vertices, history, _, arcs = base_changes()
     removed = [lift_block(history[t], width, t)
                for lo, hi in REMOVED_INTERVALS_16 for t in range(lo, hi)]
