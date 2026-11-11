@@ -1,0 +1,1694 @@
+{
+  "scope": "Conditional single-lap capacity bounds for interval clocks and shared affine floors",
+  "canonical_positive_controls": [
+    {
+      "width": 1,
+      "reference_period": 1,
+      "reference_sweeps": 1,
+      "reference_pair_gates": 0,
+      "support_values_read": 1,
+      "mask_window_entries": 1,
+      "distinct_cyclic_support_windows": 1,
+      "one_clock_support_boundaries": 0,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          0
+        ],
+        "boundary_translations": 0,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 1,
+        "pieces": 1,
+        "support_frames": 1,
+        "counts": [
+          0
+        ],
+        "nonconstant_clocks": 0,
+        "mask_window_capacity_per_chart": 1,
+        "conditional_period_upper_bound": 1,
+        "orbit_sweeps": 0,
+        "candidate_period": 1,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 0,
+      "floor_coordinate_change_tests": 1,
+      "floor_nonzero_terms": 0,
+      "floor_sampled_values": 7,
+      "floor_term_evaluations": 0,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 1,
+        "pieces": 1,
+        "support_frames": 1,
+        "counts": [
+          0
+        ],
+        "nonconstant_clocks": 0,
+        "mask_window_capacity_per_chart": 3,
+        "conditional_period_upper_bound": 3,
+        "orbit_sweeps": 0,
+        "candidate_period": 1,
+        "phase_strata_bound": 1,
+        "affine_sign_patterns_bound": 3,
+        "affine_dimension": 1
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 2,
+      "reference_period": 2,
+      "reference_sweeps": 2,
+      "reference_pair_gates": 2,
+      "support_values_read": 4,
+      "mask_window_entries": 2,
+      "distinct_cyclic_support_windows": 2,
+      "one_clock_support_boundaries": 2,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          2
+        ],
+        "boundary_translations": 2,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 2,
+        "pieces": 1,
+        "support_frames": 1,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 4,
+        "conditional_period_upper_bound": 4,
+        "orbit_sweeps": 0,
+        "candidate_period": 2,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 2,
+      "floor_coordinate_change_tests": 4,
+      "floor_nonzero_terms": 4,
+      "floor_sampled_values": 14,
+      "floor_term_evaluations": 28,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 2,
+        "pieces": 1,
+        "support_frames": 1,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 36,
+        "conditional_period_upper_bound": 36,
+        "orbit_sweeps": 0,
+        "candidate_period": 2,
+        "phase_strata_bound": 4,
+        "affine_sign_patterns_bound": 9,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 3,
+      "reference_period": 5,
+      "reference_sweeps": 5,
+      "reference_pair_gates": 10,
+      "support_values_read": 15,
+      "mask_window_entries": 10,
+      "distinct_cyclic_support_windows": 5,
+      "one_clock_support_boundaries": 5,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          5
+        ],
+        "boundary_translations": 10,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 3,
+        "pieces": 1,
+        "support_frames": 2,
+        "counts": [
+          5
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 10,
+        "conditional_period_upper_bound": 11,
+        "orbit_sweeps": 0,
+        "candidate_period": 5,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 5,
+      "floor_coordinate_change_tests": 15,
+      "floor_nonzero_terms": 11,
+      "floor_sampled_values": 21,
+      "floor_term_evaluations": 77,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 3,
+        "pieces": 1,
+        "support_frames": 2,
+        "counts": [
+          5
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 1460,
+        "conditional_period_upper_bound": 1461,
+        "orbit_sweeps": 0,
+        "candidate_period": 5,
+        "phase_strata_bound": 20,
+        "affine_sign_patterns_bound": 73,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 4,
+      "reference_period": 6,
+      "reference_sweeps": 6,
+      "reference_pair_gates": 18,
+      "support_values_read": 24,
+      "mask_window_entries": 24,
+      "distinct_cyclic_support_windows": 6,
+      "one_clock_support_boundaries": 6,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          6
+        ],
+        "boundary_translations": 24,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 4,
+        "pieces": 1,
+        "support_frames": 4,
+        "counts": [
+          6
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 12,
+        "conditional_period_upper_bound": 15,
+        "orbit_sweeps": 0,
+        "candidate_period": 6,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 6,
+      "floor_coordinate_change_tests": 24,
+      "floor_nonzero_terms": 15,
+      "floor_sampled_values": 28,
+      "floor_term_evaluations": 105,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 4,
+        "pieces": 1,
+        "support_frames": 4,
+        "counts": [
+          6
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 24624,
+        "conditional_period_upper_bound": 24627,
+        "orbit_sweeps": 0,
+        "candidate_period": 6,
+        "phase_strata_bound": 48,
+        "affine_sign_patterns_bound": 513,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 5,
+      "reference_period": 13,
+      "reference_sweeps": 13,
+      "reference_pair_gates": 52,
+      "support_values_read": 65,
+      "mask_window_entries": 78,
+      "distinct_cyclic_support_windows": 13,
+      "one_clock_support_boundaries": 13,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          13
+        ],
+        "boundary_translations": 78,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 5,
+        "pieces": 1,
+        "support_frames": 6,
+        "counts": [
+          13
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 26,
+        "conditional_period_upper_bound": 31,
+        "orbit_sweeps": 0,
+        "candidate_period": 13,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 13,
+      "floor_coordinate_change_tests": 65,
+      "floor_nonzero_terms": 33,
+      "floor_sampled_values": 35,
+      "floor_term_evaluations": 231,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 5,
+        "pieces": 1,
+        "support_frames": 6,
+        "counts": [
+          13
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 280956,
+        "conditional_period_upper_bound": 280961,
+        "orbit_sweeps": 0,
+        "candidate_period": 13,
+        "phase_strata_bound": 156,
+        "affine_sign_patterns_bound": 1801,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 6,
+      "reference_period": 14,
+      "reference_sweeps": 14,
+      "reference_pair_gates": 70,
+      "support_values_read": 84,
+      "mask_window_entries": 112,
+      "distinct_cyclic_support_windows": 14,
+      "one_clock_support_boundaries": 14,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          14
+        ],
+        "boundary_translations": 112,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 6,
+        "pieces": 1,
+        "support_frames": 8,
+        "counts": [
+          14
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 28,
+        "conditional_period_upper_bound": 35,
+        "orbit_sweeps": 0,
+        "candidate_period": 14,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 14,
+      "floor_coordinate_change_tests": 84,
+      "floor_nonzero_terms": 45,
+      "floor_sampled_values": 42,
+      "floor_term_evaluations": 315,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 6,
+        "pieces": 1,
+        "support_frames": 8,
+        "counts": [
+          14
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 1032416,
+        "conditional_period_upper_bound": 1032423,
+        "orbit_sweeps": 0,
+        "candidate_period": 14,
+        "phase_strata_bound": 224,
+        "affine_sign_patterns_bound": 4609,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 7,
+      "reference_period": 28,
+      "reference_sweeps": 28,
+      "reference_pair_gates": 168,
+      "support_values_read": 196,
+      "mask_window_entries": 280,
+      "distinct_cyclic_support_windows": 28,
+      "one_clock_support_boundaries": 28,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          28
+        ],
+        "boundary_translations": 280,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 7,
+        "pieces": 1,
+        "support_frames": 10,
+        "counts": [
+          28
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 56,
+        "conditional_period_upper_bound": 65,
+        "orbit_sweeps": 0,
+        "candidate_period": 28,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 28,
+      "floor_coordinate_change_tests": 196,
+      "floor_nonzero_terms": 107,
+      "floor_sampled_values": 49,
+      "floor_term_evaluations": 749,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 7,
+        "pieces": 1,
+        "support_frames": 10,
+        "counts": [
+          28
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 5488560,
+        "conditional_period_upper_bound": 5488569,
+        "orbit_sweeps": 0,
+        "candidate_period": 28,
+        "phase_strata_bound": 560,
+        "affine_sign_patterns_bound": 9801,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 8,
+      "reference_period": 30,
+      "reference_sweeps": 30,
+      "reference_pair_gates": 210,
+      "support_values_read": 240,
+      "mask_window_entries": 360,
+      "distinct_cyclic_support_windows": 30,
+      "one_clock_support_boundaries": 30,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          30
+        ],
+        "boundary_translations": 360,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 8,
+        "pieces": 1,
+        "support_frames": 12,
+        "counts": [
+          30
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 60,
+        "conditional_period_upper_bound": 71,
+        "orbit_sweeps": 0,
+        "candidate_period": 30,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 30,
+      "floor_coordinate_change_tests": 240,
+      "floor_nonzero_terms": 115,
+      "floor_sampled_values": 56,
+      "floor_term_evaluations": 805,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 8,
+        "pieces": 1,
+        "support_frames": 12,
+        "counts": [
+          30
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 13271760,
+        "conditional_period_upper_bound": 13271771,
+        "orbit_sweeps": 0,
+        "candidate_period": 30,
+        "phase_strata_bound": 720,
+        "affine_sign_patterns_bound": 18433,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 9,
+      "reference_period": 31,
+      "reference_sweeps": 31,
+      "reference_pair_gates": 248,
+      "support_values_read": 279,
+      "mask_window_entries": 434,
+      "distinct_cyclic_support_windows": 31,
+      "one_clock_support_boundaries": 31,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          31
+        ],
+        "boundary_translations": 434,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 9,
+        "pieces": 1,
+        "support_frames": 14,
+        "counts": [
+          31
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 62,
+        "conditional_period_upper_bound": 75,
+        "orbit_sweeps": 0,
+        "candidate_period": 31,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 31,
+      "floor_coordinate_change_tests": 279,
+      "floor_nonzero_terms": 118,
+      "floor_sampled_values": 63,
+      "floor_term_evaluations": 826,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 9,
+        "pieces": 1,
+        "support_frames": 14,
+        "counts": [
+          31
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 27561604,
+        "conditional_period_upper_bound": 27561617,
+        "orbit_sweeps": 0,
+        "candidate_period": 31,
+        "phase_strata_bound": 868,
+        "affine_sign_patterns_bound": 31753,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 10,
+      "reference_period": 32,
+      "reference_sweeps": 32,
+      "reference_pair_gates": 288,
+      "support_values_read": 320,
+      "mask_window_entries": 512,
+      "distinct_cyclic_support_windows": 32,
+      "one_clock_support_boundaries": 32,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          32
+        ],
+        "boundary_translations": 512,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 10,
+        "pieces": 1,
+        "support_frames": 16,
+        "counts": [
+          32
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 64,
+        "conditional_period_upper_bound": 79,
+        "orbit_sweeps": 0,
+        "candidate_period": 32,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 32,
+      "floor_coordinate_change_tests": 320,
+      "floor_nonzero_terms": 150,
+      "floor_sampled_values": 70,
+      "floor_term_evaluations": 1050,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 10,
+        "pieces": 1,
+        "support_frames": 16,
+        "counts": [
+          32
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 52429824,
+        "conditional_period_upper_bound": 52429839,
+        "orbit_sweeps": 0,
+        "candidate_period": 32,
+        "phase_strata_bound": 1024,
+        "affine_sign_patterns_bound": 51201,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 11,
+      "reference_period": 64,
+      "reference_sweeps": 64,
+      "reference_pair_gates": 640,
+      "support_values_read": 704,
+      "mask_window_entries": 1152,
+      "distinct_cyclic_support_windows": 64,
+      "one_clock_support_boundaries": 64,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          64
+        ],
+        "boundary_translations": 1152,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 11,
+        "pieces": 1,
+        "support_frames": 18,
+        "counts": [
+          64
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 128,
+        "conditional_period_upper_bound": 145,
+        "orbit_sweeps": 0,
+        "candidate_period": 64,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 64,
+      "floor_coordinate_change_tests": 704,
+      "floor_nonzero_terms": 337,
+      "floor_sampled_values": 77,
+      "floor_term_evaluations": 2359,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 11,
+        "pieces": 1,
+        "support_frames": 18,
+        "counts": [
+          64
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 180654336,
+        "conditional_period_upper_bound": 180654353,
+        "orbit_sweeps": 0,
+        "candidate_period": 64,
+        "phase_strata_bound": 2304,
+        "affine_sign_patterns_bound": 78409,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 12,
+      "reference_period": 34,
+      "reference_sweeps": 34,
+      "reference_pair_gates": 374,
+      "support_values_read": 408,
+      "mask_window_entries": 680,
+      "distinct_cyclic_support_windows": 34,
+      "one_clock_support_boundaries": 34,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          34
+        ],
+        "boundary_translations": 680,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 12,
+        "pieces": 1,
+        "support_frames": 20,
+        "counts": [
+          34
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 68,
+        "conditional_period_upper_bound": 87,
+        "orbit_sweeps": 0,
+        "candidate_period": 34,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 34,
+      "floor_coordinate_change_tests": 408,
+      "floor_nonzero_terms": 163,
+      "floor_sampled_values": 84,
+      "floor_term_evaluations": 1141,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 12,
+        "pieces": 1,
+        "support_frames": 20,
+        "counts": [
+          34
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 156673360,
+        "conditional_period_upper_bound": 156673379,
+        "orbit_sweeps": 0,
+        "candidate_period": 34,
+        "phase_strata_bound": 1360,
+        "affine_sign_patterns_bound": 115201,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    },
+    {
+      "width": 16,
+      "reference_period": 466,
+      "reference_sweeps": 466,
+      "reference_pair_gates": 6990,
+      "support_values_read": 7456,
+      "mask_window_entries": 13048,
+      "distinct_cyclic_support_windows": 466,
+      "one_clock_support_boundaries": 466,
+      "pullback": {
+        "status": "complete",
+        "counts": [
+          466
+        ],
+        "boundary_translations": 13048,
+        "orbit_sweeps": 0
+      },
+      "interval_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 16,
+        "pieces": 1,
+        "support_frames": 28,
+        "counts": [
+          466
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 932,
+        "conditional_period_upper_bound": 959,
+        "orbit_sweeps": 0,
+        "candidate_period": 466,
+        "counts_are_pulled_back": true
+      },
+      "shared_floor_slopes": 1,
+      "shared_floor_offsets": 466,
+      "floor_coordinate_change_tests": 7456,
+      "floor_nonzero_terms": 3121,
+      "floor_sampled_values": 112,
+      "floor_term_evaluations": 21847,
+      "floor_filter": {
+        "status": "not_excluded",
+        "kind": "shared_affine_floors",
+        "width": 16,
+        "pieces": 1,
+        "support_frames": 28,
+        "counts": [
+          466
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 10475169264,
+        "conditional_period_upper_bound": 10475169291,
+        "orbit_sweeps": 0,
+        "candidate_period": 466,
+        "phase_strata_bound": 26096,
+        "affine_sign_patterns_bound": 401409,
+        "affine_dimension": 2
+      },
+      "source_constructor": "full paid canonical lap"
+    }
+  ],
+  "reused_reference_period_source": "results/binary-time-obstruction.json",
+  "reused_reference_period_sha256": "e6a0a05154822de7b958ec9557c21ab5bdb55f1d7ea5ff69712dae15ec51faf3",
+  "reference_parameter_bounds": [
+    {
+      "width": 16,
+      "reused_period": 466,
+      "new_physical_sweeps": 0,
+      "single_chart_single_clock_minimum_boundaries": 8,
+      "one_two_boundary_clock": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 16,
+        "pieces": 1,
+        "support_frames": 28,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 112,
+        "conditional_period_upper_bound": 139,
+        "orbit_sweeps": 0,
+        "candidate_period": 466,
+        "counts_are_pulled_back": false
+      },
+      "minimum_charts_one_two_boundary_clock": 4,
+      "two_two_boundary_clocks": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 16,
+        "pieces": 1,
+        "support_frames": 28,
+        "counts": [
+          2,
+          2
+        ],
+        "nonconstant_clocks": 2,
+        "mask_window_capacity_per_chart": 12544,
+        "conditional_period_upper_bound": 12571,
+        "orbit_sweeps": 0,
+        "candidate_period": 466,
+        "counts_are_pulled_back": false
+      }
+    },
+    {
+      "width": 20,
+      "reused_period": 470,
+      "new_physical_sweeps": 0,
+      "single_chart_single_clock_minimum_boundaries": 7,
+      "one_two_boundary_clock": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 20,
+        "pieces": 1,
+        "support_frames": 36,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 144,
+        "conditional_period_upper_bound": 179,
+        "orbit_sweeps": 0,
+        "candidate_period": 470,
+        "counts_are_pulled_back": false
+      },
+      "minimum_charts_one_two_boundary_clock": 3,
+      "two_two_boundary_clocks": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 20,
+        "pieces": 1,
+        "support_frames": 36,
+        "counts": [
+          2,
+          2
+        ],
+        "nonconstant_clocks": 2,
+        "mask_window_capacity_per_chart": 20736,
+        "conditional_period_upper_bound": 20771,
+        "orbit_sweeps": 0,
+        "candidate_period": 470,
+        "counts_are_pulled_back": false
+      }
+    },
+    {
+      "width": 28,
+      "reused_period": 7520,
+      "new_physical_sweeps": 0,
+      "single_chart_single_clock_minimum_boundaries": 72,
+      "one_two_boundary_clock": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 28,
+        "pieces": 1,
+        "support_frames": 52,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 208,
+        "conditional_period_upper_bound": 259,
+        "orbit_sweeps": 0,
+        "candidate_period": 7520,
+        "counts_are_pulled_back": false
+      },
+      "minimum_charts_one_two_boundary_clock": 30,
+      "two_two_boundary_clocks": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 28,
+        "pieces": 1,
+        "support_frames": 52,
+        "counts": [
+          2,
+          2
+        ],
+        "nonconstant_clocks": 2,
+        "mask_window_capacity_per_chart": 43264,
+        "conditional_period_upper_bound": 43315,
+        "orbit_sweeps": 0,
+        "candidate_period": 7520,
+        "counts_are_pulled_back": false
+      }
+    },
+    {
+      "width": 35,
+      "reused_period": 201661,
+      "new_physical_sweeps": 0,
+      "single_chart_single_clock_minimum_boundaries": 1528,
+      "one_two_boundary_clock": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 35,
+        "pieces": 1,
+        "support_frames": 66,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 264,
+        "conditional_period_upper_bound": 329,
+        "orbit_sweeps": 0,
+        "candidate_period": 201661,
+        "counts_are_pulled_back": false
+      },
+      "minimum_charts_one_two_boundary_clock": 613,
+      "two_two_boundary_clocks": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 35,
+        "pieces": 1,
+        "support_frames": 66,
+        "counts": [
+          2,
+          2
+        ],
+        "nonconstant_clocks": 2,
+        "mask_window_capacity_per_chart": 69696,
+        "conditional_period_upper_bound": 69761,
+        "orbit_sweeps": 0,
+        "candidate_period": 201661,
+        "counts_are_pulled_back": false
+      }
+    },
+    {
+      "width": 40,
+      "reused_period": 21606,
+      "new_physical_sweeps": 0,
+      "single_chart_single_clock_minimum_boundaries": 142,
+      "one_two_boundary_clock": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 40,
+        "pieces": 1,
+        "support_frames": 76,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 304,
+        "conditional_period_upper_bound": 379,
+        "orbit_sweeps": 0,
+        "candidate_period": 21606,
+        "counts_are_pulled_back": false
+      },
+      "minimum_charts_one_two_boundary_clock": 58,
+      "two_two_boundary_clocks": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 40,
+        "pieces": 1,
+        "support_frames": 76,
+        "counts": [
+          2,
+          2
+        ],
+        "nonconstant_clocks": 2,
+        "mask_window_capacity_per_chart": 92416,
+        "conditional_period_upper_bound": 92491,
+        "orbit_sweeps": 0,
+        "candidate_period": 21606,
+        "counts_are_pulled_back": false
+      }
+    },
+    {
+      "width": 50,
+      "reused_period": 439822,
+      "new_physical_sweeps": 0,
+      "single_chart_single_clock_minimum_boundaries": 2291,
+      "one_two_boundary_clock": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 50,
+        "pieces": 1,
+        "support_frames": 96,
+        "counts": [
+          2
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 384,
+        "conditional_period_upper_bound": 479,
+        "orbit_sweeps": 0,
+        "candidate_period": 439822,
+        "counts_are_pulled_back": false
+      },
+      "minimum_charts_one_two_boundary_clock": 919,
+      "two_two_boundary_clocks": {
+        "status": "excluded",
+        "kind": "interval_decoding",
+        "width": 50,
+        "pieces": 1,
+        "support_frames": 96,
+        "counts": [
+          2,
+          2
+        ],
+        "nonconstant_clocks": 2,
+        "mask_window_capacity_per_chart": 147456,
+        "conditional_period_upper_bound": 147551,
+        "orbit_sweeps": 0,
+        "candidate_period": 439822,
+        "counts_are_pulled_back": false
+      }
+    }
+  ],
+  "conditional_scaling": [
+    {
+      "width": 64,
+      "shared_clocks": 1,
+      "interval_bound_bits": 10,
+      "floor_bound_bits": 41,
+      "floor_offsets_per_slope": 64,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 64,
+      "shared_clocks": 2,
+      "interval_bound_bits": 18,
+      "floor_bound_bits": 68,
+      "floor_offsets_per_slope": 64,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 64,
+      "shared_clocks": 4,
+      "interval_bound_bits": 36,
+      "floor_bound_bits": 119,
+      "floor_offsets_per_slope": 64,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 256,
+      "shared_clocks": 1,
+      "interval_bound_bits": 12,
+      "floor_bound_bits": 53,
+      "floor_offsets_per_slope": 256,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 256,
+      "shared_clocks": 2,
+      "interval_bound_bits": 22,
+      "floor_bound_bits": 88,
+      "floor_offsets_per_slope": 256,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 256,
+      "shared_clocks": 4,
+      "interval_bound_bits": 44,
+      "floor_bound_bits": 155,
+      "floor_offsets_per_slope": 256,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1024,
+      "shared_clocks": 1,
+      "interval_bound_bits": 14,
+      "floor_bound_bits": 65,
+      "floor_offsets_per_slope": 1024,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1024,
+      "shared_clocks": 2,
+      "interval_bound_bits": 26,
+      "floor_bound_bits": 108,
+      "floor_offsets_per_slope": 1024,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1024,
+      "shared_clocks": 4,
+      "interval_bound_bits": 52,
+      "floor_bound_bits": 192,
+      "floor_offsets_per_slope": 1024,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 4096,
+      "shared_clocks": 1,
+      "interval_bound_bits": 16,
+      "floor_bound_bits": 77,
+      "floor_offsets_per_slope": 4096,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 4096,
+      "shared_clocks": 2,
+      "interval_bound_bits": 30,
+      "floor_bound_bits": 128,
+      "floor_offsets_per_slope": 4096,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 4096,
+      "shared_clocks": 4,
+      "interval_bound_bits": 60,
+      "floor_bound_bits": 228,
+      "floor_offsets_per_slope": 4096,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 65536,
+      "shared_clocks": 1,
+      "interval_bound_bits": 20,
+      "floor_bound_bits": 101,
+      "floor_offsets_per_slope": 65536,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 65536,
+      "shared_clocks": 2,
+      "interval_bound_bits": 38,
+      "floor_bound_bits": 168,
+      "floor_offsets_per_slope": 65536,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 65536,
+      "shared_clocks": 4,
+      "interval_bound_bits": 76,
+      "floor_bound_bits": 300,
+      "floor_offsets_per_slope": 65536,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1048576,
+      "shared_clocks": 1,
+      "interval_bound_bits": 24,
+      "floor_bound_bits": 125,
+      "floor_offsets_per_slope": 1048576,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1048576,
+      "shared_clocks": 2,
+      "interval_bound_bits": 46,
+      "floor_bound_bits": 208,
+      "floor_offsets_per_slope": 1048576,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1048576,
+      "shared_clocks": 4,
+      "interval_bound_bits": 92,
+      "floor_bound_bits": 372,
+      "floor_offsets_per_slope": 1048576,
+      "canonical_period_computed": false
+    }
+  ],
+  "binary_counter_scope_controls": [
+    {
+      "width": 8,
+      "state_word_period": 16,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 16,
+      "literal_bit_and_prefix_checks": 128,
+      "many_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 8,
+        "pieces": 1,
+        "support_frames": 12,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "nonconstant_clocks": 4,
+        "mask_window_capacity_per_chart": 5308416,
+        "conditional_period_upper_bound": 5308427,
+        "orbit_sweeps": 0,
+        "candidate_period": 16,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 8,
+        "pieces": 1,
+        "support_frames": 12,
+        "counts": [
+          16
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 384,
+        "conditional_period_upper_bound": 395,
+        "orbit_sweeps": 0,
+        "candidate_period": 16,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_boundary_proof": "every adjacent counter state has a different support"
+    },
+    {
+      "width": 16,
+      "state_word_period": 256,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 256,
+      "literal_bit_and_prefix_checks": 4096,
+      "many_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 16,
+        "pieces": 1,
+        "support_frames": 28,
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "nonconstant_clocks": 8,
+        "mask_window_capacity_per_chart": 24759631762948096,
+        "conditional_period_upper_bound": 24759631762948123,
+        "orbit_sweeps": 0,
+        "candidate_period": 256,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 16,
+        "pieces": 1,
+        "support_frames": 28,
+        "counts": [
+          256
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 14336,
+        "conditional_period_upper_bound": 14363,
+        "orbit_sweeps": 0,
+        "candidate_period": 256,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_boundary_proof": "every adjacent counter state has a different support"
+    },
+    {
+      "width": 32,
+      "state_word_period": 65536,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0,
+      "literal_bit_and_prefix_checks": 0,
+      "many_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 32,
+        "pieces": 1,
+        "support_frames": 60,
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "nonconstant_clocks": 16,
+        "mask_window_capacity_per_chart": 121165747909451065589760000000000000000,
+        "conditional_period_upper_bound": 121165747909451065589760000000000000059,
+        "orbit_sweeps": 0,
+        "candidate_period": 65536,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 32,
+        "pieces": 1,
+        "support_frames": 60,
+        "counts": [
+          65536
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 7864320,
+        "conditional_period_upper_bound": 7864379,
+        "orbit_sweeps": 0,
+        "candidate_period": 65536,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_boundary_proof": "every adjacent counter state has a different support"
+    },
+    {
+      "width": 64,
+      "state_word_period": 4294967296,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0,
+      "literal_bit_and_prefix_checks": 0,
+      "many_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 64,
+        "pieces": 1,
+        "support_frames": 124,
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "nonconstant_clocks": 32,
+        "mask_window_capacity_per_chart": 180058508212232805610989773951646314250453079125036053077528778132889704576980527087616,
+        "conditional_period_upper_bound": 180058508212232805610989773951646314250453079125036053077528778132889704576980527087739,
+        "orbit_sweeps": 0,
+        "candidate_period": 4294967296,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 64,
+        "pieces": 1,
+        "support_frames": 124,
+        "counts": [
+          4294967296
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 1065151889408,
+        "conditional_period_upper_bound": 1065151889531,
+        "orbit_sweeps": 0,
+        "candidate_period": 4294967296,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_boundary_proof": "every adjacent counter state has a different support"
+    },
+    {
+      "width": 128,
+      "state_word_period": 18446744073709551616,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0,
+      "literal_bit_and_prefix_checks": 0,
+      "many_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 128,
+        "pieces": 1,
+        "support_frames": 252,
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "nonconstant_clocks": 64,
+        "mask_window_capacity_per_chart": 1665229343095151281729789017118771513290544955685719971553247408737537519609392823502848952828841103819662601668367863236871905987638395712389012257246758821111704523977021902778906808361680896,
+        "conditional_period_upper_bound": 1665229343095151281729789017118771513290544955685719971553247408737537519609392823502848952828841103819662601668367863236871905987638395712389012257246758821111704523977021902778906808361681147,
+        "orbit_sweeps": 0,
+        "candidate_period": 18446744073709551616,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 128,
+        "pieces": 1,
+        "support_frames": 252,
+        "counts": [
+          18446744073709551616
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 9297159013149614014464,
+        "conditional_period_upper_bound": 9297159013149614014715,
+        "orbit_sweeps": 0,
+        "candidate_period": 18446744073709551616,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_boundary_proof": "every adjacent counter state has a different support"
+    },
+    {
+      "width": 256,
+      "state_word_period": 340282366920938463463374607431768211456,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0,
+      "literal_bit_and_prefix_checks": 0,
+      "many_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 256,
+        "pieces": 1,
+        "support_frames": 508,
+        "counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "nonconstant_clocks": 128,
+        "mask_window_capacity_per_chart": 2595577867790768878921760926705160914077913110915793011783545034747204945481667939421892184902386828215025438714575173417689456338574333591965339484738951628928819304728287544413696270020766186795991567539138148963793252103564521672977326491460315542848499764471271887305329853516459924814920180790375816448272129677040342820384238016970203209611042800104841604157492640419267540703939463719804508765003103421125290964811776,
+        "conditional_period_upper_bound": 2595577867790768878921760926705160914077913110915793011783545034747204945481667939421892184902386828215025438714575173417689456338574333591965339484738951628928819304728287544413696270020766186795991567539138148963793252103564521672977326491460315542848499764471271887305329853516459924814920180790375816448272129677040342820384238016970203209611042800104841604157492640419267540703939463719804508765003103421125290964812283,
+        "orbit_sweeps": 0,
+        "candidate_period": 340282366920938463463374607431768211456,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_filter": {
+        "status": "not_excluded",
+        "kind": "interval_decoding",
+        "width": 256,
+        "pieces": 1,
+        "support_frames": 508,
+        "counts": [
+          340282366920938463463374607431768211456
+        ],
+        "nonconstant_clocks": 1,
+        "mask_window_capacity_per_chart": 345726884791673478878788601150676502839296,
+        "conditional_period_upper_bound": 345726884791673478878788601150676502839803,
+        "orbit_sweeps": 0,
+        "candidate_period": 340282366920938463463374607431768211456,
+        "counts_are_pulled_back": false
+      },
+      "single_clock_boundary_proof": "every adjacent counter state has a different support"
+    }
+  ],
+  "huge_rational_clock": {
+    "denominator": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007,
+    "pullback": {
+      "status": "complete",
+      "counts": [
+        248
+      ],
+      "boundary_translations": 248,
+      "orbit_sweeps": 0
+    },
+    "filter": {
+      "status": "excluded",
+      "kind": "interval_decoding",
+      "width": 64,
+      "pieces": 1,
+      "support_frames": 124,
+      "counts": [
+        248
+      ],
+      "nonconstant_clocks": 1,
+      "mask_window_capacity_per_chart": 496,
+      "conditional_period_upper_bound": 619,
+      "orbit_sweeps": 0,
+      "candidate_period": 18446744073709551616,
+      "counts_are_pulled_back": true
+    },
+    "candidate_period_is_hypothetical": true
+  },
+  "source_sha256": {
+    "dense_clock_obstruction.py": "6b32fe2aa4f4e311221dab885a3dc759f9c4c399ad9c225b05101214045eac6c",
+    "dense_clock_audit.py": "a59968c26d92566b5db53f69faa4bdb6e522faba11a16ad81f736a2416478d98",
+    "test_dense_clock_obstruction.py": "ae07d5e23cfbb2f0e6045bb49e9915b9b11d20933108e964a229cd2c96b92ba2",
+    "support-history.md": "9e387ec1d4aef23372b2bda647f1c691ffdb3b4595567e988ca97cc499b16edb",
+    "coordinate_lap_certificates.py": "7fc230bc364556a42ff22ca186f296ff2a78ba253912ef47105d3aa4503526f2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "Every canonical source construction in this audit enumerates a full lap",
+    "Capacity survival is not trajectory verification or a period discovery",
+    "The real-speed and all-width conclusions follow from proofs, not finite sampling",
+    "Binary counter words are Catalan but not claimed to follow Snaperz sweeps",
+    "Native bit extraction can hide exponentially many interval boundaries",
+    "Neither exponential canonical periods nor a general counting lower bound are established"
+  ]
+}
