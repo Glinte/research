@@ -97,6 +97,17 @@ filtered width-50 collision gives the same warning for the 32+18 split.
 Keeping relative phase, or using the correct induced-map type with a
 proved counting rule, remains open.
 
+The [shared-factor theorem](joint-factor-obstruction.md) qualifies the
+phase-sensitive option further. A common autonomous representation of A
+and E P that retains an exact root marker or return clock must be
+injective on C_n. An explicit shared transition table is therefore
+exponential. Even a canonical-membership-only common factor has uniform
+fibres dividing both C_n and the canonical F-orbit size; the width-50
+instance forces over 1.09e24 factor values at lower width 49. These are
+state-cardinality bounds. They do not exclude a compact lossless
+arithmetic representation, a return-specific factor, or a scheduled
+interface with controlled conversion and aggregation costs.
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact

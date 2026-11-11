@@ -155,6 +155,37 @@ orbit question. The previously failed parameter-family closures still
 apply; the new theorem supplies a structural reason that simply reusing
 ordinary orbit invariants cannot repair this step.
 
+The [shared-factor obstruction](joint-factor-obstruction.md) now excludes
+one phase-sensitive implementation of that proposal: an explicit common
+autonomous table for A and E P. Joint transitivity makes all representation
+fibres equal. Retaining an exact root marker or the step weight x_0+1
+forces a singleton fibre and therefore C_n distinct representation values.
+This is an unconditional exponential bound for explicit tables and their
+constructors, independent of period growth. Restricting to a joint-closed
+root-containing domain does not help, because that domain is all C_n.
+
+For a common factor retaining only canonical parent membership, the
+fibre size must divide gcd(C_n,r_n), where r_n is the number of leading-one
+visits in the physical canonical orbit at width n+1. The completed
+width-50 lap gives r_49=104832 and gcd=468, forcing at least
+1088786848674395594133779 factor values. The width-49 child lap separately
+hit its two-million-sweep cap; it supplies no child-period conclusion and
+is not needed for this completed parent-count bound.
+
+Finite phase profiles at lower widths 3 through 39 need the full lower
+canonical phase period except at width four. Their membership readouts
+are nevertheless sparse: two marked phases except for four marks at width
+six. A large autonomous phase-state count is not an arithmetic-description
+lower bound. The observed two-mark pattern is not proved at all widths;
+neither it nor an already supplied phase coordinate is a cheap constructor.
+
+Prioritize a representation specific to the actual return map, or a
+lossless arithmetic encoding with an efficient aggregation mechanism.
+Separate operator-dependent representations need proved conversion costs.
+Scheduled partial interfaces and aggregate clock identities remain outside
+the common-table theorem. Do not introduce another explicit shared quotient
+and assume that additional finite phase states will make it subexponential.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof

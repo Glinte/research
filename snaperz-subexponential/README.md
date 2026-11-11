@@ -65,6 +65,19 @@ different induced-map type is necessary for useful composition. Root-block
 sections alone do not remove the clock: ten visits at width 50 include
 one gap of 439763 sweeps out of a 439822-sweep period.
 
+The [shared-factor theorem](joint-factor-obstruction.md) also rules out
+repairing this by an explicit common phase-state table. Any exact
+autonomous factor supporting both A and E P has equal-sized fibres.
+An exact root test or return-step clock forces one fibre to be a
+singleton, hence all fibres are singletons: the table needs C_n states
+at every width. A root-containing domain closed under both maps is
+already the entire Catalan domain. Even retaining only canonical parent
+membership forces over 1.09e24 common factor values at lower width 49,
+from an independently checked section-count divisibility bound. This
+does not bound arithmetic description size or general counting time.
+Return-specific representations, scheduled conversions, and lossless
+arithmetic coordinates with efficient aggregation remain open.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):
