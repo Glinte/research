@@ -71,10 +71,43 @@ work. This is not a recognizer for the full cap-four domain.
 The detour is complete. Its periods are foreign to the canonical
 erodible cycle because every component is silent. Do not treat the
 Landau upper bound as a bound on all cap-four or canonical periods.
-The substantive continuation is an exact interaction rule between
-a moving defect and a terminal-visiting suffix, retaining endpoint,
-elapsed time and terminal visits. A larger independent-wave catalogue
-would not solve that problem.
+The interaction question has the partial constructive answer below.
+A larger independent-wave catalogue would not resolve its remaining
+packet or canonical-coverage problems.
+
+## Constructive follow-up: one wave/suffix return
+
+The [wave/suffix theorem](wave-suffix-return.md) replaces one interacting
+interval by two smaller power queries. For a k-cell three-cycle
+background carrying one extra head unit and an arbitrary m-cell
+deficit-one suffix, compute A_m^(k-3) on that suffix. Its head a is
+absorbed by the wave; apply A_(m-1)^(2k-2) to the remaining suffix.
+After exactly 3k-5 source sweeps, the background returns to phase
+zero with packet mass a+1 at its head. The suffix starts with zero
+and the computed smaller tail. The two terminal counts add exactly.
+
+The deficit domains are invariant, and the reference constructor
+charges cycle discovery for both smaller queries. Its source
+background can remain symbolic; explicit endpoint expansion costs
+linear coordinate work. Six tests and an independent audit check
+18,498 complete source intervals. A 1,008-cell control returns the
+correct endpoint and 1,198 terminal visits with 65 suffix gates,
+compared with 3,015,965 source replay gates. This is one interval,
+whose clock is linear in background width, not a complete counter.
+
+The returned packet can equal the whole suffix width m. An arithmetic
+packet parameter remains allowed, but its next excursion is not yet
+constructed. Appending further ones does not simply double periods:
+at background width four, tails 0,10,110,1110 give 7,15,31,33.
+Do not extrapolate the first three or hide the larger-packet dynamics
+inside literal source powers.
+
+These complete inputs are still in the noncanonical color-one sector.
+Using the local identity inside a canonical computation additionally
+requires a certified inactive incoming boundary for its entire clock.
+The next substantive step is arbitrary-packet closure or that canonical
+coverage mechanism. Without one, change direction rather than extending
+the suffix catalogue as a substitute for the main counting objective.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 

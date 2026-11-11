@@ -346,9 +346,10 @@ this does not give a canonical period lower bound, a complexity
 impossibility theorem, or the requested subexponential canonical
 counter. It also does not classify the other cap-four cycles.
 
-The useful next question is whether similarly explicit moving defects
-can survive a terminal-one interaction with a non-silent suffix.
-Such a scattering rule would have to preserve endpoint, elapsed time,
-and terminal visits while accounting for its own construction cost.
+The [wave/suffix follow-up](wave-suffix-return.md) now resolves one
+interaction with an arbitrary suffix, including exact endpoint, clock
+and terminal visits. It reduces the interval to two shorter power
+queries and returns a larger packet. Rules for that arbitrary packet
+and a certificate of canonical applicability remain missing.
 Increasing the catalogue of independent silent products would not
-resolve that interaction.
+resolve either issue.

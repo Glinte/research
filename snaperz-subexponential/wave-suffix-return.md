@@ -207,7 +207,38 @@ alone gives no subexponential canonical counter or asymptotic bound
 on a complete orbit. Its value is the exact interaction reduction and
 the clearly identified parameter needed by the next transformation.
 
-## 7. The returned packet is not a constant-size mode choice
+## 7. Independent audit
+
+The [saved audit](results/wave-suffix-return.json), produced by
+[wave_suffix_return_audit.py](wave_suffix_return_audit.py), checks every
+deficit-one suffix through width eight at every background width
+4,...,12. These are 18,495 complete source-interval checks, with no
+sampling of suffixes. Three additional controls use background width
+1,000 and eight-cell suffixes. Every endpoint, elapsed clock and
+terminal count agrees with separate in-place source replay.
+
+One large control starts from suffix (1,2,0,1,0,1,1,1). At time
+2,995 it returns packet three, tail (0,1,0,1,0,1,1,1), and exactly
+1,198 terminal visits. Construction uses ten shorter sweeps, totaling
+65 gates. Independent source replay uses 2,995 sweeps and 3,015,965
+gates. Explicit endpoint materialization additionally writes 1,008
+coordinates. These are operation counts with the background supplied
+as a parameter, not a total-runtime benchmark on unparsed inputs.
+
+Across all explicit source controls, verification costs 360,390
+source sweeps and 14,531,721 source gates. The audit separately records
+all shorter-query discovery work, the budget-exhaustion control, and
+an astronomical compact-background control. That last control verifies
+both small power queries independently and uses the proved identity
+for the unmaterialized source; it does not claim a full source replay.
+
+Six tests cover the endpoint identity, exact integer terminal sums,
+empty tails after head removal, arbitrary returned packet sizes,
+input validation and cumulative budget exhaustion. Six source hashes
+are retained. Preliminary interaction probes, 7,500 exploratory source
+checks, and unit tests are outside the audit's fresh-work counters.
+
+## 8. The returned packet is not a constant-size mode choice
 
 The output packet a+1 can attain every permitted large scale; in
 particular it can equal m. For any k,m take
@@ -226,6 +257,13 @@ excursion rule for arbitrary returned packet mass, potentially with
 several outbound phase boundaries and further suffix interactions.
 Replacing those dynamics by literal iteration would leave the main
 counting problem unresolved.
+
+A simple repeated-doubling extrapolation already fails. Starting
+with the k=4 background and appending 0, 10, 110, 1110 respectively
+gives primitive periods 7, 15, 31, **33**, as independently replayed
+in the audit. The first three values do not justify extending the
+recurrence p_next=2p+1. No general period formula for these larger
+packets is asserted here.
 
 All initial states here also have conserved prefix color chi=1:
 their first triple is 320. They cannot be canonical erodible states.

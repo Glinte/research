@@ -36,6 +36,18 @@ Six tests and a [charged audit](results/bounded-four-waves.json) verify
 These cycles are noncanonical; a useful algorithmic continuation must
 handle an actual terminal interaction, beyond independent silent blocks.
 
+The [wave/suffix return identity](wave-suffix-return.md) now handles one
+such interaction with an arbitrary suffix. A wave crossing a k-cell
+background absorbs the suffix's current head and returns in exactly
+3k-5 sweeps. Its endpoint and terminal count reduce to two ordinary
+powers on suffix widths m and m-1, with deficits explicitly retained.
+Six tests and an [independent audit](results/wave-suffix-return.json)
+check 18,498 explicit source intervals. One 1,008-cell control uses
+65 suffix gates versus 3,015,965 source replay gates, plus endpoint
+reconstruction. The returned packet can have mass m, so the single-wave
+rule does not yet close recursively. Canonical coverage is also missing;
+the general counting objective remains open.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one
