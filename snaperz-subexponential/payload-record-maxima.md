@@ -198,3 +198,39 @@ states, so both have indegree one. The Catalan number in (8)--(9) also
 counts the terminal-one section and appears in the
 [global sweep-sign theorem](gate-contraction-sign.md). These equal
 aggregate counts do not identify individual cycles or their clocks.
+
+## 6. Implementation and independent checks
+
+`payload_records.py` implements the normal form, concatenation and binary
+powering. It also retains the pre-step height sum, positive-time visits
+to each extreme, and first/last visits and largest gap at the maximum.
+For relative histories F,G the height sum obeys
+
+    area(FG)=area(F)+area(G)+length(G)*drift(F).
+
+Thus (6) is `p*maximum-area` in relative coordinates. The cyclic maximum
+gap is the larger of the internal maximum gap and
+`p-last_maximum+first_maximum`. If the translated maximum is n-1, the
+pre-step terminal-one count is the positive-time maximum count plus
+the starting-terminal indicator minus the ending-terminal indicator;
+otherwise it is zero. These fields also compose in constant arithmetic
+work. `describe_cycle` requires a supplied actual primitive base cycle:
+checking a closed height word does not establish this premise.
+
+Five unit tests exhaust all 9,841 relative walks of length at most eight,
+checking endpoints, rank, composition and summary metadata. The separate
+occupancy-rule audit checks all 6,917 base states through width nine and
+all 23,712 corresponding physical states. Functional-graph peeling finds
+physical cycles and transient depths independently of the payload
+formula. All cycle profiles, indegrees, selected power ranks and 189,501
+full-history payload queries agree. The physical oracle uses 203,526
+gate slots, with 656,913 coordinates budgeted for terminal scans; the
+summary construction consumes 560,225 explicit increments. This finite
+audit verifies the implementation; the preceding proofs apply at every
+width.
+
+An actual width-two base cycle repeated 10^100+1 times is evaluated in
+439 summary compositions, with the correct payload map and terminal
+count and no long replay. This tests supplied-history compression,
+not discovery of an unknown orbit. Source hashes and detailed work
+counts are in `results/payload-record-maxima.json`.

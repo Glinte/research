@@ -1,0 +1,80 @@
+from itertools import product
+import unittest
+
+from payload_records import WalkSummary,summarize,describe_cycle
+from payload_record_audit import audit_width,huge_control
+
+
+def position_step(r,s,j):
+    if s == r-1:
+        return r-1 if j == r else j
+    if s == r:
+        return r+1 if j == r else r if j == r+1 else j
+    return r+2 if j in (r,r+1) else r+1 if j == r+2 else j
+
+
+class PayloadRecordTests(unittest.TestCase):
+    def test_every_short_relative_walk(self):
+        for length in range(9):
+            for word in product((-1,0,1),repeat=length):
+                path = [0]
+                for d in word:
+                    path.append(path[-1]+d)
+                summary = summarize(word)
+                low,high = min(path),max(path)
+                start,width = -low,high-low+3
+                self.assertEqual((summary.minimum,summary.maximum,summary.drift),(low,high,path[-1]))
+                self.assertEqual(summary.area,sum(path[:-1]))
+                self.assertEqual(summary.minimum_visits,path[1:].count(low))
+                self.assertEqual(summary.maximum_visits,path[1:].count(high))
+                visits = [t for t,r in enumerate(path) if r == high]
+                self.assertEqual((summary.first_maximum,summary.last_maximum),(visits[0],visits[-1]))
+                self.assertEqual(summary.largest_maximum_gap,max((b-a for a,b in zip(visits,visits[1:])),default=0))
+                outputs = []
+                for j in range(start,width+1):
+                    expected = j
+                    for r,s in zip(path,path[1:]):
+                        expected = position_step(start+r,start+s,expected)
+                    outputs.append(expected)
+                    self.assertEqual(summary.payload_at(j,start,width),expected)
+                self.assertEqual(len(set(outputs)),summary.fibre_rank(start,width))
+                split = length//2
+                self.assertEqual(summarize(word[:split]).then(summarize(word[split:])),summary)
+
+    def test_direct_physical_graphs(self):
+        for n in range(1,7):
+            audit_width(n)
+
+    def test_compressed_real_cycle(self):
+        row = huge_control()
+        self.assertLess(row['work']['summary_compositions'],1000)
+
+    def test_nonzero_drift_powering(self):
+        up = WalkSummary.step(1).repeated(10**100)
+        down = WalkSummary.step(-1).repeated(10**100)
+        path = up.then(down)
+        self.assertEqual(path.maximum,10**100)
+        self.assertEqual(path.drift,0)
+        self.assertEqual(path.area,(10**100)**2)
+        self.assertEqual(path.maximum_visits,1)
+        self.assertEqual(path.payload_at(0,0,10**100+1),10**100+1)
+
+    def test_terminal_count_convention_and_cycle_profile(self):
+        # Root -> extended -> root at width two.
+        path = summarize((1,-1))
+        self.assertEqual(path.terminal_visits(0,2),1)
+        self.assertEqual(describe_cycle(path,0,2),dict(base_period=2,maximum_position=1,
+            maximum_visits=1,physical_cycles={4:1},recurrent_states=4,
+            transient_states=1,maximum_transient_depth=1))
+        self.assertEqual(summarize((-1,)).terminal_visits(1,2),1)
+        self.assertEqual(summarize((1,)).terminal_visits(0,2),0)
+        with self.assertRaises(ValueError):
+            path.payload_at(3,0,2)
+        with self.assertRaises(ValueError):
+            summarize((-1,)).validate_range(0,2)
+        with self.assertRaises(ValueError):
+            WalkSummary.step(2)
+
+
+if __name__ == '__main__':
+    unittest.main()
