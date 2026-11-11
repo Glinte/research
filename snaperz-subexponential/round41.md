@@ -182,6 +182,14 @@ encoding, and literal nonnegative output counts. Complementary reservoirs,
 dual-rail encodings, signed decoding, or input-dependent initialization
 fall outside it. No conclusion about those constructions is claimed.
 
+**Later reuse result:** the
+[streaming rotor theorem](streaming-rotor-obstruction.md) separately
+excludes stateless reusable primitives with separable dual-rail codes.
+It compares different query words having equal total injections, and
+covers signed internal-edge readouts with telescoping corrections.
+One-shot dual-rail AND remains possible. This is a stronger reuse
+requirement than the single halting gate calculation considered here.
+
 ## 5. Fixed event-count expansions cannot abelianize the raw gates
 
 Suppose an abelian network encodes Catalan states at transaction boundaries

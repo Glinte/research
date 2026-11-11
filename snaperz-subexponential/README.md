@@ -194,6 +194,20 @@ counterexample calls for validation across block interactions, beyond
 changing width inside a protected repeated-block prefix. Six focused
 tests and all 161 related tests pass; no fast constructor is supplied.
 
+The [streaming rotor theorem](streaming-rotor-obstruction.md) limits a
+different repair: stateless query modules with data-dependent internal
+routing. Equal aggregate token injections force identical final memory
+and edge traffic. Thus dual-rail AND cannot be reused correctly on every
+two-query stream, even with signed internal readout and telescoping
+corrections. Prefix-aware pair codes give four-query counterexamples using
+only canonical states. For a weaker code separating two macroscopic cell
+groups, two actual consecutive canonical histories also conflict.
+Time-dependent affine codes for H independent Boolean queries need H bits
+of aggregate-input distinguishability; under a 2^N token budget they need
+Omega(sqrt(H)) switches. An exact timestamp control pays that input bit
+cost. These are universal-query restrictions; a closed canonical simulator
+with joint retained state remains open. All 201 related tests pass.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

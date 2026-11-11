@@ -949,9 +949,43 @@ Future ML validation must cross block interactions and other changes in
 the observed dynamics; holding out widths while staying inside this
 common prefix is insufficient. Six focused tests and 161 related tests pass.
 
+The [stateless streaming obstruction](streaming-rotor-obstruction.md) now
+restricts data-dependent control implemented as reusable query modules.
+In a quiescent rotor network, two query words with the same aggregate
+input vector have identical total port traffic and final memory.
+Therefore a history-independent query answer, even with an arbitrary
+telescoping memory correction, must respect every integer relation among
+input codes. On a finite input alphabet this is a rational linear-span
+condition. Arbitrary internal feedback does not remove it.
+
+Consequences include a two-query impossibility for separable dual-rail
+AND and a four-query impossibility for full-sweep outputs encoded by
+prefix-aware pair features. All inputs in the latter witness are canonical,
+but their order is unrestricted. A separate block-separable witness uses
+two actual four-step canonical histories from different starting phases;
+its two code groups each contain about half the cells, with arbitrary
+nonlinear encoding inside each group. Equal initial component memory at
+the two starting phases is required. A root-evolved retained memory may
+differ and remains outside this query-service theorem.
+
+Time-dependent affine codes do not provide a free generic replacement.
+For H independent bit-pair inputs, computing their total AND count forces
+2^H distinct aggregate injection vectors. With N input sites and at most
+2^N total tokens, H<=N(N+1), even allowing arbitrary final decoding of
+the aggregate traffic and memory. A one-switch ternary timestamp control
+works with Theta(H) input bits and external decoding iterations. Thus a
+generic exponential-horizon query compiler cannot supply a subexponential
+construction through this interface. This does not assume exponential
+canonical periods or independent inputs along the actual Snaperz orbit.
+The audit checks all 265 graphs through two switches, canonical witnesses,
+and paid positive controls; eight focused tests and 201 related tests pass.
+
 A useful next construction should target those surviving interfaces,
 including shared occupancy and changing pair mass, with internal markers
-or compact telescoping marker certificates. It must avoid silently
+or compact telescoping marker certificates. Data-dependent control must
+be genuinely coupled to the retained state or exploit the canonical
+schedule; it cannot be supplied by the excluded stateless query modules.
+The construction must avoid silently
 inserting a reusable read port, amplified affine-token gate, or orbit-sized
 transaction table. Increasing the old wiring search or implementing a full
 solver first would not supply the missing construction.

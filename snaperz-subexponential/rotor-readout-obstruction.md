@@ -6,6 +6,14 @@ It matches the earlier Omega(B) lower bound for isolated reusable gates.
 This construction has one common exit and an external arithmetic decoder;
 it does not expose a branch or mass query to the next gadget.
 
+**Later streaming update:** the
+[stateless query theorem](streaming-rotor-obstruction.md) gives a different
+obstruction using exact order independence. It excludes reusable nonlinear
+query primitives with affine or separable input codes, including signed
+internal-edge readouts and arbitrary telescoping corrections. It does not
+extend the R-switch discrepancy bound below to arbitrary internal costs;
+its stronger conclusion uses the universal query-stream promise.
+
 That distinction is essential. A fixed R-switch rotor network that reports
 an unchanged logical bit through two exits for H calls requires **R>=H**.
 Arbitrary persistent scratch, nonunique codes, and a graph depending on H
