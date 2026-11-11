@@ -114,3 +114,23 @@ def cyclic_word_period(word):
         border[i] = j
     period = len(word)-border[-1]
     return period if len(word) % period == 0 else len(word)
+
+
+def sparse_cyclic_period(length, marked_positions):
+    """Period of a binary cyclic word from its supplied marked positions.
+
+    Repeating a primitive cyclic gap block translates exactly the marked
+    set. Work is linear in its supplied size, without expanding length.
+    This does not construct the marks or the unknown orbit length.
+    """
+    if type(length) is not int or length < 1:
+        raise ValueError('positive integer length required')
+    marks = list(marked_positions)
+    if (any(type(x) is not int or not 0 <= x < length for x in marks)
+            or any(a >= b for a, b in zip(marks, marks[1:]))):
+        raise ValueError('strictly increasing marked positions within the word required')
+    if not marks:
+        return 1
+    gaps = [b-a for a, b in zip(marks, marks[1:])]+[length+marks[0]-marks[-1]]
+    gap_period = cyclic_word_period(gaps)
+    return sum(gaps[:gap_period])

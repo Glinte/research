@@ -1,7 +1,8 @@
 import unittest
 
 from joint_factor_obstruction import (cyclic_word_period, factor_statistics,
-                                      membership_factor_bound, observable_factor)
+                                      membership_factor_bound, observable_factor,
+                                      sparse_cyclic_period)
 from recursive_invariant_obstruction import leading_one_return
 from snaperz import states, sweep
 
@@ -67,6 +68,16 @@ class JointFactorTests(unittest.TestCase):
                                 if length % k == 0
                                 and all(word[i] == word[i % k] for i in range(length)))
                 self.assertEqual(cyclic_word_period(word), expected)
+                self.assertEqual(sparse_cyclic_period(length, [i for i, value in enumerate(word) if value]),
+                                 expected)
+
+    def test_sparse_clock_can_have_a_small_arithmetic_description(self):
+        length = 10**100+7
+        self.assertEqual(sparse_cyclic_period(length, [0, 31]), length)
+        self.assertEqual(sparse_cyclic_period(10**100, [0, 5*10**99]), 5*10**99)
+        for marks in [[2, 1], [1, 1], [-1], [10]]:
+            with self.assertRaises(ValueError):
+                sparse_cyclic_period(10, marks)
 
 
 if __name__ == '__main__':

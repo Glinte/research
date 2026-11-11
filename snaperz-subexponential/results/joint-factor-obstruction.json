@@ -1,0 +1,2199 @@
+{
+  "status": "verified",
+  "finite_shared_factors": [
+    {
+      "width": 1,
+      "states": 1,
+      "A_root_period": 1,
+      "F_root_period": 1,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 1,
+          "factor_states": 1,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 1,
+          "successor_label_reads": 2,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 1,
+          "factor_states": 1,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 1,
+          "successor_label_reads": 2,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 1,
+          "factor_states": 1,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 1,
+          "successor_label_reads": 2,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 1,
+          "factor_states": 1,
+          "generator_count": 1,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 1,
+          "successor_label_reads": 1,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 1,
+          "factor_states": 1,
+          "generator_count": 1,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 1,
+          "successor_label_reads": 1,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 1,
+        "catalan_states": 1,
+        "accepted_states": 1,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 1,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 1,
+        "ordinary_gates": 0,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 2,
+      "states": 2,
+      "A_root_period": 2,
+      "F_root_period": 2,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 2,
+          "factor_states": 2,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 2
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 2,
+          "successor_label_reads": 4,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 2,
+          "factor_states": 2,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 2
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 2,
+          "successor_label_reads": 4,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 2,
+          "factor_states": 1,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "2": 1
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 2,
+          "successor_label_reads": 4,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 2,
+          "factor_states": 2,
+          "generator_count": 1,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 2
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 2,
+          "successor_label_reads": 2,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 2,
+          "factor_states": 2,
+          "generator_count": 1,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 2
+          },
+          "refinement_rounds": 1,
+          "refinement_rows": 2,
+          "successor_label_reads": 2,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 2,
+        "catalan_states": 2,
+        "accepted_states": 2,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 1,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 2,
+        "ordinary_gates": 2,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 2,
+          "gate_evaluations": 2,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "A_root_period": 5,
+      "F_root_period": 2,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 5,
+          "factor_states": 5,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 5
+          },
+          "refinement_rounds": 3,
+          "refinement_rows": 15,
+          "successor_label_reads": 30,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 5,
+          "factor_states": 5,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 5
+          },
+          "refinement_rounds": 2,
+          "refinement_rows": 10,
+          "successor_label_reads": 20,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 5,
+          "factor_states": 5,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 5
+          },
+          "refinement_rounds": 3,
+          "refinement_rows": 15,
+          "successor_label_reads": 30,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 5,
+          "factor_states": 5,
+          "generator_count": 1,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 5
+          },
+          "refinement_rounds": 4,
+          "refinement_rows": 20,
+          "successor_label_reads": 20,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 5,
+          "factor_states": 3,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 2,
+            "3": 1
+          },
+          "refinement_rounds": 2,
+          "refinement_rows": 10,
+          "successor_label_reads": 10,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 3,
+        "catalan_states": 5,
+        "accepted_states": 2,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 5,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 5,
+        "ordinary_gates": 10,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 5,
+          "injection_sweeps": 8,
+          "gate_evaluations": 21,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "A_root_period": 6,
+      "F_root_period": 4,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 14,
+          "factor_states": 14,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 14
+          },
+          "refinement_rounds": 5,
+          "refinement_rows": 70,
+          "successor_label_reads": 140,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 14,
+          "factor_states": 14,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 14
+          },
+          "refinement_rounds": 4,
+          "refinement_rows": 56,
+          "successor_label_reads": 112,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 14,
+          "factor_states": 14,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 14
+          },
+          "refinement_rounds": 5,
+          "refinement_rows": 70,
+          "successor_label_reads": 140,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 14,
+          "factor_states": 7,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 6,
+            "8": 1
+          },
+          "refinement_rounds": 6,
+          "refinement_rows": 84,
+          "successor_label_reads": 84,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 14,
+          "factor_states": 5,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 4,
+            "10": 1
+          },
+          "refinement_rounds": 4,
+          "refinement_rows": 56,
+          "successor_label_reads": 56,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 4,
+        "catalan_states": 14,
+        "accepted_states": 4,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 7,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 14,
+        "ordinary_gates": 42,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 14,
+          "injection_sweeps": 27,
+          "gate_evaluations": 109,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "A_root_period": 13,
+      "F_root_period": 4,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 42,
+          "factor_states": 42,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 42
+          },
+          "refinement_rounds": 8,
+          "refinement_rows": 336,
+          "successor_label_reads": 672,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 42,
+          "factor_states": 42,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 42
+          },
+          "refinement_rounds": 5,
+          "refinement_rows": 210,
+          "successor_label_reads": 420,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 42,
+          "factor_states": 42,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 42
+          },
+          "refinement_rounds": 7,
+          "refinement_rows": 294,
+          "successor_label_reads": 588,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 42,
+          "factor_states": 14,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 13,
+            "29": 1
+          },
+          "refinement_rounds": 13,
+          "refinement_rows": 546,
+          "successor_label_reads": 546,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 42,
+          "factor_states": 5,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 4,
+            "38": 1
+          },
+          "refinement_rounds": 4,
+          "refinement_rows": 168,
+          "successor_label_reads": 168,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 5,
+        "catalan_states": 42,
+        "accepted_states": 4,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 21,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 42,
+        "ordinary_gates": 168,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 42,
+          "injection_sweeps": 89,
+          "gate_evaluations": 482,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "A_root_period": 14,
+      "F_root_period": 8,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 132,
+          "factor_states": 132,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 132
+          },
+          "refinement_rounds": 11,
+          "refinement_rows": 1452,
+          "successor_label_reads": 2904,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 132,
+          "factor_states": 132,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 132
+          },
+          "refinement_rounds": 6,
+          "refinement_rows": 792,
+          "successor_label_reads": 1584,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 132,
+          "factor_states": 132,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 132
+          },
+          "refinement_rounds": 10,
+          "refinement_rows": 1320,
+          "successor_label_reads": 2640,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 132,
+          "factor_states": 15,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 14,
+            "118": 1
+          },
+          "refinement_rounds": 14,
+          "refinement_rows": 1848,
+          "successor_label_reads": 1848,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 132,
+          "factor_states": 9,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 8,
+            "124": 1
+          },
+          "refinement_rounds": 8,
+          "refinement_rows": 1056,
+          "successor_label_reads": 1056,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 6,
+        "catalan_states": 132,
+        "accepted_states": 8,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 33,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 132,
+        "ordinary_gates": 660,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 132,
+          "injection_sweeps": 296,
+          "gate_evaluations": 2008,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "A_root_period": 28,
+      "F_root_period": 8,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 429,
+          "factor_states": 429,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 429
+          },
+          "refinement_rounds": 13,
+          "refinement_rows": 5577,
+          "successor_label_reads": 11154,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 429,
+          "factor_states": 429,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 429
+          },
+          "refinement_rounds": 8,
+          "refinement_rows": 3432,
+          "successor_label_reads": 6864,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 429,
+          "factor_states": 429,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 429
+          },
+          "refinement_rounds": 12,
+          "refinement_rows": 5148,
+          "successor_label_reads": 10296,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 429,
+          "factor_states": 29,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 28,
+            "401": 1
+          },
+          "refinement_rounds": 28,
+          "refinement_rows": 12012,
+          "successor_label_reads": 12012,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 429,
+          "factor_states": 9,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 8,
+            "421": 1
+          },
+          "refinement_rounds": 8,
+          "refinement_rows": 3432,
+          "successor_label_reads": 3432,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 7,
+        "catalan_states": 429,
+        "accepted_states": 8,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 429,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 429,
+        "ordinary_gates": 2574,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 429,
+          "injection_sweeps": 1000,
+          "gate_evaluations": 8145,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "A_root_period": 30,
+      "F_root_period": 8,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 1430,
+          "factor_states": 1430,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1430
+          },
+          "refinement_rounds": 17,
+          "refinement_rows": 24310,
+          "successor_label_reads": 48620,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 1430,
+          "factor_states": 1430,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1430
+          },
+          "refinement_rounds": 10,
+          "refinement_rows": 14300,
+          "successor_label_reads": 28600,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 1430,
+          "factor_states": 1430,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 1430
+          },
+          "refinement_rounds": 15,
+          "refinement_rows": 21450,
+          "successor_label_reads": 42900,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 1430,
+          "factor_states": 31,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 30,
+            "1400": 1
+          },
+          "refinement_rounds": 30,
+          "refinement_rows": 42900,
+          "successor_label_reads": 42900,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 1430,
+          "factor_states": 9,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 8,
+            "1422": 1
+          },
+          "refinement_rounds": 8,
+          "refinement_rows": 11440,
+          "successor_label_reads": 11440,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 8,
+        "catalan_states": 1430,
+        "accepted_states": 8,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 715,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 1430,
+        "ordinary_gates": 10010,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 1430,
+          "injection_sweeps": 3431,
+          "gate_evaluations": 32597,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "A_root_period": 31,
+      "F_root_period": 8,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 4862,
+          "factor_states": 4862,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 4862
+          },
+          "refinement_rounds": 21,
+          "refinement_rows": 102102,
+          "successor_label_reads": 204204,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 4862,
+          "factor_states": 4862,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 4862
+          },
+          "refinement_rounds": 12,
+          "refinement_rows": 58344,
+          "successor_label_reads": 116688,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 4862,
+          "factor_states": 4862,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 4862
+          },
+          "refinement_rounds": 17,
+          "refinement_rows": 82654,
+          "successor_label_reads": 165308,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 4862,
+          "factor_states": 32,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 31,
+            "4831": 1
+          },
+          "refinement_rounds": 31,
+          "refinement_rows": 150722,
+          "successor_label_reads": 150722,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 4862,
+          "factor_states": 9,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 8,
+            "4854": 1
+          },
+          "refinement_rounds": 8,
+          "refinement_rows": 38896,
+          "successor_label_reads": 38896,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 9,
+        "catalan_states": 4862,
+        "accepted_states": 8,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 2431,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 4862,
+        "ordinary_gates": 38896,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 4862,
+          "injection_sweeps": 11933,
+          "gate_evaluations": 129498,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "A_root_period": 32,
+      "F_root_period": 16,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 16796,
+          "factor_states": 16796,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 16796
+          },
+          "refinement_rounds": 22,
+          "refinement_rows": 369512,
+          "successor_label_reads": 739024,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 16796,
+          "factor_states": 16796,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 16796
+          },
+          "refinement_rounds": 16,
+          "refinement_rows": 268736,
+          "successor_label_reads": 537472,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 16796,
+          "factor_states": 16796,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 16796
+          },
+          "refinement_rounds": 19,
+          "refinement_rows": 319124,
+          "successor_label_reads": 638248,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 16796,
+          "factor_states": 33,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 32,
+            "16764": 1
+          },
+          "refinement_rounds": 32,
+          "refinement_rows": 537472,
+          "successor_label_reads": 537472,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 16796,
+          "factor_states": 17,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 16,
+            "16780": 1
+          },
+          "refinement_rounds": 16,
+          "refinement_rows": 268736,
+          "successor_label_reads": 268736,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 10,
+        "catalan_states": 16796,
+        "accepted_states": 16,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 4199,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 16796,
+        "ordinary_gates": 151164,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 16796,
+          "injection_sweeps": 41989,
+          "gate_evaluations": 512269,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    },
+    {
+      "width": 11,
+      "states": 58786,
+      "A_root_period": 64,
+      "F_root_period": 8,
+      "shared_factors": {
+        "root_marker": {
+          "input_states": 58786,
+          "factor_states": 58786,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 58786
+          },
+          "refinement_rounds": 26,
+          "refinement_rows": 1528436,
+          "successor_label_reads": 3056872,
+          "table_construction_is_supplied": true
+        },
+        "return_clock": {
+          "input_states": 58786,
+          "factor_states": 58786,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 58786
+          },
+          "refinement_rounds": 17,
+          "refinement_rows": 999362,
+          "successor_label_reads": 1998724,
+          "table_construction_is_supplied": true
+        },
+        "canonical_F_membership": {
+          "input_states": 58786,
+          "factor_states": 58786,
+          "generator_count": 2,
+          "jointly_transitive": true,
+          "fibre_size_counts": {
+            "1": 58786
+          },
+          "refinement_rounds": 25,
+          "refinement_rows": 1469650,
+          "successor_label_reads": 2939300,
+          "table_construction_is_supplied": true
+        }
+      },
+      "single_generator_controls": {
+        "A": {
+          "input_states": 58786,
+          "factor_states": 65,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 64,
+            "58722": 1
+          },
+          "refinement_rounds": 64,
+          "refinement_rows": 3762304,
+          "successor_label_reads": 3762304,
+          "table_construction_is_supplied": true
+        },
+        "F": {
+          "input_states": 58786,
+          "factor_states": 9,
+          "generator_count": 1,
+          "jointly_transitive": false,
+          "fibre_size_counts": {
+            "1": 8,
+            "58778": 1
+          },
+          "refinement_rounds": 8,
+          "refinement_rows": 470288,
+          "successor_label_reads": 470288,
+          "table_construction_is_supplied": true
+        }
+      },
+      "membership_bound": {
+        "width": 11,
+        "catalan_states": 58786,
+        "accepted_states": 8,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 29393,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "table_construction": {
+        "ordinary_sweeps": 58786,
+        "ordinary_gates": 587860,
+        "return_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 58786,
+          "injection_sweeps": 149225,
+          "gate_evaluations": 2021324,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      }
+    }
+  ],
+  "finite_refinement_work": {
+    "refinement_rows": 10578782,
+    "successor_label_reads": 15855568,
+    "domain_states_generated": 82499
+  },
+  "powered_generator_countercontrol": {
+    "width": 4,
+    "power": 3,
+    "root_component": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "domain_states": 14,
+    "transitive": false,
+    "ordinary_sweeps": 21,
+    "return_evaluations": 7
+  },
+  "erodible_domain_countercontrol": {
+    "erodible_input": [
+      1,
+      3,
+      0,
+      0
+    ],
+    "input_erasure_time": 7,
+    "F_output": [
+      3,
+      0,
+      1,
+      0
+    ],
+    "output_core": 4,
+    "classification_work": {
+      "stored_states": 11,
+      "literal_sweeps": 10,
+      "literal_gate_evaluations": 24
+    }
+  },
+  "canonical_phase_profiles": [
+    {
+      "child_width": 3,
+      "parent_width": 4,
+      "parent_period": 6,
+      "leading_one_visits": 2,
+      "parent_sweeps": 6,
+      "parent_gates": 18,
+      "membership_bound": {
+        "width": 3,
+        "catalan_states": 5,
+        "accepted_states": 2,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 5,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 5,
+      "child_sweeps": 5,
+      "child_gates": 10,
+      "child_membership_lookups": 5,
+      "marked_positions": [
+        0,
+        2
+      ],
+      "minimum_cyclic_phase_states": 5,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 4,
+      "parent_width": 5,
+      "parent_period": 13,
+      "leading_one_visits": 4,
+      "parent_sweeps": 13,
+      "parent_gates": 52,
+      "membership_bound": {
+        "width": 4,
+        "catalan_states": 14,
+        "accepted_states": 4,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 7,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 6,
+      "child_sweeps": 6,
+      "child_gates": 18,
+      "child_membership_lookups": 6,
+      "marked_positions": [
+        0,
+        3
+      ],
+      "minimum_cyclic_phase_states": 3,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 5,
+      "parent_width": 6,
+      "parent_period": 14,
+      "leading_one_visits": 4,
+      "parent_sweeps": 14,
+      "parent_gates": 70,
+      "membership_bound": {
+        "width": 5,
+        "catalan_states": 42,
+        "accepted_states": 4,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 21,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 13,
+      "child_sweeps": 13,
+      "child_gates": 52,
+      "child_membership_lookups": 13,
+      "marked_positions": [
+        0,
+        4
+      ],
+      "minimum_cyclic_phase_states": 13,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 6,
+      "parent_width": 7,
+      "parent_period": 28,
+      "leading_one_visits": 8,
+      "parent_sweeps": 28,
+      "parent_gates": 168,
+      "membership_bound": {
+        "width": 6,
+        "catalan_states": 132,
+        "accepted_states": 8,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 33,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 14,
+      "child_sweeps": 14,
+      "child_gates": 70,
+      "child_membership_lookups": 14,
+      "marked_positions": [
+        0,
+        5,
+        8,
+        11
+      ],
+      "minimum_cyclic_phase_states": 14,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 7,
+      "parent_width": 8,
+      "parent_period": 30,
+      "leading_one_visits": 8,
+      "parent_sweeps": 30,
+      "parent_gates": 210,
+      "membership_bound": {
+        "width": 7,
+        "catalan_states": 429,
+        "accepted_states": 8,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 429,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 28,
+      "child_sweeps": 28,
+      "child_gates": 168,
+      "child_membership_lookups": 28,
+      "marked_positions": [
+        0,
+        6
+      ],
+      "minimum_cyclic_phase_states": 28,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 8,
+      "parent_width": 9,
+      "parent_period": 31,
+      "leading_one_visits": 8,
+      "parent_sweeps": 31,
+      "parent_gates": 248,
+      "membership_bound": {
+        "width": 8,
+        "catalan_states": 1430,
+        "accepted_states": 8,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 715,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 30,
+      "child_sweeps": 30,
+      "child_gates": 210,
+      "child_membership_lookups": 30,
+      "marked_positions": [
+        0,
+        7
+      ],
+      "minimum_cyclic_phase_states": 30,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 9,
+      "parent_width": 10,
+      "parent_period": 32,
+      "leading_one_visits": 8,
+      "parent_sweeps": 32,
+      "parent_gates": 288,
+      "membership_bound": {
+        "width": 9,
+        "catalan_states": 4862,
+        "accepted_states": 8,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 2431,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 31,
+      "child_sweeps": 31,
+      "child_gates": 248,
+      "child_membership_lookups": 31,
+      "marked_positions": [
+        0,
+        8
+      ],
+      "minimum_cyclic_phase_states": 31,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 10,
+      "parent_width": 11,
+      "parent_period": 64,
+      "leading_one_visits": 16,
+      "parent_sweeps": 64,
+      "parent_gates": 640,
+      "membership_bound": {
+        "width": 10,
+        "catalan_states": 16796,
+        "accepted_states": 16,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 4199,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 32,
+      "child_sweeps": 32,
+      "child_gates": 288,
+      "child_membership_lookups": 32,
+      "marked_positions": [
+        0,
+        9
+      ],
+      "minimum_cyclic_phase_states": 32,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 11,
+      "parent_width": 12,
+      "parent_period": 34,
+      "leading_one_visits": 8,
+      "parent_sweeps": 34,
+      "parent_gates": 374,
+      "membership_bound": {
+        "width": 11,
+        "catalan_states": 58786,
+        "accepted_states": 8,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 29393,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 64,
+      "child_sweeps": 64,
+      "child_gates": 640,
+      "child_membership_lookups": 64,
+      "marked_positions": [
+        0,
+        10
+      ],
+      "minimum_cyclic_phase_states": 64,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 12,
+      "parent_width": 13,
+      "parent_period": 129,
+      "leading_one_visits": 32,
+      "parent_sweeps": 129,
+      "parent_gates": 1548,
+      "membership_bound": {
+        "width": 12,
+        "catalan_states": 208012,
+        "accepted_states": 32,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 52003,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 34,
+      "child_sweeps": 34,
+      "child_gates": 374,
+      "child_membership_lookups": 34,
+      "marked_positions": [
+        0,
+        11
+      ],
+      "minimum_cyclic_phase_states": 34,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 13,
+      "parent_width": 14,
+      "parent_period": 198,
+      "leading_one_visits": 48,
+      "parent_sweeps": 198,
+      "parent_gates": 2574,
+      "membership_bound": {
+        "width": 13,
+        "catalan_states": 742900,
+        "accepted_states": 48,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 185725,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 129,
+      "child_sweeps": 129,
+      "child_gates": 1548,
+      "child_membership_lookups": 129,
+      "marked_positions": [
+        0,
+        12
+      ],
+      "minimum_cyclic_phase_states": 129,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 14,
+      "parent_width": 15,
+      "parent_period": 225,
+      "leading_one_visits": 56,
+      "parent_sweeps": 225,
+      "parent_gates": 3150,
+      "membership_bound": {
+        "width": 14,
+        "catalan_states": 2674440,
+        "accepted_states": 56,
+        "fibre_size_divides": 8,
+        "minimum_factor_states": 334305,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 198,
+      "child_sweeps": 198,
+      "child_gates": 2574,
+      "child_membership_lookups": 198,
+      "marked_positions": [
+        0,
+        13
+      ],
+      "minimum_cyclic_phase_states": 198,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 15,
+      "parent_width": 16,
+      "parent_period": 466,
+      "leading_one_visits": 112,
+      "parent_sweeps": 466,
+      "parent_gates": 6990,
+      "membership_bound": {
+        "width": 15,
+        "catalan_states": 9694845,
+        "accepted_states": 112,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 9694845,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 225,
+      "child_sweeps": 225,
+      "child_gates": 3150,
+      "child_membership_lookups": 225,
+      "marked_positions": [
+        0,
+        14
+      ],
+      "minimum_cyclic_phase_states": 225,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 16,
+      "parent_width": 17,
+      "parent_period": 467,
+      "leading_one_visits": 112,
+      "parent_sweeps": 467,
+      "parent_gates": 7472,
+      "membership_bound": {
+        "width": 16,
+        "catalan_states": 35357670,
+        "accepted_states": 112,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 17678835,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 466,
+      "child_sweeps": 466,
+      "child_gates": 6990,
+      "child_membership_lookups": 466,
+      "marked_positions": [
+        0,
+        15
+      ],
+      "minimum_cyclic_phase_states": 466,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 17,
+      "parent_width": 18,
+      "parent_period": 468,
+      "leading_one_visits": 112,
+      "parent_sweeps": 468,
+      "parent_gates": 7956,
+      "membership_bound": {
+        "width": 17,
+        "catalan_states": 129644790,
+        "accepted_states": 112,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 64822395,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 467,
+      "child_sweeps": 467,
+      "child_gates": 7472,
+      "child_membership_lookups": 467,
+      "marked_positions": [
+        0,
+        16
+      ],
+      "minimum_cyclic_phase_states": 467,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 18,
+      "parent_width": 19,
+      "parent_period": 936,
+      "leading_one_visits": 224,
+      "parent_sweeps": 936,
+      "parent_gates": 16848,
+      "membership_bound": {
+        "width": 18,
+        "catalan_states": 477638700,
+        "accepted_states": 224,
+        "fibre_size_divides": 28,
+        "minimum_factor_states": 17058525,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 468,
+      "child_sweeps": 468,
+      "child_gates": 7956,
+      "child_membership_lookups": 468,
+      "marked_positions": [
+        0,
+        17
+      ],
+      "minimum_cyclic_phase_states": 468,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 19,
+      "parent_width": 20,
+      "parent_period": 470,
+      "leading_one_visits": 112,
+      "parent_sweeps": 470,
+      "parent_gates": 8930,
+      "membership_bound": {
+        "width": 19,
+        "catalan_states": 1767263190,
+        "accepted_states": 112,
+        "fibre_size_divides": 14,
+        "minimum_factor_states": 126233085,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 936,
+      "child_sweeps": 936,
+      "child_gates": 16848,
+      "child_membership_lookups": 936,
+      "marked_positions": [
+        0,
+        18
+      ],
+      "minimum_cyclic_phase_states": 936,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 20,
+      "parent_width": 21,
+      "parent_period": 1874,
+      "leading_one_visits": 448,
+      "parent_sweeps": 1874,
+      "parent_gates": 37480,
+      "membership_bound": {
+        "width": 20,
+        "catalan_states": 6564120420,
+        "accepted_states": 448,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 1641030105,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 470,
+      "child_sweeps": 470,
+      "child_gates": 8930,
+      "child_membership_lookups": 470,
+      "marked_positions": [
+        0,
+        19
+      ],
+      "minimum_cyclic_phase_states": 470,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 21,
+      "parent_width": 22,
+      "parent_period": 940,
+      "leading_one_visits": 224,
+      "parent_sweeps": 940,
+      "parent_gates": 19740,
+      "membership_bound": {
+        "width": 21,
+        "catalan_states": 24466267020,
+        "accepted_states": 224,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 6116566755,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 1874,
+      "child_sweeps": 1874,
+      "child_gates": 37480,
+      "child_membership_lookups": 1874,
+      "marked_positions": [
+        0,
+        20
+      ],
+      "minimum_cyclic_phase_states": 1874,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 22,
+      "parent_width": 23,
+      "parent_period": 1875,
+      "leading_one_visits": 448,
+      "parent_sweeps": 1875,
+      "parent_gates": 41250,
+      "membership_bound": {
+        "width": 22,
+        "catalan_states": 91482563640,
+        "accepted_states": 448,
+        "fibre_size_divides": 8,
+        "minimum_factor_states": 11435320455,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 940,
+      "child_sweeps": 940,
+      "child_gates": 19740,
+      "child_membership_lookups": 940,
+      "marked_positions": [
+        0,
+        21
+      ],
+      "minimum_cyclic_phase_states": 940,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 23,
+      "parent_width": 24,
+      "parent_period": 942,
+      "leading_one_visits": 224,
+      "parent_sweeps": 942,
+      "parent_gates": 21666,
+      "membership_bound": {
+        "width": 23,
+        "catalan_states": 343059613650,
+        "accepted_states": 224,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 171529806825,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 1875,
+      "child_sweeps": 1875,
+      "child_gates": 41250,
+      "child_membership_lookups": 1875,
+      "marked_positions": [
+        0,
+        22
+      ],
+      "minimum_cyclic_phase_states": 1875,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 24,
+      "parent_width": 25,
+      "parent_period": 3753,
+      "leading_one_visits": 896,
+      "parent_sweeps": 3753,
+      "parent_gates": 90072,
+      "membership_bound": {
+        "width": 24,
+        "catalan_states": 1289904147324,
+        "accepted_states": 896,
+        "fibre_size_divides": 4,
+        "minimum_factor_states": 322476036831,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 942,
+      "child_sweeps": 942,
+      "child_gates": 21666,
+      "child_membership_lookups": 942,
+      "marked_positions": [
+        0,
+        23
+      ],
+      "minimum_cyclic_phase_states": 942,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 25,
+      "parent_width": 26,
+      "parent_period": 4692,
+      "leading_one_visits": 1120,
+      "parent_sweeps": 4692,
+      "parent_gates": 117300,
+      "membership_bound": {
+        "width": 25,
+        "catalan_states": 4861946401452,
+        "accepted_states": 1120,
+        "fibre_size_divides": 28,
+        "minimum_factor_states": 173640942909,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 3753,
+      "child_sweeps": 3753,
+      "child_gates": 90072,
+      "child_membership_lookups": 3753,
+      "marked_positions": [
+        0,
+        24
+      ],
+      "minimum_cyclic_phase_states": 3753,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 26,
+      "parent_width": 27,
+      "parent_period": 5634,
+      "leading_one_visits": 1344,
+      "parent_sweeps": 5634,
+      "parent_gates": 146484,
+      "membership_bound": {
+        "width": 26,
+        "catalan_states": 18367353072152,
+        "accepted_states": 1344,
+        "fibre_size_divides": 56,
+        "minimum_factor_states": 327988447717,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 4692,
+      "child_sweeps": 4692,
+      "child_gates": 117300,
+      "child_membership_lookups": 4692,
+      "marked_positions": [
+        0,
+        25
+      ],
+      "minimum_cyclic_phase_states": 4692,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 27,
+      "parent_width": 28,
+      "parent_period": 7520,
+      "leading_one_visits": 1792,
+      "parent_sweeps": 7520,
+      "parent_gates": 203040,
+      "membership_bound": {
+        "width": 27,
+        "catalan_states": 69533550916004,
+        "accepted_states": 1792,
+        "fibre_size_divides": 28,
+        "minimum_factor_states": 2483341104143,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 5634,
+      "child_sweeps": 5634,
+      "child_gates": 146484,
+      "child_membership_lookups": 5634,
+      "marked_positions": [
+        0,
+        26
+      ],
+      "minimum_cyclic_phase_states": 5634,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 28,
+      "parent_width": 29,
+      "parent_period": 11279,
+      "leading_one_visits": 2688,
+      "parent_sweeps": 11279,
+      "parent_gates": 315812,
+      "membership_bound": {
+        "width": 28,
+        "catalan_states": 263747951750360,
+        "accepted_states": 2688,
+        "fibre_size_divides": 56,
+        "minimum_factor_states": 4709784852685,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 7520,
+      "child_sweeps": 7520,
+      "child_gates": 203040,
+      "child_membership_lookups": 7520,
+      "marked_positions": [
+        0,
+        27
+      ],
+      "minimum_cyclic_phase_states": 7520,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 29,
+      "parent_width": 30,
+      "parent_period": 4702,
+      "leading_one_visits": 1120,
+      "parent_sweeps": 4702,
+      "parent_gates": 136358,
+      "membership_bound": {
+        "width": 29,
+        "catalan_states": 1002242216651368,
+        "accepted_states": 1120,
+        "fibre_size_divides": 56,
+        "minimum_factor_states": 17897182440203,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 11279,
+      "child_sweeps": 11279,
+      "child_gates": 315812,
+      "child_membership_lookups": 11279,
+      "marked_positions": [
+        0,
+        28
+      ],
+      "minimum_cyclic_phase_states": 11279,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 30,
+      "parent_width": 31,
+      "parent_period": 115318,
+      "leading_one_visits": 27552,
+      "parent_sweeps": 115318,
+      "parent_gates": 3459540,
+      "membership_bound": {
+        "width": 30,
+        "catalan_states": 3814986502092304,
+        "accepted_states": 27552,
+        "fibre_size_divides": 4592,
+        "minimum_factor_states": 830789743487,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 4702,
+      "child_sweeps": 4702,
+      "child_gates": 136358,
+      "child_membership_lookups": 4702,
+      "marked_positions": [
+        0,
+        29
+      ],
+      "minimum_cyclic_phase_states": 4702,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 31,
+      "parent_width": 32,
+      "parent_period": 6590,
+      "leading_one_visits": 1568,
+      "parent_sweeps": 6590,
+      "parent_gates": 204290,
+      "membership_bound": {
+        "width": 31,
+        "catalan_states": 14544636039226909,
+        "accepted_states": 1568,
+        "fibre_size_divides": 7,
+        "minimum_factor_states": 2077805148460987,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 115318,
+      "child_sweeps": 115318,
+      "child_gates": 3459540,
+      "child_membership_lookups": 115318,
+      "marked_positions": [
+        0,
+        30
+      ],
+      "minimum_cyclic_phase_states": 115318,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 32,
+      "parent_width": 33,
+      "parent_period": 36536,
+      "leading_one_visits": 8736,
+      "parent_sweeps": 36536,
+      "parent_gates": 1169152,
+      "membership_bound": {
+        "width": 32,
+        "catalan_states": 55534064877048198,
+        "accepted_states": 8736,
+        "fibre_size_divides": 42,
+        "minimum_factor_states": 1322239639929719,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 6590,
+      "child_sweeps": 6590,
+      "child_gates": 204290,
+      "child_membership_lookups": 6590,
+      "marked_positions": [
+        0,
+        31
+      ],
+      "minimum_cyclic_phase_states": 6590,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 33,
+      "parent_width": 34,
+      "parent_period": 8920,
+      "leading_one_visits": 2128,
+      "parent_sweeps": 8920,
+      "parent_gates": 294360,
+      "membership_bound": {
+        "width": 33,
+        "catalan_states": 212336130412243110,
+        "accepted_states": 2128,
+        "fibre_size_divides": 266,
+        "minimum_factor_states": 798256129369335,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 36536,
+      "child_sweeps": 36536,
+      "child_gates": 1169152,
+      "child_membership_lookups": 36536,
+      "marked_positions": [
+        0,
+        32
+      ],
+      "minimum_cyclic_phase_states": 36536,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 34,
+      "parent_width": 35,
+      "parent_period": 201661,
+      "leading_one_visits": 48160,
+      "parent_sweeps": 201661,
+      "parent_gates": 6856474,
+      "membership_bound": {
+        "width": 34,
+        "catalan_states": 812944042149730764,
+        "accepted_states": 48160,
+        "fibre_size_divides": 1204,
+        "minimum_factor_states": 675202692815391,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 8920,
+      "child_sweeps": 8920,
+      "child_gates": 294360,
+      "child_membership_lookups": 8920,
+      "marked_positions": [
+        0,
+        33
+      ],
+      "minimum_cyclic_phase_states": 8920,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 35,
+      "parent_width": 36,
+      "parent_period": 37586,
+      "leading_one_visits": 8960,
+      "parent_sweeps": 37586,
+      "parent_gates": 1315510,
+      "membership_bound": {
+        "width": 35,
+        "catalan_states": 3116285494907301262,
+        "accepted_states": 8960,
+        "fibre_size_divides": 14,
+        "minimum_factor_states": 222591821064807233,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 201661,
+      "child_sweeps": 201661,
+      "child_gates": 6856474,
+      "child_membership_lookups": 201661,
+      "marked_positions": [
+        0,
+        34
+      ],
+      "minimum_cyclic_phase_states": 201661,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 36,
+      "parent_width": 37,
+      "parent_period": 386156,
+      "leading_one_visits": 92288,
+      "parent_sweeps": 386156,
+      "parent_gates": 13901616,
+      "membership_bound": {
+        "width": 36,
+        "catalan_states": 11959798385860453492,
+        "accepted_states": 92288,
+        "fibre_size_divides": 28,
+        "minimum_factor_states": 427135656637873339,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 37586,
+      "child_sweeps": 37586,
+      "child_gates": 1315510,
+      "child_membership_lookups": 37586,
+      "marked_positions": [
+        0,
+        35
+      ],
+      "minimum_cyclic_phase_states": 37586,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 37,
+      "parent_width": 38,
+      "parent_period": 15964,
+      "leading_one_visits": 3808,
+      "parent_sweeps": 15964,
+      "parent_gates": 590668,
+      "membership_bound": {
+        "width": 37,
+        "catalan_states": 45950804324621742364,
+        "accepted_states": 3808,
+        "fibre_size_divides": 28,
+        "minimum_factor_states": 1641100154450776513,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 386156,
+      "child_sweeps": 386156,
+      "child_gates": 13901616,
+      "child_membership_lookups": 386156,
+      "marked_positions": [
+        0,
+        36
+      ],
+      "minimum_cyclic_phase_states": 386156,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 38,
+      "parent_width": 39,
+      "parent_period": 705972,
+      "leading_one_visits": 168672,
+      "parent_sweeps": 705972,
+      "parent_gates": 26826936,
+      "membership_bound": {
+        "width": 38,
+        "catalan_states": 176733862787006701400,
+        "accepted_states": 168672,
+        "fibre_size_divides": 56,
+        "minimum_factor_states": 3155961835482262525,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 15964,
+      "child_sweeps": 15964,
+      "child_gates": 590668,
+      "child_membership_lookups": 15964,
+      "marked_positions": [
+        0,
+        37
+      ],
+      "minimum_cyclic_phase_states": 15964,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 39,
+      "parent_width": 40,
+      "parent_period": 21606,
+      "leading_one_visits": 5152,
+      "parent_sweeps": 21606,
+      "parent_gates": 842634,
+      "membership_bound": {
+        "width": 39,
+        "catalan_states": 680425371729975800390,
+        "accepted_states": 5152,
+        "fibre_size_divides": 322,
+        "minimum_factor_states": 2113122272453340995,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "complete",
+      "child_period": 705972,
+      "child_sweeps": 705972,
+      "child_gates": 26826936,
+      "child_membership_lookups": 705972,
+      "marked_positions": [
+        0,
+        38
+      ],
+      "minimum_cyclic_phase_states": 705972,
+      "section_constructor_is_full_parent_lap": true
+    },
+    {
+      "child_width": 49,
+      "parent_width": 50,
+      "parent_period": 439822,
+      "leading_one_visits": 104832,
+      "parent_sweeps": 439822,
+      "parent_gates": 21551278,
+      "membership_bound": {
+        "width": 49,
+        "catalan_states": 509552245179617138054608572,
+        "accepted_states": 104832,
+        "fibre_size_divides": 468,
+        "minimum_factor_states": 1088786848674395594133779,
+        "scope": "shared autonomous factor of jointly transitive permutations"
+      },
+      "status": "child_lap_cap",
+      "child_sweeps": 2000000,
+      "child_gates": 96000000,
+      "incomplete_marked_positions": [
+        0,
+        48
+      ]
+    }
+  ],
+  "source_sha256": {
+    "joint_factor_obstruction.py": "f5b17fee648a634a6ee733cba4da15bf36f8d372313a792b264e3fe2a0a0a8f8",
+    "joint_factor_audit.py": "865a05fcad6976fb9563b6b545a519a48c52f2b8789702c15759afa5b849d398",
+    "recursive_invariant_obstruction.py": "ff8aa503426f85a8eff32a529c355b4e8b61979f11c5de6c9ee5c4a79f99200c",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "eroding_prefix.py": "62397b30a39195d6c17b882dcf4582e90592a86c51e3961c79085cc13319cd8e"
+  },
+  "elapsed_seconds": 13.412746058020275,
+  "limitations": [
+    "The exponential theorem concerns explicit common autonomous factors with an exact root marker or step clock.",
+    "Lossless arithmetic encodings, scheduled restricted uses, and return-only factors are not excluded.",
+    "Canonical-readout-only divisibility bounds use the supplied or enumerated leading-one count.",
+    "The sparse canonical phase patterns are finite observations, not all-width identities.",
+    "Phase period is a state-cardinality bound, not an arithmetic-description-size bound."
+  ]
+}
