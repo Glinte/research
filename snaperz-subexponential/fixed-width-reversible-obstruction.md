@@ -186,7 +186,56 @@ These are not bounds for general weighted automata: singular transitions,
 position-dependent transitions, larger growing models, and invariance
 only on an erodible or canonical promised domain remain outside.
 
-## 6. Reproducible certificates and scope controls
+## 6. Sound Boolean filters retain exponentially many false positives
+
+The oscillation theorem also gives a direct counting obstruction without
+assuming that the filter is invariant or satisfies a clock certificate.
+Let a Boolean readout f_n:G->{0,1} accept every state on the canonical
+cycle. Write F_n for its number of accepted noncanonical states. For
+n>=max(4,B+cM) and m>1, the same t as in (1) gives
+
+    F_n >= min(3*C_(n-4), 2^(t-1)/(m-1)),              (4)
+
+where C_k is the kth Catalan number. For m=1 the filter accepts every
+state, so the first bound alone applies.
+
+To prove this, on a foreign cycle the number of edges crossing between
+scores zero and one is at most twice the number of accepted vertices.
+There are no crossings on the canonical cycle. Since the scores are
+Boolean, their total squared invariance loss therefore satisfies
+
+    I_n <= 2 F_n.                                     (5)
+
+If the filter rejects any state, its oscillation is one. Equations
+(1) and (5) imply the second bound in (4). If it rejects none, consider
+the three-state closed prefix cycle at width four. Concatenating any
+of its three states with any Catalan suffix of width n-4 produces a
+noncanonical state: the prefix keeps cycling independently, with first
+coordinate at most three, and can never reach R_n. These 3*C_(n-4)
+states are distinct, proving the first bound. The empty suffix at n=4
+is permitted.
+
+For fixed G,U,V, the lower bound in (4) is exp(Omega(n)). Indeed t grows
+linearly in n, and C_k>=2^floor(k/2), by independently choosing each
+two-cell Catalan block as (1,1) or (2,0) and appending (1) when needed.
+The constants can be made uniform over all groups of bounded order and
+all generator choices, using (2).
+
+Consequently **a bounded reversible finite-state filter followed by
+explicit enumeration of its survivors cannot count in exp(o(n)) time**.
+This includes a fixed finite cascade of such filters: take the product
+of their finite groups and use conjunction as the decoder. The decoder,
+generators, and acceptance criteria may be refitted at each width.
+Random selection of these models does not bypass the bound when every
+realization is sound, because the bound holds for each realization.
+
+This does not exclude counting an enormous survivor set symbolically,
+then correcting its count without enumerating it. It also does not
+exclude growing cascades, singular transitions, or procedures allowed
+to discard canonical states with positive probability. No growth
+assumption on p_n is used in (4).
+
+## 7. Reproducible certificates and scope controls
 
 [fixed_width_reversible.py](fixed_width_reversible.py) implements the
 residue-range calculation, capped grammar search, inert-root acceleration,
@@ -204,6 +253,11 @@ The [saved audit](results/fixed-width-reversible-obstruction.json) contains:
 * 336 distinct literal states verifying disjoint error replication at
   a fixed width and the forest-energy oscillation bound, with readouts
   allowed to change with width.
+* All 256 sound Boolean filters at width four verify I<=2F; 591 literal
+  states check the independent foreign-prefix families at widths four
+  through ten. A symbolic certificate for one GL(2,F_2) pair forces at
+  least 104,858 false positives at width 1,514, without traversing its
+  canonical orbit or enumerating that domain.
 * A pair in GL(3,F_2) generating a subgroup of order 24. Its 396 forest
   witnesses have widths at most 49 and certify exact collapse at every
   width n>=157. The constructor uses 100 finalized grammar summaries
@@ -223,6 +277,6 @@ python fixed_width_reversible_audit.py results/fixed-width-reversible-obstructio
 python -m unittest test_fixed_width_reversible test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
 ```
 
-All 44 focused tests pass, including rejection of capped and corrupted
+All 45 focused tests pass, including rejection of capped and corrupted
 certificates. The general theorem and growing-size bounds follow from
 the arguments above, not extrapolation from the finite groups audited.

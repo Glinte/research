@@ -3038,6 +3038,51 @@
     "literal_model_state_pairs": 22605,
     "claim": "fixed-width readout collapse only at the listed finite widths"
   },
+  "sound_filter_controls": {
+    "all_sound_boolean_filters_checked_at_width_four": 256,
+    "nonzero_tight_crossing_bounds": 43,
+    "paid_canonical_sweeps_for_small_control": 6,
+    "foreign_prefix_controls": [
+      {
+        "width": 4,
+        "distinct_foreign_states": 3
+      },
+      {
+        "width": 5,
+        "distinct_foreign_states": 3
+      },
+      {
+        "width": 6,
+        "distinct_foreign_states": 6
+      },
+      {
+        "width": 7,
+        "distinct_foreign_states": 15
+      },
+      {
+        "width": 8,
+        "distinct_foreign_states": 42
+      },
+      {
+        "width": 9,
+        "distinct_foreign_states": 126
+      },
+      {
+        "width": 10,
+        "distinct_foreign_states": 396
+      }
+    ],
+    "symbolic_large_width_bound": {
+      "width": 1514,
+      "replication_bits": 20,
+      "false_positive_lower_bound": 104858,
+      "rejects_at_least_one_state_lower_bound": 104858,
+      "accepts_every_state_lower_bound": 37182992077863232162772628905338178696682075422856347147196294681999970354424649631302944819711918335071538613032456508204333880404075682926711031979657314210174801297582353245637405067423599997206553916418061243976026833027598666059668736593894797713905561993565331546341895325250314003489538979700434218348119111669497480775103836320735430741148539382093276329882046501791090604341849785158283085162979199252736752724349821229312392950993956713112564962860807129672312049783204467809377387260260217021220411635070352560485014760005425473211788932609738239920039674723651901210438004105176325133880253826096615393296221563589969358279083559106567912341093088565163397637649780189796908790813935349374830579136168541108464627021554645070178809854685086559161010338069706937512699347158708597411687777617943137280232854782383403132459304675409920351449563977196584665612468393589138277747987461405093843328,
+      "assumption": "Boolean readout accepts every canonical state",
+      "literal_canonical_sweeps": 0,
+      "literal_domain_states_enumerated": 0
+    }
+  },
   "larger_nonconstant_control": {
     "certificate": {
       "status": "complete",

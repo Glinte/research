@@ -8,10 +8,12 @@ from pathlib import Path
 
 from algebraic_membership_audit import record as json_record
 from fixed_width_reversible import (
-    extend_root_contexts, lifted_witness, residue_certificate, residue_range, verify_residue_certificate,
+    extend_root_contexts, filter_survivor_bound, lifted_witness, residue_certificate,
+    residue_range, verify_residue_certificate,
 )
 from invertible_score_obstruction import _Partition, reversible_padding, root
-from snaperz import states, sweep
+from pair_marginal_obstruction import canonical_cycle
+from snaperz import catalan_number, states, sweep
 from uniform_spectral_obstruction import BinaryGeneralLinear
 
 
@@ -163,6 +165,37 @@ def larger_control(certificate=None):
                                     'before_readout': readout[before], 'after_readout': readout[after]}}
 
 
+def filter_controls(certificates):
+    """Check I<=2F independently of the representation and count foreign prefixes."""
+    canonical = set(canonical_cycle(4))
+    domain = list(states(4))
+    foreign = [x for x in domain if x not in canonical]
+    cases = tight_nonzero = 0
+    for bits in product((0, 1), repeat=len(foreign)):
+        accepted = canonical | {x for x, bit in zip(foreign, bits) if bit}
+        errors = sum((x in accepted) != (sweep(x) in accepted) for x in domain)
+        false_positives = sum(bits)
+        assert errors <= 2*false_positives
+        tight_nonzero += int(errors == 2*false_positives and errors > 0)
+        cases += 1
+    prefixes = ((1, 2, 1, 0), (3, 0, 1, 0), (2, 2, 0, 0))
+    prefix_rows = []
+    for n in range(4, 11):
+        family = {prefix+tail for prefix in prefixes for tail in states(n-4)}
+        assert len(family) == 3*catalan_number(n-4)
+        assert all(sweep(x) in family and x[0] < n for x in family)
+        prefix_rows.append({'width': n, 'distinct_foreign_states': len(family)})
+    group = BinaryGeneralLinear(2)
+    certificate = next(c for c in certificates if (c['u'], c['v']) == (0, 1))
+    verification = verify_residue_certificate(group, certificate)
+    width = verification['exact_collapse_from_width']+20*verification['replication_block_width']
+    bound = filter_survivor_bound(group, certificate, width)
+    return {'all_sound_boolean_filters_checked_at_width_four': cases,
+            'nonzero_tight_crossing_bounds': tight_nonzero,
+            'paid_canonical_sweeps_for_small_control': len(canonical),
+            'foreign_prefix_controls': prefix_rows, 'symbolic_large_width_bound': bound}
+
+
 def audit(large_certificate=None):
     certificates = small_group_certificates()
     replication = replication_controls(certificates)
@@ -182,6 +215,7 @@ def audit(large_certificate=None):
             'literal_fixed_width_replication': replication,
             'total_replicated_states_checked': sum(r['distinct_literal_states'] for r in replication),
             'finite_width_controls': finite_width_controls(certificates),
+            'sound_filter_controls': filter_controls(certificates),
             'larger_nonconstant_control': larger,
             'limitations': ['full Catalan-domain invariance or total squared loss is required',
                             'no general counting lower bound or assumed period growth',

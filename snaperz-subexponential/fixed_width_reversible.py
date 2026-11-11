@@ -12,7 +12,7 @@ from math import lcm
 
 from binary_sweep_transducer import FINAL, TRANSITIONS, decode_composition
 from invertible_score_obstruction import _Partition, is_ballot, reversible_padding, root
-from snaperz import sweep
+from snaperz import catalan_number, sweep
 
 
 def residue_range(group, u, v, modulus):
@@ -255,6 +255,34 @@ def neutral_filler(group, u, v, width):
     assert group.word(u, v, result) == group.word(u, v, image) == group.identity
     assert image[-1] == 0 and is_ballot(result, 0)
     return result
+
+
+def filter_survivor_bound(group, certificate, width):
+    """Necessary false-positive count for a sound Boolean group readout.
+
+Soundness means accepting the entire canonical cycle and is an assumption
+of this bound, not something this function tries to verify by traversal.
+"""
+    verification = verify_residue_certificate(group, certificate)
+    minimum = max(4, verification['exact_collapse_from_width'])
+    if type(width) is not int or width < minimum:
+        raise ValueError('width is below the certified lifting threshold')
+    t = (width-verification['exact_collapse_from_width'])//verification['replication_block_width']
+    size = len(group.product)
+    foreign_prefix_states = 3*catalan_number(width-4)
+    if size == 1:
+        rejected_case = None
+        lower = foreign_prefix_states
+    else:
+        numerator = 1 << max(0, t-1)
+        denominator = (size-1)*(2 if t == 0 else 1)
+        rejected_case = (numerator+denominator-1)//denominator
+        lower = min(foreign_prefix_states, rejected_case)
+    return {'width': width, 'replication_bits': t, 'false_positive_lower_bound': lower,
+            'rejects_at_least_one_state_lower_bound': rejected_case,
+            'accepts_every_state_lower_bound': foreign_prefix_states,
+            'assumption': 'Boolean readout accepts every canonical state',
+            'literal_canonical_sweeps': 0, 'literal_domain_states_enumerated': 0}
 
 
 def lifted_witness(group, certificate, edge, width, bits, padding=None):

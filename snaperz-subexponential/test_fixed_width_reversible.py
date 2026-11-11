@@ -6,10 +6,12 @@ import unittest
 
 from algebraic_membership_audit import record as json_record
 from fixed_width_reversible import (
-    extend_root_contexts, neutral_filler, residue_certificate, verify_residue_certificate,
+    extend_root_contexts, filter_survivor_bound, neutral_filler, residue_certificate,
+    verify_residue_certificate,
 )
 from fixed_width_reversible_audit import (
-    finite_width_controls, grammar_range, larger_control, replication_controls, small_group_certificates,
+    filter_controls, finite_width_controls, grammar_range, larger_control, replication_controls,
+    small_group_certificates,
 )
 from fixed_width_reversible import residue_range
 from snaperz import sweep
@@ -114,6 +116,21 @@ class FixedWidthReversibleTests(unittest.TestCase):
         self.assertEqual(verify_residue_certificate(group, certificate)['verified_forest_edges'], 0)
         self.assertGreater(3*Fraction(5, 8)**2, Fraction(9, 8))
         self.assertEqual(self.saved['small_group']['maximum_robust_certificate_exclusion_threshold'], 650)
+
+    def test_sound_filters_have_the_claimed_crossing_and_foreign_state_bounds(self):
+        result = filter_controls(self.certificates)
+        self.assertEqual(result['all_sound_boolean_filters_checked_at_width_four'], 256)
+        self.assertGreater(result['nonzero_tight_crossing_bounds'], 0)
+        self.assertEqual(sum(r['distinct_foreign_states'] for r in result['foreign_prefix_controls']), 591)
+        self.assertEqual(result['symbolic_large_width_bound']['width'], 1514)
+        self.assertEqual(result['symbolic_large_width_bound']['false_positive_lower_bound'], 104858)
+        self.assertEqual(json_record(result), self.saved['sound_filter_controls'])
+        certificate = next(c for c in self.certificates if c['forest'])
+        with self.assertRaises(ValueError):
+            filter_survivor_bound(self.group, certificate, 4)
+        group = BinaryGeneralLinear(1)
+        trivial = residue_certificate(group, 0, 0)
+        self.assertEqual(filter_survivor_bound(group, trivial, 4)['false_positive_lower_bound'], 3)
 
 
 if __name__ == '__main__':
