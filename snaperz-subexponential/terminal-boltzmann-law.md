@@ -320,7 +320,11 @@ frontier attempts. The all-zero word still uses 387,074 gates: pruning
 does not remove the exponential worst case. The three-periodic prefix
 1101101101 has just one accepted suffix and takes 108 gates. This last
 case suggests a possible structural continuation using the known sharp
-three-periodic witness family; no all-horizon pruning bound is inferred.
+three-periodic witness family. The subsequent
+[three-periodic window theorem](terminal-three-windows.md) now proves
+the unique frontier at every horizon and supplies closed polynomials,
+endpoint families, and uniqueness of the extremizers. The general
+arbitrary-word compiler retains its exponential worst case.
 
     python -m unittest test_terminal_boltzmann -v
     python terminal_boltzmann_audit.py

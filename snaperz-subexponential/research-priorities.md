@@ -16,7 +16,58 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest theorem: Catalan Boltzmann terminal law and an incremental compiler
+## Latest closed family: all three-periodic windows and unique extremizers
+
+The [three-periodic window theorem](terminal-three-windows.md) closes
+the single-frontier lead at every horizon. For beta_c(t)=1-[t+c=0 mod 3]
+and k observations, put h=[k=c+1 mod 3]. The unique inverse-cone suffix
+has deficit h. Its polynomial is Q=z^k if h=0, or z^(k-1)(1-z) if h=1.
+Thus its count at width n is C_(n-k) or C_(n-k+1)-C_(n-k), respectively.
+No suffix enumeration is needed by the closed queries.
+
+Nine carrier templates, with blocks 120 and 201, prove uniqueness of
+every accepted frontier. Each bulk returns the carrier unchanged;
+all other legal next occupancies give the wrong terminal bit. The
+certificate uses 93 local gate checks and 18 word identities. For
+single-power words UA^qV and XB^qY, equality at q=0,1 proves equality
+for every q by cancellation to AP=PB. This supplies an actual all-q
+certificate, not an enlarged finite pattern fit.
+
+The complete interval family is I^(k-1)(u||T) -> u||T, where T is the
+balanced part of the unique suffix. For h=0 the Catalan prefix u is
+arbitrary. For h=1 it is empty or ends in zero. Clock k-1 and the
+post-sweep terminal count k-1-floor((k-1+c)/3) are explicit. Source
+construction is still literal and charged. These windows have duration
+at most n; they do not skip an unknown long canonical clock.
+
+Across the three phases, the number matching at least k>=2 observations
+is C_(n-k+1)+C_(n-k). At k=n+1 this is one, identifying the old erodible
+sharp witness x_n as the unique extremizer among all Catalan states.
+The other three nonconstant phases contain forbidden 1001 by length
+six. Including those phases adds exactly one extremizer at n=2 and n=4,
+namely (2,0) and (3,1,0,0); all other positive widths have just x_n.
+
+For the Boltzmann ensemble, the two-one matching-length tail is
+Pr(L>=k)=z^(k-1)(1+z), k>=2. Conditional on the first two matching bits,
+the additional run is geometric with continuation probability z.
+At criticality the tail is 5/4^k and the mean is 17/12. These are
+full-domain probabilities, with no canonical-frequency assertion.
+
+The audit checks all 23714 Catalan states through width ten, including
+empty, and 2064 prefix intervals. It charges 274667 independent scalar
+sweeps and 2371856 gates for the domains; interval construction and
+verification each cost 11352 sweeps and 134354 gates. A symbolic width
+10^100+17 query agrees with the older diagonal endpoint and count.
+
+This structural branch is complete. Do not keep extending the small
+window catalogue or treating these linear-duration intervals as an
+asymptotic canonical accelerator. Retain the carrier-template and
+word-cancellation certificates for broader transformation searches.
+The next main advance must still construct a useful long temporal
+macro on canonical-derived jobs, with endpoint, clock, parity, and
+construction costs included. The global counting goal remains unmet.
+
+## Previous theorem: Catalan Boltzmann terminal law and an incremental compiler
 
 The [Boltzmann-law theorem](terminal-boltzmann-law.md) proves the
 polynomial cancellation at every horizon: after adding the silent empty
@@ -65,12 +116,9 @@ canonical finite gaps through width 64. It charges all physical, forest,
 compiler, and query work separately. This is concrete progress on the
 permitted structural detour, not completion of the counting objective.
 
-A possible next algebraic target is the accepted-frontier structure of
-long three-periodic words. At horizon ten, 1101101101 has one accepted
-suffix and needs only 108 gates under pruning. The earlier sharp
-terminal-three family may give an all-horizon formula; a larger finite
-catalogue alone would not establish one. The general closed polynomial
-evolution and an ordinary canonical temporal jump remain open.
+The accepted-frontier structure of long three-periodic words is now
+classified above. The general closed polynomial evolution and an
+ordinary canonical temporal jump remain open.
 
 ## Previous detour: finite inverse cones, Catalan counts, and a random walk
 

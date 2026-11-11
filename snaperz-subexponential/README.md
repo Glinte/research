@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [Catalan Boltzmann law](terminal-boltzmann-law.md) proves the
+The [three-periodic window classification](terminal-three-windows.md)
+now gives closed formulas at every horizon. A k-bit two-one pattern
+has exactly C_(n-k) or C_(n-k+1)-C_(n-k) width-n realizations, depending
+on its phase. A finite carrier certificate proves a unique inverse
+suffix at every depth, avoiding growing suffix enumeration. The old
+sharp witness is the unique longest-run state, with only two small
+exceptions when one-one patterns are included. Exact endpoint families
+retain the ordinary clock and terminal parity. Their duration is at
+most n, so the canonical period problem remains open. Independent
+checks cover all states through width ten and 2064 prefix intervals.
+
+The preceding [Catalan Boltzmann law](terminal-boltzmann-law.md) proves the
 terminal-window polynomial cancellation at every horizon. Including
 the silent empty state, every word count has generating function
 C(z)Q_w(z), with deg Q_w<=|w|. The uniform-large-width terminal limit

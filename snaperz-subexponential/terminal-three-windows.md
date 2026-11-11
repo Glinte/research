@@ -89,6 +89,15 @@ gives the required bit. Thus every alternative branch is rejected.
 The identities (012)^q0=0(120)^q and 1(201)^q=(120)^q1 account for
 the displayed rotations at row boundaries.
 
+The audit gives a small exact certificate for this all-q statement.
+Once a block returns its carrier unchanged, each output is a word
+U A^q V. Equality with a proposed child X B^q Y can be certified by
+checking only q=0 and q=1. To prove sufficiency, suppose |U|<=|X|.
+The q=0 equality forces X=UP and V=PY for some P. Cancelling the q=1
+equality gives AP=PB, hence A^qP=PB^q for every q. The other prefix
+length order is symmetric. Thus the two checks prove a word identity;
+they are not an extrapolation from two samples.
+
 The forced original occupancies, in right-to-left reading order, are:
 
     sigma=0: 0,2,1,0,2,1,...
@@ -225,7 +234,7 @@ counts; subtracting consecutive rows gives the longest-run counts.
 For nonempty width n, (11) proves that the full n+1 barrier is attained
 by exactly one state except at n=2 and n=4, where it is attained by
 two. At n=2 the additional state is (2,0), with word 010. At n=4 the
-additional state has word 00100. At all n>=5 the unique extremizer is
+additional state is (3,1,0,0), with word 00100. At all n>=5 the unique extremizer is
 x_n, since every one-one phase has already failed by length six.
 
 ## 5. Implementation and scope
@@ -248,6 +257,27 @@ terminal words is supplied.
 Seven tests compare the formulas against the full polynomial compiler,
 all prescribed prefix intervals, the earlier sharp witnesses, exact
 longest-run distributions, and compressed enormous-length controls.
-Independent audit details are added separately.
+The [independent audit](terminal_three_windows_audit.py) and
+[saved results](results/terminal-three-windows.json) include:
+
+* The complete nine-row all-q certificate: 93 local gate checks and
+  18 word-cancellation checks. Every legal input is tested, including
+  the rejected inputs; every bulk carrier is proved fixed.
+* All 23,714 Catalan states through width ten, including empty, using
+  274,667 independent forward sweeps and 2,371,856 gates. All phase
+  counts, longest-run distributions, and extremizer lists agree.
+* 2,064 explicit prefix intervals, checking source, endpoint, clock,
+  and post-sweep terminal count. Source construction uses 11,352
+  inverse sweeps and 134,354 gates; forward verification pays the
+  same amounts separately.
+* Generic pruned-frontier controls at horizons 16,64,127. At horizon
+  127 they still use 18,627--18,711 gates; the closed law supplies its
+  one- or two-term polynomial directly. These are construction costs,
+  not a claimed speedup on a complete canonical orbit.
+* A symbolic width 10^100+17 extremizer query, with count one and
+  independent checks against the old diagonal endpoint and visit
+  formula. Its huge word, state, probability denominator, and unrelated
+  huge Catalan-number output all remain capped.
 
     python -m unittest test_terminal_three_windows -v
+    python terminal_three_windows_audit.py

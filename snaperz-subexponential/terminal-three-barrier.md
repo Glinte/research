@@ -77,6 +77,13 @@ impossible at every width and every full state period.
 
 ## 3. Sharp erodible witnesses at every width
 
+The subsequent [complete window classification](terminal-three-windows.md)
+proves uniqueness: x_n is the only width-n state attaining n+1
+observations of a three-periodic word with two ones per period. Among
+all six nonconstant phases it is also the unique extremizer except at
+widths two and four, which each have one additional state. Exact counts
+and the whole longest-run distribution now follow at every width.
+
 The subsequent [erasure reduction](terminal-three-erasure.md) proves
 an exact half-width erasure endpoint after n sweeps for this family,
 and explains its initial clock jumps with all-width block identities.
