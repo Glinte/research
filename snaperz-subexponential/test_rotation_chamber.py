@@ -1,7 +1,6 @@
 import unittest
 from collections import Counter
-from itertools import product
-
+from math import comb
 from arithmetic_return_family import inverse_sweep
 from binary_mass_retiming import retiming_word_fast
 from rotation_chamber import (RotationChamber, advance, chamber_census,
@@ -150,6 +149,19 @@ class RotationChamberTests(unittest.TestCase):
         self.assertEqual(chamber_census(4, 0)['cycles'], 0)
         with self.assertRaises(ValueError):
             advance((1,2), -1)
+
+    def test_uniform_density_bound(self):
+        for r in range(2,17):
+            c = 1+(r-1)**2
+            for surplus in tuple(range(51))+(10**100,):
+                mass = c+surplus
+                result = chamber_census(r+1, mass)
+                total = comb(mass+r, r)
+                period = mass+2*r-2
+                good = period*result['period_counts'].get(period, 0)
+                left = (total-good)*(mass+1)*(surplus+r-1)
+                right = total*((r-1)*c*(surplus+r-1)+(r-1)**2*(mass+1))
+                self.assertLessEqual(left, right)
 
 
 if __name__ == '__main__':

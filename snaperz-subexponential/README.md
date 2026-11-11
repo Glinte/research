@@ -3,6 +3,20 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [rotation-chamber theorem](rotation-chamber.md) solves an invariant
+high-mass family by a weighted cyclic word. It provides exact membership,
+long powers, elapsed clocks, terminal-one counts and the entire period
+census without orbit discovery. At each fixed width N>=2, a proportion
+1-O_N(1/M) of mass-M states have primitive period M+2N-4. For N>=3 the
+total mass-shell cycle count is asymptotic to M^(N-2)/(N-1)!.
+This is a fixed-width theorem: the chamber is empty on the canonical
+diagonal M=N for N>=4. Its terminal occupancy reaches at least two
+within every three states when N>=5, so it also does not hide the long
+quiet waits in the current counter. The audit verifies 50043 chamber
+states, 26312 full-shell states, and masses above 1000 bits with
+1201-digit clocks. An explicit density bound also gives probability
+tending to one uniformly when M/N^3 tends to infinity.
+
 The [binary-mass retiming algorithm](binary-mass-retiming.md) evaluates D
 in polynomial work in width and the bit length of total mass. It unfolds
 the proved creation recursion and replaces saturated injection runs by

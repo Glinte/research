@@ -16,7 +16,59 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: binary-mass retiming and exact mass-shell reflection counts
+## Current result: a solved rotation chamber and full-shell cycle asymptotics
+
+The [rotation-chamber theorem](rotation-chamber.md) supplies a new exact
+power and membership regime, with no supplied component cycles. At width
+N=r+1, the head-one section (1,z) has first return clock z_0+1. On
+
+    z_0,...,z_(r-2)>=r-1, z_(r-1)>=0,
+
+the shifted word u=(z_0-r+1,...,z_(r-2)-r+1,z_(r-1)) rotates left,
+with clock r+u_0. If its least rotational period is d, its primitive
+ordinary period is (d/r)(M+2r-2). Saturated injection locates an arbitrary
+state in this union of cycles; a canonical necklace and weighted phase
+then give exact orbit membership, least connecting times and long powers
+in polynomial work in width, binary mass and supplied time. An explicit
+four-candidate formula per excursion gives terminal-one counts too.
+
+Reflection becomes reversal of u. Nonnegative necklace formulas give
+the complete period census, and the number of preserved cycles is
+binom(floor(S/2)+floor(r/2),floor(r/2)), where S=M-1-(r-1)^2.
+The complement in the full head-one section has only O_r(M^(r-2))
+states. Induction through leading zeroes proves the new full-shell
+asymptotic K_N(M)=M^(N-2)/(N-1)!+O_N(M^(N-3)) for fixed N>=3.
+A proportion 1-O_N(1/M) of all states has period M+2N-4. An explicit
+finite density bound gives convergence uniformly when M/N^3 tends to
+infinity. The earlier
+reflection formulas then show that for each fixed N>=4, the fraction
+of all cycles preserved by D tends to zero.
+
+This does not resolve canonical counting. The chamber needs
+M>=1+(N-2)^2, so it is empty at M=N for N>=4. Moreover, at N>=5 each
+three consecutive states includes terminal occupancy at least two;
+these cycles cannot provide a long inactive-cut clock. The earlier
+variable-mass root affine branches and guarded loops were already
+handled in weighted-return-variants.md and were not rediscovered here
+as a new result. This chamber is a separate invariant union of cycles.
+
+The new audit checks 6434 section words, 50043 chamber states, 2966
+partial terminal-count queries, 49525 three-state boundary windows,
+and all 26312 states / 1804 cycles in 64 small unrestricted mass shells.
+Large controls use widths 9,33,65, 1001-bit entries and duration 10^1200,
+with only 40248 charged constructor gates across those controls; their
+3000 independent reference sweeps are charged separately. Six source
+hashes verify. Numerical density rows illustrate the proved asymptotic,
+rather than supplying its proof.
+
+Retain this as a solved subsystem. A useful next boundary question is
+whether the exceptional return states, each having a bounded coordinate,
+admit a closed smaller map with a manageable tag and exact clock.
+Deleting that coordinate by itself is only an encoding; it is not a
+proved dynamical reduction. The canonical endpoint/clock problem remains
+the acceptance criterion for any proposed extension.
+
+## Previous result: binary-mass retiming and exact mass-shell reflection counts
 
 The [creation-based retiming algorithm](binary-mass-retiming.md) removes
 the mass-proportional cost of the particle diagonal. The proved identity
