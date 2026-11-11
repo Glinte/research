@@ -1,5 +1,11 @@
 # Prefix contacts make the erodible fixed-period language regular
 
+**Follow-up:** the [particle transfer](particle-contact-transfer.md) improves
+the construction bound to exp(O(t)) and completes period 21. Its explicit
+[erodible family](period21-erodible-family.md) has unbounded width and
+primitive period 21. The contact theorem and cell-flux construction below
+remain valid; the formerly unresolved existence question is now settled.
+
 **Uniform result.** For every supplied temporal period t, the spatial
 language of erodible Catalan states fixed by A^t is regular. Its width
 generating function is rational, with a constructible transfer graph of
@@ -10,10 +16,9 @@ potentially unbounded reverse-height search in the
 
 The parameter is t, not the original width n. Canonical periods are
 unknown and can greatly exceed n; this does not give the requested
-exp(o(n)) pulse counter. Nor is acyclicity proved for all t. The result
-provides a complete fixed-period decision procedure for a possible
-erodible-family obstruction, rather than asserting that such a family
-exists or is impossible at every period.
+exp(o(n)) pulse counter. The result provides a complete fixed-period
+decision procedure; the later period-21 certificate demonstrates that
+its infinite-width outcome actually occurs.
 
 Code: [periodic_contact_transfer.py](periodic_contact_transfer.py).
 Tests: [test_periodic_contact_transfer.py](test_periodic_contact_transfer.py).
@@ -223,8 +228,9 @@ counts through width twelve.
 The all-width certificates complete for periods 1--20, 23 and 24. They
 are all polynomials; period 24 has largest erodible width seventeen.
 Periods 21 and 22 hit the twenty-million temporal-walk-node cap, with
-84,299 and 102,097 stored frontiers respectively. Those two cases remain
-inconclusive. The caps are 200,000 frontiers, two million yielded columns
+84,299 and 102,097 stored frontiers respectively. Those historical runs were
+inconclusive; the new particle transfer resolves period 21 as infinite.
+Period 22 remains unclassified here. The caps are 200,000 frontiers, two million yielded columns
 and twenty million walk nodes per profile; none is an elapsed-time bound.
 
 There is also a separately verified restriction inside the suspension.

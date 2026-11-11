@@ -185,8 +185,10 @@ explains the pause; it is not a new ordinary-sweep conjugacy.
 The contact observer gives an exact replacement for lost state
 information, but it does not prove that the residual integer rows are
 contacts of a smaller physical system. Any such reduction must preserve
-the consistency that excludes (7) and (8). The general contact-lattice
-conjecture and the subexponential pulse-counting objective remain open.
+the consistency that excludes (7) and (8). The later
+[period-21 family](period21-erodible-family.md) refutes the general contact
+conjecture, while using this observer to prove its exact block-erasure
+clock. The subexponential pulse-counting objective remains open.
 
 ## 7. Implementation and independent checks
 

@@ -17,8 +17,9 @@ Catalan suffix can be appended independently. This gives an all-width
 family of misleading projected histories, rather than an unrealizable
 binary contact table.
 
-The [integer contact conjecture](contact-lattice.md) for actual ordinary
-erodible cycles remains open. No subexponential counter or counting lower
+The [period-21 follow-up](period21-erodible-family.md) now refutes the
+integer contact conjecture for actual ordinary erodible cycles. The
+controlled obstruction here remains valid. No subexponential counter or counting lower
 bound follows. The useful new ingredient is a finite, exact compatibility
 test for a **supplied periodic projected word**, and the reason the simple
 controlled induction fails even with an erodible-state promise.
@@ -296,7 +297,7 @@ This detour does not prove the ordinary erodible lattice conjecture.
 It shows exactly why unrestricted A/P induction is too weak, and gives
 a physical mechanism that rejects this rank-deficient example:
 the next-particle feedback forces a permanently missing contact. A
-substantive continuation would explain whether lattice annihilators
-generally force such an obstruction under the ordinary boundary rule.
-Extending the finite fibre catalogue alone would not answer that question
-or advance the original subexponential counting objective.
+subsequent [period-21 family](period21-erodible-family.md) shows that lattice
+annihilators do not generally force such an obstruction under the ordinary
+boundary rule. Its repeated particle boundary instead gives a constructive
+erasure transformation. The original counting objective remains open.

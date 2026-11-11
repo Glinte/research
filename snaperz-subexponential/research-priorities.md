@@ -16,7 +16,46 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: erodible snapshots can hide a silent projected cycle
+## Latest result: ordinary erodible cycles can have unbounded width at period 21
+
+The [particle transfer](particle-contact-transfer.md) completes the previously
+capped period-21 problem. An explicit [family U V^k](period21-erodible-family.md)
+is erodible at width 14+21k and has ordinary primitive period exactly 21.
+Its finite certificate closes a 21-particle boundary loop with zero temporal
+phase shift. Thus both the general integer-contact conjecture and the weaker
+period-at-least-width conjecture are false. The smallest width of a violating
+erodible state is 22, certified by complete graphs at every smaller possible
+period and a literal width-22 witness. The proved prime-cycle and cap-four
+results survive; these wide cycles reach occupancy eight.
+
+The new representation encodes each contact-normalized temporal particle
+profile by up, down, and two kinds of horizontal step. At most binom(2p,p)
+frontiers occur, with a poly(p)*8^p construction bound. Exact rotation weights
+preserve state counts. Fresh independent graphs agree through period twenty;
+all counts through width ten agree with scalar enumeration of 23,713 states.
+At period 21 the quotient has 48,560 frontiers and infinite accepted support.
+This is an exp(O(p)) fixed-period compiler, not a canonical-period constructor.
+
+There is also an actual endpoint-and-clock reduction. Removing the final
+repeated block by erasure from phase t costs 54-t+21[t>=8] sweeps and ends
+at phase twelve of the smaller family. Subsequent blocks cost exactly 63.
+Consequently H(U V^k)=37+63k, computed directly from the compressed parameter.
+Independent tests check the reduction endpoint at every phase. This is a
+concrete repeatable transformation, although confined to a fixed-period family.
+
+The next constructive question is how to recognize and compose reusable
+particle boundaries without first constructing an entire canonical temporal
+history. Use the new family as an exact control for that question. Do not
+continue trying to prove the now-false general contact statement or expand
+the short-period catalogue as an end in itself. The family alone does not
+satisfy canonical feature or sixteen-zero suspension promises, and it does
+not turn earlier promised-domain filter obstructions into complete theorems.
+The original subexponential counting objective remains active and unachieved.
+
+Earlier sections below record the research status at their respective stages;
+their formerly open contact conjecture is superseded by this result.
+
+## Previous detour: erodible snapshots can hide a silent projected cycle
 
 The [contact-lift result](contact-lift-obstruction.md) tests the proposed
 induction on the full/stopped mass projection. It fails even with strong

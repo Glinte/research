@@ -1,5 +1,11 @@
 # Counting fixed-period states inside the erodible domain
 
+**Follow-up:** the [particle transfer](particle-contact-transfer.md) improves
+the period dependence to exp(O(t)). The explicit
+[period-21 family](period21-erodible-family.md) proves unbounded erodible
+width at that period, without contradicting the small-period exclusions
+below. Canonical feature and suspension compatibility remain separate.
+
 The fixed-period spatial transfer can enforce erodibility exactly. It can
 also count states by the size of their surviving prefix. For each supplied
 temporal period t, both computations take polynomial time in the maximum

@@ -3,17 +3,32 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [contact-lattice detour](contact-lift-obstruction.md) finds a
+The latest [particle-frontier construction](particle-contact-transfer.md)
+disproves the general erodible contact-lattice conjecture. An explicit
+[family U V^k](period21-erodible-family.md) has width 14+21k, ordinary
+primitive period 21, and erasure time 37+63k. A finite boundary certificate
+proves every repetition, including an exact reduction that removes one
+block and resets to phase twelve. The smallest period-below-width example
+has 22 cells; complete fixed-period graphs certify minimality. The new
+counting transfer uses at most binom(2p,p) frontiers and exp(O(p)) work
+for a supplied temporal period p, improving the former exp(O(p log p))
+construction. It agrees with fresh cell-transfer counts through period
+twenty and literal Catalan enumeration through width ten. The counting
+goal remains open: recognizing and composing such boundaries in unknown
+canonical histories is the next constructive question.
+
+The preceding [contact-lattice detour](contact-lift-obstruction.md) finds a
 five-step full/stopped loop on six cells whose snapshots are all ordinarily
 erodible, yet whose contact lattice has rank five. A sixteen-vertex fibre
 graph proves that no erodible ordinary completion at any larger width can
 repeat that projected history. A silent eight-cell cycle does realize it;
 independent suffixes give at least 2^(N-9) width-N realizations with erasure
 core exactly eight. This refutes the unrestricted controlled induction,
-without refuting the ordinary contact conjecture. All 26 related tests
+without itself refuting the ordinary contact conjecture. All 26 related tests
 pass; the audit verifies 6,873 actual projected cycles without excluding
-an erodible parent. The next structural question is whether general
-contact relations force a missing contact through the fibre feedback.
+an erodible parent. The period-21 family above now answers the subsequent
+general-contact question negatively: ordinary erodible contact relations
+can persist without any missing contact.
 
 The [coupled reach observer](coupled-reach-profiles.md) carries
 first-contact information through the optimized coupled engine. Deferred
@@ -62,7 +77,8 @@ head coordinate without traversing the product orbit. Thirty related
 tests and the independent audit pass. This proves unbounded torsion
 order and rank, with exponent two, despite saturated individual waves.
 These products are silent and nonerodible, with no native-sector promise;
-the erodible contact conjecture and canonical counting target remain open.
+the erodible contact conjecture was still open at that stage. The new
+period-21 family refutes it; the canonical counting target remains open.
 
 The preceding [wave-marginal detour](wave-contact-marginals.md) proves that
 complete phase groups of the explicit cap-four waves have saturated
@@ -72,8 +88,8 @@ signed residue marginals. Exact membership and rank use gcds, without
 traversing the product orbit. A 3,981,107-cell example has known period
 2,403,527,830 and contact rank 11,434; its lattice is handled through
 12,463 head coordinates. Twenty-five related tests pass. These are silent
-nonerodible families; the erodible contact conjecture and the canonical
-counting target remain open.
+nonerodible families. They do not address the later erodible period-21
+counterexample or solve the canonical counting target.
 
 The [deferred forest evaluator](deferred-reset-coupling.md) now batches
 ordinary child powers across multiple boundary exchanges. Each tree keeps
@@ -133,8 +149,8 @@ controlled by a cyclic-convolution matrix of the component's head-contact
 word. Repeating component columns gives arbitrarily large widths, with
 primitive periods fixed at 16, 18 and 20. Fourteen related tests and
 independent scalar, determinant and integer-witness checks pass. These
-families are nonerodible: the general erodible contact conjecture remains
-open, as does the canonical counting objective. The result identifies
+families are nonerodible; the later period-21 family refutes the general
+erodible conjecture. The counting objective remains open. The result identifies
 why saturation needs temporal-correlation control in product arguments.
 
 The [six-cell invariant](six-cell-floor.md) supplies a new conserved bit
@@ -206,8 +222,8 @@ periodic blocks: p+q-gcd(p,q) generators replace the lcm-length row word.
 At occupancy cap three, all contact lattices have an explicit saturated
 integer basis and rank at most seven, at arbitrary width. The silent
 cap-four waves have rank two despite unbounded periods. Thirty tests and
-an independent certificate audit pass. The general erodible conjecture
-and the canonical counting problem remain open.
+an independent certificate audit pass. These proved subclasses survive
+the later general counterexample; the canonical counting problem remains open.
 
 The [recursive contact-trace experiment](contact-traces.md) now implements
 exact contact words inside the return counter, replacing eager event lists
@@ -233,8 +249,8 @@ than those rules.
 The preceding [contact-lattice detour](contact-lattice.md) proves that every
 erodible cycle containing a prime state has a unimodular matrix minor
 among its balanced-prefix contacts. The contacts therefore generate
-Z^n. The conjecture that this holds on *all* erodible cycles would imply
-that period is at least width. All 2,106 erodible cycles through width
+Z^n. The former conjecture that this holds on *all* erodible cycles would
+imply period at least width; both are now false. All 2,106 erodible cycles through width
 fourteen satisfy it, including 765 with no prime state, but that general
 case remains unproved. The precise missing step is a dynamical
 interpretation of a smaller residual integer matrix. This structural

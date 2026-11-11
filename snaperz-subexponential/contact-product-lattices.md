@@ -1,7 +1,8 @@
 # Contact lattices of independent blocks and bounded-occupancy cycles
 
-The general [integer contact conjecture](contact-lattice.md) remains
-open. This detour proves three more structured statements.
+The general [integer contact conjecture](contact-lattice.md) is now refuted
+by the [period-21 family](period21-erodible-family.md). This detour proves
+three more structured statements, all unaffected by that counterexample.
 
 The later [wave-marginal theorem](wave-contact-marginals.md) treats
 noncoprime products of complete phase groups of the explicit cap-four
@@ -263,7 +264,7 @@ find a unit minor. An index-one lattice need not make every minor a unit.
 
 The occupancy promise is imposed on the **entire** ordinary cycle.
 An initial state with coordinates at most four is insufficient. A
-counterexample to the general integer contact conjecture, if one exists,
+counterexample to the general integer contact conjecture
 must therefore reach an occupancy of at least five somewhere on its orbit.
 
 ## 5. Verification and scope
@@ -300,10 +301,10 @@ All eight hashes in the existing cap-four classification are checked
 against the current sources. Its earlier finite prefix-graph certificate
 is reused rather than rerun, and its historical cost is clearly separated
 in the artifact. The new audit records eight fresh source hashes too.
-The general conjecture and the original subexponential counting goal
-remain unresolved. This result does not justify enumerating larger
-contact matrices as the main next step; the missing general argument is
-still physical control of nonprime erodible cycles beyond these classes.
+The later [period-21 family](period21-erodible-family.md) refutes the general
+conjecture outside these proved classes. The original subexponential
+counting goal remains unresolved; the new family provides a repeatable
+particle-boundary reduction to study instead of extending the matrix table.
 
 ```sh
 python -m unittest test_contact_product_lattice test_contact_lattice test_bounded_three test_bounded_four_wave test_capped_erodible

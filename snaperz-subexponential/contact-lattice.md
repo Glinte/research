@@ -1,17 +1,18 @@
 # Balanced-prefix contact lattices
 
-This detour asks whether an erodible cycle can have more cells than
-phases. The general period-at-least-width statement remains open.
-There is a stronger algebraic conjecture, with a proof on every
-erodible cycle that contains a prime state.
+This detour originally asked whether an erodible cycle can have more cells
+than phases. The [period-21 family](period21-erodible-family.md) now proves
+that it can, at unbounded widths. Both the general period-at-least-width
+statement and the stronger integer contact conjecture below are false.
+The theorem on every erodible cycle containing a prime state remains valid.
 
 The [contact-product follow-up](contact-product-lattices.md) now proves
 the conjecture on every erodible cycle whose occupancies remain at most
 four, using unit minors and the existing complete all-width classification.
 It also determines the entire saturated contact lattice on the cap-three
 class, including arbitrarily wide nonerodible cycles, and gives a CRT
-formula for independent periodic products. The general conjecture remains
-open beyond these proved cases.
+formula for independent periodic products. These proved cases remain valid;
+the new counterexamples reach larger occupancies.
 
 For a width-n ordinary cycle Q=(x_t) of primitive period p, define its
 p-by-n contact matrix by
@@ -105,18 +106,22 @@ constant on the retained phases has dimension at most |F|+1.
 This is a dimension bound, not a lower bound on the number of
 exceptions for one particular statistic.
 
-## 3. The broader conjecture
+## 3. The broader conjecture, now refuted
 
-**Integer contact conjecture.** Every erodible ordinary cycle Q has
+**Former integer contact conjecture (false).** Every erodible ordinary cycle Q has
 
     L(Q)=Z^n.                                             (3)
 
-This implies the weaker full-rank conjecture over Q and the desired
+The period-21 family at width 35 has rank 21 and every contact column
+nonzero. A [minimal-width example](particle-contact-transfer.md#4-fresh-verification-and-the-first-infinite-case)
+already occurs at width 22. Thus the proposed implication is false even
+over Q, before any integer-index question arises.
+
+The conjecture would imply the weaker full-rank conjecture over Q and the desired
 p>=n statement. Conversely, a nonerodible cycle cannot have full rank:
 the existing [prefix-contact theorem](periodic-contact-transfer.md) supplies a proper prefix whose
 surplus stays positive at every phase, giving an identically zero
-column. Thus (3), if proved, would characterize erodibility by the
-integer span of contacts over the complete ordinary cycle.
+column. Thus full rank still implies erodibility, but the converse fails.
 
 The prime proof does not establish (3). Some erodible cycles never
 visit a prime state. For example, the period-five cycle through
@@ -131,9 +136,8 @@ automatically give an injection from cells to temporal phases.
 
 The lattice is built from a supplied cycle. Computing the whole cycle
 before its matrix retains orbit-length cost. Neither the theorem nor
-the conjecture supplies a subexponential counter. The possible payoff
-is an all-width restriction on erodible short cycles and a structural
-reason that their contact profiles cannot repeat indefinitely in space.
+the former conjecture supplies a subexponential counter. The new family
+shows that erodible contact profiles can repeat indefinitely in space.
 
 ## 4. Computation
 
@@ -160,7 +164,7 @@ The [saved audit](results/contact-lattice.json), reproduced by
 ordinary cycles. Independent literal erasure trajectories classify one
 source on every cycle. All 2,106 erodible cycles have integer index one;
 765 of those cycles, comprising 152,183 states, never contain a prime.
-Thus that nonprime portion checks the unproved extension rather than
+Thus that nonprime portion checked the then-open extension rather than
 only examples covered by the theorem. Every nonerodible cycle has a
 zero contact column and deficient rank. The contact-drift inequality
 and triangular selections are checked on the complete domains too.
@@ -196,10 +200,9 @@ python -m unittest test_contact_lattice test_canonical_loop_markers test_periodi
 python -u contact_lattice_audit.py results/contact-lattice.json
 ```
 
-The next mathematical target is (1a): identify the residual rows with
-a smaller dynamical construction, or find a counterexample to their
-integer spanning property. Extending the finite width table alone is
-not the proposed continuation.
+The original next target was a smaller dynamical construction for (1a),
+or a counterexample to integer spanning. The period-21 family now supplies
+the latter. The residual lattice identity (1a) itself remains valid.
 
 The [contact-observer follow-up](contact-observer.md) proves that the
 whole temporal contact history is faithful on erodible states and gives
@@ -217,4 +220,5 @@ has rank five. Its higher fibre graph forces a missing contact in every
 periodic ordinary realization, so all those realizations are nonerodible.
 An explicit silent eight-cell cycle realizes it, with arbitrary independent
 suffixes. This identifies a physical compatibility constraint beyond
-snapshot erodibility; it leaves the ordinary conjecture open.
+snapshot erodibility; the ordinary conjecture was still open at that stage
+and is now refuted by the period-21 family linked above.
