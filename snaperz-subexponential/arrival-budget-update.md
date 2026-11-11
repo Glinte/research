@@ -100,3 +100,12 @@ remain open. An isolated fixed-mass gate or an orbit-sized transaction
 table does not meet the construction target. The membership counting
 direction remains independently open; no ARRIVAL reduction has been
 established here.
+
+The later [unit-increment period criterion](unit-increment-period-obstruction.md)
+adds a distinction: if a unit-increment map itself replays canonical root
+visits indefinitely on a finite k-coordinate box, then p_n must divide
+lcm(1,...,k). This is an application of known nonlinear Perron-Frobenius
+period restrictions, with a finite-box proof. It constrains that recurrent
+encoding contract; it does not apply merely because an ARRIVAL reduction
+uses a unit-increment **guessing** map to find one fixed point. Rotor-state
+dynamics also need not be a unit-increment map of its storage coordinates.

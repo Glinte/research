@@ -1,0 +1,359 @@
+{
+  "scope": "Nonlinear recurrent unit-increment representation obstruction; one-shot fixed-point reductions remain open",
+  "exhaustive_boxes": [
+    {
+      "bounds": [
+        3
+      ],
+      "maps": 20,
+      "maps_with_transients": 19,
+      "cycle_histogram": {
+        "1": 32
+      },
+      "enumeration_work": {
+        "partial_assignments": 43,
+        "maps": 20
+      },
+      "certificate_work": {
+        "unit_edges": 60,
+        "lattice_pairs": 66
+      },
+      "independent_work": {
+        "reference_function_steps": 144,
+        "metric_order_pairs": 320
+      }
+    },
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "maps": 24,
+      "maps_with_transients": 22,
+      "cycle_histogram": {
+        "1": 40,
+        "2": 1
+      },
+      "enumeration_work": {
+        "partial_assignments": 54,
+        "maps": 24
+      },
+      "certificate_work": {
+        "unit_edges": 96,
+        "lattice_pairs": 94
+      },
+      "independent_work": {
+        "reference_function_steps": 164,
+        "metric_order_pairs": 384
+      }
+    },
+    {
+      "bounds": [
+        2,
+        2
+      ],
+      "maps": 1573,
+      "maps_with_transients": 1571,
+      "cycle_histogram": {
+        "1": 3173,
+        "2": 109
+      },
+      "enumeration_work": {
+        "partial_assignments": 4309,
+        "maps": 1573
+      },
+      "certificate_work": {
+        "unit_edges": 18876,
+        "lattice_pairs": 10255
+      },
+      "independent_work": {
+        "reference_function_steps": 30977,
+        "metric_order_pairs": 127413
+      }
+    },
+    {
+      "bounds": [
+        1,
+        1,
+        1
+      ],
+      "maps": 686,
+      "maps_with_transients": 680,
+      "cycle_histogram": {
+        "1": 1358,
+        "2": 60,
+        "3": 4
+      },
+      "enumeration_work": {
+        "partial_assignments": 2170,
+        "maps": 686
+      },
+      "certificate_work": {
+        "unit_edges": 8232,
+        "lattice_pairs": 4514
+      },
+      "independent_work": {
+        "reference_function_steps": 11262,
+        "metric_order_pairs": 43904
+      }
+    }
+  ],
+  "canonical_controls": [
+    {
+      "width": 3,
+      "primitive_period": 5,
+      "terminal_visits": 2,
+      "factors": [
+        {
+          "prime": 5,
+          "exponent": 1,
+          "prime_power": 5
+        }
+      ],
+      "necessary_recurrent_dimension": 5,
+      "work": {
+        "canonical_sweeps": 5,
+        "canonical_gates": 10,
+        "trial_divisions": 1,
+        "primality_divisions": 1
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    },
+    {
+      "width": 5,
+      "primitive_period": 13,
+      "terminal_visits": 6,
+      "factors": [
+        {
+          "prime": 13,
+          "exponent": 1,
+          "prime_power": 13
+        }
+      ],
+      "necessary_recurrent_dimension": 13,
+      "work": {
+        "canonical_sweeps": 13,
+        "canonical_gates": 52,
+        "trial_divisions": 2,
+        "primality_divisions": 2
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    },
+    {
+      "width": 16,
+      "primitive_period": 466,
+      "terminal_visits": 2,
+      "factors": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "prime_power": 2
+        },
+        {
+          "prime": 233,
+          "exponent": 1,
+          "prime_power": 233
+        }
+      ],
+      "necessary_recurrent_dimension": 233,
+      "work": {
+        "canonical_sweeps": 466,
+        "canonical_gates": 6990,
+        "trial_divisions": 15,
+        "primality_divisions": 14
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    },
+    {
+      "width": 21,
+      "primitive_period": 1874,
+      "terminal_visits": 995,
+      "factors": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "prime_power": 2
+        },
+        {
+          "prime": 937,
+          "exponent": 1,
+          "prime_power": 937
+        }
+      ],
+      "necessary_recurrent_dimension": 937,
+      "work": {
+        "canonical_sweeps": 1874,
+        "canonical_gates": 37480,
+        "trial_divisions": 30,
+        "primality_divisions": 29
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    },
+    {
+      "width": 35,
+      "primitive_period": 201661,
+      "terminal_visits": 56320,
+      "factors": [
+        {
+          "prime": 201661,
+          "exponent": 1,
+          "prime_power": 201661
+        }
+      ],
+      "necessary_recurrent_dimension": 201661,
+      "work": {
+        "canonical_sweeps": 201661,
+        "canonical_gates": 6856474,
+        "trial_divisions": 448,
+        "primality_divisions": 448
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    },
+    {
+      "width": 39,
+      "primitive_period": 705972,
+      "terminal_visits": 48950,
+      "factors": [
+        {
+          "prime": 2,
+          "exponent": 2,
+          "prime_power": 4
+        },
+        {
+          "prime": 3,
+          "exponent": 1,
+          "prime_power": 3
+        },
+        {
+          "prime": 58831,
+          "exponent": 1,
+          "prime_power": 58831
+        }
+      ],
+      "necessary_recurrent_dimension": 58831,
+      "work": {
+        "canonical_sweeps": 705972,
+        "canonical_gates": 26826936,
+        "trial_divisions": 244,
+        "primality_divisions": 241
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    },
+    {
+      "width": 50,
+      "primitive_period": 439822,
+      "terminal_visits": 71672,
+      "factors": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "prime_power": 2
+        },
+        {
+          "prime": 219911,
+          "exponent": 1,
+          "prime_power": 219911
+        }
+      ],
+      "necessary_recurrent_dimension": 219911,
+      "work": {
+        "canonical_sweeps": 439822,
+        "canonical_gates": 21551278,
+        "trial_divisions": 468,
+        "primality_divisions": 467
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    },
+    {
+      "width": 69,
+      "primitive_period": 1125011,
+      "terminal_visits": 791548,
+      "factors": [
+        {
+          "prime": 353,
+          "exponent": 1,
+          "prime_power": 353
+        },
+        {
+          "prime": 3187,
+          "exponent": 1,
+          "prime_power": 3187
+        }
+      ],
+      "necessary_recurrent_dimension": 3187,
+      "work": {
+        "canonical_sweeps": 1125011,
+        "canonical_gates": 76500748,
+        "trial_divisions": 353,
+        "primality_divisions": 72
+      },
+      "scope": "Finite necessary dimension; no asymptotic claim about canonical prime factors"
+    }
+  ],
+  "hypothesis_controls": {
+    "monotone_only_five_cycle": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "nonmonotone_isometry": {
+      "bounds": [
+        2
+      ],
+      "map": [
+        2,
+        1,
+        0
+      ],
+      "period": 2
+    },
+    "finite_horizon_clock": {
+      "dimension": 1,
+      "bound": 20,
+      "update": "min(x+1,20)",
+      "eventual_period": 1
+    },
+    "reference_work": {
+      "reference_function_steps": 44
+    }
+  },
+  "source_sha256": {
+    "unit_increment_periods.py": "b0f2a47ec5fc1c6fd186febc59c1d7dbc941e401e17455ac3fb6853ddcfad76c",
+    "unit_increment_audit.py": "3ebeec8dffbc44f28b5a30baeb4c7a9c60842a13023dea4d912ecdf882d8d236",
+    "test_unit_increment_periods.py": "489d09a9a3a7e7376f5080b640b672f27cc45b5ce9023468ebd47f7e013adbb1",
+    "unit-increment-period-obstruction.md": "0418c4902100e9973d2a2cbd00b8d592b87dc39144c6df43b819a53407f365f7",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  },
+  "references": [
+    "https://arxiv.org/html/2610.28241v1",
+    "https://sites.math.rutgers.edu/~nussbaum/Pubs/scheutznusslunel1998.pdf",
+    "https://pure.tue.nl/ws/portalfiles/portal/3160878/560857.pdf"
+  ]
+}

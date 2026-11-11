@@ -353,10 +353,49 @@ out even a finite occurrence at the canonical left boundary. A larger
 receiver catalogue cannot overcome these exclusions. Keep the local
 rule as a tool; a canonical application needs an internal region and a
 different prefix certifying the signal without replaying the interval.
-Seven tests and an independent scalar audit cover 5,250 local phases,
+Eight tests and an independent scalar audit cover 5,250 local phases,
 129 complete family cycles, and 96 nonsilent observation controls.
+An additional normalization cell takes (-d,1^d,0^q) to the dense pulse
+of amplitude d+q-1 at the same temporal period. Its proposed use after
+the native six-step three-cell head gives eta=1 at all six phases, so
+the known four-cell invariant excludes that leading application too.
+The general local identity passes 8,800 independently checked phases.
 More fixed-period capacity tables or ordinary whirling recognition are
 not the main next action; the latter comparison was tested extensively.
+
+## Nonlinear Perron-Frobenius connection: recurrent unit-increment maps
+
+The [new application](unit-increment-period-obstruction.md) separates
+two uses of the ARRIVAL unit-increment property. A least-fixed-point
+map on guesses need not reproduce source dynamics. A bounded autonomous
+recurrent simulator does, and classical nonlinear Perron-Frobenius theory
+imposes a period restriction independent of its numeric coordinate bounds.
+
+The self-contained finite-box proof places all periodic states between
+two fixed points, proves sum preservation there, and makes the recurrent
+set a distributive lattice. The map permutes its join-irreducibles in
+antichains of size at most k, hence every recurrent period divides
+lcm(1,...,k). A fixed readout reporting canonical root visits indefinitely
+therefore requires k at least the largest prime power dividing p_n.
+This covers nonlinear global updates and nonlinear readouts, with
+arbitrary persistent auxiliary state and a transient. It does not rely
+on earlier linear-rank, affine-register, or additive-queue assumptions.
+The general period phenomenon is established literature, not claimed new.
+
+Seven tests and an independent audit exhaust 2,303 small unit-increment
+maps. Fresh canonical replays at eight widths cost 2,474,824 sweeps and
+verify, for example, k>=201661 at n=35 and k>=219911 at n=50. These are
+finite necessary dimensions, not an asymptotic canonical lower bound.
+Reusable pair-gate encodings for every mass through M need k>M/2, even
+when their finite coordinate bounds and maps depend on the supplied mass.
+
+Do not pursue low-dimensional recurrent unit-increment replay without
+checking this divisibility criterion. The actual one-shot ARRIVAL
+fixed-point route remains open: it still needs a new monotone guessing
+interface and a cheap evaluator, beyond the raw queue counts and arrival
+times already ruled out. Nonlinear state-dependent return maps need not
+have unit increments and remain outside this result. The main counting
+objective is still unachieved.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 

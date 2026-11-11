@@ -78,6 +78,12 @@ class UnitIncrementPeriodTests(unittest.TestCase):
                 necessary_dimension(value)
         with self.assertRaises(ValueError):
             unit_increment_violation((1,), {(0,): (0,)})
+        with self.assertRaises(ValueError):
+            list(small_unit_maps((1,), max_maps=0))
+        work = {}
+        with self.assertRaises(RuntimeError):
+            list(small_unit_maps((1,), work=work, max_maps=1))
+        self.assertEqual(work['maps'], 1)
 
 
 if __name__ == '__main__':

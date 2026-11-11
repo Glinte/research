@@ -122,6 +122,8 @@ def lattice_certificate(bounds, mapping, work=None):
 def small_unit_maps(bounds, work=None, max_maps=100000):
     """Exhaustive topological enumeration, with an explicit output cap."""
     states = box_states(bounds)
+    if type(max_maps) is not int or max_maps < 1:
+        raise ValueError('a positive map enumeration cap is required')
     if work is None:
         work = {}
     mapping, yielded = {}, 0

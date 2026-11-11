@@ -145,8 +145,19 @@ receiver, it gives silent nine-cycles of every width w>=10 and mass
 cycles cannot contain a canonical root: their mass exceeds their head's
 maximum. The known three-cell color also excludes every leading delay
 pattern, even for a finite canonical interval. An internal application
-would need a different prefix supplying the signal. Seven tests and an
+would need a different prefix supplying the signal. Eight tests and an
 independent scalar audit pass.
+
+The [unit-increment period criterion](unit-increment-period-obstruction.md)
+connects another proposed encoding to classical nonlinear Perron-Frobenius
+theory. Any recurrent map on a finite k-coordinate box with unit
+increments has every period dividing lcm(1,...,k), independently of the
+coordinate bounds. A fixed nonlinear readout reproducing canonical root
+visits therefore requires k at least the largest prime power dividing
+p_n. At n=35 this is 201661. The finite-box proof allows transients and
+persistent auxiliary state; seven tests and 2,303 exhaustive small-map
+controls pass. This constrains recurrent replay encodings, while the
+one-shot least-fixed-point route used by ARRIVAL remains open.
 
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped

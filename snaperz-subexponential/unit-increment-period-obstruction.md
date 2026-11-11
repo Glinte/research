@@ -178,6 +178,38 @@ maps on four small boxes, check their recurrent lattices and irreducible
 orbits, and test the distinctions above. The two-bit enumeration is
 also compared against every unrestricted map on that box.
 
+Run:
+
+```sh
+python -m unittest test_unit_increment_periods -v
+python unit_increment_audit.py
+```
+
+The [fresh audit](results/unit-increment-period-obstruction.json) exhausts
+2,303 maps on boxes with bounds (3), (1,1), (2,2), and (1,1,1). It
+independently checks all pairwise distances and order relations, replays
+each functional graph, and verifies the lattice proof's certificates.
+
+Eight independently replayed canonical cycles and trial-division prime
+certificates give the following finite constraints:
+
+| n | p_n | Required k at least |
+| --- | ---: | ---: |
+| 3 | 5 | 5 |
+| 5 | 13 | 13 |
+| 16 | 466 | 233 |
+| 21 | 1874 | 937 |
+| 35 | 201661 | 201661 |
+| 39 | 705972 | 58831 |
+| 50 | 439822 | 219911 |
+| 69 | 1125011 | 3187 |
+
+These controls cost 2,474,824 literal sweeps. The periods are inputs to
+the dimension calculation, obtained here by that explicitly charged
+reference computation. Neither factoring an arbitrary large supplied
+period efficiently nor constructing it from n is claimed. The table
+does not establish asymptotic growth of canonical prime factors.
+
 The original subexponential canonical counting objective remains open.
 The result gives a concrete criterion for rejecting this recurrent
 representation class and a connection to established nonlinear dynamics.
