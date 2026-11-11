@@ -8,8 +8,10 @@ polynomial time in log(M+2), where M=a+b+c+d+4.
 
 Both algorithms retain endpoint, elapsed time, terminal-one count,
 head-one return count and H return count. The construction has no
-mass-dependent simulation cap. A full period counter on the core has
-not yet been constructed.
+mass-dependent simulation cap. The subsequent [complete interval
+counter](eight-prefix-four-interval.md) closes this core-return problem
+using the smaller threshold sixteen; this document proves the controller
+and first-return building blocks.
 
 Implementation: [eight_prefix_four_controller.py](eight_prefix_four_controller.py).
 
@@ -183,7 +185,7 @@ entrance certificate and the formulas above give the full first K return.
 All ten binary residue cases are checked; these are formulas and exact
 arithmetic checks, not ordinary replays of enormous trajectories.
 
-## 6. Verification and next construction
+## 6. Verification and completed continuation
 
 The [audit](results/eight-prefix-four-controller.json) includes 1161
 ordinary first-core/cycle controls across every control mode, 43 binary
@@ -193,18 +195,13 @@ core returns. Together with five bulk/core boundary cases, the ordinary
 checks use 473891 sweeps and 3317237 gates. The 1161 main controls contain
 73 full cycles and 1088 first-core exits. Twenty-three related tests pass.
 
-The remaining construction is a finite interval model for the first K
-return. The only drift divisions are by 8,10,20, so source residue classes
-modulo 40 are a natural starting point. Fixing two small coordinates and
-the mass leaves one free coordinate. Its first H step, controller guards,
-summed clocks and destination chart must all be compiled on entire
-intervals, including the final partial lap.
-
-A preliminary symbolic expansion of the unrestricted positive H source
-at width eight produces 1935 terminal boxes. That is a starting point
-for this compiler, not yet a checked complete first-K interval partition.
-No complete eight-cell counter or growing-width subexponential algorithm
-is claimed here.
+The [complete interval continuation](eight-prefix-four-interval.md) now
+certifies the 1935-box unrestricted positive H partition and compiles
+whole first-K charts at threshold sixteen. All drift divisions divide
+forty, and each drifting lap clock is constant at fixed mass and mode.
+The resulting affine-weight interval permutation gives a complete
+eight-cell H-family counter. No growing-width subexponential algorithm
+follows from this fixed-width continuation.
 
 ```sh
 python eight_prefix_four_audit.py

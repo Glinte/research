@@ -1,0 +1,231 @@
+{
+  "source_sha256": {
+    "affine_interval_orbits.py": "1d942cc5fc34bb60b488f371b6d15c7ff5cd923a71312a9a8afc9b445b200992",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "binary_exchange_inverse.py": "d85ba188b37be3ee80e41635a0c0cbe03eb1f2b60f1610dc1c01de8a9b2621dd",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "eight_prefix_four_audit.py": "c78417dde251a87df4480bca0b2cd93d9fc1db80e502e026bcae28062e983785",
+    "eight_prefix_four_controller.py": "f96d66fbab1844d712e9b50850b801f5bb96e5722a494e90ee437f5e9986c153",
+    "eight_prefix_four_interval.py": "2221fe98743d6047f4485416d08f637060396d275449ac63f1e3b5013bc90fb9",
+    "eight_prefix_four_interval_audit.py": "621aff117f9e5869bfdcd9ff15572107a925079602982b22988c6c209b25798b",
+    "eight_prefix_four_native.py": "9a6ac0f4ca9e6114abc58a719ec5ba7e85ed384a92bd4fcb78ce3a40869d7d90",
+    "eight_prefix_four_section.py": "1c59a72e29019bbc86a720c37742f73efb4f9e38e7336d6eb05840cebb00c737",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "polynomial_interval_orbits.py": "8092e98fb5e3762717976588423d3e2054a8b2aac00c06685d748e409f2a4f17",
+    "prefix_four_return.py": "ad326043b493a1e43b75ea659bda44da737a8721f59df30a067e5d1f37fabe92",
+    "prefix_four_return_audit.py": "ea84ab884371baab05d8f57a110e95cfa5539e5353b06feddb75c353c071c17c",
+    "seven_boundary_symbolic.py": "8f2b37beec1b611345975bcf422490651dcc996731ba5d1ac1a7b29fe58e2481",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "seven_prefix_four_return.py": "1eacb247a7840f14735f4bb48ff9c51faa45f9c52ee1e0c805d33961d0bc9aaf",
+    "six_interval_counter.py": "bd9d6e8703b6c350cff168310d3c8490c54d7811889b43b2a49553e074f10bee",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "test_eight_prefix_four.py": "e9475f0a4a728503c4974cebbb7d89cca12f16d17d21fceda46baf63d0c0b7ba",
+    "test_eight_prefix_four_interval.py": "7dbb4b238a347d45b70da926b456f760cfe1ee198a3bd66f4261684af8ebef37",
+    "test_prefix_four_return.py": "820b9b3e7e00d151674b9d6399b95dc289af33b678d0d33f88afbe63be5e28fe",
+    "unimodal_return_kernel.py": "999f21d4fd4d1f0905e47d3b7b854c02d50c4e9b0677161e73389f8fbd2e5d2c"
+  },
+  "construction": {
+    "symbolic_pre_states": 458,
+    "native_pieces": 1935
+  },
+  "core_threshold": 16,
+  "chart_bound": 82560,
+  "certified_controller_programs": 43,
+  "mass_only_drifting_clocks": 12,
+  "native_corner_controls": 1935,
+  "native_binary_controls": 1935,
+  "small_models": {
+    "ranked_point_controls": 715,
+    "arcs": 715,
+    "charts": 715
+  },
+  "small_model_states": 715,
+  "small_ordinary_cycles": 181,
+  "extra_ordinary_cycles": 69,
+  "whole_charts": 384,
+  "chart_controls": {
+    "pieces": 534,
+    "point_controls": 1302
+  },
+  "large_closed_model": {
+    "charts": 30808,
+    "arcs": 44789,
+    "section_states": 176867,
+    "evidence": "complete source and image interval partitions; no full weighted count"
+  },
+  "ordinary_work": {
+    "local_gates": 93142,
+    "ordinary_sweeps": 13306
+  },
+  "native_reference_work": {
+    "ordinary_sweeps": 55748,
+    "local_gates": 616364,
+    "section_returns": 15480,
+    "injection_sweeps": 40268,
+    "omitted_injections": 7832727918531614116132987108628613235203869173567450670413815338987266183723283055425280149142736722912717059027313503292118032038410815658704726207104658181676169043396512850342805536300593304712784507153876973212998399066468499085750012624582332990551544625188862324559774206938068426777997343358716204,
+    "arithmetic_tail_additions": 1558
+  },
+  "numeric_reference_work": {
+    "ordinary_sweeps": 11065,
+    "local_gates": 122061,
+    "section_returns": 3112,
+    "injection_sweeps": 7953,
+    "omitted_injections": 18001344600729290991933540824208030417431600836652964605055006524621897658898926857885732764103690416543590505014892866663144040799630875932454090325493605670610073861704708055507405336504783518354963026017118077972417661329229929499398113829409465696479610082513390841669522117176408969886505522356552712,
+    "arithmetic_tail_additions": 271
+  },
+  "binary_examples": [
+    {
+      "source": [
+        1,
+        1,
+        428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775057,
+        3
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775057,
+          3
+        ],
+        "elapsed": 428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775086,
+        "terminal_visits": 3,
+        "head_one_returns": 8,
+        "prefix_returns": 2,
+        "core_returns": 2
+      },
+      "construction": {
+        "compiled_core_charts": 6,
+        "compiled_core_return_pieces": 10,
+        "ranked_core_pieces": 10,
+        "maximum_core_model_bits": 1003,
+        "maximum_weight_degree": 1,
+        "input_pairings": 10,
+        "selected_pairings": 2,
+        "rounds": 2,
+        "maximum_weight_pieces": 7,
+        "component_prunes": 2,
+        "discarded_pairings": 0,
+        "static_contractions": 3,
+        "isometric_weight_transfers": 1,
+        "truncations": 1
+      },
+      "model_controls": {
+        "ranked_point_controls": 22,
+        "arcs": 10,
+        "charts": 6
+      },
+      "evidence": "certified weighted intervals and independent individual-H replay; no ordinary long replay"
+    },
+    {
+      "source": [
+        1,
+        1,
+        428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775057,
+        428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775043
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775057,
+          428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775043
+        ],
+        "elapsed": 2571620657247041570276220117744004345347371548093280657865000932088842522699846693983676109157670059506227215002127552380449148685661553704636298617927657952944296265957815436501057905214969074050709003716731153996059665904175704214199730547058495099497087154644770120238503159596629852840929360336650368,
+        "terminal_visits": 8,
+        "head_one_returns": 24,
+        "prefix_returns": 6,
+        "core_returns": 6
+      },
+      "construction": {
+        "compiled_core_charts": 6,
+        "compiled_core_return_pieces": 10,
+        "ranked_core_pieces": 10,
+        "maximum_core_model_bits": 1004,
+        "maximum_weight_degree": 1,
+        "input_pairings": 10,
+        "selected_pairings": 8,
+        "rounds": 6,
+        "maximum_weight_pieces": 8,
+        "component_prunes": 6,
+        "discarded_pairings": 1,
+        "static_contractions": 4,
+        "transmissions": 8,
+        "isometric_weight_transfers": 5,
+        "truncations": 5
+      },
+      "model_controls": {
+        "ranked_point_controls": 22,
+        "arcs": 10,
+        "charts": 6
+      },
+      "evidence": "certified weighted intervals and independent individual-H replay; no ordinary long replay"
+    },
+    {
+      "source": [
+        2,
+        1,
+        428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775057,
+        0
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775057,
+          0
+        ],
+        "elapsed": 428603442874506928379370019624000724224561924682213442977500155348140420449974448997279351526278343251037869167021258730074858114276925617439383102987942992157382710992969239416842984202494845675118167286121858999343277650695950702366621757843082516582847859107461686706417193266104975473488226722775084,
+        "terminal_visits": 2,
+        "head_one_returns": 8,
+        "prefix_returns": 2,
+        "core_returns": 2
+      },
+      "construction": {
+        "compiled_core_charts": 2,
+        "compiled_core_return_pieces": 5,
+        "ranked_core_pieces": 5,
+        "maximum_core_model_bits": 1002,
+        "maximum_weight_degree": 1,
+        "input_pairings": 5,
+        "selected_pairings": 2,
+        "rounds": 2,
+        "maximum_weight_pieces": 4,
+        "component_prunes": 2,
+        "discarded_pairings": 0,
+        "static_contractions": 1,
+        "isometric_weight_transfers": 1,
+        "truncations": 1
+      },
+      "model_controls": {
+        "ranked_point_controls": 9,
+        "arcs": 5,
+        "charts": 2
+      },
+      "evidence": "certified weighted intervals and independent individual-H replay; no ordinary long replay"
+    }
+  ],
+  "limitations": [
+    "Complete only for eight-cell four-one-prefix states and their orbit phases.",
+    "Generic chart closures can have tens of thousands of pieces; current summation is slow there.",
+    "No growing-width canonical period bound or subexponential algorithm follows."
+  ]
+}

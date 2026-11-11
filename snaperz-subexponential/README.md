@@ -106,14 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
-The [eight-cell prefix controller](eight-prefix-four-controller.md)
-now computes exact positive first returns to the section with two small
-coordinates, in polynomial bit cost in binary mass. Forty-three
-unbounded rules reduce to controller laps of at most twelve steps;
-nonzero translations are summed to the exact first section arrival.
-The audit includes 1161 ordinary passages, 100 positive core returns and
-binary formulas with 2004-bit clocks. A complete interval counter on
-that section remains to be constructed.
+The [eight-cell prefix counter](eight-prefix-four-interval.md) now computes
+complete primitive periods and terminal-one counts from (1,1,1,1,a,b,c,d)
+for every nonnegative suffix, in polynomial bit cost in binary mass.
+The [controller](eight-prefix-four-controller.md) reduces the problem to
+two coordinates below sixteen. Its first returns form a finite interval
+permutation with affine weights at fixed mass. Construction uses at most
+82560 charts, independently of mass. The audit checks 1935 native boxes,
+250 ordinary cycles and three complete binary-input counts. Generic
+models can be large: one checked construction has 44789 pieces, and its
+full weighted summation remains an expensive benchmark. This theorem is
+restricted to the fixed eight-cell prefix family.
 
 Its [all-width prefix adapter](prefix-four-return.md) proves the
 two-or-four head-one-return rule for every suffix width, with exact

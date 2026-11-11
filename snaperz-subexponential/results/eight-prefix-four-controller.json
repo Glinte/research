@@ -3,7 +3,7 @@
     "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
     "binary_exchange_inverse.py": "d85ba188b37be3ee80e41635a0c0cbe03eb1f2b60f1610dc1c01de8a9b2621dd",
     "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
-    "eight_prefix_four_audit.py": "066ba5105421f2dc843a327a5d050019b46f2aa02acca800c7f6c0d002faa832",
+    "eight_prefix_four_audit.py": "c78417dde251a87df4480bca0b2cd93d9fc1db80e502e026bcae28062e983785",
     "eight_prefix_four_controller.py": "f96d66fbab1844d712e9b50850b801f5bb96e5722a494e90ee437f5e9986c153",
     "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
     "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
@@ -3599,7 +3599,7 @@
   ],
   "limitations": [
     "Core sources outside the bulk return an exact time-zero exit.",
-    "First-core passages do not yet give a complete eight-cell period counter.",
+    "This controller stops at the core; eight_prefix_four_interval.py supplies complete H-family counts.",
     "No growing-width canonical complexity bound follows."
   ]
 }

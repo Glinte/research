@@ -353,7 +353,7 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
-## Constructive continuation: exact eight-cell core returns
+## Constructive continuation: complete eight-cell prefix periods
 
 The [all-width H adapter](prefix-four-return.md) is proved and implemented.
 On positive suffixes its map is G=E P^7 A^5, conjugate through E to the
@@ -363,43 +363,45 @@ precisely; it does not give a new way to iterate the retained family.
 The audit checks 2001 nonempty first returns, 1286 phase transports,
 canonical counts through width twenty and binary masses at width 41.
 
-The [eight-cell controller](eight-prefix-four-controller.md) supplies
-the next actual smaller weighted problem. For H(a,b,c,d), a>=1, the
-closed interior rotates (a,b-6,c-6,d+8). Outside it, states with only
-one coordinate below 64 have 43 finite control modes. Their exact
-unbounded rules use 172 symbolic pre-states; another four verify the
-interior. Lifted controller laps have length at most twelve. Thirty-one
-profiles have zero drift and twelve transfer 8,10 or 20 units between
-two coordinates.
+The [eight-cell interval counter](eight-prefix-four-interval.md) now
+completely counts H(a,b,c,d), for all nonnegative suffixes, in polynomial
+bit cost in binary mass M. Periods are O(M^3). The next step left by the
+earlier [controller theorem](eight-prefix-four-controller.md) is finished.
 
-Guarded lap summation gives either a complete primitive cycle or the
-exact first visit to K, the non-bulk section with two coordinates below
-64. One ordinary H return followed by this calculation gives every
-positive first K return in polynomial bit cost. The initial source may
-be in K; it is no longer merely a time-zero stopping case when using
-first_core_return. Binary examples sum 2^1000 laps and return 2004-bit
-clocks with at most twelve explicit controller steps.
+The same 43 controller rules are certified with their three free source
+coordinates at least sixteen, shrinking the core to two coordinates
+below sixteen. At fixed mass, choose the first interior defect, the
+first other small coordinate and a residue modulo forty. There are at
+most 82560 disjoint interval charts, independently of mass. The complete
+native H partition has 1935 unbounded boxes, certified from 458 symbolic
+pre-states with exact disjointness and coverage checks.
 
-Twenty-three related tests pass. The audit has 1161 ordinary passages,
-43 binary rule controls, 43 full numerical controller walks, 160 ordinary
-formula controls and 100 ordinary positive core returns. The ordinary
-work is 473891 sweeps / 3317237 gates. Ten enormous first-arrival formulas
-and ten enormous positive-core-return formulas cover every final-lap
-residue; their evidence is arithmetic certification, not long replay.
+The twelve drifting lifted controller laps have an additional identity:
+their clocks depend only on mass and control mode. Thus guarded lap
+summation gives affine weights on the source interval. Whole first-core
+returns have endpoint slopes +40,-40,0,0, and become interval isometries
+after ranking. Forward closure of whole charts supplies a finite closed
+permutation; the weighted component counter then gives complete periods.
+All construction costs are included. Zero-headed suffixes separate into
+the six-cycle prefix and the independently counted three-cell suffix.
 
-Next, compile the first K map on disjoint one-parameter charts at fixed
-mass. Fix two bounded coordinates and the free coordinate modulo 40;
-all controller divisions are by 8,10,20. Compile the first H step,
-maximal safe lap count and final partial lap on whole intervals, keeping
-their weights. A preliminary unrestricted four-return expansion has
-1935 terminal boxes; its full partition and the complete first-K chart
-construction still need verification. Use forward closure of whole
-charts if enumerating every chart is too large. The weighted interval
-engine can only be invoked after endpoint isometries, whole-domain
-coverage and injectivity are checked.
+The new audit checks every native box at a corner and a binary input,
+715 ranked small states, 250 complete ordinary cycles, and 1302 numerical
+first-core controls across 384 whole charts. Three 1000-bit-parameter
+counts use at most ten pieces and agree with independent individual-H
+replays. These examples have short H itineraries. A generic construction
+has 30808 charts and 44789 pieces covering 176867 section points; its
+coverage is certified but its full weighted count was not completed as
+a benchmark. The implementation's large constants are a practical limit.
 
-This is not yet a complete eight-cell period counter. The original
-growing-width canonical subexponential objective remains open.
+The next mathematical question is whether the two-small-coordinate
+reduction generalizes to the next suffix width, and whether another
+exact reduction handles the remaining dimension. At width nine, fixed
+mass and two bounded coordinates leave two free dimensions, so the
+one-dimensional interval theorem does not apply automatically. Require
+a new closed section or structure theorem before expanding large tables.
+Improving the generic eight-cell benchmark is secondary to that question.
+The growing-width canonical subexponential objective remains open.
 
 ## Constructive continuation: a complete four-one-prefix family
 
@@ -429,7 +431,7 @@ Forty-two related tests pass. The audit includes all 311 native rules,
 binary formulas, and binary phase controls with 2015- and 2018-bit periods.
 All 42 source hashes verify.
 
-The later all-width adapter and eight-cell core-return construction above
+The later all-width adapter and complete eight-cell construction above
 follow the suffix-width direction. The remaining seven-cell b>=2 stops
 are an alternative continuation. No growing-width complexity bound or
 exponential canonical-period theorem follows from the fixed-width result.

@@ -182,7 +182,7 @@ def audit():
                 lower_threshold=16, lower_threshold_ordinary_work=dict(lower_work),
                 numeric_reference_work=dict(numeric_work), binary_examples=examples, binary_core_returns=core_examples,
                 limitations=['Core sources outside the bulk return an exact time-zero exit.',
-                             'First-core passages do not yet give a complete eight-cell period counter.',
+                             'This controller stops at the core; eight_prefix_four_interval.py supplies complete H-family counts.',
                              'No growing-width canonical complexity bound follows.'])
 
 
