@@ -1,0 +1,979 @@
+{
+  "canonical": [
+    {
+      "closing_current": -1,
+      "constructor_work": {
+        "critical_height_coordinates": 1,
+        "parking_cut_coordinates": 1,
+        "parking_output_coordinates": 1,
+        "parking_queue_coordinates": 1
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 1,
+        "ordinary_inverse_gates": 0
+      },
+      "period": 1,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 1,
+      "terminal_parity": 1,
+      "width": 1
+    },
+    {
+      "closing_current": -1,
+      "constructor_work": {
+        "critical_height_coordinates": 4,
+        "parking_cut_coordinates": 2,
+        "parking_output_coordinates": 2,
+        "parking_queue_coordinates": 2
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 4,
+        "ordinary_inverse_gates": 2
+      },
+      "period": 2,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 1,
+      "terminal_parity": 1,
+      "width": 2
+    },
+    {
+      "closing_current": -2,
+      "constructor_work": {
+        "critical_height_coordinates": 15,
+        "parking_cut_coordinates": 3,
+        "parking_output_coordinates": 3,
+        "parking_queue_coordinates": 3
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 15,
+        "ordinary_inverse_gates": 10
+      },
+      "period": 5,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 2,
+      "terminal_parity": 0,
+      "width": 3
+    },
+    {
+      "closing_current": -1,
+      "constructor_work": {
+        "critical_height_coordinates": 24,
+        "parking_cut_coordinates": 4,
+        "parking_output_coordinates": 4,
+        "parking_queue_coordinates": 4
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 24,
+        "ordinary_inverse_gates": 18
+      },
+      "period": 6,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 1,
+      "terminal_parity": 1,
+      "width": 4
+    },
+    {
+      "closing_current": -2,
+      "constructor_work": {
+        "critical_height_coordinates": 7456,
+        "parking_cut_coordinates": 16,
+        "parking_output_coordinates": 16,
+        "parking_queue_coordinates": 16
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 7456,
+        "ordinary_inverse_gates": 6990
+      },
+      "period": 466,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 2,
+      "terminal_parity": 0,
+      "width": 16
+    },
+    {
+      "closing_current": -995,
+      "constructor_work": {
+        "critical_height_coordinates": 39354,
+        "parking_cut_coordinates": 21,
+        "parking_output_coordinates": 21,
+        "parking_queue_coordinates": 21
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 39354,
+        "ordinary_inverse_gates": 37480
+      },
+      "period": 1874,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 995,
+      "terminal_parity": 1,
+      "width": 21
+    },
+    {
+      "closing_current": -56320,
+      "constructor_work": {
+        "critical_height_coordinates": 7058135,
+        "parking_cut_coordinates": 35,
+        "parking_output_coordinates": 35,
+        "parking_queue_coordinates": 35
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 7058135,
+        "ordinary_inverse_gates": 6856474
+      },
+      "period": 201661,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 56320,
+      "terminal_parity": 0,
+      "width": 35
+    },
+    {
+      "closing_current": -71672,
+      "constructor_work": {
+        "critical_height_coordinates": 21991100,
+        "parking_cut_coordinates": 50,
+        "parking_output_coordinates": 50,
+        "parking_queue_coordinates": 50
+      },
+      "independent_work": {
+        "closing_ring_flux_edges": 21991100,
+        "ordinary_inverse_gates": 21551278
+      },
+      "period": 439822,
+      "scope": "literal complete orbit; no acceleration claimed",
+      "terminal_one_visits": 71672,
+      "terminal_parity": 0,
+      "width": 50
+    }
+  ],
+  "critical_graphs": {
+    "independent_work": {
+      "cycle_flux_edges": 895070,
+      "padded_inverse_gates": 3503447,
+      "padded_inverse_sweeps": 125476
+    },
+    "rows": [
+      {
+        "all_one_basin": 1,
+        "cycles": 1,
+        "states": 1,
+        "uniform_initial_mean_current": "-1",
+        "width": 1,
+        "zero_current_cycles": 0
+      },
+      {
+        "all_one_basin": 3,
+        "cycles": 1,
+        "states": 3,
+        "uniform_initial_mean_current": "-1",
+        "width": 2,
+        "zero_current_cycles": 0
+      },
+      {
+        "all_one_basin": 1,
+        "cycles": 2,
+        "states": 10,
+        "uniform_initial_mean_current": "-1/10",
+        "width": 3,
+        "zero_current_cycles": 1
+      },
+      {
+        "all_one_basin": 19,
+        "cycles": 5,
+        "states": 35,
+        "uniform_initial_mean_current": "-19/35",
+        "width": 4,
+        "zero_current_cycles": 4
+      },
+      {
+        "all_one_basin": 1,
+        "cycles": 12,
+        "states": 126,
+        "uniform_initial_mean_current": "-1/126",
+        "width": 5,
+        "zero_current_cycles": 11
+      },
+      {
+        "all_one_basin": 3,
+        "cycles": 38,
+        "states": 462,
+        "uniform_initial_mean_current": "-1/154",
+        "width": 6,
+        "zero_current_cycles": 37
+      },
+      {
+        "all_one_basin": 1,
+        "cycles": 85,
+        "states": 1716,
+        "uniform_initial_mean_current": "-1/1716",
+        "width": 7,
+        "zero_current_cycles": 84
+      },
+      {
+        "all_one_basin": 99,
+        "cycles": 285,
+        "states": 6435,
+        "uniform_initial_mean_current": "-1/65",
+        "width": 8,
+        "zero_current_cycles": 284
+      },
+      {
+        "all_one_basin": 1,
+        "cycles": 750,
+        "states": 24310,
+        "uniform_initial_mean_current": "-1/24310",
+        "width": 9,
+        "zero_current_cycles": 749
+      },
+      {
+        "all_one_basin": 3,
+        "cycles": 2331,
+        "states": 92378,
+        "uniform_initial_mean_current": "-3/92378",
+        "width": 10,
+        "zero_current_cycles": 2330
+      }
+    ]
+  },
+  "ensemble": {
+    "catalogue": {
+      "maximum_depth": 623,
+      "maximum_recorded_depth": 623,
+      "pending_classes": 0,
+      "processed_classes": 772,
+      "represented_states": 12195,
+      "rotation_classes": 772,
+      "status": "complete",
+      "width": 16,
+      "work": {
+        "carrier_gates": 37056,
+        "catalogue_classes": 772,
+        "observation_additions": 92448,
+        "period_comparisons": 17078,
+        "period_scan_coordinates": 12336,
+        "predecessor_gates": 12416,
+        "rotation_comparisons": 16849,
+        "rotation_coordinates_written": 12416,
+        "stored_observation_coordinates": 104800,
+        "stored_state_coordinates": 12352
+      }
+    },
+    "queries": [
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1",
+        "total_states": 1,
+        "width": 1
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1",
+        "total_states": 3,
+        "width": 2
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/10",
+        "total_states": 10,
+        "width": 3
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-19/35",
+        "total_states": 35,
+        "width": 4
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/126",
+        "total_states": 126,
+        "width": 5
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/154",
+        "total_states": 462,
+        "width": 6
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/1716",
+        "total_states": 1716,
+        "width": 7
+      },
+      {
+        "basin_size": 99,
+        "dyadic_width": 8,
+        "mean_current": "-1/65",
+        "total_states": 6435,
+        "width": 8
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/24310",
+        "total_states": 24310,
+        "width": 9
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-3/92378",
+        "total_states": 92378,
+        "width": 10
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/352716",
+        "total_states": 352716,
+        "width": 11
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-1/71162",
+        "total_states": 1352078,
+        "width": 12
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/5200300",
+        "total_states": 5200300,
+        "width": 13
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/6686100",
+        "total_states": 20058300,
+        "width": 14
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/77558760",
+        "total_states": 77558760,
+        "width": 15
+      },
+      {
+        "basin_size": 12195,
+        "dyadic_width": 16,
+        "mean_current": "-271/6678671",
+        "total_states": 300540195,
+        "width": 16
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/1166803110",
+        "total_states": 1166803110,
+        "width": 17
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/1512522550",
+        "total_states": 4537567650,
+        "width": 18
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/17672631900",
+        "total_states": 17672631900,
+        "width": 19
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-19/68923264410",
+        "total_states": 68923264410,
+        "width": 20
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/269128937220",
+        "total_states": 269128937220,
+        "width": 21
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/350683160620",
+        "total_states": 1052049481860,
+        "width": 22
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/4116715363800",
+        "total_states": 4116715363800,
+        "width": 23
+      },
+      {
+        "basin_size": 99,
+        "dyadic_width": 8,
+        "mean_current": "-11/1791533537950",
+        "total_states": 16123801841550,
+        "width": 24
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/63205303218876",
+        "total_states": 63205303218876,
+        "width": 25
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/82653088824684",
+        "total_states": 247959266474052,
+        "width": 26
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/973469712824056",
+        "total_states": 973469712824056,
+        "width": 27
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-19/3824345300380220",
+        "total_states": 3824345300380220,
+        "width": 28
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/15033633249770520",
+        "total_states": 15033633249770520,
+        "width": 29
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-3/59132290782430712",
+        "total_states": 59132290782430712,
+        "width": 30
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/232714176627630544",
+        "total_states": 232714176627630544,
+        "width": 31
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/3609714217008132870",
+        "total_states": 3609714217008132870,
+        "width": 33
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/4742173579206762790",
+        "total_states": 14226520737620288370,
+        "width": 34
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/56093138908331422716",
+        "total_states": 56093138908331422716,
+        "width": 35
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-1/11645066849390441558",
+        "total_states": 221256270138418389602,
+        "width": 36
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/873065282167813104916",
+        "total_states": 873065282167813104916,
+        "width": 37
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/1148770108115543559100",
+        "total_states": 3446310324346630677300,
+        "width": 38
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/13608507434599516007800",
+        "total_states": 13608507434599516007800,
+        "width": 39
+      },
+      {
+        "basin_size": 99,
+        "dyadic_width": 8,
+        "mean_current": "-9/4886691306060735293710",
+        "total_states": 53753604366668088230810,
+        "width": 40
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/212392290424395860814420",
+        "total_states": 212392290424395860814420,
+        "width": 41
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/279818414368648515041220",
+        "total_states": 839455243105945545123660,
+        "width": 42
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/3318776542511877736535400",
+        "total_states": 3318776542511877736535400,
+        "width": 43
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-19/13124252690842425594480900",
+        "total_states": 13124252690842425594480900,
+        "width": 44
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/51913710643776705684835560",
+        "total_states": 51913710643776705684835560,
+        "width": 45
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/68465908240343191555362840",
+        "total_states": 205397724721029574666088520,
+        "width": 46
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/812850570172585125274307760",
+        "total_states": 812850570172585125274307760,
+        "width": 47
+      },
+      {
+        "basin_size": 12195,
+        "dyadic_width": 16,
+        "mean_current": "-271/71500744598514432315795590",
+        "total_states": 3217533506933149454210801550,
+        "width": 48
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/12738806129490428451365214300",
+        "total_states": 12738806129490428451365214300,
+        "width": 49
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/16815224090927365555802082876",
+        "total_states": 50445672272782096667406248628,
+        "width": 50
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/199804427433372226016001220056",
+        "total_states": 199804427433372226016001220056,
+        "width": 51
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-1/41659627582261820404146003372",
+        "total_states": 791532924062974587678774064068,
+        "width": 52
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/3136262529306125724764953838760",
+        "total_states": 3136262529306125724764953838760,
+        "width": 53
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/4142964081922906821603087169720",
+        "total_states": 12428892245768720464809261509160,
+        "width": 54
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/49263609265046928387789436527216",
+        "total_states": 49263609265046928387789436527216,
+        "width": 55
+      },
+      {
+        "basin_size": 99,
+        "dyadic_width": 8,
+        "mean_current": "-11/21699446938175432742240585136988",
+        "total_states": 195295022443578894680165266232892,
+        "width": 56
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/774327632846470705223111406467256",
+        "total_states": 774327632846470705223111406467256,
+        "width": 57
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/1023536526176369322996066801652120",
+        "total_states": 3070609578529107968988200404956360,
+        "width": 58
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/12178349853827309571919303301013360",
+        "total_states": 12178349853827309571919303301013360,
+        "width": 59
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-19/48307454420181661301946569760686328",
+        "total_states": 48307454420181661301946569760686328,
+        "width": 60
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/191645966716130525165099506263706416",
+        "total_states": 191645966716130525165099506263706416,
+        "width": 61
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/253467246301979081669970314735869776",
+        "total_states": 760401738905937245009910944207609328,
+        "width": 62
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/3017467217880703353213932318284164000",
+        "total_states": 3017467217880703353213932318284164000,
+        "width": 63
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/47533812913980349072792166510047556550",
+        "total_states": 47533812913980349072792166510047556550,
+        "width": 65
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/62898277694256825540765392048648786950",
+        "total_states": 188694833082770476622296176145946360850,
+        "width": 66
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/749146650746521593754190788877936298300",
+        "total_states": 749146650746521593754190788877936298300,
+        "width": 67
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-1/156555414629691045134389715941983591750",
+        "total_states": 2974552877964129857553404602897688243250,
+        "width": 68
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/11811992587857559144487432770927051864500",
+        "total_states": 11811992587857559144487432770927051864500,
+        "width": 69
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/15636828282973340200797649096751049611100",
+        "total_states": 46910484848920020602392947290253148833300,
+        "width": 70
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/186320517287259800139081846983822365788600",
+        "total_states": 186320517287259800139081846983822365788600,
+        "width": 71
+      },
+      {
+        "basin_size": 99,
+        "dyadic_width": 8,
+        "mean_current": "-1/7475823224488819141382913613548428256950",
+        "total_states": 740106499224393094996908447741294397438050,
+        "width": 72
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/2940149106507862980124704792396922948726500",
+        "total_states": 2940149106507862980124704792396922948726500,
+        "width": 73
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/3893710978888791514219203643985114175340500",
+        "total_states": 11681132936666374542657610931955342526021500,
+        "width": 74
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/46413034868354394849492907436302560970058760",
+        "total_states": 46413034868354394849492907436302560970058760,
+        "width": 75
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-19/184430743818987200586142869023202281749444020",
+        "total_states": 184430743818987200586142869023202281749444020,
+        "width": 76
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/732932566345585498433243089884414262536751560",
+        "total_states": 732932566345585498433243089884414262536751560,
+        "width": 77
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/970979040885177369719253666086189834984585400",
+        "total_states": 2912937122655532109157760998258569504953756200,
+        "width": 78
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/11578003247010595978171353841179630690575689200",
+        "total_states": 11578003247010595978171353841179630690575689200,
+        "width": 79
+      },
+      {
+        "basin_size": 12195,
+        "dyadic_width": 16,
+        "mean_current": "-271/1022723620152602644738469589304200711000852546",
+        "total_states": 46022562906867119013231131518689031995038364570,
+        "width": 80
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/182953892049521139780992893197751460523485844340",
+        "total_states": 182953892049521139780992893197751460523485844340,
+        "width": 81
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-3/727353278148096238641508331493499708910443722620",
+        "total_states": 727353278148096238641508331493499708910443722620,
+        "width": 82
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/2891886527576768177731298185456083180005378656200",
+        "total_states": 2891886527576768177731298185456083180005378656200,
+        "width": 83
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-19/11498691669174292516217304689789664072878529418700",
+        "total_states": 11498691669174292516217304689789664072878529418700,
+        "width": 84
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/45724209225657774946840576295869487725093446394360",
+        "total_states": 45724209225657774946840576295869487725093446394360,
+        "width": 85
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-1/60611161066569608650463089508478158147216894057640",
+        "total_states": 181833483199708825951389268525434474441650682172920,
+        "width": 86
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/723153852725278779071042378273566990308173977377360",
+        "total_states": 723153852725278779071042378273566990308173977377360,
+        "width": 87
+      },
+      {
+        "basin_size": 99,
+        "dyadic_width": 8,
+        "mean_current": "-3/87156972608074233014760617216166820457252373306500",
+        "total_states": 2876180096066449689487100368133505075089328319114500,
+        "width": 88
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/11440087123680035843577904835047874118894631741197000",
+        "total_states": 11440087123680035843577904835047874118894631741197000,
+        "width": 89
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-3/45506124336416142577787665899412654828491979592761400",
+        "total_states": 45506124336416142577787665899412654828491979592761400,
+        "width": 90
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/181024362744864215529221264347114077449605457281094800",
+        "total_states": 181024362744864215529221264347114077449605457281094800,
+        "width": 91
+      },
+      {
+        "basin_size": 19,
+        "dyadic_width": 4,
+        "mean_current": "-1/37903270460309097759550905463983840015191989339176600",
+        "total_states": 720162138745872857431467203815692960288647797444355400,
+        "width": 92
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/2865161197160999540318740488298993497922577258649586000",
+        "total_states": 2865161197160999540318740488298993497922577258649586000,
+        "width": 93
+      },
+      {
+        "basin_size": 3,
+        "dyadic_width": 2,
+        "mean_current": "-3/11399683912108657745523499389615144342798339305690906000",
+        "total_states": 11399683912108657745523499389615144342798339305690906000,
+        "width": 94
+      },
+      {
+        "basin_size": 1,
+        "dyadic_width": 1,
+        "mean_current": "-1/45358742302916553976925081781837100648187076395275394400",
+        "total_states": 45358742302916553976925081781837100648187076395275394400,
+        "width": 95
+      }
+    ],
+    "query_work": {
+      "basin_records_scanned": 71796,
+      "binomial_evaluations": 93,
+      "shell_count_bits": 8567
+    }
+  },
+  "failed_linear_section_control": {
+    "failed_xor_prediction": [
+      0,
+      2,
+      0,
+      2
+    ],
+    "first_return": {
+      "clock": 3,
+      "endpoint": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "observed_one_visits": 1,
+      "parity": 1,
+      "status": "complete"
+    },
+    "scope": "rejects this specified binary first-return formula only",
+    "source": [
+      2,
+      1,
+      0,
+      1
+    ]
+  },
+  "shells": {
+    "certificate_sha256": "980371e8ff940b387df31261a20499356a4a715e91de1be46325dd0b2a8ac066",
+    "checks": {
+      "complete_mass_shells": 65,
+      "critical_height_steps": 125476,
+      "input_states": 250952,
+      "legal_parking_schedules": 35152
+    },
+    "constructor_work": {
+      "critical_height_coordinates": 1209641,
+      "parking_cut_coordinates": 4838564,
+      "parking_output_coordinates": 4838564,
+      "parking_queue_coordinates": 4838564
+    },
+    "independent_work": {
+      "flux_edges": 2419282,
+      "legal_parking_firings": 298540,
+      "padded_inverse_gates": 7006894,
+      "padded_inverse_sweeps": 250952,
+      "parking_readiness_coordinates": 2582228
+    }
+  },
+  "source_sha256": {
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "bulk_stationary.py": "b0c21d0eba51340926f72bae847509506ffcf71296f1ea82c263e343c01f1cbf",
+    "ring_dynamics.py": "e0f759daf6825ce9a4e54c2ab15ce9b0e8bb0863b3c7117be3e846ce1ad851f1",
+    "ring_parking.py": "4bcbfe228faa3ff34c041232917efc4f2a43fe8b31a59ba9e3b9d98e40877ba0",
+    "ring_parking_audit.py": "9cec0135bb4e9adeb1e806b43745b6977c83f20c1c9a5ef64cd4956a5cc209d5",
+    "ring_spatial_basin.py": "32c7ec2df204a68e986ab41d6c49905ea5b668dcb3a4eb96e3ed46801219ac79",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "test_bulk_stationary.py": "6d2249d6b5d655611541f3e7898162702283b500923efd897aba358a41bccd80",
+    "test_ring_parking.py": "79d342ea537b0372822422327a0c704c5a41b930daf1cf86787fe0eb44579145"
+  }
+}

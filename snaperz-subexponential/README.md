@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [parking-current theorem](ring-parking.md) relates every ring state
+of mass at most width to a genuine abelian parking process. Its firing
+vector u satisfies u(Fx)=u(x)-f(x)-[x=all ones]1. Hence signed edge
+currents are bounded endpoint differences until all-one absorption;
+every nontrivial critical cycle has zero net current. The ordinary
+Catalan inverse is the same local height update with its last height
+pinned, and the pinning amount is the terminal-one observation.
+The identity also gives exact uniform-initial long-time currents from
+the all-one basin sizes. Six tests and an audit of 250,952 states and
+643,837 canonical sweeps verify the connection; 49 related tests pass.
+Parking counts net transport, so its small odometer does not bound the
+Snaperz clock or compute the canonical period.
+
 The [ring transport theorem](ring-transport.md) completely characterizes
 states whose zeros translate left every step. Adjusted occupancies turn
 this sector into labelled parallel exclusion, with conserved necklaces,

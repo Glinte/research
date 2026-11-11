@@ -6,7 +6,9 @@ from arithmetic_return_family import inverse_sweep
 from bulk_stationary import flux
 from ring_dynamics import ring_inverse
 from ring_parking import (critical_from_height, critical_height_step,
-                          current_from_endpoints, parking, pinned_height_step)
+                          current_from_endpoints, parking, pinned_height_step,
+                          uniform_critical_current)
+from ring_spatial_basin import compile_basin
 from snaperz import states
 from test_bulk_stationary import compositions
 
@@ -95,6 +97,20 @@ class RingParkingTests(unittest.TestCase):
         self.assertEqual(parking((1, 1))['stable'], parking((2, 0))['stable'])
         self.assertEqual(current_from_endpoints((1, 1), (2, 0)), (-1, 0))
         self.assertEqual(ring_inverse((1, 1)), (1, 1))
+
+    def test_uniform_initial_current_and_catalogue_scope(self):
+        basin = compile_basin(8)
+        sizes = {1: 1, 2: 3, 4: 19, 8: 99}
+        for n in range(1, 65):
+            if n % 16:
+                result = uniform_critical_current(n, basin)
+                self.assertEqual(result['basin_size'], sizes[n & -n])
+                self.assertEqual(result['mean_current'] * result['total_states'], -result['basin_size'])
+            else:
+                with self.assertRaises(ValueError):
+                    uniform_critical_current(n, basin)
+        with self.assertRaises(ValueError):
+            uniform_critical_current(3, compile_basin(8, node_cap=1))
 
 
 if __name__ == '__main__':

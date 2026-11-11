@@ -16,7 +16,53 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: exact labelled transport and orbit membership
+## Latest connection: an abelian parking potential with exact boundary drive
+
+The [parking-current theorem](ring-parking.md) is valid on every ring
+mass shell M<=N. Park particles by retaining one per site and sending
+surplus clockwise. The stable output P and legal firing vector u are
+computed by one minimum-cut scan and one queue pass. The Snaperz ring
+step satisfies
+
+    P(Fx)=P(x),   u(Fx)=u(x)-f(x)-[x=O_N]1.
+
+This is a genuine abelian object related to the dynamics, rather than
+the previously rejected attempt to make the scheduled Snaperz events
+themselves commute. The critical u is the normalized cyclic height.
+The unnormalized update copies u_i, copies u_(i-1), or adds one to u_i.
+Its minimum is preserved unless x is all ones. Over any valid interval,
+the current equals the odometer endpoint difference minus the number
+of all-one source times. All nontrivial critical periodic orbits have
+zero edge current; any finite critical stationary measure has mean
+current -mu({O_N}). The uniform-initial limiting mean is therefore
+-|basin(O_N)|/binom(2N-1,N-1), now exactly evaluable at every width not
+divisible by 32 using the complete existing base catalogue.
+
+For ordinary Catalan dynamics, the same height update is used with the
+last height pinned to zero. Its pinning amount is exactly the terminal
+bit, so the boundary and the section-parity observable remain explicit.
+This supplies a full-domain identity, including the canonical states,
+but still no long-time composition of the pinning events.
+
+The audit checks 250952 states, 35152 legal parking schedules, all 3510
+critical cycles through width ten, and 643837 complete canonical sweeps
+through selected widths up to fifty. All 49 related tests pass. The
+canonical run is charged literal verification, not an accelerated counter.
+
+The important limit is now exact: the parking process uses at most
+M(M-1)/2 firings, while its odometer measures net transport rather than
+Snaperz activity. Every nontrivial critical lap has identical zero net
+current, as do all multiples of that lap. Thus this connection alone
+cannot select the primitive elapsed clock. A successor needs a closed
+description of the nonnegative activity or the boundary-drive events;
+another net-current calculation is insufficient.
+
+An intervening binary first-return proposal also failed exactly: for
+x=(2,1,0,1), the first binary-height return is x after three ring steps;
+the proposed affine rule 1 XOR h_i XOR h_(i-1) predicts (0,2,0,2).
+This is a counterexample to that formula only.
+
+## Previous detour: exact labelled transport and orbit membership
 
 The [rigid-zero theorem](ring-transport.md) characterizes the entire
 ring sector whose zero set translates left one cell per step. Zeros

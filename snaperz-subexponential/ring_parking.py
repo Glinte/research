@@ -6,8 +6,11 @@ replace Snaperz time evolution or compute its period.
 """
 
 from collections import Counter
+from fractions import Fraction
+from math import comb
 
 from ring_dynamics import occupancy
+from ring_spatial_basin import dyadic_part
 
 
 def parking(state, work=None):
@@ -101,3 +104,27 @@ def current_from_endpoints(source, target, *, all_one_steps=0, work=None):
     if all_one_steps and y != (1,) * len(y):
         raise ValueError('positive all-one dwell requires all-one endpoint')
     return tuple(u - v - all_one_steps for u, v in zip(a['odometer'], b['odometer']))
+
+
+def uniform_critical_current(width, basin, work=None):
+    """Mean long-time edge current for uniform critical initial state.
+
+    Requires a complete constructed basin whose base covers the dyadic part
+    of width. Width is explicit: the exact denominator has Theta(width) bits.
+    Construction of the supplied catalogue is separate and must be charged.
+    """
+    required = dyadic_part(width)
+    if not basin.complete or basin.width < required:
+        raise ValueError('complete all-one basin covering the dyadic width required')
+    if work is None:
+        work = Counter()
+    size = 0
+    for record in basin.records:
+        if required % record['period'] == 0:
+            size += record['period']
+        work['basin_records_scanned'] += 1
+    total = comb(2 * width - 1, width - 1)
+    work['binomial_evaluations'] += 1
+    work['shell_count_bits'] += total.bit_length()
+    return dict(width=width, dyadic_width=required, basin_size=size,
+                total_states=total, mean_current=Fraction(-size, total))

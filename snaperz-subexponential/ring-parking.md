@@ -189,13 +189,46 @@ from supplied endpoints and an all-one dwell count. The endpoint helper
 does not test reachability or infer a clock; for example O_2 cannot reach
 (2,0), although the formal endpoint difference is defined.
 
-Five tests compare legal parking under two firing orders, independently
+Six tests compare legal parking under two firing orders, independently
 replay the ring rule through padded ordinary sweeps, check telescoping
 currents and the all-one exception, and verify the pinned update on
 every Catalan state through width nine. They also check that endpoint
-compatibility is not advertised as sufficient for reachability.
+compatibility is not advertised as sufficient for reachability, and
+require a complete sufficient basin catalogue for ensemble-current queries.
+
+The [saved independent audit](results/ring-parking.json) checks:
+
+* Every state in 65 mass shells through width ten with M<=N: 250,952
+  states and 125,476 critical height updates.
+* 35,152 legal parking executions in two different firing orders, with
+  298,540 individual firings, agreeing with the linear constructor.
+* Every critical functional graph through width ten: all 3,510 cycles
+  have the predicted edge currents, and all attraction basin sizes
+  agree with the independently constructed rotation catalogues.
+* 643,837 complete ordinary canonical sweeps at widths 1,2,3,4,16,21,35,50,
+  comparing pinned height updates with the original inverse gates at
+  every step. At width 50, p=439822, v=71672, every interior total
+  current is zero, and the artificial closing-edge total is -71672.
+* 93 exact uniform-initial-current queries through width 96. The
+  width-16 catalogue is constructed and its work charged; widths
+  divisible by 32 are excluded because this catalogue is insufficient.
+
+All 49 related tests pass. The canonical audit is literal replay,
+not a faster counter. Nine source hashes and separate construction,
+query, and reference work records accompany the result.
+
+One intervening shortcut was explicitly rejected: extending the binary
+section's one-step NOR update to the first-return formula
+h'_i=1 XOR h_i XOR h_(i-1). For x=(2,1,0,1), normalized h=(1,1,0,0),
+the true first return takes three steps and returns x, whereas the
+proposed formula gives (0,2,0,2). The audit rechecks this counterexample.
+It excludes that formula, not all binary-height return descriptions.
 
 The construction gives a genuinely abelian object related to Snaperz,
 while retaining the sweep schedule in (7) and (11). Applying a parking
 least-action algorithm computes u(x), not the Snaperz trajectory. Its
 small firing total in (4) cannot be used as a bound on the Snaperz period.
+In particular, net-current totals over a nontrivial ring lap all vanish:
+they retain no distinction between one complete lap and several. An
+algorithm based on this connection still needs an exact constructor for
+the nonnegative activity or the pinned event clock, including its cost.
