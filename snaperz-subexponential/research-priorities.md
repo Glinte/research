@@ -892,12 +892,43 @@ amplified affine interface remain outside these bounds. Nine focused tests,
 an exhaustive 15,890-graph audit, and the isolated construction through
 B=256 accompany the proofs; 407 related tests pass.
 
-A useful next ARRIVAL construction must give a joint data/control invariant
-for overlapping scheduled gates, including changing pair mass, and avoid
-silently inserting a reusable read port or amplified affine-token gate.
-The failed shared-register interfaces remain failed. Increasing the old
-wiring search or implementing a full solver first would not supply this
-missing construction.
+The [recurrent readout theorem](recurrent-rotor-counting.md) now separates
+two construction targets. An indefinitely reusable canonical simulator,
+with internal root and terminal-one observables, has a polynomial exact
+readout: solve (2I-B^T)f=e_entry, form their mean rates rho and sigma, and
+return p_n=1/rho, v_n=sigma/rho. Thus even exp(o(n)) total graph and
+observable description size is sufficient if uniformly constructed in
+exp(o(n)) work. No ARRIVAL oracle is needed under that stronger promise.
+Arbitrary one-shot first-hit simulations still need the earlier readout
+reduction and solver budget; reconnecting a halt does not establish reuse.
+
+This provides a concrete relaxed-invariant target: a port observable may
+equal the desired visit indicator up to a boundary-potential difference.
+The error cancels on a recurrent memory cycle. Search for compact formulas
+with local proofs; an arbitrary potential table on an already known orbit
+would hide the computation. A numerically consistent rate is not a
+faithfulness certificate. Twelve paid canonical controls verify this
+signed-observable interface using 260 source sweeps, with no construction
+speedup. The all-graph audit checks actual port traffic, not only periods,
+on every recurrent cycle through three switches. All 415 related tests pass.
+
+There is also a new all-width restriction on the register target. If the
+data charge is affine in occupancies and the remaining changing bits are
+autonomous modules each called once per sweep, their combined period M
+must satisfy p_n | lcm(n,M). Two explicit root-neighbor transitions prove
+the bound, without unique codes or a branch-output port. The clock must
+contain each full prime power of p_n whose exponent exceeds that in n.
+No number of independent power-of-two clock bits repairs the width-three
+case p_3=5. Do not resume that interface by adding larger independent clocks.
+Joint nonlinear data/control charge, or data-dependent clock activations,
+remain outside the theorem.
+
+A useful next construction should target those surviving interfaces,
+including shared occupancy and changing pair mass, with internal markers
+or compact telescoping marker certificates. It must avoid silently
+inserting a reusable read port, amplified affine-token gate, or orbit-sized
+transaction table. Increasing the old wiring search or implementing a full
+solver first would not supply the missing construction.
 
 The [queue theorem](queue-arrival-obstruction.md) excludes every fixed
 halting abelian network with nonnegative additive input and monotone

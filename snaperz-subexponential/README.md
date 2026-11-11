@@ -166,6 +166,20 @@ three explicit states at every width. An exhaustive 15,890-graph audit
 and nine focused tests accompany the construction and proofs; 407 related
 tests pass. No complete Snaperz-to-ARRIVAL reduction is supplied.
 
+The [recurrent counting theorem](recurrent-rotor-counting.md) gives a
+stronger readout route under an indefinite simulation promise. Supplied
+internal root and terminal-one observables have rational mean rates
+rho and sigma, computable by linear algebra; then p_n=1/rho and
+v_n=sigma/rho. Telescoping potential corrections to the observables are
+allowed. A uniformly constructed exp(o(n))-size reusable marked graph
+would suffice, with polynomial readout cost and no ARRIVAL oracle.
+The construction remains missing. A companion obstruction shows that
+affine occupancy-charge registers with autonomous clock period M require
+p_n to divide lcm(n,M). Independent binary clocks cannot meet this
+interface uniformly, irrespective of size. An exhaustive small-graph
+traffic audit, paid canonical controls, and eight focused tests support
+the implementations; all 415 related tests pass.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

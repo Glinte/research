@@ -2,6 +2,14 @@
 
 Date: 2026-09-14.
 
+**Later recurrent-readout update:** if a reusable canonical simulator
+supplies internal root/section observables, their exact mean rates give
+p_n and v_n by polynomial-time rational linear algebra. The
+[new theorem](recurrent-rotor-counting.md) allows telescoping marker
+corrections and exp(o(n)) total graph size. It does not supply the required
+construction. Its companion charge argument also excludes affine
+occupancy registers augmented only by autonomous binary clocks.
+
 **Later construction and readout update:** a clock of modulus
 lcm(1,...,B) with a static mass label now gives a matching O(B)-switch
 isolated positive-pair gadget. Its arithmetic decoder does not supply a

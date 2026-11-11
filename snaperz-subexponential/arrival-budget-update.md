@@ -1,5 +1,14 @@
 # Updated ARRIVAL budget: quadratic size is now sufficient
 
+**Later reusable-simulation update:** the
+[recurrent readout theorem](recurrent-rotor-counting.md) supplies a separate
+polynomial algorithm under a stronger promise: indefinite canonical
+simulation with internal root/section observables, possibly up to
+telescoping corrections. That route permits any uniformly constructed
+exp(o(n))-size marked graph. The cube-root budget below still applies to
+the general one-shot halting route; no faithful construction for either
+route is supplied.
+
 The user supplied a newer preprint after the earlier ARRIVAL investigation.
 Its primary arXiv text was checked on 7 November 2026.
 
@@ -77,9 +86,17 @@ Likewise, the [queue obstruction](queue-arrival-obstruction.md) excludes
 the direct additive-token interface regardless of size, and the raw
 arrival-time replacement is nonmonotone as well.
 
-The remaining ARRIVAL target is a genuinely scheduled construction
-with shared occupancies, changing neighboring pair masses, and a
-proved joint data/control invariant. An isolated fixed-mass gate or an
-orbit-sized transaction table does not meet that target. The membership
-counting direction remains independently open; no ARRIVAL reduction
-has been established here.
+The remaining construction target has shared occupancies, changing
+neighboring pair masses, and a proved joint data/control invariant. The
+reusable version should also supply internal root and section observables;
+their recurrent mean rates determine p_n and v_n by rational linear
+algebra. An autonomous clock alone cannot repair affine occupancy-charge
+registers: the new necessary condition p_n | lcm(n,M) forces the clock
+period M to contain every prime power of p_n missing from n. In particular,
+independent power-of-two clocks fail at n=3 regardless of size.
+
+General joint nonlinear encodings and data-dependent clock invocations
+remain open. An isolated fixed-mass gate or an orbit-sized transaction
+table does not meet the construction target. The membership counting
+direction remains independently open; no ARRIVAL reduction has been
+established here.
