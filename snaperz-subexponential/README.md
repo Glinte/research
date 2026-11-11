@@ -3,6 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [inverse defect timer](inverse-defect-timers.md) gives a new exact
+arbitrary-prefix return transformation. For a large root followed by a
+separated singleton, one parity bit decides between a known clock and
+a strictly longer wait. The successful branch has a proved endpoint
+composition; it also yields q((2,0)^k||1^L)=4k+2L-1 for k>=1,L>=3.
+Its endpoint constructor saves a constant factor in gates on that family,
+but the intervals remain linear in width. Canonical audits resolve short
+queries and leave the long deficit-one waits open. All 26 related tests,
+14,184 prefix/timer cases and 320 repeated-pair controls pass.
+
 The [exception sampler](exceptional-return-sampling.md) now conditions
 uniformly on failure of every known minimum-clock case. It needs fewer
 than sixteen proposals and fewer than 1,024 return sweeps in expectation,

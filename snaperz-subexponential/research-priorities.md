@@ -16,7 +16,44 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest construction: uniform labels after all minimum cases are removed
+## Latest exact transformation: a parity-controlled inverse defect timer
+
+For any Catalan prefix u and m>=0,L>=3, set q=m+L and append
+D=(q-1,0^m,1,0^(L-2)). With B(u)=I(u||1) and
+delta=(terminal(u)+m) mod 2, the [defect-timer theorem](inverse-defect-timers.md)
+gives I^(m+1)(u||D)=(I B^m(u)+delta e_last)||(L-delta,0^(L-1)).
+The empty-prefix/unit-vector convention is explicit. There is no earlier
+terminal visit. If delta=0, the first event is exactly q and its endpoint
+is B^(L-1) I B^m(u)||1. If delta=1, the clock is strictly greater than q
+or infinite; the implementation returns only that lower bound.
+
+The repeated-pair section family satisfies
+q((2,0)^k||1^L)=4k+2L-1, k>=1,L>=3. Its first 2k+L-1 inverse sweeps
+give D_(2k,L), so the same endpoint construction applies. For n=2k+L,
+the constructor uses n smaller inverse evaluations and
+(n-1)(n-2)/2+2k-1 gates, versus (2n-1)(n-1) direct gates. Scalar clocks
+can be queried in binary parameters. Explicit endpoints remain quadratic;
+this is not a subexponential counter or a superpolynomial temporal jump.
+
+The audit checks 14,184 arbitrary-prefix cases, 320 repeated-pair controls,
+and complete canonical laps at widths 16,21,35,50. At width 50 only eight
+interior queries get exact clocks (maximum 50); two deficit-one queries
+have actual wait 1394. Their one-step normalizations are exactly the old
+1393-sweep scalar jobs, verified against the saved sources. Counts are
+of overlapping interior queries and cannot be summed as period coverage.
+
+The attempted complete cap-four classification by known independent
+three-cycle shields and single waves fails at width six: 113100 has a
+primitive silent period-six cycle with no permanent proper balanced cut.
+Do not extend the existing single-wave evaluator as if it classified
+that whole domain. The new positive timer rule is the substantive result.
+
+The remaining constructive target is a rule for long deficit-one/surplus
+prefix computations, or a different aggregate count. Re-normalizing the
+two old canonical jobs without a faster constructor is not further
+progress. Retain the arbitrary-prefix endpoint identity as a proved tool.
+
+## Previous construction: uniform labels after all minimum cases are removed
 
 The [exception sampler](exceptional-return-sampling.md) samples exactly
 uniformly from H_n, the targets whose inverse clock exceeds the proved

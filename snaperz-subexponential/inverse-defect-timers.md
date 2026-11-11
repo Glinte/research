@@ -55,6 +55,12 @@ where an infinite wait is permitted. Equation (4) gives a bound, not
 the later clock or an endpoint. The theorem makes no erodibility or
 canonical-membership assumption about u.
 
+On the zero-deficit branch the erasure core is also preserved:
+c(x)=c(u). This follows from (2), invariance under I and B, and the
+root-append identity for c(w||R_L). The endpoint still depends on the
+whole prefix u. The one-bit clock test does not compress its future
+dynamics into one bit.
+
 ### Proof of the normalization
 
 Before the travelling pile meets the singleton, the inverse root rule
@@ -192,3 +198,48 @@ three-cycle shield nor the known width-six wave of period ten. Thus
 extending their existing evaluator does not classify the entire cap-four
 domain. This finite observation is recorded as a rejected candidate;
 no general cap-four period or complexity bound is inferred.
+
+## 5. Verification and the canonical long-wait check
+
+The [audit](results/inverse-defect-timers.json) checks all Catalan prefixes
+through width six with m=0,...,8 and L=3,...,10: 14,184 cases, of which
+7,360 have deficit zero and 6,824 have deficit one. Its independent
+reference uses the simultaneous inverse flux law, rather than the
+constructor's right-to-left gate loop. It verifies the normalization,
+absence of an earlier visit, every successful endpoint, and every
+strict lower bound. The reference costs 148,932 sweeps and 2,398,848
+flux-edge evaluations; all normalization and endpoint work is separate.
+
+There are 320 repeated-pair controls, with k=1,...,64 and
+L in {3,4,7,17,64}. Every expansion state in (6),(7) and the first return
+is checked. The endpoint constructor uses 26,880 smaller inverse
+evaluations and 1,412,768 gates. Independent replay uses 53,440 full
+sweeps and 5,648,832 flux edges. A scalar control with k=10^100 and
+L=10^90+3 checks binary-parameter evaluation without constructing a word.
+
+Complete canonical laps provide a separate applicability check:
+
+| Width | Exact-clock inputs | Largest exact clock | Unresolved inputs | Largest actual unresolved wait |
+| ---: | ---: | ---: | ---: | ---: |
+| 16 | 2 | 16 | 9 | 434 |
+| 21 | 67 | 21 | 0 | — |
+| 35 | 4,432 | 35 | 269 | 8,920 |
+| 50 | 8 | 50 | 2 | 1,394 |
+
+The first two numerical columns count interior queries, not disjoint
+time intervals. Adding their clocks would double-count overlapping
+intervals and is not a period counter. Every successful constructed
+endpoint agrees with the preceding section state on the independent
+canonical lap. Construction and complete-lap costs are saved separately.
+
+At width 50 the unresolved cases have m=0,L=10 and a 40-cell prefix
+ending in one. One normalization sweep gives exactly the two existing
+1,393-sweep jobs in the earlier scalar-fibre audit. Independent eight-
+and nine-sweep replays from the original section targets establish the
+link. Thus this rule has not shortened those long waits or introduced
+a new hard instance; it exposes their existing deficit-one boundary.
+The 293,552-step section gap is also not solved.
+
+All 26 related tests pass. The saved artifact includes source hashes,
+exact parameter families, selected canonical inputs, work ledgers,
+and the width-six counterexample to the proposed cap-four classification.
