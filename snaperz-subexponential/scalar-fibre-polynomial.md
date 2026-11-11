@@ -127,3 +127,65 @@ rule. The useful remaining labels are the excess clock and endpoint on
 its failure cases, especially the saved expensive canonical queries.
 Full-domain low-degree regression cannot be an exact universal formula;
 this theorem leaves erodible-only formulas and nonlinear coordinates open.
+
+## 4. Finite checks and the remaining scalar question
+
+The [audit](results/scalar-fibre-audit.json) checks the minimum-clock
+equivalence on all 23714 section targets through width eleven. Its
+reference labels come from full forward endpoint tables, charging 82499
+physical sweeps. It separately checks every shrinking-timer intermediate
+state. Bounded inverse probes check 3268 affine witnesses with m=3,...,40
+and prefixes empty, R_1, R_4, R_5, reaching width 85. These cost 170544
+inverse sweeps and 10659912 gates. They do not evaluate the exceptional
+long clocks; the proof requires only absence of a hit through 2m-2.
+
+The erodible restriction is a real remaining gap. The joint-color
+witness `(4,0,0,0,2,2,0,0,1,1,1,1)` has surviving core width eight.
+Prepending R_2 to the unpadded affine prefixes is not a general repair:
+it works for every a through m=12, but `(2,0,2,11,0^11)` is a shielded
+width-15 state. Both scope controls are independently classified in the
+audit. No inference from those first twelve widths is used in the proof.
+
+For a separate erodible scalar control, let
+
+    D_0=(1,1), D_1=(2,0),
+    z_(s,t)=R_4 || D_(s_1)...D_(s_r) || D_(t_1)...D_(t_r)
+            || R_2 || 1^3,
+    Q_r[s,t]=q(z_(s,t)),  s,t in {0,1}^r.
+
+Every cross target is erodible with chi=eta=0, by repeated root appends
+and final one appends. Unlike the constant-clock witnesses in the
+endpoint-rank theorem, these scalar clocks are nonconstant. The saved
+matrices have full rank modulo 1000003:
+
+| r | Width | Matrix size and rank | Literal inverse sweeps for labels |
+| ---: | ---: | ---: | ---: |
+| 1 | 13 | 2 | 381 |
+| 2 | 17 | 4 | 5435 |
+| 3 | 21 | 8 | 71156 |
+| 4 | 25 | 16 | 778435 |
+
+For example Q_1 is `[[52,76],[226,27]]`. Nonzero modular determinants
+also prove full rational rank at these four sizes. This is finite
+evidence only: no full-rank recurrence or all-r lower bound is proved.
+The audit retains all matrix entries and charges the long clock-label
+generation; a compact target constructor is not a fast label generator.
+
+The three saved width-50 exceptions normalize after L-1 inverse sweeps
+to deficient root suffixes with (L,r)=(6,3),(10,1),(10,1). Their remaining
+reference clocks are 293547,1393,1393. The normalized states and source
+artifact hash are saved, with 23 sweeps and 1127 gates charged for the
+normalization. Their original long-clock labels are explicitly reused,
+not newly computed. This gives a concrete surplus-prefix/deficient-suffix
+input form for further exact rules; the normalization itself saves only
+a linear number of steps.
+
+[scalar_fibre_audit.py](scalar_fibre_audit.py) generates the checks.
+Four focused tests verify the timer formula against forward fibres,
+the affine witnesses and domain failures, the saved ranks and independent
+forward-cycle labels at r=1, and the canonical normalization provenance.
+
+```sh
+python scalar_fibre_audit.py results/scalar-fibre-audit.json
+python -m unittest test_scalar_fibre_audit test_inverse_silence_counting
+```

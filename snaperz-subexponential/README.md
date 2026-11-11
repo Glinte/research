@@ -11,6 +11,14 @@ work. An exact scalar rule covers 71669 of 71672 section queries at
 width 50, while the three exceptions still account for 296356 sweeps.
 The saved canonical targets make those exceptions explicit next tests.
 
+The [scalar clock follow-up](scalar-fibre-polynomial.md) proves that the
+trailing-run rule exactly recognizes the minimum possible clock 2L-2.
+It also excludes fixed-degree polynomial and rational clock formulas
+on the full Catalan section domain, including the joint-color restriction.
+That degree obstruction is not proved on erodible states alone and is
+not a counting-time lower bound. The audit saves normalized versions of
+the three expensive canonical targets for further exact clock rules.
+
 The preceding [erodible event-rank theorem](erodible-event-rank.md) rules out
 uniformly small exact spatial linear relations for first-event endpoints
 in aligned binary coordinates. At every n>=41, the rank is at least

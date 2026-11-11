@@ -41,6 +41,24 @@ lazy wait: 205 inverse steps to its preceding section plus the saved
 293347-step forward wait give the same 293552-step fibre. The remaining
 bottleneck has not disappeared under the change of interface.
 
+The [scalar clock follow-up](scalar-fibre-polynomial.md) proves that
+q>=2L-2 always, and the inverse-prefix condition is necessary and
+sufficient for equality. Use this exact test before learning the larger
+clocks. After L-1 inverse sweeps, the timer is a deficient root with
+mass L-r and the prefix has surplus r. The three width-50 exceptions
+normalize to (L,r)=(6,3),(10,1),(10,1); their full normalized states and
+remaining reference clocks are saved in `results/scalar-fibre-audit.json`.
+This normalization removes only a linear amount of time; seek a rule
+for the remaining long evolution, or a proved aggregate replacement.
+
+Ordinary polynomial or everywhere-defined rational clock formulas on
+all Catalan section targets need degree Omega(n), even inside the known
+joint-color restriction. The affine proof includes nonerodible states;
+do not extend it to E-only formulas or to arbitrary nonlinear features.
+A separate erodible Boolean-cube scalar matrix has full rank at the
+four saved sizes 2,4,8,16, but no all-width scalar rank bound is proved.
+Further finite rank tables alone would not settle that question.
+
 The [erodible event-rank theorem](erodible-event-rank.md) now excludes
 uniform small exact matrix-product relations for first-event endpoints
 in aligned binary coordinates. For 5r+9<=k<=8r+16 and n>=4r+2k+9,
