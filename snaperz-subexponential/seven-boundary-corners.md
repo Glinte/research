@@ -1,5 +1,9 @@
 # Exact period counting through certified corners
 
+The [three-unit transfer extension](seven-boundary-three-extension.md)
+subsequently enlarges the certified domain using `three_lower=0`.
+This document and its audit retain the original default guard twelve.
+
 The previously stopped orbit from Q(5001,3,4992) now has a complete
 primitive ordinary period:
 
@@ -192,7 +196,7 @@ useful construction is an arithmetic transfer for these unfinished
 branches, followed by a new closure check; increasing the operation
 cap alone would not explain their unbounded repetitions.
 
-## 6. A proved transfer extension for the next integration
+## 6. A proved transfer extension, subsequently integrated
 
 After the counter audit, the failed branches suggested that the existing
 three-unit transfer's last-coordinate guard was unnecessarily strong.
@@ -229,10 +233,10 @@ A temporary compiler probe replacing only that guard completes the
 positive first Q return for every b>=18 in both Q(b,3,6) and Q(b,3,10).
 Each family has twelve residue rules modulo twelve; the probes check
 847 and 890 symbolic pre-states, respectively. The production counter
-and audit above still use the old guard. Integrating this proved
-extension, refreshing the independent controls, and checking the newly
-reachable corner paths is the next concrete task. No broader corner
-coverage is inferred from the two probe families.
+and audit above still use the old guard. The
+[subsequent integration](seven-boundary-three-extension.md) exposes the
+new guard and verifies its additional complete cycles. No broader corner
+coverage is inferred from the two probe families alone.
 
 ```python
 from seven_boundary_corner_counter import count

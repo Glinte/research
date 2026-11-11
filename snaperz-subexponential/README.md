@@ -106,6 +106,14 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [full three-unit transfer](seven-boundary-three-extension.md) is now
+integrated with the explicit option `three_lower=0`. It closes the
+previously stopped Q(19,3,30) and Q(21,7,24) computations, with periods
+18576 and 28028. At mass 64, 1583 of 1830 Q sources now yield complete
+periods: 96 additional completions, with all earlier answers retained.
+Twenty-four related tests and the full mass-slice comparison pass.
+The remaining corner profiles and growing-width goal stay open.
+
 The [certified corner continuation](seven-boundary-corners.md) closes
 the previously stopped Q(5001,3,4992) computation: its primitive period
 is 425027303144, with 212377550 terminal-one visits. The constructor

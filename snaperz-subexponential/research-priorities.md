@@ -353,6 +353,28 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: using the transfer at every C>=0
+
+The [three-unit extension](seven-boundary-three-extension.md) is now
+integrated into the primitive, symbolic, numerical and corner engines.
+Use three_lower=0 in the corner counter; the old value twelve remains
+the default for comparison. The exact identity, first-return avoidance
+and polynomial construction proof are unchanged on the larger guard.
+
+Q(19,3,30) and Q(21,7,24) now give complete periods 18576 and 28028.
+All 1830 mass-64 Q sources have been checked against independent Q
+iteration and the old guard: 1583 cycles and 247 exits, with 96 new
+completions and all 1487 old complete answers retained. The collected
+profiles have 1002 successful certificates / 1016 rules and 34 failures.
+Every successful rule has ordinary and binary controls. Twenty-four
+related tests pass; all nine audit reports and their hashes verify.
+
+The earlier Q(b,3,6) and Q(b,3,10) blockers are now resolved by complete
+unbounded first-return families. Q(b,2,1) and Q(b,2,4) still identify
+unfinished branches. The next target is to sum their repeated transfers,
+then test closure again. The full width-seven counter and the original
+growing-width objective remain open.
+
 ## Constructive continuation: closing certified corner excursions
 
 The [corner-continuation counter](seven-boundary-corners.md) now closes
@@ -393,16 +415,15 @@ for the next arithmetic-transfer search. Do not enlarge the cap as a
 substitute for summing the repetitions. Complete seven-cell coverage
 and the growing-width canonical objective remain unachieved.
 
-The next transfer has now been proved, but is not integrated yet:
+The following transfer was subsequently integrated as described above:
 the sixteen-return identity on (1,1,u,2,2,A,C) extends from C>=12 to
 C>=0, retaining u>=7, A>=10, the endpoint shift (u+3,A-3), clock
 2M+21 and fifteen terminal-one visits. Its unbounded certificate checks
 eighteen final boxes / 94 pre-states; 63 independent ordinary controls
 use 5187 sweeps. A temporary compiler probe changing only this guard
 completes all twelve b-residue classes of Q(b,3,6) and Q(b,3,10), b>=18,
-with 847 and 890 pre-states. Integrate that certificate into the native
-and numerical engines next, preserve or explicitly version the old
-guard for comparison, then rerun the affected audits and corner closure.
+with 847 and 890 pre-states. The native and numerical engines now expose
+both guards, and the affected audits and corner closure have been rerun.
 The exact verifier invocation is in the corner-continuation document.
 
 ## Constructive continuation: lowering the stopping threshold to eighteen
