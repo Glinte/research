@@ -3,6 +3,30 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [invariant-score counter](invariant-score-counting.md) now gives a
+fully quadratic synthesis route. Require an exactly invariant score s
+with s(R)=1, but allow non-Boolean values and an approximate clock h.
+If the off-root squared clock residual J is below one, the sums of s^2
+and x_last*s^2 overestimate the two true counts by less than one.
+Flooring recovers both counts. For supplied rational linear score and
+clock feature families, two exact normal-equation solves find a passing
+pair or exclude the whole family for this certificate. Compilation,
+synthesis, and re-verification are implemented and polynomial in the
+total feature encoding. A uniformly feasible family of subexponential
+encoding size remains missing.
+
+The [local-score obstruction](local-score-obstruction.md) narrows that
+search. Arbitrary sums of functions of k=o(n) augmented cells cannot
+meet either the invariant-score or fully approximate robust certificate,
+even with an unrestricted clock and arbitrarily many features. The
+witnesses are erodible and have both known prefix colors zero. This
+excludes additive local scores, not products of filters or small global
+automata. A uniform 21-state sector feature escapes the witness and
+provides an orbit-free non-Boolean synthesis control at width four;
+it still accepts foreign cycles at larger widths. Sixty focused tests
+pass. The next target is a uniformly cheap family of global, countable
+features, with coefficients synthesized exactly.
+
 The [robust score-and-clock certificate](robust-root-isolation.md) now
 allows fixed positive global error budgets. A nearly Boolean score s
 with small sweep-invariance error, root acceptance, and a separate

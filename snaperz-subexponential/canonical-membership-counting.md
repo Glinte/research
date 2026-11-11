@@ -16,6 +16,18 @@ if its representation also supports efficient cardinality. A fast test
 of one supplied state alone does not provide such an aggregation algorithm.
 The subexponential constructor remains open.
 
+The [invariant-score construction](invariant-score-counting.md) now
+provides a fully quadratic synthesis route for supplied rational linear
+feature families. Exact score invariance and root value one, together
+with off-root clock residual J<1, make second-moment readouts one-sided
+overestimates of the two counts by less than one. Flooring is exact.
+The solver either obtains a rational certificate or excludes the full
+family for these conditions in polynomial work in the total encoding.
+Uniformly feasible subexponential feature families remain unknown.
+The [local-score lower bound](local-score-obstruction.md) rules out
+sublinear augmented-cell interaction order for additive scores; global
+features and products of tests remain outside that exclusion.
+
 The [robust score-and-clock theorem](robust-root-isolation.md) now permits
 positive global errors without a loss threshold shrinking with C_n.
 Nearly Boolean, nearly invariant scores can be certified canonical by

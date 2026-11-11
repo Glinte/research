@@ -12,7 +12,25 @@ polynomial in the supplied tree size and width. The learned tree fails
 both classification and exact verification. No subexponential membership
 constructor or counter follows.
 
-The latest [robust score-and-clock construction](robust-root-isolation.md)
+The latest [invariant-score solver](invariant-score-counting.md) removes
+nonlinear coefficient learning for a useful interface. It requires exact
+score invariance and root normalization, but permits non-Boolean values
+and positive clock error J<1. Second moments then give exact counts by
+flooring. Both score and clock coefficients in supplied rational linear
+feature families are synthesized by exact quadratic minimization, with
+full-domain re-verification. No orbit labels or general real-feasibility
+solver are needed by this procedure.
+
+The [local-score theorem](local-score-obstruction.md) rules out arbitrary
+additive sums of sublinear-scope augmented-cell features for this and the
+fully approximate robust certificate, even inside the erodible domain
+with known root colors. Global feature structures are the useful next
+learning target; their linear coefficients can be fitted exactly. A
+uniform sector automaton supplies an orbit-free positive control at
+width four, but is not canonical at every width. A uniformly feasible
+family of subexponential total encoding remains missing.
+
+The complementary [robust score-and-clock construction](robust-root-isolation.md)
 gives a more useful learning target: fixed positive budgets on total
 Booleanity, invariance, and off-root clock errors suffice for exact
 canonical counting. The cubic score readout has error at most 7/32.

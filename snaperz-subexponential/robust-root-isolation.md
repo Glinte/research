@@ -9,6 +9,18 @@ with fixed positive error budgets certify canonical membership, and
 This supplies a stronger certificate interface, not a uniform small-model
 construction. Finding sufficiently compact models remains open.
 
+The complementary [invariant-score route](invariant-score-counting.md)
+retains I=0 and s(R)=1, drops Booleanity, and uses squared-score floors
+when J<1. Its entire synthesis problem in rational linear feature
+families is quadratic and implemented. The fully approximate conditions
+below remain useful when exact score invariance is unavailable.
+
+The [local-score obstruction](local-score-obstruction.md) excludes scores
+formed by arbitrary sums of functions of o(n) augmented cells from
+both interfaces, regardless of the clock. It does not exclude arbitrary
+global features or automata, and is distinct from the older pair-clock
+obstruction discussed in section 8.
+
 ## 1. The certificate
 
 Let s be a real-valued score and h a real-valued potential on C_n. Put

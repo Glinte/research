@@ -16,6 +16,43 @@ research step unless the user changes this preference.
 ## Next: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact
+[invariant score and approximate clock](invariant-score-counting.md).
+When I=sum(sA-s)^2=0, s(R)=1, and the off-root clock residual J<1,
+the second-moment sums overestimate the true counts by less than one.
+Flooring them gives the exact period and terminal-one count. There is
+no Booleanity requirement. For supplied rational linear feature
+families, exact normal equations first determine the full affine space
+of invariant normalized scores, then minimize J on it. The complete
+solver is implemented and costs poly(n,S) in total feature encoding S.
+Thus a uniformly feasible family with S=exp(o(n)) suffices, without a
+small score-parameter bound or general real-feasibility solver. Such a
+family is still unknown. Exact invariance is the additional requirement
+compared with the fully approximate route below.
+
+The [local-score theorem](local-score-obstruction.md) excludes a broad
+candidate class for both routes. On an erodible Boolean cube of dimension
+r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of
+functions of k augmented cells become degree-k polynomials. For the
+invariant normalized score, this forces
+J>=2^r/(sum_(j<=k) binom(r,j))-1. In particular k=o(n) gives an
+exponential clock-loss floor, irrespective of the clock architecture
+or number of score features. Both known prefix colors are zero on the
+cube, so adding them or erodibility does not repair this score class.
+The separate Booleanity-based lower bound covers the fully approximate
+certificate. Do not transfer these bounds to arbitrary global features.
+
+The next search should use global countable features, including compact
+automata for products of local tests. A 21-state sector automaton already
+bypasses the cube obstruction. Together with a constant offset and unary
+clock features, joint synthesis at width four gives a non-Boolean score
+with J=386/425, squared readout 158/25, and exact period six by flooring.
+No orbit labels enter this construction. Its raw and cubic rounded sums
+are wrong. Width six excludes the corresponding zero-offset sector/unary
+family, so this is a synthesis control, not a uniform construction.
+Sixty focused tests pass. Use learning to propose global feature
+structures; coefficient fitting in a supplied linear span is exact.
+
+A complementary target is the
 [robust score-and-clock certificate](robust-root-isolation.md). For
 
     B=sum s^2(s-1)^2,       I=sum (sA-s)^2,
