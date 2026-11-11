@@ -106,6 +106,18 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [seven-cell bulk passage theorem](seven-boundary-bulk.md) now counts
+from every Q(b,a,c)=(1,1,b,1,a,c,1), b,a,c>=64, to the first Q visit
+with a small parameter, or through its primitive cycle if it stays in
+the bulk. Sixty-four unbounded residue rules give parameter permutations
+plus shifts: 38 residues have bounded controller closure, and 26 drift.
+Full intermediate guards and invariant controller weights let one division
+sum all drift repetitions. Query work is polynomial in binary mass, with
+at most twelve explicit Q return evaluations. Eleven tests, a
+[128-return audit](results/seven-boundary-bulk.json), and a
+[128-passage audit](results/seven-boundary-bulk-passages.json) pass.
+Small-coordinate closure and growing-width canonical counting remain open.
+
 The [nested boundary passage and a=3 compiler](seven-boundary-outer-return.md)
 now resolve the two residue cases that repeated long arithmetic passages.
 Two proved parameter rotations combine into a four-unit transfer with

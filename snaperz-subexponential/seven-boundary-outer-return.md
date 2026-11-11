@@ -173,8 +173,11 @@ replay. These endpoints illustrate the remaining gap: the a=3 source
 family is not invariant, and the next a=2 state can have b=3 mod 4,
 outside the old b=4q-2 reset theorem.
 
-Next, return coverage must include those targets and the other small
-boundary faces. A closed first-return system, its complete construction
+The subsequent [bulk passage theorem](seven-boundary-bulk.md) now handles
+all Q states whose three free parameters are at least 64, including long
+drifts and closed bulk cycles. Return coverage must still include the
+small targets above and the other small boundary faces.
+A closed first-return system, its complete construction
 cost and an integration that counts its entire orbit are still needed.
 Even a completed fixed-width-seven solver would need a growing-width
 bound before establishing the original exp(o(n)) canonical objective.

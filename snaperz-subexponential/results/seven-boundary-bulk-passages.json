@@ -1,0 +1,139 @@
+{
+  "source_sha256": {
+    "seven_boundary_bulk.py": "2c66ab54b6d95a35ea0205f0a31e4ec7273037fca94dcd2e4aa8158394ec00e3",
+    "seven_boundary_bulk_passage.py": "192a08ea5efacfb7e296c0078c74d8889015895f0d42026fbe826c36fb1987b2",
+    "seven_boundary_bulk_passage_audit.py": "3287697b768219da51edae0d5ddac9b3eb1a16d1c3dbbcb7d202b1b2cb7c2217",
+    "test_seven_boundary_bulk_passage.py": "9fb5dcdfe98af12ca1f602bb80cf18b7606f0c7b1e916cb505ec2c705f715ccd",
+    "seven_boundary_symbolic.py": "49d368c79435c32fcffed33018911f0c41af063c75170a6b460e536d746fa077",
+    "seven_boundary_numeric.py": "561854d038cef56eb4963ebecf1d6522d05fe9ca656d4fabfa3678a1c33ab0cf",
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e"
+  },
+  "ordinary_replays": 128,
+  "events": {
+    "exit": 90,
+    "cycle": 38
+  },
+  "reference_work": {
+    "local_gates": 82520022,
+    "ordinary_sweeps": 13753337
+  },
+  "query_work": {
+    "maximum_explicit_boundary_returns": 12,
+    "maximum_summed_controller_cycles": 5,
+    "maximum_summed_boundary_returns": 20
+  },
+  "binary_controls": {
+    "all_residue_queries": 64,
+    "maximum_parameter_bits": 1004,
+    "maximum_elapsed_bits": 3010,
+    "periodic_numeric_controls": 38,
+    "old_drift_formula_controls": 16
+  },
+  "examples": [
+    {
+      "parameters": [
+        64,
+        68,
+        65
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          64,
+          1,
+          68,
+          65,
+          1
+        ],
+        "elapsed": 22022,
+        "terminal_visits": 526,
+        "head_one_returns": 832,
+        "boundary_returns": 1
+      }
+    },
+    {
+      "parameters": [
+        100,
+        92,
+        96
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          100,
+          1,
+          92,
+          96,
+          1
+        ],
+        "elapsed": 47029,
+        "terminal_visits": 789,
+        "head_one_returns": 1244,
+        "boundary_returns": 2
+      }
+    },
+    {
+      "parameters": [
+        80,
+        84,
+        90
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          80,
+          1,
+          84,
+          90,
+          1
+        ],
+        "elapsed": 197978,
+        "terminal_visits": 3721,
+        "head_one_returns": 5902,
+        "boundary_returns": 12
+      }
+    },
+    {
+      "parameters": [
+        66,
+        1000000,
+        70
+      ],
+      "result": {
+        "event": "exit",
+        "endpoint": [
+          1,
+          1,
+          66,
+          1,
+          60,
+          1000010,
+          1
+        ],
+        "elapsed": 3400313768932,
+        "terminal_visits": 16998980,
+        "head_one_returns": 27598344,
+        "boundary_returns": 199988
+      }
+    }
+  ],
+  "limitations": [
+    "Exit means the first Q visit with a parameter below 64.",
+    "An exit result does not count the complete orbit.",
+    "The canonical growing-width problem remains open."
+  ]
+}

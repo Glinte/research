@@ -348,6 +348,38 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: complete large-parameter boundary passages
+
+The [bulk passage theorem](seven-boundary-bulk.md) covers every
+Q(b,a,c)=(1,1,b,1,a,c,1) with b,a,c>=64. Its 64 modulo-four first-return
+rules are proved on complete unbounded boxes: 4387 symbolic pre-states,
+at most 150 operations and six wide drifts per rule. Endpoint maps
+permute the parameters and add constant shifts; clocks are quadratic,
+and terminal/head-one counts are affine.
+
+The residue map is a permutation with 26 cycles. On 38 residues, composing
+at most twelve Q returns gives the identity. On the other 26, one
+primitive residue cycle transfers mass between exactly two coordinates.
+Every summed clock/count polynomial is invariant under that transfer.
+Guards derived from all intermediate Q states have thresholds at most 79.
+One division therefore sums all valid drift repetitions, followed by a
+bounded prefix check. Periodic cases check each return to avoid counting
+multiple copies of a smaller primitive cycle.
+
+This gives an exact polynomial-binary-mass counter to the first small
+Q visit, or the primitive period when no such visit occurs. Eleven tests
+pass. Separate audits replay 128 first returns and 128 complete passages
+(90 exits and 38 cycles), with 64 binary queries reaching 1004-bit
+parameters and 3010-bit passage clocks. These are actual unbounded
+transformations, not fitted rules or finite-horizon coverage claims.
+
+The next target is the small-coordinate section. Complete those outgoing
+returns, particularly a=2 at the new b residues, and compose them with
+the proved bulk exit. The full section must close before claiming an
+orbit counter. If using weighted interval counting, establish the induced
+interval maps and construction cost explicitly. Fixed-width seven still
+does not supply a growing-width canonical bound.
+
 ## Constructive continuation: nested returns close the full a=3 source domain
 
 The [outer-transfer theorem and modulo-twelve compiler](seven-boundary-outer-return.md)
