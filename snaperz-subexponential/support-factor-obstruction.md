@@ -37,6 +37,13 @@ It also rules out an asymptotic improvement from compiling the complete
 mask trajectory into an ordinary grammar. This does not exclude a
 different arithmetic long-time rule on the recovered state.
 
+The separate [histogram obstruction](histogram-obstruction.md) concerns
+the opposite information loss: all magnitudes are retained but their
+positions are forgotten. It bounds autonomous factors even on the
+canonical cycle and gives explicit scalar-clock collisions. The two
+representation classes are incomparable; the canonical conclusion there
+does not extend this support theorem to a canonical-only domain.
+
 ## 1. Every support has an erodible completion with a controlled step
 
 Take any nonempty binary mask s with s_1=1. If s is all ones, set

@@ -241,8 +241,75 @@ interface. Ordered nonlinear transformations remain a candidate language,
 but no useful long-wait transformation has been found here. ETH is not
 used, and the original subexponential counting problem remains open.
 
-Constructors and focused tests:
+## 8. Charged audits and the actual longest saved wait
+
+The [audit artifact](results/histogram-obstruction.json) independently
+builds the full-domain histogram graphs through width ten, covering
+23,713 physical states. Every graph is strongly connected. The exact
+deterministic quotient has one class except at width two, where it has
+two. The shortest abstract root return is two at every audited n>=2.
+This costs 23,713 forward sweeps and 203,526 gates.
+
+All 1,596 integer partitions at widths one through eighteen have their
+claimed completion paths checked, costing 14,477 resampled sweeps and
+214,778 gates. These checks are explicitly not physical trajectories.
+Canonical alias clocks are independently checked through width 64 and
+at 100,256,1000. Separate complete small laps through width 24 confirm
+the sharp two-cycle examples and many constant factors; no claim that
+the factor is always constant at larger widths is inferred from them.
+The root-block audit checks 164 interior pairs and 156 section pairs,
+with common-prefix lengths 0,4,17,128 and total widths up to 1,133.
+
+There is also a finite collision against the actual expensive width-50
+input. Retain its first thirty cells, a balanced erodible prefix u.
+Replace the remaining twenty-cell suffix as follows:
+
+    original:    (5,1,1,1,0,0,0,0,1,1,1,3,0,0) || 1^6
+    alternative: R_1 || R_1 || R_5 || R_1 || R_1 || R_1 || R_1 || R_3 || 1^6.
+
+Both full targets have the same histogram, first thirty cells, maximal
+trailing run L=6, and normalization deficit r=3. Their clocks are
+
+    original q = 293552,            alternative q = 16.
+
+After the five timer-collapse steps their remaining waits are 293547
+and 11. Their histograms need not agree after that normalization; the
+claim concerns the stated input features and the shared deficit.
+The alternative is erodible because balanced prefixes of erodible states
+are erodible and every appended block is a root. Both colors stay zero
+because the first four cells are retained.
+
+The alternative is **not canonical**, as verified against the complete
+width-50 inverse orbit. Thus this collision obstructs a universal
+erodible-domain predictor from those features; it must not be promoted
+to a canonical-only collision with a retained prefix. The source state
+occurs at inverse phase 73135, and its next terminal one in that same
+table is exactly 293552 steps later.
+
+The bounded discovery search checks fourteen root orders after the
+thirty-cell prefix of the large job, and four orders after a thirty-four
+cell prefix of each smaller job. Seven large-job alternatives preserve
+the deficit: two finish at clocks 16 and 70, and five exceed the declared
+10,000-sweep cap. No smaller-job alternative in that search preserves
+the deficit. All failures and caps are saved. Labels cost 50,086 inverse
+sweeps and 2,454,214 gates; timer feature checks and the independent
+sixteen-step forward replay are charged separately.
+
+For the committed run, canonical membership and the source clock use a
+digest-checked column table from the earlier binary-time audit. Its prior
+439,822-sweep discovery cost is recorded as reused work, and all new table
+reads are counted. Source artifact hashes are retained. Reproduction
+without the optional column file rebuilds the full canonical table and
+charges that discovery afresh. No cheap orbit-table constructor is claimed.
+
+Seven focused tests include exhaustive verification of the quotient
+constraint solver against every coloring of every nonempty-successor
+graph with at most three vertices, in addition to physical clock controls.
+Reproduce the tests and audit with:
 
 ```sh
 python -m unittest test_histogram_obstruction
+python histogram_obstruction_audit.py results/histogram-obstruction.json
+# To reuse a previously generated table, whose digest is checked:
+python histogram_obstruction_audit.py results/histogram-obstruction.json --canonical-columns /path/to/columns.bin
 ```

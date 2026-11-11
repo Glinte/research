@@ -15,6 +15,41 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [histogram theorem](histogram-obstruction.md) rules out a broad
+unordered embedding even on the canonical cycle: any exact autonomous
+factor depending only on the occupancy multiset has latent period at
+most two. The equal-histogram phases A R_n and A^-1 R_n also have scalar
+inverse waits n and n-2. On all Catalan states, arbitrary histogram-only
+invariants and autonomous factors collapse completely. That stronger
+collapse is not proved on the erodible restriction. The full-domain
+histogram graph has a subexponential alphabet, but its root closure
+contains every histogram and its shortest root return is falsely two.
+
+Static clock models cannot repair the problem merely by retaining a
+fixed observed prefix. Erodible root-block pairs with an arbitrarily
+long common prefix, identical histograms, terminal flags, and both root
+colors have waits 1 and m-1; section targets have clocks 9 and 4. The
+former gives an unbounded approximation-ratio obstruction for that
+interface. These root-block pairs are not asserted canonical.
+
+The actual longest saved width-50 target now has a sharper diagnostic:
+an erodible alternative retains its first thirty cells, full histogram,
+maximal trailing run six, and normalization deficit three, yet has clock
+16 instead of 293552. Its membership in the canonical cycle was explicitly
+tested and rejected using the previously verified full orbit. Do not
+mistake this for a canonical-only retained-prefix collision. A bounded
+search of the two smaller jobs found no deficit-preserving alternative
+in the tested root-order family; five large-job alternatives reached
+the 10000-step cap. These are controls for the stated feature interface,
+not a general long-wait rule or an all-width counting lower bound.
+
+Retain ordered information when proposing the next exact scalar rule.
+More moments, richer unordered pooling, or a larger histogram-only
+network cannot overcome these exact collisions. Position features,
+histories, and implicit arithmetic composition remain open, with the
+same requirement to demonstrate savings on long clocks and construction
+cost. This turn found no positive rule bypassing the hard source wait.
+
 The [binary-time theorem](binary-time-obstruction.md) closes a different
 explicit-model route from unary-time transfer: reading only O(log t)
 digits does not guarantee a small model. Exact finite or linear return

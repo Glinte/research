@@ -1,6 +1,7 @@
 """Independent physical checks of the histogram obstruction witnesses."""
 
 from collections import Counter
+from itertools import product
 from math import gcd
 import unittest
 
@@ -10,6 +11,7 @@ from eroding_prefix import ErasureClassifier
 from histogram_obstruction import (canonical_alias, completion, completion_path,
                                    forcing_pair, histogram, interior_pair,
                                    root, section_pair)
+from histogram_obstruction_audit import deterministic_classes
 from snaperz import states, sweep
 from template_synthesis import prefix_color
 
@@ -93,6 +95,19 @@ class HistogramTests(unittest.TestCase):
             state = sweep(state)
         self.assertEqual(elapsed, 6)
         self.assertEqual(gcd(collision_gcd, elapsed), 2)
+
+    def test_quotient_constraint_solver_against_all_small_partitions(self):
+        for n in range(1, 4):
+            subsets = [{i for i in range(n) if mask >> i & 1} for mask in range(1, 1 << n)]
+            for edges in product(subsets, repeat=n):
+                expected = 0
+                for colors in product(range(n), repeat=n):
+                    successors = {}
+                    for i, targets in enumerate(edges):
+                        successors.setdefault(colors[i], set()).update(colors[j] for j in targets)
+                    if all(len(targets) == 1 for targets in successors.values()):
+                        expected = max(expected, len(set(colors)))
+                self.assertEqual(deterministic_classes(edges, Counter()), expected)
 
     def test_invalid_inputs(self):
         for parts in ((), (0,), (-1, 2), (1.0,)):

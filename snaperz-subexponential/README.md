@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [binary-time theorem](binary-time-obstruction.md) addresses
+The latest [histogram theorem](histogram-obstruction.md) rules out exact
+autonomous embeddings based on unordered occupancies even on the canonical
+cycle: their latent period is at most two. Static clock prediction fails
+too. Erodible root-block pairs with identical histograms and common
+prefixes have inverse waits 1 and m-1, or exact section clocks 9 and 4.
+An actual width-50 long-wait input also has an erodible alternative with
+the same first thirty cells, histogram, trailing run, and suffix deficit,
+but clocks 293552 and 16. The alternative is verified noncanonical.
+Ordered features and arithmetic transformations remain open; no fast
+counter follows from these information bounds.
+
+The preceding [binary-time theorem](binary-time-obstruction.md) addresses
 models that read elapsed time in binary rather than advancing one sweep
 at a time. Exact finite or linear root-return models need width at least
 the odd part of the canonical period, even with position-dependent
