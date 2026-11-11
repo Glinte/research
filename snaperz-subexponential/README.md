@@ -3,21 +3,24 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [single-potential construction](potential-only-counting.md) now
-reduces exact canonical counting to one static function. Its normalized
-sweep difference is the canonical indicator exactly when that difference
-is invariant. Second moments and a fixed two-sweep correlation compile
-the certificate and both count readouts without traversing an orbit.
+The [approximate-potential construction](approximate-potential-counting.md)
+now certifies exact counts even when the static invariance loss is
+positive. With N=C_n, loss E<1/N certifies threshold membership, while
+E<3/(N(N^2-1)) suffices to round both count readouts exactly. The
+thresholds have O(n) bits and are checked by exact rational aggregation,
+without traversing an orbit. Exact membership alone does not justify
+summing unrounded predictions; a width-four control demonstrates this.
 
-For a supplied rational linear feature family, exact synthesis is now
-implemented: solve a positive semidefinite quadratic by rational linear
-algebra, then independently verify the result. A zero minimum gives the
-true counts; a positive minimum excludes the entire feature span. Small
-coordinate controls recover counts through width five without orbit
-labels. The known pair-feature obstruction still prevents those controls
-from becoming an all-width solution. Eighteen focused tests pass. The
-next target is a uniformly cheap richer feature family containing a
-canonical clock potential, or a size obstruction for a specified family.
+The [single-potential compiler](potential-only-counting.md) evaluates the
+loss from second moments. Its rational quadratic solver now feeds an
+implemented rounding verifier, so a positive minimum can still yield
+certified counts. The relaxed target remains out of reach for arbitrary
+augmented-pair features: at widths 16q,16q+1,16q+2 their loss is at least
+8/(8n+18950359), too large even for the membership certificate.
+Twenty-six focused tests pass. Successful approximate models remain paid
+controls. The next target is a uniformly cheap richer feature family
+meeting the explicit loss budget; an exact clock potential is sufficient
+but no longer necessary.
 
 The preceding [algebraic membership construction](algebraic-membership-synthesis.md)
 provides a constructive route from compact static models to the exact

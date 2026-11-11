@@ -15,8 +15,10 @@ research step unless the user changes this preference.
 
 ## Next: exact canonical membership with efficient set counts
 
-The primary constructive target is now the
-[single-potential certificate](potential-only-counting.md). For a static h,
+The primary constructive target is now a compact
+[approximate potential with certified loss](approximate-potential-counting.md).
+The [single-potential construction](potential-only-counting.md) supplies
+the exact starting point. For a static h,
 put P=1+h(R)-h(AR) and g=hA-h+P*1_[root]. The sole equation
 sum(gA-g)^2=0 forces g to be the exact canonical indicator and P to be
 the period. Second moments and a fixed two-sweep correlation compile the
@@ -26,18 +28,28 @@ d-state weighted automaton. There is no separate Booleanity constraint.
 For supplied rational linear features, the loss is a positive
 semidefinite quadratic. The implemented solver obtains its exact global
 minimum by rational normal equations and independently verifies the
-result. It either returns certified counts or excludes the entire span,
-without positive orbit labels. A uniformly constructed exp(o(n))-size
-rational feature family spanning a clock potential would therefore give
-the required counting bound; this representation theorem is still missing.
+result, without positive orbit labels. A positive minimum excludes exact
+potentials in the span, but need not prevent exact counting. With N=C_n,
+the new bounds certify threshold membership when E<1/N and both rounded
+integer counts when E<3/(N(N^2-1)). A readout-dependent test can succeed
+at a larger loss too. Exact rational wrappers implement both certificates.
+
+A uniformly constructed exp(o(n))-size rational feature family meeting
+the counting loss budget would give the required bound. It need not span
+an exact potential. The general nonlinear synthesis bound likewise only
+needs this approximation target; its polynomial inequality adds O(n)
+coefficient bits. No uniformly cheap family meeting it has been found.
 
 Unary occupancy families work at widths 1--3 and have strictly positive
 minimum loss at widths four and five. Pair families work at widths 3--5,
-but the existing augmented-pair obstruction already rules them out at
-infinitely many widths. These are synthesis controls, not a reason to
+but the strengthened augmented-pair obstruction gives the quantitative
+floor E>=8/(8n+18950359) at widths 16q,16q+1,16q+2. This excludes even
+the weaker membership loss target at those widths. It is a bound for
+this potential-certificate interface, not every possible threshold
+classifier. The finite fits are synthesis controls, not a reason to
 enlarge pair tables. Seek richer ordered features or a compact nonlinear
 matrix architecture, with construction and coefficient costs charged.
-Eighteen focused tests pass. General nonlinear real feasibility remains
+Twenty-six focused tests pass. General nonlinear real feasibility remains
 theoretical; a small floating-point loss is not a certificate.
 
 The preceding constructive route is [algebraic membership synthesis](algebraic-membership-synthesis.md).

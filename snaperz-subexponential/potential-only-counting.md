@@ -37,6 +37,13 @@ family containing a canonical clock potential at all widths is known.
 This is a certified synthesis interface, not yet a subexponential bound
 for Snaperz counting.
 
+The [approximate-potential extension](approximate-potential-counting.md)
+relaxes this target further: sufficiently small positive loss also
+certifies the exact integer counts by rounding. Its rational verifier
+and linear-family wrapper are implemented. The same extension supplies
+an inverse-linear lower bound on the loss of augmented-pair potentials
+at infinitely many widths, excluding them from the relaxed target too.
+
 ## 1. Why one invariance equation isolates the root cycle
 
 By construction g(R_n)=1. Since every summand of E is a real square,

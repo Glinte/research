@@ -30,6 +30,14 @@ even if canonical membership is granted. Higher-order features remain
 open, but a paid width-sixteen control below shows why fitting them at
 one width is weak evidence for a uniform construction.
 
+The [approximate-potential follow-up](approximate-potential-counting.md#6-pair-features-cannot-meet-even-the-relaxed-loss-certificate)
+extracts a quantitative consequence from the same fourteen-state trade.
+Every such pair potential has invariance loss E=sum(gA-g)^2 at least
+8/(8n+18950359) at the stated widths. This excludes both the new
+membership and counting loss certificates, even when positive error is
+allowed. The bound concerns that certificate interface, not arbitrary
+approximate classifiers or counting formulas.
+
 ## 1. A fourteen-state integral certificate
 
 Put B_t=A_16^t(1^16). The following signed coefficients d_t have total

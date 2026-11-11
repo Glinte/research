@@ -36,6 +36,14 @@ minimization, and that solver is implemented. It returns certified counts
 or a proof that the entire span fails. A uniformly cheap spanning feature
 family remains unknown.
 
+The [approximate-potential extension](approximate-potential-counting.md)
+separates two sufficient targets. Global invariance loss E<1/C_n
+certifies an exact threshold membership test, whereas
+E<3/(C_n(C_n^2-1)) certifies both integer counts by rounding their
+aggregated readouts. The rational verifier is implemented. A width-four
+control passes the membership certificate while its raw period sum is
+wrong; the counting test correctly rejects it.
+
 The [mass-sensitive constructor bounds](mass-bounded-filter-complexity.md)
 now make static span w=o(n), or hierarchical boundary plus horizon
 b+h=o(n), sufficient representation promises. The [finite span audit](window-hull-spans.md)

@@ -30,6 +30,15 @@ span. Small unary and pair controls validate the method; the known pair
 obstruction still applies. The useful next learning target is a richer
 compact feature family for this exact objective.
 
+The [approximate-potential criterion](approximate-potential-counting.md)
+now permits positive minimum loss: E<3/(C_n(C_n^2-1)) suffices for exact
+count rounding, with a weaker E<1/C_n criterion for exact threshold
+membership. These are certified full-domain error budgets with O(n)-bit
+thresholds, not empirical training tolerances. The implemented rational
+solver and verifier can accept a family containing no exact potential.
+The successful examples still pay for orbit-derived features; a cheap
+uniform family remains missing.
+
 The subsequent [partition theorem](leaf-partition-obstruction.md) rules
 out repairing the same tree by arbitrary relabeling: for n>=65 every
 invariant or autonomous factor through its leaf ID is constant on C_n.
