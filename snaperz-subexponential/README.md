@@ -106,6 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [boundary reset compiler](seven-boundary-reset-rules.md) constructs
+complete positive first returns for (1,1,b,1,a,c,1), b>=18, a=4,5,6,
+c>=19. Its 49 unbounded residue rules have affine endpoints and
+degree-two clocks, with at most 148 operations and four arithmetic jumps
+per symbolic branch. Query work is polynomial in binary mass. An
+[ordinary audit](results/seven-boundary-reset-rules.json) checks 768 first
+returns covering every rule; all twelve related tests pass. These rules
+cover the three small-coordinate cases missing from the previous boundary
+theorem. Their targets leave the source domain, so period counting still
+requires a closed collection of return rules.
+
 The [seven-cell boundary-cycle theorem](seven-boundary-cycles.md) closes
 one of the five original channel residue classes. For
 Y=(1,2,0,2,4q,A,4), q>=5 and A>=20 divisible by five, the primitive period

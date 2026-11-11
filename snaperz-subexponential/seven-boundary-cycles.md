@@ -168,6 +168,11 @@ same exponential lower bound on p_n. Both reachability and the first-hit
 lower bound are needed. The present fixed-width families supply neither
 an exponential canonical delay nor a canonical membership theorem.
 
+The subsequent [reset compiler](seven-boundary-reset-rules.md) now proves
+the first Q returns for all b>=18, a=4,5,6, c>=19. Its 49 residue rules
+include the missing small-coordinate resets, but their targets leave
+that source domain. It does not yet close another channel residue.
+
 The remaining constructive targets are the four unclosed channel residue
 classes, a complete seven-cell return construction, and a bound on how
 that construction grows with width. Fixed-width formulas alone do not

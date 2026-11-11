@@ -348,6 +348,36 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: uniform returns for three boundary resets
+
+The [unbounded reset compiler](seven-boundary-reset-rules.md) now covers
+every source (1,1,b,1,a,c,1) with b>=18, a=4,5,6, c>=19. Splitting
+b,c modulo four produces 49 complete native first-return rules, with
+affine endpoints and at most quadratic clock weights. The exact symbolic
+calculation terminates on the whole infinite domain: 3057 pre-states,
+at most 148 operations and four arithmetic jumps per branch. An exact
+disjoint geometric partition check independently proves coverage of each
+of the 48 residue quadrants.
+
+The new d=4 case completes the eight-return drift. A six-return thin
+drift is also proved, but this particular table never uses it. The a=6
+return is especially simple: (b,6,c) -> (c-1,b+6,1), with clock
+5b+4c+88 and 21 terminal visits. Other cases change b's residue or reach
+small b; the old parameter q need not survive.
+
+All 49 rules are exercised by 768 independent ordinary first-return
+replays (838944 sweeps / 5033664 gates). Binary controls compare their
+polynomial weights with a separate numeric execution of proved drifts.
+The [saved audit](results/seven-boundary-reset-rules.json) records eleven
+source hashes; all twelve reset/boundary tests pass.
+
+This does not close the four remaining original channel residues: for
+example (b,a,c)=(18,5,24) returns to (17,5,25), outside the table's guard.
+The next sources are the small-c target faces, small-b targets such as
+3 and 5, and a=3 at b residues other than two modulo four. The finite
+compiled source rules are a positive counting primitive, not yet an
+invariant interval graph or a complete seven-cell counter.
+
 ## Constructive continuation: complete seven-cell cycles on one channel residue
 
 The [boundary-cycle theorem](seven-boundary-cycles.md) now closes the
@@ -374,8 +404,9 @@ gates. All thirteen source hashes verify, and all nineteen related tests
 pass. The original channel with A divisible by five
 reaches K(q,3,A+4), giving the formula above. The other four channel
 residues, complete fixed-width-seven coverage and a growing-width bound
-remain open. A concrete next target is the unclassified boundary cases
-a=4,5,6, whose bridges leave the currently proved c>=4 drift region.
+remain open. The subsequent reset compiler above constructs a=4,5,6
+returns, including their excursions outside the old drift region. Its
+outgoing target families still need closure.
 
 ## Constructive continuation: polynomial weights and native channel compilation
 

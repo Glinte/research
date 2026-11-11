@@ -1,0 +1,117 @@
+{
+  "source_sha256": {
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "seven_boundary_reset_audit.py": "dfa96fd7e2fa40d113bad93bf91dab35439377fa033d4eea1dd2556d007988e0",
+    "test_seven_boundary_reset_rules.py": "1f9b84fbcd672ec3b07f709ce01fbc363d480522ee0d2fe4b2291eed82b747c0"
+  },
+  "rules": 49,
+  "by_small_a": {
+    "4": 17,
+    "5": 16,
+    "6": 16
+  },
+  "construction": {
+    "symbolic_pre_states": 3057,
+    "wide_jump_domains": 77,
+    "maximum_operations": 148,
+    "maximum_jumps": 4,
+    "thin_jump_domains": 0
+  },
+  "primitive_certificates": [
+    {
+      "kind": "drift:b2:d5",
+      "final_boxes": 36,
+      "symbolic_pre_states": 88,
+      "head_one_returns": 8,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "drift:b2:d6",
+      "final_boxes": 36,
+      "symbolic_pre_states": 88,
+      "head_one_returns": 8,
+      "terminal_visits": 5
+    },
+    {
+      "kind": "drift:b6:d5",
+      "final_boxes": 72,
+      "symbolic_pre_states": 174,
+      "head_one_returns": 8,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "drift:b6:d6",
+      "final_boxes": 72,
+      "symbolic_pre_states": 174,
+      "head_one_returns": 8,
+      "terminal_visits": 5
+    },
+    {
+      "kind": "wide:b2:d4",
+      "final_boxes": 36,
+      "symbolic_pre_states": 88,
+      "head_one_returns": 8,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "wide:b6:d4",
+      "final_boxes": 72,
+      "symbolic_pre_states": 174,
+      "head_one_returns": 8,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "thin:b3:d2",
+      "final_boxes": 1,
+      "symbolic_pre_states": 6,
+      "head_one_returns": 6,
+      "terminal_visits": 8
+    },
+    {
+      "kind": "thin:b3:d3",
+      "final_boxes": 1,
+      "symbolic_pre_states": 6,
+      "head_one_returns": 6,
+      "terminal_visits": 9
+    },
+    {
+      "kind": "thin:b4:d2",
+      "final_boxes": 4,
+      "symbolic_pre_states": 18,
+      "head_one_returns": 6,
+      "terminal_visits": 7
+    },
+    {
+      "kind": "thin:b4:d3",
+      "final_boxes": 4,
+      "symbolic_pre_states": 18,
+      "head_one_returns": 6,
+      "terminal_visits": 8
+    }
+  ],
+  "ordinary_replays": 768,
+  "rules_exercised": 49,
+  "reference_work": {
+    "local_gates": 5033664,
+    "ordinary_sweeps": 838944
+  },
+  "binary_controls": {
+    "cases": 49,
+    "maximum_operations": 148,
+    "maximum_explicit_T_steps": 144,
+    "maximum_wide_jumps": 4,
+    "maximum_thin_jumps": 0,
+    "maximum_parameter_bits": 1003,
+    "maximum_elapsed_bits": 2006
+  },
+  "binary_control_scope": "Numeric execution of proved drifts, not ordinary enormous-orbit replay.",
+  "limitation": "Complete first returns on the stated source domain; that domain is not invariant."
+}
