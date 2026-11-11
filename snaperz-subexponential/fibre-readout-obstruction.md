@@ -183,8 +183,17 @@ multiplicities, endpoint injectivity, canonical all-one checkpoints, and
 the exact integer entropy certificate. A 1,022-bit packed sample checks
 the formulas without enumerating the 2^1022-profile family.
 
+The [reproducible audit](fibre_readout_audit.py) enumerates all 1,022
+witnesses with r=1,...,9 and records the exact history multiplicities.
+Five packed samples include unbalanced splits and a physical width of
+2,046. Every readout step is compared with a literal sweep; canonical
+all-one checkpoints are checked separately. No complete orbit or large
+profile catalogue is enumerated. See the
+[raw operation counts and certificates](results/fibre-readout-obstruction.json).
+
 Run:
 
 ```sh
 python3 -m unittest -v test_fibre_readout.py
+python3 fibre_readout_audit.py > results/fibre-readout-obstruction.json
 ```

@@ -13,7 +13,53 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: retain ECO history or use an implicit interface
+## Latest: observed history does not replace hidden fibre information
+
+The [fibre-readout construction](fibre-readout-obstruction.md) supplies the
+missing temporal compatibility in the previous obstruction: one fixed
+physical completion realizes each r-bit control word, with
+r=min(k,m-2), at fixed retained/deleted widths m,k. All completions have
+the same initial projection and exact head. After any observed prefix of
+ell decisions, every history still has 2^(r-ell) compatible completions.
+Remembering the entire observed past therefore cannot predict the unread
+choices uniformly.
+
+This rules out uniform exact predictive summaries with o(N) hidden bits
+at a balanced split, including nonlinear updates and arbitrary observed
+history. Bounded-error summaries also require Omega(N) bits. Explicit
+profile catalogues need exp(Omega(N)) entries. These conclusions do not
+depend on canonical period growth or on changing completions mid-trajectory.
+
+The matching packed construction matters just as much: r bits suffice to
+evaluate this whole short excursion by a closed formula. Linear information
+is compatible with polynomial computation. The new theorem therefore
+does not rule out an implicit controller or give an exponential counting
+lower bound. Only the all-one witness is proved to be a canonical
+checkpoint; the other words must not be treated as canonical entropy.
+
+**Keep the counting objective centered on these remaining possibilities:**
+
+1. **Compact hidden data with weighted composition.** Retain a linear-size
+   symbolic suffix instead of enumerating its possible profiles. The new
+   packed formula demonstrates this escape for a positive-head excursion,
+   but not through the subsequent resets. A useful successor must compose
+   long excursions and recover duration and midpoint without replaying
+   them. Merely packing the full state or adding another finite return
+   section does not supply this missing operation.
+2. **Canonical or aggregate restrictions.** A proved canonical invariant
+   can exclude generic completions; an aggregate duration query need not
+   predict their endpoints. The witness family has the same readout
+   duration for every word, so its information bound cannot be transferred
+   to counts. A candidate should exploit one of these precise gaps in the
+   obstruction and state its construction cost before implementation.
+
+Stop trying to repair the memoryless compiler using observed history
+alone, sublinear hidden profiles, or a full explicit alphabet. Do not
+promote the packed short-excursion evaluator into a full counter. No new
+closed long-time composition law has yet been found, and the original
+subexponential counting goal remains open.
+
+## Previous: retain ECO history or use an implicit interface
 
 **New asymptotic obstruction:** the
 [mass-prefix/ECO quotient](mass-prefix-obstruction.md) has exactly the

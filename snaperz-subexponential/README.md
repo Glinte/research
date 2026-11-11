@@ -3,7 +3,21 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [mass-prefix theorem](mass-prefix-obstruction.md) gives an
+The latest [fibre-readout theorem](fibre-readout-obstruction.md) strengthens
+the ECO obstruction using actual physical trajectories. At retained width
+m and deleted width k, all 2^r binary control words occur among fixed
+completions with the same initial projection and head, where
+r=min(k,m-2). Even the complete observed history leaves every unread bit
+undetermined. A uniform exact predictive profile needs at least r bits;
+bounded-error prediction still needs linear information. An explicit
+catalogue is exponential for a balanced split, but an r-bit packed
+representation evaluates this short excursion in polynomial time. This
+does not exclude an implicit counting algorithm, establish canonical
+entropy, or distinguish the witnesses' full periods. The next target is
+long-time weighted composition with compact hidden data, or a proved
+canonical/aggregate restriction that avoids uniform prediction.
+
+The preceding [mass-prefix theorem](mass-prefix-obstruction.md) gives an
 unconditional exponential obstruction to an explicit memoryless ECO
 interface. Retaining the first m units of mass produces an exact two-choice
 successor relation, but its root-reachable closure contains at least

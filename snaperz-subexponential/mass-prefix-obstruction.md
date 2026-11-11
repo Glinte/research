@@ -12,6 +12,11 @@ The original counting problem remains open. The theorem does not cover
 symbolic state sets, history-sensitive interfaces, or canonical restrictions
 that prevent the quotient from changing its hidden completion at each step.
 
+The subsequent [fibre-readout theorem](fibre-readout-obstruction.md) realizes
+arbitrary decision words using fixed physical completions. It rules out
+sublinear-information uniform predictive profiles even with full observed
+history, while giving a matching compact evaluator for those short excursions.
+
 ## 1. Exact projection and its two successors
 
 For x in C_N and m<=N, let H_i=sum_(j<=i)x_j. Define pi_m(x) by clipping

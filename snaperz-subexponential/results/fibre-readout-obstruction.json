@@ -1,0 +1,688 @@
+{
+  "scope": "uniform predictive information bound; no canonical counting-time lower bound",
+  "exact_entropy_certificate": {
+    "3^39": 4052555153018976267,
+    "2^62": 4611686018427387904,
+    "fixed_length_bits_strictly_greater_than": "r/13"
+  },
+  "exhaustive_readouts": [
+    {
+      "retained": 3,
+      "removed": 1,
+      "physical_width": 4,
+      "readout_steps": 1,
+      "distinct_exact_profiles": 2,
+      "exact_profile_bits_at_least": 1,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 2,
+      "distinct_literal_endpoints": 2,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 2,
+      "literal_physical_gates": 6
+    },
+    {
+      "retained": 4,
+      "removed": 2,
+      "physical_width": 6,
+      "readout_steps": 2,
+      "distinct_exact_profiles": 4,
+      "exact_profile_bits_at_least": 2,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 4,
+      "distinct_literal_endpoints": 4,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 8,
+      "literal_physical_gates": 40
+    },
+    {
+      "retained": 5,
+      "removed": 3,
+      "physical_width": 8,
+      "readout_steps": 3,
+      "distinct_exact_profiles": 8,
+      "exact_profile_bits_at_least": 3,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 8,
+      "distinct_literal_endpoints": 8,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 8,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 3,
+          "observed_histories": 8,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 24,
+      "literal_physical_gates": 168
+    },
+    {
+      "retained": 6,
+      "removed": 4,
+      "physical_width": 10,
+      "readout_steps": 4,
+      "distinct_exact_profiles": 16,
+      "exact_profile_bits_at_least": 4,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 16,
+      "distinct_literal_endpoints": 16,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 16,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 8,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 3,
+          "observed_histories": 8,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 4,
+          "observed_histories": 16,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 64,
+      "literal_physical_gates": 576
+    },
+    {
+      "retained": 7,
+      "removed": 5,
+      "physical_width": 12,
+      "readout_steps": 5,
+      "distinct_exact_profiles": 32,
+      "exact_profile_bits_at_least": 5,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 32,
+      "distinct_literal_endpoints": 32,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 32,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 16,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 8,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 3,
+          "observed_histories": 8,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 4,
+          "observed_histories": 16,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 5,
+          "observed_histories": 32,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 160,
+      "literal_physical_gates": 1760
+    },
+    {
+      "retained": 8,
+      "removed": 6,
+      "physical_width": 14,
+      "readout_steps": 6,
+      "distinct_exact_profiles": 64,
+      "exact_profile_bits_at_least": 6,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 64,
+      "distinct_literal_endpoints": 64,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 64,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 32,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 16,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 3,
+          "observed_histories": 8,
+          "completions_per_history": 8,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 4,
+          "observed_histories": 16,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 5,
+          "observed_histories": 32,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 6,
+          "observed_histories": 64,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 384,
+      "literal_physical_gates": 4992
+    },
+    {
+      "retained": 9,
+      "removed": 7,
+      "physical_width": 16,
+      "readout_steps": 7,
+      "distinct_exact_profiles": 128,
+      "exact_profile_bits_at_least": 7,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 128,
+      "distinct_literal_endpoints": 128,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 128,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 64,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 32,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 3,
+          "observed_histories": 8,
+          "completions_per_history": 16,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 4,
+          "observed_histories": 16,
+          "completions_per_history": 8,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 5,
+          "observed_histories": 32,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 6,
+          "observed_histories": 64,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 7,
+          "observed_histories": 128,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 896,
+      "literal_physical_gates": 13440
+    },
+    {
+      "retained": 10,
+      "removed": 8,
+      "physical_width": 18,
+      "readout_steps": 8,
+      "distinct_exact_profiles": 256,
+      "exact_profile_bits_at_least": 8,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 256,
+      "distinct_literal_endpoints": 256,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 256,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 128,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 64,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 3,
+          "observed_histories": 8,
+          "completions_per_history": 32,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 4,
+          "observed_histories": 16,
+          "completions_per_history": 16,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 5,
+          "observed_histories": 32,
+          "completions_per_history": 8,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 6,
+          "observed_histories": 64,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 7,
+          "observed_histories": 128,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 8,
+          "observed_histories": 256,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 2048,
+      "literal_physical_gates": 34816
+    },
+    {
+      "retained": 11,
+      "removed": 9,
+      "physical_width": 20,
+      "readout_steps": 9,
+      "distinct_exact_profiles": 512,
+      "exact_profile_bits_at_least": 9,
+      "one_third_error_fixed_length_bits_at_least": 1,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 512,
+      "distinct_literal_endpoints": 512,
+      "history_multiplicities": [
+        {
+          "time": 0,
+          "observed_histories": 1,
+          "completions_per_history": 512,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 1,
+          "observed_histories": 2,
+          "completions_per_history": 256,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 2,
+          "observed_histories": 4,
+          "completions_per_history": 128,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 3,
+          "observed_histories": 8,
+          "completions_per_history": 64,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 4,
+          "observed_histories": 16,
+          "completions_per_history": 32,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 5,
+          "observed_histories": 32,
+          "completions_per_history": 16,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 6,
+          "observed_histories": 64,
+          "completions_per_history": 8,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 7,
+          "observed_histories": 128,
+          "completions_per_history": 4,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 8,
+          "observed_histories": 256,
+          "completions_per_history": 2,
+          "both_next_choices_for_every_history": true
+        },
+        {
+          "time": 9,
+          "observed_histories": 512,
+          "completions_per_history": 1,
+          "both_next_choices_for_every_history": false
+        }
+      ],
+      "literal_physical_sweeps": 4608,
+      "literal_physical_gates": 87552
+    }
+  ],
+  "packed_samples": [
+    {
+      "retained": 32,
+      "removed": 30,
+      "physical_width": 62,
+      "readout_steps": 30,
+      "distinct_exact_profiles": 1073741824,
+      "exact_profile_bits_at_least": 30,
+      "one_third_error_fixed_length_bits_at_least": 3,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 1,
+      "packed_code_bit_length": 29,
+      "packed_code_hex": "0x12244891",
+      "initial_state_sha256": "7e1fef2abedf213a3456758af7da841de5da8fc0de0dc2f922940e4800914568",
+      "final_state_sha256": "96b934b997f331800972553f14a5aa499208ec88d8a247b756613fd8e1e06fa9",
+      "observed_history_sha256": "36dda1205d45d05ad83c64fdc254d34875f90f5ef5fe71fc4ca78a49ba9d4327",
+      "literal_physical_sweeps": 30,
+      "literal_physical_gates": 1830,
+      "canonical_all_one_checkpoint_sweeps": 31,
+      "canonical_all_one_checkpoint_gates": 1891,
+      "full_profile_catalogue_built": false
+    },
+    {
+      "retained": 32,
+      "removed": 100,
+      "physical_width": 132,
+      "readout_steps": 30,
+      "distinct_exact_profiles": 1073741824,
+      "exact_profile_bits_at_least": 30,
+      "one_third_error_fixed_length_bits_at_least": 3,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 1,
+      "packed_code_bit_length": 29,
+      "packed_code_hex": "0x12244891",
+      "initial_state_sha256": "2502b9dde93fa006894f35ed87c5ea10990cfe8bd6f99b3410584c1bb05fecb7",
+      "final_state_sha256": "78cede61853101e75648e15a683ea9ac5b633e86374ff3144faa9e438fa21f3b",
+      "observed_history_sha256": "36dda1205d45d05ad83c64fdc254d34875f90f5ef5fe71fc4ca78a49ba9d4327",
+      "literal_physical_sweeps": 30,
+      "literal_physical_gates": 3930,
+      "canonical_all_one_checkpoint_sweeps": 101,
+      "canonical_all_one_checkpoint_gates": 13231,
+      "full_profile_catalogue_built": false
+    },
+    {
+      "retained": 128,
+      "removed": 64,
+      "physical_width": 192,
+      "readout_steps": 64,
+      "distinct_exact_profiles": 18446744073709551616,
+      "exact_profile_bits_at_least": 64,
+      "one_third_error_fixed_length_bits_at_least": 5,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 1,
+      "packed_code_bit_length": 64,
+      "packed_code_hex": "0x9122448912244891",
+      "initial_state_sha256": "d141a6e55c70e2e9b1b073c39fa2a3a9ece149f427e8b1b73ea05e5cd7b8f226",
+      "final_state_sha256": "06ab10c1a645dd84e67204517e50079f3d9f067c3b1b20449e4f5b268991d325",
+      "observed_history_sha256": "0536298c29fc86376981b154887c676960e6d0ab98fd698b6b5f38eeaa58f6b9",
+      "literal_physical_sweeps": 64,
+      "literal_physical_gates": 12224,
+      "canonical_all_one_checkpoint_sweeps": 65,
+      "canonical_all_one_checkpoint_gates": 12415,
+      "full_profile_catalogue_built": false
+    },
+    {
+      "retained": 256,
+      "removed": 254,
+      "physical_width": 510,
+      "readout_steps": 254,
+      "distinct_exact_profiles": 28948022309329048855892746252171976963317496166410141009864396001978282409984,
+      "exact_profile_bits_at_least": 254,
+      "one_third_error_fixed_length_bits_at_least": 20,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 1,
+      "packed_code_bit_length": 253,
+      "packed_code_hex": "0x1224489122448912244891224489122448912244891224489122448912244891",
+      "initial_state_sha256": "7924c2b02c364b47b5ab0beffc44b4b5343fdc5b3a7fb680bf5bfc0b03d26219",
+      "final_state_sha256": "85086eade0c08f3f5052631cba1edb4568c93b1d3e281595ff365c7d5b550323",
+      "observed_history_sha256": "d84990de8d003612d343d4c214e5fa6fb049842920659adf28b57f4f005d6f07",
+      "literal_physical_sweeps": 254,
+      "literal_physical_gates": 129286,
+      "canonical_all_one_checkpoint_sweeps": 255,
+      "canonical_all_one_checkpoint_gates": 129795,
+      "full_profile_catalogue_built": false
+    },
+    {
+      "retained": 1024,
+      "removed": 1022,
+      "physical_width": 2046,
+      "readout_steps": 1022,
+      "distinct_exact_profiles": 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304,
+      "exact_profile_bits_at_least": 1022,
+      "one_third_error_fixed_length_bits_at_least": 79,
+      "scope": "uniform prediction of future projected choices or endpoints, not count-only queries",
+      "enumerated_completions": 1,
+      "packed_code_bit_length": 1020,
+      "packed_code_hex": "0x891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891224489122448912244891",
+      "initial_state_sha256": "2a02a37343b1dd693ea5572cc87101d7fb0f78e5a6c18c4ecd2d678685069375",
+      "final_state_sha256": "90242e6d504747b2f55d51ad677a20341d68cd017a80d5f2fb44d9f096812684",
+      "observed_history_sha256": "d4f686c0f2fb94b7f81d27a38c32701f898e93a0eab905eaab8655f5c335ff90",
+      "literal_physical_sweeps": 1022,
+      "literal_physical_gates": 2089990,
+      "canonical_all_one_checkpoint_sweeps": 1023,
+      "canonical_all_one_checkpoint_gates": 2092035,
+      "full_profile_catalogue_built": false
+    }
+  ],
+  "same_history_different_next_choice": {
+    "left_initial": [
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "right_initial": [
+      5,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "common_history": [
+      [
+        5,
+        [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        4,
+        [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        3,
+        [
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        2,
+        [
+          2,
+          4,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "left_next": [
+      1,
+      [
+        1,
+        5,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "right_next": [
+      1,
+      [
+        1,
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "work": {
+    "literal_physical_readout_sweeps": 9602,
+    "literal_physical_readout_gates": 2380682,
+    "canonical_checkpoint_sweeps": 1475,
+    "canonical_checkpoint_gates": 2249367,
+    "complete_physical_laps_enumerated": 0,
+    "large_width_profile_catalogues_enumerated": 0,
+    "readout_verification": "also compares A/P projected successors and closed formulas at every step"
+  }
+}
