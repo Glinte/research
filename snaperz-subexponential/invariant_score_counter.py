@@ -13,8 +13,9 @@ from robust_root_synthesis import embed_parameters, parameter_count
 
 
 def compile_invariant_score(width, score, clock, max_updates=2000000):
-    if type(width) is not int or width < 1:
-        raise ValueError('positive integer width required')
+    if (type(width) is not int or width < 1 or
+            type(max_updates) is not int or max_updates < 1):
+        raise ValueError('positive integer width and update limit required')
     work = Work(max_updates)
     second = moment(width, score, 2, work)
     terminal = moment(width, score, 2, work, terminal=True)

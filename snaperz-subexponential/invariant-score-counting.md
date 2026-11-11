@@ -147,3 +147,52 @@ Global automaton features, products of local tests, and arbitrary
 nonlinear decoders are outside this exclusion. The small global sector
 feature is an explicit example escaping the cube restriction; it still
 accepts foreign cycles in general.
+
+## 5. Implementation and controls
+
+[invariant_score_counter.py](invariant_score_counter.py) implements the
+second-moment verifier and both rational minimizations, including the
+full affine minimizer space of a singular feasibility Gram matrix.
+Successful synthesis reconstructs both models and independently compiles
+their rational losses and readouts. A positive feasibility minimum or
+minimum clock residual at least one excludes the complete supplied
+family for this certificate. Resource caps give no such conclusion.
+
+A useful positive control uses the uniform sector indicator g, without
+an orbit-derived feature. At width four, take the score family
+
+    s=theta*g+beta*1_[root]+1/5
+
+and the complete unary occupancy clock family. The joint solver obtains
+theta=4/5, beta=0 and the exact clock minimum J=386/425<1. Its readouts are
+
+    Q=158/25,       V=29/25,
+
+so the exact outputs are p_4=6, v_4=1, and T_4=9. The same score has
+Booleanity loss 128/625, failing the fully approximate certificate.
+Its raw sum 38/5 and cubic sum 854/125 both round to incorrect periods.
+This is a positive non-Boolean synthesis control with zero source-orbit
+sweeps. At width six the corresponding zero-offset sector/unary family
+is excluded; this is not an all-width feature construction.
+
+A separate paid control gives Q=62/9 with p=6 and J=8/9. Nearest-integer
+rounding gives seven, demonstrating why the one-sided theorem uses
+flooring. This second control explicitly pays for the canonical source
+orbit and supplies no model-size evidence.
+
+The [saved audit](results/invariant-score-counting.json) includes fifteen
+signed rational and three symbolic compiler comparisons against 201
+literal Catalan comparison states. Two hundred independent permutation
+cases cover 3,638 states, including 69 cases with foreign fixed points;
+105 cases meet the certificate. Forty-four normalized cube projections
+attain the restricted error used in (5). Large-width clock lower bounds
+are computed with exact binomial sums and no orbit enumeration.
+
+```sh
+python invariant_score_audit.py results/invariant-score-counting.json
+python -m unittest test_invariant_score_counter test_local_score_obstruction test_robust_root_isolation test_amplified_potential test_approximate_potential test_potential_counter test_algebraic_membership test_binary_power_rank
+```
+
+All 60 focused tests pass, including non-Boolean synthesis, signed scores,
+strict budget boundaries, affine offsets, singular constraints, empty
+parameter blocks, complete family exclusions, and inconclusive caps.
