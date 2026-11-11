@@ -1,0 +1,264 @@
+{
+  "scope": "Generic oracle-family limitation; finite controls verify adapters and do not prove actual Snaperz hardness.",
+  "literature": {
+    "author": "Richard Cleve",
+    "title": "The query complexity of order-finding",
+    "url": "https://arxiv.org/pdf/quant-ph/9911124",
+    "theorem": "Theorem 2 and its distributional proof"
+  },
+  "exhaustive_small_controls": {
+    "source_states": 8,
+    "catalan_width": 4,
+    "source_arrays_constructed": 6720,
+    "source_array_entries": 53760,
+    "powered_conjugacy_checks": 215040,
+    "supplied_root_periods": [
+      5,
+      7
+    ],
+    "work": {
+      "constructor_power_queries": 26880,
+      "query_power_calls": 248640,
+      "query_member_calls": 53760,
+      "cone_forward_sweeps": 13440,
+      "cone_inverse_sweeps": 13440,
+      "cone_local_gates": 80640
+    },
+    "independent_verification": {
+      "cone_forward_sweeps": 26880,
+      "cone_local_gates": 80640,
+      "source_power_evaluations": 215040,
+      "source_membership_evaluations": 53760
+    }
+  },
+  "supplied_arithmetic_controls": [
+    {
+      "width": 4,
+      "source_label_bits": 3,
+      "source_states": 8,
+      "supplied_source_period": 7,
+      "source_arrays_constructed": 0,
+      "source_oracle": "affine relabelling of an explicitly supplied (N-1)-cycle and one fixed point",
+      "no_snaperz_period_discovered": true,
+      "work": {
+        "constructor_power_queries": 4,
+        "query_power_calls": 31,
+        "query_member_calls": 5,
+        "cone_forward_sweeps": 2,
+        "cone_inverse_sweeps": 2,
+        "cone_local_gates": 12
+      },
+      "independent_verification": {
+        "cone_forward_sweeps": 4,
+        "cone_local_gates": 12,
+        "source_power_evaluations": 25,
+        "source_membership_evaluations": 5
+      }
+    },
+    {
+      "width": 8,
+      "source_label_bits": 9,
+      "source_states": 512,
+      "supplied_source_period": 511,
+      "source_arrays_constructed": 0,
+      "source_oracle": "affine relabelling of an explicitly supplied (N-1)-cycle and one fixed point",
+      "no_snaperz_period_discovered": true,
+      "work": {
+        "constructor_power_queries": 12,
+        "query_power_calls": 39,
+        "query_member_calls": 5,
+        "cone_forward_sweeps": 6,
+        "cone_inverse_sweeps": 6,
+        "cone_local_gates": 84
+      },
+      "independent_verification": {
+        "cone_forward_sweeps": 12,
+        "cone_local_gates": 84,
+        "source_power_evaluations": 25,
+        "source_membership_evaluations": 5
+      }
+    },
+    {
+      "width": 16,
+      "source_label_bits": 24,
+      "source_states": 16777216,
+      "supplied_source_period": 16777215,
+      "source_arrays_constructed": 0,
+      "source_oracle": "affine relabelling of an explicitly supplied (N-1)-cycle and one fixed point",
+      "no_snaperz_period_discovered": true,
+      "work": {
+        "constructor_power_queries": 28,
+        "query_power_calls": 55,
+        "query_member_calls": 5,
+        "cone_forward_sweeps": 14,
+        "cone_inverse_sweeps": 14,
+        "cone_local_gates": 420
+      },
+      "independent_verification": {
+        "cone_forward_sweeps": 28,
+        "cone_local_gates": 420,
+        "source_power_evaluations": 25,
+        "source_membership_evaluations": 5
+      }
+    },
+    {
+      "width": 32,
+      "source_label_bits": 54,
+      "source_states": 18014398509481984,
+      "supplied_source_period": 18014398509481983,
+      "source_arrays_constructed": 0,
+      "source_oracle": "affine relabelling of an explicitly supplied (N-1)-cycle and one fixed point",
+      "no_snaperz_period_discovered": true,
+      "work": {
+        "constructor_power_queries": 60,
+        "query_power_calls": 87,
+        "query_member_calls": 5,
+        "cone_forward_sweeps": 30,
+        "cone_inverse_sweeps": 30,
+        "cone_local_gates": 1860
+      },
+      "independent_verification": {
+        "cone_forward_sweeps": 60,
+        "cone_local_gates": 1860,
+        "source_power_evaluations": 25,
+        "source_membership_evaluations": 5
+      }
+    },
+    {
+      "width": 64,
+      "source_label_bits": 117,
+      "source_states": 166153499473114484112975882535043072,
+      "supplied_source_period": 166153499473114484112975882535043071,
+      "source_arrays_constructed": 0,
+      "source_oracle": "affine relabelling of an explicitly supplied (N-1)-cycle and one fixed point",
+      "no_snaperz_period_discovered": true,
+      "work": {
+        "constructor_power_queries": 124,
+        "query_power_calls": 151,
+        "query_member_calls": 5,
+        "cone_forward_sweeps": 62,
+        "cone_inverse_sweeps": 62,
+        "cone_local_gates": 7812
+      },
+      "independent_verification": {
+        "cone_forward_sweeps": 124,
+        "cone_local_gates": 7812,
+        "source_power_evaluations": 25,
+        "source_membership_evaluations": 5
+      }
+    },
+    {
+      "width": 128,
+      "source_label_bits": 243,
+      "source_states": 14134776518227074636666380005943348126619871175004951664972849610340958208,
+      "supplied_source_period": 14134776518227074636666380005943348126619871175004951664972849610340958207,
+      "source_arrays_constructed": 0,
+      "source_oracle": "affine relabelling of an explicitly supplied (N-1)-cycle and one fixed point",
+      "no_snaperz_period_discovered": true,
+      "work": {
+        "constructor_power_queries": 252,
+        "query_power_calls": 279,
+        "query_member_calls": 5,
+        "cone_forward_sweeps": 126,
+        "cone_inverse_sweeps": 126,
+        "cone_local_gates": 32004
+      },
+      "independent_verification": {
+        "cone_forward_sweeps": 252,
+        "cone_local_gates": 32004,
+        "source_power_evaluations": 25,
+        "source_membership_evaluations": 5
+      }
+    }
+  ],
+  "asymptotic_scales": [
+    {
+      "width": 8,
+      "catalan_states": 1430,
+      "source_label_bits": 9,
+      "source_states": 512,
+      "small_cycle_bound": 64,
+      "root_cone_states": 13,
+      "exponent_bits": 64,
+      "asymptotic_scale_squared": "1",
+      "scope": "scale for an asymptotic Omega theorem, not a finite numerical query lower bound",
+      "illustrative_queries": 0,
+      "coupling_bound_at_illustrative_queries": "1/8"
+    },
+    {
+      "width": 16,
+      "catalan_states": 35357670,
+      "source_label_bits": 24,
+      "source_states": 16777216,
+      "small_cycle_bound": 65536,
+      "root_cone_states": 29,
+      "exponent_bits": 256,
+      "asymptotic_scale_squared": "256",
+      "scope": "scale for an asymptotic Omega theorem, not a finite numerical query lower bound",
+      "illustrative_queries": 1,
+      "coupling_bound_at_illustrative_queries": "33554401/4294959360"
+    },
+    {
+      "width": 32,
+      "catalan_states": 55534064877048198,
+      "source_label_bits": 54,
+      "source_states": 18014398509481984,
+      "small_cycle_bound": 68719476736,
+      "root_cone_states": 61,
+      "exponent_bits": 1024,
+      "asymptotic_scale_squared": "67108864",
+      "scope": "scale for an asymptotic Omega theorem, not a finite numerical query lower bound",
+      "illustrative_queries": 256,
+      "coupling_bound_at_illustrative_queries": "4629700416936869315/4722366482869495005184"
+    },
+    {
+      "width": 64,
+      "catalan_states": 368479169875816659479009042713546950,
+      "source_label_bits": 117,
+      "source_states": 166153499473114484112975882535043072,
+      "small_cycle_bound": 302231454903657293676544,
+      "root_cone_states": 125,
+      "exponent_bits": 4096,
+      "asymptotic_scale_squared": "73786976294838206464",
+      "scope": "scale for an asymptotic Omega theorem, not a finite numerical query lower bound",
+      "illustrative_queries": 134217728,
+      "coupling_bound_at_illustrative_queries": "22300745364684122614650202385624243772587907/91343852333181432387730301897193667419342635008"
+    },
+    {
+      "width": 128,
+      "catalan_states": 44718285453094622775889522153971216184032648852520635911693306722980765510,
+      "source_label_bits": 243,
+      "source_states": 14134776518227074636666380005943348126619871175004951664972849610340958208,
+      "small_cycle_bound": 5846006549323611672814739330865132078623730171904,
+      "root_cone_states": 253,
+      "exponent_bits": 16384,
+      "asymptotic_scale_squared": "356811923176489970264571492362373784095686656",
+      "scope": "scale for an asymptotic Omega theorem, not a finite numerical query lower bound",
+      "illustrative_queries": 147573952589676412928,
+      "coupling_bound_at_illustrative_queries": "2085924839766513752353023161449430311553370015119862068778027691313891402327481731562787045123/34175792574734561318320347298712833833643272357706443605528819372175574471630799350617462798286848"
+    }
+  ],
+  "all_adapter_work": {
+    "constructor_power_queries": 27360,
+    "query_power_calls": 249282,
+    "query_member_calls": 53790,
+    "cone_forward_sweeps": 13680,
+    "cone_inverse_sweeps": 13680,
+    "cone_local_gates": 122832
+  },
+  "all_independent_verification_work": {
+    "cone_forward_sweeps": 27360,
+    "cone_local_gates": 122832,
+    "source_power_evaluations": 215190,
+    "source_membership_evaluations": 53790
+  },
+  "source_sha256": {
+    "oracle_counting.py": "8fba298f01e3eedc79d251c05b90e92815c42cc282dbd4b1d942f47700cf3b8a",
+    "oracle_counting_audit.py": "35b8c9dbe10c8cd0495276efc8f4837b35ded113e3768fb20c935ef727207d35",
+    "test_oracle_counting.py": "c89022e020bf048f8050eda2d663424a82e95731718dda1cfe136a8bfa4c6a3a",
+    "powered-oracle-counting.md": "b31d8667723ac3c520a7f14314ef3d2c99394932a1b0b92c930da2ca8e101cb9",
+    "interval_order.py": "8ecec0eee67bf2ac480f883e3800fac4a654d9b47dd3d13f6b20778726f9cf62",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}

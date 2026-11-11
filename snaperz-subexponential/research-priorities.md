@@ -306,6 +306,27 @@ Do not expand the fixed-prefix catalogue or benchmark larger literal
 exchange orbits. Further work needs a proved special entrance restriction
 or an actual nonliteral evaluator for the retained dynamics.
 
+The [powered-oracle limitation](powered-oracle-counting.md) adds a
+separate requirement to any proposed fast-step primitive. A generic
+classical period finder needs exponentially many queries even with
+arbitrary binary-exponent powers and exact root-orbit membership. The
+proof extends Cleve's distributional order-finding bound: on its nearly
+full root cycles, membership or sound-filter queries reveal extra
+information only on a rare small-cycle label. A polynomial-cost conjugacy
+preserves the actual short forward/backward root cones while transferring
+this bound to a Catalan universe.
+
+This is uniform hardness over an oracle family, not hardness of the
+particular Snaperz map. It gives no lower bound on p_n. Nor does it
+contradict the stopped final-bit reduction: an absorbing first-hit flag
+retains history that ordinary permutation powers do not disclose. A
+known factorized multiple of the period also escapes the generic query
+problem, but its construction must be charged. Future power or membership
+proposals must explain that additional period-discovery mechanism rather
+than assuming fast stepping completes the counter. Keep seeking a
+Snaperz-specific constructor; another refinement of the oracle exponent
+does not supply it.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

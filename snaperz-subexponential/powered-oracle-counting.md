@@ -80,6 +80,11 @@ Q actual power queries. A uniformly successful augmented algorithm would
 therefore contradict the distributional form of (1). This proves the
 same asymptotic lower bound with exact membership available.
 
+This is a bounded-error query bound for an exact output value, not a
+lower bound on approximate orbit size. It also bounds the worst-case
+expected query count of an always-correct randomized algorithm: truncating
+at three times a uniform expectation bound gives a bounded-error procedure.
+
 The argument permits arbitrary sound Boolean filter oracles as well:
 every filter must answer one on the root cycle, while its answers outside
 that cycle may be arbitrary. Simulate their answers by one too. Extra
@@ -188,7 +193,9 @@ per supplied prime factor determine the order. Constructing B and its
 factorization is part of that method's cost. A universal choice such as
 C_n! has exponentially many bits and does not satisfy the target budget.
 
-Finally, countable descriptions, exact aggregation identities, and
+Finally, a readable membership formula may support direct set counting;
+that is stronger than point-query access to the predicate. Countable
+descriptions, exact aggregation identities, and
 Snaperz-specific arithmetic can use information beyond black-box
 membership. The theorem is a reason to require that additional mechanism,
 not a reason to abandon those constructions or to declare the original
@@ -208,3 +215,23 @@ oracle translation, finite coupling calculations, and invalid promises.
 These tests verify the reduction code; they do not replace the
 distributional proof or prove anything about the actual large Snaperz
 periods.
+
+The audit exhausts all 6720 permutations on eight source labels whose
+root lies in a five- or seven-cycle and whose remaining labels form one
+other cycle. Their conjugates have Catalan width four and preserve its
+five-state root cone. It checks every active label at four powers, plus
+the cone and membership translations. The source cycles are explicitly
+constructed controls, and their enumeration is charged.
+
+Additional arithmetic-oracle controls run through Catalan width 128
+without allocating the exponentially large source universe. Their source
+period N-1 is supplied by definition, not discovered. The audit also
+records exact rational coupling bounds at illustrative query budgets;
+these numerical values do not replace the asymptotic lower-bound constant.
+
+Reproduce from this directory:
+
+```sh
+python -m unittest test_oracle_counting
+python oracle_counting_audit.py > results/powered-oracle-counting.json
+```

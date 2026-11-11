@@ -175,6 +175,20 @@ Five tests and a [hashed audit](results/exchange-sweep-embedding.json)
 verify the endpoints, complete internal traces, and readout. This closes
 using E as an assumed easy power primitive; it supplies no acceleration.
 
+The [powered-oracle limitation](powered-oracle-counting.md) separates fast
+stepping from generic period discovery. Cleve's classical order-finding
+lower bound survives exact root-orbit membership and sound false-positive
+filters. A polynomial-cost relabelling also preserves the actual short
+forward/backward Snaperz root cones on a Catalan universe. Thus a generic
+counter needs exp(Omega(n)) queries even when arbitrary powers are granted
+at unit cost with subexponential-bit exponents. This is an oracle-family
+theorem, not a lower bound for the fixed Snaperz rule or its actual p_n.
+A first-hit flag, a useful factorized period multiple, or a specifically
+Snaperz aggregation identity supplies information beyond that interface.
+Five tests and a [hashed audit](results/powered-oracle-counting.json)
+verify the conjugacy and coupling calculations without treating supplied
+large oracle periods as Snaperz discoveries.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.
