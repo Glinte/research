@@ -359,6 +359,18 @@ to (27/4)^(n/4) poly(n), approximately 1.612^n poly(n), including paid
 suffix-cycle discovery. This remains exponential and excludes code
 construction and the number of queries in a complete counter.
 
+The [completion-rotation theorem](completion-rotation.md) connects the
+completion map to monotone circle dynamics. On any erodible ordinary
+orbit, all completion cycles have the same coprime step count q and
+winding w. Their number r satisfies r*w<=b_*, where b_* is the minimum
+number of nonempty balanced prefixes along that orbit. A prime state
+(no proper balanced prefix) forces one completion cycle winding once,
+extending the exact period readout beyond canonical orbits. The new
+prime-source counter verifies the saved foreign width-42 and width-48
+jobs with eleven and five completion steps. All clocks and prime searches
+remain literal paid work. The complete-domain audit checks 475 erodible
+cycles through width twelve, including a winding-three example.
+
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive

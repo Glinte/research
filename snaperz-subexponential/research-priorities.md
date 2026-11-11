@@ -85,6 +85,36 @@ next algorithmic result must compute a nontrivial paired clock or higher
 residue without that replay. More parity controls alone are not the
 next milestone.
 
+## Completed detour: completion rotation and prime-state anchors
+
+The [rotation theorem](completion-rotation.md) identifies completion
+phases with a finite invariant set of a monotone degree-one circle map.
+Every completion cycle on one erodible ordinary orbit has the same
+coprime pair (q,w): q completion steps and w ordinary laps. If r such
+cycles exist and b_* is the minimum number of nonempty balanced prefixes,
+then r*w<=b_*. The proof packs their cyclic erasure markers into the
+available balanced-prefix lengths. Also H(x)<=b(x)*p for each state.
+
+A prime Catalan state has only the full balanced prefix. Its ordinary
+cycle is either entirely silent, or erodible with H(prime)<=p. In the
+latter case it has one completion cycle winding once, and B(prime) is
+already on that cycle. This extends the canonical synchronization
+argument to noncanonical cycles with an explicit prime witness.
+
+The complete-domain audit through width twelve checks all 475 erodible
+cycles among 5496 ordinary cycles. It verifies the lifted marker cycles,
+not only their computed winding ratios, and finds a sharp winding-three
+example at width twelve. Four new tests and the two related suites pass.
+
+The saved width-42 and width-48 foreign jobs have prime witnesses after
+1664 and 70968 sweeps. From those witnesses, the new counter constructs
+completion cycles with eleven and five steps, whose clocks sum to their
+primitive periods 228794 and 540550. Searches and all completion clocks
+are charged; this broadens the proved domain but does not accelerate the
+hard waits. Keep the prime certificate when a future recursive family
+produces foreign erodible states. Constructing clocks, rather than another
+finite winding census, remains the algorithmic target.
+
 ## Preceding lead: a synchronized completion cycle
 
 The [completion-cycle theorem](erasure-completion-counter.md) turns the

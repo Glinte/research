@@ -142,9 +142,77 @@ There is also a width-ten orbit through (1,1,1,1,1,3,0,0,1,1) with period
 sharp case of (1). Thus neither multiple cycles nor higher winding can
 be excluded on the whole erodible domain.
 
+The complete width-twelve audit also finds winding three: the state
+(6,0,0,0,0,0,1,2,0,1,2,0) has ordinary period fourteen and is a completion
+fixed point with erasure clock 42. Its ordinary orbit has b_*=3, again
+attaining (1). This is a finite witness, not an unbounded-winding family.
+
 This refines the domain on which weighted completion cycles give exact
 ordinary periods. It gives no construction of H, no cheap way to find a
 prime state on a supplied orbit, and no subexponential bound for q. The
 saved first-deletion waits remain unresolved. The earlier sixteen-cell
 return experiment already charges its inner work and does not remove
 those waits; it is not repeated as a new shortcut here.
+
+## 5. Charged implementation and verification
+
+[prime_completion_counter.py](prime_completion_counter.py) checks that
+its supplied source is prime, constructs the first completion anchor,
+and follows its completion cycle. A successful seed query certifies the
+erodible side of the dichotomy. All queries share one explicit physical-
+sweep budget. A cap returns neither a period nor a termination conclusion.
+The counter reports the ordinary period and terminal count, with no
+physical pulse formula for a potentially foreign orbit.
+
+The optional prime search performs literal sweeps with a prefix scan at
+each state. It can report a found prime, a full cycle containing none,
+or a budget exit. Search work is additional to the completion counter.
+No claim of a cheap prime-state constructor is made.
+
+Four new tests cover every prime Catalan source through width eight,
+the foreign and silent prime examples, search failure, and budget and
+validation behavior. All sixteen tests pass with the completion-counter
+and paired-erasure suites. The independent scalar gate implementation
+checks their ordinary periods and terminal counts.
+
+The [complete-domain audit](results/completion-rotation.json) enumerates
+all 290,511 Catalan states through width twelve, partitioned into 5,496
+ordinary cycles. Their 475 erodible cycles contain 68,630 states. All
+common-period, coprimality, winding, clock-bound, and prime-anchor claims
+pass. The audit explicitly walks each cyclic marker lift, checking that
+it has wp distinct lifted states, exactly q completions, and disjoint
+marker slots at each ordinary phase. This adds 68,996 marker updates.
+There are 292 erodible cycles containing a prime and 2,289 silent cycles
+containing a prime; both branches of the dichotomy are checked.
+
+The ordinary partition and the separately constructed erasure classifier
+each use 290,511 sweeps and 3,079,518 gates. Prefix scans inspect 3,370,029
+coordinates. Completion successors are obtained from the charged erasure
+clocks, not from an uncharged catalogue.
+
+The saved hard jobs give the following complete counts. Widths 42 and
+48 are not canonical at their own width; the prime theorem supplies the
+one-lap guarantee for them.
+
+| Width | Sweeps to find a prime | Seed completion clock | Completion cycle steps | Ordinary period | Terminal visits |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 50 | 0 | 366482 | 3 | 439822 | 71672 |
+| 42 | 1664 | 71436 | 11 | 228794 | 22386 |
+| 48 | 70968 | 129722 | 5 | 540550 | 390 |
+
+The width-48 completion cycle has clocks 104860, 130140, 104860, 70968,
+129722. These sum to 540550, as independently checked by a fresh scalar
+ordinary lap. Equal clock values are not treated as equal source states.
+
+Across the three controls, prime search costs 72,632 sweeps and 3,403,720
+gates; prefix scans and Catalan validation each inspect 3,476,492
+coordinates. Completion counting adds 1,776,806 sweeps and 83,321,110
+gates. The independent scalar references use 1,209,166 sweeps and
+56,337,682 gates. Thus this implementation broadens the proved domain
+but does not improve runtime over ordinary replay. Source and fixture
+hashes are retained in the audit.
+
+```sh
+python -m unittest test_prime_completion_counter test_erasure_completion_counter test_paired_erasure_clocks
+python completion_rotation_audit.py results/completion-rotation.json
+```
