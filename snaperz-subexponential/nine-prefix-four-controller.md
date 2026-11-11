@@ -103,6 +103,12 @@ acceleration. The remaining task is an exact reduction of the induced
 two-dimensional core map; larger controller tables alone do not supply
 that reduction or a growing-width complexity bound.
 
+The [subsequent subtraction passage](nine-prefix-four-subtraction.md)
+certifies one unbounded first-core family through a two-pair route,
+including its exact clocks and terminal parity. In explicit source and
+target coordinates, its endpoint is a modular Fibonacci matrix up to
+common sign. Closure under subsequent section transitions remains open.
+
 ```sh
 python nine_prefix_four_audit.py
 python -m unittest test_nine_prefix_four -q

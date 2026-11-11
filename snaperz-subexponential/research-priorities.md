@@ -353,7 +353,56 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
-## Constructive continuation: complete eight-cell prefix periods
+## Current continuation: a weighted subtraction passage with modular coordinates
+
+The [nine-cell controller](nine-prefix-four-controller.md) has 63 exact
+unbounded modes. Thirty-five lifted routes have zero drift, sixteen move
+along one coordinate pair and twelve move along two pairs simultaneously.
+Every lifted lap has at most twenty H returns. Taking the minimum of the
+competing exit bounds gives exact first visits and positive returns to
+the core with two coordinates below seventeen, in polynomial bit time.
+The audit checks 5103 ordinary passages and all binary modes. This alone
+does not accelerate canonical counting: canonical suffix mass is below
+the chosen core threshold.
+
+The substantive new ingredient is the [exact subtraction passage](nine-prefix-four-subtraction.md).
+For X(u,v,b)=(4u+2,b,4v+1,6,13), u,v>=9,b>=35, its positive first core
+return ends in the section with last coordinates (2,14). Put
+
+    (r,s,t)=(4u,4v-2,b-33).
+
+After fixed target-coordinate shifts, the endpoint is (r+t,s-r,r) if
+r<s and (s,r-s,s+t) if r>s. The entrance, maximal translated laps,
+first final-boundary visit, ordinary clock and terminal count are all
+certified on unbounded domains. Terminal parity is exactly [u>=v].
+
+At fixed total mass M, set N=M-61 and (x,y)=(r,r+s). Both branches become
+the single modular matrix B=[-1,1;1,0], up to common negation selecting
+the ordered positive representative. B^2 is the inverse of the usual
+Arnold cat-map matrix. This transports gcd(N,x,y) and the quadratic
+form x^2+xy-y^2 with a sign change modulo N. These are identities between
+specified source and target charts, not global Snaperz invariants or a
+whole-orbit conjugacy. The audit has 432 ordinary first-return controls,
+7600 algebraic triple controls and five enormous binary cases.
+
+The immediate next target is closure under further section transitions,
+including their weights. Two bounded probes return to the X section
+after 102 core returns and have update
+
+    (u,v,b) -> (u,v-u-2,b+4u+8).
+
+They start at (100,153,499) and (1000,1531,4999). This is evidence for
+an unbounded branch to certify, not a proved uniform formula. The probe
+from (100,28,499) has no X-section return within 1000 core returns; no
+nonreturn conclusion follows. Require a certificate for the 102-return
+branch and a treatment of its complementary branches before using matrix
+powers or Euclidean acceleration to count a whole cycle.
+
+This avoids merely enlarging the interval tables: it identifies an exact
+two-dimensional arithmetic transition with all required readouts. Its
+canonical reachability and growing-width consequences remain unresolved.
+
+## Previous constructive step: complete eight-cell prefix periods
 
 The [all-width H adapter](prefix-four-return.md) is proved and implemented.
 On positive suffixes its map is G=E P^7 A^5, conjugate through E to the

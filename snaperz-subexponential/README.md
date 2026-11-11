@@ -106,7 +106,18 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
-The [eight-cell prefix counter](eight-prefix-four-interval.md) now computes
+The [nine-cell subtraction passage](nine-prefix-four-subtraction.md)
+gives an exact long first-core return with both endpoint branches,
+elapsed clock and terminal parity. In shifted coordinates its endpoint
+is the modular matrix [-1,1;1,0] up to a common sign; the square is the
+inverse of the usual Arnold cat-map matrix. It transports a gcd and
+a quadratic congruence between two specified sections. This is one
+certified passage, with 432 ordinary return controls, not a whole-orbit
+conjugacy. The next target is closure of these weighted section maps.
+The underlying [nine-cell controller](nine-prefix-four-controller.md)
+handles 63 modes, including twelve with competing two-pair translations.
+
+The [eight-cell prefix counter](eight-prefix-four-interval.md) computes
 complete primitive periods and terminal-one counts from (1,1,1,1,a,b,c,d)
 for every nonnegative suffix, in polynomial bit cost in binary mass.
 The [controller](eight-prefix-four-controller.md) reduces the problem to
