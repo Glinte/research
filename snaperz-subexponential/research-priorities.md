@@ -16,12 +16,45 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest construction: full completion queries on supplied particle pumps
+## Latest detour: complete period-21 normal form and synchronizing prefixes
+
+The [all-width classification](period21-normal-form.md) closes the existing
+period-21 branch. Its complete 48,560-frontier graph has only 156 successful
+vertices, with a single unit 21-edge loop. Every nontrivial erodible state
+fixed by A^21 lies on one of 66 bounded exceptional cycles or has a unique
+particle description B W^k C_j and phase, where |B|=10, |W|=21 and there
+are 92 endings C_j. Counts repeat every 21 widths for n>=35, sharply,
+and at most 252 states occur at any width. Exact path decomposition,
+not extrapolation, proves the statement at all widths.
+
+All endings reset to phase eight; each repeated block then costs 63
+sweeps, and the head costs 26. Thus H_j,k(t)=d_j(t)+63k+26, with ordinary
+completion endpoint phase thirteen. Terminal visits increase by 3v_j
+per repetition. All exceptional cycles have constant completion phase
+too. Three synchronizing left prefixes, of lengths seven, nine and nine,
+give smaller certificates for this image collapse. This is a concrete
+connection to weighted reset maps in synchronizing automata.
+
+Twenty-five related tests, 7,184 independent completion queries, and
+11,531 distinct decoded states through width 140 pass. Counts and all
+42 compressed completions at width 14+21*10^100 work without expansion.
+The full graph and certificate construction are paid separately.
+
+Retain this as a completed mathematical detour rather than extending
+the period catalogue. A useful structural question is how to construct
+short synchronizing contact descriptions without first computing the
+full temporal history, while retaining the weights needed for clocks.
+The principal canonical question still requires a transformation that
+changes profile shape or temporal clock. Literal canonical particle
+pumping remains excluded; the original goal remains active and unmet.
+
+## Previous construction: full completion queries on supplied particle pumps
 
 The [particle-pump compiler](particle-pump-completion.md) closes the full
-completion interface on any certified word B W^k. It computes the ordinary
+completion interface on any certified word B W^k C, including a fixed
+right context. It computes the ordinary
 endpoint A^H(x)x, elapsed erasure clock H(x), and post-sweep terminal visits
-and parity. Compilation pays O(p(|B|+|W|)) table work. A query follows at
+and parity. Compilation pays O(p(|B|+|W|+|C|)) table work. A query follows at
 most 2p edges of the loop's weighted phase function, then skips its cycle
 arithmetically. The endpoint is an exact compressed particle description,
 with at most 1+floor(p/2) lookups per occupancy and linear-width decoding.

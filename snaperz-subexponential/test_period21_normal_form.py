@@ -62,11 +62,24 @@ class NormalFormTests(unittest.TestCase):
             point = cat.unrank(width, rank)
             result = cat.completion(point)
             self.assertEqual(cat.width(result['endpoint']), width)
-            self.assertLessEqual(result['work']['weighted_transitions'], 42)
+            self.assertEqual(result['work']['affine_clock_terms'], 3)
             for i in (0, 9, width - 10, width - 1):
                 self.assertGreaterEqual(cat.coordinate(point, i), 0)
             with self.assertRaises(PumpLimit):
                 cat.materialize(point)
+
+    def test_affine_clock_against_general_weighted_compiler(self):
+        cat = self.cat
+        self.assertEqual((cat.reset_phase, cat.loop_clock, cat.head_clock), (8, 63, 26))
+        for i, pump in enumerate(cat.pumps):
+            for k in (0, 1, 10**100):
+                for phase in range(21):
+                    actual = cat.completion(cat.point('pump', i, k, phase))
+                    expected = pump.completion(pump.point(k, phase))
+                    self.assertEqual(actual['elapsed'], expected['elapsed'])
+                    self.assertEqual(actual['terminal_visits'], expected['terminal_visits'])
+                    self.assertEqual(actual['endpoint'].phase, expected['endpoint'].phase)
+                    self.assertEqual(actual['endpoint'].phase, 13)
 
     def test_boundaries_and_incomplete_graph(self):
         cat = self.cat

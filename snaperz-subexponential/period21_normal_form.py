@@ -98,6 +98,15 @@ class Catalogue:
         self.pumps = tuple(ParticlePump(self.head, self.block,
                                        tail=self._transport(path, self.head_path[-1], offset)[0])
                            for path in self.tails)
+        tail_images = {phase for pump in self.pumps for phase in pump.tail_successor}
+        if len(tail_images) != 1:
+            raise ValueError('the common tail-reset phase was lost')
+        self.reset_phase = tail_images.pop()
+        first = self.pumps[0]
+        if first.block_successor[self.reset_phase] != self.reset_phase:
+            raise ValueError('the loop does not preserve the tail-reset phase')
+        self.loop_clock = first.block_delays[self.reset_phase]
+        self.head_clock = first.head_clocks[self.reset_phase]
         self.compilation_work = Counter()
         for pump in self.pumps:
             self.compilation_work.update(pump.work)
@@ -218,9 +227,10 @@ class Catalogue:
         self.width(point)
         if point.kind == 'pump':
             pump = self.pumps[point.index]
-            result = pump.completion(pump.point(point.repetitions, point.phase))
-            result['endpoint'] = self.point('pump', point.index, point.repetitions,
-                                            result['endpoint'].phase)
+            elapsed = (pump.tail_delays[point.phase % 21]
+                       + self.loop_clock * point.repetitions + self.head_clock)
+            result = self.power(point, elapsed)
+            result['work'] = dict(affine_clock_terms=3, output_integer_bits=elapsed.bit_length())
             return result
         elapsed, probes = 0, 0
         profiles = () if point.kind == 'empty' else self.finite_profiles[point.index]

@@ -3,7 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [particle-pump completion compiler](particle-pump-completion.md)
+The latest [period-21 classification](period21-normal-form.md) describes
+every erodible state fixed by 21 sweeps at every width. Apart from 66
+bounded exceptional cycles and the singleton, there is one ten-particle
+prefix, one repeatable 21-particle block, and 92 possible endings. State
+counts repeat every 21 widths from width 35 onward and never exceed 252.
+Every added block costs exactly 63 erasure sweeps; completion endpoints,
+clocks and terminal parity have exact compressed queries. Three short
+synchronizing prefixes explain the one-state completion image on every
+21-cycle. The proof uses a complete graph reconstruction, and 25 related
+tests plus 7,184 independent completion queries pass. This is a complete
+fixed-period detour; the canonical counting objective remains open.
+
+The preceding [particle-pump completion compiler](particle-pump-completion.md)
 closes endpoint, clock and terminal parity on any supplied repeating
 particle certificate. A query iterates a finite weighted phase map and
 returns an exact compressed ordinary endpoint, with coordinate access

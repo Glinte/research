@@ -22,6 +22,39 @@ def audit():
     assert (len(cat.head), len(cat.block), len(cat.tails), len(cat.finite_paths)) == (10, 21, 92, 67)
     assert max(map(len, cat.finite_paths)) == 38
     assert min(map(len, cat.tails)) == 4 and max(map(len, cat.tails)) == 49
+    assert (cat.reset_phase, cat.loop_clock, cat.head_clock) == (8, 63, 26)
+    first = cat.pumps[0]
+    assert first.block_successor == (8,) * 21
+    assert first.block_delays == tuple(71 - t + 21 * (t >= 10) for t in range(21))
+    assert first.head_clocks == tuple(34 - t + 21 * (t >= 10) for t in range(21))
+    assert all(pump.tail_successor == (8,) * 21 for pump in cat.pumps)
+    finite_images = Counter()
+    reset_prefixes = {}
+
+    def contact_image(profiles):
+        image = list(range(21))
+        for height, _ in reversed(profiles):
+            image = [(t + next(d for d in range(1, 22) if height[(t + d) % 21] == 1)) % 21
+                     for t in image]
+        return set(image)
+
+    for i, path in enumerate(cat.finite_paths):
+        if len(path) > 1:
+            image = tuple(sorted({cat.completion(cat.point('finite', i, 0, t))['endpoint'].phase
+                                  for t in range(21)}))
+            finite_images[image] += 1
+            profiles = cat.finite_profiles[i]
+            length = next(m for m in range(1, len(path) + 1)
+                          if len(contact_image(profiles[:m])) == 1)
+            reset_prefixes[path[:length]] = image[0]
+    assert finite_images == {(8,): 33, (13,): 33}
+    assert len(reset_prefixes) == 3
+    assert sorted((len(path), phase) for path, phase in reset_prefixes.items()) == [(7, 13), (9, 8), (9, 8)]
+    assert cat.head_path[:7] in reset_prefixes
+    assert [len(contact_image(cat.head[:m])) for m in range(1, 8)] == [21, 8, 4, 3, 3, 2, 1]
+    assert contact_image(cat.block[:4]) == {8}
+    winding_counts = Counter(cat.completion(cat.point('pump', i, 0, 13))['elapsed'] // 21
+                             for i in range(92))
     # Every nontrivial successful path crosses the one 21-way phase edge.
     phase_source, phase_target, _ = data['global_phase_edge']
     assert phase_source == 0 and cat.head_path[:2] == (0, phase_target)
@@ -88,7 +121,7 @@ def audit():
     for rank in range(cat.count(huge_width)):
         point = cat.unrank(huge_width, rank)
         result = cat.completion(point)
-        assert result['work']['weighted_transitions'] <= 42
+        assert result['work']['affine_clock_terms'] == 3
         assert cat.width(result['endpoint']) == huge_width
         if rank == 0:
             huge.append(dict(width=huge_width, count=cat.count(huge_width), rank=rank,
@@ -103,6 +136,15 @@ def audit():
                      pump_compilation_work=dict(cat.compilation_work),
                      finite_primitive_cycles=66, unbounded_families=92,
                      finite_max_width=38, pump_seed_width_range=[14, 59],
+                     completion_reset_phase=8, loop_erasure_clock=63, head_erasure_clock=26,
+                     loop_phase_map=list(first.block_successor), loop_clock=list(first.block_delays),
+                     head_clock=list(first.head_clocks),
+                     finite_completion_images=[dict(phase=image[0], cycles=number)
+                                               for image, number in sorted(finite_images.items())],
+                     synchronizing_prefixes=[dict(path=path, completion_phase=phase)
+                                             for path, phase in sorted(reset_prefixes.items())],
+                     common_head_prefix_image_sizes=[21, 8, 4, 3, 3, 2, 1],
+                     pump_base_winding_counts=dict(sorted(winding_counts.items())),
                      counts_through_width_140=counts,
                      eventual_cycle_counts_by_width_mod_21=residues,
                      periodic_from_width=35, last_failure=[34, 126, 55, 84],

@@ -48,6 +48,149 @@
     14,
     59
   ],
+  "completion_reset_phase": 8,
+  "loop_erasure_clock": 63,
+  "head_erasure_clock": 26,
+  "loop_phase_map": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "loop_clock": [
+    71,
+    70,
+    69,
+    68,
+    67,
+    66,
+    65,
+    64,
+    63,
+    62,
+    82,
+    81,
+    80,
+    79,
+    78,
+    77,
+    76,
+    75,
+    74,
+    73,
+    72
+  ],
+  "head_clock": [
+    34,
+    33,
+    32,
+    31,
+    30,
+    29,
+    28,
+    27,
+    26,
+    25,
+    45,
+    44,
+    43,
+    42,
+    41,
+    40,
+    39,
+    38,
+    37,
+    36,
+    35
+  ],
+  "finite_completion_images": [
+    {
+      "phase": 8,
+      "cycles": 33
+    },
+    {
+      "phase": 13,
+      "cycles": 33
+    }
+  ],
+  "synchronizing_prefixes": [
+    {
+      "path": [
+        0,
+        1125,
+        1642,
+        1948,
+        2046,
+        2117,
+        2157,
+        2253,
+        3049
+      ],
+      "completion_phase": 8
+    },
+    {
+      "path": [
+        0,
+        1125,
+        1642,
+        1948,
+        2046,
+        2117,
+        2157,
+        2253,
+        3051
+      ],
+      "completion_phase": 8
+    },
+    {
+      "path": [
+        0,
+        1125,
+        1642,
+        1948,
+        2059,
+        2135,
+        2168
+      ],
+      "completion_phase": 13
+    }
+  ],
+  "common_head_prefix_image_sizes": [
+    21,
+    8,
+    4,
+    3,
+    3,
+    2,
+    1
+  ],
+  "pump_base_winding_counts": {
+    "2": 6,
+    "3": 5,
+    "4": 16,
+    "5": 1,
+    "6": 18,
+    "7": 24,
+    "8": 19,
+    "9": 3
+  },
   "counts_through_width_140": [
     1,
     1,
@@ -241,8 +384,7 @@
   },
   "completion_query_work": {
     "finite_contact_probes": 120625,
-    "phase_function_entries": 243432,
-    "weighted_transitions": 3864,
+    "affine_clock_terms": 17388,
     "output_integer_bits": 46414
   },
   "huge_queries_checked": 42,
@@ -266,8 +408,7 @@
     "terminal_visits": 180000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011,
     "terminal_parity": 1,
     "work": {
-      "phase_function_entries": 42,
-      "weighted_transitions": 1,
+      "affine_clock_terms": 3,
       "output_integer_bits": 339
     },
     "first_ten": [
@@ -302,9 +443,9 @@
     "no canonical-period construction or subexponential counter"
   ],
   "source_sha256": {
-    "period21_normal_form.py": "f535654db0c9ecc0f75067b55eaad19ea32190bc4479672083ac0654a55d99f6",
-    "period21_normal_form_audit.py": "208ec0118c06f4a66eb63418dadef73505f7e78d09288cd7fe8b7d8f72a20c1f",
-    "test_period21_normal_form.py": "532c6c8a4494ecd727a65ee4a7c9e463c96a9f49467a2b938743d527e88b0a43",
+    "period21_normal_form.py": "9be293dade0e1f3caced7cd6a3cec8d1faebc0eb9d9879f1cc4520802affb67a",
+    "period21_normal_form_audit.py": "3cdb701d1c740bf85303a1b1ef8571bfc8f5fcbe1b4f8537b6b52fd294e53356",
+    "test_period21_normal_form.py": "ca795227cc07255c1ad394259650242f7a7fe5d21bb3dec799ee50d5e75a5fa6",
     "single_loop_transfer.py": "6e16770b8359357d53f027ba04223d34f80a7574040f29df6e1c0659af32ecfa",
     "test_single_loop_transfer.py": "cf18743e47a1d7054c60c98319cf4e54c1a51645ba37d64c8f34bf6442f3705f",
     "particle_contact_transfer.py": "1fbe0767acc4de1f70354bc12bdd05d47a650e6b3ba3dcb36dd476b15132f178",
