@@ -1,0 +1,1489 @@
+{
+  "local_certificate": {
+    "kickoff_sweeps": 24,
+    "front_block_sweeps": 6,
+    "driver_period": 18,
+    "receiver_scattering_sweeps": 108,
+    "new_receiver_period": 6,
+    "absorption_sweeps": 12,
+    "packet_transport": {
+      "nonnegative_parameters": 2,
+      "affine_gates_checked": 360,
+      "elapsed_sweeps": 30,
+      "parameter_samples_used": 0
+    },
+    "work": {
+      "scalar_local_gates": 5592
+    }
+  },
+  "lengths": [
+    {
+      "delay_length": 24,
+      "width": 106,
+      "elapsed_sweeps": 144,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          136,
+          -6
+        ],
+        [
+          142,
+          -8
+        ]
+      ],
+      "milestone_sha256": "78aaff1957db39d8944e0a9ea7f980eebaeeb5247f4e6f9d81fcd7b423b0d024",
+      "work": {
+        "milestone_output_coordinates": 636,
+        "initial_output_coordinates": 106,
+        "milestone_comparisons": 4,
+        "sector_state_checks": 145,
+        "scalar_source_sweeps": 144,
+        "scalar_source_gates": 15120,
+        "prefix_flux_verification_gates": 1200
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 106
+    },
+    {
+      "delay_length": 30,
+      "width": 130,
+      "elapsed_sweeps": 180,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          172,
+          -6
+        ],
+        [
+          178,
+          -8
+        ]
+      ],
+      "milestone_sha256": "7794284656fa911ab03eba4654cafae776e80e3d9e889f8ae1b47b9012daf2d2",
+      "work": {
+        "milestone_output_coordinates": 780,
+        "initial_output_coordinates": 130,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 181,
+        "scalar_source_sweeps": 180,
+        "scalar_source_gates": 23220,
+        "prefix_flux_verification_gates": 1560
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 130
+    },
+    {
+      "delay_length": 36,
+      "width": 154,
+      "elapsed_sweeps": 216,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          208,
+          -6
+        ],
+        [
+          214,
+          -8
+        ]
+      ],
+      "milestone_sha256": "fb481219ed1ed44793601a9fe58c582603494432e196a640aea6d2627b47aabd",
+      "work": {
+        "milestone_output_coordinates": 924,
+        "initial_output_coordinates": 154,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 217,
+        "scalar_source_sweeps": 216,
+        "scalar_source_gates": 33048,
+        "prefix_flux_verification_gates": 1920
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 154
+    },
+    {
+      "delay_length": 42,
+      "width": 178,
+      "elapsed_sweeps": 252,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          244,
+          -6
+        ],
+        [
+          250,
+          -8
+        ]
+      ],
+      "milestone_sha256": "0612527d075c4c10080755a15d72548c3ff1d22a4ca776040c67acebb21773f2",
+      "work": {
+        "milestone_output_coordinates": 1068,
+        "initial_output_coordinates": 178,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 253,
+        "scalar_source_sweeps": 252,
+        "scalar_source_gates": 44604,
+        "prefix_flux_verification_gates": 2280
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 178
+    },
+    {
+      "delay_length": 48,
+      "width": 202,
+      "elapsed_sweeps": 288,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          280,
+          -6
+        ],
+        [
+          286,
+          -8
+        ]
+      ],
+      "milestone_sha256": "44e6e39ebfa5d0f2a1c54b0c1f3240493e4fb95ca1bb7b54103d16f0d9836a3c",
+      "work": {
+        "milestone_output_coordinates": 1212,
+        "initial_output_coordinates": 202,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 289,
+        "scalar_source_sweeps": 288,
+        "scalar_source_gates": 57888,
+        "prefix_flux_verification_gates": 2640
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 202
+    },
+    {
+      "delay_length": 54,
+      "width": 226,
+      "elapsed_sweeps": 324,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          316,
+          -6
+        ],
+        [
+          322,
+          -8
+        ]
+      ],
+      "milestone_sha256": "2e5fdc259adcb8571d5870d2ebe5f53dc4a02f1a727bffd5d4b627aaea223d0e",
+      "work": {
+        "milestone_output_coordinates": 1356,
+        "initial_output_coordinates": 226,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 325,
+        "scalar_source_sweeps": 324,
+        "scalar_source_gates": 72900,
+        "prefix_flux_verification_gates": 3000
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 226
+    },
+    {
+      "delay_length": 60,
+      "width": 250,
+      "elapsed_sweeps": 360,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          352,
+          -6
+        ],
+        [
+          358,
+          -8
+        ]
+      ],
+      "milestone_sha256": "4dd59121ced5dd1e5da3e347396caab4633cec9b328adda4ddb9ad50e4565aa6",
+      "work": {
+        "milestone_output_coordinates": 1500,
+        "initial_output_coordinates": 250,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 361,
+        "scalar_source_sweeps": 360,
+        "scalar_source_gates": 89640,
+        "prefix_flux_verification_gates": 3360
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 250
+    },
+    {
+      "delay_length": 66,
+      "width": 274,
+      "elapsed_sweeps": 396,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          388,
+          -6
+        ],
+        [
+          394,
+          -8
+        ]
+      ],
+      "milestone_sha256": "b434d5e6e3e0a6cdfd90b31657c1ee6b8aefedbbaa0ebd535d05a137973f91cb",
+      "work": {
+        "milestone_output_coordinates": 1644,
+        "initial_output_coordinates": 274,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 397,
+        "scalar_source_sweeps": 396,
+        "scalar_source_gates": 108108,
+        "prefix_flux_verification_gates": 3720
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 274
+    },
+    {
+      "delay_length": 72,
+      "width": 298,
+      "elapsed_sweeps": 432,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          424,
+          -6
+        ],
+        [
+          430,
+          -8
+        ]
+      ],
+      "milestone_sha256": "a1ef0701e3c807884d8f8e5ec3f2f6d5b6eb74b7d2b24bbd10b3f6c3a4cb314a",
+      "work": {
+        "milestone_output_coordinates": 1788,
+        "initial_output_coordinates": 298,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 433,
+        "scalar_source_sweeps": 432,
+        "scalar_source_gates": 128304,
+        "prefix_flux_verification_gates": 4080
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 298
+    },
+    {
+      "delay_length": 78,
+      "width": 322,
+      "elapsed_sweeps": 468,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          460,
+          -6
+        ],
+        [
+          466,
+          -8
+        ]
+      ],
+      "milestone_sha256": "4475a382513d9fd9962d2b80bab6717a67de629f9ccf662a6cd82893ea797b19",
+      "work": {
+        "milestone_output_coordinates": 1932,
+        "initial_output_coordinates": 322,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 469,
+        "scalar_source_sweeps": 468,
+        "scalar_source_gates": 150228,
+        "prefix_flux_verification_gates": 4440
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 322
+    },
+    {
+      "delay_length": 84,
+      "width": 346,
+      "elapsed_sweeps": 504,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          496,
+          -6
+        ],
+        [
+          502,
+          -8
+        ]
+      ],
+      "milestone_sha256": "7573002f9d34c54a42c1157dd6d2472b1b956511109b5d2fb1369cbbb96116a3",
+      "work": {
+        "milestone_output_coordinates": 2076,
+        "initial_output_coordinates": 346,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 505,
+        "scalar_source_sweeps": 504,
+        "scalar_source_gates": 173880,
+        "prefix_flux_verification_gates": 4800
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 346
+    },
+    {
+      "delay_length": 90,
+      "width": 370,
+      "elapsed_sweeps": 540,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          532,
+          -6
+        ],
+        [
+          538,
+          -8
+        ]
+      ],
+      "milestone_sha256": "a2e66f24bc9f3da494582f839ae9c3b2aaea16a452be3ade93154ae3d8d51a96",
+      "work": {
+        "milestone_output_coordinates": 2220,
+        "initial_output_coordinates": 370,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 541,
+        "scalar_source_sweeps": 540,
+        "scalar_source_gates": 199260,
+        "prefix_flux_verification_gates": 5160
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 370
+    },
+    {
+      "delay_length": 96,
+      "width": 394,
+      "elapsed_sweeps": 576,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          568,
+          -6
+        ],
+        [
+          574,
+          -8
+        ]
+      ],
+      "milestone_sha256": "d75a27e892d1ad6a3149b72924541ee66a7be7ef3d0992b419980687f5d53cac",
+      "work": {
+        "milestone_output_coordinates": 2364,
+        "initial_output_coordinates": 394,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 577,
+        "scalar_source_sweeps": 576,
+        "scalar_source_gates": 226368,
+        "prefix_flux_verification_gates": 5520
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 394
+    },
+    {
+      "delay_length": 102,
+      "width": 418,
+      "elapsed_sweeps": 612,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          604,
+          -6
+        ],
+        [
+          610,
+          -8
+        ]
+      ],
+      "milestone_sha256": "b919e918874d0e80ba5669209806402fa67c201fcaa303a289fcbdccfa82ac4e",
+      "work": {
+        "milestone_output_coordinates": 2508,
+        "initial_output_coordinates": 418,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 613,
+        "scalar_source_sweeps": 612,
+        "scalar_source_gates": 255204,
+        "prefix_flux_verification_gates": 5880
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 418
+    },
+    {
+      "delay_length": 108,
+      "width": 442,
+      "elapsed_sweeps": 648,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          640,
+          -6
+        ],
+        [
+          646,
+          -8
+        ]
+      ],
+      "milestone_sha256": "47de06ee39f4db69c242c2b5a94db42a1d1999a342321372d011b746d67fbf8b",
+      "work": {
+        "milestone_output_coordinates": 2652,
+        "initial_output_coordinates": 442,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 649,
+        "scalar_source_sweeps": 648,
+        "scalar_source_gates": 285768,
+        "prefix_flux_verification_gates": 6240
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 442
+    },
+    {
+      "delay_length": 114,
+      "width": 466,
+      "elapsed_sweeps": 684,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          676,
+          -6
+        ],
+        [
+          682,
+          -8
+        ]
+      ],
+      "milestone_sha256": "a19bc89341919f0d4c44bd7d36e44450eb91838575816aca41c8bf8963eccd0e",
+      "work": {
+        "milestone_output_coordinates": 2796,
+        "initial_output_coordinates": 466,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 685,
+        "scalar_source_sweeps": 684,
+        "scalar_source_gates": 318060,
+        "prefix_flux_verification_gates": 6600
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 466
+    },
+    {
+      "delay_length": 120,
+      "width": 490,
+      "elapsed_sweeps": 720,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          712,
+          -6
+        ],
+        [
+          718,
+          -8
+        ]
+      ],
+      "milestone_sha256": "c30d5ca6914bbfa8badafbc0ae1de2edc42222e56af01f8fd88a6d24c936e754",
+      "work": {
+        "milestone_output_coordinates": 2940,
+        "initial_output_coordinates": 490,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 721,
+        "scalar_source_sweeps": 720,
+        "scalar_source_gates": 352080,
+        "prefix_flux_verification_gates": 6960
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 490
+    },
+    {
+      "delay_length": 126,
+      "width": 514,
+      "elapsed_sweeps": 756,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          748,
+          -6
+        ],
+        [
+          754,
+          -8
+        ]
+      ],
+      "milestone_sha256": "57d6398fbf656fb689566dd9ee1abfddfd129044c2dfd51cf1850c06cb8b9a5e",
+      "work": {
+        "milestone_output_coordinates": 3084,
+        "initial_output_coordinates": 514,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 757,
+        "scalar_source_sweeps": 756,
+        "scalar_source_gates": 387828,
+        "prefix_flux_verification_gates": 7320
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 514
+    },
+    {
+      "delay_length": 132,
+      "width": 538,
+      "elapsed_sweeps": 792,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          784,
+          -6
+        ],
+        [
+          790,
+          -8
+        ]
+      ],
+      "milestone_sha256": "94a6f722c29866862c53de601f1a088d9f88cca66e70229db85606ece5ef7196",
+      "work": {
+        "milestone_output_coordinates": 3228,
+        "initial_output_coordinates": 538,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 793,
+        "scalar_source_sweeps": 792,
+        "scalar_source_gates": 425304,
+        "prefix_flux_verification_gates": 7680
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 538
+    },
+    {
+      "delay_length": 138,
+      "width": 562,
+      "elapsed_sweeps": 828,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          820,
+          -6
+        ],
+        [
+          826,
+          -8
+        ]
+      ],
+      "milestone_sha256": "c38207e75fe8cdb90a2174399a7f2967675ebc6c53c3fa465953baa47886407b",
+      "work": {
+        "milestone_output_coordinates": 3372,
+        "initial_output_coordinates": 562,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 829,
+        "scalar_source_sweeps": 828,
+        "scalar_source_gates": 464508,
+        "prefix_flux_verification_gates": 8040
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 562
+    },
+    {
+      "delay_length": 144,
+      "width": 586,
+      "elapsed_sweeps": 864,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          856,
+          -6
+        ],
+        [
+          862,
+          -8
+        ]
+      ],
+      "milestone_sha256": "1b7d97a69bc8d089b9d07c8be68e1b0917e69684682a962d5b4c50880149ab0d",
+      "work": {
+        "milestone_output_coordinates": 3516,
+        "initial_output_coordinates": 586,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 865,
+        "scalar_source_sweeps": 864,
+        "scalar_source_gates": 505440,
+        "prefix_flux_verification_gates": 8400
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 586
+    },
+    {
+      "delay_length": 150,
+      "width": 610,
+      "elapsed_sweeps": 900,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          892,
+          -6
+        ],
+        [
+          898,
+          -8
+        ]
+      ],
+      "milestone_sha256": "5491549f4f931226172a9d18210224916e3edf0fc21f5cee4af4881050fc4364",
+      "work": {
+        "milestone_output_coordinates": 3660,
+        "initial_output_coordinates": 610,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 901,
+        "scalar_source_sweeps": 900,
+        "scalar_source_gates": 548100,
+        "prefix_flux_verification_gates": 8760
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 610
+    },
+    {
+      "delay_length": 156,
+      "width": 634,
+      "elapsed_sweeps": 936,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          928,
+          -6
+        ],
+        [
+          934,
+          -8
+        ]
+      ],
+      "milestone_sha256": "668a3954a0b4fec881d269b60d99447722a1de606d0aa1fd1eda67e60c475087",
+      "work": {
+        "milestone_output_coordinates": 3804,
+        "initial_output_coordinates": 634,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 937,
+        "scalar_source_sweeps": 936,
+        "scalar_source_gates": 592488,
+        "prefix_flux_verification_gates": 9120
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 634
+    },
+    {
+      "delay_length": 162,
+      "width": 658,
+      "elapsed_sweeps": 972,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          964,
+          -6
+        ],
+        [
+          970,
+          -8
+        ]
+      ],
+      "milestone_sha256": "ddec7e3f128be44515a530ceadf68e5a70180b8c0829da366daefe3b259f7380",
+      "work": {
+        "milestone_output_coordinates": 3948,
+        "initial_output_coordinates": 658,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 973,
+        "scalar_source_sweeps": 972,
+        "scalar_source_gates": 638604,
+        "prefix_flux_verification_gates": 9480
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 658
+    },
+    {
+      "delay_length": 168,
+      "width": 682,
+      "elapsed_sweeps": 1008,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1000,
+          -6
+        ],
+        [
+          1006,
+          -8
+        ]
+      ],
+      "milestone_sha256": "2cfea06928c7f492d1ef31b1a14a3d4fa368c06ab0d727c314e8a33406d1fd26",
+      "work": {
+        "milestone_output_coordinates": 4092,
+        "initial_output_coordinates": 682,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1009,
+        "scalar_source_sweeps": 1008,
+        "scalar_source_gates": 686448,
+        "prefix_flux_verification_gates": 9840
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 682
+    },
+    {
+      "delay_length": 174,
+      "width": 706,
+      "elapsed_sweeps": 1044,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1036,
+          -6
+        ],
+        [
+          1042,
+          -8
+        ]
+      ],
+      "milestone_sha256": "800a1e17840f7fcb9b2b2c4d8e79b17ddafa9d8fced3fd23e0d5df83edbb8fc1",
+      "work": {
+        "milestone_output_coordinates": 4236,
+        "initial_output_coordinates": 706,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1045,
+        "scalar_source_sweeps": 1044,
+        "scalar_source_gates": 736020,
+        "prefix_flux_verification_gates": 10200
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 706
+    },
+    {
+      "delay_length": 180,
+      "width": 730,
+      "elapsed_sweeps": 1080,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1072,
+          -6
+        ],
+        [
+          1078,
+          -8
+        ]
+      ],
+      "milestone_sha256": "654d3850914658ef3d665bb51e01854e010dbd9b046da0f3dd86617242941cb1",
+      "work": {
+        "milestone_output_coordinates": 4380,
+        "initial_output_coordinates": 730,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1081,
+        "scalar_source_sweeps": 1080,
+        "scalar_source_gates": 787320,
+        "prefix_flux_verification_gates": 10560
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 730
+    },
+    {
+      "delay_length": 186,
+      "width": 754,
+      "elapsed_sweeps": 1116,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1108,
+          -6
+        ],
+        [
+          1114,
+          -8
+        ]
+      ],
+      "milestone_sha256": "e89a88d6d49636869b2b0374ecaf7285026d606b7b2baf59a4a19609780dc332",
+      "work": {
+        "milestone_output_coordinates": 4524,
+        "initial_output_coordinates": 754,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1117,
+        "scalar_source_sweeps": 1116,
+        "scalar_source_gates": 840348,
+        "prefix_flux_verification_gates": 10920
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 754
+    },
+    {
+      "delay_length": 192,
+      "width": 778,
+      "elapsed_sweeps": 1152,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1144,
+          -6
+        ],
+        [
+          1150,
+          -8
+        ]
+      ],
+      "milestone_sha256": "1aed70f9dbe2bd140a2dfed8ab97522699718c253aa43191f09bf3bb27ad0457",
+      "work": {
+        "milestone_output_coordinates": 4668,
+        "initial_output_coordinates": 778,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1153,
+        "scalar_source_sweeps": 1152,
+        "scalar_source_gates": 895104,
+        "prefix_flux_verification_gates": 11280
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 778
+    },
+    {
+      "delay_length": 198,
+      "width": 802,
+      "elapsed_sweeps": 1188,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1180,
+          -6
+        ],
+        [
+          1186,
+          -8
+        ]
+      ],
+      "milestone_sha256": "f74400c06eb18d47c7e5a0989995dade7d8e14d91f91f65c115f608a7738fbc2",
+      "work": {
+        "milestone_output_coordinates": 4812,
+        "initial_output_coordinates": 802,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1189,
+        "scalar_source_sweeps": 1188,
+        "scalar_source_gates": 951588,
+        "prefix_flux_verification_gates": 11640
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 802
+    },
+    {
+      "delay_length": 204,
+      "width": 826,
+      "elapsed_sweeps": 1224,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1216,
+          -6
+        ],
+        [
+          1222,
+          -8
+        ]
+      ],
+      "milestone_sha256": "c9229c88ee174326e08ab60b51dcbe2a1d6f4afc6bd072e1eac2af73fa00e76b",
+      "work": {
+        "milestone_output_coordinates": 4956,
+        "initial_output_coordinates": 826,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1225,
+        "scalar_source_sweeps": 1224,
+        "scalar_source_gates": 1009800,
+        "prefix_flux_verification_gates": 12000
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 826
+    },
+    {
+      "delay_length": 210,
+      "width": 850,
+      "elapsed_sweeps": 1260,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1252,
+          -6
+        ],
+        [
+          1258,
+          -8
+        ]
+      ],
+      "milestone_sha256": "1c038c43559b4f6edf540dd57103d113895a2bca32f86250c89c83e8b2d072f7",
+      "work": {
+        "milestone_output_coordinates": 5100,
+        "initial_output_coordinates": 850,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1261,
+        "scalar_source_sweeps": 1260,
+        "scalar_source_gates": 1069740,
+        "prefix_flux_verification_gates": 12360
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 850
+    },
+    {
+      "delay_length": 216,
+      "width": 874,
+      "elapsed_sweeps": 1296,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1288,
+          -6
+        ],
+        [
+          1294,
+          -8
+        ]
+      ],
+      "milestone_sha256": "30a5dac168325e0b7ad81becd085552f64f1a21341720fa4e99f239f2322383a",
+      "work": {
+        "milestone_output_coordinates": 5244,
+        "initial_output_coordinates": 874,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1297,
+        "scalar_source_sweeps": 1296,
+        "scalar_source_gates": 1131408,
+        "prefix_flux_verification_gates": 12720
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 874
+    },
+    {
+      "delay_length": 222,
+      "width": 898,
+      "elapsed_sweeps": 1332,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1324,
+          -6
+        ],
+        [
+          1330,
+          -8
+        ]
+      ],
+      "milestone_sha256": "b5a7052ee3c23f0a8f08710ff1eeaf43b6dd3b71c1c11284dc3e06cce7cf2f16",
+      "work": {
+        "milestone_output_coordinates": 5388,
+        "initial_output_coordinates": 898,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1333,
+        "scalar_source_sweeps": 1332,
+        "scalar_source_gates": 1194804,
+        "prefix_flux_verification_gates": 13080
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 898
+    },
+    {
+      "delay_length": 228,
+      "width": 922,
+      "elapsed_sweeps": 1368,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1360,
+          -6
+        ],
+        [
+          1366,
+          -8
+        ]
+      ],
+      "milestone_sha256": "cd60e56a742983a05efdbe900c8728c768f1e9a0cdc35b857b6254e7933f8ce5",
+      "work": {
+        "milestone_output_coordinates": 5532,
+        "initial_output_coordinates": 922,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1369,
+        "scalar_source_sweeps": 1368,
+        "scalar_source_gates": 1259928,
+        "prefix_flux_verification_gates": 13440
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 922
+    },
+    {
+      "delay_length": 234,
+      "width": 946,
+      "elapsed_sweeps": 1404,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1396,
+          -6
+        ],
+        [
+          1402,
+          -8
+        ]
+      ],
+      "milestone_sha256": "7e4fb57e90a359a87ad8c25f66bc4c350f980362c92707a098e504dd1e5698d4",
+      "work": {
+        "milestone_output_coordinates": 5676,
+        "initial_output_coordinates": 946,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1405,
+        "scalar_source_sweeps": 1404,
+        "scalar_source_gates": 1326780,
+        "prefix_flux_verification_gates": 13800
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 946
+    },
+    {
+      "delay_length": 240,
+      "width": 970,
+      "elapsed_sweeps": 1440,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1432,
+          -6
+        ],
+        [
+          1438,
+          -8
+        ]
+      ],
+      "milestone_sha256": "af1a690159ba5a4b1a4c7950143522a97dfc8149b8db740b77594358cd72f4f0",
+      "work": {
+        "milestone_output_coordinates": 5820,
+        "initial_output_coordinates": 970,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1441,
+        "scalar_source_sweeps": 1440,
+        "scalar_source_gates": 1395360,
+        "prefix_flux_verification_gates": 14160
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 970
+    },
+    {
+      "delay_length": 246,
+      "width": 994,
+      "elapsed_sweeps": 1476,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1468,
+          -6
+        ],
+        [
+          1474,
+          -8
+        ]
+      ],
+      "milestone_sha256": "2c492705db59eda5b1e289aef09687bad6ccd6e6cae14724885521d2b0f2977f",
+      "work": {
+        "milestone_output_coordinates": 5964,
+        "initial_output_coordinates": 994,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1477,
+        "scalar_source_sweeps": 1476,
+        "scalar_source_gates": 1465668,
+        "prefix_flux_verification_gates": 14520
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 994
+    },
+    {
+      "delay_length": 252,
+      "width": 1018,
+      "elapsed_sweeps": 1512,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1504,
+          -6
+        ],
+        [
+          1510,
+          -8
+        ]
+      ],
+      "milestone_sha256": "ce8a380f9d0c833c38c026585a3cd2eebe4bee72e4a5cd92a6530b46a8a94dee",
+      "work": {
+        "milestone_output_coordinates": 6108,
+        "initial_output_coordinates": 1018,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1513,
+        "scalar_source_sweeps": 1512,
+        "scalar_source_gates": 1537704,
+        "prefix_flux_verification_gates": 14880
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 1018
+    },
+    {
+      "delay_length": 258,
+      "width": 1042,
+      "elapsed_sweeps": 1548,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1540,
+          -6
+        ],
+        [
+          1546,
+          -8
+        ]
+      ],
+      "milestone_sha256": "4f8b2339bc1ecb1e77f3a974fecebe189cf7c199cb9c8c5d4ba17df200c88da2",
+      "work": {
+        "milestone_output_coordinates": 6252,
+        "initial_output_coordinates": 1042,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1549,
+        "scalar_source_sweeps": 1548,
+        "scalar_source_gates": 1611468,
+        "prefix_flux_verification_gates": 15240
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 1042
+    },
+    {
+      "delay_length": 264,
+      "width": 1066,
+      "elapsed_sweeps": 1584,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1576,
+          -6
+        ],
+        [
+          1582,
+          -8
+        ]
+      ],
+      "milestone_sha256": "52adf8e97b9f52fef13823ccdbeb3717b3aa0b091630c5b10e6ee435aee2235e",
+      "work": {
+        "milestone_output_coordinates": 6396,
+        "initial_output_coordinates": 1066,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1585,
+        "scalar_source_sweeps": 1584,
+        "scalar_source_gates": 1686960,
+        "prefix_flux_verification_gates": 15600
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 1066
+    },
+    {
+      "delay_length": 270,
+      "width": 1090,
+      "elapsed_sweeps": 1620,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1612,
+          -6
+        ],
+        [
+          1618,
+          -8
+        ]
+      ],
+      "milestone_sha256": "6e56e109580de25a8eb1ae413d605abf9cc674b4eeff4149dd23de6fb9e897ea",
+      "work": {
+        "milestone_output_coordinates": 6540,
+        "initial_output_coordinates": 1090,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1621,
+        "scalar_source_sweeps": 1620,
+        "scalar_source_gates": 1764180,
+        "prefix_flux_verification_gates": 15960
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 1090
+    },
+    {
+      "delay_length": 276,
+      "width": 1114,
+      "elapsed_sweeps": 1656,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1648,
+          -6
+        ],
+        [
+          1654,
+          -8
+        ]
+      ],
+      "milestone_sha256": "8a98d7b6dd1546b80285c69dc7e8868a45faeb7bb99b7d6e5511e268fb6c966b",
+      "work": {
+        "milestone_output_coordinates": 6684,
+        "initial_output_coordinates": 1114,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1657,
+        "scalar_source_sweeps": 1656,
+        "scalar_source_gates": 1843128,
+        "prefix_flux_verification_gates": 16320
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 1114
+    },
+    {
+      "delay_length": 282,
+      "width": 1138,
+      "elapsed_sweeps": 1692,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1684,
+          -6
+        ],
+        [
+          1690,
+          -8
+        ]
+      ],
+      "milestone_sha256": "f99521cb183459299eb2e4b68563bdd41cbdc06bd5dd16b660ffe164bd815a8b",
+      "work": {
+        "milestone_output_coordinates": 6828,
+        "initial_output_coordinates": 1138,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1693,
+        "scalar_source_sweeps": 1692,
+        "scalar_source_gates": 1923804,
+        "prefix_flux_verification_gates": 16680
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 1138
+    },
+    {
+      "delay_length": 288,
+      "width": 1162,
+      "elapsed_sweeps": 1728,
+      "terminal_one_visits": 0,
+      "maximum_observed_occupancy": 9,
+      "return_packet_arrivals_and_flux": [
+        [
+          1720,
+          -6
+        ],
+        [
+          1726,
+          -8
+        ]
+      ],
+      "milestone_sha256": "7289d059ddb624c27cdd7395bf17d65477feb9f3f0dfc560d11498140151e7cb",
+      "work": {
+        "milestone_output_coordinates": 6972,
+        "initial_output_coordinates": 1162,
+        "milestone_comparisons": 6,
+        "sector_state_checks": 1729,
+        "scalar_source_sweeps": 1728,
+        "scalar_source_gates": 2006208,
+        "prefix_flux_verification_gates": 17040
+      },
+      "endpoint_constructor_source_sweeps": 0,
+      "endpoint_output_coordinates": 1162
+    }
+  ],
+  "large_control": {
+    "delay_length": 1200,
+    "width": 4810,
+    "elapsed_sweeps": 7200,
+    "terminal_one_visits": 0,
+    "maximum_observed_occupancy": 9,
+    "return_packet_arrivals_and_flux": [
+      [
+        7192,
+        -6
+      ],
+      [
+        7198,
+        -8
+      ]
+    ],
+    "milestone_sha256": "47927b5d38daa73a1a9b65bcadd2029c73088202130383e05ea02df5b6c12dfb",
+    "work": {
+      "milestone_output_coordinates": 28860,
+      "initial_output_coordinates": 4810,
+      "milestone_comparisons": 6,
+      "scalar_source_sweeps": 7200,
+      "scalar_source_gates": 34624800,
+      "prefix_flux_verification_gates": 71760
+    },
+    "endpoint_constructor_source_sweeps": 0,
+    "endpoint_output_coordinates": 4810
+  },
+  "composed_controls": {
+    "cases": [
+      {
+        "delay_length": 24,
+        "initial_rank": 1,
+        "elapsed_sweeps": 150
+      },
+      {
+        "delay_length": 24,
+        "initial_rank": 10,
+        "elapsed_sweeps": 204
+      },
+      {
+        "delay_length": 24,
+        "initial_rank": 20,
+        "elapsed_sweeps": 264
+      },
+      {
+        "delay_length": 30,
+        "initial_rank": 1,
+        "elapsed_sweeps": 186
+      },
+      {
+        "delay_length": 30,
+        "initial_rank": 12,
+        "elapsed_sweeps": 252
+      },
+      {
+        "delay_length": 30,
+        "initial_rank": 25,
+        "elapsed_sweeps": 330
+      },
+      {
+        "delay_length": 60,
+        "initial_rank": 1,
+        "elapsed_sweeps": 366
+      },
+      {
+        "delay_length": 60,
+        "initial_rank": 25,
+        "elapsed_sweeps": 510
+      },
+      {
+        "delay_length": 60,
+        "initial_rank": 50,
+        "elapsed_sweeps": 660
+      }
+    ],
+    "work": {
+      "scalar_source_sweeps": 2922,
+      "scalar_source_gates": 546426
+    }
+  },
+  "symbolic_control": {
+    "delay_length": 60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+    "initial_deficit_rank": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000017,
+    "width": 240000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010,
+    "elapsed_sweeps": 420000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000102,
+    "terminal_one_visits": 0,
+    "endpoint_blocks": [
+      [
+        [
+          1,
+          3,
+          0,
+          4,
+          1,
+          1,
+          0,
+          8,
+          0,
+          8
+        ],
+        1
+      ],
+      [
+        [
+          5,
+          5,
+          0,
+          4,
+          5,
+          5
+        ],
+        9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+      ],
+      [
+        [
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        1
+      ],
+      [
+        [
+          0
+        ],
+        179999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999996
+      ]
+    ],
+    "coordinate_queries": {
+      "0": 1,
+      "3": 4,
+      "7": 8,
+      "9": 8,
+      "10": 5,
+      "15": 5,
+      "60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003": 5,
+      "60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004": 1,
+      "60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000013": 1,
+      "60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014": 0,
+      "240000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009": 0
+    },
+    "source_sweeps": 0,
+    "full_state_materializations": 0,
+    "scope": "One composed transport and reflection, not a full period"
+  },
+  "source_sha256": {
+    "native_reflection.py": "fe336e1bb3af39efd78ddac2649b279ad458137053f54917e0db60f9682b7ca1",
+    "native_reflection_audit.py": "1ea8870c8bd5f7c182a9bce170490c35f291a014d5e99200ca133110c7c8e5a1",
+    "test_native_reflection.py": "f66539b5ded48e9d0d441a2b6a4cecadac16017f70d59b2b611d11c490e06490",
+    "native_delay_line.py": "3ee33edd785a37af646588853e9044346d37a254e6a7c8b73936d0e92867ae37",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb"
+  }
+}

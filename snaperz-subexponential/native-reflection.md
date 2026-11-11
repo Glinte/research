@@ -132,6 +132,11 @@ The total clock is
 
     24 + 6m + 108 + 30m + 12 = 6k.
 
+The two returning packets first alter the driver at times 6k-8 and
+6k-2, when its pull removes six and eight units respectively instead
+of four. The twelve-sweep absorption calculation verifies these
+microstep timings as well as the final word.
+
 All right-boundary outputs in this construction are zero. The global
 terminal coordinate therefore stays zero for the entire interval.
 
@@ -158,3 +163,20 @@ iteration would require a transformation starting from B and T. These
 new boundary states are part of the output, not discarded as harmless
 phase information. Canonical coverage remains excluded by the earlier
 prefix certificate for the orbit containing X_k.
+
+## 5. Independent verification
+
+Five tests pass. The [scalar audit](results/native-reflection.json)
+replays all 45 eligible delay lengths from 24 through 288, checking
+every milestone, terminal coordinate, alternating sector, and first
+returning-packet time. These checks use 42,120 source sweeps and
+33,219,720 source gates, separately from the local proof certificate.
+Nine further controls compose the earlier single-deficit transport
+with the complete reflected excursion.
+
+At delay length 1,200, the 4,810-cell endpoint replaces 7,200 source
+sweeps, or 34,624,800 local gates. A separately charged replay verifies
+the complete interval and both packet arrivals. The constructor itself
+only materializes 4,810 coordinates. A symbolic control uses k=6*10^100
+and a supplied deficit rank, with no source sweep or full-state
+materialization. Eight source hashes accompany the audit.

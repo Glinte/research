@@ -260,6 +260,18 @@ this for every length. The complete first-exit endpoint therefore costs
 linear work too. The fixed prefix excludes canonical membership, and
 subsequent larger-occupancy dynamics remain unresolved.
 
+The [first native reflection](native-reflection.md) now follows a single
+deficit through one complete outward-and-returning excursion. For every
+k>=24 divisible by six, a moving front changes the bulk clock, scatters
+at the receiver, and returns excesses two and four to the driver. A phase
+cancellation gives an exact 6k clock and a constant-size formula for the
+entire endpoint, with zero terminal visits. Five tests, an all-amplitude
+affine packet certificate, and 45 independent complete excursions pass.
+A 4,810-cell control replaces 34,624,800 replay gates by direct endpoint
+construction. The output has new boundary words; their subsequent
+interaction is still needed for a closed period computation. This remains
+a noncanonical family.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

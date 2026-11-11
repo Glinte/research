@@ -615,6 +615,26 @@ establish cap-five full-cycle periods. Further work needs a family closed
 under larger occupancies, or a transport identity on canonically admitted
 states; a larger bit-pattern or period catalogue would not supply either.
 
+The [first reflection theorem](native-reflection.md) makes a further
+constructive step for a single deficit. At k>=24 divisible by six, its
+head-arrival state transforms in exactly 6k sweeps into a new ten-cell
+head, k/6-1 new-clock blocks, and a ten-cell receiver. A front crosses
+the old clock, the receiver scatters it into excesses two and four,
+and these return left at thirty sweeps per block. Their arrival phase
+cancels the length parameter, giving a fixed twelve-sweep final collision.
+An affine certificate proves the packet-transport identity for arbitrary
+nonnegative amplitudes, not just the observed two and four.
+
+The endpoint and terminal count are direct arithmetic and repeated-word
+construction; all local proof and independent replay work is charged.
+Five tests and 45 complete excursions through delay length 288 pass,
+plus a width-4,810 control. The new boundary words B and T are explicitly
+retained. Iterating the old input rule on them would be wrong: this is
+one full reflected interval, not a primitive-period formula. The next
+closure question is the interaction of B and T through the remaining
+clock, with its construction cost included. Canonical coverage is still
+excluded, so do not promote this detour to the requested counter.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do
