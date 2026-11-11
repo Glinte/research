@@ -137,22 +137,28 @@ def audit_width(n):
     # Independently compose the physical successor table for selected times.
     times = sorted(set((0,1,2,3,5,8,13,max(depth.values()))))
     powers = [images]
+    counts = [{a:a[-1] for a in physical}]
     while (1 << len(powers)) <= max(times):
         previous = powers[-1]
+        counts.append({a:counts[-1][a]+counts[-1][previous[a]] for a in physical})
         powers.append({a:previous[previous[a]] for a in physical})
         work['physical_table_lookups'] += 2*len(physical)
+        work['physical_count_additions'] += len(physical)
     ranks = []
     for time in times:
-        full_map = {}
+        full_map,full_count = {},{}
         for a in physical:
-            b,t,bit = a,time,0
+            b,t,bit,count = a,time,0,0
             while t:
                 if t & 1:
+                    count += counts[bit][b]
+                    work['physical_count_additions'] += 1
                     b = powers[bit][b]
                     work['physical_table_lookups'] += 1
                 t >>= 1
                 bit += 1
             full_map[a] = b
+            full_count[a] = count
         rank = len(set(full_map.values()))
         predicted = 0
         for cycle in cycles:
@@ -174,6 +180,7 @@ def audit_width(n):
                     y,k = project(target)
                     assert y == orbit[(phase+time)%p]
                     assert k == summary.payload_at(j,position[x],n)
+                    assert full_count[lift(x,j)] == summary.physical_terminal_visits(j,position[x],n)
                     work['full_history_payload_checks'] += 1
         assert rank == predicted
         ranks.append(dict(time=time,image_size=rank))

@@ -234,3 +234,36 @@ An actual width-two base cycle repeated 10^100+1 times is evaluated in
 count and no long replay. This tests supplied-history compression,
 not discovery of an unknown orbit. Source hashes and detailed work
 counts are in `results/payload-record-maxima.json`.
+
+## 7. Counting the physical lift's terminal visits
+
+The summary also retains the exact terminal count of every lift, not
+only that of the base. Let K=M+1 for a history starting at r_0, and let
+c be the number of pre-step times its payload from initial position
+r_0 occupies K. Then every initial position j in [r_0,M] has the same
+count c at K, while initial position M+1 has count t-c.
+
+Before the first visit of the piston to M, no payload starting at or
+below M can reach M+1, and the payload initially at M+1 stays there.
+At that visit the lower inputs have merged. Subsequently the two active
+images always contain exactly one copy of M+1. This proves the count
+formula, including histories that start at their maximum.
+
+For any ceiling K'>M+1, only the payload initially at K' visits K'; it
+stays there throughout. All other initial positions have count zero.
+Consequently the physical terminal count at coordinate n is evaluated
+from (M,c,t) and the initial payload position in constant arithmetic
+work. This count uses pre-step times, as required for concatenation.
+
+For consecutive histories F,G, take K one above their combined maximum.
+The new c is the sum of F's count at K from the original lower input
+and G's count at K from its image under F. The two cases just proved
+evaluate both terms, translating the second history's coordinates.
+Thus one additional integer closes the terminal-count cocycle under
+concatenation and powering. Primitive one-step summaries all have c=0.
+
+`physical_terminal_visits` implements this formula. The exhaustive
+relative-walk test checks it at both an active and an isolated ceiling.
+The independent physical-table audit now propagates counts as well as
+states and verifies all 189,501 full-history queries against this
+observable too. No new orbit construction is hidden in the extra field.

@@ -52,6 +52,7 @@
         "physical_sweeps": 2,
         "projection_and_local_map_checks": 2,
         "physical_table_lookups": 32,
+        "physical_count_additions": 26,
         "full_history_payload_checks": 14
       }
     },
@@ -109,6 +110,7 @@
         "physical_sweeps": 5,
         "projection_and_local_map_checks": 5,
         "physical_table_lookups": 80,
+        "physical_count_additions": 65,
         "full_history_payload_checks": 35
       }
     },
@@ -166,6 +168,7 @@
         "physical_sweeps": 14,
         "projection_and_local_map_checks": 14,
         "physical_table_lookups": 224,
+        "physical_count_additions": 182,
         "full_history_payload_checks": 98
       }
     },
@@ -223,6 +226,7 @@
         "physical_sweeps": 42,
         "projection_and_local_map_checks": 42,
         "physical_table_lookups": 672,
+        "physical_count_additions": 546,
         "full_history_payload_checks": 294
       }
     },
@@ -280,6 +284,7 @@
         "physical_sweeps": 132,
         "projection_and_local_map_checks": 132,
         "physical_table_lookups": 2112,
+        "physical_count_additions": 1716,
         "full_history_payload_checks": 924
       }
     },
@@ -341,6 +346,7 @@
         "physical_sweeps": 429,
         "projection_and_local_map_checks": 429,
         "physical_table_lookups": 8151,
+        "physical_count_additions": 6864,
         "full_history_payload_checks": 3432
       }
     },
@@ -402,6 +408,7 @@
         "physical_sweeps": 1430,
         "projection_and_local_map_checks": 1430,
         "physical_table_lookups": 28600,
+        "physical_count_additions": 22880,
         "full_history_payload_checks": 11440
       }
     },
@@ -463,6 +470,7 @@
         "physical_sweeps": 4862,
         "projection_and_local_map_checks": 4862,
         "physical_table_lookups": 121550,
+        "physical_count_additions": 97240,
         "full_history_payload_checks": 38896
       }
     },
@@ -524,6 +532,7 @@
         "physical_sweeps": 16796,
         "projection_and_local_map_checks": 16796,
         "physical_table_lookups": 453492,
+        "physical_count_additions": 352716,
         "full_history_payload_checks": 134368
       }
     }
@@ -543,16 +552,17 @@
       "last_maximum": 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
       "largest_maximum_gap": 2,
       "merged_image": 2,
-      "exceptional_image": 0
+      "exceptional_image": 0,
+      "merged_top_visits": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
     },
     "work": {
       "summary_compositions": 439
     }
   },
   "source_sha256": {
-    "payload_records.py": "8d405084a2bd13694fa2dee818652c0ee73ef80e4af4a347ab12cee84cad6e3d",
-    "payload_record_audit.py": "8b13e949310f32b0406d3859c1322d64a8533f2dcf2076e3fb9e4cd79e437737",
-    "test_payload_records.py": "8fe5bec3e7d531a5a472556d58fa5f20ad3c70b2f30f0209f5e954a8ee97f790",
+    "payload_records.py": "ca608982cd7a554e0692d905d923ce4634a40b843148eb1177588ece5c9ae113",
+    "payload_record_audit.py": "f35111a1eb23921bb20d3d18095a714aa97b4c4507483570f012064fc1d28d76",
+    "test_payload_records.py": "e71d358ea23f8d8f1b31c9ba6362ddaf473ed9cdf2f1c3be2d8309d97dc82150",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
   }
 }

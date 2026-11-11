@@ -40,6 +40,16 @@ class PayloadRecordTests(unittest.TestCase):
                 self.assertEqual(len(set(outputs)),summary.fibre_rank(start,width))
                 split = length//2
                 self.assertEqual(summarize(word[:split]).then(summarize(word[split:])),summary)
+                # The smallest allowed width makes the physical ceiling active.
+                width = high-low+1
+                for j in range(start,width+1):
+                    at,count = j,0
+                    for r,s in zip(path,path[1:]):
+                        count += at == width
+                        at = position_step(start+r,start+s,at)
+                    self.assertEqual(summary.physical_terminal_visits(j,start,width),count)
+                self.assertEqual(summary.physical_terminal_visits(width+2,start,width+2),length)
+                self.assertEqual(summary.physical_terminal_visits(start,start,width+2),0)
 
     def test_direct_physical_graphs(self):
         for n in range(1,7):

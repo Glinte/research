@@ -27,6 +27,7 @@ class WalkSummary:
     largest_maximum_gap: int = 0
     merged_image: int = 0
     exceptional_image: int = 1
+    merged_top_visits: int = 0  # Pre-step visits of input zero to maximum+1.
 
     @staticmethod
     def step(delta):
@@ -44,6 +45,16 @@ class WalkSummary:
         if j == self.maximum+1:
             return self.exceptional_image
         return j
+
+    def _ceiling_visits(self,j,ceiling):
+        assert ceiling >= self.maximum+1
+        if ceiling > self.maximum+1:
+            return self.length if j == ceiling else 0
+        if j <= self.maximum:
+            return self.merged_top_visits
+        if j == self.maximum+1:
+            return self.length-self.merged_top_visits
+        return 0
 
     def then(self,other,work=None):
         if not isinstance(other,WalkSummary):
@@ -70,7 +81,9 @@ class WalkSummary:
         result = WalkSummary(self.length+other.length,shift+other.drift,
                              minimum,maximum,minimum_visits,maximum_visits,
                              self.area+other.area+other.length*shift,
-                             first,last,gap,a,b)
+                             first,last,gap,a,b,
+                             self._ceiling_visits(0,maximum+1)
+                             +other._ceiling_visits(self._at(0)-shift,maximum+1-shift))
         assert a != b and max(a,b) == maximum+1
         assert result.drift <= min(a,b) <= maximum
         assert (a == maximum+1) == (maximum_visits % 2 == 1)
@@ -110,6 +123,11 @@ class WalkSummary:
         if start+self.maximum != width-1:
             return 0
         return self.maximum_visits+int(start == width-1)-int(start+self.drift == width-1)
+
+    def physical_terminal_visits(self,position,start,width):
+        """Pre-step visits of a physical lift to its final coordinate."""
+        self.payload_at(position,start,width)  # Validate the initial fibre.
+        return self._ceiling_visits(position-start,width-start)
 
 
 def summarize(increments,work=None):
