@@ -158,6 +158,7 @@ class ErasureProfilesTests(unittest.TestCase):
                 engine.power((2, 0), 100)
             self.assertEqual(engine.active_records, 0)
             self.assertEqual(engine.depth, 0)
+            self.assertLessEqual(engine.work['peak_record_references'], engine.record_cap)
         with self.assertRaises(ValueError):
             ProfileEngine(cut_rule='unknown')
         with self.assertRaises(ValueError):

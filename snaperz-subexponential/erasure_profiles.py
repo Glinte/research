@@ -69,11 +69,11 @@ class ProfileEngine:
     def hold(self, amount=1):
         self.active_records += amount
         total = self.active_records + len(self.codes) + len(self.powers)
-        self.work['peak_record_references'] = max(
-            self.work['peak_record_references'], total)
         if total > self.record_cap:
             self.active_records -= amount
             raise ProfileLimit('record_cap')
+        self.work['peak_record_references'] = max(
+            self.work['peak_record_references'], total)
 
     def labels(self, state):
         mass = 0
