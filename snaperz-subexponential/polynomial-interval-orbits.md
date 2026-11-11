@@ -149,8 +149,10 @@ from every target above. The complete Y-to-W path has the original clock
 plus (q-1)(M+12), terminal count plus 5(q-1), and head-one return count
 plus 8(q-1). It ends at W=(1,1,5k+12,4,3,4q,a-12). Its thirteen pairings
 and eighteen input weight pieces again produce at most five polynomial
-output pieces. W's outgoing return is not supplied; the extended component
-sum is still a passage weight.
+output pieces. W's outgoing return is not supplied in this compiler;
+the extended component sum is still a passage weight. The subsequent
+[boundary-cycle theorem](seven-boundary-cycles.md) separately closes one
+source residue class and gives its complete period and terminal count.
 
 ## 5. Verification and next construction target
 

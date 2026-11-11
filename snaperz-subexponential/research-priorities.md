@@ -34,6 +34,15 @@ not a reason to repeat the same search. A stronger next target is a new
 uniformly constructible family with a reachability proof that also
 transforms a growing return computation into smaller weighted problems.
 
+**Delayed-checkpoint suggestion:** a distinct canonical state with first
+hitting time at least exp(cn) would imply p_n>=exp(cn)+1. A first passage
+between any two distinct states proved canonical suffices. Reachability
+and exclusion of earlier hits are separate proof obligations; exhibiting
+an occurrence at a large time alone does not exclude earlier laps.
+The current seven-cell closed families below have cubic periods in mass,
+with fast counting formulas. They establish neither exponential canonical
+growth nor a lower bound against exact counting algorithms.
+
 **User direction, 15 September 2026:** keep the research internal. Outreach
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
@@ -339,6 +348,31 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: complete seven-cell cycles on one channel residue
+
+The [boundary-cycle theorem](seven-boundary-cycles.md) now closes the
+channel family Y=(1,2,0,2,4q,A,4) for every q>=5 and A>=20 divisible
+by five. With M=4q+A+9, its primitive period is
+(A/5+1)[q(M+12)+5] and terminal-one count q(A+5)+1. This is a full
+ordinary-cycle result, evaluated with bounded binary arithmetic.
+
+The new broad boundary is Q={(1,1,b,1,a,c,1)}. At b=4q-2, three exact
+positive first returns preserve q and send (a,c) to (a-5,c+5) for a>=7,
+to (c-3,5) at a=2, and to (c-1,4) at a=3, on their stated guards.
+Every clock is q(M+12)+5; terminal counts are 5q with one extra visit
+on reset. On the two closed families a=r+5j, c=7-r+5(s-j), r=2 or 3,
+the map is j -> j-1 modulo s+1. First-return minimality proves both
+the primitive ordinary period and disjointness of the two cycles.
+
+Eight unbounded certificates prove a transferable four-unit drift,
+the three reset/decrement bridges and W's first Q entrance. Seven tests
+include 207 positive boundary returns, 180 W entrances and 96 complete
+ordinary-cycle replays. The original channel with A divisible by five
+reaches K(q,3,A+4), giving the formula above. The other four channel
+residues, complete fixed-width-seven coverage and a growing-width bound
+remain open. A concrete next target is the unclassified boundary cases
+a=4,5,6, whose bridges leave the currently proved c>=4 drift region.
+
 ## Constructive continuation: polynomial weights and native channel compilation
 
 The [polynomial interval-orbit extension](polynomial-interval-orbits.md)
@@ -360,9 +394,11 @@ Combining these actual native edges gives thirteen pairings and eighteen
 weight pieces, with two or three returns per path. At a 1001-bit mass,
 the full weighted output represents Theta(M) connected paths using at
 most five polynomial pieces. Their component weights are passage weights,
-not full seven-cell periods: W's outgoing return is absent. Degree is
-no longer the missing primitive. The immediate next target is this W
-family, followed by coverage and construction bounds as width grows.
+not full seven-cell periods: W's outgoing return is absent from this
+compiler. The subsequent boundary theorem above reaches a coarser section
+from W and closes one residue class. Degree is no longer the missing
+primitive; the remaining work is return coverage and construction bounds
+as width grows.
 
 The [polynomial audit](results/polynomial-interval-orbits.json) also
 checks complete native six-cell return-gap moments. Independent ordinary

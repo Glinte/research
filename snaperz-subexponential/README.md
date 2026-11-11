@@ -106,6 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [seven-cell boundary-cycle theorem](seven-boundary-cycles.md) closes
+one of the five original channel residue classes. For
+Y=(1,2,0,2,4q,A,4), q>=5 and A>=20 divisible by five, the primitive period
+is (A/5+1)[q(4q+A+21)+5] and the terminal-one count is q(A+5)+1.
+The broader theorem gives two disjoint cycle families whose boundary map
+is a decrement modulo an explicit integer. Eight unbounded identities
+prove first-return minimality; seven tests include 96 complete ordinary
+cycle replays. These are exact binary-mass counters for unbounded
+seven-cell families. Canonical membership, the other four channel
+residues and complete seven-cell coverage remain open.
+
 The [polynomial-weight interval counter](polynomial-interval-orbits.md)
 now handles dense integer-polynomial weights with polynomial dependence
 on their degree and coefficient bit lengths. Transfers preserve degree
@@ -124,8 +135,9 @@ one, with exact clock and visit counts. The connected paths compile
 to thirteen pairings and eighteen polynomial-weight pieces, and their
 complete output needs at most five pieces even at 1001-bit mass. Five
 tests include 320 ordinary first-return replays and four unbounded symbolic
-identities. The final outgoing edge remains missing, so these are proved
-native paths, not complete seven-cell periods or canonical counts.
+identities. These thirteen pairings represent the initial native paths;
+the separate boundary theorem above closes one residue class. The path
+compiler itself does not represent complete ordinary periods.
 
 The [seven-cell nested channel](seven-cell-nested-channel.md) gives exact
 first entrances and positive first returns to a section with only two

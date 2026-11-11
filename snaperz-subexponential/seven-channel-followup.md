@@ -10,7 +10,9 @@ The combined paths compile to thirteen interval pairings and eighteen
 polynomial-weight pieces at a sufficiently large fixed mass. The
 [polynomial orbit counter](polynomial-interval-orbits.md) sums their
 weights without enumerating their points. These paths are not closed
-ordinary cycles: the next outgoing return remains to be constructed.
+ordinary cycles. The subsequent [boundary theorem](seven-boundary-cycles.md)
+constructs W's first entrance to a coarser section and closes one residue
+class; that continuation is separate from this thirteen-pairing compiler.
 
 Code: [seven_channel_followup.py](seven_channel_followup.py),
 [symbolic certificate](seven_followup_certificate.py), and
@@ -135,11 +137,11 @@ controls, all four symbolic certificates and sixteen source hashes in
 [its saved results](results/polynomial-interval-orbits.json). It also
 checks polynomial return-gap moments on complete native six-cell orbits.
 
-The next return-construction target is the explicit W family above.
-It has the same two large values in different positions. A finite list
-of observed continuations is not a closure theorem; a successful next
-step must again include parameter guards, first-return minimality and
-exact weights, together with construction cost.
+The next result constructs the [first boundary entrance from W](seven-boundary-cycles.md#4-reaching-the-boundary-from-the-original-channel).
+It closes the original A=0 mod 5 channel class and proves a primitive
+period formula, including first-return minimality. The four other residue
+classes remain unclassified. The thirteen-pairing graph documented here
+still represents its initial paths only.
 
 ```sh
 python -m unittest test_seven_channel_followup -q

@@ -234,8 +234,10 @@ now handles these weights and compiles this channel's native edges.
 The [continuation theorem](seven-channel-followup.md) then proves the
 next one or two section returns from every endpoint of this channel.
 Together they compile to thirteen pairings and eighteen polynomial-weight
-pieces. The final outgoing return remains missing, as do coverage of
-the other seven-cell returns and a construction bound as width grows.
+pieces. The later [boundary-cycle theorem](seven-boundary-cycles.md)
+closes the A=0 mod 5 source family and gives its primitive period directly.
+The four other source residues, general seven-cell return coverage and
+a construction bound as width grows remain open.
 
 Seven tests check the unbounded certificate, 525 independently replayed
 first entrances, 360 independently replayed positive S returns, 33 full
