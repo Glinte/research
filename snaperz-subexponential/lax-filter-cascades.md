@@ -17,11 +17,14 @@ do not supply a fast constructor or an asymptotic counting algorithm.
 The general subexponential counting problem remains open. The results
 below separate soundness, rejection coverage, and counting cost.
 
-There is now an [infinite shared-blind-spot theorem](sparse-pair-obstruction.md)
-for all static pair tests of occupancies together with prefix masses,
+There is now an [infinite shared-blind-spot theorem](sparse-triple-obstruction.md)
+for all static triple tests of occupancies together with prefix masses,
 at every width 16q. It allows arbitrary distant positions and nonlinear
-pair predicates. The witnesses are nonerodible and fail I_16 above width
+triple predicates. The witnesses are nonerodible and fail I_16 above width
 sixteen; the theorem does not exclude filters restricted to that promise.
+This strengthens the earlier pair obstruction using a different quiet
+cycle and an explicit certificate for all 816 residue triples. Every
+filter in this class has rejection probability zero on the same witness.
 
 The [sparse-scope constructor](sparse-scope-filters.md) supplies an exact
 counting and image-projection interface for richer distant-coordinate
@@ -32,6 +35,10 @@ uniformly constructible k=o(n) layouts would suffice, but are unproved.
 The new finite diagnostics distinguish long-range blind spots from high
 coordinate arity; an individual hard negative can need only a few
 distant coordinates even when nearly full-length windows fail.
+The [recombination audit](scope-recombination.md) supplies a complementary
+test: missing splices force connections in every exact scope graph.
+Its finite bag-size lower bounds survive the erodible suspension at
+several widths. The forced graph alone does not supply sufficient scopes.
 
 The subsequent [survival theorem](temporal-filter-survival.md) proves
 that span at most three cannot isolate O_(16q) for any temporal horizon:

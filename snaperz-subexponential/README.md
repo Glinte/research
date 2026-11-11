@@ -3,12 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [new pair-filter obstruction](sparse-pair-obstruction.md) holds at
+The [new triple-filter obstruction](sparse-triple-obstruction.md) holds at
 every width 16q: one foreign state passes every sound static test of
-two positions, even when each position includes both occupancy and
+three positions, even when each position includes both occupancy and
 prefix mass. It also passes the known root-color restrictions.
-Randomly chaining those pair tests cannot remove this shared blind spot.
+Randomly chaining those triple tests cannot remove this shared blind spot.
 The witness is nonerodible and misses I_16 above width sixteen.
+
+The [recombination certificates](scope-recombination.md) constrain every
+exact scope layout, rather than a few selected layouts. They prove finite
+minimum bag-size lower bounds of eight at n=48 on the full domain and
+six at n=32,40,48 inside the erodible suspension. A layout heuristic using
+the forced connections still admits false positives. No asymptotic
+bag-size lower bound or sufficient layout construction follows.
 
 The [sparse-scope constructor](sparse-scope-filters.md) permits richer
 distant-coordinate constraints. Given tree bags covering the scopes and

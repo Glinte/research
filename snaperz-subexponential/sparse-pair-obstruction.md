@@ -1,5 +1,10 @@
 # All static pair filters of occupancies and prefix masses have an infinite blind spot
 
+The [subsequent triple theorem](sparse-triple-obstruction.md) strengthens
+this result using a different quiet cycle and a longer initial history.
+It retains the same nonerodible-domain limitation. The pair certificate
+below remains an independent, shorter witness.
+
 **Theorem.** Put s_i(x)=sum_(j=0)^i x_j and z_i(x)=(x_i,s_i(x)).
 For every n=16q, q>=1, there is an explicit noncanonical Catalan state
 Y_n such that, for **every pair of positions i,j**, some canonical

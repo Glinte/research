@@ -27,11 +27,15 @@ prefix masses, or equivalently path heights s_i-i-1. Long distances alone
 do not increase k. Conversely, low arity alone does not bound k: the
 complete graph of pair scopes has large bags.
 
-There is a complementary [infinite obstruction](sparse-pair-obstruction.md):
-even every pair of augmented coordinates z_i,z_j together misses an
-explicit foreign state at widths 16q. The constructor can use triples
-and larger scopes, which lie outside that pair-only obstruction. Its
-current finite failures do not prove an asymptotic bound on the necessary k.
+There is a complementary [infinite obstruction](sparse-triple-obstruction.md):
+even every triple of augmented coordinates together misses an explicit
+foreign state at widths 16q. The constructor can use scopes of four or
+more positions, which lie outside that obstruction. The witnesses are
+nonerodible and miss I_16 above width sixteen. The
+[recombination certificates](scope-recombination.md) additionally give
+finite bounds against every exact layout, including six-coordinate bag
+lower bounds inside the erodible suspension. Neither result proves an
+asymptotically growing bound on the necessary k.
 
 ## 1. Exact representation and decomposition inputs
 

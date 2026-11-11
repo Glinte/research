@@ -26,9 +26,13 @@ The [sparse-scope extension](sparse-scope-filters.md) now gives the same
 mass-sensitive cost with k equal to a supplied tree-bag size. It allows
 distant cells and their prefix masses, provided the bags also cover the
 physical coordinate path. Canonical representability with a uniformly
-constructible k=o(n) layout is a broader sufficient target. Pair-only
-augmented scopes already have an [infinite obstruction](sparse-pair-obstruction.md)
+constructible k=o(n) layout is a broader sufficient target. Even all
+augmented triples have an [infinite obstruction](sparse-triple-obstruction.md)
 on the full domain; richer scopes and the erodible suspension remain open.
+The [recombination certificates](scope-recombination.md) give finite
+necessary bag-size bounds for every exact layout, with separate evidence
+for the promised domain. Their forced connections are not a sufficient
+representation recipe.
 
 ## 1. Proof of the terminal-section parity identity
 
