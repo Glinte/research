@@ -238,11 +238,24 @@ four-cycle buffer, rather than claiming that buffer as new.
 This detour is complete. No even canonical cycle at width above four
 is in the class, because its root has occupancy n. Keep the recognizer
 as a tool; a larger cap-four catalogue is unnecessary. Native periods
-thirty and sixty already occur at cap five, but no unbounded-period
-family at that cap has been proved. A useful continuation is to explain
-that transition, then seek an exact native interaction or return rule.
-Neither the current theorem nor the counterexamples solve the original
-canonical counting objective.
+thirty and sixty already occur at cap five. The
+[finite-witness follow-up](sector-cap-five-witnesses.md) adds period
+eighteen and a silent product of period 180, disproving the tentative
+period-sixty bound suggested by scans through width twenty. These three
+interacting examples share the same six-periodic three-cell head. Its
+exact incoming suffix flux is (1,0,0,0,-2,1), with the pull and pair masks
+retained. One six-step suffix return has period three, five or ten.
+
+The fresh audit verifies every component phase, all 180 product phases,
+and all driven-suffix transitions. No unbounded cap-five period family
+or uniform upper bound has been proved. Continuation windows through
+six cells fail the simple local forcing test; that does not rule out
+other certificates. A 3,360-input nearby template probe supplies only
+the known eighteen-cycle. Do not continue enlarging the full cap-five
+census or that failed template as the main next action. The substantive
+next question is an exact recursive construction for the forced-suffix
+return map, or a different native interaction rule. Neither the theorem
+nor these counterexamples solve the canonical counting objective.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 

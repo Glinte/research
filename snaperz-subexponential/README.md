@@ -104,8 +104,13 @@ Recognition and exact arbitrary-time powers take at most twelve sweeps.
 A Dyck-path construction supplies at least C_m distinct native four-cycles
 at width 12m, despite the uniform period bound. This completes a structural
 detour: even canonical roots above width four are outside the class.
-Cap five already has periods thirty and sixty, so it is the next
-occupancy threshold for investigating native growing-period families.
+The [cap-five follow-up](sector-cap-five-witnesses.md) adds a native
+eighteen-cycle at width twenty-two; silent products give period 180 at
+width thirty-eight. The examples of periods eighteen, thirty and sixty
+share one six-periodic head, exposing an exact driven suffix with return
+period three, five or ten. No uniform cap-five bound or unbounded-period
+family follows. The next useful question is whether those downstream
+period multipliers admit a recursive construction, with its work paid.
 
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped

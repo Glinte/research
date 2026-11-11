@@ -254,6 +254,11 @@ because they have not returned. These examples disprove this same
 period-twelve bound at cap five; they do not prove that cap-five periods
 are unbounded.
 
+The [cap-five follow-up](sector-cap-five-witnesses.md) subsequently adds
+a native eighteen-cycle and an independent silent product of period
+180. Thus even a period-sixty upper bound would be false. Its shared
+six-periodic head isolates a concrete forced-suffix return problem.
+
 The native cap-four detour is complete, with the finite certificate and
 its independent audit checked. It supplies a uniform recognizer,
 exact powers, and a precise restriction on the next background search.
