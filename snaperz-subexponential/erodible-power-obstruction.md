@@ -1,0 +1,205 @@
+# Erodibility does not make exact sweep-power transducers small
+
+**Theorem.** For every r>=1, set k=5r+9. At every width n>=4r+10,
+any deterministic subsequential transducer computing A_n^k on all
+erodible Catalan inputs with chi=eta=0 needs at least **2^r states**.
+Arbitrary output delay, transition emissions, and terminal emissions are
+allowed. The machine may depend on n and k.
+
+In particular, taking r=floor((n-10)/4) gives an exponential explicit
+state bound at a power k=Theta(n). This closes the erodible-domain escape
+for the preceding [deterministic power-compilation theorem](binary-sweep-transducer.md).
+It does not bound arbitrary computation time: these powers can be
+evaluated literally in O(n^2) gates. Nor does it establish a bound for a
+canonical-only solver, the first-deletion endpoint map, or a spatial
+linear representation. The latter two remain separate questions.
+
+The construction uses erodibility directly, through reverse erasure
+steps. It does not apply the earlier guard and then assume that its
+shielded core disappears. Every individual witness has polynomial
+construction cost and an explicit erodibility certificate.
+
+## 1. Two reversible construction steps
+
+Write I=A^-1 and define B(x)=I(x||1). If x is erodible, both I(x)
+and B(x) are erodible, by the proved invariance of the erasure core
+under A and append-one. Moreover,
+
+    G(B(x)) = x,
+    G(I(x)) = x whenever x_last=0.                         (1)
+
+Thus B adds one deletion when its construction is reversed under G.
+An I step taken from a state ending in zero adds one idle sweep.
+
+Start with the fixed seed
+
+    s=(1,3,0,0,1,1,1)=U_7=A^-7 R_7.
+
+It has both root colors zero, ends in two ones, and empties in seven
+consecutive G deletions. For any x ending in two ones, define
+
+    T_0(x)=B^4(x),
+    T_1(x)=B^3 I B(x).                                    (2)
+
+Both add four coordinates and preserve the ending `11`. This follows
+from the inverse gates, without an erasure-orbit search. B sends the
+last-two-cell patterns
+
+    11 -> 10 -> 01 -> 20 -> 11.
+
+After the first B in T_1, the state ends in `10`. I is then an allowed
+idle reverse step, and leaves a suffix `00` or `10`. Either suffix goes
+under the remaining three B steps to `01`, then `20`, then `11`.
+
+By (1), the leading G deletion words of T_0(x) and T_1(x) are respectively
+
+    1111,     11101,                                      (3)
+
+after which the process is exactly at x. Here one means a deletion and
+zero an idle sweep. The two words are prefix-free. Therefore applying
+r choices in (2) to s gives 2^r distinct states x_sigma, each of width
+4r+7. Their complete G words are the r chosen blocks in reverse
+construction order, followed by `1^7`. In particular,
+
+    H(x_sigma)=4r+7+number_of_1_choices <= 5r+7.
+
+All states remain erodible and have chi=eta=0: every construction step
+is an inverse sweep or an append-one at width at least seven.
+
+## 2. Two common completions inside the promised domain
+
+For each signature, put
+
+    y_sigma=I B(x_sigma)=A^-2(x_sigma||1).
+
+Since B(x_sigma) ends in zero, its complete G word is
+
+    01, followed by the complete G word of x_sigma.         (4)
+
+Thus y_sigma has width m=4r+8, first deletion time two, and erasure time
+at most k=5r+9. In particular `(A y_sigma)_last=0`.
+
+Use these two fixed completions, at the same width m+2:
+
+    u_(sigma,0)=y_sigma||1||1,
+    u_(sigma,1)=y_sigma||2||0.                              (5)
+
+The first is erodible by append-one closure. For the second, the last
+zero of A y_sigma makes the boundary inverse gate inert, giving
+
+    y_sigma||2||0 = A^-1((A y_sigma)||1||1).                (6)
+
+This proves its erodibility too. Both retain chi=eta=0. Appending any
+common number p of ones preserves these promises and supplies every
+larger width n=4r+10+p.
+
+The linear erasure bound above concerns y_sigma. It is not a bound for
+the completed inputs (5). For example, the r=1 zero-choice prefix
+empties in 13 sweeps, while its `11` completion takes 49. The proof of
+membership uses (6), not a fast erasure classifier or an unproved bound.
+
+## 3. The emitted prefix is independent of the signature
+
+Use the established binary Dyck encoding W and four-state transducer
+with states N,T,S,R. Recall that after reading a complete W(z):
+
+* If the sweep does not delete, the emitted word is W(Gz) and the
+  machine is in N.
+* If it deletes, the emitted word is W(Gz) followed by one binary `1`,
+  and the machine is in R.
+
+For a subsequent run of a binary ones, a deletion layer therefore sends
+
+    W(z)1^a -> W(Gz)1^(a+1), with final state R.
+
+A nondeletion layer with a>=2 instead sends
+
+    W(z)1^a -> W(Gz)1^(a-1), with final state S.
+
+The first layer of (4) is a special nondeletion at a=0: it leaves a=0
+and has final state N. The next layer deletes, giving a=1 and state R.
+The following layers start with at least three more deletions. Every
+later idle in (3) is preceded by three deletions and followed by another
+deletion. Consequently every remaining nondeletion layer has a>=2.
+After the state empties, the remaining layers just reduce the run of
+ones by one each; the final run is still positive.
+
+At depth k all m coordinates of y_sigma have been deleted. Exactly one
+nondeletion layer, the first, consumed no boundary one. Hence feeding
+the input prefix W(y_sigma) through the k-layer cascade gives
+
+    emitted word = 1^a,       a=2m-k+1=3r+8,
+    configuration = (N,R,q_3,...,q_k),  q_i in {S,R}.       (7)
+
+This follows from the explicit G word, not a guess that erodibility
+alone makes every finite cascade configuration simple.
+
+The binary suffixes in (5) are `1010` and `1100`. Their first two
+symbols each emit exactly one binary `1` through (7), leaving the first
+layer in R and S respectively; the later layers remain in {S,R}.
+Their third symbols are `1` and `0`. The former emits a `1` through
+every remaining layer. The latter emits a word starting with `0` through
+every remaining layer. Thus the two complete powered outputs have
+longest common prefix exactly
+
+    ell=a+1=3r+9,
+
+and this prefix is `1^ell`, independent of sigma. Appended common ones
+cannot change this already emitted disagreement.
+
+The first completed inputs in (5) are distinct. A^k is a permutation,
+so their complete outputs are distinct. Since their length-ell prefixes
+are identical, their output suffixes starting at ell are pairwise distinct.
+
+## 4. Arbitrary emission delay does not remove the state bound
+
+Feed the 2^r equal-length prefixes W(y_sigma), of length 8r+16, to a
+proposed deterministic subsequential transducer. Suppose two prefixes
+reach the same machine state. On the two common remaining input strings
+`1010(10)^p` and `1100(10)^p`, their residual outputs v_0 and v_1 must
+then agree, including all terminal emissions.
+
+Let e_sigma be what the machine has already emitted. The proved common
+prefix length gives
+
+    ell = length(e_sigma) + lcp(v_0,v_1).
+
+Thus both emitted words have the same length. Both are prefixes of the
+fixed word `1^ell`, so they are identical. The complete output on the
+first completion would then also be identical, contradicting the
+distinctness proved above. Every prefix must reach a different state.
+
+This argument allows delayed output, final output strings, and machines
+chosen separately for every width and exponent. It makes no assumption
+that an explicit k-layer cascade is already minimal.
+
+## 5. Exact verification and consequence for counting
+
+The [audit](erodible_power_obstruction.py) saves
+[certificates](results/erodible-power-obstruction.json) for every signature
+through r=10, with padding controls and individual r=64 and r=128
+witnesses. It independently replays ordinary physical powers, G deletion
+words, and the boundary identity (6), then checks the binary cascade
+configuration and the two output residuals. Constructor inverse sweeps,
+physical powers, prefix erasure, and membership-identity work are charged.
+Enumerating all small signatures is verification, not a proposed counter.
+
+Tests also check the tail construction on every small Catalan parent
+ending in two ones, classify both completed inputs independently through
+r=3, and compare their powers with a separate in-place sweep. The seed,
+padding, larger individual witnesses, and the distinction between prefix
+and completed-input erasure times have separate checks.
+
+```sh
+python erodible_power_obstruction.py results/erodible-power-obstruction.json
+python -m unittest test_erodible_power_obstruction test_binary_sweep_transducer test_eroding_prefix
+```
+
+A universal exact deterministic power compiler cannot evade exponential
+state growth merely by promising erodibility and the known root colors.
+An implicit nonlinear composition rule, a different representation, or
+a further proved restriction covering the actual auxiliary jobs is still
+possible. No canonical-only or scalar counting lower bound follows.
+The first-deletion guard theorem is not automatically strengthened by
+this result: its guard can destroy erodibility, and its stopping-event
+interface is different from the fixed powers proved hard here.
