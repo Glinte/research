@@ -1178,7 +1178,7 @@
     }
   ],
   "sources": {
-    "monotone-rounded-clock-obstruction.md": "0465ef86fdb6141c9b6c5b55b9679cab7891e5caaec560c66c04451f9c87472a",
+    "monotone-rounded-clock-obstruction.md": "772382c24e83ff9187fde2e8356b9f6ea926565ea69cb4d4d6f77700a104be11",
     "monotone_rounded_clock.py": "d44426fae2680f8f3cca3ef74d2b0d036e997ae57d29b93059f4ad368f461baf",
     "monotone_rounded_clock_audit.py": "c998a67869ce73cf4adc2b303a9e7c35e7a2fc5927dcb52e5ef1192f08097ea2",
     "test_monotone_rounded_clock.py": "c09ee1cb8279b936d5b46f838062edae9b7ea3d326ae3aa5a024af8c5014b12a",

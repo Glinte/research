@@ -30,6 +30,14 @@ correct first-hit step for any supplied p. Its margin shrinks as 1/p.
 That construction supplies p through its transition probability; it is
 not a Snaperz period-discovery algorithm or a recurrent root counter.
 
+The subsequent [positive recurrent construction](positive-rounded-counter.md)
+closes that control's first-hit limitation. With p supplied, O(log p)
+positive Markov reward states give a monotone raw expectation starting
+exactly at zero that rounds to floor(t/p) for every integer time.
+Certified rational evaluation takes polynomial bit work in log p+log t.
+Its margin is at least 1/(4p), so it does not contradict the fixed-margin
+bound below. A period constructor from n remains absent.
+
 ## 1. The finite-horizon variation theorem
 
 Use the cumulative positive-return count

@@ -1739,6 +1739,27 @@ a positive control, with exact rational cutoff checks through p=2048;
 it uses a supplied period and does not count repeated root returns.
 Any successor still needs a constructor from n and terminal parity.
 
+The [positive recurrent construction](positive-rounded-counter.md) now
+realizes that shrinking-margin escape beyond a first-hit CDF. With p
+supplied, a logarithmic number of geometric activation phases followed
+by positive rewards produces a raw monotone count starting at zero and
+rounding to floor(t/p) for every integer t. A proved tail bound supplies
+margin at least 1/(4p); a certified dyadic truncated-polynomial evaluator
+has polynomial bit cost in log p+log t, avoiding exact denominators of
+linear-in-t bit length. The audit covers 107 exact intervals and times
+with up to 4097 bits.
+
+Do not seek a representation-only impossibility from positivity, exact
+initialization, recurrence, monotonicity, and rational coefficient size
+with no lower bound on the rounding margin. This construction satisfies
+all of them. Its reward probability is 1/p, so the parameter construction
+already encodes the answer. The research target remains deriving rates
+or other counter parameters from the physical rule and n, with total
+construction cost and terminal-section parity accounted for.
+Every integer period sequence below 4^n has polynomial-size clocks of
+this form nonuniformly. Do not interpret a successful fit to supplied
+periods as evidence that those periods are easy to compute.
+
 The [linear-model theorem](linear-orbit-obstruction.md) works on the
 canonical root cycle itself. A model z_(t+1)=M z_t with a linear root
 marker needs at least p_n features, over any field. With affine dynamics

@@ -845,6 +845,18 @@ to shrink as 1/p. These are representation and fixed-accuracy barriers,
 not an exclusion of arbitrary nonlinear models or all exact rounding.
 Eight new tests and exact stochastic audits verify the implemented bounds.
 
+The [positive recurrent control](positive-rounded-counter.md) now shows
+that the shrinking-margin escape can handle every repeated return.
+Given p, O(log p) homogeneous Markov reward states produce a nonnegative,
+monotone expectation starting at zero that rounds to floor(t/p) at every
+integer time. Its margin is at least 1/(4p). Certified dyadic powering
+evaluates a query in polynomial bit work in log p+log t, including a
+4097-bit time in the audit. The reward rate explicitly contains 1/p;
+this is a representation counterexample, not a Snaperz period constructor
+or a terminal-parity counter. Seven new tests and 107 exact interval
+queries pass. Small state count and rational precision alone cannot
+exclude this class once a shrinking margin is allowed.
+
 The preceding [positive-word ceiling](boundary-depth-ceiling.md) proves that
 the primitive boundary compiler admits at most three successive reductions
 of any positive A/P/E word containing an exchange, regardless of length
