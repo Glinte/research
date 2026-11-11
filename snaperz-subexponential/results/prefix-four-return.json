@@ -1,0 +1,423 @@
+{
+  "source_sha256": {
+    "prefix_four_return.py": "ad326043b493a1e43b75ea659bda44da737a8721f59df30a067e5d1f37fabe92",
+    "prefix_four_return_audit.py": "ea84ab884371baab05d8f57a110e95cfa5539e5353b06feddb75c353c071c17c",
+    "test_prefix_four_return.py": "820b9b3e7e00d151674b9d6399b95dc289af33b678d0d33f88afbe63be5e28fe",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "binary_exchange_inverse.py": "d85ba188b37be3ee80e41635a0c0cbe03eb1f2b60f1610dc1c01de8a9b2621dd",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "unimodal_return_kernel.py": "999f21d4fd4d1f0905e47d3b7b854c02d50c4e9b0677161e73389f8fbd2e5d2c",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "seven_prefix_four_return.py": "1eacb247a7840f14735f4bb48ff9c51faa45f9c52ee1e0c805d33961d0bc9aaf",
+    "seven_boundary_symbolic.py": "8f2b37beec1b611345975bcf422490651dcc996731ba5d1ac1a7b29fe58e2481",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309"
+  },
+  "kernel_construction": {
+    "kernel_prefix_sweeps": 6,
+    "kernel_prefix_gates": 18,
+    "kernel_falling_sweeps": 3,
+    "kernel_falling_gates": 12,
+    "kernel_position_coordinate_budget": 15
+  },
+  "controls": {
+    "first_returns": 2001,
+    "phase_transports": 1286,
+    "seven_cell_transports": 165
+  },
+  "construction": {
+    "ordinary_sweeps": 77778,
+    "local_gates": 957284,
+    "section_returns": 17736,
+    "injection_sweeps": 51672,
+    "omitted_injections": 1385,
+    "arithmetic_tail_additions": 671,
+    "phase_inverse_sweeps": 11574,
+    "inverse_exchange_calls": 1286,
+    "arithmetic_tail_subtractions": 218,
+    "omitted_inverse_injections": 456,
+    "inverse_injection_sweeps": 2538,
+    "inverse_exchange_gates": 8970
+  },
+  "ordinary_reference_work": {
+    "local_gates": 357216,
+    "ordinary_sweeps": 48000
+  },
+  "algebraic_reference_work": {
+    "ordinary_sweeps": 19722,
+    "local_gates": 64392,
+    "injection_sweeps": 5076,
+    "family_steps": 1286,
+    "gate_evaluations": 53232,
+    "full_sweeps": 6390,
+    "tail_sweeps": 8694
+  },
+  "terminal_corrections": {
+    "-8": 4,
+    "-7": 10,
+    "-6": 5,
+    "-5": 8,
+    "-4": 18,
+    "-3": 50,
+    "-2": 79,
+    "-1": 199,
+    "0": 557,
+    "1": 187,
+    "2": 77,
+    "3": 38,
+    "4": 19,
+    "5": 10,
+    "6": 9,
+    "7": 12,
+    "8": 4
+  },
+  "canonical": [
+    {
+      "width": 5,
+      "period": 13,
+      "terminal_visits": 6,
+      "H_returns": 1
+    },
+    {
+      "width": 6,
+      "period": 14,
+      "terminal_visits": 3,
+      "H_returns": 1
+    },
+    {
+      "width": 7,
+      "period": 28,
+      "terminal_visits": 8,
+      "H_returns": 2
+    },
+    {
+      "width": 8,
+      "period": 30,
+      "terminal_visits": 2,
+      "H_returns": 2
+    },
+    {
+      "width": 9,
+      "period": 31,
+      "terminal_visits": 16,
+      "H_returns": 2
+    },
+    {
+      "width": 10,
+      "period": 32,
+      "terminal_visits": 8,
+      "H_returns": 2
+    },
+    {
+      "width": 11,
+      "period": 64,
+      "terminal_visits": 20,
+      "H_returns": 4
+    },
+    {
+      "width": 12,
+      "period": 34,
+      "terminal_visits": 3,
+      "H_returns": 2
+    },
+    {
+      "width": 13,
+      "period": 129,
+      "terminal_visits": 72,
+      "H_returns": 8
+    },
+    {
+      "width": 14,
+      "period": 198,
+      "terminal_visits": 12,
+      "H_returns": 12
+    },
+    {
+      "width": 15,
+      "period": 225,
+      "terminal_visits": 40,
+      "H_returns": 14
+    },
+    {
+      "width": 16,
+      "period": 466,
+      "terminal_visits": 2,
+      "H_returns": 28
+    },
+    {
+      "width": 17,
+      "period": 467,
+      "terminal_visits": 436,
+      "H_returns": 28
+    },
+    {
+      "width": 18,
+      "period": 468,
+      "terminal_visits": 218,
+      "H_returns": 28
+    },
+    {
+      "width": 19,
+      "period": 936,
+      "terminal_visits": 364,
+      "H_returns": 56
+    },
+    {
+      "width": 20,
+      "period": 470,
+      "terminal_visits": 73,
+      "H_returns": 28
+    }
+  ],
+  "canonical_reference_work": {
+    "local_gates": 57518,
+    "ordinary_sweeps": 3605
+  },
+  "binary_controls": [
+    {
+      "suffix_width": 1,
+      "zero_head": false,
+      "parameter_bits": 1001,
+      "elapsed_bits": 1001,
+      "construction": {
+        "ordinary_sweeps": 30,
+        "local_gates": 160,
+        "section_returns": 8,
+        "injection_sweeps": 16,
+        "omitted_injections": 21430172143725346418968500981200036211228096234110672148875007767407021022498722449863967576313917162551893458351062936503742905713846280871969155149397149607869135549648461970842149210124742283755908364306092949967163882534797535118331087892154125829142392955373084335320859663305248773674411336138752,
+        "arithmetic_tail_additions": 2,
+        "phase_inverse_sweeps": 6,
+        "inverse_exchange_calls": 1,
+        "arithmetic_tail_subtractions": 1,
+        "omitted_inverse_injections": 10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069376,
+        "inverse_injection_sweeps": 0,
+        "inverse_exchange_gates": 0
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 12,
+        "local_gates": 0,
+        "injection_sweeps": 0,
+        "family_steps": 1,
+        "gate_evaluations": 0
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 1,
+      "zero_head": true,
+      "parameter_bits": 0,
+      "elapsed_bits": 3,
+      "construction": {
+        "ordinary_sweeps": 6,
+        "local_gates": 34,
+        "section_returns": 2,
+        "injection_sweeps": 4,
+        "omitted_injections": 0
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 6,
+        "local_gates": 0
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 3,
+      "zero_head": false,
+      "parameter_bits": 1002,
+      "elapsed_bits": 1001,
+      "construction": {
+        "ordinary_sweeps": 38,
+        "local_gates": 334,
+        "section_returns": 8,
+        "injection_sweeps": 24,
+        "omitted_injections": 32145258215588019628452751471800054316842144351166008223312511651110531533748083674795951364470875743827840187526594404755614358570769421307953732724095724411803703324472692956263223815187113425633862546459139424950745823802196302677496631838231188743713589433059626502981289494957873160511617004208116,
+        "arithmetic_tail_additions": 2,
+        "phase_inverse_sweeps": 6,
+        "inverse_exchange_calls": 1,
+        "arithmetic_tail_subtractions": 1,
+        "omitted_inverse_injections": 21430172143725346418968500981200036211228096234110672148875007767407021022498722449863967576313917162551893458351062936503742905713846280871969155149397149607869135549648461970842149210124742283755908364306092949967163882534797535118331087892154125829142392955373084335320859663305248773674411336138747,
+        "inverse_injection_sweeps": 2,
+        "inverse_exchange_gates": 4
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 12,
+        "local_gates": 21,
+        "injection_sweeps": 4,
+        "family_steps": 1,
+        "gate_evaluations": 21,
+        "full_sweeps": 5,
+        "tail_sweeps": 7
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 3,
+      "zero_head": true,
+      "parameter_bits": 1002,
+      "elapsed_bits": 3,
+      "construction": {
+        "ordinary_sweeps": 6,
+        "local_gates": 54,
+        "section_returns": 2,
+        "injection_sweeps": 4,
+        "omitted_injections": 0
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 6,
+        "local_gates": 6
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 4,
+      "zero_head": false,
+      "parameter_bits": 1003,
+      "elapsed_bits": 1001,
+      "construction": {
+        "ordinary_sweeps": 42,
+        "local_gates": 448,
+        "section_returns": 8,
+        "injection_sweeps": 28,
+        "omitted_injections": 32145258215588019628452751471800054316842144351166008223312511651110531533748083674795951364470875743827840187526594404755614358570769421307953732724095724411803703324472692956263223815187113425633862546459139424950745823802196302677496631838231188743713589433059626502981289494957873160511617004208114,
+        "arithmetic_tail_additions": 2,
+        "phase_inverse_sweeps": 6,
+        "inverse_exchange_calls": 1,
+        "arithmetic_tail_subtractions": 1,
+        "omitted_inverse_injections": 21430172143725346418968500981200036211228096234110672148875007767407021022498722449863967576313917162551893458351062936503742905713846280871969155149397149607869135549648461970842149210124742283755908364306092949967163882534797535118331087892154125829142392955373084335320859663305248773674411336138746,
+        "inverse_injection_sweeps": 3,
+        "inverse_exchange_gates": 9
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 12,
+        "local_gates": 38,
+        "injection_sweeps": 6,
+        "family_steps": 1,
+        "gate_evaluations": 38,
+        "full_sweeps": 5,
+        "tail_sweeps": 7
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 4,
+      "zero_head": true,
+      "parameter_bits": 1003,
+      "elapsed_bits": 3,
+      "construction": {
+        "ordinary_sweeps": 6,
+        "local_gates": 64,
+        "section_returns": 2,
+        "injection_sweeps": 4,
+        "omitted_injections": 0
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 6,
+        "local_gates": 12
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 17,
+      "zero_head": false,
+      "parameter_bits": 1005,
+      "elapsed_bits": 1001,
+      "construction": {
+        "ordinary_sweeps": 94,
+        "local_gates": 3386,
+        "section_returns": 8,
+        "injection_sweeps": 80,
+        "omitted_injections": 32145258215588019628452751471800054316842144351166008223312511651110531533748083674795951364470875743827840187526594404755614358570769421307953732724095724411803703324472692956263223815187113425633862546459139424950745823802196302677496631838231188743713589433059626502981289494957873160511617004208088,
+        "arithmetic_tail_additions": 2,
+        "phase_inverse_sweeps": 6,
+        "inverse_exchange_calls": 1,
+        "arithmetic_tail_subtractions": 1,
+        "omitted_inverse_injections": 21430172143725346418968500981200036211228096234110672148875007767407021022498722449863967576313917162551893458351062936503742905713846280871969155149397149607869135549648461970842149210124742283755908364306092949967163882534797535118331087892154125829142392955373084335320859663305248773674411336138733,
+        "inverse_injection_sweeps": 16,
+        "inverse_exchange_gates": 256
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 12,
+        "local_gates": 441,
+        "injection_sweeps": 32,
+        "family_steps": 1,
+        "gate_evaluations": 441,
+        "full_sweeps": 5,
+        "tail_sweeps": 7
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 17,
+      "zero_head": true,
+      "parameter_bits": 1005,
+      "elapsed_bits": 3,
+      "construction": {
+        "ordinary_sweeps": 6,
+        "local_gates": 194,
+        "section_returns": 2,
+        "injection_sweeps": 4,
+        "omitted_injections": 0
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 6,
+        "local_gates": 90
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 37,
+      "zero_head": false,
+      "parameter_bits": 1006,
+      "elapsed_bits": 1001,
+      "construction": {
+        "ordinary_sweeps": 174,
+        "local_gates": 13186,
+        "section_returns": 8,
+        "injection_sweeps": 160,
+        "omitted_injections": 32145258215588019628452751471800054316842144351166008223312511651110531533748083674795951364470875743827840187526594404755614358570769421307953732724095724411803703324472692956263223815187113425633862546459139424950745823802196302677496631838231188743713589433059626502981289494957873160511617004208048,
+        "arithmetic_tail_additions": 2,
+        "phase_inverse_sweeps": 6,
+        "inverse_exchange_calls": 1,
+        "arithmetic_tail_subtractions": 1,
+        "omitted_inverse_injections": 21430172143725346418968500981200036211228096234110672148875007767407021022498722449863967576313917162551893458351062936503742905713846280871969155149397149607869135549648461970842149210124742283755908364306092949967163882534797535118331087892154125829142392955373084335320859663305248773674411336138713,
+        "inverse_injection_sweeps": 36,
+        "inverse_exchange_gates": 1296
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 12,
+        "local_gates": 1721,
+        "injection_sweeps": 72,
+        "family_steps": 1,
+        "gate_evaluations": 1721,
+        "full_sweeps": 5,
+        "tail_sweeps": 7
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    },
+    {
+      "suffix_width": 37,
+      "zero_head": true,
+      "parameter_bits": 1006,
+      "elapsed_bits": 3,
+      "construction": {
+        "ordinary_sweeps": 6,
+        "local_gates": 394,
+        "section_returns": 2,
+        "injection_sweeps": 4,
+        "omitted_injections": 0
+      },
+      "independent_algebraic_work": {
+        "ordinary_sweeps": 6,
+        "local_gates": 210
+      },
+      "evidence": "independent algebraic endpoint/clock and family normalization; not an ordinary large-mass replay"
+    }
+  ],
+  "limitations": [
+    "The positive-head map is conjugate to the existing F_(7,5), not a new fast iteration method.",
+    "Canonical controls traverse every H return and do not prove a subexponential bound."
+  ]
+}
