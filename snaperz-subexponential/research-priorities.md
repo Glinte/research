@@ -16,7 +16,25 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest exact transformation: a parity-controlled inverse defect timer
+## Latest detour: classifying stationary product laws in the bulk
+
+The [infinite-line theorem](bulk-stationary-law.md) classifies every
+invariant i.i.d. occupancy law. Positive zero probability forces a
+geometric law, already from one-cell marginal stationarity; positive-only
+configurations are pointwise fixed. Local fixed-mass bijections prove
+sufficiency and exact independence of every output window. The geometric
+mean spatial flux vanishes at every density. Two zero inputs reset the
+forward carrier, giving an almost-sure finite inverse with exponential
+lookback tails under the product law. Five exact tests pass.
+
+This makes a precise connection to independence-preserving local maps
+used for discrete KdV/Toda stationary laws, without claiming conjugacy or
+transferring their integrability or ergodicity conclusions. The next
+question is how the existing permanent-zero forest decomposition appears
+under this unconditioned, translation-invariant bulk law. Canonical
+counting and its long deficit-one waits remain unresolved.
+
+## Previous exact transformation: a parity-controlled inverse defect timer
 
 For any Catalan prefix u and m>=0,L>=3, set q=m+L and append
 D=(q-1,0^m,1,0^(L-2)). With B(u)=I(u||1) and

@@ -3,6 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [bulk stationary-law detour](bulk-stationary-law.md) classifies every
+i.i.d. invariant law of the infinite inverse rule. With positive zero
+probability it must be geometric; without zeros it is pointwise fixed.
+Geometric product laws have zero mean mass current at every density,
+and a preceding 00 gives an exact forward inverse with exponentially
+tailed lookback. Five exact tests cover finite gates, cylinder counts,
+flux moments, and both inverse compositions. This connects Snaperz to
+independence-preserving local maps, without identifying an integrable
+system or supplying a canonical period algorithm.
+
 The [inverse defect timer](inverse-defect-timers.md) gives a new exact
 arbitrary-prefix return transformation. For a large root followed by a
 separated singleton, one parity bit decides between a known clock and
