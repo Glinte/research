@@ -128,7 +128,8 @@ def temporal_projection(tree, boundary, horizon, tables, work_cap=None):
     work = {'static_support_candidates': 0, 'static_support_edges': 0,
             'context_calls': 0, 'interface_guesses': 0, 'candidate_tests': 0,
             'boundary_index_entries': 0,
-            'cone_flux_evaluations': 0, 'live_edges': 0}
+            'cone_flux_evaluations': 0, 'live_edges': 0,
+            'mass_context_rejections': 0}
 
     def charge(kind):
         work[kind] += 1
@@ -181,6 +182,16 @@ def temporal_projection(tree, boundary, horizon, tables, work_cap=None):
         if key in memo:
             return key, memo[key]
         charge('context_calls')
+        # Ancestor interfaces can otherwise assemble a context from many
+        # individually realizable strips whose combined mass exceeds n.
+        # Such a context belongs to no full state. Reject it before any
+        # further recursive assembly, keeping every candidate context's
+        # mass at most 2n and every expanded context's mass at most n.
+        if sum(outside_left)+sum(outside_right) > width:
+            charge('mass_context_rejections')
+            for mapping in (memo, edges, leaf_images, prefix_index, suffix_index):
+                mapping[key] = {}
+            return key, memo[key]
         node = tree[index]
         counts, choices, leaf_tags = defaultdict(int), defaultdict(list), {}
         if node.length == 1:

@@ -5,10 +5,9 @@ The extra terminal table tests (A^-h y)[-1]=1, preserving the original
 terminal-one count. Invariant domains are unchanged by the translation.
 """
 
-from itertools import product
-
 from arithmetic_return_family import inverse_sweep
 from joint_history_windows import validate_tables
+from mass_window_words import bounded_mass_words
 from window_support_closure import sweep_projection
 
 
@@ -38,12 +37,10 @@ def compile_cones(width, window, horizon, tables, work_cap=None):
             raise ConeCompilationLimit(candidates, gates)
 
     for owner, assigned in enumerate(owners):
-        for word in product(range(width+1), repeat=span):
+        for word in bounded_mass_words(span, width):
             candidates += 1
             budget()
-            # A mass above n cannot occur in a Catalan completion.
-            if sum(word) > width:
-                continue
+            # Enumerate only words that could satisfy the total-mass bound.
             state = (0,)*owner+word+(0,)*(width-owner-span)
             history = [state]
             for _ in range(horizon):

@@ -85,6 +85,7 @@ def audit():
                           'joint': serializable(joint), 'static_cone': serializable(static_window)})
     directory = Path(__file__).resolve().parent
     sources = ('temporal_tree_filters.py', 'temporal_tree_obstruction.py', 'window_cone_compilation.py',
+               'mass_window_words.py',
                'temporal_tree_audit.py', 'hierarchical_mass_filters.py', 'joint_history_windows.py',
                'window_support_closure.py', 'arithmetic_return_family.py', 'canonical_membership.py',
                'temporal_triple_obstruction.py', 'pair_marginal_obstruction.py', 'snaperz.py')

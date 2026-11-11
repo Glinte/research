@@ -69,12 +69,16 @@ class TemporalTreeTests(unittest.TestCase):
 
     def test_full_domain_has_no_context_multiplicity(self):
         n, b, h = 6, 0, 2
-        tree = interval_tree(n)
-        tables = tables_for(states(n), tree, b, h)
-        result = temporal_projection(tree, b, h, tables)
-        self.assertEqual(result['states'], 132)
-        self.assertEqual(result['terminal_states'], 42)
-        self.assertEqual(result['image_tables'], tables)
+        for shape in ('balanced', 'left', 'right'):
+            tree = interval_tree(n, shape)
+            tables = tables_for(states(n), tree, b, h)
+            result = temporal_projection(tree, b, h, tables)
+            self.assertEqual(result['states'], 132)
+            self.assertEqual(result['terminal_states'], 42)
+            self.assertEqual(result['image_tables'], tables)
+            # These guesses combine individually realizable ancestor
+            # strips. Rejecting their excess mass loses no full state.
+            self.assertGreater(result['mass_context_rejections'], 0)
 
     def test_zero_horizon_matches_static_projection(self):
         n, b = 7, 1

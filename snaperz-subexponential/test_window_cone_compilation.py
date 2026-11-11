@@ -1,13 +1,29 @@
 from random import Random
+from itertools import product
+from math import comb
 import unittest
 
 from joint_history_windows import history_patches
+from mass_window_words import bounded_mass_words
 from snaperz import states, sweep
 from window_cone_compilation import ConeCompilationLimit, compile_cones, count_compiled
 from window_support_closure import sweep_projection
 
 
 class WindowConeTests(unittest.TestCase):
+    def test_mass_bounded_enumeration_skips_the_full_coordinate_cube(self):
+        for length in range(6):
+            for mass in range(6):
+                actual = list(bounded_mass_words(length, mass))
+                expected = [x for x in product(range(mass+1), repeat=length) if sum(x) <= mass]
+                self.assertEqual(actual, expected)
+                self.assertEqual(len(actual), comb(length+mass, length))
+        # The implementation is iterative, including degenerate large spans.
+        self.assertEqual(list(bounded_mass_words(2000, 0)), [(0,)*2000])
+        for args in ((-1, 2), (2, -1), (True, 2)):
+            with self.assertRaises(ValueError):
+                list(bounded_mass_words(*args))
+
     def test_translation_and_original_terminal_count(self):
         rng = Random(291801)
         for n in range(1, 6):
@@ -35,6 +51,7 @@ class WindowConeTests(unittest.TestCase):
         tables = [set(rows) for rows in zip(*(history_patches(x, w, h) for x in states(n)))]
         result = compile_cones(n, w, h, tables)
         self.assertEqual(result['span'], n)
+        self.assertEqual(result['candidate_words'], comb(2*n, n))
         counts = count_compiled(result)
         self.assertEqual((counts['states'], counts['terminal_states']), (42, 14))
 
