@@ -4,7 +4,9 @@ import random
 import unittest
 
 from canonical_membership import normalize_to_section
-from joint_counter_collisions import BLOCKS, construct_member
+from balanced_block_filter_audit import deterministic_sector_model
+from joint_counter_collisions import construct_member
+from section_prefix_audit import dyck_language_counts, product_transition_signature
 from section_prefix_recognizer import (
     compile_section_automaton, construct_filtered_member, filtered_family_count,
     prefix_certificate, section_membership, section_prefix_clock,
@@ -161,6 +163,34 @@ class SectionPrefixTests(unittest.TestCase):
             result = section_prefix_clock(prefix)
             self.assertEqual(result['next_section_sweeps'], 15-j if j <= 15 else c+481-j)
         self.assertEqual(section_prefix_clock((c,)+(1,)*16)['next_section_sweeps'], c+450)
+
+    def test_balanced_right_extension_preserves_membership_and_clock(self):
+        for source in ((1,)*17, (17,)+(0,)*16, (17,)+(0,)*15+(1, 0)):
+            before = section_membership(source)
+            for m in range(1, 5):
+                for suffix in states(m):
+                    self.assert_matches_normalizer(source+suffix)
+                    after = section_membership(source+suffix)
+                    self.assertEqual(before['status'], after['status'])
+                    self.assertEqual(before['next_section_sweeps'], after['next_section_sweeps'])
+
+    def test_independent_Dyck_counts_and_terminal_counts(self):
+        result = dyck_language_counts(self.automaton, self.accepted, max_width=32)
+        rows = result['rows']
+        self.assertTrue(all(row['accepted'] == 0 for row in rows[:17]))
+        self.assertEqual(rows[17]['accepted'], 467)
+        self.assertEqual(rows[17]['terminal_one'], 436)
+        self.assertEqual(rows[18]['terminal_one'], rows[17]['accepted'])
+        self.assertEqual(result['Catalan_states_enumerated'], 0)
+
+    def test_product_transition_counters_preserve_the_survivor_collision(self):
+        sector, _ = deterministic_sector_model()
+        for n in (18, 32, 48, 64, 78):
+            reference = construct_member(n, [0]*(n//16))['physical']
+            expected = product_transition_signature(sector, self.automaton, reference)
+            for bits in product((0, 1), repeat=n//16-1):
+                x = construct_filtered_member(n, bits)['physical']
+                self.assertEqual(product_transition_signature(sector, self.automaton, x), expected)
 
     def test_automaton_certificate_caps_and_corruption(self):
         self.assertEqual(self.automaton.size, 1143)
