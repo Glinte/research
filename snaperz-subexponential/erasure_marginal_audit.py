@@ -56,6 +56,7 @@ def small_domain(max_width):
     classifier = ErasureClassifier()
     rows = []
     ordinary_sweeps = ordinary_gates = constructor_gates = 0
+    residual_sweeps = residual_gates = 0
     for width in range(1, max_width + 1):
         times = {}
         total = 0
@@ -76,6 +77,15 @@ def small_domain(max_width):
             assert 1 == times[state] - times[following] + weights[following]
             if width >= 2 and state[-1] == following[-1] == 1:
                 assert weights[state] == 0
+            if weights[state]:
+                endpoint = residual(classifier, state, 100_000)
+                residual_sweeps += endpoint['elapsed_sweeps']
+                residual_gates += endpoint['gate_evaluations']
+                assert clock(classifier, endpoint['state']) == weights[state]
+                if width >= 3:
+                    assert endpoint['state'][0] >= 3
+                    assert endpoint['state'][1:3] == (0, 0)
+                    assert weights[state] >= 5
         minima = [state for state, time in times.items() if time == width]
         assert minima == [universal_eroder(width)]
         constructor_gates += width * (width - 1) // 2
@@ -94,6 +104,8 @@ def small_domain(max_width):
                 if state == start:
                     break
             assert weight_sum == length and support > 0
+            if width >= 3:
+                assert 5 * support <= length
             cycles.append({'period': length, 'positive_count': support})
         assert sum(weights.values()) == len(times)
         rows.append({'width': width, 'catalan_states': total,
@@ -103,6 +115,8 @@ def small_domain(max_width):
     return {'widths': rows, 'work': {
         'erasure': classifier.statistics(),
         'ordinary_sweeps': ordinary_sweeps, 'ordinary_gates': ordinary_gates,
+        'positive_residual_sweeps': residual_sweeps,
+        'positive_residual_gates': residual_gates,
         'minimum_constructor_gates': constructor_gates}}
 
 

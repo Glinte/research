@@ -41,7 +41,13 @@ visits or treating H as free. Individual weights are not physical return
 durations, and the number of positive events does not give terminal
 parity. A finite sparse chart supplies no uniform support bound.
 
-Six new tests and a charged audit cover all 117 erodible cycles through
+Every positive residual at width n>=3 begins (a,0,0) with a>=3 and
+has erasure time at least five. This gives the uniform but only
+constant-factor support bound |Q intersect S_n^+|<=floor(|Q|/5).
+A width-six source has weight five, so the input width itself is not
+a valid lower bound on each positive weight.
+
+Seven new tests and a charged audit cover all 117 erodible cycles through
 width ten and canonical widths 1--40 and 50. The diagnostic constructor
 still traverses each full lap and pays for all prefix erasures. The
 theorem is useful progress on the readout; a subexponential construction

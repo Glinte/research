@@ -38,6 +38,10 @@ class ErasureMarginalTests(unittest.TestCase):
                 result = residual(classifier, state, 10000)
                 self.assertEqual(clock(classifier, result['state']),
                                  marginal(classifier, state))
+                if width >= 3 and result['state']:
+                    self.assertGreaterEqual(result['state'][0], 3)
+                    self.assertEqual(result['state'][1:3], (0, 0))
+                    self.assertGreaterEqual(marginal(classifier, state), 5)
 
     def test_complete_canonical_counts_and_root_contribution(self):
         classifier = ErasureClassifier()
@@ -67,6 +71,14 @@ class ErasureMarginalTests(unittest.TestCase):
         result = discover_canonical(16)
         self.assertTrue(any(row['weight'] != row['physical_sweeps_to_next_positive']
                             for row in result['positive_events']))
+
+    def test_positive_weight_need_not_reach_input_width(self):
+        state = (1, 1, 2, 1, 0, 1)
+        classifier = ErasureClassifier()
+        self.assertEqual(clock(classifier, state), 13)
+        self.assertEqual(clock(classifier, state[:-1]), 8)
+        self.assertEqual(marginal(classifier, state), 5)
+        self.assertEqual(residual(classifier, state, 8)['state'], (3, 0, 0))
 
     def test_caps_never_produce_a_period(self):
         for result in (discover_canonical(8, sweep_cap=1),

@@ -52,7 +52,7 @@ In particular the individual omega values are not ordinary return
 durations between successive positive-weight states. Their total is
 the correct period only after closing the cycle.
 
-## 2. Two useful structural facts about the support
+## 2. Structural facts about the support
 
 First, for n>=2, if x=u||1 and A(x) also ends in one, then omega(x)=0.
 The final coordinate of A(u) is zero or one. If it is one, the boundary
@@ -78,6 +78,33 @@ still survives after its prefix has completely erased. If the weight
 is zero, the two trajectories have coalesced by that time; if positive,
 the residual eroder z accounts for the entire weight. This describes
 the support exactly, but computing h and z still has a cost.
+
+Third, for n>=3, every positive residual in (5) starts with
+
+    z=(a,0,0,...), a>=3,
+    omega(u||1)>=5.                                      (5a)
+
+To prove this, h=H(u)>=2. Exactly two ticks before u empties, its
+state is (2,0): it has remaining erasure time two, hence width at
+most two; the one-cell state takes one tick, and (1,1) takes three.
+If the full
+trajectory has positive delay, it has not coalesced with this prefix.
+Its state at that time is therefore (2,0,b,...) with b>=1, by the
+Catalan condition on the remaining balanced suffix. The next two
+sweeps leave first three coordinates (1,b+1,0), then (b+2,0,0).
+Terminal deletion cannot remove any of those three cells.
+
+If a=3, the balanced prefix R_3 has erasure time five, so H(z)>=5.
+If a>=4, either |z|>=5 and H(z)>=|z|>=5, or z=R_4 and H(z)=6.
+This proves (5a), and consequently every erodible width-n cycle Q,
+for n>=3, has
+
+    |Q intersect S_n^+| <= floor(|Q|/5).                  (5b)
+
+The bound is sharp already at width three. Positive weights need not
+be at least the input width: x=(1,1,2,1,0,1) has H(x)=13,
+H(x[:-1])=8, and residual R_3. This is only a constant-factor support
+bound; it does not explain the much greater observed sparsity.
 
 ## 3. The distinguished canonical contribution and the period excess
 
@@ -174,13 +201,15 @@ its weight and the actual number of sweeps and terminal visits to the
 next positive event. A sweep or state-budget exhaustion returns an
 incomplete record without a period or pulse count.
 
-Six tests check the local identity, unique minimum eroder, residual
-identity, canonical root contribution, parity, and incomplete-run behavior.
-All nineteen tests pass when combined with the balanced-prefix and
-all-one-erasure suites. The [charged audit](results/erasure-marginal-clock.json)
+Seven tests check the local identity, unique minimum eroder, residual
+identity and shape, canonical root contribution, parity, and incomplete-run
+behavior. All twenty-seven tests pass when combined with the balanced-prefix,
+all-one-erasure, and eroding-prefix suites. The [charged audit](results/erasure-marginal-clock.json)
 checks all 23,713 Catalan states through width ten: their 7,461 erodible
 states form 117 cycles, each with nonnegative weights summing to its
-length. It compares the canonical result at widths 1--40 and 50 with
+length. Every positive residual in this domain is also constructed and
+checked, including its head restriction and the five-sweep bound at
+widths at least three. It compares the canonical result at widths 1--40 and 50 with
 a separate in-place scalar implementation using the midpoint definition.
 
 | n | p_n | Terminal-one visits | Positive weights |
@@ -207,6 +236,6 @@ weights. The audit also compares their endpoints with the saved jobs
 and retains source and fixture hashes. Reproduce it with:
 
 ```sh
-python -m unittest test_erasure_marginal_clock test_balanced_prefix_erasures test_all_one_erasure
+python -m unittest test_erasure_marginal_clock test_balanced_prefix_erasures test_all_one_erasure test_eroding_prefix
 python erasure_marginal_audit.py results/erasure-marginal-clock.json
 ```

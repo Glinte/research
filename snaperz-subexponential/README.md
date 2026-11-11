@@ -310,7 +310,7 @@ ordinary cycle these weights sum to the primitive period. A directly
 constructed canonical state contributes H(R_n), so the remaining weights
 give the exact excess over that lower bound. At width 50, just three
 positive weights, 70,968, 366,482 and 2,372, sum to p_50=439,822,
-despite 71,672 terminal-one visits. Six tests and a charged audit of 117
+despite 71,672 terminal-one visits. Seven tests and a charged audit of 117
 erodible cycles and 41 canonical controls pass. The residuals reproduce
 two earlier hard erasure jobs, including one at the original width.
 Finding the positive successors and their skipped terminal-visit parity

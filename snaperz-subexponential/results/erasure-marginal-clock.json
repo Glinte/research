@@ -569,6 +569,8 @@
       },
       "ordinary_sweeps": 7461,
       "ordinary_gates": 63325,
+      "positive_residual_sweeps": 3232,
+      "positive_residual_gates": 24345,
       "minimum_constructor_gates": 165
     }
   },
@@ -3799,8 +3801,8 @@
   "saved_job_fixture_sha256": "0915235d6986d97c4798b6f6abd55fe2442766bf372f8cc42dac63ec162920d8",
   "source_sha256": {
     "erasure_marginal_clock.py": "d141ee825e27a4bd0de84a29267c76e1c2babed4011ec23c69d4fd305cb3750a",
-    "erasure_marginal_audit.py": "5552548cfb65bcb2bb6e31a28d28fd0425b23a4e469ee4a27071c28d086fc38e",
-    "test_erasure_marginal_clock.py": "46f1d2114f5be147c7d15f583c2db4d5a316b34e87b0ac855876690dab7a14c9",
+    "erasure_marginal_audit.py": "79d6bf8cdafd5a8001a878629bca6b1ea7d163734d8070492ebfdde369467bf1",
+    "test_erasure_marginal_clock.py": "83ebcbfd9c6ad05dfc3605bdad693c306ecd264be3b95058e6b7cf080870285d",
     "eroding_prefix.py": "62397b30a39195d6c17b882dcf4582e90592a86c51e3961c79085cc13319cd8e",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
     "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
