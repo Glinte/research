@@ -16,7 +16,63 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: finite inverse cones, Catalan counts, and a random walk
+## Latest theorem: Catalan Boltzmann terminal law and an incremental compiler
+
+The [Boltzmann-law theorem](terminal-boltzmann-law.md) proves the
+polynomial cancellation at every horizon: after adding the silent empty
+state, N_w(z)=C(z)Q_w(z). The critical suffix walk is the limit of a
+positive-drift geometric walk conditioned to survive. Its last exits
+decompose it into independent Catalan blocks separated by permanent
+zeros. The last block has probability z^|x|/C(z), and its terminal
+history is unaffected by the earlier blocks. This identifies the
+entire ensemble cylinder law, not merely its observed coefficients.
+
+Each deficit-h suffix has Boltzmann probability z^mass D_h(z), where
+D_h=sum_j (-1)^j binom(h+1-j,j) z^j is the signed matching generating
+polynomial of a path. Hence Q_w is an explicit sum of these polynomials
+over accepted inverse cones. No positive-width correction is necessary.
+
+At criticality, the uniform-large-width terminal law is exactly the
+mixture Pr(x)=4^(-|x|)/2 over finite Catalan states, including empty.
+It is concentrated on periodic histories, has atoms at least 1/2 on
+constant zero and 1/8 on constant one, is nonergodic, and has entropy
+rate zero. Its k-bit entropy is at most 3 k^(2/3)+5. The sampled width
+has exact tail binom(2m+2,m+1)/4^(m+1) and infinite expectation; do not
+replace the polynomial-work cone sampler with explicit whole-state
+sampling at criticality.
+
+Canonical gaps 2n-2 prove unbounded primitive periods among the mixture's
+positive-weight components. This excludes finite-order Markov laws and
+every finite-state homogeneous HMM for this exact ensemble law. It is
+not a lower bound against general period algorithms, growing-state
+models, signed linear models, or canonical-only computations. Finite
+window convergence also does not imply convergence of finite-width
+period distributions or permit swapping width and time limits.
+
+The new compiler grows a temporal inverse frontier once per ballot-tree
+node. Its exact all-word gate count is sum_(j=1..k)(j-1)C_(j+1), compared
+with k(k-1)C_(k+1)/2 plus small-width work previously. At k=10 it uses
+708888 gates, 82498 frontier attempts, and 2502 coefficient updates;
+old inverse gates total 3116628. Word-target pruning is exact and capped,
+but the worst-case tree is still exponential. Q_01=Q_10=z^2 while their
+zero extensions differ, so the current polynomial alone cannot close
+an extension recursion even when its full coefficients are retained.
+
+The audit independently checks 22506 word counts on all 23714 Catalan
+states through width ten, including empty; 20748 suffix cases using a
+separate infinite-forest recursion at three rational parameters; and
+canonical finite gaps through width 64. It charges all physical, forest,
+compiler, and query work separately. This is concrete progress on the
+permitted structural detour, not completion of the counting objective.
+
+A possible next algebraic target is the accepted-frontier structure of
+long three-periodic words. At horizon ten, 1101101101 has one accepted
+suffix and needs only 108 gates under pruning. The earlier sharp
+terminal-three family may give an all-horizon formula; a larger finite
+catalogue alone would not establish one. The general closed polynomial
+evolution and an ordinary canonical temporal jump remain open.
+
+## Previous detour: finite inverse cones, Catalan counts, and a random walk
 
 The [terminal-window theorem](terminal-window-counts.md) counts every
 fixed k-bit terminal word at all widths. An inverse sweep propagates
@@ -67,11 +123,9 @@ as canonical data. The next counting advance still needs to skip
 temporal layers while preserving endpoint, elapsed time, and terminal
 parity. The global subexponential objective remains active and unmet.
 
-One specific algebraic lead is retained: through horizon ten every
-P_w vanishes except P_(0^k)=-1. This cancellation is observed, not proved
-at all horizons. A proof and a closed evolution for Q_w could avoid the
-explicit suffix catalogue for full-domain word statistics. This is a
-possible further detour, with no claimed transfer to canonical counting.
+The cancellation was initially observed through horizon ten and is now
+proved above. A closed evolution for Q_w avoiding the explicit suffix
+catalogue remains open, as does any transfer to canonical counting.
 
 ## Previous construction: output-aware layers with full ordinary readout
 

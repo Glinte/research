@@ -1,5 +1,12 @@
 # All-width terminal-window counts from a finite inverse light cone
 
+The subsequent [Boltzmann-law theorem](terminal-boltzmann-law.md)
+proves the observed cancellation at every horizon, removes the
+small-width correction construction, and identifies the limiting
+process as a critical mixture of finite Catalan orbits. It also
+settles the previously open questions of finite Markov order and
+ergodicity for that ensemble law. The original cone derivation follows.
+
 Fix a binary word w of length k. Let N_w(n) count all Catalan states
 x of width n whose terminal observations at times 0,...,k-1 under A
 are w. There are effectively constructible integer polynomials P_w,Q_w
@@ -194,8 +201,10 @@ In particular P(1)=1/4, while
 The process is not first-order Markov. It is not second-order either:
 P(100)=P(001)=1/64 and P(00)=11/16 are positive, but P(1001)=0.
 A second-order Markov law would instead give
-P(1001)=P(100)P(001)/P(00)>0. No assertion about all finite Markov
-orders, ergodicity, or typical canonical behavior follows.
+P(1001)=P(100)P(001)/P(00)>0. These short-window calculations alone
+do not settle higher orders or ergodicity. The subsequent Boltzmann
+identification proves nonergodicity and excludes every finite Markov
+order, while still making no claim about typical canonical behavior.
 
 ## 5. An exact conditioned-walk representation and sampler
 
@@ -278,13 +287,13 @@ products verify the sampler law on every suffix through length six;
 seeded sampling controls are implementation checks, not estimates of
 accuracy.
 
-Across horizons 1--10, the polynomial correction simplifies further:
-P_w=-1 for the all-zero word and P_w=0 otherwise. This is a **finite
-observation**, not part of the all-horizon theorem. Proving this
-cancellation, and finding whether the resulting counting polynomials
-have a closed evolution that avoids suffix enumeration, is a possible
-algebraic continuation. It would still concern full-domain statistics;
-transferring it to canonical counting would be a separate problem.
+Across horizons 1--10, the polynomial correction simplified further:
+P_w=-1 for the all-zero word and P_w=0 otherwise. This began as a finite
+observation and is now proved at every horizon by the subsequent
+Boltzmann-law theorem. Its incremental compiler avoids repeating full
+cones, but still enumerates suffix frontiers in the worst case. A closed
+evolution avoiding that enumeration and a transfer to canonical
+counting remain separate unresolved problems.
 
     python -m unittest test_terminal_window_counts -v
     python terminal_window_audit.py

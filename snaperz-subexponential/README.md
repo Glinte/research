@@ -3,7 +3,21 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-A [terminal-window detour](terminal-window-counts.md) now gives exact
+The [Catalan Boltzmann law](terminal-boltzmann-law.md) proves the
+terminal-window polynomial cancellation at every horizon. Including
+the silent empty state, every word count has generating function
+C(z)Q_w(z), with deg Q_w<=|w|. The uniform-large-width terminal limit
+is exactly a mixture assigning each finite Catalan state x probability
+4^(-|x|)/2. Its histories are periodic almost surely, its entropy rate
+is zero, and its infinitely many periodic components exclude every
+finite-state homogeneous hidden Markov model. This concerns the full
+ensemble, not the canonical orbit. An incremental inverse frontier
+reduces horizon-ten construction from 3,116,628 inverse gates to
+708,888, but keeps exponential worst-case growth. Independent forest
+and physical-state audits verify the implementation. No subexponential
+canonical counter follows.
+
+The preceding [terminal-window detour](terminal-window-counts.md) gives exact
 all-width counts for every fixed binary observation word. The inverse
 light cone has only k cells for a k-bit history. Ballot completion counts
 give a generating function P(z)+Q(z)C(z), and the possible words stabilize

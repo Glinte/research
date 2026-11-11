@@ -1,0 +1,703 @@
+{
+  "canonical_gap_controls": [
+    {
+      "gap": 2,
+      "width": 2
+    },
+    {
+      "gap": 4,
+      "width": 3
+    },
+    {
+      "gap": 6,
+      "width": 4
+    },
+    {
+      "gap": 8,
+      "width": 5
+    },
+    {
+      "gap": 10,
+      "width": 6
+    },
+    {
+      "gap": 12,
+      "width": 7
+    },
+    {
+      "gap": 14,
+      "width": 8
+    },
+    {
+      "gap": 16,
+      "width": 9
+    },
+    {
+      "gap": 18,
+      "width": 10
+    },
+    {
+      "gap": 20,
+      "width": 11
+    },
+    {
+      "gap": 22,
+      "width": 12
+    },
+    {
+      "gap": 24,
+      "width": 13
+    },
+    {
+      "gap": 26,
+      "width": 14
+    },
+    {
+      "gap": 28,
+      "width": 15
+    },
+    {
+      "gap": 30,
+      "width": 16
+    },
+    {
+      "gap": 32,
+      "width": 17
+    },
+    {
+      "gap": 34,
+      "width": 18
+    },
+    {
+      "gap": 36,
+      "width": 19
+    },
+    {
+      "gap": 38,
+      "width": 20
+    },
+    {
+      "gap": 40,
+      "width": 21
+    },
+    {
+      "gap": 42,
+      "width": 22
+    },
+    {
+      "gap": 44,
+      "width": 23
+    },
+    {
+      "gap": 46,
+      "width": 24
+    },
+    {
+      "gap": 48,
+      "width": 25
+    },
+    {
+      "gap": 50,
+      "width": 26
+    },
+    {
+      "gap": 52,
+      "width": 27
+    },
+    {
+      "gap": 54,
+      "width": 28
+    },
+    {
+      "gap": 56,
+      "width": 29
+    },
+    {
+      "gap": 58,
+      "width": 30
+    },
+    {
+      "gap": 60,
+      "width": 31
+    },
+    {
+      "gap": 62,
+      "width": 32
+    },
+    {
+      "gap": 64,
+      "width": 33
+    },
+    {
+      "gap": 66,
+      "width": 34
+    },
+    {
+      "gap": 68,
+      "width": 35
+    },
+    {
+      "gap": 70,
+      "width": 36
+    },
+    {
+      "gap": 72,
+      "width": 37
+    },
+    {
+      "gap": 74,
+      "width": 38
+    },
+    {
+      "gap": 76,
+      "width": 39
+    },
+    {
+      "gap": 78,
+      "width": 40
+    },
+    {
+      "gap": 80,
+      "width": 41
+    },
+    {
+      "gap": 82,
+      "width": 42
+    },
+    {
+      "gap": 84,
+      "width": 43
+    },
+    {
+      "gap": 86,
+      "width": 44
+    },
+    {
+      "gap": 88,
+      "width": 45
+    },
+    {
+      "gap": 90,
+      "width": 46
+    },
+    {
+      "gap": 92,
+      "width": 47
+    },
+    {
+      "gap": 94,
+      "width": 48
+    },
+    {
+      "gap": 96,
+      "width": 49
+    },
+    {
+      "gap": 98,
+      "width": 50
+    },
+    {
+      "gap": 100,
+      "width": 51
+    },
+    {
+      "gap": 102,
+      "width": 52
+    },
+    {
+      "gap": 104,
+      "width": 53
+    },
+    {
+      "gap": 106,
+      "width": 54
+    },
+    {
+      "gap": 108,
+      "width": 55
+    },
+    {
+      "gap": 110,
+      "width": 56
+    },
+    {
+      "gap": 112,
+      "width": 57
+    },
+    {
+      "gap": 114,
+      "width": 58
+    },
+    {
+      "gap": 116,
+      "width": 59
+    },
+    {
+      "gap": 118,
+      "width": 60
+    },
+    {
+      "gap": 120,
+      "width": 61
+    },
+    {
+      "gap": 122,
+      "width": 62
+    },
+    {
+      "gap": 124,
+      "width": 63
+    },
+    {
+      "gap": 126,
+      "width": 64
+    }
+  ],
+  "canonical_gap_work": {
+    "inverse_gates": 170688,
+    "inverse_sweeps": 4032
+  },
+  "construction": [
+    {
+      "frontier_work": {
+        "coefficient_updates": 3,
+        "complete_suffixes": 2,
+        "frontier_attempts": 2,
+        "frontier_cells": 2,
+        "frontier_gates": 0,
+        "path_polynomial_terms": 3,
+        "peak_live_frontier_cells": 1
+      },
+      "horizon": 1,
+      "previous_work": {
+        "generated_coordinates": 4,
+        "suffix_representatives": 2
+      },
+      "word_count": 2
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 8,
+        "complete_suffixes": 5,
+        "frontier_attempts": 7,
+        "frontier_cells": 12,
+        "frontier_gates": 5,
+        "path_polynomial_terms": 5,
+        "peak_live_frontier_cells": 3
+      },
+      "horizon": 2,
+      "previous_work": {
+        "cone_gates": 5,
+        "cone_sweeps": 5,
+        "generated_coordinates": 16,
+        "small_inverse_gates": 0,
+        "small_inverse_sweeps": 1,
+        "small_states": 1,
+        "suffix_representatives": 5
+      },
+      "word_count": 4
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 20,
+        "complete_suffixes": 14,
+        "frontier_attempts": 21,
+        "frontier_cells": 54,
+        "frontier_gates": 33,
+        "path_polynomial_terms": 8,
+        "peak_live_frontier_cells": 6
+      },
+      "horizon": 3,
+      "previous_work": {
+        "cone_gates": 42,
+        "cone_sweeps": 28,
+        "generated_coordinates": 61,
+        "small_inverse_gates": 4,
+        "small_inverse_sweeps": 6,
+        "small_states": 3,
+        "suffix_representatives": 14
+      },
+      "word_count": 8
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 45,
+        "complete_suffixes": 42,
+        "frontier_attempts": 63,
+        "frontier_cells": 222,
+        "frontier_gates": 159,
+        "path_polynomial_terms": 11,
+        "peak_live_frontier_cells": 10
+      },
+      "horizon": 4,
+      "previous_work": {
+        "cone_gates": 252,
+        "cone_sweeps": 126,
+        "generated_coordinates": 230,
+        "small_inverse_gates": 36,
+        "small_inverse_sweeps": 24,
+        "small_states": 8,
+        "suffix_representatives": 42
+      },
+      "word_count": 15
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 98,
+        "complete_suffixes": 132,
+        "frontier_attempts": 195,
+        "frontier_cells": 882,
+        "frontier_gates": 687,
+        "path_polynomial_terms": 15,
+        "peak_live_frontier_cells": 15
+      },
+      "horizon": 5,
+      "previous_work": {
+        "cone_gates": 1320,
+        "cone_sweeps": 528,
+        "generated_coordinates": 868,
+        "small_inverse_gates": 216,
+        "small_inverse_sweeps": 88,
+        "small_states": 22,
+        "suffix_representatives": 132
+      },
+      "word_count": 27
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 204,
+        "complete_suffixes": 429,
+        "frontier_attempts": 624,
+        "frontier_cells": 3456,
+        "frontier_gates": 2832,
+        "path_polynomial_terms": 19,
+        "peak_live_frontier_cells": 21
+      },
+      "horizon": 6,
+      "previous_work": {
+        "cone_gates": 6435,
+        "cone_sweeps": 2145,
+        "generated_coordinates": 3289,
+        "small_inverse_gates": 1110,
+        "small_inverse_sweeps": 320,
+        "small_states": 64,
+        "suffix_representatives": 429
+      },
+      "word_count": 45
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 396,
+        "complete_suffixes": 1430,
+        "frontier_attempts": 2054,
+        "frontier_cells": 13466,
+        "frontier_gates": 11412,
+        "path_polynomial_terms": 24,
+        "peak_live_frontier_cells": 28
+      },
+      "horizon": 7,
+      "previous_work": {
+        "cone_gates": 30030,
+        "cone_sweeps": 8580,
+        "generated_coordinates": 12518,
+        "small_inverse_gates": 5292,
+        "small_inverse_sweeps": 1176,
+        "small_states": 196,
+        "suffix_representatives": 1430
+      },
+      "word_count": 75
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 757,
+        "complete_suffixes": 4862,
+        "frontier_attempts": 6916,
+        "frontier_cells": 52362,
+        "frontier_gates": 45446,
+        "path_polynomial_terms": 29,
+        "peak_live_frontier_cells": 36
+      },
+      "horizon": 8,
+      "previous_work": {
+        "cone_gates": 136136,
+        "cone_sweeps": 34034,
+        "generated_coordinates": 47839,
+        "small_inverse_gates": 24192,
+        "small_inverse_sweeps": 4375,
+        "small_states": 625,
+        "suffix_representatives": 4862
+      },
+      "word_count": 119
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 1395,
+        "complete_suffixes": 16796,
+        "frontier_attempts": 23712,
+        "frontier_cells": 203526,
+        "frontier_gates": 179814,
+        "path_polynomial_terms": 35,
+        "peak_live_frontier_cells": 45
+      },
+      "horizon": 9,
+      "previous_work": {
+        "cone_gates": 604656,
+        "cone_sweeps": 134368,
+        "generated_coordinates": 183481,
+        "small_inverse_gates": 107728,
+        "small_inverse_sweeps": 16440,
+        "small_states": 2055,
+        "suffix_representatives": 16796
+      },
+      "word_count": 191
+    },
+    {
+      "frontier_work": {
+        "coefficient_updates": 2502,
+        "complete_suffixes": 58786,
+        "frontier_attempts": 82498,
+        "frontier_cells": 791386,
+        "frontier_gates": 708888,
+        "path_polynomial_terms": 41,
+        "peak_live_frontier_cells": 55
+      },
+      "horizon": 10,
+      "previous_work": {
+        "cone_gates": 2645370,
+        "cone_sweeps": 529074,
+        "generated_coordinates": 705925,
+        "small_inverse_gates": 471258,
+        "small_inverse_sweeps": 62253,
+        "small_states": 6917,
+        "suffix_representatives": 58786
+      },
+      "word_count": 292
+    }
+  ],
+  "constructor_comparisons": {
+    "old_constructor_queries": 8184,
+    "partial_mixture_enclosures": 4092
+  },
+  "finite_mixture_enclosures": [
+    {
+      "missing_mass": "139480397/10460353203",
+      "r": "1/3",
+      "width_cutoff": 10,
+      "z": "2/9"
+    },
+    {
+      "missing_mass": "88179/524288",
+      "r": "1/2",
+      "width_cutoff": 10,
+      "z": "1/4"
+    }
+  ],
+  "independent_forest_rows": [
+    {
+      "cache_entries": 9723,
+      "r": "1/5",
+      "suffixes": 6916,
+      "z": "4/25"
+    },
+    {
+      "cache_entries": 9723,
+      "r": "1/3",
+      "suffixes": 6916,
+      "z": "2/9"
+    },
+    {
+      "cache_entries": 9723,
+      "r": "1/2",
+      "suffixes": 6916,
+      "z": "1/4"
+    }
+  ],
+  "independent_forest_work": {
+    "forest_queries": 29169,
+    "forest_split_checks": 157086
+  },
+  "independent_physical_work": {
+    "all_width_formula_comparisons": 22506,
+    "gates": 1831734,
+    "generated_coordinates": 227239,
+    "states": 23714,
+    "sweeps": 213426
+  },
+  "limitations": [
+    "full-domain ensemble law, not canonical phase probabilities",
+    "exponential worst-case frontier enumeration",
+    "critical mixture width has infinite expectation",
+    "no claim of convergence of finite-width period distributions",
+    "finite hidden Markov exclusion concerns the ensemble law only",
+    "no subexponential canonical pulse counter"
+  ],
+  "scalar_polynomial_collision": {
+    "01": [
+      0,
+      0,
+      1
+    ],
+    "010": [
+      0,
+      0,
+      1,
+      -1
+    ],
+    "10": [
+      0,
+      0,
+      1
+    ],
+    "100": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "source_sha256": {
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "terminal_boltzmann.py": "5f8cc1fa3a3e60f8a26201afb0ca3e80726ddfade8406a1b7f2bac0c5df1e38a",
+    "terminal_boltzmann_audit.py": "2a590a689fe3e6b128f32d72416734fe81705774a8764459e36db1312c076e85",
+    "terminal_window_counts.py": "9a609efde4b75286c51d4634c0135cf010078046d72fbeaa92880850fe6b613e",
+    "test_terminal_boltzmann.py": "76bf05050afb03bb6d25ddcaa8328102996b40ebd3ead5a9cb1f9a22ea4bb4cc"
+  },
+  "status": "verified",
+  "target_compilations": [
+    {
+      "critical_probability": "335219/524288",
+      "polynomial": [
+        1,
+        -1,
+        -1,
+        -2,
+        -2,
+        -7,
+        -7,
+        -7,
+        -5,
+        -2,
+        -2
+      ],
+      "word": "0000000000",
+      "work": {
+        "coefficient_updates": 41,
+        "complete_suffixes": 32063,
+        "frontier_attempts": 45002,
+        "frontier_cells": 432076,
+        "frontier_gates": 387074,
+        "path_polynomial_terms": 41,
+        "peak_live_frontier_cells": 55,
+        "pruned_frontiers": 336
+      }
+    },
+    {
+      "critical_probability": "20983/131072",
+      "polynomial": [
+        0,
+        1,
+        -1,
+        -1,
+        -2,
+        -2,
+        -7,
+        -4,
+        -4,
+        -2
+      ],
+      "word": "1111111111",
+      "work": {
+        "coefficient_updates": 35,
+        "complete_suffixes": 9008,
+        "frontier_attempts": 12752,
+        "frontier_cells": 122308,
+        "frontier_gates": 109556,
+        "path_polynomial_terms": 35,
+        "peak_live_frontier_cells": 55,
+        "pruned_frontiers": 148
+      }
+    },
+    {
+      "critical_probability": "339/524288",
+      "polynomial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        -1,
+        -1,
+        -2,
+        -2
+      ],
+      "word": "1000000001",
+      "work": {
+        "coefficient_updates": 15,
+        "complete_suffixes": 65,
+        "frontier_attempts": 431,
+        "frontier_cells": 3967,
+        "frontier_gates": 3536,
+        "path_polynomial_terms": 15,
+        "peak_live_frontier_cells": 55,
+        "pruned_frontiers": 219
+      }
+    },
+    {
+      "critical_probability": "5259/131072",
+      "polynomial": [
+        0,
+        0,
+        1,
+        -1,
+        -1,
+        -2,
+        -2,
+        -6,
+        -2,
+        -2
+      ],
+      "word": "1010101010",
+      "work": {
+        "coefficient_updates": 29,
+        "complete_suffixes": 2557,
+        "frontier_attempts": 3663,
+        "frontier_cells": 35052,
+        "frontier_gates": 31389,
+        "path_polynomial_terms": 29,
+        "peak_live_frontier_cells": 55,
+        "pruned_frontiers": 66
+      }
+    },
+    {
+      "critical_probability": "1/1048576",
+      "polynomial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "word": "1101101101",
+      "work": {
+        "coefficient_updates": 1,
+        "complete_suffixes": 1,
+        "frontier_attempts": 23,
+        "frontier_cells": 131,
+        "frontier_gates": 108,
+        "path_polynomial_terms": 1,
+        "peak_live_frontier_cells": 55,
+        "pruned_frontiers": 13
+      }
+    }
+  ]
+}

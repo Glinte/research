@@ -148,8 +148,9 @@ def compile_polynomials(horizon, *, target=None, max_frontiers=200000, max_gates
         stack.append([child, height + 1 - next_input, code | bit << depth, 0])
         live_cells += depth + 1
         work['peak_live_frontier_cells'] = max(work['peak_live_frontier_cells'], live_cells)
-    basis = [path_polynomial(h) for h in range(horizon + 1)]
-    work['path_polynomial_terms'] = sum(map(len, basis))
+    needed = {h for deficits in coefficients.values() for h in deficits}
+    basis = {h: path_polynomial(h) for h in needed}
+    work['path_polynomial_terms'] = sum(map(len, basis.values()))
     polynomials = {}
     for word, deficits in coefficients.items():
         polynomial = [0] * (horizon + 1)

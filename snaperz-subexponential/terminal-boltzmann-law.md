@@ -183,8 +183,9 @@ The sampled width M has the exact tail
     Pr(M>m)=binom(2m+2,m+1)/4^(m+1).                  (10)
 
 To verify (10), put b_m=binom(2m,m)/4^m. Then
-b_m-b_(m+1)=C_m/(2*4^m), which telescopes. In particular E M is
-infinite. Sampling the whole critical Catalan state is **not** a
+b_m-b_(m+1)=C_m/(2*4^m), which telescopes. The central binomial
+coefficient is at least the average of its row, so the tail in (10)
+is at least 1/(2m+3). Hence E M is infinite. Sampling the whole critical Catalan state is **not** a
 finite-expected-work replacement for the polynomial-work cone sampler.
 
 Truncating this mixture at width m loses exactly the mass (10), giving
@@ -247,6 +248,14 @@ not to arbitrary counting algorithms, growing-state models, signed
 linear representations, or canonical-only computations. It does not
 settle the main research goal.
 
+The missing canonical information is explicit even in the full-state
+Boltzmann model. The root R_n has the easy probability z^n/C(z), but
+its invariant orbit has total probability p_n z^n/C(z). The root's
+conditional frequency on that orbit is 1/p_n. The unknown component
+mass therefore still contains the desired period; the unconditional
+root probability cannot be inverted to obtain it. The ensemble identity
+does not supply that component mass or a canonical membership test.
+
 ## 6. An incremental inverse frontier
 
 The [new compiler](terminal_boltzmann.py) constructs (7) without the
@@ -280,7 +289,38 @@ does not itself close a one-polynomial recursion.
 Seven tests compare the frontier with full cones, the direct polynomial
 formula with the previous all-width constructor, the geometric kernel
 with exact rational identities, target pruning, permanent separators,
-tail probabilities, and explicit resource caps. The independent audit
-and construction comparisons are recorded separately.
+tail probabilities, and explicit resource caps. The
+[independent audit](terminal_boltzmann_audit.py) and
+[saved results](results/terminal-boltzmann-law.json) additionally check:
+
+* All 22,506 word-count queries on the complete domains through width
+  ten, including the empty state: 23,714 states, 213,426 forward sweeps,
+  and 1,831,734 gates. Truncated Boltzmann mixtures at two parameters
+  are enclosed using their exact missing mass.
+* The infinite-forest law through suffix length eight at r=1/5,1/3,1/2,
+  using a separate Catalan-block recursion, not the Doob kernel. A
+  sufficiently long last block is counted by the previous ballot
+  generating function; a shorter block exposes a zero and recursively
+  requests the preceding block. This verifies 20,748 suffix cases with
+  29,169 cached forest queries and 157,086 split checks.
+* The canonical gap 2n-2 at every width 2--64, using 4,032 inverse
+  sweeps and 170,688 gates. These are gap controls, not full period
+  computations.
+
+At horizon ten the new all-word constructor uses 708,888 inverse gates
+and 2,502 coefficient updates. The old constructor used 2,645,370 cone
+gates plus 471,258 small-width gates. New frontier extensions number
+82,498, whereas the old constructor generated 58,786 suffixes and
+6,917 small states; these are different construction units, not a
+universal runtime ratio. The new live frontier has at most 55 integer
+entries, in addition to the accumulated word and polynomial tables.
+
+For the gap-nine word 1000000001, pruning uses 3,536 gates and 431
+frontier attempts. The all-zero word still uses 387,074 gates: pruning
+does not remove the exponential worst case. The three-periodic prefix
+1101101101 has just one accepted suffix and takes 108 gates. This last
+case suggests a possible structural continuation using the known sharp
+three-periodic witness family; no all-horizon pruning bound is inferred.
 
     python -m unittest test_terminal_boltzmann -v
+    python terminal_boltzmann_audit.py
