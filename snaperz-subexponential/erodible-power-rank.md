@@ -20,8 +20,9 @@ The obstruction concerns an explicit representation, not the time needed
 to evaluate one power: k is linear in n and literal evaluation is
 polynomial. Different variable orders or encodings, nonlinear implicit
 computation, canonical-only representations, and scalar counting remain
-outside the theorem. The erodible first-deletion endpoint relation,
-including its supplied-clock version, is also a separate interface.
+outside the theorem. The erodible first-deletion endpoint relation is
+a separate interface, now handled by the [two-root event-rank
+extension](erodible-event-rank.md), including a supplied-clock promise.
 
 ## 1. Appending a root preserves the erasure core
 

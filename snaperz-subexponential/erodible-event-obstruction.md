@@ -21,7 +21,9 @@ is no exponential computation-time claim.
 The result does not require the unproved all-width injectivity of the
 earlier [long-wait output pairs](erodible-power-obstruction.md#6-the-original-finite-first-deletion-follow-up).
 Two different, short completions give a simpler exact argument. The
-known-clock erodible interface and canonical-only counting remain open.
+later [erodible event-rank theorem](erodible-event-rank.md) separately
+rules out small spatial linear relations even with a known longer clock.
+Canonical-only counting remains open.
 
 ## 1. An explicit exponential family of erodible parents
 
@@ -171,6 +173,9 @@ time is already supplied, but some inputs are not erodible. The present
 theorem proves the erodible-domain obstruction for the unparameterized
 event map. It does not combine those two properties into a known-clock
 erodible lower bound, and does not imply a spatial-rank bound.
+The later [two-root timer construction](erodible-event-rank.md) supplies
+a separate exponential rank proof with both promises, for linear
+relations in aligned binary order.
 
 There is now an explicit positive control for that distinction. The
 [short-event relation](event-fiber-counting.md#4-a-constant-size-short-event-relation)

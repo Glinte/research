@@ -209,11 +209,19 @@ give an exponential identity submatrix with every cross test valid.
 This strengthens the restriction on compiled power tables; it does not
 bound nonlinear evaluation or compute the saved long waits.
 
+The [erodible event-rank theorem](erodible-event-rank.md) now extends the
+linear-representation obstruction to first-event endpoints themselves,
+even with the exact clock supplied. Every cross pair in its exponential
+identity submatrix has c=chi=eta=0. This rules out a universal compact
+exact aligned-binary event kernel; it does not establish that the actual
+saved jobs realize the witness family or bound nonlinear evaluation.
+
 The [endpoint-fibre reduction](event-fiber-counting.md) offers a different
 counter interface: on terminal-one section inputs, a next-endpoint fibre
 size supplies the entire return clock, and the weighted section cycle
-supplies the midpoint bit. It still needs a compact exact long-event
-relation and a bound on the number of queries. A two-width refinement
+supplies the midpoint bit. Its proposed universal small-bond binary
+relation is now ruled out; direct fibre counting or a different
+representation would be needed, as well as a bound on queries. A two-width refinement
 batches whole positive/zero terminal-run pairs; width 50 still needs
 143344 endpoint queries with that refinement. Its whole-gap
 clock identity does not apply directly to the interior-phase jobs here.

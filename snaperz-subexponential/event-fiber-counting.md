@@ -10,9 +10,12 @@ batch a whole positive terminal run and its following zero run in two
 endpoint queries.
 
 This is a conditional counting route, not a subexponential algorithm.
-The implemented full relation constructor enumerates C_n. A compact
-long-event relation and a subexponential bound on the number of terminal
-runs are both missing. The theorem does not assign a whole gap to
+The implemented full relation constructor enumerates C_n. The later
+[erodible event-rank theorem](erodible-event-rank.md) rules out the proposed
+uniform subexponential-bond long-event relation in aligned binary
+coordinates, even with a supplied clock. Other representations and direct
+scalar fibre counts remain open, as does a subexponential bound on the
+number of terminal runs. The theorem does not assign a whole gap to
 an arbitrary interior state, such as the saved lazy eroder jobs.
 
 There is also a useful positive control: the first-event relation
@@ -165,9 +168,13 @@ and R all have subexponential cost in n, the run update and (3) give the
 desired counter. Alternatively, the section version needs only the
 width-n relation and a bound on M. None of those
 missing long-time bounds is inferred from this conditional statement.
-The existing general first-event rank witnesses have nonerodible cores;
-the erodible fixed-power rank theorem concerns A^k, not F. Neither alone
-settles this particular relation interface.
+In fact, the later [erodible event-rank theorem](erodible-event-rank.md)
+proves D>=2^floor((n-27)/14) at every n>=41 for this aligned binary
+interface. Its identity submatrix lies wholly in E_n x E_n, so the
+stronger mixed-domain exactness requirement cannot evade the bound.
+Its witness targets nevertheless all have the easily computed fibre
+size 2k. The representation obstruction does not transfer to the scalar
+fibre-count function.
 
 A direct transfer using root-appended power witnesses needs additional
 structure. Root appending preserves erodibility, but does not universally
@@ -176,6 +183,9 @@ produce an all-one suffix at the next event: the erodible input
 `(2,0,1,2,0,1,1,1)`. Thus a common root suffix cannot simply be replaced
 by a common all-one event suffix in a spatial-rank proof. This negative
 control is recorded in `test_erodible_power_rank.py`.
+The later successful transfer uses two roots: one delays interaction,
+and the second supplies the event clock. It does not assume the false
+single-root suffix rule.
 
 ## 4. A constant-size short-event relation
 
@@ -281,9 +291,9 @@ python short_event_relation.py results/short-event-relation.json
 python -m unittest test_event_fiber_counting test_short_event_relation
 ```
 
-The next useful learning target is an exact endpoint relation covering
-long waits, with sufficient validity guarantees for its fibres. Test
-endpoint extraction and fibre cardinalities separately. A relation that
-passes a few widths is a conjecture; its construction, mixed-domain
-behavior, and run-iteration cost still need proofs before it can
-support the original subexponential counting claim.
+Learning should now target direct fibre cardinalities, nonlinear endpoint
+rules, or relations in a different encoding or proved smaller domain.
+The exact universal small-bond binary relation is ruled out. Test
+endpoint extraction and fibre cardinalities separately; construction,
+domain validity, and run-iteration costs still need bounds before any
+replacement supports the original subexponential counting claim.

@@ -15,6 +15,29 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [erodible event-rank theorem](erodible-event-rank.md) now excludes
+uniform small exact matrix-product relations for first-event endpoints
+in aligned binary coordinates. For 5r+9<=k<=8r+16 and n>=4r+2k+9,
+rank is at least 2^r over every field, even when every cross input and
+output is erodible with both known colors zero. Every input has first
+event exactly at time k. At every n>=41 this gives rank at least
+2^floor((n-27)/14). The new guard uses two root suffixes: a two-step
+prefix delays the first root beyond its width, allowing the second root
+to evolve as an independent event timer. Both append operations preserve c.
+
+Do not pursue a subexponential explicit bond dimension for that universal
+event relation. Direct scalar fibre counts, nonlinear endpoint evaluation,
+a different encoding/order, or a narrower proved family covering actual
+counter calls remain open. The theorem does not bound canonical counting
+time, the scalar fibre function, or the number of canonical terminal runs.
+Every target in the hard relation family has fibre size exactly 2k,
+proved by a backward root-append identity. Use this as a separation
+control when studying scalar clock rules: endpoint-relation complexity
+alone is not evidence that its fibre cardinalities are hard. The same
+identity submatrix rules out small nondeterministic one-way recognizers
+of aligned input/output pairs, so ambiguous clock guessing does not
+restore a compact universal event relation either.
+
 The [endpoint-fibre clock reduction](event-fiber-counting.md) gives a new
 counting target. For a terminal-one section state s with next endpoint y,
 the clock is exactly the number of states whose next positive endpoint
@@ -31,12 +54,15 @@ endpoint queries and two fibre counts per run pair. Lower-width inputs
 are erodible but need not be canonical. This batches long positive runs,
 but width 50 still has 71672 runs, requiring 143344 endpoint queries.
 
-Investigate a compact exact long-event relation and charge its constructor,
-endpoint extraction, fibre counting, and number of terminal runs.
+The reduction still identifies useful observables, but a compact exact
+long-event relation would need to escape the representation class just
+ruled out. Charge construction, endpoint extraction, fibre counting, and
+the number of terminal runs for any replacement.
 Correctness only on E x E is not enough when summing over all Catalan
 inputs: the relevant erodible target columns must reject false nonerodible
-preimages, and endpoint extraction must reject false outputs. No small
-relation or subexponential run count is proved. This route changes
+preimages, and endpoint extraction must reject false outputs. The stronger
+mixed-domain interface inherits the new rank obstruction. No
+subexponential run count is proved. This route changes
 the counter to section inputs; it does not assign whole-gap clocks to the
 existing interior-phase lazy jobs.
 
@@ -45,8 +71,8 @@ events of time one or two. It accepts the same inputs that require
 exponentially many deterministic output states. Its fibre counts are
 min(2,gap), so it cannot be extrapolated to a long clock. This positive
 control demonstrates that the deterministic event-selector obstruction
-does not imply an erodible event-relation rank bound. The fixed-power
-rank theorem concerns a different operator. Its spatial conclusion also
+does not itself imply an erodible event-relation rank bound. The new
+long-event theorem establishes rank separately. Its spatial conclusion
 remains specific to aligned binary coordinates; no physical-cell linear
 rank extension was established. The deterministic bounds do extend to
 whole-cell input/output because the two completion heads differ.
@@ -112,10 +138,10 @@ shielded-core problem.
 The clock interface is essential. Supplying the time first allows a
 constant-size transducer on these short-event witnesses, and storing the
 input in linear memory gives inexpensive evaluation. This is not a
-long-wait computation-time lower bound. The general guard theorem still
-has the stronger supplied-clock promise on a larger input domain; no
-known-clock erodible first-event extension or first-event spatial-rank
-bound follows. The fixed-power spatial relation is now settled separately.
+long-wait computation-time lower bound. Neither short-event statement
+alone gives a known-clock erodible rank bound. The new two-root timer
+construction supplies that bound for spatial linear relations at longer
+clocks; it does not infer it from the deterministic selector argument.
 
 The [erodible spatial-rank theorem](erodible-power-rank.md) proves rank
 at least 2^r across an aligned binary cut for 5r+9<=k<=8r+16 and
@@ -286,7 +312,8 @@ The witnesses have polynomial constructors and two common erodible
 completions. Their encoded prefixes have linear erasure time, but no such
 bound is claimed for the completed inputs. The separate event-selection
 theorem above covers the unparameterized erodible first-event map.
-The known-clock erodible event extension remains unproved. The
+The [event-rank theorem](erodible-event-rank.md) now covers exact spatial
+linear relations on known-clock erodible events. The
 [spatial fixed-power extension](erodible-power-rank.md) now uses a common
 root completion and proves an exponential identity-submatrix bound with
 every input and output still erodible.

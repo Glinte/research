@@ -29,8 +29,9 @@ canonical-only solver or the first-deletion endpoint map. The separate
 linear representations of the powered relation using a common root
 completion; the deterministic argument here alone does not imply it. A separate
 [event-selection theorem](erodible-event-obstruction.md) now covers the
-unparameterized first-deletion map on erodible inputs; its supplied-clock
-version and spatial linear first-event representations remain separate questions.
+unparameterized first-deletion map on erodible inputs. The later
+[erodible event-rank theorem](erodible-event-rank.md) separately rules out
+small spatial linear first-event relations, even with the clock supplied.
 
 The construction uses erodibility directly, through reverse erasure
 steps. It does not apply the earlier guard and then assume that its
@@ -232,6 +233,9 @@ possible. No canonical-only or scalar counting lower bound follows.
 The first-deletion guard theorem is not automatically strengthened by
 this result: its guard can destroy erodibility, and its stopping-event
 interface is different from the fixed powers proved hard here.
+The later [event-rank construction](erodible-event-rank.md) uses two
+erodibility-preserving root suffixes to obtain a known-clock event
+relation bound, without using the earlier universal guard.
 
 ## 6. The original finite first-deletion follow-up
 

@@ -3,15 +3,26 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [endpoint-fibre reduction](event-fiber-counting.md) recovers a
+The latest [erodible event-rank theorem](erodible-event-rank.md) rules out
+uniformly small exact spatial linear relations for first-event endpoints
+in aligned binary coordinates. At every n>=41, the rank is at least
+2^floor((n-27)/14), even when both states are erodible with chi=eta=0
+and the exact event time is supplied. Two appended roots preserve the
+promise and provide a known clock. This is a representation-size bound,
+not a canonical counting-time lower bound.
+
+The preceding [endpoint-fibre reduction](event-fiber-counting.md) recovers a
 section return clock by counting the states with the same next endpoint.
 Relations at widths n and n-1 batch whole terminal runs and supply both
 period and midpoint bit. A finite full-domain audit verifies the complete count, but its
 constructor is exponential. A separate 56-state relation handles all
 first events of time one or two, including the exponential deterministic
-table witnesses. This leaves a precise target: a compact long-event
-relation with valid fibre counts and a bound on run-iteration work.
-The latter remains substantial: width 50 has 71672 positive runs.
+table witnesses. The new rank theorem excludes its proposed uniform
+small-bond long-event relation in these coordinates. Direct scalar fibre
+counts, nonlinear evaluation, and other encodings remain possible.
+In fact, all targets in the new hard relation family have the simple
+fibre size 2k, despite their exponential relation rank.
+Run-iteration work also remains substantial: width 50 has 71672 positive runs.
 
 The preceding [erodible spatial-rank theorem](erodible-power-rank.md) closes
 the erodible-domain escape for exact matrix-product power tables in the
@@ -40,8 +51,8 @@ completions select different endpoint heads, forcing the machine to
 retain the encoded prefix. This is an explicit-state and streaming-memory
 bound. Supplying the clock first permits a constant-size transducer on
 these short events; ordinary linear-memory evaluation is also inexpensive.
-The supplied-clock erodible first-deletion interface and canonical counting
-remain open.
+The separate event-rank theorem covers spatial linear relations even
+with a supplied clock. Canonical counting remains open.
 
 The preceding [erodible power-transducer theorem](erodible-power-obstruction.md)
 closes the erodible-domain escape for deterministic power compilation.

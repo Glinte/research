@@ -52,6 +52,11 @@ waits in the lazy counter. General driven queues can have shielded states
 that later arrivals release, so a universal queue endpoint interface
 must nonetheless handle this case.
 
+The later [erodible event-rank theorem](erodible-event-rank.md) supplies
+a separate two-root timer that preserves erodibility and gives an
+exponential spatial-rank bound even with the clock supplied. It does not
+alter the domain or claim erodibility for the universal guard below.
+
 ## 1. A guard and timer with no hidden constructor
 
 For any Catalan x of width m and k>=1, form
