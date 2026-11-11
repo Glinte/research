@@ -1,0 +1,334 @@
+{
+  "source_sha256": {
+    "affine_interval_orbits.py": "1d942cc5fc34bb60b488f371b6d15c7ff5cd923a71312a9a8afc9b445b200992",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "polynomial_interval_orbits.py": "8092e98fb5e3762717976588423d3e2054a8b2aac00c06685d748e409f2a4f17",
+    "seven_boundary_bulk.py": "3e136b0aee2d22a7b912cc6e1003d49fa8c635d21604be8ee06c836eee5204be",
+    "seven_boundary_bulk_audit.py": "fa8ca204eca0825b607d69679b07da7ab519b4e78a159bc66723f1370b50f05f",
+    "seven_boundary_bulk_passage.py": "7c68c8dc67900cae8130e0e32e663ce0338a60a9da1a2e9a27d2b4a560045c7b",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_boundary_corner_audit.py": "f1e5e3c3f78783212961bdd262fbc508884d61539fc54755cb5b80acb6dec5ce",
+    "seven_boundary_corner_counter.py": "c9c946b65fcfa3b82f33aafd6f102bad46046baa2b49918caf97404223e48a34",
+    "seven_boundary_corner_transfers.py": "886ff45d0d663f2e500f867ce3de83135f44f92df7bf1b8af939ea6de51f6f0b",
+    "seven_boundary_corner_transfers_audit.py": "0c355a7aa03a2ecdd56bcc688d234db9c2236ec2492343b7fa8e702f7e99e3b3",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_faces.py": "dc94656fccf9a71d5bac6f882cf7e3b04dd7690a1462061da4004e3cda6da3c2",
+    "seven_boundary_interval.py": "486fd65e070f8b850b9f41f103cf3422f17a6abfe760cde6d1f9c3108e4c135a",
+    "seven_boundary_interval_audit.py": "116b50efacfb11c5fe7dad8208eef4f6c856045df0848dcaa3255c8515e19fbd",
+    "seven_boundary_numeric.py": "0631a2b0f8db0cb8cb2150512b4c24a28f0bfed7a5dd69763867eaabfb17a433",
+    "seven_boundary_outer_transfer.py": "15fce65c71aca05fae2ebe00b6466310a2ff5d0e4f9040eb52ddf0e8e2f7c4cc",
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_section.py": "a95171296a0f00ad4b4fe56c1a0b347f43a700b03f89e8d24a929c8b422330e3",
+    "seven_boundary_symbolic.py": "8f2b37beec1b611345975bcf422490651dcc996731ba5d1ac1a7b29fe58e2481",
+    "seven_boundary_thin_transfer.py": "9d7a0dc18bd5b66bab57feb3a2cbc5a74dae4d4f596dc1f2a36f42752364e8e9",
+    "seven_boundary_three_extension_audit.py": "3edaaf9589fe4cac9b96146c17489704835af86cb45bf6e849e5429097eb1e37",
+    "seven_boundary_three_transfer.py": "7e5f75e031550645cc4f9b18487f9f21f0e4d9a8aa28008d3b133c60fca44dec",
+    "seven_boundary_threshold_audit.py": "cf1bd8f3e5c180117d5cefc18e039cc38dcc1399ef02b01c9ab2bfe54aca2fb5",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_interval_counter.py": "bd9d6e8703b6c350cff168310d3c8490c54d7811889b43b2a49553e074f10bee",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "test_seven_boundary_corner.py": "8675f4bac2b043bad2a21a98dd7f665be2dda3b0cbd578dfdc17e16b0b231808",
+    "test_seven_boundary_corner_transfers.py": "7df87ca3a695a973097f3dbd853ada244c6e936298091957ab867e2c2b71d3b9",
+    "test_seven_boundary_three_extension.py": "6ba620a7a0291a7e5af464430db6f3b15b733859b2815d66fbab9e839910d431",
+    "test_seven_boundary_threshold.py": "b35d243e3c84b1f8cc70c0e057c844ccf3c309f1f304cd4032a6056350dff5aa"
+  },
+  "certificates": [
+    {
+      "kind": "four-unit-A2-d4",
+      "final_boxes": 12,
+      "symbolic_pre_states": 26,
+      "head_one_returns": 6,
+      "terminal_visits": 2
+    },
+    {
+      "kind": "four-unit-A2-d6",
+      "final_boxes": 6,
+      "symbolic_pre_states": 26,
+      "head_one_returns": 6,
+      "terminal_visits": 3
+    },
+    {
+      "kind": "four-unit-A3-d4",
+      "final_boxes": 12,
+      "symbolic_pre_states": 26,
+      "head_one_returns": 6,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "four-unit-A3-d6",
+      "final_boxes": 6,
+      "symbolic_pre_states": 26,
+      "head_one_returns": 6,
+      "terminal_visits": 5
+    },
+    {
+      "kind": "six-unit",
+      "final_boxes": 3,
+      "symbolic_pre_states": 46,
+      "head_one_returns": 18,
+      "terminal_visits": 13
+    },
+    {
+      "kind": "front-1",
+      "final_boxes": 1,
+      "symbolic_pre_states": 24,
+      "head_one_returns": 24,
+      "terminal_visits": 17
+    },
+    {
+      "kind": "front-2",
+      "final_boxes": 1,
+      "symbolic_pre_states": 18,
+      "head_one_returns": 18,
+      "terminal_visits": 15
+    }
+  ],
+  "transfer_controls": {
+    "four_unit": 192,
+    "six_unit": 120,
+    "front_1": 114,
+    "front_2": 123
+  },
+  "transfer_work": {
+    "local_gates": 1723992,
+    "ordinary_sweeps": 287332
+  },
+  "ordinary_replays": 17,
+  "ordinary_events": {
+    "cycle": 17
+  },
+  "ordinary_work": {
+    "local_gates": 6977196,
+    "ordinary_sweeps": 1162866
+  },
+  "exhaustive_control": {
+    "mass": 64,
+    "sources": 1830,
+    "exit": 94,
+    "zero_time_exits": 18,
+    "maximum_corner_returns": 58,
+    "cycle": 1736,
+    "retained_cycles": 1583,
+    "new_cycles": 153
+  },
+  "native_certificates": {
+    "certified_profiles": 1029,
+    "rules": 1038,
+    "symbolic_pre_states": 67209,
+    "maximum_operations": 346,
+    "maximum_jumps": 8,
+    "ordinary_controls": 1038,
+    "binary_controls": 1038,
+    "wide_jump_domains": 1922,
+    "three_jump_domains": 47,
+    "thin_jump_domains": 29,
+    "six_jump_domains": 5,
+    "four2_jump_domains": 6,
+    "front1_jump_domains": 11,
+    "unfinished_profiles": 18,
+    "front2_jump_domains": 3,
+    "four3_jump_domains": 2
+  },
+  "native_reference_work": {
+    "local_gates": 8592102,
+    "ordinary_sweeps": 1432017
+  },
+  "families": [
+    {
+      "c": 1,
+      "residue_domains": 36,
+      "rules": 37,
+      "symbolic_pre_states": 1354,
+      "four2_jump_domains": 40,
+      "front1_jump_domains": 12,
+      "maximum_operations": 120,
+      "maximum_jumps": 4,
+      "thin_jump_domains": 9
+    },
+    {
+      "c": 4,
+      "residue_domains": 36,
+      "rules": 36,
+      "symbolic_pre_states": 1761,
+      "six_jump_domains": 42,
+      "maximum_operations": 113,
+      "maximum_jumps": 3,
+      "front2_jump_domains": 6,
+      "four3_jump_domains": 6,
+      "wide_jump_domains": 9
+    }
+  ],
+  "examples": [
+    {
+      "source": [
+        1000000,
+        2,
+        1
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1000000,
+          1,
+          2,
+          1,
+          1
+        ],
+        "elapsed": 1388921166866,
+        "terminal_visits": 5277817,
+        "head_one_returns": 8333416,
+        "boundary_returns": 3,
+        "sigma_visits": 3
+      },
+      "construction": {
+        "corner_certificate_queries": 3,
+        "corner_returns": 3
+      },
+      "evidence": "every Q return replayed numerically using certified arithmetic transfers"
+    },
+    {
+      "source": [
+        1000000,
+        2,
+        4
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1000000,
+          1,
+          2,
+          4,
+          1
+        ],
+        "elapsed": 3500094333830,
+        "terminal_visits": 16833484,
+        "head_one_returns": 26000176,
+        "boundary_returns": 6,
+        "sigma_visits": 6
+      },
+      "construction": {
+        "corner_certificate_queries": 6,
+        "corner_returns": 6
+      },
+      "evidence": "every Q return replayed numerically using certified arithmetic transfers"
+    },
+    {
+      "source": [
+        3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975460,
+        2,
+        1
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975460,
+          1,
+          2,
+          1,
+          1
+        ],
+        "elapsed": 20666352514936581436190997621198275712401718637596513608597569262863792705062665649419870753697112858532027363501774329922048141295534995965666764410999757337043398046156210400123980246683208076857206858211427524060690783456349905510517064687283943714762899380469231785610033329012196096916509559954661078659857744928786173640468068039445479242219085486689849203190691635337227117502457540547462298713939208993081928085350194266080617349709037583826247953021991722154918281708733667396231814165849922141780399652608350211387048605932723869620010762861396968529234555984865955925042847611252042103495191446436,
+        "terminal_visits": 20358663536539079098020075932140034400666691422405138541431257379036669971373786327370769197498221304424298785433509789678555760428153966828370697391927292127475678772166038872300041749618505169568112946090788302468805688408057658362414533497546419537685273307604430118554816680139986334990690769331814967,
+        "head_one_returns": 32145258215588019628452751471800054316842144351166008223312511651110531533748083674795951364470875743827840187526594404755614358570769421307953732724095724411803703324472692956263223815187113425633862546459139424950745823802196302677496631838231188743713589433059626502981289494957873160511617004208128916,
+        "boundary_returns": 3,
+        "sigma_visits": 3
+      },
+      "construction": {
+        "corner_certificate_queries": 3,
+        "corner_returns": 3
+      },
+      "evidence": "every Q return replayed numerically using certified arithmetic transfers"
+    },
+    {
+      "source": [
+        3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975460,
+        2,
+        4
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975460,
+          1,
+          2,
+          4,
+          1
+        ],
+        "elapsed": 52079208337640185219201314005419654795252330966743214293665874542416757616757917436538074299316724403500708956024471311403561316064748189833480246315719388489349363076313650208312430221641684353680161282692797360632940774310001761886503003011955538161202506438782464099737283989110734164229604091085745968343728126965381362257509626290047298510663567764498441780908709332590579756118258744026972475748586583030986850241078384504431039264948478072702208251668922024164617587728866247457076811445195052115769046214764425735583834871425598904190789292480209558922315107651505657357688514296187015814040843759490,
+        "terminal_visits": 64933421595487799649474557973036109720021131589355336611091273535243273698171129023087821756231169002532237178803720697606341004312954231042066540102673363311843480715434839771651712106677969119780402343847461638400506564080436531408543196313227001262301450654780445536022204779814903784233466348500420394,
+        "head_one_returns": 100293205632634621240772584592016169468547490375637945656735036351464858385294021065363368257149132320742861385082974542837516798740800594480815646099178660164827554372354802023541258303383793887977651144952515005846326970262852464353789491335281308880386399031146034689301623224268564260796245053129362136,
+        "boundary_returns": 6,
+        "sigma_visits": 6
+      },
+      "construction": {
+        "corner_certificate_queries": 6,
+        "corner_returns": 6
+      },
+      "evidence": "every Q return replayed numerically using certified arithmetic transfers"
+    },
+    {
+      "source": [
+        5001,
+        3,
+        4992
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          5001,
+          1,
+          3,
+          4992,
+          1
+        ],
+        "elapsed": 425027303144,
+        "terminal_visits": 212377550,
+        "head_one_returns": 339662100,
+        "boundary_returns": 13958,
+        "sigma_visits": 13958
+      },
+      "construction": {
+        "compiled_charts": 504,
+        "compiled_return_pieces": 510,
+        "ranked_return_pieces": 519,
+        "corner_vertices": 15,
+        "maximum_model_state_bits": 13,
+        "cut_incoming_edges": 1,
+        "maximum_weight_degree": 1,
+        "input_pairings": 520,
+        "selected_pairings": 432,
+        "rounds": 376,
+        "maximum_weight_pieces": 89,
+        "component_prunes": 376,
+        "discarded_pairings": 63,
+        "merger_checks": 16627,
+        "isometric_weight_transfers": 367,
+        "truncations": 370,
+        "transmissions": 366,
+        "static_contractions": 10,
+        "periodic_weight_transfers": 3,
+        "corner_certificate_queries": 24,
+        "corner_returns": 24
+      },
+      "evidence": "every Q return replayed numerically using certified arithmetic transfers"
+    }
+  ],
+  "limitations": [
+    "Uncertified profiles still produce exact stopped passages, possibly at time zero.",
+    "No full seven-cell classification or growing-width canonical bound is established."
+  ]
+}

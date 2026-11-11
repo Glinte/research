@@ -353,6 +353,42 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: four more exact corner passages
+
+The [four new passages](seven-boundary-corner-transfers.md) are proved
+and integrated with three_lower=0, extra_transfers=True. Seven unbounded
+certificate cases check 41 final boxes and 192 pre-states. The passages
+sum four-, six- and nine-unit shifts with exact clocks and terminal
+counts. Modulus 36 handles division by nine in corner profiles; the
+existing modulus-120 interval charts are unchanged.
+
+Both Q(b,2,1) and Q(b,2,4), b>=18, now have complete positive first-Q
+return constructions: 37 and 36 rules across their 36 residue domains.
+The first two proposed transfers did not cover two odd residue classes;
+following their remaining branches produced the two front transfers that
+complete the families. The branch cap remains 2048.
+
+All 1830 mass-64 Q inputs agree with independent numerical iteration.
+There are 1736 cycles and 94 exits, with 153 additional completions and
+all 1583 prior complete answers retained. Eighteen exits occur at time
+zero. Twenty-nine related tests pass. All 1038 collected successful
+native rules have ordinary and binary controls; all ten audit reports
+and their hashes verify. Million-parameter examples have exact periods
+1388921166866 and 3500094333830. Binary versions with 1009-bit parameters
+have 2018- and 2019-bit periods, checked by every numerical Q return.
+
+The next concrete stop families have b=1. Examples are Q(1,0,59),
+Q(1,1,58), Q(1,49,10) and Q(1,50,9). A new separation proof already
+settles Q(1,0,c): its canonical four-cell prefix has period six and a
+permanent zero separates the pair (c,1). For every c>=0, its primitive
+period and positive first-Q clock are lcm(6,c+1), terminal-one count is
+p/(c+1), head-one count p/3, and Q/Sigma counts one. Thirteen ordinary
+controls agree. Install this native rule next; its modulo-six formula
+fits the existing profiles. The other four-one prefixes are not invariant
+without the separator, so do not generalize that decomposition to every
+b=1 source. A complete width-seven counter and the growing-width goal
+remain open.
+
 ## Constructive continuation: using the transfer at every C>=0
 
 The [three-unit extension](seven-boundary-three-extension.md) is now

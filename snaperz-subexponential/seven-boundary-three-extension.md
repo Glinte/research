@@ -1,5 +1,9 @@
 # Using the full three-unit transfer in corner counting
 
+The subsequent [four corner passages](seven-boundary-corner-transfers.md)
+resolve the Q(b,2,1) and Q(b,2,4) first-return families left open here.
+This document records the earlier mode with extra transfers disabled.
+
 The proved extension from C>=12 to C>=0 is now integrated in the native
 symbolic compiler, numerical return engine and corner counter. It closes
 the two previously stopped sources:
