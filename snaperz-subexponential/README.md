@@ -303,6 +303,19 @@ Six new tests and separate literal boundary checks pass. The large run
 retains its full cost; it provides lower bounds, not an exact period or
 an asymptotic speedup. The 32-cell all-width plateau theorem survives.
 
+The [erasure marginal clock](erasure-marginal-clock.md) gives a new exact
+period readout. Assign a terminal-one state u||1 the nonnegative weight
+H(u||1)-H(u), and every other state weight zero. On every erodible
+ordinary cycle these weights sum to the primitive period. A directly
+constructed canonical state contributes H(R_n), so the remaining weights
+give the exact excess over that lower bound. At width 50, just three
+positive weights, 70,968, 366,482 and 2,372, sum to p_50=439,822,
+despite 71,672 terminal-one visits. Six tests and a charged audit of 117
+erodible cycles and 41 canonical controls pass. The residuals reproduce
+two earlier hard erasure jobs, including one at the original width.
+Finding the positive successors and their skipped terminal-visit parity
+cheaply remains open; the diagnostic constructor still traverses the lap.
+
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive

@@ -39,11 +39,10 @@ Summing around an ordinary cycle cancels the H terms and proves (2).
 The same formula works on all erodible cycles, not just the canonical
 one. The nonnegative weight is supported on a smaller section
 
-    C_n = {x in E_n : x_last=1 and H(x)>H(x[:-1])}.
+    S_n^+ = {x in E_n : x_last=1 and H(x)>H(x[:-1])}.
 
-Every erodible cycle meets C_n, since its positive length is the sum
-of its weights. This C_n denotes the new section only in this note;
-the full Catalan domain elsewhere is written calligraphic C_n.
+Every erodible cycle meets S_n^+, since its positive length is the sum
+of its weights.
 
 For a partial interval the potential correction must be retained:
 
@@ -55,7 +54,7 @@ the correct period only after closing the cycle.
 
 ## 2. Two useful structural facts about the support
 
-First, if x=u||1 and A(x) also ends in one, then omega(x)=0.
+First, for n>=2, if x=u||1 and A(x) also ends in one, then omega(x)=0.
 The final coordinate of A(u) is zero or one. If it is one, the boundary
 gate against the appended one sets the full terminal coordinate to
 zero. Otherwise it is zero, the boundary gate is idle, and
@@ -66,6 +65,8 @@ In the latter case the two erasure trajectories merge in one step, so
 H(x)=H(u). Therefore positive weights occur only at the ends of positive
 terminal runs. The converse is false: at width 18 there are 218 such
 run ends, but only one positive weight.
+At n=1 the unique state instead has weight one and is fixed; the
+run-end statement does not apply to that exceptional one-cell case.
 
 Second, let h=H(u), and put z=G^h(u||1). Prefix monotonicity gives
 H(u||1)>=h. The erasure clock then satisfies
@@ -85,7 +86,7 @@ H(U_m)=m. Conversely, H(x)>=m for every x in E_m, because at most one
 cell is removed per tick. Equality requires a deletion at every tick;
 reversing those steps recovers U_m uniquely.
 
-The established inverse root-cone identity gives
+The established [inverse root-cone identity](deletion-code-counting.md) gives
 
     U_n=A_n^-n R_n,
     J_n=U_(n-1)||1=A_n^(-(n-1)) R_n.
@@ -139,8 +140,11 @@ phases 434, 73086 and 439724. The last is J_50. Equation (9) gives:
 
 The next section states in this table need not have positive weight.
 The corresponding residuals in (5) have widths 48,50,50; the last is
-R_50. Thus even this three-term decomposition still contains a hard
-same-width erasure job. It does not reduce every term's dimension.
+R_50. The first two are exactly the width-48 and width-50 states in the
+earlier [long-wait audit](results/deletion-job-scope.json), including
+every coordinate. Thus even this three-term decomposition still contains
+the same hard erasure job at the original width. It does not reduce every
+term's dimension.
 
 ## 5. What a complete sparse-section counter would need
 
@@ -160,3 +164,49 @@ The useful new target is a constructive rule for these positive erasure
 delays, including the residual state in (5). The theorem concentrates
 the exact period weight on them; it does not by itself remove the long
 waits already isolated by the lazy deletion counter.
+
+## 6. Verification and construction cost
+
+The implementation is [erasure_marginal_clock.py](erasure_marginal_clock.py).
+Its discovery procedure streams a complete ordinary lap, memoizes prefix
+erasure clocks, and stores the positive events. Each event retains both
+its weight and the actual number of sweeps and terminal visits to the
+next positive event. A sweep or state-budget exhaustion returns an
+incomplete record without a period or pulse count.
+
+Six tests check the local identity, unique minimum eroder, residual
+identity, canonical root contribution, parity, and incomplete-run behavior.
+All nineteen tests pass when combined with the balanced-prefix and
+all-one-erasure suites. The [charged audit](results/erasure-marginal-clock.json)
+checks all 23,713 Catalan states through width ten: their 7,461 erodible
+states form 117 cycles, each with nonnegative weights summing to its
+length. It compares the canonical result at widths 1--40 and 50 with
+a separate in-place scalar implementation using the midpoint definition.
+
+| n | p_n | Terminal-one visits | Positive weights |
+| ---: | ---: | ---: | ---: |
+| 3 | 5 | 2 | 1 |
+| 16 | 466 | 2 | 2 |
+| 18 | 468 | 218 | 1 |
+| 35 | 201661 | 56320 | 32 |
+| 50 | 439822 | 71672 | 3 |
+
+The canonical discovery runs take 2,022,961 ordinary sweeps and
+1,195,216 memoized prefix-erasure sweeps. Their gate counts are
+78,199,208 and 41,786,793, respectively, with another 11,056 inverse
+gates to construct the distinguished states. Independent midpoint
+checks take 2,924,722 sweeps and 113,640,768 gates. These are separate
+construction and validation costs, not a speedup claim.
+
+At width 50 alone, discovery takes 439,822 ordinary sweeps and 288,338
+prefix-erasure sweeps, storing 288,339 erasure states. Constructing
+the three residuals takes another 2,143 sweeps, in addition to 2,143
+sweeps for their independently evaluated prefix clocks. Scalar erasure
+of the residuals takes 439,822 sweeps in total and verifies all three
+weights. The audit also compares their endpoints with the saved jobs
+and retains source and fixture hashes. Reproduce it with:
+
+```sh
+python -m unittest test_erasure_marginal_clock test_balanced_prefix_erasures test_all_one_erasure
+python erasure_marginal_audit.py results/erasure-marginal-clock.json
+```

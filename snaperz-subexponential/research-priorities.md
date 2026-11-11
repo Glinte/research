@@ -16,6 +16,38 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
+## Current lead: concentrate the period on positive erasure delays
+
+The [marginal-clock theorem](erasure-marginal-clock.md) assigns
+omega(u||1)=H(u||1)-H(u)>=0 and zero weight off the terminal-one
+section. The local identity 1=H(x)-H(Ax)+omega(Ax) shows that its
+sum is the period of every erodible ordinary cycle. The known canonical
+state J_n=U_(n-1)||1 contributes exactly H(R_n); other positive states
+account for the nonnegative period excess. This changes the readout
+from a count of all section visits to a sum over potentially fewer
+surviving erasure delays.
+
+At width 50 there are three positive events among 71,672 section visits.
+Their weights are 70,968, 366,482 and 2,372. For a positive source u||1,
+the weight is the erasure time of G^H(u)(u||1). The three verified
+residuals have widths 48,50,50; the first two are exactly the old hard
+deletion jobs and the third is R_50. The same-width residual prevents
+claiming an automatic recursive dimension reduction.
+
+Keep the identity and the distinguished-state constructor. The next
+substantive target is to construct positive successors, residuals, and
+the parity of intervening terminal visits without enumerating those
+visits or treating H as free. Individual weights are not physical return
+durations, and the number of positive events does not give terminal
+parity. A finite sparse chart supplies no uniform support bound.
+
+Six new tests and a charged audit cover all 117 erodible cycles through
+width ten and canonical widths 1--40 and 50. The diagnostic constructor
+still traverses each full lap and pays for all prefix erasures. The
+theorem is useful progress on the readout; a subexponential construction
+remains unproved. Do not substitute a larger sparsity benchmark for an
+actual new successor or residual transformation.
+
 ## Completed detour: all-width erasure plateaus
 
 The [unary cascade certificate](all-one-erasure-plateaus.md) proves
