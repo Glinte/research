@@ -86,6 +86,31 @@ and complete canonical outputs at selected widths through 35. The
 ordinary family-step count has not decreased; any measured improvement
 here is an evaluation saving, not an asymptotic period bound.
 
+The [combined audit](binary_mass_reflection_audit.py), saved in
+[results/binary-mass-reflections.json](results/binary-mass-reflections.json),
+compares both definitions on all 100947 words through width six and mass
+sixteen. The new constructor uses 2305165 local gates there, versus
+5941464 inverse gates for the particle diagonal; coordinate and arithmetic
+work are recorded separately. Large binary controls through width 128
+check involutivity and creation/reversal identities. The 128-cell control
+has 1007-bit total mass and takes 460615 local gates for one retiming.
+
+Complete canonical controls recompute the period and terminal parity by
+1769303 independent ordinary sweeps across the selected widths. Both
+half-lap implementations agree on every endpoint, clock, midpoint and
+pulse count. Selected full-counter gate totals are:
+
+| Width | Diagonal retiming | Creation retiming |
+| --- | ---: | ---: |
+| 35 | 1976700 | 1957357 |
+| 50 | 8144840 | 7978672 |
+| 69 | 34042570 | 32800022 |
+
+These are local-gate totals, not wall-clock speedup claims. All ten
+source hashes in the new audit verify. The original family-reversal
+audit records the earlier source revision and diagonal algorithm.
+
 ```sh
 python -m unittest test_binary_mass_retiming -q
+python binary_mass_reflection_audit.py
 ```

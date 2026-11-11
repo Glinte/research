@@ -50,6 +50,9 @@ Leading zeroes factor: D(0,z)=(0,Dz).
 
 The constructor uses max(M-1,0) inverse sweeps and O(NM) coordinate
 work. This is not a polynomial-time claim for binary-encoded mass.
+The later [creation constructor](binary-mass-retiming.md) evaluates the
+same map in O(N^3 log(M+2)) bit work, using (5) and injection saturation.
+The diagonal implementation remains available as an independent reference.
 
 ## 2. Creation and injection are exchanged
 
@@ -109,13 +112,17 @@ in (7) are formal endpoint maps; they have no automatic physical-duration
 interpretation. The counter uses only the independently certified,
 nonnegative canonical families.
 
-On a width-m Catalan input with head a, the constructor uses exactly
+On a width-m Catalan input with head a, the default diagonal constructor uses exactly
 
     max(m-a-1,0) max(m-2,0) + |d| max(m-2,0)              (8)
 
 local gates. The first term is retiming the tail and the second is the
 literal tail power. There is no free fast power for binary d; q does not
 enter the reflection constructor. Coordinate searches cost O(m(m-a)).
+Selecting `retiming_method='creation'` in the family reflector or complete
+half-lap counter replaces the first term with the explicitly charged
+bounded-injection construction. The tail power and all stopping/readout
+rules stay as proved here; its current audit is linked above.
 
 ## 4. Zero-prefix sections and the clock boundary term
 

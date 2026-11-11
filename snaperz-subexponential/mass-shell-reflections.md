@@ -200,3 +200,33 @@ cycles exactly or determine their individual periods.
 The canonical counter benefits from the faster retiming evaluator, but
 still traverses half its induced orbit. Its asymptotic counting problem
 remains unresolved.
+
+## 6. Verification
+
+Seven dedicated tests check exhaustive small membership/count/rank
+bijections against particle retiming, the rational and positive-binomial
+coefficient evaluators, explicit finite mass recurrences, complete cycle
+censuses, huge binary inputs, polynomial finite differences, and invalid
+inputs. The [combined audit](binary_mass_reflection_audit.py) records:
+
+* 100947 nonnegative words through width six and mass sixteen;
+* all 6830 fixed-rank round trips and all 5249 cycles in those domains;
+* 20 large count queries, including independently matched positive and
+  rational formulas for a 48750-bit answer;
+* 36 supplied ranks at widths 8,16,32 and masses 10^100 and 10^100+1;
+* binary-width parity/count controls at width 2^10000.
+
+Large counts are recorded with bit lengths and hashes; supplied ranks
+are reproducible as the first, middle and last ranks of their specified
+sets. No large-mass orbit is traversed. All ten code-source hashes in
+[the result](results/binary-mass-reflections.json) verify.
+
+The combined 50-test suite also passes across binary-mass retiming,
+mass-shell reflections, family reversal, crossing duality, Catalan fixed
+points, reflection orders and independent reflection products.
+
+```sh
+python -m unittest test_mass_shell_reflections -q
+python -m unittest test_binary_mass_retiming test_mass_shell_reflections test_family_reversal test_crossing_duality test_reflection_fixed_points test_reflection_order test_reflection_products -q
+python binary_mass_reflection_audit.py
+```

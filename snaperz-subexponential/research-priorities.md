@@ -16,7 +16,66 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: exact endpoint pairing on independent products
+## Current result: binary-mass retiming and exact mass-shell reflection counts
+
+The [creation-based retiming algorithm](binary-mass-retiming.md) removes
+the mass-proportional cost of the particle diagonal. The proved identity
+D(a,z)=J^a(0,Dz), combined with saturation after at most N-1 injections,
+gives a right-to-left constructor with exactly
+
+    sum_i (N-i-1) min(x_i,N-i-1)
+
+local gates when total mass exceeds one. Its bit cost is
+O(N^3 log(M+2)) on unrestricted words and O(N^2 log(N+2)) on Catalan
+words. It computes D, not a long ordinary power. The existing family
+counter exposes it as `retiming_method='creation'` while retaining the
+diagonal reference. At width 69 total gate work drops from 34042570 to
+32800022, with unchanged family-step count and exact output. This is a
+measured evaluation saving, not an asymptotic canonical counting bound.
+
+The [mass-shell fixed-point theorem](mass-shell-reflections.md) extends
+the fixed-state constructors beyond Catalan/parked domains. For width N
+and mass M, a positive-head D-fixed state of head a reduces to an
+AD-fixed residual of width N-2 and mass M-2a+1. When a>N-1, subtract
+a-N+1 from both ends first, so the number of coordinate operations
+does not grow with a. H-fixed positive heads are L-images of D-fixed
+words at mass M-1.
+
+Writing f_N,h_N for their mass generating functions gives
+
+    F_N=F_(N-1)+t/(1-t^2) H_(N-2),
+    H_N=H_(N-1)+t F_N.
+
+Their joint width/mass generating function is rational. In particular,
+
+    f_N(2k)=sum_j binom(k,j)binom(N-1,2j),
+    f_N(2k+1)=h_N(2k+1)=sum_j binom(k,j)binom(N,2j+1),
+    h_N(2k)-f_N(2k)=2 sum_j binom(k-1,j)binom(N-1,2j+1).
+
+The last formula is for k>=1. These are positive sums, with only
+O(min(N,M)+1) terms. Exact rank/unrank uses binary search on cumulative
+head counts, not a scan through all masses. The number of D-preserved
+ordinary cycles is (f+h)/2. Total cycle parity and the full mass-shell
+sweep sign simplify further to bitwise AND formulas; this is a different
+domain from the earlier Catalan power-of-two sign theorem.
+
+The audit checks 100947 words, 6830 fixed ranks, 5249 complete small
+cycles, 20 large counts, 36 supplied huge-mass ranks, and six independently
+recomputed canonical pulse counts. The largest count has 48750 bits.
+All ten current source hashes verify. The older default family audit
+belongs to its earlier source revision; the new audit validates both
+current counter methods and their separate ledgers.
+
+Keep the new mass-uniform constructors as tools. They do not select the
+root's reflection endpoint or compute the clock to it. Enumerating the
+fixed sets would give back their potentially large count. The unresolved
+counting step still requires a nonliteral rule for the interacting
+boundary/path, possibly using these algebraic coordinates without
+expanding the candidate set. The product and payload classifications
+already cover their respective independent/single-payload cases; do not
+rediscover them as substitutes for that missing interaction rule.
+
+## Previous result: exact endpoint pairing on independent products
 
 The [product reflection theorem](reflection-products.md) gives a closed
 endpoint-and-clock construction for certified independent blocks. If

@@ -3,6 +3,24 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [binary-mass retiming algorithm](binary-mass-retiming.md) evaluates D
+in polynomial work in width and the bit length of total mass. It unfolds
+the proved creation recursion and replaces saturated injection runs by
+one addition. On Catalan inputs it retains O(n^2) gate work and reduces
+the audited width-69 complete counter from 34042570 to 32800022 local
+gates, with the same half-orbit traversal and exact pulse count.
+
+The resulting [mass-shell reflection theorem](mass-shell-reflections.md)
+gives positive binomial formulas for fixed points on all nonnegative
+width-N, mass-M words, polynomial ranking and unranking at binary mass,
+and an exact count of the cycles preserved by reflection. Their joint
+width/mass generating function is rational. Total-cycle parity and the
+full mass-shell permutation sign reduce further to bitwise tests. This
+domain is larger than the Catalan domain; the theorem does not select
+the canonical endpoint or its clock. The audit checks 100947 words,
+6830 fixed ranks, 5249 cycles, 36 huge-mass supplied ranks and six full
+canonical controls, with all ten source hashes verified.
+
 The [independent-product reflection theorem](reflection-products.md)
 solves endpoint pairing and its elapsed clock on certified independent
 blocks. A finite cyclic-group calculation gives exact orbit membership,
