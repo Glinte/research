@@ -91,6 +91,9 @@ def eventual_leaves(tree):
             if kind == 'width':
                 if (frozen_width <= threshold) != yes:
                     continue
+            elif kind in ('prefix', 'suffix') and k == 0:
+                if (0 <= threshold) != yes:
+                    continue
             else:
                 bounds = b if kind in ('right', 'suffix') else a
                 if kind in ('left', 'right'):
@@ -210,7 +213,17 @@ def verify_certificate(tree, certificate):
             assert a != b
             parent[a] = b
         assert len({find(i) for i in leaves}) == 1
+        loop = base['self_loop']
+        state, cut = tuple(loop['state']), loop['cut']
+        assert len(state) == base['width'] and is_catalan(state)
+        assert domains['window'] <= cut < len(state)-domains['window']
+        assert carrier_after(state, cut) <= 2
+        assert leaf_id(tree, state) == leaf_id(tree, sweep(state)) == loop['leaf']
+        phase = loop['phase_from_root']
+        assert 0 <= phase < len(state)
+        assert state == (len(state)-phase,)+(1,)*phase+(0,)*(len(state)-phase-1)
+        checked_gates += len(state)-1
     return {'status': 'verified', 'all_widths_from': widths[0],
-            'active_leaves': len(leaves), 'checked_edges': 2*(len(leaves)-1),
+            'active_leaves': len(leaves), 'checked_edges': 2*len(leaves),
             'sweep_gates': checked_gates,
-            'conclusion': 'Every sweep-invariant function of this leaf ID is constant.'}
+            'conclusion': 'Every exact autonomous factor through this leaf ID is constant; hence so is every invariant.'}

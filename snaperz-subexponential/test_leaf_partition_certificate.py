@@ -1,9 +1,12 @@
 import random
 import unittest
+import copy
+import json
+from pathlib import Path
 
 from countable_membership import count_box
 from leaf_partition_certificate import (BoxSampler, carrier_after, eventual_leaves,
-                                        leaf_boxes, leaf_id, pad_input)
+                                        leaf_boxes, leaf_id, pad_input, verify_certificate)
 from snaperz import states, sweep
 from sixteen_section import is_catalan
 from test_countable_membership import random_tree
@@ -19,6 +22,12 @@ class LeafPartitionTests(unittest.TestCase):
             for n in range(result['stable_from_width'], result['stable_from_width']+3):
                 actual = {i for i, box in leaf_boxes(tree, n).items() if count_box(box)['states']}
                 self.assertEqual(actual, expected)
+
+    def test_empty_prefix_feature_is_constant(self):
+        tree = {'features': [['prefix', 0]],
+                'nodes': [{'feature': 0, 'threshold': -1, 'left': 1, 'right': 2},
+                          {'label': 1}, {'label': 0}]}
+        self.assertEqual([row['leaf'] for row in eventual_leaves(tree)['feasible_leaves']], [2])
 
     def test_padding_identity_on_complete_small_domains(self):
         outputs = ((0, 2), (2, 0), (1, 1))
@@ -48,6 +57,20 @@ class LeafPartitionTests(unittest.TestCase):
                         sample = sampler.sample(rng)
                         self.assertTrue(is_catalan(sample))
                         self.assertEqual(leaf_id(tree, sample), i)
+
+    def test_saved_certificate_and_tamper_rejection(self):
+        base = Path(__file__).with_name('results')
+        tree = json.loads((base/'membership-tree-learning.json').read_text())['selected_tree']
+        audit = json.loads((base/'leaf-partition-obstruction.json').read_text())
+        self.assertEqual(verify_certificate(tree, audit['certificate']), audit['verification'])
+        broken = copy.deepcopy(audit['certificate'])
+        broken['base_certificates'][0]['edges'][0]['cut'] = 0
+        with self.assertRaises(AssertionError):
+            verify_certificate(tree, broken)
+        broken = copy.deepcopy(audit['certificate'])
+        broken['base_certificates'][0]['edges'].pop()
+        with self.assertRaises(AssertionError):
+            verify_certificate(tree, broken)
 
 
 if __name__ == '__main__':
