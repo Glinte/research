@@ -68,7 +68,7 @@ class ColorFloorTests(unittest.TestCase):
                 self.assertEqual(engine.active_records, 0)
 
     def test_small_markers_on_a_silent_eta_prefix(self):
-        source = (1,1,3,1,0,0,2,0)
+        source = (1,1,3,1,0,0,1,1)
         plan = floor_plan(source)
         self.assertEqual(plan.kappa, 1)
         self.assertEqual(plan.cuts, (6,))
@@ -79,7 +79,7 @@ class ColorFloorTests(unittest.TestCase):
                              reference_profile(source, horizon))
 
     def test_caps_and_counter_controls(self):
-        source = (1,3,3,1,0,0,2,0,0,0)
+        source = (1,3,3,1,0,0,1,1,0,0)
         self.assertEqual(floor_plan(source).kappa, 3)
         for options in (dict(sweep_cap=0), dict(operation_cap=100), dict(record_cap=0)):
             engine = ColorFloorEngine(**options)
