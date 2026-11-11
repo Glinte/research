@@ -67,7 +67,8 @@ class QuietSuffixCounter:
         following = {len(state): None}
         for i in range(len(cuts) - 2, -1, -1):
             start = cuts[i]
-            for end in cuts[i + 1:]:
+            for j in range(i + 1, len(cuts)):
+                end = cuts[j]
                 if end - start > self.quiet_width:
                     break
                 self.work['quiet_cut_candidates'] += 1

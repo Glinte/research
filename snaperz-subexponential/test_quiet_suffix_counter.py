@@ -84,6 +84,14 @@ class QuietSuffixTests(unittest.TestCase):
         self.assertEqual(result['skipped_sweeps'], 0)
         self.assertEqual(result['work']['prefix_sweeps'], 0)
 
+    def test_macro_span_is_bounded_by_literal_prefix_construction(self):
+        counter = QuietSuffixCounter(quiet_width=8)
+        result = counter.count(30)
+        construction = counter.work['prefix_sweeps']
+        self.assertTrue(all(block.steps <= construction for block in counter.cache.values()))
+        self.assertLessEqual(result['period'], (construction + 1) * result['iterations'])
+        self.assertGreater(result['largest_jump'], 100)
+
 
 if __name__ == '__main__':
     unittest.main()

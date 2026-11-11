@@ -50,6 +50,22 @@ Stopped sweeps already have a three-cycle at width five, excluding the
 proposed convergence shortcut. Close that bounded attempt: another
 coordinate refinement or literal orbit benchmark is not the next target.
 
+The next [quiet-suffix experiment](quiet-suffix-excursions.md) implements
+an actual temporal transformation: reuse a safe prefix excursion while
+advancing independently cycling suffix blocks by modular phase lookup.
+With an explicitly supplied cut, two canonical width-30 states with
+swapped quiet blocks reuse the same 33-sweep prefix summary. The complete
+counter's default chooser misses that cut, but makes a 1,443-sweep jump
+and saves about 29% of gate evaluations at that width, including its
+catalogue and auxiliary prefix work; this is not a total-runtime claim.
+At width 50 it skips only ten sweeps. More decisively, if B prefix sweeps
+construct the cache and Q outer iterations finish the count, then
+p_n<=(B+1)Q. Hence B+Q>=2sqrt(p_n)-1. This literal-prefix constructor is
+closed as a primary lead, irrespective of catalogue tuning. A useful
+continuation must construct long excursions without reading their
+interior prefix states. Fifteen tests, complete controls through width
+50, and independent largest-jump replays support the implementation.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

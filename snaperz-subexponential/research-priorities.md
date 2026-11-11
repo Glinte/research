@@ -106,6 +106,29 @@ requires an actual long-block identity with a cost advantage on a hard
 canonical control. Without such an identity, switch construction rather
 than presenting more local structure as counting progress.
 
+The [quiet-suffix counter](quiet-suffix-excursions.md) tests a genuine
+long-block extension. It caches an active prefix's no-terminal excursion
+and advances a suffix of certified quiet cycles by modular arithmetic.
+The same prefix summary applies across different suffix orders; this
+reuse is demonstrated at a supplied cut on two actual canonical width-30
+inputs; the default longest-suffix chooser misses that cut. Its full
+counter produces long jumps with all discovery and atlas costs charged.
+
+The constructor is nevertheless closed as a primary lead. Every cached
+duration is at most the number B of literal prefix construction steps.
+With Q outer iterations, p_n<=(B+1)Q, so their sum is at least
+2sqrt(p_n)-1. This is period-relative and does not assume exponential
+growth of p_n. Prefix cycle detection cannot help on these canonical
+inputs: a repeated no-terminal prefix state would trap the full system
+away from the root. The bounded width-50 control skips only ten of
+439,822 sweeps, and includes all atlas and auxiliary costs.
+
+Do not extend this attempt with bigger quiet catalogues, more prefix
+labels, or another lookup heuristic. Reusing its block identity requires
+a separately derived nonliteral first-event formula or recursive
+constructor. Neither the small interface nor a long supplied cache
+label meets that requirement. No such constructor has been established.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact
