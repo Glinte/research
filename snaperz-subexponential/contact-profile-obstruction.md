@@ -22,6 +22,12 @@ period-470 prescribed-prefix search now finishes with four states. The
 proof works for the entire independent-choice family at every size,
 so this is symbolic spatial pruning, not a larger enumeration cap.
 
+The subsequent [generic suffix counter](symbolic-suffix-counting.md)
+handles compressed fixed words and word families without this motif
+recognizer. Its cost is exponential in the remaining suffix width and
+polynomial in the supplied circuit size; circuit construction for unknown
+canonical histories remains a separate requirement.
+
 These are bounds on **locally admissible profiles retained by a forward
 construction**. The profiles need not all extend to complete erodible
 states. The results do not rule out constructing only globally

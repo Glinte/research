@@ -188,6 +188,14 @@ global canonical constraints. The exponential families above themselves
 have a small concatenation description; their existence does not obstruct
 such symbolic representations.
 
+The later [symbolic suffix counter](symbolic-suffix-counting.md) implements
+one such family contraction. It checks the entire remaining suffix in
+exp(O(w)) times a polynomial in the supplied circuit size, where w is
+that suffix's width. It rejects a stitched width-twenty family with
+2^(10^100) members using fourteen suffix states. This is not a small-cost
+repair when k is fixed and w=n-k grows linearly; its value depends on
+constructing a useful prefix representation with a small remaining suffix.
+
 The witnesses use paid reference cycles. They are lower-bound certificates,
 not a method for obtaining an unknown canonical period or history.
 

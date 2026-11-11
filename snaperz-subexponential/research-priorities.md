@@ -93,15 +93,40 @@ it does not prove that a counter must query t=2p_n. The finite bank is
 effective for its own gcd, while the all-n proof only needs existence
 of a finite bank attaining the eventual gcd.
 
+The [symbolic suffix counter](symbolic-suffix-counting.md) now supplies a
+general constructive escape for **supplied** boundary families. With w
+remaining physical cells, suffix configurations number C_(w+1). Boundary
+letters are deterministic partial injections. A concatenation/addition
+circuit is evaluated as matrices, with contact inclusion-exclusion and
+signed terminal weights supplying both parity counts. The modular cost
+is exp(O(w)) poly(g,log T,log M), including the letter-encoding size. A
+common initial prefix, its prescribed height, and an unambiguous family
+of exact boundary words bound final counts by C_(w+1), so O(w)-bit modular
+arithmetic recovers exact counts even when intermediates would be huge.
+Generic results are labelled as residues until a bound is justified.
+
+The engine rejects the actual prefix family W(U+V)^r at cut seventeen:
+U is the width-eighteen loop repeated twice, V the width-nineteen loop,
+and W the width-twenty loop. At r=10^100 it counts zero suffix completions
+using fourteen states, 559 circuit nodes and 19944 scalar products. The
+1874 reference sweeps and boundary-letter scans are charged. This supplied
+period is 470+936r, not the previous theorem's 2p_n. Twenty fixed-prefix
+cases agree with the earlier complete spatial graphs; independent full
+trajectories and the integer-growth control are also checked. All 37
+focused tests pass. The counter uses no motif-specific acceptance rule.
+
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an
 astronomical row. Do not raise that frontier cap or treat a larger fixed
-lookahead as a general repair. The useful extension is to represent
-suffix feasibility and counts on entire profile families, proving that
-column extension and merging preserve a small representation. The new
-exponential witnesses themselves have short concatenation descriptions,
-so they do not obstruct this route. Alternatively, use constraints with
-growing spatial scope and prove a bound on their construction and counts.
+lookahead as a general repair. Evaluating a supplied compressed family
+against a small suffix is now implemented and proved. The missing step
+is constructing small verified prefix circuits, preserving their promises
+while eliminating columns, and relating these counts to the unknown
+primitive period. Require w=o(n), subexponential total circuit construction,
+and a controlled number of period/counting queries. Compression after
+a full reference lap does not meet this target. Alternatively, use
+constraints with growing spatial scope and prove a bound on construction
+and counts.
 Neither an all-period acyclicity proof nor a successful pumpable erodible
 suspension family is established. The fixed-period machinery remains a
 structural test, not a method to obtain the unknown canonical history.

@@ -45,6 +45,16 @@ partial strips, not full trajectories. The result excludes a general
 size guarantee from bounded lookahead; symbolic families, growing depth,
 global suffix constraints, and direct scalar algorithms remain open.
 
+There is now a [general symbolic suffix counter](symbolic-suffix-counting.md).
+A compressed boundary-word family acts on C_(w+1) suffix states when w
+physical cells remain. Concatenation, independent choices, all contact
+conditions, and terminal parity can be counted in exp(O(w)) times a
+polynomial in the supplied circuit size. A proved final-count bound
+allows modular evaluation without enormous intermediate integers. The
+generic engine rejects 2^(10^100) stitched prefix choices using fourteen
+suffix states. Constructing the needed canonical circuits with w=o(n),
+and determining the unknown primitive period, remain open.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

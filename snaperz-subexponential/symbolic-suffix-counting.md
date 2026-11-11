@@ -137,7 +137,8 @@ There is a useful source of such a bound. Suppose the family is
 unambiguous and each word is the **exact flux and requirement word** of
 an actual k-cell temporal prefix with the same time-zero prefix u. Merely
 weakened constraints are not enough for this promise. Fix an initial suffix
-q. The full initial state (u,q) has one deterministic trajectory, hence
+q, and use the prescribed height H_0=sum(u)-k in the final trace. The
+full initial state (u,q) has one deterministic trajectory, hence
 at most one compatible boundary word of length T. Therefore each parity
 count is at most |Q_w|=C_(w+1). Taking
 
