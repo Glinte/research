@@ -187,4 +187,61 @@ handle additional changed arrows rather than continue (3) formally.
 
 ## 6. Implementation and audit
 
-The implementation and charged independent audit are being added.
+[canonical_root_extension.py](canonical_root_extension.py) accepts a
+supplied acyclic concatenation program for the terminal word. Its run
+summary stores the number of positive runs, their odd-count, the first
+and last run lengths, endpoint runs and total ones. Concatenation only
+merges the two boundary runs. The criterion is therefore a constant
+number of summary queries after compilation.
+
+Cumulative parity is a two-state transducer. For each input program
+node the implementation compiles its output for each possible incoming
+parity. At a concatenation uv, the second child's incoming parity is
+the first one's initial parity xor the parity of the ones in u. Shared
+children are compiled once. Thus a g-node supplied program takes O(g)
+integer operations and O(g) output nodes for one extension. Lengths,
+run counts and clocks have O(log p) bits. Explicit input histories still
+cost their full read/construction work; authentic canonical input is a
+premise, not something the run guard proves. Arbitrary-time bit queries
+walk the output program, while explicit expansion requires a stated cap.
+
+Seven tests check all binary words through length ten for the transducer,
+all splits through length eight for run-summary composition, genuine
+small canonical extensions, two-visit formulas and input limits. The
+[independent audit](results/canonical-root-extension.json) additionally
+checks:
+
+* All 2,721 abstract ramp walks with maximum height 1--5 and a central
+  walk of at most ten steps satisfying the fall/stay restriction. An
+  independent payload table verifies the first exceptional source and
+  every successful output word: 665 succeed, including 30 double laps;
+  2,056 first hit a nonroot exception. This takes 33,026 payload steps.
+* Every canonical orbit at widths 2--40, using the independent scalar
+  sweep: 1,583,138 sweeps and 56,647,930 gates. All 38 adjacent-width
+  criteria agree with an exact count of changed sources. All eight
+  successful larger terminal words agree in full. Through width eighteen,
+  2,212 direct physical sweeps separately verify the changed-arrow detector.
+* Forty-five abstract even-width chain cases verify the two-, four-,
+  and six-step branches of the bounded-chain proof. These words are not
+  asserted to be canonical examples.
+* A synthetic terminal word of length 10^100+466 undergoes two exact
+  extensions, with no source or larger sweeps. The output programs have
+  460 and 461 nodes; the whole construction creates 2,292 word nodes.
+  This tests compressed arithmetic, not a canonical period at that size.
+
+The canonical source-history construction reads 1,561,532 input bits and
+creates 324,996 program nodes across the adjacent-width checks; it is
+explicitly charged rather than treated as a free history oracle. The
+large-word and abstract-walk controls test the theorem's algebra and
+guard separately from physical realizability. Five code hashes accompany
+the results. Reproduce with:
+
+```sh
+python -m unittest test_canonical_root_extension
+python canonical_root_extension_audit.py > results/canonical-root-extension.json
+```
+
+Keep the exact canonical extension and the binary-integration identity.
+An indefinite recursion through just one changed source is now closed;
+the next useful continuation must calculate a return through more than
+one changed source or exploit another structure inside that return.

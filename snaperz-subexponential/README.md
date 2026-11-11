@@ -247,6 +247,21 @@ independent graphs on 82,498 larger states verify the classification.
 These compatible families are a completed structural detour. Computing
 the canonical period still requires handling the changed arrows.
 
+The [canonical root-extension theorem](canonical-root-extension.md) now
+handles exactly one changed source. Its necessary-and-sufficient test
+uses terminal-one run parities. When it passes, the next period is
+`(1+(v_n mod 2))*p_n+1`, and the entire next terminal word is a leading
+zero followed by cumulative parity of one or two copies of the old word.
+This connects the extension to binary discrete integration. In particular,
+two terminal visits at an even width determine both following widths:
+the triples 8--10 and 16--18 have periods 30,31,32 and 466,467,468, with
+constant pulse counts 23 and 451 respectively. A supplied g-node history
+program transforms in O(g) integer work, without larger sweeps. Seven
+tests, 2,721 abstract height walks and all canonical orbits through width
+forty verify the implementation. At most six consecutive single-source
+extensions can pass, so further recursion must handle additional changed
+arrows. The general exact counting objective remains open.
+
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive

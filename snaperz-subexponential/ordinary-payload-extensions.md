@@ -12,6 +12,10 @@ This is a structural result about projection-compatible cycles. It does
 not evaluate the changed-arrow return map or the canonical period. The
 canonical cycle at width N>=3 contains a changed arrow at its root.
 
+The [canonical follow-up](canonical-root-extension.md) handles cycles
+with exactly that one exceptional source. Its terminal-word rule is
+binary integration, with an exact guard and a bounded iteration depth.
+
 ## 1. A fall cannot be followed by a stay
 
 Let r(x) be the rightmost occupied index of a blockless Catalan state.

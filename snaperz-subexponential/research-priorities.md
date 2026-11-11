@@ -593,6 +593,32 @@ Do not treat these extensions as a canonical period amplifier, or their
 cycle-word criterion as a cheap membership test. A constructive counting
 continuation must transform computations that cross the changed arrows.
 
+The [canonical root extension](canonical-root-extension.md) now resolves
+the case with exactly one changed source. The run criterion is exact:
+a single positive terminal run always qualifies; otherwise the first
+and last runs must be odd and all internal runs even. The period becomes
+`(1+(v_n mod 2))*p_n+1`, and the new terminal word is zero followed by
+inclusive cumulative parity of one or two copies of the old history.
+A two-state transducer compiles this transformation in O(g) integer
+work on a supplied g-node concatenation program. Construction of that
+input history is still charged. The resulting polynomial identity is
+a discrete antiderivative over F_2 with its phase fixed by the root.
+
+This handles actual canonical computations. Two terminal visits at an
+even width give both next periods and histories explicitly, explaining
+the 30,31,32 and 466,467,468 triples. Seven tests, 2,721 abstract ramp
+walks and all canonical cycles through width forty verify the guard,
+first exceptional source and eight successful larger histories.
+The even-sector restriction also proves that no canonical chain admits
+more than six consecutive such extensions. A six-step canonical example
+is not claimed; this is an upper bound on the mechanism.
+
+Keep this conditional counter and the finite-field integration identity.
+Do not continue the polynomial recurrence after its guard fails, or
+infer canonical authenticity from the compressed run test. The next
+constructive target is a return with multiple changed sources and an
+equally explicit transformation of its clock and terminal history.
+
 The [native delay-line detour](native-delay-line.md) supplies a concrete
 long transport rule in the even sector. A six-phase driver, arbitrary
 number of delay cells, and four-cell receiver form an exact cap-five
