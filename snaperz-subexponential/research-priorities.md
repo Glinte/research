@@ -1,21 +1,53 @@
-# Priority reset: require an asymptotic mechanism
+# Research priorities: counting and mathematical detours
 
 **Current objective: the complete exact pulse count in exp(o(n)) time.**
 The user's active goal also permits a proof of impossibility for a broad
 class of methods. Representation bounds must state their scope and must
 not assume unproved exponential growth of the canonical period.
-The user has explicitly rejected further local structural results as a
-substitute for significant progress on this objective. The front/barrier
-branch below is historical work, not the current primary target. It has
-no demonstrated counting-time consequence.
+**Latest user steering:** keep following a promising lead, and allow
+detours proving other Snaperz results or finding connections when the
+main direction slows. Such theorems are worthwhile research outcomes;
+state separately whether they advance the original counting objective.
+This supersedes the earlier restriction against local structural work
+as a research destination. The front/barrier branch below remains
+historical work with no demonstrated counting-time consequence.
 
 **User direction, 15 September 2026:** keep the research internal. Outreach
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current: exact conditional reductions and algebraic cancellation
+## Completed detour: classify all bounded-three cycles
 
-The user's latest direction is to pause the main filter/automaton search
+The [bounded-three theorem](bounded-three-cycles.md) classifies every
+ordinary cycle whose occupancies remain at most three. Its primitive
+period is in {1,2,3,5,6,15}; its unique normal form consists of silent
+three-cycle blocks of arbitrary width followed by a tail of at most
+five cells. The leading triple forces either a three-sweep boundary
+pulse, which passes or permanently stops, or a five-sweep signal that
+cannot extend past the fifth cell. This proves the all-width converse
+without a temporal-period catalogue.
+
+Keep the resulting O(n)-coordinate recognizer and arbitrary-time power
+constructor, including exact terminal counts. The class is a regular
+language, and the unique decomposition gives rational state and cycle
+generating functions. Seven tests and an independent audit through
+width thirteen check the implementation on 1,033,411 Catalan states;
+large-width power and coefficient controls check the arithmetic too.
+The underlying period-three blocks and small tails were known; their
+exhaustion of this occupancy-bounded domain is the new theorem.
+
+This completes a mathematical detour, not the original counting goal.
+For n>3 the canonical root is outside the class. Its simple phase
+construction therefore does not solve the hard interacting wait.
+One natural next detour is the boundary-signal structure at cap four:
+seek either a family with unbounded temporal periods or a further
+structural classification. Finite period lists alone would not settle
+that question. Continue to use an actual reduction in long-return work
+as the milestone for the main algorithmic branch.
+
+## Main algorithmic direction: exact reductions and algebraic cancellation
+
+The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do
 not continue refining their obstructions as the default next action.

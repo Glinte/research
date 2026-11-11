@@ -9,6 +9,20 @@ filter and automaton refinements. The existing filters remain available
 as supporting tools. A proposed reduction must preserve the endpoint,
 elapsed time, and terminal-visit parity, and pay for its construction.
 
+The user's latest steering also welcomes mathematical detours when the
+main counting route slows. The [bounded-three classification](bounded-three-cycles.md)
+is such a result: every ordinary cycle whose occupancies always remain
+at most three has primitive period in {1,2,3,5,6,15}. An elementary
+boundary-signal argument gives a unique decomposition into arbitrarily
+wide silent three-cycles and a tail of at most five cells. This supplies
+linear-time recognition, exact arbitrary-time powers and terminal counts,
+and rational generating functions for the whole class. Seven tests and
+an [independent audit](results/bounded-three-cycles.json) cover all
+1,033,411 Catalan states through width thirteen and a width-10,000 long
+power. The all-width converse is new; the constituent short cycles were
+known. Canonical roots above width three fall outside this class, so
+the general counting objective remains open.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

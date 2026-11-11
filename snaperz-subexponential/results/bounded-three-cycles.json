@@ -1,0 +1,850 @@
+{
+  "complete_catalogues": [
+    {
+      "width": 1,
+      "catalan_states": 1,
+      "all_cycles": 1,
+      "bounded_states": 1,
+      "bounded_cycles": {
+        "1": 1
+      },
+      "maximum_transient_capped_run": 0,
+      "transient_witness": null,
+      "sweep_evaluations": 1,
+      "gate_evaluations": 0,
+      "recognized_inputs": 1,
+      "recognized_input_coordinates": 1,
+      "long_power_and_terminal_controls": 1
+    },
+    {
+      "width": 2,
+      "catalan_states": 2,
+      "all_cycles": 1,
+      "bounded_states": 2,
+      "bounded_cycles": {
+        "2": 1
+      },
+      "maximum_transient_capped_run": 0,
+      "transient_witness": null,
+      "sweep_evaluations": 2,
+      "gate_evaluations": 2,
+      "recognized_inputs": 2,
+      "recognized_input_coordinates": 4,
+      "long_power_and_terminal_controls": 2
+    },
+    {
+      "width": 3,
+      "catalan_states": 5,
+      "all_cycles": 1,
+      "bounded_states": 5,
+      "bounded_cycles": {
+        "5": 1
+      },
+      "maximum_transient_capped_run": 0,
+      "transient_witness": null,
+      "sweep_evaluations": 5,
+      "gate_evaluations": 10,
+      "recognized_inputs": 5,
+      "recognized_input_coordinates": 15,
+      "long_power_and_terminal_controls": 5
+    },
+    {
+      "width": 4,
+      "catalan_states": 14,
+      "all_cycles": 3,
+      "bounded_states": 8,
+      "bounded_cycles": {
+        "3": 1,
+        "5": 1
+      },
+      "maximum_transient_capped_run": 5,
+      "transient_witness": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "sweep_evaluations": 14,
+      "gate_evaluations": 42,
+      "recognized_inputs": 14,
+      "recognized_input_coordinates": 56,
+      "long_power_and_terminal_controls": 8
+    },
+    {
+      "width": 5,
+      "catalan_states": 42,
+      "all_cycles": 6,
+      "bounded_states": 11,
+      "bounded_cycles": {
+        "3": 2,
+        "5": 1
+      },
+      "maximum_transient_capped_run": 10,
+      "transient_witness": [
+        3,
+        1,
+        0,
+        1,
+        0
+      ],
+      "sweep_evaluations": 42,
+      "gate_evaluations": 168,
+      "recognized_inputs": 42,
+      "recognized_input_coordinates": 210,
+      "long_power_and_terminal_controls": 11
+    },
+    {
+      "width": 6,
+      "catalan_states": 132,
+      "all_cycles": 14,
+      "bounded_states": 12,
+      "bounded_cycles": {
+        "3": 2,
+        "6": 1
+      },
+      "maximum_transient_capped_run": 15,
+      "transient_witness": [
+        3,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sweep_evaluations": 132,
+      "gate_evaluations": 660,
+      "recognized_inputs": 132,
+      "recognized_input_coordinates": 792,
+      "long_power_and_terminal_controls": 12
+    },
+    {
+      "width": 7,
+      "catalan_states": 429,
+      "all_cycles": 29,
+      "bounded_states": 27,
+      "bounded_cycles": {
+        "3": 2,
+        "6": 1,
+        "15": 1
+      },
+      "maximum_transient_capped_run": 15,
+      "transient_witness": [
+        3,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "sweep_evaluations": 429,
+      "gate_evaluations": 2574,
+      "recognized_inputs": 429,
+      "recognized_input_coordinates": 3003,
+      "long_power_and_terminal_controls": 27
+    },
+    {
+      "width": 8,
+      "catalan_states": 1430,
+      "all_cycles": 79,
+      "bounded_states": 51,
+      "bounded_cycles": {
+        "3": 5,
+        "6": 1,
+        "15": 2
+      },
+      "maximum_transient_capped_run": 15,
+      "transient_witness": [
+        3,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0
+      ],
+      "sweep_evaluations": 1430,
+      "gate_evaluations": 10010,
+      "recognized_inputs": 1430,
+      "recognized_input_coordinates": 11440,
+      "long_power_and_terminal_controls": 51
+    },
+    {
+      "width": 9,
+      "catalan_states": 4862,
+      "all_cycles": 188,
+      "bounded_states": 84,
+      "bounded_cycles": {
+        "3": 11,
+        "6": 1,
+        "15": 3
+      },
+      "maximum_transient_capped_run": 18,
+      "transient_witness": [
+        3,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "sweep_evaluations": 4862,
+      "gate_evaluations": 38896,
+      "recognized_inputs": 4862,
+      "recognized_input_coordinates": 43758,
+      "long_power_and_terminal_controls": 84
+    },
+    {
+      "width": 10,
+      "catalan_states": 16796,
+      "all_cycles": 504,
+      "bounded_states": 120,
+      "bounded_cycles": {
+        "3": 17,
+        "6": 4,
+        "15": 3
+      },
+      "maximum_transient_capped_run": 21,
+      "transient_witness": [
+        3,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sweep_evaluations": 16796,
+      "gate_evaluations": 151164,
+      "recognized_inputs": 16796,
+      "recognized_input_coordinates": 167960,
+      "long_power_and_terminal_controls": 120
+    },
+    {
+      "width": 11,
+      "catalan_states": 58786,
+      "all_cycles": 1218,
+      "bounded_states": 201,
+      "bounded_cycles": {
+        "3": 23,
+        "6": 7,
+        "15": 6
+      },
+      "maximum_transient_capped_run": 24,
+      "transient_witness": [
+        3,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "sweep_evaluations": 58786,
+      "gate_evaluations": 587860,
+      "recognized_inputs": 58786,
+      "recognized_input_coordinates": 646646,
+      "long_power_and_terminal_controls": 201
+    },
+    {
+      "width": 12,
+      "catalan_states": 208012,
+      "all_cycles": 3452,
+      "bounded_states": 354,
+      "bounded_cycles": {
+        "3": 38,
+        "6": 10,
+        "15": 12
+      },
+      "maximum_transient_capped_run": 27,
+      "transient_witness": [
+        3,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "sweep_evaluations": 208012,
+      "gate_evaluations": 2288132,
+      "recognized_inputs": 208012,
+      "recognized_input_coordinates": 2496144,
+      "long_power_and_terminal_controls": 354
+    },
+    {
+      "width": 13,
+      "catalan_states": 742900,
+      "all_cycles": 8978,
+      "bounded_states": 606,
+      "bounded_cycles": {
+        "3": 71,
+        "6": 13,
+        "15": 21
+      },
+      "maximum_transient_capped_run": 30,
+      "transient_witness": [
+        3,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sweep_evaluations": 742900,
+      "gate_evaluations": 8914800,
+      "recognized_inputs": 742900,
+      "recognized_input_coordinates": 9657700,
+      "long_power_and_terminal_controls": 606
+    }
+  ],
+  "leading_signal_control": {
+    "prefix_vertices": 42,
+    "candidate_edges": 168,
+    "gate_evaluations": 504,
+    "recurrent_components": [
+      [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ]
+    ],
+    "recurrent_edges": [
+      {
+        "source": [
+          1,
+          1,
+          1
+        ],
+        "fourth": 0,
+        "target": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          1,
+          2
+        ],
+        "fourth": 0,
+        "target": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          1,
+          2
+        ],
+        "fourth": 1,
+        "target": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          1,
+          2
+        ],
+        "fourth": 2,
+        "target": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          1,
+          2
+        ],
+        "fourth": 3,
+        "target": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          0
+        ],
+        "fourth": 0,
+        "target": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          0
+        ],
+        "fourth": 1,
+        "target": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          0
+        ],
+        "fourth": 2,
+        "target": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          0
+        ],
+        "fourth": 3,
+        "target": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "source": [
+          2,
+          0,
+          1
+        ],
+        "fourth": 0,
+        "target": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "source": [
+          2,
+          0,
+          1
+        ],
+        "fourth": 1,
+        "target": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "source": [
+          2,
+          0,
+          1
+        ],
+        "fourth": 2,
+        "target": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "source": [
+          2,
+          0,
+          1
+        ],
+        "fourth": 3,
+        "target": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "source": [
+          2,
+          1,
+          0
+        ],
+        "fourth": 0,
+        "target": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "source": [
+          2,
+          1,
+          0
+        ],
+        "fourth": 1,
+        "target": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          0
+        ],
+        "fourth": 0,
+        "target": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          0
+        ],
+        "fourth": 1,
+        "target": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          0
+        ],
+        "fourth": 2,
+        "target": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          0
+        ],
+        "fourth": 3,
+        "target": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          1
+        ],
+        "fourth": 0,
+        "target": [
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          2
+        ],
+        "fourth": 0,
+        "target": [
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          2
+        ],
+        "fourth": 1,
+        "target": [
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          2
+        ],
+        "fourth": 2,
+        "target": [
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          1,
+          2,
+          2
+        ],
+        "fourth": 3,
+        "target": [
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "source": [
+          2,
+          2,
+          0
+        ],
+        "fourth": 0,
+        "target": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "source": [
+          2,
+          2,
+          0
+        ],
+        "fourth": 1,
+        "target": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          1
+        ],
+        "fourth": 0,
+        "target": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          1
+        ],
+        "fourth": 1,
+        "target": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          1
+        ],
+        "fourth": 2,
+        "target": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "source": [
+          3,
+          0,
+          1
+        ],
+        "fourth": 3,
+        "target": [
+          2,
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  "large_controls": {
+    "supplied_power": {
+      "width": 10000,
+      "shields": [
+        [
+          4093,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5898,
+          0
+        ]
+      ],
+      "tail_width": 5,
+      "tail_phase": 3,
+      "duration_expression": "10**1000+1234567",
+      "duration_bits": 3322,
+      "endpoint_sha256": "4f19d01ffa1767dee7c826beb813a353c4d7c18f3a3335060fa457326282374e",
+      "terminal_visits_hex": "0x2488744be12fa69a6bb9302ffbdc4e9f9a584acd19bb81162588e2ba298a0299472a6b5d7144d298190d14badff88cfa1352702bc68fde1c3e64f8696c289beda897756e72d4118ccca39b96e9573cc73d93671d5aa2bea592c8e9e97e49857205d3e2d565b4239bff347ee8ef42ef1c4dd6f53cbe144c4e55d8ef6d9e73b19fb1b5656b9566d2cda37fffe19bfe1e4fa0a8c069cc7e5f058ad51bf5ff14bc44e6bc0fc046831edb63ab5146af57ed7ba1d107a45adea49333b47c4149c2914849dca764e5ba6194230bd2bdc1a99db6b2cfbcb049fd93256826a0aa1d81462771d5fae75513576bd77c4a74c7aad943dff6593b017034f95eadf7b6d81ea0c19d24a84dcb156e55d79dbf82d32224ce12c336c1756b35629a7f4979f908af142170700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b4d84",
+      "terminal_parity": 0,
+      "constructor_sweeps": 0,
+      "constructor_input_coordinates": 10000,
+      "constructor_output_coordinates": 10000,
+      "independent_sweeps": 15,
+      "independent_gates": 149985
+    },
+    "supplied_width_counts": {
+      "width": 10000,
+      "fast_work": {
+        "polynomial_products": 118,
+        "integer_products": 2242
+      },
+      "independent_recurrence_additions": 9997,
+      "independent_recurrence_constant_products": 9997,
+      "states_bits": 7295,
+      "states_hex": "0x7f8b1b45cff689b05d897d2620cc3f5bfcda9a2153af3a47110643a7290ddef03c6a88850060b324310f43b3cc88bc582a3a0efedc684aae9f66bded7e878edd63a2416f5da1e03b3b8dd8d2bec45a1b2fe742674748422b4a5a453ce9740d9b360daad8a9296e46250bd7821d88877942e1e7989f63da286f8c5c2bb746bf28203a7507a548bc51bc62610d8f9f0de09be389b897de98fdd5a2270387af9f1254d35ae2bf93e4dd5a28585d4b6a54c507db9f4ac23dc9e88b0fe2ff2a39a2305ba275a70360a3f6452022ef3900853cbafcb5b9262fdf4225306a73b8a351a5ef5adfd1ae95133fa1d736998f6f11519bd6a59c6ad136d60457707e4fb58e135715ce24ca292d3572a2425c343f10acb83eb217e90949a0f350202fe68efcc1d37a1c46608b81f8a85ea13b684135e4d01f3693f450f99027081507053ccbf0c6656239b22f6ee22cd4f680f216cfdaf4043edbee0e325a67c925a30d72a1a86b1055e204f6811284cf35e7a6a496d803e0108327a52adce9550f07dffc4c21429270de1c8ba8f5bae16bf86633c560e6e2833a87dad918ab67aa093755ba33d889d79c5a8aa6f6ba20acb839127c66501c8ad184c035b7a5f822e93c5c3261950fe3b2960c67768f2ccb8b84cae85f45889bf3ce740f649396d59c302d8c7475da59e29c4a690935000fee6d329ad489e2581fe7485e2e88f0c7d5fdcae36c74ba4a0b16059856908172364dd01d43a138c904826dd99566266b9f9f95f2f5b076a20842acb916b895384bb0fad5eee492223eb04d9e61e44ad485f99c220e5164cc20802505d6ccf63407cc949c3e7073d25bc5de79390cb03fb647397541a6163943ac05b6e0fb90f6786d726f80e301b44a64b4a60ad9c60a6ea0c49a08ee5d4508ca5179c1e6713288cd6e64e8d9fb7210bd805e836560de77a4f7941938e8d6be998968a3d445053100b7a72bd487235411132942e98eb54f3d699ce9c9477f59015ab858431a99c75bb24dd33bf24fbd7d7ab6ac76b80ed3538eaa5ebe59306855c37551ba250d7e39a2b208f68c13c1df6425f417cdf2f473ea1628c630385e093a453a76cd88717100b14b72ae9b364faab05554573524aced06e0b068a6dccefbcf8e445362f5931eef62613b595e903604db280e99ae35a0f42caf255a7d455128300857d5e86dfa8ab1406b54a10cc95df2b9bc81aaa41338289f8d46f3cae225b4904e663a96bb7af2b1c951e0984c5587fe1cbafd7cc6e482d2dfba0acf4b12a41092cb026f63c0ec",
+      "cycle_counts_hex": {
+        "1": "0x0",
+        "2": "0x0",
+        "3": "0xf2fc3cb86311ed91fff09557ba16117f27f5adfc90f4b0b74243bfeff2772b0ceaa54b3617bf3c57dfedc2d918f835ffa7d0ef86b42494add124407ebc2cce796df6860d6dcecae9d4e9d51b7e926831184b51ed556199d29ff779382083971fbc4cc70d4a9a8a38e2a35c679dd0ec5293620ee6caa104bfbcebb7d2d47d8555583eaa0c6ede60304f5aec0d94c707446a04bb4afa7dfde3db5ec3238db6982e0e7e0ad274a446624efb1c2c14ef740376e12dc7587b1bcd018dee09ed6c5bae1f0c65fc3acf47a1f6223bcfb5bcc72ffc5b479e75e4c5cd80f0202fc38cc6b8e7dfc2d21c3a7fea0f5051401024a18136cd650533caa5d721b17c060236d9102b7929cf13a3202f24da61b25f24f036f675c5e462761a1d4dcc0761d924fd82ae54835b293791b456f2f39543690c696b4dae3008c1806cdfae3ff69b91472d5414c58acaa424b5ec6098da46e6733e2650d52b825d82bcf18875a1f373746189b41fbc100c804651522dc2d3bb640fb68bc1c602431646cd714e5939a2f24612015744a1a7926e885329e301a18a3dd8576beac35b2861424454d22aca625e10d7e6d50ba24d74b6a1f1beb23c6e8f13e41de4c305280c63ed29c6d9281065e2766b9abe90ec1aea09d71cb16a077d7c79f44ba268848070ffc6fd3618177ea0367d8f4aa1e6e08ba7b9a505f53cfd99da7a8db5c2fb6d917885a6e2595c720f50e8a611437da658b72a7c293d9372d4a1dc54444f8552c97a7271f97f49b0df409dbfe4295402c8c91f29391be13ee5149f1c0d437b565f5cf2fb90aefbfda8a04cf1374f4cdeb4f02361c47f626735b04e8d2c6f1d032991a6440e5c8b062a6dc6f16c47d330e6064a9078d98e47ec2853a91725859fb9c840919c00bf4303ae41819f24cbe9a0c3388049b563ab957e996d4d22a89ea6a82b0d647ca9b940aa18d32cb0f9aedc9712ae883620d6c06132bf57c769d60ff4b1a348415f5dee28426ecb6abe8dfdac9da57c63922ccbd872765b83ca726989b726b50bf33cb0e298dc20406bd68382c953737279ea48199e94e04bd6b9b4e26efa0ec589dad40e29fec887e6c425cbc46b462b0c1ee191324986d47e122d61983e16784d78510f81182d1227f5697fb5369d44f912901424b87746717d0554bec302c5eba554c3e536d80e36a3c33b562b0b1811228b3ac9b6ba92b87ab8083686efdf727bea28d05b015016f5e638c1f3cd6b24a70484a01b00813c948c792389bfc21062220552d0295285855a611be04309839",
+        "5": "0x0",
+        "6": "0x3721a1836432935dbc837cbd27dbd44bb4d7c7dee7752310454a6b17e6ec002008217a2e1fd5c9dbedbb2fc2492941bb4f622fd03c96dd4c6a4d1f71c8607d9b7c3292f6663fd5be4b52f717a2acffb44d49a433f00f4f14e92adc3544c4239708a5c0cdce13e69a47381a63451f3efc6b42cbaf3868218ca731c79779d64ac77db3c6223a8b928fe80ca858b081d4e2b9145f7226c8d000e42cab6bc1af8736e6e4a80e087ae17703288c41287bc5543e9750fa2aa77ab9b13f8d4103546edfc4932c47d1d2e674d136ee5c671a6876dd07b9a5e17411784910075027511b3bd1430816b3bdac4baeb354d2c57c6fdb2e6da872fa871c7f90e555e47b5fc7f3decc978c6ebace976d36a4aed74006a277de843922b3a64d07f57029634140f24a25b3e44235862a8f181ee010199d6905967d7755e0066a56f9997c3f99498f7098b9d86c16b372ed6d00f58b461e6fcaa37c940eda6f0f94c15ebd53a69bd20a96798b341351634f1c0dc3f726b361745b1fbbef8fcd08fab36b98617d9e7de46fac3f12448d6e920447f4e05b45bd1c6db2e4012783c74c1c4eb6620a3e141c26ba6145817698fff5baa792abaf3a978f9e253260a33a6eb560dd204b5cf42d2205190bd5021567cabb569d7685984bb1cca585f389e3f80ba1900705db4ca72bc0a41344cbcc54c7689c004c50b151eed4ba4c39cbf13d9c3313b2e2e37aec912954cf7f8e4fc4901d69c270caeaf5b11ee8611e6a22b9ac3b90828e36c47830627825e4444b06b65e5bfd4c6103fab93dd0a6a2abec8633c1931409141b8631c095aed0c1d37e0bae8cbebe096ef9f1f2305a38a11e2f883adb7bf50e170ead5785ccb02bdfd41ff7e20a64ba996cd9954e9086f2979bc2d2ba95b114f8c566c3238b8ddb1d07169b45dd28b2a40e18f539ca97a22acfe33ab57bf3235cd9749bf7508de66cada70f84fec970e1f0fbc68e6c91b403390116666bb4be3840097f5c9c7badb81475a544884d3e42f05139ae7fc81e2f9d97bfdcf4f95208ed2c76066c9010e677317713643f70b125d1aeacd3460b136ff815ba425bfe260b8ab7a1e16ca77410afaa18f21370ffc5317018b34234bf425235a37d627a183c7c853c34dd7453bef7fa7a7e42a8a2d66dc781ed8d78aa430a07a6eeffaa1a27bdd3b8cc82bc93d65eceff686a8aeeab156f6cb88432980be7830aead8aff8eecf23e6f3140219bae0853afac7db5677056c01278c7d2690adb342400e20ce7af7e02a94eecb701c27def59312b14",
+        "15": "0x41658c132a77b0f0e52df17621060d4c8a2e86fe4616d9981c63e5df27766dac96cbb81b4440b79aecb7fd1373a50a355220113b375ec856cd255bc788a54deb00789ade5836933bc39caf272cd55c75b9fd5b29ec003b621650d986d701f31e8801303cca8ddb9b552ad9e7f55b591cede4c4b715981e995296edb6cea9713055e9e96f71a5038b6d51b0b512b451cb7a3ef1eea4a60c251877135a15d921f4619ff96cd3c33686b5823195f7cbc1162ce719f701c4294080529b16518e9072fbd65762f93e99b7919f0f4a448bf83ad62b694150929d75df96ce9616a4cf1ec17fc48a6cadd829fd497f86f170923ade077b338be6fcdb90bbe77f7890606b94ad30816326f948584968d69b6689c1967cfb193d6628ed6841f3fde7109ecb299577aa555226c313a22aa5c1aed5e82cb36db9cf6fa9aec90a76e8bbf78bbe62914c42ae9138387f710a1dcd67cb8e452a6f1e222d99ce02e56230bc319b18ec068b0b42964f7790f4913d79e100de6cd0bc080e471b848da6f77555fe8c053d5e331b4c24d5d4d8114e02240378dc2609953ccfc76683f188c93071a655d82dadb18875a60cc3b317a39f9a4b7dd2ae731ba2dafaabbb1b6e8fbcd4d5c9031b631f958645b5c5d9feda9fa2a4e30f9b878a080eb025299b13bfb1d06db0ddd6883df9d457bd24c77db0f43ff778ad538856cc3c646921a0992e87cd1674099249431e054dfb1b28b4547f524f391774800463ce14d62b93fecc9deec511b63d5e43c370bb10c677e9babd4c0990570c5eb8c7a9f3295eef0664aa4bb31d15cc378e6137b30fb950d1ea9a558e5c0191c44da9c837e5b8adf0e907b11e175db3de8be261069859786a72b3cfe1fec642091e859361133784d4bafd2e4675a9ae8eff8be68e45b69f9dfd8f84fcee1cf82d2c181456689f91402289ae8de5593f303b4f36588c2d1b822ecb19354b6528a087d84cb2464e78bc2e825d4e7b69af95bf12ab3c14c4ea8686a9348b6123fb50493973a105c13b8e3809d2edcaaaaf31190d7ef060d0162cc790539f6760a52b5a27a01d81a43fe4c221d59c5223b57094f098a22e0ad6e3aebff89b04f50f674c87bf1bc0f9cff56b2ea3f093cde9189612e0c173ab920f69a7e49223ac9fcb193f3404027b9761033efb2ee69dbc1b2241ccec3ae869f8b355f3fdf289e46f388ef3d9e6cfad9e06b8cbc4561560198b1dff72cd741010997eacfc352548dc2e3f09ff6152db38679411ebf46997dfc29daa5785abc123e02f3fa54a7"
+      }
+    }
+  },
+  "fresh_work": {
+    "catalogue_states": 1033411,
+    "catalogue_sweeps": 1033411,
+    "catalogue_gates": 11994318,
+    "recognized_input_coordinates": 13027729,
+    "accepted_power_controls": 1482,
+    "other_control_gates": 150489
+  },
+  "source_sha256": {
+    "bounded_three.py": "e1514df62450dbf0299346cb3a9709cc2edc6e0a2616a44c6d12df556eb559ae",
+    "bounded_three_audit.py": "1c8f595c7b5b915bc125a9f875706d165eadb6221f9977e0b441cf0acc78351e",
+    "test_bounded_three.py": "0f341b9f704a0ad0732ff96f16c3eaa6867aaa3c3d448fd1f0549b26dd68ccb4",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  },
+  "scope": [
+    "The all-width classification follows from the pulse proof, not finite enumeration.",
+    "The supplied power uses no orbit catalogue; validation traverses its short period.",
+    "Catalogue and recurrence controls are charged separately from the fast constructors.",
+    "Preliminary explorations through widths 12/13 and unit tests are outside fresh_work.",
+    "No bound is claimed for all transient capped intervals.",
+    "No subexponential canonical counting algorithm follows."
+  ]
+}
