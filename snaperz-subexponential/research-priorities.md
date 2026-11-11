@@ -13,7 +13,35 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: constant head period can retain the entire counting problem
+## Latest: controllers must change the duration rule
+
+The [controller theorem](return-controller-bounds.md) sharpens the proposed
+escape from the period-signature obstruction. For arbitrary permutations
+of C_m times K modes, all sharing duration head+c_R, consecutive periods
+P,Q force P=b*d and Q=s*(d+1)+z*d with b,s<=K and z<=K. This gives a sharp
+integer optimizer. If Q is a multiple of P then K^2>=P; if P is prime and
+2<=Q<=P, the exact relaxed minimum is K=P. The canonical removed widths
+17 and 34 already need 26 and 201,661 modes, respectively. These are exact
+finite consequences of independently verified periods, not an assertion
+of infinitely many prime decreases or exponential canonical growth.
+
+Two mode-dependent constants can fit any supplied pair of periods, so
+the common-constant assumption cannot be silently dropped from the bound.
+This fitting construction contains the supplied answers and is not a
+counter. A direct two-mode section U_0={(a+1,0,z)}, U_1={(1,x)} was then
+tested against F_(31,435). At physical width 23 it leaves the union after
+two family steps. Its induced returns have mode-one, head-one durations
+935 and 467 on the same canonical lap. Therefore even an arbitrary
+w(mode,head,m) cannot describe that induced section.
+
+The surviving target requires a duration rule that uses the suffix state
+and a proved complete suffix successor, with a bound on construction and
+evaluation cost. Extra phase labels alone are not a demonstrated closure
+mechanism. Stop the particular two-section/head-duration proposal above;
+other encodings and larger-domain restrictions remain open. Do not count
+the new finite bounds as completion of the subexponential counting goal.
+
+## Previous: constant head period can retain the entire counting problem
 
 **New canonical restriction:** the
 [period-signature theorem](return-period-signatures.md) rules out more than

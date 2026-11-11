@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [canonical period-signature test](return-period-signatures.md)
+The latest [controller bound](return-controller-bounds.md) allows arbitrary
+successor permutations with K controller states. If all modes retain the
+same head-plus-constant duration, a prime decrease in consecutive physical
+periods forces K at least the larger period. At removed width 34 this is
+201,661 states, established using independently replayed canonical counts.
+Mode-dependent constants escape that bound, but the natural two-section
+extension of F_(31,435) fails on the width-23 canonical lap: identical mode
+and reduced head give durations 935 and 467. The next duration rule must
+use more suffix information for this section. No subexponential constructor
+or exponential canonical period bound follows.
+
+The preceding [canonical period-signature test](return-period-signatures.md)
 constrains any uniform reduction to C_m with duration equal to the head
 plus a width-independent constant, even with an arbitrary successor map.
 Two adjacent canonical periods already reject every removed width 17--94

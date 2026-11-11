@@ -1,0 +1,932 @@
+{
+  "scope": "exact relaxed-controller bounds and a canonical section counterexample; original counting goal open",
+  "source": {
+    "path": "results/return-period-signatures.json",
+    "sha256": "32ea9ac8fd53b62dcd359da9dbcbd9a9bb41861cde3d7b5af7de2f7fc54692e2",
+    "used": "independently replayed physical counts through width 40; no larger supplied measurements used"
+  },
+  "controller_minima": [
+    {
+      "base_period": 2,
+      "next_period": 5,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 1,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 1
+      },
+      "removed": 1
+    },
+    {
+      "base_period": 5,
+      "next_period": 6,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 4,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 0
+      },
+      "removed": 2
+    },
+    {
+      "base_period": 6,
+      "next_period": 13,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 5,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 1
+      },
+      "removed": 3
+    },
+    {
+      "base_period": 13,
+      "next_period": 14,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 12,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 0
+      },
+      "removed": 4
+    },
+    {
+      "base_period": 14,
+      "next_period": 28,
+      "search_cap": 250000,
+      "b_values_tested": 7,
+      "divisors_tested": 3,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 7,
+        "constant": 1,
+        "base_cycle_modes": 7,
+        "head_two_states": 6,
+        "head_one_states": 5
+      },
+      "removed": 5
+    },
+    {
+      "base_period": 28,
+      "next_period": 30,
+      "search_cap": 250000,
+      "b_values_tested": 2,
+      "divisors_tested": 2,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 2,
+        "constant": 13,
+        "base_cycle_modes": 2,
+        "head_two_states": 2,
+        "head_one_states": 0
+      },
+      "removed": 6
+    },
+    {
+      "base_period": 30,
+      "next_period": 31,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 29,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 0
+      },
+      "removed": 7
+    },
+    {
+      "base_period": 31,
+      "next_period": 32,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 30,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 0
+      },
+      "removed": 8
+    },
+    {
+      "base_period": 32,
+      "next_period": 64,
+      "search_cap": 250000,
+      "b_values_tested": 8,
+      "divisors_tested": 4,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 8,
+        "constant": 3,
+        "base_cycle_modes": 8,
+        "head_two_states": 8,
+        "head_one_states": 6
+      },
+      "removed": 9
+    },
+    {
+      "base_period": 64,
+      "next_period": 34,
+      "search_cap": 250000,
+      "b_values_tested": 4,
+      "divisors_tested": 3,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 4,
+        "constant": 15,
+        "base_cycle_modes": 4,
+        "head_two_states": 2,
+        "head_one_states": 0
+      },
+      "removed": 10
+    },
+    {
+      "base_period": 34,
+      "next_period": 129,
+      "search_cap": 250000,
+      "b_values_tested": 26,
+      "divisors_tested": 3,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 27,
+        "constant": 1,
+        "base_cycle_modes": 17,
+        "head_two_states": 27,
+        "head_one_states": 24
+      },
+      "removed": 11
+    },
+    {
+      "base_period": 129,
+      "next_period": 198,
+      "search_cap": 250000,
+      "b_values_tested": 43,
+      "divisors_tested": 3,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 43,
+        "constant": 2,
+        "base_cycle_modes": 43,
+        "head_two_states": 30,
+        "head_one_states": 26
+      },
+      "removed": 12
+    },
+    {
+      "base_period": 198,
+      "next_period": 225,
+      "search_cap": 250000,
+      "b_values_tested": 9,
+      "divisors_tested": 5,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 9,
+        "constant": 21,
+        "base_cycle_modes": 9,
+        "head_two_states": 5,
+        "head_one_states": 5
+      },
+      "removed": 13
+    },
+    {
+      "base_period": 225,
+      "next_period": 466,
+      "search_cap": 250000,
+      "b_values_tested": 15,
+      "divisors_tested": 5,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 16,
+        "constant": 24,
+        "base_cycle_modes": 9,
+        "head_two_states": 16,
+        "head_one_states": 2
+      },
+      "removed": 14
+    },
+    {
+      "base_period": 466,
+      "next_period": 467,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 465,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 0
+      },
+      "removed": 15
+    },
+    {
+      "base_period": 467,
+      "next_period": 468,
+      "search_cap": 250000,
+      "b_values_tested": 1,
+      "divisors_tested": 1,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1,
+        "constant": 466,
+        "base_cycle_modes": 1,
+        "head_two_states": 1,
+        "head_one_states": 0
+      },
+      "removed": 16
+    },
+    {
+      "base_period": 468,
+      "next_period": 936,
+      "search_cap": 250000,
+      "b_values_tested": 25,
+      "divisors_tested": 9,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 26,
+        "constant": 25,
+        "base_cycle_modes": 18,
+        "head_two_states": 26,
+        "head_one_states": 9
+      },
+      "removed": 17
+    },
+    {
+      "base_period": 936,
+      "next_period": 470,
+      "search_cap": 250000,
+      "b_values_tested": 4,
+      "divisors_tested": 4,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 4,
+        "constant": 233,
+        "base_cycle_modes": 4,
+        "head_two_states": 2,
+        "head_one_states": 0
+      },
+      "removed": 18
+    },
+    {
+      "base_period": 470,
+      "next_period": 1874,
+      "search_cap": 250000,
+      "b_values_tested": 93,
+      "divisors_tested": 5,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 94,
+        "constant": 9,
+        "base_cycle_modes": 47,
+        "head_two_states": 94,
+        "head_one_states": 84
+      },
+      "removed": 19
+    },
+    {
+      "base_period": 1874,
+      "next_period": 940,
+      "search_cap": 250000,
+      "b_values_tested": 937,
+      "divisors_tested": 3,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 937,
+        "constant": 1,
+        "base_cycle_modes": 937,
+        "head_two_states": 188,
+        "head_one_states": 188
+      },
+      "removed": 20
+    },
+    {
+      "base_period": 940,
+      "next_period": 1875,
+      "search_cap": 250000,
+      "b_values_tested": 54,
+      "divisors_tested": 7,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 55,
+        "constant": 19,
+        "base_cycle_modes": 47,
+        "head_two_states": 55,
+        "head_one_states": 36
+      },
+      "removed": 21
+    },
+    {
+      "base_period": 1875,
+      "next_period": 942,
+      "search_cap": 250000,
+      "b_values_tested": 75,
+      "divisors_tested": 6,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 75,
+        "constant": 24,
+        "base_cycle_modes": 75,
+        "head_two_states": 17,
+        "head_one_states": 20
+      },
+      "removed": 22
+    },
+    {
+      "base_period": 942,
+      "next_period": 3753,
+      "search_cap": 250000,
+      "b_values_tested": 290,
+      "divisors_tested": 5,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 291,
+        "constant": 5,
+        "base_cycle_modes": 157,
+        "head_two_states": 291,
+        "head_one_states": 286
+      },
+      "removed": 23
+    },
+    {
+      "base_period": 3753,
+      "next_period": 4692,
+      "search_cap": 250000,
+      "b_values_tested": 139,
+      "divisors_tested": 5,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 139,
+        "constant": 26,
+        "base_cycle_modes": 139,
+        "head_two_states": 102,
+        "head_one_states": 68
+      },
+      "removed": 24
+    },
+    {
+      "base_period": 4692,
+      "next_period": 5634,
+      "search_cap": 250000,
+      "b_values_tested": 46,
+      "divisors_tested": 10,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 46,
+        "constant": 101,
+        "base_cycle_modes": 46,
+        "head_two_states": 24,
+        "head_one_states": 31
+      },
+      "removed": 25
+    },
+    {
+      "base_period": 5634,
+      "next_period": 7520,
+      "search_cap": 250000,
+      "b_values_tested": 7,
+      "divisors_tested": 4,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 8,
+        "constant": 938,
+        "base_cycle_modes": 6,
+        "head_two_states": 8,
+        "head_one_states": 0
+      },
+      "removed": 26
+    },
+    {
+      "base_period": 7520,
+      "next_period": 11279,
+      "search_cap": 250000,
+      "b_values_tested": 92,
+      "divisors_tested": 12,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 93,
+        "constant": 93,
+        "base_cycle_modes": 80,
+        "head_two_states": 93,
+        "head_one_states": 26
+      },
+      "removed": 27
+    },
+    {
+      "base_period": 11279,
+      "next_period": 4702,
+      "search_cap": 250000,
+      "b_values_tested": 11279,
+      "divisors_tested": 2,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 11279,
+        "constant": 0,
+        "base_cycle_modes": 11279,
+        "head_two_states": 1568,
+        "head_one_states": 1566
+      },
+      "removed": 28
+    },
+    {
+      "base_period": 4702,
+      "next_period": 115318,
+      "search_cap": 250000,
+      "b_values_tested": 4702,
+      "divisors_tested": 4,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 23064,
+        "constant": 1,
+        "base_cycle_modes": 2351,
+        "head_two_states": 23064,
+        "head_one_states": 23063
+      },
+      "removed": 29
+    },
+    {
+      "base_period": 115318,
+      "next_period": 6590,
+      "search_cap": 250000,
+      "b_values_tested": 8237,
+      "divisors_tested": 5,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 8237,
+        "constant": 13,
+        "base_cycle_modes": 8237,
+        "head_two_states": 234,
+        "head_one_states": 220
+      },
+      "removed": 30
+    },
+    {
+      "base_period": 6590,
+      "next_period": 36536,
+      "search_cap": 250000,
+      "b_values_tested": 1743,
+      "divisors_tested": 6,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 1744,
+        "constant": 9,
+        "base_cycle_modes": 659,
+        "head_two_states": 1736,
+        "head_one_states": 1744
+      },
+      "removed": 31
+    },
+    {
+      "base_period": 36536,
+      "next_period": 8920,
+      "search_cap": 250000,
+      "b_values_tested": 4567,
+      "divisors_tested": 5,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 4567,
+        "constant": 7,
+        "base_cycle_modes": 4567,
+        "head_two_states": 528,
+        "head_one_states": 521
+      },
+      "removed": 32
+    },
+    {
+      "base_period": 8920,
+      "next_period": 201661,
+      "search_cap": 250000,
+      "b_values_tested": 68,
+      "divisors_tested": 8,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 69,
+        "constant": 1783,
+        "base_cycle_modes": 5,
+        "head_two_states": 69,
+        "head_one_states": 44
+      },
+      "removed": 33
+    },
+    {
+      "base_period": 201661,
+      "next_period": 37586,
+      "search_cap": 250000,
+      "b_values_tested": 201661,
+      "divisors_tested": 2,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 201661,
+        "constant": 0,
+        "base_cycle_modes": 201661,
+        "head_two_states": 12529,
+        "head_one_states": 12528
+      },
+      "removed": 34
+    },
+    {
+      "base_period": 37586,
+      "next_period": 386156,
+      "search_cap": 250000,
+      "b_values_tested": 37586,
+      "divisors_tested": 4,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 77232,
+        "constant": 1,
+        "base_cycle_modes": 18793,
+        "head_two_states": 77232,
+        "head_one_states": 77230
+      },
+      "removed": 35
+    },
+    {
+      "base_period": 386156,
+      "next_period": 15964,
+      "search_cap": 250000,
+      "b_values_tested": 5081,
+      "divisors_tested": 7,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 5081,
+        "constant": 75,
+        "base_cycle_modes": 5081,
+        "head_two_states": 156,
+        "head_one_states": 52
+      },
+      "removed": 36
+    },
+    {
+      "base_period": 15964,
+      "next_period": 705972,
+      "search_cap": 250000,
+      "b_values_tested": 662,
+      "divisors_tested": 8,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 663,
+        "constant": 613,
+        "base_cycle_modes": 26,
+        "head_two_states": 486,
+        "head_one_states": 663
+      },
+      "removed": 37
+    },
+    {
+      "base_period": 705972,
+      "next_period": 21606,
+      "search_cap": 250000,
+      "b_values_tested": 58831,
+      "divisors_tested": 7,
+      "scope": "two-width relaxed model only; no physical return map constructed",
+      "status": "exact_two_width_minimum",
+      "witness": {
+        "controller_states": 58831,
+        "constant": 11,
+        "base_cycle_modes": 58831,
+        "head_two_states": 870,
+        "head_one_states": 858
+      },
+      "removed": 38
+    }
+  ],
+  "fresh_physical_checks": [
+    {
+      "status": "verified",
+      "period": 468,
+      "epsilon": 0,
+      "pulses": 451,
+      "length": 18,
+      "sweep_evaluations": 702
+    },
+    {
+      "status": "verified",
+      "period": 936,
+      "epsilon": 0,
+      "pulses": 918,
+      "length": 19,
+      "sweep_evaluations": 1404
+    },
+    {
+      "status": "verified",
+      "period": 1874,
+      "epsilon": 1,
+      "pulses": 3728,
+      "length": 21,
+      "sweep_evaluations": 2811
+    },
+    {
+      "status": "verified",
+      "period": 940,
+      "epsilon": 0,
+      "pulses": 919,
+      "length": 22,
+      "sweep_evaluations": 1410
+    },
+    {
+      "status": "verified",
+      "period": 11279,
+      "epsilon": 0,
+      "pulses": 11251,
+      "length": 29,
+      "sweep_evaluations": 11279
+    },
+    {
+      "status": "verified",
+      "period": 4702,
+      "epsilon": 0,
+      "pulses": 4673,
+      "length": 30,
+      "sweep_evaluations": 7053
+    },
+    {
+      "status": "verified",
+      "period": 201661,
+      "epsilon": 0,
+      "pulses": 201627,
+      "length": 35,
+      "sweep_evaluations": 201661
+    },
+    {
+      "status": "verified",
+      "period": 37586,
+      "epsilon": 0,
+      "pulses": 37551,
+      "length": 36,
+      "sweep_evaluations": 56379
+    }
+  ],
+  "prime_certificates": [
+    {
+      "value": 11279,
+      "prime": true,
+      "checked_through": 106
+    },
+    {
+      "value": 201661,
+      "prime": true,
+      "checked_through": 449
+    }
+  ],
+  "mode_dependent_escape_at_removed_17": {
+    "mode_constants": [
+      467,
+      466
+    ],
+    "base_root_cycle": [
+      [
+        1,
+        0
+      ]
+    ],
+    "next_root_cycle": [
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "canonical_two_section_counterexample": {
+    "physical_width": 23,
+    "reduced_dimension": 6,
+    "period": 1875,
+    "trace": [
+      {
+        "family_step": 0,
+        "physical_time": 0,
+        "state": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mode": 0,
+        "reduced_state": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "family_step": 1,
+        "physical_time": 473,
+        "state": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0
+        ],
+        "mode": 1,
+        "reduced_state": [
+          1,
+          2,
+          0,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "family_step": 2,
+        "physical_time": 940,
+        "state": [
+          2,
+          3,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "mode": null,
+        "reduced_state": null
+      },
+      {
+        "family_step": 3,
+        "physical_time": 1408,
+        "state": [
+          1,
+          1,
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        "mode": 1,
+        "reduced_state": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "family_step": 4,
+        "physical_time": 1875,
+        "state": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mode": 0,
+        "reduced_state": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "induced_excursions": [
+      {
+        "mode": 0,
+        "reduced_state": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "duration": 473
+      },
+      {
+        "mode": 1,
+        "reduced_state": [
+          1,
+          2,
+          0,
+          2,
+          1,
+          0
+        ],
+        "duration": 935
+      },
+      {
+        "mode": 1,
+        "reduced_state": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        "duration": 467
+      }
+    ],
+    "family_work": {
+      "family_steps": 4,
+      "full_sweeps": 1740,
+      "tail_sweeps": 124,
+      "injection_sweeps": 10,
+      "gate_evaluations": 11195,
+      "midpoint_physical_sweeps": 0,
+      "decoding_inverse_sweeps": 15
+    },
+    "independent_physical_sweeps": 1875,
+    "normalizing_tail_sweeps": 75
+  },
+  "work": {
+    "controller_b_values_tested": 336301,
+    "controller_divisors_tested": 164,
+    "controller_states_materialized": 0,
+    "fresh_physical_sweeps": 282699,
+    "counterexample_physical_sweeps": 1875,
+    "counterexample_normalizing_tail_sweeps": 75,
+    "counterexample_family_work": {
+      "family_steps": 4,
+      "full_sweeps": 1740,
+      "tail_sweeps": 124,
+      "injection_sweeps": 10,
+      "gate_evaluations": 11195,
+      "midpoint_physical_sweeps": 0,
+      "decoding_inverse_sweeps": 15
+    }
+  }
+}

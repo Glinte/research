@@ -170,8 +170,21 @@ No such subexponential constructor is supplied here.
 Eight tests compare the optimizer to exhaustive cycle-count choices for
 1,770 small period pairs, verify the divisibility and prime-decrease bounds,
 check 9,900 mode-dependent fits, and independently replay the canonical
-two-section counterexample. Run:
+two-section counterexample.
+
+The [audit](return_controller_audit.py) records exact relaxed minima for
+all 38 removed widths R=1,...,38 using the previously replayed counts
+through physical width 40. It freshly replays widths 18,19,21,22,29,30,35,36
+to check every period and midpoint behind the displayed table. These
+checks cost 282,699 physical sweeps, separately from the 1,875-sweep section
+counterexample. No larger supplied measurements are used in these bounds.
+The optimizer never materializes its potentially large controller; its
+integer-search work and the family/normalization work are recorded in
+[the raw results](results/return-controller-bounds.json).
+
+Run:
 
 ```sh
 python3 -m unittest -v test_return_controller.py
+python3 return_controller_audit.py > results/return-controller-bounds.json
 ```

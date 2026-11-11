@@ -7,7 +7,7 @@ but c is shared by all modes and all remaining dimensions.
 
 from math import isqrt
 
-from arithmetic_return_family import Family, decode_canonical, sweep_power
+from arithmetic_return_family import Family, decode_canonical, sweep_power, work_ledger
 from snaperz import sweep
 
 
@@ -112,6 +112,7 @@ def two_section_witness():
     excursions at identical reduced head one have different durations.
     """
     family = Family(31, 435)
+    family_work = work_ledger()
     root = (7, 0, 0, 0, 0, 0, 0)
     current, elapsed, trace = root, 0, []
     for step in range(4):
@@ -123,7 +124,7 @@ def two_section_witness():
             mode, reduced = None, None
         trace.append({"family_step": step, "physical_time": elapsed,
                       "state": current, "mode": mode, "reduced_state": reduced})
-        current, duration = family.step(current)
+        current, duration = family.step(current, family_work)
         elapsed += duration
     assert current == root and elapsed == 1875
     trace.append({"family_step": 4, "physical_time": elapsed,
@@ -141,7 +142,7 @@ def two_section_witness():
         if time < elapsed:
             physical = sweep(physical)
     assert visits == [(row["physical_time"], row["state"]) for row in trace]
-    assert physical == decode_canonical(root, 16)
+    assert physical == decode_canonical(root, 16, family_work)
     returns = [row for row in trace if row["mode"] is not None]
     excursions = [{"mode": first["mode"], "reduced_state": first["reduced_state"],
                    "duration": second["physical_time"] - first["physical_time"]}
@@ -151,5 +152,6 @@ def two_section_witness():
     assert (excursions[1]["duration"], excursions[2]["duration"]) == (935, 467)
     return {"physical_width": 23, "reduced_dimension": 6, "period": elapsed,
             "trace": trace, "induced_excursions": excursions,
+            "family_work": family_work,
             "independent_physical_sweeps": elapsed,
             "normalizing_tail_sweeps": 15 * len(visits)}
