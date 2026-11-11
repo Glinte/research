@@ -139,6 +139,34 @@ class UniformInvariantTests(unittest.TestCase):
         self.assertIsNone(larger['canonical_counts'])
         self.assertGreater(larger['minimum_clock_residual'], 1)
 
+    def test_free_score_components_need_later_cutoff_than_minimum_filter(self):
+        from algebraic_membership import evaluate_word
+        from binary_sweep_transducer import encode_catalan
+        # A complete foreign three-cycle at width four. Its three final
+        # states are separately free in the eventual score family, while
+        # the minimum Boolean filter rejects all three equally.
+        words = ('10110100', '11100100', '11011000')
+        prefixes = sorted({w[:i] for w in words for i in range(len(w)+1)}, key=lambda w: (len(w), w))
+        ids, dead = {w: i for i, w in enumerate(prefixes)}, len(prefixes)
+        tables = [tuple([ids.get(w+bit, dead) for w in prefixes]+[dead]) for bit in '01']
+        model = DeterministicAutomaton(*tables)
+        record = compile_uniform_invariants(model)
+        verify_uniform_certificate(record)
+        self.assertEqual(record['eventual']['readout']['soundness_cutoff'], 2)
+        self.assertEqual(record['eventual']['family_soundness_cutoff'], 5)
+        eventual, metadata = invariant_score_family(record)
+        self.assertEqual(metadata['valid_from_width'], 5)
+        all_width, all_metadata = invariant_score_family(record, 'all_width')
+        self.assertEqual(all_metadata['valid_from_width'], 1)
+        for word in words:
+            x = decode_composition(word)[:-1]
+            following = encode_catalan(sweep(x))
+            self.assertIn(following, words)
+            self.assertNotEqual(evaluate_word(eventual, word), evaluate_word(eventual, following))
+            self.assertEqual(evaluate_word(all_width, word), evaluate_word(all_width, following))
+        for x in states(5):
+            self.assertEqual(evaluate_word(eventual, encode_catalan(x)), 1)
+
     def test_tampering_and_caps(self):
         model = DeterministicAutomaton((0,), (0,))
         for kwargs in ({'max_combined_states': 1}, {'max_summaries': 1}, {'max_productions': 1}, {'max_attempts': 1}):
