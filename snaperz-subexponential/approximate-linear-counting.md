@@ -25,6 +25,15 @@ These statements concern root detection and counting along the canonical
 trajectory. They do not exclude nonlinear orbit-membership filters,
 probabilistic certificate checking, or arbitrary learned state encoders.
 
+The [monotonicity follow-up](monotone-rounded-clock-obstruction.md) now
+limits the rounded-cumulative escape. If its unrounded prediction is
+monotone and has error at most 1/4, its linear dimension is at least p/3;
+error below 1/6 forces the full p. More generally the model must pay
+in dimension or accumulated downward variation. The sparse Fourier
+construction escapes through signed fluctuations. Exact rounding with
+a margin that shrinks as 1/p remains a separate possibility, illustrated
+by a one-state geometric first-hit clock with the desired period supplied.
+
 ## 1. A finite-horizon bound without exact periodicity
 
 Let z_t=M^t z_0 in C^d and let f_t=w z_t. Only times 1 through 2p-1

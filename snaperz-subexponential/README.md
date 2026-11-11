@@ -834,6 +834,17 @@ large accumulated absolute error exposes the cancellation used by this
 escape. Nine new tests pass, with numerical controls labeled separately
 from the exact rank and sampling proofs.
 
+The [monotone rounded-clock theorem](monotone-rounded-clock-obstruction.md)
+now bounds that escape more precisely. A cumulative root predictor with
+error at most 1/4 needs at least p_n/3 linear features if its raw output
+is monotone; error below 1/6 forces p_n features. Small dimension instead
+requires large total downward variation before rounding. Positive Markov
+first-hit clocks face a related concentration bound. A one-state geometric
+control can round to a supplied first-hit time only by allowing its margin
+to shrink as 1/p. These are representation and fixed-accuracy barriers,
+not an exclusion of arbitrary nonlinear models or all exact rounding.
+Eight new tests and exact stochastic audits verify the implemented bounds.
+
 The preceding [positive-word ceiling](boundary-depth-ceiling.md) proves that
 the primitive boundary compiler admits at most three successive reductions
 of any positive A/P/E word containing an exchange, regardless of length

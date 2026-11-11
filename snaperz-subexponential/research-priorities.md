@@ -1720,6 +1720,25 @@ and a rounded terminal count at p_n yields its parity. This remains a
 conditional interface; neither training error nor a supplied-period
 Fourier control establishes its constructor or uniform error guarantee.
 
+The [monotonicity theorem](monotone-rounded-clock-obstruction.md) qualifies
+this target: a raw monotone linear cumulative predictor with error <=1/4
+needs dimension at least p_n/3; error <1/6 needs p_n. More generally,
+D(1+2 epsilon+2 V_minus)>=p_n(1-2 epsilon), so subexponential dimension,
+downward variation, and inverse rounding margin imply that direct
+simulation is already subexponential. Fixed-degree polynomial readouts
+inherit the corresponding monomial bound. The known joint root-color
+domain ensures that the required two-period interval fits the Catalan
+horizon for n>=4.
+
+Do not enforce raw monotonicity or a small total-variation penalty as a
+free repair of the sparse Fourier escape. The numerical running-maximum
+repair preserves the error but has a certified necessary feature count
+of 814, exceeding the original 465-coordinate numerical model. The
+repair is nonlinear. A shrinking-margin geometric first-hit CDF remains
+a positive control, with exact rational cutoff checks through p=2048;
+it uses a supplied period and does not count repeated root returns.
+Any successor still needs a constructor from n and terminal parity.
+
 The [linear-model theorem](linear-orbit-obstruction.md) works on the
 canonical root cycle itself. A model z_(t+1)=M z_t with a linear root
 marker needs at least p_n features, over any field. With affine dynamics
