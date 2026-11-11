@@ -26,6 +26,20 @@ explicit; the theorem is not an obstruction on the combined promise.
 The finite certificate uses a different quiet cycle and the longer
 435-step initial history; all 816 residue triples have explicit matches.
 
+The [erodible fixed-period transfer](erodible-short-cycles.md) now enforces
+the erasure promise without simulating erasure. A nonempty return to its
+initial temporal frontier at height zero is exactly a surviving shielded
+prefix. Excluding these returns gives exact fixed-period counts and core
+size counts, polynomial in width for a supplied fixed period. Completed
+reverse closures certify the entire all-width counting polynomials for
+periods one through fourteen: none supports an unbounded-width erodible
+family. This is a screening tool for a repeated-cycle obstruction, not
+an all-period impossibility theorem or a canonical counter. A successful
+directed cycle in such a completed spatial graph would instead produce
+an infinite erodible family; canonical feature compatibility and I_16
+membership would still need proofs. Do not assume H(x)<=period(x): even
+every phase of one erodible five-cycle violates that inequality.
+
 The constructive priority is now the [sparse-scope graph theorem](sparse-scope-filters.md).
 Scopes may use raw cells or occupancy/prefix-mass pairs. Given tree bags
 covering all scopes and the physical path, their root-seeded least

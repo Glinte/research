@@ -41,6 +41,12 @@ recurrence in O(log L) arithmetic operations on integers with O(L) bits.
 cycles; the canonical orbit is not identified by this global statistic. The
 original exp(o(L)) canonical pulse-counting objective remains open.
 
+The [erodible-domain extension](erodible-short-cycles.md) excludes exactly
+the spatial returns corresponding to surviving shielded prefixes. It
+counts fixed states by erasure-core size and gives complete all-width
+erodible counting polynomials for temporal periods one through fourteen.
+The dependence on temporal period remains exponential.
+
 ## Why the temporal frontier does not grow with width
 
 Write x_i^r for cell i at the start of sweep r, with r modulo t. Let f_i^r

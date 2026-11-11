@@ -10,6 +10,13 @@ prefix mass. It also passes the known root-color restrictions.
 Randomly chaining those triple tests cannot remove this shared blind spot.
 The witness is nonerodible and misses I_16 above width sixteen.
 
+The [erodible fixed-period transfer](erodible-short-cycles.md) tests a
+possible repair of that witness construction. It counts erodible states
+and surviving-core sizes directly in the spatial model. Finite graph
+certificates give complete all-width polynomials for periods 1 through
+14, ruling out unbounded-width erodible families at those periods.
+There is no corresponding all-period theorem or canonical counting bound.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

@@ -61,17 +61,18 @@ the exactness of `erodible_fixed_counts`. In particular, the promise is
 enforced by the spatial representation itself; no period-length erasure
 bound is being assumed.
 
-## 2. An exact decomposition by the surviving core
+## 2. Using the existing core decomposition to refine counts
 
 For a supplied t, let F_n(t) count all states fixed by A^t, let Q_n(t)
 count the shielded ones, and let E_n(t) count the erodible ones. Include
 the empty state in all three counts at width zero.
 
-Every state has a unique decomposition
+The [terminal-observation factor](terminal-observation.md#1-a-factor-that-does-preserve-the-whole-observation)
+already gives the unique decomposition
 
     x = u || v,
 
-where u is its longest shielded balanced prefix and v is erodible.
+where u is the state's longest shielded balanced prefix and v is erodible.
 The first part may be empty. The shielded boundary makes the two ordinary
 sweeps independent. If v had a nonempty shielded balanced prefix w, then
 u||w would contradict maximality. Conversely, appending an erodible v
