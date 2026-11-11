@@ -1,0 +1,189 @@
+# Full completion queries from a repeated particle boundary
+
+A certified spatial particle loop supplies more than an erasure clock.
+It supplies the full completion interface
+
+    (A^H(x)(x), H(x), terminal-one visits during those ordinary sweeps)
+
+in time polynomial in the certificate size and the logarithm of the
+number of repeated blocks. The endpoint has an exact compressed particle
+representation, with coordinate access and an explicit decoder. This
+closes the endpoint/parity gap for this family of inputs.
+
+There is an important scope theorem: no canonical full-period particle
+history contains such a repeated frontier. Thus this compiler is not a
+canonical counter. Its use inside shorter or foreign recursive queries
+would need a separate applicability and construction argument.
+
+## 1. The supplied certificate and its cost
+
+Let B and W be nonempty words of particle frontiers (H,q), each with
+temporal period p. Require:
+
+* B begins at ((1)^p,(-1)^p).
+* Each H has minimum one, cyclic increments in {-1,0,1}, and exact
+  next-join requirements q in {-1,0,1}.
+* All adjacent pairs in B W obey the local particle carrier rule.
+* B and W end at the same frontier, whose requirements allow an
+  ordinary right boundary at every phase.
+
+These are the conditions used by the [period-21 proof](period21-erodible-family.md),
+now without fixing p or the two spatial lengths. They prove that B W^k
+is an ordinary p-periodic erodible history for every k>=0. Its primitive
+period may divide p; the compiler does not claim otherwise.
+
+Write a=|B| and b=|W|. The input contains O(p(a+b)) integers. The local
+verifier and phase-map compiler perform O(p(a+b)) selected operations,
+with polynomial bit costs in p,a,b. A work cap prevents completion and
+returns no compiled object. Discovery of the certificate is **not** part
+of this bound and is not a free oracle for a canonical computation.
+
+The class [ParticlePump](particle_pump_completion.py) represents a state
+by the certificate together with (k,t), meaning the phase-t state decoded
+from B W^k. Its width is a+bk. The representation determines every particle
+position i-H_i(t), hence every occupancy. Since a normalized cyclic height
+walk has H_i<=D=1+floor(p/2), coordinate j can receive only particles
+j+1,...,j+D. Random access therefore needs at most D profile lookups,
+independently of k. Explicit decoding takes O(a+bk) coordinate work and
+has a separate allocation cap.
+
+## 2. Compile the block's weighted phase map
+
+For a temporal height profile h define its strictly positive next-contact
+map by
+
+    wait_h(t) = min {d>=1 : h(t+d)=1}.
+
+Its waits lie in 1,...,p. A backward scan through two copies computes
+all p waits in O(p) work. For W, compose these maps in reverse spatial
+order. Let d(t) be the sum of waits and
+
+    f(t) = t+d(t) mod p.
+
+Balanced-prefix coupling proves that erasing the last b particles of
+the phase-t member of B W^k, k>=1, takes exactly d(t) sweeps and leaves
+the phase-f(t) member of B W^(k-1). It is an actual state identity: the
+retained prefix has precisely the smaller word's particle profiles, and
+the repeated ending frontier supplies its ordinary right boundary.
+
+Likewise, compose the profiles in B to obtain its erasure clock h_B(t).
+Starting at phase t, iterate the finite weighted function (f,d) k times:
+
+    (t_k,D_k) = (f,d)^k(t,0),
+    H_k(t) = D_k + h_B(t_k).
+
+This computes the clock for every phase, including blocks whose phase
+map has transients or several cycles. The particular period-21 map
+collapses to one phase, but that is not assumed by the algorithm.
+
+A function on p phases reaches a repeated phase after at most p steps.
+Record the reached cycle and its total weight, divide the remaining k
+by its length, and process the remainder. At most 2p actual transitions
+are inspected. The large clock and k arithmetic have O(log(k+1)+log(bp))
+bits, so the query has polynomial bit cost in the certificate size and
+log(k+1), rather than k represented erasure blocks.
+
+## 3. The ordinary endpoint and both clock observations
+
+Erasure's empty endpoint is not the completion endpoint. Having computed
+H=H_k(t), return the compressed ordinary point
+
+    (k, t+H mod p).
+
+This is exactly A^H(x)(x), by the certified ordinary history. No ordinary
+power query or trajectory reconstruction is hidden here.
+
+The final frontier is the same for B and W, so the whole-state terminal
+bit is one fixed p-periodic word e(t)=[H_last(t)=1], independent of k.
+Compile its doubled prefix sums. Dividing H by p then gives the exact
+terminal count in O(1) integer arithmetic operations after compilation.
+The implementation uses **post-sweep** visits, at t+1,...,t+H, matching
+the existing [completion interface](erasure-completion-counter.md).
+Its parity is the count modulo two. General supplied-horizon powers use
+the same endpoint and observation readout.
+
+Thus the endpoint, elapsed clock and terminal parity all close on the
+same compressed family. If a caller requires an explicit ordinary state,
+decoding still costs its width. This representation is not an assertion
+that arbitrary completion endpoints have small certificates.
+
+## 4. A new unbounded-winding family
+
+For the period-21 words U,V, write F_k=U V^k. The established clock is
+
+    H(A^t F_k) = 63k+37-t+21[t>=8],       0<=t<21.
+
+Therefore every completion endpoint is A^16 F_k. It is the unique fixed
+point of the completion map, and its clock and terminal visits are
+
+    H(A^16 F_k) = 63k+42 = 21(3k+2),
+    terminal visits = 6(3k+2) = 18k+12.
+
+The ordinary primitive period remains 21. Hence the completion map has
+one step per cycle but **winding 3k+2**, unbounded even though both its
+image and positive marginal support contain only one state. Previously
+the [completion-rotation theorem](completion-rotation.md) had finite
+examples of windings two and three; this proves an unbounded family.
+In particular, sparse completion dynamics on a general erodible orbit
+does not justify treating its accumulated clock as one ordinary period.
+The canonical one-lap theorem retains its separate root-synchronization
+hypothesis.
+
+This family nearly saturates the theorem r*w<=b_*, where b_* is the
+minimum number of nonempty balanced prefixes. Each such count is the
+number of particle profiles equal to one, including the first profile
+in place of the always-balanced full-width prefix. The certificate gives
+
+    b_*(F_0)=2,
+    b_*(F_k)=3k+3 for k>=1,
+    r=1, w=3k+2.
+
+The finite phase table verifies these linear minima: the head contributes
+at least three except at phase zero, where it contributes two; the block
+contributes at least three, with head three and block three simultaneously
+at phase seventeen. At phase zero the block contributes six. Thus the
+gap is exactly one for every k>=1, and w/b_* tends to one.
+
+## 5. Why a canonical orbit has no repeated particle frontier
+
+On the canonical width-n cycle, particle i has height i at R_n and height
+one at O_n. Always 1<=H_i<=i. Therefore
+
+    min H_i=1, max H_i=i, amplitude(H_i)=i-1.
+
+Different particle indices have different amplitudes. Their complete
+temporal profiles cannot agree under a cyclic time shift, even if a
+constant vertical shift is also permitted. The same argument excludes
+repetition of their temporal increment words: such words determine the
+height amplitude.
+
+In particular, two equal ending frontiers at indices a and a+b, as in
+the supplied pump certificate, cannot occur on a canonical full-period
+history. This is an exclusion of **literal full-period spatial pumps**,
+not a lower bound for parameterized transformations, shorter intervals,
+partial observations, or arbitrary counting algorithms. It also explains
+why the new period-21 construction is a foreign family rather than a
+canonical extension rule.
+
+The next useful generalization must change the profile shape or temporal
+clock while preserving a manageable boundary description. Simply finding
+more identical temporal loops cannot solve the canonical problem. No such
+parameterized canonical constructor is claimed here.
+
+## 6. Verification
+
+The tests compare complete queries with a separate scalar sweep and
+moving erasure marker, at every phase of k=0,1,2,5. They check arbitrary
+powers and coordinate access, weighted phase maps with transients and
+nontrivial cycles, certificate corruption, and allocation/work caps.
+At k=10^100 the exact fixed-point query returns clock 63k+42, visits
+18k+12 and the same compressed endpoint without expanding the state.
+
+Run:
+
+    python -m unittest test_particle_pump_completion
+
+The result is a fully closed completion evaluator on a supplied family,
+and a precise exclusion for its direct canonical use. It does not
+establish a subexponential canonical counter or a general impossibility
+theorem. The original goal remains open.
