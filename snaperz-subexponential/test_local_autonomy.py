@@ -1,9 +1,9 @@
 import unittest
 
-from local_autonomy import profile_collision, twisted_peel_certificate
+from local_autonomy import decode_profile, profile_collision, twisted_peel_certificate
 from local_density import bounded_words, profile
 from sixteen_section import is_catalan
-from snaperz import sweep
+from snaperz import states, sweep
 
 
 class LocalAutonomyTests(unittest.TestCase):
@@ -36,6 +36,20 @@ class LocalAutonomyTests(unittest.TestCase):
         for n, r in ((2, 1), (8, 0), (8, 7), (8.0, 3)):
             with self.assertRaises(ValueError):
                 profile_collision(n, r)
+
+    def test_the_full_profile_threshold_is_sharp(self):
+        for width in range(1, 10):
+            for state in states(width):
+                for support in {max(1, width-1), width, width+2}:
+                    self.assertEqual(decode_profile(profile(state, support), width), state)
+
+    def test_decoder_rejects_incomplete_or_ineligible_profiles(self):
+        with self.assertRaises(ValueError):
+            decode_profile(profile((3, 0, 1, 0), 2), 4)
+        with self.assertRaises(ValueError):
+            decode_profile({(0, 0, 0): 1}, 4)
+        with self.assertRaises(ValueError):
+            decode_profile({(4, 0, 0): 1}, 4)
 
 
 if __name__ == '__main__':

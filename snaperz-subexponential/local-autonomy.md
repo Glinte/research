@@ -4,6 +4,12 @@ Conservation is not the only rigid requirement. A uniform additive local
 summary cannot evolve autonomously in any informative way, even under an
 arbitrary nonlinear update chosen separately for every width.
 
+A second theorem gives a sharp fixed-width statement for the COMPLETE
+local-window profile: at width n>=2 it admits an autonomous update exactly
+when its window length r is at least n-1. At that point the profile is
+injective and retains the entire Catalan state. Thus an explicit table of
+these profiles either fails to represent the dynamics or has C_n entries.
+
 Let G be an abelian group and let h be a single finite-range density,
 with h(0,...,0)=0, used at every position and every width. Write
 
@@ -154,3 +160,75 @@ projections across all widths.
 The constructor in [local_autonomy.py](local_autonomy.py) gives both
 endpoints directly in O(n) output-coordinate work and zero source sweeps.
 The endpoint formulas and profile equality have separate scalar checks.
+
+## 4. The profile threshold is sharp: r=n-1 recovers the whole state
+
+For r>=n, a window contains every occupied cell. Any window with mass n,
+after stripping leading and trailing zeros, therefore gives the occupied
+word. Pad it on the right to width n. Catalan states have a positive first
+coordinate, so there is no unknown left shift.
+
+It remains to prove injectivity at r=n-1. Let P be a supplied profile of
+a Catalan state x, and let M be the largest mass of a window in P.
+The terminal coordinate of a Catalan state is zero or one.
+
+If x ends in zero, some length-(n-1) window contains every unit, so M=n
+and the preceding reconstruction applies. Otherwise x ends in one and
+its occupied span is n, so M=n-1. Strip leading and trailing zeros from
+every maximum-mass window. The resulting set of distinct cores is exactly
+
+    { trim(x_0,...,x_(n-2)) }
+    together with { (x_1,...,x_(n-1)) } if x_0=1.         (7)
+
+To see this, windows starting at or before zero can have mass n-1 only
+when they omit no mass except the final unit; they give shifted copies
+of the first core. A window starting at one has mass n-x_0, so it is
+maximal precisely when x_0=1. Windows starting at two or later omit at
+least two units by the Catalan prefix inequality. When x_0=1, that same
+inequality gives x_1>=1, so the second core has full length n-1.
+
+Each core gives a candidate by padding it on the right to length n-1,
+then appending one. Hence there are at most two candidates. We now show
+that only one can have the supplied profile.
+
+When (7) has one core, the candidate is unique. When it has two distinct
+cores, necessarily x_0=1 and x is not all ones: equality of its prefix
+and suffix cores would force every coordinate to equal one. The only
+alternative candidate is
+
+    x'=(x_1,...,x_(n-1),1).
+
+If x_1>=2, this candidate has only one maximum-mass core by (7), a
+contradiction. Thus x_1=1. The Catalan condition then gives x_2>=1
+(the n=2 case was already the all-one case). The two cores of x' are
+
+    (x_1,...,x_(n-1)) and (x_2,...,x_(n-1),1).
+
+Equality of the two core sets forces
+
+    (x_0,...,x_(n-2))=(x_2,...,x_(n-1),1).
+
+In particular the first core has full length and x_i=x_(i+2) throughout
+the overlap. Since x_0=x_1=1, every coordinate is one, contradicting the
+two-core case. Therefore the alternative candidate cannot have the same
+profile. This proves injectivity.
+
+The implementation `decode_profile` constructs these at most two candidates
+and checks their Catalan inequalities and complete profiles. It rejects
+invalid inputs rather than assuming they came from a Catalan state.
+At r=n-1 this takes polynomial work in the supplied profile size, with
+at most two explicit profile reconstructions. It does not compute any
+long-time orbit information.
+
+Together with Section 3, this proves the sharp statement
+
+    complete r-window profile is autonomous on C_n
+       if and only if r>=n-1,          n>=2.              (8)
+
+Here r is positive; width one is the trivial one-state exception. In the
+admitted range the summary has exactly C_n distinct values. Thus compiling
+an explicit autonomous transition table for complete local profiles costs
+exponentially many entries. This is not a lower bound on sparse profile
+storage, implicit updates, arbitrary coarsenings of the profile, or a
+canonical-only counter. The same state-count distinction applies to the
+original Catalan representation itself.

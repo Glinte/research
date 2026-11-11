@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from local_density import profile
 from local_range_reduction import peel_steps
 from snaperz import sweep
 
@@ -71,3 +72,53 @@ def profile_collision(width, support):
     return {'width': width, 'support': support, 'inputs': (x, y),
             'outputs': (ax, ay), 'distinguishing_window': distinguishing,
             'constructor_source_sweeps': 0, 'output_coordinates': 4*width}
+
+
+def decode_profile(counts, width):
+    """Recover a Catalan state from its complete profile when r>=n-1.
+
+    At r=n-1 there are at most two candidates on a valid input profile.
+    At r>=n, a window containing the entire mass gives the only candidate.
+    This decodes a supplied profile; it does not construct a shorter orbit.
+    """
+    if type(width) is not int or width < 1 or not counts:
+        raise ValueError('positive width and nonempty profile required')
+    support = len(next(iter(counts)))
+    if support < max(1, width-1):
+        raise ValueError('profile support must be at least width-1')
+    for word, count in counts.items():
+        if (len(word) != support or not any(word)
+                or any(type(a) is not int or a < 0 for a in word)
+                or type(count) is not int or count < 1):
+            raise ValueError('invalid non-vacuum window profile')
+    maximum = max(map(sum, counts))
+    cores = set()
+    for word in counts:
+        if sum(word) != maximum:
+            continue
+        start, end = 0, len(word)
+        while start < end and word[start] == 0:
+            start += 1
+        while end > start and word[end-1] == 0:
+            end -= 1
+        cores.add(word[start:end])
+    if maximum == width:
+        candidates = {core+(0,)*(width-len(core)) for core in cores if len(core) <= width}
+    elif maximum == width-1 and support == width-1:
+        candidates = {core+(0,)*(width-1-len(core))+(1,)
+                      for core in cores if len(core) <= width-1}
+    else:
+        raise ValueError('profile has no possible Catalan maximum-window mass')
+    accepted = []
+    for state in candidates:
+        surplus = 0
+        for value in state:
+            surplus += value-1
+            if surplus < 0:
+                break
+        else:
+            if surplus == 0 and profile(state, support) == counts:
+                accepted.append(state)
+    if len(accepted) != 1:
+        raise ValueError('profile is not the complete profile of a unique Catalan state')
+    return accepted[0]
