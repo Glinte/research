@@ -32,6 +32,33 @@ from the entire root cycle does not satisfy that requirement. ML can
 suggest membership rules, but negatives should include erodible inputs
 inside the certified section suspension, not just easy color failures.
 
+The [window-support constructor](window-support-constructor.md) now gives
+an asymptotic mechanism that includes construction. For consecutive-window
+tables of span w, exact symbolic image projection and monotone closure
+from the root take exp(O(w log n)) bit operations. The result is the least
+invariant window-representable domain containing the root. It equals O_n
+if and only if O_n has that representation. Therefore an existence proof
+with w=o(n/log n) would yield the desired counter automatically, without
+an orbit-trained table or an additional synthesis algorithm.
+
+This remains conditional: no sublinear span bound is proved. Span three
+at width sixteen gives 5,646,040 states; span six gives 46,332, while the
+period is 466. These cardinalities match known larger invariant domains;
+they do not demonstrate new root isolation. The constructor can reject a representation before reaching
+its fixed point when its forced domain exceeds a certified upper bound
+on p_n. It rejects span six at widths 17 and 20, and span three at widths
+32 and 50, without computing those root orbits. Span-six checks at 32 and
+50 hit their explicit DAG-edge cap and establish no representation
+conclusion. Do not extrapolate these finite outcomes to an all-width
+span lower bound or call a completed abstract domain the canonical set.
+
+The concrete next target in this class is a proved subexponential span
+bound, or a uniform obstruction excluding that regime. Arbitrary distant
+tuple constraints and hidden-variable encodings are different classes;
+the projection/counting complexity must be re-established if using them.
+ML can help propose structure or coordinates, but a larger learned table
+is not needed to construct this particular least fixed point.
+
 There is now an exact polynomial filter: every cycle in the certified
 sixteen-zero suspension meets its section within n+449 forward sweeps.
 Decoding a hit reduces the remaining membership question by sixteen

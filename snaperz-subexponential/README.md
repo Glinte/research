@@ -14,6 +14,18 @@ so the remaining membership problem is substantive. The new one-lap
 scalar control saves 219911 sweeps at width 50; an efficiently constructed,
 countable canonical membership representation remains the target.
 
+The new [window-support constructor](window-support-constructor.md)
+removes the precomputed-orbit requirement for one representation class.
+From n and window span w alone, it constructs the least invariant domain
+defined by consecutive-window constraints and containing the root, in
+exp(O(w log n)) bit operations. If O_n has such a representation, the
+constructed domain is exactly O_n and its two counts give the pulse
+answer. Thus a proof of w=o(n/log n) would suffice; no such span bound
+is established. Completion alone does not prove root isolation.
+The implementation also rejects small spans by exceeding an independent
+period upper bound: at width 50 it rules out span three without following
+the canonical orbit. Larger capped cases remain inconclusive.
+
 The first [countable membership-learning pilot](countable-membership-learning.md)
 now tests this direction directly. Occupancy/prefix-threshold trees admit
 polynomial exact set counts and sweep-invariance verification, both

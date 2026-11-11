@@ -66,6 +66,16 @@ Building the recognizer from an already enumerated orbit still pays for
 that enumeration. An invariant superset containing R_n also fails the
 contract: its counts can include other cycles.
 
+For consecutive-window representations, the new
+[automatic constructor](window-support-constructor.md) supplies a stronger
+conditional result. Given n and a span w, it constructs the least invariant
+window domain containing R_n in exp(O(w log n)) bit operations. If O_n
+is window-representable at that span, minimality forces equality, and
+the algorithm obtains both counts in (2). A span bound w=o(n/log n)
+would therefore settle the counting goal within this class without a
+separate synthesis hypothesis. The required span bound remains unproved.
+Absent that promise, its completed counts describe an invariant superset.
+
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees
 on occupancies and prefix sums. It also verifies invariance by a streaming
