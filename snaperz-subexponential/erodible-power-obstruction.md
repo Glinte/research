@@ -219,3 +219,34 @@ possible. No canonical-only or scalar counting lower bound follows.
 The first-deletion guard theorem is not automatically strengthened by
 this result: its guard can destroy erodibility, and its stopping-event
 interface is different from the fixed powers proved hard here.
+
+## 6. A finite first-deletion follow-up, with an explicit missing lemma
+
+The same pairs (5) give finite first-deletion endpoint certificates. Let
+D remove the terminal one at the first positive event. For each sigma,
+compute D(u_(sigma,0)) and D(u_(sigma,1)), encode them, and remove their
+longest common binary prefix from both words. The resulting ordered pair
+is an invariant of the transducer state after W(y_sigma): if the machine
+had emitted e, the complete outputs are e v_0 and e v_1, and removing
+their common prefix leaves exactly the normalized pair from v_0,v_1.
+This remains true when the common-prefix length varies with sigma.
+
+Consequently, distinct normalized pairs force distinct machine states.
+The exact audit finds 2^r distinct pairs for every r=1,...,12. It therefore
+certifies, for example, at least 4096 states for a deterministic first-event
+endpoint transducer on the erodible joint-color domain at width 58.
+This is a finite certificate, not an exponential all-width theorem.
+
+All second-completion waits are one, as follows directly from (6).
+In the audited first completions the wait is always H(y_sigma)+m+1;
+this formula too is currently an observation. The physical first events
+and endpoints are explicitly replayed and charged.
+
+The missing step is an all-r proof that these normalized pairs are
+distinct, or another explicit erodible witness family with that property.
+The fixed-power proof above cannot simply be reused: from r=6 onward,
+some first-event output pairs have a common prefix containing zeros,
+and the common-prefix lengths vary. The artifact retains the first such
+case. A proof that assumes a fixed all-one prefix would be invalid.
+These completed inputs already satisfy the erodible promise, so this
+route avoids the earlier guard's shielded-core problem.

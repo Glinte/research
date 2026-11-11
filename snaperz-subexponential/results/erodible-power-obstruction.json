@@ -1436,12 +1436,760 @@
       "proved_state_bound": "340282366920938463463374607431768211456"
     }
   ],
+  "first_event_finite_controls": [
+    {
+      "bits": 1,
+      "width": 14,
+      "distinct_normalized_output_pairs": 2,
+      "certified_finite_transducer_state_bound": 2,
+      "first_completion_wait_counts": {
+        "26": 1,
+        "27": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 1,
+        "2": 1
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": null,
+      "work": {
+        "literal_event_sweeps": 55,
+        "literal_event_gates": 715,
+        "constructor_inverse_sweeps": 13,
+        "constructor_inverse_gates": 119
+      }
+    },
+    {
+      "bits": 2,
+      "width": 18,
+      "distinct_normalized_output_pairs": 4,
+      "certified_finite_transducer_state_bound": 4,
+      "first_completion_wait_counts": {
+        "34": 1,
+        "35": 2,
+        "36": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 4
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": null,
+      "work": {
+        "literal_event_sweeps": 144,
+        "literal_event_gates": 2448,
+        "constructor_inverse_sweeps": 44,
+        "constructor_inverse_gates": 492
+      }
+    },
+    {
+      "bits": 3,
+      "width": 22,
+      "distinct_normalized_output_pairs": 8,
+      "certified_finite_transducer_state_bound": 8,
+      "first_completion_wait_counts": {
+        "42": 1,
+        "43": 3,
+        "44": 3,
+        "45": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 8
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": null,
+      "work": {
+        "literal_event_sweeps": 356,
+        "literal_event_gates": 7476,
+        "constructor_inverse_sweeps": 124,
+        "constructor_inverse_gates": 1636
+      }
+    },
+    {
+      "bits": 4,
+      "width": 26,
+      "distinct_normalized_output_pairs": 16,
+      "certified_finite_transducer_state_bound": 16,
+      "first_completion_wait_counts": {
+        "50": 1,
+        "51": 4,
+        "52": 6,
+        "53": 4,
+        "54": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 7,
+        "2": 4,
+        "3": 1,
+        "4": 4
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": null,
+      "work": {
+        "literal_event_sweeps": 848,
+        "literal_event_gates": 21200,
+        "constructor_inverse_sweeps": 320,
+        "constructor_inverse_gates": 4864
+      }
+    },
+    {
+      "bits": 5,
+      "width": 30,
+      "distinct_normalized_output_pairs": 32,
+      "certified_finite_transducer_state_bound": 32,
+      "first_completion_wait_counts": {
+        "58": 1,
+        "59": 5,
+        "60": 10,
+        "61": 10,
+        "62": 5,
+        "63": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 14,
+        "2": 5,
+        "3": 3,
+        "4": 10
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": null,
+      "work": {
+        "literal_event_sweeps": 1968,
+        "literal_event_gates": 57072,
+        "constructor_inverse_sweeps": 784,
+        "constructor_inverse_gates": 13488
+      }
+    },
+    {
+      "bits": 6,
+      "width": 34,
+      "distinct_normalized_output_pairs": 64,
+      "certified_finite_transducer_state_bound": 64,
+      "first_completion_wait_counts": {
+        "66": 1,
+        "67": 6,
+        "68": 15,
+        "69": 20,
+        "70": 15,
+        "71": 6,
+        "72": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 21,
+        "2": 25,
+        "3": 8,
+        "6": 2,
+        "9": 8
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix": [
+          1,
+          1,
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        "waits": [
+          67,
+          1
+        ],
+        "endpoint_words": [
+          "110011001100110011001100101010101010101010101010101010101010101010",
+          "110011111110000000110011100110001100111100010100110011001101010010"
+        ],
+        "common_prefix": "110011"
+      },
+      "work": {
+        "literal_event_sweeps": 4480,
+        "literal_event_gates": 147840,
+        "constructor_inverse_sweeps": 1856,
+        "constructor_inverse_gates": 35648
+      }
+    },
+    {
+      "bits": 7,
+      "width": 38,
+      "distinct_normalized_output_pairs": 128,
+      "certified_finite_transducer_state_bound": 128,
+      "first_completion_wait_counts": {
+        "74": 1,
+        "75": 7,
+        "76": 21,
+        "77": 35,
+        "78": 35,
+        "79": 21,
+        "80": 7,
+        "81": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 65,
+        "2": 43,
+        "7": 10,
+        "11": 10
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "prefix": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          1,
+          6,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3,
+          1,
+          0,
+          0
+        ],
+        "waits": [
+          76,
+          1
+        ],
+        "endpoint_words": [
+          "10111000101110001011100011001100110011001100110011001100110011001010101010",
+          "10111000101010110011111010001000101110001011100011111010000110001101010010"
+        ],
+        "common_prefix": "10111000101"
+      },
+      "work": {
+        "literal_event_sweeps": 10048,
+        "literal_event_gates": 371776,
+        "constructor_inverse_sweeps": 4288,
+        "constructor_inverse_gates": 90944
+      }
+    },
+    {
+      "bits": 8,
+      "width": 42,
+      "distinct_normalized_output_pairs": 256,
+      "certified_finite_transducer_state_bound": 256,
+      "first_completion_wait_counts": {
+        "82": 1,
+        "83": 8,
+        "84": 28,
+        "85": 56,
+        "86": 70,
+        "87": 56,
+        "88": 28,
+        "89": 8,
+        "90": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 58,
+        "2": 56,
+        "3": 110,
+        "5": 30,
+        "17": 1,
+        "23": 1
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix": [
+          3,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0,
+          3,
+          1,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        "waits": [
+          83,
+          1
+        ],
+        "endpoint_words": [
+          "1100110011001100110011001010101010101010101010101010101010101010101010101010101010",
+          "1101010101110000101010111100100011010101010101010100111100010100110011001101010010"
+        ],
+        "common_prefix": "110"
+      },
+      "work": {
+        "literal_event_sweeps": 22272,
+        "literal_event_gates": 913152,
+        "constructor_inverse_sweeps": 9728,
+        "constructor_inverse_gates": 225792
+      }
+    },
+    {
+      "bits": 9,
+      "width": 46,
+      "distinct_normalized_output_pairs": 512,
+      "certified_finite_transducer_state_bound": 512,
+      "first_completion_wait_counts": {
+        "90": 1,
+        "91": 9,
+        "92": 36,
+        "93": 84,
+        "94": 126,
+        "95": 126,
+        "96": 84,
+        "97": 36,
+        "98": 9,
+        "99": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 283,
+        "2": 143,
+        "5": 16,
+        "18": 35,
+        "22": 35
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "prefix": [
+          2,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          7,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3,
+          1,
+          0,
+          0
+        ],
+        "waits": [
+          92,
+          1
+        ],
+        "endpoint_words": [
+          "101110001011100010111000110011001100110011001100110011001100110011001100110011001010101010",
+          "101111100001100011001100101010101111111010101000000011101001100011111010000110001101010010"
+        ],
+        "common_prefix": "10111"
+      },
+      "work": {
+        "literal_event_sweeps": 48896,
+        "literal_event_gates": 2200320,
+        "constructor_inverse_sweeps": 21760,
+        "constructor_inverse_gates": 548608
+      }
+    },
+    {
+      "bits": 10,
+      "width": 50,
+      "distinct_normalized_output_pairs": 1024,
+      "certified_finite_transducer_state_bound": 1024,
+      "first_completion_wait_counts": {
+        "98": 1,
+        "99": 10,
+        "100": 45,
+        "101": 120,
+        "102": 210,
+        "103": 252,
+        "104": 210,
+        "105": 120,
+        "106": 45,
+        "107": 10,
+        "108": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 485,
+        "3": 368,
+        "4": 3,
+        "7": 112,
+        "17": 28,
+        "20": 28
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix": [
+          3,
+          1,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          4,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        "waits": [
+          99,
+          1
+        ],
+        "endpoint_words": [
+          "11001100110011001100110010101010101010101010101010101010101010101010101010101010101010101010101010",
+          "11010100110101001110101010110101010111111100000000001100110101001100111100010100110011001101010010"
+        ],
+        "common_prefix": "110"
+      },
+      "work": {
+        "literal_event_sweeps": 106496,
+        "literal_event_gates": 5218304,
+        "constructor_inverse_sweeps": 48128,
+        "constructor_inverse_gates": 1309696
+      }
+    },
+    {
+      "bits": 11,
+      "width": 54,
+      "distinct_normalized_output_pairs": 2048,
+      "certified_finite_transducer_state_bound": 2048,
+      "first_completion_wait_counts": {
+        "106": 1,
+        "107": 11,
+        "108": 55,
+        "109": 165,
+        "110": 330,
+        "111": 462,
+        "112": 462,
+        "113": 330,
+        "114": 165,
+        "115": 55,
+        "116": 11,
+        "117": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 767,
+        "2": 1026,
+        "3": 18,
+        "4": 1,
+        "5": 11,
+        "6": 223,
+        "17": 1,
+        "18": 1
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          8,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          5,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0
+        ],
+        "waits": [
+          107,
+          1
+        ],
+        "endpoint_words": [
+          "1100110011001100110011001010101010101010101010101010101010101010101010101010101010101010101010101010101010",
+          "1100110011001100111111101010101100000101010111000000111100010100111100001111000011110101000101001101010010"
+        ],
+        "common_prefix": "110011001100110011"
+      },
+      "work": {
+        "literal_event_sweeps": 230400,
+        "literal_event_gates": 12211200,
+        "constructor_inverse_sweeps": 105472,
+        "constructor_inverse_gates": 3081216
+      }
+    },
+    {
+      "bits": 12,
+      "width": 58,
+      "distinct_normalized_output_pairs": 4096,
+      "certified_finite_transducer_state_bound": 4096,
+      "first_completion_wait_counts": {
+        "114": 1,
+        "115": 12,
+        "116": 66,
+        "117": 220,
+        "118": 495,
+        "119": 792,
+        "120": 924,
+        "121": 792,
+        "122": 495,
+        "123": 220,
+        "124": 66,
+        "125": 12,
+        "126": 1
+      },
+      "output_common_prefix_length_counts": {
+        "1": 1626,
+        "2": 1643,
+        "3": 495,
+        "4": 222,
+        "5": 20,
+        "6": 90
+      },
+      "observed_delay_equals_prefix_H_plus_width_plus_one": true,
+      "first_non_all_one_common_prefix": null,
+      "work": {
+        "literal_event_sweeps": 495616,
+        "literal_event_gates": 28250112,
+        "constructor_inverse_sweeps": 229376,
+        "constructor_inverse_gates": 7159808
+      }
+    }
+  ],
   "work_scope": "inverse construction, physical powers, prefix erasure, and concrete membership identities are charged; binary verifier overhead is not included",
   "limitations": [
     "deterministic exact one-way transducers; arbitrary output delays and terminal emissions are allowed",
     "erodible and joint-color input promises, not canonical-only membership",
     "linear erasure bound concerns the encoded prefixes, not the completed inputs",
     "fixed-power endpoints, not a first-deletion endpoint theorem or a spatial linear-rank bound",
+    "first-event probes certify only the displayed finite sizes; all-r normalized-pair injectivity is open",
     "k is linear in n and literal evaluation is polynomial; no general counting-time lower bound"
   ]
 }

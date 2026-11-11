@@ -6,7 +6,7 @@ import unittest
 from arithmetic_return_family import inverse_sweep
 from binary_sweep_transducer import binary_power, encode_catalan
 from cubic_boolean_invariants import second_color
-from erodible_power_obstruction import SEED, audit_width, construct, verify
+from erodible_power_obstruction import SEED, audit_width, construct, first_event_probe, verify
 from eroding_prefix import ErasureClassifier, erase_step
 from scalar_counter import _advance
 from snaperz import states
@@ -105,6 +105,8 @@ class ErodiblePowerObstructionTests(unittest.TestCase):
         self.assertEqual(saved['controls'][-1]['width'], 50)
         self.assertEqual(saved['doubling_controls'][-1]['power'], 64)
         self.assertEqual(saved['doubling_controls'][-1]['distinct_output_residuals'], 2048)
+        self.assertEqual(saved['first_event_finite_controls'][-1][
+            'certified_finite_transducer_state_bound'], 4096)
         for record in saved['large_single_certificates']:
             generated = construct(record['bits'], padding=3)
             self.assertEqual(list(generated['prefix']), record['prefix'])
@@ -114,6 +116,23 @@ class ErodiblePowerObstructionTests(unittest.TestCase):
         for bits, padding in (((), 0), ((2,), 0), ((0,), -1), ((0,), True)):
             with self.assertRaises(ValueError):
                 construct(bits, padding)
+
+    def test_first_event_probe_keeps_finite_claims_and_nonconstant_prefixes(self):
+        for r in (1, 3, 6):
+            row = first_event_probe(r)
+            self.assertEqual(row['distinct_normalized_output_pairs'], 2**r)
+            self.assertTrue(row['observed_delay_equals_prefix_H_plus_width_plus_one'])
+        example = row['first_non_all_one_common_prefix']
+        self.assertIn('0', example['common_prefix'])
+        record = construct(example['bits'])
+        for suffix, wait, word in zip(record['suffixes'], example['waits'], example['endpoint_words']):
+            state = list(record['prefix']+suffix)
+            for elapsed in range(1, wait+1):
+                _advance(state)
+                self.assertEqual(state[-1], int(elapsed == wait))
+            self.assertEqual(encode_catalan(state[:-1]), word)
+        with self.assertRaises(TimeoutError):
+            first_event_probe(1, wait_limit=1)
 
 
 if __name__ == '__main__':

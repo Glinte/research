@@ -6,6 +6,7 @@ the constructor. The encoded prefixes, not necessarily their completed
 inputs, have linear erasure time. This is a representation-size bound.
 """
 
+from collections import Counter
 from itertools import product
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ from binary_sweep_transducer import (
 )
 from cubic_boolean_invariants import second_color
 from eroding_prefix import erase_step
-from first_deletion_obstruction import common_prefix_length
+from first_deletion_obstruction import common_prefix_length, literal_event
 from snaperz import sweep
 from template_synthesis import prefix_color
 
@@ -134,6 +135,45 @@ def audit_width(r, padding=0, power=None):
             'work': work}
 
 
+def first_event_probe(r, wait_limit=100000):
+    """Finite stopping-event witnesses; no all-r injectivity claim is made."""
+    pairs, delays, common_lengths = set(), Counter(), Counter()
+    sweeps = gates = constructor_sweeps = constructor_gates = 0
+    delay_identity = True
+    nonconstant_prefix_example = None
+    for bits in product((0, 1), repeat=r):
+        record = construct(bits)
+        prefix, images, waits = record['prefix'], [], []
+        constructor_sweeps += record['construction_work']['inverse_sweeps']
+        constructor_gates += record['construction_work']['inverse_gates']
+        for suffix in record['suffixes']:
+            elapsed, endpoint = literal_event(prefix+suffix, wait_limit)
+            images.append(encode_catalan(endpoint[:-1]))
+            waits.append(elapsed)
+            sweeps += elapsed
+            gates += elapsed*(record['width']-1)
+        assert waits[1] == 1  # Equation (6), independently replayed here.
+        delays[waits[0]] += 1
+        delay_identity &= waits[0] == len(record['erasure_word'])+len(prefix)+1
+        ell = common_prefix_length(*images)
+        common_lengths[ell] += 1
+        pairs.add(tuple(image[ell:] for image in images))
+        if images[0][:ell] != '1'*ell and nonconstant_prefix_example is None:
+            nonconstant_prefix_example = {'bits': bits, 'prefix': prefix,
+                                         'waits': waits, 'endpoint_words': images,
+                                         'common_prefix': images[0][:ell]}
+    assert len(pairs) == 2**r  # Finite certificate, not an extrapolated theorem.
+    return {'bits': r, 'width': 4*r+10, 'distinct_normalized_output_pairs': len(pairs),
+            'certified_finite_transducer_state_bound': len(pairs),
+            'first_completion_wait_counts': dict(sorted(delays.items())),
+            'output_common_prefix_length_counts': dict(sorted(common_lengths.items())),
+            'observed_delay_equals_prefix_H_plus_width_plus_one': delay_identity,
+            'first_non_all_one_common_prefix': nonconstant_prefix_example,
+            'work': {'literal_event_sweeps': sweeps, 'literal_event_gates': gates,
+                     'constructor_inverse_sweeps': constructor_sweeps,
+                     'constructor_inverse_gates': constructor_gates}}
+
+
 def audit():
     large = []
     for bits in ((0, 1)*32, (1, 0, 0, 1)*32):
@@ -151,12 +191,14 @@ def audit():
         'doubling_controls': [audit_width((k-9)//5, padding=k-(4*((k-9)//5)+10), power=k)
                               for k in (16, 32, 64)],
         'large_single_certificates': large,
+        'first_event_finite_controls': [first_event_probe(r) for r in range(1, 13)],
         'work_scope': 'inverse construction, physical powers, prefix erasure, and concrete membership identities are charged; binary verifier overhead is not included',
         'limitations': [
             'deterministic exact one-way transducers; arbitrary output delays and terminal emissions are allowed',
             'erodible and joint-color input promises, not canonical-only membership',
             'linear erasure bound concerns the encoded prefixes, not the completed inputs',
             'fixed-power endpoints, not a first-deletion endpoint theorem or a spatial linear-rank bound',
+            'first-event probes certify only the displayed finite sizes; all-r normalized-pair injectivity is open',
             'k is linear in n and literal evaluation is polynomial; no general counting-time lower bound',
         ],
     }
