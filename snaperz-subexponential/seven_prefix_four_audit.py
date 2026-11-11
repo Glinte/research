@@ -93,14 +93,15 @@ def audit():
         model_controls.update(check_model(mass, ordinary_work))
     print('all native rules and small ranked models checked', flush=True)
 
-    cycles, points = [], set()
+    cycles, points, ordinary_answers = [], set(), {}
     for point in product(range(7), repeat=3):
         points.add(point)
     points.update((a, 59-a, 1) for a in range(60))
     points.update(((9, 15, 2), (10, 15, 2), (100, 106, 93), (100, 107, 93)))
     for point in sorted(points):
         answer = count(*point)
-        require(answer == ordinary_cycle(point, ordinary_work), 'complete ordinary H cycle')
+        ordinary_answers[point] = ordinary_cycle(point, ordinary_work)
+        require(answer == ordinary_answers[point], 'complete ordinary H cycle')
         if point in ((1, 58, 1), (49, 10, 1), (50, 9, 1)):
             cycles.append(dict(source=point, result=answer))
     print('complete ordinary cycles checked', len(points), flush=True)
@@ -114,7 +115,7 @@ def audit():
             census['sources'] += 1
             census[answer['event']] += 1
             if b == 1:
-                require(answer == ordinary_cycle((a, c, 1)), 'complete b=1 ordinary comparison')
+                require(answer == ordinary_answers[a, c, 1], 'complete b=1 ordinary comparison')
             else:
                 require(answer == previous, 'unchanged b>=2 dispatch')
             if previous['event'] == 'cycle':

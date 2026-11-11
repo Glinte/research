@@ -353,6 +353,40 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: a complete four-one-prefix family
+
+The [four-one-prefix counter](seven-prefix-four.md) completely solves
+the ordinary periods and observations from H(a,c,d)=(1,1,1,1,a,c,d) for
+arbitrary nonnegative parameters, with polynomial bit cost in binary
+mass. The proof uses an exact smaller induced system and a closed interior.
+
+Every positive H return has two head-one returns if a=0 and four otherwise.
+The 311-piece unbounded certificate checks endpoints, clocks, terminal
+observations and absence of an intervening Q visit. Thus all Q visits on
+these cycles have b=1, and this is a closed part of the Q return map.
+
+On a>=9,c>=15,d>=2, the coordinates (a,c-6,d+7) rotate cyclically.
+The complement is invariant and has 26 disjoint interval charts at fixed
+mass. Its ranked returns are interval isometries with affine weights.
+The existing interval component counter therefore gives complete periods
+throughout this family. Periods are O(M^2).
+
+Q(1,1,58), Q(1,49,10) and Q(1,50,9) now have exact periods 815,6646,6646.
+The combined seven_boundary_prefix_counter dispatches b=1 to the complete
+counter and b>=2 to the preceding strongest corner counter. All 1830
+mass-64 sources are checked: 1751 full periods and 79 exact stops, adding
+fourteen completions and retaining all 1737 preceding complete results.
+Forty-two related tests pass. The audit includes all 311 native rules,
+8216 ranked states, 407 complete ordinary cycles, independent separated
+binary formulas, and binary phase controls with 2015- and 2018-bit periods.
+All 42 source hashes verify.
+
+The next concrete direction is to find a comparably closed induced family
+among the remaining b>=2 stops, or identify how this prefix-return
+construction changes when the suffix width grows. The latter is the more
+direct bridge to the original objective. No growing-width complexity bound
+or exponential canonical-period theorem follows from the fixed-width result.
+
 ## Constructive continuation: four more exact corner passages
 
 The [four new passages](seven-boundary-corner-transfers.md) are proved
@@ -370,25 +404,27 @@ complete the families. The branch cap remains 2048.
 
 All 1830 mass-64 Q inputs agree with independent numerical iteration.
 With the separated-family rule, there are 1737 cycles and 93 exits,
-with 154 additional completions and
-all 1583 prior complete answers retained. Seventeen exits occur at time
-zero. Thirty-four related tests pass. All 1039 collected successful
+with 154 additional completions and all 1583 prior complete answers retained.
+Seventeen exits occur at time zero. Thirty-four related tests pass.
+All 1039 collected successful
 native rules have ordinary and binary controls (one binary control uses
 direct product-cycle arithmetic); all ten audit reports
 and their hashes verify. Million-parameter examples have exact periods
 1388921166866 and 3500094333830. Binary versions with 1009-bit parameters
 have 2018- and 2019-bit periods, checked by every numerical Q return.
 
-The next concrete stop families have b=1. Examples are Q(1,1,58),
-Q(1,49,10) and Q(1,50,9). The installed separation rule settles Q(1,0,c): its canonical four-cell prefix has period six and a
+At this earlier stage the next stop families had b=1. Examples were
+Q(1,1,58), Q(1,49,10) and Q(1,50,9). The installed separation rule
+settles Q(1,0,c): its canonical four-cell prefix has period six and a
 permanent zero separates the pair (c,1). For every c>=0, its primitive
 period and positive first-Q clock are lcm(6,c+1), terminal-one count is
 p/(c+1), head-one count p/3, and Q/Sigma counts one. Thirteen ordinary
 controls agree. Its modulo-six formula fits the existing profiles, and
-all c<=149 plus binary examples in every residue class pass new tests. The other four-one prefixes are not invariant
-without the separator, so do not generalize that decomposition to every
-b=1 source. A complete width-seven counter and the growing-width goal
-remain open.
+all c<=149 plus binary examples in every residue class pass new tests.
+The separated decomposition does not extend directly to every b=1
+source. The later first-H reduction above nevertheless settles that whole
+family through an induced map. A complete width-seven counter and the
+growing-width goal remain open.
 
 ## Constructive continuation: using the transfer at every C>=0
 

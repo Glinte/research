@@ -106,6 +106,18 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [four-one-prefix counter](seven-prefix-four.md) now computes every
+primitive period and terminal-one count from (1,1,1,1,a,c,d), for all
+nonnegative a,c,d, in polynomial bit cost in binary mass. Its exact
+first-return map has a closed rotation interior and a complement with
+26 interval charts. This settles the entire b=1 Q family. The combined
+`seven_boundary_prefix_counter.count` completes 1751 of 1830 mass-64
+sources, adding fourteen periods and retaining all preceding complete
+answers. Forty-two related tests pass, with 311 unbounded return rules,
+8216 ranked-state controls and 407 ordinary cycles. The family also has
+an unconditional O(M^2) period bound. Growing-width canonical counting
+and the remaining b>=2 stops are open.
+
 Four [additional corner passages](seven-boundary-corner-transfers.md)
 now certify the complete first Q return for every b>=18 in Q(b,2,1)
 and Q(b,2,4). Enable `three_lower=0, extra_transfers=True`. Corner
@@ -113,9 +125,8 @@ profiles use modulus 36 to sum a nine-unit transfer exactly. At mass
 64, 1737 of 1830 Q sources give complete periods, retaining all earlier
 complete answers. Thirty-four related tests and the full source census
 pass, including binary controls with 2018- and 2019-bit periods. The
-remaining b=1 stops suggest smaller-system reductions; Q(1,0,c) already
-now uses its proved independent-block formula, p=lcm(6,c+1), in the
-exact counter.
+remaining b=1 stops led to the complete reduction above. The separated
+Q(1,0,c) family also uses its independent formula p=lcm(6,c+1).
 
 The [full three-unit transfer](seven-boundary-three-extension.md) is now
 integrated with the explicit option `three_lower=0`. It closes the

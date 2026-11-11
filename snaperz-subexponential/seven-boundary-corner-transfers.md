@@ -227,8 +227,10 @@ pair cycle. Tests compare all c from zero through 149 with ordinary
 first-Q returns and all 36 residue classes at 1006-bit scale with direct
 least-common-multiple arithmetic. The legacy modes retain their results.
 
-Look for an appropriate smaller return system for the other b=1 families. The four-one prefix
-alone is not invariant: in tail coordinates, two head-one returns send
+The later [first-H reduction](seven-prefix-four.md) now settles all the
+other b=1 families as well, using a complete induced return map. The
+four-one prefix is not preserved at every head-one return: in tail
+coordinates, two returns send
 (1,1,1,7,10000,100) to (1,1,3,0,9999,106). The zero separator is an
 essential part of the proved factorization.
 
