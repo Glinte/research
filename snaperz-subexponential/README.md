@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [tower interval theorem](tower-interval-obstruction.md) rules
+The latest [canonical restriction](canonical-tower-restriction.md) shows
+that the full-domain tower obstruction vanishes on the root cycle.
+Only one outer column survives in each parent group, so a compatible
+ordering gives a two-piece root action at every width. Constructing that
+ordering remains hard: the implemented exact codec traverses a return
+cycle, stores Omega(p_n/n) states, and performs p_n-1 lower-dimensional
+sweeps. The period and midpoint checks pass, but this is no asymptotic
+speedup. Any further interval approach must charge membership and rank
+construction, rather than count only the final action's pieces.
+
+The preceding [tower interval theorem](tower-interval-obstruction.md) rules
 out an entire family of interval representations, even with arbitrary
 base ordering and independently optimized phase permutations at two
 nested tower levels. Every such order needs Omega(C_n) explicit interval

@@ -21,6 +21,14 @@ exponential computation. Noncontiguous representations, algebraic rules
 between different towers, and root-specific algorithms are outside its
 scope. The main counting goal remains open.
 
+The subsequent [canonical restriction](canonical-tower-restriction.md)
+sharpens that qualification: after restricting to the root orbit and
+renumbering its states, a member of this same ordering family has only
+two pieces at every width. The root uses at most one selected outer
+column per parent group. Constructing its coordinate map remains an
+unsolved efficiency question; this full-domain theorem cannot supply
+an exponential representation-size bound for that restriction.
+
 ## 1. The tower and the whole class of allowed orders
 
 Use the [proved boundary induction](boundary-word-induction.md): for

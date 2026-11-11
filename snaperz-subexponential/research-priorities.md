@@ -13,7 +13,38 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: no local tower ordering makes interval counting small
+## Latest: the root action can be tiny while its coordinates remain expensive
+
+The [canonical tower restriction](canonical-tower-restriction.md) proves
+that the preceding full-domain interval obstruction disappears on the
+root cycle. An explicit invariant union contains at most one selected
+outer column in every parent tower group. It follows that an ordering
+from the same nested-tower family represents the **restricted, consecutively
+renumbered root orbit** with two interval pieces, for every n>=4.
+
+This is an existence theorem, not an efficient coordinate constructor.
+The implementation constructs the order by traversing its parent return
+cycle, stores Omega(p_n/n) parent states, and performs exactly p_n-1
+lower-dimensional sweeps. It supplies the correct period and physical
+midpoint, but gives no asymptotic speedup. The invariant union is a
+repackaging of the known three-coordinate return and still has size
+C_(n-2)+4C_(n-3), asymptotic to C_n/8.
+
+The audit checks complete counts at widths 4--31,35,50 against an
+independent streaming counter. At width 50 the action has two pieces,
+while its constructor stores 104,832 parents and evaluates 19,969,686
+local gates. Charge the coordinate map as part of the algorithm.
+
+Do not try to turn the full-domain tower theorem into an ordering-size
+lower bound on this root restriction: there is now an all-width
+counterexample. If pursuing root-specific interval counting, the relevant
+target is an actual membership/ranking constructor with controlled work,
+or a counter that avoids constructing those coordinates. Small final
+action size is already available. This does not make full rank/unrank a
+necessary task for every possible counting algorithm, and the main
+subexponential objective remains open.
+
+## Previous: no local tower ordering makes interval counting small
 
 The [tower interval theorem](tower-interval-obstruction.md) excludes a
 whole class of possible interval-orbit representations. Group states into

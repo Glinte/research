@@ -40,6 +40,12 @@ class CanonicalTowerTests(unittest.TestCase):
             result = codec.count()
             self.assertEqual({key: result[key] for key in ("period", "epsilon", "pulses")},
                              reference_count(width))
+            if width >= 6:
+                work = result["construction_work"]
+                self.assertEqual(work["injection_sweeps"]+work["tail_sweeps"], codec.period-1)
+                self.assertEqual(work["gate_evaluations"],
+                                 (width-4)*(codec.period-1)-5*(len(codec.parents)//2))
+                self.assertGreaterEqual(len(codec.parents)*(width+2), 2*codec.period)
             state = (width,)+(0,)*(width-1)
             for time in range(codec.period):
                 self.assertEqual(codec.rank(state), time)
