@@ -16,7 +16,62 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: an exact critical-ring class with a sharp height threshold
+## Current bridge: simple critical-ring inputs contain canonical counting
+
+The [critical canonical embedding](critical-canonical-embedding.md)
+reuses the existing surplus-one buffers of periods four and eleven,
+with their coprime period and parity decoder. The new realization is
+in critical rings, with sources
+
+    Y_4(n)=(0,1,3,1,1,0)||1^n,
+    Y_11(n)=(0,3,0,2,1,1,0)||1^n.
+
+Their initial normalized height is exactly two, and every input
+occupancy is at most three. The leading zero and buffer's final zero
+remain inert, so the last n coordinates evolve exactly as A_n^-1 on
+O_n. One ring sweep is one inner sweep. The actual last ring bit is
+the canonical terminal bit, without a separate marked observable.
+
+The primitive ring periods are L_4=lcm(4,p_n) and L_11=lcm(11,p_n).
+Then p_n=gcd(L_4,L_11), and the last-one count on the eleven-buffer lap
+has the same parity as v_n. Two exact ring period queries and that parity
+recover the physical pulse count, with widths n+6 and n+7. Construction
+has linear coordinate cost and no orbit discovery. This is a reduction;
+it proves neither a lower bound nor an accelerated canonical counter.
+
+Every phase has permanent normalized heights 0,2,1 at the separator
+and the last two buffer positions. Thus these cycles have unique
+predecessors and never meet the binary-height section of noninvertibility.
+Counting only that section's returns will not cover the embedded problem.
+After n-1 steps the inner block is R_n, with full-ring height at least n:
+the persistent-height-two theorem does not apply to an initial bound.
+
+Five new tests and all 32 related tests pass. The
+[audit](results/critical-canonical-embedding.json) checks 103755
+whole-domain identities through inner width nine, fifty complete
+critical-ring laps through canonical width 25, and exact contraction
+ramps on ring widths 100009 and 100010. All nine source hashes verify.
+Ring validation and canonical reference work are charged separately.
+
+This gives the bulk/ring direction an explicit canonical target rather
+than an unspecified coverage conjecture. A proposed critical-ring
+algorithm using a small initial alphabet, small initial height, a fixed
+prefix, or unique predecessors must be tested on these two unary families.
+The buffers and gcd trick themselves are prior stopped-sweep work;
+do not search for larger buffers or present their rediscovery as progress.
+
+The height-three exploration preceding this bridge found no freely
+branching recurrent travelling component for J^k=S^l with 1<=k<=6,
+0<|l|<=k and heights kept in {0,1,2,3}. The fixed-length binary block
+search completed widths through eleven, with macro time at most the
+block width, and found only independent identity/bit-flip dynamics;
+width twelve was completed only through macro time six before the
+pair budget stopped it. The height-three preimage graph had not
+stabilized at depth eighteen (25138 vertices). These are bounded
+exploratory results, not general obstructions or evidence of positive
+entropy. Do not expand the same catalogues without a new mechanism.
+
+## Previous result: an exact critical-ring class with a sharp height threshold
 
 The [height-two theorem](height-two-rings.md) classifies all critical
 ring trajectories whose normalized parking height stays at most two.

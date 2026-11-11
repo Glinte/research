@@ -153,3 +153,32 @@ of that section alone cannot cover these canonical embeddings.
 constructs the sources and exact projection/readout. It reuses the
 existing arithmetic decoder. Literal ring cycle counting is confined
 to verification and is not advertised as an accelerated algorithm.
+
+## 5. Verification
+
+Five dedicated tests and all 32 related tests pass. The independent
+[audit](results/critical-canonical-embedding.json) checks 103755 one-step
+identities: all Catalan inputs through width nine, at every phase of
+both buffers. Each compares the ring flux rule with a separate
+right-to-left inverse gate sweep on three repeated copies, and checks
+the permanent heights and unique predecessor.
+
+It then discovers fifty complete primitive ring laps, for both sources
+at every canonical width 1 through 25. Their periods, integer last-one
+counts and decoded physical pulses agree with independent canonical
+reference laps. These are paid literal checks: the full ring laps use
+177589 sweeps, while canonical reference work uses 13003 sweeps.
+The ring reference for all checks totals 281344 sweeps and 19725746
+inverse gates. Buffer phase construction is recorded separately.
+
+Two larger controls use canonical width 100003, hence ring widths
+100009 and 100010. Each starts at height two and follows the exact
+twelve-step contraction ramp to height thirteen. No period of these
+large controls is computed or assumed.
+
+Nine source hashes accompany the report. Reproduce it with
+
+```sh
+python critical_canonical_audit.py
+python -m unittest test_critical_canonical_embedding test_stopped_embedding test_height_two_rings test_ring_parking test_ring_dynamics -q
+```

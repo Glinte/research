@@ -266,6 +266,14 @@ the union of section sources and all return interiors, then
 
     |B_N|=sum_(x in E_N) tau(x).                      (15)
 
+The [critical canonical embedding](critical-canonical-embedding.md)
+places ordinary canonical computations in those independent permutation
+cycles. Its two sources have initial height two and a fixed prefix
+followed by ones; their entire cycles avoid E_N. Two ring periods and
+one last-coordinate parity recover the canonical pulse count. Thus the
+section above covers all noninvertibility, but does not cover every
+canonically relevant counting instance of the ambient ring rule.
+
 `critical_first_return` constructs an endpoint, elapsed clock, and the
 number and parity of positive-time observations `x_last=1`. Composition
 therefore preserves these observables exactly. It still uses literal

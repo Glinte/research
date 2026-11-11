@@ -36,6 +36,12 @@ here is its use with a one-unit surplus buffer and a fixed last particle,
 giving constant overhead and the coprime period recovery (1). No
 width-dependent buffer search or supplied canonical period is needed.
 
+The [critical-ring follow-up](critical-canonical-embedding.md) reuses
+these same buffers and arithmetic. A leading zero and an inner all-one
+state give critical rings of initial height two, with the canonical
+observable at their actual last coordinate. Those cycles avoid the
+entire noninvertible binary-height section of the ring dynamics.
+
 ## 1. Two explicit finite buffers
 
 Extend the ordinary occupancy sweep to any nonnegative vector; total mass

@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [critical-ring canonical embedding](critical-canonical-embedding.md)
+identifies a concrete counting target inside the ring direction. The
+two sources `(0,1,3,1,1,0)||1^n` and `(0,3,0,2,1,1,0)||1^n` have
+initial height two and occupancies at most three. Their ring periods
+are lcm(4,p_n) and lcm(11,p_n); their gcd recovers p_n, and the second
+ring's actual last-coordinate parity recovers the midpoint bit.
+The construction reuses the earlier stopped-sweep buffers. Its new
+ring realization stays outside the entire noninvertible section.
+Five new tests and 32 related tests pass; the
+[audit](results/critical-canonical-embedding.json) includes 103755
+all-input identities and fifty complete ring laps. This is a reduction,
+not an accelerated solver, and the low height is an initial condition.
+
 The [height-two ring theorem](height-two-rings.md) gives an exact
 all-width critical-density class: if normalized parking height stays
 at most two, the eventual primitive period is 1, 3 or 10. Eighteen

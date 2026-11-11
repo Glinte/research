@@ -1,0 +1,477 @@
+{
+  "scope": "constant-overhead reduction; literal verification is not acceleration",
+  "work": {
+    "buffer_certificate_sweeps": 15,
+    "buffer_certificate_gates": 71,
+    "validation_buffer_phase_sweeps": 843874,
+    "validation_buffer_phase_gates": 4136366,
+    "validation_inner_sweeps": 103755,
+    "validation_inner_gates": 785430,
+    "reference_ring_sweeps": 281344,
+    "reference_inverse_gates": 19725746,
+    "whole_domain_identities": 103755,
+    "canonical_reference_sweeps": 13003,
+    "canonical_reference_gates": 267756,
+    "complete_ring_lap_sweeps": 177589,
+    "large_ramp_sweeps": 24,
+    "large_ramp_coordinate_updates": 2400228
+  },
+  "complete_canonical_widths": [
+    {
+      "width": 1,
+      "canonical_visits": 1,
+      "rings": {
+        "4": {
+          "period": 4,
+          "last_one_visits": 4
+        },
+        "11": {
+          "period": 11,
+          "last_one_visits": 11
+        }
+      },
+      "period": 1,
+      "epsilon": 0,
+      "pulses": 1
+    },
+    {
+      "width": 2,
+      "canonical_visits": 1,
+      "rings": {
+        "4": {
+          "period": 4,
+          "last_one_visits": 2
+        },
+        "11": {
+          "period": 22,
+          "last_one_visits": 11
+        }
+      },
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3
+    },
+    {
+      "width": 3,
+      "canonical_visits": 2,
+      "rings": {
+        "4": {
+          "period": 20,
+          "last_one_visits": 8
+        },
+        "11": {
+          "period": 55,
+          "last_one_visits": 22
+        }
+      },
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3
+    },
+    {
+      "width": 4,
+      "canonical_visits": 1,
+      "rings": {
+        "4": {
+          "period": 12,
+          "last_one_visits": 2
+        },
+        "11": {
+          "period": 66,
+          "last_one_visits": 11
+        }
+      },
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9
+    },
+    {
+      "width": 5,
+      "canonical_visits": 6,
+      "rings": {
+        "4": {
+          "period": 52,
+          "last_one_visits": 24
+        },
+        "11": {
+          "period": 143,
+          "last_one_visits": 66
+        }
+      },
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9
+    },
+    {
+      "width": 6,
+      "canonical_visits": 3,
+      "rings": {
+        "4": {
+          "period": 28,
+          "last_one_visits": 6
+        },
+        "11": {
+          "period": 154,
+          "last_one_visits": 33
+        }
+      },
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23
+    },
+    {
+      "width": 7,
+      "canonical_visits": 8,
+      "rings": {
+        "4": {
+          "period": 28,
+          "last_one_visits": 8
+        },
+        "11": {
+          "period": 308,
+          "last_one_visits": 88
+        }
+      },
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22
+    },
+    {
+      "width": 8,
+      "canonical_visits": 2,
+      "rings": {
+        "4": {
+          "period": 60,
+          "last_one_visits": 4
+        },
+        "11": {
+          "period": 330,
+          "last_one_visits": 22
+        }
+      },
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23
+    },
+    {
+      "width": 9,
+      "canonical_visits": 16,
+      "rings": {
+        "4": {
+          "period": 124,
+          "last_one_visits": 64
+        },
+        "11": {
+          "period": 341,
+          "last_one_visits": 176
+        }
+      },
+      "period": 31,
+      "epsilon": 0,
+      "pulses": 23
+    },
+    {
+      "width": 10,
+      "canonical_visits": 8,
+      "rings": {
+        "4": {
+          "period": 32,
+          "last_one_visits": 8
+        },
+        "11": {
+          "period": 352,
+          "last_one_visits": 88
+        }
+      },
+      "period": 32,
+      "epsilon": 0,
+      "pulses": 23
+    },
+    {
+      "width": 11,
+      "canonical_visits": 20,
+      "rings": {
+        "4": {
+          "period": 64,
+          "last_one_visits": 20
+        },
+        "11": {
+          "period": 704,
+          "last_one_visits": 220
+        }
+      },
+      "period": 64,
+      "epsilon": 0,
+      "pulses": 54
+    },
+    {
+      "width": 12,
+      "canonical_visits": 3,
+      "rings": {
+        "4": {
+          "period": 68,
+          "last_one_visits": 6
+        },
+        "11": {
+          "period": 374,
+          "last_one_visits": 33
+        }
+      },
+      "period": 34,
+      "epsilon": 1,
+      "pulses": 57
+    },
+    {
+      "width": 13,
+      "canonical_visits": 72,
+      "rings": {
+        "4": {
+          "period": 516,
+          "last_one_visits": 288
+        },
+        "11": {
+          "period": 1419,
+          "last_one_visits": 792
+        }
+      },
+      "period": 129,
+      "epsilon": 0,
+      "pulses": 117
+    },
+    {
+      "width": 14,
+      "canonical_visits": 12,
+      "rings": {
+        "4": {
+          "period": 396,
+          "last_one_visits": 24
+        },
+        "11": {
+          "period": 198,
+          "last_one_visits": 12
+        }
+      },
+      "period": 198,
+      "epsilon": 0,
+      "pulses": 185
+    },
+    {
+      "width": 15,
+      "canonical_visits": 40,
+      "rings": {
+        "4": {
+          "period": 900,
+          "last_one_visits": 160
+        },
+        "11": {
+          "period": 2475,
+          "last_one_visits": 440
+        }
+      },
+      "period": 225,
+      "epsilon": 0,
+      "pulses": 211
+    },
+    {
+      "width": 16,
+      "canonical_visits": 2,
+      "rings": {
+        "4": {
+          "period": 932,
+          "last_one_visits": 4
+        },
+        "11": {
+          "period": 5126,
+          "last_one_visits": 22
+        }
+      },
+      "period": 466,
+      "epsilon": 0,
+      "pulses": 451
+    },
+    {
+      "width": 17,
+      "canonical_visits": 436,
+      "rings": {
+        "4": {
+          "period": 1868,
+          "last_one_visits": 1744
+        },
+        "11": {
+          "period": 5137,
+          "last_one_visits": 4796
+        }
+      },
+      "period": 467,
+      "epsilon": 0,
+      "pulses": 451
+    },
+    {
+      "width": 18,
+      "canonical_visits": 218,
+      "rings": {
+        "4": {
+          "period": 468,
+          "last_one_visits": 218
+        },
+        "11": {
+          "period": 5148,
+          "last_one_visits": 2398
+        }
+      },
+      "period": 468,
+      "epsilon": 0,
+      "pulses": 451
+    },
+    {
+      "width": 19,
+      "canonical_visits": 364,
+      "rings": {
+        "4": {
+          "period": 936,
+          "last_one_visits": 364
+        },
+        "11": {
+          "period": 10296,
+          "last_one_visits": 4004
+        }
+      },
+      "period": 936,
+      "epsilon": 0,
+      "pulses": 918
+    },
+    {
+      "width": 20,
+      "canonical_visits": 73,
+      "rings": {
+        "4": {
+          "period": 940,
+          "last_one_visits": 146
+        },
+        "11": {
+          "period": 5170,
+          "last_one_visits": 803
+        }
+      },
+      "period": 470,
+      "epsilon": 1,
+      "pulses": 921
+    },
+    {
+      "width": 21,
+      "canonical_visits": 995,
+      "rings": {
+        "4": {
+          "period": 3748,
+          "last_one_visits": 1990
+        },
+        "11": {
+          "period": 20614,
+          "last_one_visits": 10945
+        }
+      },
+      "period": 1874,
+      "epsilon": 1,
+      "pulses": 3728
+    },
+    {
+      "width": 22,
+      "canonical_visits": 192,
+      "rings": {
+        "4": {
+          "period": 940,
+          "last_one_visits": 192
+        },
+        "11": {
+          "period": 10340,
+          "last_one_visits": 2112
+        }
+      },
+      "period": 940,
+      "epsilon": 0,
+      "pulses": 919
+    },
+    {
+      "width": 23,
+      "canonical_visits": 342,
+      "rings": {
+        "4": {
+          "period": 7500,
+          "last_one_visits": 1368
+        },
+        "11": {
+          "period": 20625,
+          "last_one_visits": 3762
+        }
+      },
+      "period": 1875,
+      "epsilon": 0,
+      "pulses": 1853
+    },
+    {
+      "width": 24,
+      "canonical_visits": 58,
+      "rings": {
+        "4": {
+          "period": 1884,
+          "last_one_visits": 116
+        },
+        "11": {
+          "period": 10362,
+          "last_one_visits": 638
+        }
+      },
+      "period": 942,
+      "epsilon": 0,
+      "pulses": 919
+    },
+    {
+      "width": 25,
+      "canonical_visits": 1824,
+      "rings": {
+        "4": {
+          "period": 15012,
+          "last_one_visits": 7296
+        },
+        "11": {
+          "period": 41283,
+          "last_one_visits": 20064
+        }
+      },
+      "period": 3753,
+      "epsilon": 0,
+      "pulses": 3729
+    }
+  ],
+  "large_controls": [
+    {
+      "buffer_period": 4,
+      "canonical_width": 100003,
+      "ring_width": 100009,
+      "elapsed": 12,
+      "final_height": 13,
+      "endpoint_sha256": "83cdc86018863dcba2e9d57fc865fe688302063e59ea283afd527517665c972b"
+    },
+    {
+      "buffer_period": 11,
+      "canonical_width": 100003,
+      "ring_width": 100010,
+      "elapsed": 12,
+      "final_height": 13,
+      "endpoint_sha256": "fb2a3b593ab23f8968bb5d488cbd8ac0858bf9707f35e6d6534299eacc1e0d9f"
+    }
+  ],
+  "explicit_ring_lap_cap": 1000000,
+  "reference_sha256": "440f620290467e807a714f439ba7c7b25bbddfc551ec42c5797812e206b15bd2",
+  "source_sha256": {
+    "critical_canonical_embedding.py": "54053716d81cd263aacd65e87abd45946415831fd12583581d5aca7cfd5227f1",
+    "critical_canonical_audit.py": "eb9cd0352cc57c8e7556565c7c9ae53918494c7d6e1c3f65986a635010c7552f",
+    "test_critical_canonical_embedding.py": "58e25b1698266deafa5ba34e5a913fc213f7766478aa2120146ad89655020c89",
+    "stopped_embedding.py": "4e9179bf544c381b0b158592f065e3eb393ff02fbed7067274bc71a2673e06e8",
+    "ring_dynamics.py": "e0f759daf6825ce9a4e54c2ab15ce9b0e8bb0863b3c7117be3e846ce1ad851f1",
+    "ring_parking.py": "4bcbfe228faa3ff34c041232917efc4f2a43fe8b31a59ba9e3b9d98e40877ba0",
+    "bulk_stationary.py": "b0c21d0eba51340926f72bae847509506ffcf71296f1ea82c263e343c01f1cbf",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}

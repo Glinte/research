@@ -24,6 +24,11 @@ the wave family itself has exact arithmetic long powers.
 These are ring results. The canonical ordinary sweep has a pinned
 boundary and is a different map. Its general pulse count remains open.
 
+The [canonical embedding follow-up](critical-canonical-embedding.md)
+shows why the persistent height promise is essential: two critical-ring
+families with initial height exactly two already recover the full
+canonical period and pulse count. Their later heights grow with n.
+
 ## 1. Use the unnormalized local height rule
 
 For a height sequence h with h_(i-1)-h_i<=1, put
