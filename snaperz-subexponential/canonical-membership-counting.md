@@ -111,7 +111,7 @@ linear/read-once table in positional binary: every bit order and binary
 tree needs an exponential interface for E and for F=P^31 A^435 E, even
 with the duration supplied. The witnesses have no proved erodibility or
 canonical-membership promise. Restricted-domain counting and direct
-filter projections remain open, as does the ordinary-sweep area bound.
+filter projections remain open, as does the ordinary-sweep static-span bound.
 
 The [hierarchical alternative](hierarchical-mass-filters.md) supplies
 exact counts and inverse-image projections for nested block-mass and
@@ -123,6 +123,16 @@ all-placement false positive at every width 16q; short-boundary aligned
 trees force exponentially many foreign states after invariant closure.
 The witnesses are nonerodible, so a countable restriction to that promise
 or richer temporal features remains a possible escape.
+
+The [temporal/cone follow-up](temporal-tree-filters.md) now supplies a
+tree-history constructor at total cost exp(O((b+h+1) log(n+1))). It also
+proves that any invariant joint-window domain at (w,h) is definable by
+static windows of span min(n,w+2h). The least static domain is contained
+in the least joint domain, so local representability with w+h=o(n/log n)
+already suffices via the static constructor. For supplied noninvariant
+predicates the translation gives A^h D; a separate inverse-cone terminal
+test preserves the original second count. Temporal tree representability
+with b+h=o(n/log n), and static span s=o(n/log n), remain unproved.
 
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees

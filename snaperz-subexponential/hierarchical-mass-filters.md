@@ -313,8 +313,10 @@ python hierarchical_filter_audit.py results/hierarchical-mass-filters.json
 
 The new constructive requirement is a canonical representation with
 b=o(n/log n), or a richer feature class with equally controlled
-image projection. Joint temporal boundary data and an efficiently
-countable erodibility restriction are possible escapes that still need
-their own construction bounds. Static block masses, even at every scale
-and placement, are insufficient by themselves. Unrestricted
-subexponential counting remains open.
+image projection. The [temporal extension](temporal-tree-filters.md) now
+constructs joint block histories in exp(O((b+h+1) log(n+1))) bit work.
+Its remaining representation target is b+h=o(n/log n); b=1,h=13 still
+has an exponential quiet-product obstruction on the aligned tree.
+An efficiently countable erodibility restriction remains open. Static
+block masses, even at every scale and placement, are insufficient by
+themselves. Unrestricted subexponential counting remains open.

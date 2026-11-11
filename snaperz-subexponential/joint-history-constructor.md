@@ -18,6 +18,14 @@ bound (2) is **not proved**. Without the promise, the algorithm returns
 the least invariant represented domain containing the root, possibly
 including other cycles. Completion alone is not an exactness certificate.
 
+The later [inverse-cone compilation](temporal-tree-filters.md#5-joint-windows-reduce-to-static-windows)
+improves the sufficient condition to w+h=o(n/log n). Every invariant
+joint-window domain is static-window representable at span min(n,w+2h),
+so the root-only static constructor already applies at that cost. Its
+least domain is contained in the joint constructor's domain. Formula (1)
+describes the direct implementation below; it is not the best known
+cost for exploiting a joint-window representability promise.
+
 Joint histories are strictly more expressive than separate allowed-value
 tests at those times. At width eight, span-three histories at times
 0,...,4 give the exact 30-state canonical set, while the previous
@@ -239,17 +247,18 @@ ten-million-work-unit caps; none is a representation rejection.
 
 ## 5. What remains to be proved
 
-The asymptotic missing condition is (2), or an obstruction excluding that
-regime. Finding a few successful patches or a small learned table does
-not prove it. ML can search for coordinates and joint temporal patterns;
-the constructor then supplies an exact synthesis and counting test for
-this representation class.
+The improved asymptotic missing condition is a static window span
+s=o(n/log n), equivalently a joint representation whose cone span
+min(n,w+2h) has that bound. Condition (2) remains sufficient. Finding a
+few successful patches or a small learned table does not prove either
+condition. ML can suggest patterns; the static or joint constructor
+then supplies an exact synthesis and counting test for its class.
 
 As a calibration, a sufficiently long unary head history always
 recognizes O_n: at h=p_n-1, every allowed canonical head word contains n.
 Any accepted state therefore reaches a state with head n, which by total
 mass is R_n. This observation uses an orbit-length horizon and gives no
-speedup. The question is whether much smaller space-time area suffices.
+speedup. The question is whether a much smaller static cone span suffices.
 
 The present compiler implements the ordinary sweep A. It does **not**
 yet compile the induced sixteen-zero section map
@@ -272,17 +281,18 @@ bound, not a canonical-only or erodible-only bound. A filter-specific
 image projection may retain less information than the full transition
 and is not covered by this theorem.
 A proved restricted-domain or direct projection compiler, a different
-implicit representation, or a structural patch-area theorem for A
+implicit representation, or a structural static-span theorem for A
 remains needed.
 
 The [hierarchical mass-filter constructor](hierarchical-mass-filters.md)
 provides a different controlled interface for a single inverse sweep.
 Nested interval masses and b boundary cells admit exact root-seeded
 closure in exp(O((b+1) log(n+1))) bit operations, with no block-length
-penalty. It does not yet handle joint temporal tree features. Its
-static mass-only and short-boundary classes have proved noncanonical
-blind spots, motivating time correlations or a countable erodibility
-restriction rather than further static mass tests.
+penalty. Its [temporal extension](temporal-tree-filters.md) now handles
+joint histories at total cost exp(O((b+h+1) log(n+1))). Both classes
+retain proved noncanonical blind spots at specified small parameters;
+a representation theorem or countable erodibility restriction remains
+needed.
 
 The [previous survival result](temporal-filter-survival.md) explains why
 joint histories are worth testing: a four-value unary word distinguishes

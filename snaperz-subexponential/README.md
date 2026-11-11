@@ -3,6 +3,22 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [temporal tree constructor](temporal-tree-filters.md) now retains
+joint histories of block masses and boundary words. Its total bit cost
+is exp(O((b+h+1) log(n+1))), including root-seeded synthesis and both
+set counts. The inverse dependence cones make the exponent additive
+in boundary span b and horizon h. A b+h=o(n/log n) representation
+theorem remains missing. One boundary cell and thirteen history steps
+still force exponentially many quiet states in the specified aligned
+tree class; the witnesses are nonerodible.
+
+The same cone argument simplifies local windows: every invariant domain
+defined by joint windows (w,h) is definable by static windows of span
+min(n,w+2h). The least static domain is contained in the least joint
+domain. At width twelve, the latter has 3576 states for (4,2), while
+the span-eight static constructor recovers the canonical 34. The
+remaining local-window target is a static span s=o(n/log n).
+
 The new [hierarchical filter constructor](hierarchical-mass-filters.md)
 counts and closes domains defined by nested block masses and b boundary
 cells in exp(O((b+1) log(n+1))) bit operations. Fixed b gives polynomial
@@ -32,10 +48,10 @@ remain open. Seven tests and a separate finite audit pass.
 The new [joint-history constructor](joint-history-constructor.md) now
 builds and counts invariant domains defined by space-time patches, keeping
 correlations between sweep times. It needs only n, spatial span w, and
-horizon h, with total bit cost exp(O(w(h+1) log(n+1))). A proof that
-w(h+1)=o(n/log n) suffices to represent the canonical orbit would therefore
-give the desired counter, including synthesis. That representation bound
-is still missing; completion alone proves only an invariant superset.
+horizon h, with direct bit cost exp(O(w(h+1) log(n+1))). The newer cone
+translation above improves the sufficient representation condition to
+w+h=o(n/log n), using the static constructor. No such representation
+bound is proved; completion alone proves only an invariant superset.
 
 At width eight, span three and horizon four isolate all 30 canonical
 states, while separate time checks at the same parameters retain 300.
@@ -61,8 +77,8 @@ both kinds of failure. At widths 20 and 24, some erodible states inside
 the suspension need over 400 sweeps to violate the tested window filters.
 Joint temporal patterns retain more information: a four-value unary
 history separates the width-sixteen quiet cycle even though separate
-triple tests never do. The next targets are a small joint space-time
-area bound for ordinary sweeps and a section compiler that constructs
+triple tests never do. The next targets are a small static-window span
+for ordinary sweeps and a section compiler that constructs
 and counts the required filtered domains without a universal exact table.
 
 The latest [weak-filter work](lax-filter-cascades.md) follows the user's

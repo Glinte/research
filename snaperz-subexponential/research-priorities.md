@@ -55,8 +55,8 @@ that interface by having much smaller canonical diversity.
 There is now a constructor for window filters checked at times 0,...,h:
 close their time-h+1 projections from the first h+1 root states. It builds
 the least invariant represented domain in exp(O((h+2)w log(n+1))) bit
-operations, without a supplied orbit. Thus the next representation target
-is (h+1)w=o(n/log n), extending the static span target below. Longer time
+operations, without a supplied orbit. This gives the sufficient target
+(h+1)w=o(n/log n), improved by the inverse-cone theorem below. Longer time
 checks strictly improve some finite domains, but no such asymptotic bound
 is established. A separate sufficient route is a provably
 subexponential-size sound superset: that alone bounds the literal root
@@ -86,8 +86,9 @@ checks the constrained time layers and generates the extra image layer
 directly. Final carrier checks and backward coaccessibility ensure exact
 counts and image projections. Root-seeded table closure gives the least
 invariant represented domain, with synthesis and bit costs bounded by
-exp(O(w(h+1) log(n+1))). The primary representation target is now the
-joint patch-area bound w(h+1)=o(n/log n), or a uniform obstruction to it.
+exp(O(w(h+1) log(n+1))). The newer inverse-cone theorem below reduces
+the representation target to static span s=o(n/log n); the old joint
+area condition is sufficient but no longer the best known criterion.
 
 The richer class strictly improves some finite domains: at width eight,
 (w,h)=(3,4) gives exactly 30 states instead of the independent-time
@@ -121,7 +122,7 @@ constructive section target is a domain D and a direct procedure for
 counting D and projecting F(D) into the chosen features, with synthesis
 and aggregation bounds. A proved restricted-domain decomposition or
 an implicit method outside the covered classes could supply it.
-The ordinary-sweep joint patch-area theorem remains the other primary
+The ordinary-sweep static-span theorem remains the other primary
 target; no period-growth assumption is needed for either route.
 
 The [hierarchical filter constructor](hierarchical-mass-filters.md)
@@ -145,13 +146,32 @@ nonerodible and fail the sixteen-zero suspension above width sixteen.
 Do not extend this result to the combined promise or to joint temporal
 features.
 
-The next constructive candidate should retain joint temporal boundary
-information, or include an erodibility restriction with a proved exact
-counting interface. Merely adding more static mass tests, tree scales,
-or random choices within that feature family cannot remove its shared
-false positive. Keep the ordinary-sweep joint patch-area target active;
-the hierarchical constructor does not yet compile section returns or
-time-correlated tree features.
+The [temporal extension](temporal-tree-filters.md) now implements joint
+boundary and mass histories. Initial cut cones determine all observed
+times, giving total construction and counting cost
+exp(O((b+h+1) log(n+1))). Context-conditioned counts glue unique input
+words, and coaccessible static support restricts interface guesses.
+The sufficient representation target is b+h=o(n/log n), still unproved.
+Finite successes include exact isolation at n=5,b=0,h=1 and n=6,b=1,h=1;
+larger completed domains still contain foreign cycles.
+
+On trees built from balanced sixteen-cell blocks, b=1,h=13 still forces
+at least 2^(n/16) foreign states after closure. Nine finite certificates
+give further failing parameter choices. The witnesses are nonerodible
+and outside the sixteen-zero suspension above width sixteen. A countable
+erodibility restriction, different layouts, larger controlled boundary
+or horizon parameters, and different features remain possible escapes.
+
+There is also a dominance theorem for local joint windows: every
+invariant (w,h) domain is representable by static windows of span
+s=min(n,w+2h). A supplied predicate compiles to A^h D, with a separate
+local terminal test preserving the original count; invariance makes
+A^h D=D. Thus the least static root domain S_s is contained in the least
+joint domain J_(w,h). At n=12,w=4,h=2, this improves 3576 states to the
+canonical 34. The optimal cone span over joint-window representations
+equals the optimal static span. Seek a static s=o(n/log n) theorem
+instead of treating joint window area as an independent missing bound.
+Neither cone compiler covers the induced exchange map.
 
 The [window-support constructor](window-support-constructor.md) now gives
 an asymptotic mechanism that includes construction. For consecutive-window
