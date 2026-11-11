@@ -40,6 +40,18 @@ This differs by a fixed shift and additive constant from the initial-root
 convention in the preceding note. On 0<=t<=2p-1 it is zero before p and
 one from p onward.
 
+This interval fits the preceding model target's Catalan horizon for all
+n>=4. The established [joint root-color domain](root-terminal-observation.md#4-exact-finite-audits-and-classification)
+contains the canonical orbit and has C_(n-2)+4 C_(n-3) states. The Catalan
+ratios C_(m+1)/C_m=(4m+2)/(m+2) increase with m. Thus, for n>=4,
+C_(n-2)>=2 C_(n-3) and C_n>=7 C_(n-2), giving
+
+    p_n <= C_(n-2)+4 C_(n-3) <= (3/7) C_n < C_n/2.
+
+Consequently 2p_n-1<C_n. Widths one through three are finite exceptions,
+not an asymptotic restriction. This constant-factor upper bound is used
+only to match horizons, not as a subexponential period bound.
+
 Suppose z_t=M^t z_0 in R^D and g_t=w z_t satisfies
 
     |g_t-N_t| <= epsilon < 1/2,    0<=t<=2p-1.                (2)
@@ -84,6 +96,13 @@ curve also lies in [0,1] throughout this interval, its variation is at
 most one and D>=p(1-2 epsilon). In particular, a normalized first-hit
 cumulative distribution with error at most 1/4 requires at least p/2
 linear dimensions in its increment model.
+
+There is a stronger small-error threshold. Each off-diagonal column sum
+of K is at most W-c. If W<2c, then K is strictly diagonally dominant
+and invertible, so D>=p. For a monotone curve, epsilon<1/6 suffices;
+with g_0=0, epsilon<1/5 suffices. For a normalized absorption CDF,
+epsilon<1/4 gives the full d>=p bound in its increment model. The
+inequalities are strict; the boundary values are not asserted here.
 
 For an affine d-variable model with a degree-r polynomial cumulative
 readout, the monomials through degree r evolve linearly. Substitute
@@ -207,3 +226,49 @@ or a richer nonlinear readout. It still needs a uniform constructor
 from n, fast random-time evaluation, and terminal-section parity. None
 of those obligations is supplied by the known-period controls here.
 No general Snaperz subexponential counting algorithm is established.
+
+## 6. Verification and paid controls
+
+The [implementation](monotone_rounded_clock.py) and
+[eight focused tests](test_monotone_rounded_clock.py) use exact fractions
+for the variation and stochastic calculations. All error choices from
+{-1/4,0,1/4} on horizons through 2p with p<=3 are compared against
+independent exact matrix ranks. Tests also cover the strict full-rank
+thresholds, the required-variation formula, absorbing paths, feedback,
+and nontermination. Independent path enumeration checks the Markov
+probability calculation on small chains.
+
+The [audit](monotone_rounded_clock_audit.py) and
+[saved results](results/monotone-rounded-clock.json) check 9728 absorption
+probabilities across 304 chains and initial distributions with at most
+two nonabsorbing states and transition probabilities on the thirds grid.
+Sixteen deterministic delays attain d/t=1 at t=d. The aggregate exact
+stochastic calculation, including those delays, uses 97840 scalar
+products. Sixty-nine geometric controls, through supplied period 2048,
+have their precise rounding cutoff verified by integer powers. The
+largest numerator and denominator sizes are recorded for each control.
+
+For the prior supplied-period Fourier control, reinterpret the finite
+floating-point outputs as exact binary rationals and apply a running
+maximum to those samples. The original numerical model has dimension
+465 at period 2048. Its sampled cumulative curve has downward variation
+99.830005 across the two-period diagnostic interval. The running maximum
+preserves the observed maximum error 0.215654 and makes the curve
+monotone. Equation (5) then requires at least 814 linear features for
+any model satisfying that repaired trace's error bound and monotonicity.
+The repair is a nonlinear operation; the result does not contradict
+the original Fourier model. The finite binary-rational diagnostic is
+exact, but the underlying real Fourier trajectory is not certified by
+interval arithmetic in this experiment.
+
+Canonical examples reuse the earlier paid and verified period audit:
+at widths 16, 35 and 50 the quarter-error monotone bounds are respectively
+156, 67221 and 146608 features. Eighth-error monotone models require
+the full respective periods 466, 201661 and 439822. These are arithmetic
+consequences of supplied reference periods, not newly computed periods.
+The source artifact is hashed and all reused inputs are labeled.
+
+```sh
+python -m pytest -q test_monotone_rounded_clock.py test_approximate_linear_counting.py
+python monotone_rounded_clock_audit.py
+```
