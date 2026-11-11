@@ -178,6 +178,29 @@ Do not enlarge the buffer catalogue or benchmark more literal stopped
 periods; a future constant-control shortcut must establish its additional
 entrance promise and exploit it constructively.
 
+The [root-tail reduction](stopped-root-basin.md) now identifies an explicit
+convergent domain: D_N(u)=u||R_(N-|u|), with P_N D_N=D_N G for the ordinary
+erasure map G. Its root-basin promise is exactly erodibility of u.
+This includes every canonical terminal-one entrance, by append-one core
+invariance, and proves convergence from O_N for every N. It does not
+prove that all canonical phases are in this domain or converge under P.
+
+The first erasure event is the permanent drop of the final bit of
+P^t(u||1). An exact finite-time bit oracle on this promised basin would
+recover the clock with at most 2|u|+1 queries and O(|u|)-bit horizons.
+Actual canonical width-69 input at phase 435426 has first event 254160
+and stopped absorption time 323103; discovery and both direct replays
+are fully charged. Literal stopped absorption takes exactly H_G(u)
+sweeps and one more gate per sweep than G. Hence the simpler fixed-point
+description has retained the old erasure-clock problem in full.
+
+Close this bounded convergence attempt here. Do not replace the missing
+constructor with larger basin tables, fitted all-one collapse plateaus,
+or a supplied final root. The next useful step must compute the retained
+clocks nonliterally, supply an independently useful stronger promise, or
+change the construction. Neither this reduction nor the previous recurrent
+embedding proves a general asymptotic impossibility.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

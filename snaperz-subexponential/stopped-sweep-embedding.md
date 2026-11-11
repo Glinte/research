@@ -23,6 +23,13 @@ automatically tractable base case is insufficient. The padded states are
 not on the larger canonical orbit and do not converge to its root under
 P. A solver with that additional promise is outside this reduction.
 
+The later [root-tail reduction](stopped-root-basin.md) addresses an
+explicit part of that escape: a Catalan prefix followed by a root pile
+converges under P exactly when the prefix erodes, with identical clocks.
+It covers every canonical terminal-one entrance. A final-bit power oracle
+on this convergent class would already recover the erodible first-event
+clock with linearly many queries; no such fast oracle is constructed.
+
 The separation mechanism is the already-known inert-boundary argument
 used by [quiet block composition](quiet-suffix-excursions.md). The result
 here is its use with a one-unit surplus buffer and a fixed last particle,

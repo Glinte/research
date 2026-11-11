@@ -96,6 +96,21 @@ work needs a proved entrance restriction or a method that accelerates
 ordinary dynamics too. Fifteen related tests, 103,755 whole-domain phase
 checks, and charged complete-cycle controls through width 35 verify it.
 
+The [root-basin follow-up](stopped-root-basin.md) gives the exact
+convergent restriction: P_N^t(u||R_(N-|u|)) equals
+G^t(u)||R_(N-|G^t(u)|), where G is ordinary terminal erasure.
+It reaches the root exactly when u erodes, with the same elapsed time.
+Every canonical terminal-one entrance is in this class. At width 69 a
+verified canonical entrance has first stopped event 254,160 and reaches
+the root at 323,103. Even a finite-time final-bit oracle on this root
+basin would compute an erodible first-event clock with O(n) queries and
+O(n)-bit horizons. No fast oracle is supplied: literal stopped evaluation
+uses exactly the erasure work plus one boundary gate per tick. Fifteen
+tests and 20,754 local identities support the reduction. This closes
+convergence alone as a proposed simplification; a nonliteral clock
+constructor is still required, and convergence from every canonical
+phase is not claimed.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.
