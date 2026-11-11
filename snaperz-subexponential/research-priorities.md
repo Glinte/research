@@ -77,12 +77,31 @@ cell prescribed prefix with four graph states and unique total width
 twenty. Repeating the eighteen-cell prefix history cannot yield wider
 erodible completions either. The reference history still costs a full lap.
 
+The [fixed spatial lookahead obstruction](fixed-lookahead-obstruction.md)
+now applies to every fixed depth k, even when all retained columns are
+checked jointly over the whole time circle. Concatenating projected
+canonical loops gives exp(Omega_k(p_n)) profiles at t=p_n after finite-bank
+padding. This unrooted family has bounded head values. The stronger
+rooted construction uses t=2p_n: it appends such blocks to one actual
+canonical lap and has exactly one root visit, so its head and flux words
+are primitive. There are exp(Omega_k(n)) distinct rooted false positives,
+even after rotation identification. At width fifty, depth sixteen leaves
+2^236 candidates at period 879644. Direct witness checks and 29 focused
+tests pass. The theorem excludes explicit profile enumeration after
+bounded lookahead, not all rooted algorithms or scalar period counting;
+it does not prove that a counter must query t=2p_n. The finite bank is
+effective for its own gcd, while the all-n proof only needs existence
+of a finite bank attaining the eventual gcd.
+
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an
-astronomical row. Do not raise that frontier cap. The useful extension
-is to compile more necessary conditions for spatial completion as
-countable profile families, with a proved closure/construction bound, or
-use such rules to settle an infinite promised false-positive family.
+astronomical row. Do not raise that frontier cap or treat a larger fixed
+lookahead as a general repair. The useful extension is to represent
+suffix feasibility and counts on entire profile families, proving that
+column extension and merging preserve a small representation. The new
+exponential witnesses themselves have short concatenation descriptions,
+so they do not obstruct this route. Alternatively, use constraints with
+growing spatial scope and prove a bound on their construction and counts.
 Neither an all-period acyclicity proof nor a successful pumpable erodible
 suspension family is established. The fixed-period machinery remains a
 structural test, not a method to obtain the unknown canonical history.

@@ -35,6 +35,16 @@ now has four states and unique total width twenty. The rule is proved for
 the whole independent-choice motif family. A small representation covering
 arbitrary canonical histories is still missing.
 
+The [fixed-lookahead theorem](fixed-lookahead-obstruction.md) now shows
+that every fixed number of jointly checked spatial columns still leaves
+exponentially many explicit profiles. A stronger rooted construction at
+candidate period 2p_n has a unique root visit and primitive temporal
+period, yet passes the fixed-depth checks. At width fifty, sixteen-column
+lookahead admits a proved family of 2^236 such false positives. These are
+partial strips, not full trajectories. The result excludes a general
+size guarantee from bounded lookahead; symbolic families, growing depth,
+global suffix constraints, and direct scalar algorithms remain open.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

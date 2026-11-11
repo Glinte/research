@@ -30,6 +30,12 @@ profiles, direct scalar aggregation, or constructions restricted to a
 specified physical width and its full initial state. They are not minimal
 automaton bounds or lower bounds on unrestricted canonical counting.
 
+The subsequent [fixed-lookahead theorem](fixed-lookahead-obstruction.md)
+extends the explicit-profile obstruction to every fixed number of future
+spatial columns, checked jointly. It also constructs root-anchored,
+primitive false positives at supplied period 2p_n. Globally proved suffix
+incompatibility and symbolic profile families still escape that model.
+
 Code: [contact_profile_obstruction.py](contact_profile_obstruction.py).
 The accompanying [coaccessibility generator](contact_column_coaccess.py)
 removes dead temporal search branches, and
