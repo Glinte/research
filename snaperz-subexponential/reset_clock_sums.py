@@ -6,6 +6,7 @@ canonical word or period is hidden in the compression routines.
 
 from collections import Counter
 from fractions import Fraction
+from math import gcd
 
 
 def factor(n):
@@ -27,6 +28,19 @@ def divisors(factors):
     for prime, exponent in factors.items():
         result = [d * prime ** e for d in result for e in range(exponent + 1)]
     return sorted(result)
+
+
+def project_to_period(period, clocks):
+    """Average over period-shifts; equals the input only if it is p-periodic."""
+    if period < 1:
+        raise ValueError("positive period required")
+    combined = Counter()
+    for modulus, residue, coefficient in clocks:
+        if modulus < 1:
+            raise ValueError("positive clock modulus required")
+        common = gcd(period, modulus)
+        combined[common, residue % common] += Fraction(coefficient) * Fraction(common, modulus)
+    return [(m, r, c) for (m, r), c in sorted(combined.items()) if c]
 
 
 def reset_word(heads):

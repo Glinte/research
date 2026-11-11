@@ -13,7 +13,39 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: the first concrete modular-clock candidate is rejected
+## Latest: exact optimization of additive reset-clock sums
+
+The [multi-clock attempt](reset-clock-sums.md) allows signed sums of
+periodic reset impulses, hence sums of unit-numerator floor terms for
+the physical head. Averaging over period shifts proves that arbitrary
+clock moduli may be reduced to divisors of the true period without
+increasing clock count, including with signed real coefficients.
+
+The attempt supplies an actual optimizer for a given reset word at
+prime-power period, using a minimum-change labeling of its divisor tree.
+A separate sparse certificate solves some twice-prime cases. General
+periods receive exact support and prime-factor distance lower bounds.
+The algorithm is polynomial in the supplied word length; that length is
+the already-enumerated period, not the physical width.
+
+In 31 complete canonical audits, all 13 certified signed optima equal
+one clock per reset. This includes exactly 48,160 clocks at L=35 and
+104,832 at L=50, even allowing negative weights and arbitrary moduli.
+At L=31 only lower bounds are obtained; it is not called an exact optimum.
+The run charges 803,628 discovery sweeps, and eight focused tests pass.
+
+These are rigorous finite minima and scoped representation theorems,
+not an all-length asymptotic impossibility proof. They do not cover
+general numerator floor terms as a single primitive, nested floors,
+state-dependent clock selection, or nonlinear decoding. No canonical
+algorithm with subexponential construction cost was obtained.
+
+Do not extend additive-clock fitting as the primary lead without a new
+ingredient. The next positive candidate needs an explicit operation
+outside fixed additive pulse sums, together with a canonical domain and
+a construction-cost bound. The original goal remains active.
+
+## Previous: the first concrete modular-clock candidate is rejected
 
 The [single-floor chart test](modular-clock-obstruction.md) investigates a
 specific arithmetic escape from the sparse-rational theorem: physical

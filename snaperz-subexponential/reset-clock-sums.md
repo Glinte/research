@@ -169,3 +169,52 @@ not proved that the relevant period factorizations occur infinitely often,
 nor that p_L grows exponentially. The general signed certificate may be
 weak on other factorizations. Neither a new canonical constructor nor a
 subexponential pulse counter is supplied by this diagnostic optimization.
+
+## 8. Reproducibility and operation accounting
+
+[Implementation](reset_clock_sums.py), [audit](reset_clock_sums_audit.py),
+[saved records](results/reset-clock-sums.json), and
+[tests](test_reset_clock_sums.py).
+
+The audit covers L=3 through 31, plus 35 and 50: 31 complete laps,
+requiring 803,628 literal discovery sweeps. Every subsequent optimizer
+receives the full already-enumerated impulse word. No orbit-discovery
+cost is attributed to compression. The records include support scans,
+prime-factor lower-bound certificates, and DP work where applicable.
+
+There are 13 certified signed optima, all equal to the number of resets.
+Other cases report bounds and no exact minimum:
+
+| L | p | Reset events N | Nonnegative lower bound | Signed lower bound | Exact signed minimum |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 32 | 8 | 6 | 6 | 8 |
+| 11 | 64 | 16 | 16 | 16 | 16 |
+| 18 | 468 | 112 | 34 | 4 | not obtained |
+| 29 | 11,279 | 2,688 | 2,688 | 2,688 | 2,688 |
+| 31 | 115,318 | 27,552 | 24,846 | 1,968 | not obtained |
+| 35 | 201,661 | 48,160 | 48,160 | 48,160 | 48,160 |
+| 50 | 439,822 | 104,832 | 104,832 | 52,416 | 104,832 |
+
+Each returned optimal decomposition is expanded and compared exactly with
+the impulse word. The independently integrated floor formula reconstructs
+heads at seven times per optimum, including a time above 10^40. This is
+random access *after* discovery; it does not make the initial construction
+cheap or supply a physical midpoint state.
+
+Eight tests include exhaustive internal-label comparisons on small trees,
+an example where negative coefficients really save clocks, arbitrary-modulus
+averaging, brute parity-baseline checks of the twice-prime certificate,
+lower bounds checked against supplied decompositions, and exact canonical
+head reconstruction. The audit uses integer/rational coefficients; the
+proofs explain why real coefficients cannot improve the stated optima.
+
+    python3 -m unittest -q test_reset_clock_sums
+    python3 reset_clock_sums_audit.py > results/reset-clock-sums.json
+
+**Decision:** the tested additive periodic reset-clock model gives no
+canonical construction or demonstrated substantial compression. A successor
+would need a concrete operation outside this class, such as clocks selected
+by state, composition of floors, or a recursively generated nonuniform time
+change. Merely adding more fixed additive clocks repeats the audited model.
+These possible escapes are not claimed to be efficient or to exist for
+the canonical problem. The active goal remains open.

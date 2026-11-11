@@ -3,7 +3,15 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [modular-clock test](modular-clock-obstruction.md) rules out
+The latest [additive reset-clock attempt](reset-clock-sums.md) builds an
+exact signed optimizer for supplied prime-power-period words and certified
+minima for some twice-prime cases. All 13 certified canonical optima in
+the audit still need one clock per reset, including 104,832 clocks at
+L=50. Discovery explicitly enumerates the orbit; this is a diagnostic
+optimization, not a subexponential counter. Nested or state-dependent
+modular programs remain outside the model.
+
+The preceding [modular-clock test](modular-clock-obstruction.md) rules out
 explicit trajectory charts with one affine floor/mod term per physical
 coordinate. Canonical reset alternation limits each chart to L+2 consecutive
 states, so a full lap needs at least ceil(p_L/(L+2)) charts. A specified

@@ -1,0 +1,1347 @@
+{
+  "scope": "optimization of already enumerated reset words; not a pulse counter",
+  "records": [
+    {
+      "width": 3,
+      "period": 5,
+      "factorization": {
+        "5": 1
+      },
+      "literal_discovery_sweeps": 5,
+      "supplied_word_length": 5,
+      "reset_events": 2,
+      "nonnegative": {
+        "support": 2,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 2,
+        "clock_count_lower_bound": 2,
+        "exact_minimum_if_no_proper_cosets": 2,
+        "support_residue_updates": 2
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 5,
+          "exponent": 1,
+          "base_period": 1,
+          "distance": 2,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 2
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 2,
+        "tree_nodes": 6,
+        "labels": 3,
+        "dp_child_label_additions": 0,
+        "prime_frequency_shortcut": true,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 4,
+      "period": 6,
+      "factorization": {
+        "2": 1,
+        "3": 1
+      },
+      "literal_discovery_sweeps": 6,
+      "supplied_word_length": 6,
+      "reset_events": 2,
+      "nonnegative": {
+        "support": 2,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 2,
+        "clock_count_lower_bound": 2,
+        "exact_minimum_if_no_proper_cosets": 2,
+        "support_residue_updates": 6
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 3,
+          "distance": 2,
+          "outside_atom_capacity": 3,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 3,
+          "exponent": 1,
+          "base_period": 2,
+          "distance": 2,
+          "outside_atom_capacity": 2,
+          "clock_count_lower_bound": 1
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 5,
+      "period": 13,
+      "factorization": {
+        "13": 1
+      },
+      "literal_discovery_sweeps": 13,
+      "supplied_word_length": 13,
+      "reset_events": 4,
+      "nonnegative": {
+        "support": 4,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 4,
+        "clock_count_lower_bound": 4,
+        "exact_minimum_if_no_proper_cosets": 4,
+        "support_residue_updates": 4
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 13,
+          "exponent": 1,
+          "base_period": 1,
+          "distance": 4,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 4
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 4,
+        "tree_nodes": 14,
+        "labels": 4,
+        "dp_child_label_additions": 0,
+        "prime_frequency_shortcut": true,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 6,
+      "period": 14,
+      "factorization": {
+        "2": 1,
+        "7": 1
+      },
+      "literal_discovery_sweeps": 14,
+      "supplied_word_length": 14,
+      "reset_events": 4,
+      "nonnegative": {
+        "support": 4,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 4,
+        "clock_count_lower_bound": 4,
+        "exact_minimum_if_no_proper_cosets": 4,
+        "support_residue_updates": 12
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 7,
+          "distance": 4,
+          "outside_atom_capacity": 7,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 7,
+          "exponent": 1,
+          "base_period": 2,
+          "distance": 4,
+          "outside_atom_capacity": 2,
+          "clock_count_lower_bound": 2
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 7,
+      "period": 28,
+      "factorization": {
+        "2": 2,
+        "7": 1
+      },
+      "literal_discovery_sweeps": 28,
+      "supplied_word_length": 28,
+      "reset_events": 8,
+      "nonnegative": {
+        "support": 8,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 8,
+        "clock_count_lower_bound": 8,
+        "exact_minimum_if_no_proper_cosets": 8,
+        "support_residue_updates": 40
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 2,
+          "base_period": 14,
+          "distance": 8,
+          "outside_atom_capacity": 7,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 7,
+          "exponent": 1,
+          "base_period": 4,
+          "distance": 8,
+          "outside_atom_capacity": 4,
+          "clock_count_lower_bound": 2
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 8,
+      "period": 30,
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "literal_discovery_sweeps": 30,
+      "supplied_word_length": 30,
+      "reset_events": 8,
+      "nonnegative": {
+        "support": 8,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 8,
+        "clock_count_lower_bound": 8,
+        "exact_minimum_if_no_proper_cosets": 8,
+        "support_residue_updates": 56
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 15,
+          "distance": 8,
+          "outside_atom_capacity": 15,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 3,
+          "exponent": 1,
+          "base_period": 10,
+          "distance": 7,
+          "outside_atom_capacity": 10,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 5,
+          "exponent": 1,
+          "base_period": 6,
+          "distance": 7,
+          "outside_atom_capacity": 6,
+          "clock_count_lower_bound": 2
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 9,
+      "period": 31,
+      "factorization": {
+        "31": 1
+      },
+      "literal_discovery_sweeps": 31,
+      "supplied_word_length": 31,
+      "reset_events": 8,
+      "nonnegative": {
+        "support": 8,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 8,
+        "clock_count_lower_bound": 8,
+        "exact_minimum_if_no_proper_cosets": 8,
+        "support_residue_updates": 8
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 31,
+          "exponent": 1,
+          "base_period": 1,
+          "distance": 8,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 8
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 8,
+        "tree_nodes": 32,
+        "labels": 5,
+        "dp_child_label_additions": 0,
+        "prime_frequency_shortcut": true,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 10,
+      "period": 32,
+      "factorization": {
+        "2": 5
+      },
+      "literal_discovery_sweeps": 32,
+      "supplied_word_length": 32,
+      "reset_events": 8,
+      "nonnegative": {
+        "support": 8,
+        "proper_supported_cosets": 2,
+        "maximum_coset_size": 2,
+        "essential_singletons": 4,
+        "clock_count_lower_bound": 6,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 40
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 5,
+          "base_period": 16,
+          "distance": 6,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 6
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 8,
+        "tree_nodes": 63,
+        "labels": 5,
+        "dp_child_label_additions": 310,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 11,
+      "period": 64,
+      "factorization": {
+        "2": 6
+      },
+      "literal_discovery_sweeps": 64,
+      "supplied_word_length": 64,
+      "reset_events": 16,
+      "nonnegative": {
+        "support": 16,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 16,
+        "clock_count_lower_bound": 16,
+        "exact_minimum_if_no_proper_cosets": 16,
+        "support_residue_updates": 96
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 6,
+          "base_period": 32,
+          "distance": 16,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 16
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 16,
+        "tree_nodes": 127,
+        "labels": 6,
+        "dp_child_label_additions": 756,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 12,
+      "period": 34,
+      "factorization": {
+        "2": 1,
+        "17": 1
+      },
+      "literal_discovery_sweeps": 34,
+      "supplied_word_length": 34,
+      "reset_events": 8,
+      "nonnegative": {
+        "support": 8,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 8,
+        "clock_count_lower_bound": 8,
+        "exact_minimum_if_no_proper_cosets": 8,
+        "support_residue_updates": 24
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 17,
+          "distance": 8,
+          "outside_atom_capacity": 17,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 17,
+          "exponent": 1,
+          "base_period": 2,
+          "distance": 8,
+          "outside_atom_capacity": 2,
+          "clock_count_lower_bound": 4
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 8,
+        "zero_pairs": 9,
+        "support": 8,
+        "certificate": "every nonzero parity baseline costs more than the singleton solution",
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 13,
+      "period": 129,
+      "factorization": {
+        "3": 1,
+        "43": 1
+      },
+      "literal_discovery_sweeps": 129,
+      "supplied_word_length": 129,
+      "reset_events": 32,
+      "nonnegative": {
+        "support": 32,
+        "proper_supported_cosets": 2,
+        "maximum_coset_size": 3,
+        "essential_singletons": 26,
+        "clock_count_lower_bound": 28,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 96
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 3,
+          "exponent": 1,
+          "base_period": 43,
+          "distance": 27,
+          "outside_atom_capacity": 43,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 43,
+          "exponent": 1,
+          "base_period": 3,
+          "distance": 32,
+          "outside_atom_capacity": 3,
+          "clock_count_lower_bound": 11
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 14,
+      "period": 198,
+      "factorization": {
+        "2": 1,
+        "3": 2,
+        "11": 1
+      },
+      "literal_discovery_sweeps": 198,
+      "supplied_word_length": 198,
+      "reset_events": 48,
+      "nonnegative": {
+        "support": 48,
+        "proper_supported_cosets": 8,
+        "maximum_coset_size": 3,
+        "essential_singletons": 24,
+        "clock_count_lower_bound": 32,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 528
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 99,
+          "distance": 48,
+          "outside_atom_capacity": 99,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 3,
+          "exponent": 2,
+          "base_period": 66,
+          "distance": 25,
+          "outside_atom_capacity": 22,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 11,
+          "exponent": 1,
+          "base_period": 18,
+          "distance": 48,
+          "outside_atom_capacity": 18,
+          "clock_count_lower_bound": 3
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 15,
+      "period": 225,
+      "factorization": {
+        "3": 2,
+        "5": 2
+      },
+      "literal_discovery_sweeps": 225,
+      "supplied_word_length": 225,
+      "reset_events": 56,
+      "nonnegative": {
+        "support": 56,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 56,
+        "clock_count_lower_bound": 56,
+        "exact_minimum_if_no_proper_cosets": 56,
+        "support_residue_updates": 448
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 3,
+          "exponent": 2,
+          "base_period": 75,
+          "distance": 56,
+          "outside_atom_capacity": 25,
+          "clock_count_lower_bound": 3
+        },
+        {
+          "prime": 5,
+          "exponent": 2,
+          "base_period": 45,
+          "distance": 54,
+          "outside_atom_capacity": 9,
+          "clock_count_lower_bound": 6
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 16,
+      "period": 466,
+      "factorization": {
+        "2": 1,
+        "233": 1
+      },
+      "literal_discovery_sweeps": 466,
+      "supplied_word_length": 466,
+      "reset_events": 112,
+      "nonnegative": {
+        "support": 112,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 112,
+        "clock_count_lower_bound": 112,
+        "exact_minimum_if_no_proper_cosets": 112,
+        "support_residue_updates": 336
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 233,
+          "distance": 112,
+          "outside_atom_capacity": 233,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 233,
+          "exponent": 1,
+          "base_period": 2,
+          "distance": 112,
+          "outside_atom_capacity": 2,
+          "clock_count_lower_bound": 56
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 112,
+        "zero_pairs": 121,
+        "support": 112,
+        "certificate": "every nonzero parity baseline costs more than the singleton solution",
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 17,
+      "period": 467,
+      "factorization": {
+        "467": 1
+      },
+      "literal_discovery_sweeps": 467,
+      "supplied_word_length": 467,
+      "reset_events": 112,
+      "nonnegative": {
+        "support": 112,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 112,
+        "clock_count_lower_bound": 112,
+        "exact_minimum_if_no_proper_cosets": 112,
+        "support_residue_updates": 112
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 467,
+          "exponent": 1,
+          "base_period": 1,
+          "distance": 112,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 112
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 112,
+        "tree_nodes": 468,
+        "labels": 8,
+        "dp_child_label_additions": 0,
+        "prime_frequency_shortcut": true,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 18,
+      "period": 468,
+      "factorization": {
+        "2": 2,
+        "3": 2,
+        "13": 1
+      },
+      "literal_discovery_sweeps": 468,
+      "supplied_word_length": 468,
+      "reset_events": 112,
+      "nonnegative": {
+        "support": 112,
+        "proper_supported_cosets": 60,
+        "maximum_coset_size": 6,
+        "essential_singletons": 18,
+        "clock_count_lower_bound": 34,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 1904
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 2,
+          "base_period": 234,
+          "distance": 38,
+          "outside_atom_capacity": 117,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 3,
+          "exponent": 2,
+          "base_period": 156,
+          "distance": 78,
+          "outside_atom_capacity": 52,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 13,
+          "exponent": 1,
+          "base_period": 36,
+          "distance": 111,
+          "outside_atom_capacity": 36,
+          "clock_count_lower_bound": 4
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 19,
+      "period": 936,
+      "factorization": {
+        "2": 3,
+        "3": 2,
+        "13": 1
+      },
+      "literal_discovery_sweeps": 936,
+      "supplied_word_length": 936,
+      "reset_events": 224,
+      "nonnegative": {
+        "support": 224,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 224,
+        "clock_count_lower_bound": 224,
+        "exact_minimum_if_no_proper_cosets": 224,
+        "support_residue_updates": 5152
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 3,
+          "base_period": 468,
+          "distance": 224,
+          "outside_atom_capacity": 117,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 3,
+          "exponent": 2,
+          "base_period": 312,
+          "distance": 204,
+          "outside_atom_capacity": 104,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 13,
+          "exponent": 1,
+          "base_period": 72,
+          "distance": 224,
+          "outside_atom_capacity": 72,
+          "clock_count_lower_bound": 4
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 20,
+      "period": 470,
+      "factorization": {
+        "2": 1,
+        "5": 1,
+        "47": 1
+      },
+      "literal_discovery_sweeps": 470,
+      "supplied_word_length": 470,
+      "reset_events": 112,
+      "nonnegative": {
+        "support": 112,
+        "proper_supported_cosets": 2,
+        "maximum_coset_size": 5,
+        "essential_singletons": 102,
+        "clock_count_lower_bound": 104,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 784
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 235,
+          "distance": 112,
+          "outside_atom_capacity": 235,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 5,
+          "exponent": 1,
+          "base_period": 94,
+          "distance": 99,
+          "outside_atom_capacity": 94,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 47,
+          "exponent": 1,
+          "base_period": 10,
+          "distance": 112,
+          "outside_atom_capacity": 10,
+          "clock_count_lower_bound": 12
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 21,
+      "period": 1874,
+      "factorization": {
+        "2": 1,
+        "937": 1
+      },
+      "literal_discovery_sweeps": 1874,
+      "supplied_word_length": 1874,
+      "reset_events": 448,
+      "nonnegative": {
+        "support": 448,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 448,
+        "clock_count_lower_bound": 448,
+        "exact_minimum_if_no_proper_cosets": 448,
+        "support_residue_updates": 1344
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 937,
+          "distance": 448,
+          "outside_atom_capacity": 937,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 937,
+          "exponent": 1,
+          "base_period": 2,
+          "distance": 448,
+          "outside_atom_capacity": 2,
+          "clock_count_lower_bound": 224
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 448,
+        "zero_pairs": 489,
+        "support": 448,
+        "certificate": "every nonzero parity baseline costs more than the singleton solution",
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 22,
+      "period": 940,
+      "factorization": {
+        "2": 2,
+        "5": 1,
+        "47": 1
+      },
+      "literal_discovery_sweeps": 940,
+      "supplied_word_length": 940,
+      "reset_events": 224,
+      "nonnegative": {
+        "support": 224,
+        "proper_supported_cosets": 58,
+        "maximum_coset_size": 5,
+        "essential_singletons": 108,
+        "clock_count_lower_bound": 132,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 2464
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 2,
+          "base_period": 470,
+          "distance": 168,
+          "outside_atom_capacity": 235,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 5,
+          "exponent": 1,
+          "base_period": 188,
+          "distance": 188,
+          "outside_atom_capacity": 188,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 47,
+          "exponent": 1,
+          "base_period": 20,
+          "distance": 224,
+          "outside_atom_capacity": 20,
+          "clock_count_lower_bound": 12
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 23,
+      "period": 1875,
+      "factorization": {
+        "3": 1,
+        "5": 4
+      },
+      "literal_discovery_sweeps": 1875,
+      "supplied_word_length": 1875,
+      "reset_events": 448,
+      "nonnegative": {
+        "support": 448,
+        "proper_supported_cosets": 4,
+        "maximum_coset_size": 3,
+        "essential_singletons": 436,
+        "clock_count_lower_bound": 440,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 4032
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 3,
+          "exponent": 1,
+          "base_period": 625,
+          "distance": 434,
+          "outside_atom_capacity": 625,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 5,
+          "exponent": 4,
+          "base_period": 375,
+          "distance": 443,
+          "outside_atom_capacity": 3,
+          "clock_count_lower_bound": 148
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 24,
+      "period": 942,
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "157": 1
+      },
+      "literal_discovery_sweeps": 942,
+      "supplied_word_length": 942,
+      "reset_events": 224,
+      "nonnegative": {
+        "support": 224,
+        "proper_supported_cosets": 6,
+        "maximum_coset_size": 3,
+        "essential_singletons": 206,
+        "clock_count_lower_bound": 212,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 1568
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 471,
+          "distance": 224,
+          "outside_atom_capacity": 471,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 3,
+          "exponent": 1,
+          "base_period": 314,
+          "distance": 186,
+          "outside_atom_capacity": 314,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 157,
+          "exponent": 1,
+          "base_period": 6,
+          "distance": 224,
+          "outside_atom_capacity": 6,
+          "clock_count_lower_bound": 38
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 25,
+      "period": 3753,
+      "factorization": {
+        "3": 3,
+        "139": 1
+      },
+      "literal_discovery_sweeps": 3753,
+      "supplied_word_length": 3753,
+      "reset_events": 896,
+      "nonnegative": {
+        "support": 896,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 896,
+        "clock_count_lower_bound": 896,
+        "exact_minimum_if_no_proper_cosets": 896,
+        "support_residue_updates": 6272
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 3,
+          "exponent": 3,
+          "base_period": 1251,
+          "distance": 881,
+          "outside_atom_capacity": 139,
+          "clock_count_lower_bound": 7
+        },
+        {
+          "prime": 139,
+          "exponent": 1,
+          "base_period": 27,
+          "distance": 896,
+          "outside_atom_capacity": 27,
+          "clock_count_lower_bound": 34
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 26,
+      "period": 4692,
+      "factorization": {
+        "2": 2,
+        "3": 1,
+        "17": 1,
+        "23": 1
+      },
+      "literal_discovery_sweeps": 4692,
+      "supplied_word_length": 4692,
+      "reset_events": 1120,
+      "nonnegative": {
+        "support": 1120,
+        "proper_supported_cosets": 268,
+        "maximum_coset_size": 3,
+        "essential_singletons": 600,
+        "clock_count_lower_bound": 774,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 25760
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 2,
+          "base_period": 2346,
+          "distance": 896,
+          "outside_atom_capacity": 1173,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 3,
+          "exponent": 1,
+          "base_period": 1564,
+          "distance": 1012,
+          "outside_atom_capacity": 1564,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 17,
+          "exponent": 1,
+          "base_period": 276,
+          "distance": 1118,
+          "outside_atom_capacity": 276,
+          "clock_count_lower_bound": 5
+        },
+        {
+          "prime": 23,
+          "exponent": 1,
+          "base_period": 204,
+          "distance": 1120,
+          "outside_atom_capacity": 204,
+          "clock_count_lower_bound": 6
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 27,
+      "period": 5634,
+      "factorization": {
+        "2": 1,
+        "3": 2,
+        "313": 1
+      },
+      "literal_discovery_sweeps": 5634,
+      "supplied_word_length": 5634,
+      "reset_events": 1344,
+      "nonnegative": {
+        "support": 1344,
+        "proper_supported_cosets": 196,
+        "maximum_coset_size": 3,
+        "essential_singletons": 952,
+        "clock_count_lower_bound": 1083,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 14784
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 2817,
+          "distance": 1148,
+          "outside_atom_capacity": 2817,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 3,
+          "exponent": 2,
+          "base_period": 1878,
+          "distance": 1010,
+          "outside_atom_capacity": 626,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 313,
+          "exponent": 1,
+          "base_period": 18,
+          "distance": 1344,
+          "outside_atom_capacity": 18,
+          "clock_count_lower_bound": 75
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 28,
+      "period": 7520,
+      "factorization": {
+        "2": 5,
+        "5": 1,
+        "47": 1
+      },
+      "literal_discovery_sweeps": 7520,
+      "supplied_word_length": 7520,
+      "reset_events": 1792,
+      "nonnegative": {
+        "support": 1792,
+        "proper_supported_cosets": 234,
+        "maximum_coset_size": 5,
+        "essential_singletons": 1238,
+        "clock_count_lower_bound": 1349,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 41216
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 5,
+          "base_period": 3760,
+          "distance": 1604,
+          "outside_atom_capacity": 235,
+          "clock_count_lower_bound": 7
+        },
+        {
+          "prime": 5,
+          "exponent": 1,
+          "base_period": 1504,
+          "distance": 1446,
+          "outside_atom_capacity": 1504,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 47,
+          "exponent": 1,
+          "base_period": 160,
+          "distance": 1792,
+          "outside_atom_capacity": 160,
+          "clock_count_lower_bound": 12
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 29,
+      "period": 11279,
+      "factorization": {
+        "11279": 1
+      },
+      "literal_discovery_sweeps": 11279,
+      "supplied_word_length": 11279,
+      "reset_events": 2688,
+      "nonnegative": {
+        "support": 2688,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 2688,
+        "clock_count_lower_bound": 2688,
+        "exact_minimum_if_no_proper_cosets": 2688,
+        "support_residue_updates": 2688
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 11279,
+          "exponent": 1,
+          "base_period": 1,
+          "distance": 2688,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 2688
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 2688,
+        "tree_nodes": 11280,
+        "labels": 13,
+        "dp_child_label_additions": 0,
+        "prime_frequency_shortcut": true,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 30,
+      "period": 4702,
+      "factorization": {
+        "2": 1,
+        "2351": 1
+      },
+      "literal_discovery_sweeps": 4702,
+      "supplied_word_length": 4702,
+      "reset_events": 1120,
+      "nonnegative": {
+        "support": 1120,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 1120,
+        "clock_count_lower_bound": 1120,
+        "exact_minimum_if_no_proper_cosets": 1120,
+        "support_residue_updates": 3360
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 2351,
+          "distance": 1120,
+          "outside_atom_capacity": 2351,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 2351,
+          "exponent": 1,
+          "base_period": 2,
+          "distance": 1120,
+          "outside_atom_capacity": 2,
+          "clock_count_lower_bound": 560
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 1120,
+        "zero_pairs": 1231,
+        "support": 1120,
+        "certificate": "every nonzero parity baseline costs more than the singleton solution",
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 31,
+      "period": 115318,
+      "factorization": {
+        "2": 1,
+        "7": 1,
+        "8237": 1
+      },
+      "literal_discovery_sweeps": 115318,
+      "supplied_word_length": 115318,
+      "reset_events": 27552,
+      "nonnegative": {
+        "support": 27552,
+        "proper_supported_cosets": 2706,
+        "maximum_coset_size": 2,
+        "essential_singletons": 22140,
+        "clock_count_lower_bound": 24846,
+        "exact_minimum_if_no_proper_cosets": null,
+        "support_residue_updates": 192864
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 57659,
+          "distance": 24169,
+          "outside_atom_capacity": 57659,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 7,
+          "exponent": 1,
+          "base_period": 16474,
+          "distance": 27485,
+          "outside_atom_capacity": 16474,
+          "clock_count_lower_bound": 2
+        },
+        {
+          "prime": 8237,
+          "exponent": 1,
+          "base_period": 14,
+          "distance": 27552,
+          "outside_atom_capacity": 14,
+          "clock_count_lower_bound": 1968
+        }
+      ],
+      "exact_signed_optimum": null
+    },
+    {
+      "width": 35,
+      "period": 201661,
+      "factorization": {
+        "201661": 1
+      },
+      "literal_discovery_sweeps": 201661,
+      "supplied_word_length": 201661,
+      "reset_events": 48160,
+      "nonnegative": {
+        "support": 48160,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 48160,
+        "clock_count_lower_bound": 48160,
+        "exact_minimum_if_no_proper_cosets": 48160,
+        "support_residue_updates": 48160
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 201661,
+          "exponent": 1,
+          "base_period": 1,
+          "distance": 48160,
+          "outside_atom_capacity": 1,
+          "clock_count_lower_bound": 48160
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 48160,
+        "tree_nodes": 201662,
+        "labels": 17,
+        "dp_child_label_additions": 0,
+        "prime_frequency_shortcut": true,
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    },
+    {
+      "width": 50,
+      "period": 439822,
+      "factorization": {
+        "2": 1,
+        "219911": 1
+      },
+      "literal_discovery_sweeps": 439822,
+      "supplied_word_length": 439822,
+      "reset_events": 104832,
+      "nonnegative": {
+        "support": 104832,
+        "proper_supported_cosets": 0,
+        "maximum_coset_size": 1,
+        "essential_singletons": 104832,
+        "clock_count_lower_bound": 104832,
+        "exact_minimum_if_no_proper_cosets": 104832,
+        "support_residue_updates": 314496
+      },
+      "signed_lower_bound_certificates": [
+        {
+          "prime": 2,
+          "exponent": 1,
+          "base_period": 219911,
+          "distance": 104832,
+          "outside_atom_capacity": 219911,
+          "clock_count_lower_bound": 1
+        },
+        {
+          "prime": 219911,
+          "exponent": 1,
+          "base_period": 2,
+          "distance": 104832,
+          "outside_atom_capacity": 2,
+          "clock_count_lower_bound": 52416
+        }
+      ],
+      "exact_signed_optimum": {
+        "minimum_clocks": 104832,
+        "zero_pairs": 115079,
+        "support": 104832,
+        "certificate": "every nonzero parity baseline costs more than the singleton solution",
+        "negative_coefficients": 0,
+        "head_random_access_checks": 7
+      }
+    }
+  ]
+}
