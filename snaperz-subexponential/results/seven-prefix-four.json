@@ -1,0 +1,271 @@
+{
+  "source_sha256": {
+    "affine_interval_orbits.py": "1d942cc5fc34bb60b488f371b6d15c7ff5cd923a71312a9a8afc9b445b200992",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "polynomial_interval_orbits.py": "8092e98fb5e3762717976588423d3e2054a8b2aac00c06685d748e409f2a4f17",
+    "seven_boundary_bulk.py": "3e136b0aee2d22a7b912cc6e1003d49fa8c635d21604be8ee06c836eee5204be",
+    "seven_boundary_bulk_audit.py": "fa8ca204eca0825b607d69679b07da7ab519b4e78a159bc66723f1370b50f05f",
+    "seven_boundary_bulk_passage.py": "7c68c8dc67900cae8130e0e32e663ce0338a60a9da1a2e9a27d2b4a560045c7b",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_boundary_corner_audit.py": "f1e5e3c3f78783212961bdd262fbc508884d61539fc54755cb5b80acb6dec5ce",
+    "seven_boundary_corner_counter.py": "f6f36895b326c9a35cc235aa203edec3f225002e12799cf4a24c915008e32047",
+    "seven_boundary_corner_transfers.py": "886ff45d0d663f2e500f867ce3de83135f44f92df7bf1b8af939ea6de51f6f0b",
+    "seven_boundary_corner_transfers_audit.py": "ebfb0e7b89c1e2b3ca3e3c273489e113d266c6e12cd78da110c2a099b4163c55",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_faces.py": "dc94656fccf9a71d5bac6f882cf7e3b04dd7690a1462061da4004e3cda6da3c2",
+    "seven_boundary_interval.py": "486fd65e070f8b850b9f41f103cf3422f17a6abfe760cde6d1f9c3108e4c135a",
+    "seven_boundary_interval_audit.py": "116b50efacfb11c5fe7dad8208eef4f6c856045df0848dcaa3255c8515e19fbd",
+    "seven_boundary_numeric.py": "0631a2b0f8db0cb8cb2150512b4c24a28f0bfed7a5dd69763867eaabfb17a433",
+    "seven_boundary_outer_transfer.py": "15fce65c71aca05fae2ebe00b6466310a2ff5d0e4f9040eb52ddf0e8e2f7c4cc",
+    "seven_boundary_prefix_counter.py": "0ac6046bec412d84a3e34b25b08a4abdfe3824a17006a6ddb97fdd1d32354678",
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_section.py": "a95171296a0f00ad4b4fe56c1a0b347f43a700b03f89e8d24a929c8b422330e3",
+    "seven_boundary_separated.py": "8f52d6a50ec918420a56ef9fd2c973074995d79a5f5bda233cabd8e298ddc530",
+    "seven_boundary_symbolic.py": "8f2b37beec1b611345975bcf422490651dcc996731ba5d1ac1a7b29fe58e2481",
+    "seven_boundary_thin_transfer.py": "9d7a0dc18bd5b66bab57feb3a2cbc5a74dae4d4f596dc1f2a36f42752364e8e9",
+    "seven_boundary_three_extension_audit.py": "3edaaf9589fe4cac9b96146c17489704835af86cb45bf6e849e5429097eb1e37",
+    "seven_boundary_three_transfer.py": "7e5f75e031550645cc4f9b18487f9f21f0e4d9a8aa28008d3b133c60fca44dec",
+    "seven_boundary_threshold_audit.py": "cf1bd8f3e5c180117d5cefc18e039cc38dcc1399ef02b01c9ab2bfe54aca2fb5",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "seven_prefix_four_audit.py": "bca52c9147a718d7bcaa310d0705d7d211e689a068bb835b0966a9ac22f26ae7",
+    "seven_prefix_four_interval.py": "64563c5fda0787ecfdd101e16fcc42ba149408d6402c15f4aff90cd9355eaabc",
+    "seven_prefix_four_return.py": "1eacb247a7840f14735f4bb48ff9c51faa45f9c52ee1e0c805d33961d0bc9aaf",
+    "six_interval_counter.py": "bd9d6e8703b6c350cff168310d3c8490c54d7811889b43b2a49553e074f10bee",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "test_seven_boundary_corner.py": "8675f4bac2b043bad2a21a98dd7f665be2dda3b0cbd578dfdc17e16b0b231808",
+    "test_seven_boundary_corner_transfers.py": "7df87ca3a695a973097f3dbd853ada244c6e936298091957ab867e2c2b71d3b9",
+    "test_seven_boundary_separated.py": "eed88715818fb20ed912948f458ca298575c5933316a5b8905312c90ec8e4c5c",
+    "test_seven_boundary_three_extension.py": "6ba620a7a0291a7e5af464430db6f3b15b733859b2815d66fbab9e839910d431",
+    "test_seven_boundary_threshold.py": "b35d243e3c84b1f8cc70c0e057c844ccf3c309f1f304cd4032a6056350dff5aa",
+    "test_seven_prefix_four.py": "949779766b1ff2c401a461124bcf0d1e701a539cfc2cf2dcfd3d25a983d44a74"
+  },
+  "construction": {
+    "symbolic_pre_states": 153,
+    "return_pieces": 311,
+    "maximum_head_returns": 4
+  },
+  "ordinary_rule_controls": 311,
+  "binary_rule_controls": 311,
+  "ranked_models": 36,
+  "model_controls": {
+    "ranked_points": 8216,
+    "charts": 611,
+    "pieces": 4801
+  },
+  "ordinary_cycles": 407,
+  "ordinary_work": {
+    "local_gates": 1688040,
+    "ordinary_sweeps": 281340
+  },
+  "binary_rule_work": {
+    "ordinary_sweeps": 4063,
+    "local_gates": 37565,
+    "section_returns": 1188,
+    "injection_sweeps": 2875,
+    "omitted_injections": 1285810328623520785138110058872002172673685774046640328932500466044421261349923346991838054578835029753113607501063776190224574342830776852318149308963828976472148132978907718250528952607484537025354501858365576998029832952087852107099865273529247549748543577322385060119251579798314926420464680168325343,
+    "arithmetic_tail_additions": 145
+  },
+  "resolved_examples": [
+    {
+      "source": [
+        1,
+        58,
+        1
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          58,
+          1
+        ],
+        "elapsed": 815,
+        "terminal_visits": 36,
+        "head_one_returns": 84,
+        "boundary_returns": 1,
+        "sigma_visits": 1
+      }
+    },
+    {
+      "source": [
+        49,
+        10,
+        1
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          49,
+          10,
+          1
+        ],
+        "elapsed": 6646,
+        "terminal_visits": 374,
+        "head_one_returns": 688,
+        "boundary_returns": 9,
+        "sigma_visits": 9
+      }
+    },
+    {
+      "source": [
+        50,
+        9,
+        1
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          50,
+          9,
+          1
+        ],
+        "elapsed": 6646,
+        "terminal_visits": 374,
+        "head_one_returns": 688,
+        "boundary_returns": 9,
+        "sigma_visits": 9
+      }
+    }
+  ],
+  "combined_mass64_census": {
+    "sources": 1830,
+    "cycle": 1751,
+    "retained_cycles": 1737,
+    "new_cycles": 14,
+    "exit": 79
+  },
+  "binary_separated_controls": [
+    {
+      "parameter_bits": 1003,
+      "clock_bits": 1006
+    },
+    {
+      "parameter_bits": 1003,
+      "clock_bits": 1005
+    },
+    {
+      "parameter_bits": 1003,
+      "clock_bits": 1004
+    },
+    {
+      "parameter_bits": 1003,
+      "clock_bits": 1005
+    },
+    {
+      "parameter_bits": 1003,
+      "clock_bits": 1006
+    },
+    {
+      "parameter_bits": 1003,
+      "clock_bits": 1003
+    }
+  ],
+  "binary_examples": [
+    {
+      "source": [
+        1,
+        3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975418,
+        1
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975418,
+          1
+        ],
+        "elapsed": 2479962301792389772342919714543793085488206236511581633031708311543655124607519877930384490443653543023843283620212919590645776955464199515880011729319970880445207765538745248014877629601984969222864822985371302887282894014761988661262047762474073245771547925656307814273203999481463531629981147194559275923757052080519263388715517912003030830264374437232291733713486227427569870290593104565863904731734380490825637095876986165145525465032491028684910679800638235853295611665814453072540294193470995402646302782998344023718979936307229367961717004260347101839819989051981751460253935846112625312430817280815,
+        "terminal_visits": 1928715492935281177707165088308003259010528661069960493398750699066631892024885020487757081868252544629670411251595664285336861514246165278477223963445743464708222199468361577375793428911226805538031752787548365497044749428131778160649797910293871324622815365983577590178877369697472389630697020252487716,
+        "head_one_returns": 5143241314494083140552440235488008690694743096186561315730001864177685045399693387967352218315340119012454430004255104760898297371323107409272597235855315905888592531915630873002115810429938148101418007433462307992119331808351408428399461094116990198994174309289540240477006319193259705681858720673300564,
+        "boundary_returns": 1,
+        "sigma_visits": 1
+      },
+      "construction": {
+        "prefix_charts": 26,
+        "prefix_interval_pieces": 217,
+        "maximum_prefix_model_bits": 1014,
+        "maximum_weight_degree": 1,
+        "input_pairings": 213,
+        "selected_pairings": 157,
+        "rounds": 43,
+        "maximum_weight_pieces": 115,
+        "component_prunes": 43,
+        "discarded_pairings": 114,
+        "static_contractions": 21,
+        "transmissions": 50,
+        "isometric_weight_transfers": 39,
+        "truncations": 42,
+        "merger_checks": 115,
+        "periodic_weight_transfers": 3
+      },
+      "evidence": "certified interval component and independent first-H phase transport; not a full orbit replay"
+    },
+    {
+      "source": [
+        3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975410,
+        9,
+        1
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          1,
+          1,
+          3857430985870562355414330176616006518021057322139920986797501398133263784049770040975514163736505089259340822503191328570673723028492330556954447926891486929416444398936723154751586857822453611076063505575096730994089498856263556321299595820587742649245630731967155180357754739394944779261394040504975410,
+          9,
+          1
+        ],
+        "elapsed": 23807638097206941814492029259620413620686779870511183677104399790819089196232190828131691108259074013028895522754044028070199458772456315352448112601471720452273994549171954380942825244179055704539502300659564507717915782541715091148115658519751103159406860086300555017022758395022049903647819013067768991778089109088662068399582358038332629258889626926599396040628775411000666818193087366222670185149329014467753068888756221214296222777819670949545824532079571700814533608489128426010891051943877630125521995285165390103119134687915846698414338542308123342327438781002355519248294738939948134367536372259318,
+        "terminal_visits": 26230530703919824016817445200988844322543189790551462710223009507306193731538436278633496313408234606963517593021701034280581316593747847787290245902862111120031821912769717452310790633192684555317231837910657770759808592222592182984837251579996650014870288977376655226432732227885624498977479475433832822,
+        "head_one_returns": 49375116619143198149303426260684883430669533723390988631008017896105776435837056524486581295827265142519562528040849005704623654764701831129016933464211032696530488306390056380820311780127406221773612871361238156724345585360173520912634826503523105910344073369179586308579260664255293174545843718463685296,
+        "boundary_returns": 9,
+        "sigma_visits": 9
+      },
+      "construction": {
+        "prefix_charts": 26,
+        "prefix_interval_pieces": 217,
+        "maximum_prefix_model_bits": 1014,
+        "maximum_weight_degree": 1,
+        "input_pairings": 213,
+        "selected_pairings": 157,
+        "rounds": 109,
+        "maximum_weight_pieces": 115,
+        "component_prunes": 109,
+        "discarded_pairings": 44,
+        "static_contractions": 37,
+        "transmissions": 176,
+        "isometric_weight_transfers": 103,
+        "truncations": 108,
+        "merger_checks": 225,
+        "periodic_weight_transfers": 5
+      },
+      "evidence": "certified interval component and independent first-H phase transport; not a full orbit replay"
+    }
+  ],
+  "limitations": [
+    "Complete only for the seven-cell four-one-prefix family and its ordinary orbit phases.",
+    "No growing-width canonical period or subexponential counting bound follows."
+  ]
+}
