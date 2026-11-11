@@ -87,7 +87,17 @@ that demands head zero. These distinctions retain the physical wiring.
 Given a nonempty input word U of length P with net flux zero, apply each
 letter by checking its demand, adding its flux at the head, and performing
 the actual internal sweep. Restrict to the staircase box. Each letter is
-a partial injection, as are their compositions.
+a partial injection, as are their compositions. Indeed the ordinary gate
+has inverse (0,b)->(0,b), (a,0)->(1,a-1) for a>0, and
+(a,b)->(a+1,b-1) for a,b>0. Adding one is injective; clearing a prescribed
+head is injective on its specified domain. A zero-head demand only
+restricts that domain further.
+
+The evaluated block has no additional right-boundary update. To use it
+as an internal physical block, one must also justify that its external
+right gate acts trivially. For the module below, its terminal value is
+at most one and its next neighbour remains zero, which suffices. A
+terminal cap alone does not remove an arbitrary interaction on the right.
 
 An indefinitely legal, terminal-capped driven trajectory must be periodic
 from its starting state. At input-period boundaries the mass is constant,
@@ -109,6 +119,8 @@ binary squaring, so a run of length H needs O(log(H+1)) circuit nodes.
 For a node and starting box state, retain its endpoint and the sum of
 pre-sweep terminal occupancies, or rejection. Concatenation composes the
 partial maps and adds their observations.
+For b=1 this sum is exactly the number of terminal-one visits. For larger
+b it is an occupancy sum, not a count of visits to the terminal-one section.
 
 With g circuit nodes and S=(b+w)!/b!, there are at most gS such summaries.
 The lazy implementation constructs only the requested ones and enforces
@@ -153,6 +165,9 @@ For instance, replacing U by U followed by six zeros makes the demanded
 drain fail at time 29: the head is four rather than two. Eighteen-period
 input also fails, later at time 131. These are failures of this fixed
 module and initialization, not a theorem against all cascaded modules.
+All times here are zero-based. For the eighteen-period padded input,
+the terminal cap of one already fails at time 31; time 131 is the later
+head-demand failure when that cap is ignored.
 
 The implementation is [terminal_cap_blocks.py](terminal_cap_blocks.py).
 The supplied periodic input is essential. A canonical algorithm would
@@ -160,3 +175,38 @@ still have to construct the actual interacting boundary program at a
 suitable width and pay for it. The maximum principle supplies a state
 bound and a complete evaluator under that input promise; it does not
 remove the missing boundary constructor.
+
+## 6. Reproducible verification
+
+Run from this directory:
+
+```sh
+python -m unittest test_terminal_cap_blocks -v
+python terminal_cap_audit.py
+```
+
+Nine tests include independent flux-form updates, illegal head demands,
+construction-budget exhaustion, deep circuits, surplus mass, and the
+distinction between declared clock phase and physical primitive period.
+The [fresh scalar audit](results/terminal-cap-maximum.json) records:
+
+* All 27,131 ordinary states of widths one through six and masses zero
+  through twelve, partitioned into 2,126 cycles. Every maximum inequality
+  passes; the evaluator accepts each cycle at its exact terminal cap and
+  rejects a one-lower cap whenever there is one.
+* Every state of the silent boxes through width nine: 409,113 candidates
+  across all masses. The restricted partial graphs contain 2,242 cycles
+  and 31,474 cyclic states. Their maximum masses are
+  0,1,2,4,6,9,12,16,20, supporting only the stated finite conjecture.
+* The surplus module's eighteen-step physical period, two terminal visits,
+  outgoing fluxes, and exact endpoint and count at time 10^100+7. It uses
+  33 summaries and eighteen leaf sweeps; this example establishes domain
+  coverage, not a speed improvement over its short literal cycle.
+* A primitive one-cell input (1,0^H,-1,0), H=10^100. Construction uses
+  443 circuit nodes, 443 summaries, and four leaf sweeps. Its physical
+  period is H+3 and its terminal-one count is H+1. Arbitrary-time queries
+  are checked against the independently derived one-cell trajectory.
+
+The long supplied-input example demonstrates temporal compression, not
+compression of a canonically generated boundary. Construction and reference
+work are reported separately, and prior exploratory search is excluded.

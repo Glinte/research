@@ -291,6 +291,50 @@ A continuation must transform an actual long gap into cheaper queries
 with a controlled total construction cost. Otherwise pursue a different
 interaction or algebraic route. The main goal remains unachieved.
 
+## Terminal-cap detour: a mass-independent recurrent domain
+
+The [maximum principle](terminal-cap-maximum.md) proves that on any
+ordinary periodic cycle, max_t x_i(t) <= max_t x_(i+1)(t)+1. It also
+holds under prescribed physical head flux of zero net sum and at most
+one per tick. A terminal cap b therefore bounds width-w recurrent
+states by the staircase box of size (b+w)!/b!, regardless of mass and
+input period. For a silent block this is the domain of permutation
+inversion codes, with mass equal to inversion number. This is a counting
+connection; no standard permutation dynamics has been identified.
+
+The precise new ingredient relative to the earlier symbolic suffix
+counter is this mass-independent domain, which includes surplus blocks.
+Weighted composition of partial maps is already established machinery.
+The new evaluator recognizes permanent legal capped forcing and gives
+exact endpoints and terminal occupancy sums under a supplied acyclic
+input program of g nodes in O(g w (b+w)!/b!) state operations, with
+integer costs included separately. The right boundary must be inactive;
+the terminal cap alone does not justify removing its gate.
+
+The eighteen-cycle's twelve-cell downstream module has mass sixteen,
+input (1,1,0,0,0,-2), cap one, and three input-block returns. A primitive
+one-cell input with 10^100 idle ticks demonstrates compression using
+443 summaries and four leaf sweeps. These supplied-driver results do
+not construct the interacting canonical input. In the canonical suffix
+domain the previous Catalan bound is already smaller than this box.
+Nine tests and a separately charged audit cover 27,131 arbitrary-mass
+ordinary states and all 409,113 silent-box candidates through width nine.
+
+Retain this completed theorem and evaluator. The fixed eighteen-cycle
+module does not give a general clock multiplier by inserting silence:
+twelve-period input fails its required drain at time 29, and eighteen-
+period input violates cap one at time 31 before a later drain failure.
+A canonical application still needs a cheap actual boundary constructor
+and a proof of the right-boundary condition. Another large phase table
+or silence-padding search is not that constructor.
+
+As a separate structural conjecture, the largest silent mass might be
+floor(w^2/4); the complete census attains this value through width nine.
+Only w(w-1)/2 is proved. A useful detour would explain the sharper
+capacity or identify the restricted permutation dynamics. Enlarging the
+census or restarting ordinary whirling recognition is not the main
+next action; that earlier comparison has already been tested extensively.
+
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 
 The user's algorithmic direction is to pause the main filter/automaton search

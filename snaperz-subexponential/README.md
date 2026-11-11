@@ -125,6 +125,20 @@ orbit has hidden essentially the whole hard return in one edge. Retain
 the proved representation; the next algorithmic result needs to act
 inside that gap, rather than further reduce the number of checkpoints.
 
+The [terminal-cap maximum principle](terminal-cap-maximum.md) supplies a
+mass-independent bound for recurrent blocks: a cell d places from a
+terminal capped by b has occupancy at most b+d. A width-w block therefore
+has at most (b+w)!/b! recurrent states. At b=0 these are permutation
+inversion-code coordinates. A supplied compressed periodic head input
+can now be evaluated on this box, including surplus blocks outside the
+earlier Catalan suffix domain. A 10^100-step idle run needs 443 summaries
+and four leaf sweeps in the one-cell control. Nine tests, all 27,131
+small arbitrary-mass states, and complete silent boxes through width
+nine verify the implementation. The actual canonical boundary program
+is still missing; the factorial box does not improve the canonical
+Catalan state bound. A sharper silent-mass capacity floor(w^2/4) remains
+a conjecture supported through width nine.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one
