@@ -16,7 +16,60 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: defer forest powers until their next contact
+## Completed detour: wave contacts are consistent signed marginals
+
+The [wave-contact theorem](wave-contact-marginals.md) proves an all-width
+positive closure result beyond coprime synchronization. For every chosen
+wave width w>=5, concatenate one copy at each of its p=3w-8 phases. Any
+collection of these complete groups has a saturated integer contact
+lattice, even with arbitrary gcd overlaps. All interior contacts other
+than block heads vanish, and all endpoints share one coordinate a.
+For group head arrays z_i, exact membership is:
+
+    sum z_i = ((p_i-1)/3) a;
+    residue sum(z_i,c mod g) - residue sum(z_j,c mod g)
+       = ((p_i-p_j)/(3g)) a,  g=gcd(p_i,p_j), every c.
+
+The proof uses h_p(t)+h_p(t+1)+h_p(t+2)=1-[t=p-1 mod p]. The temporal
+filter I+S+S^2 is unimodular on zero-sum integer coefficient words whenever
+the full period is coprime to three. Contact differences therefore equal
+residue-incidence differences. CRT digit coordinates give an integer
+extension of every compatible signed marginal family, even with cyclic
+overlaps. This is a signed lattice statement, not nonnegative marginal
+realizability. The rank is sum phi(d) over divisors d of at least one p_i,
+computed by merging inclusion-exclusion coefficients at equal gcds.
+The entire quotient is free abelian. Arbitrary phase selections at just
+one wave width also have saturated lattice of rank min(s+1,p), where s
+counts distinct selected phases. Multiple partial groups are not covered.
+
+The constructor uses no ordinary sweep or product-period table. Membership
+costs O(b sum p_i) integer operations on b explicit head arrays, plus gcds;
+rank construction costs O(bD) gcd/dictionary steps for D retained gcds.
+The explicit O(P) inverse filter is a verification helper and is never
+used by the symbolic constructor. Twenty-five related tests pass. The
+audit checks complete scalar cycles for 71 components and ten products,
+1,600 signed membership cases against integer bases, ranks modulo five
+primes, and 1,080 integer inverse-filter words. All ten source hashes match.
+
+The large overlapping control uses every pair product of prime axes
+2,5,11,17,23,29,41,47 as a wave period. Its 28 complete groups have width
+3,981,107, period 2,403,527,830 and rank 11,434. Metadata, four formula
+contact rows, a signed membership query and 112 coordinate queries cost
+406,430 selected operations on 12,463 head coordinates, with no literal
+orbit traversal. The huge period was already known from the wave theorem;
+this is a new lattice calculation, not a new period-discovery algorithm.
+
+This completes a useful mathematical detour and explains one family where
+noncoprime synchronization preserves saturation. The earlier native
+torsion examples have different head words and remain valid. All wave
+products here are silent and nonerodible, so the general erodible integer
+contact conjecture remains open. Do not infer a canonical contact formula
+from this family or enlarge its catalogue as a counting substitute.
+The main unresolved target remains a constructor that skips multiple
+actual controller returns with feedback, endpoint, clock and terminal
+parity retained. The original counting goal is active and unachieved.
+
+## Latest counting result: defer forest powers until their next contact
 
 The [deferred forest construction](deferred-reset-coupling.md) batches
 child computations across successive coupled returns. At global time t,

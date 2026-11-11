@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The latest [mathematical detour](wave-contact-marginals.md) proves that
+complete phase groups of the explicit cap-four waves have saturated
+contact lattices, even with arbitrary common factors among their periods.
+A three-time identity converts contact-row differences into compatible
+signed residue marginals. Exact membership and rank use gcds, without
+traversing the product orbit. A 3,981,107-cell example has known period
+2,403,527,830 and contact rank 11,434; its lattice is handled through
+12,463 head coordinates. Twenty-five related tests pass. These are silent
+nonerodible families; the erodible contact conjecture and the canonical
+counting target remain open.
+
 The [deferred forest evaluator](deferred-reset-coupling.md) now batches
 ordinary child powers across multiple boundary exchanges. Each tree keeps
 its own timestamp and is evaluated only when touched or returned in the

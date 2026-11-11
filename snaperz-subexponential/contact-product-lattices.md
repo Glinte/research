@@ -3,6 +3,13 @@
 The general [integer contact conjecture](contact-lattice.md) remains
 open. This detour proves three more structured statements.
 
+The later [wave-marginal theorem](wave-contact-marginals.md) treats
+noncoprime products of complete phase groups of the explicit cap-four
+waves. Their contact lattices are saturated with exact gcd-based rank
+and membership formulas. Its signed-marginal proof supplies additional
+structure beyond the coprime argument here; it does not settle the
+general erodible conjecture.
+
 1. The contact lattice of two independent periodic blocks has an exact
    generating set with p+q-gcd(p,q) rows, rather than lcm(p,q) rows.
    At coprime periods it is a fibre product of the two factor lattices;

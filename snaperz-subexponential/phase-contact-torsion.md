@@ -192,6 +192,13 @@ general proof cannot obtain saturation merely by decomposing a cycle
 into saturated independent components; the temporal correlations must
 be controlled. The existing coprime-period theorem remains valid.
 
+The later [wave-marginal theorem](wave-contact-marginals.md) identifies
+a positive noncoprime class: complete phase groups of the explicit
+cap-four waves. Their head words obey a three-time identity that makes
+the contact differences equivalent to compatible signed CRT marginals.
+Those products are saturated. The specific identity is absent from the
+three native component words used here, so both conclusions coexist.
+
 The original counting objective remains open too. These families are
 explicit, noncanonical, short-period systems. Their integer structure
 is a mathematical detour and a precise warning about synchronized
