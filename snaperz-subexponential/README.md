@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [witness erasure reduction](terminal-three-erasure.md) computes
+The latest [dyadic spatial-period theorem](unary-dyadic-periods.md) proves
+that a depth-t sweep cascade driven by any repeated binary block has
+eventual input-copy period dividing 2^t. A complete 63-map monoid
+certificate and an induction give at most 5*2^(t-1)-1 configurations
+before repetition for t>=1. This concerns spatial repetition, not ordinary
+Snaperz periods or a doubling law for erasure clocks. The accompanying
+[residual continuation](terminal-three-residual.md) computes H(X)=237197,
+extends the exact witness clocks through width 190, and isolates the
+next 72-cell job. All 42 related tests and both charged audits pass.
+The canonical subexponential counter remains open.
+
+The preceding [witness erasure reduction](terminal-three-erasure.md) computes
 an exact half-width endpoint after n steps for the sharp terminal family.
 Three certified block transformations then give
 G^(n+81)(x_n)=D^floor((n+1)/48), with |D|=24, proving affine erasure-clock
@@ -12,7 +23,8 @@ fails, but a more general exact transformation survives: after n+9988
 steps the endpoint is a fixed 36-cell prefix followed by copies of a
 24-cell tail. Compressed queries need only integer arithmetic. All 33
 related tests and an independent audit through width 200 pass. The
-remaining prefix clock exceeds 200,000; the canonical counter is open.
+prefix clock initially exceeded a 200,000-step cap; the continuation
+above now computes it. The canonical counter is open.
 
 The preceding [terminal-pattern theorem](terminal-three-barrier.md) proves
 that a width-n trajectory matches any nonconstant three-periodic terminal

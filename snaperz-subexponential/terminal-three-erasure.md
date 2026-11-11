@@ -215,11 +215,15 @@ first erasure time. For n>=95 the residual is nonempty, and therefore
 
     H(x_n) = n+9988+H(X||Y^(q-2)).                       (14)
 
-The prefix X still survives 200,000 independently simulated erasure
-steps, retaining all 36 cells. Its exact erasure time is not computed.
+The initial audit followed X for 200,000 independently simulated erasure
+steps, retaining all 36 cells. That capped run did not compute its clock.
 By balanced-prefix coupling, (14) gives H(x_n)>n+209988 for every
 n>=95. The bound is finite evidence about a fixed explicit state
 combined with an all-width theorem, not a claim about asymptotic growth.
+
+The subsequent [residual continuation](terminal-three-residual.md)
+computes H(X)=237197 and proves H(x_n)=n+247185 for 95<=n<=190.
+It identifies the next 72-cell residual but does not compute its clock.
 
 ## 6. Cost and scope
 
@@ -248,6 +252,11 @@ the broader family X||Y^k with a controlled construction cost, or to
 find an analogous transformation for hard canonical return jobs. Merely
 compiling more fixed-time cascades does not establish subexponential
 counting.
+
+The [dyadic spatial-period theorem](unary-dyadic-periods.md) now proves
+that every repeated-input cascade has a power-of-two eventual period,
+with an exp(O(t)) configuration bound at fixed time t. This explains
+the spatial doubling but does not imply a doubling law for H.
 
 ## 7. Verification
 

@@ -16,7 +16,49 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest transformation: half-width erasure and a boundary prefix
+## Latest structure: dyadic spatial periods and resolved first residuals
+
+The [cascade theorem](unary-dyadic-periods.md) proves that every repeated
+binary input induces a unary configuration walk with period 2^k,
+0<=k<=t, at cascade depth t, from any initial configuration. Its
+preperiod is at most (3(t-k)+1)2^k-1; the number of distinct
+configurations is at most 5*2^(t-1)-1 for t>=1. The complete 63-map
+one-layer monoid has only fixed points and two-cycles. Full closure
+verification plus an induction proves the all-word/all-depth result.
+
+This improves the old 4^t unary discovery ceiling and explains the
+spatial doubling. It does not bound temporal Snaperz periods or prove
+dyadic first-erasure clocks. Nor is the local map a complete compiler
+summary: 1120 and 2011 induce the same one-layer map but different
+two-layer preperiods. Any further composition must retain emitted-word
+information. The useful algorithmic question is whether a richer
+summary can determine these repeated-input boundary responses without
+expanding the entire spatial loop or replaying every temporal layer.
+Do not claim a speedup from the 63 labels alone.
+
+The [residual continuation](terminal-three-residual.md) computes
+H(X)=237197, H(Y)=2555, and first terminal time 227259 for X. X is
+noncanonical at width 36, whose canonical period is only 37586. Its
+32-cell balanced prefix has a foreign period-409369 cycle and first
+terminal time 227250; the four-cell suffix is a silent three-cycle.
+No entrance from a larger canonical computation has been established.
+
+One Y erases before X can interact with it, proving H(XY)=H(X).
+Thus H(x_n)=n+247185 for 95<=n<=190. Y^2 and Y^3 coalesce after 6324
+steps to a 36-cell Z. The corresponding full witnesses at widths
+191--286 reach the same 72-cell W after n+16312 steps. H(W) is unknown.
+Z has no terminal event in a million further sweeps, which does not
+prove a silent cycle or establish its erodibility. W is erodible by
+its certified entrance. Preserve this boundary distinction; simply
+extending the scalar cap is not a new algorithmic direction.
+
+All 42 related tests, 13,571 unary traces, 1509 independent physical
+deletion-period checks, and both charged audits pass. The first residual
+clocks were obtained by literal simulation, not accelerated. This
+closes their identification while leaving the global counting goal
+active and unmet.
+
+## Previous transformation: half-width erasure and a boundary prefix
 
 The [witness erasure theorem](terminal-three-erasure.md) proves
 A_n^n(x_n)=(120)^floor(n/3)||1^(n mod 3) and an explicit half-width
@@ -36,8 +78,8 @@ A broader transformation does survive: G^9907(D^q)=X||Y^(q-2) for q>=2,
 where |X|=36 and |Y|=24. It is certified by equality of full cascade
 configurations after copies two and three, with construction charged.
 Thus G^(n+9988)(x_n) has a compressed prefix/tail formula at every width.
-X remains at width 36 after 200,000 erasure steps. The reduction isolates
-that hard job; it does not evaluate its clock. All 33 related tests,
+X remained at width 36 at the initial 200,000-step cap; its clock is
+computed by the subsequent continuation above. All 33 then-current tests,
 both diagonal endpoints through width 200, and the charged audit pass.
 
 The next useful question is whether the prefix/tail family admits a
