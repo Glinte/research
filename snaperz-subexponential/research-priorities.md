@@ -15,6 +15,42 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [endpoint-fibre clock reduction](event-fiber-counting.md) gives a new
+counting target. For a terminal-one section state s with next endpoint y,
+the clock is exactly the number of states whose next positive endpoint
+is y. Endpoint fibres therefore recover the weights of the section
+permutation. Starting at the all-one state, those weights determine the
+canonical period and the physical midpoint bit without reconstructing
+states inside the gaps. The supplied finite evaluator verifies complete
+counts through width eleven, but enumerates all C_n to construct its
+relation. It is not a faster counter.
+
+The two-width refinement uses F_(n-1) to get an entire positive-run
+length, then F_n to get the following zero-run length. It needs two
+endpoint queries and two fibre counts per run pair. Lower-width inputs
+are erodible but need not be canonical. This batches long positive runs,
+but width 50 still has 71672 runs, requiring 143344 endpoint queries.
+
+Investigate a compact exact long-event relation and charge its constructor,
+endpoint extraction, fibre counting, and number of terminal runs.
+Correctness only on E x E is not enough when summing over all Catalan
+inputs: the relevant erodible target columns must reject false nonerodible
+preimages, and endpoint extraction must reject false outputs. No small
+relation or subexponential run count is proved. This route changes
+the counter to section inputs; it does not assign whole-gap clocks to the
+existing interior-phase lazy jobs.
+
+The same work supplies an exact 56-state aligned relation for first
+events of time one or two. It accepts the same inputs that require
+exponentially many deterministic output states. Its fibre counts are
+min(2,gap), so it cannot be extrapolated to a long clock. This positive
+control demonstrates that the deterministic event-selector obstruction
+does not imply an erodible event-relation rank bound. The fixed-power
+rank theorem concerns a different operator. Its spatial conclusion also
+remains specific to aligned binary coordinates; no physical-cell linear
+rank extension was established. The deterministic bounds do extend to
+whole-cell input/output because the two completion heads differ.
+
 The [deletion-code counter](deletion-code-counting.md) now supplies an
 exact driven-tail composition law and starts from C(U_n)=R^n without
 constructing the canonical orbit. A separation theorem skips whole small

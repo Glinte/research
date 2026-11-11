@@ -193,6 +193,14 @@ This argument allows delayed output, final output strings, and machines
 chosen separately for every width and exponent. It makes no assumption
 that an explicit k-layer cascade is already minimal.
 
+It also gives the same bound for deterministic transducers whose input
+and output symbols are whole physical occupancies. The two outputs have
+different heads, so their common prefix in that alphabet is empty.
+Nothing can be emitted after the common input prefix y_sigma; equal
+machine states would give equal complete first-completion outputs.
+This physical-cell deterministic conclusion does not extend the separate
+binary spatial-rank proof to a different tensor ordering.
+
 ## 5. Exact verification and consequence for counting
 
 The [audit](erodible_power_obstruction.py) saves

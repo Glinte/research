@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [erodible spatial-rank theorem](erodible-power-rank.md) closes
+The latest [endpoint-fibre reduction](event-fiber-counting.md) recovers a
+section return clock by counting the states with the same next endpoint.
+Relations at widths n and n-1 batch whole terminal runs and supply both
+period and midpoint bit. A finite full-domain audit verifies the complete count, but its
+constructor is exponential. A separate 56-state relation handles all
+first events of time one or two, including the exponential deterministic
+table witnesses. This leaves a precise target: a compact long-event
+relation with valid fibre counts and a bound on run-iteration work.
+The latter remains substantial: width 50 has 71672 positive runs.
+
+The preceding [erodible spatial-rank theorem](erodible-power-rank.md) closes
 the erodible-domain escape for exact matrix-product power tables in the
 aligned binary encoding. For
 5r+9<=k<=8r+16 and n>=4r+8+k, the powered relation has spatial rank at

@@ -209,6 +209,15 @@ give an exponential identity submatrix with every cross test valid.
 This strengthens the restriction on compiled power tables; it does not
 bound nonlinear evaluation or compute the saved long waits.
 
+The [endpoint-fibre reduction](event-fiber-counting.md) offers a different
+counter interface: on terminal-one section inputs, a next-endpoint fibre
+size supplies the entire return clock, and the weighted section cycle
+supplies the midpoint bit. It still needs a compact exact long-event
+relation and a bound on the number of queries. A two-width refinement
+batches whole positive/zero terminal-run pairs; width 50 still needs
+143344 endpoint queries with that refinement. Its whole-gap
+clock identity does not apply directly to the interior-phase jobs here.
+
 This is a diagnosis and an exact composition implementation, not a general
 lower bound. A better implicit circuit, a new time-jump identity, or a
 different invariant language remains open. No exponential lower bound on

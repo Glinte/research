@@ -143,6 +143,14 @@ would imply equal removed lengths, since full lengths are fixed, and
 then equal removed all-one prefixes and equal first endpoints. This
 provides a direct finite certificate format for the all-width proof.
 
+The same state bound holds for transducers reading and emitting whole
+physical occupancies. In that encoding the two endpoint words have
+different first symbols, so no output cell can be emitted after the
+common input prefix. Two prefixes reaching the same machine state would
+produce the same first-completion endpoint, contradicting injectivity.
+This removes the need for the binary common-prefix length argument;
+it does not yield a physical-cell spatial-rank theorem.
+
 ## 5. What supplying the clock changes
 
 The lower bound comes from selecting the clock at the right boundary.
@@ -163,6 +171,15 @@ time is already supplied, but some inputs are not erodible. The present
 theorem proves the erodible-domain obstruction for the unparameterized
 event map. It does not combine those two properties into a known-clock
 erodible lower bound, and does not imply a spatial-rank bound.
+
+There is now an explicit positive control for that distinction. The
+[short-event relation](event-fiber-counting.md#4-a-constant-size-short-event-relation)
+has only 56 aligned binary states for this entire time-one-or-two map,
+without receiving the clock first. It guesses and validates the clock
+and intermediate word, with at most one accepting path. In physical-cell
+coordinates an analogous relation has polynomial bond dimension. Thus
+the deterministic state lower bound is compatible with a small exact
+linear endpoint relation; it is not evidence of large event-relation rank.
 
 For counting, this rules out flattening a universal erodible first-event
 selector into a small deterministic transition table. It does not show
