@@ -16,7 +16,69 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: a solved rotation chamber and full-shell cycle asymptotics
+## Current result: closed boundary returns and quadratic clock inversion
+
+The [complete four-cell classification](four-cell-dynamics.md) handles
+every nonnegative word of width at most four at binary mass and time.
+After leading zeroes and the head-one normalization, all section cycles
+have at most four states except one directly encoded two-cell cycle.
+The boundary pieces reduce to two-coordinate swaps with explicit weights;
+the interior is the previous three-coordinate rotation chamber. Exact
+membership, phase, powers and terminal-one counts require no mass-sized
+orbit. The full period census gives, for M>=4,
+
+    K_4(M)=3 floor(M/2)+5
+            +(binom(M-3,2)+2[3 divides M-5])/3.
+
+The [five-cell continuation](quadratic-five-cell.md) goes beyond that
+bounded section list. For P(a,b)=(1,1,a,1,b), a>=2,b>=0, the first
+return has the following exact endpoint and physical clock:
+
+    b>=2:       (a,b)->(a+2,b-2), clock a+b+7;
+    b=1:        (a,1)->(2,a-1),   clock 2a+13;
+    b=0,a>=3:   (a,0)->(3,a-3),   clock a+3;
+    (a,b)=(2,0): fixed section point, clock 11.
+
+These take respectively 4,6,2,4 head-one returns, all proved first
+returns with exact terminal-one readout. Put s=a+b=M-3, q=s-1 and
+j=a-2. Except for the explicit s=2 case, the induced map is j->j+2
+mod q. Its usual clock is s+7, with corrections s+4 at q-2 and -4
+at q-1. Counts of visits to these residues are closed arithmetic
+expressions, so O(log M) clock queries locate a binary time inside a
+P excursion. That remaining excursion needs at most six bounded-work
+head-one transitions. This is a nonliteral clock construction, not a
+numeric motif search or a table of all q endpoints.
+
+At odd M>=5 its unique cycle has period M^2+M-19. At even M>=6 the
+even-a and odd-a cycles have periods (M^2+2M-14)/2 and (M^2-24)/2.
+Their union always has M^2+M-19 ordinary states and 4(M-4) head-one
+states, but the algorithm constructs neither collection. Terminal-one
+counts use at most four exceptional residues and exact within-excursion
+prefixes. A bounded six-return membership test supplies a canonical
+orbit key and time coordinate for arbitrary states in this union.
+
+The audit checks 101269 states and 3696 cycles through width four,
+6399 first-return paths, 144 complete five-cell cycles at masses 5..100,
+22686 five-cell addresses, 432 partial count queries and 20223 complete
+mass-shell membership decisions. The independent macro and cycle
+references use 566436 and 341536 ordinary sweeps. Three large five-cell
+controls have 1001-bit masses, 5001-bit times and up to 2001-bit periods.
+Including five four-cell controls, their constructors use 1196 local
+gates, 24038 clock queries and 48157 residue queries. Their three
+1000-sweep validation intervals are separately charged. All ten source
+hashes verify and all 69 related tests pass.
+
+This partially answers the preceding boundary question: a bounded
+section list fails at width five, but an arithmetic return description
+can replace it on a proved family. It does not give an unbounded-width
+canonical algorithm. The five-cell family's M=5 case is the foreign
+period-eleven cycle, not the canonical period-thirteen cycle. A next
+extension must close a family as width grows, including the construction
+and inversion of its clock; more fixed-width catalogues alone do not
+meet the main counting objective. Keep the two solvers as exact base
+cases and tests for such a reduction.
+
+## Previous result: a solved rotation chamber and full-shell cycle asymptotics
 
 The [rotation-chamber theorem](rotation-chamber.md) supplies a new exact
 power and membership regime, with no supplied component cycles. At width

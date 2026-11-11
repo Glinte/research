@@ -3,6 +3,23 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [boundary-return follow-up](quadratic-five-cell.md) now solves a
+five-cell family whose physical periods are quadratic in binary mass.
+For P(a,b)=(1,1,a,1,b), its first return is addition by two modulo M-4,
+with two exceptional clock weights. Arithmetic residue counts give
+primitive periods, clock inversion, membership, long powers and exact
+terminal-one counts without listing the M-4 return states. Odd M gives
+period M^2+M-19; even M gives two explicit quadratic periods. This is
+a fixed-width family, not a formula for canonical p_M.
+
+The companion [four-cell classification](four-cell-dynamics.md) covers
+every state and every mass through width four, including the earlier
+rotation chamber's boundary. It has an exact period census and an
+eventual period-six quasipolynomial for total cycle counts. Their audit
+checks 101269 four-cell-domain states, 6399 five-cell first returns,
+144 complete quadratic cycles and huge binary times. All 69 related
+tests pass and all ten source hashes verify.
+
 The [rotation-chamber theorem](rotation-chamber.md) solves an invariant
 high-mass family by a weighted cyclic word. It provides exact membership,
 long powers, elapsed clocks, terminal-one counts and the entire period

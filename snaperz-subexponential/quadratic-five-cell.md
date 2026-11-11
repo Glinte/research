@@ -191,6 +191,23 @@ clock/count prefixes, and 201-digit parameters with 1001-digit times.
 Large tests use an independent 1000-sweep interval and adjacent-state
 checks; they never replay the quadratic period.
 
+The [combined audit](boundary_rotation_audit.py), saved in
+[results/boundary-rotation.json](results/boundary-rotation.json), verifies
+6399 first-return calculations by 566436 literal sweeps. It then checks
+144 complete quadratic-family cycles at every mass 5,...,100, requiring
+341536 reference sweeps, with 22686 phase/address checks and 432 partial
+count queries. Membership tests on full five-cell mass shells accept
+exactly the 1364 expected states and reject all 18859 others.
+
+The binary controls use 1001-bit masses and 5001-bit elapsed times;
+their periods have 2001,2000,2000 bits. Together with five large four-cell
+controls, all construction, power and membership queries use 1196 local
+gates, 24038 clock queries and 48157 residue queries. The three independent
+1000-sweep reference intervals are charged separately. No mass-sized
+collection is constructed. All ten source hashes verify and all 69
+related tests pass.
+
 ```sh
 python -m unittest test_quadratic_five_cell -q
+python boundary_rotation_audit.py
 ```

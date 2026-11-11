@@ -99,6 +99,15 @@ pairs come from reversal of the three-coordinate necklaces. The census
 is checked independently against the earlier full-shell fixed-point
 formula, rather than assuming every cycle is reversible.
 
+For completeness, this preservation assertion also follows algebraically.
+At positive mass, the earlier mass-shell formulas give 2M+3 preserved
+cycles at even M, and 2M+2 at odd M. For M>=5, subtracting the chamber's
+floor((M-3)/2) preserved cycles from that count, and its total necklace
+count from (2), gives
+the same number of non-chamber cycles. The chamber is reflection
+invariant, so every complementary cycle must be preserved. Masses
+below five follow from the finite exceptional cases already listed.
+
 ## 3. Exact observations and random access
 
 For a section tail z of arbitrary width r, duration w=z_0+1, evaluate
@@ -127,13 +136,24 @@ in the ledger. No iterate with an unbounded exponent is an oracle.
 This closes all the width-four boundary cases that the earlier high-mass
 chamber omitted. In particular it includes every canonical input through
 width four, but does not extend the general canonical counting bound.
-At width five, the state (1,1,2,1,2) already needs twelve head-one
-returns; a bounded list of four section states cannot simply be reused.
+At width five, the [quadratic boundary family](quadratic-five-cell.md)
+has an unbounded number of head-one returns. That follow-up supplies a
+different arithmetic reduction instead of reusing a bounded state list.
 
 Five tests exhaustively compare small cycle censuses, canonical orbit
 names, phases and terminal counts, check the section observable on wider
 arbitrary tails, and exercise 201-digit masses with 1001-digit times.
 
+The [combined audit](boundary_rotation_audit.py), saved in
+[results/boundary-rotation.json](results/boundary-rotation.json), enumerates
+all 101269 states and 3696 cycles through width four and mass 36. Every
+state's canonical orbit name, phase and reconstructed coordinate vector
+agree with independent replay; the complete period and reflection
+censuses agree too. The reference uses 293151 local gates. Constructor
+and reflection work have separate ledgers. All ten source hashes verify,
+and all 69 related tests pass.
+
 ```sh
 python -m unittest test_four_cell_dynamics -q
+python boundary_rotation_audit.py
 ```
