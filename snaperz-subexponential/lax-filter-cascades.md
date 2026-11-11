@@ -23,6 +23,10 @@ that span at most three cannot isolate O_(16q) for any temporal horizon:
 nonerodible and outside the sixteen-zero suspension. The same follow-up
 gives an exact escape-horizon criterion, finite erodible examples, and a
 joint temporal pattern that escapes the separate-time filter limitation.
+The [joint-history constructor](joint-history-constructor.md) now turns
+that richer feature class into an exact synthesis and counting mechanism
+for ordinary sweeps, with cost exp(O(w(h+1) log(n+1))). A sufficiently
+small canonical patch-area bound remains unproved.
 
 ## 1. Allowed values instead of conserved values
 

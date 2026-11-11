@@ -94,8 +94,16 @@ states pass all such tests forever. They fail the existing erodibility
 and suspension filters, so the combined promise remains open. Joint
 temporal words are stronger than separate allowed-value checks; a
 four-value unary history distinguishes the base quiet cycle at width
-sixteen. A countable constructor for those joint patterns is the next
-candidate, not a consequence already supplied by the current compiler.
+sixteen.
+
+The [joint-history constructor](joint-history-constructor.md) now supplies
+that stronger counting interface for ordinary sweeps. It constructs the
+least invariant space-time-window domain containing the root in
+exp(O(w(h+1) log(n+1))) bit operations, including table synthesis. Thus a
+joint patch-area theorem w(h+1)=o(n/log n) would suffice for both counts
+in (2). At width eight it isolates the canonical 30 states where separate
+time checks retain 300, but no uniform area bound is proved. The induced
+section map's variable exchange step is not yet covered by this compiler.
 
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees

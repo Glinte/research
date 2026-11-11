@@ -3,6 +3,22 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The new [joint-history constructor](joint-history-constructor.md) now
+builds and counts invariant domains defined by space-time patches, keeping
+correlations between sweep times. It needs only n, spatial span w, and
+horizon h, with total bit cost exp(O(w(h+1) log(n+1))). A proof that
+w(h+1)=o(n/log n) suffices to represent the canonical orbit would therefore
+give the desired counter, including synthesis. That representation bound
+is still missing; completion alone proves only an invariant superset.
+
+At width eight, span three and horizon four isolate all 30 canonical
+states, while separate time checks at the same parameters retain 300.
+At width twelve, span four and horizon two shrink the completed domain
+from 36,244 to 3,576, still above the period 34. Certified period bounds
+reject six other parameter choices without traversing those root cycles.
+The compiler handles the ordinary sweep. Transferring its bound to
+section returns still requires a controlled symbolic exchange relation.
+
 The newest [survival theorem](temporal-filter-survival.md) distinguishes
 late rejection from permanent false positives. At every width 16q,
 34^q noncanonical states survive every individually sound consecutive-triple

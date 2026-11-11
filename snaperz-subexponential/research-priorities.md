@@ -77,12 +77,31 @@ Prioritize the induced section map over long physical-time checks.
 Joint temporal patterns are a distinct, stronger feature family: at
 width sixteen, (1,1,4,3) at the eleventh coordinate never occurs on the
 canonical orbit but does occur on the quiet false cycle. All its unary
-histories of length at most three do occur canonically. The next concrete
-implementation target is exact counting and image projection for joint
-space-time window tables, using a column-wise sweep-constraint diagram.
-Count complete consistent diagrams once per input state and include the
-table-closure cost. The proposed compiler is not yet verified; do not
-reuse the independent-time constructor's complexity claim without proof.
+histories of length at most three do occur canonically.
+
+The [joint-history compiler](joint-history-constructor.md) is now
+implemented and proved for the ordinary sweep. A column-wise diagram
+checks the constrained time layers and generates the extra image layer
+directly. Final carrier checks and backward coaccessibility ensure exact
+counts and image projections. Root-seeded table closure gives the least
+invariant represented domain, with synthesis and bit costs bounded by
+exp(O(w(h+1) log(n+1))). The primary representation target is now the
+joint patch-area bound w(h+1)=o(n/log n), or a uniform obstruction to it.
+
+The richer class strictly improves some finite domains: at width eight,
+(w,h)=(3,4) gives exactly 30 states instead of the independent-time
+constructor's 300; at width twelve, (4,2) gives 3,576 instead of 36,244,
+still above p_12=34. Six parameter choices at widths 17 and 20 are
+rejected using the certified suspension bound. Capped cases at 32 and
+50 remain inconclusive. Do not infer an asymptotic area bound from these
+finite successes or call a completed superset an exact orbit.
+
+Transferring the compiler to F=P^31 A^435 E is a separate problem.
+E(a,z)=J^a(0,z) has a variable injection count up to the residual width;
+literal unrolling introduces linearly many time layers. A polynomial
+point evaluator is not a bound on symbolic interface size. Seek a
+compressed exchange relation or a proved restricted-domain decomposition
+before claiming the same complexity in the number of section returns.
 
 The [window-support constructor](window-support-constructor.md) now gives
 an asymptotic mechanism that includes construction. For consecutive-window

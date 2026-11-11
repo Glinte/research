@@ -24,6 +24,10 @@ The least invariant domain in that larger class has an automatic
 constructor of cost exp(O((h+2)w log(n+1))). The present construction
 is its h=0 case. Longer checks can strictly shrink the resulting domain;
 canonical exactness and a subexponential parameter bound remain unproved.
+The newer [joint-history construction](joint-history-constructor.md)
+also retains correlations between times. Its stronger representation
+class has total synthesis and counting cost exp(O(w(h+1) log(n+1)));
+the required canonical patch-area bound is still missing.
 
 ## 1. Representation class and exact closure
 

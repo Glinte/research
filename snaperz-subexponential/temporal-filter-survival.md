@@ -239,10 +239,13 @@ layer. Guessing a full column of all time layers and checking the local
 gate equations avoids the triangular memory needed by naively buffering
 a staggered pipeline. Only complete consistent diagrams should count;
 the deterministic sweep makes the completed time layers unique for each
-input state. This suggests a constructor with an O((w+1)(h+1)) state-exponent
-budget, but that compiler is not implemented or certified by the current
-work. Its counting, image-projection, and closure costs must all be
-verified before claiming another uniform algorithm.
+input state. This proposal is now implemented and proved in the
+[joint-history constructor](joint-history-constructor.md). It generates
+the extra image layer directly and bounds counting, image projection,
+and root-seeded closure together by exp(O(w(h+1) log(n+1))). The missing
+condition is a subexponential canonical patch-area bound. The induced
+section map, including its variable exchange step, still needs its own
+symbolic compiler; the implemented theorem concerns ordinary sweeps.
 
 ## Reproduction
 
