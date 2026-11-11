@@ -1,0 +1,2373 @@
+{
+  "statement": "Generic root isolation and bounded-precision signed-period readout",
+  "all_width_matrix_controls": [
+    {
+      "width": 2,
+      "construction": "two_phase",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 3,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 3,
+        "point": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "work": {
+          "ring_products": 262,
+          "coefficient_products": 1579,
+          "ring_inversions": 10,
+          "extension_degree": 4,
+          "five_adic_precision": 1,
+          "element_bits_bound": 12
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 3,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 18,
+        "dual_entry_updates": 6
+      },
+      "Catalan_states_enumerated": 2,
+      "successor_calls": 2,
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 2,
+        "epsilon": 1,
+        "pulses": 3,
+        "length": 2,
+        "sweep_evaluations": 3,
+        "elapsed_seconds": 4.647998139262199e-06
+      }
+    },
+    {
+      "width": 3,
+      "construction": "two_phase",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 9,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 9,
+        "point": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "work": {
+          "ring_products": 842,
+          "coefficient_products": 2577,
+          "ring_inversions": 22,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 9,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 162,
+        "dual_entry_updates": 72
+      },
+      "Catalan_states_enumerated": 5,
+      "successor_calls": 5,
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 5,
+        "epsilon": 0,
+        "pulses": 3,
+        "length": 3,
+        "sweep_evaluations": 5,
+        "elapsed_seconds": 3.235996700823307e-06
+      }
+    },
+    {
+      "width": 4,
+      "construction": "two_phase",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 11,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 27,
+        "point": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "work": {
+          "ring_products": 3869,
+          "coefficient_products": 6508,
+          "ring_inversions": 58,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 27,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1458,
+        "dual_entry_updates": 686
+      },
+      "Catalan_states_enumerated": 14,
+      "successor_calls": 14,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "length": 4,
+        "sweep_evaluations": 9,
+        "elapsed_seconds": 5.129986675456166e-06
+      }
+    },
+    {
+      "width": 5,
+      "construction": "two_phase",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 25,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 83,
+        "point": [
+          2,
+          1,
+          3,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "work": {
+          "ring_products": 28260,
+          "coefficient_products": 61051,
+          "ring_inversions": 170,
+          "extension_degree": 8,
+          "five_adic_precision": 3,
+          "element_bits_bound": 56
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 83,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 13778,
+        "dual_entry_updates": 6664
+      },
+      "Catalan_states_enumerated": 42,
+      "successor_calls": 42,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 13,
+        "epsilon": 0,
+        "pulses": 9,
+        "length": 5,
+        "sweep_evaluations": 13,
+        "elapsed_seconds": 6.823014700785279e-06
+      }
+    },
+    {
+      "width": 6,
+      "construction": "two_phase",
+      "status": "explicit_matrix_cap",
+      "required_matrix_states": 263,
+      "matrix_state_cap": 128,
+      "Catalan_states_enumerated": 0
+    }
+  ],
+  "even_matrix_controls": [
+    {
+      "width": 2,
+      "construction": "even_contraction",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 1,
+        "point": [
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 82,
+          "coefficient_products": 252,
+          "ring_inversions": 6,
+          "extension_degree": 2,
+          "five_adic_precision": 1,
+          "element_bits_bound": 6
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 1,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 2,
+        "dual_entry_updates": 0
+      },
+      "Catalan_states_enumerated": 1,
+      "successor_calls": 1,
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 2,
+        "epsilon": 1,
+        "pulses": 3,
+        "length": 2,
+        "sweep_evaluations": 3,
+        "elapsed_seconds": 2.5050248950719833e-06
+      }
+    },
+    {
+      "width": 4,
+      "construction": "even_contraction",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 5,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 5,
+        "point": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "work": {
+          "ring_products": 445,
+          "coefficient_products": 1921,
+          "ring_inversions": 14,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 5,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 50,
+        "dual_entry_updates": 20
+      },
+      "Catalan_states_enumerated": 5,
+      "successor_calls": 5,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "length": 4,
+        "sweep_evaluations": 9,
+        "elapsed_seconds": 4.056986654177308e-06
+      }
+    },
+    {
+      "width": 6,
+      "construction": "even_contraction",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 13,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 23,
+        "point": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "work": {
+          "ring_products": 2943,
+          "coefficient_products": 5298,
+          "ring_inversions": 50,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 23,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1058,
+        "dual_entry_updates": 496
+      },
+      "Catalan_states_enumerated": 42,
+      "successor_calls": 23,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 14,
+        "epsilon": 1,
+        "pulses": 23,
+        "length": 6,
+        "sweep_evaluations": 21,
+        "elapsed_seconds": 1.669200719334185e-05
+      }
+    },
+    {
+      "width": 8,
+      "construction": "even_contraction",
+      "status": "complete",
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 29,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 109,
+        "point": [
+          2,
+          1,
+          3,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "work": {
+          "ring_products": 45323,
+          "coefficient_products": 85015,
+          "ring_inversions": 222,
+          "extension_degree": 8,
+          "five_adic_precision": 3,
+          "element_bits_bound": 56
+        }
+      },
+      "matrix_work": {
+        "input_permutation_states": 109,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 23762,
+        "dual_entry_updates": 11510
+      },
+      "Catalan_states_enumerated": 429,
+      "successor_calls": 109,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 30,
+        "epsilon": 0,
+        "pulses": 23,
+        "length": 8,
+        "sweep_evaluations": 45,
+        "elapsed_seconds": 2.293300349265337e-05
+      }
+    },
+    {
+      "width": 10,
+      "construction": "even_contraction",
+      "status": "explicit_matrix_cap",
+      "required_matrix_states": 545,
+      "matrix_state_cap": 128,
+      "Catalan_states_enumerated": 0
+    }
+  ],
+  "supplied_large_factorizations": [
+    {
+      "type": "supplied factorization arithmetic control, not a Snaperz constructor",
+      "cycle_factors": [
+        [
+          11529215046068469765,
+          -1,
+          1
+        ],
+        [
+          2,
+          1,
+          1208925819614629174706176
+        ],
+        [
+          4,
+          -1,
+          7
+        ]
+      ],
+      "common_zero_order_at_one": 1208925819614629174706176,
+      "states_or_phases_expanded": 0,
+      "oracle_calls": 1,
+      "known_odd_length": 11529215046068469765,
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 11529215046068469765,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 2417863168444304417882145,
+        "point": [
+          2,
+          2,
+          1,
+          2,
+          3,
+          4,
+          4,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          4,
+          0,
+          4,
+          2,
+          3,
+          3,
+          0,
+          1,
+          2,
+          1,
+          4,
+          2,
+          0,
+          2,
+          0,
+          4,
+          4,
+          2,
+          1,
+          4,
+          3,
+          0,
+          1,
+          0,
+          2,
+          1,
+          2,
+          0,
+          0,
+          4,
+          1,
+          1,
+          2,
+          3,
+          4,
+          4,
+          3,
+          0,
+          0,
+          4,
+          4,
+          4,
+          3,
+          0,
+          3,
+          1,
+          4,
+          2,
+          3,
+          3,
+          0
+        ],
+        "work": {
+          "ring_products": 1864,
+          "coefficient_products": 5941737,
+          "ring_inversions": 4,
+          "extension_degree": 64,
+          "five_adic_precision": 35,
+          "element_bits_bound": 5248
+        }
+      }
+    },
+    {
+      "type": "supplied factorization arithmetic control, not a Snaperz constructor",
+      "cycle_factors": [
+        [
+          11529215046068469765,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1208925819614629174706176
+        ],
+        [
+          4,
+          -1,
+          7
+        ]
+      ],
+      "common_zero_order_at_one": 1208925819614629174706176,
+      "states_or_phases_expanded": 0,
+      "oracle_calls": 1,
+      "known_odd_length": 11529215046068469765,
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 11529215046068469765,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 2417863168444304417882145,
+        "point": [
+          2,
+          2,
+          1,
+          2,
+          3,
+          4,
+          4,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          4,
+          0,
+          4,
+          2,
+          3,
+          3,
+          0,
+          1,
+          2,
+          1,
+          4,
+          2,
+          0,
+          2,
+          0,
+          4,
+          4,
+          2,
+          1,
+          4,
+          3,
+          0,
+          1,
+          0,
+          2,
+          1,
+          2,
+          0,
+          0,
+          4,
+          1,
+          1,
+          2,
+          3,
+          4,
+          4,
+          3,
+          0,
+          0,
+          4,
+          4,
+          4,
+          3,
+          0,
+          3,
+          1,
+          4,
+          2,
+          3,
+          3,
+          0
+        ],
+        "work": {
+          "ring_products": 1864,
+          "coefficient_products": 5932991,
+          "ring_inversions": 4,
+          "extension_degree": 64,
+          "five_adic_precision": 35,
+          "element_bits_bound": 5248
+        }
+      }
+    }
+  ],
+  "arbitrary_signed_permutations": [
+    {
+      "permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_signs": [
+        1,
+        1,
+        -1,
+        1
+      ],
+      "root": 2,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 7,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 98,
+        "dual_entry_updates": 22
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 7,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 550,
+          "coefficient_products": 3448,
+          "ring_inversions": 18,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        3,
+        5,
+        8,
+        10,
+        1,
+        7,
+        0,
+        9,
+        2,
+        4,
+        6
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "root": 3,
+      "independent_root_edges_followed": 4,
+      "matrix_work": {
+        "input_permutation_states": 21,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 882,
+        "dual_entry_updates": 408
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 7,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 21,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2558,
+          "coefficient_products": 4764,
+          "ring_inversions": 46,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        0,
+        1
+      ],
+      "edge_signs": [
+        1,
+        1
+      ],
+      "root": 1,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 3,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 18,
+        "dual_entry_updates": 4
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 3,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 248,
+          "coefficient_products": 1793,
+          "ring_inversions": 10,
+          "extension_degree": 4,
+          "five_adic_precision": 1,
+          "element_bits_bound": 12
+        }
+      }
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "edge_signs": [
+        1,
+        1,
+        -1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 2,
+      "matrix_work": {
+        "input_permutation_states": 5,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 50,
+        "dual_entry_updates": 16
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 3,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 5,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 426,
+          "coefficient_products": 2353,
+          "ring_inversions": 14,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        8,
+        3,
+        10,
+        0,
+        6,
+        7,
+        4,
+        13,
+        14,
+        9,
+        11,
+        2,
+        12,
+        1,
+        5
+      ],
+      "edge_signs": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 8,
+      "matrix_work": {
+        "input_permutation_states": 29,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1682,
+        "dual_entry_updates": 740
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 15,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 29,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 4148,
+          "coefficient_products": 7252,
+          "ring_inversions": 62,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        5,
+        3,
+        6,
+        4,
+        0
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "root": 5,
+      "independent_root_edges_followed": 5,
+      "matrix_work": {
+        "input_permutation_states": 13,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 338,
+        "dual_entry_updates": 128
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 9,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 13,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 1238,
+          "coefficient_products": 3794,
+          "ring_inversions": 30,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        0,
+        6,
+        4,
+        5,
+        3,
+        2,
+        1,
+        7
+      ],
+      "edge_signs": [
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "root": 5,
+      "independent_root_edges_followed": 4,
+      "matrix_work": {
+        "input_permutation_states": 15,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 450,
+        "dual_entry_updates": 172
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 7,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 15,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 1484,
+          "coefficient_products": 4650,
+          "ring_inversions": 34,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        7,
+        6,
+        8,
+        11,
+        9,
+        0,
+        4,
+        5,
+        12,
+        10,
+        2,
+        3,
+        1,
+        13
+      ],
+      "edge_signs": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 3,
+      "matrix_work": {
+        "input_permutation_states": 27,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1458,
+        "dual_entry_updates": 666
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 5,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 27,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 3801,
+          "coefficient_products": 6524,
+          "ring_inversions": 58,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        11,
+        2,
+        4,
+        3,
+        1,
+        12,
+        15,
+        5,
+        6,
+        13,
+        10,
+        7,
+        14,
+        8,
+        0,
+        9
+      ],
+      "edge_signs": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "root": 8,
+      "independent_root_edges_followed": 5,
+      "matrix_work": {
+        "input_permutation_states": 31,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1922,
+        "dual_entry_updates": 818
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 9,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 31,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 4508,
+          "coefficient_products": 7670,
+          "ring_inversions": 66,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        7,
+        9,
+        1,
+        3,
+        6,
+        4,
+        10,
+        5,
+        2,
+        0,
+        11,
+        8
+      ],
+      "edge_signs": [
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "root": 2,
+      "independent_root_edges_followed": 11,
+      "matrix_work": {
+        "input_permutation_states": 23,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1058,
+        "dual_entry_updates": 474
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 21,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 23,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2884,
+          "coefficient_products": 4634,
+          "ring_inversions": 50,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        1,
+        0
+      ],
+      "edge_signs": [
+        -1,
+        -1
+      ],
+      "root": 1,
+      "independent_root_edges_followed": 2,
+      "matrix_work": {
+        "input_permutation_states": 3,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 18,
+        "dual_entry_updates": 6
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 3,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 3,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 262,
+          "coefficient_products": 1471,
+          "ring_inversions": 10,
+          "extension_degree": 4,
+          "five_adic_precision": 1,
+          "element_bits_bound": 12
+        }
+      }
+    },
+    {
+      "permutation": [
+        13,
+        6,
+        2,
+        7,
+        5,
+        4,
+        3,
+        1,
+        11,
+        0,
+        8,
+        10,
+        12,
+        9
+      ],
+      "edge_signs": [
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "root": 9,
+      "independent_root_edges_followed": 3,
+      "matrix_work": {
+        "input_permutation_states": 27,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1458,
+        "dual_entry_updates": 596
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 5,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 27,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 3579,
+          "coefficient_products": 7530,
+          "ring_inversions": 58,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        2,
+        6,
+        14,
+        5,
+        0,
+        13,
+        12,
+        4,
+        7,
+        1,
+        11,
+        9,
+        8,
+        10,
+        15,
+        3
+      ],
+      "edge_signs": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "root": 4,
+      "independent_root_edges_followed": 16,
+      "matrix_work": {
+        "input_permutation_states": 31,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1922,
+        "dual_entry_updates": 930
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 31,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 31,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 4872,
+          "coefficient_products": 5558,
+          "ring_inversions": 66,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        0
+      ],
+      "edge_signs": [
+        -1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 1,
+        "matrices_constructed": 3,
+        "matrix_entries_constructed": 3,
+        "dual_entry_updates": 0
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": -1,
+        "attempts": 2,
+        "determinant_pairs_requested": 2,
+        "bound": 1,
+        "point": [
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 85,
+          "coefficient_products": 254,
+          "ring_inversions": 6,
+          "extension_degree": 2,
+          "five_adic_precision": 1,
+          "element_bits_bound": 6
+        }
+      }
+    },
+    {
+      "permutation": [
+        3,
+        7,
+        0,
+        1,
+        4,
+        10,
+        8,
+        6,
+        9,
+        12,
+        2,
+        11,
+        5
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "root": 4,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 25,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1250,
+        "dual_entry_updates": 564
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 25,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 3370,
+          "coefficient_products": 5533,
+          "ring_inversions": 54,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        2,
+        12,
+        9,
+        3,
+        1,
+        11,
+        5,
+        8,
+        0,
+        4,
+        7,
+        10,
+        6
+      ],
+      "edge_signs": [
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "root": 6,
+      "independent_root_edges_followed": 12,
+      "matrix_work": {
+        "input_permutation_states": 25,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1250,
+        "dual_entry_updates": 566
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 23,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 25,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 3389,
+          "coefficient_products": 5423,
+          "ring_inversions": 54,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        0,
+        1
+      ],
+      "edge_signs": [
+        1,
+        -1
+      ],
+      "root": 1,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 3,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 18,
+        "dual_entry_updates": 4
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 3,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 248,
+          "coefficient_products": 1807,
+          "ring_inversions": 10,
+          "extension_degree": 4,
+          "five_adic_precision": 1,
+          "element_bits_bound": 12
+        }
+      }
+    },
+    {
+      "permutation": [
+        10,
+        13,
+        8,
+        14,
+        0,
+        11,
+        6,
+        12,
+        1,
+        4,
+        3,
+        7,
+        5,
+        2,
+        9
+      ],
+      "edge_signs": [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "root": 14,
+      "independent_root_edges_followed": 6,
+      "matrix_work": {
+        "input_permutation_states": 29,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1682,
+        "dual_entry_updates": 774
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 11,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 29,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 4255,
+          "coefficient_products": 6865,
+          "ring_inversions": 62,
+          "extension_degree": 4,
+          "five_adic_precision": 3,
+          "element_bits_bound": 28
+        }
+      }
+    },
+    {
+      "permutation": [
+        3,
+        7,
+        5,
+        4,
+        9,
+        8,
+        6,
+        1,
+        2,
+        0
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "root": 7,
+      "independent_root_edges_followed": 2,
+      "matrix_work": {
+        "input_permutation_states": 19,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 722,
+        "dual_entry_updates": 320
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 3,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 19,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2166,
+          "coefficient_products": 4719,
+          "ring_inversions": 42,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        0,
+        8,
+        3,
+        9,
+        2,
+        5,
+        7,
+        4,
+        1,
+        6
+      ],
+      "edge_signs": [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 19,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 722,
+        "dual_entry_updates": 286
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 19,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2062,
+          "coefficient_products": 4921,
+          "ring_inversions": 42,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        0
+      ],
+      "edge_signs": [
+        1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 1,
+        "matrices_constructed": 4,
+        "matrix_entries_constructed": 4,
+        "dual_entry_updates": 0
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": 1,
+        "attempts": 2,
+        "determinant_pairs_requested": 2,
+        "bound": 1,
+        "point": [
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 102,
+          "coefficient_products": 247,
+          "ring_inversions": 7,
+          "extension_degree": 2,
+          "five_adic_precision": 1,
+          "element_bits_bound": 6
+        }
+      }
+    },
+    {
+      "permutation": [
+        7,
+        6,
+        1,
+        3,
+        4,
+        0,
+        5,
+        2
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "root": 7,
+      "independent_root_edges_followed": 6,
+      "matrix_work": {
+        "input_permutation_states": 15,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 450,
+        "dual_entry_updates": 186
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 11,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 15,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 1533,
+          "coefficient_products": 4108,
+          "ring_inversions": 34,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        0
+      ],
+      "edge_signs": [
+        -1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 1,
+      "matrix_work": {
+        "input_permutation_states": 1,
+        "matrices_constructed": 3,
+        "matrix_entries_constructed": 3,
+        "dual_entry_updates": 0
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 1,
+        "cycle_sign": -1,
+        "attempts": 2,
+        "determinant_pairs_requested": 2,
+        "bound": 1,
+        "point": [
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 85,
+          "coefficient_products": 254,
+          "ring_inversions": 6,
+          "extension_degree": 2,
+          "five_adic_precision": 1,
+          "element_bits_bound": 6
+        }
+      }
+    },
+    {
+      "permutation": [
+        0,
+        6,
+        5,
+        1,
+        3,
+        2,
+        4
+      ],
+      "edge_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "independent_root_edges_followed": 4,
+      "matrix_work": {
+        "input_permutation_states": 13,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 338,
+        "dual_entry_updates": 130
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 7,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 13,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 1244,
+          "coefficient_products": 3924,
+          "ring_inversions": 30,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        9,
+        7,
+        3,
+        4,
+        1,
+        2,
+        5,
+        0,
+        6,
+        8
+      ],
+      "edge_signs": [
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "root": 6,
+      "independent_root_edges_followed": 10,
+      "matrix_work": {
+        "input_permutation_states": 19,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 722,
+        "dual_entry_updates": 342
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 19,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 19,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2254,
+          "coefficient_products": 3737,
+          "ring_inversions": 42,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        1
+      ],
+      "edge_signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "root": 1,
+      "independent_root_edges_followed": 2,
+      "matrix_work": {
+        "input_permutation_states": 5,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 50,
+        "dual_entry_updates": 14
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 3,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 5,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 420,
+          "coefficient_products": 2393,
+          "ring_inversions": 14,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        3,
+        7,
+        8,
+        0,
+        9,
+        6,
+        10,
+        11,
+        1,
+        4,
+        5,
+        2
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "root": 3,
+      "independent_root_edges_followed": 2,
+      "matrix_work": {
+        "input_permutation_states": 23,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 1058,
+        "dual_entry_updates": 462
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 3,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 23,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2832,
+          "coefficient_products": 5369,
+          "ring_inversions": 50,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        2,
+        4,
+        5,
+        8,
+        7,
+        6,
+        3,
+        1,
+        0
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "root": 6,
+      "independent_root_edges_followed": 6,
+      "matrix_work": {
+        "input_permutation_states": 17,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 578,
+        "dual_entry_updates": 268
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 11,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 17,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 1905,
+          "coefficient_products": 3882,
+          "ring_inversions": 38,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        9,
+        6,
+        1,
+        7,
+        10,
+        2,
+        8,
+        3,
+        4,
+        5,
+        0
+      ],
+      "edge_signs": [
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "root": 3,
+      "independent_root_edges_followed": 2,
+      "matrix_work": {
+        "input_permutation_states": 21,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 882,
+        "dual_entry_updates": 408
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 3,
+        "cycle_sign": -1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 21,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2562,
+          "coefficient_products": 4153,
+          "ring_inversions": 46,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        5,
+        7,
+        8,
+        2,
+        4,
+        9,
+        6,
+        1
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "root": 3,
+      "independent_root_edges_followed": 5,
+      "matrix_work": {
+        "input_permutation_states": 19,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 722,
+        "dual_entry_updates": 322
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 9,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 19,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 2180,
+          "coefficient_products": 4397,
+          "ring_inversions": 42,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        5,
+        2,
+        0,
+        4
+      ],
+      "edge_signs": [
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "root": 0,
+      "independent_root_edges_followed": 6,
+      "matrix_work": {
+        "input_permutation_states": 11,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 242,
+        "dual_entry_updates": 110
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 11,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 11,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 1077,
+          "coefficient_products": 2726,
+          "ring_inversions": 26,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    },
+    {
+      "permutation": [
+        5,
+        3,
+        6,
+        0,
+        1,
+        2,
+        4
+      ],
+      "edge_signs": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "root": 5,
+      "independent_root_edges_followed": 7,
+      "matrix_work": {
+        "input_permutation_states": 13,
+        "matrices_constructed": 2,
+        "matrix_entries_constructed": 338,
+        "dual_entry_updates": 156
+      },
+      "readout": {
+        "status": "extracted_under_identity",
+        "odd_cycle_length": 13,
+        "cycle_sign": 1,
+        "attempts": 1,
+        "determinant_pairs_requested": 1,
+        "bound": 13,
+        "point": [
+          4,
+          0,
+          2,
+          1
+        ],
+        "work": {
+          "ring_products": 1335,
+          "coefficient_products": 1956,
+          "ring_inversions": 30,
+          "extension_degree": 4,
+          "five_adic_precision": 2,
+          "element_bits_bound": 20
+        }
+      }
+    }
+  ],
+  "next_deletion_fibres": [
+    {
+      "reduced_width": 3,
+      "distinct_children": 3,
+      "projected_width": 2,
+      "orbit_sweeps": 0,
+      "scope": "full contracted sector, not a canonical-only fibre claim"
+    },
+    {
+      "reduced_width": 5,
+      "distinct_children": 5,
+      "projected_width": 4,
+      "orbit_sweeps": 0,
+      "scope": "full contracted sector, not a canonical-only fibre claim"
+    },
+    {
+      "reduced_width": 7,
+      "distinct_children": 7,
+      "projected_width": 6,
+      "orbit_sweeps": 0,
+      "scope": "full contracted sector, not a canonical-only fibre claim"
+    },
+    {
+      "reduced_width": 31,
+      "distinct_children": 31,
+      "projected_width": 30,
+      "orbit_sweeps": 0,
+      "scope": "full contracted sector, not a canonical-only fibre claim"
+    },
+    {
+      "reduced_width": 101,
+      "distinct_children": 101,
+      "projected_width": 100,
+      "orbit_sweeps": 0,
+      "scope": "full contracted sector, not a canonical-only fibre claim"
+    },
+    {
+      "reduced_width": 1001,
+      "distinct_children": 1001,
+      "projected_width": 1000,
+      "orbit_sweeps": 0,
+      "scope": "full contracted sector, not a canonical-only fibre claim"
+    }
+  ],
+  "limitations": [
+    "The readout is conditional on the proved determinant identity.",
+    "Explicit matrix controls enumerate their state domains.",
+    "Large-factor controls are supplied algebraic programs, not discovered Snaperz periods.",
+    "No efficient implicit determinant evaluator or recursively closed return family is supplied."
+  ],
+  "source_sha256": {
+    "modular_determinant_readout.py": "42188afb193ac4ceabba55bd916d69664d250ff874cd872571e740297c8284cf",
+    "modular_determinant_audit.py": "ac6f98d6565c5d3663eb9ca1bb109e65262185926a1b1c22cc81e7cbe79bc104",
+    "test_modular_determinant_readout.py": "1e565029a888be4905aee3938f6c42ca18514dbf26dd2a158276ead62fe6732b",
+    "even_peak_contraction.py": "da55a4e73b5e904e757e8d8b6881f0948673dc56a9935b8903b7e9f82eba735f",
+    "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",
+    "mass_prefix.py": "dd2111a13305008a6d0fdb008b08080e3642925ae05554c62975825d7588dc94",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}

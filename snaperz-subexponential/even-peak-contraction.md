@@ -108,6 +108,20 @@ is part of the theorem. Nor is a further deletion uniquely invertible:
 already D_5 has fibres of sizes one through five over C_4. A next
 reduction must preserve that additional information.
 
+In fact the root fibre grows at every width. For each odd m>=3, all m
+ordinary ECO children of R_(m-1) lie in D_m: R_m itself, and
+
+    y_j=(m-1, 0^(j-1), 1, 0^(m-j-1)),  1<=j<=m-1.
+
+For even j, L(y_j) has the staggered pair (0,2); for odd j it has
+the staggered pair (1,1). Its head m-1 is even and all other pairs
+are zero, so it lies in S_1. The root's retained lift lies in S_0.
+All these states project to R_(m-1), and they exhaust that ECO fibre.
+Thus a full-domain next reduction using this same deletion and an
+explicit mode set needs at least m modes. An integer fibre coordinate
+uses only O(log m) bits, so this is not a lower bound against arithmetic
+controllers or a statement that the canonical cycle visits every child.
+
 ## 3. A signed determinant ratio isolates the canonical cycle
 
 All A_n cycles in S have even length because the two sectors alternate.
@@ -150,6 +164,16 @@ may be enormous even though their ratio is small. Explicit matrix
 construction or a full cycle catalogue would retain the original cost.
 An algebraic continuation must exploit the controlled local rule (1)
 and cancel the common factors without materializing either determinant.
+
+The [bounded-precision follow-up](modular-determinant-readout.md) now
+separates that missing evaluator from the readout. A generic two-phase
+construction gives the same cancellation for any signed permutation;
+its ratio is equivalent by a fractional-linear transformation to the
+root resolvent. Thus cancellation alone is not evidence of special
+integrable structure. Conversely, the final count and sign can be
+extracted using values and first derivatives in an explicit finite ring
+with O(n^2)-bit elements. There is no need to compute the potentially
+huge leading Taylor coefficients discussed above.
 
 ## 4. Why a complete lower-cycle atlas is not the next constructor
 

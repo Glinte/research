@@ -155,3 +155,51 @@ elimination on an explicitly built matrix is exponential in n. Equations
 escape from root-return computation. The useful gain is the removal of
 a separate precision and output-size obstacle, not a solved determinant
 or a proved subexponential counting algorithm.
+
+## 5. Implementation and checked controls
+
+`modular_determinant_readout.py` implements the explicit extension ring,
+Newton inverse lifting, dual-number evaluation, the two-phase root
+contraction, and (4). Its reference matrix evaluator charges every
+allocated matrix entry and elimination update, and refuses matrices
+larger than its explicit cap. The readout reports extraction **under
+the supplied identity**, not certification of a sampled oracle.
+
+The audit `modular_determinant_audit.py` contains:
+
+* Eight complete Snaperz matrix controls: the all-width construction at
+  n=2,3,4,5, and the even contraction at n=2,4,6,8. Physical period and
+  midpoint counters independently agree with every output. The next
+  cases n=6 and even n=10 are refused before enumeration by the 128-state
+  explicit-matrix cap.
+* Thirty-two arbitrary signed permutations with separately followed
+  root cycles, checking the generic construction rather than assuming
+  that Snaperz supplies a special cancellation property.
+* Two supplied factorizations with odd length
+  11529215046068469765 and opposite signs, each multiplied by
+  (1-z^2)^(2^80) and seven negative four-cycle factors. Both are decoded
+  in one determinant-pair evaluation, with at most 5,248 bits per ring
+  element (twice that per dual number). No phases or Taylor coefficients
+  are expanded. These supplied polynomial programs test arithmetic
+  compression; their odd length is not discovered from a Snaperz input.
+* Explicit full-domain root fibres at reduced widths through 1001,
+  confirming the next deletion's growing integer coordinate without
+  executing any orbit.
+
+Twenty focused tests also check the Schur identities in both value and
+derivative by actual matrix elimination; inverses over residue fields
+and lifted rings; periods divisible by five; singular-point rejection;
+and resource caps. At z=2 modulo 25, lengths 1 and 21 have the same
+ratio value but different derivatives, and (4) correctly separates them.
+
+Reproduce with:
+
+```sh
+python modular_determinant_audit.py
+python -m unittest test_modular_determinant_readout test_even_peak_contraction
+```
+
+The saved artifact is `results/modular-determinant-readout.json`, with
+eight implementation and test source hashes. Fixed random seeds make
+the finite experiments reproducible; the probability bound in section
+3 concerns independent uniform choices of evaluation points.
