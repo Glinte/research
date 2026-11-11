@@ -15,6 +15,19 @@ synthesis, and re-verification are implemented and polynomial in the
 total feature encoding. A uniformly feasible family of subexponential
 encoding size remains missing.
 
+The [weighted-return extension](weighted-return-scores.md) contracts
+these certificates directly onto a section. For duration t, the clock
+residual is H(Fy)-H(y)-t*s(y), and its squared loss is divided by t.
+This equals the minimum physical loss over all intermediate clocks.
+Dyadic divisors preserve soundness within a factor of two and control
+rational denominators. In the sixteen-zero section, every physical
+cycle lasts at least 467, allowing the robust clock budget 4203/16;
+Booleanity and invariance budgets remain global and unchanged.
+An exact finite-table solver and 31 focused tests verify this route.
+Simple coordinate features pass at physical widths 17--20 but fail
+the exact-invariant certificate at 21 and 22. Compact feature construction
+and weighted return-correlation aggregation remain open.
+
 The [uniform invertible-score theorem](uniform-invertible-score-obstruction.md)
 now restricts one natural global architecture. Fixed invertible letter
 matrices with any fixed polynomial readout cannot give a nonconstant

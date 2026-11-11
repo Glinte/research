@@ -29,6 +29,36 @@ small score-parameter bound or general real-feasibility solver. Such a
 family is still unknown. Exact invariance is the additional requirement
 compared with the fully approximate route below.
 
+The [weighted-return score theorem](weighted-return-scores.md) now gives
+a precise section-based version of both certificates. Optimize
+sum_(y!=r) (H(Fy)-H(y)-t(y)s(y))^2/t(y), the exact contracted physical
+clock loss. Invariant scores with root value one and loss below one
+recover elapsed and terminal counts by flooring weighted second moments.
+Nearly Boolean scores can instead use the robust certificate with the
+proved physical foreign-cycle lower bound 467 on the sixteen-zero
+section. Its clock budget is 4203/16; the total score-error budgets are
+unchanged. Dyadic duration divisors lose less than a factor of two while
+keeping controlled denominators for binary-encoded durations.
+
+This supplies a new aggregation target, not a subexponential constructor.
+The exact finite-table solver explicitly pays for every section state.
+Coordinate-indicator score/clock spans succeed at physical widths 17--20
+and are excluded for the exact-invariant certificate at 21 and 22.
+The audit checks all 196 section states through residual width six and
+91,764 physical excursion sweeps, with independent period/parity controls.
+At width 48, retained block words 001, 010, 011 have foreign physical
+periods 869024, 452502, 231724, all longer than the canonical 115198.
+Following each surviving candidate's cycle is therefore not automatically
+a cheap rejection strategy; these are finite controls, not growth bounds.
+
+For learned or approximate features, prioritize compact weighted moments
+and return correlations that can be certified globally. Sample accuracy
+and independent-looking rejection rates do not bound these total losses.
+The specific next construction problem is an ordered feature family
+whose return correlations can be aggregated without listing C_(n-16),
+and whose optimized losses meet one of the two certificates. The present
+results do not supply that family or justify extrapolating a finite fit.
+
 Uniform global feature discovery has a new
 [invertibility obstruction](uniform-invertible-score-obstruction.md).
 A fixed pair of invertible letter matrices with any fixed polynomial
