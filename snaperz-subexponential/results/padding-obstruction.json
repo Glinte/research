@@ -1,0 +1,29 @@
+{
+  "scope": "local padding obstruction; no canonical period computed",
+  "prefix_mass_checks": 4081,
+  "cone_comparisons": 195,
+  "correction_identity_checks": 2304,
+  "q": 435,
+  "stable_head": 2,
+  "stability_threshold_width": 436,
+  "triangular_certificate_gate_evaluations": 94830,
+  "maximum_possible_direct_padding": 1,
+  "literal_family_root_checks": [
+    {
+      "width": 436,
+      "head": 2
+    },
+    {
+      "width": 437,
+      "head": 2
+    },
+    {
+      "width": 512,
+      "head": 2
+    },
+    {
+      "width": 1024,
+      "head": 2
+    }
+  ]
+}

@@ -302,13 +302,82 @@ and the embedding. Replacing the sign of \(q\) alone is unjustified.
 The original canonical family \(F_{31,435}\) remains on the unresolved
 side of this calculation.
 
+## 5. Direct positive-power padding is obstructed
+
+The continuation on 6 November 2026 checks the simplest way to transfer
+the successful inverse-power embedding to the canonical positive powers.
+It fails uniformly, even allowing an arbitrary reduced map.
+
+Let S_k(x) be the mass in the first k coordinates. One forward sweep
+satisfies S_k(Ax) <= S_(min(n,k+1))(x): gates inside the prefix conserve
+its mass, and its only incoming gate can import at most the original
+next coordinate. Subsequent gates cannot change the prefix. Iteration
+therefore gives
+
+    (A_n^q 1^n)_0 <= min(n,q+1),   q >= 0.
+
+Also E_n(R_n)=1^n. Indeed J_n^t(0^n)=(1^t,0^(n-t)) for 0<=t<=n:
+injection followed by a sweep passes one unit along the occupied prefix
+and fills its next zero. P_d never changes the head. Consequently
+
+    (F_(d,q,n) R_n)_0 <= min(n,q+1).
+
+Every state in iota_r(C_(n-r)) has head at least r+1, and this image
+contains R_n. Thus if r>q, the image is not invariant under F_(d,q,n).
+No identity F_(d,q,n) iota_r = iota_r H is possible for any self-map H
+of the smaller Catalan domain. This is a one-step invariance obstruction,
+not a lower bound for arbitrary algorithms or first-return maps.
+
+For the actual canonical family the conclusion is substantially stronger.
+The first k output coordinates of a sweep depend only on the first k+1
+input coordinates. Hence (A_n^q 1^n)_0 is independent of n once n>=q+1.
+An exact triangular gate calculation at q=435 gives head 2, so
+
+    (F_(31,435,n) R_n)_0 = 2,   n >= 436.
+
+Therefore **direct right padding cannot remove even two coordinates**
+from this map at any n>=436. The cutoff refers to the reduced-family
+dimension n; the corresponding physical length is n+16. Removing one
+coordinate is not established by this necessary condition.
+
+The proof of the general bound is mathematical. The stronger numerical
+constant 2 has a finite certificate: 94,830 local gate evaluations in a
+shrinking triangular cone. The [standalone audit](padding_obstruction_audit.py)
+uses an independent gate implementation for that cone and compares it with
+literal full-width family evaluation at four widths. It also checks prefix
+mass inequalities exhaustively on small Catalan domains and cone locality
+for smaller exponents. Run:
+
+    python3 padding_obstruction_audit.py
+
+### An exact way to expose the missing correction
+
+The existing padding proof also gives, with all large-width operators on
+the right evaluated at n=m+r,
+
+    F_(d,q,n) iota_r
+      = (P_(d,n) A_n^(q+r) P_(-d,n)) iota_r F_(d,0,m).
+
+This follows from E_n iota_r=A_n^r iota_r E_m and
+P_(d,n) iota_r=iota_r P_(d,m). It is an algebraic restatement of those
+identities, not another reduction theorem. At q=-r the parenthesized
+correction is the identity. At canonical q=435 it is precisely what
+remains to handle, and the root obstruction shows that it cannot simply
+be absorbed into a map on the same padded image.
+
+A successor must change the embedding or allow excursions outside that
+image, with exact elapsed weights and midpoint access. Explicitly
+iterating the correction along the canonical orbit would retain the old
+counting bottleneck. No small closed representation for it is known.
+
 ## What to keep playing with
 
 Two observations seem worth following within an exploratory scope:
 
 - The padding identity is an explicit example of the required mechanism:
   a large amount of formal evolution cancels before evaluation, and the
-  remaining dimension can become sublinear. Search for other embeddings
+  remaining dimension can become sublinear. The direct positive-power
+  transfer is now excluded above. Search for other embeddings
   that allow such cancellation in a map containing the actual canonical
   problem. The failed parameter reflection is a concrete constraint.
 - The finite direction atlas suggests substantial structure in the
