@@ -3,6 +3,7 @@ import unittest
 
 from arithmetic_return_family import inverse_sweep
 from canonical_period_bounds import elementary_lower, prefix_bounds
+from eroding_prefix import ErasureClassifier
 from prefix_flow_shortcut import (build_shortcut, root, shortcut_parameters,
                                  small_root_period, verify_shortcut)
 from snaperz import reference_count, sweep
@@ -27,7 +28,7 @@ class PrefixFlowTests(unittest.TestCase):
                 cert = build_shortcut(n, k)
                 verify_shortcut(cert)
                 self.assertGreaterEqual(actual, cert['true_period_lower_bound'])
-                if cert['strictly_below_true_period']:
+                if cert['certified_shorter_by_elementary_bound']:
                     self.assertLess(cert['abstract_walk_length'], actual)
                 if k == n-1:
                     self.assertEqual(cert['abstract_walk_length'], actual)
@@ -49,7 +50,7 @@ class PrefixFlowTests(unittest.TestCase):
             period = small_root_period(k+1)
             n = max(k+2, period-k+2)
             cert = build_shortcut(n, k)
-            self.assertTrue(cert['strictly_below_true_period'])
+            self.assertTrue(cert['certified_shorter_by_elementary_bound'])
             self.assertEqual(cert['abstract_walk_length'], 2*n-3
                              if n == period-k+2 else n+period-k-1)
             self.assertGreater(verify_shortcut(cert)['full_state_seams'], 0)
@@ -62,6 +63,15 @@ class PrefixFlowTests(unittest.TestCase):
         self.assertEqual(cert['abstract_walk_length'], 35)
         self.assertEqual(reference_count(13)['period'], 129)
         self.assertLess(prefix_bounds(13, 11)['abstract_shortest_return'], 129)
+
+    def test_all_small_edge_witnesses_are_independently_erodible(self):
+        classifier = ErasureClassifier()
+        for n in range(3, 11):
+            for k in range(1, n-1):
+                cert = build_shortcut(n, k)
+                for row in cert['edges']:
+                    self.assertEqual(classifier.classify(row['before'])[0], 0)
+                    self.assertEqual(classifier.classify(row['after'])[0], 0)
 
     def test_stronger_elementary_bound_and_corrupted_edge(self):
         for n in range(1, 31):

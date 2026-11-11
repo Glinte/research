@@ -36,7 +36,7 @@ def shortcut_parameters(n, k, small_period):
             'middle_sweeps': small_period-2*k,
             'abstract_walk_length': clock,
             'true_period_lower_bound': 2*n-2,
-            'strictly_below_true_period': clock < 2*n-2,
+            'certified_shorter_by_elementary_bound': clock < 2*n-2,
             'first_width_certified_spurious': max(k+2, small_period-k+2)}
 
 
@@ -137,7 +137,7 @@ def verify_shortcut(certificate):
         raise ValueError('walk must close and have exactly one root departure')
     if seams != certificate['full_state_seams']:
         raise ValueError('incorrect physical-seam record')
-    if expected['strictly_below_true_period'] and not seams:
+    if expected['certified_shorter_by_elementary_bound'] and not seams:
         raise AssertionError('a certified short walk cannot be a physical root lap')
     return {'edge_replays': len(rows), 'large_replay_gates': len(rows)*(n-1),
             'small_period_replay_sweeps': period,
