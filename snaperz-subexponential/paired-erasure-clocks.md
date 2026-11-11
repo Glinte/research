@@ -38,6 +38,21 @@ There is also a direct proof of the final parity: immediately before
 emptying, the eroding prefix is (1). The full ordinary state then has
 odd head. Since head parity alternates every sweep, H(x)=x_0 mod 2.
 
+Two all-width consequences cover the standard initial states:
+
+    H(O_n) is odd,   H(R_n)=n (mod 2),                 n>=1.
+
+For even n, O_n lies in S_0, so its erasure time is odd. For m>=1,
+G(O_(2m+1))=G(O_(2m))=(2,0)^m. The odd all-one source deletes at
+the first tick, while the even source does not, giving the exact code
+identity
+
+    C(O_(2m+1))=(1) followed by C(O_(2m)).
+
+They have equal erasure times. The one-cell case is direct. Finally,
+H(R_n)=n-1+H(O_(n-1)) for n>=2, and H(R_1)=1, proving the root parity.
+This does not determine the parity of an odd-width canonical period.
+
 ## 2. A closed paired erasure map
 
 Normalize to S_1 by setting xbar=A^sigma x. If sigma=1, this first
@@ -109,6 +124,51 @@ completion counter starts at R_(2m) in S_1 and stays there at every
 completion. It needs only the paired clock data, while retaining the
 same expensive waiting-time problem in Gamma.
 
+### 3.1 A sharper conditional assembly bound
+
+The closure also improves the earlier 2^n poly(n) assembly bound on this
+domain. Put
+
+    F_k = binom(3k,k)/(2k+1),    F_0=1,
+    alpha=27/4.
+
+After k paired deletions, the remaining eroder is an S_1 state of width
+2(m-k). Until its next deletion, Gamma agrees with the permutation K.
+Its first positive deletion therefore occurs within at most F_(m-k)
+paired steps: otherwise its K cycle would contain no deletion event,
+contradicting erodibility. Thus
+
+    gamma_(k+1) <= F_(m-k)-1.                         (6)
+
+The assembled suffix is in S_1 at width 2k, and its K period P is at
+most F_k. Its ordinary A period is exactly 2P, since A exchanges the
+two disjoint sectors. Paid ordinary-cycle discovery for an even power
+2 gamma uses at most min(2 gamma,4P-2) literal sweeps: both the requested
+power and the remainder after complete periods are even. Consequently
+the existing paired assembler, without a new power oracle, uses at most
+
+    2m^2 + sum_(k=1..m-1) (2k-1)
+              min(2(F_(m-k)-1), 4F_k-2)               (7)
+
+local gates. Here 2m^2 is the exact gate count for the m paired arrivals;
+the first empty-suffix wait has no gates.
+
+The elementary binomial bound F_k<=alpha^k and a geometric sum on either
+side of k=m/2 give
+
+    O(n alpha^floor(n/4)+n^2) local gates,
+    (27/4)^(n/4) poly(n) bit work.                    (8)
+
+The exponential base in physical width is (27/4)^(1/4), approximately
+1.612. All supplied valid clock coordinates have O(n) bits, because (6)
+also gives H(x)<=sigma+2 sum_(j=1..m) F_j. Arithmetic on event times and
+terminal counts therefore adds only polynomial factors.
+
+This is a stricter bound for assembling one completion from a valid
+even-sector deletion code. It neither constructs that code nor bounds
+the number of completion queries in a full canonical count. Arbitrary
+paired arrival schedules remain evaluable, but need not obey (6).
+
 ## 4. Scope and relation to the older even-length reduction
 
 The even sector and its K=A^2 ternary-tree/Fuss–Catalan description are
@@ -130,3 +190,54 @@ even canonical sector, equal heads do not fix the next clock bit:
 a formula for H modulo four, or for the required larger adaptive
 suffix-period residues. A new construction must resolve those remaining
 paired times, not treat the one-bit phase rule as a complete oracle.
+
+## 5. Implementation and independent checks
+
+[paired_erasure_clocks.py](paired_erasure_clocks.py) provides the promised
+erasure-parity query, paired erasure, code conversion, and the weighted
+paired assembler. Sector and Catalan validation take a linear coordinate
+scan; once the promised domain is known, the parity evaluation reads only
+the head. No orbit or erasure trajectory is used for that query.
+
+The paired-code evaluator normalizes the phase and then evaluates two
+ordinary sweeps per Gamma step. It has an explicit paired-step cap and
+returns no erasure clock when the cap is reached. Its completed audit
+records retain both the paired code and the decoded ordinary code for
+comparison. The paired assembler also has a physical-sweep budget and
+charges the cycle discovery used by every suffix power. It records the
+full physical clock, including a possible one-tick normalization offset.
+
+Six new tests cover both sectors, arbitrary supplied pair schedules,
+the scope examples, caps, input validation, and the root/all-one
+corollaries. All 45 tests pass with the preceding six suites. The
+[audit](results/paired-erasure-clocks.json) enumerates 226,386 Catalan
+states at even widths through twelve to obtain the complete sector
+domains. Their 3,544 states include 1,772 staggered states, all checked
+against two independently implemented scalar erasure steps. All 716
+erodible sector states have their full code, clock residues, completion
+endpoint, and terminal count checked. The sector sizes agree with the
+already-known Fuss–Catalan numbers; no new counting formula is inferred.
+
+The small finite-code checks use 27,958 physical paired-code sweeps and
+217,328 gates. Paired assembly adds 13,896 sweeps and 70,560 gates.
+Separate scalar ordinary and erasure references each use 27,958 sweeps,
+with 293,536 and 213,346 gates, respectively. The transition-only checks,
+classifier, and forty root/all-one controls retain separate work ledgers.
+
+Six long controls use the three saved width-50 completion sources and
+their immediate inverse-sweep predecessors. The predecessors cover the
+opposite sector: they add one to every deletion time, preserve the
+normalized paired code, and have the same completion endpoint and
+terminal count. The paired-code construction takes 879,647 physical
+sweeps and 41,457,335 gates; its assemblers use 8,092 sweeps and
+213,812 gates. The three inverse constructors add 147 gates.
+
+Thus the formulas settle the parity coordinates and halve the number of
+event coordinates, while this implementation still replays the erasure
+waiting time. The audit preserves source and input-fixture hashes and
+does not infer a higher-modulus oracle from these results.
+
+```sh
+python -m unittest test_paired_erasure_clocks test_completion_from_code test_erasure_completion_counter test_erasure_marginal_clock test_balanced_prefix_erasures test_all_one_erasure test_eroding_prefix
+python paired_erasure_audit.py results/paired-erasure-clocks.json
+```

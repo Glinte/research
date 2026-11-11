@@ -343,6 +343,22 @@ For parity, certified gap residues modulo twice the adaptive suffix
 periods suffice, together with the final erasure clock. Constructing that
 information without replaying long waits is the remaining target.
 
+The [paired-erasure theorem](paired-erasure-clocks.md) settles the first
+residue bit on every erodible even-sector state: deletions occur in
+adjacent pairs, d_j is congruent to j+x_0 modulo two, and H(x) has the
+head's parity. After phase normalization, G^2 is exactly A^2 followed
+by deletion of a terminal (2,0) when present. This closes erasure and
+the completion assembler inside the known Fuss–Catalan subsystem. It
+also proves H(O_n) odd and H(R_n) congruent to n modulo two at all widths.
+Six new tests and an audit of all 3,544 sector states through width
+twelve, including 716 erodible states, pass. The paired times and their
+higher residues remain uncomputed by this phase rule; the literal
+paired extractor still pays for the waiting time.
+The same closure sharpens the conditional assembly bound on this domain
+to (27/4)^(n/4) poly(n), approximately 1.612^n poly(n), including paid
+suffix-cycle discovery. This remains exponential and excludes code
+construction and the number of queries in a complete counter.
+
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive

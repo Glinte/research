@@ -48,6 +48,43 @@ more information. Look for an actual clock/residue transformation on the
 saved hard inputs. A supplied code, an uncharged period catalogue, or
 another short outer query list does not resolve the remaining long waits.
 
+## Completed residue step: paired erasure on the even sector
+
+The [paired-erasure theorem](paired-erasure-clocks.md) proves
+d_(2i)=d_(2i-1)+1 and d_j=j+x_0 modulo two for every erodible even-sector
+source. In particular H(x)=x_0 modulo two, without trajectory evaluation.
+The phase-normalized two-step erasure map is K=A^2 followed by deletion
+of a terminal (2,0). It closes on the already-known staggered
+Fuss–Catalan domain. Paired completion assembly uses K powers and the
+arrival operation z -> K((2,0)||z), preserving clock and terminal count.
+The closure also sharpens the supplied-code assembly bound to
+(27/4)^(n/4) poly(n), approximately 1.612^n poly(n). After k paired
+deletions, the next gap is below F_(m-k), while the suffix K period is
+at most F_k, where F_j=binom(3j,j)/(2j+1) and n=2m. Discovering those
+periods is included. Constructing the code and the number of completion
+queries remain separate costs.
+
+This computes all the one-bit deletion residues and reduces the code to
+n/2 paired times. It also proves that every all-one erasure time is odd
+and that H(R_n)=n modulo two at every width. The paired times themselves
+remain the hard data: the two canonical width-six states (2,1,1,1,1,0)
+and (2,0,2,0,2,0) have the same head but H=10 and H=8. Do not extend the
+head rule to modulus four or to arbitrary odd-width states.
+
+Six new tests and the complete sector audit through width twelve verify
+the transition identity on 1772 staggered states and the finite code
+and completion claims on all 716 erodible sector states. The old even
+sector and ternary-tree description are not rediscovered claims. K is
+not the ordinary Snaperz map at half the width; its canonical width-four
+physical example has K period three, versus ordinary width-two period
+two. A further reduction must retain the changed map and domain.
+
+Keep the exact parity rule and paired representation. The current
+implementation still performs the same physical erasure sweeps, so a
+next algorithmic result must compute a nontrivial paired clock or higher
+residue without that replay. More parity controls alone are not the
+next milestone.
+
 ## Preceding lead: a synchronized completion cycle
 
 The [completion-cycle theorem](erasure-completion-counter.md) turns the
