@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [erodible head-observation certificates](head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
+The latest [erodible spatial-rank theorem](erodible-power-rank.md) closes
+the erodible-domain escape for exact matrix-product power tables in the
+aligned binary encoding. For
+5r+9<=k<=8r+16 and n>=4r+8+k, the powered relation has spatial rank at
+least 2^r over every field, even when both input and output must satisfy
+c=chi=eta=0. Every cross test lies inside that promise. At dyadic powers
+linear in n, the bound is at least 2^(n/20-3). The proof uses the new
+identity c(x||R_k)=c(x). This excludes a class of explicit power tables,
+not nonlinear evaluation or canonical scalar counting.
+
+The preceding [erodible head-observation certificates](head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
 refute a head-only clock or period decoder even on erodible inputs exactly
 in the sixteen-zero return section. At width 20, equal infinite histories
 in the first sixteen cells and equal erasure horizon coexist with clocks
@@ -20,15 +30,16 @@ completions select different endpoint heads, forcing the machine to
 retain the encoded prefix. This is an explicit-state and streaming-memory
 bound. Supplying the clock first permits a constant-size transducer on
 these short events; ordinary linear-memory evaluation is also inexpensive.
-The known-clock erodible interface and canonical counting remain open.
+The supplied-clock erodible first-deletion interface and canonical counting
+remain open.
 
 The preceding [erodible power-transducer theorem](erodible-power-obstruction.md)
 closes the erodible-domain escape for deterministic power compilation.
 Even with c=chi=eta=0, a universal exact transducer for the largest dyadic
 power k<=n requires at least `2^(n/10-3)` states. Reverse erasure constructs
 the witnesses with two fixed valid completions; arbitrary output delay
-does not avoid the bound. Implicit evaluation, canonical-only rules, and
-spatial linear representations are outside this extension. Its original
+does not avoid the bound. Implicit evaluation and canonical-only rules
+remain outside it; the spatial linear extension is proved above. Its original
 long-wait first-deletion pairs remain finite certificates, but their
 all-width injectivity is no longer needed for the unparameterized
 event-selection obstruction above.

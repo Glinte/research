@@ -28,6 +28,12 @@ with the first-event time supplied, universal spatial linear endpoint
 compilation has exponential rank. Erodible-only and canonical-only
 interfaces remain outside that extension.
 
+The later [erodible fixed-power extension](erodible-power-rank.md) proves
+rank at least 2^r for 5r+9<=k<=8r+16 and n>=4r+8+k, even with both
+input and output erodible and chi=eta=0. Its root-suffix construction
+does not use the earlier guard and does not settle the erodible
+first-deletion endpoint relation.
+
 ## 1. Linear factorization at a spatial cut
 
 Write each aligned binary pair as a prefix pair a followed by a suffix

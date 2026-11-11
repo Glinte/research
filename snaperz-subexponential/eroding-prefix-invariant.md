@@ -88,6 +88,18 @@ A^t(x). At a sufficiently large multiple of the finite A-cycle period,
 G has stabilized at width c and A^t(x)=x. The resulting prefix of x is
 on a cycle with no further deletion, hence is shielded.
 
+The later [root-append identity](erodible-power-rank.md#1-appending-a-root-preserves-the-erasure-core)
+extends append-one closure to every root suffix. With B(x)=A^-1(x||1),
+right-to-left gates give
+
+    A^-j(x||R_k)=B^j(x)||R_(k-j),  0<=j<=k,
+    c(x||R_k)=c(x).
+
+The second equality follows at j=k by inverse-sweep and append-one
+invariance. This preserves a shielded parent's core too; it is not an
+erodibility claim for arbitrary root-suffixed inputs. Arbitrary Catalan
+suffixes do not have this property, as `(1)||(2,1,0)` demonstrates.
+
 ## 4. The erodible domain and a root-period lower bound
 
 Let E_n={x in C_n : c(x)=0}. Across all widths, E is the smallest family
@@ -201,6 +213,10 @@ exact deterministic power tables need exponentially many states even
 inside c=chi=eta=0. The proof allows arbitrary output delays and reaches
 dyadic exponents of linear size. This still does not exclude implicit
 composition or a smaller domain proved sufficient for the actual counter.
+The [spatial linear extension](erodible-power-rank.md) now uses root
+suffixes to prove exponential rank on pairs whose input and output are
+both in the same erodible joint-color domain. Cancellation does not
+avoid that representation bound either.
 
 ## 7. What was checked and what remains
 

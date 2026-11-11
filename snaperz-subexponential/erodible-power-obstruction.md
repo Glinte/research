@@ -24,11 +24,13 @@ invariant erodible domain. This closes the erodible-domain escape
 for the preceding [deterministic power-compilation theorem](binary-sweep-transducer.md).
 It does not bound arbitrary computation time: these powers can be
 evaluated literally in O(n^2) gates. Nor does it establish a bound for a
-canonical-only solver, the first-deletion endpoint map, or a spatial
-linear representation. A separate
+canonical-only solver or the first-deletion endpoint map. The separate
+[erodible spatial-rank theorem](erodible-power-rank.md) now handles
+linear representations of the powered relation using a common root
+completion; the deterministic argument here alone does not imply it. A separate
 [event-selection theorem](erodible-event-obstruction.md) now covers the
 unparameterized first-deletion map on erodible inputs; its supplied-clock
-version and spatial linear representations remain separate questions.
+version and spatial linear first-event representations remain separate questions.
 
 The construction uses erodibility directly, through reverse erasure
 steps. It does not apply the earlier guard and then assume that its

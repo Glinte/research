@@ -7,6 +7,7 @@ from binary_sweep_transducer import decode_composition, encode_catalan
 from cubic_boolean_invariants import second_color
 from erodible_power_rank import append_root_certificate, audit_width, rank_witness
 from eroding_prefix import ErasureClassifier
+from first_deletion_obstruction import literal_event
 from snaperz import states, sweep
 from template_synthesis import prefix_color
 
@@ -26,6 +27,11 @@ class ErodiblePowerRankTests(unittest.TestCase):
         for k in (1, 2, 7):
             source = (1, 2, 1, 0)+(k,)+(0,)*(k-1)
             self.assertEqual(classifier.classify(source)[0], 4)
+        # Core preservation does not supply a simple forward event clock,
+        # even when the appended root is wider than the parent's horizon.
+        parent, k = (1, 2, 0), 7
+        self.assertEqual(classifier.classify(parent), (0, 6))
+        self.assertEqual(literal_event(parent+(k,)+(0,)*(k-1), 500)[0], 306)
 
     def test_independent_complete_powers_and_erodibility(self):
         classifier = ErasureClassifier()

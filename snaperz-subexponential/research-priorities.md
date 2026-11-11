@@ -78,7 +78,21 @@ constant-size transducer on these short-event witnesses, and storing the
 input in linear memory gives inexpensive evaluation. This is not a
 long-wait computation-time lower bound. The general guard theorem still
 has the stronger supplied-clock promise on a larger input domain; no
-known-clock erodible extension or erodible spatial-rank bound follows.
+known-clock erodible first-event extension or first-event spatial-rank
+bound follows. The fixed-power spatial relation is now settled separately.
+
+The [erodible spatial-rank theorem](erodible-power-rank.md) proves rank
+at least 2^r across an aligned binary cut for 5r+9<=k<=8r+16 and
+n>=4r+8+k, over every field, even
+when both inputs and outputs satisfy c=chi=eta=0. Appending a root block
+preserves c: A^-j(x||R_k)=B^j(x)||R_(k-j), where B(x)=A^-1(x||1).
+This gives a common erodible completion that makes every powered output
+have the same binary prefix. All cross-spliced outputs are therefore
+genuine erodible images, producing an identity submatrix. At a dyadic
+power linear in n the rank is at least 2^(n/20-3). Exact small spatial
+linear power tables are now excluded on this domain too. Nonlinear
+implicit evaluation and further proved actual-job restrictions remain
+open; the result does not give a faster first-deletion clock or endpoint.
 
 Retire all-r injectivity of the earlier long-wait normalized pairs as a
 primary target: it would repeat the unparameterized selector obstruction
@@ -236,7 +250,10 @@ The witnesses have polynomial constructors and two common erodible
 completions. Their encoded prefixes have linear erasure time, but no such
 bound is claimed for the completed inputs. The separate event-selection
 theorem above covers the unparameterized erodible first-event map.
-The known-clock event and spatial-rank extensions remain unproved.
+The known-clock erodible event extension remains unproved. The
+[spatial fixed-power extension](erodible-power-rank.md) now uses a common
+root completion and proves an exponential identity-submatrix bound with
+every input and output still erodible.
 
 Stop trying to flatten the binary cascade into a small universal state
 table: repeated squaring already hits exponential size at k=Theta(n).
@@ -244,8 +261,9 @@ The implicit k-layer cascade is small, and its direct evaluation at these
 times is polynomial. A surviving composition proposal must exploit that
 implicit form algebraically, change coordinates, or specialize to a proved
 smaller domain covering the actual jobs. Erodibility and the known colors
-alone do not suffice for small deterministic power tables. These theorems do not bound canonical periods or
-exclude aggregate-only counting. A constant-size one-step machine alone
+alone do not suffice for small deterministic or spatial linear power
+tables. These theorems do not bound canonical periods or exclude
+aggregate-only counting. A constant-size one-step machine alone
 does not provide the long-time mechanism the objective requires.
 
 The [spatial-rank theorem](binary-power-rank.md) also blocks replacing that

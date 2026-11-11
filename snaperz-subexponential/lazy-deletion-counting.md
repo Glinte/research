@@ -202,6 +202,13 @@ clock or ordinary linear state storage escapes the short-event witness.
 It does not show that the actual long waits require exponential
 computation. The desired implicit clock-and-state evaluator remains open.
 
+The [erodible spatial-rank extension](erodible-power-rank.md) also rules
+out exact small matrix-product tables for ordinary powers on the
+erodible joint-color domain. Root suffixes preserve erodibility and
+give an exponential identity submatrix with every cross test valid.
+This strengthens the restriction on compiled power tables; it does not
+bound nonlinear evaluation or compute the saved long waits.
+
 This is a diagnosis and an exact composition implementation, not a general
 lower bound. A better implicit circuit, a new time-jump identity, or a
 different invariant language remains open. No exponential lower bound on
