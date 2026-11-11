@@ -11,10 +11,12 @@ from seven_boundary_outer_transfer import transfer as outer_transfer
 from seven_boundary_three_transfer import transfer as three_transfer
 
 
-def first_return(b, a, c, work=None, *, cap=2048):
+def first_return(b, a, c, work=None, *, cap=2048, thin_lower=8):
     z = checked_word((1, b, 1, a, c, 1))
     if type(cap) is not int or cap < 1:
         raise ValueError('positive operation cap required')
+    if type(thin_lower) is not int or thin_lower not in (2, 8):
+        raise ValueError('thin transfer lower bound must be 2 or 8')
     mass, elapsed, visits, returns = sum(z)+1, 0, 0, 0
     work = Counter() if work is None else work
     for operation in range(cap + 1):
@@ -36,7 +38,7 @@ def first_return(b, a, c, work=None, *, cap=2048):
             visits += 5*repetitions - int(residue <= 1)
             returns += 8*repetitions
             work['wide_jumps'] += 1
-        elif z[0] == z[2] == 1 and z[1] >= 3 and z[3] >= 8 and z[4] == 2 and z[5] >= 2:
+        elif z[0] == z[2] == 1 and z[1] >= 3 and z[3] >= thin_lower and z[4] == 2 and z[5] >= 2:
             repetitions = z[5]-1
             elapsed += repetitions * (mass+8)
             visits += 8*repetitions + int(z[1] == 3)-1

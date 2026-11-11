@@ -132,11 +132,14 @@ def verify_partition(initial, pieces, modulus):
         raise AssertionError('incomplete unbounded residue domain')
 
 
-def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_three=True, use_outer=False):
+def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_three=True, use_outer=False,
+                   thin_lower=8):
     if modulus % 4 or (use_three and modulus % 3):
         raise ValueError('modulus must support all enabled arithmetic divisions')
     if target not in ('Q', 'F9'):
         raise ValueError('unknown target predicate')
+    if type(thin_lower) is not int or thin_lower not in (2, 8):
+        raise ValueError('thin transfer lower bound must be 2 or 8')
     initial = normalize(initial, residues, modulus)
     if initial is None:
         return (), {}
@@ -179,7 +182,7 @@ def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_t
                          (state[3], 2, 2), (state[4], 10, None), (state[5], 12, None))
             else:
                 tests = ((state[0], 1, 1), (state[2], 1, 1), (state[1], low_b, high_b),
-                         (state[3], 2 if kind == 'wide' else 8, None),
+                         (state[3], 2 if kind == 'wide' else thin_lower, None),
                          (state[4], 4 if kind == 'wide' else 2, None if kind == 'wide' else 2),
                          (state[5], 4 if kind == 'wide' else 2, None))
             for domain in rest:
