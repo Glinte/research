@@ -36,6 +36,21 @@ a width-50 canonical/noncanonical pair shares one leaf while both satisfy
 the erodible-suspension promise. New partitions and recursive predicates
 remain open; the obstruction does not apply to all threshold trees.
 
+The broader [boundary-window theorem](boundary-window-obstruction.md)
+now covers arbitrary functions of exact prefix and suffix windows.
+With at least three hidden middle cells, every invariant or exact
+autonomous factor loses all suffix dependence at prefixes of sufficiently
+small surplus. Any invariant set recognized from those windows and
+containing the root has at least C_(n-k) states, where k is the observed
+prefix length. Enumerating that set is exponential when k=o(n). Comparing
+with the certified suspension proves that, for every n>=23, exact
+canonical membership cannot use only the first 11 and last n-14 cells.
+Separately, at width 50, `1^50` and `1^32 || (3,0,0) || 1^15` have opposite
+memberships while both are erodible and in the sixteen-zero suspension.
+They agree in 47 of 50 cells. The all-width theorem uses the full Catalan
+domain; the filtered collision is a finite independently verified result.
+Full ordered recursive predicates and unrestricted counting remain open.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):

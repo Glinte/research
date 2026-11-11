@@ -73,6 +73,19 @@ input/output product calculation. Its first learned candidate fails
 classification on held-out widths, including the saved hard pair. The
 interface is available; an exact canonical predicate is still missing.
 
+The subsequent [boundary-window theorem](boundary-window-obstruction.md)
+rules out any exact canonical predicate using only the first 11 and
+last n-14 occupancies, for every n>=23. More generally, a root-containing
+invariant set recognized from prefix/suffix windows separated by at
+least three cells contains at least C_(n-k) states, where k is the prefix
+width. This obstructs explicit enumeration of that candidate domain for
+k=o(n), independently of learning or model size. The theorem uses the
+full Catalan domain. A separate width-50 canonical/noncanonical pair
+agrees in its first 32 and last 15 cells while both states are erodible
+and in the sixteen-zero suspension; those filters cannot resolve the
+missing information there. Full ordered membership representations
+remain the constructive target.
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact

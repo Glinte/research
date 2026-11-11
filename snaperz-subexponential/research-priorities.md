@@ -94,6 +94,35 @@ closure of this frozen partition. Refined/different partitions and new
 structural predicates remain open; the result does not exclude the
 whole threshold-tree language or provide a period growth lower bound.
 
+The [boundary-window theorem](boundary-window-obstruction.md) goes beyond
+that particular model. For arbitrary exact functions of first k and last
+l cells separated by at least three hidden cells, invariance forces
+suffix independence at every prefix with surplus at most m-2, where m
+is the hidden width. Consequently a root-containing invariant accepted
+domain has at least C_(n-k) states. Explicitly enumerating it remains
+exponential for k=o(n), even when only three cells are hidden. The
+sixteen-zero suspension comparison rules out exact canonical membership
+from the first 11 and last n-14 cells at every n>=23. This needs no
+period-growth assumption and imposes no model-size restriction.
+
+The all-width proof uses the full Catalan domain; a forcing pair with
+erasure cores zero and six prevents silently restricting that proof to
+erodible inputs. The separate width-50 collision is valid after both
+filters: `1^50` is canonical and `1^32 || (3,0,0) || 1^15` is not, although
+both are erodible and enter the sixteen-zero section within 451 sweeps.
+A fresh full root lap checks their memberships independently of the
+section index. Every function of their common first 32 and last 15 cells
+therefore fails on this promised pair.
+
+The next constructive candidate must preserve interior order or prove
+that its replacement coordinates retain the needed information. Favor
+a recursively defined canonical predicate with exact composition and
+state-count rules. Use ML to propose those rules and explicit negative
+pairs to refute them, with the constructor and aggregation costs charged
+from the outset. A faster point test alone still leaves the counting
+problem. The boundary theorem does not exclude full-state threshold
+trees, arithmetic predicates, or different countable embeddings.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof
