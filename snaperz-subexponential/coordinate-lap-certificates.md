@@ -133,6 +133,19 @@ constant terms only improves the success proportion. This is the standard
 [finite-field construction approach](https://doi.org/10.1137/0209024);
 no probable-prime oracle or unverified modulus is needed.
 
+Once an identity's fingerprint is nonzero, a second useful operation is
+available: locate an actual defective time. A substring of an SLP word
+is a concatenation of O(g) existing subwords along its two boundary paths,
+so its normalized fingerprint is computable without expansion. Bisect the
+failed interval. If its left fingerprint is nonzero, retain the left half;
+otherwise the right half must be nonzero, since z!=0 and the whole interval
+was nonzero. After O(log T) divisions, evaluate the indicated operands at
+that one time using exact grammar access. Their integer residual is nonzero.
+This is an exact rejection witness; collisions can conceal a failure but
+cannot fabricate one. Cyclic-shift intervals explicitly include the wrapped
+initial symbol. A cap during this optional diagnosis preserves an already
+established rejection, while a cap before deciding is inconclusive.
+
 Write g for the total supplied DAG size, including all auxiliary streams.
 The grammar scan and exact symbol counts cost polynomial work in g,n.
 Fingerprinting needs O(g log T+n+log T+log(q^m)) field multiplications
@@ -141,6 +154,7 @@ work. All field operands have O(log T+lambda+log n) bits, and log T=O(n).
 This proves expected poly(g,n,lambda) bit complexity. The implementation
 must charge allocated nodes and construction work as well as evaluation;
 failed budgets must never produce an accepted partial count.
+Optional defect localization also takes polynomial time in g,n,lambda.
 
 Consequently, a constructor that produces such certificates in exp(o(n))
 work with g=exp(o(n)) would give a randomized subexponential counter with
@@ -152,3 +166,106 @@ This route avoids the [joint support annotation bound](annotated-circuit-obstruc
 by keeping all streams separate. It is a suitable target for candidate
 generation, including learned proposals, because each rejected candidate
 has a definite violated equation and acceptance has a proved error bound.
+
+## Implementation and finite audit
+
+The verifier is in [coordinate_lap_certificates.py](coordinate_lap_certificates.py).
+The [audit](coordinate_lap_audit.py) writes
+[reproducible results](results/coordinate-lap-certificates.json), including
+seeds, finite-field moduli, allocated nodes, construction work, and source
+hashes. Eight focused tests cover finite-field arithmetic and irreducible
+counts, exhaustive small gate encodings, every stream's participation,
+primitivity, malformed DAGs, budgets, and exact defect localization.
+The combined related suite has 56 passing tests.
+
+Canonical certificates agree with independent midpoint counts at widths
+1--12,16,20. Selected allocated grammar sizes are:
+
+| Width | Primitive period | All coordinate and auxiliary grammar nodes |
+| ---: | ---: | ---: |
+| 4 | 6 | 117 |
+| 8 | 30 | 898 |
+| 12 | 34 | 1,297 |
+| 16 | 466 | 12,407 |
+| 20 | 470 | 13,327 |
+
+These certificates are obtained by a complete paid lap followed by balanced
+word construction. They establish neither good compression nor faster
+canonical synthesis.
+
+A more demanding false-positive control uses the actual width-sixteen
+canonical lap C and the foreign 132-cycle D starting at
+
+```
+(1,1,1,1,3,1,0,0,3,1,0,2,0,2,0,0).
+```
+
+Every prefix surplus attains zero on D, verifying its erodibility through
+the [contact theorem](periodic-contact-transfer.md). Its head never exceeds
+fourteen. Construct the proposed lap C D^267857, including the valid local
+gate/slack streams for every row. Its length is 35,357,590 <= C_16, it starts
+at R_16, and its head equals sixteen exactly once. It consists entirely of
+Catalan erodible states. All local branch equations hold. There are exactly
+two incorrect sweep transitions, at zero-based times 465 and 35,357,589.
+
+Only 598 source sweeps and 135,148 explicit signal values are read; the
+rest is built by grammar powering. The resulting certificate has 20,940
+allocated nodes for 226 streams. Three recorded random checks reject it,
+each locating time 465 with the exact head-advance residual -15. For the
+first seed, verification plus localization uses 24,432 extension-field
+multiplications, with field construction separately charged. No 35-million-
+frame expansion occurs. One uniformly sampled transition would detect a
+failure with probability only 2/35,357,590.
+
+An intentional negative control forces z=1. It accepts this invalid lap:
+the two join defects cancel in every aggregate over time. This illustrates
+why totals alone and public fixed fingerprints are insufficient, while
+remaining fully consistent with the fresh-random-point error theorem.
+The actual characteristic is 53 and extension degree 16 at security 64;
+the bound is below 2^(-64) for any one fixed incorrect certificate.
+
+## An asymptotic separation from uniformly sampling transitions
+
+There is also an explicit polynomial-size false-certificate family that
+needs no complete reference lap. For n divisible by four, take the known
+n-row root-expansion prefix
+
+```
+P_n(t) = (n-t, 1^t, 0^(n-t-1)),     0 <= t < n,
+```
+
+and the three-cycle D_n starting at (1,2,1,0)^(n/4). Each four-cell block
+ends in zero at all three phases, so its boundary gate transmits nothing
+and the blocks evolve independently. Set
+
+```
+r = floor((C_n-n)/3),       W_n = P_n D_n^r,       T = n+3r.
+```
+
+Here C_n-2 <= T <= C_n. The only bad sweep edges are at times n-1 and
+T-1: the first would require a head of two but gets one; the closing
+edge would require a head of one but gets n. All other edges follow the
+physical rule. The initial root and unique head-n tests pass. All rows
+are Catalan, and every prefix surplus attains zero somewhere in the
+proposed word, since the root-expansion prefix contains the all-ones row.
+The foreign rows are nonerodible; the erodible example above is a separate,
+stronger finite control. The unclosed prefix also lets aggregate tests
+reject this family. No obstruction to all cheap filters is claimed.
+
+Building every coordinate and auxiliary stream from the n+3 explicit
+source rows costs O(n^2) symbols. Each of O(n) streams adds O(log r)=O(n)
+grammar nodes for the repeated block, so the entire certificate has
+O(n^2) nodes and polynomial construction bit cost. Fingerprint verification
+and exact defect localization therefore take polynomial time in n and
+lambda for this family, despite T=Theta(C_n).
+
+By contrast, s independent uniformly sampled transitions see one of the
+two faults with probability at most 2s/T. Constant rejection probability
+requires Omega(C_n) such samples. This comparison is restricted to uniform
+time sampling, not adaptive tests that target the visible joins.
+
+The audit includes widths 4,16,32,64. At width 64 there are 9,488 grammar
+nodes and T=368479169875816659479009042713546948 frames. The checker finds
+the defect at time 63 without expanding the word. This is an asymptotic
+verification benefit for explicit false histories, not a construction
+of the true canonical history.

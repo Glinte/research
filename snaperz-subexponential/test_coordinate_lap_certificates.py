@@ -7,8 +7,8 @@ from annotated_circuit_obstruction import WordGrammar, WordNode
 from coordinate_lap_certificates import (FiniteField, LapCertificate, Work, block_streams,
                                          certificate_schema, explicit_cycle, gate_slacks,
                                          grammar_word, irreducible, reference_certificate,
-                                         verify_lap)
-from snaperz import reference_count
+                                         sparse_defect_certificate, verify_lap)
+from snaperz import catalan_number, reference_count, sweep
 
 
 def stitched_certificate(n, foreign, repetitions):
@@ -78,7 +78,7 @@ class CoordinateLapTests(unittest.TestCase):
             self.assertEqual({key: result[key] for key in ("period", "epsilon", "pulses")}, reference_count(n))
             self.assertEqual(result["streams"], 15*n-14)
             self.assertEqual(result["checked_identities"], 12*(n-1)+1)
-            bound = result["false_acceptance_bound"]
+            bound = result["false_acceptance_bound_if_fresh_uniform"]
             self.assertLessEqual(bound["numerator"]*(1 << 24), bound["denominator"])
             self.assertGreater(result["field"]["characteristic"], result["field"]["coefficient_bound"])
 
@@ -95,6 +95,12 @@ class CoordinateLapTests(unittest.TestCase):
             mutated = replace(original, grammar=grammar, streams=roots)
             result = verify_lap(mutated, security_bits=16, rng=random.Random(index))
             self.assertEqual(result["status"], "rejected", (name, result))
+            if result["reason"] == "violated_identity":
+                witness = result["witness"]
+                self.assertNotEqual(witness["integer_residual"], 0)
+                self.assertEqual(witness["integer_residual"], witness["constant"]+sum(
+                    term["coefficient"]*grammar.at(roots[term["stream"]], term["time"])
+                    for term in witness["operands"]))
 
     def test_primitivity_format_and_budgets_are_independent_checks(self):
         certificate = reference_certificate(4)
@@ -132,6 +138,37 @@ class CoordinateLapTests(unittest.TestCase):
             result = verify_lap(certificate, security_bits=16, rng=random.Random(seed))
             self.assertEqual((result["status"], result["reason"]), ("rejected", "violated_identity"))
             self.assertTrue("advance" in result["identity"])
+            self.assertIn(result["witness"]["time"], (5, 11))
+
+    def test_localization_checks_cyclic_edge_and_preserves_completed_rejection(self):
+        rows = explicit_cycle((4, 0, 0, 0))[:5]
+        grammar = WordGrammar()
+        certificate = LapCertificate(4, 5, grammar, block_streams(grammar, rows), {})
+        result = verify_lap(certificate, security_bits=16, rng=random.Random(5))
+        self.assertEqual(result["status"], "rejected")
+        self.assertEqual(result["witness"]["time"], 4)
+        self.assertEqual(result["witness"]["integer_residual"], 3)
+        baseline = verify_lap(certificate, security_bits=16, rng=random.Random(5), localize_rejection=False)
+        budgeted = verify_lap(certificate, security_bits=16, rng=random.Random(5),
+                              max_algebra_operations=sum(baseline["work"].values()))
+        self.assertEqual(budgeted["status"], "rejected")
+        self.assertEqual(budgeted["witness_status"], "inconclusive: algebra_operation_budget")
+        self.assertNotIn("period", budgeted)
+
+    def test_two_defect_family_uses_no_complete_canonical_lap(self):
+        for n in (4, 8, 16, 32):
+            certificate = sparse_defect_certificate(n)
+            self.assertFalse(certificate.construction["canonical_lap_enumerated"])
+            self.assertLessEqual(catalan_number(n)-certificate.horizon, 2)
+            self.assertLess(len(certificate.grammar.nodes), 100*n*n)
+            result = verify_lap(certificate, security_bits=16, rng=random.Random(n))
+            self.assertEqual(result["status"], "rejected")
+            self.assertIn(result["witness"]["time"], (n-1, certificate.horizon-1))
+            if n == 4:
+                rows = [tuple(certificate.grammar.at(certificate.streams[f"x:{i}"], t)
+                              for i in range(n)) for t in range(certificate.horizon)]
+                self.assertEqual([t for t, row in enumerate(rows)
+                                  if sweep(row) != rows[(t+1) % len(rows)]], [n-1, len(rows)-1])
 
 
 if __name__ == "__main__":

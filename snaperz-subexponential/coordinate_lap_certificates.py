@@ -280,8 +280,74 @@ def relation_coefficient_bound(bounds, relations):
     return maximum
 
 
+def _word_slice(nodes, summary, values, field, power, root, start, stop):
+    """Normalized substring fingerprint from O(DAG depth) complete subwords."""
+    result, offset = field.zero, 0
+    pending = [(root, start, stop)] if start < stop else []
+    while pending:
+        index, lo, hi = pending.pop()
+        if lo == 0 and hi == summary[index][0]:
+            result = field.add(result, field.mul(power(offset), values[index]))
+            offset += hi
+            continue
+        node = nodes[index]
+        split = summary[node.left][0]
+        if hi > split:
+            pending.append((node.right, max(lo-split, 0), hi-split))
+        if lo < split:
+            pending.append((node.left, lo, min(hi, split)))
+    return result
+
+
+def _symbol_at(nodes, summary, index, position):
+    while nodes[index].symbol is None:
+        node = nodes[index]
+        split = summary[node.left][0]
+        if position < split:
+            index = node.left
+        else:
+            position -= split
+            index = node.right
+    return nodes[index].symbol
+
+
+def _locate_violation(relation, length, roots, nodes, summary, values, field, power):
+    """A nonzero fingerprint permits bisection to an exact integer defect."""
+    def interval(start, stop):
+        _, constant_word = field.geometric(power(1), stop-start)
+        result = field.scale(constant_word, relation.constant)
+        for name, coefficient, shift in relation.terms:
+            root = roots[name]
+            if shift:
+                value = _word_slice(nodes, summary, values, field, power,
+                                    root, start+1, min(stop+1, length))
+                if stop == length:
+                    value = field.add(value, field.scale(power(stop-start-1), summary[root][3]))
+            else:
+                value = _word_slice(nodes, summary, values, field, power, root, start, stop)
+            result = field.add(result, field.scale(value, coefficient))
+        return result
+
+    lo, hi = 0, length
+    while hi-lo > 1:
+        midpoint = (lo+hi)//2
+        if interval(lo, midpoint) != field.zero:
+            hi = midpoint
+        else:
+            lo = midpoint
+    residual, operands = relation.constant, []
+    for name, coefficient, shift in relation.terms:
+        position = (lo+int(shift)) % length
+        value = _symbol_at(nodes, summary, roots[name], position)
+        residual += coefficient*value
+        operands.append({"stream": name, "time": position, "coefficient": coefficient, "value": value})
+    assert residual != 0, "nonzero fingerprint must locate a genuine integer violation"
+    return {"time": lo, "integer_residual": residual, "constant": relation.constant, "operands": operands}
+
+
 def verify_lap(certificate, security_bits=64, rng=None, max_nodes=1000000,
-               max_width=10000, max_algebra_operations=5000000, max_field_trials=10000):
+               max_width=10000, max_algebra_operations=5000000, max_field_trials=10000,
+               localize_rejection=True):
     """Accepted counts have one-sided error; all budget outcomes are inconclusive."""
     for value in (security_bits, max_nodes, max_width, max_algebra_operations, max_field_trials):
         if type(value) is not int or value < 1:
@@ -345,8 +411,13 @@ def verify_lap(certificate, security_bits=64, rng=None, max_nodes=1000000,
         powers = {0: field.one, 1: z}
 
         def power(exponent):
-            if exponent not in powers:
-                powers[exponent] = field.power(z, exponent)
+            pending, prefix = [], exponent
+            while prefix not in powers:
+                pending.append(prefix)
+                prefix //= 2
+            for prefix in reversed(pending):
+                value = field.mul(powers[prefix//2], powers[prefix//2])
+                powers[prefix] = field.mul(value, z) if prefix & 1 else value
             return powers[exponent]
 
         values = []
@@ -372,13 +443,22 @@ def verify_lap(certificate, security_bits=64, rng=None, max_nodes=1000000,
                 value = field.add(value, field.scale(fingerprint, coefficient))
             checked += 1
             if value != field.zero:
-                return {"status": "rejected", "reason": "violated_identity", "identity": relation.name,
-                        "checked_identities": checked, **metadata, "work": work.counts}
+                result = {"status": "rejected", "reason": "violated_identity", "identity": relation.name,
+                          "checked_identities": checked, **metadata, "work": work.counts}
+                if localize_rejection:
+                    try:
+                        result["witness"] = _locate_violation(
+                            relation, length, roots, nodes, summary, values, field, power)
+                    except VerificationBudget as error:
+                        # A proved mismatch stays rejected if only diagnosis runs out of budget.
+                        result["witness_status"] = "inconclusive: "+str(error)
+                return result
         visits = summary[roots[f"x:{n-1}"]][5]
         epsilon = visits % 2 if n > 1 else 0
         return {"status": "accepted_probabilistically", "period": length,
                 "section_visits": visits, "epsilon": epsilon, "pulses": (1+epsilon)*length-n+1,
-                "false_acceptance_bound": {"numerator": length-1, "denominator": field.order-1},
+                "false_acceptance_bound_if_fresh_uniform": {
+                    "numerator": length-1, "denominator": field.order-1},
                 "checked_identities": checked, **metadata, "work": work.counts}
     except VerificationBudget as error:
         return {"status": "inconclusive", "reason": str(error), **metadata, "work": work.counts}
@@ -445,3 +525,26 @@ def reference_certificate(n, max_sweeps=1000000):
                           {"reference_sweeps": len(rows), "reference_gates": len(rows)*(n-1),
                            "certificate_gates": len(rows)*(n-1),
                            "scanned_signal_values": len(rows)*len(streams)})
+
+
+def sparse_defect_certificate(n):
+    """Polynomial-size false lap with two bad transitions; n is a multiple of four.
+
+    Only the known n-row expansion prefix and a three-cycle are used. Unlike
+    reference_certificate, this generator never enumerates the canonical lap.
+    This control is not erodible row by row and may fail aggregate filters.
+    """
+    if type(n) is not int or n < 4 or n % 4:
+        raise ValueError("width must be a positive multiple of four")
+    prefix = [(n-t,)+(1,)*t+(0,)*(n-t-1) for t in range(n)]
+    foreign = explicit_cycle((1, 2, 1, 0)*(n//4), max_sweeps=3)
+    repetitions = (catalan_number(n)-n)//3
+    grammar = WordGrammar()
+    first, second = block_streams(grammar, prefix), block_streams(grammar, foreign)
+    roots = {name: grammar.join(root, grammar.power(second[name], repetitions))
+             for name, root in first.items()}
+    return LapCertificate(n, n+3*repetitions, grammar, roots,
+                          {"prefix_rows_from_formula": n, "foreign_cycle_sweeps": 3,
+                           "foreign_cycle_gates": 3*(n-1), "certificate_gates": (n+3)*(n-1),
+                           "scanned_signal_values": (n+3)*len(roots),
+                           "repetitions": repetitions, "canonical_lap_enumerated": False})
