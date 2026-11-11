@@ -64,14 +64,14 @@ joint promise remain outside this collision argument.
 
 The [joint-promise extension](joint-counter-collisions.md) constructs an
 exponential family with matching counters and aligned-pair histograms
-inside c=chi=eta=0 and S_0. Its all-width survivor bound does not itself
-exclude (2): a canonical/foreign collision is still required. Complete
-orbit checks provide such collisions at widths 16,18,20,24,32, excluding
-(2) at those widths for scores restricted to the listed features and
-any clock. No all-width score exclusion follows from these finite checks.
-The family contains additional canonical states, including block word
-01 at width 32, so nonzero substitution words cannot simply be labeled
-foreign.
+inside c=chi=eta=0 and S_0. The subsequent
+[section-prefix theorem](section-prefix-recognizer.md) certifies that
+every first-bit-one word misses I_16 and is foreign at every even n>=18.
+These collisions exclude (2) for scores restricted to the original
+feature packet, with any clock. Adding the I_16 flag removes that half.
+Its retained first-bit-zero family remains exponential, but that survivor
+bound alone does not exclude (2) on the strengthened promise. It includes
+additional canonical states, such as word 01 at width 32.
 
 ## 1. The certificate
 

@@ -261,8 +261,10 @@ exponential family. Randomized filters restricted to these data retain
 at least (1-delta) times the family size in expectation when canonical
 acceptance is at least 1-delta; no independence assumption is used.
 
-This result does not give an all-width foreign count or score/clock
-exclusion on the joint promise. At width 32, the nonzero word 01 is
+This construction alone does not give an all-width foreign count or
+score/clock exclusion on the joint promise; the subsequent section-prefix
+argument below supplies those for its first-bit-one half. At width 32,
+the nonzero word 01 is
 canonical, whereas 10 and 11 are foreign. Determining the canonical
 intersection of the family is a concrete target for symbolic correction.
 For learned features, retain order beyond the present summaries: adding
@@ -274,6 +276,30 @@ classes on the promise. It is connected at widths 4,6,8,10,12, forcing
 every invariant readout of these features to be constant there; an
 all-width connectivity theorem remains unproved. The saved audit checks
 1,008 constructed members and 35 window controls, with 126 related tests.
+
+The [section-prefix recognizer](section-prefix-recognizer.md) resolves
+the next distinction exactly. The known I_16 suspension and its distance
+to the next section visit depend only on seventeen occupancies. A fixed
+table recognizes membership and gives the clock with no physical sweeps;
+an equivalent 1,143-state binary DFA makes the invariant available to
+the countable-feature pipeline. Reading only sixteen cells cannot decide
+this predicate. Its prefix description also proves balanced right-extension
+closure and yields the exact terminal-one count by append-one bijection.
+
+On the binary collision family, I_16 is exactly the condition that the
+first bit is zero. The rejected half gives the missing all-width foreign
+collision and score/clock exclusion for the original core/color/sector
+histogram interface at even n>=18. With I_16 and every smaller known
+section filter imposed, the remaining 2^(floor(n/16)-1) members still
+have identical old features and clock 437. Their full transition counts
+also agree in the product of the sector DFA with the new prefix DFA.
+Thus this larger counter model still cannot make survivor enumeration
+subexponential. Whether a remaining word is canonical still depends on
+more than its first bit: 01 is canonical at width 32. The next constructive
+target is its induced tail dynamics or a countable ordered feature that
+separates the retained family. Merely adding I_16 counters to the existing
+model does not supply that distinction. The proof and audit cover 91,764
+section-tower states, 1,006 block words, and 145 related tests.
 
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension

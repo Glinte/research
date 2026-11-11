@@ -65,6 +65,23 @@ family as a structural counterexample for proposed feature sets, while
 keeping unknown member labels unknown. Ordered state refinements and
 countable rules for the canonical intersection remain learning targets.
 
+The [section-prefix result](section-prefix-recognizer.md) supplies a
+certified global feature for that pipeline: a fixed 1,143-state DFA
+recognizes I_16, and seventeen occupancy values also determine its exact
+next-section clock. The feature is derived from the universal prefix
+response, without orbit labels. It rejects precisely the first-bit-one
+half of the collision family at every even n>=18, proving those states
+foreign. This closes the all-width membership and score/clock obstruction
+for the original feature packet inside its core/color/sector promise.
+
+The first-bit-zero half still has 2^(floor(n/16)-1) members and constant
+clock 437, even after all known section tests. Its entire transition
+histogram agrees in the product of the sector DFA and the I_16 DFA as
+well: the latter absorbs after a common seventeen-cell prefix. Richer
+features must recover additional ordered information, or a symbolic
+correction must determine the canonical subset. Neither is supplied by
+the fixed prefix recognizer alone.
+
 The [local-score theorem](local-score-obstruction.md) rules out arbitrary
 additive sums of sublinear-scope augmented-cell features for this and the
 fully approximate robust certificate, even inside the erodible domain

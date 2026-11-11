@@ -160,13 +160,15 @@ these witnesses, or arbitrary refinements of the base automaton.
 
 The [joint-promise extension](joint-counter-collisions.md) preserves the
 counter collision inside c=chi=eta=0 and S_0, also matching aligned-pair
-histograms within pair-position parity classes. Its all-width result is
-an exponential **survivor** bound, which alone does not exclude this
-score certificate. Complete orbit controls certify foreign collisions
-at widths 16,18,20,24,32, so scores using only these features fail there
-for every clock. An all-width foreign-collision theorem on this promise
-remains missing. In particular, the nonzero substitution word 01 is
-canonical at width 32; it cannot be used as a foreign witness.
+histograms within pair-position parity classes. The later
+[section-prefix theorem](section-prefix-recognizer.md) proves that its
+first-bit-one words miss I_16 and are foreign at every even n>=18.
+This excludes the present certificate for every score read from the
+original feature packet, with any clock, throughout those widths. The
+extra I_16 flag distinguishes that foreign half. Within I_16 the known
+bound concerns exponentially many survivors and does not itself give
+an all-width score exclusion. The nonzero word 01 is canonical at width
+32, so retained nonzero words cannot simply be used as foreign witnesses.
 
 The [erodible-domain version](erodible-block-filter-obstruction.md) shows
 that adding erasure-core and known-color flags does not rescue a score

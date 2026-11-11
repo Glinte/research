@@ -22,9 +22,11 @@ exponentially many states even after erodibility, both known colors,
 and the sector test. Arbitrarily many additive transition counters,
 arbitrary statistics of these pair histograms, arbitrary weights or
 moduli, and arbitrary joint nonlinear readouts are included. The result
-concerns survivors, not an all-width count of foreign states. It
-obstructs enumerating the survivors, while leaving
-symbolic aggregation and general exact canonical membership open.
+initially counts survivors. The later
+[section-prefix theorem](section-prefix-recognizer.md) certifies half
+as foreign at every even n>=18, and preserves an exponential survivor
+bound after adding all known section filters. Symbolic aggregation and
+general exact canonical membership remain open.
 
 The construction also preserves arbitrary specified prefix and suffix
 windows, at a cost of fixing the blocks they touch. If their lengths
@@ -173,12 +175,20 @@ X_01=B_0||B_1 is canonical, at phase 3339 from R_32. One cannot subtract
 the canonical contribution without further information about the
 canonical period or the family's intersection with that orbit.
 
-Exact and approximate score/clock exclusions require a certified foreign
-collision at the width in question. Finite orbit checks can supply those
-at selected widths; they do not by themselves give an all-width score
-obstruction. Likewise, symbolic counting of this explicit family is
-easy, but it is not a canonical counter. Neither return durations nor
-the missing membership distinctions are supplied by the construction.
+The subsequent [section-prefix theorem](section-prefix-recognizer.md)
+now certifies that every word whose first bit is one is foreign at every
+even n>=18: it misses the known sixteen-zero suspension I_16. This gives
+2^(floor(n/16)-1) all-width foreign collisions for the original histogram,
+color, core, sector, terminal, and root feature packet, excluding both
+score/clock certificates for that interface. A prefix window that reveals
+the first differing block coordinate, or the I_16 flag itself, removes
+this particular foreign half.
+
+After imposing I_16, the first bit must be zero and an exponential
+survivor family remains, all with next-section clock 437. Its other bits
+are not uniformly classified as foreign. Symbolic counting of this
+explicit family is easy, but it is not a canonical counter. The missing
+canonical distinctions and long return-orbit duration remain unresolved.
 
 Order-sensitive state refinements, counter feedback, extra invariant
 features, and symbolic aggregation with an exact correction remain open.

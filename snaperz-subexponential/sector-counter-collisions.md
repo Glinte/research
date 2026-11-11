@@ -166,6 +166,10 @@ histograms within pair-position parity classes and arbitrary prefix/suffix
 windows at a stated cost in free blocks. This closes the filtered-domain
 gap for survivor enumeration, including randomized filters restricted to
 those features. Unlike the family proved foreign here, its members are
-not all foreign: at width 32 the word 01 is canonical. An all-width
-foreign count or score/clock exclusion on the joint promise still needs
-further information about that canonical intersection.
+not all foreign: at width 32 the word 01 is canonical. The later
+[section-prefix theorem](section-prefix-recognizer.md) certifies that
+every first-bit-one word is foreign at even n>=18, giving an all-width
+score/clock exclusion for the original counter/pair-histogram interface
+inside the core/color/sector promise. I_16 rejects that half. With the
+section filter also imposed, the retained first-bit-zero family remains
+exponential, but its canonical intersection still needs further work.

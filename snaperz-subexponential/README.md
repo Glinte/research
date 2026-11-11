@@ -143,6 +143,24 @@ The proof, 1,008 literal member checks, and 126 related tests support
 the enumeration bound. Symbolic counting with an exact canonical
 correction and richer ordered features remain open.
 
+The [section-prefix theorem](section-prefix-recognizer.md) now makes the
+known I_16 filter static: seventeen occupancies determine its exact
+membership and next-section clock, with no query-time sweeps. A fixed
+1,143-state binary DFA recognizes it and supports exact Dyck counting.
+The first sixteen cells alone are insufficient. Balanced right extension
+preserves both the flag and clock. This is a known outer filter, not a
+canonical membership algorithm.
+
+It also settles which half of the preceding collision family is foreign:
+I_16 accepts exactly the words whose first bit is zero. At every even
+n>=18, the other 2^(floor(n/16)-1) words give certified foreign collisions
+inside the core/color/sector promise, excluding both score/clock
+certificates for that original feature packet. Adding all known section
+filters removes that half but leaves equally many indistinguishable
+survivors, all with clock 437. The survivor collision even preserves
+every transition count of the sector-times-I_16 product automaton.
+The audit verifies 91,764 section-tower states, and 145 related tests pass.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

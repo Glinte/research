@@ -314,6 +314,14 @@ unchanged; the simplification removes the extra midpoint bookkeeping.
 
 ## 4. A bounded exact recognizer for the certified suspension
 
+The later [prefix recognizer](section-prefix-recognizer.md) improves pure
+I_16 membership queries: the first seventeen occupancies determine both
+membership and the next-section clock, using a fixed table and no
+query-time sweeps. It also compiles to a fixed 1,143-state binary DFA.
+The sweep-based normalizer described below remains an independent check
+and constructs the actual section state; the prefix query does not
+produce that endpoint or decide canonical membership.
+
 For a certified removal r in {2,3,4,8,16}, put m=n-r and let
 `F=P^d A^q E` be its proved return map. Its physical section decoder is
 

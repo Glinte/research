@@ -40,8 +40,10 @@ every Catalan continuation v.
 Suppose G^h(y)=s and s itself starts with a head at least R+1 followed
 by R zeros. Then every Catalan extension y||v belongs to I_R: at time h
 its first |s| cells are exactly s, so it is in that section. This proves
-membership without assuming append-one closure of I_R. Such closure
-has not been established and is unnecessary here.
+membership without assuming append-one closure of I_R. The later
+[prefix recognizer](section-prefix-recognizer.md) proves that closure
+for I_16 on inputs of width at least seventeen, but this argument and
+its general fixed-R extension do not require it.
 
 Choose the fixed seed
 
