@@ -42,6 +42,7 @@ class EventFiberCountingTests(unittest.TestCase):
         for n in range(1, 10):
             table, work = endpoint_table(n)
             counted = count_from_table(n, table)
+            self.assertEqual(counted['work']['section_clocks_retained'], 0)
             physical = reference_count(n)
             for key in ('period', 'epsilon', 'pulses'):
                 self.assertEqual(counted[key], physical[key])
@@ -68,6 +69,7 @@ class EventFiberCountingTests(unittest.TestCase):
         for n in range(1, 10):
             table, _ = endpoint_table(n)
             counted = count_runs_from_tables(n, table, previous)
+            self.assertEqual(counted['work']['run_intervals_retained'], 0)
             reference = reference_count(n)
             for key in ('period', 'epsilon', 'pulses'):
                 self.assertEqual(counted[key], reference[key])
@@ -88,6 +90,8 @@ class EventFiberCountingTests(unittest.TestCase):
             count_runs_from_tables(2, endpoint_table(2)[0])
 
     def test_explicit_constructor_budget(self):
+        with self.assertRaises(ValueError):
+            count_from_table(3, {(1, 1, 1): (2, 0, 1), (2, 0, 1): (2, 0, 1)})
         for width in (0, -1):
             with self.assertRaises(ValueError):
                 endpoint_table(width)

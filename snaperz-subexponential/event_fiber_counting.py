@@ -11,6 +11,7 @@ from pathlib import Path
 
 from scalar_counter import _advance, streaming_count
 from snaperz import catalan_number, states
+from static_orbit_counts import pulse_count_from_orbit_counts
 
 
 def endpoint_table(width, max_states=1000000):
@@ -56,29 +57,24 @@ def count_from_table(width, table):
     """Count from endpoint rows alone; no physical clocks are supplied."""
     fibres = Counter(table.values())
     initial = (1,)*width
-    state, elapsed, visits = initial, 0, {}
-    while state not in visits:
+    state, elapsed, visits, max_gap = initial, 0, 0, 0
+    for _ in range(len(fibres)):
         assert state[-1] == 1
-        visits[state] = elapsed
         target = table[state]
         elapsed += fibres[target]
+        max_gap = max(max_gap, fibres[target])
+        visits += 1
         state = target
-    if state != initial:
+        if state == initial:
+            break
+    else:
         raise ValueError('the supplied endpoint relation is not a section permutation')
-    epsilon = 0
-    if elapsed % 2 == 0:
-        # A^(width-1) R_width is the all-one section state. The midpoint
-        # is positive exactly when its relative time is a section visit.
-        relative = (elapsed//2-(width-1)) % elapsed
-        epsilon = int(relative in set(visits.values()))
-    return {'width': width, 'period': elapsed, 'epsilon': epsilon,
-            'pulses': (1+epsilon)*elapsed-width+1,
-            'canonical_section_visits': len(visits),
-            'canonical_max_gap': max(fibres[table[x]] for x in visits),
+    return {'width': width, **pulse_count_from_orbit_counts(width, elapsed, visits),
+            'canonical_section_visits': visits, 'canonical_max_gap': max_gap,
             'work': {'endpoint_rows_counted': len(table),
                      'fibre_counters_retained': len(fibres),
-                     'section_endpoint_lookups': len(visits),
-                     'section_clocks_retained': len(visits)}}
+                     'section_endpoint_lookups': visits,
+                     'section_clocks_retained': 0}}
 
 
 def count_runs_from_tables(width, table, lower_table=None):
@@ -88,15 +84,13 @@ def count_runs_from_tables(width, table, lower_table=None):
                 'positive_runs': 1, 'terminal_one_states': 1,
                 'maximum_one_run': 1, 'maximum_zero_run': 0,
                 'work': {'endpoint_rows_counted': 0, 'endpoint_queries': 0,
-                         'fibre_queries': 0, 'run_intervals_retained': 1}}
+                         'fibre_queries': 0, 'run_intervals_retained': 0}}
     if lower_table is None:
         raise ValueError('the width n-1 endpoint relation is required')
     fibres, lower_fibres = Counter(table.values()), Counter(lower_table.values())
     initial = state = (1,)*width
-    elapsed, visited, intervals = 0, set(), []
-    one_lengths, zero_lengths = [], []
-    while state not in visited:
-        visited.add(state)
+    elapsed, runs, terminal_count, max_one, max_zero = 0, 0, 0, 0, 0
+    for _ in range(len(fibres)):
         assert state[-2:] == (1, 1)
         lower_target = lower_table[state[:-1]]
         positive = lower_fibres[lower_target]
@@ -104,24 +98,21 @@ def count_runs_from_tables(width, table, lower_table=None):
         target = table[first_zero]
         negative = fibres[target]-1
         assert positive >= 1 and negative >= 1 and target[-2:] == (1, 1)
-        intervals.append((elapsed, elapsed+positive))
         elapsed += positive+negative
-        one_lengths.append(positive)
-        zero_lengths.append(negative)
+        runs += 1
+        terminal_count += positive
+        max_one, max_zero = max(max_one, positive), max(max_zero, negative)
         state = target
-    if state != initial:
+        if state == initial:
+            break
+    else:
         raise ValueError('the supplied relations do not return to the initial run')
-    epsilon = 0
-    if elapsed % 2 == 0:
-        relative = (elapsed//2-(width-1)) % elapsed
-        epsilon = int(any(left <= relative < right for left, right in intervals))
-    return {'width': width, 'period': elapsed, 'epsilon': epsilon,
-            'pulses': (1+epsilon)*elapsed-width+1,
-            'positive_runs': len(visited), 'terminal_one_states': sum(one_lengths),
-            'maximum_one_run': max(one_lengths), 'maximum_zero_run': max(zero_lengths),
+    return {'width': width, **pulse_count_from_orbit_counts(width, elapsed, terminal_count),
+            'positive_runs': runs, 'terminal_one_states': terminal_count,
+            'maximum_one_run': max_one, 'maximum_zero_run': max_zero,
             'work': {'endpoint_rows_counted': len(table)+len(lower_table),
-                     'endpoint_queries': 2*len(visited), 'fibre_queries': 2*len(visited),
-                     'run_intervals_retained': len(intervals)}}
+                     'endpoint_queries': 2*runs, 'fibre_queries': 2*runs,
+                     'run_intervals_retained': 0}}
 
 
 def literal_run_statistics(width, sweep_limit=2000000):

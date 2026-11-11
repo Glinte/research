@@ -1,5 +1,15 @@
 # Recovering clocks and midpoint bits from an endpoint relation
 
+**Later simplification:** the [canonical membership parity theorem](canonical-membership-counting.md)
+proves `epsilon=M mod 2` for n>=2, where M is the number of terminal-one
+states in the root orbit. The section and run counters now use that
+identity, retaining no section-time or run-interval list. For the run
+counter, M is the sum of the positive run lengths. The phase-location
+formulas below remain correct historical derivations, but their time
+lists are no longer necessary. The saved original audit reflects the
+earlier implementation; the current tests verify the new zero-list
+storage and the same exact pulse counts.
+
 **Result.** For a state already on the terminal-one section, its next
 return clock is the size of the fibre of its next endpoint. Consequently,
 an exact sufficiently compact endpoint relation could supply clocks by
