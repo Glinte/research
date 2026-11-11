@@ -75,6 +75,12 @@ Recognizing this invariant union alone does not bound the root period
 subexponentially. Its invariance is a repackaging of the known
 three-coordinate return identities, not a new deeper reduction.
 
+The later [cubic invariant search](cubic-boolean-invariants.md) gives an
+equivalent membership test using just the first four coordinates of a
+valid Catalan state: K_n is the common zero set of the known color chi and
+an explicit second bit eta. This is the same domain, with the same size
+and return law. It does not characterize the root cycle inside that domain.
+
 ## 2. Exactly one selected column per parent
 
 Decode y in Y_n one more tower level. For y=B²(w), its parent is B(w)

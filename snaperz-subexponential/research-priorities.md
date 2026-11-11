@@ -13,7 +13,7 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Next: invariants and transformed coordinates
+## Next: invariants on the already-reduced return map
 
 The user suggests looking for additional invariants and embedding states
 in a structure with simpler dynamics. Both remain viable research themes.
@@ -21,21 +21,34 @@ Look for a conserved quantity whose level sets aid counting, or coordinates
 in which long-time updates compose cheaply. Charge the constructor and
 coordinate conversion; an easier supplied representation is insufficient.
 
-The new [abelian-group theorem](modular-invariant-obstruction.md) closes
-one concrete invariant-search gap. Additive path functions on the full
-Catalan prefix-sum graph, or the minimal root-color graph, are constant
-for n>=5 over every abelian coefficient group. This includes parity,
-composite moduli, and products of modular features. The actual n=4
-exception is checked. Four finite integer left-inverse certificates and
-explicit coprime-cycle constructions give an all-length proof, rather
-than extrapolation from sampled moduli.
+The [ordered-product theorem](ordered-product-invariants.md) now covers
+arbitrary groups, extending the preceding abelian result. A full conserved
+product on the prefix-sum graph or minimal root-color graph is constant
+for n>=5, even with noncommuting matrices of unbounded dimension. The
+finite bases have replayable noncommutative word-elimination certificates;
+the proof does not infer group triviality from abelianization. Changing
+matrix dimension or commutativity cannot rescue exact full-product invariance.
 
-Changing only coefficients cannot rescue this invariant class. Prioritize
-joint nonlinear conserved quantities or ordered noncommutative products;
-conjugacy-invariant matrix products are one possible representation to
-test, not a claimed construction. Require any discovered invariant to
-help isolate/count the canonical component or simplify composable return
-updates. A constant on the whole domain supplies no such information.
+Spectral invariants remain viable. The
+[matrix controls](spectral-matrix-embeddings.md) exclude the uniform 2x2
+power-word language M(a)=U^a V, but an explicit 12x12 construction encodes
+the known color in its characteristic polynomial. Spectrum preservation
+does not imply conjugacy, as an exact rank witness shows.
+
+The [cubic discovery experiment](cubic-boolean-invariants.md) recovers a
+second four-cell invariant eta with a uniform category proof. A 24x24
+spectral product records both bits. Their common root level set is exactly
+K_n, the old three-coordinate tower union of size C_(n-2)+4 C_(n-3), so
+this is a recovery control, not another reduction. Exact ranks at n=7--11
+exhaust all F_2 degree-at-most-three one-cell-indicator invariants and find
+only functions of those bits. No all-length exhaustion theorem is claimed.
+
+Next, apply invariant discovery to the certified F_(31,435) return map
+after removing the known 16-cell template. Seek additional information
+inside its canonical component or a more composable weighted return law.
+Any candidate must justify its endpoint and clock, with construction and
+midpoint access charged. Do not enlarge the original-domain model merely
+to recover earlier stages of the existing tower hierarchy again.
 
 The [ordered-sequence ML pilot](return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
 is now executed. Three frozen GRU runs give 55.67% ensemble accuracy and

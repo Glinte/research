@@ -3,15 +3,29 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [invariant theorem](modular-invariant-obstruction.md) closes the
-finite-characteristic gap in the earlier additive-prefix obstruction.
-For n>=5, every invariant additive path function on the Catalan prefix-sum
-graph is constant over any abelian group, including every composite modulus.
-The same holds on the minimal known root-color domain. Integer left-inverse
-certificates at lengths 5 and 6, plus explicit coprime cycles at every
-larger length, support the induction. Length 4 has a genuine parity
-exception. Nonlinear joint invariants and noncommutative embeddings remain
-open; this is not a general counting lower bound.
+The latest [ordered-product theorem](ordered-product-invariants.md) extends
+the additive obstruction to every group, including noncommuting invertible
+matrices of unrestricted dimension. For n>=5, a full ordered product of
+prefix-sum edge labels that is exactly conserved by the sweep must be
+constant. The same holds on the minimal root-color graph. Replayable word
+eliminations prove the finite bases; coprime cycles and cancellation give
+the all-length induction. Conserved spectra and conjugacy classes remain
+outside this theorem.
+
+The [spectral follow-up](spectral-matrix-embeddings.md) rules out informative
+uniform 2x2 encodings of the form M(a)=U^a V, while constructing an explicit
+12x12 positive control for the known color. An
+[exact cubic feature search](cubic-boolean-invariants.md) recovers a second
+four-cell bit and a 24x24 joint spectral encoding. Their root level set is
+exactly the previously known three-coordinate tower restriction; it is
+not a new reduction. At widths 7--11 the entire tested cubic feature class
+contains only functions of these two bits. The next invariant target is
+the already-reduced F_(31,435) map, with a new counting consequence required.
+
+The preceding [abelian-group theorem](modular-invariant-obstruction.md)
+established the modular additive case using integer left inverses. Length
+4 has a genuine involution exception in both the abelian and group settings.
+None of these results is a general counting lower bound.
 
 The preceding [total-clock obstruction](return-clock-lattice.md) excludes
 every straight-line A/P/E program with its natural signed clock for the

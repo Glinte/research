@@ -1,0 +1,8274 @@
+{
+  "scope": "exact finite invariant discovery and a uniform known-domain recovery control",
+  "feature_class": "F2 polynomials of degree <=3 in [x_i=0], [x_i=1], [x_i=2]",
+  "category_cases": [
+    {
+      "prefix": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "next_first_four": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "next_first_four": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "next_first_four": [
+        2,
+        0,
+        4,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "next_first_four": [
+        2,
+        0,
+        5,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "next_first_four": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "next_first_four": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "next_first_four": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "next_first_four": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "next_first_four": [
+        2,
+        0,
+        1,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "next_first_four": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "next_first_four": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "next_first_four": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "next_first_four": [
+        2,
+        0,
+        2,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        3,
+        4
+      ],
+      "next_first_four": [
+        2,
+        0,
+        2,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        4,
+        0
+      ],
+      "next_first_four": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        4,
+        1
+      ],
+      "next_first_four": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        4,
+        2
+      ],
+      "next_first_four": [
+        2,
+        0,
+        3,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        4,
+        3
+      ],
+      "next_first_four": [
+        2,
+        0,
+        3,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "next_first_four": [
+        2,
+        0,
+        3,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "next_first_four": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "next_first_four": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "next_first_four": [
+        3,
+        0,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        0,
+        4
+      ],
+      "next_first_four": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "next_first_four": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "next_first_four": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "next_first_four": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        1,
+        3
+      ],
+      "next_first_four": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "next_first_four": [
+        3,
+        0,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "next_first_four": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "next_first_four": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "next_first_four": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "next_first_four": [
+        3,
+        0,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "next_first_four": [
+        3,
+        0,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "next_first_four": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "next_first_four": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "next_first_four": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "next_first_four": [
+        3,
+        0,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "next_first_four": [
+        3,
+        0,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        4,
+        0
+      ],
+      "next_first_four": [
+        3,
+        0,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "next_first_four": [
+        3,
+        0,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        4,
+        2
+      ],
+      "next_first_four": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "next_first_four": [
+        3,
+        0,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "next_first_four": [
+        3,
+        0,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "next_first_four": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "next_first_four": [
+        4,
+        0,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "next_first_four": [
+        4,
+        0,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        0,
+        3
+      ],
+      "next_first_four": [
+        4,
+        0,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        0,
+        4
+      ],
+      "next_first_four": [
+        4,
+        0,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "next_first_four": [
+        4,
+        0,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "next_first_four": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        1,
+        2
+      ],
+      "next_first_four": [
+        4,
+        0,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "next_first_four": [
+        4,
+        0,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        1,
+        4
+      ],
+      "next_first_four": [
+        4,
+        0,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "next_first_four": [
+        4,
+        0,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "next_first_four": [
+        4,
+        0,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "next_first_four": [
+        4,
+        0,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "next_first_four": [
+        4,
+        0,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "next_first_four": [
+        4,
+        0,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        3,
+        0
+      ],
+      "next_first_four": [
+        4,
+        0,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "next_first_four": [
+        4,
+        0,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "next_first_four": [
+        4,
+        0,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "next_first_four": [
+        4,
+        0,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        3,
+        4
+      ],
+      "next_first_four": [
+        4,
+        0,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        4,
+        0
+      ],
+      "next_first_four": [
+        4,
+        0,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        4,
+        1
+      ],
+      "next_first_four": [
+        4,
+        0,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "next_first_four": [
+        4,
+        0,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        4,
+        3
+      ],
+      "next_first_four": [
+        4,
+        0,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        3,
+        4,
+        4
+      ],
+      "next_first_four": [
+        4,
+        0,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        0,
+        0
+      ],
+      "next_first_four": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        0,
+        1
+      ],
+      "next_first_four": [
+        5,
+        0,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        0,
+        2
+      ],
+      "next_first_four": [
+        5,
+        0,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        0,
+        3
+      ],
+      "next_first_four": [
+        5,
+        0,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "next_first_four": [
+        5,
+        0,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        1,
+        0
+      ],
+      "next_first_four": [
+        5,
+        0,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        1,
+        1
+      ],
+      "next_first_four": [
+        5,
+        0,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        1,
+        2
+      ],
+      "next_first_four": [
+        5,
+        0,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        1,
+        3
+      ],
+      "next_first_four": [
+        5,
+        0,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "next_first_four": [
+        5,
+        0,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        2,
+        0
+      ],
+      "next_first_four": [
+        5,
+        0,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        2,
+        1
+      ],
+      "next_first_four": [
+        5,
+        0,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        2,
+        2
+      ],
+      "next_first_four": [
+        5,
+        0,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "next_first_four": [
+        5,
+        0,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        2,
+        4
+      ],
+      "next_first_four": [
+        5,
+        0,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        3,
+        0
+      ],
+      "next_first_four": [
+        5,
+        0,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        3,
+        1
+      ],
+      "next_first_four": [
+        5,
+        0,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        3,
+        2
+      ],
+      "next_first_four": [
+        5,
+        0,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        3,
+        3
+      ],
+      "next_first_four": [
+        5,
+        0,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        3,
+        4
+      ],
+      "next_first_four": [
+        5,
+        0,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        4,
+        0
+      ],
+      "next_first_four": [
+        5,
+        0,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        4,
+        1
+      ],
+      "next_first_four": [
+        5,
+        0,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "next_first_four": [
+        5,
+        0,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        4,
+        3
+      ],
+      "next_first_four": [
+        5,
+        0,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        1,
+        4,
+        4,
+        4
+      ],
+      "next_first_four": [
+        5,
+        0,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "next_first_four": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "next_first_four": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "next_first_four": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        1,
+        4
+      ],
+      "next_first_four": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "next_first_four": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "next_first_four": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "next_first_four": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        2,
+        3
+      ],
+      "next_first_four": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        2,
+        4
+      ],
+      "next_first_four": [
+        1,
+        3,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "next_first_four": [
+        1,
+        4,
+        0,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "next_first_four": [
+        1,
+        4,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        3,
+        2
+      ],
+      "next_first_four": [
+        1,
+        4,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        3,
+        3
+      ],
+      "next_first_four": [
+        1,
+        4,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        3,
+        4
+      ],
+      "next_first_four": [
+        1,
+        4,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        4,
+        0
+      ],
+      "next_first_four": [
+        1,
+        5,
+        0,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        4,
+        1
+      ],
+      "next_first_four": [
+        1,
+        5,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        4,
+        2
+      ],
+      "next_first_four": [
+        1,
+        5,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        4,
+        3
+      ],
+      "next_first_four": [
+        1,
+        5,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        0,
+        4,
+        4
+      ],
+      "next_first_four": [
+        1,
+        5,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "next_first_four": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "next_first_four": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "next_first_four": [
+        1,
+        1,
+        4,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        0,
+        4
+      ],
+      "next_first_four": [
+        1,
+        1,
+        5,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "next_first_four": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "next_first_four": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "next_first_four": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "next_first_four": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "next_first_four": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "next_first_four": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "next_first_four": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "next_first_four": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "next_first_four": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2,
+        4
+      ],
+      "next_first_four": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "next_first_four": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "next_first_four": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "next_first_four": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "next_first_four": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        3,
+        4
+      ],
+      "next_first_four": [
+        1,
+        1,
+        3,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        4,
+        0
+      ],
+      "next_first_four": [
+        1,
+        1,
+        4,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        4,
+        1
+      ],
+      "next_first_four": [
+        1,
+        1,
+        4,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        4,
+        2
+      ],
+      "next_first_four": [
+        1,
+        1,
+        4,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "next_first_four": [
+        1,
+        1,
+        4,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "next_first_four": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "next_first_four": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "next_first_four": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "next_first_four": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        0,
+        3
+      ],
+      "next_first_four": [
+        1,
+        2,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        0,
+        4
+      ],
+      "next_first_four": [
+        1,
+        2,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "next_first_four": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "next_first_four": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "next_first_four": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        1,
+        3
+      ],
+      "next_first_four": [
+        1,
+        2,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        1,
+        4
+      ],
+      "next_first_four": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "next_first_four": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "next_first_four": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "next_first_four": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "next_first_four": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        2,
+        4
+      ],
+      "next_first_four": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        3,
+        0
+      ],
+      "next_first_four": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        3,
+        1
+      ],
+      "next_first_four": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        3,
+        2
+      ],
+      "next_first_four": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "next_first_four": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        3,
+        4
+      ],
+      "next_first_four": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        4,
+        0
+      ],
+      "next_first_four": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        4,
+        1
+      ],
+      "next_first_four": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        4,
+        2
+      ],
+      "next_first_four": [
+        1,
+        2,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        4,
+        3
+      ],
+      "next_first_four": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "next_first_four": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        0,
+        0
+      ],
+      "next_first_four": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "next_first_four": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        0,
+        2
+      ],
+      "next_first_four": [
+        1,
+        3,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        0,
+        3
+      ],
+      "next_first_four": [
+        1,
+        3,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        0,
+        4
+      ],
+      "next_first_four": [
+        1,
+        3,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "next_first_four": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "next_first_four": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "next_first_four": [
+        1,
+        3,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        1,
+        3
+      ],
+      "next_first_four": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "next_first_four": [
+        1,
+        3,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        2,
+        0
+      ],
+      "next_first_four": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        2,
+        1
+      ],
+      "next_first_four": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "next_first_four": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "next_first_four": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        2,
+        4
+      ],
+      "next_first_four": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        3,
+        0
+      ],
+      "next_first_four": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        3,
+        1
+      ],
+      "next_first_four": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "next_first_four": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "next_first_four": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "next_first_four": [
+        1,
+        3,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        4,
+        0
+      ],
+      "next_first_four": [
+        1,
+        3,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "next_first_four": [
+        1,
+        3,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        4,
+        2
+      ],
+      "next_first_four": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "next_first_four": [
+        1,
+        3,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "next_first_four": [
+        1,
+        3,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        0,
+        0
+      ],
+      "next_first_four": [
+        1,
+        4,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        0,
+        1
+      ],
+      "next_first_four": [
+        1,
+        4,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        0,
+        2
+      ],
+      "next_first_four": [
+        1,
+        4,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        0,
+        3
+      ],
+      "next_first_four": [
+        1,
+        4,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        0,
+        4
+      ],
+      "next_first_four": [
+        1,
+        4,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        1,
+        0
+      ],
+      "next_first_four": [
+        1,
+        4,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        1,
+        1
+      ],
+      "next_first_four": [
+        1,
+        4,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        1,
+        2
+      ],
+      "next_first_four": [
+        1,
+        4,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "next_first_four": [
+        1,
+        4,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        1,
+        4
+      ],
+      "next_first_four": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        2,
+        0
+      ],
+      "next_first_four": [
+        1,
+        4,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        2,
+        1
+      ],
+      "next_first_four": [
+        1,
+        4,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        2,
+        2
+      ],
+      "next_first_four": [
+        1,
+        4,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        2,
+        3
+      ],
+      "next_first_four": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "next_first_four": [
+        1,
+        4,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        3,
+        0
+      ],
+      "next_first_four": [
+        1,
+        4,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        3,
+        1
+      ],
+      "next_first_four": [
+        1,
+        4,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        3,
+        2
+      ],
+      "next_first_four": [
+        1,
+        4,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        3,
+        3
+      ],
+      "next_first_four": [
+        1,
+        4,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        3,
+        4
+      ],
+      "next_first_four": [
+        1,
+        4,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        4,
+        0
+      ],
+      "next_first_four": [
+        1,
+        4,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "next_first_four": [
+        1,
+        4,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        4,
+        2
+      ],
+      "next_first_four": [
+        1,
+        4,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        4,
+        3
+      ],
+      "next_first_four": [
+        1,
+        4,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "next_first_four": [
+        1,
+        4,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "next_first_four": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        0,
+        2
+      ],
+      "next_first_four": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "next_first_four": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        0,
+        4
+      ],
+      "next_first_four": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "next_first_four": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "next_first_four": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "next_first_four": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        1,
+        3
+      ],
+      "next_first_four": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        1,
+        4
+      ],
+      "next_first_four": [
+        2,
+        2,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "next_first_four": [
+        2,
+        3,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "next_first_four": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "next_first_four": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        2,
+        3
+      ],
+      "next_first_four": [
+        2,
+        3,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        2,
+        4
+      ],
+      "next_first_four": [
+        2,
+        3,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "next_first_four": [
+        2,
+        4,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        3,
+        1
+      ],
+      "next_first_four": [
+        2,
+        4,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "next_first_four": [
+        2,
+        4,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        3,
+        3
+      ],
+      "next_first_four": [
+        2,
+        4,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        3,
+        4
+      ],
+      "next_first_four": [
+        2,
+        4,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        4,
+        0
+      ],
+      "next_first_four": [
+        2,
+        5,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        4,
+        1
+      ],
+      "next_first_four": [
+        2,
+        5,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        4,
+        2
+      ],
+      "next_first_four": [
+        2,
+        5,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        4,
+        3
+      ],
+      "next_first_four": [
+        2,
+        5,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        0,
+        4,
+        4
+      ],
+      "next_first_four": [
+        2,
+        5,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "next_first_four": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "next_first_four": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "next_first_four": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "next_first_four": [
+        2,
+        1,
+        4,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        0,
+        4
+      ],
+      "next_first_four": [
+        2,
+        1,
+        5,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "next_first_four": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "next_first_four": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "next_first_four": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1,
+        3
+      ],
+      "next_first_four": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1,
+        4
+      ],
+      "next_first_four": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "next_first_four": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "next_first_four": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "next_first_four": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "next_first_four": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "next_first_four": [
+        2,
+        1,
+        2,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "next_first_four": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "next_first_four": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "next_first_four": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        3,
+        3
+      ],
+      "next_first_four": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        3,
+        4
+      ],
+      "next_first_four": [
+        2,
+        1,
+        3,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        4,
+        0
+      ],
+      "next_first_four": [
+        2,
+        1,
+        4,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        4,
+        1
+      ],
+      "next_first_four": [
+        2,
+        1,
+        4,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "next_first_four": [
+        2,
+        1,
+        4,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        4,
+        3
+      ],
+      "next_first_four": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        4,
+        4
+      ],
+      "next_first_four": [
+        2,
+        1,
+        4,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "next_first_four": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "next_first_four": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "next_first_four": [
+        2,
+        2,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "next_first_four": [
+        2,
+        2,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        0,
+        4
+      ],
+      "next_first_four": [
+        2,
+        2,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "next_first_four": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "next_first_four": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "next_first_four": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        1,
+        3
+      ],
+      "next_first_four": [
+        2,
+        2,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        1,
+        4
+      ],
+      "next_first_four": [
+        2,
+        2,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        2,
+        0
+      ],
+      "next_first_four": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "next_first_four": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "next_first_four": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "next_first_four": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        2,
+        4
+      ],
+      "next_first_four": [
+        2,
+        2,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "next_first_four": [
+        2,
+        2,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        3,
+        1
+      ],
+      "next_first_four": [
+        2,
+        2,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "next_first_four": [
+        2,
+        2,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "next_first_four": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        3,
+        4
+      ],
+      "next_first_four": [
+        2,
+        2,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        4,
+        0
+      ],
+      "next_first_four": [
+        2,
+        2,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        4,
+        1
+      ],
+      "next_first_four": [
+        2,
+        2,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "next_first_four": [
+        2,
+        2,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        4,
+        3
+      ],
+      "next_first_four": [
+        2,
+        2,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "next_first_four": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "next_first_four": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        0,
+        1
+      ],
+      "next_first_four": [
+        2,
+        3,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        0,
+        2
+      ],
+      "next_first_four": [
+        2,
+        3,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        0,
+        3
+      ],
+      "next_first_four": [
+        2,
+        3,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        0,
+        4
+      ],
+      "next_first_four": [
+        2,
+        3,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        1,
+        0
+      ],
+      "next_first_four": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "next_first_four": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "next_first_four": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        1,
+        3
+      ],
+      "next_first_four": [
+        2,
+        3,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "next_first_four": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "next_first_four": [
+        2,
+        3,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "next_first_four": [
+        2,
+        3,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        2,
+        2
+      ],
+      "next_first_four": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        2,
+        3
+      ],
+      "next_first_four": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        2,
+        4
+      ],
+      "next_first_four": [
+        2,
+        3,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        3,
+        0
+      ],
+      "next_first_four": [
+        2,
+        3,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        3,
+        1
+      ],
+      "next_first_four": [
+        2,
+        3,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "next_first_four": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "next_first_four": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "next_first_four": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        4,
+        0
+      ],
+      "next_first_four": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        4,
+        1
+      ],
+      "next_first_four": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        4,
+        2
+      ],
+      "next_first_four": [
+        2,
+        3,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "next_first_four": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "next_first_four": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        0,
+        0
+      ],
+      "next_first_four": [
+        2,
+        4,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "next_first_four": [
+        2,
+        4,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "next_first_four": [
+        2,
+        4,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        0,
+        3
+      ],
+      "next_first_four": [
+        2,
+        4,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        0,
+        4
+      ],
+      "next_first_four": [
+        2,
+        4,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        1,
+        0
+      ],
+      "next_first_four": [
+        2,
+        4,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        1,
+        1
+      ],
+      "next_first_four": [
+        2,
+        4,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "next_first_four": [
+        2,
+        4,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        1,
+        3
+      ],
+      "next_first_four": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        1,
+        4
+      ],
+      "next_first_four": [
+        2,
+        4,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        2,
+        0
+      ],
+      "next_first_four": [
+        2,
+        4,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "next_first_four": [
+        2,
+        4,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        2,
+        2
+      ],
+      "next_first_four": [
+        2,
+        4,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        2,
+        3
+      ],
+      "next_first_four": [
+        2,
+        4,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        2,
+        4
+      ],
+      "next_first_four": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        3,
+        0
+      ],
+      "next_first_four": [
+        2,
+        4,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        3,
+        1
+      ],
+      "next_first_four": [
+        2,
+        4,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        3,
+        2
+      ],
+      "next_first_four": [
+        2,
+        4,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "next_first_four": [
+        2,
+        4,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "next_first_four": [
+        2,
+        4,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        4,
+        0
+      ],
+      "next_first_four": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        4,
+        1
+      ],
+      "next_first_four": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        4,
+        2
+      ],
+      "next_first_four": [
+        2,
+        4,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        4,
+        3
+      ],
+      "next_first_four": [
+        2,
+        4,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "next_first_four": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "next_first_four": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        0,
+        1
+      ],
+      "next_first_four": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        0,
+        2
+      ],
+      "next_first_four": [
+        3,
+        1,
+        0,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        0,
+        3
+      ],
+      "next_first_four": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        0,
+        4
+      ],
+      "next_first_four": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        1,
+        0
+      ],
+      "next_first_four": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        1,
+        1
+      ],
+      "next_first_four": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        1,
+        2
+      ],
+      "next_first_four": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        1,
+        3
+      ],
+      "next_first_four": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        1,
+        4
+      ],
+      "next_first_four": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "next_first_four": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        2,
+        1
+      ],
+      "next_first_four": [
+        3,
+        3,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        2,
+        2
+      ],
+      "next_first_four": [
+        3,
+        3,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        2,
+        3
+      ],
+      "next_first_four": [
+        3,
+        3,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        2,
+        4
+      ],
+      "next_first_four": [
+        3,
+        3,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        3,
+        0
+      ],
+      "next_first_four": [
+        3,
+        4,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        3,
+        1
+      ],
+      "next_first_four": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        3,
+        2
+      ],
+      "next_first_four": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        3,
+        3
+      ],
+      "next_first_four": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        3,
+        4
+      ],
+      "next_first_four": [
+        3,
+        4,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        4,
+        0
+      ],
+      "next_first_four": [
+        3,
+        5,
+        0,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        4,
+        1
+      ],
+      "next_first_four": [
+        3,
+        5,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        4,
+        2
+      ],
+      "next_first_four": [
+        3,
+        5,
+        0,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        4,
+        3
+      ],
+      "next_first_four": [
+        3,
+        5,
+        0,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        0,
+        4,
+        4
+      ],
+      "next_first_four": [
+        3,
+        5,
+        0,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "next_first_four": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        0,
+        1
+      ],
+      "next_first_four": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        0,
+        2
+      ],
+      "next_first_four": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        0,
+        3
+      ],
+      "next_first_four": [
+        3,
+        1,
+        4,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        0,
+        4
+      ],
+      "next_first_four": [
+        3,
+        1,
+        5,
+        0
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        1,
+        0
+      ],
+      "next_first_four": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        1,
+        1
+      ],
+      "next_first_four": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        1,
+        2
+      ],
+      "next_first_four": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        1,
+        3
+      ],
+      "next_first_four": [
+        3,
+        1,
+        1,
+        3
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        1,
+        4
+      ],
+      "next_first_four": [
+        3,
+        1,
+        1,
+        4
+      ],
+      "chi": 0,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        2,
+        0
+      ],
+      "next_first_four": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        2,
+        1
+      ],
+      "next_first_four": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        2,
+        2
+      ],
+      "next_first_four": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "next_first_four": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        2,
+        4
+      ],
+      "next_first_four": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        3,
+        0
+      ],
+      "next_first_four": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        3,
+        1
+      ],
+      "next_first_four": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "next_first_four": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        3,
+        3
+      ],
+      "next_first_four": [
+        3,
+        1,
+        3,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        3,
+        4
+      ],
+      "next_first_four": [
+        3,
+        1,
+        3,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        4,
+        0
+      ],
+      "next_first_four": [
+        3,
+        1,
+        4,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        4,
+        1
+      ],
+      "next_first_four": [
+        3,
+        1,
+        4,
+        1
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        4,
+        2
+      ],
+      "next_first_four": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        4,
+        3
+      ],
+      "next_first_four": [
+        3,
+        1,
+        4,
+        3
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        1,
+        4,
+        4
+      ],
+      "next_first_four": [
+        3,
+        1,
+        4,
+        4
+      ],
+      "chi": 0,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        0,
+        0
+      ],
+      "next_first_four": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        0,
+        1
+      ],
+      "next_first_four": [
+        3,
+        2,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        0,
+        2
+      ],
+      "next_first_four": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        0,
+        3
+      ],
+      "next_first_four": [
+        3,
+        2,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        0,
+        4
+      ],
+      "next_first_four": [
+        3,
+        2,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        1,
+        0
+      ],
+      "next_first_four": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        1,
+        1
+      ],
+      "next_first_four": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        1,
+        2
+      ],
+      "next_first_four": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        1,
+        3
+      ],
+      "next_first_four": [
+        3,
+        2,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        1,
+        4
+      ],
+      "next_first_four": [
+        3,
+        2,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        2,
+        0
+      ],
+      "next_first_four": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        2,
+        1
+      ],
+      "next_first_four": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "next_first_four": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        2,
+        3
+      ],
+      "next_first_four": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        2,
+        4
+      ],
+      "next_first_four": [
+        3,
+        2,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        3,
+        0
+      ],
+      "next_first_four": [
+        3,
+        2,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        3,
+        1
+      ],
+      "next_first_four": [
+        3,
+        2,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        3,
+        2
+      ],
+      "next_first_four": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        3,
+        3
+      ],
+      "next_first_four": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        3,
+        4
+      ],
+      "next_first_four": [
+        3,
+        2,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        4,
+        0
+      ],
+      "next_first_four": [
+        3,
+        2,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        4,
+        1
+      ],
+      "next_first_four": [
+        3,
+        2,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        4,
+        2
+      ],
+      "next_first_four": [
+        3,
+        2,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        4,
+        3
+      ],
+      "next_first_four": [
+        3,
+        2,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "next_first_four": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "next_first_four": [
+        3,
+        3,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        0,
+        1
+      ],
+      "next_first_four": [
+        3,
+        3,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        0,
+        2
+      ],
+      "next_first_four": [
+        3,
+        3,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        0,
+        3
+      ],
+      "next_first_four": [
+        3,
+        3,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        0,
+        4
+      ],
+      "next_first_four": [
+        3,
+        3,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        1,
+        0
+      ],
+      "next_first_four": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        1,
+        1
+      ],
+      "next_first_four": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "next_first_four": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        1,
+        3
+      ],
+      "next_first_four": [
+        3,
+        3,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        1,
+        4
+      ],
+      "next_first_four": [
+        3,
+        3,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        2,
+        0
+      ],
+      "next_first_four": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "next_first_four": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        2,
+        2
+      ],
+      "next_first_four": [
+        3,
+        3,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        2,
+        3
+      ],
+      "next_first_four": [
+        3,
+        3,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        2,
+        4
+      ],
+      "next_first_four": [
+        3,
+        3,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        3,
+        0
+      ],
+      "next_first_four": [
+        3,
+        3,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "next_first_four": [
+        3,
+        3,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "next_first_four": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "next_first_four": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "next_first_four": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        4,
+        0
+      ],
+      "next_first_four": [
+        3,
+        3,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        4,
+        1
+      ],
+      "next_first_four": [
+        3,
+        3,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        4,
+        2
+      ],
+      "next_first_four": [
+        3,
+        3,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        4,
+        3
+      ],
+      "next_first_four": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        3,
+        4,
+        4
+      ],
+      "next_first_four": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "next_first_four": [
+        3,
+        4,
+        1,
+        0
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        0,
+        1
+      ],
+      "next_first_four": [
+        3,
+        4,
+        2,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        0,
+        2
+      ],
+      "next_first_four": [
+        3,
+        4,
+        3,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        0,
+        3
+      ],
+      "next_first_four": [
+        3,
+        4,
+        4,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        0,
+        4
+      ],
+      "next_first_four": [
+        3,
+        4,
+        5,
+        0
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        1,
+        0
+      ],
+      "next_first_four": [
+        3,
+        4,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        1,
+        1
+      ],
+      "next_first_four": [
+        3,
+        4,
+        1,
+        1
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        1,
+        2
+      ],
+      "next_first_four": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        1,
+        3
+      ],
+      "next_first_four": [
+        3,
+        4,
+        1,
+        3
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        1,
+        4
+      ],
+      "next_first_four": [
+        3,
+        4,
+        1,
+        4
+      ],
+      "chi": 1,
+      "eta": 0
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        2,
+        0
+      ],
+      "next_first_four": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        2,
+        1
+      ],
+      "next_first_four": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        2,
+        2
+      ],
+      "next_first_four": [
+        3,
+        4,
+        2,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        2,
+        3
+      ],
+      "next_first_four": [
+        3,
+        4,
+        2,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        2,
+        4
+      ],
+      "next_first_four": [
+        3,
+        4,
+        2,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        3,
+        0
+      ],
+      "next_first_four": [
+        3,
+        4,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        3,
+        1
+      ],
+      "next_first_four": [
+        3,
+        4,
+        3,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        3,
+        2
+      ],
+      "next_first_four": [
+        3,
+        4,
+        3,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "next_first_four": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        3,
+        4
+      ],
+      "next_first_four": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        4,
+        0
+      ],
+      "next_first_four": [
+        3,
+        4,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        4,
+        1
+      ],
+      "next_first_four": [
+        3,
+        4,
+        4,
+        1
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        4,
+        2
+      ],
+      "next_first_four": [
+        3,
+        4,
+        4,
+        2
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "next_first_four": [
+        3,
+        4,
+        4,
+        3
+      ],
+      "chi": 1,
+      "eta": 1
+    },
+    {
+      "prefix": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "next_first_four": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "chi": 1,
+      "eta": 1
+    }
+  ],
+  "normal_forms": {
+    "chi": [
+      [],
+      [
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    "eta": [
+      [],
+      [
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    ],
+    "chi_and_not_eta": [
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          1
+        ]
+      ]
+    ]
+  },
+  "kernel_discovery": {
+    "width": 9,
+    "normalization": "subtract value at lexicographically first state",
+    "selected_nonconstant_functions": [
+      {
+        "terms": [
+          [],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        ],
+        "joint_color_truth_table": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 1
+        },
+        "one_states": 2145
+      },
+      {
+        "terms": [
+          [],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        ],
+        "joint_color_truth_table": {
+          "00": 0,
+          "01": 1,
+          "10": 0,
+          "11": 1
+        },
+        "one_states": 2739
+      },
+      {
+        "terms": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        ],
+        "joint_color_truth_table": {
+          "00": 0,
+          "01": 0,
+          "10": 1,
+          "11": 0
+        },
+        "one_states": 1166
+      }
+    ],
+    "work": {
+      "states": 4862,
+      "literal_sweeps": 4862,
+      "literal_gate_evaluations": 38896,
+      "feature_evaluations": 9724,
+      "equation_elimination_xors": 1720386,
+      "kernel_vectors": 1288,
+      "kernel_backsubstitution_parity_tests": 1715616,
+      "function_evaluation_parity_tests": 6262256,
+      "function_basis_elimination_xors": 4
+    }
+  },
+  "ranks": [
+    {
+      "width": 5,
+      "states": 42,
+      "features": 376,
+      "evaluation_rank": 42,
+      "difference_rank": 36,
+      "invariant_function_dimension": 6,
+      "known_joint_color_dimension": 4,
+      "no_additional_invariant_in_this_class": false,
+      "rank_xors": 226,
+      "literal_sweeps": 42,
+      "literal_gate_evaluations": 168,
+      "feature_evaluations": 84,
+      "seconds": 0.0006901050073793158
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "features": 694,
+      "evaluation_rank": 132,
+      "difference_rank": 118,
+      "invariant_function_dimension": 14,
+      "known_joint_color_dimension": 4,
+      "no_additional_invariant_in_this_class": false,
+      "rank_xors": 3385,
+      "literal_sweeps": 132,
+      "literal_gate_evaluations": 660,
+      "feature_evaluations": 264,
+      "seconds": 0.002339789003599435
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "features": 1156,
+      "evaluation_rank": 374,
+      "difference_rank": 370,
+      "invariant_function_dimension": 4,
+      "known_joint_color_dimension": 4,
+      "no_additional_invariant_in_this_class": true,
+      "rank_xors": 43196,
+      "literal_sweeps": 429,
+      "literal_gate_evaluations": 2574,
+      "feature_evaluations": 858,
+      "seconds": 0.011998909991234541
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "features": 1789,
+      "evaluation_rank": 775,
+      "difference_rank": 771,
+      "invariant_function_dimension": 4,
+      "known_joint_color_dimension": 4,
+      "no_additional_invariant_in_this_class": true,
+      "rank_xors": 401181,
+      "literal_sweeps": 1430,
+      "literal_gate_evaluations": 10010,
+      "feature_evaluations": 2860,
+      "seconds": 0.08002532299724407
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "features": 2620,
+      "evaluation_rank": 1336,
+      "difference_rank": 1332,
+      "invariant_function_dimension": 4,
+      "known_joint_color_dimension": 4,
+      "no_additional_invariant_in_this_class": true,
+      "rank_xors": 2580198,
+      "literal_sweeps": 4862,
+      "literal_gate_evaluations": 38896,
+      "feature_evaluations": 9724,
+      "seconds": 0.4140151989995502
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "features": 3676,
+      "evaluation_rank": 2076,
+      "difference_rank": 2072,
+      "invariant_function_dimension": 4,
+      "known_joint_color_dimension": 4,
+      "no_additional_invariant_in_this_class": true,
+      "rank_xors": 14727462,
+      "literal_sweeps": 16796,
+      "literal_gate_evaluations": 151164,
+      "feature_evaluations": 33592,
+      "seconds": 2.3534979010000825
+    },
+    {
+      "width": 11,
+      "states": 58786,
+      "features": 4984,
+      "evaluation_rank": 3027,
+      "difference_rank": 3023,
+      "invariant_function_dimension": 4,
+      "known_joint_color_dimension": 4,
+      "no_additional_invariant_in_this_class": true,
+      "rank_xors": 75698011,
+      "literal_sweeps": 58786,
+      "literal_gate_evaluations": 587860,
+      "feature_evaluations": 117572,
+      "seconds": 13.068284521010355
+    }
+  ],
+  "tower_domain_comparison": [
+    {
+      "width": 4,
+      "states_checked": 14,
+      "root_levelset": 6
+    },
+    {
+      "width": 5,
+      "states_checked": 42,
+      "root_levelset": 13
+    },
+    {
+      "width": 6,
+      "states_checked": 132,
+      "root_levelset": 34
+    },
+    {
+      "width": 7,
+      "states_checked": 429,
+      "root_levelset": 98
+    },
+    {
+      "width": 8,
+      "states_checked": 1430,
+      "root_levelset": 300
+    },
+    {
+      "width": 9,
+      "states_checked": 4862,
+      "root_levelset": 957
+    }
+  ],
+  "limitations": [
+    "rank exhaustion applies only at the listed widths",
+    "the joint root level set is the previously known three-coordinate restriction",
+    "no new invariant information inside that level set or fast counter"
+  ]
+}

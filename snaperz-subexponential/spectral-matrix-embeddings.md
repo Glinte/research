@@ -149,3 +149,8 @@ python matrix_spectral_controls.py results/matrix-spectral-controls.json
 
 The original subexponential counting objective remains open.
 
+The subsequent [exact cubic search](cubic-boolean-invariants.md) recovers
+a second four-cell bit and combines it with chi in a 24x24 spectral
+encoding. Its root level set is exactly the known three-coordinate tower
+restriction, so it passes another recovery control without a new reduction.
+
