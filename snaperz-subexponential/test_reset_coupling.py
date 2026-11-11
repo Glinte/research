@@ -66,7 +66,7 @@ class ResetCouplingTests(unittest.TestCase):
                 else:
                     self.assertEqual(after[-1] >= 2, output == 1)
                     self.assertEqual(trace.endpoint(index, 1), after[:-1] + (after[-1] - output,))
-                self.assertLessEqual(sum(t > index for t in trace.emissions), sum(source) - len(source))
+                self.assertLessEqual(sum(t <= index for t in trace.emissions), sum(source) - len(source))
 
     def test_actual_interacting_powers(self):
         for source in HARD_SOURCES:

@@ -5,7 +5,7 @@ Every pull reads the actual computed suffix head, including zero pulls.
 The number of successive reset returns is not bounded here.
 """
 
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import dataclass
 
@@ -37,21 +37,22 @@ def deficit_factors(source):
     return tuple(parts)
 
 
-@dataclass(frozen=True)
+@dataclass
 class KernelTrace:
-    states: tuple
-    outputs: tuple
-    emissions: tuple
+    # Pull chains run backwards from their final pre-pull state. Appending
+    # predecessors preserves every existing index and its remaining clock.
+    # Quiet cycles run forwards and have no emissions.
+    states: list
+    outputs: list
+    emissions: list
     pending: tuple | None
-    loop_start: int | None
 
     def endpoint(self, index, steps):
-        position = index + steps
-        if position >= len(self.states):
-            if self.loop_start is None:
-                raise ValueError('power crosses the pending pull')
-            position = self.loop_start + (position - self.loop_start) % (len(self.states) - self.loop_start)
-        return self.states[position]
+        if self.pending is None:
+            return self.states[(index + steps) % len(self.states)]
+        if steps > index:
+            raise ValueError('power crosses the pending pull')
+        return self.states[index - steps]
 
 
 class ResetCoupledPowers:
@@ -91,39 +92,28 @@ class ResetCoupledPowers:
             return known
         self.charge('kernel_constructions')
         states, outputs, positions = [], [], {}
-        current, pending, loop_start, retained = source, None, None, 0
-        fresh = 0
+        current, pending, quiet, retained, continuation = source, None, False, 0, None
         try:
             while True:
                 self.charge('kernel_walk_lookup_coordinates', len(current))
                 if current in positions:
-                    loop_start = positions[current]
+                    assert current == source and not any(outputs)
+                    quiet = True
                     self.charge('kernel_quiet_cycles')
                     break
                 known = self.kernels.get(current)
                 if known is not None:
                     trace, index = known
-                    if trace.loop_start is not None and index >= trace.loop_start:
-                        tail_states = trace.states[index:] + trace.states[trace.loop_start:index]
-                        tail_outputs = trace.outputs[index:] + trace.outputs[trace.loop_start:index]
-                        loop_start = len(states)
-                    else:
-                        tail_states, tail_outputs = trace.states[index:], trace.outputs[index:]
-                        if trace.loop_start is not None:
-                            loop_start = len(states) + trace.loop_start - index
-                    self.charge('kernel_join_references', 2 * len(tail_states))
-                    self.hold(len(tail_states))
-                    retained += len(tail_states)
-                    states.extend(tail_states)
-                    outputs.extend(tail_outputs)
-                    pending = trace.pending
+                    # Injectivity forbids a new path entering a quiet cycle
+                    # or the interior of an already compiled pull chain.
+                    assert trace.pending is not None and index == len(trace.states) - 1
+                    continuation = trace
                     self.charge('kernel_known_continuations')
                     break
                 self.hold(1)
                 retained += 1
                 positions[current] = len(states)
                 states.append(current)
-                fresh += 1
                 if self.work['kernel_sweeps'] >= self.sweep_cap:
                     raise ProfileLimit('reset_sweep_cap')
                 self.charge('kernel_sweeps')
@@ -138,19 +128,30 @@ class ResetCoupledPowers:
                 outputs.append(output)
                 self.charge('kernel_endpoint_coordinates', len(current))
                 current = after[:-1] + (after[-1] - output,)
-            self.charge('kernel_trace_scan', len(states))
-            emissions = tuple(i + 1 for i, output in enumerate(outputs) if output == 1)
-            trace = KernelTrace(tuple(states), tuple(outputs), emissions, pending, loop_start)
-            self.charge('kernel_stored_trace_references', 2 * len(states) + len(emissions) + 1)
+            fresh = len(states)
+            self.charge('kernel_trace_scan', fresh)
+            ordered_states = states if quiet else states[::-1]
+            ordered_outputs = outputs if quiet else outputs[::-1]
+            start = len(continuation.states) if continuation is not None else 0
+            emissions = [start + i for i, output in enumerate(ordered_outputs) if output == 1]
+            new_trace = int(continuation is None)
+            self.charge('kernel_stored_trace_references', 2 * fresh + len(emissions) + new_trace)
             self.charge('kernel_memo_entries', fresh)
             self.charge('kernel_memo_coordinates', fresh * len(source))
-            extra = fresh + 2 * len(states) + len(emissions) + 1
+            extra = 3 * fresh + len(emissions) + new_trace
             self.hold(extra)
             self.active -= extra
             self.records += extra
-            for index in range(fresh):
-                assert states[index] not in self.kernels
-                self.kernels[states[index]] = trace, index
+            if continuation is None:
+                trace = KernelTrace(ordered_states, ordered_outputs, emissions, pending)
+            else:
+                trace = continuation
+                trace.states.extend(ordered_states)
+                trace.outputs.extend(ordered_outputs)
+                trace.emissions.extend(emissions)
+            for offset, state in enumerate(ordered_states):
+                assert state not in self.kernels
+                self.kernels[state] = trace, start + offset
             return self.kernels[source]
         finally:
             self.active -= retained
@@ -163,6 +164,7 @@ class ResetCoupledPowers:
         endpoints, visits = [], 0
         for part in parts:
             if part:
+                self.work['maximum_tail_query_width'] = max(self.work['maximum_tail_query_width'], len(part))
                 result = self.tail.power(part, steps)
                 endpoints.append(result.state)
                 visits = result.visits
@@ -193,12 +195,14 @@ class ResetCoupledPowers:
 
     def quiet_response(self, parts, trace, index, steps):
         """Respond to all zero/unit inputs before a pull, retaining time."""
-        first = bisect_right(trace.emissions, index)
-        last = bisect_right(trace.emissions, index + steps)
+        if trace.pending is None:
+            return self.forest_power(parts, steps)
+        first = bisect_left(trace.emissions, index - steps + 1)
+        last = bisect_right(trace.emissions, index)
         self.charge('emission_searches', 2 * (len(trace.emissions).bit_length() + 1))
         state, visits, elapsed = parts, 0, 0
-        for emission in trace.emissions[first:last]:
-            time = emission - index
+        for emission in reversed(trace.emissions[first:last]):
+            time = index - emission + 1
             state, count = self.forest_power(state, time - elapsed - 1)
             visits += count
             state, count = self.forest_arrival(state)
@@ -224,7 +228,8 @@ class ResetCoupledPowers:
         while remaining:
             self.charge('coupled_blocks')
             trace, index = self.kernel(left)
-            safe = remaining if trace.pending is None else min(remaining, len(trace.states) - index - 1)
+            self.work['quiet_cycle_answers'] += int(trace.pending is None)
+            safe = remaining if trace.pending is None else min(remaining, index)
             right, count = self.quiet_response(right, trace, index, safe)
             visits += count
             left = trace.endpoint(index, safe)
