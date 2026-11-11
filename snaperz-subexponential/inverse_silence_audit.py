@@ -1,10 +1,33 @@
 """Cold-cache counting controls and time-weighted scalar-clock coverage."""
 
+import hashlib
 import json
 from pathlib import Path
 
+from arithmetic_return_family import inverse_sweep
 from inverse_silence_counting import InverseSilenceCounter, canonical_fibre_coverage
 from scalar_counter import streaming_count
+
+
+def link_saved_lazy_job(coverage):
+    path = Path(__file__).with_name('results')/'deletion-job-scope.json'
+    source = path.read_bytes()
+    jobs = json.loads(source)['jobs']
+    job = next(row for row in jobs if len(row['state']) == 50)
+    target = next(row for row in coverage if row['width'] == 50)['largest_exceptions'][0]
+    assert target['target'] == job['cycle']['first_deletion_endpoint']+[1]
+    state, backward = tuple(job['state']), 0
+    while backward < target['clock']:
+        state = inverse_sweep(state)
+        backward += 1
+        if state[-1] == 1:
+            break
+    assert state[-1] == 1 and backward+job['saved_wait'] == target['clock']
+    return {'source_artifact': path.name, 'source_sha256': hashlib.sha256(source).hexdigest(),
+            'width': 50, 'saved_forward_wait': job['saved_wait'],
+            'inverse_wait_to_preceding_section': backward,
+            'full_endpoint_fibre_clock': target['clock'], 'endpoints_match': True,
+            'work': {'inverse_sweeps': backward, 'inverse_gates': backward*49}}
 
 
 def audit():
@@ -34,6 +57,7 @@ def audit():
         'small_controls': small,
         'larger_controls': large,
         'scalar_fibre_coverage': coverage,
+        'existing_lazy_job_link': link_saved_lazy_job(coverage),
         'limitations': [
             'without memoization this recursion performs exactly one literal inverse sweep per elapsed unit, at varying widths',
             'memoization is the only elapsed-time saving in this implementation; all stored states and reused clocks are charged',

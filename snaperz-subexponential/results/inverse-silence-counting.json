@@ -2428,5 +2428,18 @@
     "small suffix cycles can be polynomial-size at logarithmic block limits, but no subexponential bound on recursive work or event-cache size is proved",
     "the scalar rule is sufficient only; inconclusive is not a proof of a larger clock",
     "high query accuracy does not imply coverage of the expensive waits"
-  ]
+  ],
+  "existing_lazy_job_link": {
+    "source_artifact": "deletion-job-scope.json",
+    "source_sha256": "0915235d6986d97c4798b6f6abd55fe2442766bf372f8cc42dac63ec162920d8",
+    "width": 50,
+    "saved_forward_wait": 293347,
+    "inverse_wait_to_preceding_section": 205,
+    "full_endpoint_fibre_clock": 293552,
+    "endpoints_match": true,
+    "work": {
+      "inverse_sweeps": 205,
+      "inverse_gates": 10045
+    }
+  }
 }

@@ -6,6 +6,7 @@ import unittest
 from arithmetic_return_family import inverse_sweep
 from event_fiber_counting import endpoint_table
 from inverse_silence_counting import InverseSilenceCounter, easy_fibre_clock, canonical_fibre_coverage
+from inverse_silence_audit import link_saved_lazy_job
 from snaperz import reference_count, states
 
 
@@ -51,6 +52,9 @@ class InverseSilenceCountingTests(unittest.TestCase):
     def test_saved_coverage_and_limits(self):
         saved = json.loads((Path(__file__).with_name('results')/'inverse-silence-counting.json').read_text())
         self.assertEqual(canonical_fibre_coverage(16), saved['scalar_fibre_coverage'][0])
+        linked = link_saved_lazy_job(saved['scalar_fibre_coverage'])
+        self.assertEqual(linked, saved['existing_lazy_job_link'])
+        self.assertEqual(linked['inverse_wait_to_preceding_section'], 205)
         self.assertEqual(InverseSilenceCounter(sweep_limit=1).count(5)['status'], 'sweep_limit')
         self.assertEqual(canonical_fibre_coverage(4, sweep_limit=1)['status'], 'sweep_limit')
         for bad in (0, -1):
