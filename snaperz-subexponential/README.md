@@ -23,6 +23,19 @@ power. The all-width converse is new; the constituent short cycles were
 known. Canonical roots above width three fall outside this class, so
 the general counting objective remains open.
 
+The [cap-four wave follow-up](bounded-four-waves.md) proves that this
+occupancy threshold is sharp for bounded periods. At every width n>=5,
+an explicit silent wave has primitive period 3n-8 and a closed formula
+for every endpoint. Products of these waves have least-common-multiple
+periods and retain direct arbitrary-time powering. Their maximal periods
+at total width N grow as exp(Theta(sqrt(N log N))), through an explicit
+connection with permutation orders and Landau's function. This upper
+bound applies to the constructed family, not all cap-four cycles.
+Six tests and a [charged audit](results/bounded-four-waves.json) verify
+127 component widths and a 5,450-cell product with a 315-bit period.
+These cycles are noncanonical; a useful algorithmic continuation must
+handle an actual terminal interaction, beyond independent silent blocks.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

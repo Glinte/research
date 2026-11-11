@@ -396,9 +396,10 @@ No uniform constant escape horizon is being assumed.
 
 This theorem gives a nonliteral constructor on a precisely characterized
 domain. It does not cover the hard canonical waiting input or supply
-an algorithm for p_n. A useful next mathematical question is what first
-changes at cap four: the head can support more than the two boundary
-signals above. One should seek a structural signal classification or
-a family showing unbounded temporal periods, rather than merely extend
-a finite cycle catalogue. The new three-cap theorem is complete without
-settling that next question.
+an algorithm for p_n. The [cap-four follow-up](bounded-four-waves.md)
+now constructs a silent wave of every width n>=5 with primitive period
+3n-8 and a closed endpoint formula. Independent products connect to
+permutation orders and give superpolynomial periods while retaining
+efficient exact powering. Thus a cap of four already permits unbounded
+periods. The rest of that domain and the general canonical counter
+remain unclassified.

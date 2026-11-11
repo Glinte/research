@@ -39,11 +39,42 @@ exhaustion of this occupancy-bounded domain is the new theorem.
 This completes a mathematical detour, not the original counting goal.
 For n>3 the canonical root is outside the class. Its simple phase
 construction therefore does not solve the hard interacting wait.
-One natural next detour is the boundary-signal structure at cap four:
-seek either a family with unbounded temporal periods or a further
-structural classification. Finite period lists alone would not settle
-that question. Continue to use an actual reduction in long-return work
-as the milestone for the main algorithmic branch.
+The cap-four question posed here is now partly resolved by the next
+detour. Continue to use an actual reduction in long-return work as the
+milestone for the main algorithmic branch.
+
+## Completed detour: cap-four waves and permutation orders
+
+The [cap-four wave theorem](bounded-four-waves.md) gives an explicit
+silent cycle of every width n>=5 with primitive period 3n-8. Add one
+unit to the head of a primitive three-cycle block and append a zero.
+A phase boundary crosses that block to the right, then reflects as
+one extra unit returning left. A closed formula supplies the endpoint
+at every time. The unique occupancy-four phase proves primitivity.
+
+Independent products have least-common-multiple periods. A mapping
+from supplied permutation cycles, using at most four times their total
+degree in width and discarding only the power of three from their
+order, connects this family to Landau's function. Its maximum period
+at total width N is exp(Theta(sqrt(N log N))). An elementary explicit
+subfamily already gives exp(Omega(sqrt(N))) without prime-distribution
+results. Thus the cap-four domain has no polynomial period bound,
+although these witnesses themselves have efficient exact powering.
+
+Six tests and an independent charged audit cover 127 widths and a
+5,450-cell product with a 315-bit period. Construction traverses no
+component or joint cycle; the separately charged checks replay the
+short components. Arbitrary phases require supplied component
+boundaries; phase-zero products can be parsed in linear coordinate
+work. This is not a recognizer for the full cap-four domain.
+
+The detour is complete. Its periods are foreign to the canonical
+erodible cycle because every component is silent. Do not treat the
+Landau upper bound as a bound on all cap-four or canonical periods.
+The substantive continuation is an exact interaction rule between
+a moving defect and a terminal-visiting suffix, retaining endpoint,
+elapsed time and terminal visits. A larger independent-wave catalogue
+would not solve that problem.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 

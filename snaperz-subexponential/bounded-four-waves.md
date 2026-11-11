@@ -301,7 +301,39 @@ so additional U_5 and U_6 blocks fill the width and cannot decrease
 the period. No corresponding upper bound for all cap-four cycles is
 claimed.
 
-## 6. Research implication and limits
+## 6. Independent verification
+
+The [saved audit](results/bounded-four-waves.json), reproduced by
+[bounded_four_wave_audit.py](bounded_four_wave_audit.py), independently
+constructs and replays the wave roots at all widths 5 through 128 and
+at widths 503, 1000 and 1002. Every phase agrees with (1), every final
+coordinate is zero, and the only occupancy-four phase is the last one.
+No earlier root return occurs. The 127 component controls require
+31,237 sweeps and 8,775,496 gate evaluations.
+
+The 100-block consecutive family has total width 5,450 and primitive
+period
+
+    40138591124192117675108507564533440506340674004674835578182735228364306247048494685707947552000
+
+(315 bits). Its endpoint at time 10^1000+1,234,567 is constructed with
+zero literal sweeps and checked against the independently replayed
+component endpoints. One additional full-state sweep checks the next
+endpoint, costing 5,449 gates. The joint orbit is never traversed.
+
+The audit also checks the elementary lower-bound divisibility and
+permutation-order embeddings. Six unit tests cover all phases through
+width 151, a complete 910-sweep product cycle with distinct supplied
+phases, long-time composition, root parsing, invalid inputs, and the
+binomial divisibility used in (6).
+
+Constructor and validation work are separate. The audit hashes six
+source files. Preliminary discovery catalogues through width thirteen,
+formula probes, and unit tests are additional work outside its fresh
+replay counters. The finite audit supports the implementation; the
+all-width claims depend on the proofs above.
+
+## 7. Research implication and limits
 
 The transition from occupancy three to four supports a moving defect
 whose round trip records the block width. Independent copies then
