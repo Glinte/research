@@ -27,6 +27,15 @@ formulations still need an unproved small-model bound for a subexponential
 guarantee. The implemented polynomial compiler and rational verifier do
 not themselves implement the general real-algebraic feasibility solver.
 
+The subsequent [single-potential construction](potential-only-counting.md)
+eliminates the separate indicator: a normalized sweep difference of h is
+canonical exactly when it is invariant. The certificate and counts use
+only second moments and a fixed two-sweep correlation. For a supplied
+rational linear feature family, global synthesis is an exact quadratic
+minimization, and that solver is implemented. It returns certified counts
+or a proof that the entire span fails. A uniformly cheap spanning feature
+family remains unknown.
+
 The [mass-sensitive constructor bounds](mass-bounded-filter-complexity.md)
 now make static span w=o(n), or hierarchical boundary plus horizon
 b+h=o(n), sufficient representation promises. The [finite span audit](window-hull-spans.md)

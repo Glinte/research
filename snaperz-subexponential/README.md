@@ -3,7 +3,23 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The new [algebraic membership construction](algebraic-membership-synthesis.md)
+The [single-potential construction](potential-only-counting.md) now
+reduces exact canonical counting to one static function. Its normalized
+sweep difference is the canonical indicator exactly when that difference
+is invariant. Second moments and a fixed two-sweep correlation compile
+the certificate and both count readouts without traversing an orbit.
+
+For a supplied rational linear feature family, exact synthesis is now
+implemented: solve a positive semidefinite quadratic by rational linear
+algebra, then independently verify the result. A zero minimum gives the
+true counts; a positive minimum excludes the entire feature span. Small
+coordinate controls recover counts through width five without orbit
+labels. The known pair-feature obstruction still prevents those controls
+from becoming an all-width solution. Eighteen focused tests pass. The
+next target is a uniformly cheap richer feature family containing a
+canonical clock potential, or a size obstruction for a specified family.
+
+The preceding [algebraic membership construction](algebraic-membership-synthesis.md)
 provides a constructive route from compact static models to the exact
 count. Four tensor moments and a sweep-transducer correlation compile
 exact all-state Booleanity and invariance equations. A second static

@@ -21,6 +21,15 @@ real-algebraic synthesis bound. This is a different architecture from
 the threshold-tree pilot below; no successful small canonical model is
 claimed, and a small numerical loss remains insufficient.
 
+The [single-potential refinement](potential-only-counting.md) supplies an
+implemented exact solver for rational linear feature families. Its
+full-domain loss is a positive semidefinite quadratic, assembled from
+second moments without orbit labels. Rational normal equations either
+synthesize a certified clock potential or exclude the entire feature
+span. Small unary and pair controls validate the method; the known pair
+obstruction still applies. The useful next learning target is a richer
+compact feature family for this exact objective.
+
 The subsequent [partition theorem](leaf-partition-obstruction.md) rules
 out repairing the same tree by arbitrary relabeling: for n>=65 every
 invariant or autonomous factor through its leaf ID is constant on C_n.

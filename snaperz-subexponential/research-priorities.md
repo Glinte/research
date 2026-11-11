@@ -15,7 +15,32 @@ research step unless the user changes this preference.
 
 ## Next: exact canonical membership with efficient set counts
 
-The newest constructive route is [algebraic membership synthesis](algebraic-membership-synthesis.md).
+The primary constructive target is now the
+[single-potential certificate](potential-only-counting.md). For a static h,
+put P=1+h(R)-h(AR) and g=hA-h+P*1_[root]. The sole equation
+sum(gA-g)^2=0 forces g to be the exact canonical indicator and P to be
+the period. Second moments and a fixed two-sweep correlation compile the
+loss and terminal count in O(n^2 d^4) arithmetic operations for a
+d-state weighted automaton. There is no separate Booleanity constraint.
+
+For supplied rational linear features, the loss is a positive
+semidefinite quadratic. The implemented solver obtains its exact global
+minimum by rational normal equations and independently verifies the
+result. It either returns certified counts or excludes the entire span,
+without positive orbit labels. A uniformly constructed exp(o(n))-size
+rational feature family spanning a clock potential would therefore give
+the required counting bound; this representation theorem is still missing.
+
+Unary occupancy families work at widths 1--3 and have strictly positive
+minimum loss at widths four and five. Pair families work at widths 3--5,
+but the existing augmented-pair obstruction already rules them out at
+infinitely many widths. These are synthesis controls, not a reason to
+enlarge pair tables. Seek richer ordered features or a compact nonlinear
+matrix architecture, with construction and coefficient costs charged.
+Eighteen focused tests pass. General nonlinear real feasibility remains
+theoretical; a small floating-point loss is not a certificate.
+
+The preceding constructive route is [algebraic membership synthesis](algebraic-membership-synthesis.md).
 For a d-state real weighted automaton f, compile the exact Catalan sums
 B=sum f^2(f-1)^2, I=sum(f-fA)^2, and R=f(root)-1, together with
 cardinality S and terminal count V. Tensor moments and the four-state
@@ -29,8 +54,10 @@ learned constructor is needed under that hypothesis.
 For independently certified root isolation, add a second automaton h
 and the exact squared-error equation for
 h(Ax)-h(x)=f(x)-S*1_[root]. Cycle sums exclude every extra accepted
-cycle. All four equations are necessary: root-only f with h=0 passes
-the clock equation but fails invariance. With indicator/potential
+cycle. Booleanity follows from invariance, root acceptance, and the clock
+equation; the earlier claim that all four were necessary was too strong.
+The clock equation alone is insufficient: root-only f with h=0 passes
+it but fails invariance. With indicator/potential
 dimensions bounded by D, feasibility and count extraction cost
 exp(O(D^2 log(n+D))) poly(n). Searching increasing D eventually gives
 an exact algorithm, but the required dimension growth is unknown.
