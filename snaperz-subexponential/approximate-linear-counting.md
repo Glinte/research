@@ -207,3 +207,45 @@ needed for the physical pulse count. A compact parameterization after
 paying for the answer is not evidence of a fast constructor.
 
 The Snaperz subexponential counting problem remains open.
+
+## 4. Verification and numerical controls
+
+The [implementation](approximate_linear_counting.py) evaluates (1) and
+the Frobenius bound with exact fractions. Nine focused tests include
+exhaustive rational matrix checks for periods through three without
+assuming periodicity, comb controls attaining (1), and small-total-error
+controls with signed errors. The Fourier coefficients are checked against
+an independent discrete Fourier transform, and direct evaluation is
+checked against evolving the rotation coordinates.
+
+The [audit](approximate_linear_audit.py) and
+[saved results](results/approximate-linear-counting.json) record 645 sharp
+comb controls through period 128. Five numerical canonical controls at
+widths 1, 3, 8, 10 and 16 explicitly pay for reference period discovery.
+They do not discover a period through learning or Fourier sampling.
+
+A separate numerical control uses supplied period 2048, seed 203 and
+512 samples, combining conjugate frequencies into 232 rotation blocks.
+Including the constant and drift, its real dimension is 465. Scanning
+all 2048 residues gives maximum residual error 0.215654, so all cumulative
+counts round correctly in this numerical audit. Its root amplitude is
+1.089719 and absolute false weight per lap is 99.740286. This explicitly
+shows the cancellation excluded by a small-total-error certificate.
+The sample count in this particular control is below the conservative
+probability budget; correctness is an observed finite numerical result,
+not a certified interval proof or a claimed sampling guarantee.
+
+At supplied period 2^24 the conservative sampler uses 156672 samples
+and 135895 real dimensions after combining frequencies. Sixteen spot
+checks have maximum residual error 0.010555; they are **not** an
+exhaustive validation. The all-residue probability guarantee comes from
+(6) for exact arithmetic, not from those samples of times. Larger inputs
+through p=2^256 are sample-budget calculations only. No simulation of
+those periods is claimed. All numeric controls disclose the lack of
+certified interval arithmetic and record their sampling and evaluation
+costs separately from period discovery.
+
+```sh
+python -m pytest -q test_approximate_linear_counting.py test_linear_orbit_obstruction.py
+python approximate_linear_audit.py
+```
