@@ -122,10 +122,62 @@ jumps. Allowing different caps up to sixteen does not change the bound.
 Thus this interface alone can save only a constant factor in the number
 of source time steps. No exponential growth assumption about p_n is used.
 
+There is also a direct event-count form. Let E_b count states on the
+canonical cycle whose first sixteen entries have maximum greater than b.
+The E_b gaps between such states each contain at most B_b capped states,
+so
+
+    E_b >= ceil(p_n/(B_b+1)).                            (3)
+
+In particular E_16>=ceil(p_n/467). A method which processes every such
+high-occupancy state literally pays at least that many source steps,
+however it handles the intervening capped states. These events cannot
+be treated as an asymptotically sparse exception to a cap-sixteen bulk.
+At n=17, E_16=1 and p_17=467, so this density bound is sharp too.
+
 This does not bound jumps allowing larger occupancies, blocks elsewhere
 in the state, symbolic parameterized pistons, or transformations that do
 not cover one contiguous temporal interval per step. It also does not
 prove that p_n grows exponentially. A useful successor must handle the
 large-occupancy events or obtain a different nonliteral clock.
 
-The independent audit and implementation tests are being completed.
+## 4. Verification and research decision
+
+The [independent audit](capped_window_audit.py) and
+[saved results](results/capped-window-bounds.json) check:
+
+* Every vertex and edge in both local color graphs, using separate color
+  formulas and the scalar sweep implementation. Each positive rank
+  decreases on every edge. Actual trajectories attain ranks fifteen
+  and five before their first cap violation.
+* A complete 467-sweep canonical width-seventeen orbit. Distances between
+  uncapped phases independently recover all sixteen window bounds and
+  provide an actual sharp starting state for each one.
+* Exact first-exit endpoints, times and terminal counts at every phase
+  of that orbit and every cap, for 7,472 query controls.
+* The entire autonomous/response prefix through the next section on all
+  64 Catalan tails of widths one through five. This adds 1,024 first-exit
+  queries with independent full-state reference histories.
+
+Fresh reference work is 33,187 sweeps and 592,404 gates. The first-exit
+queries themselves use 630,199 literal sweeps and 10,555,238 gates. The
+fixed response and recognizer table construction is identified separately;
+none of these counters describes a fast canonical period algorithm.
+
+Five tests include corrupted graph edges and ranks, the nonnegative
+affine coefficients that justify comparison for every positive payload,
+exact observations, invalid inputs, a nonerodible silent wave, and the
+erodible width-twenty cap-four cycle outside I_16. Thus erodibility alone
+is explicitly not promoted to the stronger suspension promise.
+
+```sh
+python -m unittest test_capped_window_bounds -v
+python capped_window_audit.py
+```
+
+The result closes the proposed whole-state low-cap shortcut through cap
+sixteen. It uses existing structural information to prove a new temporal
+bound; it does not improve the invariant filter. Further constructive
+work must cross the high-occupancy events with nonliteral transformations,
+or operate on internal blocks with separately justified boundaries.
+The general subexponential counting objective remains open.

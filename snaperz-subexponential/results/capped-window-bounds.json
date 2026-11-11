@@ -1,0 +1,662 @@
+{
+  "scope": "Sharp capped-window bounds on I_16 and canonical widths >=17; no subexponential counter",
+  "local_graph_certificates": [
+    {
+      "width": 6,
+      "joint": false,
+      "vertices": 944,
+      "edges": 981,
+      "bound": 15,
+      "graph_and_rank_sha256": "5a0d23892ebb3528bd39878978beb15cf162de9d11958917600e5f3b4224f0f6"
+    },
+    {
+      "width": 4,
+      "joint": true,
+      "vertices": 15,
+      "edges": 16,
+      "bound": 5,
+      "graph_and_rank_sha256": "19d9091aa6d66c693db958ce54a0ce301d3845d24ff724141bb66e8815b45f52"
+    }
+  ],
+  "local_sharp_witnesses": [
+    {
+      "root": [
+        3,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "capped_states": [
+        [
+          3,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "first_uncapped": [
+        4,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "exit_time": 15
+    },
+    {
+      "root": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "capped_states": [
+        [
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          0
+        ]
+      ],
+      "first_uncapped": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "exit_time": 5
+    }
+  ],
+  "sharp_width_seventeen_controls": [
+    {
+      "cap": 1,
+      "bound": 1,
+      "above_cap_states": 466,
+      "sharp_start_phase": 16,
+      "sharp_start": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 2,
+      "bound": 3,
+      "above_cap_states": 461,
+      "sharp_start_phase": 15,
+      "sharp_start": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 3,
+      "bound": 5,
+      "above_cap_states": 361,
+      "sharp_start_phase": 14,
+      "sharp_start": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 4,
+      "bound": 11,
+      "above_cap_states": 274,
+      "sharp_start_phase": 13,
+      "sharp_start": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 5,
+      "bound": 13,
+      "above_cap_states": 187,
+      "sharp_start_phase": 12,
+      "sharp_start": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 6,
+      "bound": 25,
+      "above_cap_states": 136,
+      "sharp_start_phase": 11,
+      "sharp_start": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 7,
+      "bound": 27,
+      "above_cap_states": 108,
+      "sharp_start_phase": 10,
+      "sharp_start": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 8,
+      "bound": 29,
+      "above_cap_states": 80,
+      "sharp_start_phase": 9,
+      "sharp_start": [
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 9,
+      "bound": 31,
+      "above_cap_states": 52,
+      "sharp_start_phase": 8,
+      "sharp_start": [
+        9,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 10,
+      "bound": 127,
+      "above_cap_states": 32,
+      "sharp_start_phase": 7,
+      "sharp_start": [
+        10,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 11,
+      "bound": 129,
+      "above_cap_states": 20,
+      "sharp_start_phase": 6,
+      "sharp_start": [
+        11,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 12,
+      "bound": 229,
+      "above_cap_states": 12,
+      "sharp_start_phase": 5,
+      "sharp_start": [
+        12,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 13,
+      "bound": 231,
+      "above_cap_states": 8,
+      "sharp_start_phase": 4,
+      "sharp_start": [
+        13,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 14,
+      "bound": 462,
+      "above_cap_states": 5,
+      "sharp_start_phase": 3,
+      "sharp_start": [
+        14,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 15,
+      "bound": 464,
+      "above_cap_states": 3,
+      "sharp_start_phase": 2,
+      "sharp_start": [
+        15,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    },
+    {
+      "cap": 16,
+      "bound": 466,
+      "above_cap_states": 1,
+      "sharp_start_phase": 1,
+      "sharp_start": [
+        16,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "literal_query_controls": 467
+    }
+  ],
+  "independent_tail_controls": {
+    "catalan_tails": 64,
+    "max_tail_width": 5,
+    "complete_prefix_responses": 64,
+    "literal_query_controls": 1024
+  },
+  "fresh_reference_work": {
+    "reference_sweeps": 33187,
+    "reference_gates": 592404
+  },
+  "first_exit_evaluation_work": {
+    "literal_sweeps": 630199,
+    "literal_gates": 10555238
+  },
+  "fixed_table_construction": {
+    "construction_autonomous_sweeps": 435,
+    "dependency_certificate_isolated_sweeps": 435,
+    "dependency_certificate_affine_steps": 30
+  },
+  "recognition_cost": "First-exit queries additionally initialize the existing fixed I_16 recognizer tables once; that separate fixed certificate cost is not in the literal query sweep counters.",
+  "exploration": "Complete canonical low-cap scans at widths 6,7,8,16,21,31,35,39,50,69 and small prefix graphs informed the theorem. Their costs are outside these fresh checks.",
+  "source_sha256": {
+    "capped_window_bounds.py": "4f31d9cb0a82367e65388011207ea5b43c23cc3487e3c9c7374fe27255d0900e",
+    "capped_window_audit.py": "6a09d3e6bc14b3625198bb2c5e56b6d5859b351894596d390c44b498da9865ae",
+    "test_capped_window_bounds.py": "273a3955b6d68b3614d392345d2fddd8e92727d635ea99a772673d5507af0e1f",
+    "capped-window-bounds.md": "bda79264994f323f083a0ecd1198a1f481bf579ad2361957e62672b8984fb3e7",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
+    "section_prefix_recognizer.py": "10b83df4a92794a7d66c342cdc69e5730befcee34782bbcf0f9d39f1cb71a9c8",
+    "bounded_three.py": "e1514df62450dbf0299346cb3a9709cc2edc6e0a2616a44c6d12df556eb559ae",
+    "cubic_boolean_invariants.py": "cdadbae3efbd1e48ecf95ed134208547c85a54af3c6fc18f46cea70851f19c2e",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}
