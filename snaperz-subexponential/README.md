@@ -14,6 +14,16 @@ An exact census covers the whole domain. These are exchange steps and
 exchange clocks, not an identification with canonical physical pulses.
 Five dedicated tests pass; growing-width exchange counting remains open.
 
+The companion [exchange rotation chamber](exchange-chamber.md) extends
+one piece to every width N>=2. Subtracting offsets
+(N-1,N-2,...,N-2,0) makes E a cyclic rotation. Primitive periods divide N,
+and a period-d cycle has exchange clock (d/N)(M+2N-3). Exact necklace
+counts show that almost every positive-head state at fixed N has period N
+as mass grows, with a uniform bound when M/N^3 tends to infinity. The
+total exchange cycle count is asymptotic to M^(N-1)/N!. This chamber is
+empty at canonical mass M=N for N>=4; four dedicated tests verify the
+implementation through width 100 and huge binary parameters.
+
 The [suffix-extension check](double-one-return.md) shows that one extra
 cell already changes the five-cell modular clock, even on C_6. The
 broader double-one section closes, but is exactly E F_(3,1) E^-1 with

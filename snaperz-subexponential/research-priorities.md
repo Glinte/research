@@ -43,6 +43,17 @@ actually reach the proved base domain or generalize its arithmetic rule.
 Five dedicated tests pass, including exhaustive small mass shells and
 1001-bit coordinate controls.
 
+The [all-width exchange chamber](exchange-chamber.md) makes E a rotation
+after subtracting (N-1,N-2,...,N-2,0). Its threshold is N^2-3N+3; its
+periods divide N and its period-d exchange clock is
+(d/N)(M+2N-3). It has a direct exact necklace census and shows that the
+full positive-head exchange cycle count is asymptotic to M^(N-1)/N!
+at fixed N. An explicit bound gives period N with probability tending
+to one when M/N^3 tends to infinity. This is another useful structural
+connection, but the chamber is empty on the canonical diagonal from
+width four onward. Generalizing its boundary dynamics, rather than
+assuming that high-mass behavior extends to M=N, is the unresolved step.
+
 ## Previous result: the contact/particle reflection bridge
 
 The [suffix-extension experiment](double-one-return.md) is also resolved
