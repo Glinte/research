@@ -71,11 +71,14 @@ def join_words(words, plan):
 
 
 class ColorFloorEngine(ProfileEngine):
+    def _plan(self, source):
+        return floor_plan(source, self.charge)
+
     def _code(self, source):
         self.charge('floor_cache_guard_coordinates', len(source))
         if source in self.codes:
             return super()._code(source)
-        plan = floor_plan(source, self.charge)
+        plan = self._plan(source)
         if plan is None:
             return super()._code(source)
         self.charge('code_calls')
@@ -93,7 +96,7 @@ class ColorFloorEngine(ProfileEngine):
             self.charge('floor_cache_guard_coordinates', len(source) + 1)
             if key in self.powers:
                 return super()._power(source, steps)
-        plan = floor_plan(source, self.charge)
+        plan = self._plan(source)
         if plan is None or plan.widths(len(source))[0] == len(source):
             return super()._power(source, steps)
         self.charge('power_calls')
