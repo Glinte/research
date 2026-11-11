@@ -145,7 +145,12 @@ class InverseSilenceCounter:
 
 
 def easy_fibre_clock(target):
-    """Prove a scalar clock from a trailing run; return None if inconclusive."""
+    """Return the minimum possible clock, or None when the clock is larger.
+
+    For a maximal trailing run L>=2, every section target has q>=2L-2.
+    The prefix test is necessary and sufficient for equality. None does
+    not compute the larger clock; see scalar-fibre-polynomial.md.
+    """
     target = tuple(target)
     if not target or target[-1] != 1:
         raise ValueError('a nonempty terminal-one section target is required')

@@ -81,8 +81,8 @@ run of ones.
 
 * Width one has q=1.
 * If L=1, the final inverse gate is `(0,1)` and q=1.
-* For L>=2, write y=u||1^L. If u is empty, or if
-  `(I^j u)_last=0` for 0<=j<=L-2, then q=2L-2.
+* For L>=2, write y=u||1^L. Always q>=2L-2, with equality if and
+  only if u is empty or `(I^j u)_last=0` for 0<=j<=L-2.
 
 For the last claim, (2) gives
 
@@ -99,8 +99,13 @@ u_last=0 when u is nonempty, so at most L-2 inverse prefix steps need
 checking. In particular **every target ending in exactly two ones has
 fibre size two**, and q(1^n)=2n-2 for n>=2.
 
-The implementation returns an unknown result if the prefix condition
-fails. It does not assert that the clock must then exceed 2L-2.
+The [necessary-condition proof](scalar-fibre-polynomial.md) tracks the
+suffix mass lost across its left boundary. After L-1 inverse sweeps it
+is a single pile of size L-r, where r counts boundary extractions.
+If r>0, this deficient root cannot produce a terminal one in the next
+L-1 sweeps; boundary influence travels right by at most one cell per
+sweep. Thus failure of the prefix test proves q>2L-2. The implementation
+still returns None because it has not computed that larger clock.
 
 A charged literal canonical lap measures both successful queries and
 the physical clock mass they represent:

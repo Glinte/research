@@ -43,7 +43,11 @@ class InverseSilenceCountingTests(unittest.TestCase):
         for width in range(1, 10):
             table, _ = endpoint_table(width)
             for target, clock in Counter(table.values()).items():
-                predicted, _ = easy_fibre_clock(target)
+                predicted, cost = easy_fibre_clock(target)
+                trailing = cost['trailing_ones']
+                minimum = 1 if trailing == 1 else 2*trailing-2
+                self.assertGreaterEqual(clock, minimum)
+                self.assertEqual(predicted is not None, clock == minimum)
                 if predicted is not None:
                     self.assertEqual(predicted, clock)
         self.assertIsNone(easy_fibre_clock((2, 0, 1, 1, 1))[0])
