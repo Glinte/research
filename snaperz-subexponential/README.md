@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [spatial-period theorem](ring-spatial-basin.md) proves that one ring
+step can only preserve or halve primitive spatial period. Its odd part
+is invariant, reducing all-one attraction at width N exactly to width
+2^v_2(N). A complete 16-cell catalogue has 772 rotation classes and
+12,195 states, with collapse times up to 623. It supports exact powers
+and observation parity for repeated inputs at binary-supplied times,
+and complete basin membership at every width not divisible by 32.
+Quiet-cut masks recover the existing initial-return clock and certify
+the repeated 16-cell block's 303-step inverse collapse. That reverse
+interval does not compute the long forward canonical gap. Six tests pass.
+
 The [ring predecessor theorem](ring-predecessors.md) embeds every width-n
 Catalan orbit exactly into a ring of n+1 cells with one missing unit.
 At equal mass and width, a three-state carrier constructs all predecessors

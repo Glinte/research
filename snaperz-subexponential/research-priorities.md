@@ -16,7 +16,43 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest construction: ring predecessors and binary-height exceptions
+## Latest reduction: spatial period and all-one basin powers
+
+The [spatial-period theorem](ring-spatial-basin.md) proves that primitive
+spatial period can only stay unchanged or halve under one ring step,
+at every mass. The proof uses closed carrier cycles, whose lengths are
+one or two. Its odd part is invariant for arbitrary trajectories. Thus
+an all-one basin input at width N must repeat a block of width
+2^v_2(N), with exactly the same collapse clock as that smaller ring.
+
+The exact reverse compiler works modulo rotation, retaining parent
+rotation and binary-jump observation vectors. Its complete width-16
+basin contains 772 classes representing 12195 states, with maximum
+depth 623. Membership is complete for every width not divisible by 32
+and for all inputs of primitive period at most sixteen. Members support
+compressed endpoints and exact last-cell-one counts at arbitrary times;
+both repetition and time may be supplied in binary. Construction costs
+O(m B log(D+1)) coordinate work for B classes at base width m, with all
+integer costs and stored vectors explicit. No subexponential bound for
+the worst-case m=N, or the canonical counter, is claimed.
+
+Quiet-cut masks identify histories whose open-boundary evolution agrees
+with the ring until collapse. The two width-16 leaf classes, at depths
+451 and 623, both have empty masks. Period-doubling can only extend
+above such leaves, so no larger base creates a new quiet phase. This
+recovers the already established all-width first terminal return from
+O_N: 1,2,6,16,436 according to the truncated 2-adic valuation of N.
+It is an independent structural explanation, not a new period formula.
+
+For B=(2110211020211110), F^303 B=O_16 with a quiet terminal cut up
+to time 302. Consequently I^303(B^q||v)=O_(16q)||I^303(v) for every
+positive q and Catalan suffix v. This is an exact arbitrary-suffix
+inverse interval, pointing back from the saved repeated source toward
+all ones. It does not calculate the opposite long forward gap. Six
+tests check the finite classification, all phases, quiet masks, caps,
+and binary queries above 10^100.
+
+## Previous construction: ring predecessors and binary-height exceptions
 
 The [ring theorem](ring-predecessors.md) puts the inverse flux rule on
 periodic boundaries. Below density one it is a permutation of cyclic
