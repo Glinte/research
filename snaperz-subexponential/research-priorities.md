@@ -12,6 +12,28 @@ This supersedes the earlier restriction against local structural work
 as a research destination. The front/barrier branch below remains
 historical work with no demonstrated counting-time consequence.
 
+**Latest checkpoint suggestion:** seek an explicit nontrivial state S_n
+and a uniform proof that it lies on the canonical orbit. This is a
+positive reachability target, and the proof can be worthwhile even before
+its visit time is known. A concrete existing example, rather than a new
+discovery, is equation (9) of the
+[unimodal-kernel theorem](unimodal-return-kernels.md#6-the-complete-all-width-kernel-classification):
+for n=16h+1, h>=2, the orbit reaches
+
+    (2,0,2,0,2,1,1,0)
+      || (10,0,0,0,0,0,0,0,0,0,2,1,3,0,0,0)^(h-1)
+      || (9,0,0,0,0,0,0,0,0)
+
+at time n+442. A fixed finite carry certificate proves this for every h.
+This is its first occurrence: after O_n the last coordinate remains one
+through time 435, and the last occupied position remains positive during
+the next eight falls, so no root return has occurred. Invertibility then
+excludes any repeated state in the elapsed passage. This family and its
+immediate continuation are already understood; retain them as examples,
+not a reason to repeat the same search. A stronger next target is a new
+uniformly constructible family with a reachability proof that also
+transforms a growing return computation into smaller weighted problems.
+
 **User direction, 15 September 2026:** keep the research internal. Outreach
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
