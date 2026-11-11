@@ -2,7 +2,9 @@ import unittest
 from math import isqrt
 
 from dilation_sections import (DilationSection, ReturnBudgetExceeded,
-    balanced_section, balanced_cardinality_bound, literal_return, canonical_count)
+    balanced_section, balanced_cardinality_bound, balanced_cardinality,
+    pack_balanced, unpack_balanced, binary_tail_encode, dilate_word,
+    literal_return, canonical_count)
 from scalar_counter import streaming_count
 from snaperz import states, sweep
 
@@ -57,6 +59,7 @@ class DilationSectionTests(unittest.TestCase):
             reference = streaming_count(width)
             for grain in {1, isqrt(width), max(1, width-1)}:
                 section = balanced_section(width, grain)
+                self.assertEqual(section.cardinality(), balanced_cardinality(width, grain))
                 self.assertLessEqual(section.cardinality(), balanced_cardinality_bound(width, grain))
                 result = canonical_count(width, grain, reference['period'])
                 for key in ('period', 'epsilon', 'pulses'):
@@ -64,6 +67,32 @@ class DilationSectionTests(unittest.TestCase):
                 self.assertEqual(result['work']['source_sweeps'], reference['period'])
                 self.assertEqual(result['work']['source_gates'], (width-1)*reference['period'])
                 self.assertLessEqual(result['section_returns'], section.cardinality())
+
+    def test_exact_small_catalan_coordinates(self):
+        for width in range(1, 10):
+            for grain in range(1, width+2):
+                section = balanced_section(width, grain)
+                found = set()
+                for state in states(width):
+                    result = unpack_balanced(width, grain, state)
+                    if result is not None:
+                        word, bit = result
+                        self.assertEqual(pack_balanced(width, grain, word, bit), state)
+                        self.assertNotIn(result, found)
+                        found.add(result)
+                self.assertEqual(len(found), balanced_cardinality(width, grain))
+                self.assertEqual(len(found), section.cardinality())
+
+    def test_binary_tail_composition(self):
+        tails = ((), (0,), (1,), (0, 1), (1, 0), (0, 0, 1))
+        for width in range(1, 5):
+            for word in states(width):
+                for r, s in ((2, 2), (2, 3), (3, 2)):
+                    for outer_tail in tails:
+                        for inner_tail in tails:
+                            nested = binary_tail_encode(r, binary_tail_encode(s, word, inner_tail), outer_tail)
+                            direct = binary_tail_encode(r*s, word, dilate_word(inner_tail, r)+outer_tail)
+                            self.assertEqual(nested, direct)
 
     def test_nested_return_weights(self):
         for width in range(1, 4):

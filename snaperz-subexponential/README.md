@@ -112,6 +112,19 @@ period three, five or ten. No uniform cap-five bound or unbounded-period
 family follows. The next useful question is whether those downstream
 period multipliers admit a recursive construction, with its work paid.
 
+The [dilation-section follow-up](dilation-sections.md) rejects a simple
+ordinary-suffix substitution: a capped thirty-sweep interval moves between
+two distinct ordinary suffix cycles. It also constructs canonical
+checkpoints at every width N that are exactly one or two copies of
+C_ceil(N/r). Explicit binary-tail encodings compose under nested
+coarsening, retaining the remainder bits and summed clocks and counts.
+Nine tests and an independent audit through width forty pass. The clock
+constructor is still literal: at width thirty-nine the canonical section
+has eight visits, with one gap of 705,934 sweeps. Thus the small outer
+orbit has hidden essentially the whole hard return in one edge. Retain
+the proved representation; the next algorithmic result needs to act
+inside that gap, rather than further reduce the number of checkpoints.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

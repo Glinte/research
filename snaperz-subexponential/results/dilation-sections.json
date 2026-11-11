@@ -1,0 +1,4542 @@
+{
+  "scope": "Exact checkpoint reduction; return construction remains literal",
+  "canonical_controls": [
+    {
+      "width": 1,
+      "grain": 1,
+      "section_size": 1,
+      "reduced_width": 1,
+      "period": 1,
+      "terminal_visits": 1,
+      "epsilon": 0,
+      "pulses": 1,
+      "section_returns": 1,
+      "largest_gap": 1,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 1
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 1,
+        "source_sweeps": 1,
+        "source_gates": 0,
+        "membership_cells": 1
+      },
+      "reference_work": {
+        "membership_cell_budget": 1,
+        "source_sweeps": 1,
+        "source_gates": 0
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 2
+      }
+    },
+    {
+      "width": 2,
+      "grain": 1,
+      "section_size": 2,
+      "reduced_width": 2,
+      "period": 2,
+      "terminal_visits": 1,
+      "epsilon": 1,
+      "pulses": 3,
+      "section_returns": 2,
+      "largest_gap": 1,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            2,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 1,
+          "reduced_state": [
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 1
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 4,
+        "source_sweeps": 2,
+        "source_gates": 2,
+        "membership_cells": 4
+      },
+      "reference_work": {
+        "membership_cell_budget": 4,
+        "source_sweeps": 2,
+        "source_gates": 2,
+        "midpoint_sweeps": 1,
+        "midpoint_gates": 1
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 6
+      }
+    },
+    {
+      "width": 3,
+      "grain": 1,
+      "section_size": 5,
+      "reduced_width": 3,
+      "period": 5,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 3,
+      "section_returns": 5,
+      "largest_gap": 1,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            3,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 1,
+          "reduced_state": [
+            2,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 2,
+          "reduced_state": [
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 1
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            2,
+            0,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 1
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            1,
+            2,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 15,
+        "source_sweeps": 5,
+        "source_gates": 10,
+        "membership_cells": 15
+      },
+      "reference_work": {
+        "membership_cell_budget": 15,
+        "source_sweeps": 5,
+        "source_gates": 10
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 13
+      }
+    },
+    {
+      "width": 4,
+      "grain": 2,
+      "section_size": 4,
+      "reduced_width": 2,
+      "period": 6,
+      "terminal_visits": 1,
+      "epsilon": 1,
+      "pulses": 9,
+      "section_returns": 3,
+      "largest_gap": 3,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            2,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 2,
+          "reduced_state": [
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 3,
+          "terminal_visits": 1
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 12,
+        "source_sweeps": 6,
+        "source_gates": 18,
+        "membership_cells": 24
+      },
+      "reference_work": {
+        "membership_cell_budget": 24,
+        "source_sweeps": 6,
+        "source_gates": 18,
+        "midpoint_sweeps": 3,
+        "midpoint_gates": 9
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 14
+      }
+    },
+    {
+      "width": 5,
+      "grain": 2,
+      "section_size": 5,
+      "reduced_width": 3,
+      "period": 13,
+      "terminal_visits": 6,
+      "epsilon": 0,
+      "pulses": 9,
+      "section_returns": 3,
+      "largest_gap": 9,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            3,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 2,
+          "reduced_state": [
+            2,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 9,
+          "terminal_visits": 6
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 15,
+        "source_sweeps": 13,
+        "source_gates": 52,
+        "membership_cells": 65
+      },
+      "reference_work": {
+        "membership_cell_budget": 65,
+        "source_sweeps": 13,
+        "source_gates": 52
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 19
+      }
+    },
+    {
+      "width": 6,
+      "grain": 2,
+      "section_size": 10,
+      "reduced_width": 3,
+      "period": 14,
+      "terminal_visits": 3,
+      "epsilon": 1,
+      "pulses": 23,
+      "section_returns": 4,
+      "largest_gap": 9,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            3,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 2,
+          "reduced_state": [
+            2,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 9,
+          "terminal_visits": 3
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 24,
+        "source_sweeps": 14,
+        "source_gates": 70,
+        "membership_cells": 84
+      },
+      "reference_work": {
+        "membership_cell_budget": 84,
+        "source_sweeps": 14,
+        "source_gates": 70,
+        "midpoint_sweeps": 7,
+        "midpoint_gates": 35
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 28
+      }
+    },
+    {
+      "width": 7,
+      "grain": 2,
+      "section_size": 14,
+      "reduced_width": 4,
+      "period": 28,
+      "terminal_visits": 8,
+      "epsilon": 0,
+      "pulses": 22,
+      "section_returns": 6,
+      "largest_gap": 11,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 2,
+          "reduced_state": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 9,
+          "terminal_visits": 4
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            3,
+            0,
+            0,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 1
+        },
+        {
+          "start": 17,
+          "reduced_state": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 11,
+          "terminal_visits": 3
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 42,
+        "source_sweeps": 28,
+        "source_gates": 168,
+        "membership_cells": 196
+      },
+      "reference_work": {
+        "membership_cell_budget": 196,
+        "source_sweeps": 28,
+        "source_gates": 168,
+        "midpoint_sweeps": 14,
+        "midpoint_gates": 84
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 37
+      }
+    },
+    {
+      "width": 8,
+      "grain": 2,
+      "section_size": 28,
+      "reduced_width": 4,
+      "period": 30,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 23,
+      "section_returns": 7,
+      "largest_gap": 12,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 2,
+          "reduced_state": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 7,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 9,
+          "terminal_visits": 1
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            3,
+            0,
+            0,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 18,
+          "reduced_state": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 12,
+          "terminal_visits": 1
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 56,
+        "source_sweeps": 30,
+        "source_gates": 210,
+        "membership_cells": 240
+      },
+      "reference_work": {
+        "membership_cell_budget": 240,
+        "source_sweeps": 30,
+        "source_gates": 210,
+        "midpoint_sweeps": 15,
+        "midpoint_gates": 105
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 50
+      }
+    },
+    {
+      "width": 9,
+      "grain": 3,
+      "section_size": 10,
+      "reduced_width": 3,
+      "period": 31,
+      "terminal_visits": 16,
+      "epsilon": 0,
+      "pulses": 23,
+      "section_returns": 4,
+      "largest_gap": 23,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            3,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            2,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 23,
+          "terminal_visits": 16
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 36,
+        "source_sweeps": 31,
+        "source_gates": 248,
+        "membership_cells": 279
+      },
+      "reference_work": {
+        "membership_cell_budget": 279,
+        "source_sweeps": 31,
+        "source_gates": 248
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 41
+      }
+    },
+    {
+      "width": 10,
+      "grain": 3,
+      "section_size": 14,
+      "reduced_width": 4,
+      "period": 32,
+      "terminal_visits": 8,
+      "epsilon": 0,
+      "pulses": 23,
+      "section_returns": 4,
+      "largest_gap": 23,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 9,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 23,
+          "terminal_visits": 8
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 40,
+        "source_sweeps": 32,
+        "source_gates": 288,
+        "membership_cells": 320
+      },
+      "reference_work": {
+        "membership_cell_budget": 320,
+        "source_sweeps": 32,
+        "source_gates": 288,
+        "midpoint_sweeps": 16,
+        "midpoint_gates": 144
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 50
+      }
+    },
+    {
+      "width": 11,
+      "grain": 3,
+      "section_size": 28,
+      "reduced_width": 4,
+      "period": 64,
+      "terminal_visits": 20,
+      "epsilon": 0,
+      "pulses": 54,
+      "section_returns": 5,
+      "largest_gap": 54,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 9,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 54,
+          "terminal_visits": 20
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 55,
+        "source_sweeps": 64,
+        "source_gates": 640,
+        "membership_cells": 704
+      },
+      "reference_work": {
+        "membership_cell_budget": 704,
+        "source_sweeps": 64,
+        "source_gates": 640,
+        "midpoint_sweeps": 32,
+        "midpoint_gates": 320
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 63
+      }
+    },
+    {
+      "width": 12,
+      "grain": 3,
+      "section_size": 28,
+      "reduced_width": 4,
+      "period": 34,
+      "terminal_visits": 3,
+      "epsilon": 1,
+      "pulses": 57,
+      "section_returns": 5,
+      "largest_gap": 23,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 9,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 11,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 23,
+          "terminal_visits": 3
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 60,
+        "source_sweeps": 34,
+        "source_gates": 374,
+        "membership_cells": 408
+      },
+      "reference_work": {
+        "membership_cell_budget": 408,
+        "source_sweeps": 34,
+        "source_gates": 374,
+        "midpoint_sweeps": 17,
+        "midpoint_gates": 187
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 74
+      }
+    },
+    {
+      "width": 13,
+      "grain": 3,
+      "section_size": 42,
+      "reduced_width": 5,
+      "period": 129,
+      "terminal_visits": 72,
+      "epsilon": 0,
+      "pulses": 117,
+      "section_returns": 5,
+      "largest_gap": 117,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 9,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 117,
+          "terminal_visits": 72
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 65,
+        "source_sweeps": 129,
+        "source_gates": 1548,
+        "membership_cells": 1677
+      },
+      "reference_work": {
+        "membership_cell_budget": 1677,
+        "source_sweeps": 129,
+        "source_gates": 1548
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 88
+      }
+    },
+    {
+      "width": 14,
+      "grain": 3,
+      "section_size": 84,
+      "reduced_width": 5,
+      "period": 198,
+      "terminal_visits": 12,
+      "epsilon": 0,
+      "pulses": 185,
+      "section_returns": 7,
+      "largest_gap": 159,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 9,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 13,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 26,
+          "terminal_visits": 5
+        },
+        {
+          "start": 39,
+          "reduced_state": [
+            3,
+            1,
+            0,
+            0,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 159,
+          "terminal_visits": 7
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 98,
+        "source_sweeps": 198,
+        "source_gates": 2574,
+        "membership_cells": 2772
+      },
+      "reference_work": {
+        "membership_cell_budget": 2772,
+        "source_sweeps": 198,
+        "source_gates": 2574,
+        "midpoint_sweeps": 99,
+        "midpoint_gates": 1287
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 106
+      }
+    },
+    {
+      "width": 15,
+      "grain": 3,
+      "section_size": 84,
+      "reduced_width": 5,
+      "period": 225,
+      "terminal_visits": 40,
+      "epsilon": 0,
+      "pulses": 211,
+      "section_returns": 6,
+      "largest_gap": 211,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 3,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 9,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 14,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 211,
+          "terminal_visits": 40
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 90,
+        "source_sweeps": 225,
+        "source_gates": 3150,
+        "membership_cells": 3375
+      },
+      "reference_work": {
+        "membership_cell_budget": 3375,
+        "source_sweeps": 225,
+        "source_gates": 3150
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 122
+      }
+    },
+    {
+      "width": 16,
+      "grain": 4,
+      "section_size": 28,
+      "reduced_width": 4,
+      "period": 466,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 451,
+      "section_returns": 6,
+      "largest_gap": 332,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 119,
+          "terminal_visits": 1
+        },
+        {
+          "start": 134,
+          "reduced_state": [
+            3,
+            0,
+            0,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 332,
+          "terminal_visits": 1
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 96,
+        "source_sweeps": 466,
+        "source_gates": 6990,
+        "membership_cells": 7456
+      },
+      "reference_work": {
+        "membership_cell_budget": 7456,
+        "source_sweeps": 466,
+        "source_gates": 6990,
+        "midpoint_sweeps": 233,
+        "midpoint_gates": 3495
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 98
+      }
+    },
+    {
+      "width": 17,
+      "grain": 4,
+      "section_size": 42,
+      "reduced_width": 5,
+      "period": 467,
+      "terminal_visits": 436,
+      "epsilon": 0,
+      "pulses": 451,
+      "section_returns": 5,
+      "largest_gap": 451,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 451,
+          "terminal_visits": 436
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 85,
+        "source_sweeps": 467,
+        "source_gates": 7472,
+        "membership_cells": 7939
+      },
+      "reference_work": {
+        "membership_cell_budget": 7939,
+        "source_sweeps": 467,
+        "source_gates": 7472
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 112
+      }
+    },
+    {
+      "width": 18,
+      "grain": 4,
+      "section_size": 84,
+      "reduced_width": 5,
+      "period": 468,
+      "terminal_visits": 218,
+      "epsilon": 0,
+      "pulses": 451,
+      "section_returns": 6,
+      "largest_gap": 451,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 17,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 451,
+          "terminal_visits": 218
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 108,
+        "source_sweeps": 468,
+        "source_gates": 7956,
+        "membership_cells": 8424
+      },
+      "reference_work": {
+        "membership_cell_budget": 8424,
+        "source_sweeps": 468,
+        "source_gates": 7956,
+        "midpoint_sweeps": 234,
+        "midpoint_gates": 3978
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 130
+      }
+    },
+    {
+      "width": 19,
+      "grain": 4,
+      "section_size": 84,
+      "reduced_width": 5,
+      "period": 936,
+      "terminal_visits": 364,
+      "epsilon": 0,
+      "pulses": 918,
+      "section_returns": 10,
+      "largest_gap": 455,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 18,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 451,
+          "terminal_visits": 182
+        },
+        {
+          "start": 469,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 1,
+          "elapsed": 4,
+          "terminal_visits": 2
+        },
+        {
+          "start": 473,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 1,
+          "elapsed": 4,
+          "terminal_visits": 2
+        },
+        {
+          "start": 477,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 1,
+          "elapsed": 4,
+          "terminal_visits": 2
+        },
+        {
+          "start": 481,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 1,
+          "elapsed": 455,
+          "terminal_visits": 176
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 190,
+        "source_sweeps": 936,
+        "source_gates": 16848,
+        "membership_cells": 17784
+      },
+      "reference_work": {
+        "membership_cell_budget": 17784,
+        "source_sweeps": 936,
+        "source_gates": 16848,
+        "midpoint_sweeps": 468,
+        "midpoint_gates": 8424
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 146
+      }
+    },
+    {
+      "width": 20,
+      "grain": 4,
+      "section_size": 84,
+      "reduced_width": 5,
+      "period": 470,
+      "terminal_visits": 73,
+      "epsilon": 1,
+      "pulses": 921,
+      "section_returns": 6,
+      "largest_gap": 451,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 19,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 451,
+          "terminal_visits": 73
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 120,
+        "source_sweeps": 470,
+        "source_gates": 8930,
+        "membership_cells": 9400
+      },
+      "reference_work": {
+        "membership_cell_budget": 9400,
+        "source_sweeps": 470,
+        "source_gates": 8930,
+        "midpoint_sweeps": 235,
+        "midpoint_gates": 4465
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 162
+      }
+    },
+    {
+      "width": 21,
+      "grain": 4,
+      "section_size": 132,
+      "reduced_width": 6,
+      "period": 1874,
+      "terminal_visits": 995,
+      "epsilon": 1,
+      "pulses": 3728,
+      "section_returns": 6,
+      "largest_gap": 1854,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1854,
+          "terminal_visits": 995
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 126,
+        "source_sweeps": 1874,
+        "source_gates": 37480,
+        "membership_cells": 39354
+      },
+      "reference_work": {
+        "membership_cell_budget": 39354,
+        "source_sweeps": 1874,
+        "source_gates": 37480,
+        "midpoint_sweeps": 937,
+        "midpoint_gates": 18740
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 182
+      }
+    },
+    {
+      "width": 22,
+      "grain": 4,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 940,
+      "terminal_visits": 192,
+      "epsilon": 0,
+      "pulses": 919,
+      "section_returns": 7,
+      "largest_gap": 919,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 21,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 919,
+          "terminal_visits": 192
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 154,
+        "source_sweeps": 940,
+        "source_gates": 19740,
+        "membership_cells": 20680
+      },
+      "reference_work": {
+        "membership_cell_budget": 20680,
+        "source_sweeps": 940,
+        "source_gates": 19740,
+        "midpoint_sweeps": 470,
+        "midpoint_gates": 9870
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 206
+      }
+    },
+    {
+      "width": 23,
+      "grain": 4,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 1875,
+      "terminal_visits": 342,
+      "epsilon": 0,
+      "pulses": 1853,
+      "section_returns": 7,
+      "largest_gap": 1853,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 22,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 1853,
+          "terminal_visits": 342
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 161,
+        "source_sweeps": 1875,
+        "source_gates": 41250,
+        "membership_cells": 43125
+      },
+      "reference_work": {
+        "membership_cell_budget": 43125,
+        "source_sweeps": 1875,
+        "source_gates": 41250
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 228
+      }
+    },
+    {
+      "width": 24,
+      "grain": 4,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 942,
+      "terminal_visits": 58,
+      "epsilon": 0,
+      "pulses": 919,
+      "section_returns": 7,
+      "largest_gap": 919,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 4,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 8,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 16,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 23,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 919,
+          "terminal_visits": 58
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 168,
+        "source_sweeps": 942,
+        "source_gates": 21666,
+        "membership_cells": 22608
+      },
+      "reference_work": {
+        "membership_cell_budget": 22608,
+        "source_sweeps": 942,
+        "source_gates": 21666,
+        "midpoint_sweeps": 471,
+        "midpoint_gates": 10833
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 250
+      }
+    },
+    {
+      "width": 25,
+      "grain": 5,
+      "section_size": 84,
+      "reduced_width": 5,
+      "period": 3753,
+      "terminal_visits": 1824,
+      "epsilon": 0,
+      "pulses": 3729,
+      "section_returns": 6,
+      "largest_gap": 3729,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 24,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 3729,
+          "terminal_visits": 1824
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 150,
+        "source_sweeps": 3753,
+        "source_gates": 90072,
+        "membership_cells": 93825
+      },
+      "reference_work": {
+        "membership_cell_budget": 93825,
+        "source_sweeps": 3753,
+        "source_gates": 90072
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 202
+      }
+    },
+    {
+      "width": 26,
+      "grain": 5,
+      "section_size": 132,
+      "reduced_width": 6,
+      "period": 4692,
+      "terminal_visits": 634,
+      "epsilon": 0,
+      "pulses": 4667,
+      "section_returns": 6,
+      "largest_gap": 4667,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4667,
+          "terminal_visits": 634
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 156,
+        "source_sweeps": 4692,
+        "source_gates": 117300,
+        "membership_cells": 121992
+      },
+      "reference_work": {
+        "membership_cell_budget": 121992,
+        "source_sweeps": 4692,
+        "source_gates": 117300,
+        "midpoint_sweeps": 2346,
+        "midpoint_gates": 58650
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 222
+      }
+    },
+    {
+      "width": 27,
+      "grain": 5,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 5634,
+      "terminal_visits": 2418,
+      "epsilon": 0,
+      "pulses": 5608,
+      "section_returns": 7,
+      "largest_gap": 5608,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 26,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 5608,
+          "terminal_visits": 2418
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 189,
+        "source_sweeps": 5634,
+        "source_gates": 146484,
+        "membership_cells": 152118
+      },
+      "reference_work": {
+        "membership_cell_budget": 152118,
+        "source_sweeps": 5634,
+        "source_gates": 146484,
+        "midpoint_sweeps": 2817,
+        "midpoint_gates": 73242
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 246
+      }
+    },
+    {
+      "width": 28,
+      "grain": 5,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 7520,
+      "terminal_visits": 78,
+      "epsilon": 0,
+      "pulses": 7493,
+      "section_returns": 7,
+      "largest_gap": 7493,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 27,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 7493,
+          "terminal_visits": 78
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 196,
+        "source_sweeps": 7520,
+        "source_gates": 203040,
+        "membership_cells": 210560
+      },
+      "reference_work": {
+        "membership_cell_budget": 210560,
+        "source_sweeps": 7520,
+        "source_gates": 203040,
+        "midpoint_sweeps": 3760,
+        "midpoint_gates": 101520
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 268
+      }
+    },
+    {
+      "width": 29,
+      "grain": 5,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 11279,
+      "terminal_visits": 7636,
+      "epsilon": 0,
+      "pulses": 11251,
+      "section_returns": 7,
+      "largest_gap": 11251,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 28,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 11251,
+          "terminal_visits": 7636
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 203,
+        "source_sweeps": 11279,
+        "source_gates": 315812,
+        "membership_cells": 327091
+      },
+      "reference_work": {
+        "membership_cell_budget": 327091,
+        "source_sweeps": 11279,
+        "source_gates": 315812
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 290
+      }
+    },
+    {
+      "width": 30,
+      "grain": 5,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 4702,
+      "terminal_visits": 108,
+      "epsilon": 0,
+      "pulses": 4673,
+      "section_returns": 7,
+      "largest_gap": 4673,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 29,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 4673,
+          "terminal_visits": 108
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 210,
+        "source_sweeps": 4702,
+        "source_gates": 136358,
+        "membership_cells": 141060
+      },
+      "reference_work": {
+        "membership_cell_budget": 141060,
+        "source_sweeps": 4702,
+        "source_gates": 136358,
+        "midpoint_sweeps": 2351,
+        "midpoint_gates": 68179
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 312
+      }
+    },
+    {
+      "width": 31,
+      "grain": 5,
+      "section_size": 429,
+      "reduced_width": 7,
+      "period": 115318,
+      "terminal_visits": 45826,
+      "epsilon": 0,
+      "pulses": 115288,
+      "section_returns": 7,
+      "largest_gap": 115288,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 115288,
+          "terminal_visits": 45826
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 217,
+        "source_sweeps": 115318,
+        "source_gates": 3459540,
+        "membership_cells": 3574858
+      },
+      "reference_work": {
+        "membership_cell_budget": 3574858,
+        "source_sweeps": 115318,
+        "source_gates": 3459540,
+        "midpoint_sweeps": 57659,
+        "midpoint_gates": 1729770
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 339
+      }
+    },
+    {
+      "width": 32,
+      "grain": 5,
+      "section_size": 858,
+      "reduced_width": 7,
+      "period": 6590,
+      "terminal_visits": 258,
+      "epsilon": 0,
+      "pulses": 6559,
+      "section_returns": 8,
+      "largest_gap": 6559,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 31,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 6559,
+          "terminal_visits": 258
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 256,
+        "source_sweeps": 6590,
+        "source_gates": 204290,
+        "membership_cells": 210880
+      },
+      "reference_work": {
+        "membership_cell_budget": 210880,
+        "source_sweeps": 6590,
+        "source_gates": 204290,
+        "midpoint_sweeps": 3295,
+        "midpoint_gates": 102145
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 370
+      }
+    },
+    {
+      "width": 33,
+      "grain": 5,
+      "section_size": 858,
+      "reduced_width": 7,
+      "period": 36536,
+      "terminal_visits": 19814,
+      "epsilon": 0,
+      "pulses": 36504,
+      "section_returns": 8,
+      "largest_gap": 36504,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 32,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 36504,
+          "terminal_visits": 19814
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 264,
+        "source_sweeps": 36536,
+        "source_gates": 1169152,
+        "membership_cells": 1205688
+      },
+      "reference_work": {
+        "membership_cell_budget": 1205688,
+        "source_sweeps": 36536,
+        "source_gates": 1169152,
+        "midpoint_sweeps": 18268,
+        "midpoint_gates": 584576
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 399
+      }
+    },
+    {
+      "width": 34,
+      "grain": 5,
+      "section_size": 858,
+      "reduced_width": 7,
+      "period": 8920,
+      "terminal_visits": 3492,
+      "epsilon": 0,
+      "pulses": 8887,
+      "section_returns": 8,
+      "largest_gap": 8887,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 33,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 8887,
+          "terminal_visits": 3492
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 272,
+        "source_sweeps": 8920,
+        "source_gates": 294360,
+        "membership_cells": 303280
+      },
+      "reference_work": {
+        "membership_cell_budget": 303280,
+        "source_sweeps": 8920,
+        "source_gates": 294360,
+        "midpoint_sweeps": 4460,
+        "midpoint_gates": 147180
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 428
+      }
+    },
+    {
+      "width": 35,
+      "grain": 5,
+      "section_size": 858,
+      "reduced_width": 7,
+      "period": 201661,
+      "terminal_visits": 56320,
+      "epsilon": 0,
+      "pulses": 201627,
+      "section_returns": 8,
+      "largest_gap": 201627,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 5,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 10,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 15,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 20,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 25,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 4,
+          "terminal_visits": 0
+        },
+        {
+          "start": 34,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 201627,
+          "terminal_visits": 56320
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 280,
+        "source_sweeps": 201661,
+        "source_gates": 6856474,
+        "membership_cells": 7058135
+      },
+      "reference_work": {
+        "membership_cell_budget": 7058135,
+        "source_sweeps": 201661,
+        "source_gates": 6856474
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 457
+      }
+    },
+    {
+      "width": 36,
+      "grain": 6,
+      "section_size": 264,
+      "reduced_width": 6,
+      "period": 37586,
+      "terminal_visits": 6962,
+      "epsilon": 0,
+      "pulses": 37551,
+      "section_returns": 7,
+      "largest_gap": 37551,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 18,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 24,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 5,
+          "terminal_visits": 0
+        },
+        {
+          "start": 35,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 37551,
+          "terminal_visits": 6962
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 252,
+        "source_sweeps": 37586,
+        "source_gates": 1315510,
+        "membership_cells": 1353096
+      },
+      "reference_work": {
+        "membership_cell_budget": 1353096,
+        "source_sweeps": 37586,
+        "source_gates": 1315510,
+        "midpoint_sweeps": 18793,
+        "midpoint_gates": 657755
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 374
+      }
+    },
+    {
+      "width": 37,
+      "grain": 6,
+      "section_size": 429,
+      "reduced_width": 7,
+      "period": 386156,
+      "terminal_visits": 200216,
+      "epsilon": 0,
+      "pulses": 386120,
+      "section_returns": 7,
+      "largest_gap": 386120,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 18,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 24,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 36,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 386120,
+          "terminal_visits": 200216
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 259,
+        "source_sweeps": 386156,
+        "source_gates": 13901616,
+        "membership_cells": 14287772
+      },
+      "reference_work": {
+        "membership_cell_budget": 14287772,
+        "source_sweeps": 386156,
+        "source_gates": 13901616,
+        "midpoint_sweeps": 193078,
+        "midpoint_gates": 6950808
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 401
+      }
+    },
+    {
+      "width": 38,
+      "grain": 6,
+      "section_size": 858,
+      "reduced_width": 7,
+      "period": 15964,
+      "terminal_visits": 550,
+      "epsilon": 0,
+      "pulses": 15927,
+      "section_returns": 8,
+      "largest_gap": 15927,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 18,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 24,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 36,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 1,
+          "terminal_visits": 0
+        },
+        {
+          "start": 37,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 15927,
+          "terminal_visits": 550
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 304,
+        "source_sweeps": 15964,
+        "source_gates": 590668,
+        "membership_cells": 606632
+      },
+      "reference_work": {
+        "membership_cell_budget": 606632,
+        "source_sweeps": 15964,
+        "source_gates": 590668,
+        "midpoint_sweeps": 7982,
+        "midpoint_gates": 295334
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 432
+      }
+    },
+    {
+      "width": 39,
+      "grain": 6,
+      "section_size": 858,
+      "reduced_width": 7,
+      "period": 705972,
+      "terminal_visits": 48950,
+      "epsilon": 0,
+      "pulses": 705934,
+      "section_returns": 8,
+      "largest_gap": 705934,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 18,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 24,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 36,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 2,
+          "terminal_visits": 0
+        },
+        {
+          "start": 38,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 705934,
+          "terminal_visits": 48950
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 312,
+        "source_sweeps": 705972,
+        "source_gates": 26826936,
+        "membership_cells": 27532908
+      },
+      "reference_work": {
+        "membership_cell_budget": 27532908,
+        "source_sweeps": 705972,
+        "source_gates": 26826936,
+        "midpoint_sweeps": 352986,
+        "midpoint_gates": 13413468
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 461
+      }
+    },
+    {
+      "width": 40,
+      "grain": 6,
+      "section_size": 858,
+      "reduced_width": 7,
+      "period": 21606,
+      "terminal_visits": 608,
+      "epsilon": 0,
+      "pulses": 21567,
+      "section_returns": 8,
+      "largest_gap": 21567,
+      "return_records": [
+        {
+          "start": 0,
+          "reduced_state": [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 6,
+          "reduced_state": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 12,
+          "reduced_state": [
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 18,
+          "reduced_state": [
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 24,
+          "reduced_state": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 30,
+          "reduced_state": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "remainder_bit": 0,
+          "elapsed": 6,
+          "terminal_visits": 0
+        },
+        {
+          "start": 36,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 0,
+          "elapsed": 3,
+          "terminal_visits": 0
+        },
+        {
+          "start": 39,
+          "reduced_state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "remainder_bit": 1,
+          "elapsed": 21567,
+          "terminal_visits": 608
+        }
+      ],
+      "construction_work": {
+        "encoded_cells": 320,
+        "source_sweeps": 21606,
+        "source_gates": 842634,
+        "membership_cells": 864240
+      },
+      "reference_work": {
+        "membership_cell_budget": 864240,
+        "source_sweeps": 21606,
+        "source_gates": 842634,
+        "midpoint_sweeps": 10803,
+        "midpoint_gates": 421317
+      },
+      "cardinality_work": {
+        "cardinality_transitions": 490
+      }
+    }
+  ],
+  "large_cardinality_checks": [
+    {
+      "width": 256,
+      "grain": 16,
+      "cardinality": 70715340,
+      "work": {
+        "cardinality_transitions": 13314
+      }
+    },
+    {
+      "width": 1024,
+      "grain": 32,
+      "cardinality": 111068129754096396,
+      "work": {
+        "cardinality_transitions": 192514
+      }
+    },
+    {
+      "width": 4096,
+      "grain": 64,
+      "cardinality": 736958339751633318958018085427093900,
+      "work": {
+        "cardinality_transitions": 2932738
+      }
+    }
+  ],
+  "driven_counterexample": {
+    "before": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "after": [
+      4,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "elapsed": 30,
+    "maximum_during_interval": 5,
+    "before_ordinary_period": 14,
+    "after_ordinary_period": 6,
+    "work": {
+      "interval_sweeps": 60,
+      "interval_gates": 660,
+      "ordinary_cycle_sweeps": 20,
+      "ordinary_cycle_gates": 100
+    }
+  },
+  "preliminary_work": "Earlier native-background, dilation and root-family probes informed the research choice; their search costs are excluded from this fresh validation.",
+  "source_sha256": {
+    "dilation_sections.py": "eb6c584f9ddf894fe52bd268ba1a48ceee56e5fa4b38f2ae400451e5b32b51c5",
+    "dilation_sections_audit.py": "5b001d19f4dd8d970bd5144191c26949776c97152cc827963318609b3f91461a",
+    "test_dilation_sections.py": "894f9da8e5e7f66eb82f89497d4c28e2c457395553ec1144f5a30bea258a254d",
+    "dilation-sections.md": "462204927aee659f3e486f1d9b4f6bfda7f66d639903a4db710a99fb77e75d9a",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}

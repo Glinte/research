@@ -102,6 +102,63 @@ def balanced_cardinality_bound(width, grain):
     return (width+1)**2*comb(blocks+width//grain, blocks)
 
 
+def balanced_cardinality(width, grain):
+    balanced_section(width, grain)
+    blocks, remainder = divmod(width-1, grain)
+    reduced_width = blocks+1
+    catalan = comb(2*reduced_width, reduced_width)//(reduced_width+1)
+    return (2 if remainder else 1)*catalan
+
+
+def dilate_word(word, grain):
+    """Raw block substitution, including non-Catalan subwords."""
+    if type(grain) is not int or grain < 1:
+        raise ValueError('a positive integer grain is required')
+    out = []
+    for value in word:
+        if type(value) is not int or value < 0:
+            raise ValueError('nonnegative integer coordinates required')
+        out.extend((grain*(value-1)+1,)+(1,)*(grain-1) if value else (0,)*grain)
+    return tuple(out)
+
+
+def binary_tail_encode(grain, word, tail=()):
+    """Head dilation with an arbitrary supplied binary terminal word."""
+    word, tail = tuple(word), tuple(tail)
+    if not word or not DilationSection((1,)*len(word)).valid(word):
+        raise ValueError('a nonempty ordinary Catalan word is required')
+    if type(grain) is not int or grain < 1:
+        raise ValueError('a positive integer grain is required')
+    if any(type(bit) is not int or bit not in (0, 1) for bit in tail):
+        raise ValueError('the terminal word must be binary')
+    head = grain*(word[0]-1)+1+len(tail)-sum(tail)
+    return (head,)+dilate_word(word[1:], grain)+tail
+
+
+def pack_balanced(width, grain, word, bit=0):
+    section = balanced_section(width, grain)
+    blocks, remainder = divmod(width-1, grain)
+    word = tuple(word)
+    if len(word) != blocks+1 or type(bit) is not int or bit not in (0, 1) or (not remainder and bit):
+        raise ValueError('invalid reduced width or remainder bit')
+    state = binary_tail_encode(grain, word, (bit,)*remainder)
+    assert section.decode(state) is not None
+    return state
+
+
+def unpack_balanced(width, grain, state):
+    section = balanced_section(width, grain)
+    raw = section.decode(state)
+    if raw is None:
+        return None
+    remainder = (width-1) % grain
+    bit = raw[-1] if remainder else 0
+    head = (raw[0]-1-remainder*(1-bit))//grain+1
+    word = (head,)+(raw[1:-1] if remainder else raw[1:])
+    assert pack_balanced(width, grain, word, bit) == tuple(state)
+    return word, bit
+
+
 class ReturnBudgetExceeded(RuntimeError):
     pass
 

@@ -257,6 +257,40 @@ next question is an exact recursive construction for the forced-suffix
 return map, or a different native interaction rule. Neither the theorem
 nor these counterexamples solve the canonical counting objective.
 
+## Dilation sections: exact coordinates, unresolved return clocks
+
+The [weighted dilation construction](dilation-sections.md) covers the
+canonical root at every width, including odd and prime widths. With
+N-1=kr+s, use block widths (1,r,...,r,s), omitting a zero remainder.
+The resulting checkpoint section is exactly C_(k+1), with one additional
+bit when s>0. It therefore has C_ceil(N/r) or twice that many states.
+The weighted mass DP checks this exact cardinality independently.
+
+The explicit encoding E_(r,z), with a supplied binary terminal word z,
+satisfies E_(r,u) E_(q,v)=E_(rq,D_r(v)||u). Induction of returns to these
+nested sections preserves endpoint and adds the physical clock and
+terminal count. Earlier marker bits remain part of the state. This
+constructs a parameterized family of induced maps, but gives no fast
+method for evaluating their clocks. Ordinary lower sweeps are not a
+replacement: homogeneous dilation already crosses ordinary lower orbits
+at reduced width four. The cap-five driven-head shortcut likewise moves
+from an ordinary fourteen-cycle into an ordinary six-cycle in thirty
+capped source sweeps.
+
+Nine tests and an independent audit through width forty verify these
+claims and every implemented canonical return weight. The audit gives a
+reason to stop treating checkpoint compression itself as the next gain:
+at N=39,r=6, the eight canonical checkpoints all lie on the initial root
+expansion. The final gap is 705,934 out of 705,972 total sweeps. All
+1,583,139 construction sweeps across the audit are literal and charged.
+
+Keep the exact smaller Catalan coordinates and nested encoding theorem.
+Do not enlarge the census, claim a subexponential algorithm from its
+section-size bound, or pursue a still smaller checkpoint set by default.
+A continuation must transform an actual long gap into cheaper queries
+with a controlled total construction cost. Otherwise pursue a different
+interaction or algebraic route. The main goal remains unachieved.
+
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 
 The user's algorithmic direction is to pause the main filter/automaton search
