@@ -13,7 +13,36 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: exact temporal transfers cannot remain small
+## Latest: the first concrete modular-clock candidate is rejected
+
+The [single-floor chart test](modular-clock-obstruction.md) investigates a
+specific arithmetic escape from the sparse-rational theorem: physical
+occupancies represented by modular affine clocks with optional scale,
+offset, and affine drift. Such a coordinate has the form
+a*t+b+c*floor(d*t+e), and its increments take at most two values.
+
+Canonical reset heights alternate between two and a height at least three.
+Two consecutive resets therefore expose increments -1, +1, and a larger
+positive value. A chart can cross at most one reset and can cover at most
+L+2 consecutive states. Any explicit full-lap cover in this model needs
+at least ceil(p_L/(L+2)) charts, even with arbitrarily large moduli and
+free discovery. This is an all-length canonical obstruction, rather than
+a failure on the inadmissible isolated modular face.
+
+A bounded two-floor extension repeating the first two descents works at
+L=3,4 but fails at L=5, time 7 (predicted head 5, actual head 4). This
+does not exclude arbitrary multiple-clock formulas. Six tests and a
+25-lap audit pass; the latter explicitly charges 766,048 simulated sweeps.
+
+Do not expand a search for one-floor-per-coordinate charts in physical
+time. Sums of floors, nested floors, nonlinear decoders, noncontiguous
+residue domains, and arithmetic reparameterizations of return time remain
+outside this theorem. None is promoted here to a new successful candidate:
+the next attempt needs an explicit formula or transaction before a larger
+search. The original subexponential counting goal remains active, and
+exponential canonical period growth remains unproved.
+
+## Previous: exact temporal transfers cannot remain small
 
 The [temporal-transfer theorem](temporal-transfer-obstruction.md) closes
 another specific continuation: completing the compact two-column history

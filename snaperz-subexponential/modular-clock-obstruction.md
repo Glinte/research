@@ -140,3 +140,43 @@ The proof does not justify discarding multi-clock arithmetic, floor
 composition, recursive weighted transactions, nonlinear coordinate
 decoders, noncontiguous residue charts, or direct aggregate counting.
 Those require their own concrete construction and cost analysis.
+
+## 5. Bounded two-floor extension and exact audits
+
+The natural short-cycle extension
+
+    h_L(t) = L-t + 2 floor((t+2)/(L+2)) + L floor(t/(L+2))
+
+has period L+2 and alternates descents from L and two. It agrees with
+the actual head stream at L=3,4. At L=5 its first failure is time 7:
+it predicts head 5, whereas the actual head is 4. The actual period is
+13, not 7. Thus merely adding the second floor to repeat the first two
+canonical descents does not give a width-uniform formula. This is an
+explicit counterexample to that candidate, not to all two-floor formulas.
+
+The [audit](modular_clock_audit.py) and
+[saved results](results/modular-clock-obstruction.json) record 25 complete
+canonical laps: L=3 through 24 and L=31,35,50. They charge 766,048 literal
+sweeps, check alternating reset heights, and compute the longest cyclic
+window having at most two distinct increments. Every measured maximum
+equals L+2, as the theorem and sharp head example predict.
+
+| Physical width | Verified period | Chart-count lower bound |
+|---:|---:|---:|
+| 31 | 115,318 | 3,495 |
+| 35 | 201,661 | 5,451 |
+| 50 | 439,822 | 8,459 |
+
+These are necessary chart counts; the audit does not claim to construct
+full-state charts attaining them. The longest-window test is a relaxation
+of fitting a single floor, so it can safely bound that stricter class.
+
+The audit also checks 1,000 rational-coefficient floor formulas, including
+negative slopes and offsets, with exact fractions. Six unit tests check
+the window algorithm against exhaustive intervals, negative-floor semantics,
+canonical windows, the two-floor failure, a 100-digit modulus, and rejected
+inputs. The real-coefficient statement is proved above, not inferred from
+the rational finite audit.
+
+    python3 -m unittest -q test_modular_clock
+    python3 modular_clock_audit.py > results/modular-clock-obstruction.json

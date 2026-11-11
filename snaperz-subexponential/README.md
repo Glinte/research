@@ -3,7 +3,14 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [temporal-transfer theorem](temporal-transfer-obstruction.md)
+The latest [modular-clock test](modular-clock-obstruction.md) rules out
+explicit trajectory charts with one affine floor/mod term per physical
+coordinate. Canonical reset alternation limits each chart to L+2 consecutive
+states, so a full lap needs at least ceil(p_L/(L+2)) charts. A specified
+two-floor extension also fails at L=5. Multiple clocks and nonlinear
+decoders remain outside the theorem; no modular counting algorithm follows.
+
+The preceding [temporal-transfer theorem](temporal-transfer-obstruction.md)
 shows that an exact linear root-return transfer needs dimension at least
 p_L, even with nondeterministic paths, signed weights, and finite-field
 cancellation. Polynomial duration labels give the bound dW>=p_L. This
