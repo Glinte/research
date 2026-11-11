@@ -5,6 +5,14 @@ phases. The general period-at-least-width statement remains open.
 There is a stronger algebraic conjecture, with a proof on every
 erodible cycle that contains a prime state.
 
+The [contact-product follow-up](contact-product-lattices.md) now proves
+the conjecture on every erodible cycle whose occupancies remain at most
+four, using unit minors and the existing complete all-width classification.
+It also determines the entire saturated contact lattice on the cap-three
+class, including arbitrarily wide nonerodible cycles, and gives a CRT
+formula for independent periodic products. The general conjecture remains
+open beyond these proved cases.
+
 For a width-n ordinary cycle Q=(x_t) of primitive period p, define its
 p-by-n contact matrix by
 

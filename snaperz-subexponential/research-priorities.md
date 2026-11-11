@@ -16,7 +16,53 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: exact recursive contact traces, without a cost improvement
+## Current detour: contact products and a proved bounded-occupancy case
+
+The [contact-product theorem](contact-product-lattices.md) gives an exact
+integer generating set for independent periodic factors of periods p,q,
+with p+q-gcd(p,q) rows instead of lcm(p,q). CRT witnesses prove both
+inclusions. At coprime periods the row lattice is the fibre product over
+the common full-cut coordinate, its rank is r_1+r_2-1, and its ambient
+quotient is Z plus the two factor quotients. In particular torsion adds
+directly and saturation is preserved. Equal-period factors can retain
+phase correlations, so the coprime formula cannot be used indiscriminately.
+
+Using the existing cap-three normal form gives an all-width contact-
+lattice classification. If m>0 silent blocks use d distinct phases and
+the erodible tail has width k, the rank is (k or 1)+min(d,2). With no
+silent blocks it is k. Explicit coordinate equalities and one possible
+sum constraint define the entire saturated lattice, with at most seven
+basis rows and O(n) coordinate construction. The cap-four silent waves
+instead have exactly the two contact rows e_n and e_n+e_1, so their
+rank is two even though their periods grow as 3n-8.
+
+The integer contact conjecture is now proved on the entire erodible
+occupancy-cap-four class, using its existing all-width classification.
+Every one of the 28 cycles has an explicit contact minor of determinant
++1 or -1, including the width-twenty example. This is stronger than the
+period-versus-width inequality already visible in that classified table.
+A counterexample to the general lattice conjecture must reach occupancy
+at least five somewhere on its ordinary cycle. A cap on the initial
+state alone does not supply this promise.
+
+Six new tests and thirty with related suites pass. The audit checks
+all 28 minors independently, 5,092 cap-three normal forms and a width-
+10,000 control, 84 physical products, and 37 silent waves. A further
+width-347 product has period 53,000 and rank twelve; its two supplied
+factor words give 1,052 generators without replaying that full period.
+The existing finite cap-four classification certificate is reused with
+all eight source hashes verified, and its cost is separately recorded.
+
+The general nonprime erodible contact-lattice conjecture remains open.
+Independent products are especially tractable because their left
+boundary is silent; an erodible cycle has no nonempty silent prefix.
+Thus this decomposition does not automatically act on the canonical
+orbit. Do not replace the missing physical argument with a larger cap
+classification or a larger contact census. The prospective general
+reduction must handle interacting prefixes and their shared time phases.
+The original counting goal remains unchanged and unfulfilled.
+
+## Preceding result: exact recursive contact traces, without a cost improvement
 
 The [contact-trace construction](contact-traces.md) completes the proposed
 replacement of eager marker arrays. Shared temporal words support exact

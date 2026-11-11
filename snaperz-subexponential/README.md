@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [contact-product detour](contact-product-lattices.md) proves the integer
+contact conjecture for every erodible orbit whose occupancies remain at most
+four. Each cycle in the existing complete classification has a certified
+unit contact minor. It also gives an exact lattice formula for independent
+periodic blocks: p+q-gcd(p,q) generators replace the lcm-length row word.
+At occupancy cap three, all contact lattices have an explicit saturated
+integer basis and rank at most seven, at arbitrary width. The silent
+cap-four waves have rank two despite unbounded periods. Thirty tests and
+an independent certificate audit pass. The general erodible conjecture
+and the canonical counting problem remain open.
+
 The [recursive contact-trace experiment](contact-traces.md) now implements
 exact contact words inside the return counter, replacing eager event lists
 for every initial marker. All 33 completed canonical controls and the three
