@@ -81,8 +81,10 @@ Sigma={Q(b,a,c): b>=1 and min(b,a,c)<64}. Its two-large faces have one
 free coordinate. A first Q return from this theorem followed, when
 needed, by the proved bulk exit gives a first Sigma return. Turning
 that composition into compact weighted interval maps would allow sums
-of long return runs. Corner sources with two small parameters still
-need their own return construction or a different section.
+of long return runs. The subsequent [interval compiler](seven-boundary-section.md)
+now supplies this native map construction, with a uniform piece bound.
+Its global component counter and corner sources with two small parameters
+still need implementation or a different section.
 
 Even a complete fixed-width-seven solver would need a growing-width
 construction bound before it implies the original canonical exp(o(n))

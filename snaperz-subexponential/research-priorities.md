@@ -348,6 +348,37 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: native weighted interval returns through the bulk
+
+The [first-Sigma interval compiler](seven-boundary-section.md) now combines
+the complete face rules with bulk exits. Fixed-mass charts use one
+coordinate modulo 120, supporting native moduli and all bulk drift
+divisors. All intermediate guards are affine restrictions; maximal drift
+counts are affine on each chart. Endpoints remain interval isometries and
+clock degree at most three. A full-guard periodic bulk branch is impossible
+because a first Q return from outside cannot enter a closed Q component.
+
+The uniform bound is 600 raw pieces per chart, with at most 22920 charts,
+independent of binary mass. Complete constructions at M=10000 and
+M=2^1000+7 use 23386 and 23251 pieces, respectively, with at most two
+per chart in those audits. Four tests pass; 3214 numerical comparisons
+include 2472 compressed multi-Q passages, and 46 ordinary first-Sigma
+replays check 1815479 sweeps. All twenty-one source hashes verify.
+
+The next concrete target is an injective partial interval model: two-large
+Sigma sources have outgoing maps; corner targets have no outgoing map yet.
+For a queried source, cut its incoming edge and use the polynomial-weight
+component counter. Source-vertex clock weights preserve the closing
+return in a cycle. Include corner labels as additional constant weights
+to distinguish a first-corner passage from a full period. A forward-closed
+set of charts containing the source may avoid building unrelated charts;
+the interval component algorithm must still select the actual orbit.
+
+The global model and that counting interface are not yet implemented.
+Corner returns, a complete width-seven solver and the growing-width
+subexponential bound remain open. The compiler is a proved construction
+ingredient, not a completed canonical counter.
+
 ## Constructive continuation: all three two-large-parameter faces
 
 The [complete face theorem](seven-boundary-faces.md) proves the positive
@@ -366,13 +397,12 @@ It resolves Q(12,0,c), but extending first-Q coverage to all one-large
 corners still leaves unsummed passages. Their occurrence is a limitation
 of the current return program, not a lower bound for counting.
 
-The next construction should combine the two-large face rules with bulk
-exit into first returns to Sigma={Q: min(b,a,c)<64}. At fixed mass each
-two-large source face is an interval. Preserve that native interval map
-and its polynomial weights, then count entire runs with the existing
-weighted interval algorithm. The corner sources have only one unbounded
-parameter and may require a broader section or a separate recursion.
-Do not infer a full period from a source family that has not closed.
+The subsequent interval compiler above now combines the two-large face
+rules with bulk exit into native first-Sigma maps. Complete their global
+weighted component interface next. The corner sources have only one
+unbounded parameter and may require a broader section or a separate
+recursion. Do not infer a full period from a source family that has not
+closed.
 
 ## Constructive continuation: complete large-parameter boundary passages
 

@@ -106,6 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [seven-cell interval-return construction](seven-boundary-section.md)
+now combines the face rules and bulk passages into positive first returns
+to Sigma={Q: min(b,a,c)<64}. With mass fixed, source charts use one
+integer parameter modulo 120. Endpoints remain interval isometries, and
+clock degree is at most three, with a uniform bound of 600 raw pieces per
+chart. All 22920 charts compile at both tested masses, including a
+1001-bit mass. Four tests, 3214 numerical passage comparisons and 46
+ordinary first-return replays pass. The native weighted maps are ready
+for interval component counting; corner sources and the full orbit model
+remain unfinished.
+
 The [two-large-parameter Q-return theorem](seven-boundary-faces.md)
 completes all three small-coordinate faces with b>=1 and the other two
 parameters at least 64. Its 956 unbounded rules use modulus four except
