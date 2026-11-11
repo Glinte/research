@@ -130,6 +130,13 @@ This removes literal code extraction as a required leaf operation.
 It does not bound the number of jumps, the cache, or the cost of all
 compositions. Those are the next experimental and complexity questions.
 
+Without execution caps these mutually recursive queries terminate.
+Induct on width for their proper subqueries. Power queries consume a
+positive finite part of their remaining horizon. An erasure-code query
+either empties, finds a shield, or visits the finite set of nonempty
+erasing states at macro boundaries until one repeats. Thus the procedure
+is a total exact evaluator, independently of the finite checks below.
+
 ## 6. A Catalan-monoid connection and the surviving core map
 
 Let 0=k_0<...<k_b=n be the balanced-prefix lengths of x, and let an
@@ -171,3 +178,82 @@ The Snaperz marker interpretation and (2) are proved here. The earlier
 linear parts of a guarded affine reset word. That was a different object:
 the present map concerns actual balanced-prefix erasure over an ordinary
 state loop, and identifies its fixed points with silent prefixes.
+
+## 7. Implementation and charged controls
+
+`erasure_profiles.py` implements the mutually recursive construction,
+complete-answer caching, silent-prefix certificates, and paid loop-profile
+composition. It never receives a deletion time or a period from a fixture.
+Six new tests and three related suites pass (22 tests total). The tests
+compare every full and truncated proper-prefix jump through width seven
+with independent scalar dynamics, verify composition and stabilization,
+and check that cap failures return no completed answer.
+
+The independent audit in `results/erasure-profiles.json` checks all 2055
+Catalan states through width eight under each of two cut policies. At each
+policy, 870 complete erasure codes and 1185 silent-prefix certificates
+agree with scalar classification. Four horizons per state give 8220
+power-profile checks per policy; every endpoint, terminal count, and
+initial-prefix deletion list agrees. These small checks share constructed
+caches within each policy. All larger controls start with empty caches.
+
+The canonical controls use widths 1--30, 35, 50 and 69, plus near-half
+cuts at widths 50 and 69. Of these 35 attempted counters, 33 finish and
+agree with the saved exact counts. Both width-69 attempts exhaust the
+200000-record cap and report no period. Each engine also has explicit
+caps of 2000000 literal sweeps and 300000000 selected operations.
+The largest-cut completed runs receive fresh scalar cycle checks too.
+
+| n / cut | Reference period | Status | Literal sweeps | Literal gates | Selected operations |
+|---|---:|---|---:|---:|---:|
+| 25 / largest | 3753 | complete | 2399 | 18997 | 99806 |
+| 35 / largest | 201661 | complete | 217665 | 3343540 | 15533493 |
+| 50 / largest | 439822 | complete | 471400 | 13380873 | 55468332 |
+| 50 / near-half | 439822 | complete | 427017 | 12728953 | 52564732 |
+| 69 / largest | 1125011 | record cap | 1849495 | 53259549 | 225175403 |
+| 69 / near-half | 1125011 | record cap | 1536739 | 59586340 | 248156937 |
+
+The width-69 reference period is prior data, not an output of either
+unfinished counter. The largest-cut run completes only 68 outer ticks
+before exhausting its cap inside a query; near-half cuts complete 439841.
+Near-half cuts reduce maximum recursive depth from 68 to seven at this
+width, but do not control the total work or retained records.
+
+All three saved hard deletion-code inputs also complete and match fresh
+scalar erasure, including the two noncanonical auxiliary states:
+
+| Input width | Exact erasure clock | Recursive sweeps | Recursive gates | Scalar gates |
+|---:|---:|---:|---:|---:|
+| 50 | 366482 | 353054 | 11008201 | 17335469 |
+| 42 | 73100 | 64232 | 1488026 | 2959931 |
+| 48 | 70968 | 62324 | 1461717 | 3329984 |
+
+These are actual code constructions, not assemblies supplied with known
+times. Their combined literal work is 479610 sweeps / 13957944 gates,
+against 510550 erasure sweeps / 23625384 scalar gates. This removes the
+earlier exact code-clock conservation identity, but the observed sweep
+saving is modest and bookkeeping is substantial. The code controls charge
+58906834 selected operations and store 26042 completed records in total.
+
+Three separate powers of length 10^50+13 need 12, 14 and 10 literal sweeps.
+Their complete profiles agree with independently discovered scalar cycles
+and eroding-prefix histories, including a permanently surviving shield.
+They verify the loop rule; they are small-state controls, not evidence of
+large-width canonical speed.
+
+Across the entire audit, including capped attempts, the evaluator executes
+5116117 literal sweeps / 157140920 gates; independent references execute
+1689559 sweeps / 55860809 gates. All input-fixture and source hashes are
+recorded and checked. Selected operation counts include scans, key
+coordinates, profile construction and marker applications. They are not
+complete bit-operation counts. Retained record references, stored key
+coordinates and event coordinates are also distinct measures; none is
+claimed to measure total resident memory. Single-run timings show the
+large completed recursive counters slower than scalar traversal.
+
+The useful result is exact closure of the recursive family, together with
+the marker-monoid interpretation. The current evaluator is not a fast
+canonical counter. Further work needs a theorem controlling the number
+of distinct profiles or an explicit family of long computations with
+small profile descriptions. Another cache policy or a smaller recursion
+depth alone would not supply that missing bound.

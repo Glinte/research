@@ -9,16 +9,19 @@ filter and automaton refinements. The existing filters remain available
 as supporting tools. A proposed reduction must preserve the endpoint,
 elapsed time, and terminal-visit parity, and pay for its construction.
 
-The latest [proper-prefix completion counter](prefix-completion-jumps.md)
-reconstructs nonprime excursions from smaller erasure codes and ordinary
-powers. A surviving proper balanced prefix proves that a jump cannot
-skip a prime return. Sixteen related tests, all 2056 prime returns through
-width nine, and 42 complete canonical controls pass. However, cached code
-construction plus suffix reconstruction still takes 439906 literal
-sweeps at width 50, versus period 439822. The next target is a power
-query enriched with balanced-prefix erasure profiles, so that jumps can
-also construct deletion codes recursively. No subexponential bound follows
-from the current width reduction or its cache savings.
+The latest [erasure-profile construction](erasure-profiles.md) closes the
+proper-prefix completion method on mutually recursive code and power
+queries. Powers retain the deletion histories of every balanced prefix,
+so a jump now constructs erasure codes as well as ordinary endpoints.
+Silent-prefix certificates handle nonerodible foreign suffixes. Loop
+marker maps belong to the classical Catalan monoid; their stabilized maps
+give every initial prefix's surviving core. Six new tests and an audit of
+all 2055 states through width eight under both cut policies pass. Thirty-three
+complete canonical controls and all three saved hard code inputs agree
+with exact references. However, both width-69 counters hit a storage cap,
+and the completed large counters are slower than scalar traversal.
+Strict width reduction now has an implementation, but the number of
+distinct profiles and their total cost remain uncontrolled.
 
 The user's latest steering also welcomes mathematical detours when the
 main counting route slows. The [bounded-three classification](bounded-three-cycles.md)
