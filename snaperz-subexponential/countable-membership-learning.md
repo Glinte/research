@@ -12,6 +12,15 @@ polynomial in the supplied tree size and width. The learned tree fails
 both classification and exact verification. No subexponential membership
 constructor or counter follows.
 
+The subsequent [algebraic weighted-automaton route](algebraic-membership-synthesis.md)
+offers exact full-domain losses without an enumerated positive training
+orbit. It compiles Booleanity, sweep invariance, and root acceptance from
+tensor moments, and an optional clock-potential equation excludes every
+foreign accepted cycle. A model-size theorem would then give a uniform
+real-algebraic synthesis bound. This is a different architecture from
+the threshold-tree pilot below; no successful small canonical model is
+claimed, and a small numerical loss remains insufficient.
+
 The subsequent [partition theorem](leaf-partition-obstruction.md) rules
 out repairing the same tree by arbitrary relabeling: for n>=65 every
 invariant or autonomous factor through its leaf ID is constant on C_n.

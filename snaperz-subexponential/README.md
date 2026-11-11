@@ -3,6 +3,24 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The new [algebraic membership construction](algebraic-membership-synthesis.md)
+provides a constructive route from compact static models to the exact
+count. Four tensor moments and a sweep-transducer correlation compile
+exact all-state Booleanity and invariance equations. A second static
+automaton for a clock potential certifies that the accepted set is exactly
+the canonical cycle. These equations can be checked without enumerating
+cycles, and their integer readouts give both period and terminal parity.
+
+Existential-real synthesis has cost exp(O(D^2 log(n+D))) for indicator
+and potential dimensions at most D; a bound D=o(sqrt(n/log n)) would
+therefore settle the counting objective. Such a bound is unproved. The
+implemented compiler verifies exact rational certificates and emits
+polynomial constraints; it does not include a general feasibility solver.
+Known-color controls are solved symbolically through width 100, and
+paid canonical-trie controls check the root-isolation mechanism. Fourteen
+focused tests pass. The model-size construction, not loss evaluation or
+count readout, is now the outstanding obligation in this route.
+
 The [new triple-filter obstruction](sparse-triple-obstruction.md) holds at
 every width 16q: one foreign state passes every sound static test of
 three positions, even when each position includes both occupancy and

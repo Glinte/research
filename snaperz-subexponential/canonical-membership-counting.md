@@ -16,6 +16,17 @@ if its representation also supports efficient cardinality. A fast test
 of one supplied state alone does not provide such an aggregation algorithm.
 The subexponential constructor remains open.
 
+The [algebraic synthesis theorem](algebraic-membership-synthesis.md)
+now supplies an automatic constructor under a different representation
+promise: a real weighted canonical indicator of dimension d can be
+discovered and counted in exp(O(d^2 log(n+d))) poly(n) time. It compiles
+exact all-state Booleanity and invariance equations, then minimizes the
+accepted cardinality. An additional static clock potential certifies
+root isolation without assuming that the minimum is canonical. Both
+formulations still need an unproved small-model bound for a subexponential
+guarantee. The implemented polynomial compiler and rational verifier do
+not themselves implement the general real-algebraic feasibility solver.
+
 The [mass-sensitive constructor bounds](mass-bounded-filter-complexity.md)
 now make static span w=o(n), or hierarchical boundary plus horizon
 b+h=o(n), sufficient representation promises. The [finite span audit](window-hull-spans.md)

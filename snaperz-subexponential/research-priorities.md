@@ -15,7 +15,43 @@ research step unless the user changes this preference.
 
 ## Next: exact canonical membership with efficient set counts
 
-The newest [infinite-family result](sparse-triple-obstruction.md) excludes
+The newest constructive route is [algebraic membership synthesis](algebraic-membership-synthesis.md).
+For a d-state real weighted automaton f, compile the exact Catalan sums
+B=sum f^2(f-1)^2, I=sum(f-fA)^2, and R=f(root)-1, together with
+cardinality S and terminal count V. Tensor moments and the four-state
+sweep transducer evaluate these without orbit enumeration. Minimizing S
+by existential-real feasibility finds the true period if the model class
+contains the canonical indicator. The automatic cost is
+exp(O(d^2 log(n+d))) poly(n), including polynomial expansion, so the
+existence bound d=o(sqrt(n/log n)) alone would suffice; no separate
+learned constructor is needed under that hypothesis.
+
+For independently certified root isolation, add a second automaton h
+and the exact squared-error equation for
+h(Ax)-h(x)=f(x)-S*1_[root]. Cycle sums exclude every extra accepted
+cycle. All four equations are necessary: root-only f with h=0 passes
+the clock equation but fails invariance. With indicator/potential
+dimensions bounded by D, feasibility and count extraction cost
+exp(O(D^2 log(n+D))) poly(n). Searching increasing D eventually gives
+an exact algorithm, but the required dimension growth is unknown.
+Shared-parameter architectures of polynomial dimension offer the broader
+sufficient target q=o(n/log n) parameters with polynomial entry degree
+and coefficient size. Their construction must be uniform and charged.
+
+The compiler and exact rational verifier are implemented. Full symbolic
+two-state constraints, signed models, terminal emissions, and complete
+root-isolation countercontrols pass fourteen focused tests. The known
+color family is solved exactly at width 100 without a lap; it still
+accepts many foreign cycles. Canonical trie/phase controls pay for their
+full laps. No general real-feasibility solver is implemented, and neither
+the indicator nor potential dimension bound is established. Next model
+discovery can use these exact full-domain losses without positive orbit
+labels, but a small floating-point loss is not a certificate. Prioritize
+a provably compact static architecture or a representation lower bound
+for a well-specified architecture, rather than enlarging a paid trie or
+confusing its static states with an autonomous A/EP quotient.
+
+The [infinite-family triple result](sparse-triple-obstruction.md) excludes
 exact canonical representations formed only from sound static triple tests
 of z_i=(x_i,prefix_mass_i). At every width 16q an explicit foreign state
 matches some canonical state at every triple of positions, including
