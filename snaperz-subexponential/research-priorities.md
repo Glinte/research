@@ -13,7 +13,32 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: a new clock primitive or input-dependent control is necessary
+## Next: use ML to propose mechanisms worth proving
+
+The user's current suggestion is to use machine learning for intuition.
+Pursue a bounded experiment that learns which ordered suffix structures
+distinguish short and long canonical returns, then extracts a falsifiable
+branch or composition conjecture. An approximate predictor can be useful
+for this purpose; it need not itself be an exact counter. This direction
+does not depend on ETH or #ETH.
+
+The [proposed experiment](return-learning.md#proposed-next-experiment-mechanistic-intuition)
+compares a small shared sequence model with the existing tree baseline,
+uses entire widths as the split unit, and follows predictive patterns with
+valid state perturbations and exact replay. The previous 57.52% versus
+50.72% result is a reason to investigate the signal, not evidence that a
+particular neural architecture will transfer. Existing test widths are now
+development data; a new test manifest must be fixed before evaluation.
+
+The first useful output is an explicit hypothesis about when a long
+excursion can be summarized or when a reduction applies, accompanied by
+exact examples and attempted counterexamples. Later algorithm claims still
+require a proved endpoint and physical clock, composition, and charged
+construction work. The exact linear-model and total-clock obstructions
+below constrain those claims; they do not rule out approximate learning
+as a source of ideas. The experiment is proposed, not yet trained.
+
+## Latest theorem: a new clock primitive or input-dependent control is necessary
 
 The [total-clock theorem](return-clock-lattice.md) excludes the entire
 straight-line weighted A/P/E language for the next five- and

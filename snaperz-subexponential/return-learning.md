@@ -157,6 +157,81 @@ into an exact counting component. Known 2/3/4/8/16-coordinate reductions
 provide positive controls for a program-search experiment; a new rule must
 also improve composition or dimension reduction beyond those controls.
 
+## Proposed next experiment: mechanistic intuition
+
+**Status: proposed, not trained.** The purpose is to obtain a mathematical
+hypothesis about a useful return decomposition. Prediction accuracy is a
+diagnostic along the way. The existing failures concern particular feature
+sets and exact model classes; they do not make approximate learning useless
+for discovering structure. No ETH or #ETH assumption is needed.
+
+Start with the existing binary target: whether a canonical excursion takes
+one F step or more. Keep the complete ordered input and compare one small
+sequence model with the existing Extra Trees baseline. A gated recurrent
+model with parameters shared across positions is a concrete first choice:
+it can read a variable-length suffix without replacing order by motif
+counts or giving each absolute coordinate separate learned parameters.
+Its suitability here is a hypothesis, not an established advantage. Train
+on input states only; future states, return times, and orbit positions are
+labels or audit metadata, never input features.
+
+Freeze the architecture, seed list, training budget, baseline, and split
+manifest before evaluating a new test set. Earlier widths 18--80 have
+already informed the research and are development data now. Audit other
+experiments before designating any additional widths as untouched. Hold
+out whole widths, preserve an odd/even breakdown, and report per-width
+scores and their equal-weight average. Use mean per-width ROC AUC as the
+primary ranking metric and include accuracy against the majority baseline.
+Compare models on identical samples and weights; the earlier published
+aggregate accuracy is historical context, not a matched new baseline.
+Keep incomplete laps explicit and report completed excursions from capped
+prefixes separately from complete-cycle observations. A timed-out return
+has an unknown label, not a negative one.
+
+The interpretation step is central:
+
+1. Inspect confidently correct examples, confident failures, and matched
+   inputs with similar simple summaries but different exact durations.
+   The verified width-41 pair above is an existing challenge example, not
+   a new test discovery.
+2. Make valid changes to the ordered suffix, such as swapping sibling
+   subtrees in its plane-tree encoding. Check Catalan and section validity,
+   then recompute the exact return. Compare the change in model score with
+   the actual change in behavior. Attention or feature importance alone
+   does not establish a mechanism. Perturbed states need not belong to the
+   canonical orbit; label that distinction and independently check
+   reachability before making a canonical claim.
+3. Express the resulting pattern as a short predicate or transformation
+   rule, with an explicit domain. Search for the smallest counterexample
+   by exact enumeration on small domains and replay on larger canonical
+   samples. Adapted rules return to development; used tests are retired.
+
+A useful deliverable would be a rule explaining when a whole block of
+returns can be skipped, which input-dependent branch to choose, or which
+subtree interactions prevent a proposed decomposition. A predictor can
+guide where to search even while making errors. An exact fast counter
+requires the later proof of the rule's endpoint, elapsed time, and
+composition, plus the cost of constructing it. A clock label predicted by
+the model cannot satisfy that obligation. Track label generation, training,
+candidate search, and evaluation costs separately.
+
+Advance to learned ranking of candidate reduction programs if this pilot
+provides interpretable branches. Use the certified 2/3/4/8/16 reductions as
+recovery controls and the known padding lifts as negative controls for
+claimed speedup. The total-clock theorem means that the candidate language
+must permit independently justified clocks, input-dependent control, or a
+proved restricted domain. If the pilot yields neither reproducible width
+transfer nor a falsifiable mechanism, record that outcome before increasing
+capacity. A larger model is not itself a new research hypothesis.
+
+This approach follows the predictor-to-conjecture workflow illustrated by
+[Davies et al.](https://doi.org/10.1038/s41586-021-04086-x).
+For the later program-ranking stage,
+[FunSearch's implementation](https://github.com/google-deepmind/funsearch)
+provides a precedent for generated proposals evaluated by executable
+checks. Neither source supplies evidence that these methods will discover
+a Snaperz counting algorithm; that is the experiment's open question.
+
 ## Reproduction and scope
 
 ```sh

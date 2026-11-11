@@ -81,9 +81,12 @@ held-out widths. A binary return-event model reaches 57.52% accuracy on
 fresh widths 73--80, against a 50.72% majority baseline; relative positions
 and ordered motif counts perform worse. All labels come from exact
 physical simulation, with unfinished returns excluded. No closed learned
-state description or counting algorithm follows. The next ML target is
-exact transformation discovery with explicit evaluation-cost accounting,
-rather than scaling these duration predictors.
+state description or counting algorithm follows. The
+[next proposed ML experiment](return-learning.md#proposed-next-experiment-mechanistic-intuition)
+uses an ordered sequence model and valid state perturbations to extract
+falsifiable branch or composition conjectures. Approximate prediction can
+guide discovery; any resulting exact algorithm must still justify its
+clock and construction cost. This follow-up has not yet been trained.
 
 The preceding [correlated-counting result](correlated-fibre-counting.md) shows
 that a generic nonlinear constraint compiler also needs a structural
