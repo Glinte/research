@@ -50,9 +50,25 @@ test for arbitrary switch graphs.
 The [variable-mass component bound](round48.md) still requires
 Omega(n) reachable switches per independent universal pair gadget.
 It excludes logarithmic gadgets, but a resulting quadratic total is
-no longer outside the general solver budget. A matching constructive
-upper bound and a compositional interface are still needed. A lower
-bound of Omega(n^2) is not an O(n^2) construction.
+no longer outside the general solver budget. The later
+[isolated mass construction](rotor-readout-obstruction.md) now supplies
+a matching O(n)-switch core plus a static mass label: its common clock
+has period lcm(1,...,n), and arithmetic decoding modulo the stored mass
+gives the positive pair gate. A collection of n such components has
+quadratic size. Their compositional interface is still missing.
+
+The same follow-up proves that H repeated bit reads through exit labels
+need at least H switches, even with persistent scratch. A mass-two versus
+mass-three reset report requires floor(H/2)-floor(H/3) switches; no finite
+gadget reports these branches correctly for indefinitely repeated isolated
+calls. Affine token encodings, including complementary reservoirs, also
+need Omega(Q) switches to materialize Q copies of a nonlinear gate output.
+These bounds restrict specific read/branch/amplification interfaces. They
+do not rule out all scheduled or token-based constructions. The amplified
+affine-token bound also applies to full-sweep compilers promised only
+canonical phase inputs: three explicit canonical states provide an
+all-width nonlinear-output witness. A one-shot scalar counter is outside
+that sweep-output interface.
 
 The failed scheduled-register interfaces in rounds 50--52 remain
 failed: their charge and common-period arguments do not depend on the

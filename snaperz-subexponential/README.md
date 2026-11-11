@@ -150,6 +150,22 @@ bit extraction can hide exponentially many boundaries and remains outside
 the theorem. Six new tests and a charged audit accompany the result;
 30 related tests pass. No canonical construction theorem has been found.
 
+The [rotor readout result](rotor-readout-obstruction.md) supplies both a
+matching component construction and a stronger interface limit for the
+ARRIVAL route. One fixed O(B)-switch graph implements the isolated positive
+pair gate at every mass through B, using a common clock and static mass
+label. Its arithmetic decoder is external. Reporting an unchanged bit
+through exit ports for H calls instead requires at least H switches;
+reset/forward reports at masses two and three also force linear growth.
+The bound permits nonunique encodings and persistent scratch. Affine token
+encodings with complementary reservoirs need Omega(Q) switches to produce
+Q copies of a nonlinear gate output. These results leave genuinely
+scheduled shared-occupancy encodings open. The amplification bound also
+holds for full-sweep compilers restricted to canonical phases, using
+three explicit states at every width. An exhaustive 15,890-graph audit
+and nine focused tests accompany the construction and proofs; 407 related
+tests pass. No complete Snaperz-to-ARRIVAL reduction is supplied.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

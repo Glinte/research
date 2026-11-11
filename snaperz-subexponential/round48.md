@@ -2,6 +2,14 @@
 
 Date: 2026-09-14.
 
+**Later construction and readout update:** a clock of modulus
+lcm(1,...,B) with a static mass label now gives a matching O(B)-switch
+isolated positive-pair gadget. Its arithmetic decoder does not supply a
+rotor read port. The [readout obstruction](rotor-readout-obstruction.md)
+proves linear switch requirements for finite repeated reads and excludes
+indefinitely reusable reset/forward reporting across different masses.
+Changing neighboring masses and composing the gadgets remain unresolved.
+
 **7 November 2026 budget update:** the verified
 [cube-root ARRIVAL algorithm](arrival-budget-update.md) permits quadratic
 total size without a treewidth restriction. The Omega(B) component bound

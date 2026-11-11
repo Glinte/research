@@ -857,12 +857,47 @@ query vertex under its terminating-run promise.
 
 This changes the size budget, not the correctness requirements. The
 old Omega(n) bound per private variable-mass gadget no longer excludes
-a quadratic total by size alone. It supplies no matching construction,
-and the failed shared-register interfaces remain failed. A useful next
-ARRIVAL result would give a joint data/control invariant for overlapping
-scheduled gates, including the changing pair mass and scratch memory.
-Increasing the old wiring search or implementing a full solver first
-would not supply that result.
+a quadratic total by size alone. The [isolated mass upper bound](rotor-readout-obstruction.md)
+now matches it: a clock modulo lcm(1,...,B), plus a static mass label,
+implements every positive pair mass through B with O(B) switches and
+an external arithmetic decoder. The reachable clock uses exactly the
+earlier necessary ceil(log2 lcm) switches. A neighboring gate must change
+both the mass label and the phase encoding consistently; no such write
+protocol or compositional invariant is provided.
+
+The follow-up also identifies a stronger interface obstruction. On a fixed
+binary rotor graph, equal total entry multiplicities give exit-count
+differences at most R between two initial memories. Thus H repeated reads
+of an unchanged bit need R>=H, despite arbitrary persistent scratch,
+nonunique encodings, and a graph tailored to H. Constant-error reading
+still requires linear space. A reusable positive pair gate that reports
+reset versus forward needs R>=floor(H/2)-floor(H/3); no finite gadget
+works indefinitely. These are finite-horizon consequences of the standard
+harmonic rotor potential, not extensions of the old unique-code argument.
+
+Large complementary token reservoirs do not automatically repair this
+readout interface. With affine token initialization and literal amplified
+outputs, an affine input relation cancels the harmonic input contribution.
+Producing Q copies of AND requires at least ceil(Q/2) switches even with
+input-dependent rotor initialization, and Q with fixed initialization.
+The positive Snaperz left-output witness gives Q and 2Q respectively.
+The stronger canonical-only sweep witness uses R_n, A(R_n), and A^-1(R_n):
+their affine relation has output-head contrast n and coefficient norm
+2(n-1). Thus arbitrary rotor initialization still requires at least
+ceil(nQ/(n-1)) switches for literal Q-fold head output; fixed initialization
+doubles the numerator. This is an all-width canonical statement, not an
+assumption about period growth. Unamplified gates, nonlinear token encodings,
+internal edge-count readouts, and scheduled constructions without the
+amplified affine interface remain outside these bounds. Nine focused tests,
+an exhaustive 15,890-graph audit, and the isolated construction through
+B=256 accompany the proofs; 407 related tests pass.
+
+A useful next ARRIVAL construction must give a joint data/control invariant
+for overlapping scheduled gates, including changing pair mass, and avoid
+silently inserting a reusable read port or amplified affine-token gate.
+The failed shared-register interfaces remain failed. Increasing the old
+wiring search or implementing a full solver first would not supply this
+missing construction.
 
 The [queue theorem](queue-arrival-obstruction.md) excludes every fixed
 halting abelian network with nonnegative additive input and monotone
@@ -2528,11 +2563,13 @@ private O(log n)-switch variable-mass component route: n independent
 universal components would exceed the original size-only ARRIVAL budget.
 Round 49's treewidth-dependent solver and the later cube-root general
 solver permit larger graphs, without invalidating this size lower bound.
-Under the new budget, a constructive linear-size universal component
-could be useful if its neighboring-cell interface is faithful. No such
-compositional construction is supplied. Do not promote that possibility
-to a reduction or start building a full solver. See [Round 48](round48.md)
-for proofs and scope, and the [new budget](arrival-budget-update.md).
+The later [linear-size isolated construction](rotor-readout-obstruction.md)
+matches this component bound, with a static mass label and an external
+decoder. It supplies no neighboring-cell interface. Its readout theorem
+also excludes reusable bit/branch ports at finite horizons without linear
+switch cost. Do not promote the component to a full reduction or start
+building a solver. See [Round 48](round48.md) for the lower bound and the
+[new budget](arrival-budget-update.md) for the surviving algorithmic target.
 
 **Original applicability proposal, Round 47:** investigate a faithful,
 scheduled Snaperz encoding into O(n log n) ARRIVAL switches. That target
