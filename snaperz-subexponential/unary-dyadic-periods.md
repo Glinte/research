@@ -124,6 +124,14 @@ layers, emitted words, and stored configurations. A cap exhaustion is
 inconclusive. Formula (2) is exponential in the supplied time t; it is
 not a subexponential algorithm in the original width n.
 
+The 63-map label is not itself a complete next-layer summary. The
+same-width Catalan words 1120 and 2011 have binary encodings 10101100
+and 11001010. Both induce the map (R,R,R,N) on (N,T,S,R), yet their
+two-layer unary walks from (N,N) have (preperiod,period) equal to (0,2)
+and (2,2), respectively. Their emitted words differ. A compiler must
+retain enough output information to drive subsequent layers; the
+local monoid supports the bound, not arbitrary cascade reconstruction.
+
 Most importantly, the theorem fixes t before varying q. First-erasure
 times H(D^q) choose different t at different q, so their jumps need
 not occur at powers of two. The known failure of the all-one dyadic
@@ -133,3 +141,25 @@ This identifies the algebra behind the repeated doubling seen in
 spatial certificates. A useful further algorithm would have to build
 or compose the needed long-time certificate without work proportional
 to its time, while preserving the actual boundary data.
+
+## 5. Verification
+
+The [saved audit](results/unary-dyadic-periods.json) includes the entire
+63-map certificate. Construction checks 504 generator-map entries;
+independent witness replay uses 1284 state transitions, and closure
+verification checks another 504 entries. No witness is longer than
+ten bits, but closure proves the assertion at every word length.
+
+The controls include every binary word of length at most six from
+neutral configurations through depth 24, all starting configurations
+through depth five for seven inputs, and physical Catalan blocks
+through width five at times 0--12. In total, 13,571 unary traces and
+1509 independent physical deletion-period comparisons pass. The latter
+use 16,586 scalar sweeps and 241,761 gates. The finite input controls
+do not replace the all-depth induction.
+
+Six tests cover complete closure, altered certificates, arbitrary
+starting states, exact maximization of the bound, previous all-one
+certificates, the summary collision, and explicit caps. Together with
+the residual, witness, erasure and binary-sweep suites, all 42 related
+tests pass.

@@ -141,6 +141,11 @@ Nor is there a fast method to discover a large time t with a useful
 certificate. The construction is charged and explicitly capped; it is
 not a free compiled power table.
 
+The later [dyadic cascade theorem](unary-dyadic-periods.md) improves
+this generic bound to L<=5*2^(t-1)-1 for t>=1, and proves that every
+eventual unary period divides 2^t. The bound remains exponential in t
+and does not establish a dyadic law for first-erasure times.
+
 Once the certificate for (1) is checked, a width given in binary yields
 its exact endpoint as X, B, and the repetition count floor(n/32)-1,
 using integer division and constant stored coordinate words. It yields

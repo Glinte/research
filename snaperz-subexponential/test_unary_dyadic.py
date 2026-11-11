@@ -2,7 +2,7 @@ from collections import Counter
 from itertools import product
 import unittest
 
-from binary_sweep_transducer import cascade_feed
+from binary_sweep_transducer import cascade_feed, feed
 from unary_dyadic import STATES, UnaryLimit, bounds, monoid, profile, trace, verify_monoid
 
 
@@ -61,6 +61,14 @@ class UnaryDyadicTests(unittest.TestCase):
             profile((0, 1, 2, 4))
         with self.assertRaises(ValueError):
             trace('2', ('N',), 10)
+
+    def test_one_layer_map_does_not_determine_next_layer(self):
+        a, b = '10101100', '11001010'  # Width-four Catalan blocks 1120 and 2011.
+        self.assertEqual(tuple(feed(s, a)[0] for s in STATES),
+                         tuple(feed(s, b)[0] for s in STATES))
+        x, y = trace(a, ('N', 'N'), 10), trace(b, ('N', 'N'), 10)
+        self.assertEqual((x.preperiod, x.period), (0, 2))
+        self.assertEqual((y.preperiod, y.period), (2, 2))
 
 
 if __name__ == '__main__':
