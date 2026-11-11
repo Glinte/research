@@ -25,6 +25,17 @@ invariant on the full width-50 domain, but no new exact membership rule
 emerges. The next candidate needs a new structural hypothesis; increasing
 this model's size alone is not supported by the experiment.
 
+The [partition follow-up](leaf-partition-obstruction.md) now excludes
+repairing that frozen tree by relabeling. For every width at least 65,
+all its active leaf regions are connected by certified sweep edges, with
+a self-loop. Every invariant or exact autonomous factor through the
+leaf ID is therefore constant; invariant closure containing the root
+expands to the entire Catalan domain. Two finite spanning certificates
+extend to all larger widths by a proved padding identity. Separately,
+a width-50 canonical/noncanonical pair shares one leaf while both satisfy
+the erodible-suspension promise. New partitions and recursive predicates
+remain open; the obstruction does not apply to all threshold trees.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):

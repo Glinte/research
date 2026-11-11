@@ -12,6 +12,13 @@ polynomial in the supplied tree size and width. The learned tree fails
 both classification and exact verification. No subexponential membership
 constructor or counter follows.
 
+The subsequent [partition theorem](leaf-partition-obstruction.md) rules
+out repairing the same tree by arbitrary relabeling: for n>=65 every
+invariant or autonomous factor through its leaf ID is constant on C_n.
+A separate width-50 same-leaf collision rules out relabeling even inside
+the erodible suspension. This concerns the frozen partition, not the
+entire rule language described below.
+
 ## 1. A countable rule language
 
 A tree can test the width n, an occupancy from either end, or a prefix

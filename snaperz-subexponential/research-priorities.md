@@ -77,6 +77,23 @@ candidate, such as a proved recursive membership decomposition. Even a
 successful invariance check must be supplemented by root isolation and a
 cheap constructor; it may otherwise count a union of unrelated cycles.
 
+The [leaf-partition certificate](leaf-partition-obstruction.md) strengthens
+this stop condition. The frozen learned tree has 73 active leaves at every
+n>=65. Finite spanning witnesses at widths 65 and 66, extended by a
+two-one padding identity, connect all these regions. Hence every invariant
+function of that leaf ID is constant. Self-loop witnesses also exclude
+nonconstant exact autonomous factors through the same encoding. Taking
+the smallest invariant union of leaves containing the root gives all C_n.
+
+This all-width statement is on the full Catalan domain. A separate exact
+collision at width 50 covers the conditional use: canonical phase 27593
+and the saved noncanonical lookalike share leaf 98, and both are erodible
+inside the sixteen-zero suspension. No output relabeling after those
+filters can distinguish them. Do not pursue relabeling or invariant
+closure of this frozen partition. Refined/different partitions and new
+structural predicates remain open; the result does not exclude the
+whole threshold-tree language or provide a period growth lower bound.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof
