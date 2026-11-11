@@ -1,8 +1,9 @@
 """Joint inverse histories of hierarchical masses and boundary words.
 
 Context-conditioned subtree counts use initial light cones, not independent
-space-time guesses. The exact projection and root-seeded closure have
-exp(O((b+h+1) log(n+1))) bit cost. Canonical representability is unproved.
+space-time guesses. Root-seeded closure has exp(O((b+h+1) log(n+1))) bit
+cost. Projection adds the cost of reading supplied tables. Canonical
+representability is unproved.
 """
 
 from collections import defaultdict

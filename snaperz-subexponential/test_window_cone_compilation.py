@@ -4,6 +4,7 @@ import unittest
 from joint_history_windows import history_patches
 from snaperz import states, sweep
 from window_cone_compilation import ConeCompilationLimit, compile_cones, count_compiled
+from window_support_closure import sweep_projection
 
 
 class WindowConeTests(unittest.TestCase):
@@ -53,6 +54,17 @@ class WindowConeTests(unittest.TestCase):
         compiled = {x for x in states(n) if all(x[i:i+result['span']] in table
                     for i, table in enumerate(result['tables']))}
         self.assertEqual(compiled, original)
+
+    def test_terminal_readout_tracks_the_original_state(self):
+        n, w, h = 4, 4, 1
+        tables = [{history_patches((1,)*n, w, h)[0]}]
+        result = compile_cones(n, w, h, tables)
+        # A(1111)=2020: counting terminal ones after the rotation would
+        # silently give zero instead of the requested count of one.
+        shifted = sweep_projection(n, result['span'], result['tables'])
+        self.assertEqual(shifted['terminal_states'], 0)
+        counts = count_compiled(result)
+        self.assertEqual((counts['states'], counts['terminal_states']), (1, 1))
 
     def test_cap_and_validation(self):
         n, w, h = 4, 1, 1
