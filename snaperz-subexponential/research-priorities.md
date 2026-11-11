@@ -51,6 +51,17 @@ digest-identified exhaustive marker-cut audit. Large matrix sizes are
 proved, not enumerated. No shortcut for the saved long scalar wait was
 obtained; its exact arithmetic computation remains the primary gap.
 
+The [next learning specification](return-learning.md#next-target-invariants-that-support-conditional-arithmetic-coordinates)
+puts the user's two suggestions together: learn candidate conserved
+information from several trajectories, then seek conditional arithmetic
+coordinates with a cheap jump law. Canonical-only invariant training is
+uninformative about orbit separation, and one common nonzero abelian phase
+increment on all C_n is already impossible by the coprime-cycle lemma.
+Neither a supplied period nor an orbit-enumerated phase map qualifies as
+a constructor. Prioritize a distilled rule with an exact endpoint and
+clock on the saved expensive jobs; the new experiment is specified, not
+executed, and no positive transformed update has yet been found.
+
 The [histogram theorem](histogram-obstruction.md) rules out a broad
 unordered embedding even on the canonical cycle: any exact autonomous
 factor depending only on the occupancy multiset has latent period at

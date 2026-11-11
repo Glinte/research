@@ -290,6 +290,68 @@ discovery: a verified conserved quantity or composable transformed update
 would be more useful than further tuning this event classifier. No new
 return rule or subexponential counter has been obtained here.
 
+## Next target: invariants that support conditional arithmetic coordinates
+
+**Proposed, not trained or proved.** Prioritize an embedding with cheap
+long-time composition; use invariant discovery to identify useful branches
+of that embedding. The recent [bit-layout obstruction](bit-layout-rank.md)
+rules out universal explicit operator tables in every ordinary bit order,
+but does not exclude an input-dependent arithmetic program. An embedding
+may need exponentially many distinct latent values while still describing
+each value and its update with polynomially many bits. Small state count
+is not the objective.
+
+An invariant J satisfies J(Ax)=J(x). On the canonical cycle it is constant,
+so canonical samples alone cannot show which conserved information
+distinguishes trajectories. A bounded discovery experiment should instead
+use complete small-width cycles, with an ordered-input encoder, and seek
+low variation within each orbit without collapsing all orbits to one
+value. Compare within the same width and known invariant classes, so
+width, total mass, and the known colors cannot explain apparent novelty.
+Distinct orbits need not receive different values: a useful invariant may
+merge many of them. A learned orbit identifier is not yet a useful formula.
+
+Learning conserved quantities from grouped trajectories has a precedent in
+[Ha and Jeong's ConservNet](https://arxiv.org/abs/2102.04008). That paper
+does not establish applicability to this discrete system. Here the exact
+transition gives a stronger falsification test: distill a candidate into
+an explicit expression and check J(Ax)=J(x) independently, first over
+complete small domains and then on larger valid states. Capped trajectories
+cannot establish invariance over a whole orbit. Keep known invariants as
+recovery controls and label adapted evaluation sets as development data.
+
+An invariant earns further work only if its level set has a useful
+decomposition, a tractable counting description, or a closed transformed
+update. Merely attaching another conserved label does not compute a
+period. A concrete embedding target is
+
+    E(x)=(J(x),z(x)),       E(Ax)=(J(x),U_J(z(x))),
+
+where U_J admits a proved arithmetic jump or reduction. This is a search
+specification, not a claim that action-angle coordinates exist. In
+particular, do not impose one nonzero translation increment on all
+Catalan states: the [coprime-cycle lemma](modular-invariant-obstruction.md#2-coprime-cycles-at-every-length-at-least-four)
+already rules out that universal abelian model. Conditional or nonlinear
+updates are essential possibilities. A phase number obtained by enumerating
+the orbit, or a modulus supplied as the known period, does not meet the
+construction requirement.
+
+For the immediate counting target, a learned proposal should select an
+explicit rule for the saved scalar exceptions, including the 293552-step
+wait, with ordered state and driver context retained. Candidate programs
+may use comparisons, modular operations, and justified exact division;
+integer +,-,* alone is already excluded. Require an exact elapsed time
+and endpoint (or a proved aggregate replacement), then charge candidate
+construction and execution separately. Recovery of short known rules is
+a control, not a long-wait improvement. The fixed-prefix/histogram collision
+with clocks 293552 and 16 is another mandatory diagnostic on the erodible
+domain; its short-clock alternative is not canonical.
+
+The next deliverable should be a falsifiable expression or composable
+transformation with measured saved work. A better classifier score, a
+visually clustered embedding, or a larger model alone would not supply
+that mechanism. These experiments and proof obligations do not use ETH.
+
 Reproduce the pilot with Python 3.14.8, CPU PyTorch 2.9.1, NumPy 2.5.4,
 and scikit-learn 1.8.0:
 
