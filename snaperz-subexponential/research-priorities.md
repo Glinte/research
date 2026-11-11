@@ -16,7 +16,39 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: a stationary renewal forest below density one
+## Latest construction: ring predecessors and binary-height exceptions
+
+The [ring theorem](ring-predecessors.md) puts the inverse flux rule on
+periodic boundaries. Below density one it is a permutation of cyclic
+Catalan forests with invariant separators. With exactly one missing
+unit it is N disjoint copies of I_(N-1), preserving both the canonical
+period and terminal-one visit count. The embedded computation remains
+one whole Catalan block; no width reduction is obtained for free.
+
+For any ring state at any mass, a three-category carrier constructs all
+predecessors in at most 6N gates. Its maps generate a 23-element monoid,
+and there are at most three predecessors. All three occur only at the
+all-one target on an even ring. A 3-by-3 pair transfer has a quadratic
+characteristic factor and yields O(N)-term cycle-matching formulas for
+all four indegree counts at every mass. At critical mass N, the number
+without predecessors is 2^(N-1)-[N odd].
+
+The critical exceptional targets have a particularly simple exact
+test: integrate x_i-1 cyclically. Height range at least two implies one
+predecessor; range one gives zero or two according as the number of
+minimum positions is odd or even. Range zero is the all-one exception.
+Every nonconstant binary height word occurs exactly once, giving a
+second proof of the count. Height range itself is not conserved.
+
+Six tests check entire small functional graphs, separator invariance
+under rotations and dynamics, every rotated Catalan embedding through
+width nine, and arithmetic counts at masses above 10^60. This is an
+exact one-step image and branching recognizer in a larger ambient
+system, not a canonical orbit-membership or temporal-power algorithm.
+The next target is whether the sparse exceptional set gives a useful
+induced return or surgery with an efficiently constructed clock.
+
+## Previous detour: a stationary renewal forest below density one
 
 The [bulk renewal theorem](bulk-renewal.md) extends the existing permanent
 separator construction to unconditioned, translation-invariant geometric

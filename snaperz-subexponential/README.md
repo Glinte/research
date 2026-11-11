@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [ring predecessor theorem](ring-predecessors.md) embeds every width-n
+Catalan orbit exactly into a ring of n+1 cells with one missing unit.
+At equal mass and width, a three-state carrier constructs all predecessors
+in O(N) gates; there are at most three. A weighted cycle-matching formula
+counts each indegree at every mass. At criticality the nonunique cases
+are exactly binary height profiles, with the parity of their number of
+minima deciding zero versus two predecessors (all ones is explicit).
+Six tests verify full predecessor sets, cyclic forests, and closed counts.
+The embedding retains the canonical period and terminal parity; it does
+not yet give a faster way to compute them.
+
 The [bulk renewal theorem](bulk-renewal.md) proves that below mean
 occupancy one, stationary geometric input splits into finite Catalan
 cycles separated by permanent zeros. Every finite spatial window has a
