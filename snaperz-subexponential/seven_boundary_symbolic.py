@@ -134,10 +134,14 @@ def verify_partition(initial, pieces, modulus):
 
 
 def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_three=True, use_outer=False,
-                   thin_lower=8, three_lower=12):
+                   thin_lower=8, three_lower=12, extra_transfers=False):
     checked_three_lower(three_lower)
-    if modulus % 4 or (use_three and modulus % 3):
+    if type(extra_transfers) is not bool:
+        raise ValueError('extra_transfers must be boolean')
+    if modulus % 4 or ((use_three or extra_transfers) and modulus % 3):
         raise ValueError('modulus must support all enabled arithmetic divisions')
+    if extra_transfers and modulus % 36:
+        raise ValueError('extra transfers require a modulus divisible by 36')
     if target not in ('Q', 'F9'):
         raise ValueError('unknown target predicate')
     if type(thin_lower) is not int or thin_lower not in (2, 8):
@@ -153,6 +157,9 @@ def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_t
         kinds.insert(0, ('outer', 9, 9))
     if use_three:
         kinds.append(('three', 7, None))
+    if extra_transfers:
+        kinds.extend((('four2', 2, None), ('four3', 2, None), ('six', 9, None),
+                      ('front1', 9, None), ('front2', 9, None)))
     while pending:
         box, state, clock, visits, returns, depth, jumps = pending.pop()
         work['symbolic_pre_states'] += 1
@@ -182,6 +189,17 @@ def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_t
             elif kind == 'three':
                 tests = ((state[0], 1, 1), (state[1], 7, None), (state[2], 2, 2),
                          (state[3], 2, 2), (state[4], 10, None), (state[5], three_lower, None))
+            elif kind in ('four2', 'four3'):
+                a = int(kind[-1])
+                tests = ((state[0], 1, 1), (state[1], 2, None), (state[2], 1, 1),
+                         (state[3], a, a), (state[4], 1, 1), (state[5], 4, None))
+            elif kind == 'six':
+                tests = ((state[0], 1, 1), (state[1], 9, None), (state[2], 3, 3),
+                         (state[3], 3, None), (state[4], 1, 1), (state[5], 0, 0))
+            elif kind in ('front1', 'front2'):
+                middle, shift = (1, 9) if kind == 'front1' else (2, 6)
+                tests = ((state[0], 9, None), (state[1], 0, 0), (state[2], middle, middle),
+                         (state[3], 3, 3), (state[4], 1, 1), (state[5], shift+4, None))
             else:
                 tests = ((state[0], 1, 1), (state[2], 1, 1), (state[1], low_b, high_b),
                          (state[3], 2 if kind == 'wide' else thin_lower, None),
@@ -206,6 +224,29 @@ def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_t
                     added_returns = multiply(repeats, add(scale(mass8, 4), const(-12)))
                     tail[4] = combine(yes, tail[4], tail[5], -23)
                     tail[5] = (-1, 23)
+                elif kind in ('four2', 'four3'):
+                    residue = value_residue(yes, tail[5], residues, 4)
+                    repeats = scale(add(poly(yes, tail[5]), const(-residue)), Fraction(1, 4))
+                    lap_clock = add(mass8, const(-2))
+                    added_visits = add(scale(repeats, 2*int(kind[-1])-1), const(-int(residue <= 1)))
+                    added_returns = scale(repeats, 6)
+                    tail[1] = combine(yes, tail[1], tail[5], -residue)
+                    tail[5] = (-1, residue)
+                elif kind == 'six':
+                    residue = 3+(value_residue(yes, tail[1], residues, 6)-3) % 6
+                    repeats = scale(add(poly(yes, tail[1]), const(-residue)), Fraction(1, 6))
+                    lap_clock = add(scale(mass8, 3), const(4))
+                    added_visits, added_returns = scale(repeats, 13), scale(repeats, 18)
+                    tail[3] = combine(yes, tail[3], tail[1], -residue)
+                    tail[1] = (-1, residue)
+                elif kind in ('front1', 'front2'):
+                    shift, multiple, correction, observed = (9, 4, -3, 17) if kind == 'front1' else (6, 3, -2, 15)
+                    residue = 4+(value_residue(yes, tail[5], residues, shift)-4) % shift
+                    repeats = scale(add(poly(yes, tail[5]), const(-residue)), Fraction(1, shift))
+                    lap_clock = add(scale(mass8, multiple), const(correction))
+                    added_visits, added_returns = scale(repeats, observed), scale(repeats, 6*multiple)
+                    tail[0] = combine(yes, tail[0], tail[5], -residue)
+                    tail[5] = (-1, residue)
                 elif kind == 'wide':
                     residue = value_residue(yes, tail[-1], residues, 4)
                     repeats = scale(add(poly(yes, tail[-1]), const(-residue)), Fraction(1, 4))

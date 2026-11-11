@@ -20,23 +20,23 @@ ORDINARY_CASES = ((1, 1, 1), (18, 2, 20), (18, 2, 40), (19, 3, 30),
                   (100, 12, 12), (101, 12, 12), (102, 12, 12), (103, 12, 12))
 
 
-def unresolved(point, proofs=None, *, three_lower=12):
+def unresolved(point, proofs=None, *, three_lower=12, extra_transfers=False):
     if not is_corner(point):
         return False
-    source = profile(point)
-    proof = compile_profile(source, three_lower)
+    source = profile(point, modulus=36 if extra_transfers else 12)
+    proof = compile_profile(source, three_lower, extra_transfers)
     if proofs is not None:
         proofs[source] = proof
     return proof.unfinished is not None
 
 
-def reference_count(point, work=None, *, ordinary=False, proofs=None, cap=2000000, three_lower=12):
+def reference_count(point, work=None, *, ordinary=False, proofs=None, cap=2000000, three_lower=12, extra_transfers=False):
     """Walk every ordinary sweep or every Q return; never jump corner edges."""
     root = tuple(point)
     state = physical(root)
     totals = dict.fromkeys(FIELDS, 0)
     work = Counter() if work is None else work
-    if unresolved(root, proofs, three_lower=three_lower):
+    if unresolved(root, proofs, three_lower=three_lower, extra_transfers=extra_transfers):
         return dict(event='exit', endpoint=state, **totals)
     for _ in range(cap):
         if ordinary:
@@ -47,7 +47,7 @@ def reference_count(point, work=None, *, ordinary=False, proofs=None, cap=200000
             if not (state[0] == state[1] == state[3] == state[6] == 1):
                 continue
         else:
-            step = first_return(*point, work, thin_lower=2, three_lower=three_lower)
+            step = first_return(*point, work, thin_lower=2, three_lower=three_lower, extra_transfers=extra_transfers)
             for field in FIELDS[:3]:
                 totals[field] += step[field]
             state = step['endpoint']
@@ -56,18 +56,18 @@ def reference_count(point, work=None, *, ordinary=False, proofs=None, cap=200000
         totals['sigma_visits'] += min(point) < 18
         if point == root:
             return dict(event='cycle', endpoint=state, **totals)
-        if unresolved(point, proofs, three_lower=three_lower):
+        if unresolved(point, proofs, three_lower=three_lower, extra_transfers=extra_transfers):
             return dict(event='exit', endpoint=state, **totals)
     raise AssertionError('independent reference cap exceeded; no answer')
 
 
-def corner_path(point, proofs, *, three_lower=12):
+def corner_path(point, proofs, *, three_lower=12, extra_transfers=False):
     root = tuple(point)
     path = []
     for _ in range(CORNER_BOUND):
-        if unresolved(point, proofs, three_lower=three_lower):
+        if unresolved(point, proofs, three_lower=three_lower, extra_transfers=extra_transfers):
             return path, 'exit'
-        answer = corner_return(point, three_lower=three_lower)
+        answer = corner_return(point, three_lower=three_lower, extra_transfers=extra_transfers)
         path.append(dict(source=point, result=answer))
         point = tuple(answer['endpoint'][i] for i in (2, 4, 5))
         if point == root:

@@ -36,21 +36,28 @@ def is_corner(point):
     return sum(x < BOUND for x in point) >= 2
 
 
-def profile(point):
+def profile(point, *, modulus=MODULUS):
     point = checked_point(point)
+    if type(modulus) is not int or modulus not in (12, 36):
+        raise ValueError('certified corner profile modulus must be 12 or 36')
     if not is_corner(point):
         raise ValueError('a threshold-18 corner is required')
     # The sole large coordinate is replaced by its unbounded residue ray.
-    return tuple((BOUND, None, x % MODULUS) if x >= BOUND else (x, x, None) for x in point)
+    return tuple((BOUND, None, x % modulus) if x >= BOUND else (x, x, None) for x in point)
 
 
 @lru_cache(maxsize=None, typed=True)
-def transfer_certificates(three_lower=12):
+def transfer_certificates(three_lower=12, extra_transfers=False):
     checked_lower(three_lower)
+    if type(extra_transfers) is not bool:
+        raise ValueError('extra_transfers must be boolean')
     verify_drifts()
     three_certificate(c_lower=three_lower)
     outer_certificate()
     thin_certificate()
+    if extra_transfers:
+        from seven_boundary_corner_transfers import verify_certificates
+        verify_certificates()
 
 
 @dataclass(frozen=True)
@@ -61,8 +68,8 @@ class CornerCertificate:
 
 
 @lru_cache(maxsize=None, typed=True)
-def compile_profile(source, three_lower=12):
-    transfer_certificates(three_lower)
+def compile_profile(source, three_lower=12, extra_transfers=False):
+    transfer_certificates(three_lower, extra_transfers)
     initial = [(1, 1)]*6
     residues = {}
     for index, (low, high, residue) in zip(INDICES, source):
@@ -70,8 +77,9 @@ def compile_profile(source, three_lower=12):
         if residue is not None:
             residues[index] = residue
     try:
-        pieces, work = compile_domain(tuple(initial), residues, modulus=MODULUS,
-                                     cap=OPERATION_CAP, use_outer=True, thin_lower=2, three_lower=three_lower)
+        pieces, work = compile_domain(tuple(initial), residues, modulus=36 if extra_transfers else MODULUS,
+                                     cap=OPERATION_CAP, use_outer=True, thin_lower=2, three_lower=three_lower,
+                                     extra_transfers=extra_transfers)
     except AssertionError as error:
         detail = error.args[0] if len(error.args) == 1 else None
         if not isinstance(detail, tuple) or not detail or detail[0] != 'unclassified residue domain':
@@ -84,9 +92,9 @@ def compile_profile(source, three_lower=12):
     return CornerCertificate(pieces, work)
 
 
-def corner_return(point, work=None, *, three_lower=12):
+def corner_return(point, work=None, *, three_lower=12, extra_transfers=False):
     point = checked_point(point)
-    proof = compile_profile(profile(point), three_lower)
+    proof = compile_profile(profile(point, modulus=36 if extra_transfers else MODULUS), three_lower, extra_transfers)
     work = Counter() if work is None else work
     work['corner_certificate_queries'] += 1
     if proof.unfinished is not None:
@@ -113,7 +121,7 @@ def corner_return(point, work=None, *, three_lower=12):
     return answer
 
 
-def count(b, a, c, work=None, *, three_lower=12):
+def count(b, a, c, work=None, *, three_lower=12, extra_transfers=False):
     """Primitive period, or first uncertified corner (possibly at time zero).
 
     Every returned count is exact. An exit is not a claim about the rest
@@ -121,6 +129,8 @@ def count(b, a, c, work=None, *, three_lower=12):
     cost; the operation cap is fixed, independent of the query's mass.
     """
     checked_lower(three_lower)
+    if type(extra_transfers) is not bool:
+        raise ValueError('extra_transfers must be boolean')
     source = checked_point((b, a, c))
     work = Counter() if work is None else work
     prefix = dict.fromkeys(FIELDS, 0)
@@ -137,7 +147,7 @@ def count(b, a, c, work=None, *, three_lower=12):
         if len(seen) >= CORNER_BOUND:
             raise AssertionError('fixed-mass corner bound exceeded')
         seen.add(point)
-        answer = corner_return(point, work, three_lower=three_lower)
+        answer = corner_return(point, work, three_lower=three_lower, extra_transfers=extra_transfers)
         if answer is None:
             return dict(event='exit', endpoint=physical(point),
                         **{name: prefix[name]+totals[name] for name in FIELDS})
