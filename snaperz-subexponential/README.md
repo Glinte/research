@@ -292,6 +292,20 @@ on the next mass when conservation is required on all finite words. Seven tests 
 results. This gives a concrete cross-mass validation test for invariant
 discovery, without ruling out other filters or producing a period bound.
 
+The [all-range follow-up](all-range-local-conservation.md) now proves the
+exact classification for every finite support and every abelian coefficient
+group. A normalized density loses its last-coordinate dependence after
+at most r-1 prefix transfers: each transfer inserts a leading zero into
+the relevant tail. Repeating this leaves only total mass. Thus increasing
+the window size cannot produce a new uniform additive conservation law.
+An adaptive constructor turns any supplied non-mass normalized window into
+a genuine Catalan violation with polynomially many density queries; a
+10^100+25-cell witness remains compressed. Eight tests and an independent
+audit verify 9,006 formal identities and 911 constructed violations.
+This closes the uniform additive-local-invariant route, including modular
+charges. Boundary-dependent, width-dependent, nonlocal, and canonical-only
+observables remain outside the theorem, as does the canonical counter itself.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

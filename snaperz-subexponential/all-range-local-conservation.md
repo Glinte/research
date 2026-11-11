@@ -160,3 +160,108 @@ The compact-cycle charges from the previous note do not contradict this
 theorem: they conserve only below a mass cutoff. They now have an
 all-support structural obstruction to extension, over every abelian
 coefficient group, rather than only the previously certified fields.
+
+## 5. Constructing a violation from any non-mass window
+
+The `conservation_witness` routine accepts an exact density oracle and
+a window w for which the normalized value differs from c*w_0, where
+c=Q_h(1). It returns an actual finite-word violation and an actual
+Catalan violation, within the bounds above. It does not enumerate an
+orbit or the density table.
+
+Define q_s(v)=q(v,0^(r-s)) for 1<=s<=r. Telescoping the successive
+supports shows that either some last-coordinate difference is nonzero,
+or the unary residual q_1(w_0)-c*w_0 is nonzero. Equation (7) turns the
+first case into a nonzero defect E_s. In the unary case, binary search
+on the endpoints of a nonzero difference of F(a)-ca finds a violated
+probe (1,b). No monotonicity is needed: at least one half of a nonzero
+endpoint difference remains nonzero.
+
+To raise a defect from support s to s+1, use
+
+    E_s(x) = E_(s+1)(x)
+             + sum_(windows of x) D_(s+1)
+             - sum_(windows of Ax) D_(s+1).
+
+Either E_(s+1)(x) is already nonzero, or one of the displayed window
+differences is nonzero. Equation (7) converts that difference to a
+defect at support s+1. Continue until support r, whose observable equals
+the original Q_h. This adaptive construction follows one nonzero term
+at each stage; it does not expand an exponentially branching proof tree.
+
+There are O(r^2) tested defects and O(log(M+1)) unary bisection steps.
+Each defect uses O(r) normalized-density queries, each of which uses
+O(r) original-density queries. Thus O(r^4+r*log(M+1)) density queries
+suffice, with polynomial coordinate arithmetic. The cost of evaluating
+the supplied density and operating on its returned values is additional.
+All generated occupancies have O(log(M+r+1)) bits.
+
+The final Catalan embedding is retained as a short prefix and a trailing
+zero count. Its total width is bounded by (8), but need not be expanded.
+The head and the source word evolve independently across the separating
+zeros, so both endpoints and their defect can be constructed in compressed
+form. The literal helper `last_coordinate_witness` also exists for small
+examples; it materializes its Catalan sources and must pay their width.
+
+Returning no witness means only that the supplied window has the mass
+normal form. It does not certify the density on an unexamined infinite
+domain. Conversely, any charge value Q_h(x) different from c*sum(x)
+supplies a non-mass normalized window by (3).
+
+## 6. Consequences for invariant-based recognition and local embeddings
+
+Any collection of conserved observables in this class gives identical
+values on all states of a fixed mass. Therefore a recognizer using only
+these values cannot distinguish canonical from foreign cycles. Nor can
+such values determine the period of an arbitrary input cycle: at mass
+four the canonical root (4,0,0,0) has period six, while (1,2,1,0) lies on
+a foreign cycle of period three. This is an obstruction to the specified
+invariant-only interface, not to computing the canonical period from n
+by other means.
+
+There is also a consequence for the proposed change-of-structure route.
+Suppose a uniform, translation-equivariant local encoding maps vacuum to
+vacuum and intertwines Snaperz sweeps with another dynamics. A finite-range
+additive conserved charge of the target pulls back to a finite-range
+additive conserved charge here: simply compose its density with the local
+encoding. The pullback must therefore be a multiple of mass. In particular
+any proposed encoding that gives two equal-mass Snaperz states different
+values of such a target charge cannot satisfy all these assumptions.
+An embedding whose image has degenerate target charges is not excluded,
+and neither are nonlocal or boundary-dependent encodings.
+
+This distinguishes the present result from a general claim about
+integrability. For comparison, [Gombor and Pozsgay](https://arxiv.org/abs/2112.01854)
+prove extensive families of local conserved charges for a class of
+Yang-Baxter block cellular automata. The theorem here excludes importing
+nontrivial charges of that uniform additive finite-range form. It does
+not transfer a classification from their models, or rule out all algebraic
+interpretations of Snaperz.
+
+## 7. Independent verification
+
+Eight tests pass. The [independent audit](results/all-range-local-conservation.json)
+reconstructs 9,006 coefficient identities using a separate window
+enumeration and scalar sweep, with 158,148 verification gates. These
+identities cover every possible density assignment on their tested
+windows. Another 32 controls attain the maximum r-1 transfer steps,
+through support 34, including very large compared occupancies.
+
+Of 3,955 candidate windows for the audited nonlinear densities over the
+integers and moduli 2,4,6,17, the constructor supplies 911 nonzero
+counterexamples. Independent scalar replay and exact charge evaluation
+verify every result, including both ways of raising a reduced defect to
+the original support. Four controls reject the earlier compact-cycle
+densities and return Catalan witnesses of widths 14,18,27,28.
+
+A density whose first unary defect occurs at occupancy 10^100+17 supplies
+a Catalan witness of width 10^100+25. Construction uses 1,359 density
+queries, 333 bisection steps, and ten scalar gates, with zero full-state
+materializations. An independent eleven-gate active-prefix replay checks
+the claimed transition and its nonzero charge defect. This verifies the
+compressed representation; it is not a canonical counting benchmark.
+
+Run `python -m unittest test_local_range_reduction` and
+`python local_range_reduction_audit.py` to reproduce the checks. The audit
+includes source hashes and the exact witnesses. The proof, rather than
+the finite sample, establishes the all-range and all-occupancy statements.

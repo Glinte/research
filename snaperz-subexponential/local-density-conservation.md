@@ -6,6 +6,11 @@ on the two occupancies, and coefficients in any abelian group. For real
 densities there is a quantitative version: a uniformly small conservation
 defect forces the observable to be uniformly close to total mass.
 
+The exact classification is now extended to **every finite support** in
+the [all-range theorem](all-range-local-conservation.md), over any abelian
+coefficient group. The quantitative nearest-neighbor stability result
+and the finite-mass examples below remain useful independently.
+
 The model is a spatial sum, not an arbitrary invariant. The same density
 must be used at every position and width, and conservation is required
 on all Catalan states. This does not classify nonlocal invariants,
@@ -279,7 +284,8 @@ witness inputs. Run `python local_density_audit.py` to regenerate it;
 Compact cycles of exactly the cutoff mass do not explain every possible
 finite-rank deficit. For example r=3,M=3 has deficit two and only one such
 cycle. The complete classifications above are confined to the stated
-parameters. Nor do full ranks at selected cutoffs prove an all-mass result
-for support three or larger. The next algebraic theorem would need a
-uniform argument controlling arbitrarily large occupancies, rather than
-more finite cutoffs. No subexponential canonical counter follows here.
+parameters. Full ranks at selected cutoffs alone do not prove an all-mass
+result for support three or larger. That gap is now resolved by the
+[uniform support-reduction proof](all-range-local-conservation.md), which
+removes a density coordinate in at most r-1 prefix transfers, independently
+of occupancy sizes. No subexponential canonical counter follows here.

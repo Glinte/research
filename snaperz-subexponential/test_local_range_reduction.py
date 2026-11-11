@@ -3,7 +3,7 @@ import unittest
 
 from local_density import bounded_words, compact_cycles
 from local_range_reduction import (add_scaled, catalan_lift, clean, defect_profile,
-                                   evaluate, last_coordinate_witness,
+                                   conservation_witness, evaluate, last_coordinate_witness,
                                    normalized_profile, peel_certificate)
 from sixteen_section import is_catalan
 from snaperz import sweep
@@ -61,6 +61,51 @@ class LocalRangeReductionTests(unittest.TestCase):
                        (7, 0, 0, 1), (5, 1, 1, 1, 1)):
             proof = peel_certificate(prefix, 10**50+7, 10**60+11)
             self.assertLessEqual(len(proof['steps']), 5)
+
+    def test_arbitrary_nonmass_windows_have_exact_counterexamples(self):
+        examples = []
+        for support in range(1, 7):
+            def density(word):
+                return (sum((i+1)*a*a for i, a in enumerate(word))
+                        +word[0]*word[-1]+int(word[0] == 2)) if any(word) else 0
+            for modulus in (None, 2, 4, 6, 17):
+                for window in bounded_words(support, 4):
+                    result = conservation_witness(window, density, modulus=modulus)
+                    if result is None:
+                        continue
+                    reduce = (lambda x: x) if modulus is None else (lambda x: x % modulus)
+                    before = result['catalan_before']
+                    after = result['catalan_after']
+                    x = before['prefix']+(0,)*before['trailing_zeros']
+                    y = after['prefix']+(0,)*after['trailing_zeros']
+                    self.assertTrue(is_catalan(x) and is_catalan(y))
+                    self.assertEqual(sweep(x), y)
+                    self.assertEqual(reduce(evaluate(defect_profile(x, support), density)),
+                                     result['catalan_defect'])
+                    self.assertNotEqual(result['catalan_defect'], 0)
+                    examples.append(result)
+        self.assertTrue(any(row['work'].get('unary_bisections', 0) for row in examples))
+        self.assertTrue(any(any(step['kind'] == 'lifted_range_difference'
+                               for step in row['reduction_trace']) for row in examples))
+
+    def test_huge_mass_counterexample_stays_compressed(self):
+        size = 10**100+17
+        result = conservation_witness((size, 0, 0, 0),
+                                      lambda w: w[0]+int(w[0] >= size))
+        self.assertIsNotNone(result)
+        self.assertEqual(result['full_catalan_materializations'], 0)
+        self.assertLessEqual(result['work']['unary_bisections'], size.bit_length())
+        self.assertLessEqual(len(result['catalan_before']['prefix']), 12)
+        self.assertGreater(result['catalan_before']['width'], size)
+        self.assertEqual(result['catalan_defect'], 1)
+
+    def test_no_false_witness_for_mass_and_gauge(self):
+        for support in range(1, 6):
+            def density(word):
+                gauge = lambda v: sum((i+2)*a**3 for i, a in enumerate(v))**2
+                return 5*word[0]+gauge(word[1:])-gauge(word[:-1])
+            for window in bounded_words(support, 4):
+                self.assertIsNone(conservation_witness(window, density))
 
 
 if __name__ == '__main__':

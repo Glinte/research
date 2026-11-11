@@ -1,0 +1,778 @@
+{
+  "formal_identities": {
+    "supports": [
+      2,
+      9
+    ],
+    "prefix_mass_cap": 5,
+    "work": {
+      "identities": 9006,
+      "transfer_steps": 5166,
+      "scalar_gates": 158148
+    },
+    "combined_target_sha256": "0ce672f5018c8aee3fd22903f51aa6e20c71ed683919a5e8d449d392a3ddf733",
+    "sharp_transfer_controls": [
+      {
+        "support": 3,
+        "steps": 2,
+        "scalar_gates": 24
+      },
+      {
+        "support": 4,
+        "steps": 3,
+        "scalar_gates": 48
+      },
+      {
+        "support": 5,
+        "steps": 4,
+        "scalar_gates": 80
+      },
+      {
+        "support": 6,
+        "steps": 5,
+        "scalar_gates": 120
+      },
+      {
+        "support": 7,
+        "steps": 6,
+        "scalar_gates": 168
+      },
+      {
+        "support": 8,
+        "steps": 7,
+        "scalar_gates": 224
+      },
+      {
+        "support": 9,
+        "steps": 8,
+        "scalar_gates": 288
+      },
+      {
+        "support": 10,
+        "steps": 9,
+        "scalar_gates": 360
+      },
+      {
+        "support": 11,
+        "steps": 10,
+        "scalar_gates": 440
+      },
+      {
+        "support": 12,
+        "steps": 11,
+        "scalar_gates": 528
+      },
+      {
+        "support": 13,
+        "steps": 12,
+        "scalar_gates": 624
+      },
+      {
+        "support": 14,
+        "steps": 13,
+        "scalar_gates": 728
+      },
+      {
+        "support": 15,
+        "steps": 14,
+        "scalar_gates": 840
+      },
+      {
+        "support": 16,
+        "steps": 15,
+        "scalar_gates": 960
+      },
+      {
+        "support": 17,
+        "steps": 16,
+        "scalar_gates": 1088
+      },
+      {
+        "support": 18,
+        "steps": 17,
+        "scalar_gates": 1224
+      },
+      {
+        "support": 19,
+        "steps": 18,
+        "scalar_gates": 1368
+      },
+      {
+        "support": 20,
+        "steps": 19,
+        "scalar_gates": 1520
+      },
+      {
+        "support": 21,
+        "steps": 20,
+        "scalar_gates": 1680
+      },
+      {
+        "support": 22,
+        "steps": 21,
+        "scalar_gates": 1848
+      },
+      {
+        "support": 23,
+        "steps": 22,
+        "scalar_gates": 2024
+      },
+      {
+        "support": 24,
+        "steps": 23,
+        "scalar_gates": 2208
+      },
+      {
+        "support": 25,
+        "steps": 24,
+        "scalar_gates": 2400
+      },
+      {
+        "support": 26,
+        "steps": 25,
+        "scalar_gates": 2600
+      },
+      {
+        "support": 27,
+        "steps": 26,
+        "scalar_gates": 2808
+      },
+      {
+        "support": 28,
+        "steps": 27,
+        "scalar_gates": 3024
+      },
+      {
+        "support": 29,
+        "steps": 28,
+        "scalar_gates": 3248
+      },
+      {
+        "support": 30,
+        "steps": 29,
+        "scalar_gates": 3480
+      },
+      {
+        "support": 31,
+        "steps": 30,
+        "scalar_gates": 3720
+      },
+      {
+        "support": 32,
+        "steps": 31,
+        "scalar_gates": 3968
+      },
+      {
+        "support": 33,
+        "steps": 32,
+        "scalar_gates": 4224
+      },
+      {
+        "support": 34,
+        "steps": 33,
+        "scalar_gates": 4488
+      }
+    ]
+  },
+  "counterexamples": {
+    "work": {
+      "input_windows": 3955,
+      "witnesses": 911,
+      "independent_scalar_gates": 9886,
+      "constructor_density_queries": 47091,
+      "constructor_normalized_density_queries": 6513,
+      "constructor_unary_bisections": 454,
+      "constructor_sweep_evaluations": 2299,
+      "constructor_sweep_gates": 15946,
+      "constructor_defect_queries": 4028,
+      "constructor_peel_transfers": 529,
+      "constructor_tail_constructor_gates": 1305
+    },
+    "reduction_events": {
+      "unary_bisection": 386,
+      "initial_range_difference": 525,
+      "retained_defect": 1725,
+      "lifted_range_difference": 4
+    },
+    "compact_cycle_controls": [
+      {
+        "cycle_support": 3,
+        "cycle_mass": 4,
+        "cycle_period": 3,
+        "witness": {
+          "support": 3,
+          "input_window": [
+            1,
+            2,
+            1
+          ],
+          "mass_coefficient": 0,
+          "normalized_error": 1,
+          "modulus": null,
+          "finite_word": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "finite_word_after": [
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          "finite_word_defect": -1,
+          "finite_word_mass_bound": 7,
+          "catalan_before": {
+            "prefix": [
+              9,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              2,
+              1
+            ],
+            "trailing_zeros": 5,
+            "width": 14
+          },
+          "catalan_after": {
+            "prefix": [
+              8,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              1,
+              1,
+              1
+            ],
+            "trailing_zeros": 4,
+            "width": 14
+          },
+          "catalan_defect": -1,
+          "catalan_mass_bound": 16,
+          "reduction_trace": [
+            {
+              "kind": "initial_range_difference",
+              "support": 3,
+              "source": [
+                1,
+                1,
+                2,
+                1
+              ]
+            }
+          ],
+          "work": {
+            "density_queries": 41,
+            "normalized_density_queries": 11,
+            "peel_transfers": 1,
+            "tail_constructor_gates": 0,
+            "sweep_evaluations": 4,
+            "sweep_gates": 17,
+            "defect_queries": 4
+          },
+          "full_catalan_materializations": 0
+        }
+      },
+      {
+        "cycle_support": 4,
+        "cycle_mass": 6,
+        "cycle_period": 4,
+        "witness": {
+          "support": 4,
+          "input_window": [
+            1,
+            3,
+            1,
+            1
+          ],
+          "mass_coefficient": 0,
+          "normalized_error": 1,
+          "modulus": null,
+          "finite_word": [
+            1,
+            1,
+            3,
+            1,
+            1
+          ],
+          "finite_word_after": [
+            2,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "finite_word_defect": -1,
+          "finite_word_mass_bound": 12,
+          "catalan_before": {
+            "prefix": [
+              11,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              3,
+              1,
+              1
+            ],
+            "trailing_zeros": 7,
+            "width": 18
+          },
+          "catalan_after": {
+            "prefix": [
+              10,
+              1,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              1,
+              1,
+              1
+            ],
+            "trailing_zeros": 6,
+            "width": 18
+          },
+          "catalan_defect": -1,
+          "catalan_mass_bound": 23,
+          "reduction_trace": [
+            {
+              "kind": "initial_range_difference",
+              "support": 4,
+              "source": [
+                1,
+                1,
+                3,
+                1,
+                1
+              ]
+            }
+          ],
+          "work": {
+            "density_queries": 82,
+            "normalized_density_queries": 14,
+            "peel_transfers": 1,
+            "tail_constructor_gates": 1,
+            "sweep_evaluations": 4,
+            "sweep_gates": 22,
+            "defect_queries": 4
+          },
+          "full_catalan_materializations": 0
+        }
+      },
+      {
+        "cycle_support": 6,
+        "cycle_mass": 12,
+        "cycle_period": 5,
+        "witness": {
+          "support": 6,
+          "input_window": [
+            1,
+            4,
+            4,
+            1,
+            2,
+            0
+          ],
+          "mass_coefficient": 0,
+          "normalized_error": 1,
+          "modulus": null,
+          "finite_word": [
+            1,
+            1,
+            4,
+            4,
+            1,
+            2
+          ],
+          "finite_word_after": [
+            2,
+            0,
+            3,
+            4,
+            1,
+            2,
+            1
+          ],
+          "finite_word_defect": -1,
+          "finite_word_mass_bound": 27,
+          "catalan_before": {
+            "prefix": [
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              4,
+              4,
+              1,
+              2
+            ],
+            "trailing_zeros": 13,
+            "width": 27
+          },
+          "catalan_after": {
+            "prefix": [
+              13,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              3,
+              4,
+              1,
+              2,
+              1
+            ],
+            "trailing_zeros": 12,
+            "width": 27
+          },
+          "catalan_defect": -1,
+          "catalan_mass_bound": 42,
+          "reduction_trace": [
+            {
+              "kind": "initial_range_difference",
+              "support": 5,
+              "source": [
+                1,
+                1,
+                4,
+                4,
+                1,
+                2
+              ]
+            },
+            {
+              "kind": "retained_defect",
+              "support": 6,
+              "source": [
+                1,
+                1,
+                4,
+                4,
+                1,
+                2
+              ]
+            }
+          ],
+          "work": {
+            "density_queries": 238,
+            "normalized_density_queries": 24,
+            "peel_transfers": 1,
+            "tail_constructor_gates": 2,
+            "sweep_evaluations": 4,
+            "sweep_gates": 28,
+            "defect_queries": 5
+          },
+          "full_catalan_materializations": 0
+        }
+      },
+      {
+        "cycle_support": 6,
+        "cycle_mass": 12,
+        "cycle_period": 6,
+        "witness": {
+          "support": 6,
+          "input_window": [
+            1,
+            5,
+            1,
+            3,
+            1,
+            1
+          ],
+          "mass_coefficient": 0,
+          "normalized_error": 1,
+          "modulus": null,
+          "finite_word": [
+            1,
+            1,
+            5,
+            1,
+            3,
+            1,
+            1
+          ],
+          "finite_word_after": [
+            2,
+            0,
+            4,
+            1,
+            3,
+            1,
+            1,
+            1
+          ],
+          "finite_word_defect": -1,
+          "finite_word_mass_bound": 27,
+          "catalan_before": {
+            "prefix": [
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              5,
+              1,
+              3,
+              1,
+              1
+            ],
+            "trailing_zeros": 13,
+            "width": 28
+          },
+          "catalan_after": {
+            "prefix": [
+              14,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              4,
+              1,
+              3,
+              1,
+              1,
+              1
+            ],
+            "trailing_zeros": 12,
+            "width": 28
+          },
+          "catalan_defect": -1,
+          "catalan_mass_bound": 42,
+          "reduction_trace": [
+            {
+              "kind": "initial_range_difference",
+              "support": 6,
+              "source": [
+                1,
+                1,
+                5,
+                1,
+                3,
+                1,
+                1
+              ]
+            }
+          ],
+          "work": {
+            "density_queries": 224,
+            "normalized_density_queries": 22,
+            "peel_transfers": 1,
+            "tail_constructor_gates": 3,
+            "sweep_evaluations": 4,
+            "sweep_gates": 32,
+            "defect_queries": 4
+          },
+          "full_catalan_materializations": 0
+        }
+      }
+    ],
+    "huge_mass_control": {
+      "support": 4,
+      "input_window": [
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000017,
+        0,
+        0,
+        0
+      ],
+      "mass_coefficient": 1,
+      "normalized_error": 1,
+      "modulus": null,
+      "finite_word": [
+        1,
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016
+      ],
+      "finite_word_after": [
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000017,
+        0,
+        0
+      ],
+      "finite_word_defect": 1,
+      "finite_word_mass_bound": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023,
+      "catalan_before": {
+        "prefix": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016
+        ],
+        "trailing_zeros": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000017,
+        "width": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025
+      },
+      "catalan_after": {
+        "prefix": [
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000017
+        ],
+        "trailing_zeros": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000018,
+        "width": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000025
+      },
+      "catalan_defect": 1,
+      "catalan_mass_bound": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000034,
+      "reduction_trace": [
+        {
+          "kind": "unary_bisection",
+          "support": 1,
+          "source": [
+            1,
+            10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016
+          ]
+        },
+        {
+          "kind": "retained_defect",
+          "support": 2,
+          "source": [
+            1,
+            10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016
+          ]
+        },
+        {
+          "kind": "retained_defect",
+          "support": 3,
+          "source": [
+            1,
+            10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016
+          ]
+        },
+        {
+          "kind": "retained_defect",
+          "support": 4,
+          "source": [
+            1,
+            10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016
+          ]
+        }
+      ],
+      "work": {
+        "density_queries": 1359,
+        "normalized_density_queries": 338,
+        "unary_bisections": 333,
+        "sweep_evaluations": 2,
+        "sweep_gates": 10,
+        "defect_queries": 5
+      },
+      "full_catalan_materializations": 0,
+      "independent_scalar_gates": 11
+    }
+  },
+  "equal_mass_period_control": {
+    "width_and_mass": 4,
+    "canonical_cycle": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        0
+      ]
+    ],
+    "foreign_cycle": [
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ]
+    ],
+    "periods": [
+      6,
+      3
+    ],
+    "scalar_gates": 36
+  },
+  "scope": "All fixed finite ranges and abelian coefficients are covered by the proof; this audit verifies coefficient identities and exact witness construction. No canonical period-time lower bound is claimed.",
+  "source_sha256": {
+    "local_range_reduction.py": "59102a2b4c3bcd5ab1b24e3c80ff08c5a6588a60491a7b2fd65a6fb467a14c5c",
+    "local_range_reduction_audit.py": "3ac2d67db8b97b7ce13aafe3c8f5938dc80288d021c2c673d5e86f64579f58bf",
+    "test_local_range_reduction.py": "fd06b1e2a69c83962d2f62c80850307f6ad3e9e3e5ca15fe8d61cdd3fca06000",
+    "local_density.py": "f7448f29dac63d5fe3a90f09c674a6ce4f71ab371a2ef0fd757fbce7ca41c60a",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}

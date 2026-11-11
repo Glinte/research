@@ -677,11 +677,43 @@ therefore fail to represent an extensible law, not just overfit sampled
 transitions.
 
 Seven tests and the independent scalar/window/rank audit pass. Keep
-cross-mass extension as a discovery check. Do not extrapolate the finite
-rank results to all support sizes or occupancies; even the support-three
-all-mass classification remains unproved here. More fixed cutoffs would
-not supply that missing uniform argument. This is a completed mathematical
-detour, not a new canonical period algorithm or a general filter bound.
+cross-mass extension as a discovery check. The finite rank results alone
+do not extrapolate to all support sizes or occupancies. The missing uniform
+argument is now supplied by the following theorem, without larger cutoffs.
+
+## Completed classification: all uniform finite-range additive laws
+
+The [all-range theorem](all-range-local-conservation.md) proves that every
+uniform finite-range additive conservation law for the prescribed sweep,
+on all Catalan states at all widths, is a multiple of total mass. The
+density is arbitrary and nonlinear, and the coefficient group can be any
+abelian group. Modulo telescoping gradients, there is just the mass charge.
+
+The new ingredient is a prefix-transfer identity, not a shared-gate
+linearization or extrapolation from finite rank. Normalize the density
+to vanish whenever its first coordinate is zero. Comparing (1,b,z,u)
+and (1,b,z,v) transfers any dependence on the last coordinate to a new
+prefix (b+1,0,y). A transfer can occur only at a carry of one, and it
+adds at least one leading zero to the tail. After at most r-1 steps the
+dependence vanishes. Induction on support gives the all-range result.
+
+The proof also supplies a finite bound: conservation on all finite words
+of width at most r+1 and mass at most M+r(r-1)/2 forces the density to
+have mass normal form through mass M. Adding 2r+3 to this cap suffices
+when using only Catalan probes. A constructive witness procedure follows
+one nonzero defect through the support reductions. It uses polynomially
+many exact density queries and keeps a possibly enormous Catalan endpoint
+as a short prefix followed by zeros. A width-10^100+25 control uses ten
+source gates and no full-state materialization.
+
+Eight tests, 9,006 independently reconstructed coefficient identities,
+32 sharp transfer-length controls, and 911 replayed counterexamples pass.
+This settles the uniform additive-local-invariant branch. Do not reopen
+it by increasing the support or searching other moduli. It also restricts
+local embeddings into systems with additive local charges: every such
+charge must pull back to a multiple of mass on the image. Nonlocal,
+boundary-dependent, width-dependent, canonical-only, and nonconserved
+quantities remain possible; the canonical counting objective is unchanged.
 
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the

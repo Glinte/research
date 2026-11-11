@@ -136,3 +136,155 @@ def last_coordinate_witness(prefix, first_value, second_value, density):
                             'peel_steps': len(certificate['steps'])}
             raise AssertionError('the separated Catalan lift must retain a nonzero defect')
     raise AssertionError('the formal identity must supply a nonzero sweep defect')
+
+
+def conservation_witness(window, density, *, modulus=None):
+    """Find a violating Catalan transition from a non-mass normalized window.
+
+    No orbit or density-table enumeration is used. The returned Catalan
+    states are a short prefix followed by a stated number of zeros; their
+    full widths can be enormous. Values must use exact integer/rational
+    arithmetic, or integers modulo the supplied modulus.
+
+    None means only that the supplied window has the mass normal form,
+    not that the density has been verified on its entire infinite domain.
+    """
+    window = tuple(window)
+    if not window or any(type(a) is not int or a < 0 for a in window):
+        raise ValueError('nonempty nonnegative integer window required')
+    if modulus is not None and (type(modulus) is not int or modulus < 2):
+        raise ValueError('modulus must be an integer at least two')
+    reduce = (lambda value: value) if modulus is None else (lambda value: value % modulus)
+    support, mass = len(window), sum(window)
+    work, q_cache, after_cache, defect_cache = Counter(), {}, {}, {}
+    work['density_queries'] += 1
+    if reduce(density((0,)*support)):
+        raise ValueError('vacuum density must be zero')
+
+    def q(word):
+        padded = tuple(word)+(0,)*(support-len(word))
+        if padded[0] == 0:
+            return 0
+        if padded not in q_cache:
+            value = 0
+            for pattern, coefficient in normalized_profile(padded).items():
+                value += coefficient*density(pattern)
+                work['density_queries'] += 1
+            q_cache[padded] = reduce(value)
+            work['normalized_density_queries'] += 1
+        return q_cache[padded]
+
+    def after(state):
+        if state not in after_cache:
+            after_cache[state] = sweep(state+(0,))
+            work['sweep_evaluations'] += 1
+            work['sweep_gates'] += len(state)
+        return after_cache[state]
+
+    def charge(state, radius):
+        padded = state+(0,)*(radius-1)
+        return reduce(sum(q(padded[i:i+radius]) for i in range(len(state))))
+
+    def defect(state, radius):
+        key = (state, radius)
+        if key not in defect_cache:
+            defect_cache[key] = reduce(charge(after(state), radius)-charge(state, radius))
+            work['defect_queries'] += 1
+        return defect_cache[key]
+
+    def from_difference(prefix, u, v):
+        radius = len(prefix)+1
+        assert reduce(q(prefix+(u,))-q(prefix+(v,)))
+        for step in peel_steps(prefix, u, v):
+            work['peel_transfers'] += 1
+            work['tail_constructor_gates'] += max(0, radius-3)
+            for _, state in step['defect_terms']:
+                if defect(state, radius):
+                    return state
+        raise AssertionError('a nonzero difference must supply a nonzero defect')
+
+    coefficient = q((1,))
+    initial_error = reduce(q(window)-coefficient*window[0])
+    if not initial_error:
+        return None
+    trace = []
+    for radius in range(2, support+1):
+        if reduce(q(window[:radius])-q(window[:radius-1])):
+            state = from_difference(window[:radius-1], window[radius-1], 0)
+            trace.append({'kind': 'initial_range_difference', 'support': radius,
+                          'source': state})
+            break
+    else:
+        radius = 1
+        lo, hi = 0, window[0]
+        lo_value = 0
+        assert reduce(q((hi,))-coefficient*hi)
+        while hi-lo > 1:
+            middle = (lo+hi)//2
+            value = reduce(q((middle,))-coefficient*middle)
+            if reduce(value-lo_value):
+                hi = middle
+            else:
+                lo, lo_value = middle, value
+            work['unary_bisections'] += 1
+        assert lo >= 1
+        state = (1, lo)
+        assert defect(state, 1)
+        trace.append({'kind': 'unary_bisection', 'support': 1, 'source': state})
+
+    while radius < support:
+        if defect(state, radius+1):
+            radius += 1
+            trace.append({'kind': 'retained_defect', 'support': radius, 'source': state})
+            continue
+        # E_radius differs from E_(radius+1) by the before/after sums
+        # of last-coordinate differences. At least one is nonzero.
+        found = None
+        for word in (state, after(state)):
+            padded = word+(0,)*radius
+            for i in range(len(word)):
+                block = padded[i:i+radius+1]
+                if reduce(q(block)-q(block[:-1])):
+                    found = block
+                    break
+            if found is not None:
+                break
+        assert found is not None
+        state = from_difference(found[:-1], found[-1], 0)
+        radius += 1
+        trace.append({'kind': 'lifted_range_difference', 'support': radius, 'source': state})
+
+    error = defect(state, support)
+    finite_mass_bound = mass+support*(support-1)//2
+    assert error and sum(state) <= finite_mass_bound and len(state) <= support+1
+    head = support+len(state)+2
+    root = (head,)+(0,)*(head-1)
+    root_error = defect(root, support)
+
+    def compact(prefix, zeros):
+        prefix = tuple(prefix)
+        while prefix and prefix[-1] == 0:
+            prefix, zeros = prefix[:-1], zeros+1
+        return {'prefix': prefix, 'trailing_zeros': zeros,
+                'width': len(prefix)+zeros}
+
+    if root_error:
+        before_word = compact(root, 0)
+        after_word = compact(after(root)[:-1], 0)
+        catalan_error = root_error
+    else:
+        state_mass = sum(state)
+        before_word = compact((head,)+(0,)*(support+1)+state, state_mass)
+        after_word = compact((head-1, 1)+(0,)*support+after(state), state_mass-1)
+        catalan_error = error
+    assert before_word['width'] == after_word['width']
+    assert before_word['width'] <= finite_mass_bound+2*support+3
+    return {'support': support, 'input_window': window, 'mass_coefficient': coefficient,
+            'normalized_error': initial_error, 'modulus': modulus,
+            'finite_word': state, 'finite_word_after': after(state),
+            'finite_word_defect': error, 'finite_word_mass_bound': finite_mass_bound,
+            'catalan_before': before_word, 'catalan_after': after_word,
+            'catalan_defect': catalan_error,
+            'catalan_mass_bound': finite_mass_bound+2*support+3,
+            'reduction_trace': trace, 'work': dict(work),
+            'full_catalan_materializations': 0}
