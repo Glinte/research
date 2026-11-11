@@ -58,6 +58,19 @@ class PumpCompletionTests(unittest.TestCase):
         with self.assertRaises(PumpLimit):
             self.pump.materialize(point)
 
+    def test_different_head_and_loop_lengths(self):
+        data = certificate()
+        pump = ParticlePump(data['head'] + data['block'] * 2, data['block'] * 3)
+        for k in (0, 1, 10**30):
+            for phase in range(21):
+                actual = pump.completion(pump.point(k, phase))
+                expected = self.pump.completion(self.pump.point(2 + 3 * k, phase))
+                self.assertEqual(actual['elapsed'], expected['elapsed'])
+                self.assertEqual(actual['terminal_visits'], expected['terminal_visits'])
+                if k < 2:
+                    self.assertEqual(pump.materialize(actual['endpoint']),
+                                     self.pump.materialize(expected['endpoint']))
+
     def test_weighted_transients_cycles_and_zero_steps(self):
         randomizer = random.Random(21)
         for p in range(1, 15):

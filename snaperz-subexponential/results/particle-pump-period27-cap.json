@@ -1,0 +1,25 @@
+{
+  "status": "frontier_budget",
+  "period_divisor": 27,
+  "rotation_quotient": true,
+  "stored_frontiers": 500000,
+  "completed_rows": 467019,
+  "candidate_profiles": 925337,
+  "max_frontiers": 500000,
+  "max_profiles": 3000000,
+  "max_work": 150000000,
+  "work": {
+    "local_rule_evaluations": 50186694,
+    "selected_work": 125947209,
+    "temporal_walk_nodes": 25792317,
+    "yielded_profile_coordinates": 24984099,
+    "rotation_profile_coordinates": 24984099
+  },
+  "source_sha256": {
+    "particle_contact_transfer.py": "1fbe0767acc4de1f70354bc12bdd05d47a650e6b3ba3dcb36dd476b15132f178",
+    "controlled_peak.py": "00c623d7c59dcbc0a3f07ae38551d3a41791e8eb4debd03261a59bc9011b9731",
+    "periodic_contact_transfer.py": "2fcf4a01e7d7e63781292ed988058e8e22695e2ef05da2eda09bf4777681f140",
+    "root_terminal_observation.py": "809ab2f33d6b8abdc94149e4401ca911398c0591aca4046fc7ad426259a69797"
+  },
+  "classification": "inconclusive exploratory probe; no complete graph or width count"
+}

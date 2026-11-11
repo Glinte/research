@@ -27,7 +27,7 @@ def iterate_weighted(successor, weights, repetitions, phase):
     """
     natural(repetitions, 'repetitions')
     p = len(successor)
-    if (not p or len(weights) != p or not 0 <= phase < p
+    if (not p or len(weights) != p or type(phase) is not int or not 0 <= phase < p
             or any(type(s) is not int or not 0 <= s < p for s in successor)
             or any(type(w) is not int or w < 0 for w in weights)):
         raise ValueError('a nonnegative weighted phase function is required')
@@ -138,6 +138,7 @@ class ParticlePump:
         for bit in self.terminal * 2:
             charge('terminal_prefix_entries')
             self.terminal_prefix.append(self.terminal_prefix[-1] + bit)
+        self.terminal_sum = self.terminal_prefix[p]
 
     def point(self, repetitions, phase=0):
         natural(repetitions, 'repetitions')
@@ -179,7 +180,7 @@ class ParticlePump:
         natural(elapsed, 'elapsed')
         start = (point.phase + 1) % self.period  # Post-sweep convention.
         laps, remainder = divmod(elapsed, self.period)
-        visits = (laps * sum(self.terminal)
+        visits = (laps * self.terminal_sum
                   + self.terminal_prefix[start + remainder] - self.terminal_prefix[start])
         endpoint = self.point(point.repetitions, point.phase + elapsed)
         return dict(endpoint=endpoint, elapsed=elapsed, terminal_visits=visits,

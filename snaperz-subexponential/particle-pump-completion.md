@@ -170,7 +170,31 @@ clock while preserving a manageable boundary description. Simply finding
 more identical temporal loops cannot solve the canonical problem. No such
 parameterized canonical constructor is claimed here.
 
-## 6. Verification
+## 6. The entire erasure-clock profile is not a sufficient boundary
+
+One possible further compression would retain only the completion clock
+at each phase, discarding the particle profile. This loses information
+even at fixed width and fixed primitive period. The two width-nine states
+
+    x = (1,1,2,0,2,1,0,1,1),
+    y = (1,1,2,0,1,3,0,0,1)
+
+belong to disjoint erodible ordinary cycles of primitive period 35, but
+have the identical complete phase clock
+
+    H(A^t x) = H(A^t y) = 25-t+35[t>=14],   0<=t<35.
+
+Both completion phase maps collapse to phase 25, with a one-step,
+one-winding completion cycle. Nevertheless their ordinary terminal-one
+counts are respectively 25 and 17. The audit constructs both cycles and
+independently erases every phase. Thus width, period and the entire clock
+function do not determine the ordinary state or exact terminal count.
+Both counts are odd: this example does **not** rule out a parity-only
+readout from that information. It explains why the compiled particle
+family, rather than just its weighted phase map, is retained in the
+completion interface above.
+
+## 7. Verification
 
 The tests compare complete queries with a separate scalar sweep and
 moving erasure marker, at every phase of k=0,1,2,5. They check arbitrary
@@ -182,6 +206,30 @@ At k=10^100 the exact fixed-point query returns clock 63k+42, visits
 Run:
 
     python -m unittest test_particle_pump_completion
+    python particle_pump_audit.py
+
+The [saved audit](results/particle-pump-completion.json) independently
+checks 105 completion queries at every phase of k=0,1,2,3,10, including
+their explicit ordinary endpoints, shrinking erasure trajectories, and
+integer terminal counts. Compilation uses 5,145 selected operations;
+these queries inspect 144 weighted transitions after their map validation.
+The separate scalar checks cost 3,794 ordinary, 27,398 erasure and 25,368
+completion sweeps, with respective gate counts 66,529, 1,912,892 and
+3,779,286. Twenty fresh canonical laps verify the distinct height amplitudes.
+Ten source/certificate hashes are retained. Tests also reparameterize
+the certificate with a longer head and a triple-length loop, so the
+compiler is not hardcoded to the 14/21 split.
+
+Bounded probes of the wider structural question complete periods 22 and
+25: their maximum erodible widths are 19 and 5. Period 22 has polynomial
+
+    E_22(z)=1+z+2z^2+11z^5+22z^8+22z^9+22z^18+22z^19.
+
+A separate [period-27 probe](results/particle-pump-period27-cap.json) reaches
+the 500,000-frontier cap after 125,947,209 selected operations, leaving
+467,019 rows complete. It is inconclusive. These probes establish no
+general classification of the recurrent components of successful transfer
+graphs. Enlarging that catalogue is not the proposed next step.
 
 The result is a fully closed completion evaluator on a supplied family,
 and a precise exclusion for its direct canonical use. It does not
