@@ -186,6 +186,26 @@ Scheduled partial interfaces and aggregate clock identities remain outside
 the common-table theorem. Do not introduce another explicit shared quotient
 and assume that additional finite phase states will make it subexponential.
 
+The [potential correction theorem](potential-factor-obstruction.md)
+now closes a weaker rooted-counter interface too. If the common factor
+preserves integer root-visit counts only up to an arbitrary state
+potential, the unit total on the canonical cycle forces winding one,
+and zero totals on the other cycles isolate its fibres. Joint
+transitivity then makes every fibre a singleton. With rational quotient
+charges whose common denominator is B, fibre size instead divides B;
+B=exp(o(n)) still leaves an exponential table. This restricts B itself,
+not its bit length or each individual denominator.
+
+For duration alone, potential compression is equivalent to retaining
+the F-cycle mean duration. Explicit mean computation and common
+refinement through width twelve again yield C_n states for n=3,...,12.
+Width two is a genuine one-state rational-clock countercontrol. Do not
+extrapolate these finite checks to a duration-only all-width theorem.
+The mean computation itself enumerates complete cycles and supplies no
+cheap constructor. A new approach should compute static canonical counts
+directly or use a scheduled/return-only interface, without assuming that
+a shared rooted integer counter can be compressed by a potential.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof

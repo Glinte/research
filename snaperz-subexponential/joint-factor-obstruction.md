@@ -19,6 +19,14 @@ need not enumerate its distinct values. Return-only representations,
 operator-dependent encodings, scheduled uses on restricted domains, and
 direct aggregate counting remain outside the theorem.
 
+The [potential follow-up](potential-factor-obstruction.md) removes the
+exact root-readout requirement when the quotient instead preserves an
+integer root-visit count up to an arbitrary telescoping state potential.
+A unit charge on exactly one cycle cannot wrap an integer weighted
+quotient, so uniform fibres again force injectivity. Duration alone up
+to a potential has a different, cycle-mean criterion; the all-width
+singleton-clock proof below does not extend to it automatically.
+
 There is also a lower bound when only canonical parent membership is
 retained. At lower width 49 it forces at least
 

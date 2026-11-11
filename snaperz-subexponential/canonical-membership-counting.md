@@ -108,6 +108,14 @@ state-cardinality bounds. They do not exclude a compact lossless
 arithmetic representation, a return-specific factor, or a scheduled
 interface with controlled conversion and aggregation costs.
 
+The [potential extension](potential-factor-obstruction.md) reaches the
+same exponential-table conclusion even when the root-visit count is
+retained only as an integer cycle total, with arbitrary telescoping
+potential corrections. It does not constrain the two static cardinality
+queries in (2), which need no common autonomous rooted-counter factor.
+Duration-only potential factors have an exact cycle-mean criterion, but
+no all-width constructive compression is currently available.
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact

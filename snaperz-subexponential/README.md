@@ -78,6 +78,17 @@ does not bound arithmetic description size or general counting time.
 Return-specific representations, scheduled conversions, and lossless
 arithmetic coordinates with efficient aggregation remain open.
 
+The [potential correction follow-up](potential-factor-obstruction.md)
+extends the shared-table obstruction to integer root-visit counts
+preserved only over complete cycles. Allowing arbitrary telescoping state
+potentials still forces C_n states: the canonical unit count cannot wrap
+a smaller integer weighted quotient. Rational weights can escape this
+argument, with a precise denominator bound. For duration alone, a factor
+works up to a potential exactly when it retains each return-cycle mean.
+Complete checks through width twelve still force every state at widths
+3--12, but that duration-only observation is not an all-width theorem.
+Direct static counting and return-specific arithmetic remain open.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):
