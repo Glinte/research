@@ -74,12 +74,15 @@ class Basin:
     work: Counter
 
     def summary(self):
-        return dict(width=self.width, status='complete' if self.complete else 'capped',
+        result = dict(width=self.width, status='complete' if self.complete else 'capped',
                     rotation_classes=len(self.records), processed_classes=self.processed,
                     pending_classes=len(self.records) - self.processed,
                     represented_states=sum(r['period'] for r in self.records),
-                    maximum_depth=max(r['depth'] for r in self.records),
+                    maximum_recorded_depth=max(r['depth'] for r in self.records),
                     work=dict(self.work))
+        if self.complete:
+            result['maximum_depth'] = result['maximum_recorded_depth']
+        return result
 
 
 def compile_basin(width, *, node_cap=10000, work=None):
@@ -101,7 +104,9 @@ def compile_basin(width, *, node_cap=10000, work=None):
     work['stored_observation_coordinates'] += width
     while cursor < len(records):
         target = records[cursor]
-        for raw in predecessors(target['state'], work):
+        incoming = predecessors(target['state'], work)
+        target['predecessor_count'] = len(incoming)
+        for raw in incoming:
             state, shift = least_rotation(raw, work)
             if state in index:
                 old = records[index[state]]
@@ -135,6 +140,22 @@ def compile_basin(width, *, node_cap=10000, work=None):
             work['stored_state_coordinates'] += width
         cursor += 1
     return Basin(width, True, records, index, cursor, work)
+
+
+def initial_terminal_clock(width, basin):
+    """Certify the ordinary first terminal return from O_width, or a lower bound.
+
+    A full finite basin with empty quiet masks at every leaf stops all
+    future spatial doublings. Width one has a separate root exception.
+    """
+    m = dyadic_part(width)
+    lower = 1 + max(r['depth'] for r in basin.records
+                    if r['quiet_mask'] and width % r['period'] == 0)
+    stable = (basin.complete and basin.width >= 2 and
+              all(r['predecessor_count'] or not r['quiet_mask'] for r in basin.records))
+    if basin.complete and (m <= basin.width or stable):
+        return dict(status='complete', clock=lower)
+    return dict(status='unresolved', clock_lower_bound=lower)
 
 
 def query(state, basin, *, time=None, work=None):

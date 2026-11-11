@@ -76,6 +76,14 @@ decision. For larger dyadic part, an input of non-dyadic primitive
 period is still excluded immediately. A missing entry in an incomplete
 larger catalogue is explicitly unresolved.
 
+| Base width | Rotation classes | Labelled states | Maximum collapse time | Ordinary initial return |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 1 | 0 | 1 |
+| 2 | 2 | 3 | 1 | 2 |
+| 4 | 6 | 19 | 5 | 6 |
+| 8 | 16 | 99 | 15 | 16 |
+| 16 | 772 | 12,195 | 623 | 436 |
+
 ## 3. Construct the basin modulo rotation
 
 Start from O_m and repeatedly construct every predecessor using at
@@ -216,6 +224,21 @@ gap. The finite basin is retained as a power and membership tool;
 boundary interactions beyond its quiet interval remain the counting
 problem.
 
+The boundary difference can be stated exactly. For any Catalan x of
+width n, let b=x_last. Then x_0>0, b is zero or one, and the omitted
+wraparound flux is -b. Therefore
+
+    I_n(x)=F_n(x)+b(e_0-e_(n-1)).                     (9)
+
+Ordinary dynamics is thus the critical ring interrupted by a unit
+transfer at each terminal-one observation. At O_n, for n>=2, the first
+corrected state is `(2,1^(n-2),0)`, of primitive spatial period n.
+This boundary forcing can change the odd part of the spatial period;
+the invariant from Section 1 does not constrain the forced system.
+A useful continuation would compute the next terminal event between
+these corrections efficiently. Merely enlarging the unforced all-one
+basin does not provide that constructor.
+
 ## Verification
 
 The tests verify primitive periods and rotations exhaustively on small
@@ -225,3 +248,28 @@ all spatial phases and exact visit counts with literal powers. Reverse
 closure certifies all 772 width-16 classes. Repetition and time queries
 above 10^100 are evaluated without expansion. Capped catalogues never
 certify missing states as outside.
+
+The [saved independent audit](results/ring-spatial-basin.json) checks
+227,238 input/image period pairs at varied masses. It verifies 141,538
+power-and-phase queries across the complete small basins, including
+140,816 at width sixteen, with exact endpoint and observation counts.
+There are 797 quiet-mask certificates. The width-16 power checks use
+251,794 independent padded inverse sweeps and 11,834,318 gates, while
+its constructor uses 49,472 carrier and predecessor gates, 92,448
+observation additions, and stores 104,800 observation entries. Query,
+construction, and reference work are recorded separately.
+
+The arbitrary-suffix identity is checked at every intermediate time
+on 260 cases: q=1,2,3,7 and every Catalan suffix through width five.
+This uses 78,780 full reference sweeps. The recovered initial terminal
+clock agrees with independent ordinary dynamics at every width 1--96,
+and is queried at width 2^100 without expansion. Powers at time 10^120
+on 10^100 copies of B retain the exact count `10^120-302`.
+
+A width-32 construction capped at 10,000 rotation classes remains
+incomplete, with two pending classes and maximum recorded depth 5,151.
+Its stored deepest member is independently verified, but no full
+width-32 classification or maximum depth is claimed. The cap includes
+3,691,072 stored observation entries; these are not free metadata.
+All seven dedicated tests and 37 related tests pass, including the
+boundary forcing identity on every Catalan state through width ten.

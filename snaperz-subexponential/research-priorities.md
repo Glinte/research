@@ -48,9 +48,27 @@ For B=(2110211020211110), F^303 B=O_16 with a quiet terminal cut up
 to time 302. Consequently I^303(B^q||v)=O_(16q)||I^303(v) for every
 positive q and Catalan suffix v. This is an exact arbitrary-suffix
 inverse interval, pointing back from the saved repeated source toward
-all ones. It does not calculate the opposite long forward gap. Six
-tests check the finite classification, all phases, quiet masks, caps,
-and binary queries above 10^100.
+all ones. It does not calculate the opposite long forward gap. Seven
+dedicated tests and all 37 related tests pass. Independent checks cover
+227238 input/image period pairs, 141538 power-and-phase queries, 797 quiet
+masks, and 260 arbitrary-suffix intervals at every intermediate time.
+The clock agrees with ordinary sweeps at every width 1--96. Exact
+queries use time 10^120 and 10^100 input copies without expansion.
+
+The width-32 constructor is capped at 10000 rotation classes, representing
+307491 physical states, with two pending classes and maximum recorded
+depth 5151. Its 3691072 observation entries are charged. Stored members
+have verified positive answers, but this is not a complete width-32
+classification or a maximum-depth bound. Do not just enlarge this table
+as the main counting task.
+
+The precise bridge to the ordinary counter is
+I_n(x)=F_n(x)+x_last(e_0-e_(n-1)) on Catalan inputs. The first correction
+from O_n produces (2,1^(n-2),0), already of primitive spatial period n.
+Thus the unforced spatial-period invariant does not constrain the
+boundary-driven canonical system. The unresolved constructive target
+is the first terminal event between these unit corrections, with the
+endpoint, clock and visit parity preserved at a lower total cost.
 
 ## Previous construction: ring predecessors and binary-height exceptions
 

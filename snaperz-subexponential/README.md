@@ -11,8 +11,12 @@ is invariant, reducing all-one attraction at width N exactly to width
 and observation parity for repeated inputs at binary-supplied times,
 and complete basin membership at every width not divisible by 32.
 Quiet-cut masks recover the existing initial-return clock and certify
-the repeated 16-cell block's 303-step inverse collapse. That reverse
-interval does not compute the long forward canonical gap. Six tests pass.
+the repeated 16-cell block's 303-step inverse collapse. Seven dedicated
+tests and 37 related tests pass; independent audits check 141,538 power
+and phase queries and 260 arbitrary-suffix intervals. That reverse
+interval does not compute the long forward canonical gap. The exact
+boundary correction can change spatial period, identifying where the
+ring reduction stops applying to the ordinary counter.
 
 The [ring predecessor theorem](ring-predecessors.md) embeds every width-n
 Catalan orbit exactly into a ring of n+1 cells with one missing unit.

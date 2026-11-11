@@ -2,10 +2,12 @@ from collections import Counter
 from itertools import product
 import unittest
 
+from arithmetic_return_family import inverse_sweep
 from ring_dynamics import predecessors, ring_inverse
 from ring_spatial_basin import (compile_basin, dyadic_part, least_rotation,
-                                primitive_word, query, query_repeated)
+                                initial_terminal_clock, primitive_word, query, query_repeated)
 from test_bulk_stationary import compositions
+from snaperz import states
 
 
 class RingSpatialBasinTests(unittest.TestCase):
@@ -90,6 +92,12 @@ class RingSpatialBasinTests(unittest.TestCase):
                              {d: 1 for d in range(gap)})
             if n == 16:
                 self.assertEqual(leaf_masks, [0, 0])
+                self.assertEqual(initial_terminal_clock(2 ** 100, basin),
+                                 dict(status='complete', clock=436))
+            else:
+                self.assertEqual(initial_terminal_clock(2 * n, basin)['status'], 'unresolved')
+            self.assertEqual(initial_terminal_clock(3 * n, basin),
+                             dict(status='complete', clock=gap))
 
     def test_caps_do_not_certify_missing_states(self):
         capped = compile_basin(16, node_cap=1)
@@ -99,6 +107,16 @@ class RingSpatialBasinTests(unittest.TestCase):
         self.assertEqual(query((3, 0, 0), capped)['status'], 'outside')
         self.assertEqual(query((32,) + (0,) * 31, capped)['status'], 'unresolved')
         self.assertEqual(query((2,), capped)['status'], 'outside')
+
+    def test_boundary_forcing_identity(self):
+        for n in range(1, 11):
+            for x in states(n):
+                corrected = list(ring_inverse(x))
+                corrected[0] += x[-1]
+                corrected[-1] -= x[-1]
+                self.assertEqual(tuple(corrected), inverse_sweep(x))
+        for n in range(2, 65):
+            self.assertEqual(len(primitive_word(inverse_sweep((1,) * n))), n)
 
 
 if __name__ == '__main__':
