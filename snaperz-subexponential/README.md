@@ -113,9 +113,18 @@ is the modular matrix [-1,1;1,0] up to a common sign; the square is the
 inverse of the usual Arnold cat-map matrix. It transports a gcd and
 a quadratic congruence between two specified sections. This is one
 certified passage, with 432 ordinary return controls, not a whole-orbit
-conjugacy. The next target is closure of these weighted section maps.
+conjugacy. Closure of these weighted section maps remains unresolved.
 The underlying [nine-cell controller](nine-prefix-four-controller.md)
 handles 63 modes, including twelve with competing two-pair translations.
+
+The [102-core-return continuation](nine-prefix-four-source-return.md)
+proves one unbounded first return to the original X section, with a
+quadratic clock and exact terminal parity. Its endpoint is an affine
+shear, and it changes the residue class needed for that branch. The
+earlier transported gcd also changes on this longer return, so it is
+not a global invariant. These results are retained as fixed-width
+structural checkpoints; the main research focus is being redirected
+toward a uniform reduction acting on canonical inputs.
 
 The [eight-cell prefix counter](eight-prefix-four-interval.md) computes
 complete primitive periods and terminal-one counts from (1,1,1,1,a,b,c,d)

@@ -12,6 +12,18 @@ This supersedes the earlier restriction against local structural work
 as a research destination. The front/barrier branch below remains
 historical work with no demonstrated counting-time consequence.
 
+**Focus reassessment after the user's prefix-counter question:** these
+fixed-width projects were a laboratory for exact weighted reductions.
+They have produced real structural tools, but their utility for the main
+goal remains conditional. No uniform recursive closure or growing-width
+cost bound has been demonstrated; the current large-coordinate threshold
+even exceeds canonical suffix mass. The current 102-core-return
+certificate is completed and retained; stop expanding widths or cataloguing
+nine-cell residue cases as the main research direction. Further work
+must first identify a new ingredient that acts on canonical inputs and
+can compose with a controlled description size as width grows. The
+active subexponential-counting objective is unchanged.
+
 **Latest checkpoint suggestion:** seek an explicit nontrivial state S_n
 and a uniform proof that it lies on the canonical orbit. This is a
 positive reachability target, and the proof can be worthwhile even before
@@ -353,7 +365,7 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
-## Current continuation: a weighted subtraction passage with modular coordinates
+## Fixed-width checkpoint: weighted subtraction passages with modular coordinates
 
 The [nine-cell controller](nine-prefix-four-controller.md) has 63 exact
 unbounded modes. Thirty-five lifted routes have zero drift, sixteen move
@@ -385,22 +397,30 @@ specified source and target charts, not global Snaperz invariants or a
 whole-orbit conjugacy. The audit has 432 ordinary first-return controls,
 7600 algebraic triple controls and five enormous binary cases.
 
-The immediate next target is closure under further section transitions,
-including their weights. Two bounded probes return to the X section
-after 102 core returns and have update
+The [102-core-return branch](nine-prefix-four-source-return.md) is now
+certified on an unbounded source domain, with update
 
     (u,v,b) -> (u,v-u-2,b+4u+8).
 
-They start at (100,153,499) and (1000,1531,4999). This is evidence for
-an unbounded branch to certify, not a proved uniform formula. The probe
-from (100,28,499) has no X-section return within 1000 core returns; no
-nonreturn conclusion follows. Require a certificate for the 102-return
-branch and a treatment of its complementary branches before using matrix
-powers or Euclidean acceleration to count a whole cycle.
+Its conditions are u>=10 divisible by ten, odd v-u>=11, and b>=39 with
+b=19 mod 20. Writing u=10U+10,v=u+2D+11,b=20B+39 gives a quadratic
+ordinary clock, terminal count 240U+5D+10B+358, and H count
+168U+4D+8B+253. The proof uses 102 native rules, five symbolic lap sums
+and 83 explicit controller steps. It excludes every earlier broad-X
+visit. Five new tests pass, with 27 ordinary first-X controls and five
+enormous binary comparisons.
 
-This avoids merely enlarging the interval tables: it identifies an exact
-two-dimensional arithmetic transition with all required readouts. Its
-canonical reachability and growing-width consequences remain unresolved.
+This branch changes b mod 20 to seven, so it is not closed under repeated
+application. In the earlier X coordinates it is (x,y)->(x,y-x-8), becoming
+a shear after shifting x by eight. The earlier same-chart gcd is not
+globally conserved: X(90,107,39)->X(90,15,407) changes it from six to two.
+The original single-passage modular identity is unaffected.
+
+Keep these exact arithmetic passages as structural results. Following
+the focus reassessment above, do not make enumeration of the remaining
+nine-cell residue branches the next main task. Neither canonical
+reachability nor a growing-width reduction has been shown, and 102
+existing first-core queries already had polynomial binary-mass cost.
 
 ## Previous constructive step: complete eight-cell prefix periods
 
