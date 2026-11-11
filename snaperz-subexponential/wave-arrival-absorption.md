@@ -17,6 +17,11 @@ and every such occurrence receives an immediate interaction that leaves
 the family. The prefix's arrival times still require construction; no
 subexponential canonical counter is established.
 
+The later [singleton-prefix theorem](wave-prefix-color.md) closes a
+possible bridge after an unsupported arrival: every 1||W_n(t) has eta=1,
+so none can lie on a canonical cycle, even when it is erodible. Longer
+incoming prefixes are outside that obstruction.
+
 Code: [wave_arrival.py](wave_arrival.py).
 Tests: [test_wave_arrival.py](test_wave_arrival.py).
 
