@@ -110,11 +110,12 @@ Four [additional corner passages](seven-boundary-corner-transfers.md)
 now certify the complete first Q return for every b>=18 in Q(b,2,1)
 and Q(b,2,4). Enable `three_lower=0, extra_transfers=True`. Corner
 profiles use modulus 36 to sum a nine-unit transfer exactly. At mass
-64, 1736 of 1830 Q sources give complete periods, retaining all earlier
-complete answers. Twenty-nine related tests and the full source census
+64, 1737 of 1830 Q sources give complete periods, retaining all earlier
+complete answers. Thirty-four related tests and the full source census
 pass, including binary controls with 2018- and 2019-bit periods. The
 remaining b=1 stops suggest smaller-system reductions; Q(1,0,c) already
-has a proved independent-block formula awaiting native integration.
+now uses its proved independent-block formula, p=lcm(6,c+1), in the
+exact counter.
 
 The [full three-unit transfer](seven-boundary-three-extension.md) is now
 integrated with the explicit option `three_lower=0`. It closes the

@@ -3,10 +3,10 @@
 Four new exact passages resolve the complete positive first Q return
 for every b>=18 in both Q(b,2,1) and Q(b,2,4), where
 Q(b,a,c)=(1,1,b,1,a,c,1). They also expand complete-period counting:
-at mass 64, 1736 of the 1830 Q sources with b>=1 now give full periods.
-The remaining 94 produce exact stopped passages.
+with the separated-family rule below, at mass 64, 1737 of the 1830 Q sources with b>=1 now give full periods.
+The remaining 93 produce exact stopped passages.
 
-This adds 153 completions to the [C>=0 transfer counter](seven-boundary-three-extension.md),
+This adds 154 completions to the [C>=0 transfer counter](seven-boundary-three-extension.md),
 retaining all its 1583 complete answers. The construction cap remains
 2048 operations per symbolic branch. The improvement comes from exact
 summation of previously unbounded repetitions.
@@ -154,7 +154,7 @@ overall clock-degree bound at three. Total query cost, including native
 and interval construction, remains polynomial in log(M+2). The returned
 clock remains O(M^4), for accepted cycles or stopped passages.
 
-All 29 related tests pass. The [audit](results/seven-boundary-corner-transfers.json)
+All 34 related tests pass. The [audit](results/seven-boundary-corner-transfers.json)
 records:
 
 * 549 ordinary summed-passage controls, using 287332 sweeps and 1723992
@@ -162,34 +162,36 @@ records:
 * seventeen complete ordinary cycles, using 1162866 sweeps and 6977196
   gates;
 * all 1830 mass-64 Q sources compared with independent Q iteration and
-  the preceding counter: 1736 cycles, 94 exits, 153 new completions and
+  the preceding counter: 1737 cycles, 93 exits, 154 new completions and
   all 1583 previous complete answers retained;
-* 1038 ordinary native-rule replays and 1038 binary numerical controls,
+* 1039 ordinary native-rule replays and 1039 binary controls,
   covering every successful profile collected by those reference walks;
+  the separated-family binary control uses direct product-cycle arithmetic,
+  while the other 1038 use numerical Q iteration;
 * complete numerical Q replays of both million-parameter examples,
   both 1009-bit-parameter examples and the earlier long corner cycle.
 
-Of the 94 remaining mass-64 stops, eighteen occur at time zero. At most
+Of the 93 remaining mass-64 stops, seventeen occur at time zero. At most
 58 corner returns are used in this census. The collected native profiles
-include 1029 successful certificates and eighteen failures; successful
+include 1030 successful certificates and seventeen failures; successful
 construction uses 67209 symbolic pre-states, with at most 346 operations
 and eight jumps per branch. The native ordinary controls use another
-1432017 sweeps and 8592102 gates. Thirty-four source hashes verify, as
+1432041 sweeps and 8592246 gates. Thirty-six source hashes verify, as
 do all nine refreshed dependent reports.
 
 These are finite coverage counts. The general counter can still stop at
 an uncertified corner. A complete width-seven classification and the
 growing-width canonical exp(o(n)) goal remain open.
 
-## 5. A structural next step among the remaining stops
+## 5. The installed separated-family rule
 
-Actual remaining stops include Q(1,0,59), Q(1,1,58), Q(1,49,10) and
-Q(1,50,9). The last two are reached from Q(1,2,57) and Q(1,3,56) after
+The previous Q(1,0,59) stop is now resolved. Remaining stops include
+Q(1,1,58), Q(1,49,10) and Q(1,50,9). The last two are reached from Q(1,2,57) and Q(1,3,56) after
 82 sweeps. These are concrete next targets, rather than evidence of
 hardness.
 
-The first family already has a separate exact factorization, not yet
-installed as a native corner rule. For every c>=0,
+The first family has an exact factorization, now installed in
+[seven_boundary_separated.py](seven_boundary_separated.py). For every c>=0,
 
     Q(1,0,c) = (1,1,1,1) || (0) || (c,1).
 
@@ -217,15 +219,22 @@ c=0 through c=1000, agree; together with the prefix-cycle check they
 use 6762 sweeps / 40554 gates. This all-c formula follows from the
 separation proof, not from those controls.
 
-Install this independent-block rule next and look for an appropriate
-smaller return system for the other b=1 families. The four-one prefix
+With extra_transfers=True, each source residue ray receives one affine
+clock rule, since gcd(6,c+1) is constant on a modulus-36 ray. The rule
+composes with the existing corner counter and resolves Q(1,0,59) with
+period 60. It also handles arbitrary binary c without traversing the
+pair cycle. Tests compare all c from zero through 149 with ordinary
+first-Q returns and all 36 residue classes at 1006-bit scale with direct
+least-common-multiple arithmetic. The legacy modes retain their results.
+
+Look for an appropriate smaller return system for the other b=1 families. The four-one prefix
 alone is not invariant: in tail coordinates, two head-one returns send
 (1,1,1,7,10000,100) to (1,1,3,0,9999,106). The zero separator is an
 essential part of the proved factorization.
 
 ```sh
 python seven_boundary_corner_transfers_audit.py
-python -m unittest test_seven_boundary_corner_transfers \
+python -m unittest test_seven_boundary_separated test_seven_boundary_corner_transfers \
   test_seven_boundary_three_extension test_seven_boundary_three_transfer \
   test_seven_boundary_corner test_seven_boundary_threshold \
   test_seven_boundary_interval -q

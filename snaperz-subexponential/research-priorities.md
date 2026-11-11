@@ -369,22 +369,23 @@ following their remaining branches produced the two front transfers that
 complete the families. The branch cap remains 2048.
 
 All 1830 mass-64 Q inputs agree with independent numerical iteration.
-There are 1736 cycles and 94 exits, with 153 additional completions and
-all 1583 prior complete answers retained. Eighteen exits occur at time
-zero. Twenty-nine related tests pass. All 1038 collected successful
-native rules have ordinary and binary controls; all ten audit reports
+With the separated-family rule, there are 1737 cycles and 93 exits,
+with 154 additional completions and
+all 1583 prior complete answers retained. Seventeen exits occur at time
+zero. Thirty-four related tests pass. All 1039 collected successful
+native rules have ordinary and binary controls (one binary control uses
+direct product-cycle arithmetic); all ten audit reports
 and their hashes verify. Million-parameter examples have exact periods
 1388921166866 and 3500094333830. Binary versions with 1009-bit parameters
 have 2018- and 2019-bit periods, checked by every numerical Q return.
 
-The next concrete stop families have b=1. Examples are Q(1,0,59),
-Q(1,1,58), Q(1,49,10) and Q(1,50,9). A new separation proof already
-settles Q(1,0,c): its canonical four-cell prefix has period six and a
+The next concrete stop families have b=1. Examples are Q(1,1,58),
+Q(1,49,10) and Q(1,50,9). The installed separation rule settles Q(1,0,c): its canonical four-cell prefix has period six and a
 permanent zero separates the pair (c,1). For every c>=0, its primitive
 period and positive first-Q clock are lcm(6,c+1), terminal-one count is
 p/(c+1), head-one count p/3, and Q/Sigma counts one. Thirteen ordinary
-controls agree. Install this native rule next; its modulo-six formula
-fits the existing profiles. The other four-one prefixes are not invariant
+controls agree. Its modulo-six formula fits the existing profiles, and
+all c<=149 plus binary examples in every residue class pass new tests. The other four-one prefixes are not invariant
 without the separator, so do not generalize that decomposition to every
 b=1 source. A complete width-seven counter and the growing-width goal
 remain open.
