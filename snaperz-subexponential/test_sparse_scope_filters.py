@@ -9,22 +9,40 @@ from sparse_scope_filters import (
 )
 
 
-def tables_for(words, scopes):
+def tables_for(words, scopes, include_prefix_mass=False):
     tables = [set() for _ in scopes]
     for word in words:
-        for table, row in zip(tables, scope_features(word, scopes)):
+        for table, row in zip(tables, scope_features(word, scopes, include_prefix_mass)):
             table.add(row)
     return tables
 
 
 def brute(layout, tables):
     accepted = [x for x in states(layout.width) if all(row in table for row, table in
-                zip(scope_features(x, layout.scopes), tables))]
+                zip(scope_features(x, layout.scopes, layout.include_prefix_mass), tables))]
     return (len(accepted), sum(x[-1] for x in accepted),
-            tables_for(map(inverse_sweep, accepted), layout.scopes))
+            tables_for(map(inverse_sweep, accepted), layout.scopes, layout.include_prefix_mass))
 
 
 class SparseScopeTests(unittest.TestCase):
+    def test_prefix_mass_features_have_exact_counts_and_local_inverse_updates(self):
+        rng = random.Random(92881)
+        for n in range(1, 8):
+            domain = list(states(n))
+            for shape in ('path', 'fan', 'mirror', 'balanced'):
+                layout = standard_layout(n, shape, include_prefix_mass=True)
+                for sample in (domain, rng.sample(domain, min(17, len(domain)))):
+                    tables = tables_for(sample, layout.scopes, True)
+                    result = scope_projection(layout, tables)
+                    self.assertEqual((result['states'], result['terminal_states'],
+                                      result['image_tables']), brute(layout, tables))
+        layout = standard_layout(6, 'mirror', include_prefix_mass=True)
+        result = scope_closure(layout)
+        self.assertEqual(result['status'], 'complete')
+        expected = brute(layout, result['tables'])
+        self.assertEqual((result['states'], result['terminal_states']), expected[:2])
+        self.assertEqual(result['tables'], expected[2])
+
     def test_supplied_tables_match_literal_counts_and_inverse_projection(self):
         rng = random.Random(729501)
         for n in range(1, 8):

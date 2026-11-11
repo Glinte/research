@@ -98,9 +98,12 @@ class Layout:
     children: tuple
     image_owner: tuple
     terminal_owner: int
+    include_prefix_mass: bool
 
 
-def prepare_layout(width, scopes, bags, edges):
+def prepare_layout(width, scopes, bags, edges, include_prefix_mass=False):
+    if type(include_prefix_mass) is not bool:
+        raise ValueError('boolean prefix-mass option required')
     scopes, bags, edges = tuple(map(tuple, scopes)), tuple(map(tuple, bags)), tuple(map(tuple, edges))
     _validate(width, scopes, bags, edges)
     expanded = [tuple(sorted({j for i in bag for j in (i-1, i, i+1) if 0 <= j < width}))
@@ -124,10 +127,11 @@ def prepare_layout(width, scopes, bags, edges):
                    for scope in neighbors)
     return Layout(width, scopes, bags, edges, expanded, expanded_edges, tuple(order),
                   tuple(parent), children, owners,
-                  next(j for j, bag in enumerate(expanded) if width-1 in bag))
+                  next(j for j, bag in enumerate(expanded) if width-1 in bag),
+                  include_prefix_mass)
 
 
-def standard_layout(width, shape='mirror'):
+def standard_layout(width, shape='mirror', include_prefix_mass=False):
     """Uniform width-two bag families with arbitrarily distant coordinates."""
     if type(width) is not int or width < 1 or shape not in ('path', 'fan', 'mirror', 'balanced'):
         raise ValueError('positive width and a supported layout shape required')
@@ -161,23 +165,37 @@ def standard_layout(width, shape='mirror'):
 
         build(0, width-1)
     bags, edges = _contract(bags, edges)
-    return prepare_layout(width, bags, bags, edges)
+    return prepare_layout(width, bags, bags, edges, include_prefix_mass)
 
 
-def scope_features(state, scopes):
-    return tuple(tuple(state[i] for i in scope) for scope in scopes)
+def scope_features(state, scopes, include_prefix_mass=False):
+    if not include_prefix_mass:
+        return tuple(tuple(state[i] for i in scope) for scope in scopes)
+    mass, cells = 0, []
+    for value in state:
+        mass += value
+        cells.append((value, mass))
+    return tuple(tuple(cells[i] for i in scope) for scope in scopes)
 
 
 def scope_projection(layout, tables, work_cap=None):
     """Count D, count its terminal ones, and compute every scope of I(D)."""
     n, scopes = layout.width, layout.scopes
-    if len(tables) != len(scopes) or any(len(row) != len(scope)
-            or any(type(v) is not int or not 0 <= v <= n for v in row)
+    with_mass = layout.include_prefix_mass
+
+    def valid_cell(value):
+        if with_mass:
+            return (type(value) is tuple and len(value) == 2
+                    and all(type(v) is int and 0 <= v <= n for v in value))
+        return type(value) is int and 0 <= value <= n
+
+    if len(tables) != len(scopes) or any(type(row) is not tuple or len(row) != len(scope)
+            or any(not valid_cell(v) for v in row)
             for scope, table in zip(scopes, tables) for row in table):
         raise ValueError('valid scope tables required')
     if work_cap is not None and (type(work_cap) is not int or work_cap < 1):
         raise ValueError('positive work cap required')
-    work = dict(cell_trials=0, mass_trials=0, separator_tests=0,
+    work = dict(path_trials=0, cell_trials=0, mass_trials=0, separator_tests=0,
                 stored_rows=0, live_rows=0, flux_evaluations=0)
 
     def charge(category):
@@ -190,22 +208,54 @@ def scope_projection(layout, tables, work_cap=None):
                 'image_tables': [set() for _ in scopes] if images is None else images,
                 'base_bag_size': max(map(len, layout.base_bags)),
                 'expanded_bag_size': max(map(len, layout.bags)),
-                'expanded_bags': len(layout.bags), **work,
+                'expanded_bags': len(layout.bags), 'include_prefix_mass': with_mass, **work,
                 'work_units': sum(work.values())}
 
     domains = [set(range(n-i+1)) for i in range(n)]
+    prefix_domains = [set(range(i+1, n+1)) for i in range(n)]
+    unary_pairs = [None for _ in range(n)]
     for scope, table in zip(scopes, tables):
         for offset, i in enumerate(scope):
-            domains[i].intersection_update(row[offset] for row in table)
-    if any(not values for values in domains):
+            domains[i].intersection_update(row[offset][0] if with_mass else row[offset]
+                                           for row in table)
+            if with_mass:
+                prefix_domains[i].intersection_update(row[offset][1] for row in table)
+                projected = {row[offset] for row in table}
+                unary_pairs[i] = projected if unary_pairs[i] is None else unary_pairs[i] & projected
+    if any(not values for values in domains+prefix_domains):
         return result()
+    # Exact unary (cell,prefix-mass) path support, before the wider scopes.
+    # This prevents independent projections of the same pair from creating
+    # avoidable candidate assignments, without using any reference orbit.
+    reachable, forward = {0}, []
+    for i in range(n):
+        pairs = set()
+        for previous in sorted(reachable):
+            for value in sorted(domains[i]):
+                charge('path_trials')
+                following = previous+value
+                if (following in prefix_domains[i]
+                        and (unary_pairs[i] is None or (value, following) in unary_pairs[i])):
+                    pairs.add((value, following))
+        forward.append(pairs)
+        reachable = {mass for _, mass in pairs}
+    live, pairs_by_cell = {n}, [set() for _ in range(n)]
+    for i in range(n-1, -1, -1):
+        pairs_by_cell[i] = {(value, mass) for value, mass in forward[i] if mass in live}
+        live = {mass-value for value, mass in pairs_by_cell[i]}
+    if not all(pairs_by_cell):
+        return result()
+    domains = [{value for value, _ in pairs} for pairs in pairs_by_cell]
+    prefix_domains = [{mass for _, mass in pairs} for pairs in pairs_by_cell]
     domains = [tuple(sorted(values)) for values in domains]
     minimum, maximum = [0], [0]
     for values in domains:
         minimum.append(minimum[-1]+values[0])
         maximum.append(maximum[-1]+values[-1])
-    lower = [max(i+1, minimum[i+1], n-(maximum[n]-maximum[i+1])) for i in range(n)]
-    upper = [min(n, maximum[i+1], n-(minimum[n]-minimum[i+1])) for i in range(n)]
+    lower = [max(i+1, minimum[i+1], n-(maximum[n]-maximum[i+1]), min(prefix_domains[i]))
+             for i in range(n)]
+    upper = [min(n, maximum[i+1], n-(minimum[n]-minimum[i+1]), max(prefix_domains[i]))
+             for i in range(n)]
     if any(a > b for a, b in zip(lower, upper)):
         return result()
     prefixes = [[{row[:j] for row in table} for j in range(len(scope)+1)]
@@ -237,15 +287,19 @@ def scope_projection(layout, tables, work_cap=None):
             for value in domains[i]:
                 charge('cell_trials')
                 values.append(value)
-                if all(tuple(values[j] for j in places) in allowed
-                       for places, allowed in events[position]):
+                if with_mass or all(tuple(values[j] for j in places) in allowed
+                                    for places, allowed in events[position]):
                     lo = max(gap_min, i-mass, lower[i]-mass-value)
                     hi = min(gap_max, upper[i]-mass-value, n-mass-value)
                     for gap in range(lo, hi+1):
                         charge('mass_trials')
                         following = mass+gap+value
+                        if (value, following) not in pairs_by_cell[i]:
+                            continue
                         row.append((value, following))
-                        yield from visit(position+1, i, following)
+                        if not with_mass or all(tuple(row[j] for j in places) in allowed
+                                                for places, allowed in events[position]):
+                            yield from visit(position+1, i, following)
                         row.pop()
                 values.pop()
 
@@ -293,19 +347,22 @@ def scope_projection(layout, tables, work_cap=None):
             for child, child_key in zip(layout.children[node], child_keys):
                 live_separators[child].add(child_key)
             values = {i: row[j][0] for j, i in enumerate(layout.bags[node])}
-            inverse = {}
+            inverse, fluxes = {}, {}
 
             def flux(i):
                 if not 0 <= i < n-1:
                     return 0
-                charge('flux_evaluations')
-                return values[i]*int(values[i+1] == 0)-int(values[i] > 0)
+                if i not in fluxes:
+                    charge('flux_evaluations')
+                    fluxes[i] = values[i]*int(values[i+1] == 0)-int(values[i] > 0)
+                return fluxes[i]
 
             for q in owned[node]:
                 for i in scopes[q]:
                     if i not in inverse:
                         inverse[i] = values[i]+flux(i-1)-flux(i)
-                images[q].add(tuple(inverse[i] for i in scopes[q]))
+                images[q].add(tuple((inverse[i], row[offsets[node][i]][1]-flux(i))
+                                    if with_mass else inverse[i] for i in scopes[q]))
     return result(total, terminal, images)
 
 
@@ -314,11 +371,11 @@ def scope_closure(layout, work_cap=None, round_cap=None, stop_above=None):
         if cap is not None and (type(cap) is not int or cap < 1):
             raise ValueError('positive optional caps required')
     root = (layout.width,)+(0,)*(layout.width-1)
-    tables = [{row} for row in scope_features(root, layout.scopes)]
+    tables = [{row} for row in scope_features(root, layout.scopes, layout.include_prefix_mass)]
     rounds, total_work = [], 0
     common = {'width': layout.width, 'base_bag_size': max(map(len, layout.base_bags)),
               'expanded_bag_size': max(map(len, layout.bags)),
-              'scope_count': len(layout.scopes)}
+              'scope_count': len(layout.scopes), 'include_prefix_mass': layout.include_prefix_mass}
     while round_cap is None or len(rounds) < round_cap:
         remaining = None if work_cap is None else work_cap-total_work
         if remaining is not None and remaining < 1:
