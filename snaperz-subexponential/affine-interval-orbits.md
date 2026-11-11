@@ -6,9 +6,9 @@ or the sum on a specified orbit, in polynomial work in the pairing count,
 weight-description size, coefficient bit lengths and binary interval
 length. It never enumerates the interval or an orbit.
 
-This supplies the weight operation needed by the new six-cell return
-section. The interval compiler and its integration remain separate work;
-the present theorem does not itself give a growing-width Snaperz counter.
+This supplies the weight operation used by the completed
+[six-cell interval counter](six-cell-interval-counter.md). The present
+theorem does not itself give a growing-width Snaperz counter.
 
 Implementation: [affine_interval_orbits.py](affine_interval_orbits.py).
 

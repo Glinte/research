@@ -168,3 +168,27 @@ the current regression command has twenty passing tests:
 python -m unittest test_six_interval_counter test_affine_interval_orbits \
     test_six_cell_returns test_five_cell_dynamics -q
 ```
+
+The [charged audit](six_interval_audit.py) and its
+[saved results](results/six-cell-interval-counter.json) additionally record:
+
+* All 18,564 states and 1,262 ordinary cycles through mass twelve,
+  independently replayed in 18,564 sweeps and 92,820 local gates.
+* All 43,415 compiled section points across masses 1--12, 24 and 31,
+  compared with the separately implemented arithmetic-return program.
+* A 1001-bit mass shell, with 13,212 charts, 18,719 return pieces and
+  32,226 endpoint/midpoint checks. Compilation uses 809,568 symbolic gate
+  nodes and 37,071 return nodes; every branch uses at most twelve explicit
+  head-one returns in this control (the proved bound remains thirteen).
+* The independent product formula with a 1002-bit section-return count,
+  obtained in 32 interval rounds after compilation. A coupled input has
+  a 1999-bit ordinary period and uses 86 rounds. Repeating that query from
+  its ordinary successor gives the same complete-cycle sums. This last
+  check is phase consistency, not an independent replay of the huge period.
+
+Nine source hashes and separate construction, counting and reference-work
+ledgers make the audit reproducible:
+
+```sh
+python six_interval_audit.py
+```

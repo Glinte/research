@@ -1,0 +1,329 @@
+{
+  "source_sha256": {
+    "affine_interval_orbits.py": "70837b5af0138ee27ecb9042e80d51ae19926fbef3364dea8e8284b7c4fedcd5",
+    "six_interval_counter.py": "bd9d6e8703b6c350cff168310d3c8490c54d7811889b43b2a49553e074f10bee",
+    "six_cell_returns.py": "181aa081ac0f14afa86a4974f43c854f0e89ee81c2b42e07f3ce76e771203630",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_dynamics.py": "b75fea67539e0da17227c64cc9dae61d4e8ca92fd6a774c3ade28e943273477d",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "six_interval_audit.py": "da43d41c661baf50d78505521026e7578e05c925bd2835b2bdd681f1b296311b"
+  },
+  "complete_shells": {
+    "maximum_mass": 12,
+    "totals": {
+      "states": 18564,
+      "cycles": 1262
+    },
+    "rows": [
+      {
+        "mass": 0,
+        "states": 1,
+        "cycles": 1,
+        "maximum_period": 1
+      },
+      {
+        "mass": 1,
+        "states": 6,
+        "cycles": 6,
+        "maximum_period": 1
+      },
+      {
+        "mass": 2,
+        "states": 21,
+        "cycles": 16,
+        "maximum_period": 2
+      },
+      {
+        "mass": 3,
+        "states": 56,
+        "cycles": 26,
+        "maximum_period": 5
+      },
+      {
+        "mass": 4,
+        "states": 126,
+        "cycles": 41,
+        "maximum_period": 6
+      },
+      {
+        "mass": 5,
+        "states": 252,
+        "cycles": 52,
+        "maximum_period": 13
+      },
+      {
+        "mass": 6,
+        "states": 462,
+        "cycles": 72,
+        "maximum_period": 17
+      },
+      {
+        "mass": 7,
+        "states": 792,
+        "cycles": 86,
+        "maximum_period": 37
+      },
+      {
+        "mass": 8,
+        "states": 1287,
+        "cycles": 119,
+        "maximum_period": 95
+      },
+      {
+        "mass": 9,
+        "states": 2002,
+        "cycles": 136,
+        "maximum_period": 73
+      },
+      {
+        "mass": 10,
+        "states": 3003,
+        "cycles": 188,
+        "maximum_period": 81
+      },
+      {
+        "mass": 11,
+        "states": 4368,
+        "cycles": 222,
+        "maximum_period": 326
+      },
+      {
+        "mass": 12,
+        "states": 6188,
+        "cycles": 297,
+        "maximum_period": 162
+      }
+    ],
+    "reference_work": {
+      "local_gates": 92820,
+      "ordinary_sweeps": 18564
+    },
+    "counter_work": {
+      "local_gates": 22014,
+      "injection_sweeps": 3025,
+      "omitted_injections": 2486,
+      "section_returns": 1596,
+      "ordinary_sweeps": 4617,
+      "stored_section_states": 1590,
+      "arithmetic_tail_additions": 822,
+      "input_pairings": 239728,
+      "selected_pairings": 10918,
+      "rounds": 6245,
+      "maximum_weight_pieces": 549,
+      "component_prunes": 6245,
+      "discarded_pairings": 4618,
+      "isometric_weight_transfers": 5774,
+      "truncations": 5775,
+      "static_contractions": 5878,
+      "clock_queries": 74,
+      "merger_checks": 1572,
+      "transmissions": 6056,
+      "residue_queries": 227,
+      "macro_search_steps": 26,
+      "periodic_weight_transfers": 1
+    }
+  },
+  "compiled_sections": {
+    "rows": [
+      {
+        "mass": 1,
+        "points": 0,
+        "charts": 0,
+        "pieces": 0
+      },
+      {
+        "mass": 2,
+        "points": 0,
+        "charts": 0,
+        "pieces": 0
+      },
+      {
+        "mass": 3,
+        "points": 2,
+        "charts": 2,
+        "pieces": 2
+      },
+      {
+        "mass": 4,
+        "points": 9,
+        "charts": 9,
+        "pieces": 9
+      },
+      {
+        "mass": 5,
+        "points": 25,
+        "charts": 25,
+        "pieces": 23
+      },
+      {
+        "mass": 6,
+        "points": 55,
+        "charts": 55,
+        "pieces": 51
+      },
+      {
+        "mass": 7,
+        "points": 105,
+        "charts": 105,
+        "pieces": 98
+      },
+      {
+        "mass": 8,
+        "points": 182,
+        "charts": 182,
+        "pieces": 169
+      },
+      {
+        "mass": 9,
+        "points": 294,
+        "charts": 294,
+        "pieces": 277
+      },
+      {
+        "mass": 10,
+        "points": 450,
+        "charts": 450,
+        "pieces": 427
+      },
+      {
+        "mass": 11,
+        "points": 660,
+        "charts": 660,
+        "pieces": 626
+      },
+      {
+        "mass": 12,
+        "points": 935,
+        "charts": 935,
+        "pieces": 885
+      },
+      {
+        "mass": 24,
+        "points": 13653,
+        "charts": 11256,
+        "pieces": 11181
+      },
+      {
+        "mass": 31,
+        "points": 27045,
+        "charts": 13212,
+        "pieces": 17081
+      }
+    ],
+    "construction_work": {
+      "compiled_charts": 27185,
+      "compiled_pieces": 30829,
+      "symbolic_return_nodes": 62751,
+      "maximum_explicit_returns": 8,
+      "symbolic_gate_nodes": 1169857,
+      "compiled_corridor_branches": 6
+    },
+    "arithmetic_reference_work": {
+      "ordinary_sweeps": 232464,
+      "local_gates": 1818071,
+      "section_returns": 54821,
+      "injection_sweeps": 177643,
+      "omitted_injections": 167327,
+      "arithmetic_tail_additions": 29029,
+      "corridor_jumps": 6,
+      "omitted_section_returns": 48
+    }
+  },
+  "binary_controls": {
+    "mass": 10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069401,
+    "mass_bits": 1001,
+    "section_points": 20637255774407508601466666444895634871412656673448577279366632480012961244666269719219000775990302227537473400392073607853104418202433968479706296408869455072377977534311468877920989689350126819256939754826767510818378818881010026318952837640144423173464124416024280214913987855762954569048458116701633665,
+    "charts": 13212,
+    "pieces": 18719,
+    "pairings": 16827,
+    "checked_piece_points": 32226,
+    "construction_work": {
+      "symbolic_return_nodes": 37071,
+      "maximum_explicit_returns": 12,
+      "symbolic_gate_nodes": 809568,
+      "compiled_corridor_branches": 16,
+      "compiled_charts": 13212,
+      "compiled_pieces": 18719
+    },
+    "reference_work": {
+      "ordinary_sweeps": 300127,
+      "local_gates": 2366944,
+      "section_returns": 66839,
+      "arithmetic_tail_additions": 43909,
+      "injection_sweeps": 233287,
+      "omitted_injections": 148307506320651259892471511040394850599804039988162906606289491254340288986202408714283587611880463723440378678518531052074152778992673186774462538211402973861258352571342181069213093608668278974732763835180316260247757649082066341786410293757652627800579930447659430142588009299903974138213763651748393302,
+      "corridor_jumps": 48,
+      "omitted_section_returns": 385743098587056235541433017661600651802105732213992098679750139813326378404977004097551416373650508925934082250319132857067372302849233055695444792689148692941644439893672315475158685782245361107606350557509673099408949885626355632129959582058774264924563073196715518035775473939494477926139404050497626
+    },
+    "independent_product": {
+      "answer": {
+        "period": 53575430359313366047421252453000090528070240585276680372187519418517552556246806124659918940784792906379733645877657341259357264284615702179922887873492874019672838874121154927105373025311855709389770910765232374917909706336993837795827719730385314572855982388432710838302149158263121934186028340346990,
+        "terminal_visits": 5,
+        "section_returns": 21430172143725346418968500981200036211228096234110672148875007767407021022498722449863967576313917162551893458351062936503742905713846280871969155149397149607869135549648461970842149210124742283755908364306092949967163882534797535118331087892154125829142392955373084335320859663305248773674411336138796,
+        "mode": "interval"
+      },
+      "work": {
+        "local_gates": 0,
+        "injection_sweeps": 0,
+        "omitted_injections": 0,
+        "input_pairings": 16827,
+        "selected_pairings": 27,
+        "rounds": 32,
+        "maximum_weight_pieces": 12378,
+        "component_prunes": 32,
+        "discarded_pairings": 0,
+        "static_contractions": 7,
+        "transmissions": 52,
+        "isometric_weight_transfers": 30,
+        "truncations": 31,
+        "merger_checks": 4,
+        "periodic_weight_transfers": 1
+      }
+    },
+    "coupled_phase_consistency": {
+      "answer": {
+        "period": 45925227810970180969313328047107279360892708083547808019105709473030650455694812554266379452660250796737838585559498510937884758434522213257037254246666127415651995658124912000275511659296017948571570796025394497912646185458555345578926810416186541588361998623264959523577851842249324659814465688788338802190247326919405499850371314270793413284221373052800801161249757734024790988413206605437120758087380816798328771441244643838214541160312177190050568409796380469498608348355953448081230308810708953399490662553175179483673570904908800247330789921512817042545793129948217361094916569732148289286543980,
+        "terminal_visits": 12858103286235207851381100588720021726736857740466403289325004660444212613499233469918380545788350297531136075010637761902245743428307768523181493089638289764721481329789077182505289526074845370253545018583655769980298329520878521070998652735292475497485435773223850601192515797983149264204646801683270,
+        "section_returns": 12858103286235207851381100588720021726736857740466403289325004660444212613499233469918380545788350297531136075010637761902245743428307768523181493089638289764721481329789077182505289526074845370253545018583655769980298329520878521070998652735292475497485435773223850601192515797983149264204646801683276,
+        "mode": "interval"
+      },
+      "work": {
+        "local_gates": 0,
+        "injection_sweeps": 0,
+        "omitted_injections": 0,
+        "input_pairings": 16827,
+        "selected_pairings": 184,
+        "rounds": 86,
+        "maximum_weight_pieces": 12376,
+        "component_prunes": 86,
+        "discarded_pairings": 106,
+        "static_contractions": 42,
+        "transmissions": 122,
+        "isometric_weight_transfers": 84,
+        "truncations": 85,
+        "periodic_weight_transfers": 1,
+        "merger_checks": 1
+      },
+      "shifted_work": {
+        "local_gates": 8,
+        "injection_sweeps": 2,
+        "omitted_injections": 0,
+        "input_pairings": 16827,
+        "selected_pairings": 184,
+        "rounds": 86,
+        "maximum_weight_pieces": 12377,
+        "component_prunes": 86,
+        "discarded_pairings": 106,
+        "static_contractions": 42,
+        "transmissions": 122,
+        "isometric_weight_transfers": 84,
+        "truncations": 85,
+        "periodic_weight_transfers": 1,
+        "merger_checks": 1
+      }
+    },
+    "limitation": "The huge coupled control checks phase consistency, not literal replay."
+  }
+}
