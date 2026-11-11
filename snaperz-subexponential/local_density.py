@@ -33,6 +33,68 @@ def nearest_charge(state, density):
     return sum(density(a, b) for a, b in zip(padded, padded[1:]))
 
 
+def compact_cycles(support, mass):
+    """All anchored mass-mass cycles that fit in support consecutive cells.
+
+    The sweep includes one extra zero cell. An orbit leaves this finite
+    graph as soon as that cell becomes positive. This is a finite census,
+    not a fast constructor for large support or mass.
+    """
+    if any(type(a) is not int or a < 1 for a in (support, mass)):
+        raise ValueError('positive support and mass required')
+    nodes = {x for x in bounded_words(support, mass)
+             if x[0] > 0 and sum(x) == mass}
+    following = {}
+    for state in nodes:
+        target = sweep(state+(0,))
+        if target[-1] == 0:
+            following[state] = target[:-1]
+    visited, cycles = set(), []
+    for state in sorted(nodes):
+        path, positions = [], {}
+        while state in following and state not in visited and state not in positions:
+            positions[state] = len(path)
+            path.append(state)
+            state = following[state]
+        if state in positions:
+            cycle = path[positions[state]:]
+            start = cycle.index(min(cycle))
+            cycles.append(tuple(cycle[start:]+cycle[:start]))
+        visited.update(path)
+    return tuple(sorted(cycles))
+
+
+def compact_charge(state, cycle):
+    """Spatial sum of the indicator of the supplied anchored cycle phases."""
+    patterns = set(cycle)
+    support = len(cycle[0])
+    return sum(count for pattern, count in profile(state, support).items()
+               if pattern in patterns)
+
+
+def extra_unit_witness(cycle):
+    """Find a Catalan violation of the zero-extended cycle density, if present.
+
+    Tests only adding one unit at or after the right edge. There is no
+    assertion that every compact cycle must have a witness of this form.
+    """
+    support, mass = len(cycle[0]), sum(cycle[0])
+    if support > mass:
+        return None
+    for phase in cycle:
+        for site in range(support, mass+1):
+            before = list(phase+(0,)*(mass+1-support))
+            before[site] += 1
+            before = tuple(before)
+            if any(sum(before[:i]) < i for i in range(1, len(before)+1)):
+                continue
+            after = sweep(before)
+            charges = (compact_charge(before, cycle), compact_charge(after, cycle))
+            if charges[0] != charges[1]:
+                return {'before': before, 'after': after, 'charges': charges}
+    return None
+
+
 def nearest_probes(cap):
     """A polynomial family of genuine Catalan transitions proving the theorem."""
     if type(cap) is not int or cap < 3:

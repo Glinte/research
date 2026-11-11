@@ -164,3 +164,80 @@ integrable cellular automata; for one rigorously integrable class see
 [Gombor and Pozsgay](https://arxiv.org/abs/2112.01854). No result from that
 paper is assumed for Snaperz, and the absence of nearest-neighbor charges
 does not prove nonintegrability.
+
+## 5. Exact invariants that disappear when the mass cutoff increases
+
+An incomplete finite rank can have a structural explanation, rather than
+being caused by too few sampled transitions. Let C be a full sweep cycle
+of mass M>=2, all of whose occupied cells fit in r consecutive positions.
+Anchor each phase at its leftmost positive coordinate and pad to length r.
+Define a support-r density by
+
+    h_C(w) = 1 if w is an anchored phase of C, and 0 otherwise.
+
+**Compact-cycle theorem.** Q_(h_C) is conserved on every finite word of
+total mass at most M, with no bound on the word's width or zero gaps.
+Different compact cycles give linearly independent charges, independently
+of total mass and gradients, over every field.
+
+For mass below M there is no matching window. At mass M, a matching
+window contains every occupied cell. Its first cell is positive, so its
+start must be the unique leftmost occupied position. Thus the charge is
+exactly the indicator of membership in a translated copy of C.
+
+The sweep on zero-padded finite words is bijective and preserves the
+leftmost occupied position. For completeness, every local gate is
+bijective: an output (a,b) has predecessor (0,b) if a=0, (1,a-1) if
+a>0,b=0, and (a+1,b-1) if a>0,b>0. Sweeping these inverses from right to
+left, starting one cell beyond the last occupied position, defines a
+finite inverse. Additional zero gates do nothing. Consequently no state
+outside a closed cycle can enter it. This proves conservation of the
+cycle indicator, including its zero values. To prove independence,
+evaluate a linear relation first on a single unit, and then on one phase
+of each distinct compact cycle. Gradients have zero spatial sum.
+
+This construction explains exactly the following finite-rank deficits:
+
+| Support r | Mass cutoff M | Compact-cycle periods | Extra charge dimensions |
+|---:|---:|---|---:|
+| 3 | 4 | 3 | 1 |
+| 4 | 6 | 4 | 1 |
+| 6 | 12 | 5, 6 | 2 |
+
+Representatives of these cycles are, respectively,
+
+    (1,2,1), (1,3,1,1),
+    (1,4,4,1,2,0), (1,5,1,3,1,1).
+
+For each row, independent F_2 transition rows give rank E-V-q, where q
+is the number of listed cycles. The theorem supplies V+q independent
+null vectors and hence the matching upper bound. Over F_2, Q and R this
+completely classifies densities conserved on all finite words of mass
+at most M: mass, gradients, and the listed compact-cycle indicators.
+This is a finite computation with an independently replayable rank
+certificate, not an all-support classification or an extrapolation.
+
+At each of the next cutoffs, M+1, the rank becomes E-V. **None of these
+extra charges can be extended to a conserved support-r density by
+choosing new values on the windows of mass M+1.** This is stronger than
+merely finding a failure of their zero extensions. Any such extension
+would be mass plus a gradient at the larger cutoff, and its restriction
+would have the same property at the smaller cutoff, a contradiction.
+These are statements on all finite words; the locality bridge in section
+4 explains the larger Catalan test domain needed to impose them using
+only Catalan transitions.
+
+The zero extensions already have genuine Catalan violations with just
+one extra unit. For example, the period-three density equals one before
+and zero after
+
+    (1,2,1,1,0) -> (3,0,2,0,0).
+
+Each of the other three densities has the same one-extra-unit failure;
+the implementation returns the explicit transitions. Thus a local
+density can be an exact invariant throughout a bounded training domain,
+even on arbitrary-width words, and still fail immediately above it.
+Training and testing only at fixed mass cutoffs can mistake a complete
+compact orbit for an extensible conservation law. Future discovery work
+should test extension across mass, not just more states at the same mass.
+This does not rule out useful fixed-width filters or other ML approaches.
