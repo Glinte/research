@@ -306,6 +306,19 @@ This closes the uniform additive-local-invariant route, including modular
 charges. Boundary-dependent, width-dependent, nonlocal, and canonical-only
 observables remain outside the theorem, as does the canonical counter itself.
 
+The [local-autonomy theorem](local-autonomy.md) strengthens this from
+conserved quantities to exact dynamical summaries. A uniform additive
+finite-range summary admitting Q(Ax)=F_n(Q(x)) on every Catalan domain is
+still just mass, even if F_n is nonlinear and chosen separately for each
+width. A separate sharp result concerns complete zero-padded window profiles
+at a single width: r<=n-2 has explicit conflicting successors, while
+r>=n-1 reconstructs the entire state. Thus an explicit autonomous table
+of complete profiles cannot reduce the Catalan state count. Six tests,
+9,006 independent formal identities, 1,176 collision checks, and 164,997
+profile reconstructions pass. Additional history, boundary information,
+width-dependent feature definitions, and canonical-only constructions
+remain outside these results.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

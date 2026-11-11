@@ -32,6 +32,12 @@ or nonlocal functions, canonical-only conservation, equivariant quantities,
 or false-positive filters that need not be conserved on every cycle. Nor
 does it prove nonintegrability or a lower bound on the canonical period.
 
+The [autonomy follow-up](local-autonomy.md) now also settles summaries
+that change under a closed update: if the same uniform additive local
+summary satisfies Q(Ax)=F_n(Q(x)) on every C_n, even with arbitrary nonlinear
+F_n, it is still just mass. Changes depending on additional state or
+boundary information are not covered by that closed-update requirement.
+
 ## 1. Normalize the density
 
 The locality bridge proved in the preceding note converts all-width

@@ -8,7 +8,7 @@ A second theorem gives a sharp fixed-width statement for the COMPLETE
 local-window profile: at width n>=2 it admits an autonomous update exactly
 when its window length r is at least n-1. At that point the profile is
 injective and retains the entire Catalan state. Thus an explicit table of
-these profiles either fails to represent the dynamics or has C_n entries.
+these profiles either fails or needs one entry per Catalan state.
 
 Let G be an abelian group and let h be a single finite-range density,
 with h(0,...,0)=0, used at every position and every width. Write
@@ -226,9 +226,47 @@ Together with Section 3, this proves the sharp statement
        if and only if r>=n-1,          n>=2.              (8)
 
 Here r is positive; width one is the trivial one-state exception. In the
-admitted range the summary has exactly C_n distinct values. Thus compiling
+admitted range the summary has exactly binom(2n,n)/(n+1) distinct values. Thus compiling
 an explicit autonomous transition table for complete local profiles costs
 exponentially many entries. This is not a lower bound on sparse profile
 storage, implicit updates, arbitrary coarsenings of the profile, or a
 canonical-only counter. The same state-count distinction applies to the
 original Catalan representation itself.
+
+## 5. Verification and interpretation
+
+Six focused tests pass. The [independent audit](results/local-autonomy.json)
+rebuilds 9,006 operator-valued coefficient identities from its own window
+enumeration and the scalar sweep, using 158,148 verification gates. It
+checks 5,544 separate before/after Catalan-embedding identities and 3,200
+separated-word additivity identities. These are formal profile equalities,
+so they hold for every assignment of density values.
+
+The finite-factor lemma is additionally checked on all 31,287 combinations
+of a permutation on at most five elements and a three-valued summary.
+All 3,855 autonomous cases induce bijections on their images. This is a
+small implementation control; surjectivity on a finite image proves the
+general lemma.
+
+The collision formulas are independently replayed for all 1,176 pairs
+3<=n<=50, 1<=r<=n-2, and for n=10,000,r=17. The small checks use 80,752
+scalar gates, and the large check uses 20,000, including the appended
+zero gate in the verifier. Every claimed distinguishing window changes
+its relative multiplicity by exactly one.
+
+The profile decoder is checked on all 82,499 Catalan states through width
+eleven, using independently constructed profiles of lengths n-1 and n
+(length one at n=1). It makes 164,997 exact reconstructions; 6,908 profiles
+have the two-candidate form in the proof. A width-two sum-of-squares control
+alternates between values four and two, illustrating why Section 2 needs
+the all-width hypothesis and Section 3 has the threshold n>=r+2.
+
+Run `python -m unittest test_local_autonomy` and
+`python local_autonomy_audit.py` to reproduce these checks. Source hashes
+and the concrete collision inputs accompany the audit.
+
+These results settle an exact local-summary interface, not the main
+canonical counting objective. In particular a construction that carries
+additional boundary data or history is a different interface whose update
+cost still has to be established. The prefix identities used here do not
+themselves construct the long return clocks from the earlier reduction work.

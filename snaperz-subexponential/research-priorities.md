@@ -715,6 +715,48 @@ charge must pull back to a multiple of mass on the image. Nonlocal,
 boundary-dependent, width-dependent, canonical-only, and nonconserved
 quantities remain possible; the canonical counting objective is unchanged.
 
+## Completed extension: nonlinear autonomy and a sharp profile threshold
+
+The [autonomy theorem](local-autonomy.md) closes a larger learned-summary
+interface. If one uniform additive finite-range summary Q admits an exact
+update Q(A_n x)=F_n(Q(x)) on every C_n, then Q is a multiple of mass.
+The maps F_n may be arbitrary nonlinear functions and may depend on n.
+Thus the new result does not assume conservation, a linear latent update,
+or a small output dimension.
+
+Two new ingredients establish this. First, the prefix transfer works
+with a formal additive automorphism T: each transfer multiplies the
+remaining difference by T, and injectivity kills it after at most r-1
+steps. Second, autonomy on the finite Catalan domains induces a bijection
+on each summary image. The separated Catalan embedding makes the update
+well-defined on equal-mass finite words. Separated concatenation forces
+that update to be additive, and group completion supplies T. This proves
+the nonlinear statement without assuming the update was linear initially.
+
+The complete zero-padded r-window profile also has a sharp fixed-width classification.
+For every n>=r+2, moving one singleton between positions r and r+1 behind
+a head of n-1 gives identical input profiles and different output profiles.
+At r=n-1, maximum-mass windows give at most two candidate states, and the
+Catalan inequalities prove only one can have the profile. Larger windows
+contain the entire occupied word. Hence full profiles are autonomous
+exactly when they retain all Catalan states; an explicit table remains
+exponential. Sparse storage and implicit updates are different cost models.
+
+Six tests and independent audits check 9,006 formal twisted identities,
+the separation and finite-factor lemmas, 1,176 explicit collisions, and
+164,997 reconstructions of all Catalan states through width eleven.
+Keep the distinction between the two theorems: the summary result uses
+one common density across widths, whereas the complete-profile collision
+is already a fixed-width obstruction. Neither excludes an arbitrary
+nonlinear coarsening of a profile or a canonical-only summary.
+
+This completes the autonomous additive-local-summary detour. Enlarging
+its window or changing its nonlinear predictor is not a new counting
+construction under these assumptions. The earlier weighted return clocks
+remain unresolved; further work needs additional boundary or history
+information, nonlocal structure, or a direct aggregate constructor with
+its actual construction cost included.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do
