@@ -9,16 +9,20 @@ from collections import Counter
 from arithmetic_return_family import (CANONICAL_FAMILIES, decode_canonical,
                                      inverse_sweep, tail_power)
 from crossing_duality import catalan, retiming_word
+from binary_mass_retiming import retiming_word_fast
 from snaperz import sweep
 
 
-def tail_reflection(state, work=None):
+def tail_reflection(state, work=None, *, retiming_method='diagonal'):
     """B(a,z)=(a,D(z)); preserves C_n and the head."""
     x = catalan(state)
-    return (x[0],) + retiming_word(x[1:], work)
+    if retiming_method not in ('diagonal', 'creation'):
+        raise ValueError('retiming method must be diagonal or creation')
+    transform = retiming_word if retiming_method == 'diagonal' else retiming_word_fast
+    return (x[0],) + transform(x[1:], work)
 
 
-def family_reflection(state, d, work=None):
+def family_reflection(state, d, work=None, *, retiming_method='diagonal'):
     """C_d=P^d B, an involution reversing every F_(d,q).
 
     The integer d may be negative. Its power costs |d| literal tail
@@ -26,7 +30,7 @@ def family_reflection(state, d, work=None):
     """
     if type(d) is not int:
         raise ValueError('integer tail exponent required')
-    x = tail_reflection(state, work)
+    x = tail_reflection(state, work, retiming_method=retiming_method)
     tail = x[1:]
     if len(tail) > 1:
         action = sweep if d >= 0 else inverse_sweep
@@ -54,7 +58,7 @@ def normalize_section(state, removed, work=None):
     return tail_power((x[0] - removed,) + x[removed + 1:], removed, work)
 
 
-def half_lap_count(width, removed=16, max_steps=100000):
+def half_lap_count(width, removed=16, max_steps=100000, *, retiming_method='diagonal'):
     """Exact canonical period and pulses from a reflection-fixed endpoint/edge.
 
     The returned completed certificate includes a short inverse midpoint
@@ -62,7 +66,8 @@ def half_lap_count(width, removed=16, max_steps=100000):
     """
     if (type(width) is not int or type(removed) is not int
             or removed not in CANONICAL_FAMILIES or width <= removed
-            or type(max_steps) is not int or max_steps < 1):
+            or type(max_steps) is not int or max_steps < 1
+            or retiming_method not in ('diagonal', 'creation')):
         raise ValueError('certified prefix, larger width and positive step cap required')
     family = CANONICAL_FAMILIES[removed]
     size = width - removed
@@ -72,7 +77,7 @@ def half_lap_count(width, removed=16, max_steps=100000):
     for steps in range(1, max_steps + 1):
         y, duration = family.step(x, forward)
         elapsed += duration
-        cy = family_reflection(y, family.d, reflection)
+        cy = family_reflection(y, family.d, reflection, retiming_method=retiming_method)
         if cy == x:
             family_period = 2 * steps - 1
             period = 2 * elapsed - (size + family.constant)
@@ -99,6 +104,7 @@ def half_lap_count(width, removed=16, max_steps=100000):
         readout['gate_evaluations'] += rewind * (width - 1)
         epsilon = midpoint[-1]
     total_gates = (forward['gate_evaluations'] + reflection['inverse_gates']
+                   + reflection['retiming_gate_evaluations']
                    + reflection['reflection_tail_gates'] + readout['gate_evaluations'])
     return dict(status='complete', width=width, removed=removed,
                 family=[family.d, family.q], dimension=size,
