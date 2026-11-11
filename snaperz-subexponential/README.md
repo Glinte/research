@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [binary embedding theorem](binary-sweep-transducer.md) gives an
+The newest [eroding-prefix invariant](eroding-prefix-invariant.md) keeps
+the eventual surviving width when each sweep removes a terminal one.
+Balanced-prefix coupling proves that this width is invariant under the
+ordinary closed sweep and is zero on every canonical phase. It supplies
+new information inside the old joint color domain and on F_(31,435): at
+residual width nine the root fiber shrinks from 4862 to 3997 states.
+The root's erasure time is a proved period lower bound. Membership still
+uses trajectory enumeration, and a constructive exponential family shows
+that enumerating the refined domain cannot yield a subexponential counter.
+
+The preceding [binary embedding theorem](binary-sweep-transducer.md) gives an
 exact four-state sweep, then proves that every deterministic subsequential
 transducer for A_n^k on the promised Catalan domain needs at least 2^k
 states when n>=7k+2. The witnesses have one fixed width and allow arbitrary

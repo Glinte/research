@@ -21,6 +21,23 @@ Look for a conserved quantity whose level sets aid counting, or coordinates
 in which long-time updates compose cheaply. Charge the constructor and
 coordinate conversion; an easier supplied representation is insufficient.
 
+The [eroding-prefix invariant](eroding-prefix-invariant.md) is now a
+genuine new global invariant. Sweep and delete a terminal one; the eventual
+surviving width is preserved by the original sweep, by a balanced-prefix
+coupling and finite-permutation argument. Every canonical phase erodes
+completely. Its zero fiber further reduces the old joint root colors,
+and its pullback to F_(31,435) retains 3997 of 4862 states at residual
+width nine. This is more information than the preceding cubic search.
+
+The root erasure time H(R_n) satisfies H(R_n)<=p_n, and H(R_n)-n+1 is
+nondecreasing. No exponential growth theorem follows from the finite
+samples. A compact representation of erasure/deletion-time data is worth
+investigating, but the current classifier enumerates trajectories. Also,
+an explicit two-branch construction gives at least 2^floor((n-4)/2)
+erodible states inside chi=eta=0. Do not turn this invariant into another
+whole-domain enumeration counter. Seek a constructive symbolic rule,
+additional root-specific information, or a useful asymptotic bound.
+
 The [ordered-product theorem](ordered-product-invariants.md) now covers
 arbitrary groups, extending the preceding abelian result. A full conserved
 product on the prefix-sum graph or minimal root-color graph is constant
