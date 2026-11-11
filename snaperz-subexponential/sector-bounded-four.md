@@ -138,8 +138,8 @@ boundary profile is therefore one of the initial ten.
 Inductively suppose coordinates through j-1 have been forced and the
 boundary at j has a profile in the closed set. The actual next three
 cells follow the corresponding local graph. Adding the clock modulo
-twelve makes their trajectory a closed walk of length dividing a
-multiple of lcm(p,12), where p is the still-unknown full period. This
+twelve gives a closed walk over lcm(p,12) sweeps, where p is the
+still-unknown full period. This
 does not assume that p divides twelve. The recurrent-path test forces
 coordinate j to repeat after twelve steps and gives a certified profile
 at j+1. Closure supplies the next induction step.
@@ -212,20 +212,49 @@ the underlying four-cycle buffer.
 
 ## 7. Verification, scope and next question
 
-The certificate is separately checked using flux-balance transition
-equations and graph reachability, rather than relying only on the
-generator's gate updates and component algorithm. A fresh finite-domain
-audit and saved certificate record their construction and validation
-work. Exploratory scans are kept separate from those fresh totals.
+The [independent verifier](sector_bounded_four_audit.py) checks the
+[saved certificate](results/sector-four-certificate.json) using
+flux-balance transition equations and bitset transitive closure. It
+does not call the generator's gate-update, component or profile-export
+routines. All 112 profiles pass, including every allowed successor
+trace and the reachability of every declared profile from a head trace.
+Across head and continuation graphs it checks 31,338 vertices, 19,171
+edges and 63,384 path-label conditions.
+
+The [fresh audit](results/sector-bounded-four.json) independently builds
+the partial A^2 graph on every capped S_0 state through width eighteen.
+Its complete cycles are precisely the permanently capped states. All
+97,359 inputs agree with the twelve-sweep recognizer; 3,977 are accepted.
+At width eighteen there are 236 primitive four-cycles, nine six-cycles
+and 359 twelve-cycles. This census supports the implementation; the
+local certificate and spatial induction prove the all-width statement.
+
+Additional controls check the 625 Dyck paths of sizes one through seven
+and a 12,000-cell background at duration 10^100+7. The latter constructs
+its primitive cycle in four sweeps, or 47,996 gates, and returns zero
+terminal visits. Six focused tests pass. To reproduce the saved audit
+and the tests, run from this directory:
+
+```sh
+python sector_bounded_four_audit.py
+python -m unittest test_sector_bounded_four
+```
+
+The audit records source hashes and charges certificate verification,
+census construction, recognizer work and literal controls separately.
+Exploratory scans through width twenty-two preceded these fresh totals
+and are explicitly excluded from them.
 
 Both promises are necessary. Outside the sectors, cap-four waves have
 unbounded periods. Raising the cap to five already permits the native
 period-thirty cycle through (1,1,3,1,0,2,0,2,0,0), and a native
-period-sixty cycle at width twelve. These examples disprove this same
+period-sixty cycle at width twelve. Both first reach occupancy five at
+time eighteen, yet the recognizer correctly rejects them at time twelve
+because they have not returned. These examples disprove this same
 period-twelve bound at cap five; they do not prove that cap-five periods
 are unbounded.
 
-The native cap-four detour is complete once the finite certificate and
-its independent audit are checked. It supplies a uniform recognizer,
+The native cap-four detour is complete, with the finite certificate and
+its independent audit checked. It supplies a uniform recognizer,
 exact powers, and a precise restriction on the next background search.
 The original subexponential canonical counting objective remains open.

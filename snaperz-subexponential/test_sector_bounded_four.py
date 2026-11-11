@@ -2,7 +2,7 @@ import unittest
 
 from bounded_four_wave import wave_state
 from local_score_obstruction import sector
-from sector_bounded_four import recognize, advance
+from sector_bounded_four import recognize, advance, dyck_background
 from sector_four_certificate import build_certificate
 from snaperz import states, sweep
 
@@ -58,6 +58,10 @@ class SectorBoundedFourTests(unittest.TestCase):
         # This native cap-five cycle has period thirty.
         cap_five = (1, 1, 3, 1, 0, 2, 0, 2, 0, 0)
         self.assertIsNone(recognize(cap_five))
+        current = cap_five
+        for elapsed in range(19):
+            self.assertEqual(max(current) > 4, elapsed == 18)
+            current = sweep(current)
         # Outside the sector, cap-four waves have unbounded periods.
         self.assertIsNone(recognize(wave_state(101)))
         with self.assertRaises(ValueError):
@@ -82,6 +86,9 @@ class SectorBoundedFourTests(unittest.TestCase):
         for duration in (-1, True, 1.5):
             with self.assertRaises(ValueError):
                 advance((1, 1), duration)
+        for path in ((), (-1, 1), (1,), (True, -1), (1, 0, -1)):
+            with self.assertRaises(ValueError):
+                dyck_background(path)
 
 
 if __name__ == '__main__':

@@ -215,6 +215,35 @@ developing its long-time rules. Do not enlarge this solved packet
 catalogue or treat a supplied arrival schedule as a free prefix clock.
 The general counting objective remains open.
 
+## Completed native detour: cap-four even-sector periods
+
+The [cap-four sector theorem](sector-bounded-four.md) proves A^12 x=x
+for every even-sector state whose full ordinary orbit stays capped at
+four. The only primitive periods are 2, 4, 6 and 12, and all occur.
+A four-cell head calculation forces the first three coordinates; a
+three-cell continuation propagates that constraint through a closed
+set of 112 boundary profiles. Every recurrent local path is checked,
+without assuming the unknown physical period. This is an all-width
+computer-assisted proof, independently verified using flux equations
+and transitive closure.
+
+The resulting recognizer and exact-power counter use at most twelve
+physical sweeps and O(n) coordinate work. A fresh partial-graph census
+checks all 97,359 capped aligned inputs through width eighteen; six
+tests and a 12,000-cell arbitrary-time control pass. An injective Dyck
+encoding gives at least C_m native primitive four-cycles at width 12m
+and unbounded prefix height. It uses the previously known surplus-one
+four-cycle buffer, rather than claiming that buffer as new.
+
+This detour is complete. No even canonical cycle at width above four
+is in the class, because its root has occupancy n. Keep the recognizer
+as a tool; a larger cap-four catalogue is unnecessary. Native periods
+thirty and sixty already occur at cap five, but no unbounded-period
+family at that cap has been proved. A useful continuation is to explain
+that transition, then seek an exact native interaction or return rule.
+Neither the current theorem nor the counterexamples solve the original
+canonical counting objective.
+
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 
 The user's algorithmic direction is to pause the main filter/automaton search

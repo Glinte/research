@@ -93,6 +93,20 @@ schedule cannot give all-width coverage through this represented
 family. Keep the identities, but require a sector-compatible state
 family for the next counting construction.
 
+The [cap-four sector theorem](sector-bounded-four.md) now classifies
+the possible periods in one such native domain: every even-sector cycle
+whose occupancies stay at most four has primitive period 2, 4, 6 or 12.
+An exhaustive local certificate closes on 112 boundary profiles and
+propagates twelve-periodicity to arbitrary width. A separate verifier
+uses flux equations and transitive closure; six tests and a fresh census
+of 97,359 capped aligned states through width eighteen also pass.
+Recognition and exact arbitrary-time powers take at most twelve sweeps.
+A Dyck-path construction supplies at least C_m distinct native four-cycles
+at width 12m, despite the uniform period bound. This completes a structural
+detour: even canonical roots above width four are outside the class.
+Cap five already has periods thirty and sixty, so it is the next
+occupancy threshold for investigating native growing-period families.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

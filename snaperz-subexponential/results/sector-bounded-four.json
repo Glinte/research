@@ -1,0 +1,269 @@
+{
+  "scope": "All-width computer-assisted cap-four sector theorem; not a canonical counter",
+  "certificate_verification": {
+    "status": "verified",
+    "profiles": 112,
+    "graph_totals": {
+      "vertices": 31338,
+      "edges": 19171,
+      "cyclic_components": 258,
+      "recurrent_vertices": 5282,
+      "path_label_checks": 63384,
+      "phase_zero_traces": 156
+    },
+    "independent_verifier_work": {
+      "neighbour_trials": 156690,
+      "flux_gate_checks": 215568,
+      "reachability_row_tests": 8765184,
+      "reachability_row_unions": 149684,
+      "path_relation_unions": 116410
+    }
+  },
+  "finite_census": [
+    {
+      "width": 2,
+      "capped_aligned_inputs": 1,
+      "accepted_aligned_states": 1,
+      "primitive_cycle_counts": {
+        "2": 1
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 2,
+        "reference_gates": 2
+      },
+      "recognizer_work": {
+        "input_cells": 2,
+        "sweeps": 2,
+        "gates": 2
+      }
+    },
+    {
+      "width": 4,
+      "capped_aligned_inputs": 3,
+      "accepted_aligned_states": 3,
+      "primitive_cycle_counts": {
+        "6": 1
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 6,
+        "reference_gates": 18
+      },
+      "recognizer_work": {
+        "input_cells": 12,
+        "sweeps": 18,
+        "gates": 54
+      }
+    },
+    {
+      "width": 6,
+      "capped_aligned_inputs": 10,
+      "accepted_aligned_states": 5,
+      "primitive_cycle_counts": {
+        "4": 1,
+        "6": 1
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 20,
+        "reference_gates": 100
+      },
+      "recognizer_work": {
+        "input_cells": 60,
+        "sweeps": 56,
+        "gates": 280
+      }
+    },
+    {
+      "width": 8,
+      "capped_aligned_inputs": 39,
+      "accepted_aligned_states": 15,
+      "primitive_cycle_counts": {
+        "4": 3,
+        "6": 1,
+        "12": 1
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 77,
+        "reference_gates": 539
+      },
+      "recognizer_work": {
+        "input_cells": 312,
+        "sweeps": 236,
+        "gates": 1652
+      }
+    },
+    {
+      "width": 10,
+      "capped_aligned_inputs": 164,
+      "accepted_aligned_states": 37,
+      "primitive_cycle_counts": {
+        "4": 5,
+        "6": 3,
+        "12": 3
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 319,
+        "reference_gates": 2871
+      },
+      "recognizer_work": {
+        "input_cells": 1640,
+        "sweeps": 981,
+        "gates": 8829
+      }
+    },
+    {
+      "width": 12,
+      "capped_aligned_inputs": 728,
+      "accepted_aligned_states": 99,
+      "primitive_cycle_counts": {
+        "4": 12,
+        "6": 3,
+        "12": 11
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 1393,
+        "reference_gates": 15323
+      },
+      "recognizer_work": {
+        "input_cells": 8736,
+        "sweeps": 4054,
+        "gates": 44594
+      }
+    },
+    {
+      "width": 14,
+      "capped_aligned_inputs": 3356,
+      "accepted_aligned_states": 289,
+      "primitive_cycle_counts": {
+        "4": 35,
+        "6": 3,
+        "12": 35
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 6314,
+        "reference_gates": 82082
+      },
+      "recognizer_work": {
+        "input_cells": 46984,
+        "sweeps": 16910,
+        "gates": 219830
+      }
+    },
+    {
+      "width": 16,
+      "capped_aligned_inputs": 15915,
+      "accepted_aligned_states": 875,
+      "primitive_cycle_counts": {
+        "4": 91,
+        "6": 9,
+        "12": 111
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 29437,
+        "reference_gates": 441555
+      },
+      "recognizer_work": {
+        "input_cells": 254640,
+        "sweeps": 73021,
+        "gates": 1095315
+      }
+    },
+    {
+      "width": 18,
+      "capped_aligned_inputs": 77143,
+      "accepted_aligned_states": 2653,
+      "primitive_cycle_counts": {
+        "4": 236,
+        "6": 9,
+        "12": 359
+      },
+      "partial_graph_work": {
+        "reference_sweeps": 140287,
+        "reference_gates": 2384879
+      },
+      "recognizer_work": {
+        "input_cells": 1388574,
+        "sweeps": 324260,
+        "gates": 5512420
+      }
+    }
+  ],
+  "background_controls": {
+    "small_dyck_family": {
+      "source_sweeps": 2500,
+      "source_gates": 193388,
+      "distinct_four_cycles": 625
+    },
+    "large_width": 12000,
+    "duration": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007,
+    "large_construction": {
+      "input_cells": 12000,
+      "sweeps": 4,
+      "gates": 47996
+    },
+    "large_validation_sweeps": 3,
+    "large_validation_gates": 35997
+  },
+  "cap_five_controls": [
+    {
+      "initial": [
+        1,
+        1,
+        3,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "period": 30,
+      "first_occupancy_five": 18,
+      "source_sweeps": 30,
+      "source_gates": 270,
+      "recognizer_work": {
+        "input_cells": 10,
+        "sweeps": 12,
+        "gates": 108
+      }
+    },
+    {
+      "initial": [
+        1,
+        1,
+        3,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "period": 60,
+      "first_occupancy_five": 18,
+      "source_sweeps": 60,
+      "source_gates": 660,
+      "recognizer_work": {
+        "input_cells": 12,
+        "sweeps": 12,
+        "gates": 132
+      }
+    }
+  ],
+  "preliminary_work": "Exploratory sector censuses through width 22 and local-graph probes preceded this fresh audit; those costs are not included below.",
+  "certificate_sha256": "e95f014f9d5842c6887c529d0deb5f3f6e38f6c76b281b74e94ac73d74278ce4",
+  "source_sha256": {
+    "sector_four_certificate.py": "8025165e2d41ffc0e69ba2303591f22ad49d2a6273cf0d0c40c5ea9edf7940ac",
+    "sector_bounded_four.py": "3caf9685cd945e291ca8ebb904a19d9a36f798088e79dea93401b7dac05e9122",
+    "sector_bounded_four_audit.py": "9a9f8aebcf7a30aec2d711af256c79f84661ed5ba56a072f12cf8710dfed1eac",
+    "test_sector_bounded_four.py": "41ab97f1f1d57b63aad52095a4820711fa83c5a51b4a16e6559d8b91405f3695",
+    "sector-bounded-four.md": "2a892e6d87793cff08e4d1fdfb6785c3cce9d8f4be75639b44dd326784473be6",
+    "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}
