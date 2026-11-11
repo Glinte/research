@@ -192,6 +192,48 @@ useful construction is an arithmetic transfer for these unfinished
 branches, followed by a new closure check; increasing the operation
 cap alone would not explain their unbounded repetitions.
 
+## 6. A proved transfer extension for the next integration
+
+After the counter audit, the failed branches suggested that the existing
+three-unit transfer's last-coordinate guard was unnecessarily strong.
+The following larger domain has now been certified:
+
+    (1,1,u,2,2,A,C) -> (1,1,u+3,2,2,A-3,C),
+    u>=7, A>=10, C>=0.
+
+The passage takes exactly sixteen positive head-one returns, has ordinary
+clock 2M+21 and terminal-one count fifteen, and avoids Q throughout.
+Previously C>=12 was required. The certificate is reproducible with the
+existing exact unbounded-domain verifier:
+
+```python
+from seven_boundary_certificate import certify
+
+proof = certify(dict(
+    kind='three-C>=0',
+    box=((1,1), (7,None), (2,2), (2,2), (10,None), (0,None)),
+    steps=16,
+    target=((-1,1), (1,3), (-1,2), (-1,2), (4,-3), (5,0)),
+    clock=(2,2,2,2,2,2,23), visits=15,
+    starts_on_boundary=False,
+))
+```
+
+It checks eighteen final boxes and 94 symbolic pre-states. Separately,
+all 63 ordinary controls with u in {7,8,11}, A in {10,11,12}, and
+C in {0,1,2,3,6,11,12} verify the endpoint, clock, fifteen observations,
+sixteen head-one arrivals and Q avoidance, using 5187 sweeps / 31122
+local gates.
+
+A temporary compiler probe replacing only that guard completes the
+positive first Q return for every b>=18 in both Q(b,3,6) and Q(b,3,10).
+Each family has twelve residue rules modulo twelve; the probes check
+847 and 890 symbolic pre-states, respectively. The production counter
+and audit above still use the old guard. Integrating this proved
+extension, refreshing the independent controls, and checking the newly
+reachable corner paths is the next concrete task. No broader corner
+coverage is inferred from the two probe families.
+
 ```python
 from seven_boundary_corner_counter import count
 

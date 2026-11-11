@@ -393,6 +393,18 @@ for the next arithmetic-transfer search. Do not enlarge the cap as a
 substitute for summing the repetitions. Complete seven-cell coverage
 and the growing-width canonical objective remain unachieved.
 
+The next transfer has now been proved, but is not integrated yet:
+the sixteen-return identity on (1,1,u,2,2,A,C) extends from C>=12 to
+C>=0, retaining u>=7, A>=10, the endpoint shift (u+3,A-3), clock
+2M+21 and fifteen terminal-one visits. Its unbounded certificate checks
+eighteen final boxes / 94 pre-states; 63 independent ordinary controls
+use 5187 sweeps. A temporary compiler probe changing only this guard
+completes all twelve b-residue classes of Q(b,3,6) and Q(b,3,10), b>=18,
+with 847 and 890 pre-states. Integrate that certificate into the native
+and numerical engines next, preserve or explicitly version the old
+guard for comparison, then rerun the affected audits and corner closure.
+The exact verifier invocation is in the corner-continuation document.
+
 ## Constructive continuation: lowering the stopping threshold to eighteen
 
 The [threshold extension](seven-boundary-threshold.md) proves the same
