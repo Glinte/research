@@ -149,3 +149,26 @@ These identities give exact global checks for induced-map calculations
 and connect the return-clock family to the old tree-contraction theorem.
 They do not select a component: many cycles can contribute the same
 aggregate bits. The canonical period and its pulse count remain open.
+
+## 6. Verification
+
+Six dedicated tests compare the formulas with complete signed-parameter
+family permutations, literal leading-one returns, the independent
+reflection census, width-one and width-two exceptions, and supplied
+binary widths near 2^10000. The
+[audit](family_cycle_parity_audit.py) records
+[130 complete permutations](results/family-cycle-parity.json) through
+width ten, with 308269 state visits and exact cycle-weight sums. Its
+parameters include all five canonical families, negative values, and
+large binary values. The finite audit composes explicitly constructed
+permutation tables; that construction is recorded and is not part of the
+binary-width formula.
+
+The independent algebraic fixed-point arrays verify congruence (11) in
+1600 parameter/width cases through width 400. All seven source hashes
+match. Run from this project directory:
+
+```sh
+python -m unittest test_family_cycle_parity test_gate_contraction_sign -q
+python family_cycle_parity_audit.py
+```

@@ -1,0 +1,2496 @@
+{
+  "fixed_count_congruence_cases": 1600,
+  "fixed_count_max_width": 400,
+  "rows": [
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 0,
+      "states": 1,
+      "total_weight": 1,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 0
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 1,
+      "total_weight": 2,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 0
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 1,
+      "total_weight": 2,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 1,
+      "total_weight": 3,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 1,
+      "total_weight": 5,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 0
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 1,
+      "total_weight": 6,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 5,
+      "states": 1,
+      "total_weight": 13,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 15,
+      "states": 1,
+      "total_weight": 31,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 435,
+      "states": 1,
+      "total_weight": 467,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 0
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 3,
+      "states": 1,
+      "total_weight": 2,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 0
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 1,
+      "total_weight": 2,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -1,
+      "states": 1,
+      "total_weight": -1,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -2305843009213693953,
+      "states": 1,
+      "total_weight": -2304717109306851327,
+      "width": 1
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 1
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 2,
+      "total_weight": 3,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 2,
+      "total_weight": 5,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 1
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 2,
+      "total_weight": 5,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 2,
+      "total_weight": 7,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 2,
+      "total_weight": 11,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 1
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 2,
+      "total_weight": 13,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 5,
+      "states": 2,
+      "total_weight": 27,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 15,
+      "states": 2,
+      "total_weight": 63,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 435,
+      "states": 2,
+      "total_weight": 935,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 3,
+      "states": 2,
+      "total_weight": 5,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 1,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 1
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 2,
+      "total_weight": 5,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -1,
+      "states": 2,
+      "total_weight": -1,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 0,
+        "odd_weight_cycles": 1
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -2305843009213693953,
+      "states": 2,
+      "total_weight": -4609434218613702653,
+      "width": 2
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 1
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 5,
+      "total_weight": 9,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 2
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 5,
+      "total_weight": 14,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 2
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 5,
+      "total_weight": 14,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 3
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 5,
+      "total_weight": 19,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 3
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 5,
+      "total_weight": 29,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 2
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 5,
+      "total_weight": 34,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 1
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 5,
+      "states": 5,
+      "total_weight": 69,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 1
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 15,
+      "states": 5,
+      "total_weight": 159,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 1
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 435,
+      "states": 5,
+      "total_weight": 2339,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 2,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 0
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 3,
+      "states": 5,
+      "total_weight": 14,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 2
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 5,
+      "total_weight": 14,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 1
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -1,
+      "states": 5,
+      "total_weight": -1,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 3,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 1
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -2305843009213693953,
+      "states": 5,
+      "total_weight": -11523585546534256631,
+      "width": 3
+    },
+    {
+      "counts": {
+        "all_cycles": 4,
+        "even_step_cycles": 2,
+        "odd_weight_cycles": 2
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 14,
+      "total_weight": 28,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 5,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 2
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 14,
+      "total_weight": 42,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 6,
+        "even_step_cycles": 4,
+        "odd_weight_cycles": 6
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 14,
+      "total_weight": 42,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 7,
+        "even_step_cycles": 3,
+        "odd_weight_cycles": 4
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 14,
+      "total_weight": 56,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 7,
+        "even_step_cycles": 3,
+        "odd_weight_cycles": 2
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 14,
+      "total_weight": 84,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 6,
+        "even_step_cycles": 4,
+        "odd_weight_cycles": 4
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 14,
+      "total_weight": 98,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 7,
+        "even_step_cycles": 3,
+        "odd_weight_cycles": 4
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 5,
+      "states": 14,
+      "total_weight": 196,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 7,
+        "even_step_cycles": 3,
+        "odd_weight_cycles": 2
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 15,
+      "states": 14,
+      "total_weight": 448,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 7,
+        "even_step_cycles": 3,
+        "odd_weight_cycles": 2
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 435,
+      "states": 14,
+      "total_weight": 6552,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 5,
+        "even_step_cycles": 1,
+        "odd_weight_cycles": 2
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 3,
+      "states": 14,
+      "total_weight": 42,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 6,
+        "even_step_cycles": 4,
+        "odd_weight_cycles": 2
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 14,
+      "total_weight": 42,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 7,
+        "even_step_cycles": 3,
+        "odd_weight_cycles": 4
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": -1,
+      "states": 14,
+      "total_weight": 0,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 7,
+        "even_step_cycles": 3,
+        "odd_weight_cycles": 2
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": -2305843009213693953,
+      "states": 14,
+      "total_weight": -32266039530295918564,
+      "width": 4
+    },
+    {
+      "counts": {
+        "all_cycles": 10,
+        "even_step_cycles": 4,
+        "odd_weight_cycles": 4
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 42,
+      "total_weight": 90,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 12,
+        "even_step_cycles": 4,
+        "odd_weight_cycles": 8
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 42,
+      "total_weight": 132,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 10,
+        "odd_weight_cycles": 6
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 42,
+      "total_weight": 132,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 12
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 42,
+      "total_weight": 174,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 8
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 42,
+      "total_weight": 258,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 10,
+        "odd_weight_cycles": 8
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 42,
+      "total_weight": 300,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 8
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 5,
+      "states": 42,
+      "total_weight": 594,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 6
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 15,
+      "states": 42,
+      "total_weight": 1350,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 4
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 435,
+      "states": 42,
+      "total_weight": 19662,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 10,
+        "even_step_cycles": 4,
+        "odd_weight_cycles": 8
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 3,
+      "states": 42,
+      "total_weight": 132,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 8
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 42,
+      "total_weight": 132,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 18,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 8
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -1,
+      "states": 42,
+      "total_weight": 6,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 14,
+        "even_step_cycles": 8,
+        "odd_weight_cycles": 2
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2305843009213693953,
+      "states": 42,
+      "total_weight": -96798118590887755686,
+      "width": 5
+    },
+    {
+      "counts": {
+        "all_cycles": 23,
+        "even_step_cycles": 13,
+        "odd_weight_cycles": 13
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 132,
+      "total_weight": 297,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 31,
+        "even_step_cycles": 9,
+        "odd_weight_cycles": 17
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 132,
+      "total_weight": 429,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 29,
+        "even_step_cycles": 21,
+        "odd_weight_cycles": 17
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 132,
+      "total_weight": 429,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 35,
+        "even_step_cycles": 19,
+        "odd_weight_cycles": 15
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 132,
+      "total_weight": 561,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 35,
+        "even_step_cycles": 21,
+        "odd_weight_cycles": 19
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 132,
+      "total_weight": 825,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 29,
+        "even_step_cycles": 21,
+        "odd_weight_cycles": 15
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 132,
+      "total_weight": 957,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 37,
+        "even_step_cycles": 17,
+        "odd_weight_cycles": 15
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 5,
+      "states": 132,
+      "total_weight": 1881,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 41,
+        "even_step_cycles": 19,
+        "odd_weight_cycles": 21
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 15,
+      "states": 132,
+      "total_weight": 4257,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 35,
+        "even_step_cycles": 21,
+        "odd_weight_cycles": 11
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 435,
+      "states": 132,
+      "total_weight": 61809,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 27,
+        "even_step_cycles": 7,
+        "odd_weight_cycles": 9
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 3,
+      "states": 132,
+      "total_weight": 429,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 31,
+        "even_step_cycles": 21,
+        "odd_weight_cycles": 17
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 132,
+      "total_weight": 429,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 45,
+        "even_step_cycles": 21,
+        "odd_weight_cycles": 19
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": -1,
+      "states": 132,
+      "total_weight": 33,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 39,
+        "even_step_cycles": 17,
+        "odd_weight_cycles": 13
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2305843009213693953,
+      "states": 132,
+      "total_weight": -304222658428504374999,
+      "width": 6
+    },
+    {
+      "counts": {
+        "all_cycles": 60,
+        "even_step_cycles": 29,
+        "odd_weight_cycles": 29
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": -1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 429,
+      "total_weight": 1001,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 64,
+        "even_step_cycles": 33,
+        "odd_weight_cycles": 30
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 429,
+      "total_weight": 1430,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 79,
+        "even_step_cycles": 54,
+        "odd_weight_cycles": 42
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 429,
+      "total_weight": 1430,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 81,
+        "even_step_cycles": 50,
+        "odd_weight_cycles": 45
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 429,
+      "total_weight": 1859,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 77,
+        "even_step_cycles": 48,
+        "odd_weight_cycles": 43
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 429,
+      "total_weight": 2717,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 81,
+        "even_step_cycles": 58,
+        "odd_weight_cycles": 36
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 429,
+      "total_weight": 3146,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 79,
+        "even_step_cycles": 54,
+        "odd_weight_cycles": 39
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 5,
+      "states": 429,
+      "total_weight": 6149,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 79,
+        "even_step_cycles": 48,
+        "odd_weight_cycles": 33
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 15,
+      "states": 429,
+      "total_weight": 13871,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 77,
+        "even_step_cycles": 54,
+        "odd_weight_cycles": 39
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": 435,
+      "states": 429,
+      "total_weight": 200915,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 62,
+        "even_step_cycles": 29,
+        "odd_weight_cycles": 34
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 3,
+      "states": 429,
+      "total_weight": 1430,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 77,
+        "even_step_cycles": 54,
+        "odd_weight_cycles": 30
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 429,
+      "total_weight": 1430,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 113,
+        "even_step_cycles": 56,
+        "odd_weight_cycles": 35
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -1,
+      "states": 429,
+      "total_weight": 143,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 81,
+        "even_step_cycles": 50,
+        "odd_weight_cycles": 35
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 1,
+        "permutation_sign": 1,
+        "weight_signed_determinant": -1
+      },
+      "q": -2305843009213693953,
+      "states": 429,
+      "total_weight": -988723639892639218711,
+      "width": 7
+    },
+    {
+      "counts": {
+        "all_cycles": 142,
+        "even_step_cycles": 86,
+        "odd_weight_cycles": 58
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 1430,
+      "total_weight": 3432,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 167,
+        "even_step_cycles": 83,
+        "odd_weight_cycles": 68
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 1430,
+      "total_weight": 4862,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 188,
+        "even_step_cycles": 134,
+        "odd_weight_cycles": 104
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 1430,
+      "total_weight": 4862,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 213,
+        "even_step_cycles": 123,
+        "odd_weight_cycles": 102
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 1430,
+      "total_weight": 6292,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 211,
+        "even_step_cycles": 123,
+        "odd_weight_cycles": 96
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 1,
+      "states": 1430,
+      "total_weight": 9152,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 194,
+        "even_step_cycles": 138,
+        "odd_weight_cycles": 96
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 1430,
+      "total_weight": 10582,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 207,
+        "even_step_cycles": 127,
+        "odd_weight_cycles": 78
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 5,
+      "states": 1430,
+      "total_weight": 20592,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 195,
+        "even_step_cycles": 109,
+        "odd_weight_cycles": 82
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 15,
+      "states": 1430,
+      "total_weight": 46332,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 203,
+        "even_step_cycles": 111,
+        "odd_weight_cycles": 88
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 435,
+      "states": 1430,
+      "total_weight": 669812,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 167,
+        "even_step_cycles": 73,
+        "odd_weight_cycles": 76
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": 3,
+      "states": 1430,
+      "total_weight": 4862,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 208,
+        "even_step_cycles": 152,
+        "odd_weight_cycles": 78
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 1430,
+      "total_weight": 4862,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 315,
+        "even_step_cycles": 133,
+        "odd_weight_cycles": 92
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": -1,
+      "states": 1430,
+      "total_weight": 572,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 223,
+        "even_step_cycles": 111,
+        "odd_weight_cycles": 62
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 1,
+        "even_step_cycles_mod2": 1,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": -1,
+        "weight_signed_determinant": -1
+      },
+      "q": -2305843009213693953,
+      "states": 1430,
+      "total_weight": -3295745466308797395608,
+      "width": 8
+    },
+    {
+      "counts": {
+        "all_cycles": 374,
+        "even_step_cycles": 222,
+        "odd_weight_cycles": 132
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 4862,
+      "total_weight": 11934,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 426,
+        "even_step_cycles": 236,
+        "odd_weight_cycles": 150
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 4862,
+      "total_weight": 16796,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 504,
+        "even_step_cycles": 372,
+        "odd_weight_cycles": 232
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 4862,
+      "total_weight": 16796,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 498,
+        "even_step_cycles": 328,
+        "odd_weight_cycles": 248
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 4862,
+      "total_weight": 21658,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 498,
+        "even_step_cycles": 320,
+        "odd_weight_cycles": 250
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 4862,
+      "total_weight": 31382,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 504,
+        "even_step_cycles": 360,
+        "odd_weight_cycles": 212
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 4862,
+      "total_weight": 36244,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 472,
+        "even_step_cycles": 316,
+        "odd_weight_cycles": 236
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 5,
+      "states": 4862,
+      "total_weight": 70278,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 458,
+        "even_step_cycles": 292,
+        "odd_weight_cycles": 216
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 15,
+      "states": 4862,
+      "total_weight": 157794,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 496,
+        "even_step_cycles": 306,
+        "odd_weight_cycles": 226
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 435,
+      "states": 4862,
+      "total_weight": 2277626,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 390,
+        "even_step_cycles": 202,
+        "odd_weight_cycles": 162
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 3,
+      "states": 4862,
+      "total_weight": 16796,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 578,
+        "even_step_cycles": 388,
+        "odd_weight_cycles": 230
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 4862,
+      "total_weight": 16796,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 904,
+        "even_step_cycles": 344,
+        "odd_weight_cycles": 226
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -1,
+      "states": 4862,
+      "total_weight": 2210,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 492,
+        "even_step_cycles": 300,
+        "odd_weight_cycles": 172
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2305843009213693953,
+      "states": 4862,
+      "total_weight": -11205534585449911144802,
+      "width": 9
+    },
+    {
+      "counts": {
+        "all_cycles": 1022,
+        "even_step_cycles": 642,
+        "odd_weight_cycles": 354
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 16796,
+      "total_weight": 41990,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1172,
+        "even_step_cycles": 654,
+        "odd_weight_cycles": 392
+      },
+      "d": 0,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 16796,
+      "total_weight": 58786,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1218,
+        "even_step_cycles": 932,
+        "odd_weight_cycles": 574
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 16796,
+      "total_weight": 58786,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1396,
+        "even_step_cycles": 882,
+        "odd_weight_cycles": 604
+      },
+      "d": 1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 16796,
+      "total_weight": 75582,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1360,
+        "even_step_cycles": 870,
+        "odd_weight_cycles": 572
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 1,
+      "states": 16796,
+      "total_weight": 109174,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1234,
+        "even_step_cycles": 914,
+        "odd_weight_cycles": 568
+      },
+      "d": 5,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 0,
+      "states": 16796,
+      "total_weight": 125970,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1264,
+        "even_step_cycles": 794,
+        "odd_weight_cycles": 516
+      },
+      "d": 7,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 5,
+      "states": 16796,
+      "total_weight": 243542,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1280,
+        "even_step_cycles": 734,
+        "odd_weight_cycles": 486
+      },
+      "d": 15,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 15,
+      "states": 16796,
+      "total_weight": 545870,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1326,
+        "even_step_cycles": 774,
+        "odd_weight_cycles": 496
+      },
+      "d": 31,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 435,
+      "states": 16796,
+      "total_weight": 7868926,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1074,
+        "even_step_cycles": 564,
+        "odd_weight_cycles": 410
+      },
+      "d": -2,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": 3,
+      "states": 16796,
+      "total_weight": 58786,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1452,
+        "even_step_cycles": 1026,
+        "odd_weight_cycles": 530
+      },
+      "d": 3,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2,
+      "states": 16796,
+      "total_weight": 58786,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 2702,
+        "even_step_cycles": 934,
+        "odd_weight_cycles": 572
+      },
+      "d": -1,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -1,
+      "states": 16796,
+      "total_weight": 8398,
+      "width": 10
+    },
+    {
+      "counts": {
+        "all_cycles": 1374,
+        "even_step_cycles": 742,
+        "odd_weight_cycles": 460
+      },
+      "d": 1125899906842625,
+      "formula": {
+        "all_cycles_mod2": 0,
+        "even_step_cycles_mod2": 0,
+        "odd_weight_cycles_mod2": 0,
+        "permutation_sign": 1,
+        "weight_signed_determinant": 1
+      },
+      "q": -2305843009213693953,
+      "states": 16796,
+      "total_weight": -38710028567917874863098,
+      "width": 10
+    }
+  ],
+  "scope": "Small audit explicitly enumerates all cycles; the binary-width formula does not.",
+  "source_sha256": {
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "family_cycle_parity.py": "1ec82e258b70336823d53710e5330b6ee5aacf0424c4b3386d4548a2923d40d7",
+    "family_cycle_parity_audit.py": "a15bc5d91f4033ebc9c091821d3b1fb48380f1d4c6cf09e79ce06be2347fd38d",
+    "gate_contraction_sign.py": "f733d32967e3b5a5e427010dd12e532f0e6e864dd6e6e7cf503bb34d543cafb5",
+    "reflection_fixed_points.py": "96834ff7b92928a71142e4eb2b364c9045a7d3845abc8997d643a5baf567f401",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "test_family_cycle_parity.py": "279d7b44e052144b337988bb4a32db2d26d37cf0a9ded067e9ef4ee4f3a189ad"
+  },
+  "work": {
+    "cycle_state_visits": 308269,
+    "family_table_entries": 308269,
+    "gate_evaluations": 505317,
+    "injection_sweeps": 58775,
+    "inverse_table_entries": 118565,
+    "ordinary_gate_evaluations": 203526,
+    "table_composition_entries": 4386905,
+    "tail_gate_evaluations": 179814
+  }
+}

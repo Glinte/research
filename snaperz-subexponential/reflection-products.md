@@ -203,3 +203,46 @@ class. To transfer it to canonical counting, a future transformation must
 handle the boundary interaction or create a useful temporary decomposition
 with a nonliteral construction of its stopping time. Merely discovering
 more independent component cycles does not address that missing step.
+
+## 7. Verification and a long-clock example
+
+Six dedicated tests cover complete small finite-group products, all
+phase shifts in selected products, literal Snaperz actions and terminal
+counts, explicit reversible/exchanged families, huge supplied abstract
+periods, and invalid component certificates. The
+[audit](reflection_products_audit.py), saved in
+[results/reflection-products.json](results/reflection-products.json),
+checks 1216 arithmetic products containing 37338 states and 5172 cycles,
+plus 1600 actual Snaperz product states. All six source hashes verify.
+Together with the family-parity, tree-contraction, fixed-point,
+family-reversal and crossing-duality suites, all 39 related tests pass.
+
+A separate construction discovers the canonical component cycles at
+widths 3 through 20, charging all 3616 discovery sweeps and 57546 gates.
+It inserts eight singleton components to align even-period reflection
+phases and separates the components by zeros. The resulting forest has
+width 240 and mass 215, with 3624 stored component states. A second full
+component validation costs 3624 sweeps and another 57546 gates. Both
+discovery and validation also charge their retiming calculations.
+
+Its exact primitive product period is
+
+    1670499307329652800,
+
+and it has 1526005039104000 cycles, of which exactly 2048 are preserved
+by D. For each of three supplied reversible-cycle ranks, the constructor
+returns two D-fixed endpoints separated by
+
+    835249653664826400 sweeps,
+    129730265356451760 terminal-one visits.
+
+No product orbit is replayed. Independent retiming verifies the six
+constructed endpoints; complete component cycles and the permanent-cut
+proof justify the distant transition. A separate final-block window
+sum verifies the terminal count. This is a long exact computation on a
+deficient forest, not a canonical Catalan pulse count.
+
+```sh
+python -m unittest test_reflection_products -q
+python reflection_products_audit.py
+```

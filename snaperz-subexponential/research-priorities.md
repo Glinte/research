@@ -16,7 +16,80 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: polynomial reflection coordinates and their interval obstruction
+## Current result: exact endpoint pairing on independent products
+
+The [product reflection theorem](reflection-products.md) gives a closed
+endpoint-and-clock construction for certified independent blocks. If
+block i has period p_i, width m_i, and local D-phase c_i, its product
+phase evolves by u_i->u_i+1 and reflection acts by
+
+    u_i -> c_i + sum_(j<i) m_j - u_i  (mod p_i).
+
+The preceding mass shift is necessary; independently reversible blocks
+can yield a product with no reversible cycles. Let e count the even
+periods. The number of reversible product cycles is one if e=0, zero
+if the even-period shifts have mixed parity, and 2^(e-1) otherwise.
+All other cycles are exchanged in pairs. This is an explicit calculation
+of fixed cosets under affine negation in the quotient of a finite
+product of cyclic groups by diagonal translation.
+
+For even product period L, endpoint pairing toggles exactly the binary
+choices belonging to components with maximal 2-adic period valuation.
+Fixing one such bit to zero ranks the cycles without enumeration. The
+other endpoint is L/2 sweeps away. For odd L, the unique reversible
+cycle connects a D-fixed endpoint to an H-fixed endpoint in (L-1)/2
+sweeps. Generalized CRT also gives exact product-state membership and
+the least connecting time; last-block prefix sums give terminal visits.
+
+The implementation validates every supplied component cycle, reflection
+phase and permanent cut. It does not assume a free period oracle. The
+audit covers 1216 small arithmetic products (37338 states), 1600 actual
+Snaperz product states, and a fully charged long-clock construction.
+That width-240, mass-215 forest stores 3624 component states and pairs
+endpoints 835249653664826400 sweeps apart, with 129730265356451760
+terminal-one visits, without replaying the product orbit. Its 2048
+reversible cycles sit among 1526005039104000 total cycles.
+
+This solves the proposed endpoint question on a restricted closed class.
+It does not apply to the canonical orbit: a permanent proper cut preserves
+prefix mass and excludes the root. The inert-cut theorem already shows
+that simply replacing the cut by a literal finite-wait calculation keeps
+the hard waiting cost. A canonical extension therefore needs a new
+coupled boundary transformation with a nonliteral stopping-time rule,
+not another least-common-multiple or phase-coincidence calculation.
+Keep the product construction as a solved building block and a test
+case for future interaction rules. Mathematical detours remain welcome.
+
+## New aggregate invariant: binary-width family cycle and clock parities
+
+The [family parity theorem](family-cycle-parity.md) extends the previously
+proved ordinary sweep sign, rather than rediscovering it as a new result.
+For n>=2, write alpha,beta,gamma for the power-of-two indicators of
+n,n+1,n+2. Then the complete F_(d,q) cycle count satisfies
+
+    K = q alpha+d beta+gamma (mod 2).
+
+The parity of even-step cycles is K+beta. The parity of cycles with
+odd total head+d+q weight is gamma+(d+q-1)beta, and the determinant
+of the clock-signed family permutation is (-1)^(q(alpha+beta)). The
+last expression is independent of d. Negative parameters are allowed
+algebraically, with a formal weight rather than a physical duration.
+Width one is handled separately.
+
+The proof uses the old contraction sign and the leading-one tower:
+sum head=C_(n+1)-C_n and the EP-cycle count equals the A_(n+1)-cycle
+count. The resulting bit queries take O(input bit length), without
+building Catalan numbers. The reflection census independently gives the
+same total-cycle parity because unpreserved cycles occur in pairs.
+
+The audit checks 130 complete small family permutations, 308269 state
+visits, all five canonical parameter families plus signed/large controls,
+and 1600 independent fixed-count congruences through width 400. These
+are global consistency checks, not canonical cycle or clock selectors.
+The two new constructions have twelve dedicated tests, all 39 related
+tests pass, and both saved audits' source hashes verify.
+
+## Previous result: polynomial reflection coordinates and their interval obstruction
 
 The [full reflection-pair construction](reflection-order.md) now extends
 the endpoint recursion to every Catalan state. Write

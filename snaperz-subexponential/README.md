@@ -3,6 +3,26 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [independent-product reflection theorem](reflection-products.md)
+solves endpoint pairing and its elapsed clock on certified independent
+blocks. A finite cyclic-group calculation gives exact orbit membership,
+counts and ranks the reversible cycles, and constructs their paired
+endpoints with terminal-one counts. Component discovery and validation
+are charged. An audited 240-cell deficient forest uses 3624 stored
+component states to construct an interval of 835249653664826400 sweeps
+with 129730265356451760 terminal-one visits, without replaying it. The
+canonical orbit admits no proper permanent independent cut, so extending
+this construction requires an actual boundary-interaction rule.
+
+The [family parity theorem](family-cycle-parity.md) extends the existing
+tree-contraction sign result to every F_(d,q). For n>=2 the total number
+of cycles has parity q[n is a power of two]+d[n+1 is a power of two]
++[n+2 is a power of two]. It also gives the parity of even-step and
+odd-clock cycles and a cancellation in the clock-signed determinant.
+These bits take time linear in the input bit length. They concern all
+cycles together and do not recover the canonical period. The two new
+constructions have twelve dedicated tests; all 39 related tests pass.
+
 The [reflection-pair order](reflection-order.md) extends the fixed-point
 constructor to polynomial-time ranking and unranking of the full Catalan
 domain. In these coordinates D has at most two interval-isometry pieces.
