@@ -1,10 +1,13 @@
 """Independent physical checks for the invisible suffix and phase witnesses."""
 
-from math import lcm
+from math import gcd, lcm
 from random import Random
 import unittest
 
-from head_observation import SEALED_CYCLE, hidden_suffix, separating_window, weighted_witness
+from arithmetic_return_family import Family, sweep_power
+from head_observation import (FAMILY_DURATIONS, FAMILY_PREFIXES, SEALED_CYCLE,
+                              certify_family_prefix, hidden_suffix,
+                              separating_window, weighted_witness)
 from reset_word_grammar import Grammar
 from snaperz import states, sweep
 
@@ -49,6 +52,39 @@ class HeadObservationTests(unittest.TestCase):
         for width in range(5, 14):
             canonical = lap((width,) + (0,) * (width - 1))
             self.assertTrue(all(x[:4] not in SEALED_CYCLE for x in canonical))
+
+    def test_family_prefix_interface_certificate(self):
+        certificate = certify_family_prefix()
+        self.assertEqual(certificate["section_times"], [0, 470, 939])
+        self.assertEqual(certificate["boundary_value"], 0)
+
+    def test_family_product_against_all_small_suffixes(self):
+        family = Family(31, 435)
+        for phase, prefix in enumerate(FAMILY_PREFIXES):
+            duration = FAMILY_DURATIONS[phase]
+            for width in range(1, 8):
+                for suffix in states(width):
+                    actual, weight = family.step(prefix + suffix)
+                    self.assertEqual(weight, duration)
+                    self.assertEqual(actual, FAMILY_PREFIXES[1 - phase] +
+                                     sweep_power(suffix, duration))
+
+    def test_family_hidden_period_formula(self):
+        family = Family(31, 435)
+        for width in range(1, 10):
+            suffix = (width,) + (0,) * (width - 1)
+            period = len(lap(suffix))
+            root = FAMILY_PREFIXES[0] + suffix
+            state, steps, elapsed = root, 0, 0
+            while True:
+                self.assertEqual(state[:5], FAMILY_PREFIXES[steps % 2])
+                state, duration = family.step(state)
+                steps += 1
+                elapsed += duration
+                if state == root:
+                    break
+            self.assertEqual(steps, 2 * period // gcd(period, 939))
+            self.assertEqual(elapsed, 939 * period // gcd(period, 939))
 
     def test_exact_windows_against_all_phase_pairs(self):
         rng = Random(20261106)

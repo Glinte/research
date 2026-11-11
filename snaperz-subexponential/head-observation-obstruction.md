@@ -6,6 +6,10 @@ includes a head-only verifier even when the supplied history is known
 to be physically realizable. The hidden suffix can be an original
 canonical Snaperz instance of arbitrary width.
 
+The obstruction also holds **inside the F_(31,435) return family**, not
+just outside its section. A certified two-step prefix has visible heads
+4,3 and fixed total weight 939, while its hidden suffix executes A^939.
+
 This is an information obstruction to an interface, not a computational
 lower bound for the canonical root problem. The canonical orbit avoids
 the invariant family used in the proof. A head-history separation theorem
@@ -82,7 +86,74 @@ agree forever. The unique root head already ensures that two different
 canonical phases eventually separate. The missing issue is how long
 that can take, and how many distinct short factors occur.
 
-## 4. Exact separation diagnostics
+## 4. An explicit obstruction inside the actual return family
+
+Write F=F_(31,435). Set
+
+    V_0=(4,0,1,0,0),  V_1=(3,0,1,1,0).
+
+For every Catalan suffix z of any width, the following **full-state**
+identities hold, with their physical durations:
+
+    F(V_0 || z) = V_1 || A^470(z),     duration 470,
+    F(V_1 || z) = V_0 || A^469(z),     duration 469.       (3)
+
+Hence F^2(V_0||z)=V_0||A^939(z). The visible first five coordinates
+alternate with period two independently of z; in particular the reduced
+head word is just (4,3) repeated.
+
+**Finite interface proof of (3).** Decode V_i by the established D_16
+coordinate change. Their physical 21-cell prefixes are
+
+    Q_0=(20,0^17,1,0,0),  Q_1=(19,0^17,2,0,0).
+
+The certificate in `certify_family_prefix` checks all 939 physical
+sweeps starting at Q_0. Every resulting last coordinate is zero,
+A^470(Q_0)=Q_1, and A^469(Q_1)=Q_0. The only 16-zero section times in
+this whole primitive lap are 0,470,939. Each of the 939 checked boundary
+gates is therefore inactive for **every** possible right suffix. This
+proves the corresponding suffix evolution A^470 and A^469 by induction,
+without a suffix-width bound or an assumed suffix period.
+
+The tail conjugacy in D_16 must also be included. The four-cell tails
+of V_0 and V_1 have A-periods one and two respectively, and their last
+coordinate is always zero. Thus A^-15 on V_i's tail concatenated with z
+splits into its four-cell prefix action and A^-15(z). Decoding, applying
+the physical transaction, and encoding back cancels the two suffix
+conjugacies, leaving exactly A^470(z) or A^469(z). This proves (3),
+including first-return status and elapsed weight.
+
+If z has A-period q, the full F-state primitive period and its weighted
+physical period are consequently
+
+    F steps = 2 q/gcd(q,939),
+    physical sweeps = 939 q/gcd(q,939).                  (4)
+
+Returning to V_0 requires an even number of F steps. After 2j steps
+the suffix has advanced by 939j, so q divides 939j exactly when the
+state returns. This proves minimality in (4).
+
+For example, at the same reduced width nine, tails P_0 and R_4 give
+F-periods two and four and weighted periods 939 and 1,878, despite
+identical infinite first-five-coordinate histories. Their physical
+decodings lie in the certified 16-zero section. More generally, for m
+divisible by four the tail P_0^(m/4) gives F-period two, while R_m gives
+at least 2m/939 steps. The ambiguity again has unbounded ratio without
+an exponential-period assumption.
+
+This specifically excludes a uniform head-only sufficient interface for
+the next induction of F. Correct head histories, weights, total width,
+and section membership still do not determine the whole return period.
+The suffix phase must remain in the summary unless a further restriction
+is proved. This is also a useful exact product transaction for testing
+such summaries; it is not a fast evaluator for its hidden A powers.
+
+The canonical F root orbit cannot enter this family: after decoding,
+its first 21 cells would stay on the autonomous Q cycle and its head
+would be at most 21, whereas a root of width 21+m has head 21+m.
+Thus (3) does not itself prove a canonical complexity lower bound.
+
+## 5. Exact separation diagnostics
 
 [head_observation.py](head_observation.py) computes the smallest separating
 window of a supplied primitive cyclic word using exact doubling ranks.
@@ -96,10 +167,13 @@ exactly sum_(j<k)(u_j+466) matching physical head values, by the previously
 certified reset-template identity. This supplies a physical-time witness,
 not the maximum over all possible physical starting times.
 
-Seven focused tests check the product identity on every Catalan suffix
+Ten focused tests check the four-cell product identity on every Catalan suffix
 through width eight, root-tail product periods through width thirteen,
 the different-period example, exact factor separation against every pair
 in small supplied words, and weighted access against expanded head values.
+They also check the full 939-sweep interface certificate, both F identities
+on every Catalan suffix through width seven (1,250 transactions), and
+the primitive-period formula on canonical suffixes through width nine.
 
 ```sh
 python3 -m unittest -v test_head_observation.py

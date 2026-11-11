@@ -1,12 +1,52 @@
 """Exact head-observation diagnostics; no canonical fast-forward oracle."""
 
 SEALED_CYCLE = ((1, 2, 1, 0), (3, 0, 1, 0), (2, 2, 0, 0))
+FAMILY_PREFIXES = ((4, 0, 1, 0, 0), (3, 0, 1, 1, 0))
+FAMILY_DURATIONS = (470, 469)
+
+
+def certify_family_prefix():
+    """Finite interface certificate for arbitrary suffixes, not samples.
+
+    Zero boundary at every physical sweep proves independence from every
+    possible right suffix. Check all earlier section times as well.
+    """
+    from hashlib import sha256
+    from arithmetic_return_family import decode_canonical
+    from snaperz import sweep
+
+    first, second = [decode_canonical(v, 16) for v in FAMILY_PREFIXES]
+    state, trace, sections = first, bytearray(), [0]
+    for time in range(1, 940):
+        trace.extend(state)
+        state = sweep(state)
+        assert state[-1] == 0
+        if state[0] >= 17 and not any(state[1:17]):
+            sections.append(time)
+        if time == 470:
+            assert state == second
+        assert (state == first) == (time == 939)
+    assert sections == [0, 470, 939]
+    # D_16 applies A^-15 to the tail. These four-cell tail prefixes also
+    # have inactive boundaries at every phase, so the conjugacy splits.
+    for prefix in FAMILY_PREFIXES:
+        tail = prefix[1:]
+        state = tail
+        for _ in range(2):
+            state = sweep(state)
+            assert state[-1] == 0
+        assert state == tail
+    return {"physical_width": 21, "physical_prefixes": [first, second],
+            "normalized_prefixes": FAMILY_PREFIXES, "durations": FAMILY_DURATIONS,
+            "section_times": sections, "physical_sweeps": 939,
+            "physical_gate_evaluations": 939 * 20, "boundary_value": 0,
+            "physical_cycle_sha256": sha256(trace).hexdigest()}
 
 
 def hidden_suffix(suffix, copies=1):
     """Embed a Catalan suffix behind autonomous period-three prefixes."""
     suffix = tuple(suffix)
-    if copies < 1 or not suffix or sum(suffix) != len(suffix):
+    if type(copies) is not int or copies < 1 or not suffix or sum(suffix) != len(suffix):
         raise ValueError("positive copy count and a nonempty Catalan suffix required")
     total = 0
     for index, value in enumerate(suffix):
