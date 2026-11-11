@@ -202,7 +202,63 @@ The real unresolved obligation is deriving the parameters from n
 without already supplying p_n or enumerating its orbit. In particular,
 the reward rate 1/p directly contains the answer in this control.
 
+Fitting this family after obtaining training periods is therefore not
+itself a discovery mechanism. Every positive p admits the same compact
+construction, and reading the reciprocal reward rate recovers that p.
+Constructing these particular parameters from n is already equivalent
+to computing p_n, up to polynomial arithmetic overhead. A useful next
+step needs a Snaperz-specific identity or independently derived model
+whose parameters can be constructed without that input.
+
+In particular, **every** sequence of integers 1<=p_n<4^n admits such
+polynomial-size clocks nonuniformly, since log p_n=O(n). This says
+nothing about the complexity of computing that sequence: the model
+parameters supply its n-th answer. Compact fitted clocks alone cannot
+distinguish an easy period sequence from a difficult one.
+
 This mechanism neither learns canonical membership nor computes the
 terminal-section visit parity. It narrows the possible representation
 obstructions; it does not establish the requested Snaperz counting
 algorithm or a general impossibility theorem.
+
+## 6. Verification and explicit costs
+
+The [implementation](positive_rounded_counter.py) uses integers and exact
+fractions throughout, including the dyadic enclosures. The
+[seven focused tests](test_positive_rounded_counter.py) compare those
+enclosures with an independently evolved Markov reward distribution;
+verify initialization, monotonicity, and rounding for complete small
+traces; independently check downward-rounded convolution; and check
+large binary times, invalid inputs, and construction/evaluation caps.
+The exact reference evolution is only a verification control and is
+not used by the fast evaluator.
+
+The [audit](positive_rounded_counter_audit.py) and
+[saved results](results/positive-rounded-counter.json) contain fifteen
+construction controls through p=2^256 and 107 certified evaluations.
+The two largest construction periods are not evaluated under the
+default arithmetic cap. Every query's interval endpoints round to the
+same integer and agree with independent integer division by the supplied
+period. The largest time has 4097 bits; maximum dyadic precision is
+4116 bits. The evaluator uses 6481 truncated polynomial products,
+1871288 nonzero integer scalar products, and 500771 coefficient roundings
+across the recorded queries, with zero literal model time steps.
+
+At p=257 and t=2^128+17, the unexpanded constant coefficient is
+(83/128)^t. Its exact reduced denominator would have 7t+1 bits. The
+audit records that analytical size without allocating the denominator;
+the certified dyadic evaluation instead uses precision logarithmic in t.
+This is the arithmetic distinction needed for the claimed evaluation cost.
+
+Four canonical controls explicitly reuse periods from the previous paid
+orbit audit. For example, periods 466, 201661 and 439822 at widths
+16, 35 and 50 give expectation-model dimensions 47, 92 and 97. These
+examples do not discover their periods and do not compute terminal
+parity. The source artifact is hashed and each input is labeled as
+supplied. Direct small-width tests also obtain their supplied periods
+from the independent physical reference simulator.
+
+```sh
+python -m pytest -q test_positive_rounded_counter.py
+python positive_rounded_counter_audit.py
+```
