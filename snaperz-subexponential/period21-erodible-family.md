@@ -23,6 +23,11 @@ It settles the previously open existence of an infinite erodible family
 at a fixed temporal period. It does not identify canonical root periods
 or provide the requested subexponential pulse counter.
 
+The [full completion follow-up](particle-pump-completion.md) now supplies
+compressed ordinary endpoints and exact terminal counts as well as clocks.
+It proves unbounded completion winding 3k+2 on this family and excludes
+literal repeated frontiers on canonical full-period histories.
+
 ## 1. Particle profiles and exact boundary requirements
 
 Number particles from 1 to n, with zero-based positions p_i(t), and put

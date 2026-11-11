@@ -1,5 +1,10 @@
 # Completion rotation and the number of balanced prefixes
 
+**Follow-up:** the [particle-pump family](particle-pump-completion.md#4-a-new-unbounded-winding-family)
+now proves unbounded winding. At width 14+21k it has ordinary period 21,
+one completion fixed point, winding 3k+2, and b_*=3k+3 for k>=1. The
+general bounds below remain valid and are asymptotically sharp on this family.
+
 The completion map has a useful connection to monotone circle dynamics.
 This extends the one-lap theorem beyond the canonical orbit and explains
 why foreign erodible cycles can have several completion cycles or wind
@@ -145,7 +150,8 @@ be excluded on the whole erodible domain.
 The complete width-twelve audit also finds winding three: the state
 (6,0,0,0,0,0,1,2,0,1,2,0) has ordinary period fourteen and is a completion
 fixed point with erasure clock 42. Its ordinary orbit has b_*=3, again
-attaining (1). This is a finite witness, not an unbounded-winding family.
+attaining (1). That was a finite witness; the later particle-pump family
+linked above proves unbounded winding.
 
 This refines the domain on which weighted completion cycles give exact
 ordinary periods. It gives no construction of H, no cheap way to find a

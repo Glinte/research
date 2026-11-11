@@ -3,7 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [particle-frontier construction](particle-contact-transfer.md)
+The latest [particle-pump completion compiler](particle-pump-completion.md)
+closes endpoint, clock and terminal parity on any supplied repeating
+particle certificate. A query iterates a finite weighted phase map and
+returns an exact compressed ordinary endpoint, with coordinate access
+and a decoder. The period-21 family now gives unbounded completion
+winding 3k+2 despite having a one-state completion image. A separate
+theorem excludes literal repeated particle frontiers from every canonical
+full-period history, since particle i has height amplitude i-1. Thus a
+canonical extension must change the profile shape or clock; identical-loop
+reuse cannot supply it. Twenty-four related tests and an independent
+105-query audit pass. The canonical counting objective remains open.
+
+The preceding [particle-frontier construction](particle-contact-transfer.md)
 disproves the general erodible contact-lattice conjecture. An explicit
 [family U V^k](period21-erodible-family.md) has width 14+21k, ordinary
 primitive period 21, and erasure time 37+63k. A finite boundary certificate
@@ -14,8 +26,8 @@ counting transfer uses at most binom(2p,p) frontiers and exp(O(p)) work
 for a supplied temporal period p, improving the former exp(O(p log p))
 construction. It agrees with fresh cell-transfer counts through period
 twenty and literal Catalan enumeration through width ten. The counting
-goal remains open: recognizing and composing such boundaries in unknown
-canonical histories is the next constructive question.
+goal remains open; the new compiler above closes this family's query
+interface and proves a limit on its direct canonical applicability.
 
 The preceding [contact-lattice detour](contact-lift-obstruction.md) finds a
 five-step full/stopped loop on six cells whose snapshots are all ordinarily

@@ -16,7 +16,44 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest result: ordinary erodible cycles can have unbounded width at period 21
+## Latest construction: full completion queries on supplied particle pumps
+
+The [particle-pump compiler](particle-pump-completion.md) closes the full
+completion interface on any certified word B W^k. It computes the ordinary
+endpoint A^H(x)x, elapsed erasure clock H(x), and post-sweep terminal visits
+and parity. Compilation pays O(p(|B|+|W|)) table work. A query follows at
+most 2p edges of the loop's weighted phase function, then skips its cycle
+arithmetically. The endpoint is an exact compressed particle description,
+with at most 1+floor(p/2) lookups per occupancy and linear-width decoding.
+Certificate discovery remains separate paid work.
+
+For the period-21 family every completion ends at phase sixteen. Its
+fixed-point clock is 21(3k+2), so completion winding is unbounded despite
+a one-state image and one positive marginal. The balanced-prefix bound is
+nearly tight: b_*=3k+3 for k>=1. A separate width-nine pair has identical
+complete 35-phase erasure-clock profiles on disjoint ordinary cycles, but
+terminal counts 25 and 17. Thus the entire clock function still cannot
+replace the particle boundary for exact endpoints and integer observations;
+the pair does not refute a parity-only readout.
+
+The direct canonical applicability question has a negative answer. On a
+canonical full cycle, particle i reaches height i at the root and one at
+the all-one state. Distinct amplitudes exclude any repeated particle
+frontier, even after cyclic phase shifts and vertical translations. This
+does not exclude parameterized transformations, short intervals, or use
+inside foreign recursive queries. It prevents treating the fixed-period
+pump as a canonical compression rule without a new ingredient.
+
+Twenty-four related tests and 105 independently replayed completion queries
+pass, including a compressed k=10^100 control and reparameterized loop
+lengths. Bounded broader probes finish periods 22 and 25 with finite width
+support; period 27 reaches 500,000 frontiers and remains inconclusive.
+No general recurrent-component theorem was obtained. Do not enlarge that
+catalogue as the main continuation. The next substantive construction must
+change profile shape or temporal clock while retaining an efficiently
+verified boundary description. The original goal remains active and unmet.
+
+## Previous result: ordinary erodible cycles can have unbounded width at period 21
 
 The [particle transfer](particle-contact-transfer.md) completes the previously
 capped period-21 problem. An explicit [family U V^k](period21-erodible-family.md)

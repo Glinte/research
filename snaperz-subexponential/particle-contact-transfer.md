@@ -129,8 +129,9 @@ At period 21 the completed rotation quotient has 48,560 frontiers, 48,742
 weighted edge positions, and 156 frontiers that can reach acceptance.
 It has infinite support. Construction records 9,355,090 selected operations,
 including 4,290,790 carrier evaluations and 2,038,116 temporal-walk nodes.
-The former cell-flux audit had capped at this period. No conclusion is
-drawn here about the still-capped period 22.
+The former cell-flux audit had capped at this period. The subsequent
+[pump audit](particle-pump-completion.md#7-verification) also completes
+period 22, with finite maximum erodible width nineteen.
 
 There are 63 erodible width-22 states fixed by A^21. One is
 

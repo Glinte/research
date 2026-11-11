@@ -230,7 +230,8 @@ are all polynomials; period 24 has largest erodible width seventeen.
 Periods 21 and 22 hit the twenty-million temporal-walk-node cap, with
 84,299 and 102,097 stored frontiers respectively. Those historical runs were
 inconclusive; the new particle transfer resolves period 21 as infinite.
-Period 22 remains unclassified here. The caps are 200,000 frontiers, two million yielded columns
+The subsequent [pump audit](particle-pump-completion.md#7-verification) resolves
+period 22 with finite maximum width nineteen. The old caps were 200,000 frontiers, two million yielded columns
 and twenty million walk nodes per profile; none is an elapsed-time bound.
 
 There is also a separately verified restriction inside the suspension.
