@@ -3,6 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [six-cell invariant](six-cell-floor.md) supplies a new conserved bit
+on the native even sectors, independent of the two earlier bits. A
+114-pattern set has a finite closure certificate valid at arbitrary
+width and occupancy, and forces H_5,H_6>=5 at every time. Its permanent
+cuts turn a previously unsplit width-26 power into widths 24 and 2.
+Twenty-one related tests and the matched audit pass. Across the three
+hard codes, however, gates fall only 0.140% while selected work rises
+0.0447% relative to the joint-floor engine. Both width-69 attempts remain
+capped. Retain the invariant as a mathematical result and the counter
+variant as an experiment; seek a parameterized structural explanation
+before enlarging the pattern search again.
+
 The [joint-color height floor](color-floor-profiles.md) extends the surplus
 factorization: every even-sector state has H_3>=2 chi+eta at all times.
 The first descending crossings of every lower height are permanent,
@@ -12,8 +24,8 @@ erodibility requires both colors zero. The strengthened counter uses
 10.9% fewer selected operations on the three hard codes than the original,
 versus 9.5% for the surplus-one version. Sixteen tests and the matched
 audit pass. Both width-69 attempts remain capped. The known-bit floor
-is sharp; the next test is whether exact prefix reachability supplies
-stronger cuts on the remaining costly cores.
+is sharp; the six-cell follow-up above supplies stronger cuts but no
+further total-work saving.
 
 The [surplus-one factorization](surplus-profiles.md) supplies an exact
 power transformation inside whole native color-one blocks. The first

@@ -16,7 +16,46 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: both native colors construct independent endpoint factors
+## Current result: a new six-cell invariant, with no total-work improvement
+
+The [six-cell theorem](six-cell-floor.md) resolves the previous proposed
+prefix-reachability test. A fixed graph of 114 normalized prefixes and
+171 edges, reconstructed independently with 1,405 scalar boundary
+updates, gives a new conserved bit rho in the native even sectors.
+Exact values zero through four and two larger parity categories suffice
+at arbitrary occupancy. Every positive state has chi=eta=1 and the
+all-time bound H_5,H_6>=5. Two width-twelve states with the same earlier
+colors have different rho values, proving additional information.
+
+The stronger floor gives permanent first crossings of levels four
+through zero. Completing the leading prefix by four zeros and removing
+the separator zeros produces independent ordinary Catalan factors, with
+exact endpoints, clocks and marker profiles. The previously unsplit
+26-cell hard power becomes widths 24 and 2. The construction needs a
+constant table and linear recognition/assembly, with all recursive work
+charged. The leading factor can nevertheless keep the whole width.
+
+The transition audit checks all 3,544 native states through width twelve;
+exactly twenty have rho=1, forming a twenty-cycle. Twenty-one related
+tests and the matched counter audit pass. There are 492 level-five
+splits across the three hard codes, but their gate work drops only
+from 11,858,496 to 11,841,848, while selected work rises from 52,491,743
+to 52,515,189. Both complete n=50 policies also use slightly more
+selected work. The n=69 caps and outer checkpoints remain unchanged.
+This is an all-width invariant and a valid transformation, not a new
+counter-performance result or a subexponential bound.
+
+Keep the certificate and experimental variant. Pause expansion into
+larger isolated prefix tables: the current experiment has already shown
+that more certified cuts need not reduce total construction work. The
+next structural target is a parameterized explanation of these stable
+height floors, or a different exact return transformation that handles
+the remaining core. Any claimed speedup must include construction,
+recognition and all child queries. A mathematical detour establishing
+other Snaperz structure remains worthwhile under the user's steering;
+do not equate it with progress on the canonical complexity bound.
+
+## Previous result: both native colors construct independent endpoint factors
 
 The [joint-color floor](color-floor-profiles.md) proves the sharp all-time
 bound H_3>=kappa=2 chi+eta in the even sectors. The proof is a direct
@@ -54,7 +93,7 @@ still outweigh the small gate saving on some controls, and the remaining
 factor can retain the whole source width. No subexponential recurrence
 or uniform speedup follows.
 
-The known colors give a sharp H_3 floor, so the next step must add
+The known colors give a sharp H_3 floor, so the next step had to add
 information. Test an exact, capped prefix-reachability graph on the
 remaining costly core inputs, extracting a persistent height floor from
 the component containing the supplied prefix. Every real cyclic prefix
@@ -64,6 +103,8 @@ every boundary choice; cap exhaustion is inconclusive. Inspect existing
 prefix-projection work first, and do not expand window sizes merely to
 refine membership filters. The new criterion is an additional exact
 endpoint factor on a hard input, with a justified construction cost.
+The six-cell result above now supplies that factor and measures its
+limited benefit; this paragraph records the earlier test proposal.
 
 ## Previous result: a surplus cut reduces actual hard power computations
 
