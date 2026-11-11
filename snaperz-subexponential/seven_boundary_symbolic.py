@@ -14,6 +14,7 @@ from five_cell_certificate import match
 from six_return_certificate import transition
 from seven_boundary_reset_rules import expression, combine
 from seven_channel_certificate import INITIAL, observations
+from seven_boundary_three_transfer import checked_lower as checked_three_lower
 
 
 def const(value):
@@ -133,7 +134,8 @@ def verify_partition(initial, pieces, modulus):
 
 
 def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_three=True, use_outer=False,
-                   thin_lower=8):
+                   thin_lower=8, three_lower=12):
+    checked_three_lower(three_lower)
     if modulus % 4 or (use_three and modulus % 3):
         raise ValueError('modulus must support all enabled arithmetic divisions')
     if target not in ('Q', 'F9'):
@@ -179,7 +181,7 @@ def compile_domain(initial, residues, *, modulus=12, target='Q', cap=1024, use_t
                          (state[3], 17, None), (state[4], 14, None), (state[5], 27, None))
             elif kind == 'three':
                 tests = ((state[0], 1, 1), (state[1], 7, None), (state[2], 2, 2),
-                         (state[3], 2, 2), (state[4], 10, None), (state[5], 12, None))
+                         (state[3], 2, 2), (state[4], 10, None), (state[5], three_lower, None))
             else:
                 tests = ((state[0], 1, 1), (state[2], 1, 1), (state[1], low_b, high_b),
                          (state[3], 2 if kind == 'wide' else thin_lower, None),

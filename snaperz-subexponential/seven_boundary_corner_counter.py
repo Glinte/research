@@ -15,7 +15,7 @@ from seven_boundary_interval import FIELDS, count_until_corner, physical
 from seven_boundary_outer_transfer import certificate as outer_certificate
 from seven_boundary_symbolic import compile_domain
 from seven_boundary_thin_transfer import certificate as thin_certificate
-from seven_boundary_three_transfer import verify_certificate as three_certificate
+from seven_boundary_three_transfer import checked_lower, verify_certificate as three_certificate
 
 
 BOUND = 18
@@ -44,10 +44,11 @@ def profile(point):
     return tuple((BOUND, None, x % MODULUS) if x >= BOUND else (x, x, None) for x in point)
 
 
-@lru_cache(maxsize=1)
-def transfer_certificates():
+@lru_cache(maxsize=None, typed=True)
+def transfer_certificates(three_lower=12):
+    checked_lower(three_lower)
     verify_drifts()
-    three_certificate()
+    three_certificate(c_lower=three_lower)
     outer_certificate()
     thin_certificate()
 
@@ -59,9 +60,9 @@ class CornerCertificate:
     unfinished: tuple | None = None
 
 
-@lru_cache(maxsize=None)
-def compile_profile(source):
-    transfer_certificates()
+@lru_cache(maxsize=None, typed=True)
+def compile_profile(source, three_lower=12):
+    transfer_certificates(three_lower)
     initial = [(1, 1)]*6
     residues = {}
     for index, (low, high, residue) in zip(INDICES, source):
@@ -70,7 +71,7 @@ def compile_profile(source):
             residues[index] = residue
     try:
         pieces, work = compile_domain(tuple(initial), residues, modulus=MODULUS,
-                                     cap=OPERATION_CAP, use_outer=True, thin_lower=2)
+                                     cap=OPERATION_CAP, use_outer=True, thin_lower=2, three_lower=three_lower)
     except AssertionError as error:
         detail = error.args[0] if len(error.args) == 1 else None
         if not isinstance(detail, tuple) or not detail or detail[0] != 'unclassified residue domain':
@@ -83,9 +84,9 @@ def compile_profile(source):
     return CornerCertificate(pieces, work)
 
 
-def corner_return(point, work=None):
+def corner_return(point, work=None, *, three_lower=12):
     point = checked_point(point)
-    proof = compile_profile(profile(point))
+    proof = compile_profile(profile(point), three_lower)
     work = Counter() if work is None else work
     work['corner_certificate_queries'] += 1
     if proof.unfinished is not None:
@@ -112,13 +113,14 @@ def corner_return(point, work=None):
     return answer
 
 
-def count(b, a, c, work=None):
+def count(b, a, c, work=None, *, three_lower=12):
     """Primitive period, or first uncertified corner (possibly at time zero).
 
     Every returned count is exact. An exit is not a claim about the rest
     of the orbit. Construction is included in the polynomial binary-mass
     cost; the operation cap is fixed, independent of the query's mass.
     """
+    checked_lower(three_lower)
     source = checked_point((b, a, c))
     work = Counter() if work is None else work
     prefix = dict.fromkeys(FIELDS, 0)
@@ -135,7 +137,7 @@ def count(b, a, c, work=None):
         if len(seen) >= CORNER_BOUND:
             raise AssertionError('fixed-mass corner bound exceeded')
         seen.add(point)
-        answer = corner_return(point, work)
+        answer = corner_return(point, work, three_lower=three_lower)
         if answer is None:
             return dict(event='exit', endpoint=physical(point),
                         **{name: prefix[name]+totals[name] for name in FIELDS})

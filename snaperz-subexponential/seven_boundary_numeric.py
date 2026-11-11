@@ -8,10 +8,11 @@ from collections import Counter
 
 from four_cell_dynamics import checked_word, section_prefix, section_return
 from seven_boundary_outer_transfer import transfer as outer_transfer
-from seven_boundary_three_transfer import transfer as three_transfer
+from seven_boundary_three_transfer import checked_lower as checked_three_lower, transfer as three_transfer
 
 
-def first_return(b, a, c, work=None, *, cap=2048, thin_lower=8):
+def first_return(b, a, c, work=None, *, cap=2048, thin_lower=8, three_lower=12):
+    checked_three_lower(three_lower)
     z = checked_word((1, b, 1, a, c, 1))
     if type(cap) is not int or cap < 1:
         raise ValueError('positive operation cap required')
@@ -45,8 +46,8 @@ def first_return(b, a, c, work=None, *, cap=2048, thin_lower=8):
             returns += 6*repetitions
             z = (1, z[1]+repetitions, 1, z[3], 2, 1)
             work['thin_jumps'] += 1
-        elif z[0] == 1 and z[1] >= 7 and z[2:4] == (2, 2) and z[4] >= 10 and z[5] >= 12:
-            jump = three_transfer(z[1], z[4], z[5])
+        elif z[0] == 1 and z[1] >= 7 and z[2:4] == (2, 2) and z[4] >= 10 and z[5] >= three_lower:
+            jump = three_transfer(z[1], z[4], z[5], c_lower=three_lower)
             z = jump['endpoint'][1:]
             elapsed += jump['elapsed']; visits += jump['terminal_visits']; returns += jump['head_one_returns']
             work['three_jumps'] += 1
