@@ -123,7 +123,8 @@ known three-cell color separates the root from
 `(1,2,1,0)||1^(N-4)`. Therefore at every such width there must be two
 ordinary states y,z on the same A_(N-1) cycle for which `(1)||y` and
 `(1)||z` have opposite canonical memberships. The theorem proves existence
-at all widths; it does not supply these witnesses cheaply.
+at all widths; indeed some adjacent pair z=A_(N-1)y must differ. It does
+not supply these witnesses cheaply.
 
 There is also a fixed-width counting consequence. If an invariant set D
 contains the root and its membership on the leading-one section is a

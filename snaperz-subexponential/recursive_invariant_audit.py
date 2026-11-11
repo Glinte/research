@@ -43,7 +43,9 @@ def root_lap(width, targets=(), cap=2000000):
             'target_phases': [{'state': x, 'phase': t} for x, t in phases.items()],
             'work': {'literal_sweeps': period, 'literal_gates': period*(width-1),
                      'root_block_tests': period,
-                     'coordinate_reads_bound': width*period}}
+                     # Validation, block heads, slices, and their scans
+                     # together read at most four word lengths per test.
+                     'root_block_coordinate_reads_bound': 4*width*period}}
 
 
 def audit():

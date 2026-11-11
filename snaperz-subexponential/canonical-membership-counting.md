@@ -86,6 +86,17 @@ and in the sixteen-zero suspension; those filters cannot resolve the
 missing information there. Full ordered membership representations
 remain the constructive target.
 
+The [recursive-invariant obstruction](recursive-invariant-obstruction.md)
+rules out a phase-free version of that target. Every state reaches a
+leading one in at most n-1 sweeps, but the exact lower dynamics there is
+E P, not A. Those two lower permutations jointly act transitively on
+the full Catalan domain. Hence a nonconstant upper invariant cannot have
+its leading-one values determined only by the complete ordinary child
+orbit label. This holds even with unlimited exact base data. A separate
+filtered width-50 collision gives the same warning for the 32+18 split.
+Keeping relative phase, or using the correct induced-map type with a
+proved counting rule, remains open.
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact

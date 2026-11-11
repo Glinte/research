@@ -1337,7 +1337,7 @@
         "literal_sweeps": 6,
         "literal_gates": 18,
         "root_block_tests": 6,
-        "coordinate_reads_bound": 24
+        "root_block_coordinate_reads_bound": 96
       }
     },
     {
@@ -1450,7 +1450,7 @@
         "literal_sweeps": 30,
         "literal_gates": 210,
         "root_block_tests": 30,
-        "coordinate_reads_bound": 240
+        "root_block_coordinate_reads_bound": 960
       }
     },
     {
@@ -1572,7 +1572,7 @@
         "literal_sweeps": 34,
         "literal_gates": 374,
         "root_block_tests": 34,
-        "coordinate_reads_bound": 408
+        "root_block_coordinate_reads_bound": 1632
       }
     },
     {
@@ -1703,7 +1703,7 @@
         "literal_sweeps": 466,
         "literal_gates": 6990,
         "root_block_tests": 466,
-        "coordinate_reads_bound": 7456
+        "root_block_coordinate_reads_bound": 29824
       }
     },
     {
@@ -1843,7 +1843,7 @@
         "literal_sweeps": 470,
         "literal_gates": 8930,
         "root_block_tests": 470,
-        "coordinate_reads_bound": 9400
+        "root_block_coordinate_reads_bound": 37600
       }
     },
     {
@@ -1992,7 +1992,7 @@
         "literal_sweeps": 942,
         "literal_gates": 21666,
         "root_block_tests": 942,
-        "coordinate_reads_bound": 22608
+        "root_block_coordinate_reads_bound": 90432
       }
     },
     {
@@ -2198,7 +2198,7 @@
         "literal_sweeps": 6590,
         "literal_gates": 204290,
         "root_block_tests": 6590,
-        "coordinate_reads_bound": 210880
+        "root_block_coordinate_reads_bound": 843520
       }
     },
     {
@@ -2391,7 +2391,7 @@
         "literal_sweeps": 201661,
         "literal_gates": 6856474,
         "root_block_tests": 201661,
-        "coordinate_reads_bound": 7058135
+        "root_block_coordinate_reads_bound": 28232540
       }
     },
     {
@@ -2711,13 +2711,13 @@
         "literal_sweeps": 439822,
         "literal_gates": 21551278,
         "root_block_tests": 439822,
-        "coordinate_reads_bound": 21991100
+        "root_block_coordinate_reads_bound": 87964400
       }
     }
   ],
   "source_sha256": {
     "recursive_invariant_obstruction.py": "ff8aa503426f85a8eff32a529c355b4e8b61979f11c5de6c9ee5c4a79f99200c",
-    "recursive_invariant_audit.py": "7ff5bde6e1e8c5bb2726bc853001dc99d8bda4d12af088d83459fffcca3568c2",
+    "recursive_invariant_audit.py": "1b84cb7b6de2c544e37f4a3f1f8f00bf45a02867ca651f7cf9f6e12e295c0882",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
     "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
     "canonical_membership.py": "2a7603f368467d05c3c266472f0e95771454cbfbd7d748ff9aced62251bfeca9",
@@ -2725,7 +2725,7 @@
     "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
     "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2"
   },
-  "elapsed_seconds": 2.8485253989929333,
+  "elapsed_seconds": 2.893784197018249,
   "limitations": [
     "Contextual reductions are not full-width physical trajectories.",
     "The all-width collapse assumes full-domain invariance and coherent prefix composition.",

@@ -51,6 +51,20 @@ They agree in 47 of 50 cells. The all-width theorem uses the full Catalan
 domain; the filtered collision is a finite independently verified result.
 Full ordered recursive predicates and unrestricted counting remain open.
 
+The [recursive-invariant follow-up](recursive-invariant-obstruction.md)
+now shows that those predicates must retain more than the ordinary orbit
+labels of their pieces. At every width, the sweep A and the leading-one
+return map E P jointly connect all Catalan states. Consequently an upper
+invariant whose leading-one restriction depends only on the smaller
+word's A-orbit is constant, even with an arbitrarily large base table.
+Any root-containing invariant candidate set with this property is all
+C_n. At width 50, `1^32 || 1^18` is canonical while `1^32 || R_18` is not;
+the right pieces share one ordinary orbit, and both full states are
+erodible and in the sixteen-zero suspension. Relative phase or a
+different induced-map type is necessary for useful composition. Root-block
+sections alone do not remove the clock: ten visits at width 50 include
+one gap of 439763 sweeps out of a 439822-sweep period.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):

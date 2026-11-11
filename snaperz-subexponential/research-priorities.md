@@ -123,6 +123,38 @@ from the outset. A faster point test alone still leaves the counting
 problem. The boundary theorem does not exclude full-state threshold
 trees, arithmetic predicates, or different countable embeddings.
 
+The [recursive-invariant theorem](recursive-invariant-obstruction.md)
+now makes a further restriction precise. The ordinary sweep A and the
+leading-one return F=E P are jointly transitive on C_m at every width.
+The induction lifts a lower A move by upper A^-1 F and a lower F move
+by an upper A section excursion. Therefore any common invariant is
+constant. An upper invariant whose leading-one restriction uses only
+the complete ordinary child orbit label is also constant. This holds
+at each fixed width; large exact base tables do not avoid it.
+
+Thus do not try to compose only invariant child summaries, even if they
+include all child invariants. At width 50 the two inputs `1^32 || 1^18`
+and `1^32 || R_18` have identical constituent orbit labels but opposite
+canonical memberships. Both full inputs are erodible and inside I_16.
+The general theorem uses the full Catalan domain; this filtered collision
+is checked separately. Hidden recursive states retaining phase, and
+summaries for actual induced return maps, remain outside the obstruction.
+
+The closure consequences are exact. Prepending one followed by sweep
+closure generates all C_n; appending one generates E_n, which already
+contains 2^(n-1) root concatenations. Explicitly compiling either family
+is exponential and does not isolate the root cycle. The root-block
+language itself misses an erodible width-11 cycle. On the width-50
+canonical cycle it has just ten visits, but its longest return is p_50-59.
+A small section count alone has not simplified that clock.
+
+The next candidate needs phase-sensitive composition or a provably closed
+family of induced-map types, with exact cardinality rules. In particular,
+do not replace an induced E P orbit question by an ordinary smaller A
+orbit question. The previously failed parameter-family closures still
+apply; the new theorem supplies a structural reason that simply reusing
+ordinary orbit invariants cannot repair this step.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof
