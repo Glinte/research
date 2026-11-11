@@ -1,0 +1,1200 @@
+{
+  "status": "verified",
+  "complete_domains": [
+    {
+      "width": 1,
+      "constant_terminal_cycles": 1,
+      "erodible_cycles": 1,
+      "erodible_depth_1": 1,
+      "cycles": 1,
+      "states": 1
+    },
+    {
+      "width": 2,
+      "alternating_terminal_cycles": 1,
+      "erodible_cycles": 1,
+      "erodible_depth_0": 1,
+      "cycles": 1,
+      "states": 2
+    },
+    {
+      "width": 3,
+      "erodible_cycles": 1,
+      "erodible_depth_2": 1,
+      "cycles": 1,
+      "states": 5
+    },
+    {
+      "width": 4,
+      "erodible_cycles": 2,
+      "erodible_depth_0": 1,
+      "cycles": 3,
+      "erodible_depth_1": 1,
+      "constant_terminal_cycles": 1,
+      "silent_persistent_cycles": 1,
+      "states": 14
+    },
+    {
+      "width": 5,
+      "erodible_cycles": 3,
+      "erodible_depth_1": 1,
+      "cycles": 6,
+      "erodible_depth_0": 2,
+      "constant_terminal_cycles": 3,
+      "silent_persistent_cycles": 1,
+      "states": 42
+    },
+    {
+      "width": 6,
+      "erodible_cycles": 5,
+      "erodible_depth_0": 3,
+      "cycles": 14,
+      "constant_terminal_cycles": 8,
+      "erodible_depth_2": 1,
+      "erodible_depth_1": 1,
+      "alternating_terminal_cycles": 1,
+      "silent_persistent_cycles": 1,
+      "states": 132
+    },
+    {
+      "width": 7,
+      "erodible_cycles": 8,
+      "erodible_depth_0": 6,
+      "cycles": 29,
+      "erodible_depth_1": 2,
+      "constant_terminal_cycles": 18,
+      "alternating_terminal_cycles": 2,
+      "silent_persistent_cycles": 1,
+      "states": 429
+    },
+    {
+      "width": 8,
+      "erodible_cycles": 15,
+      "erodible_depth_0": 12,
+      "cycles": 79,
+      "erodible_depth_1": 3,
+      "constant_terminal_cycles": 49,
+      "alternating_terminal_cycles": 9,
+      "silent_persistent_cycles": 5,
+      "states": 1430
+    },
+    {
+      "width": 9,
+      "erodible_cycles": 27,
+      "erodible_depth_1": 6,
+      "cycles": 188,
+      "erodible_depth_0": 19,
+      "constant_terminal_cycles": 124,
+      "alternating_terminal_cycles": 14,
+      "erodible_depth_2": 2,
+      "silent_persistent_cycles": 9,
+      "states": 4862
+    },
+    {
+      "width": 10,
+      "erodible_cycles": 54,
+      "erodible_depth_0": 43,
+      "cycles": 504,
+      "constant_terminal_cycles": 337,
+      "erodible_depth_1": 9,
+      "alternating_terminal_cycles": 53,
+      "erodible_depth_2": 2,
+      "silent_persistent_cycles": 22,
+      "states": 16796
+    }
+  ],
+  "independent_work": {
+    "enumerated_states": 23713,
+    "ordinary_sweeps": 23713,
+    "ordinary_gates": 203526,
+    "erasure_sweeps": 63016,
+    "erasure_gates": 1113369,
+    "pattern_comparisons": 248360,
+    "period_symbol_comparisons": 44405,
+    "local_contact_checks": 203526
+  },
+  "extension_work": {
+    "validation_sweeps": 32520,
+    "validation_gates": 279400,
+    "output_states": 27296,
+    "output_coordinates": 289380,
+    "contact_coordinates": 84681
+  },
+  "witness_construction_work": {
+    "output_coordinates": 20100,
+    "inverse_gates": 19833,
+    "inverse_sweeps": 199
+  },
+  "transient_work": {
+    "forward_sweeps": 20300,
+    "forward_gates": 2686500
+  },
+  "sharp_witness_checks": 200,
+  "literal_erasure_checks_of_witnesses": 50,
+  "witness_erasure_clocks_through_width_50": [
+    1,
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    10035,
+    10036,
+    10037,
+    10038
+  ],
+  "witnesses": [
+    {
+      "width": 1,
+      "source": [
+        1
+      ],
+      "pattern": [
+        1,
+        1,
+        0
+      ],
+      "matching_observations": 2,
+      "first_failure_time": 2,
+      "erasure_reference_clock": 1
+    },
+    {
+      "width": 2,
+      "source": [
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 3,
+      "first_failure_time": 3,
+      "erasure_reference_clock": 3
+    },
+    {
+      "width": 3,
+      "source": [
+        2,
+        1,
+        0
+      ],
+      "pattern": [
+        0,
+        1,
+        1
+      ],
+      "matching_observations": 4,
+      "first_failure_time": 4,
+      "erasure_reference_clock": 4
+    },
+    {
+      "width": 4,
+      "source": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "pattern": [
+        1,
+        1,
+        0
+      ],
+      "matching_observations": 5,
+      "first_failure_time": 5,
+      "erasure_reference_clock": 5
+    },
+    {
+      "width": 5,
+      "source": [
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 6,
+      "first_failure_time": 6,
+      "erasure_reference_clock": 11
+    },
+    {
+      "width": 6,
+      "source": [
+        2,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "pattern": [
+        0,
+        1,
+        1
+      ],
+      "matching_observations": 7,
+      "first_failure_time": 7,
+      "erasure_reference_clock": 12
+    },
+    {
+      "width": 7,
+      "source": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1
+      ],
+      "pattern": [
+        1,
+        1,
+        0
+      ],
+      "matching_observations": 8,
+      "first_failure_time": 8,
+      "erasure_reference_clock": 13
+    },
+    {
+      "width": 8,
+      "source": [
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 9,
+      "first_failure_time": 9,
+      "erasure_reference_clock": 14
+    },
+    {
+      "width": 9,
+      "source": [
+        3,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "pattern": [
+        0,
+        1,
+        1
+      ],
+      "matching_observations": 10,
+      "first_failure_time": 10,
+      "erasure_reference_clock": 15
+    },
+    {
+      "width": 10,
+      "source": [
+        4,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1
+      ],
+      "pattern": [
+        1,
+        1,
+        0
+      ],
+      "matching_observations": 11,
+      "first_failure_time": 11,
+      "erasure_reference_clock": 16
+    },
+    {
+      "width": 11,
+      "source": [
+        1,
+        3,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 12,
+      "first_failure_time": 12,
+      "erasure_reference_clock": 33
+    },
+    {
+      "width": 12,
+      "source": [
+        2,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "pattern": [
+        0,
+        1,
+        1
+      ],
+      "matching_observations": 13,
+      "first_failure_time": 13,
+      "erasure_reference_clock": 34
+    },
+    {
+      "width": 13,
+      "source": [
+        1,
+        1,
+        3,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1
+      ],
+      "pattern": [
+        1,
+        1,
+        0
+      ],
+      "matching_observations": 14,
+      "first_failure_time": 14,
+      "erasure_reference_clock": 35
+    },
+    {
+      "width": 14,
+      "source": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 15,
+      "first_failure_time": 15,
+      "erasure_reference_clock": 36
+    },
+    {
+      "width": 23,
+      "source": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        3,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 24,
+      "first_failure_time": 24,
+      "erasure_reference_clock": 104
+    },
+    {
+      "width": 47,
+      "source": [
+        2,
+        0,
+        3,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        2,
+        3,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        3,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 48,
+      "first_failure_time": 48,
+      "erasure_reference_clock": 10035
+    },
+    {
+      "width": 50,
+      "source": [
+        3,
+        0,
+        0,
+        4,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        4,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        4,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 51,
+      "first_failure_time": 51,
+      "erasure_reference_clock": 10038
+    },
+    {
+      "width": 100,
+      "source": [
+        3,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        1,
+        4,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        4,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        4,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1
+      ],
+      "pattern": [
+        1,
+        1,
+        0
+      ],
+      "matching_observations": 101,
+      "first_failure_time": 101,
+      "erasure_reference_clock": null
+    },
+    {
+      "width": 200,
+      "source": [
+        2,
+        1,
+        0,
+        3,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        1,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        4,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        2,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        4,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        4,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "pattern": [
+        1,
+        0,
+        1
+      ],
+      "matching_observations": 201,
+      "first_failure_time": 201,
+      "erasure_reference_clock": null
+    }
+  ],
+  "append_one_controls": [
+    {
+      "family": 1,
+      "phase": 0,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 1,
+      "phase": 1,
+      "sweeps_to_integer_basis": 21
+    },
+    {
+      "family": 1,
+      "phase": 2,
+      "sweeps_to_integer_basis": 20
+    },
+    {
+      "family": 1,
+      "phase": 3,
+      "sweeps_to_integer_basis": 25
+    },
+    {
+      "family": 1,
+      "phase": 4,
+      "sweeps_to_integer_basis": 24
+    },
+    {
+      "family": 1,
+      "phase": 5,
+      "sweeps_to_integer_basis": 23
+    },
+    {
+      "family": 1,
+      "phase": 6,
+      "sweeps_to_integer_basis": 22
+    },
+    {
+      "family": 1,
+      "phase": 7,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 1,
+      "phase": 8,
+      "sweeps_to_integer_basis": 20
+    },
+    {
+      "family": 1,
+      "phase": 9,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 1,
+      "phase": 10,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 1,
+      "phase": 11,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 1,
+      "phase": 12,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 1,
+      "phase": 13,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 1,
+      "phase": 14,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 1,
+      "phase": 15,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 1,
+      "phase": 16,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 1,
+      "phase": 17,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 1,
+      "phase": 18,
+      "sweeps_to_integer_basis": 21
+    },
+    {
+      "family": 1,
+      "phase": 19,
+      "sweeps_to_integer_basis": 20
+    },
+    {
+      "family": 1,
+      "phase": 20,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 90,
+      "phase": 0,
+      "sweeps_to_integer_basis": 26
+    },
+    {
+      "family": 90,
+      "phase": 1,
+      "sweeps_to_integer_basis": 25
+    },
+    {
+      "family": 90,
+      "phase": 2,
+      "sweeps_to_integer_basis": 24
+    },
+    {
+      "family": 90,
+      "phase": 3,
+      "sweeps_to_integer_basis": 23
+    },
+    {
+      "family": 90,
+      "phase": 4,
+      "sweeps_to_integer_basis": 22
+    },
+    {
+      "family": 90,
+      "phase": 5,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 90,
+      "phase": 6,
+      "sweeps_to_integer_basis": 20
+    },
+    {
+      "family": 90,
+      "phase": 7,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 90,
+      "phase": 8,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 90,
+      "phase": 9,
+      "sweeps_to_integer_basis": 20
+    },
+    {
+      "family": 90,
+      "phase": 10,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 90,
+      "phase": 11,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 90,
+      "phase": 12,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 90,
+      "phase": 13,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 90,
+      "phase": 14,
+      "sweeps_to_integer_basis": 17
+    },
+    {
+      "family": 90,
+      "phase": 15,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 90,
+      "phase": 16,
+      "sweeps_to_integer_basis": 19
+    },
+    {
+      "family": 90,
+      "phase": 17,
+      "sweeps_to_integer_basis": 18
+    },
+    {
+      "family": 90,
+      "phase": 18,
+      "sweeps_to_integer_basis": 24
+    },
+    {
+      "family": 90,
+      "phase": 19,
+      "sweeps_to_integer_basis": 23
+    },
+    {
+      "family": 90,
+      "phase": 20,
+      "sweeps_to_integer_basis": 27
+    }
+  ],
+  "append_work": {
+    "contact_coordinates": 16128,
+    "sweeps": 854,
+    "gates": 14518
+  },
+  "limitations": [
+    "terminal observations include the starting state",
+    "only projected-ordinary-history-preserving extensions have depth at most two",
+    "sharp witnesses prove erodibility by closure; large full periods are not computed",
+    "no subexponential canonical pulse counter"
+  ],
+  "source_sha256": {
+    "terminal_three_barrier.py": "70d951d5d12123df855c3deed82dafefc2e1179abf6fe497f0b122c88307336e",
+    "terminal_three_audit.py": "b18e84b883326dad8c10e7a42e324f17e7cb32feda1541dae01c2b59332cd286",
+    "test_terminal_three_barrier.py": "5c9cdfa6329aa2d7e38ba8c798a21e1c5d6ca6b60ee77e8a3e976803dbf3b6a0",
+    "ordinary_payload_extensions.py": "867d942c658b49ad18ab1b47aa6bb934f9a4f2855ada5a6a42b244e41d5ebbb4",
+    "payload_surgery.py": "2a5389779ef524d76dc9b2b2af8f288f442419bc130aadefb8ede4eed62ac354",
+    "contact_observer.py": "1487e7b063fbd271b9ef43275aa4ea0b7b233894801ad2a8800fe7449325959a",
+    "contact_lattice.py": "95b20e6cf79f5320a56de1e7ddf27e5ee09802389d68a3306c4c20ecdb5ef57f",
+    "contact_lattice_audit.py": "c4e5da978dded4b169ca022e9dedcf79e7b65a1e50e1f289cb4db0418b902a07",
+    "particle_pump_audit.py": "205b31329ea12bc0a935af30af1a79dcd567e7c5a2ef9ee11c2318dd2b0e23d6",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "period21_normal_form.py": "9be293dade0e1f3caced7cd6a3cec8d1faebc0eb9d9879f1cc4520802affb67a",
+    "particle_pump_completion.py": "678396e4b307d49fcaef9f2d3fad21304124de2c6e7e988e2fcb6755c1665fd9",
+    "results/period21-normal-form-certificate.json": "dd5d8906c150fcc170f32c550f586078ed1971d357c5e044f1e2a262f2ff8d15"
+  }
+}

@@ -12,6 +12,14 @@ This is a structural result about projection-compatible cycles. It does
 not evaluate the changed-arrow return map or the canonical period. The
 canonical cycle at width N>=3 contains a changed arrow at its root.
 
+The subsequent [terminal-three theorem](terminal-three-barrier.md) proves
+that every erodible seed has at most two successive compatible extensions,
+and every infinite compatible chain is silent. In particular, the formal
+persistent case d=0 cannot be realized by an entire ordinary cycle: its
+terminal word would have primitive period three. Conditional finite
+transitions in `PersistentExtension` at d=0 remain valid; their assumed
+terminal pattern must break within width+2 observations.
+
 The [canonical follow-up](canonical-root-extension.md) handles cycles
 with exactly that one exceptional source. Its terminal-word rule is
 binary integration, with an exact guard and a bounded iteration depth.

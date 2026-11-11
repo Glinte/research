@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [contact-torsion result](period21-contact-torsion.md) finds a
+The latest [terminal-pattern theorem](terminal-three-barrier.md) proves
+that a width-n trajectory matches any nonconstant three-periodic terminal
+word for at most n+1 observations. An explicit erodible family attains
+this bound at every width, with an O(n^2)-gate constructor. Hence terminal
+period three is impossible even when the full state period is larger.
+Every erodible cycle has at most two successive one-particle extensions
+preserving its entire projected ordinary history; every infinite such
+chain is silent. Twenty-five tests and the complete domain through width
+ten pass. The canonical counting objective remains open.
+
+The preceding [contact-torsion result](period21-contact-torsion.md) finds a
 width-17 erodible 21-cycle where the number of balanced prefixes among
 lengths 2,6,9,16 is always odd. Its contact matrix has full rational rank
 and integer index two. The complete period-21 catalogue has exactly ten

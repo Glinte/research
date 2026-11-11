@@ -16,7 +16,41 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: genuine modular contact relations on erodible cycles
+## Latest theorem: sharp finite terminal barrier and two compatible erodible lifts
+
+The [terminal-three theorem](terminal-three-barrier.md) is uniform over
+all widths and periods. A width-n trajectory cannot match a nonconstant
+three-periodic terminal pattern for n+2 observations. The forced contact
+derivative propagates a rotating nonconstant triple to the left boundary,
+contradicting its constant contact. An explicit erodible construction
+using one inverse sweep and one appended unit per width attains n+1
+observations for every n, in O(n^2) local gates.
+
+Consequently no Catalan cycle has primitive terminal-bit period three,
+regardless of its full state period. Constant-zero, constant-one and
+alternating entire terminal histories determine erasure core widths
+n, n-1 and n-2 respectively. The ordinary compatible-extension theorem
+then gives a sharp limit of two successive one-particle lifts from any
+erodible cycle. The only persistent maximum word would be terminal 110,
+which is impossible. Every infinite compatible chain is therefore silent.
+
+The torsion-transport probe checks all 42 append-one children of the two
+width-17 examples; each has a full integer contact basis after at most
+27 sweeps. This does not generalize to arbitrary append operations.
+The stronger theorem rules out unbounded erodible growth preserving
+each old ordinary history; it does not prohibit interior insertion or
+changed-arrow transformations. The period-21 spatial pumps remain valid.
+
+Twenty-five tests and all 23,713 states through width ten pass, including
+all 117 erodible cycles. The extremal transient constructor is checked
+through width 200. Its first fifty full erasure clocks are saved; they
+include H(x_46)=127 and H(x_47)=10035. The simple state constructor does
+not yet evaluate that clock. An exact transformation for the clocks of
+this recursive family is a concrete next target. Do not expand the
+literal compatibility catalogue as a proposed canonical algorithm.
+The active exact counting goal remains unmet.
+
+## Previous detour: genuine modular contact relations on erodible cycles
 
 The [contact-torsion classification](period21-contact-torsion.md) supplies
 new modular relations, not only rational rank deficiency. At width 17,
