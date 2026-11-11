@@ -8,12 +8,14 @@ from fractions import Fraction
 from math import lcm
 
 
-def recurrent_call_period(graph):
-    """Return the common primitive period at invocation boundaries.
+def recurrent_port_rates(graph):
+    """Return the exact recurrent mean count of EACH port per invocation.
 
     Ignore switches unreachable from the entry. All reachable switches
     must have a path to the unique exit -1. Solve (2I-M^T)h=e_start
-    over the rationals and take the lcm of the denominators of h.
+    over the rationals. Return one Fraction per graph vertex, with zero
+    for unreachable vertices. These are recurrent averages, not counts
+    in an arbitrary one-shot run or its transient prefix.
     """
     if -2 in graph.even + graph.odd:
         raise ValueError('a single exit labelled -1 is required')
@@ -62,7 +64,15 @@ def recurrent_call_period(graph):
             factor = matrix[row][col]
             matrix[row] = [x - factor * y
                            for x, y in zip(matrix[row], matrix[col])]
-    return lcm(*(row[-1].denominator for row in matrix))
+    rates = [Fraction(0)] * len(graph.even)
+    for vertex, row in zip(vertices, matrix):
+        rates[vertex] = row[-1]
+    return tuple(rates)
+
+
+def recurrent_call_period(graph):
+    """Return the common primitive recurrent invocation-boundary period."""
+    return lcm(*(rate.denominator for rate in recurrent_port_rates(graph)))
 
 
 def mass_period_lower_bound(max_mass):

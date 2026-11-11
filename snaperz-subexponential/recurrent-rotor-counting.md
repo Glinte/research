@@ -49,6 +49,11 @@ F(r_(t+1))-F(r_t), separately for each observable, with F a fixed function
 of the full boundary memory. Such corrections sum to zero on every
 complete recurrent memory cycle. Their existence and correctness still
 need proof; a finite empirical fit is not a certificate of faithfulness.
+For construction research, the potential should have a compact formula
+and a local correctness proof. An arbitrary table of potentials on a
+known orbit can hide the full computation: every zero-sum function on a
+cycle is a telescoping difference. Any supplied certificate and its
+construction must be included in the resource budget.
 
 ## 2. The flow calculation
 
@@ -225,3 +230,57 @@ occupancy-charge registers cannot meet the target uniformly. A one-shot
 scheduled encoding remains a separate route with its existing solver
 budget. Neither a paid orbit table nor an arithmetic decoder supplied
 with p_n is a fast constructor.
+
+## 7. Implementation and paid validation
+
+`rotor_period.recurrent_port_rates` exposes the exact vector already used
+by the common-period computation. The original period API now takes the
+lcm of these rates' denominators. `recurrent_rotor_counting.py` implements
+the conditional readout, the factoring-free required-clock divisor, and
+the isolated pair/clock product. A passing readout explicitly reports
+`conditional_on_faithfulness`, never a verified simulation.
+
+The [audit](results/recurrent-rotor-counting.json) exhausts all 4,181
+single-exit graphs through three switches. For the 2,917 graphs satisfying
+the exit-path condition, it simulates all 23,086 initial memories and
+checks the actual traffic on all 6,695 recurrent memory cycles. The
+39,982 port equalities hold. The counted simulator uses 59,016 rotor
+steps, and an independent reference simulator repeats those invocations.
+This extends the earlier common-period audit to individual port traffic.
+
+Twelve end-to-end canonical controls use deliberately expensive unary
+phase graphs. They first enumerate a full lap x_0,...,x_(p-1) at widths
+1 through 12: 260 source sweeps and 2,080 gate evaluations in total.
+For p>=2, the path has p-1 switches, phase j=0,...,p-1, and the external
+decoder stores x_((j+1) mod p). Start at j=p-1, which decodes to the root.
+The rightmost odd port marks a wrap; denote its invocation count by r.
+For j<p-1 the phase-j indicator is exactly
+
+    even_j - odd_j + r.
+
+Put w_j=(x_((j+1) mod p))_(n-1) and v=sum_j w_j. The terminal marker is
+
+    sum_(j=0)^(p-2) w_j (even_j-odd_j) + v*r.
+
+Thus the signed-observable implementation has a literal per-call check.
+Its construction uses the already enumerated word and its total v; it
+does not claim to discover that total cheaply. At n=1 a one-switch graph
+with both ports exiting has memory period two but decoded period one,
+testing the nonunique-encoding case. Forty-two isolated pair/clock
+products attain lcm(n,m), with actual recurrent cycles and transients
+checked. Larger canonical periods used for clock requirements are reused
+from a hashed prior audit, with no new sweeps attributed to them.
+
+Eight focused tests and all 415 related tests pass:
+
+```sh
+python -m pytest -q test_recurrent_rotor_counting.py test_rotor_period.py \
+  test_rotor_readout_obstruction.py test_rotor_pair.py test_rotor_register.py \
+  test_rotor_clock_obstruction.py test_rotor_position.py test_arrival_threshold.py -W error
+python recurrent_rotor_audit.py results/recurrent-rotor-counting.json
+```
+
+The tests also verify a telescoping bit-potential correction, the n=1
+parity exception, inconsistent-rate rejection, and the distinction between
+recurrent rates and first-hit counts. These finite controls support the
+implementations; the all-size statements follow from the proofs above.
