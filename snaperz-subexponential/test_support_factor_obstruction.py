@@ -6,6 +6,7 @@ import unittest
 from cubic_boolean_invariants import root_patterns, second_color
 from eroding_prefix import ErasureClassifier
 from snaperz import states, sweep
+from support_factor_audit import finite_domain_audit, graph_certificate
 from support_factor_obstruction import (JOINT_SUPPORT_PREFIXES,
                                        controlled_completion, controlled_path,
                                        forcing_witnesses, leading_run, support)
@@ -78,6 +79,19 @@ class SupportFactorTests(unittest.TestCase):
         for n, joint in ((2, False), (4, True)):
             with self.assertRaises(ValueError):
                 forcing_witnesses(n, joint)
+
+    def test_actual_domain_support_graphs_and_their_periods(self):
+        audit = finite_domain_audit(8)
+        self.assertEqual(audit['catalan_states_enumerated'], 2055)
+        for row in audit['widths']:
+            n = row['width']
+            self.assertEqual(row['erodible_graph']['cycle_length_gcd'], 2 if n == 2 else 1)
+            if n >= 4:
+                self.assertEqual(row['joint_erodible_graph']['cycle_length_gcd'], 2 if n == 4 else 1)
+        self.assertEqual(graph_certificate({0: {1}, 1: {0}})['cycle_length_gcd'], 2)
+        self.assertEqual(graph_certificate({0: {0, 1}, 1: {0}})['cycle_length_gcd'], 1)
+        with self.assertRaises(ValueError):
+            graph_certificate({0: {0}, 1: {1}})
 
 
 if __name__ == '__main__':

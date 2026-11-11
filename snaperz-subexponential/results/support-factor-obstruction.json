@@ -1,0 +1,384 @@
+{
+  "theorem": "Exact autonomous support-only factors are constant on E_n for n>=3 and on D_n for n>=5.",
+  "controlled_completions": {
+    "widths": [
+      {
+        "width": 1,
+        "completions": 1,
+        "controlled_edges_checked": 0,
+        "joint_color_completions": null
+      },
+      {
+        "width": 2,
+        "completions": 2,
+        "controlled_edges_checked": 1,
+        "joint_color_completions": null
+      },
+      {
+        "width": 3,
+        "completions": 4,
+        "controlled_edges_checked": 3,
+        "joint_color_completions": null
+      },
+      {
+        "width": 4,
+        "completions": 8,
+        "controlled_edges_checked": 7,
+        "joint_color_completions": 5
+      },
+      {
+        "width": 5,
+        "completions": 16,
+        "controlled_edges_checked": 15,
+        "joint_color_completions": 10
+      },
+      {
+        "width": 6,
+        "completions": 32,
+        "controlled_edges_checked": 31,
+        "joint_color_completions": 20
+      },
+      {
+        "width": 7,
+        "completions": 64,
+        "controlled_edges_checked": 63,
+        "joint_color_completions": 40
+      },
+      {
+        "width": 8,
+        "completions": 128,
+        "controlled_edges_checked": 127,
+        "joint_color_completions": 80
+      },
+      {
+        "width": 9,
+        "completions": 256,
+        "controlled_edges_checked": 255,
+        "joint_color_completions": 160
+      },
+      {
+        "width": 10,
+        "completions": 512,
+        "controlled_edges_checked": 511,
+        "joint_color_completions": 320
+      },
+      {
+        "width": 11,
+        "completions": 1024,
+        "controlled_edges_checked": 1023,
+        "joint_color_completions": 640
+      },
+      {
+        "width": 12,
+        "completions": 2048,
+        "controlled_edges_checked": 2047,
+        "joint_color_completions": 1280
+      }
+    ],
+    "construction_coordinates": 45057,
+    "one_step_sweeps": 4083,
+    "one_step_gate_evaluations": 40896,
+    "independent_erasure_work": {
+      "stored_states": 28405,
+      "literal_sweeps": 28404,
+      "literal_gate_evaluations": 289547
+    }
+  },
+  "actual_domain_graphs": {
+    "widths": [
+      {
+        "width": 1,
+        "state_counts": {
+          "catalan": 1,
+          "erodible": 1,
+          "joint_erodible": 0
+        },
+        "erodible_graph": {
+          "support_masks": 1,
+          "distinct_support_edges": 1,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": null
+      },
+      {
+        "width": 2,
+        "state_counts": {
+          "catalan": 2,
+          "erodible": 2,
+          "joint_erodible": 0
+        },
+        "erodible_graph": {
+          "support_masks": 2,
+          "distinct_support_edges": 2,
+          "strongly_connected": true,
+          "cycle_length_gcd": 2
+        },
+        "joint_erodible_graph": null
+      },
+      {
+        "width": 3,
+        "state_counts": {
+          "catalan": 5,
+          "erodible": 5,
+          "joint_erodible": 0
+        },
+        "erodible_graph": {
+          "support_masks": 4,
+          "distinct_support_edges": 5,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": null
+      },
+      {
+        "width": 4,
+        "state_counts": {
+          "catalan": 14,
+          "erodible": 11,
+          "joint_erodible": 6
+        },
+        "erodible_graph": {
+          "support_masks": 8,
+          "distinct_support_edges": 11,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 5,
+          "distinct_support_edges": 6,
+          "strongly_connected": true,
+          "cycle_length_gcd": 2
+        }
+      },
+      {
+        "width": 5,
+        "state_counts": {
+          "catalan": 42,
+          "erodible": 29,
+          "joint_erodible": 13
+        },
+        "erodible_graph": {
+          "support_masks": 16,
+          "distinct_support_edges": 27,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 10,
+          "distinct_support_edges": 13,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      },
+      {
+        "width": 6,
+        "state_counts": {
+          "catalan": 132,
+          "erodible": 71,
+          "joint_erodible": 27
+        },
+        "erodible_graph": {
+          "support_masks": 32,
+          "distinct_support_edges": 60,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 20,
+          "distinct_support_edges": 27,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      },
+      {
+        "width": 7,
+        "state_counts": {
+          "catalan": 429,
+          "erodible": 193,
+          "joint_erodible": 69
+        },
+        "erodible_graph": {
+          "support_masks": 64,
+          "distinct_support_edges": 146,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 40,
+          "distinct_support_edges": 67,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      },
+      {
+        "width": 8,
+        "state_counts": {
+          "catalan": 1430,
+          "erodible": 558,
+          "joint_erodible": 167
+        },
+        "erodible_graph": {
+          "support_masks": 128,
+          "distinct_support_edges": 340,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 80,
+          "distinct_support_edges": 149,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      },
+      {
+        "width": 9,
+        "state_counts": {
+          "catalan": 4862,
+          "erodible": 1574,
+          "joint_erodible": 519
+        },
+        "erodible_graph": {
+          "support_masks": 256,
+          "distinct_support_edges": 805,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 160,
+          "distinct_support_edges": 366,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      },
+      {
+        "width": 10,
+        "state_counts": {
+          "catalan": 16796,
+          "erodible": 5017,
+          "joint_erodible": 1483
+        },
+        "erodible_graph": {
+          "support_masks": 512,
+          "distinct_support_edges": 1933,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 320,
+          "distinct_support_edges": 859,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      },
+      {
+        "width": 11,
+        "state_counts": {
+          "catalan": 58786,
+          "erodible": 15087,
+          "joint_erodible": 4748
+        },
+        "erodible_graph": {
+          "support_masks": 1024,
+          "distinct_support_edges": 4671,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 640,
+          "distinct_support_edges": 2089,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      },
+      {
+        "width": 12,
+        "state_counts": {
+          "catalan": 208012,
+          "erodible": 46082,
+          "joint_erodible": 15182
+        },
+        "erodible_graph": {
+          "support_masks": 2048,
+          "distinct_support_edges": 11275,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        },
+        "joint_erodible_graph": {
+          "support_masks": 1280,
+          "distinct_support_edges": 5029,
+          "strongly_connected": true,
+          "cycle_length_gcd": 1
+        }
+      }
+    ],
+    "catalan_states_enumerated": 290511,
+    "one_step_sweeps": 68630,
+    "one_step_gate_evaluations": 721097,
+    "erasure_classification_work": {
+      "stored_states": 290512,
+      "literal_sweeps": 290511,
+      "literal_gate_evaluations": 3079518
+    }
+  },
+  "joint_forcing_witnesses": [
+    {
+      "width": 5,
+      "source_leading_runs": [
+        2,
+        5
+      ],
+      "target_leading_runs": [
+        1,
+        1
+      ],
+      "one_step_sweeps": 2,
+      "one_step_gate_evaluations": 8
+    },
+    {
+      "width": 12,
+      "source_leading_runs": [
+        2,
+        5
+      ],
+      "target_leading_runs": [
+        1,
+        1
+      ],
+      "one_step_sweeps": 2,
+      "one_step_gate_evaluations": 22
+    },
+    {
+      "width": 100,
+      "source_leading_runs": [
+        2,
+        5
+      ],
+      "target_leading_runs": [
+        1,
+        1
+      ],
+      "one_step_sweeps": 2,
+      "one_step_gate_evaluations": 198
+    },
+    {
+      "width": 1000,
+      "source_leading_runs": [
+        2,
+        5
+      ],
+      "target_leading_runs": [
+        1,
+        1
+      ],
+      "one_step_sweeps": 2,
+      "one_step_gate_evaluations": 1998
+    }
+  ],
+  "scope": [
+    "arbitrary encoding and latent update, with no linearity or dimension assumptions",
+    "controlled support paths resample occupancies; they are not physical trajectories",
+    "canonical-only factors, static clock predictors, and occupancy/history models are not excluded",
+    "finite enumeration is verification work, not a fast counting method"
+  ]
+}

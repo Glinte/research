@@ -15,6 +15,24 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [support-factor theorem](support-factor-obstruction.md) excludes a
+broad nonlinear shortcut: an exact autonomous factor that sees only the
+current zero/nonzero mask must be constant on E_n for n>=3, and on the
+erodible joint-root-color domain for n>=5. Arbitrary support-only
+invariants are constant at all relevant widths. Erodible completions
+give controlled support paths to all ones, and two coprime constraints
+collapse the resulting latent cycle. This needs no linearity, degree,
+or dimension assumption. The controlled paths resample masses and do
+not fast-forward the actual system.
+
+Do not increase model capacity to seek an exact support-only autonomous
+embedding on those domains. Retain occupancy values or history, use a
+static clock predictor, or prove coverage by a narrower domain. The
+theorem does not rule out those options or canonical counting. Learning
+should still target the expensive saved scalar fibres below, with work
+weighted by the clocks rather than the number of correctly predicted
+queries; a one-step latent model alone does not provide a long-time rule.
+
 The [whole-cell power theorem](physical-power-rank.md) closes the natural
 physical-cell encoding escape for universal exact spatial linear power
 tables. The inverse sweep has a radius-one flux formula on the original

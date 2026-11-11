@@ -156,3 +156,41 @@ no lower bound for a direct scalar clock predictor or for counting from n.
 The constructor, forcing witnesses, and independent gate/erasure tests
 are in `support_factor_obstruction.py` and
 `test_support_factor_obstruction.py`.
+
+## 6. Independent exhaustive audit and charged work
+
+`support_factor_audit.py` writes
+[`results/support-factor-obstruction.json`](results/support-factor-obstruction.json).
+The saved audit checks every support mask through width twelve: 4095
+completions, 4083 controlled edges, and the five-prefix characterization
+of the joint-color promise. Independent literal erasure verification uses
+28404 sweeps and 289547 gates; the one-step checks use another 4083
+sweeps and 40896 gates. These verification costs are not part of the
+linear-time constructor supplied by the closure proof.
+
+Separately, it enumerates all 290511 Catalan states of widths one through
+twelve, classifies erodibility, and builds the **actual** support graphs
+of E_n and D_n. All are strongly connected. Their cycle-length gcds are
+one except for E_2 and D_4, where they are two. This independently checks
+the absence of informative autonomous factors, including arbitrary
+nonlinear ones: a permutation factor of a strongly connected directed
+graph is a cycle whose length divides every directed cycle length.
+The proof above establishes the statement at all widths without this
+enumeration.
+
+At width twelve there are 46082 erodible states and 15182 joint-color
+erodible states. Their graphs have respectively 2048 and 1280 masks.
+The entire enumeration uses 290511 erasure-classification sweeps and
+68630 separate ordinary sweeps for the support edges; all gate counts
+are saved. No claim of cheap membership evaluation is made. Individual
+joint-color forcing witnesses are also checked through width 1000 with
+only one sweep per witness; their erodibility follows from root closure.
+
+The six focused tests cover constructor membership, controlled paths,
+joint-color preservation, coprime witnesses, both sharp exceptions,
+and independent finite graph periods. Reproduce with:
+
+```sh
+python -m unittest test_support_factor_obstruction
+python support_factor_audit.py results/support-factor-obstruction.json
+```

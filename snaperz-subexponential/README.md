@@ -3,7 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [whole-cell power theorem](physical-power-rank.md) rules out
+The latest [support-factor theorem](support-factor-obstruction.md) rules
+out every nonconstant exact autonomous model based only on current
+zero/nonzero positions: on erodible states from width three, and even
+with both root colors fixed from width five. Encoding and update may be
+arbitrarily nonlinear. Every support-only invariant is constant too.
+Occupancy values, history, static clock predictors, and canonical-only
+models remain outside this obstruction. An independent exhaustive audit
+through width twelve verifies the small-width exceptions.
+
+The preceding [whole-cell power theorem](physical-power-rank.md) rules out
 universal exact small-bond power tables even when each variable is a
 complete physical occupancy. A local inverse-sweep rule transports
 independent bits across a fixed cell cut, forcing rank exponential in
