@@ -1,0 +1,1830 @@
+{
+  "scope": "All-width classification of erodible cycles with persistent occupancy cap four; no canonical speedup",
+  "cap_three_control": {
+    "cap": 3,
+    "levels": [
+      {
+        "width": 1,
+        "vertices": 3,
+        "edges": 5,
+        "components": 1,
+        "cyclic_components": 1,
+        "contact_components": 1,
+        "retained_prefixes": 3,
+        "recurrent_components": [
+          {
+            "vertices": 3,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "606c9225ae42f3567ed97fa5648095a02ceb84e9d21de00d61ab595e3f8856d2",
+        "retained_sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+        "cycle_histogram": {
+          "1": 1
+        }
+      },
+      {
+        "width": 2,
+        "vertices": 11,
+        "edges": 14,
+        "components": 6,
+        "cyclic_components": 1,
+        "contact_components": 1,
+        "retained_prefixes": 6,
+        "recurrent_components": [
+          {
+            "vertices": 6,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "d60403591d52331cd975f2eca0b8d7e34629983bc81ab45888f6b85e2d4d9df8",
+        "retained_sha256": "b84e5e6e9962b21bf36b5cba1ed7261e3ea1a86f700952901e90771edf402e28",
+        "cycle_histogram": {
+          "2": 1
+        }
+      },
+      {
+        "width": 3,
+        "vertices": 22,
+        "edges": 26,
+        "components": 14,
+        "cyclic_components": 2,
+        "contact_components": 1,
+        "retained_prefixes": 6,
+        "recurrent_components": [
+          {
+            "vertices": 6,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 4,
+            "missing_contacts": [
+              2,
+              3
+            ]
+          }
+        ],
+        "graph_sha256": "e160f8a39a256a7bb94c3b2199df19007a678f37db75e2d33951e39f940ecec1",
+        "retained_sha256": "4096853bb9cb8c2c408b1302e577cbfa2512ca5bf670f025fd45b7549c2d8496",
+        "cycle_histogram": {
+          "5": 1
+        }
+      },
+      {
+        "width": 4,
+        "vertices": 19,
+        "edges": 22,
+        "components": 10,
+        "cyclic_components": 1,
+        "contact_components": 1,
+        "retained_prefixes": 10,
+        "recurrent_components": [
+          {
+            "vertices": 10,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "3796584850d644f30fa2cdba4d5b8b38c2a902092b5bd4f77204d7391684fe84",
+        "retained_sha256": "ad39e3e60acfbda3608b0042e57da22462b098e20ecb9e24c36f116f50cc4ad1",
+        "cycle_histogram": {
+          "5": 1
+        }
+      },
+      {
+        "width": 5,
+        "vertices": 35,
+        "edges": 40,
+        "components": 30,
+        "cyclic_components": 1,
+        "contact_components": 1,
+        "retained_prefixes": 6,
+        "recurrent_components": [
+          {
+            "vertices": 6,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "ecb38f1733a23fa6e152ce465c2cc4577a63c52e5edc95bf99fd6f83c45d370f",
+        "retained_sha256": "3d6b6b4845b35c0fd5c182a24083af655d5ac7aa8687c9bfef4d98ff0abd10e0",
+        "cycle_histogram": {
+          "5": 1
+        }
+      },
+      {
+        "width": 6,
+        "vertices": 19,
+        "edges": 17,
+        "components": 19,
+        "cyclic_components": 0,
+        "contact_components": 0,
+        "retained_prefixes": 0,
+        "recurrent_components": [],
+        "graph_sha256": "038af79df5af94b85e409a6e4baad55b49aaf6ff64d837c3f556186cabb78b5c",
+        "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cycle_histogram": {}
+      }
+    ],
+    "cycles": [
+      {
+        "width": 1,
+        "period": 1,
+        "root": [
+          1
+        ],
+        "terminal_visits": 1
+      },
+      {
+        "width": 2,
+        "period": 2,
+        "root": [
+          1,
+          1
+        ],
+        "terminal_visits": 1
+      },
+      {
+        "width": 3,
+        "period": 5,
+        "root": [
+          1,
+          1,
+          1
+        ],
+        "terminal_visits": 2
+      },
+      {
+        "width": 4,
+        "period": 5,
+        "root": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "terminal_visits": 4
+      },
+      {
+        "width": 5,
+        "period": 5,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        "terminal_visits": 3
+      }
+    ],
+    "work": {
+      "extension_sweeps": 436,
+      "extension_gates": 1824,
+      "verifier_boundary_trials": 436,
+      "verifier_connectivity_edges": 248,
+      "verifier_contact_tests": 115,
+      "terminal_sweeps": 18,
+      "terminal_gates": 47,
+      "reference_sweeps": 18,
+      "reference_gates": 47,
+      "erasure_sweeps": 23,
+      "erasure_gates": 35,
+      "verifier_internal_gates": 347
+    }
+  },
+  "cap_four": {
+    "cap": 4,
+    "levels": [
+      {
+        "width": 1,
+        "vertices": 4,
+        "edges": 7,
+        "components": 1,
+        "cyclic_components": 1,
+        "contact_components": 1,
+        "retained_prefixes": 4,
+        "recurrent_components": [
+          {
+            "vertices": 4,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "f9f54257fdaeba9944081cc4bf7dfca0beba74bbd01b6e030e482dc85690cd12",
+        "retained_sha256": "9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a",
+        "cycle_histogram": {
+          "1": 1
+        }
+      },
+      {
+        "width": 2,
+        "vertices": 19,
+        "edges": 27,
+        "components": 8,
+        "cyclic_components": 1,
+        "contact_components": 1,
+        "retained_prefixes": 12,
+        "recurrent_components": [
+          {
+            "vertices": 12,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "3dc4225b87f38959811ddbb41499eeb05df3e9ada1e6e39f48d589e808ce5de5",
+        "retained_sha256": "cc7d751c6cd08b81e13670025308730fdade94e381ad9799e3eef0f9a57abfa1",
+        "cycle_histogram": {
+          "2": 1
+        }
+      },
+      {
+        "width": 3,
+        "vertices": 58,
+        "edges": 79,
+        "components": 26,
+        "cyclic_components": 2,
+        "contact_components": 1,
+        "retained_prefixes": 14,
+        "recurrent_components": [
+          {
+            "vertices": 14,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 20,
+            "missing_contacts": [
+              2,
+              3
+            ]
+          }
+        ],
+        "graph_sha256": "c1d31db57d0f184712bafe96ff76153cf6ceda12933ac032d49dbd3ad2e463ea",
+        "retained_sha256": "feb3c06ff30f0df56c47af902db0f4ae6868013763671afaf3817e62260ebc5f",
+        "cycle_histogram": {
+          "5": 1
+        }
+      },
+      {
+        "width": 4,
+        "vertices": 65,
+        "edges": 91,
+        "components": 23,
+        "cyclic_components": 2,
+        "contact_components": 2,
+        "retained_prefixes": 44,
+        "recurrent_components": [
+          {
+            "vertices": 6,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 38,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "becab4fb11d299ecc1c4af6a6aa313d5e889e46890c28666f78d81994cd1c058",
+        "retained_sha256": "7f365ef1f88f7bcf4bf609ef7d6cfe916baa692c780c719dcd54a06fd4ca9ba4",
+        "cycle_histogram": {
+          "5": 1,
+          "6": 1
+        }
+      },
+      {
+        "width": 5,
+        "vertices": 209,
+        "edges": 288,
+        "components": 97,
+        "cyclic_components": 1,
+        "contact_components": 1,
+        "retained_prefixes": 113,
+        "recurrent_components": [
+          {
+            "vertices": 113,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "0d9ac83282dbdbc039b990da7623bc0a8c82d10e5be8afa85b239c69e82bf807",
+        "retained_sha256": "aada8bf428f3c6810529ccd4bbb1bf5d7b2b5caa1460cc27d287a29eb8ac69a8",
+        "cycle_histogram": {
+          "5": 1,
+          "11": 1
+        }
+      },
+      {
+        "width": 6,
+        "vertices": 549,
+        "edges": 744,
+        "components": 364,
+        "cyclic_components": 5,
+        "contact_components": 2,
+        "retained_prefixes": 144,
+        "recurrent_components": [
+          {
+            "vertices": 38,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 106,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 32,
+            "missing_contacts": [
+              5,
+              6
+            ]
+          },
+          {
+            "vertices": 6,
+            "missing_contacts": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "vertices": 8,
+            "missing_contacts": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "graph_sha256": "0fea7cc8c0673ba94572176fe155e46965bdde3bbd7d0f9ec283aa78d34a4eca",
+        "retained_sha256": "f3661cd61208ef5324b246c615dad5023552280de67692efeffa079d202f8389",
+        "cycle_histogram": {
+          "16": 2
+        }
+      },
+      {
+        "width": 7,
+        "vertices": 688,
+        "edges": 960,
+        "components": 404,
+        "cyclic_components": 5,
+        "contact_components": 2,
+        "retained_prefixes": 261,
+        "recurrent_components": [
+          {
+            "vertices": 86,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 175,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 11,
+            "missing_contacts": [
+              6,
+              7
+            ]
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "vertices": 12,
+            "missing_contacts": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "graph_sha256": "3cc1a6da292db40fe3234a834ea94c2870175b15b215c6c059dfb7eaf21054f6",
+        "retained_sha256": "57d28f65e6600be736db960fa7ab3e3886922fd8c69a5803ed5ecb464b7f7474",
+        "cycle_histogram": {
+          "16": 1,
+          "49": 1
+        }
+      },
+      {
+        "width": 8,
+        "vertices": 1240,
+        "edges": 1699,
+        "components": 630,
+        "cyclic_components": 3,
+        "contact_components": 2,
+        "retained_prefixes": 608,
+        "recurrent_components": [
+          {
+            "vertices": 205,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 403,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "graph_sha256": "be4172f28feec5b8766877f0792ef8ed0d600ab103abf5ed61cb0fc629868f1a",
+        "retained_sha256": "564ee50be9a132cbc9e9d5b8e75202988d937648a0dd0bd02a2322cd64eb5f5c",
+        "cycle_histogram": {
+          "16": 1,
+          "43": 1
+        }
+      },
+      {
+        "width": 9,
+        "vertices": 2933,
+        "edges": 3930,
+        "components": 1713,
+        "cyclic_components": 4,
+        "contact_components": 3,
+        "retained_prefixes": 1219,
+        "recurrent_components": [
+          {
+            "vertices": 361,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 25,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 833,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        ],
+        "graph_sha256": "232080c34c4ccc57f1e894204ec149dcebf47342f5eaed563d2d7fca8bf07779",
+        "retained_sha256": "e257a98d7946f1f0861a7023a58c4f4fe36d444b5155ae3bfe6ddaaba858dc7d",
+        "cycle_histogram": {
+          "16": 1,
+          "21": 1
+        }
+      },
+      {
+        "width": 10,
+        "vertices": 5965,
+        "edges": 7927,
+        "components": 3648,
+        "cyclic_components": 8,
+        "contact_components": 3,
+        "retained_prefixes": 2175,
+        "recurrent_components": [
+          {
+            "vertices": 711,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 21,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 63,
+            "missing_contacts": [
+              9,
+              10
+            ]
+          },
+          {
+            "vertices": 26,
+            "missing_contacts": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "vertices": 1443,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "vertices": 22,
+            "missing_contacts": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "vertices": 34,
+            "missing_contacts": [
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "graph_sha256": "523a8c9a0590db37d4c05b0a189cb21e0c65efe60131493581e677cb5437a5c9",
+        "retained_sha256": "88c2df110c4202d410fa43782dd7e77df9f9a73e5b07afd2bc03660fda766191",
+        "cycle_histogram": {
+          "16": 2,
+          "21": 1,
+          "50": 1
+        }
+      },
+      {
+        "width": 11,
+        "vertices": 10583,
+        "edges": 13930,
+        "components": 6636,
+        "cyclic_components": 5,
+        "contact_components": 3,
+        "retained_prefixes": 3916,
+        "recurrent_components": [
+          {
+            "vertices": 1134,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 95,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 31,
+            "missing_contacts": [
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "vertices": 2687,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "graph_sha256": "adad740cef49e1b2ee04ba286457bae617323dd0711c2ec2eae1cd9c0d8a08ca",
+        "retained_sha256": "742b5a5df9ec349a69aaae9af6db5fef81ec7dbaf24dfcfe8352eb1c023653cd",
+        "cycle_histogram": {
+          "16": 1,
+          "42": 1,
+          "53": 1
+        }
+      },
+      {
+        "width": 12,
+        "vertices": 19233,
+        "edges": 25036,
+        "components": 12435,
+        "cyclic_components": 9,
+        "contact_components": 4,
+        "retained_prefixes": 6618,
+        "recurrent_components": [
+          {
+            "vertices": 32,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 1824,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 282,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 87,
+            "missing_contacts": [
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "vertices": 16,
+            "missing_contacts": [
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "vertices": 45,
+            "missing_contacts": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "vertices": 36,
+            "missing_contacts": [
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "vertices": 4480,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "graph_sha256": "c936628df8edce4d6e4abd88e2f40ac4dd985dc4711352db8089fc1f8186b6ba",
+        "retained_sha256": "991e0e779388c16db8ab60f2f59947383ec12296b0a210356d9bdd5d9e628da1",
+        "cycle_histogram": {
+          "42": 1,
+          "50": 1,
+          "53": 1
+        }
+      },
+      {
+        "width": 13,
+        "vertices": 32595,
+        "edges": 41942,
+        "components": 22636,
+        "cyclic_components": 7,
+        "contact_components": 4,
+        "retained_prefixes": 9899,
+        "recurrent_components": [
+          {
+            "vertices": 3109,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 660,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 41,
+            "missing_contacts": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "vertices": 155,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 21,
+            "missing_contacts": [
+              11,
+              12
+            ]
+          },
+          {
+            "vertices": 5975,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          }
+        ],
+        "graph_sha256": "2a5103c75e46ce7e645a659c0c140d45bb92c2c55538105168a94c1dbc9fd1b9",
+        "retained_sha256": "4f97365098128843aec48143b44becf15aca3ad331e92090893d5ad005e5d0cd",
+        "cycle_histogram": {
+          "42": 1,
+          "43": 1
+        }
+      },
+      {
+        "width": 14,
+        "vertices": 49046,
+        "edges": 62314,
+        "components": 33580,
+        "cyclic_components": 15,
+        "contact_components": 4,
+        "retained_prefixes": 2656,
+        "recurrent_components": [
+          {
+            "vertices": 5313,
+            "missing_contacts": [
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 32,
+            "missing_contacts": [
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 1564,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 58,
+            "missing_contacts": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 37,
+            "missing_contacts": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 47,
+            "missing_contacts": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 21,
+            "missing_contacts": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 46,
+            "missing_contacts": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 258,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 21,
+            "missing_contacts": [
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "vertices": 7224,
+            "missing_contacts": [
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 523,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 21,
+            "missing_contacts": [
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "vertices": 311,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5,
+            "missing_contacts": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          }
+        ],
+        "graph_sha256": "3486e57f6df6c25554f5f42b515c3f99c6bb481e820cb0602867f8c5377984b7",
+        "retained_sha256": "37f01f543e608eb3a9b8f8c4fa2551360847d141bdb6f9a8342cd16dc9a2a4f5",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 15,
+        "vertices": 12800,
+        "edges": 16854,
+        "components": 7990,
+        "cyclic_components": 4,
+        "contact_components": 4,
+        "retained_prefixes": 4814,
+        "recurrent_components": [
+          {
+            "vertices": 3228,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 261,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 995,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 330,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "2901bf82b1febd0cf98ddde983ad08c6520b55e3d3d771535807aa5975b23f3e",
+        "retained_sha256": "accb5e769d08528c66e4bfd7ccf66c7e50e29be92dcfed2fa7a401c8c3492598",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 16,
+        "vertices": 23519,
+        "edges": 30873,
+        "components": 14385,
+        "cyclic_components": 7,
+        "contact_components": 4,
+        "retained_prefixes": 8982,
+        "recurrent_components": [
+          {
+            "vertices": 6052,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 53,
+            "missing_contacts": [
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "vertices": 53,
+            "missing_contacts": [
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "vertices": 53,
+            "missing_contacts": [
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "vertices": 384,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 1842,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 704,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "0c9750b7744059177406b4fbc3242271c14a1cc244ff0a4bcc3348521096a76a",
+        "retained_sha256": "feb31bc8eb7900f9f803f841cb22e8ad0a11239f0d44ff07f091aa4b6ab63cf7",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 17,
+        "vertices": 43993,
+        "edges": 57548,
+        "components": 32132,
+        "cyclic_components": 6,
+        "contact_components": 4,
+        "retained_prefixes": 6178,
+        "recurrent_components": [
+          {
+            "vertices": 1072,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 815,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5434,
+            "missing_contacts": [
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          {
+            "vertices": 255,
+            "missing_contacts": [
+              17
+            ]
+          },
+          {
+            "vertices": 3076,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 1215,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "66a6bcc73ebc78883f3d0ee2eb0be5d5268d2473a59fb138d4a771ae3f7052fb",
+        "retained_sha256": "dab2bc0f46fb68930de9208d41db8a05ffbd3a448a3f7173e74f3035d9b335b4",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 18,
+        "vertices": 30068,
+        "edges": 39340,
+        "components": 21099,
+        "cyclic_components": 6,
+        "contact_components": 4,
+        "retained_prefixes": 8015,
+        "recurrent_components": [
+          {
+            "vertices": 1748,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 338,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5073,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 856,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 917,
+            "missing_contacts": [
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "vertices": 43,
+            "missing_contacts": [
+              15,
+              16,
+              17
+            ]
+          }
+        ],
+        "graph_sha256": "804dc69a9e58092f274882a8fa8e521831a16b2f75c28468733bd6af66c5b97d",
+        "retained_sha256": "17837e1371109b58aaf3535f7250836e000f14ca4e20040defe14ae0ce725c6e",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 19,
+        "vertices": 39469,
+        "edges": 51055,
+        "components": 31263,
+        "cyclic_components": 5,
+        "contact_components": 5,
+        "retained_prefixes": 8211,
+        "recurrent_components": [
+          {
+            "vertices": 3398,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 321,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 3644,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 196,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 652,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "4ab0dee700097b46ae1a1e69473592452a92c641dc25def77fa2bb3e119e4a18",
+        "retained_sha256": "6e0e40a519f755162a4583f8d4e77e31ea5b383c9a8cc74ce1b8b9f22bdf81c5",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 20,
+        "vertices": 40369,
+        "edges": 51703,
+        "components": 29113,
+        "cyclic_components": 4,
+        "contact_components": 3,
+        "retained_prefixes": 10702,
+        "recurrent_components": [
+          {
+            "vertices": 5392,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 5089,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 221,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 558,
+            "missing_contacts": [
+              18,
+              19,
+              20
+            ]
+          }
+        ],
+        "graph_sha256": "ff0b489ee7d78f8153f4a55cf09dd84cc8ac6ea5c512e133e8f9a4ff7ad7c187",
+        "retained_sha256": "c1d948fa0e802ed3d96a519c4a1fd106c14d548257824e2ca0207345d49a975e",
+        "cycle_histogram": {
+          "43": 1
+        }
+      },
+      {
+        "width": 21,
+        "vertices": 53212,
+        "edges": 66978,
+        "components": 35639,
+        "cyclic_components": 3,
+        "contact_components": 3,
+        "retained_prefixes": 17576,
+        "recurrent_components": [
+          {
+            "vertices": 9348,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 8120,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 108,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "9305b4f26e46e1f80bda312e470a22a488f1c94f1776de1e009fae0e8ef19a0e",
+        "retained_sha256": "e6767bb83a3081231d9168204f72e55e05321d4098930d169e4e7c06f6d94bdc",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 22,
+        "vertices": 87529,
+        "edges": 109963,
+        "components": 61279,
+        "cyclic_components": 4,
+        "contact_components": 3,
+        "retained_prefixes": 26148,
+        "recurrent_components": [
+          {
+            "vertices": 13110,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 106,
+            "missing_contacts": [
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          {
+            "vertices": 12745,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 293,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "4a24a072fe709658b6605705a8287ee021d0edd4e2c7a26e23591e126d3aff80",
+        "retained_sha256": "68dddae9a95c516f5181947f604aa421232d95c9b33e6a7c9faef4cafea020fe",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 23,
+        "vertices": 130509,
+        "edges": 163133,
+        "components": 89727,
+        "cyclic_components": 3,
+        "contact_components": 2,
+        "retained_prefixes": 21278,
+        "recurrent_components": [
+          {
+            "vertices": 20881,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 19507,
+            "missing_contacts": [
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "vertices": 397,
+            "missing_contacts": []
+          }
+        ],
+        "graph_sha256": "4feb4a96622706a59e33f368ce0a430af1d3403d8333e4037ceeeac77bff8c06",
+        "retained_sha256": "896b35ea0421274e3e95511bcb25607deaa1964b0e8687f29b0c93b497837113",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 24,
+        "vertices": 106377,
+        "edges": 133224,
+        "components": 71272,
+        "cyclic_components": 2,
+        "contact_components": 1,
+        "retained_prefixes": 34796,
+        "recurrent_components": [
+          {
+            "vertices": 34796,
+            "missing_contacts": []
+          },
+          {
+            "vertices": 311,
+            "missing_contacts": [
+              22,
+              23,
+              24
+            ]
+          }
+        ],
+        "graph_sha256": "90226047c8bf48b17305b53ac3092b46511e1f6c9294aa9297261de2c4102a4d",
+        "retained_sha256": "e2cc86d5bf9ee8bc93b1011d2b548c0a535d3438f00feb8dddace0a0dc48619b",
+        "cycle_histogram": {}
+      },
+      {
+        "width": 25,
+        "vertices": 173978,
+        "edges": 217899,
+        "components": 116081,
+        "cyclic_components": 1,
+        "contact_components": 0,
+        "retained_prefixes": 0,
+        "recurrent_components": [
+          {
+            "vertices": 57898,
+            "missing_contacts": [
+              24,
+              25
+            ]
+          }
+        ],
+        "graph_sha256": "2134f043ea94dc4be278c26c76120d7caaa22a3ad21a5a8ab3685d3b9d729810",
+        "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cycle_histogram": {}
+      }
+    ],
+    "cycles": [
+      {
+        "width": 1,
+        "period": 1,
+        "root": [
+          1
+        ],
+        "terminal_visits": 1
+      },
+      {
+        "width": 2,
+        "period": 2,
+        "root": [
+          1,
+          1
+        ],
+        "terminal_visits": 1
+      },
+      {
+        "width": 3,
+        "period": 5,
+        "root": [
+          1,
+          1,
+          1
+        ],
+        "terminal_visits": 2
+      },
+      {
+        "width": 4,
+        "period": 6,
+        "root": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "terminal_visits": 1
+      },
+      {
+        "width": 4,
+        "period": 5,
+        "root": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "terminal_visits": 4
+      },
+      {
+        "width": 5,
+        "period": 5,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        "terminal_visits": 3
+      },
+      {
+        "width": 5,
+        "period": 11,
+        "root": [
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "terminal_visits": 2
+      },
+      {
+        "width": 6,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          1
+        ],
+        "terminal_visits": 4
+      },
+      {
+        "width": 6,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        "terminal_visits": 10
+      },
+      {
+        "width": 7,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        "terminal_visits": 14
+      },
+      {
+        "width": 7,
+        "period": 49,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        "terminal_visits": 16
+      },
+      {
+        "width": 8,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "terminal_visits": 9
+      },
+      {
+        "width": 8,
+        "period": 43,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        "terminal_visits": 16
+      },
+      {
+        "width": 9,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1
+        ],
+        "terminal_visits": 8
+      },
+      {
+        "width": 9,
+        "period": 21,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        "terminal_visits": 6
+      },
+      {
+        "width": 10,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        "terminal_visits": 12
+      },
+      {
+        "width": 10,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0
+        ],
+        "terminal_visits": 1
+      },
+      {
+        "width": 10,
+        "period": 21,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        "terminal_visits": 2
+      },
+      {
+        "width": 10,
+        "period": 50,
+        "root": [
+          1,
+          1,
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          1,
+          1
+        ],
+        "terminal_visits": 17
+      },
+      {
+        "width": 11,
+        "period": 16,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "terminal_visits": 10
+      },
+      {
+        "width": 11,
+        "period": 53,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0,
+          1
+        ],
+        "terminal_visits": 16
+      },
+      {
+        "width": 11,
+        "period": 42,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        "terminal_visits": 28
+      },
+      {
+        "width": 12,
+        "period": 53,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        "terminal_visits": 45
+      },
+      {
+        "width": 12,
+        "period": 42,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1,
+          1
+        ],
+        "terminal_visits": 18
+      },
+      {
+        "width": 12,
+        "period": 50,
+        "root": [
+          1,
+          1,
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        "terminal_visits": 21
+      },
+      {
+        "width": 13,
+        "period": 42,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1,
+          2,
+          0
+        ],
+        "terminal_visits": 33
+      },
+      {
+        "width": 13,
+        "period": 43,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          3,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "terminal_visits": 4
+      },
+      {
+        "width": 20,
+        "period": 43,
+        "root": [
+          1,
+          1,
+          2,
+          0,
+          2,
+          0,
+          3,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          3,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "terminal_visits": 12
+      }
+    ],
+    "work": {
+      "extension_sweeps": 4325050,
+      "extension_gates": 89625905,
+      "verifier_boundary_trials": 4325050,
+      "verifier_connectivity_edges": 2195088,
+      "verifier_contact_tests": 5652373,
+      "terminal_sweeps": 6909,
+      "terminal_gates": 100755,
+      "reference_sweeps": 715,
+      "reference_gates": 6837,
+      "erasure_sweeps": 726,
+      "erasure_gates": 4088,
+      "verifier_internal_gates": 17060171
+    }
+  },
+  "independent_small_catalogue": {
+    "records": [
+      {
+        "width": 1,
+        "full_states": 1,
+        "erodible_capped_cycles": 1
+      },
+      {
+        "width": 2,
+        "full_states": 2,
+        "erodible_capped_cycles": 1
+      },
+      {
+        "width": 3,
+        "full_states": 5,
+        "erodible_capped_cycles": 1
+      },
+      {
+        "width": 4,
+        "full_states": 14,
+        "erodible_capped_cycles": 2
+      },
+      {
+        "width": 5,
+        "full_states": 42,
+        "erodible_capped_cycles": 2
+      },
+      {
+        "width": 6,
+        "full_states": 132,
+        "erodible_capped_cycles": 2
+      },
+      {
+        "width": 7,
+        "full_states": 429,
+        "erodible_capped_cycles": 2
+      },
+      {
+        "width": 8,
+        "full_states": 1430,
+        "erodible_capped_cycles": 2
+      },
+      {
+        "width": 9,
+        "full_states": 4862,
+        "erodible_capped_cycles": 2
+      },
+      {
+        "width": 10,
+        "full_states": 16796,
+        "erodible_capped_cycles": 4
+      },
+      {
+        "width": 11,
+        "full_states": 58786,
+        "erodible_capped_cycles": 3
+      },
+      {
+        "width": 12,
+        "full_states": 208012,
+        "erodible_capped_cycles": 3
+      }
+    ],
+    "work": {
+      "reference_sweeps": 290511,
+      "reference_gates": 3079518,
+      "erasure_sweeps": 16903,
+      "erasure_gates": 155154
+    }
+  },
+  "long_power_controls": {
+    "states": 715,
+    "duration": "10**80+phase",
+    "fixed_index_sweeps": 715,
+    "reference_work": {
+      "reference_sweeps": 715,
+      "reference_gates": 6837
+    }
+  },
+  "source_sha256": {
+    "capped_erodible.py": "a34ffb65559ab2c9f9db5af67389e1d3e7370dfe77d57a67d5ac6b0e08d89c93",
+    "capped_erodible_audit.py": "5b43dc752fffe22657d169087465d57142603a0960d8631562b8e354d9ad2797",
+    "capped_erodible_catalogue.py": "bf2ca3ea25df7ee899d8a622fee3dc28ab158a08bd01c0e13e252d68ca2d47ac",
+    "test_capped_erodible.py": "1b192e254ec13f2749cd4e74bb4af7a69254f3e9417ef6f74966da8c1f0fce8d",
+    "capped-erodible-four.md": "4aee1d6d4ff4df97c998e390a68f88d687c7f4b5c4881856c650a33571f7b7d8",
+    "sector_four_certificate.py": "8025165e2d41ffc0e69ba2303591f22ad49d2a6273cf0d0c40c5ea9edf7940ac",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  },
+  "exploration": "Preliminary complete cycle scans through width fourteen, an interrupted capped erasure-path scan after width fourteen, and exploratory prefix graphs informed this certificate. Their costs are not included in the fresh counters."
+}

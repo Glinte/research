@@ -5,6 +5,7 @@ at each prefix; the closed terminal test is exact. See capped-erodible-four.md.
 """
 
 from dataclasses import dataclass
+from functools import lru_cache
 from sector_four_certificate import cyclic_components
 from snaperz import sweep
 
@@ -102,3 +103,53 @@ def terminal_cycles(prefixes, work=None):
                 result.append(orbit[first:]+orbit[:first])
         seen.update(path)
     return tuple(sorted(result))
+
+
+@lru_cache(maxsize=1)
+def _catalogue_index():
+    from capped_erodible_catalogue import CYCLES
+    index = {(): (((),), 0, 0)}
+    for width, period, root, visits in CYCLES:
+        x, orbit = root, []
+        for _ in range(period):
+            assert len(x) == width and x not in orbit
+            orbit.append(x)
+            x = sweep(x)
+        assert x == root and sum(x[-1] for x in orbit) == visits
+        orbit = tuple(orbit)
+        for phase, x in enumerate(orbit):
+            assert x not in index
+            index[x] = (orbit, phase, visits)
+    return index
+
+
+def advance_capped_erodible(state, duration):
+    """Exact long-time query, or None outside the erodible cap-four class.
+
+    The fixed complete catalogue costs 715 short sweeps to initialize
+    once. Thereafter no source sweeps are needed. The empty state is
+    supported separately. Invalid Catalan input is an error.
+    """
+    if type(duration) is not int or duration < 0:
+        raise ValueError('a nonnegative integer duration is required')
+    state, height = tuple(state), 0
+    for value in state:
+        if type(value) is not int or value < 0:
+            raise ValueError('a Catalan state is required')
+        height += value-1
+        if height < 0:
+            raise ValueError('a Catalan state is required')
+    if height:
+        raise ValueError('a Catalan state is required')
+    if len(state) > 20:
+        return None
+    entry = _catalogue_index().get(state)
+    if entry is None:
+        return None
+    orbit, phase, visits = entry
+    period = len(orbit)
+    laps, remainder = divmod(duration, period)
+    count = laps*visits+sum(orbit[(phase+t) % period][-1]
+                            for t in range(remainder))
+    return dict(endpoint=orbit[(phase+duration) % period], elapsed=duration,
+                terminal_visits=count, terminal_parity=count % 2, primitive_period=period)
