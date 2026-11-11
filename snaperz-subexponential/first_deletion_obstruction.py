@@ -135,6 +135,11 @@ def audit():
         'embedding': 'width m+2k+4; first deletion exactly k; endpoint contains A_m^k x',
         'deterministic_state_bound': 'at least 2^k for n>=9k+6',
         'spatial_rank_bound': 'at least binomial(k,floor(k/2)) for n>=10k+6, every field',
+        'additional_input_promises': {
+            'joint_root_colors': 'chi=eta=0 for every witness when k>=2',
+            'sixteen_zero_section': 'every witness starts exactly in the certified section when k>=15',
+            'reason': 'the input begins (k+3, 0^(k+1)); no orbit search or extra width is needed',
+        },
         'deterministic_controls': [deterministic_audit(k) for k in range(1, 8)],
         'rank_controls': [rank_audit(k) for k in range(1, 9)],
         'padded_controls': [deterministic_audit(4, 5), rank_audit(5, 4)],

@@ -34,6 +34,12 @@ For the relation we retain the terminal one, so input and output lengths
 match. Removing or appending this known final coordinate translates to
 the actual deletion endpoint.
 
+Both bounds also hold with the additional input promise **chi=eta=0**
+when k>=2, and with the stronger promise that the input starts **exactly
+in the certified sixteen-zero section** when k>=15. These restrictions
+require no additional width or constructor work. They do not supply an
+erodibility or canonical-cycle promise.
+
 Taking k proportional to n gives exponential explicit representation
 size. These are compilation bounds, not computation-time lower bounds:
 literal evaluation of these particular k=O(n) events takes O(n^2) gates.
@@ -184,6 +190,30 @@ empties while a shielded prefix survives. Appending a timer does not
 convert arbitrary inputs into erodible inputs. No erodible-only lower
 bound is inferred from these witnesses.
 
+### The root colors and the sixteen-zero section do not remove the witnesses
+
+For k>=2, every guarded input starts `(k+3,0,0,0)`. This is one of the
+proved joint-zero patterns for chi and eta. For k>=15 it starts with a
+head at least eighteen followed by at least sixteen zeros, so it lies
+exactly in the certified section for F_(31,435). Removing those zeros and
+subtracting sixteen from the head leaves a Catalan state: the remaining
+guard has positive head and still has excess mass one. Applying fifteen
+tail sweeps gives its normalized residual coordinates, and D_16 decodes
+them back to Z_k(x). This conversion takes polynomial work and uses no
+long-time oracle.
+
+Every input in the deterministic and rank witness families is of this
+form. In the rank proof, all cross-spliced inputs are guarded Catalan
+states too; the output promise remains Catalan, as before. The same
+identity submatrix and delayed-output argument therefore apply without
+change. Since the thresholds on k are constants, both explicit-size
+bounds remain exponential in n under either input restriction.
+
+This strengthens the representation obstruction on the known return
+section, but does not strengthen it to c=0. Nor does it require the
+event endpoint to return to that section. A section-return-only map is
+a different interface from the first-deletion endpoint map studied here.
+
 ## 5. Exact verification
 
 The [audit](first_deletion_obstruction.py) saves
@@ -199,6 +229,12 @@ and the nonerodible control above. The audit's sweep/gate ledgers count
 the explicit physical replays specified in each control, not all Python
 work or the separate inner-witness constructors. Enumerating the whole
 exponential witness family is verification, not the proposed counter.
+
+An additional test checks the joint colors, the exact section threshold,
+the residual-coordinate round trip, and the physical first event at
+delays through 32. The additional promises follow from the displayed
+guard prefix for every k above their thresholds, not from enumeration
+of exponentially many witnesses at those larger delays.
 
 ```sh
 python first_deletion_obstruction.py results/first-deletion-obstruction.json

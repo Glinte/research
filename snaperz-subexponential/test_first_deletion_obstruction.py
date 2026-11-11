@@ -2,13 +2,16 @@ import json
 from pathlib import Path
 import unittest
 
+from arithmetic_return_family import decode_canonical, tail_power
 from binary_sweep_transducer import decode_composition, encode_catalan, is_dyck
+from cubic_boolean_invariants import second_color
 from eroding_prefix import ErasureClassifier
 from first_deletion_obstruction import (
     contexts, deterministic_audit, guard, guarded_phase, literal_event, rank_audit,
 )
 from scalar_counter import _advance
 from snaperz import states
+from template_synthesis import prefix_color
 
 
 class FirstDeletionObstructionTests(unittest.TestCase):
@@ -42,6 +45,28 @@ class FirstDeletionObstructionTests(unittest.TestCase):
                 self.assertEqual(target[delay+2:delay+2+len(original)], tuple(inner))
                 deleted_right = contexts(delay, delete=True)[-1]
                 self.assertEqual(encode_catalan(target[:-1]), out_left+encode_catalan(inner)+deleted_right)
+
+    def test_guard_starts_inside_root_colors_and_sixteen_zero_section(self):
+        for original in ((1,), (2, 0), (1, 1), (3, 0, 0), (1, 2, 0)):
+            for delay in (1, 2, 14, 15, 16, 32):
+                source = guard(original, delay)
+                if delay >= 2:
+                    self.assertEqual(prefix_color(source[:3]), 0)
+                    self.assertEqual(second_color(source), 0)
+                in_section = source[0] >= 17 and source[1:17] == (0,)*16
+                self.assertEqual(in_section, delay >= 15)
+                if in_section:
+                    # Normalize the actual physical section, then invert its
+                    # tail conjugacy. This is stronger than testing the prefix.
+                    residual = tail_power((source[0]-16,)+source[17:], 15)
+                    self.assertTrue(is_dyck(encode_catalan(residual)))
+                    self.assertEqual(decode_canonical(residual, 16), source)
+                    elapsed, target = literal_event(source, delay)
+                    inner = list(original)
+                    for _ in range(delay):
+                        _advance(inner)
+                    self.assertEqual(elapsed, delay)
+                    self.assertEqual(target, guarded_phase(inner, delay, delay))
 
     def test_deterministic_residuals_with_common_input_suffixes(self):
         for delay in range(1, 6):
