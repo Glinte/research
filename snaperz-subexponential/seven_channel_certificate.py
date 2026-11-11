@@ -92,16 +92,24 @@ def certify(kind):
         steps, minimum_sum = 8, None
         target = ((-1, 1), (5, 10), (3, 0), (-1, 3), (-1, 4), (4, -12))
         clock, visits = (0, 0, 0, 1, 1, 0, 11), 4
+    elif kind == 'entry':
+        box = ((2, 2), (0, 0), (2, 2), (20, None), (19, None), (4, 4))
+        steps, minimum_sum = 9, None
+        target = ((-1, 1), (3, -2), (-1, 3), (-1, 4), (4, -5), (-1, 7))
+        clock, visits = (1, 1, 1, 1, 1, 1, 16), 5  # M+15
     else:
         raise ValueError('unknown channel branch')
     pending = [(box, INITIAL, (0,) * 7, 0)]
     work = Counter()
-    for _ in range(steps):
+    for step in range(steps):
         following = []
         for domain, state, elapsed, count in pending:
             work['symbolic_pre_states'] += 1
             inside, _ = section_parts(domain, state)
-            if any(nonempty(part, minimum_sum) for part in inside):
+            if kind == 'entry' and step == 0:
+                if section_parts(domain, state)[1]:
+                    raise AssertionError('entry source is not in the section')
+            elif any(nonempty(part, minimum_sum) for part in inside):
                 raise AssertionError('premature target-section visit')
             for observed, added in observations(domain, state):
                 for part, endpoint in transition(observed, state):
@@ -127,7 +135,7 @@ def certify(kind):
 
 
 def verify_certificate():
-    return [certify(kind) for kind in ('normal', 'wrap', 'exit')]
+    return [certify(kind) for kind in ('normal', 'wrap', 'exit', 'entry')]
 
 
 if __name__ == '__main__':

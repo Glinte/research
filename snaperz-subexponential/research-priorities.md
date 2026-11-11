@@ -352,6 +352,25 @@ ten-return wrap and the final eight-return exit, including absence of
 earlier section visits. This yields cubic-time passages evaluated using
 one division and bounded binary arithmetic.
 
+A separately certified nine-return entrance makes this an actual
+positive section return from Y(q,A)=(1,2,0,2,4q,A,4), q>=5, A>=19.
+Put k=floor((A-14)/5), a=A-5k and M=4q+A+9. Its endpoint is
+(1,1,5k+12,4q,3,4,a-12), clock k[q(M+12)+5]+4q+a+9 and terminal
+count 5qk+4. No intervening ordinary state belongs to the section.
+At fixed M and q=q_0+5t, endpoint coordinates are affine, while second
+clock and count differences are respectively -40(M+12) and -200.
+Therefore the natural residue-refined compilation needs polynomial
+weights; retaining only affine weights costs Omega(M) pieces on this
+family alone. This is a specific representation bound with an evident
+possible extension, not a seven-cell counting lower bound.
+
+All twelve channel/arithmetic-section regression tests pass. The new
+audit independently replays 837 primitive branch cases, including all
+residues in its stated ranges, in 57741 physical sweeps / 346446 gates.
+The complete channel tests additionally replay 525 first entrances,
+360 positive first returns and 33 whole controller laps. Nine audit
+source hashes record the exact implementation.
+
 The initial bounded exploration was incomplete: increasing its threshold
 and depth revealed longer controller loops rather than a finite complete
 classification. The useful next action is to find further parameterized

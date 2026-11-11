@@ -106,14 +106,16 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
-The [seven-cell nested channel](seven-cell-nested-channel.md) gives an
-exact first entrance to a section with only two large tail coordinates.
-One division removes both an unbounded controller lap and an unbounded
-number of such laps. Its explicit family has elapsed time
-9r^3+40r^2+9r+25 and terminal-one count 5r^2+4, with a directly constructed
-endpoint. Five tests include an unbounded symbolic proof and 525 literal
-first entrances. This handles one arbitrary-mass seven-cell family;
-coverage of the other seven-cell returns and growing width remains open.
+The [seven-cell nested channel](seven-cell-nested-channel.md) gives exact
+first entrances and positive first returns to a section with only two
+large tail coordinates. One division removes both an unbounded controller
+lap and an unbounded number of such laps. Its genuine section-return
+family has elapsed time 9r^3+35r^2+9r+23, terminal-one count 5r^2+4 and
+an explicit endpoint. On fixed-mass residue charts, the endpoint is an
+interval isometry but the clock is quadratic: affine weights would require
+Omega(M) pieces. Seven tests and a separate 837-case literal branch audit
+pass. Coverage of other seven-cell returns, polynomial-weight interval
+integration and the growing-width problem remain open.
 
 The [six-cell interval counter](six-cell-interval-counter.md) now computes
 the primitive period and terminal-one count of every six-cell state in

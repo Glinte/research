@@ -39,3 +39,16 @@ def enter_channel(q, a, c):
 
 def in_target_section(state):
     return len(state) == 7 and state[0] == 1 and sum(x <= 6 for x in state[1:]) >= 4
+
+
+def first_return_channel(q, a):
+    """Positive first S return from (1,2,0,2,4q,a,4), q>=5, a>=19."""
+    _check(q, a, 7, 19)
+    rounds, residue = divmod(a - 14, 5)
+    final_a = residue + 14
+    mass = 4 * q + a + 9
+    return dict(endpoint=(1, 1, 5 * rounds + 12, 4 * q, 3, 4, final_a - 12),
+                elapsed=rounds * (q * (mass + 12) + 5) + 4 * q + final_a + 9,
+                terminal_visits=5 * q * rounds + 4,
+                head_one_returns=rounds * (8 * q + 2) + 7,
+                controller_rounds=rounds)

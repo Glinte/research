@@ -1,8 +1,8 @@
 # An exact nested seven-cell passage with a cubic elapsed time
 
-There is an unbounded seven-cell family whose first entrance to a
-one-parameter section can be computed with one integer division and a
-bounded number of arithmetic operations. Its controller makes an
+There are unbounded seven-cell families whose first entrance, and positive
+first return, to a one-parameter section can be computed with one integer
+division and a bounded number of arithmetic operations. Their controller makes an
 unbounded number of internal returns during each of an unbounded number
 of outer rounds. Both repetitions are removed, including the complete
 endpoint, elapsed clock and integer terminal-one count.
@@ -149,7 +149,72 @@ in polynomial bit work. It supplies no lower bound on the primitive
 canonical period: these seven-cell arbitrary-mass inputs are not claimed
 to be canonical states at width M.
 
-## 5. What this changes, and what remains
+## 5. A genuine first return from the interval section
+
+The entrance can be preceded by an explicitly constructed S state. For
+q>=5 and A>=19 put
+
+    Y(q,A)=(1,2,0,2,4q,A,4),       M=4q+A+9,
+    k=floor((A-14)/5),             a=A-5k in {14,...,18}.
+
+This source has four small tail coordinates, so belongs to S. Its
+**positive first S return** is
+
+    endpoint = (1,1,5k+12,4q,3,4,a-12),
+    elapsed = k[q(M+12)+5]+4q+a+9,
+    visits = 5qk+4,
+    head-one returns = k(8q+2)+7.                         (4)
+
+To prove the entrance, start with the tail (2,0,2,4q,A,4). Nine T steps
+give (1,4q-2,3,4,A-5,7), with clock M+15 and five terminal visits.
+Their table is rows one through ten of the wrap table after substituting
+C=2, but this is a separately verified identity: the previous C>=7
+guard is not being assumed at C=2. Only the initial row belongs to S.
+Then q-1 normal transitions give X(q,A-5,7). The entire initial passage
+has clock q(M+12)+3, terminal count 5q and 8q+1 head-one returns, with
+no intervening S visit. Applying (1) to that endpoint proves (4).
+
+In particular, q=r and A=5r+14 give the genuine first-return family
+
+    (1,2,0,2,4r,5r+14,4) -> (1,1,5r+12,4r,3,4,2),
+    elapsed = 9r^3+35r^2+9r+23,
+    visits = 5r^2+4,
+    head-one returns = 8r^2+2r+7,                        (5)
+
+for every r>=5. Both endpoints are on S, and every intervening ordinary
+state is outside S. Thus the long gap is an actual edge of the induced
+section map, not only an entrance from a specially chosen outside state.
+The endpoints are distinct, so the primitive ordinary period of this
+source is strictly larger than the displayed gap: an earlier full return
+would already be a return to S. In particular, maximum arbitrary-mass
+seven-cell periods are at least cubic along the masses M=9r+23. This is
+again a fixed-width statement, not a canonical period lower bound.
+
+### The clock is genuinely quadratic on a fixed-mass interval chart
+
+At fixed M, this family has A=M-4q-9. Refine q by its residue modulo five
+and write q=q_0+5t. Then a is constant and k=k_0-4t. The endpoint in (4)
+is affine in t: its two large coordinates change by -20 and +20, while
+its small coordinates remain fixed. Charts refined modulo twenty turn
+that endpoint rule into a reflected interval isometry.
+
+However, the elapsed clock has leading coefficient -20(M+12) in t^2,
+and the terminal count has leading coefficient -100. Equivalently,
+
+    second clock difference = -40(M+12),
+    second visit difference = -200.                     (6)
+
+These are nonzero throughout the chart. An affine weight can therefore
+cover at most two consecutive chart points. Each residue chart has
+Theta(M) admissible q values as M grows, so a purely affine-weight
+compilation in these natural charts requires Omega(M) pieces for this
+family alone. This does not obstruct polynomial weights: degree two
+describes the same weights with O(log M)-bit coefficients. It identifies
+a concrete extension needed before applying the interval counter at
+seven cells. It is not a lower bound for all coordinate encodings or
+for seven-cell counting.
+
+## 6. What this changes, and what remains
 
 A bounded symbolic exploration at tail width six found controller loops
 of lengths 34 and 74 as its small-coordinate cutoff grew. Those were
@@ -167,10 +232,26 @@ clocks after this reduction can have higher polynomial degree on a
 section chart; the implemented affine-weight interval counter cannot
 silently be used for those weights without an extension and proof.
 
-Five tests check the unbounded certificate, 525 independently replayed
-first entrances, 33 full controller laps, a 5001-bit parameter in (3),
-and guard rejection:
+Seven tests check the unbounded certificate, 525 independently replayed
+first entrances, 360 independently replayed positive S returns, 33 full
+controller laps, a 5001-bit parameter in (3), the exact quadratic
+differences in (6), and guard rejection:
 
 ```sh
 python -m unittest test_seven_cell_channel -q
+```
+
+The [separate branch audit](seven_channel_audit.py) and
+[saved results](results/seven-cell-nested-channel.json) check all four
+primitive identities with literal ordinary gates, including parameter
+residues outside the controller's multiples-of-four family. It checks
+504 normal, 108 wrap, 135 exit and 90 entry cases: 837 in total, with
+57,741 physical sweeps and 346,446 local gates. It also records a 1001-bit
+parameter control and nine source hashes. The binary control uses the
+proved formulas; it is not presented as an independent huge-orbit replay.
+All twelve channel and six-cell arithmetic-section regression tests pass.
+
+```sh
+python seven_channel_audit.py
+python -m unittest test_seven_cell_channel test_six_cell_returns -q
 ```
