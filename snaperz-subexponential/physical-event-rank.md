@@ -121,7 +121,11 @@ python -m unittest test_physical_event_rank
 The universal whole-cell relation escape is now closed for both powers
 and first events. An erodible-only whole-cell rank bound remains open,
 as do canonical-only representations, nonlinear implicit evaluators,
-different variable orders/contractions, and scalar aggregates. These
+different variable groupings, nonlinear contractions, and scalar aggregates.
+The later [layout-independent extension](layout-independent-rank.md)
+rules out every ordering and every binary tree of paired whole cells
+for this universal exact endpoint interface. It still does not supply
+erodible-only or scalar hardness. These
 particular event clocks are linear in width and can be evaluated in
 polynomial time. No exponential canonical period or counting-time
 lower bound follows.

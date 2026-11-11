@@ -16,6 +16,12 @@ Consequently, replacing aligned binary bits by whole occupancy cells
 does not permit a uniformly subexponential explicit bond dimension for
 universal exact matrix-product power tables.
 
+The later [layout-independent extension](layout-independent-rank.md)
+uses variable hole counts at a fixed power to force exponential rank
+for every ordering and every binary tree of paired physical cells.
+That extension closes these particular layout escapes while retaining
+the full-domain scope and the unproved erodibility qualification.
+
 This is a different witness from the
 [erodible binary rank theorem](erodible-power-rank.md). **Erodibility of
 the present family is not proved.** The theorem does not exclude an

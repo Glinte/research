@@ -15,6 +15,36 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [layout-independent rank theorem](layout-independent-rank.md) now
+closes the cell-order and binary-tree escapes for universal exact
+whole-cell power/event tables. Within one fixed power k=O(n), choosing
+the number of separated holes realizes every shift needed to move
+Omega(n) data sites across any balanced partition of a fixed window.
+A constant-weight family gives an exponential identity submatrix over
+every field. Every ordering of aligned input/output cell pairs and every
+binary tensor tree has such a cut. Position-dependent factors, signed
+weights, and changing the layout between dyadic powers do not remove
+the bound. Grouping up to floor(m/3) complete paired cells per block
+also leaves the cut argument intact. Exact ordered nondeterministic
+recognizers are covered too.
+
+This strengthens the earlier single physical-cut results. It does not
+cover a different grouping that separates or re-encodes input/output
+cells, input-dependent layouts, nonlinear implicit evaluation, or an
+erodible-only promise. The witnesses are full-domain Catalan states with
+chi=eta=0; their erodibility is not proved. The first-event extension has
+known delay k and output fibre clock exactly 2k, so this is not a scalar
+clock hardness theorem. Do not spend the next compiler effort merely
+permuting whole-cell variables or balancing a binary tensor tree for a
+universal exact table. A surviving construction must change another
+assumption or prove the narrower domain covers the actual counter calls.
+
+The finite audit checks every balanced cut through sixteen window cells
+combinatorially and every physical signature/cross through eight window
+cells, plus larger scattered cuts and dyadic controls. Large matrix sizes
+are proved, not enumerated. No shortcut for the saved long scalar wait
+was obtained; its exact arithmetic computation remains the primary gap.
+
 The [histogram theorem](histogram-obstruction.md) rules out a broad
 unordered embedding even on the canonical cycle: any exact autonomous
 factor depending only on the occupancy multiset has latent period at

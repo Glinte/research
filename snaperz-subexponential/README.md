@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [histogram theorem](histogram-obstruction.md) rules out exact
+The latest [layout-independent rank theorem](layout-independent-rank.md)
+rules out subexponential universal exact power and first-event tables in
+every ordering and every binary tree of paired physical cells. A family
+of hole patterns moves independent data across any balanced split of a
+fixed window, forcing exponential rank over every field. Dyadic powers
+are covered too. All witnesses have both root colors, but erodibility is
+unproved; their event-output scalar clocks are simply 2k. Different
+variable groupings, nonlinear evaluation, and restricted-domain scalar
+counting remain open.
+
+The preceding [histogram theorem](histogram-obstruction.md) rules out exact
 autonomous embeddings based on unordered occupancies even on the canonical
 cycle: their latent period is at most two. Static clock prediction fails
 too. Erodible root-block pairs with identical histograms and common

@@ -173,6 +173,16 @@ position-dependent tensors and arbitrary choices of the root of the tree.
 It does not assert the same one-edge bound for unbounded-degree stars;
 storing an arbitrary large central tensor is a different representation.
 
+Ordinary blocking does not provide an escape either. Group at most
+floor(m/3) complete paired cells into each block. In a linear block order,
+stop as soon as at least m cells of W have been included; the last block
+adds at most m/3, so the cut still satisfies (1). In a binary block tree,
+each leaf has window weight at most m/3. A weighted centroid must be
+internal, and the same edge argument applies. Thus all these block orders
+and block trees also need an exponential bond. This allows arbitrary
+local factors within a block; it does not separate or globally re-encode
+the original input/output variables.
+
 ## 5. Dyadic powers and first-event endpoints
 
 For a dyadic power take
@@ -208,14 +218,17 @@ m=floor((N-32)/71) and the same dyadic choice yields
 2^(N/639-O(log N)). For k>=15 every input is exactly on the certified
 sixteen-zero section. Complete erodibility remains unproved.
 
-The endpoint's maximal trailing run is k+1. During the first k-1 inverse
-steps of its prefix, its final separator zero remains zero because the
-inner Catalan terminal value is always zero or one and the preceding
-guard ends in zero until its boundary action can propagate. Equivalently
-one may use the already proved guarded-event scalar control in
-[physical-event-rank.md](physical-event-rank.md). The minimum-clock test
-therefore gives **q=2k for every output**. This explicitly separates the
-endpoint-table obstruction from scalar counting.
+The endpoint's maximal trailing run is k+1. Its preceding prefix u has
+the exact inverse evolution, for 0<=j<=k,
+
+    I^j u=(3+j,1^(k-j),0^(j+1)) || I^j x_sigma || (0).
+
+Both boundary gates are inert: the left guard ends in zero, and the
+inner Catalan terminal value is always zero or one. This is the existing
+[guarded-event scalar control](physical-event-rank.md#2-why-the-scalar-fibre-clocks-remain-simple).
+The prefix therefore has terminal zero at every time needed by the
+minimum-clock test, which gives **q=2k for every output**. This explicitly
+separates the endpoint-table obstruction from scalar counting.
 
 ## 6. Scope and use in the research program
 
@@ -229,13 +242,59 @@ compression in a finite orbit table.
 The theorem excludes universal exact explicit power/event tables in
 these paired whole-cell linear and finite-state representations. It
 does not exclude canonical-only or erodible-only tables, nonlinear
-implicit evaluation, a different variable grouping, approximate models,
+implicit evaluation, a different input/output grouping, approximate models,
 or direct scalar rules. It supplies no shortcut for the saved long wait.
 No ETH assumption or exponential canonical-period claim is used.
 
-The constructors and independent gate checks are in
-`layout_independent_rank.py` and `test_layout_independent_rank.py`.
+## 7. Exact finite audits and accounting
+
+The [audit](results/layout-independent-rank.json) checks the combinatorial
+selector on every balanced subset of windows with 2,4,...,16 cells:
+69,618 cuts in total. All selected oriented groups satisfy e>m/9.
+This checks the finite selector; the proof in section 1 supplies the
+all-width conclusion.
+
+For windows through eight cells, every balanced cut and every constant-
+weight signature is physically evaluated: 240 cuts, 460 signatures,
+and 1,000 cross pairs for each of the power and first-event relations.
+The inverse outputs are independently replayed with sequential inverse
+gates and returned with forward gates. Every first event is checked by
+literal forward traversal, without assuming its supplied time. All
+cross-spliced inputs and outputs are checked to remain Catalan.
+
+Larger checks use contiguous, alternating, and scattered cuts with the
+window's population ranging from one third to two thirds. For example,
+at m=36 the audit records:
+
+| Cut | Selected data cells | Proved identity size | Signatures physically replayed |
+| --- | ---: | ---: | ---: |
+| Contiguous half | 36 | 9,075,135,300 | 8 |
+| Alternating cells | 18 | 48,620 | 8 |
+| Scattered half | 12 | 924 | 8 |
+| Scattered one third | 10 | 252 | 8 |
+
+The large identity sizes follow from the constant-weight construction;
+the audit does not claim to enumerate those matrices. Cross splices of
+all sampled signatures are checked. Dyadic controls cover requested
+widths 128,256,512,1024 for both power and event relations. Arithmetic
+parameter selection alone is checked at width 10^30; it retains a
+binomial expression instead of trying to print an exponentially long
+integer or construct the state.
+
+The physical audit charges 23,146 local-flux constructor sweeps, 23,146
+independent inverse sweeps, and 23,146 forward return sweeps. First-event
+checks add 22,218 forward sweeps, and scalar-prefix checks add 21,634
+inverse sweeps. Flux evaluations, sequential gates, routing comparisons,
+written source coordinates, and cross-splice/domain checks are recorded
+separately. No prior orbit table or free powered endpoint is used.
+
+Five focused tests include exhaustive small cut selection, literal
+evaluation of cross relations, the event/scalar distinction, dyadic
+arithmetic, and invalid claims. The constructors and independent gate
+checks are in `layout_independent_rank.py` and
+`test_layout_independent_rank.py`.
 
 ```sh
 python -m unittest test_layout_independent_rank
+python layout_independent_rank_audit.py results/layout-independent-rank.json
 ```
