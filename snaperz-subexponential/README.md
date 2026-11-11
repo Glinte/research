@@ -106,6 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [certified corner continuation](seven-boundary-corners.md) closes
+the previously stopped Q(5001,3,4992) computation: its primitive period
+is 425027303144, with 212377550 terminal-one visits. The constructor
+combines native unbounded corner rules with interval first-corner
+passages. At most 972 corner attempts give a complete period or the
+exact first uncertified corner, in polynomial bit cost in binary mass.
+Sixteen related tests pass; all 1830 mass-64 Q sources agree with an
+independent walk, and a 1007-bit parameter gives a 3020-bit period
+through 24 corners. Some profiles still stop, so complete seven-cell
+coverage and growing-width canonical counting remain open.
+
 The [threshold-eighteen extension](seven-boundary-threshold.md) expands
 the seven-cell counter to every Q state with b>=1 and at least two
 parameters >=18. The bulk formulas remain unchanged; 945 certified face

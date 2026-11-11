@@ -1,5 +1,10 @@
 # Extending the seven-cell counter to threshold eighteen
 
+The subsequent [corner-continuation construction](seven-boundary-corners.md)
+now closes some orbits stopped by this theorem, including the
+Q(5001,3,4992) example. This document records the first-corner interface
+used by that construction.
+
 The [period-or-first-corner counter](seven-boundary-interval.md) now works
 with threshold 18. For
 

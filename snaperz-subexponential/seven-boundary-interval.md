@@ -3,6 +3,9 @@
 The subsequent [threshold-eighteen extension](seven-boundary-threshold.md)
 enlarges this theorem's domain using `bound=18`. This document records
 the threshold-64 construction, which remains the API default.
+The [corner-continuation counter](seven-boundary-corners.md) uses this
+first-corner interface to close additional cycles through certified
+outgoing corner rules.
 
 For Q(b,a,c)=(1,1,b,1,a,c,1), with b>=1 and at least two parameters
 at least 64, there is now an exact algorithm, polynomial in log(M+2),

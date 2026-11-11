@@ -353,6 +353,46 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: closing certified corner excursions
+
+The [corner-continuation counter](seven-boundary-corners.md) now closes
+the previously stopped Q(5001,3,4992) orbit. Its primitive period is
+425027303144, with 212377550 terminal-one visits, 339662100 head-one
+returns and 13958 Q/Sigma visits. A complete corner-phase cycle needs
+24 corner returns. Independent numerical iteration of every Q return
+confirms both this phase and the original source phase.
+
+The new mechanism is a finite-section composition lemma. A native first
+Q return from a corner, followed when necessary by the existing first
+corner calculation, is a positive first corner return. At most 972
+distinct corners occur at fixed mass. Composing certified returns thus
+closes a primitive cycle or stops at the first uncertified profile.
+On closure, the entrance clock is not added again to the complete period.
+
+The native constructor fixes the two small parameters and the large
+parameter's residue modulo twelve, then certifies its entire unbounded
+ray. Its fixed 2048-operation branch cap discards a failed profile's
+partial results. The full algorithm has polynomial bit cost in log(M+2),
+including construction, but can return an exact stopped passage instead
+of a period. An initial uncertified corner gives a time-zero exit.
+
+Sixteen related tests pass. All 1830 mass-64 Q inputs agree with an
+independent numerical Q walk: 1487 cycles, 343 exits, including 51
+time-zero exits. The audit collects 978 certified native profiles with
+992 rules and 53 unfinished profiles. Every successful rule has ordinary
+and binary controls. Fifteen ordinary counter replays cover 1070314
+sweeps. A 1007-bit parameter closes through the same 24 corner profiles,
+giving a 3020-bit period and a 1008-bit Q count. All twenty-nine source
+hashes verify; the huge cycle is not claimed to have been replayed.
+
+Actual remaining stops include Q(43,3,6) and Q(39,3,10), reached from
+Q(19,3,30) and Q(21,7,24). Their failed symbolic rays start at larger
+b, because certification requires the whole residue profile. Together
+with Q(b,2,1) and Q(b,2,4), these provide specific unbounded branches
+for the next arithmetic-transfer search. Do not enlarge the cap as a
+substitute for summing the repetitions. Complete seven-cell coverage
+and the growing-width canonical objective remain unachieved.
+
 ## Constructive continuation: lowering the stopping threshold to eighteen
 
 The [threshold extension](seven-boundary-threshold.md) proves the same
