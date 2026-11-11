@@ -59,6 +59,34 @@ states at widths 30, 31, and 35. Stop that enumeration direction rather
 than increasing its cap. Twenty-five tests and independent physical and
 matrix checks support the new transformation and the scoped cost claim.
 
+The [modular determinant audit](modular-determinant-readout.md) now
+resolves the readout requirement and checks the cancellation's novelty.
+A two-phase root contraction produces exactly the same odd-cycle
+identity for every signed permutation, including ordinary Snaperz at
+odd widths. Schur elimination gives an explicit fractional-linear
+equivalence with the original root resolvent. Do not treat the mere
+existence of the determinant ratio as a special integrable structure.
+
+An explicit finite extension of Z/5^K, with O(n^2)-bit elements, permits
+exact extraction from determinant values and first derivatives at a
+random regular point. It needs expected constant many determinant pairs,
+no discrete logarithm, and no potentially enormous leading Taylor
+coefficients. The arithmetic is implemented and audited, including
+supplied common zeros of order 2^80. Those supplied polynomial controls
+do not construct an implicit Snaperz determinant.
+
+Close the readout subtask here. The constructive requirement is now
+an exp(o(n))-cost elimination or composition rule for the implicit
+operator over this specified ring. Explicit matrices, complete cycle
+factorizations, and generic resolvent renaming remain insufficient.
+Alternatively, continue a recursive conditional-map construction with
+its actual endpoint, clock, and observable. At the next peak deletion
+the fibre over R_(m-1) has all m ordinary ECO children inside D_m at
+every odd m>=3. A constant mode catalogue cannot encode this full
+fibre, but one integer coordinate uses only O(log m) bits and remains
+admissible. No canonical-only fibre lower bound or impossibility for
+arithmetic controllers follows from that observation.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

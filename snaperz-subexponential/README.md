@@ -25,6 +25,18 @@ states, versus canonical period 942. No larger catalogue search is planned.
 The new conditional rule, physical controls through width 50, independent
 determinant checks, and 25 related tests are committed.
 
+The [modular determinant follow-up](modular-determinant-readout.md)
+clarifies the algebraic route. A two-phase root contraction gives the
+same cancellation for every finite permutation, so it is equivalent to
+the root resolvent rather than evidence of special Snaperz integrability.
+It also covers odd physical widths. Values and first derivatives at a
+random point of an explicit finite ring recover the period and terminal
+parity with O(n^2)-bit elements and expected constant many determinant
+pairs. Huge common Taylor-zero multiplicities do not increase this
+precision. Twenty tests and supplied large-factor controls verify the
+arithmetic. A subexponential evaluator for the implicit determinants is
+still missing; further readout refinement is not the main next task.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.
