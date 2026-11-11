@@ -18,6 +18,10 @@ This is an infinite-volume detour. It does not classify finite Catalan
 cycles or compute their periods. In particular, product stationarity is
 not evidence of a conjugacy to an integrable model.
 
+The [renewal follow-up](bulk-renewal.md) proves that below mean occupancy
+one the bulk splits into finite independent Catalan components, and
+constructs an exact sampler for the component containing a typical cell.
+
 ## 1. The existing local rule
 
 Use the [previously proved inverse flux formula](physical-power-rank.md):
@@ -143,3 +147,9 @@ right-to-left gates, verifies the entire cylinder coefficient identity
 both inverse compositions on 4096 input words, and includes nongeometric
 and no-reset controls. The all-parameter classification follows from
 the recurrence proof above; finite tests do not establish necessity.
+
+The saved [independent audit](results/bulk-stationary-law.json) extends
+the cylinder check to 203,385 input words, 77,506 output coefficients,
+and 1,308,060 independent inverse gates, for windows through six and
+masses through twelve. It also checks 1,001 complete pair-mass shells
+containing 501,501 pairs. All ten bulk/renewal tests pass.

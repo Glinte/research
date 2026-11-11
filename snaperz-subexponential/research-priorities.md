@@ -16,7 +16,40 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: classifying stationary product laws in the bulk
+## Latest detour: a stationary renewal forest below density one
+
+The [bulk renewal theorem](bulk-renewal.md) extends the existing permanent
+separator construction to unconditioned, translation-invariant geometric
+input. For q<1/2, descending records of the two-sided occupancy-minus-one
+walk give finite autonomous Catalan blocks. Every fixed finite window is
+periodic almost surely; the whole line need not share one period. The
+time evolution is nonergodic, even though each spatial row is i.i.d.
+
+At a separator, a specified width-m block has probability (1-q)z^m,
+z=q(1-q). At a typical cell, each specified block and marked offset has
+probability (1-2q)z^m. Thus its containing width has probability
+(1-2q)binom(2m,m)z^m and mean 2q(1-q)/(1-2q)^2. A finite marked spine
+in a geometric Galton--Watson tree samples this joint law exactly,
+without shape enumeration or rejection of large blocks. Its expected
+vertex work is one plus that mean. This is a generator of a component,
+not a finite-read certificate for an externally supplied infinite line.
+
+Ten tests pass. The independent audit checks 203,385 inverse cones,
+77,506 cylinder coefficients, 52,731 marked-tree probability products,
+and 2,200 uncapped samples, including 200 at q=49/100. The largest sampled
+block there has width 9,425; 384 local trajectories are checked against
+finite inverse cones and ordinary forward gates. All costs are saved.
+
+Mass balance excludes any stationary partition into finite Catalan-plus-
+zero blocks at q>=1/2: its endpoint intensity would force rho<1. This
+does not prove nonperiodicity or positive entropy at criticality. The
+next substantive question is the density-one bulk system, including its
+periodic-boundary version with a single missing unit and its relation
+to finite canonical excursions. Random subcritical training examples
+can look simple because of separators; they do not settle canonical
+orbit membership or the long deficit-one clocks.
+
+## Previous detour: classifying stationary product laws in the bulk
 
 The [infinite-line theorem](bulk-stationary-law.md) classifies every
 invariant i.i.d. occupancy law. Positive zero probability forces a
@@ -29,10 +62,9 @@ lookback tails under the product law. Five exact tests pass.
 
 This makes a precise connection to independence-preserving local maps
 used for discrete KdV/Toda stationary laws, without claiming conjugacy or
-transferring their integrability or ergodicity conclusions. The next
-question is how the existing permanent-zero forest decomposition appears
-under this unconditioned, translation-invariant bulk law. Canonical
-counting and its long deficit-one waits remain unresolved.
+transferring their integrability or ergodicity conclusions. The renewal
+follow-up above resolves the finite-component question below density
+one. Canonical counting and its long deficit-one waits remain unresolved.
 
 ## Previous exact transformation: a parity-controlled inverse defect timer
 

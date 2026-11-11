@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [bulk stationary-law detour](bulk-stationary-law.md) classifies every
+The [bulk renewal theorem](bulk-renewal.md) proves that below mean
+occupancy one, stationary geometric input splits into finite Catalan
+cycles separated by permanent zeros. Every finite spatial window has a
+periodic history. A typical cell sees a size-biased block, sampled exactly
+by a marked Galton--Watson tree; its mean width is
+2q(1-q)/(1-2q)^2. Such a stationary finite-block partition is impossible
+at or above density one. Ten tests and a charged audit cover 203,385
+inverse cones, 52,731 marked-tree probabilities, and 2,200 uncapped samples.
+The critical bulk dynamics and canonical counting remain open.
+
+The preceding [bulk stationary-law detour](bulk-stationary-law.md) classifies every
 i.i.d. invariant law of the infinite inverse rule. With positive zero
 probability it must be geometric; without zeros it is pointwise fixed.
 Geometric product laws have zero mean mass current at every density,

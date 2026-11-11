@@ -1,0 +1,131 @@
+{
+  "cylinders": {
+    "coordinate_reads": 1511445,
+    "cylinder_coefficients": 77506,
+    "flux_edges": 1308060,
+    "input_words": 203385,
+    "moment_pairs": 501501,
+    "moment_shells": 1001,
+    "reference_gates": 1308060
+  },
+  "pointed_certificates": {
+    "degree_enumeration_vertices": 250952,
+    "pointed_tree_certificates": 52731,
+    "vertex_probability_factors": 455157
+  },
+  "samples": [
+    {
+      "expected": {
+        "mean_block_width_at_cell": "3/2",
+        "mean_block_width_at_separator": "1/2",
+        "mean_sampled_vertices": "5/2",
+        "separator_density": "2/3"
+      },
+      "generator_work": {
+        "bernoulli_trials": 5654,
+        "child_tasks": 1570,
+        "offspring_vertices": 2570,
+        "random_bits": 12685,
+        "random_draws": 6413,
+        "rejected_random_draws": 539,
+        "samples": 1000
+      },
+      "independent_reference_work": {
+        "block_gates": 880,
+        "cone_gates": 9216,
+        "coordinate_reads": 504,
+        "forward_gates": 248,
+        "forward_reference_gates": 110,
+        "local_history_queries": 128,
+        "reset_pairs_examined": 248,
+        "shape_coordinates": 2570
+      },
+      "maximum_block_width": 29,
+      "q": "1/4",
+      "sample_sha256": "70b85be3536a7c479ee34bf45cb20b07c6e9d2da00712d6aaf04109c188bbad9",
+      "sampled_separators": 657,
+      "samples": 1000,
+      "scope": "uncapped exact samples; no empirical period or canonical claim",
+      "total_block_width": 1570
+    },
+    {
+      "expected": {
+        "mean_block_width_at_cell": "12",
+        "mean_block_width_at_separator": "2",
+        "mean_sampled_vertices": "13",
+        "separator_density": "1/3"
+      },
+      "generator_work": {
+        "bernoulli_trials": 26369,
+        "child_tasks": 11240,
+        "offspring_vertices": 12240,
+        "random_bits": 123224,
+        "random_draws": 42916,
+        "rejected_random_draws": 15352,
+        "samples": 1000
+      },
+      "independent_reference_work": {
+        "block_gates": 9888,
+        "cone_gates": 9216,
+        "coordinate_reads": 604,
+        "forward_gates": 348,
+        "forward_reference_gates": 1236,
+        "local_history_queries": 128,
+        "reset_pairs_examined": 348,
+        "shape_coordinates": 12240
+      },
+      "maximum_block_width": 115,
+      "q": "2/5",
+      "sample_sha256": "546e1e88062a120234d985976f6404f157f773a1b6af957d36891264321de8f6",
+      "sampled_separators": 349,
+      "samples": 1000,
+      "scope": "uncapped exact samples; no empirical period or canonical claim",
+      "total_block_width": 11240
+    },
+    {
+      "expected": {
+        "mean_block_width_at_cell": "2499/2",
+        "mean_block_width_at_separator": "49/2",
+        "mean_sampled_vertices": "2501/2",
+        "separator_density": "2/51"
+      },
+      "generator_work": {
+        "bernoulli_trials": 427794,
+        "child_tasks": 211275,
+        "offspring_vertices": 211475,
+        "random_bits": 3835623,
+        "random_draws": 551873,
+        "rejected_random_draws": 120511,
+        "samples": 200
+      },
+      "independent_reference_work": {
+        "block_gates": 1026608,
+        "cone_gates": 9216,
+        "coordinate_reads": 748,
+        "forward_gates": 492,
+        "forward_reference_gates": 128326,
+        "local_history_queries": 128,
+        "reset_pairs_examined": 492,
+        "shape_coordinates": 211475
+      },
+      "maximum_block_width": 9425,
+      "q": "49/100",
+      "sample_sha256": "c566e21d1a39c90b1216afb0957c3115905fdd25147b24e7d90711e6158b2447",
+      "sampled_separators": 6,
+      "samples": 200,
+      "scope": "uncapped exact samples; no empirical period or canonical claim",
+      "total_block_width": 211275
+    }
+  ],
+  "source_sha256": {
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "bulk_renewal.py": "5932f7306b3bdf10849c5d33afb42652c6e3b3d9787a0f11e48dcc081d16e9e5",
+    "bulk_stationary.py": "b0c21d0eba51340926f72bae847509506ffcf71296f1ea82c263e343c01f1cbf",
+    "bulk_stationary_audit.py": "55115386782e22ec0e3e0bc6c35c86babb7b86029517c5fd9fd39bbb6bd734f9",
+    "inverse_defect_timer.py": "d75f7059178c8fdac3278b3760192286c8c3be8fcaae63ac50e08db4dc463b6d",
+    "section_return_sampling.py": "7de0b728f40d483ab233f057d001ae70c3dc79dac436fcc8de25ad1cb0e532e6",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "test_bulk_renewal.py": "fab9f468cffc3721f9375a3e03a69a412bd7e7ee2fc4f9ca06f492162ef3816b",
+    "test_bulk_stationary.py": "6d2249d6b5d655611541f3e7898162702283b500923efd897aba358a41bccd80"
+  }
+}
