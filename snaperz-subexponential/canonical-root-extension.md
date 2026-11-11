@@ -8,9 +8,10 @@ follow without constructing the larger orbit. The history transformation
 is cumulative parity, or discrete integration over F_2.
 
 This gives a constructive canonical extension, including familiar
-consecutive period plateaus. It does not iterate indefinitely: at most
-six consecutive extensions can pass this particular test. General
-multi-exception return construction remains open.
+consecutive period plateaus. Its iteration is now exhausted by the
+[kernel classification](unimodal-return-kernels.md): the exact successful
+source widths are 2,3,4,5,8,9,16,17, and the longest chain has four
+extensions. General multi-exception return construction remains open.
 
 ## 1. The root and its two terminal ramps
 
@@ -146,7 +147,7 @@ The pulse counts in these two triples are respectively 23 and 451.
 The theorem explains these plateaus; it does not assume that there
 are infinitely many even widths with two terminal visits.
 
-## 5. Why this cannot be an indefinite period amplifier
+## 5. A word-based bound on extension chains
 
 At even width, the terminal ones of the canonical orbit are isolated:
 the alternating native sectors put terminal zero in every other phase.
@@ -184,6 +185,13 @@ This closes the proposed indefinite amplifier within this precise
 canonical construction. Its positive use is conditional exact period
 and history extension. An algorithm crossing further widths must
 handle additional changed arrows rather than continue (3) formally.
+
+The [subsequent kernel classification](unimodal-return-kernels.md#7-consequences-for-canonical-histories-and-extension-recursion)
+sharpens this bound to an exact all-width list. Among n>=2, one terminal
+run occurs only at widths 2,3,4,5,9,17; at even width, one terminal visit
+occurs only at 2,4 and two visits only at 8,16. Consequently the successful
+source widths are exactly 2,3,4,5,8,9,16,17. The longest chain has four
+extensions, from two to six. No source width above seventeen passes.
 
 ## 6. Implementation and audit
 

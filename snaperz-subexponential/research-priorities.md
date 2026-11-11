@@ -609,15 +609,55 @@ even width give both next periods and histories explicitly, explaining
 the 30,31,32 and 466,467,468 triples. Seven tests, 2,721 abstract ramp
 walks and all canonical cycles through width forty verify the guard,
 first exceptional source and eight successful larger histories.
-The even-sector restriction also proves that no canonical chain admits
-more than six consecutive such extensions. A six-step canonical example
-is not claimed; this is an upper bound on the mechanism.
+The word-level proof gives a six-step upper bound. The kernel theorem
+below strengthens it to an exact all-width list and a longest chain of
+four extensions.
 
 Keep this conditional counter and the finite-field integration identity.
 Do not continue the polynomial recurrence after its guard fails, or
 infer canonical authenticity from the compressed run test. The next
 constructive target is a return with multiple changed sources and an
 equally explicit transformation of its clock and terminal history.
+
+The [unimodal return-kernel theorem](unimodal-return-kernels.md) now
+provides an exact all-suffix construction: one terminal run of length L
+at width R+1 gives the normalized family F_(2R-1,L-1), with a proved
+first-return clock and full terminal sum, including a one-cell residual.
+It recovers every existing arithmetic family through a single structural
+argument and gives p_19=936 with two smaller section returns despite
+175 changed sources in the physical cycle.
+
+The kernel class is now completely exhausted: R belongs to
+{1,2,3,4,8,16}. For nonzero residues modulo sixteen, the quiet sixteen-cell
+blocks prevent the descending last pile from reaching the head. For
+R=16h>=32 a finite repeated-block certificate proves the same descent
+reverses at time 444 from the all-one state. Fixed boundary carries prove
+the identity at every h; this is not an extrapolated width census.
+As consequences, the canonical one-run widths n>=2 are exactly
+2,3,4,5,9,17; the successful root-only extension sources are exactly
+2,3,4,5,8,9,16,17. The longest chain has four extensions.
+
+Ten tests, independently checked finite gate certificates, 1,590
+literal first-return checks and 48 complete canonical counters pass.
+The same certificate supplies an exact first positive terminal-one
+return from O_n at every width: the clock depends only on n modulo
+sixteen and belongs to {1,2,6,16,436}. The endpoint has a fixed-size block
+and repetition-count representation. This computes a genuine canonical
+initial jump at arbitrarily large n, but not subsequent section returns.
+
+The existing R=16 formula is therefore the largest member obtainable by
+this independent-prefix/descending-pile kernel mechanism. Stop searching
+for larger kernels of that type. The next constructive target must
+survive the pile reversing direction, or use a different section.
+The theorem does not exclude every possible algebraic realization of
+F_(d,q), other clock models, or a general subexponential counter.
+
+A concrete next entrance is equation (9) of the kernel proof:
+U||V^(h-1)||(9,0^8) at width N=16h+1, h>=2. It is reached from the
+canonical root at time N+442 with 436 terminal visits. The next rise is
+known exactly; its subsequent interaction with the repeated V blocks
+is the unresolved computation. This provides an all-width canonical
+entrance for a controlled investigation of the reflected pile.
 
 The [native delay-line detour](native-delay-line.md) supplies a concrete
 long transport rule in the even sector. A six-phase driver, arbitrary

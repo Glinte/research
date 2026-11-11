@@ -258,9 +258,26 @@ the triples 8--10 and 16--18 have periods 30,31,32 and 466,467,468, with
 constant pulse counts 23 and 451 respectively. A supplied g-node history
 program transforms in O(g) integer work, without larger sweeps. Seven
 tests, 2,721 abstract height walks and all canonical orbits through width
-forty verify the implementation. At most six consecutive single-source
-extensions can pass, so further recursion must handle additional changed
-arrows. The general exact counting objective remains open.
+forty verify the implementation. The follow-up below exhausts the actual
+successful source widths as 2,3,4,5,8,9,16,17; the longest chain has four
+extensions. Further recursion must handle additional changed arrows.
+
+The [unimodal-kernel theorem](unimodal-return-kernels.md) proves that a
+single terminal run at width R+1 certifies an exact first return after
+removing R cells, for every suffix. This explains all six old arithmetic
+families through one independent-prefix and descending-pile argument,
+including exact terminal counts for a one-cell residual. A finite
+repeated-block certificate then proves that the only kernels at any
+width are R=1,2,3,4,8,16. Thus there is no larger kernel of this type.
+The resulting small-residual calculation gives p_19=936 and v_19=364
+with two returns and 32 smaller gates after kernel certification, despite
+175 exceptional sources in that larger orbit. Ten tests, 1,590 exact
+source-return checks and 48 complete canonical counters pass. The same
+certificate gives the first terminal return from the all-one state at
+every width: its clock is one of 1,2,6,16,436, determined by the width
+modulo sixteen, with an explicit repeated-block endpoint. The general
+counting objective remains open; a further reduction must handle the
+pile reversing direction after it starts to descend.
 
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock

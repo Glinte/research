@@ -15,6 +15,13 @@ tables handle enormous exponents but enumerate an exponential state space.
 These are limits of the tested constructions, not lower bounds for every
 possible counting algorithm.
 
+The [unimodal-kernel follow-up](unimodal-return-kernels.md) now supplies
+one all-suffix proof of these physical formulas and exhausts that kernel
+construction: only removed widths 1,2,3,4,8,16 occur. This does not rule
+out other physical realizations of the algebraic family or other return
+sections; it rules out an unbounded hierarchy through the proved
+independent-prefix and descending-pile mechanism.
+
 The target is an explicit family of return maps that contains the
 canonical problem and remains in the same manageable family after a
 further reduction. The earlier eight-zero section and two canonical
