@@ -32,6 +32,8 @@ class ContactLattice:
         self.work = {'input_rows': 0, 'decoded_coordinates': 0,
                      'pivot_checks': 0, 'row_swaps': 0,
                      'row_subtractions': 0, 'subtracted_coordinates': 0,
+                     'normalization_checks': 0, 'normalization_subtractions': 0,
+                     'normalization_coordinates': 0,
                      'negated_coordinates': 0, 'peak_integer_bits': 1}
 
     @property
@@ -58,6 +60,7 @@ class ContactLattice:
             return
         row = [(mask >> k) & 1 for k in range(self.width)]
         self.work['decoded_coordinates'] += self.width
+        changed = False
         for k in range(self.width):
             self.work['pivot_checks'] += 1
             if not row[k]:
@@ -67,6 +70,7 @@ class ContactLattice:
                     row = [-value for value in row]
                     self.work['negated_coordinates'] += self.width
                 self.basis[k] = row
+                changed = True
                 break
             while row[k]:
                 if row[k] < 0:
@@ -75,6 +79,7 @@ class ContactLattice:
                 if row[k] < self.basis[k][k]:
                     row, self.basis[k] = self.basis[k], row
                     self.work['row_swaps'] += 1
+                    changed = True
                 quotient = row[k] // self.basis[k][k]
                 row = [a - quotient * b for a, b
                        in zip(row, self.basis[k])]
@@ -83,6 +88,26 @@ class ContactLattice:
                 self.work['peak_integer_bits'] = max(
                     self.work['peak_integer_bits'],
                     *(abs(value).bit_length() for value in row))
+        if changed:
+            # Reduce entries above each pivot into [0,pivot). Without
+            # this Hermite normalization, repeated Euclidean exchanges
+            # may generate large coefficients in the free columns.
+            for k in sorted(self.basis):
+                pivot = self.basis[k]
+                for j in sorted(self.basis):
+                    if j >= k:
+                        break
+                    self.work['normalization_checks'] += 1
+                    quotient = self.basis[j][k] // pivot[k]
+                    if not quotient:
+                        continue
+                    self.basis[j] = [a - quotient * b for a, b
+                                     in zip(self.basis[j], pivot)]
+                    self.work['normalization_subtractions'] += 1
+                    self.work['normalization_coordinates'] += self.width
+                    self.work['peak_integer_bits'] = max(
+                        self.work['peak_integer_bits'],
+                        *(abs(value).bit_length() for value in self.basis[j]))
 
     def summary(self):
         return {'rank': self.rank, 'index': self.index,

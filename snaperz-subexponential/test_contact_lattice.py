@@ -2,6 +2,7 @@
 
 from itertools import combinations
 from math import gcd
+from random import Random
 import unittest
 
 from contact_lattice import ContactLattice, contact_row, prime_contact_minor
@@ -39,6 +40,29 @@ class ContactLatticeTests(unittest.TestCase):
         self.assertFalse(lattice.is_full_integer_lattice)
         lattice.add(1)
         self.assertEqual(lattice.index, 1)
+
+    def test_normalized_basis_and_integer_membership(self):
+        random = Random(17)
+        for width in (5, 12, 35, 69):
+            lattice = ContactLattice(width)
+            masks = [random.randrange(1 << width) for _ in range(2 * width)]
+            for mask in masks:
+                lattice.add(mask)
+                for k, pivot in lattice.basis.items():
+                    self.assertGreater(pivot[k], 0)
+                    self.assertTrue(all(value == 0 for value in pivot[:k]))
+                    for j, row in lattice.basis.items():
+                        if j < k:
+                            self.assertTrue(0 <= row[k] < pivot[k])
+            # Every inserted vector belongs to the final integer lattice;
+            # division by a pivot must be exact when eliminating its entry.
+            for mask in masks:
+                row = [(mask >> k) & 1 for k in range(width)]
+                for k, pivot in sorted(lattice.basis.items()):
+                    self.assertEqual(row[k] % pivot[k], 0)
+                    quotient = row[k] // pivot[k]
+                    row = [a - quotient * b for a, b in zip(row, pivot)]
+                self.assertFalse(any(row))
 
     def test_small_complete_domains(self):
         classifier = ErasureClassifier()
