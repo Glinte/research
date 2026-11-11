@@ -71,6 +71,28 @@ class PumpCompletionTests(unittest.TestCase):
                     self.assertEqual(pump.materialize(actual['endpoint']),
                                      self.pump.materialize(expected['endpoint']))
 
+    def test_interior_loop_with_a_required_right_context(self):
+        data = certificate()
+        forced_boundary_seen = False
+        for split in (1, 4, 10, 20):
+            head = data['head'] + data['block'][:split]
+            block = data['block'][split:] + data['block'][:split]
+            tail = data['block'][split:]
+            forced_boundary_seen |= 1 in head[-1][1]
+            pump = ParticlePump(head, block, tail=tail)
+            for k in (0, 1, 10**30):
+                for phase in range(21):
+                    point = pump.point(k, phase)
+                    result = pump.completion(point)
+                    expected = self.pump.completion(self.pump.point(k + 1, phase))
+                    self.assertEqual(result['elapsed'], expected['elapsed'])
+                    self.assertEqual(result['terminal_visits'], expected['terminal_visits'])
+                    self.assertEqual(result['endpoint'].phase, expected['endpoint'].phase)
+                    if k < 2:
+                        self.assertEqual(pump.materialize(result['endpoint']),
+                                         self.pump.materialize(expected['endpoint']))
+        self.assertTrue(forced_boundary_seen)
+
     def test_weighted_transients_cycles_and_zero_steps(self):
         randomizer = random.Random(21)
         for p in range(1, 15):

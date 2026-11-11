@@ -58,7 +58,7 @@ class PumpPoint:
 
 
 class ParticlePump:
-    def __init__(self, head, block, max_work=10000000):
+    def __init__(self, head, block, max_work=10000000, tail=()):
         natural(max_work, 'max_work', 1)
         self.work = {}
         self._maximum = max_work
@@ -72,13 +72,14 @@ class ParticlePump:
 
         self.head = tuple((tuple(h), tuple(q)) for h, q in head)
         self.block = tuple((tuple(h), tuple(q)) for h, q in block)
+        self.tail = tuple((tuple(h), tuple(q)) for h, q in tail)
         if not self.head or not self.block:
             raise ValueError('nonempty head and repeating block required')
         self.period = p = len(self.head[0][0])
         if not p:
             raise ValueError('nonempty temporal profiles required')
         self.height_bound = 1
-        for h, q in self.head + self.block:
+        for h, q in self.head + self.block + self.tail:
             charge('input_profile_coordinates', 2 * p)
             if (len(h) != p or len(q) != p or min(h) != 1
                     or any(type(x) is not int for x in h + q)
@@ -88,9 +89,11 @@ class ParticlePump:
             self.height_bound = max(self.height_bound, max(h))
         if self.head[0] != ((1,) * p, (-1,) * p):
             raise ValueError('incorrect first-particle boundary')
-        if self.head[-1] != self.block[-1] or 1 in self.head[-1][1]:
-            raise ValueError('loop must close at an ordinary boundary')
-        word = self.head + self.block
+        if self.head[-1] != self.block[-1]:
+            raise ValueError('loop must close at its incoming frontier')
+        word = self.head + self.block + self.tail
+        if 1 in word[-1][1]:
+            raise ValueError('the full word must permit an ordinary right boundary')
         for (h, q), (k, req) in zip(word, word[1:]):
             for t in range(p):
                 gap = 1 + h[t] - k[t]
@@ -132,8 +135,9 @@ class ParticlePump:
             return tuple(endpoints), tuple(delays)
 
         self.block_successor, self.block_delays = erasure_map(self.block)
+        self.tail_successor, self.tail_delays = erasure_map(self.tail)
         _, self.head_clocks = erasure_map(self.head)
-        self.terminal = tuple(int(h == 1) for h in self.head[-1][0])
+        self.terminal = tuple(int(h == 1) for h in word[-1][0])
         self.terminal_prefix = [0]
         for bit in self.terminal * 2:
             charge('terminal_prefix_entries')
@@ -148,13 +152,18 @@ class ParticlePump:
 
     def width(self, point):
         natural(point.repetitions, 'repetitions')
-        return len(self.head) + len(self.block) * point.repetitions
+        return len(self.head) + len(self.block) * point.repetitions + len(self.tail)
 
-    def _height(self, particle, phase):
+    def _height(self, particle, point):
         index = particle - 1
-        frontier = (self.head[index] if index < len(self.head) else
-                    self.block[(index - len(self.head)) % len(self.block)])
-        return frontier[0][phase % self.period]
+        block_end = len(self.head) + len(self.block) * point.repetitions
+        if index < len(self.head):
+            frontier = self.head[index]
+        elif index < block_end:
+            frontier = self.block[(index - len(self.head)) % len(self.block)]
+        else:
+            frontier = self.tail[index - block_end]
+        return frontier[0][point.phase % self.period]
 
     def coordinate(self, point, index):
         """Read one occupancy in at most height_bound profile lookups."""
@@ -162,7 +171,7 @@ class ParticlePump:
         width = self.width(point)
         if index >= width:
             raise ValueError('coordinate outside the state')
-        return sum(particle - self._height(particle, point.phase) == index
+        return sum(particle - self._height(particle, point) == index
                    for particle in range(index + 1, min(width, index + self.height_bound) + 1))
 
     def materialize(self, point, max_width=1000000):
@@ -173,7 +182,7 @@ class ParticlePump:
             raise PumpLimit('explicit endpoint width budget')
         state = [0] * width
         for particle in range(1, width + 1):
-            state[particle - self._height(particle, point.phase)] += 1
+            state[particle - self._height(particle, point)] += 1
         return tuple(state)
 
     def _interval(self, point, elapsed):
@@ -192,8 +201,10 @@ class ParticlePump:
 
     def completion(self, point):
         self.width(point)
+        initial = point.phase % self.period
         phase, elapsed, reads = iterate_weighted(self.block_successor, self.block_delays,
-                                                point.repetitions, point.phase % self.period)
+                                                point.repetitions, self.tail_successor[initial])
+        elapsed += self.tail_delays[initial]
         elapsed += self.head_clocks[phase]
         result = self._interval(point, elapsed)
         result['work'] = dict(phase_function_entries=2 * self.period,

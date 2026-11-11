@@ -17,34 +17,34 @@ would need a separate applicability and construction argument.
 
 ## 1. The supplied certificate and its cost
 
-Let B and W be nonempty words of particle frontiers (H,q), each with
-temporal period p. Require:
+Let B and W be nonempty words of particle frontiers (H,q), and C an
+optional right context, all with temporal period p. Require:
 
 * B begins at ((1)^p,(-1)^p).
 * Each H has minimum one, cyclic increments in {-1,0,1}, and exact
   next-join requirements q in {-1,0,1}.
-* All adjacent pairs in B W obey the local particle carrier rule.
-* B and W end at the same frontier, whose requirements allow an
-  ordinary right boundary at every phase.
+* All adjacent pairs in B W C obey the local particle carrier rule.
+* B and W end at the same frontier. The final frontier of the whole
+  word allows an ordinary right boundary at every phase.
 
 These are the conditions used by the [period-21 proof](period21-erodible-family.md),
-now without fixing p or the two spatial lengths. They prove that B W^k
+now without fixing p or the spatial lengths. They prove that B W^k C
 is an ordinary p-periodic erodible history for every k>=0. Its primitive
 period may divide p; the compiler does not claim otherwise.
 
-Write a=|B| and b=|W|. The input contains O(p(a+b)) integers. The local
-verifier and phase-map compiler perform O(p(a+b)) selected operations,
-with polynomial bit costs in p,a,b. A work cap prevents completion and
+Write a=|B|, b=|W| and c=|C|. The input contains O(p(a+b+c)) integers. The local
+verifier and phase-map compiler perform O(p(a+b+c)) selected operations,
+with polynomial bit costs in p,a,b,c. A work cap prevents completion and
 returns no compiled object. Discovery of the certificate is **not** part
 of this bound and is not a free oracle for a canonical computation.
 
 The class [ParticlePump](particle_pump_completion.py) represents a state
 by the certificate together with (k,t), meaning the phase-t state decoded
-from B W^k. Its width is a+bk. The representation determines every particle
+from B W^k C. Its width is a+bk+c. The representation determines every particle
 position i-H_i(t), hence every occupancy. Since a normalized cyclic height
 walk has H_i<=D=1+floor(p/2), coordinate j can receive only particles
 j+1,...,j+D. Random access therefore needs at most D profile lookups,
-independently of k. Explicit decoding takes O(a+bk) coordinate work and
+independently of k. Explicit decoding takes O(a+bk+c) coordinate work and
 has a separate allocation cap.
 
 ## 2. Compile the block's weighted phase map
@@ -60,17 +60,24 @@ order. Let d(t) be the sum of waits and
 
     f(t) = t+d(t) mod p.
 
-Balanced-prefix coupling proves that erasing the last b particles of
-the phase-t member of B W^k, k>=1, takes exactly d(t) sweeps and leaves
-the phase-f(t) member of B W^(k-1). It is an actual state identity: the
-retained prefix has precisely the smaller word's particle profiles, and
-the repeated ending frontier supplies its ordinary right boundary.
+For C empty, balanced-prefix coupling proves that erasing the last b
+particles of the phase-t member of B W^k takes exactly d(t) sweeps and
+leaves the phase-f(t) member of B W^(k-1). With a nonempty C, erase that
+right context first. Its analogous next-contact table gives delay e_C(t)
+and phase g_C(t). Subsequent contacts use the same ambient periodic
+profiles, even when the truncated prefix does not itself have an ordinary
+right boundary. Prefix coupling still determines its entire erasure path.
 
-Likewise, compose the profiles in B to obtain its erasure clock h_B(t).
-Starting at phase t, iterate the finite weighted function (f,d) k times:
+Likewise, compose the profiles in B to obtain its formal remaining clock
+h_B(t). Starting at phase g_C(t), iterate (f,d) k times:
 
-    (t_k,D_k) = (f,d)^k(t,0),
-    H_k(t) = D_k + h_B(t_k).
+    (t_k,D_k) = (f,d)^k(g_C(t),0),
+    H_k(t) = e_C(t) + D_k + h_B(t_k).
+
+For an empty context, e_C=0 and g_C is the identity. The nonempty-context
+formula permits a loop at a frontier with forced joins: only the final
+frontier of B W^k C needs to close the ordinary boundary. No independent
+ordinary evolution of an unbalanced or forced-boundary truncation is assumed.
 
 This computes the clock for every phase, including blocks whose phase
 map has transients or several cycles. The particular period-21 map
@@ -93,8 +100,8 @@ H=H_k(t), return the compressed ordinary point
 This is exactly A^H(x)(x), by the certified ordinary history. No ordinary
 power query or trajectory reconstruction is hidden here.
 
-The final frontier is the same for B and W, so the whole-state terminal
-bit is one fixed p-periodic word e(t)=[H_last(t)=1], independent of k.
+The final frontier is independent of k, so the whole-state terminal
+bit is one fixed p-periodic word e(t)=[H_last(t)=1].
 Compile its doubled prefix sums. Dividing H by p then gives the exact
 terminal count in O(1) integer arithmetic operations after compilation.
 The implementation uses **post-sweep** visits, at t+1,...,t+H, matching
@@ -219,6 +226,10 @@ completion sweeps, with respective gate counts 66,529, 1,912,892 and
 Ten source/certificate hashes are retained. Tests also reparameterize
 the certificate with a longer head and a triple-length loop, so the
 compiler is not hardcoded to the 14/21 split.
+The later context test moves the loop cut through four different internal
+frontiers, including forced-one boundaries, and retains the required right
+context. Endpoint, clock and visit count agree for every phase, including
+zero repetitions and a 10^30 repetition parameter.
 
 Bounded probes of the wider structural question complete periods 22 and
 25: their maximum erodible widths are 19 and 5. Period 22 has polynomial
