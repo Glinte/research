@@ -1,0 +1,119 @@
+{
+  "scope": "exact one-step representation; no long-time acceleration claimed",
+  "source_sha256": {
+    "controlled_peak.py": "00c623d7c59dcbc0a3f07ae38551d3a41791e8eb4debd03261a59bc9011b9731",
+    "controlled_peak_audit.py": "d669e27309b3cd510115f849d684efdf3854a6626c82187bb6be5c5c2ce00cee",
+    "test_controlled_peak.py": "b93a51fb646a71b2c7b413f05620fbf1c042c50e973bfb116b2516655fd35c66",
+    "controlled-peak-recursion.md": "9bb2d55ec6b944a1df02e960a995f930e61dd237d32cf74447a655f47ed0cebb",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "mass_prefix.py": "dd2111a13305008a6d0fdb008b08080e3642925ae05554c62975825d7588dc94",
+    "even_peak_contraction.py": "da55a4e73b5e904e757e8d8b6881f0948673dc56a9935b8903b7e9f82eba735f"
+  },
+  "finite_states": [
+    {
+      "width": 1,
+      "states": 1,
+      "particle_checks": 2,
+      "fibre_checks": 0
+    },
+    {
+      "width": 2,
+      "states": 2,
+      "particle_checks": 4,
+      "fibre_checks": 4
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "particle_checks": 10,
+      "fibre_checks": 10
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "particle_checks": 28,
+      "fibre_checks": 28
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "particle_checks": 84,
+      "fibre_checks": 84
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "particle_checks": 264,
+      "fibre_checks": 264
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "particle_checks": 858,
+      "fibre_checks": 858
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "particle_checks": 2860,
+      "fibre_checks": 2860
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "particle_checks": 9724,
+      "fibre_checks": 9724
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "particle_checks": 33592,
+      "fibre_checks": 33592
+    }
+  ],
+  "controlled_words": {
+    "max_width": 6,
+    "word_length": 4,
+    "words_checked": 3136,
+    "physical_sweeps": 12544,
+    "particle_sweeps": 12544
+  },
+  "canonical_controls": [
+    {
+      "status": "complete_literal_comparison",
+      "width": 16,
+      "period": 466,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 451,
+      "physical_sweeps": 466,
+      "particle_sweeps": 466,
+      "physical_gate_evaluations": 6990,
+      "particle_carrier_evaluations": 6990
+    },
+    {
+      "status": "complete_literal_comparison",
+      "width": 21,
+      "period": 1874,
+      "terminal_visits": 995,
+      "epsilon": 1,
+      "pulses": 3728,
+      "physical_sweeps": 1874,
+      "particle_sweeps": 1874,
+      "physical_gate_evaluations": 37480,
+      "particle_carrier_evaluations": 37480
+    },
+    {
+      "status": "complete_literal_comparison",
+      "width": 31,
+      "period": 115318,
+      "terminal_visits": 45826,
+      "epsilon": 0,
+      "pulses": 115288,
+      "physical_sweeps": 115318,
+      "particle_sweeps": 115318,
+      "physical_gate_evaluations": 3459540,
+      "particle_carrier_evaluations": 3459540
+    }
+  ]
+}

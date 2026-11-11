@@ -87,6 +87,25 @@ fibre, but one integer coordinate uses only O(log m) bits and remains
 admissible. No canonical-only fibre lower bound or impossibility for
 arithmetic controllers follows from that observation.
 
+The [controlled peak recursion](controlled-peak-recursion.md) now supplies
+that arithmetic one-step controller. The upper full/stopped choice
+vanishes after deleting the rightmost peak; the lower choice is stopped
+iff its fibre is at the top. An explicit integer update handles both
+upper choices. Iterating deletion gives ordered particles whose spatial
+sweep uses a carrier in {-1,0,1}. This avoids a growing explicit mode
+catalogue, but retains the full state and still visits every time step.
+The checked clock/parity compositions do not reduce construction cost.
+
+Close this bounded representation attempt rather than extending its
+catalogue or benchmarks. A stopped run need not converge: P on C_5 has
+a three-cycle, inherited from a terminal-avoiding ordinary cycle. The
+particle rule has a sharp causal boundary of one mass label per sweep
+toward the left, but a constant spatial buffer does not summarize an
+unbounded temporal boundary history. Further work in this representation
+requires an actual long-block identity with a cost advantage on a hard
+canonical control. Without such an identity, switch construction rather
+than presenting more local structure as counting progress.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

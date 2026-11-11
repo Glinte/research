@@ -37,6 +37,19 @@ precision. Twenty tests and supplied large-factor controls verify the
 arithmetic. A subexponential evaluator for the implicit determinants is
 still missing; further readout refinement is not the main next task.
 
+The [controlled peak follow-up](controlled-peak-recursion.md) closes the
+one-step recursion with an integer fibre. Full and stopped sweeps have
+the same projection after deleting the rightmost peak; the lower control
+is stopped exactly at the top fibre. Ordered-particle coordinates express
+this feedback using a three-valued velocity carrier and expose a sharp
+one-particle-per-step bound on influence toward smaller mass labels.
+Both formulas pass 47,424 nontrivial lifted-step checks, and controlled
+compositions preserve endpoint, duration and terminal parity. This is
+still a one-step representation, with no long-time work reduction.
+Stopped sweeps already have a three-cycle at width five, excluding the
+proposed convergence shortcut. Close that bounded attempt: another
+coordinate refinement or literal orbit benchmark is not the next target.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.
