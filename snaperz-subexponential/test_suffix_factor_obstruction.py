@@ -50,15 +50,11 @@ class SuffixFactorTests(unittest.TestCase):
         classifier = ErasureClassifier()
         # An explicit domain control: both completions in the proof are
         # Catalan, but one is shielded and the other erodible.
-        for k in range(1, 6):
-            for z in suffixes(k):
-                if sum(z) >= k:
-                    continue
-                x, y = forcing_pair(z)
-                if (classifier.classify(x)[0] == 0) != (classifier.classify(y)[0] == 0):
-                    self.assertTrue(is_catalan(x) and is_catalan(y))
-                    return
-        self.fail('expected a witness that prevents an erodible-only inference')
+        x, y = forcing_pair((0, 0))
+        self.assertEqual((x, y), ((3, 1, 0, 0), (1, 2, 1, 0)))
+        self.assertEqual((sweep(x), sweep(y)), ((2, 1, 1, 0), (3, 0, 1, 0)))
+        self.assertEqual((classifier.classify(x)[0], classifier.classify(y)[0]), (0, 4))
+        self.assertTrue(is_catalan(x) and is_catalan(y))
 
     def test_invalid_inputs(self):
         for z in ((), (1,), (0, 2), (-1, 0)):

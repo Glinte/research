@@ -127,7 +127,7 @@ the full-domain proof above cannot simply be restricted to erodible
 states. Its smallest separating control is z=(0,0), n=4:
 
     u=3100,       v=1210,
-    Au=2110,      Av=1210.
+    Au=2110,      Av=3010.
 
 The output suffixes both equal 10. But u is erodible and v lies on a
 shielded cycle, so v is not in E_4. The proof's comparison really uses
