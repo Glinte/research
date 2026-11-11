@@ -21,7 +21,10 @@ class WorkLimit(Exception):
 
 def literal_cycle(initial, cap):
     """Construct a supplied state's whole cycle, charging every sweep."""
-    current, orbit = tuple(initial), []
+    if type(cap) is not int or cap < 1:
+        raise ValueError('positive integer cycle budget required')
+    initial = tuple(initial)
+    current, orbit = initial, []
     for _ in range(cap):
         orbit.append(current)
         current = sweep(current)
@@ -102,7 +105,8 @@ def shared_wait_block(cap=1_000_000):
         work=dict(prefix_sweeps=source_sweeps, prefix_gates=41*source_sweeps,
                   suffix_and_phase_sweeps=right['source_sweeps'],
                   suffix_and_phase_gates=right['source_gates'],
-                  stored_prefix_states_at_most=4,
+                  working_prefix_tuples_excluding_source_at_most=4,
+                  prefix_orbit_table_constructed=False,
                   stored_suffix_cycle_states=right['period'],
                   stored_tail_cycle_states=right['tail_period'],
                   canonical_entrance_constructed=False))

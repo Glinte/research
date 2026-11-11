@@ -66,6 +66,8 @@ This is the same smaller waiting problem that already dominates one
 part of the width-50 auxiliary computation, not an independent new
 clock to fit. The source state is compared with the saved audit, whose
 file digest is recorded in the new audit.
+X is not on the same-width canonical A_42 cycle; its relevance comes
+from its certified occurrence as a smaller auxiliary job.
 
 ## 3. Exact endpoint, duration, and parity of the repeated block
 
@@ -74,9 +76,12 @@ For Catalan u and v, if `(A^j u)_last=0` for j=1,...,L, then
     A^j(u||v) = A^j(u) || A^j(v),  0<=j<=L.           (3)
 
 The internal prefix gates produce terminal zero, making the boundary
-gate inert regardless of the positive suffix head. This is the existing
-[quiet-prefix product rule](quiet-suffix-excursions.md), not a new
-independence theorem.
+gate inert regardless of the positive suffix head. This is the same
+inert-boundary argument as the
+[quiet-prefix product rule](quiet-suffix-excursions.md). With just one
+suffix there is no further internal boundary to protect: that suffix
+need not have terminal zero, and its terminal visits can be summed over
+its separately constructed cycle.
 
 Using (2), exactly
 
@@ -114,6 +119,13 @@ The canonical entrance in (1) costs another 24,940,700 gates.
 Independent direct validation of (4) is additional audit work, not
 part of the proposed block constructor.
 
+Discovery also traversed the complete width-69 lap, using 1,125,011
+sweeps and 76,500,748 gates, before checking the smaller sources. That
+work must not disappear into the supplied cut and entrance time. No
+end-to-end counting speedup is claimed. The earlier
+[uniform bridge test](round46.md) already explains why the particular
+width-69 reflection bridge does not extend by straightforward padding.
+
 The smaller clock in (2) remains the bottleneck. No recurrence for
 computing such clocks without traversal has been found. In particular,
 the number 20 is determined by a waiting-time quotient, not by consuming
@@ -124,3 +136,18 @@ missing arithmetic construction.
 Retain the exact shared-input identity and the explained repetition as
 cross-checks for a future long-wait algorithm. Close this proposed
 two-cell transfer as a lead for canonical dimension reduction.
+
+## 5. Reproduction
+
+```sh
+python -m unittest test_canonical69_shared_wait.py
+python canonical69_shared_wait_audit.py results/canonical69-shared-wait.json
+```
+
+Five tests check the primitive suffix cycle, the actual canonical
+entrance, the entire 68,600-sweep endpoint and terminal count, the first
+interaction and interrupted normal exit, and budget failures. An
+additional whole-domain small-state check verifies the independence
+condition with arbitrary final suffixes, including nonzero terminal
+histories. The saved audit records code/proof hashes, the original queue
+artifact's digest, and separate construction and verification ledgers.

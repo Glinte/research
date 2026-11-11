@@ -1733,6 +1733,18 @@ An exact finite audit selects phase 23 and derives the primitive period
 1,125,011. The 834-return map is still explicitly evaluated; this is a
 computer-assisted finite proof, not a subexponential counting algorithm.
 
+The [shared-wait calculation](canonical69-shared-wait.md) explains the
+first `(14,39)^20` excursion pattern. A 27-cell suffix has period 3,430;
+the independent 42-cell prefix first interacts after 71,107 sweeps,
+allowing exactly twenty complete suffix laps. That prefix is 102 sweeps
+after the width-50 lazy counter's saved 42-cell job. The 68,600-sweep
+block's endpoint and 64,040 terminal visits are verified exactly. The
+smaller wait and canonical entrance are still explicitly constructed;
+this closes the proposed two-cell-transfer interpretation without
+providing a new asymptotic mechanism. Five tests and a
+[hashed audit](results/canonical69-shared-wait.json) preserve the cost
+accounting and the failed twenty-first normal excursion.
+
 [Round 45](round45.md) makes the infinite-family gap precise: the 16-cell
 identity holds at every length, but the resulting return map is a different
 dynamical system. Direct padding of the length-69 reflection prefix fails

@@ -3778,6 +3778,19 @@ their closed symbolic derivation and an infinite-family mechanism remain
 open. See [Round 44](round44.md). This result does not reopen generic
 hierarchical compression without a closure theorem.
 
+The [shared-wait follow-up](canonical69-shared-wait.md) identifies the
+mechanism behind the first `(14,39)^20`: an independent 27-cell cycle
+repeats until a 42-cell prefix wakes. The latter prefix is exactly 102
+sweeps after the saved width-50 auxiliary job, whose first-event clock
+is 71,209. Thus floor((71,209-102-1)/3,430)=20, with a checked endpoint
+and terminal parity for the complete block. This is an application of
+the existing inert-boundary rule, not twenty shrinking two-cell moves.
+The smaller wait and canonical entrance still require literal work;
+discovery additionally traversed the complete width-69 lap. Do not
+promote this shared finite structure into an unproved recursive counter
+or continue fitting the number of repeated phase corrections. Retain
+the linked inputs as a test for a genuinely nonliteral wait constructor.
+
 **User-authorized polynomial attempt, Round 43:** the user relaxed the
 objective to include polynomial-factor gains and authorized one bounded
 guard-index experiment. That run is complete. Indexing improves the existing
