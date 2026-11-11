@@ -501,6 +501,21 @@ catalogue or endpoint-only theorem misses the cost. These leading
 prefixes have chi=1 and cannot themselves be canonical. Any successful
 recursion also needs canonical coverage before becoming a main route.
 
+The [tree-contraction detour](gate-contraction-sign.md) gives an all-width
+global invariant without a cycle search. Contracting a positive gate pair
+to its combined occupancy minus one is a bijection between its local
+cycles and lower Catalan states. The cycle over y has length y_i+1.
+Multiplying their signs yields det(A_n)=(-1)^((n-1) C_(n-1)), negative
+exactly at powers of two greater than one. Aggregate local cycle counts
+are explicit binomial coefficients, and the terminal-signed sweep has
+determinant +1 for every n>=2. Five tests, all local gates through width
+ten, and all 290,511 Catalan states through width twelve pass.
+
+This is a completed structural detour. The product of the local
+characteristic determinants is not the characteristic determinant of
+their composition. In particular, the explicit sign and terminal twist
+must not be mistaken for an evaluator of the canonical root resolvent.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do

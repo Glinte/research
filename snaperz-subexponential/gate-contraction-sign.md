@@ -121,6 +121,10 @@ all plane trees with m edges, the total number of vertices of outdegree
 k is binomial(2m-k-1,m-1). One elementary counting proof uses degree
 words of length m+1 and sum m. Their increments degree-1 sum to -1;
 the cycle lemma gives one valid tree rotation among the m+1 positions.
+Here this follows by rotating after the first global minimum of the
+partial sums: all proper new partial sums are nonnegative and the final
+one is -1. The integer strict inequalities before that first minimum
+also give uniqueness.
 Every rotation class has size m+1 because gcd(m,m+1)=1. Marking a
 degree-k position and dividing the rotation count by m+1 gives the
 number of weak compositions of m-k into m coordinates, as claimed.
@@ -141,3 +145,28 @@ This product of local characteristic determinants is not
 det(I-z A_n). The latter depends on composing the noncommuting gates.
 Equations (6)--(8) provide exact local spectral data, but do not remove
 that composition problem or evaluate the canonical root resolvent.
+
+## 5. Implementation and verification
+
+[gate_contraction_sign.py](gate_contraction_sign.py) evaluates the three
+cycle parities and both determinants using binary power-of-two tests.
+It does not construct Catalan numbers or orbits for those queries. The
+factored local inventory uses O(n) binomial counts; its output integers
+have O(n) bits. No characteristic polynomial of exponential degree is
+expanded.
+
+Five tests check every positive contraction/expansion at small widths,
+local gate inventories, complete sweep parities, the width-one exception,
+and direct queries at width 2^100. The
+[independent audit](results/gate-contraction-sign.json), produced by
+[gate_contraction_audit.py](gate_contraction_audit.py), exhausts all local
+gate cycles through width ten (203,526 gate evaluations). It also follows
+every ordinary cycle through width twelve, covering 290,511 Catalan
+states, and compares each step with a separate scalar implementation.
+Each full-sweep implementation costs 290,511 sweeps and 3,079,518 gates.
+The five source hashes in the saved result match the verified files.
+
+For example, width twelve has 3,452 cycles, with aggregate sign +1.
+This agrees with (4), but that census is not needed by the theorem or
+the sign evaluator. Nor is it a computation of all-width canonical
+periods: the proof determines global parities and local spectra only.

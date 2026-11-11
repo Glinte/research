@@ -202,6 +202,16 @@ The remaining `11w` returns contain more than 99 percent of those clocks.
 Five tests and independent replay certify these finite results; a recursive
 clock transformation and canonical coverage both remain missing.
 
+A separate [tree-contraction theorem](gate-contraction-sign.md) computes
+the sign of the full sweep without orbit traversal:
+`det(A_n)=(-1)^((n-1) C_(n-1))`. It is negative exactly at powers of two
+greater than one. Positive cycles of a local gate correspond to
+contracting a vertex and its first child, which also gives a closed
+aggregate local cycle inventory. The terminal-signed sweep has determinant
+one at every width n>=2. Five tests and exhaustive checks on 290,511
+Catalan states validate the implementation. These are global parity
+identities; they do not identify the canonical period.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one
