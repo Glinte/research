@@ -1,0 +1,5069 @@
+{
+  "scope": "exact finite canonical ranks; no all-width full-head-rank claim",
+  "widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    50
+  ],
+  "sweep_budget_per_width": 1000000,
+  "complete_widths": 41,
+  "full_head_rank_widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    50
+  ],
+  "literal_sweeps": 2022961,
+  "literal_gate_evaluations": 78199208,
+  "rank_input_terms_scanned": 17886904,
+  "records": [
+    {
+      "status": "complete",
+      "width": 1,
+      "period": 1,
+      "epsilon": 0,
+      "pulses": 1,
+      "literal_gate_evaluations": 0,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "head_sum": 1,
+      "head_square_sum": 1,
+      "bounds": {
+        "period": 1,
+        "factorization": {},
+        "linear_root_marker_dimension": 1,
+        "linear_positive_mean_observable_dimension": 1,
+        "polynomial_marker_minimum_variables": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 0,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": []
+        }
+      },
+      "exact_head_rank": {
+        "length": 1,
+        "rank": 1,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 1,
+            "primitive_energy": 1,
+            "dimension": 1
+          }
+        ],
+        "input_terms_scanned": 1,
+        "allocated_residue_entries": 1,
+        "largest_residue_array": 1
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 1,
+        "rank": 1,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 2,
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3,
+      "literal_gate_evaluations": 2,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+      "head_sum": 3,
+      "head_square_sum": 5,
+      "bounds": {
+        "period": 2,
+        "factorization": {
+          "2": 1
+        },
+        "linear_root_marker_dimension": 2,
+        "linear_positive_mean_observable_dimension": 2,
+        "polynomial_marker_minimum_variables": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 2,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": []
+        }
+      },
+      "exact_head_rank": {
+        "length": 2,
+        "rank": 2,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 9,
+            "primitive_energy": 9,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 10,
+            "primitive_energy": 1,
+            "dimension": 1
+          }
+        ],
+        "input_terms_scanned": 4,
+        "allocated_residue_entries": 3,
+        "largest_residue_array": 2
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 2,
+        "rank": 2,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 3,
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3,
+      "literal_gate_evaluations": 10,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "2e5da5f14d099c258b9f281a05fa1a3e227999a86e66026672231536c4b9d5cb",
+      "head_sum": 9,
+      "head_square_sum": 19,
+      "bounds": {
+        "period": 5,
+        "factorization": {
+          "5": 1
+        },
+        "linear_root_marker_dimension": 5,
+        "linear_positive_mean_observable_dimension": 5,
+        "polynomial_marker_minimum_variables": {
+          "1": 4,
+          "2": 2,
+          "3": 2,
+          "4": 1
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 4,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 5,
+              "order": 4,
+              "order_factorization": {
+                "2": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 4
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 5,
+        "rank": 5,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 81,
+            "primitive_energy": 81,
+            "dimension": 1
+          },
+          {
+            "order": 5,
+            "all_root_energy": 95,
+            "primitive_energy": 14,
+            "dimension": 4
+          }
+        ],
+        "input_terms_scanned": 10,
+        "allocated_residue_entries": 6,
+        "largest_residue_array": 5
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 5,
+        "rank": 5,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 4,
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "literal_gate_evaluations": 18,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "f11832ca4dc932a80355556f655ff34f656f2989b85d4e0a977394161ee3e56a",
+      "head_sum": 13,
+      "head_square_sum": 35,
+      "bounds": {
+        "period": 6,
+        "factorization": {
+          "2": 1,
+          "3": 1
+        },
+        "linear_root_marker_dimension": 6,
+        "linear_positive_mean_observable_dimension": 3,
+        "polynomial_marker_minimum_variables": {
+          "1": 5,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 2,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 6,
+        "rank": 6,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 169,
+            "primitive_energy": 169,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 178,
+            "primitive_energy": 9,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 177,
+            "primitive_energy": 8,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 210,
+            "primitive_energy": 24,
+            "dimension": 2
+          }
+        ],
+        "input_terms_scanned": 24,
+        "allocated_residue_entries": 12,
+        "largest_residue_array": 6
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 6,
+        "rank": 6,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 5,
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "literal_gate_evaluations": 52,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "d34b08cdef4c4cbe50b9070b4b89e0d05482ff25621337af7ee891776d732a82",
+      "head_sum": 31,
+      "head_square_sum": 95,
+      "bounds": {
+        "period": 13,
+        "factorization": {
+          "13": 1
+        },
+        "linear_root_marker_dimension": 13,
+        "linear_positive_mean_observable_dimension": 13,
+        "polynomial_marker_minimum_variables": {
+          "1": 12,
+          "2": 4,
+          "3": 3,
+          "4": 2
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 12,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 13,
+              "order": 12,
+              "order_factorization": {
+                "2": 2,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 12,
+                "3": 3
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 13,
+        "rank": 13,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 961,
+            "primitive_energy": 961,
+            "dimension": 1
+          },
+          {
+            "order": 13,
+            "all_root_energy": 1235,
+            "primitive_energy": 274,
+            "dimension": 12
+          }
+        ],
+        "input_terms_scanned": 26,
+        "allocated_residue_entries": 14,
+        "largest_residue_array": 13
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 13,
+        "rank": 13,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 6,
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "literal_gate_evaluations": 70,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "380d47e35a185f6c57144063c2e26e5df94647c964e642c3ae03ed132ae9a64b",
+      "head_sum": 37,
+      "head_square_sum": 131,
+      "bounds": {
+        "period": 14,
+        "factorization": {
+          "2": 1,
+          "7": 1
+        },
+        "linear_root_marker_dimension": 14,
+        "linear_positive_mean_observable_dimension": 7,
+        "polynomial_marker_minimum_variables": {
+          "1": 13,
+          "2": 4,
+          "3": 3,
+          "4": 2
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 3,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 7,
+              "order": 3,
+              "order_factorization": {
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "3": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 14,
+        "rank": 14,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 1369,
+            "primitive_energy": 1369,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 1418,
+            "primitive_energy": 49,
+            "dimension": 1
+          },
+          {
+            "order": 7,
+            "all_root_energy": 1617,
+            "primitive_energy": 248,
+            "dimension": 6
+          },
+          {
+            "order": 14,
+            "all_root_energy": 1834,
+            "primitive_energy": 168,
+            "dimension": 6
+          }
+        ],
+        "input_terms_scanned": 56,
+        "allocated_residue_entries": 24,
+        "largest_residue_array": 14
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 14,
+        "rank": 14,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 7,
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22,
+      "literal_gate_evaluations": 168,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "c5b9aea218d2046a4f03e841767f3228010d737c9d6962e53390e71a4e35f6fc",
+      "head_sum": 75,
+      "head_square_sum": 275,
+      "bounds": {
+        "period": 28,
+        "factorization": {
+          "2": 2,
+          "7": 1
+        },
+        "linear_root_marker_dimension": 28,
+        "linear_positive_mean_observable_dimension": 9,
+        "polynomial_marker_minimum_variables": {
+          "1": 27,
+          "2": 6,
+          "3": 4,
+          "4": 3
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 3,
+          "unipotent_lower_bound": 3,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 7,
+              "order": 3,
+              "order_factorization": {
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "3": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 28,
+        "rank": 28,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 5625,
+            "primitive_energy": 5625,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 5626,
+            "primitive_energy": 1,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 5636,
+            "primitive_energy": 10,
+            "dimension": 2
+          },
+          {
+            "order": 7,
+            "all_root_energy": 6391,
+            "primitive_energy": 766,
+            "dimension": 6
+          },
+          {
+            "order": 14,
+            "all_root_energy": 6902,
+            "primitive_energy": 510,
+            "dimension": 6
+          },
+          {
+            "order": 28,
+            "all_root_energy": 7700,
+            "primitive_energy": 788,
+            "dimension": 12
+          }
+        ],
+        "input_terms_scanned": 168,
+        "allocated_residue_entries": 56,
+        "largest_residue_array": 28
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 28,
+        "rank": 28,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 8,
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "literal_gate_evaluations": 210,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "5e7e53647efb7c7fd0fa41046f89712987b9779d262c857e197c3813f4538d21",
+      "head_sum": 89,
+      "head_square_sum": 375,
+      "bounds": {
+        "period": 30,
+        "factorization": {
+          "2": 1,
+          "3": 1,
+          "5": 1
+        },
+        "linear_root_marker_dimension": 30,
+        "linear_positive_mean_observable_dimension": 7,
+        "polynomial_marker_minimum_variables": {
+          "1": 29,
+          "2": 7,
+          "3": 4,
+          "4": 3
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 4,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 5,
+              "order": 4,
+              "order_factorization": {
+                "2": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 4
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 30,
+        "rank": 30,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 7921,
+            "primitive_energy": 7921,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 8146,
+            "primitive_energy": 225,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 7977,
+            "primitive_energy": 56,
+            "dimension": 2
+          },
+          {
+            "order": 5,
+            "all_root_energy": 8105,
+            "primitive_energy": 184,
+            "dimension": 4
+          },
+          {
+            "order": 6,
+            "all_root_energy": 8370,
+            "primitive_energy": 168,
+            "dimension": 2
+          },
+          {
+            "order": 10,
+            "all_root_energy": 8530,
+            "primitive_energy": 200,
+            "dimension": 4
+          },
+          {
+            "order": 15,
+            "all_root_energy": 10185,
+            "primitive_energy": 2024,
+            "dimension": 8
+          },
+          {
+            "order": 30,
+            "all_root_energy": 11250,
+            "primitive_energy": 472,
+            "dimension": 8
+          }
+        ],
+        "input_terms_scanned": 240,
+        "allocated_residue_entries": 72,
+        "largest_residue_array": 30
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 30,
+        "rank": 30,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 9,
+      "period": 31,
+      "epsilon": 0,
+      "pulses": 23,
+      "literal_gate_evaluations": 248,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "fda922b2d4c393bc155c4870f15581653d73e2abf0cc306b786d1cefa762bd56",
+      "head_sum": 98,
+      "head_square_sum": 456,
+      "bounds": {
+        "period": 31,
+        "factorization": {
+          "31": 1
+        },
+        "linear_root_marker_dimension": 31,
+        "linear_positive_mean_observable_dimension": 31,
+        "polynomial_marker_minimum_variables": {
+          "1": 30,
+          "2": 7,
+          "3": 4,
+          "4": 3
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 5,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 31,
+              "order": 5,
+              "order_factorization": {
+                "5": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "5": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 31,
+        "rank": 31,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 9604,
+            "primitive_energy": 9604,
+            "dimension": 1
+          },
+          {
+            "order": 31,
+            "all_root_energy": 14136,
+            "primitive_energy": 4532,
+            "dimension": 30
+          }
+        ],
+        "input_terms_scanned": 62,
+        "allocated_residue_entries": 32,
+        "largest_residue_array": 31
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 31,
+        "rank": 31,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 10,
+      "period": 32,
+      "epsilon": 0,
+      "pulses": 23,
+      "literal_gate_evaluations": 288,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "3833fd636cda902eadd95f67470c21ddcba1348981997fca8a66afc1e01f844a",
+      "head_sum": 108,
+      "head_square_sum": 556,
+      "bounds": {
+        "period": 32,
+        "factorization": {
+          "2": 5
+        },
+        "linear_root_marker_dimension": 32,
+        "linear_positive_mean_observable_dimension": 17,
+        "polynomial_marker_minimum_variables": {
+          "1": 31,
+          "2": 7,
+          "3": 4,
+          "4": 3
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 17,
+          "unipotent_lower_bound": 17,
+          "odd_order_certificates": []
+        }
+      },
+      "exact_head_rank": {
+        "length": 32,
+        "rank": 32,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 11664,
+            "primitive_energy": 11664,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 11920,
+            "primitive_energy": 256,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 11936,
+            "primitive_energy": 16,
+            "dimension": 2
+          },
+          {
+            "order": 8,
+            "all_root_energy": 12736,
+            "primitive_energy": 800,
+            "dimension": 4
+          },
+          {
+            "order": 16,
+            "all_root_energy": 15104,
+            "primitive_energy": 2368,
+            "dimension": 8
+          },
+          {
+            "order": 32,
+            "all_root_energy": 17792,
+            "primitive_energy": 2688,
+            "dimension": 16
+          }
+        ],
+        "input_terms_scanned": 192,
+        "allocated_residue_entries": 63,
+        "largest_residue_array": 32
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 32,
+        "rank": 32,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 11,
+      "period": 64,
+      "epsilon": 0,
+      "pulses": 54,
+      "literal_gate_evaluations": 640,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "9f08fa944cf1c14571635e5715e267fe2213faba8f7975d41c72ad9cbfffdef9",
+      "head_sum": 217,
+      "head_square_sum": 1133,
+      "bounds": {
+        "period": 64,
+        "factorization": {
+          "2": 6
+        },
+        "linear_root_marker_dimension": 64,
+        "linear_positive_mean_observable_dimension": 33,
+        "polynomial_marker_minimum_variables": {
+          "1": 63,
+          "2": 10,
+          "3": 6,
+          "4": 4
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 33,
+          "unipotent_lower_bound": 33,
+          "odd_order_certificates": []
+        }
+      },
+      "exact_head_rank": {
+        "length": 64,
+        "rank": 64,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 47089,
+            "primitive_energy": 47089,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 47090,
+            "primitive_energy": 1,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 47124,
+            "primitive_energy": 34,
+            "dimension": 2
+          },
+          {
+            "order": 8,
+            "all_root_energy": 49448,
+            "primitive_energy": 2324,
+            "dimension": 4
+          },
+          {
+            "order": 16,
+            "all_root_energy": 58064,
+            "primitive_energy": 8616,
+            "dimension": 8
+          },
+          {
+            "order": 32,
+            "all_root_energy": 67040,
+            "primitive_energy": 8976,
+            "dimension": 16
+          },
+          {
+            "order": 64,
+            "all_root_energy": 72512,
+            "primitive_energy": 5472,
+            "dimension": 32
+          }
+        ],
+        "input_terms_scanned": 448,
+        "allocated_residue_entries": 127,
+        "largest_residue_array": 64
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 64,
+        "rank": 64,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 12,
+      "period": 34,
+      "epsilon": 1,
+      "pulses": 57,
+      "literal_gate_evaluations": 374,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "7e72a8ac5cd6f030538c278457fbd5acac7026f0292e34f8b990e8513a570dd9",
+      "head_sum": 131,
+      "head_square_sum": 821,
+      "bounds": {
+        "period": 34,
+        "factorization": {
+          "2": 1,
+          "17": 1
+        },
+        "linear_root_marker_dimension": 34,
+        "linear_positive_mean_observable_dimension": 17,
+        "polynomial_marker_minimum_variables": {
+          "1": 33,
+          "2": 7,
+          "3": 4,
+          "4": 3
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 8,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 17,
+              "order": 8,
+              "order_factorization": {
+                "2": 3
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 16
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 34,
+        "rank": 34,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 17161,
+            "primitive_energy": 17161,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 17450,
+            "primitive_energy": 289,
+            "dimension": 1
+          },
+          {
+            "order": 17,
+            "all_root_energy": 21777,
+            "primitive_energy": 4616,
+            "dimension": 16
+          },
+          {
+            "order": 34,
+            "all_root_energy": 27914,
+            "primitive_energy": 5848,
+            "dimension": 16
+          }
+        ],
+        "input_terms_scanned": 136,
+        "allocated_residue_entries": 54,
+        "largest_residue_array": 34
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 34,
+        "rank": 34,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 13,
+      "period": 129,
+      "epsilon": 0,
+      "pulses": 117,
+      "literal_gate_evaluations": 1548,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "39c1aa0b30672f1bef6d6706d7b7d2b5c62ddf174aa5ecfd5d80ed7ba7e2a6b8",
+      "head_sum": 448,
+      "head_square_sum": 2458,
+      "bounds": {
+        "period": 129,
+        "factorization": {
+          "3": 1,
+          "43": 1
+        },
+        "linear_root_marker_dimension": 129,
+        "linear_positive_mean_observable_dimension": 45,
+        "polynomial_marker_minimum_variables": {
+          "1": 128,
+          "2": 15,
+          "3": 8,
+          "4": 6
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 14,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 43,
+              "order": 14,
+              "order_factorization": {
+                "2": 1,
+                "7": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 42,
+                "7": 4
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 129,
+        "rank": 129,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 200704,
+            "primitive_energy": 200704,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 201090,
+            "primitive_energy": 386,
+            "dimension": 2
+          },
+          {
+            "order": 43,
+            "all_root_energy": 224718,
+            "primitive_energy": 24014,
+            "dimension": 42
+          },
+          {
+            "order": 129,
+            "all_root_energy": 317082,
+            "primitive_energy": 91978,
+            "dimension": 84
+          }
+        ],
+        "input_terms_scanned": 516,
+        "allocated_residue_entries": 176,
+        "largest_residue_array": 129
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 129,
+        "rank": 129,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 14,
+      "period": 198,
+      "epsilon": 0,
+      "pulses": 185,
+      "literal_gate_evaluations": 2574,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "ba018a0620710b95f68c35a76a9677211c376c5afd0590c69b4e21740648ca1b",
+      "head_sum": 721,
+      "head_square_sum": 4231,
+      "bounds": {
+        "period": 198,
+        "factorization": {
+          "2": 1,
+          "3": 2,
+          "11": 1
+        },
+        "linear_root_marker_dimension": 198,
+        "linear_positive_mean_observable_dimension": 17,
+        "polynomial_marker_minimum_variables": {
+          "1": 197,
+          "2": 19,
+          "3": 9,
+          "4": 6
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 10,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 9,
+              "order": 6,
+              "order_factorization": {
+                "2": 1,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 8,
+                "3": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 11,
+              "order": 10,
+              "order_factorization": {
+                "2": 1,
+                "5": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 10,
+                "5": 4
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 198,
+        "rank": 198,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 519841,
+            "primitive_energy": 519841,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 529642,
+            "primitive_energy": 9801,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 519849,
+            "primitive_energy": 8,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 529674,
+            "primitive_energy": 24,
+            "dimension": 2
+          },
+          {
+            "order": 9,
+            "all_root_energy": 522153,
+            "primitive_energy": 2304,
+            "dimension": 6
+          },
+          {
+            "order": 11,
+            "all_root_energy": 533313,
+            "primitive_energy": 13472,
+            "dimension": 10
+          },
+          {
+            "order": 18,
+            "all_root_energy": 534474,
+            "primitive_energy": 2496,
+            "dimension": 6
+          },
+          {
+            "order": 22,
+            "all_root_energy": 545226,
+            "primitive_energy": 2112,
+            "dimension": 10
+          },
+          {
+            "order": 33,
+            "all_root_energy": 723129,
+            "primitive_energy": 189808,
+            "dimension": 20
+          },
+          {
+            "order": 66,
+            "all_root_energy": 746922,
+            "primitive_energy": 11856,
+            "dimension": 20
+          },
+          {
+            "order": 99,
+            "all_root_energy": 783585,
+            "primitive_energy": 58152,
+            "dimension": 60
+          },
+          {
+            "order": 198,
+            "all_root_energy": 837738,
+            "primitive_energy": 27864,
+            "dimension": 60
+          }
+        ],
+        "input_terms_scanned": 2376,
+        "allocated_residue_entries": 468,
+        "largest_residue_array": 198
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 198,
+        "rank": 198,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 15,
+      "period": 225,
+      "epsilon": 0,
+      "pulses": 211,
+      "literal_gate_evaluations": 3150,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "b5f8e927ab7840247499205654e5cfe0d3c2fcb2cf9e04e671351077c1971ff3",
+      "head_sum": 781,
+      "head_square_sum": 4347,
+      "bounds": {
+        "period": 225,
+        "factorization": {
+          "3": 2,
+          "5": 2
+        },
+        "linear_root_marker_dimension": 225,
+        "linear_positive_mean_observable_dimension": 27,
+        "polynomial_marker_minimum_variables": {
+          "1": 224,
+          "2": 20,
+          "3": 10,
+          "4": 7
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 20,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 9,
+              "order": 6,
+              "order_factorization": {
+                "2": 1,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 8,
+                "3": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 25,
+              "order": 20,
+              "order_factorization": {
+                "2": 2,
+                "5": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 24,
+                "5": 16
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 225,
+        "rank": 225,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 609961,
+            "primitive_energy": 609961,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 610107,
+            "primitive_energy": 146,
+            "dimension": 2
+          },
+          {
+            "order": 5,
+            "all_root_energy": 610235,
+            "primitive_energy": 274,
+            "dimension": 4
+          },
+          {
+            "order": 9,
+            "all_root_energy": 615465,
+            "primitive_energy": 5358,
+            "dimension": 6
+          },
+          {
+            "order": 15,
+            "all_root_energy": 624555,
+            "primitive_energy": 14174,
+            "dimension": 8
+          },
+          {
+            "order": 25,
+            "all_root_energy": 642925,
+            "primitive_energy": 32690,
+            "dimension": 20
+          },
+          {
+            "order": 45,
+            "all_root_energy": 654615,
+            "primitive_energy": 24702,
+            "dimension": 24
+          },
+          {
+            "order": 75,
+            "all_root_energy": 688575,
+            "primitive_energy": 31330,
+            "dimension": 40
+          },
+          {
+            "order": 225,
+            "all_root_energy": 978075,
+            "primitive_energy": 259440,
+            "dimension": 120
+          }
+        ],
+        "input_terms_scanned": 2025,
+        "allocated_residue_entries": 403,
+        "largest_residue_array": 225
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 225,
+        "rank": 225,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 16,
+      "period": 466,
+      "epsilon": 0,
+      "pulses": 451,
+      "literal_gate_evaluations": 6990,
+      "independent_check": "full-state reference orbit",
+      "head_sequence_sha256": "25ffcc50e9362c1f9878544da385b3c7776a8a69d7e6dfc8de0c4e46c16821db",
+      "head_sum": 1735,
+      "head_square_sum": 10585,
+      "bounds": {
+        "period": 466,
+        "factorization": {
+          "2": 1,
+          "233": 1
+        },
+        "linear_root_marker_dimension": 466,
+        "linear_positive_mean_observable_dimension": 233,
+        "polynomial_marker_minimum_variables": {
+          "1": 465,
+          "2": 30,
+          "3": 13,
+          "4": 8
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 29,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 233,
+              "order": 29,
+              "order_factorization": {
+                "29": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "29": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 466,
+        "rank": 466,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 3010225,
+            "primitive_energy": 3010225,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 3064514,
+            "primitive_energy": 54289,
+            "dimension": 1
+          },
+          {
+            "order": 233,
+            "all_root_energy": 4553985,
+            "primitive_energy": 1543760,
+            "dimension": 232
+          },
+          {
+            "order": 466,
+            "all_root_energy": 4932610,
+            "primitive_energy": 324336,
+            "dimension": 232
+          }
+        ],
+        "input_terms_scanned": 1864,
+        "allocated_residue_entries": 702,
+        "largest_residue_array": 466
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 466,
+        "rank": 466,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 17,
+      "period": 467,
+      "epsilon": 0,
+      "pulses": 451,
+      "literal_gate_evaluations": 7472,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 1,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 0,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "head_sequence_sha256": "2d72d73c7a471d7b1be1ca3c03372f3ad954353fdd29f2b4e57ac1ed897a3a38",
+      "head_sum": 1752,
+      "head_square_sum": 10874,
+      "bounds": {
+        "period": 467,
+        "factorization": {
+          "467": 1
+        },
+        "linear_root_marker_dimension": 467,
+        "linear_positive_mean_observable_dimension": 467,
+        "polynomial_marker_minimum_variables": {
+          "1": 466,
+          "2": 30,
+          "3": 13,
+          "4": 8
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 466,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 467,
+              "order": 466,
+              "order_factorization": {
+                "2": 1,
+                "233": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 466,
+                "233": 4
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 467,
+        "rank": 467,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 3069504,
+            "primitive_energy": 3069504,
+            "dimension": 1
+          },
+          {
+            "order": 467,
+            "all_root_energy": 5078158,
+            "primitive_energy": 2008654,
+            "dimension": 466
+          }
+        ],
+        "input_terms_scanned": 934,
+        "allocated_residue_entries": 468,
+        "largest_residue_array": 467
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 467,
+        "rank": 467,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 18,
+      "period": 468,
+      "epsilon": 0,
+      "pulses": 451,
+      "literal_gate_evaluations": 7956,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 1,
+        "full_sweeps": 435,
+        "tail_sweeps": 0,
+        "injection_sweeps": 1,
+        "gate_evaluations": 4414,
+        "midpoint_physical_sweeps": 234,
+        "decoding_inverse_sweeps": 0
+      },
+      "head_sequence_sha256": "495693ae032adf8fc56633368f9bfde27bfcd8c87f71c9a627618fa619224250",
+      "head_sum": 1770,
+      "head_square_sum": 11198,
+      "bounds": {
+        "period": 468,
+        "factorization": {
+          "2": 2,
+          "3": 2,
+          "13": 1
+        },
+        "linear_root_marker_dimension": 468,
+        "linear_positive_mean_observable_dimension": 21,
+        "polynomial_marker_minimum_variables": {
+          "1": 467,
+          "2": 30,
+          "3": 13,
+          "4": 8
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 12,
+          "unipotent_lower_bound": 3,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 9,
+              "order": 6,
+              "order_factorization": {
+                "2": 1,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 8,
+                "3": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 13,
+              "order": 12,
+              "order_factorization": {
+                "2": 2,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 12,
+                "3": 3
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 468,
+        "rank": 468,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 3132900,
+            "primitive_energy": 3132900,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 3187656,
+            "primitive_energy": 54756,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 3133284,
+            "primitive_energy": 384,
+            "dimension": 2
+          },
+          {
+            "order": 4,
+            "all_root_energy": 3188952,
+            "primitive_energy": 1296,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 3189192,
+            "primitive_energy": 1152,
+            "dimension": 2
+          },
+          {
+            "order": 9,
+            "all_root_energy": 3138444,
+            "primitive_energy": 5160,
+            "dimension": 6
+          },
+          {
+            "order": 12,
+            "all_root_energy": 3190872,
+            "primitive_energy": 384,
+            "dimension": 4
+          },
+          {
+            "order": 13,
+            "all_root_energy": 3255148,
+            "primitive_energy": 122248,
+            "dimension": 12
+          },
+          {
+            "order": 18,
+            "all_root_energy": 3236904,
+            "primitive_energy": 42552,
+            "dimension": 6
+          },
+          {
+            "order": 26,
+            "all_root_energy": 3360136,
+            "primitive_energy": 50232,
+            "dimension": 12
+          },
+          {
+            "order": 36,
+            "all_root_energy": 3273624,
+            "primitive_energy": 35040,
+            "dimension": 12
+          },
+          {
+            "order": 39,
+            "all_root_energy": 3357588,
+            "primitive_energy": 102056,
+            "dimension": 24
+          },
+          {
+            "order": 52,
+            "all_root_energy": 3381976,
+            "primitive_energy": 20544,
+            "dimension": 24
+          },
+          {
+            "order": 78,
+            "all_root_energy": 3592680,
+            "primitive_energy": 128952,
+            "dimension": 24
+          },
+          {
+            "order": 117,
+            "all_root_energy": 3941028,
+            "primitive_energy": 578280,
+            "dimension": 72
+          },
+          {
+            "order": 156,
+            "all_root_energy": 3710616,
+            "primitive_energy": 95712,
+            "dimension": 48
+          },
+          {
+            "order": 234,
+            "all_root_energy": 4939272,
+            "primitive_energy": 720600,
+            "dimension": 72
+          },
+          {
+            "order": 468,
+            "all_root_energy": 5240664,
+            "primitive_energy": 148416,
+            "dimension": 144
+          }
+        ],
+        "input_terms_scanned": 8424,
+        "allocated_residue_entries": 1274,
+        "largest_residue_array": 468
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 468,
+        "rank": 468,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 19,
+      "period": 936,
+      "epsilon": 0,
+      "pulses": 918,
+      "literal_gate_evaluations": 16848,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 2,
+        "full_sweeps": 870,
+        "tail_sweeps": 62,
+        "injection_sweeps": 3,
+        "gate_evaluations": 10247,
+        "midpoint_physical_sweeps": 468,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "a47468121e3c7a2600e29cb4710575073c0e65c8d9375da3ac18647e1ac2ba59",
+      "head_sum": 3541,
+      "head_square_sum": 22433,
+      "bounds": {
+        "period": 936,
+        "factorization": {
+          "2": 3,
+          "3": 2,
+          "13": 1
+        },
+        "linear_root_marker_dimension": 936,
+        "linear_positive_mean_observable_dimension": 23,
+        "polynomial_marker_minimum_variables": {
+          "1": 935,
+          "2": 42,
+          "3": 16,
+          "4": 10
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 12,
+          "unipotent_lower_bound": 5,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 9,
+              "order": 6,
+              "order_factorization": {
+                "2": 1,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 8,
+                "3": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 13,
+              "order": 12,
+              "order_factorization": {
+                "2": 2,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 12,
+                "3": 3
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 936,
+        "rank": 936,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 12538681,
+            "primitive_energy": 12538681,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 12538682,
+            "primitive_energy": 1,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 12539115,
+            "primitive_energy": 434,
+            "dimension": 2
+          },
+          {
+            "order": 4,
+            "all_root_energy": 12541276,
+            "primitive_energy": 2594,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 12542430,
+            "primitive_energy": 3314,
+            "dimension": 2
+          },
+          {
+            "order": 8,
+            "all_root_energy": 12557896,
+            "primitive_energy": 16620,
+            "dimension": 4
+          },
+          {
+            "order": 9,
+            "all_root_energy": 12549897,
+            "primitive_energy": 10782,
+            "dimension": 6
+          },
+          {
+            "order": 12,
+            "all_root_energy": 12546420,
+            "primitive_energy": 1396,
+            "dimension": 4
+          },
+          {
+            "order": 13,
+            "all_root_energy": 12919569,
+            "primitive_energy": 380888,
+            "dimension": 12
+          },
+          {
+            "order": 18,
+            "all_root_energy": 12712986,
+            "primitive_energy": 159774,
+            "dimension": 6
+          },
+          {
+            "order": 24,
+            "all_root_energy": 12571656,
+            "primitive_energy": 8616,
+            "dimension": 8
+          },
+          {
+            "order": 26,
+            "all_root_energy": 13012714,
+            "primitive_energy": 93144,
+            "dimension": 12
+          },
+          {
+            "order": 36,
+            "all_root_energy": 12816108,
+            "primitive_energy": 99132,
+            "dimension": 12
+          },
+          {
+            "order": 39,
+            "all_root_energy": 13286871,
+            "primitive_energy": 366868,
+            "dimension": 24
+          },
+          {
+            "order": 52,
+            "all_root_energy": 13087308,
+            "primitive_energy": 72000,
+            "dimension": 24
+          },
+          {
+            "order": 72,
+            "all_root_energy": 12923784,
+            "primitive_energy": 82440,
+            "dimension": 24
+          },
+          {
+            "order": 78,
+            "all_root_energy": 13858182,
+            "primitive_energy": 474852,
+            "dimension": 24
+          },
+          {
+            "order": 104,
+            "all_root_energy": 13143624,
+            "primitive_energy": 39696,
+            "dimension": 48
+          },
+          {
+            "order": 117,
+            "all_root_energy": 15410421,
+            "primitive_energy": 2112768,
+            "dimension": 72
+          },
+          {
+            "order": 156,
+            "all_root_energy": 14216436,
+            "primitive_energy": 282264,
+            "dimension": 48
+          },
+          {
+            "order": 234,
+            "all_root_energy": 18826002,
+            "primitive_energy": 2684496,
+            "dimension": 72
+          },
+          {
+            "order": 312,
+            "all_root_energy": 14595048,
+            "primitive_energy": 313680,
+            "dimension": 96
+          },
+          {
+            "order": 468,
+            "all_root_energy": 19762236,
+            "primitive_energy": 478848,
+            "dimension": 144
+          },
+          {
+            "order": 936,
+            "all_root_energy": 20997288,
+            "primitive_energy": 774000,
+            "dimension": 288
+          }
+        ],
+        "input_terms_scanned": 22464,
+        "allocated_residue_entries": 2730,
+        "largest_residue_array": 936
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 936,
+        "rank": 936,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 20,
+      "period": 470,
+      "epsilon": 1,
+      "pulses": 921,
+      "literal_gate_evaluations": 8930,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 1,
+        "full_sweeps": 435,
+        "tail_sweeps": 31,
+        "injection_sweeps": 3,
+        "gate_evaluations": 5871,
+        "midpoint_physical_sweeps": 235,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "fcce7ea372a9cca1cd0f93eed713053c7129322713d2bcf284925d86828e7813",
+      "head_sum": 1809,
+      "head_square_sum": 11959,
+      "bounds": {
+        "period": 470,
+        "factorization": {
+          "2": 1,
+          "5": 1,
+          "47": 1
+        },
+        "linear_root_marker_dimension": 470,
+        "linear_positive_mean_observable_dimension": 51,
+        "polynomial_marker_minimum_variables": {
+          "1": 469,
+          "2": 30,
+          "3": 13,
+          "4": 8
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 23,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 5,
+              "order": 4,
+              "order_factorization": {
+                "2": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 47,
+              "order": 23,
+              "order_factorization": {
+                "23": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "23": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 470,
+        "rank": 470,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 3272481,
+            "primitive_energy": 3272481,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 3327706,
+            "primitive_energy": 55225,
+            "dimension": 1
+          },
+          {
+            "order": 5,
+            "all_root_energy": 3275625,
+            "primitive_energy": 3144,
+            "dimension": 4
+          },
+          {
+            "order": 10,
+            "all_root_energy": 3332730,
+            "primitive_energy": 1880,
+            "dimension": 4
+          },
+          {
+            "order": 47,
+            "all_root_energy": 3489985,
+            "primitive_energy": 217504,
+            "dimension": 46
+          },
+          {
+            "order": 94,
+            "all_root_energy": 3641466,
+            "primitive_energy": 96256,
+            "dimension": 46
+          },
+          {
+            "order": 235,
+            "all_root_energy": 5031585,
+            "primitive_energy": 1538456,
+            "dimension": 184
+          },
+          {
+            "order": 470,
+            "all_root_energy": 5620730,
+            "primitive_energy": 435784,
+            "dimension": 184
+          }
+        ],
+        "input_terms_scanned": 3760,
+        "allocated_residue_entries": 864,
+        "largest_residue_array": 470
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 470,
+        "rank": 470,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 21,
+      "period": 1874,
+      "epsilon": 1,
+      "pulses": 3728,
+      "literal_gate_evaluations": 37480,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 5,
+        "full_sweeps": 2175,
+        "tail_sweeps": 155,
+        "injection_sweeps": 13,
+        "gate_evaluations": 18582,
+        "midpoint_physical_sweeps": 466,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "4950e4f4c5aa140202b738c91224b368183811423b34cc6e0dafba7e9b663aad",
+      "head_sum": 7123,
+      "head_square_sum": 45707,
+      "bounds": {
+        "period": 1874,
+        "factorization": {
+          "2": 1,
+          "937": 1
+        },
+        "linear_root_marker_dimension": 1874,
+        "linear_positive_mean_observable_dimension": 937,
+        "polynomial_marker_minimum_variables": {
+          "1": 1873,
+          "2": 60,
+          "3": 21,
+          "4": 13
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 117,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 937,
+              "order": 117,
+              "order_factorization": {
+                "3": 2,
+                "13": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "3": 322,
+                "13": 512
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 1874,
+        "rank": 1874,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 50737129,
+            "primitive_energy": 50737129,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 50737138,
+            "primitive_energy": 9,
+            "dimension": 1
+          },
+          {
+            "order": 937,
+            "all_root_energy": 80700999,
+            "primitive_energy": 29963870,
+            "dimension": 936
+          },
+          {
+            "order": 1874,
+            "all_root_energy": 85654918,
+            "primitive_energy": 4953910,
+            "dimension": 936
+          }
+        ],
+        "input_terms_scanned": 7496,
+        "allocated_residue_entries": 2814,
+        "largest_residue_array": 1874
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 1874,
+        "rank": 1874,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 22,
+      "period": 940,
+      "epsilon": 0,
+      "pulses": 919,
+      "literal_gate_evaluations": 19740,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 2,
+        "full_sweeps": 870,
+        "tail_sweeps": 62,
+        "injection_sweeps": 7,
+        "gate_evaluations": 14563,
+        "midpoint_physical_sweeps": 470,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "0d9c5808fac61ef2318b98fd645609849c3e67d9e16ccd438f6904e51b73bc01",
+      "head_sum": 3622,
+      "head_square_sum": 24082,
+      "bounds": {
+        "period": 940,
+        "factorization": {
+          "2": 2,
+          "5": 1,
+          "47": 1
+        },
+        "linear_root_marker_dimension": 940,
+        "linear_positive_mean_observable_dimension": 53,
+        "polynomial_marker_minimum_variables": {
+          "1": 939,
+          "2": 42,
+          "3": 16,
+          "4": 10
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 23,
+          "unipotent_lower_bound": 3,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 5,
+              "order": 4,
+              "order_factorization": {
+                "2": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 47,
+              "order": 23,
+              "order_factorization": {
+                "23": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "23": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 940,
+        "rank": 940,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 13118884,
+            "primitive_energy": 13118884,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 13339784,
+            "primitive_energy": 220900,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 13345560,
+            "primitive_energy": 5776,
+            "dimension": 2
+          },
+          {
+            "order": 5,
+            "all_root_energy": 13120500,
+            "primitive_energy": 1616,
+            "dimension": 4
+          },
+          {
+            "order": 10,
+            "all_root_energy": 13343080,
+            "primitive_energy": 1680,
+            "dimension": 4
+          },
+          {
+            "order": 20,
+            "all_root_energy": 13394520,
+            "primitive_energy": 45664,
+            "dimension": 8
+          },
+          {
+            "order": 47,
+            "all_root_energy": 13834732,
+            "primitive_energy": 715848,
+            "dimension": 46
+          },
+          {
+            "order": 94,
+            "all_root_energy": 14263560,
+            "primitive_energy": 207928,
+            "dimension": 46
+          },
+          {
+            "order": 188,
+            "all_root_energy": 14825304,
+            "primitive_energy": 555968,
+            "dimension": 92
+          },
+          {
+            "order": 235,
+            "all_root_energy": 18930660,
+            "primitive_energy": 5094312,
+            "dimension": 184
+          },
+          {
+            "order": 470,
+            "all_root_energy": 20490120,
+            "primitive_energy": 1128952,
+            "dimension": 184
+          },
+          {
+            "order": 940,
+            "all_root_energy": 22637080,
+            "primitive_energy": 1539552,
+            "dimension": 368
+          }
+        ],
+        "input_terms_scanned": 11280,
+        "allocated_residue_entries": 2016,
+        "largest_residue_array": 940
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 940,
+        "rank": 940,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 23,
+      "period": 1875,
+      "epsilon": 0,
+      "pulses": 1853,
+      "literal_gate_evaluations": 41250,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 4,
+        "full_sweeps": 1740,
+        "tail_sweeps": 124,
+        "injection_sweeps": 10,
+        "gate_evaluations": 11120,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "head_sequence_sha256": "59915e77bcead0a458b579fb282424308fa8d7a2e0e1fef2b3d98337da58bf88",
+      "head_sum": 7149,
+      "head_square_sum": 46359,
+      "bounds": {
+        "period": 1875,
+        "factorization": {
+          "3": 1,
+          "5": 4
+        },
+        "linear_root_marker_dimension": 1875,
+        "linear_positive_mean_observable_dimension": 503,
+        "polynomial_marker_minimum_variables": {
+          "1": 1874,
+          "2": 60,
+          "3": 21,
+          "4": 13
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 500,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 625,
+              "order": 500,
+              "order_factorization": {
+                "2": 2,
+                "5": 3
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 624,
+                "5": 376
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 1875,
+        "rank": 1875,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 51108201,
+            "primitive_energy": 51108201,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 51108705,
+            "primitive_energy": 504,
+            "dimension": 2
+          },
+          {
+            "order": 5,
+            "all_root_energy": 51112135,
+            "primitive_energy": 3934,
+            "dimension": 4
+          },
+          {
+            "order": 15,
+            "all_root_energy": 51118305,
+            "primitive_energy": 5666,
+            "dimension": 8
+          },
+          {
+            "order": 25,
+            "all_root_energy": 51263425,
+            "primitive_energy": 151290,
+            "dimension": 20
+          },
+          {
+            "order": 75,
+            "all_root_energy": 51708825,
+            "primitive_energy": 439230,
+            "dimension": 40
+          },
+          {
+            "order": 125,
+            "all_root_energy": 52623625,
+            "primitive_energy": 1360200,
+            "dimension": 100
+          },
+          {
+            "order": 375,
+            "all_root_energy": 55690125,
+            "primitive_energy": 2621100,
+            "dimension": 200
+          },
+          {
+            "order": 625,
+            "all_root_energy": 59163125,
+            "primitive_energy": 6539500,
+            "dimension": 500
+          },
+          {
+            "order": 1875,
+            "all_root_energy": 86923125,
+            "primitive_energy": 24693500,
+            "dimension": 1000
+          }
+        ],
+        "input_terms_scanned": 18750,
+        "allocated_residue_entries": 3124,
+        "largest_residue_array": 1875
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 1875,
+        "rank": 1875,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 24,
+      "period": 942,
+      "epsilon": 0,
+      "pulses": 919,
+      "literal_gate_evaluations": 21666,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 2,
+        "full_sweeps": 870,
+        "tail_sweeps": 62,
+        "injection_sweeps": 9,
+        "gate_evaluations": 17448,
+        "midpoint_physical_sweeps": 471,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "fbe22633229dd52b3cf563cae4d17260fb7109dd7441725fe495a7032c1c6e24",
+      "head_sum": 3669,
+      "head_square_sum": 25187,
+      "bounds": {
+        "period": 942,
+        "factorization": {
+          "2": 1,
+          "3": 1,
+          "157": 1
+        },
+        "linear_root_marker_dimension": 942,
+        "linear_positive_mean_observable_dimension": 159,
+        "polynomial_marker_minimum_variables": {
+          "1": 941,
+          "2": 42,
+          "3": 16,
+          "4": 10
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 52,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 157,
+              "order": 52,
+              "order_factorization": {
+                "2": 2,
+                "13": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 156,
+                "13": 16
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 942,
+        "rank": 942,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 13461561,
+            "primitive_energy": 13461561,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 13683402,
+            "primitive_energy": 221841,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 13463313,
+            "primitive_energy": 1752,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 13690410,
+            "primitive_energy": 5256,
+            "dimension": 2
+          },
+          {
+            "order": 157,
+            "all_root_energy": 14958489,
+            "primitive_energy": 1496928,
+            "dimension": 156
+          },
+          {
+            "order": 314,
+            "all_root_energy": 16416234,
+            "primitive_energy": 1235904,
+            "dimension": 156
+          },
+          {
+            "order": 471,
+            "all_root_energy": 20369337,
+            "primitive_energy": 5409096,
+            "dimension": 312
+          },
+          {
+            "order": 942,
+            "all_root_energy": 23726154,
+            "primitive_energy": 1893816,
+            "dimension": 312
+          }
+        ],
+        "input_terms_scanned": 7536,
+        "allocated_residue_entries": 1896,
+        "largest_residue_array": 942
+      },
+      "independent_modular_rank": {
+        "modulus": 1000003,
+        "length": 942,
+        "rank": 942,
+        "gcd_coefficients": [
+          1
+        ]
+      }
+    },
+    {
+      "status": "complete",
+      "width": 25,
+      "period": 3753,
+      "epsilon": 0,
+      "pulses": 3729,
+      "literal_gate_evaluations": 90072,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 8,
+        "full_sweeps": 3480,
+        "tail_sweeps": 248,
+        "injection_sweeps": 24,
+        "gate_evaluations": 29768,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "head_sequence_sha256": "b6345cf68c726011e4eb61ecf727281b9dd49dc6a9cab80c052bc6c6e5274080",
+      "head_sum": 14353,
+      "head_square_sum": 93761,
+      "bounds": {
+        "period": 3753,
+        "factorization": {
+          "3": 3,
+          "139": 1
+        },
+        "linear_root_marker_dimension": 3753,
+        "linear_positive_mean_observable_dimension": 157,
+        "polynomial_marker_minimum_variables": {
+          "1": 3752,
+          "2": 86,
+          "3": 27,
+          "4": 15
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 138,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 27,
+              "order": 18,
+              "order_factorization": {
+                "2": 1,
+                "3": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 26,
+                "3": 10
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 139,
+              "order": 138,
+              "order_factorization": {
+                "2": 1,
+                "3": 1,
+                "23": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 138,
+                "3": 96,
+                "23": 64
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 3753,
+        "rank": 3753,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 206008609,
+            "primitive_energy": 206008609,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 206015547,
+            "primitive_energy": 6938,
+            "dimension": 2
+          },
+          {
+            "order": 9,
+            "all_root_energy": 206145369,
+            "primitive_energy": 129822,
+            "dimension": 6
+          },
+          {
+            "order": 27,
+            "all_root_energy": 206208639,
+            "primitive_energy": 63270,
+            "dimension": 18
+          },
+          {
+            "order": 139,
+            "all_root_energy": 207430395,
+            "primitive_energy": 1421786,
+            "dimension": 138
+          },
+          {
+            "order": 417,
+            "all_root_energy": 216548517,
+            "primitive_energy": 9111184,
+            "dimension": 276
+          },
+          {
+            "order": 1251,
+            "all_root_energy": 242219871,
+            "primitive_energy": 25541532,
+            "dimension": 828
+          },
+          {
+            "order": 3753,
+            "all_root_energy": 351885033,
+            "primitive_energy": 109601892,
+            "dimension": 2484
+          }
+        ],
+        "input_terms_scanned": 30024,
+        "allocated_residue_entries": 5600,
+        "largest_residue_array": 3753
+      }
+    },
+    {
+      "status": "complete",
+      "width": 26,
+      "period": 4692,
+      "epsilon": 0,
+      "pulses": 4667,
+      "literal_gate_evaluations": 117300,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 14,
+        "full_sweeps": 6090,
+        "tail_sweeps": 434,
+        "injection_sweeps": 46,
+        "gate_evaluations": 70466,
+        "midpoint_physical_sweeps": 466,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "8bf0d809cd397c10f4786fded1423f45393a385c3eec19ca78cb0519fafb7926",
+      "head_sum": 17958,
+      "head_square_sum": 117594,
+      "bounds": {
+        "period": 4692,
+        "factorization": {
+          "2": 2,
+          "3": 1,
+          "17": 1,
+          "23": 1
+        },
+        "linear_root_marker_dimension": 4692,
+        "linear_positive_mean_observable_dimension": 43,
+        "polynomial_marker_minimum_variables": {
+          "1": 4691,
+          "2": 96,
+          "3": 29,
+          "4": 16
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 11,
+          "unipotent_lower_bound": 3,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 17,
+              "order": 8,
+              "order_factorization": {
+                "2": 3
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 16
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 23,
+              "order": 11,
+              "order_factorization": {
+                "11": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "11": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 4692,
+        "rank": 4692,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 322489764,
+            "primitive_energy": 322489764,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 327993480,
+            "primitive_energy": 5503716,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 322491132,
+            "primitive_energy": 1368,
+            "dimension": 2
+          },
+          {
+            "order": 4,
+            "all_root_energy": 328043656,
+            "primitive_energy": 50176,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 327998952,
+            "primitive_energy": 4104,
+            "dimension": 2
+          },
+          {
+            "order": 12,
+            "all_root_energy": 328065864,
+            "primitive_energy": 16736,
+            "dimension": 4
+          },
+          {
+            "order": 17,
+            "all_root_energy": 322683324,
+            "primitive_energy": 193560,
+            "dimension": 16
+          },
+          {
+            "order": 23,
+            "all_root_energy": 322553932,
+            "primitive_energy": 64168,
+            "dimension": 22
+          },
+          {
+            "order": 34,
+            "all_root_energy": 329042888,
+            "primitive_energy": 855848,
+            "dimension": 16
+          },
+          {
+            "order": 46,
+            "all_root_energy": 328162344,
+            "primitive_energy": 104696,
+            "dimension": 22
+          },
+          {
+            "order": 51,
+            "all_root_energy": 323024412,
+            "primitive_energy": 339720,
+            "dimension": 32
+          },
+          {
+            "order": 68,
+            "all_root_energy": 329619528,
+            "primitive_energy": 526464,
+            "dimension": 32
+          },
+          {
+            "order": 69,
+            "all_root_energy": 323087532,
+            "primitive_energy": 532232,
+            "dimension": 44
+          },
+          {
+            "order": 92,
+            "all_root_energy": 328875528,
+            "primitive_energy": 663008,
+            "dimension": 44
+          },
+          {
+            "order": 102,
+            "all_root_energy": 329706024,
+            "primitive_energy": 317944,
+            "dimension": 32
+          },
+          {
+            "order": 138,
+            "all_root_energy": 329800680,
+            "primitive_energy": 1100632,
+            "dimension": 44
+          },
+          {
+            "order": 204,
+            "all_root_energy": 330680328,
+            "primitive_energy": 380928,
+            "dimension": 64
+          },
+          {
+            "order": 276,
+            "all_root_energy": 332399496,
+            "primitive_energy": 1868896,
+            "dimension": 88
+          },
+          {
+            "order": 391,
+            "all_root_energy": 343215108,
+            "primitive_energy": 20467616,
+            "dimension": 352
+          },
+          {
+            "order": 782,
+            "all_root_energy": 362857384,
+            "primitive_energy": 13178016,
+            "dimension": 352
+          },
+          {
+            "order": 1173,
+            "all_root_energy": 440583492,
+            "primitive_energy": 96495064,
+            "dimension": 704
+          },
+          {
+            "order": 1564,
+            "all_root_energy": 379911240,
+            "primitive_energy": 15814208,
+            "dimension": 704
+          },
+          {
+            "order": 2346,
+            "all_root_energy": 482121768,
+            "primitive_energy": 20473320,
+            "dimension": 704
+          },
+          {
+            "order": 4692,
+            "all_root_energy": 551751048,
+            "primitive_energy": 50308864,
+            "dimension": 1408
+          }
+        ],
+        "input_terms_scanned": 112608,
+        "allocated_residue_entries": 12096,
+        "largest_residue_array": 4692
+      }
+    },
+    {
+      "status": "complete",
+      "width": 27,
+      "period": 5634,
+      "epsilon": 0,
+      "pulses": 5608,
+      "literal_gate_evaluations": 146484,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 17,
+        "full_sweeps": 7395,
+        "tail_sweeps": 527,
+        "injection_sweeps": 63,
+        "gate_evaluations": 91522,
+        "midpoint_physical_sweeps": 464,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "4b2401a03b796b42ab4e8315d96c8b27be990e15f3b85c5d7159a3716150f68d",
+      "head_sum": 21633,
+      "head_square_sum": 143041,
+      "bounds": {
+        "period": 5634,
+        "factorization": {
+          "2": 1,
+          "3": 2,
+          "313": 1
+        },
+        "linear_root_marker_dimension": 5634,
+        "linear_positive_mean_observable_dimension": 319,
+        "polynomial_marker_minimum_variables": {
+          "1": 5633,
+          "2": 105,
+          "3": 31,
+          "4": 17
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 156,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 9,
+              "order": 6,
+              "order_factorization": {
+                "2": 1,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 8,
+                "3": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 313,
+              "order": 156,
+              "order_factorization": {
+                "2": 2,
+                "3": 1,
+                "13": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 312,
+                "3": 98,
+                "13": 27
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 5634,
+        "rank": 5634,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 467986689,
+            "primitive_energy": 467986689,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 467986714,
+            "primitive_energy": 25,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 467990943,
+            "primitive_energy": 4254,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 468020874,
+            "primitive_energy": 29906,
+            "dimension": 2
+          },
+          {
+            "order": 9,
+            "all_root_energy": 468034155,
+            "primitive_energy": 43212,
+            "dimension": 6
+          },
+          {
+            "order": 18,
+            "all_root_energy": 469991898,
+            "primitive_energy": 1927812,
+            "dimension": 6
+          },
+          {
+            "order": 313,
+            "all_root_energy": 502904925,
+            "primitive_energy": 34918236,
+            "dimension": 312
+          },
+          {
+            "order": 626,
+            "all_root_energy": 507829354,
+            "primitive_energy": 4924404,
+            "dimension": 312
+          },
+          {
+            "order": 939,
+            "all_root_energy": 638573523,
+            "primitive_energy": 135664344,
+            "dimension": 624
+          },
+          {
+            "order": 1878,
+            "all_root_energy": 658740426,
+            "primitive_energy": 15212568,
+            "dimension": 624
+          },
+          {
+            "order": 2817,
+            "all_root_energy": 668398041,
+            "primitive_energy": 29781306,
+            "dimension": 1872
+          },
+          {
+            "order": 5634,
+            "all_root_energy": 805892994,
+            "primitive_energy": 115400238,
+            "dimension": 1872
+          }
+        ],
+        "input_terms_scanned": 67608,
+        "allocated_residue_entries": 12246,
+        "largest_residue_array": 5634
+      }
+    },
+    {
+      "status": "complete",
+      "width": 28,
+      "period": 7520,
+      "epsilon": 0,
+      "pulses": 7493,
+      "literal_gate_evaluations": 203040,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 23,
+        "full_sweeps": 10005,
+        "tail_sweeps": 713,
+        "injection_sweeps": 96,
+        "gate_evaluations": 130919,
+        "midpoint_physical_sweeps": 464,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "9c0aaec054c060fe8ef665b478f9b9b9ff1daf9e728119038268bde218005964",
+      "head_sum": 29008,
+      "head_square_sum": 194160,
+      "bounds": {
+        "period": 7520,
+        "factorization": {
+          "2": 5,
+          "5": 1,
+          "47": 1
+        },
+        "linear_root_marker_dimension": 7520,
+        "linear_positive_mean_observable_dimension": 67,
+        "polynomial_marker_minimum_variables": {
+          "1": 7519,
+          "2": 122,
+          "3": 34,
+          "4": 19
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 23,
+          "unipotent_lower_bound": 17,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 5,
+              "order": 4,
+              "order_factorization": {
+                "2": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 47,
+              "order": 23,
+              "order_factorization": {
+                "23": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "23": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 7520,
+        "rank": 7518,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 841464064,
+            "primitive_energy": 841464064,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 855601664,
+            "primitive_energy": 14137600,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 855601664,
+            "primitive_energy": 0,
+            "dimension": 0
+          },
+          {
+            "order": 5,
+            "all_root_energy": 841473840,
+            "primitive_energy": 9776,
+            "dimension": 4
+          },
+          {
+            "order": 8,
+            "all_root_energy": 855602304,
+            "primitive_energy": 640,
+            "dimension": 4
+          },
+          {
+            "order": 10,
+            "all_root_energy": 855623840,
+            "primitive_energy": 12400,
+            "dimension": 4
+          },
+          {
+            "order": 16,
+            "all_root_energy": 855792384,
+            "primitive_energy": 190080,
+            "dimension": 8
+          },
+          {
+            "order": 20,
+            "all_root_energy": 855684800,
+            "primitive_energy": 60960,
+            "dimension": 8
+          },
+          {
+            "order": 32,
+            "all_root_energy": 857594368,
+            "primitive_energy": 1801984,
+            "dimension": 16
+          },
+          {
+            "order": 40,
+            "all_root_energy": 856250880,
+            "primitive_energy": 565440,
+            "dimension": 16
+          },
+          {
+            "order": 47,
+            "all_root_energy": 854187776,
+            "primitive_energy": 12723712,
+            "dimension": 46
+          },
+          {
+            "order": 80,
+            "all_root_energy": 858114560,
+            "primitive_energy": 1673600,
+            "dimension": 32
+          },
+          {
+            "order": 94,
+            "all_root_energy": 871947008,
+            "primitive_energy": 3621632,
+            "dimension": 46
+          },
+          {
+            "order": 160,
+            "all_root_energy": 860912640,
+            "primitive_energy": 996096,
+            "dimension": 64
+          },
+          {
+            "order": 188,
+            "all_root_energy": 874585024,
+            "primitive_energy": 2638016,
+            "dimension": 92
+          },
+          {
+            "order": 235,
+            "all_root_energy": 959320760,
+            "primitive_energy": 105123208,
+            "dimension": 184
+          },
+          {
+            "order": 376,
+            "all_root_energy": 883064576,
+            "primitive_energy": 8478912,
+            "dimension": 184
+          },
+          {
+            "order": 470,
+            "all_root_energy": 1001746720,
+            "primitive_energy": 24654328,
+            "dimension": 184
+          },
+          {
+            "order": 752,
+            "all_root_energy": 902905344,
+            "primitive_energy": 19650688,
+            "dimension": 368
+          },
+          {
+            "order": 940,
+            "all_root_energy": 1013229760,
+            "primitive_energy": 8784064,
+            "dimension": 368
+          },
+          {
+            "order": 1504,
+            "all_root_energy": 1001447424,
+            "primitive_energy": 96740096,
+            "dimension": 736
+          },
+          {
+            "order": 1880,
+            "all_root_energy": 1047475840,
+            "primitive_energy": 25201088,
+            "dimension": 736
+          },
+          {
+            "order": 3760,
+            "all_root_energy": 1121081600,
+            "primitive_energy": 52091392,
+            "dimension": 1472
+          },
+          {
+            "order": 7520,
+            "all_root_energy": 1460083200,
+            "primitive_energy": 239463424,
+            "dimension": 2944
+          }
+        ],
+        "input_terms_scanned": 180480,
+        "allocated_residue_entries": 18144,
+        "largest_residue_array": 7520
+      }
+    },
+    {
+      "status": "complete",
+      "width": 29,
+      "period": 11279,
+      "epsilon": 0,
+      "pulses": 11251,
+      "literal_gate_evaluations": 315812,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 24,
+        "full_sweeps": 10440,
+        "tail_sweeps": 744,
+        "injection_sweeps": 94,
+        "gate_evaluations": 134592,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "head_sequence_sha256": "80b57282b56ba3451c1c111f5434ce4a136ee9cfb22f6cc29e200d0394bb2793",
+      "head_sum": 43506,
+      "head_square_sum": 291396,
+      "bounds": {
+        "period": 11279,
+        "factorization": {
+          "11279": 1
+        },
+        "linear_root_marker_dimension": 11279,
+        "linear_positive_mean_observable_dimension": 11279,
+        "polynomial_marker_minimum_variables": {
+          "1": 11278,
+          "2": 149,
+          "3": 39,
+          "4": 21
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 5639,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 11279,
+              "order": 5639,
+              "order_factorization": {
+                "5639": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "5639": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 11279,
+        "rank": 11279,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 1892772036,
+            "primitive_energy": 1892772036,
+            "dimension": 1
+          },
+          {
+            "order": 11279,
+            "all_root_energy": 3286655484,
+            "primitive_energy": 1393883448,
+            "dimension": 11278
+          }
+        ],
+        "input_terms_scanned": 22558,
+        "allocated_residue_entries": 11280,
+        "largest_residue_array": 11279
+      }
+    },
+    {
+      "status": "complete",
+      "width": 30,
+      "period": 4702,
+      "epsilon": 0,
+      "pulses": 4673,
+      "literal_gate_evaluations": 136358,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 14,
+        "full_sweeps": 6090,
+        "tail_sweeps": 434,
+        "injection_sweeps": 60,
+        "gate_evaluations": 98881,
+        "midpoint_physical_sweeps": 467,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "d68b727c8c04c5282b8903875d24a2e0be58140be4ec6848d2fa878da040a4df",
+      "head_sum": 18229,
+      "head_square_sum": 124931,
+      "bounds": {
+        "period": 4702,
+        "factorization": {
+          "2": 1,
+          "2351": 1
+        },
+        "linear_root_marker_dimension": 4702,
+        "linear_positive_mean_observable_dimension": 2351,
+        "polynomial_marker_minimum_variables": {
+          "1": 4701,
+          "2": 96,
+          "3": 29,
+          "4": 16
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 47,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 2351,
+              "order": 47,
+              "order_factorization": {
+                "47": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "47": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 4702,
+        "rank": 4702,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 332296441,
+            "primitive_energy": 332296441,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 337823642,
+            "primitive_energy": 5527201,
+            "dimension": 1
+          },
+          {
+            "order": 2351,
+            "all_root_energy": 555491929,
+            "primitive_energy": 223195488,
+            "dimension": 2350
+          },
+          {
+            "order": 4702,
+            "all_root_energy": 587425562,
+            "primitive_energy": 26406432,
+            "dimension": 2350
+          }
+        ],
+        "input_terms_scanned": 18808,
+        "allocated_residue_entries": 7056,
+        "largest_residue_array": 4702
+      }
+    },
+    {
+      "status": "complete",
+      "width": 31,
+      "period": 115318,
+      "epsilon": 0,
+      "pulses": 115288,
+      "literal_gate_evaluations": 3459540,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 368,
+        "full_sweeps": 160080,
+        "tail_sweeps": 11408,
+        "injection_sweeps": 1021,
+        "gate_evaluations": 2417893,
+        "midpoint_physical_sweeps": 466,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "0df3d9db38c106cbef5b081118fac35c3364030716185efe3bb421b7cc1e8ee7",
+      "head_sum": 439413,
+      "head_square_sum": 2839009,
+      "bounds": {
+        "period": 115318,
+        "factorization": {
+          "2": 1,
+          "7": 1,
+          "8237": 1
+        },
+        "linear_root_marker_dimension": 115318,
+        "linear_positive_mean_observable_dimension": 8243,
+        "polynomial_marker_minimum_variables": {
+          "1": 115317,
+          "2": 479,
+          "3": 87,
+          "4": 39
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 8236,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 7,
+              "order": 3,
+              "order_factorization": {
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "3": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 8237,
+              "order": 8236,
+              "order_factorization": {
+                "2": 2,
+                "29": 1,
+                "71": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 8236,
+                "29": 751,
+                "71": 7890
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 115318,
+        "rank": 115318,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 193083784569,
+            "primitive_energy": 193083784569,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 193083784618,
+            "primitive_energy": 49,
+            "dimension": 1
+          },
+          {
+            "order": 7,
+            "all_root_energy": 193091071523,
+            "primitive_energy": 7286954,
+            "dimension": 6
+          },
+          {
+            "order": 14,
+            "all_root_energy": 193102436898,
+            "primitive_energy": 11365326,
+            "dimension": 6
+          },
+          {
+            "order": 8237,
+            "all_root_energy": 199745857947,
+            "primitive_energy": 6662073378,
+            "dimension": 8236
+          },
+          {
+            "order": 16474,
+            "all_root_energy": 206927986542,
+            "primitive_energy": 7182128546,
+            "dimension": 8236
+          },
+          {
+            "order": 57659,
+            "all_root_energy": 251410941313,
+            "primitive_energy": 51657796412,
+            "dimension": 49416
+          },
+          {
+            "order": 115318,
+            "all_root_energy": 327388839862,
+            "primitive_energy": 68784404628,
+            "dimension": 49416
+          }
+        ],
+        "input_terms_scanned": 922544,
+        "allocated_residue_entries": 197712,
+        "largest_residue_array": 115318
+      }
+    },
+    {
+      "status": "complete",
+      "width": 32,
+      "period": 6590,
+      "epsilon": 0,
+      "pulses": 6559,
+      "literal_gate_evaluations": 204290,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 20,
+        "full_sweeps": 8700,
+        "tail_sweeps": 620,
+        "injection_sweeps": 94,
+        "gate_evaluations": 155339,
+        "midpoint_physical_sweeps": 469,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "2bb0b23377ceccc05fe584cc95df9fe414871e9b7865bd52039bfc2538902844",
+      "head_sum": 25673,
+      "head_square_sum": 178343,
+      "bounds": {
+        "period": 6590,
+        "factorization": {
+          "2": 1,
+          "5": 1,
+          "659": 1
+        },
+        "linear_root_marker_dimension": 6590,
+        "linear_positive_mean_observable_dimension": 663,
+        "polynomial_marker_minimum_variables": {
+          "1": 6589,
+          "2": 114,
+          "3": 33,
+          "4": 18
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 658,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 5,
+              "order": 4,
+              "order_factorization": {
+                "2": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 659,
+              "order": 658,
+              "order_factorization": {
+                "2": 1,
+                "7": 1,
+                "47": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 658,
+                "7": 307,
+                "47": 568
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 6590,
+        "rank": 6590,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 659102929,
+            "primitive_energy": 659102929,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 669959954,
+            "primitive_energy": 10857025,
+            "dimension": 1
+          },
+          {
+            "order": 5,
+            "all_root_energy": 659160825,
+            "primitive_energy": 57896,
+            "dimension": 4
+          },
+          {
+            "order": 10,
+            "all_root_energy": 670051250,
+            "primitive_energy": 33400,
+            "dimension": 4
+          },
+          {
+            "order": 659,
+            "all_root_energy": 708511329,
+            "primitive_energy": 49408400,
+            "dimension": 658
+          },
+          {
+            "order": 1318,
+            "all_root_energy": 747425938,
+            "primitive_energy": 28057584,
+            "dimension": 658
+          },
+          {
+            "order": 3295,
+            "all_root_energy": 1052920545,
+            "primitive_energy": 344351320,
+            "dimension": 2632
+          },
+          {
+            "order": 6590,
+            "all_root_energy": 1175280370,
+            "primitive_energy": 83411816,
+            "dimension": 2632
+          }
+        ],
+        "input_terms_scanned": 52720,
+        "allocated_residue_entries": 11880,
+        "largest_residue_array": 6590
+      }
+    },
+    {
+      "status": "complete",
+      "width": 33,
+      "period": 36536,
+      "epsilon": 0,
+      "pulses": 36504,
+      "literal_gate_evaluations": 1169152,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 116,
+        "full_sweeps": 50460,
+        "tail_sweeps": 3596,
+        "injection_sweeps": 280,
+        "gate_evaluations": 880917,
+        "midpoint_physical_sweeps": 466,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "73355fc7555a3158f25e60f9b8723b235d5861fd46ab662ee07a2ac2e7499859",
+      "head_sum": 138880,
+      "head_square_sum": 894336,
+      "bounds": {
+        "period": 36536,
+        "factorization": {
+          "2": 3,
+          "4567": 1
+        },
+        "linear_root_marker_dimension": 36536,
+        "linear_positive_mean_observable_dimension": 4571,
+        "polynomial_marker_minimum_variables": {
+          "1": 36535,
+          "2": 269,
+          "3": 59,
+          "4": 29
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 761,
+          "unipotent_lower_bound": 5,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 4567,
+              "order": 761,
+              "order_factorization": {
+                "761": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "761": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 36536,
+        "rank": 36536,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 19287654400,
+            "primitive_energy": 19287654400,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 19287654800,
+            "primitive_energy": 400,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 19287660408,
+            "primitive_energy": 5608,
+            "dimension": 2
+          },
+          {
+            "order": 8,
+            "all_root_energy": 19287837056,
+            "primitive_energy": 176648,
+            "dimension": 4
+          },
+          {
+            "order": 4567,
+            "all_root_energy": 21026111774,
+            "primitive_energy": 1738457374,
+            "dimension": 4566
+          },
+          {
+            "order": 9134,
+            "all_root_energy": 23748436536,
+            "primitive_energy": 2722324362,
+            "dimension": 4566
+          },
+          {
+            "order": 18268,
+            "all_root_energy": 26588854784,
+            "primitive_energy": 2840412640,
+            "dimension": 9132
+          },
+          {
+            "order": 36536,
+            "all_root_energy": 32675460096,
+            "primitive_energy": 6086428664,
+            "dimension": 18264
+          }
+        ],
+        "input_terms_scanned": 292288,
+        "allocated_residue_entries": 68520,
+        "largest_residue_array": 36536
+      }
+    },
+    {
+      "status": "complete",
+      "width": 34,
+      "period": 8920,
+      "epsilon": 0,
+      "pulses": 8887,
+      "literal_gate_evaluations": 294360,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 28,
+        "full_sweeps": 12180,
+        "tail_sweeps": 868,
+        "injection_sweeps": 104,
+        "gate_evaluations": 230414,
+        "midpoint_physical_sweeps": 226,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "e15dbec8c6b92ea04b48fd831f6dd67875e34af0960759e9522916764ca58e08",
+      "head_sum": 34288,
+      "head_square_sum": 228904,
+      "bounds": {
+        "period": 8920,
+        "factorization": {
+          "2": 3,
+          "5": 1,
+          "223": 1
+        },
+        "linear_root_marker_dimension": 8920,
+        "linear_positive_mean_observable_dimension": 231,
+        "polynomial_marker_minimum_variables": {
+          "1": 8919,
+          "2": 133,
+          "3": 36,
+          "4": 20
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 37,
+          "unipotent_lower_bound": 5,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 5,
+              "order": 4,
+              "order_factorization": {
+                "2": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 4
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 223,
+              "order": 37,
+              "order_factorization": {
+                "37": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "37": 2
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 8920,
+        "rank": 8920,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 1175666944,
+            "primitive_energy": 1175666944,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 1195558544,
+            "primitive_energy": 19891600,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 1195674144,
+            "primitive_energy": 115600,
+            "dimension": 2
+          },
+          {
+            "order": 5,
+            "all_root_energy": 1175668920,
+            "primitive_energy": 1976,
+            "dimension": 4
+          },
+          {
+            "order": 8,
+            "all_root_energy": 1195844800,
+            "primitive_energy": 170656,
+            "dimension": 4
+          },
+          {
+            "order": 10,
+            "all_root_energy": 1195562000,
+            "primitive_energy": 1480,
+            "dimension": 4
+          },
+          {
+            "order": 20,
+            "all_root_energy": 1195694240,
+            "primitive_energy": 16640,
+            "dimension": 8
+          },
+          {
+            "order": 40,
+            "all_root_energy": 1196159040,
+            "primitive_energy": 294144,
+            "dimension": 16
+          },
+          {
+            "order": 223,
+            "all_root_energy": 1183942680,
+            "primitive_energy": 8275736,
+            "dimension": 222
+          },
+          {
+            "order": 446,
+            "all_root_energy": 1213095024,
+            "primitive_energy": 9260744,
+            "dimension": 222
+          },
+          {
+            "order": 892,
+            "all_root_energy": 1273312160,
+            "primitive_energy": 60101536,
+            "dimension": 444
+          },
+          {
+            "order": 1115,
+            "all_root_energy": 1233127560,
+            "primitive_energy": 49182904,
+            "dimension": 888
+          },
+          {
+            "order": 1784,
+            "all_root_energy": 1329222720,
+            "primitive_energy": 55739904,
+            "dimension": 888
+          },
+          {
+            "order": 2230,
+            "all_root_energy": 1350755600,
+            "primitive_energy": 88474216,
+            "dimension": 888
+          },
+          {
+            "order": 4460,
+            "all_root_energy": 1627257760,
+            "primitive_energy": 216268384,
+            "dimension": 1776
+          },
+          {
+            "order": 8920,
+            "all_root_energy": 2041823680,
+            "primitive_energy": 358361216,
+            "dimension": 3552
+          }
+        ],
+        "input_terms_scanned": 142720,
+        "allocated_residue_entries": 20160,
+        "largest_residue_array": 8920
+      }
+    },
+    {
+      "status": "complete",
+      "width": 35,
+      "period": 201661,
+      "epsilon": 0,
+      "pulses": 201627,
+      "literal_gate_evaluations": 6856474,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 430,
+        "full_sweeps": 187050,
+        "tail_sweeps": 13330,
+        "injection_sweeps": 1280,
+        "gate_evaluations": 3616550,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "head_sequence_sha256": "6c4837f5e777b47820f6c075ad590983724c086d47bf218bdd2b97c96ed2753f",
+      "head_sum": 769705,
+      "head_square_sum": 4992467,
+      "bounds": {
+        "period": 201661,
+        "factorization": {
+          "201661": 1
+        },
+        "linear_root_marker_dimension": 201661,
+        "linear_positive_mean_observable_dimension": 201661,
+        "polynomial_marker_minimum_variables": {
+          "1": 201660,
+          "2": 634,
+          "3": 105,
+          "4": 45
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 201660,
+          "unipotent_lower_bound": 0,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 201661,
+              "order": 201660,
+              "order_factorization": {
+                "2": 2,
+                "3": 1,
+                "5": 1,
+                "3361": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 201660,
+                "3": 109300,
+                "5": 52411,
+                "3361": 22452
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 201661,
+        "rank": 201661,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 592445787025,
+            "primitive_energy": 592445787025,
+            "dimension": 1
+          },
+          {
+            "order": 201661,
+            "all_root_energy": 1006785887687,
+            "primitive_energy": 414340100662,
+            "dimension": 201660
+          }
+        ],
+        "input_terms_scanned": 403322,
+        "allocated_residue_entries": 201662,
+        "largest_residue_array": 201661
+      }
+    },
+    {
+      "status": "complete",
+      "width": 36,
+      "period": 37586,
+      "epsilon": 0,
+      "pulses": 37551,
+      "literal_gate_evaluations": 1315510,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 119,
+        "full_sweeps": 51765,
+        "tail_sweeps": 3689,
+        "injection_sweeps": 460,
+        "gate_evaluations": 1075152,
+        "midpoint_physical_sweeps": 463,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "d887bc778ad19c0a2e6661b535b1b43c0f66765b3d371f77984bb125fc2dbe70",
+      "head_sum": 144687,
+      "head_square_sum": 962641,
+      "bounds": {
+        "period": 37586,
+        "factorization": {
+          "2": 1,
+          "18793": 1
+        },
+        "linear_root_marker_dimension": 37586,
+        "linear_positive_mean_observable_dimension": 18793,
+        "polynomial_marker_minimum_variables": {
+          "1": 37585,
+          "2": 273,
+          "3": 59,
+          "4": 29
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 3132,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 18793,
+              "order": 3132,
+              "order_factorization": {
+                "2": 2,
+                "3": 3,
+                "29": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 18792,
+                "3": 16638,
+                "29": 8315
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 37586,
+        "rank": 37586,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 20934327969,
+            "primitive_energy": 20934327969,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 21287504818,
+            "primitive_energy": 353176849,
+            "dimension": 1
+          },
+          {
+            "order": 18793,
+            "all_root_energy": 32447110529,
+            "primitive_energy": 11512782560,
+            "dimension": 18792
+          },
+          {
+            "order": 37586,
+            "all_root_energy": 36181824626,
+            "primitive_energy": 3381537248,
+            "dimension": 18792
+          }
+        ],
+        "input_terms_scanned": 150344,
+        "allocated_residue_entries": 56382,
+        "largest_residue_array": 37586
+      }
+    },
+    {
+      "status": "complete",
+      "width": 37,
+      "period": 386156,
+      "epsilon": 0,
+      "pulses": 386120,
+      "literal_gate_evaluations": 13901616,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 1235,
+        "full_sweeps": 537225,
+        "tail_sweeps": 38285,
+        "injection_sweeps": 3264,
+        "gate_evaluations": 11553968,
+        "midpoint_physical_sweeps": 458,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "2449820a2694eea2f510fd121cae88c07a552fe07dfa9db7b1d9393ce586f155",
+      "head_sum": 1469467,
+      "head_square_sum": 9458803,
+      "bounds": {
+        "period": 386156,
+        "factorization": {
+          "2": 2,
+          "19": 1,
+          "5081": 1
+        },
+        "linear_root_marker_dimension": 386156,
+        "linear_positive_mean_observable_dimension": 5101,
+        "polynomial_marker_minimum_variables": {
+          "1": 386155,
+          "2": 878,
+          "3": 131,
+          "4": 53
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 635,
+          "unipotent_lower_bound": 3,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 19,
+              "order": 18,
+              "order_factorization": {
+                "2": 1,
+                "3": 2
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 18,
+                "3": 7
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 5081,
+              "order": 635,
+              "order_factorization": {
+                "5": 1,
+                "127": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "5": 4695,
+                "127": 32
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 386156,
+        "rank": 386156,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 2159333264089,
+            "primitive_energy": 2159333264089,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 2159333264138,
+            "primitive_energy": 49,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 2159333273508,
+            "primitive_energy": 9370,
+            "dimension": 2
+          },
+          {
+            "order": 19,
+            "all_root_energy": 2159341610227,
+            "primitive_energy": 8346138,
+            "dimension": 18
+          },
+          {
+            "order": 38,
+            "all_root_energy": 2159347765106,
+            "primitive_energy": 6154830,
+            "dimension": 18
+          },
+          {
+            "order": 76,
+            "all_root_energy": 2159357561468,
+            "primitive_energy": 9786992,
+            "dimension": 36
+          },
+          {
+            "order": 5081,
+            "all_root_energy": 2171765585451,
+            "primitive_energy": 12432321362,
+            "dimension": 5080
+          },
+          {
+            "order": 10162,
+            "all_root_energy": 2185322440358,
+            "primitive_energy": 13556854858,
+            "dimension": 5080
+          },
+          {
+            "order": 20324,
+            "all_root_energy": 2221429316932,
+            "primitive_energy": 36106867204,
+            "dimension": 10160
+          },
+          {
+            "order": 96539,
+            "all_root_energy": 2560943245989,
+            "primitive_energy": 389169314400,
+            "dimension": 91440
+          },
+          {
+            "order": 193078,
+            "all_root_energy": 2888220399506,
+            "primitive_energy": 313714143780,
+            "dimension": 91440
+          },
+          {
+            "order": 386156,
+            "all_root_energy": 3652573531268,
+            "primitive_energy": 728236468196,
+            "dimension": 182880
+          }
+        ],
+        "input_terms_scanned": 4633872,
+        "allocated_residue_entries": 711480,
+        "largest_residue_array": 386156
+      }
+    },
+    {
+      "status": "complete",
+      "width": 38,
+      "period": 15964,
+      "epsilon": 0,
+      "pulses": 15927,
+      "literal_gate_evaluations": 590668,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 50,
+        "full_sweeps": 21750,
+        "tail_sweeps": 1550,
+        "injection_sweeps": 184,
+        "gate_evaluations": 508934,
+        "midpoint_physical_sweeps": 460,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "ff70e33e32cd7bc38374e44865f238d4124c785ba6763f278357bcf5113b35d2",
+      "head_sum": 61410,
+      "head_square_sum": 411326,
+      "bounds": {
+        "period": 15964,
+        "factorization": {
+          "2": 2,
+          "13": 1,
+          "307": 1
+        },
+        "linear_root_marker_dimension": 15964,
+        "linear_positive_mean_observable_dimension": 321,
+        "polynomial_marker_minimum_variables": {
+          "1": 15963,
+          "2": 178,
+          "3": 44,
+          "4": 23
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 102,
+          "unipotent_lower_bound": 3,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 13,
+              "order": 12,
+              "order_factorization": {
+                "2": 2,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 12,
+                "3": 3
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 307,
+              "order": 102,
+              "order_factorization": {
+                "2": 1,
+                "3": 1,
+                "17": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 306,
+                "3": 289,
+                "17": 64
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 15964,
+        "rank": 15964,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 3771188100,
+            "primitive_energy": 3771188100,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 3834900424,
+            "primitive_energy": 63712324,
+            "dimension": 1
+          },
+          {
+            "order": 4,
+            "all_root_energy": 3834958024,
+            "primitive_energy": 57600,
+            "dimension": 2
+          },
+          {
+            "order": 13,
+            "all_root_energy": 3818602268,
+            "primitive_energy": 47414168,
+            "dimension": 12
+          },
+          {
+            "order": 26,
+            "all_root_energy": 3900464776,
+            "primitive_energy": 18150184,
+            "dimension": 12
+          },
+          {
+            "order": 52,
+            "all_root_energy": 3900849160,
+            "primitive_energy": 326784,
+            "dimension": 24
+          },
+          {
+            "order": 307,
+            "all_root_energy": 3804860988,
+            "primitive_energy": 33672888,
+            "dimension": 306
+          },
+          {
+            "order": 614,
+            "all_root_energy": 3895164424,
+            "primitive_energy": 26591112,
+            "dimension": 306
+          },
+          {
+            "order": 1228,
+            "all_root_energy": 3971595144,
+            "primitive_energy": 76373120,
+            "dimension": 612
+          },
+          {
+            "order": 3991,
+            "all_root_energy": 4790493084,
+            "primitive_energy": 938217928,
+            "dimension": 3672
+          },
+          {
+            "order": 7982,
+            "all_root_energy": 5713930664,
+            "primitive_energy": 814983960,
+            "dimension": 3672
+          },
+          {
+            "order": 15964,
+            "all_root_energy": 6566408264,
+            "primitive_energy": 775720096,
+            "dimension": 7344
+          }
+        ],
+        "input_terms_scanned": 191568,
+        "allocated_residue_entries": 30184,
+        "largest_residue_array": 15964
+      }
+    },
+    {
+      "status": "complete",
+      "width": 39,
+      "period": 705972,
+      "epsilon": 0,
+      "pulses": 705934,
+      "literal_gate_evaluations": 26826936,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 2258,
+        "full_sweeps": 982230,
+        "tail_sweeps": 69998,
+        "injection_sweeps": 6270,
+        "gate_evaluations": 23234677,
+        "midpoint_physical_sweeps": 458,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "d295b402f2670e443a09859c26ad18ad176d246fa74aafed0a8a3c5884ffcb43",
+      "head_sum": 2689839,
+      "head_square_sum": 17370963,
+      "bounds": {
+        "period": 705972,
+        "factorization": {
+          "2": 2,
+          "3": 1,
+          "58831": 1
+        },
+        "linear_root_marker_dimension": 705972,
+        "linear_positive_mean_observable_dimension": 58835,
+        "polynomial_marker_minimum_variables": {
+          "1": 705971,
+          "2": 1187,
+          "3": 160,
+          "4": 62
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 9805,
+          "unipotent_lower_bound": 3,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 58831,
+              "order": 9805,
+              "order_factorization": {
+                "5": 1,
+                "37": 1,
+                "53": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "5": 23201,
+                "37": 16158,
+                "53": 8009
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 705972,
+        "rank": 705972,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 7235233845921,
+            "primitive_energy": 7235233845921,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 7235233850962,
+            "primitive_energy": 5041,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 7235235787455,
+            "primitive_energy": 1941534,
+            "dimension": 2
+          },
+          {
+            "order": 4,
+            "all_root_energy": 7235233854012,
+            "primitive_energy": 3050,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 7235237624346,
+            "primitive_energy": 1831850,
+            "dimension": 2
+          },
+          {
+            "order": 12,
+            "all_root_energy": 7235240224452,
+            "primitive_energy": 2597056,
+            "dimension": 4
+          },
+          {
+            "order": 58831,
+            "all_root_energy": 7655905764801,
+            "primitive_energy": 420671918880,
+            "dimension": 58830
+          },
+          {
+            "order": 117662,
+            "all_root_energy": 8006316555438,
+            "primitive_energy": 350410785596,
+            "dimension": 58830
+          },
+          {
+            "order": 176493,
+            "all_root_energy": 8459958101775,
+            "primitive_energy": 804050395440,
+            "dimension": 117660
+          },
+          {
+            "order": 235324,
+            "all_root_energy": 8801156428460,
+            "primitive_energy": 794839869972,
+            "dimension": 117660
+          },
+          {
+            "order": 352986,
+            "all_root_energy": 9735922540446,
+            "primitive_energy": 925551816184,
+            "dimension": 117660
+          },
+          {
+            "order": 705972,
+            "all_root_energy": 12263413491036,
+            "primitive_energy": 1732648480512,
+            "dimension": 235320
+          }
+        ],
+        "input_terms_scanned": 8471664,
+        "allocated_residue_entries": 1647296,
+        "largest_residue_array": 705972
+      }
+    },
+    {
+      "status": "complete",
+      "width": 40,
+      "period": 21606,
+      "epsilon": 0,
+      "pulses": 21567,
+      "literal_gate_evaluations": 842634,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 68,
+        "full_sweeps": 29580,
+        "tail_sweeps": 2108,
+        "injection_sweeps": 262,
+        "gate_evaluations": 750895,
+        "midpoint_physical_sweeps": 457,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "74892c379453527a5929e6f99e7da7154f5f51ec2ce41d9a2909a7dc13839e4a",
+      "head_sum": 83273,
+      "head_square_sum": 561391,
+      "bounds": {
+        "period": 21606,
+        "factorization": {
+          "2": 1,
+          "3": 1,
+          "13": 1,
+          "277": 1
+        },
+        "linear_root_marker_dimension": 21606,
+        "linear_positive_mean_observable_dimension": 291,
+        "polynomial_marker_minimum_variables": {
+          "1": 21605,
+          "2": 207,
+          "3": 49,
+          "4": 25
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 92,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 3,
+              "order": 2,
+              "order_factorization": {
+                "2": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 2
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 13,
+              "order": 12,
+              "order_factorization": {
+                "2": 2,
+                "3": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 12,
+                "3": 3
+              }
+            },
+            {
+              "base": 2,
+              "modulus": 277,
+              "order": 92,
+              "order_factorization": {
+                "2": 2,
+                "23": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "2": 276,
+                "23": 16
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 21606,
+        "rank": 21606,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 6934392529,
+            "primitive_energy": 6934392529,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 7051097338,
+            "primitive_energy": 116704809,
+            "dimension": 1
+          },
+          {
+            "order": 3,
+            "all_root_energy": 6934422825,
+            "primitive_energy": 30296,
+            "dimension": 2
+          },
+          {
+            "order": 6,
+            "all_root_energy": 7051218522,
+            "primitive_energy": 90888,
+            "dimension": 2
+          },
+          {
+            "order": 13,
+            "all_root_energy": 6943001273,
+            "primitive_energy": 8608744,
+            "dimension": 12
+          },
+          {
+            "order": 26,
+            "all_root_energy": 7062990298,
+            "primitive_energy": 3284216,
+            "dimension": 12
+          },
+          {
+            "order": 39,
+            "all_root_energy": 6969481233,
+            "primitive_energy": 26449664,
+            "dimension": 24
+          },
+          {
+            "order": 78,
+            "all_root_energy": 7094951994,
+            "primitive_energy": 5390848,
+            "dimension": 24
+          },
+          {
+            "order": 277,
+            "all_root_energy": 7009335697,
+            "primitive_energy": 74943168,
+            "dimension": 276
+          },
+          {
+            "order": 554,
+            "all_root_energy": 7207669082,
+            "primitive_energy": 81628576,
+            "dimension": 276
+          },
+          {
+            "order": 831,
+            "all_root_energy": 7079208393,
+            "primitive_energy": 69842400,
+            "dimension": 552
+          },
+          {
+            "order": 1662,
+            "all_root_energy": 7328201754,
+            "primitive_energy": 50569088,
+            "dimension": 552
+          },
+          {
+            "order": 3601,
+            "all_root_energy": 8111904281,
+            "primitive_energy": 1093959840,
+            "dimension": 3312
+          },
+          {
+            "order": 7202,
+            "all_root_energy": 8740325594,
+            "primitive_energy": 426803712,
+            "dimension": 3312
+          },
+          {
+            "order": 10803,
+            "all_root_energy": 10642456617,
+            "primitive_energy": 2434229976,
+            "dimension": 6624
+          },
+          {
+            "order": 21606,
+            "all_root_energy": 12129413946,
+            "primitive_energy": 802485192,
+            "dimension": 6624
+          }
+        ],
+        "input_terms_scanned": 345696,
+        "allocated_residue_entries": 46704,
+        "largest_residue_array": 21606
+      }
+    },
+    {
+      "status": "complete",
+      "width": 50,
+      "period": 439822,
+      "epsilon": 0,
+      "pulses": 439773,
+      "literal_gate_evaluations": 21551278,
+      "independent_check": "certified 16-coordinate family evaluator",
+      "independent_check_work": {
+        "family_steps": 1403,
+        "full_sweeps": 610305,
+        "tail_sweeps": 43493,
+        "injection_sweeps": 5478,
+        "gate_evaluations": 21735390,
+        "midpoint_physical_sweeps": 455,
+        "decoding_inverse_sweeps": 15
+      },
+      "head_sequence_sha256": "f20d917ea16072d39377f5a6aa5a55325038d5f231d42d02fc34e307f2b0622e",
+      "head_sum": 1693785,
+      "head_square_sum": 11269559,
+      "bounds": {
+        "period": 439822,
+        "factorization": {
+          "2": 1,
+          "219911": 1
+        },
+        "linear_root_marker_dimension": 439822,
+        "linear_positive_mean_observable_dimension": 219911,
+        "polynomial_marker_minimum_variables": {
+          "1": 439821,
+          "2": 937,
+          "3": 137,
+          "4": 55
+        },
+        "binary_linear": {
+          "dimension_lower_bound": 109955,
+          "unipotent_lower_bound": 2,
+          "odd_order_certificates": [
+            {
+              "base": 2,
+              "modulus": 219911,
+              "order": 109955,
+              "order_factorization": {
+                "5": 1,
+                "21991": 1
+              },
+              "power_at_order": 1,
+              "proper_prime_divisor_powers": {
+                "5": 153695,
+                "21991": 32
+              }
+            }
+          ]
+        }
+      },
+      "exact_head_rank": {
+        "length": 439822,
+        "rank": 439822,
+        "orders": [
+          {
+            "order": 1,
+            "all_root_energy": 2868907626225,
+            "primitive_energy": 2868907626225,
+            "dimension": 1
+          },
+          {
+            "order": 2,
+            "all_root_energy": 2917268474146,
+            "primitive_energy": 48360847921,
+            "dimension": 1
+          },
+          {
+            "order": 219911,
+            "all_root_energy": 3911873408929,
+            "primitive_energy": 1042965782704,
+            "dimension": 219910
+          },
+          {
+            "order": 439822,
+            "all_root_energy": 4956599978498,
+            "primitive_energy": 996365721648,
+            "dimension": 219910
+          }
+        ],
+        "input_terms_scanned": 1759288,
+        "allocated_residue_entries": 659736,
+        "largest_residue_array": 439822
+      }
+    }
+  ]
+}

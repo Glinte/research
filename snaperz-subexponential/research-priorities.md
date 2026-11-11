@@ -13,7 +13,40 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: change the rule language before scaling program learning
+## Latest: exact linear latent counting has a rank obstruction
+
+The [linear-model theorem](linear-orbit-obstruction.md) works on the
+canonical root cycle itself. A model z_(t+1)=M z_t with a linear root
+marker needs at least p_n features, over any field. With affine dynamics
+on d variables and a polynomial marker of degree D, it needs
+binom(d+D,D)>=p_n. The same applies to polynomial cumulative-root counts.
+For fixed D, a subexponential explicit dimension therefore implies that
+direct simulation was already subexponential. This excludes an asymptotic
+shortcut within that class without assuming exponential root periods.
+
+Weaker outputs have useful separate bounds. Exact linear reconstruction
+of the head requires rational cyclotomic modes whose orders have lcm p_n,
+even if the model coefficients are arbitrary real or complex numbers.
+At O(n) feature dimension this forces log p_n=O(sqrt(n log n)), so direct
+simulation would again be subexponential. Binary linear state dynamics,
+even with an unrestricted nonlinear decoder, needs at least 201660 bits
+at the independently replayed width 35, because p_35=201661 is prime
+and ord_(201661)(2)=201660.
+
+An exact residue-energy audit checks widths 1--40 and 50. The head's
+cyclic rank is p_n in 40 cases, but is 7518 at width 28 and period 7520.
+Thus full head rank at every width is false; do not promote the initial
+small-width pattern to a theorem. The rank certificates require the
+enumerated head sequences, whose construction and scan work is charged.
+
+For ML, prioritize nonlinear transformation/composition rules with exact
+clocks and a controlled constructor. Approximate linear predictors may
+still guide conjectures, and growing-degree decoders or genuinely
+implicit models are outside the main rank theorem. Do not try to obtain
+an exact fast counter just by increasing a small fixed-degree linear
+latent model's training data. The main counting objective remains open.
+
+## Previous: change the rule language before scaling program learning
 
 The [positive-word ceiling](boundary-depth-ceiling.md) proves that no
 positive A/P/E word containing E admits more than three successive

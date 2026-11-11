@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [positive-word ceiling](boundary-depth-ceiling.md) proves that
+The latest [linear-model obstruction](linear-orbit-obstruction.md) applies
+directly to the canonical cycle. An exact linear dynamics with a linear
+root-marker readout needs p_n features; a fixed-degree polynomial readout
+still cannot have subexponential explicit dimension unless direct
+simulation is already subexponential. Cyclotomic and binary-order bounds
+also constrain models with weaker readout requirements. An exact integer
+audit finds full head rank at 40 of 41 tested widths; width 28 has rank
+7518 at period 7520, disproving an all-width full-rank guess. These are
+representation bounds, not an exponential canonical-period theorem.
+
+The preceding [positive-word ceiling](boundary-depth-ceiling.md) proves that
 the primitive boundary compiler admits at most three successive reductions
 of any positive A/P/E word containing an exchange, regardless of length
 or exponent size. Its complete residual-table fallback therefore remains

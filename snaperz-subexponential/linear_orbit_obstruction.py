@@ -143,3 +143,44 @@ def cyclic_rank_mod_prime(sequence, modulus=1000003):
     return {"modulus": modulus, "length": len(sequence),
             "rank": len(sequence) - len(monic) + 1,
             "gcd_coefficients": monic}
+
+
+def cyclic_rank_over_rationals(sequence):
+    """Exact rational cyclic rank via nonnegative primitive-root energies.
+
+    For each d dividing p, sum the sequence in residue classes modulo d.
+    Orthogonality gives S_d=d*sum_r residues[r]^2. Subtract energies at
+    proper divisor orders to obtain the primitive d-root energy E_d.
+    Rationality makes every primitive mode present iff E_d is positive.
+    This reads the supplied complete sequence O(tau(p)) times; it is not
+    an orbit-free rank or counting constructor.
+    """
+    sequence = tuple(sequence)
+    if not sequence or any(type(x) is not int for x in sequence):
+        raise ValueError("a nonempty integer sequence is required")
+    period = len(sequence)
+    divisors = [1]
+    for prime, power in factor_integer(period).items():
+        divisors = [divisor * prime**exponent
+                    for divisor in divisors for exponent in range(power + 1)]
+    divisors.sort()
+    energies = {}
+    rank = 0
+    records = []
+    for divisor in divisors:
+        residues = [0] * divisor
+        for index, value in enumerate(sequence):
+            residues[index % divisor] += value
+        all_energy = divisor * sum(value * value for value in residues)
+        primitive_energy = all_energy - sum(energy for order, energy in energies.items()
+                                           if divisor % order == 0)
+        assert primitive_energy >= 0
+        energies[divisor] = primitive_energy
+        dimension = totient(divisor) if primitive_energy else 0
+        rank += dimension
+        records.append({"order": divisor, "all_root_energy": all_energy,
+                        "primitive_energy": primitive_energy, "dimension": dimension})
+    return {"length": period, "rank": rank, "orders": records,
+            "input_terms_scanned": period * len(divisors),
+            "allocated_residue_entries": sum(divisors),
+            "largest_residue_array": period}

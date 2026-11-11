@@ -180,6 +180,34 @@ minimality. The result also excludes hiding a small dimension in an
 extension field F_(2^s): expansion to binary coordinates costs s bits
 per scalar and is again an F_2-linear model.
 
+### A uniform consequence even with only a linear head readout
+
+The cyclotomic bound also gives a useful growth statement without a
+root-marker decoder. If the exact linear head model has d features,
+the distinct full prime powers q_i^a_i in p satisfy
+
+    sum q_i^a_i <= 2 mu(p)+2 <= 2d.
+
+For any integer B>=2, those prime powers at most B have product dividing
+L(B)=lcm(1,...,B). There are at most floor(2d/(B+1)) larger ones, and
+each is at most 2d. Hence
+
+    p <= L(B) (2d)^floor(2d/(B+1)).
+
+An elementary bound L(B)<=8^B suffices. To prove it, put m=ceil(B/2).
+The ratio L(B)/L(m) is square-free; each of its primes has a power in
+(m,B], and divides binom(B,floor(B/2)) by the factorial valuation formula.
+Thus L(B)<=L(m)2^B, and induction gives the displayed bound (B=1,2 are
+direct). Choosing B of order sqrt(d log(d+1)) yields
+
+    log p = O(sqrt(d log(d+1))).
+
+In particular an exact O(n)-dimensional linear head model would imply
+subexponential direct simulation. More generally this holds when
+d log(d+1)=o(n^2). This does not rule out useful larger linear models;
+the fixed-degree marker theorem has a different, stronger hypothesis on
+the output and covers any subexponential explicit dimension.
+
 ## 5. Escape controls and consequences for learning
 
 Growing-degree decoders are a real escape. The binary recurrence
@@ -205,6 +233,68 @@ with a fixed-degree root/count readout cannot supply the desired
 asymptotic shortcut. Linear prediction can still serve as a heuristic;
 a low training error should not be promoted to an exact counting model.
 
+## 6. Exact head-rank audit and a counterexample to full rank
+
+The [audit](linear_orbit_audit.py) replays the complete physical root
+cycles at widths 1--40 and 50. Its period and midpoint counts are checked
+independently against the full-state reference at widths through 16 and
+the certified 16-coordinate return evaluator thereafter. All 41 laps
+complete within their stated budgets. A capped lap would not be assigned
+a period or rank.
+
+The exact head rank equals p at 40 of these widths. The exception is
+n=28: p=7520 and rank=7518, with precisely the primitive order-four
+Fourier modes absent. Thus the tempting all-width full-rank conjecture
+is false. The abstract period-based bound remains valid at that width.
+
+| Width | Physical period | Exact head rank | Period-only head bound | Binary dimension bound |
+| ---: | ---: | ---: | ---: | ---: |
+| 16 | 466 | 466 | 233 | 29 |
+| 18 | 468 | 468 | 21 | 12 |
+| 28 | 7,520 | 7,518 | 67 | 23 |
+| 31 | 115,318 | 115,318 | 8,243 | 8,236 |
+| 35 | 201,661 | 201,661 | 201,661 | 201,660 |
+| 39 | 705,972 | 705,972 | 58,835 | 9,805 |
+| 50 | 439,822 | 439,822 | 219,911 | 109,955 |
+
+### Integer certificates without floating-point Fourier transforms
+
+For each divisor d of p, form the residue sums
+
+    b_d(r) = sum_(t congruent r mod d) h_t,   0<=r<d,
+    S_d = d sum_r b_d(r)^2.
+
+Root-of-unity orthogonality gives
+
+    S_d = sum_(zeta^d=1) |H(zeta)|^2.
+
+Subtract the previously computed energies at proper divisor orders:
+
+    E_d = S_d - sum_(e|d, e<d) E_e.
+
+This is the sum of squared absolute values at the primitive d-th roots,
+so E_d>=0. Since H has rational coefficients, irreducibility of Phi_d
+means either all these values vanish or none do. Therefore the exact
+rational cyclic rank is
+
+    rank = sum_(d|p, E_d>0) phi(d).
+
+Every step uses integers. The construction scans tau(p) residue partitions,
+reading p*tau(p) sequence entries in total, uses arrays of length at most
+p, and never forms a p-by-p matrix. These costs and all
+primitive energies are recorded in the [results](results/linear-orbit-obstruction.json).
+This is an efficient certificate *after enumerating the lap*, not a fast
+constructor of the period or head sequence.
+
+The audit uses 2,022,961 literal physical sweeps, 78,199,208 literal gate
+evaluations, and 17,886,904 rank-input entries. The independent family
+checks have their own reported work. No supplied large spreadsheet
+period is used in these rank certificates.
+
+The small generic sawtooth (3,2,1,2,1,1) is a further control: it follows
+the head-decrement rule, has one maximum, and has rank five rather than
+six. The reset shape alone cannot prove full rank, either.
+
 ## Verification
 
 [Implementation](linear_orbit_obstruction.py) and
@@ -216,3 +306,12 @@ literal modular cycles, and cyclic polynomial-gcd ranks against matrix
 elimination over several finite fields, including characteristics dividing
 the period. Prime and composite controls prevent overclaiming full head
 rank or excluding growing-degree decoders.
+
+The primitive-energy method is independently checked against rational
+matrix elimination. The physical rank audit also uses polynomial gcds
+modulo a prime for all periods at most 2000. Eleven focused tests pass.
+
+```sh
+python -m unittest test_linear_orbit_obstruction -v
+python linear_orbit_audit.py --output results/linear-orbit-obstruction.json
+```

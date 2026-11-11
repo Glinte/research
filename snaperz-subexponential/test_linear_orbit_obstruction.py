@@ -1,9 +1,11 @@
 """Independent finite checks for the linear orbit bounds."""
 
-from math import gcd, lcm
+from fractions import Fraction
+from math import lcm
 import unittest
 
 from linear_orbit_obstruction import (binary_linear_bound, cyclic_rank_mod_prime,
+    cyclic_rank_over_rationals,
     factor_integer, faithful_cyclotomic_degree, minimum_polynomial_marker_dimension,
     multiplicative_order_certificate, polynomial_marker_capacity, totient)
 
@@ -26,7 +28,37 @@ def direct_rank(matrix, modulus):
     return rank
 
 
+def rational_rank(matrix):
+    matrix = [[Fraction(value) for value in row] for row in matrix]
+    rank = 0
+    for column in range(len(matrix[0])):
+        pivot = next((r for r in range(rank, len(matrix)) if matrix[r][column]), None)
+        if pivot is None:
+            continue
+        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
+        divisor = matrix[rank][column]
+        matrix[rank] = [v / divisor for v in matrix[rank]]
+        for row in range(rank + 1, len(matrix)):
+            coefficient = matrix[row][column]
+            matrix[row] = [v - coefficient * w for v, w in zip(matrix[row], matrix[rank])]
+        rank += 1
+    return rank
+
+
 class LinearOrbitTests(unittest.TestCase):
+    def test_literal_head_orbit_and_explicit_cap(self):
+        from linear_orbit_audit import head_orbit
+        from snaperz import reference_count
+        for width in range(1, 13):
+            record = head_orbit(width)
+            self.assertEqual({key: record[key] for key in ("period", "epsilon", "pulses")},
+                             reference_count(width))
+            self.assertEqual(record["heads"].count(width), 1)
+        record = head_orbit(35, max_sweeps=10)
+        self.assertEqual(record["status"], "sweep_limit")
+        self.assertNotIn("period", record)
+        self.assertNotIn("heads", record)
+
     def test_cyclotomic_minimum_against_lcm_cover_dynamic_program(self):
         for period in range(1, 161):
             costs = {1: 0}
@@ -82,6 +114,28 @@ class LinearOrbitTests(unittest.TestCase):
         sequence = [5, 4, 2, 1, 2, 4]
         self.assertEqual(cyclic_rank_mod_prime(sequence)["rank"], 3)
         self.assertEqual(1 + faithful_cyclotomic_degree(6), 3)
+
+    def test_primitive_energies_against_rational_matrix_rank(self):
+        for period in range(1, 14):
+            for sequence in ([0] * period, [1] * period,
+                             [(i*i + 3*i + 7) % 11 for i in range(period)],
+                             [int(i % 3 == 0) for i in range(period)]):
+                matrix = [[sequence[(i+j) % period] for j in range(period)]
+                          for i in range(period)]
+                result = cyclic_rank_over_rationals(sequence)
+                self.assertEqual(result["rank"], rational_rank(matrix))
+                self.assertEqual(sum(r["primitive_energy"] for r in result["orders"]),
+                                 period * sum(value*value for value in sequence))
+
+    def test_reset_sawtooth_and_unique_maximum_do_not_force_full_rank(self):
+        sequence = [3, 2, 1, 2, 1, 1]
+        self.assertEqual(sequence.count(max(sequence)), 1)
+        for i, value in enumerate(sequence):
+            if value > 1:
+                self.assertEqual(sequence[(i+1) % len(sequence)], value - 1)
+        result = cyclic_rank_over_rationals(sequence)
+        self.assertEqual(result["rank"], 5)
+        self.assertEqual([r["order"] for r in result["orders"] if not r["primitive_energy"]], [2])
 
     def test_polynomial_decoder_dimension_and_growing_degree_escape(self):
         for period in range(1, 100):
