@@ -3,6 +3,7 @@ import unittest
 
 from arithmetic_return_family import Family, decode_canonical
 from binary_sweep_transducer import encode_catalan, feed
+from cut_reflection import inverse_sweep, reflection
 from eroding_prefix import (ErasureClassifier, ErasureLimit, decode_erodible_witness,
                              erase_step, erodible_witness, root_erasure)
 from snaperz import states, sweep
@@ -34,6 +35,32 @@ class ErodingPrefixTests(unittest.TestCase):
                 self.assertEqual(core, classifier.classify(state+(1,))[0])
         self.assertEqual(classifier.classify((1, 2, 1, 0))[0], 4)
         self.assertEqual(classifier.classify((1, 1, 1, 2, 1, 0))[0], 6)
+
+    def test_reflection_preserves_terminal_bit_and_the_same_core(self):
+        classifier = ErasureClassifier()
+        for n in range(1, 10):
+            for state in states(n):
+                reflected = reflection(state)
+                self.assertEqual(reflected[-1], state[-1])
+                self.assertEqual(classifier.classify(reflected)[0], classifier.classify(state)[0])
+                if n < 9:
+                    self.assertEqual(reflection(state+(1,)), inverse_sweep(reflected)+(1,))
+
+    def test_reflected_first_deletion_is_the_backward_terminal_wait(self):
+        def first_terminal(state, step):
+            initial, elapsed = state, 0
+            while True:
+                state = step(state)
+                elapsed += 1
+                if state[-1] == 1:
+                    return elapsed
+                if state == initial:
+                    return None
+
+        for n in range(1, 9):
+            for state in states(n):
+                self.assertEqual(first_terminal(reflection(state), sweep),
+                                 first_terminal(state, inverse_sweep))
 
     def test_exponential_family_decodes_without_enumerated_inverse(self):
         for rounds in range(1, 7):

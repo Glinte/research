@@ -224,3 +224,53 @@ canonical restriction. The invariant proof alone supplies neither fast
 membership nor composable closed-sweep dynamics. Its stopping time is a
 lower bound, and its whole fiber is still exponential. The original
 subexponential pulse-counting objective remains open.
+
+## 8. Reflection does not supply a second core invariant
+
+Let K be the explicit root-anchored reversor from
+[the transported reflection theorem](round46.md). Then
+
+    c(Kx) = c(x)                                             (4)
+
+at every width. Thus intersecting the erodible domain with its reflected
+copy does not yield another restriction.
+
+First, the transported cut identity with a one-cell tail gives
+
+    K_(m+1)(y || 1) = A_m^-1 K_m(y) || 1.                    (5)
+
+The right-hand prefix ranges over all C_m, so K maps the terminal-one
+section bijectively onto itself. Since a Catalan terminal coordinate is
+zero or one, K preserves that coordinate on the whole domain. Together
+with `K A=A^-1 K`, this shows that K preserves shielded ordinary cycles.
+
+If x=u||v has a shielded prefix u of width k, with 0<k<n and r=|v|,
+the full transported identity gives
+
+    A_n^(r-1) K_n(x)
+      = A_k^-1 K_k(u) || A_r^(r-1) K_r(v).
+
+Its displayed prefix is shielded and still has width k. The longest
+shielded-prefix characterization and A-invariance therefore imply
+`c(Kx)>=c(x)`. The cases c(x)=0 and c(x)=n follow respectively trivially
+and from preservation of shielded cycles. As K is a permutation on the
+finite C_n, iterating this inequality around a K-cycle forces equality.
+This argument does not need to assume K is an involution.
+
+There is also an exact interpretation of the reflected first-deletion
+time. Before the first deletion, G agrees with A. Since K preserves
+the terminal coordinate and reverses A,
+
+    first deletion time of Kx under G
+      = min {t>=1 : (A^-t x)_last=1},                       (6)
+
+with both sides infinite when the cycle is shielded. It measures the
+previous terminal event along the original orbit. For a state outside
+the terminal-one section, its forward and backward waiting times add
+to the length of the terminal-free gap containing it. Reversal does
+not itself compute that gap or turn it into a new invariant.
+
+Two additional tests verify (4)--(5) on all Catalan states through width
+nine (the appended cases remain in that domain), and compare the two
+literal waits in (6) through width eight. The all-width statements follow
+from the displayed identities, not from those finite checks.
