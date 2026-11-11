@@ -190,7 +190,39 @@ Seven tests exhaust the cycle-lemma preimages through width seven,
 compare all small section edges in both directions, verify the tower
 and stratum bounds, and check canonical and censored controls.
 
+The [independent audit](section_return_sampling_audit.py) and
+[saved results](results/section-return-sampling.json) include:
+
+* All 33,098 bridges through Catalan width eight, with exactly 2m+1
+  preimages of every output state.
+* Complete ordinary cycles on 82,499 states through width eleven,
+  followed by independent construction of all 47,428 directed section
+  edges. Reference cycles use 82,499 sweeps and 791,386 gates; the
+  edge constructors use 94,158 sweeps and 901,342 gates. All endpoint
+  bijections, gap sums, strata, and 924 censoring inequalities agree.
+* 2,432 seeded samples at widths 16,50,128,512,4096, using strata
+  L=1,3,5 where specified. Construction uses 18,424 sweeps and
+  3,315,188 gates, plus 13,989,310 random bits. Independent replay
+  pays the same sweep/gate costs separately. Sample seeds, full-record
+  hashes, histograms, and selected hard examples are retained.
+* A dedicated censored canonical input. No random sample in this
+  particular audit reached its 2,000-sweep cap; that observation is
+  not a guarantee against future censoring.
+* The reflection's all-copy carrier certificate, with 424 local gate
+  checks, and five literal canonical comparisons against the existing
+  F_(31,435) constructor, with all costs reported separately.
+
+The width-16 unstratified batch illustrates why an expectation is not
+a per-batch bound: its 200 samples include a 1,715-sweep return, making
+their average 2057/200, above four. The theorem does not assert bounded
+variance or concentration of every batch. The finite tests are also
+not the proof of uniformity or of the expected-work bound.
+
+All 28 tests pass together with the inverse-fibre, Boltzmann, and
+unimodal-kernel suites.
+
     python -m unittest test_section_return_sampling
+    python section_return_sampling_audit.py
     python section_return_sampling.py --width 200 --samples 100 --min-ones 3 --direction inverse --sweep-cap 10000 --seed 17
 
 The CLI emits JSON lines followed by a summary with its work ledger

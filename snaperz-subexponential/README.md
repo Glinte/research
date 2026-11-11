@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [terminal correlation theorem](terminal-correlation-boundary.md)
+The [exact section sampler](section-return-sampling.md) generates a
+uniform terminal-one state and its next-return endpoint, clock, and
+parity in expected O(n) coordinate work. The expected clock is less
+than four at every width. Conditioning on at least L trailing ones
+gives a bound below 4^L and permits harder inverse-return sampling.
+Censored cases retain a strict clock lower bound. This supplies exact
+research labels without a state-space catalogue; it is not a sampler
+of canonical phases or a solution to their long waits. The audit checks
+47,428 section edges and 2,432 samples through width 4,096.
+
+The preceding [terminal correlation theorem](terminal-correlation-boundary.md)
 connects the Catalan ensemble to a positive Fourier measure whose atoms
 are dense on the unit circle. Its correlation generating function has
 a natural boundary, excluding every finite polynomial-coefficient

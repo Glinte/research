@@ -26,6 +26,13 @@ At width 50 it proves 71669 of 71672 clocks, but the three exceptions
 account for 296356 of 439822 physical sweeps. High query coverage does
 not establish a useful solution to the long-wait problem.
 
+The later [uniform section sampler](section-return-sampling.md) constructs
+exact generic return labels in linear expected coordinate work, and
+can condition on at least three trailing ones to remove inverse clocks
+one and two. Its average is over the full section, not the canonical
+orbit. It supplies counterexample data without a Catalan catalogue;
+the expensive canonical cases below remain separate required controls.
+
 ## 1. Independent inverse evolution before a prefix wakes
 
 Write I=A^-1. Suppose x=u||v is a balanced Catalan concatenation and

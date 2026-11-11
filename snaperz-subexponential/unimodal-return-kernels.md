@@ -333,6 +333,13 @@ interactions in this repeated-block family would therefore start from
 a proved canonical entrance at infinitely many widths. No return law
 after that rise is asserted here.
 
+The subsequent [section-sampling investigation](section-return-sampling.md)
+certifies the next eight sweeps by fixed carrier identities: the first
+seven have terminal zero and the eighth has terminal one for every h.
+Its endpoint is the already known first F_(31,435) root return, at
+time N+450. Thus this immediate reflection does not supply a larger
+kernel or a new unbounded reduction hierarchy.
+
 ## 8. Algorithmic scope and verification
 
 [unimodal_return_kernel.py](unimodal_return_kernel.py) implements the

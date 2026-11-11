@@ -16,7 +16,52 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest detour: a natural boundary for terminal correlations
+## Latest construction: exact random section labels in linear expected work
+
+The [section sampler](section-return-sampling.md) uses the cycle lemma
+to sample a uniform C_(n-1) prefix and append one. Its source is uniform
+on S_n. Summing positive return gaps over every section-meeting cycle
+gives K_n, the number of states on those cycles. Thus E[tau]=K_n/C_(n-1)
+<=C_n/C_(n-1)=(4n-2)/(n+1)<4, for either forward or inverse returns.
+Sampling and literal return evaluation have expected O(n) coordinate
+work and O(n log(n+1)) bit work. No whole-state catalogue or period is
+constructed. This is an average-case label generator, not a bound on
+canonical queries or a complete pulse counter.
+
+Appending L ones to a uniform C_(n-L) prefix samples the exact
+trailing-one stratum. Its expected clock is at most C_n/C_(n-L)<4^L.
+For inverse queries, L=3 removes clocks one and two by the existing
+minimum-gap theorem. Fixed L keeps linear expected work. Explicit caps
+produce censored records with tau>=B+1 and no exact clock/endpoint;
+their probability is at most min(1,C_n/(C_(n-L)(B+1))). Do not discard
+them and call the completed export unbiased.
+
+In the Boltzmann ensemble the same tower sum gives
+E[tau|B_0=1]=(1-Pr(silent))/z<=C(z)<=2. This does not imply convergence
+of the finite-width means or finite expected cost for sampling a whole
+critical Boltzmann state. The implementation uses fixed finite widths.
+
+The audit exhausts all 82,499 states through width eleven, independently
+checks 47,428 directed section edges and 924 censoring inequalities,
+and constructs 2,432 seeded labels through width 4,096. Its raw label
+work is 18,424 sweeps and 3,315,188 gates, with independent replay
+charged separately. All 28 related tests pass. One unstratified
+width-16 batch includes a 1,715-sweep return and has mean above four;
+the theorem is an expectation, not a concentration claim.
+
+The reflected canonical entrance U V^q (9,0^8) returns to terminal one
+after eight more sweeps. A 424-gate all-copy carrier certificate and
+five literal canonical checks identify this with the already known
+F_(31,435) first root return at clock N+450. This closes that immediate
+probe without claiming a new reduction beyond sixteen cells.
+
+Use the sampler for exact counterexamples and transformation discovery,
+with saved hard canonical cases tested separately. Uniform-domain
+classification accuracy is not the success metric. The unresolved
+main task remains a long canonical endpoint/clock/parity transformation
+or an aggregate counter with its full construction cost bounded.
+
+## Previous detour: a natural boundary for terminal correlations
 
 The [correlation theorem](terminal-correlation-boundary.md) proves that
 F_z(s)=sum_t E_z[B_0 B_t]s^t has the unit circle as a natural boundary
@@ -2458,9 +2503,11 @@ F_(d,q), other clock models, or a general subexponential counter.
 A concrete next entrance is equation (9) of the kernel proof:
 U||V^(h-1)||(9,0^8) at width N=16h+1, h>=2. It is reached from the
 canonical root at time N+442 with 436 terminal visits. The next rise is
-known exactly; its subsequent interaction with the repeated V blocks
-is the unresolved computation. This provides an all-width canonical
-entrance for a controlled investigation of the reflected pile.
+known exactly. The later section-sampling investigation certifies its
+eight-sweep continuation to terminal one and identifies the endpoint
+with the already known F_(31,435) root return at N+450. This provides
+no new reduction beyond sixteen cells. The subsequent long return
+computation remains unresolved.
 
 The [native delay-line detour](native-delay-line.md) supplies a concrete
 long transport rule in the even sector. A six-phase driver, arbitrary
