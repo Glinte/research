@@ -24,6 +24,23 @@ must first identify a new ingredient that acts on canonical inputs and
 can compose with a controlled description size as width grows. The
 active subexponential-counting objective is unchanged.
 
+**Completed detour after that reassessment:** the
+[guard-band representation](guard-band-map.md) converts the existing
+guarded-whirling factorization into an exact weighted-boundary problem.
+Its new all-width leaf-slide theorem proves that ordinary rotation and
+only the final guard already connect all Catalan states. Explicitly
+closing ordinary cycles and guard repairs from the canonical root must
+therefore build C_n states, independently of p_n. The surface is connected,
+has exactly binom(2n-2,n-3) bands, and has genus asymptotic to n C_n/8.
+A polynomial control word connects any tree to the star when rotations
+and guards can be selected independently; that freedom is not present
+in the fixed Snaperz sweep. The audit checks 23,713 states and 2,058
+control words. Do not expand the full-component atlas or pursue a
+bounded-genus simplification of this surface. An implicit computation
+of the canonical boundary would need a new cancellation or aggregation
+rule; none is supplied by the topological interpretation. The original
+counting objective remains open.
+
 **Latest checkpoint suggestion:** seek an explicit nontrivial state S_n
 and a uniform proof that it lies on the canonical orbit. This is a
 positive reachability target, and the proof can be worthwhile even before

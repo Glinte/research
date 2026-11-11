@@ -3,6 +3,20 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [guard-band detour](guard-band-map.md) interprets Snaperz cycles as
+weighted boundaries obtained by attaching bands to ordinary-whirling
+cycles. A constructive leaf-slide theorem proves that ordinary tree
+rerooting plus just the final guard connects every Catalan state. Thus
+explicitly closing the canonical root under these rotations and guard
+repairs necessarily constructs the full Catalan space. There are exactly
+`binom(2n-2,n-3)` bands, and the connected surface has genus asymptotic to
+`n C_n/8`. This excludes a low-genus treatment of this specific complete
+surface; it does not bound the canonical boundary's length or exclude
+implicit algebra. Six focused tests and the
+[audit](results/guard-band-map.json) verify 23,713 states and 2,058
+constructive tree-control words. This is a completed structural detour,
+not a new fixed-width counter or a subexponential algorithm.
+
 The [critical-ring canonical embedding](critical-canonical-embedding.md)
 identifies a concrete counting target inside the ring direction. The
 two sources `(0,1,3,1,1,0)||1^n` and `(0,3,0,2,1,1,0)||1^n` have

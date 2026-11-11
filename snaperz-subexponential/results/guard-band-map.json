@@ -1,0 +1,1479 @@
+{
+  "source_sha256": {
+    "guard_band_map.py": "949f5d128545cc7580676b132a149dca004a678be7c7d3161fa69f1418118c2f",
+    "guard_tree_control.py": "bf5519237e89934b2394e538cfaaeb75dbee3bb94c288d0b2a5804b985b72d03",
+    "guard_band_audit.py": "a1c797ef22e9448e5040e49eb27f8742c0e492ae250950259d237efb8deb7383",
+    "test_guard_band_map.py": "661a4654f21380d85baf40d228d7fc5f2f6b056cc5122626ba7f1b43334f25e9",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "whirling_recognition.py": "1d24a0ec8b918fd4bc8a3465b98c763b713e4df66b14b5499a8ee4d607e143b5"
+  },
+  "rows": [
+    {
+      "width": 1,
+      "states": 1,
+      "bands": 0,
+      "ordinary_cycles": 1,
+      "snaperz_cycles": 1,
+      "components": 1,
+      "genus": 0,
+      "component_inventory": [
+        {
+          "vertices": 1,
+          "bands": 0,
+          "faces": 1,
+          "states": 1,
+          "genus": 0
+        }
+      ],
+      "canonical_component_states": 1,
+      "canonical_period": 1,
+      "canonical_terminal_visits": 1,
+      "canonical_pulses": 1,
+      "ordinary_cycle_lengths": [
+        [
+          1,
+          1
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          1,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 1,
+        "ordinary_gate_evaluations": 0,
+        "guarded_swap_evaluations": 0,
+        "prefix_inverse_entries": 0,
+        "stored_bands": 0,
+        "boundary_arrow_swaps": 0
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 0,
+        "joins": 0,
+        "handles": 0,
+        "explicit_cycle_entries": 0
+      }
+    },
+    {
+      "width": 2,
+      "states": 2,
+      "bands": 0,
+      "ordinary_cycles": 1,
+      "snaperz_cycles": 1,
+      "components": 1,
+      "genus": 0,
+      "component_inventory": [
+        {
+          "vertices": 1,
+          "bands": 0,
+          "faces": 1,
+          "states": 2,
+          "genus": 0
+        }
+      ],
+      "canonical_component_states": 2,
+      "canonical_period": 2,
+      "canonical_terminal_visits": 1,
+      "canonical_pulses": 3,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          2,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 2,
+        "ordinary_gate_evaluations": 2,
+        "guarded_swap_evaluations": 2,
+        "prefix_inverse_entries": 2,
+        "stored_bands": 0,
+        "boundary_arrow_swaps": 0
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 0,
+        "joins": 0,
+        "handles": 0,
+        "explicit_cycle_entries": 0
+      }
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "bands": 1,
+      "ordinary_cycles": 2,
+      "snaperz_cycles": 1,
+      "components": 1,
+      "genus": 0,
+      "component_inventory": [
+        {
+          "vertices": 2,
+          "bands": 1,
+          "faces": 1,
+          "states": 5,
+          "genus": 0
+        }
+      ],
+      "canonical_component_states": 5,
+      "canonical_period": 5,
+      "canonical_terminal_visits": 2,
+      "canonical_pulses": 3,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          5,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 5,
+        "ordinary_gate_evaluations": 10,
+        "guarded_swap_evaluations": 10,
+        "prefix_inverse_entries": 10,
+        "stored_bands": 1,
+        "boundary_arrow_swaps": 1
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 0,
+        "joins": 1,
+        "handles": 0,
+        "explicit_cycle_entries": 10
+      }
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "bands": 6,
+      "ordinary_cycles": 3,
+      "snaperz_cycles": 3,
+      "components": 1,
+      "genus": 1,
+      "component_inventory": [
+        {
+          "vertices": 3,
+          "bands": 6,
+          "faces": 3,
+          "states": 14,
+          "genus": 1
+        }
+      ],
+      "canonical_component_states": 14,
+      "canonical_period": 6,
+      "canonical_terminal_visits": 1,
+      "canonical_pulses": 9,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 14,
+        "ordinary_gate_evaluations": 42,
+        "guarded_swap_evaluations": 42,
+        "prefix_inverse_entries": 42,
+        "stored_bands": 6,
+        "boundary_arrow_swaps": 6
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 3,
+        "joins": 3,
+        "handles": 1,
+        "explicit_cycle_entries": 168
+      }
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "bands": 28,
+      "ordinary_cycles": 6,
+      "snaperz_cycles": 6,
+      "components": 1,
+      "genus": 9,
+      "component_inventory": [
+        {
+          "vertices": 6,
+          "bands": 28,
+          "faces": 6,
+          "states": 42,
+          "genus": 9
+        }
+      ],
+      "canonical_component_states": 42,
+      "canonical_period": 13,
+      "canonical_terminal_visits": 6,
+      "canonical_pulses": 9,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          10,
+          3
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 42,
+        "ordinary_gate_evaluations": 168,
+        "guarded_swap_evaluations": 168,
+        "prefix_inverse_entries": 168,
+        "stored_bands": 28,
+        "boundary_arrow_swaps": 28
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 14,
+        "joins": 14,
+        "handles": 9,
+        "explicit_cycle_entries": 2352
+      }
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "bands": 120,
+      "ordinary_cycles": 14,
+      "snaperz_cycles": 14,
+      "components": 1,
+      "genus": 47,
+      "component_inventory": [
+        {
+          "vertices": 14,
+          "bands": 120,
+          "faces": 14,
+          "states": 132,
+          "genus": 47
+        }
+      ],
+      "canonical_component_states": 132,
+      "canonical_period": 14,
+      "canonical_terminal_visits": 3,
+      "canonical_pulses": 23,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          12,
+          9
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          2
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 132,
+        "ordinary_gate_evaluations": 660,
+        "guarded_swap_evaluations": 660,
+        "prefix_inverse_entries": 660,
+        "stored_bands": 120,
+        "boundary_arrow_swaps": 120
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 60,
+        "joins": 60,
+        "handles": 47,
+        "explicit_cycle_entries": 31680
+      }
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "bands": 495,
+      "ordinary_cycles": 34,
+      "snaperz_cycles": 29,
+      "components": 1,
+      "genus": 217,
+      "component_inventory": [
+        {
+          "vertices": 34,
+          "bands": 495,
+          "faces": 29,
+          "states": 429,
+          "genus": 217
+        }
+      ],
+      "canonical_component_states": 429,
+      "canonical_period": 28,
+      "canonical_terminal_visits": 8,
+      "canonical_pulses": 22,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          14,
+          28
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          49,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 429,
+        "ordinary_gate_evaluations": 2574,
+        "guarded_swap_evaluations": 2574,
+        "prefix_inverse_entries": 2574,
+        "stored_bands": 495,
+        "boundary_arrow_swaps": 495
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 245,
+        "joins": 250,
+        "handles": 217,
+        "explicit_cycle_entries": 424710
+      }
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "bands": 2002,
+      "ordinary_cycles": 95,
+      "snaperz_cycles": 79,
+      "components": 1,
+      "genus": 915,
+      "component_inventory": [
+        {
+          "vertices": 95,
+          "bands": 2002,
+          "faces": 79,
+          "states": 1430,
+          "genus": 915
+        }
+      ],
+      "canonical_component_states": 1430,
+      "canonical_period": 30,
+      "canonical_terminal_visits": 2,
+      "canonical_pulses": 23,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          16,
+          85
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          27,
+          2
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          35,
+          3
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          46,
+          1
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          66,
+          1
+        ],
+        [
+          128,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 1430,
+        "ordinary_gate_evaluations": 10010,
+        "guarded_swap_evaluations": 10010,
+        "prefix_inverse_entries": 10010,
+        "stored_bands": 2002,
+        "boundary_arrow_swaps": 2002
+      },
+      "last_layer_components": 1,
+      "attachment_check": {
+        "splits": 993,
+        "joins": 1009,
+        "handles": 915,
+        "explicit_cycle_entries": 5725720
+      }
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "bands": 8008,
+      "ordinary_cycles": 280,
+      "snaperz_cycles": 188,
+      "components": 1,
+      "genus": 3771,
+      "component_inventory": [
+        {
+          "vertices": 280,
+          "bands": 8008,
+          "faces": 188,
+          "states": 4862,
+          "genus": 3771
+        }
+      ],
+      "canonical_component_states": 4862,
+      "canonical_period": 31,
+      "canonical_terminal_visits": 16,
+      "canonical_pulses": 23,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          18,
+          262
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          22,
+          7
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          27,
+          4
+        ],
+        [
+          29,
+          3
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          31,
+          5
+        ],
+        [
+          33,
+          4
+        ],
+        [
+          34,
+          2
+        ],
+        [
+          35,
+          7
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          38,
+          2
+        ],
+        [
+          39,
+          2
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          44,
+          2
+        ],
+        [
+          45,
+          1
+        ],
+        [
+          46,
+          1
+        ],
+        [
+          47,
+          1
+        ],
+        [
+          49,
+          2
+        ],
+        [
+          55,
+          2
+        ],
+        [
+          56,
+          2
+        ],
+        [
+          57,
+          1
+        ],
+        [
+          62,
+          1
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          70,
+          1
+        ],
+        [
+          72,
+          1
+        ],
+        [
+          95,
+          1
+        ],
+        [
+          100,
+          1
+        ],
+        [
+          112,
+          1
+        ],
+        [
+          120,
+          1
+        ],
+        [
+          135,
+          1
+        ],
+        [
+          136,
+          1
+        ],
+        [
+          149,
+          1
+        ],
+        [
+          157,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 4862,
+        "ordinary_gate_evaluations": 38896,
+        "guarded_swap_evaluations": 38896,
+        "prefix_inverse_entries": 38896,
+        "stored_bands": 8008,
+        "boundary_arrow_swaps": 8008
+      },
+      "last_layer_components": 1
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "bands": 31824,
+      "ordinary_cycles": 854,
+      "snaperz_cycles": 504,
+      "components": 1,
+      "genus": 15234,
+      "component_inventory": [
+        {
+          "vertices": 854,
+          "bands": 31824,
+          "faces": 504,
+          "states": 16796,
+          "genus": 15234
+        }
+      ],
+      "canonical_component_states": 16796,
+      "canonical_period": 32,
+      "canonical_terminal_visits": 8,
+      "canonical_pulses": 23,
+      "ordinary_cycle_lengths": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          20,
+          827
+        ]
+      ],
+      "snaperz_cycle_lengths": [
+        [
+          3,
+          17
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          27
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          14,
+          38
+        ],
+        [
+          15,
+          40
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          7
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          22,
+          19
+        ],
+        [
+          23,
+          7
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          27,
+          7
+        ],
+        [
+          28,
+          2
+        ],
+        [
+          29,
+          4
+        ],
+        [
+          30,
+          11
+        ],
+        [
+          31,
+          7
+        ],
+        [
+          32,
+          5
+        ],
+        [
+          33,
+          5
+        ],
+        [
+          34,
+          6
+        ],
+        [
+          35,
+          7
+        ],
+        [
+          36,
+          3
+        ],
+        [
+          37,
+          8
+        ],
+        [
+          38,
+          2
+        ],
+        [
+          39,
+          5
+        ],
+        [
+          40,
+          6
+        ],
+        [
+          41,
+          2
+        ],
+        [
+          42,
+          7
+        ],
+        [
+          43,
+          2
+        ],
+        [
+          44,
+          8
+        ],
+        [
+          45,
+          3
+        ],
+        [
+          46,
+          6
+        ],
+        [
+          47,
+          5
+        ],
+        [
+          48,
+          2
+        ],
+        [
+          49,
+          2
+        ],
+        [
+          50,
+          7
+        ],
+        [
+          51,
+          3
+        ],
+        [
+          53,
+          2
+        ],
+        [
+          54,
+          1
+        ],
+        [
+          55,
+          6
+        ],
+        [
+          56,
+          4
+        ],
+        [
+          57,
+          3
+        ],
+        [
+          58,
+          3
+        ],
+        [
+          61,
+          1
+        ],
+        [
+          63,
+          3
+        ],
+        [
+          65,
+          4
+        ],
+        [
+          66,
+          2
+        ],
+        [
+          67,
+          1
+        ],
+        [
+          68,
+          1
+        ],
+        [
+          70,
+          3
+        ],
+        [
+          71,
+          2
+        ],
+        [
+          72,
+          5
+        ],
+        [
+          73,
+          2
+        ],
+        [
+          75,
+          2
+        ],
+        [
+          77,
+          1
+        ],
+        [
+          83,
+          2
+        ],
+        [
+          84,
+          1
+        ],
+        [
+          85,
+          1
+        ],
+        [
+          88,
+          1
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          92,
+          1
+        ],
+        [
+          94,
+          1
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          98,
+          1
+        ],
+        [
+          101,
+          1
+        ],
+        [
+          105,
+          1
+        ],
+        [
+          110,
+          1
+        ],
+        [
+          111,
+          1
+        ],
+        [
+          112,
+          1
+        ],
+        [
+          113,
+          1
+        ],
+        [
+          115,
+          1
+        ],
+        [
+          116,
+          1
+        ],
+        [
+          122,
+          1
+        ],
+        [
+          124,
+          1
+        ],
+        [
+          136,
+          1
+        ],
+        [
+          149,
+          2
+        ],
+        [
+          155,
+          1
+        ],
+        [
+          167,
+          1
+        ],
+        [
+          175,
+          1
+        ],
+        [
+          186,
+          1
+        ],
+        [
+          207,
+          1
+        ],
+        [
+          255,
+          1
+        ],
+        [
+          269,
+          1
+        ],
+        [
+          331,
+          1
+        ],
+        [
+          344,
+          1
+        ],
+        [
+          381,
+          1
+        ]
+      ],
+      "construction_work": {
+        "explicit_states": 16796,
+        "ordinary_gate_evaluations": 151164,
+        "guarded_swap_evaluations": 151164,
+        "prefix_inverse_entries": 151164,
+        "stored_bands": 31824,
+        "boundary_arrow_swaps": 31824
+      },
+      "last_layer_components": 1
+    }
+  ],
+  "larger_tree_controls": [
+    {
+      "width": 16,
+      "rotations": 447,
+      "slides": 105,
+      "stored_instructions": 211
+    },
+    {
+      "width": 32,
+      "rotations": 1919,
+      "slides": 465,
+      "stored_instructions": 931
+    },
+    {
+      "width": 64,
+      "rotations": 7935,
+      "slides": 1953,
+      "stored_instructions": 3907
+    }
+  ],
+  "construction_work": {
+    "explicit_states": 23713,
+    "ordinary_gate_evaluations": 203526,
+    "guarded_swap_evaluations": 203526,
+    "prefix_inverse_entries": 203526,
+    "stored_bands": 42484,
+    "boundary_arrow_swaps": 42484
+  },
+  "independent_validation_work": {
+    "snaperz_sweeps": 23875,
+    "snaperz_gates": 204592,
+    "ordinary_sweeps": 23713,
+    "ordinary_gates": 203526,
+    "dyck_states": 23713
+  },
+  "tree_control_work": {
+    "control_words": 2058,
+    "control_rotations": 83488,
+    "ordinary_sweeps": 83488,
+    "ordinary_gates": 1057210,
+    "guard_slides": 17823
+  },
+  "scope": "Explicit finite verification of the all-width proofs; no fast canonical counter.",
+  "limitations": [
+    "The controller selects ordinary rotations and guards independently; it does not iterate A_n.",
+    "The band constructor materializes the whole Catalan domain.",
+    "The genus bound is for the canonical component, not the length of its canonical boundary.",
+    "Implicit guard algebra and selective boundary computations remain open."
+  ]
+}
