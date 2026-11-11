@@ -556,10 +556,1032 @@
       "scope": "all graphs with this switch budget and the specified reusable exit interface"
     }
   ],
+  "affine_token_amplification_bounds": [
+    {
+      "operation": "AND",
+      "scale": 1,
+      "logical_inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 1,
+        "scaled_output_contrast": 1,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 1,
+        "scaled_output_contrast": 1,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "AND",
+      "scale": 2,
+      "logical_inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 2,
+        "scaled_output_contrast": 2,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 1,
+        "scaled_output_contrast": 2,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "AND",
+      "scale": 16,
+      "logical_inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 16,
+        "scaled_output_contrast": 16,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 8,
+        "scaled_output_contrast": 16,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "AND",
+      "scale": 1000000,
+      "logical_inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 1000000,
+        "scaled_output_contrast": 1000000,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 500000,
+        "scaled_output_contrast": 1000000,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "AND",
+      "scale": 18446744073709551616,
+      "logical_inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 18446744073709551616,
+        "scaled_output_contrast": 18446744073709551616,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 9223372036854775808,
+        "scaled_output_contrast": 18446744073709551616,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "AND",
+      "scale": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+      "logical_inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "scaled_output_contrast": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 57896044618658097711785492504343953926634992332820282019728792003956564819968,
+        "scaled_output_contrast": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "positive_Snaperz_left",
+      "scale": 1,
+      "logical_inputs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        2,
+        1,
+        2
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 2,
+        "scaled_output_contrast": 2,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 1,
+        "scaled_output_contrast": 2,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "positive_Snaperz_left",
+      "scale": 2,
+      "logical_inputs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        2,
+        1,
+        2
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 4,
+        "scaled_output_contrast": 4,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 2,
+        "scaled_output_contrast": 4,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "positive_Snaperz_left",
+      "scale": 16,
+      "logical_inputs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        2,
+        1,
+        2
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 32,
+        "scaled_output_contrast": 32,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 16,
+        "scaled_output_contrast": 32,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "positive_Snaperz_left",
+      "scale": 1000000,
+      "logical_inputs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        2,
+        1,
+        2
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 2000000,
+        "scaled_output_contrast": 2000000,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 1000000,
+        "scaled_output_contrast": 2000000,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "positive_Snaperz_left",
+      "scale": 18446744073709551616,
+      "logical_inputs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        2,
+        1,
+        2
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 36893488147419103232,
+        "scaled_output_contrast": 36893488147419103232,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 18446744073709551616,
+        "scaled_output_contrast": 36893488147419103232,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "positive_Snaperz_left",
+      "scale": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+      "logical_inputs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        2,
+        1,
+        2
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 231584178474632390847141970017375815706539969331281128078915168015826259279872,
+        "scaled_output_contrast": 231584178474632390847141970017375815706539969331281128078915168015826259279872,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "scaled_output_contrast": 231584178474632390847141970017375815706539969331281128078915168015826259279872,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "Snaperz_left_including_zero",
+      "scale": 1,
+      "logical_inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        2,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 3,
+        "scaled_output_contrast": -3,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 2,
+        "scaled_output_contrast": -3,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "Snaperz_left_including_zero",
+      "scale": 2,
+      "logical_inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        2,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 6,
+        "scaled_output_contrast": -6,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 3,
+        "scaled_output_contrast": -6,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "Snaperz_left_including_zero",
+      "scale": 16,
+      "logical_inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        2,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 48,
+        "scaled_output_contrast": -48,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 24,
+        "scaled_output_contrast": -48,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "Snaperz_left_including_zero",
+      "scale": 1000000,
+      "logical_inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        2,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 3000000,
+        "scaled_output_contrast": -3000000,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 1500000,
+        "scaled_output_contrast": -3000000,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "Snaperz_left_including_zero",
+      "scale": 18446744073709551616,
+      "logical_inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        2,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 55340232221128654848,
+        "scaled_output_contrast": -55340232221128654848,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 27670116110564327424,
+        "scaled_output_contrast": -55340232221128654848,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    },
+    {
+      "operation": "Snaperz_left_including_zero",
+      "scale": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+      "logical_inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "unscaled_outputs": [
+        0,
+        2,
+        1
+      ],
+      "fixed_initial_memory": {
+        "required_switches": 347376267711948586270712955026063723559809953996921692118372752023739388919808,
+        "scaled_output_contrast": -347376267711948586270712955026063723559809953996921692118372752023739388919808,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": true,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "arbitrary_initial_memory": {
+        "required_switches": 173688133855974293135356477513031861779904976998460846059186376011869694459904,
+        "scaled_output_contrast": -347376267711948586270712955026063723559809953996921692118372752023739388919808,
+        "coefficient_l1_norm": 4,
+        "fixed_initial_memory": false,
+        "requires_affine_token_encoding": true,
+        "requires_literal_exit_counts": true
+      },
+      "rotor_steps": 0,
+      "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"
+    }
+  ],
+  "canonical_only_sweep_amplification": [
+    {
+      "width": 3,
+      "canonical_membership_proof": "A(R)=U and A(V)=R",
+      "constructed_coordinates": 9,
+      "reference_sweeps": 3,
+      "reference_pair_gates": 6,
+      "coefficient_norm": 4,
+      "unscaled_output_contrast": 3,
+      "cases": [
+        {
+          "scale": 1,
+          "fixed_initial_memory": {
+            "required_switches": 3,
+            "scaled_output_contrast": 3,
+            "coefficient_l1_norm": 4,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 2,
+            "scaled_output_contrast": 3,
+            "coefficient_l1_norm": 4,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        },
+        {
+          "scale": 8,
+          "fixed_initial_memory": {
+            "required_switches": 24,
+            "scaled_output_contrast": 24,
+            "coefficient_l1_norm": 4,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 12,
+            "scaled_output_contrast": 24,
+            "coefficient_l1_norm": 4,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        }
+      ],
+      "canonical_period_computed": false
+    },
+    {
+      "width": 4,
+      "canonical_membership_proof": "A(R)=U and A(V)=R",
+      "constructed_coordinates": 12,
+      "reference_sweeps": 3,
+      "reference_pair_gates": 9,
+      "coefficient_norm": 6,
+      "unscaled_output_contrast": 4,
+      "cases": [
+        {
+          "scale": 1,
+          "fixed_initial_memory": {
+            "required_switches": 3,
+            "scaled_output_contrast": 4,
+            "coefficient_l1_norm": 6,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 2,
+            "scaled_output_contrast": 4,
+            "coefficient_l1_norm": 6,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        },
+        {
+          "scale": 16,
+          "fixed_initial_memory": {
+            "required_switches": 43,
+            "scaled_output_contrast": 64,
+            "coefficient_l1_norm": 6,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 22,
+            "scaled_output_contrast": 64,
+            "coefficient_l1_norm": 6,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        }
+      ],
+      "canonical_period_computed": false
+    },
+    {
+      "width": 16,
+      "canonical_membership_proof": "A(R)=U and A(V)=R",
+      "constructed_coordinates": 48,
+      "reference_sweeps": 3,
+      "reference_pair_gates": 45,
+      "coefficient_norm": 30,
+      "unscaled_output_contrast": 16,
+      "cases": [
+        {
+          "scale": 1,
+          "fixed_initial_memory": {
+            "required_switches": 3,
+            "scaled_output_contrast": 16,
+            "coefficient_l1_norm": 30,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 2,
+            "scaled_output_contrast": 16,
+            "coefficient_l1_norm": 30,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        },
+        {
+          "scale": 65536,
+          "fixed_initial_memory": {
+            "required_switches": 139811,
+            "scaled_output_contrast": 1048576,
+            "coefficient_l1_norm": 30,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 69906,
+            "scaled_output_contrast": 1048576,
+            "coefficient_l1_norm": 30,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        }
+      ],
+      "canonical_period_computed": false
+    },
+    {
+      "width": 64,
+      "canonical_membership_proof": "A(R)=U and A(V)=R",
+      "constructed_coordinates": 192,
+      "reference_sweeps": 3,
+      "reference_pair_gates": 189,
+      "coefficient_norm": 126,
+      "unscaled_output_contrast": 64,
+      "cases": [
+        {
+          "scale": 1,
+          "fixed_initial_memory": {
+            "required_switches": 3,
+            "scaled_output_contrast": 64,
+            "coefficient_l1_norm": 126,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 2,
+            "scaled_output_contrast": 64,
+            "coefficient_l1_norm": 126,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        },
+        {
+          "scale": 18446744073709551616,
+          "fixed_initial_memory": {
+            "required_switches": 37479099070394009633,
+            "scaled_output_contrast": 1180591620717411303424,
+            "coefficient_l1_norm": 126,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 18739549535197004817,
+            "scaled_output_contrast": 1180591620717411303424,
+            "coefficient_l1_norm": 126,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        }
+      ],
+      "canonical_period_computed": false
+    },
+    {
+      "width": 256,
+      "canonical_membership_proof": "A(R)=U and A(V)=R",
+      "constructed_coordinates": 768,
+      "reference_sweeps": 3,
+      "reference_pair_gates": 765,
+      "coefficient_norm": 510,
+      "unscaled_output_contrast": 256,
+      "cases": [
+        {
+          "scale": 1,
+          "fixed_initial_memory": {
+            "required_switches": 3,
+            "scaled_output_contrast": 256,
+            "coefficient_l1_norm": 510,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 2,
+            "scaled_output_contrast": 256,
+            "coefficient_l1_norm": 510,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        },
+        {
+          "scale": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+          "fixed_initial_memory": {
+            "required_switches": 232492351723552517870071938527247877728918557446305759953734443184515774022147,
+            "scaled_output_contrast": 29642774844752946028434172162224104410437116074403984394101141506025761187823616,
+            "coefficient_l1_norm": 510,
+            "fixed_initial_memory": true,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          },
+          "arbitrary_initial_memory": {
+            "required_switches": 116246175861776258935035969263623938864459278723152879976867221592257887011074,
+            "scaled_output_contrast": 29642774844752946028434172162224104410437116074403984394101141506025761187823616,
+            "coefficient_l1_norm": 510,
+            "fixed_initial_memory": false,
+            "requires_affine_token_encoding": true,
+            "requires_literal_exit_counts": true
+          }
+        }
+      ],
+      "canonical_period_computed": false
+    }
+  ],
   "source_sha256": {
-    "rotor_readout_obstruction.py": "451f2d4bf2141121726528463c65b74c040be2e00d85a9b60ee5405ac9f394b1",
-    "rotor_readout_audit.py": "03d3a47d28f045403cc093d9f9c37df060f66f9b51182084241b4e24a94178e5",
-    "test_rotor_readout_obstruction.py": "a55305e27ac0ee4d9ce3ba541d9e09f33405c9387f1244240db4cd73edf05228",
+    "rotor_readout_obstruction.py": "eb64cc3ded78057d9c0ba69dc33033a8c53adf14cdba211be8e1c5e29b1a1426",
+    "rotor_readout_audit.py": "5da9e80d200b050978ff496b0614db5072ce5fa0d5e5ce511159dca7541f1395",
+    "test_rotor_readout_obstruction.py": "e53505cdd41042ad98090ecc6b4c201dd5121261bcf2b0dd19faee22eb416309",
     "rotor_pair.py": "0ab852cce765b657e67c1f8dd1a3e9fc897403260c0d176e64317af112827911",
     "rotor_period.py": "92ce3b02382a90e7ae62c54a54b952fcc15f3ce79e0f03d22adbb84c43f155f8",
     "arrival_threshold.py": "d512a8e01d7eac875fbf28cd13510f9b300bb068144863a3b271f088fa3562e3",
@@ -569,7 +1591,8 @@
     "No shared-occupancy update protocol or Snaperz-to-ARRIVAL reduction is supplied",
     "Arithmetic decoding of the isolated gadget is not a rotor read operation",
     "Exit labels, common graph, and equal input multiplicities are essential",
-    "Internal edge-use counts and input-dependent token reservoirs are outside the R bound",
+    "Internal edge counts and arbitrary nonlinear token encodings are outside the stated bounds",
+    "The affine token theorem requires literal amplified outputs, not general arithmetic decoding",
     "Canonical schedules need not satisfy the isolated-call promise",
     "No canonical-period growth theorem or unrestricted counting lower bound follows"
   ]

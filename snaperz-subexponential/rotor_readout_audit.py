@@ -7,7 +7,7 @@ from pathlib import Path
 
 from arrival_threshold import SwitchGraph
 from rotor_period import recurrent_call_period
-from rotor_readout_obstruction import (finite_read_tree, harmonic_budget, pair_reset_count,
+from rotor_readout_obstruction import (affine_witness_bound, finite_read_tree, harmonic_budget, pair_reset_count,
                                        run_invocations, universal_mass_gate)
 from snaperz import sweep
 
@@ -136,6 +136,46 @@ def audit():
                          "count_difference": first-second, "rotor_steps": 0,
                          "scope": "all graphs with this switch budget and the specified reusable exit interface"})
 
+    amplification = []
+    witnesses = (
+        ("AND", (1, -1, -1, 1), ((0, 0), (1, 0), (0, 1), (1, 1)), (0, 0, 0, 1)),
+        ("positive_Snaperz_left", (1, -2, 1), ((1, 1), (2, 1), (3, 1)), (2, 1, 2)),
+        ("Snaperz_left_including_zero", (1, -2, 1), ((0, 1), (1, 1), (2, 1)), (0, 2, 1)))
+    for name, coeff, inputs, outputs in witnesses:
+        if name != "AND":
+            assert tuple(sweep(x)[0] for x in inputs) == outputs
+        for scale in (1, 2, 16, 1000000, 1 << 64, 1 << 256):
+            amplification.append({"operation": name, "scale": scale,
+                                   "logical_inputs": inputs, "unscaled_outputs": outputs,
+                                   "fixed_initial_memory": affine_witness_bound(coeff, inputs, outputs, scale=scale),
+                                   "arbitrary_initial_memory": affine_witness_bound(coeff, inputs, outputs, scale=scale,
+                                                                                    fixed_initial_memory=False),
+                                   "rotor_steps": 0,
+                                   "claim": "all-graph lower bound conditional on affine input tokens and amplified literal output counts"})
+
+    canonical_amplification = []
+    for n in (3, 4, 16, 64, 256):
+        root = (n,)+(0,)*(n-1)
+        following = (n-1, 1)+(0,)*(n-2)
+        previous = (1, n-1)+(0,)*(n-2)
+        after = tuple(sweep(x) for x in (root, following, previous))
+        assert after[0] == following and after[2] == root
+        outputs = tuple(x[0] for x in after)
+        assert outputs == (n-1, n-2, n)
+        cases = []
+        for Q in (1, 1 << n):
+            cases.append({"scale": Q,
+                          "fixed_initial_memory": affine_witness_bound((n-2, -(n-1), 1),
+                                                                       (root, following, previous), outputs, scale=Q),
+                          "arbitrary_initial_memory": affine_witness_bound((n-2, -(n-1), 1),
+                                                                           (root, following, previous), outputs,
+                                                                           scale=Q, fixed_initial_memory=False)})
+        canonical_amplification.append({"width": n, "canonical_membership_proof": "A(R)=U and A(V)=R",
+                                        "constructed_coordinates": 3*n,
+                                        "reference_sweeps": 3, "reference_pair_gates": 3*(n-1),
+                                        "coefficient_norm": 2*(n-1), "unscaled_output_contrast": n,
+                                        "cases": cases, "canonical_period_computed": False})
+
     here = Path(__file__).resolve().parent
     names = ("rotor_readout_obstruction.py", "rotor_readout_audit.py", "test_rotor_readout_obstruction.py",
              "rotor_pair.py", "rotor_period.py", "arrival_threshold.py", "snaperz.py")
@@ -144,12 +184,15 @@ def audit():
             "reference_scope": "standard harmonic rotor potential; interface consequences derived separately",
             "small_graph_audit": small_graphs, "finite_read_controls": read_trees,
             "universal_isolated_mass_gates": gates, "all_graph_branch_horizon_exclusions": horizons,
+            "affine_token_amplification_bounds": amplification,
+            "canonical_only_sweep_amplification": canonical_amplification,
             "source_sha256": {name: hashlib.sha256((here/name).read_bytes()).hexdigest() for name in names},
             "limitations": [
                 "No shared-occupancy update protocol or Snaperz-to-ARRIVAL reduction is supplied",
                 "Arithmetic decoding of the isolated gadget is not a rotor read operation",
                 "Exit labels, common graph, and equal input multiplicities are essential",
-                "Internal edge-use counts and input-dependent token reservoirs are outside the R bound",
+                "Internal edge counts and arbitrary nonlinear token encodings are outside the stated bounds",
+                "The affine token theorem requires literal amplified outputs, not general arithmetic decoding",
                 "Canonical schedules need not satisfy the isolated-call promise",
                 "No canonical-period growth theorem or unrestricted counting lower bound follows",
             ]}

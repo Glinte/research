@@ -233,3 +233,36 @@ def pair_reset_count(horizon, mass, first=None):
     if first > mass:
         raise ValueError("first occupancy exceeds mass")
     return (horizon+mass-first)//mass
+
+
+def affine_witness_bound(coefficients, inputs, outputs, *, scale=1, fixed_initial_memory=True):
+    """Graph-independent lower bound from an affine logical-input relation.
+
+    The conclusion is conditional on affine token encoding and literal
+    selected-exit counts equal to scale*outputs. Rotor initialization may
+    be arbitrary unless the caller promises one fixed initial memory.
+    """
+    coefficients, inputs, outputs = tuple(coefficients), tuple(map(tuple, inputs)), tuple(outputs)
+    _integer(scale, "scale", 1)
+    if type(fixed_initial_memory) is not bool:
+        raise ValueError("fixed_initial_memory must be bool")
+    if not coefficients or len(coefficients) != len(inputs) or len(inputs) != len(outputs):
+        raise ValueError("matching nonempty witness lists required")
+    if any(type(c) is not int for c in coefficients) or sum(coefficients) != 0:
+        raise ValueError("integral affine coefficients summing to zero required")
+    norm = sum(map(abs, coefficients))
+    if not norm:
+        raise ValueError("nonzero affine relation required")
+    dimension = len(inputs[0])
+    if any(len(x) != dimension or any(type(v) is not int for v in x) for x in inputs):
+        raise ValueError("equal-dimensional integral logical inputs required")
+    if any(sum(c*x[j] for c, x in zip(coefficients, inputs)) for j in range(dimension)):
+        raise ValueError("logical inputs do not satisfy the affine relation")
+    for value in outputs:
+        _integer(value, "output")
+    contrast = scale*sum(c*y for c, y in zip(coefficients, outputs))
+    factor = 4 if fixed_initial_memory else 2
+    lower = (factor*abs(contrast)+norm-1)//norm
+    return {"required_switches": lower, "scaled_output_contrast": contrast,
+            "coefficient_l1_norm": norm, "fixed_initial_memory": fixed_initial_memory,
+            "requires_affine_token_encoding": True, "requires_literal_exit_counts": True}

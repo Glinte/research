@@ -6,7 +6,7 @@ from math import lcm
 
 from arrival_threshold import SwitchGraph
 from rotor_pair import invoke
-from rotor_readout_obstruction import (finite_read_tree, harmonic_budget,
+from rotor_readout_obstruction import (affine_witness_bound, finite_read_tree, harmonic_budget,
                                        pair_reset_count, run_invocations,
                                        universal_mass_gate)
 from snaperz import sweep
@@ -140,6 +140,69 @@ class RotorReadoutTests(unittest.TestCase):
                      lambda: run_invocations(gate.graph, 0, (-1,))):
             with self.assertRaises(ValueError):
                 call()
+
+    def test_affine_dual_rail_and_amplified_output_bounds(self):
+        inputs = ((0, 0), (1, 0), (0, 1), (1, 1))
+        coeff = (1, -1, -1, 1)
+        for scale in (1, 2, 3, 1000, 1 << 256):
+            fixed = affine_witness_bound(coeff, inputs, (0, 0, 0, 1), scale=scale)
+            variable = affine_witness_bound(coeff, inputs, (0, 0, 0, 1), scale=scale,
+                                             fixed_initial_memory=False)
+            self.assertEqual(fixed["required_switches"], scale)
+            self.assertEqual(variable["required_switches"], (scale+1)//2)
+            pairs = ((1, 1), (2, 1), (3, 1))
+            result = affine_witness_bound((1, -2, 1), pairs, tuple(sweep(x)[0] for x in pairs), scale=scale)
+            self.assertEqual(result["required_switches"], 2*scale)
+        # An unamplified AND is a valid one-switch positive control.
+        gate = SwitchGraph((-1,), (-2,))
+        observed = [run_invocations(gate, 0, (0,)*sum(x))["exits"].count(-2) for x in inputs]
+        self.assertEqual(observed, [0, 0, 0, 1])
+
+        # Full two-switch graph audit on an affine complementary encoding.
+        # Input token counts at entries 0,1 are Q*(2-a-b), Q*(a+b).
+        for edges in itertools.product(range(-2, 2), repeat=4):
+            graph = SwitchGraph(edges[:2], edges[2:])
+            for scale in (1, 3):
+                per_input = []
+                fixed_values = {phase: [] for phase in range(4)}
+                for x in inputs:
+                    entries = (0,)*(scale*(2-sum(x)))+(1,)*(scale*sum(x))
+                    values = []
+                    for phase in range(4):
+                        result = run_invocations(graph, phase, entries)
+                        if result["status"] == "complete":
+                            value = result["exits"].count(-2)
+                            values.append(value)
+                            fixed_values[phase].append(value)
+                    per_input.append(values)
+                for values in fixed_values.values():
+                    if len(values) == 4:
+                        bound = affine_witness_bound(coeff, inputs, values)
+                        self.assertLessEqual(bound["required_switches"], 2)
+                if all(per_input):
+                    for sign in (-1, 1):
+                        values = [max(v) if sign*c > 0 else min(v) for c, v in zip(coeff, per_input)]
+                        bound = affine_witness_bound(coeff, inputs, values, fixed_initial_memory=False)
+                        self.assertLessEqual(bound["required_switches"], 2)
+        with self.assertRaises(ValueError):
+            affine_witness_bound((1, -1), ((0,), (1,)), (0, 1))
+
+    def test_canonical_only_amplification_witness(self):
+        for n in (*range(3, 40), 64, 256, 1000):
+            root = (n,)+(0,)*(n-1)
+            following = (n-1, 1)+(0,)*(n-2)
+            previous = (1, n-1)+(0,)*(n-2)
+            self.assertEqual(sweep(root), following)
+            self.assertEqual(sweep(previous), root)
+            inputs = (root, following, previous)
+            outputs = tuple(sweep(x)[0] for x in inputs)
+            self.assertEqual(outputs, (n-1, n-2, n))
+            for Q in (1, 17, 1 << n):
+                for fixed in (False, True):
+                    result = affine_witness_bound((n-2, -(n-1), 1), inputs, outputs,
+                                                   scale=Q, fixed_initial_memory=fixed)
+                    numerator = (2 if fixed else 1)*n*Q
+                    self.assertEqual(result["required_switches"], (numerator+n-2)//(n-1))
 
 
 if __name__ == "__main__":
