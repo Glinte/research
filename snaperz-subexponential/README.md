@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [bulk power theorem](bulk-power.md) gives exact endpoint and
+occupancy-one counts for a typical stationary bulk cell at binary time T.
+For each fixed rational q with 16q(1-q)<1, expected bit work is O(log T),
+including exact component sampling. Every rational q<1/2 has a sublinear bound
+in T. The unbounded component-size tail is included analytically; large
+samples are not discarded. The same renewal structure proves zero
+metric entropy, rational pure point spectrum, and a common infinite
+adding-machine orbit closure for almost every subcritical configuration.
+Six new tests and an audit of 121,256 queries plus 1,930 uncapped samples
+verify the algorithm; sixteen related tests pass. A canonical width-50
+control still spends 439,822 sweeps discovering its period. This is an
+average-case bulk result, not a canonical counting algorithm.
+
 The [crossing-time duality](crossing-duality.md) turns first-passage
 times of the inverse trajectory into states evolving by the forward
 sweep. Its retiming involution reads particle m from inverse time m-1,

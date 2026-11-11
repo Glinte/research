@@ -2,7 +2,7 @@
 
 There is an exact algorithm for a typical cell's value after a
 binary-supplied time T and its occupancy-one count over times 0,...,T-1.
-For every fixed geometric parameter 0<=q<1/2 its expected work is
+For every fixed rational geometric parameter 0<=q<1/2 its expected work is
 sublinear in T. In the sufficient sparse regime
 
     16 q(1-q)<1,   equivalently q<(2-sqrt(3))/4,
@@ -12,9 +12,10 @@ output. The input ensemble is the stationary geometric bulk law, using
 the exact [pointed-block sampler](bulk-renewal.md). It is **not** the
 canonical root at a supplied width.
 
-The same renewal representation also proves zero metric entropy and
-rational pure point spectrum for the whole subcritical bulk system.
-These structural statements do not bound any individual finite period.
+The same renewal representation also proves zero metric entropy,
+rational pure point spectrum, and an adding-machine description of
+almost every orbit closure. These structural statements do not bound
+any individual finite period.
 
 ## 1. Query a finite component without storing its orbit
 
@@ -108,6 +109,8 @@ O((log(T+2))^3) bit work. The exact rational sampler implements rational
 q; the boundary parameter itself is irrational and is only part of the
 distributional bound, unless an exact Bernoulli oracle is supplied.
 
+For general real q these are distributional work bounds; implementing
+the component sampler requires an appropriate exact Bernoulli oracle.
 The threshold a=1 comes from the worst-case Catalan period bound. It
 is a sufficient regime for the linear-in-input-length result, **not**+a proved transition or divergence threshold for the true expected
 algorithmic work. No lower bound on typical periods is assumed.
@@ -170,7 +173,50 @@ This extends the earlier [terminal-mixture spectral calculation](terminal-correl
 to the entire subcritical bulk system. The factorial cutoff is an
 existence argument, not a computational recipe for period queries.
 
-## Verification and scope
+## 6. Almost every orbit closure is the same infinite adding machine
+
+Assume 0<q<1/2. Every specified finite Catalan block has strictly positive
+probability at a separator, and successive blocks are independent.
+Hence almost surely every such block occurs infinitely often. This holds
+simultaneously for all blocks because the family is countable.
+
+Let
+
+    L_k = lcm{primitive periods of all Catalan cycles of width <=k}.
+
+These integers are finite and L_k divides L_(k+1). They are unbounded:
+the width-k canonical cycle has at least k distinct ramp states, so its
+period is at least k and divides L_k. Define the inverse-limit group
+
+    G = lim_<- Z/L_k Z,
+
+with its operation of adding one to all compatible residues. This is
+an infinite procyclic adding machine. Its definition does not depend on q.
+
+For a typical initial bulk configuration, label its countably many
+renewal components by their initial phases. A compatible element g of G
+acts on each component by its residue modulo that component's period.
+This defines a continuous map from G to configurations. It is injective:
+if two residues differ modulo L_k, they differ modulo the period of at
+least one cycle of width at most k, and a component with that period
+occurs in the configuration. The corresponding component states differ.
+
+Integer times are dense in G, since every residue modulo L_k is reached
+by an integer. The map's image is therefore exactly the closure of the
+time orbit. Compactness is valid despite unbounded global occupancies:
+each spatial coordinate is confined to its own finite block's mass,
+so this orbit closure lies in a product of finite coordinate sets.
+The inverse bulk step is conjugate to addition by one on G.
+
+Thus every finite window is periodic, while the full infinite
+configuration is almost surely **not** periodic. If it had period T,
+every component period would divide T, contradicting the unbounded L_k.
+This strengthens the earlier statement that a common period need not
+exist. It does not identify G with the full profinite completion of Z:
+that would require further information about prime powers in finite
+Snaperz periods. Nor does it provide a cheap constructor for L_k.
+
+## 7. Verification and scope
 
 `bulk_power.py` implements the exact query and rational bounds.
 `test_bulk_power.py` checks every small pointed state against independently
@@ -178,3 +224,30 @@ stored cycles, source-count conventions, huge binary times, geometric
 tail identities and exactly weighted ensemble work. The sampler remains
 uncapped. The proofs above supply the unbounded-width and asymptotic
 claims; finite experiments only validate their implementation.
+
+The [independent audit](results/bulk-power.json) checks 121256 exact
+queries on all 17577 pointed sources through width eight, using forward
+cycles to verify the inverse queries. It also evaluates 36 exactly
+weighted partial-ensemble sums against bounds that include the full
+unbounded tail, and 105 rational work bounds up to time 10^120.
+
+There are 1930 uncapped sampled queries at parameters from zero through
+49/100. Their largest component has width 6776; it is processed at its
+requested finite horizon without dropping the sample. Sparse queries
+include times beyond 10^120. These samples validate implementation,
+not the asymptotic expected-work theorem.
+
+A cold canonical width-50 query is included as a scope control. It
+discovers p_50=439822 by that many literal inverse sweeps, then replays
+131705 sweeps for time 10^120+317. Independent forward terminal data
+verify its endpoint and exact count. The averaging theorem has supplied
+no speedup for discovering this canonical period.
+
+The JSON records nine source hashes and separate constructor/reference
+work. All sixteen tests in the combined suite pass, including six new
+tests:
+
+```sh
+python -m unittest test_bulk_power test_bulk_renewal test_bulk_stationary
+python bulk_power_audit.py
+```

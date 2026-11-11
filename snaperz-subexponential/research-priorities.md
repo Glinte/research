@@ -16,7 +16,52 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest transformation: crossing-time duality and particle reflection
+## Completed bulk detour: exact powers with a proved average-work bound
+
+The [bulk power theorem](bulk-power.md) supplies a positive algorithmic
+consequence of the stationary renewal forest. Generate a typical cell's
+pointed component, then stop at the requested time T or at its first
+source return. A discovered lap is aggregated arithmetically, with only
+the residual prefix replayed. The endpoint value and occupancy-one count
+are exact; there is no component-size cutoff and no supplied period.
+
+For width M the constructor uses at most 2 min(T,p) sweeps, with p<=C_M.
+Under the typical-cell width law, putting lambda=4q(1-q) gives
+
+    E[M^r * sweeps] <= 2(1-2q) sum_(m>=1) m^r lambda^m min(T,4^m).
+
+The implemented bound includes the entire geometric tail and uses exact
+rational arithmetic. If 16q(1-q)<1, the expected sweep bit work is bounded
+uniformly in T, leaving O(log(T+2)) expected total bit work for binary
+division, count multiplication and output. For every other fixed q<1/2,
+the bound is still sublinear in T: with alpha=log_4(16q(1-q))<1 it is
+O_q(log(T+2)+T^alpha log^2(T+2)); the equality threshold has a polylog
+bound. This is a sufficient bound, not a claimed runtime phase transition.
+
+The renewal theorem also implies zero metric entropy and rational pure
+point spectrum throughout the subcritical range. Since every finite
+Catalan block occurs infinitely often almost surely, the full orbit
+closure is conjugate to addition by one on the inverse limit of cyclic
+groups with moduli L_k, the lcm of all cycle periods through width k.
+The L_k are unbounded, so the infinite state is almost surely aperiodic
+despite periodicity in every finite window. The group is independent of
+q in (0,1/2); identifying it with all profinite integers is not established.
+
+Six dedicated tests pass; the combined suite has sixteen tests. The audit
+checks 121256 queries on all 17577 small pointed sources, 36 exact partial
+ensemble sums, 105 full-tail rational bounds, and 1930 uncapped samples.
+A width-6776 sampled block is retained. A cold canonical width-50 control
+still needs all 439822 discovery sweeps, then 131705 replay sweeps.
+
+The scope is essential: the algorithm generates the random component or
+receives it as input. It does not certify global record separators by
+finite reads of an arbitrary external infinite line. Conditioning on one
+canonical width-n root removes the size-distribution averaging. Neither
+zero entropy nor the adding-machine representation bounds p_n. Close
+this detour and return to the missing canonical return reduction; use
+the random bulk algorithm as a positive control, not a replacement goal.
+
+## Previous transformation: crossing-time duality and particle reflection
 
 The [crossing theorem](crossing-duality.md) makes the monotone-clock
 interpretation exact. For x_t=I^t x and prefix masses S_i, put
