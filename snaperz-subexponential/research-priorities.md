@@ -407,6 +407,29 @@ indicator's cyclic span. Implicit quotient calculations remain outside
 these bounds, but none is constructed here. Do not optimize the lift's
 literal evaluator or global iterate circuits as the next counting task.
 
+The [common-reversal theorem](common-reversal-obstruction.md) tests whether
+reversing the return problem transfers the successful negative-exponent
+padding reduction to the positive canonical family. For every n>=4,
+no bijection of C_n can reverse both A and P simultaneously. The same
+holds for the first two local gates. This is independent of the form or
+cost of the coordinate map and does not assume it fixes the root.
+
+The unique n-cycle of the first gate contains exactly two tail-fixed
+points. Reversal must exchange them, forcing a two-period tail state
+to map to one not fixed by two tail sweeps. Thus three adjacent parameter
+choices already rule out a uniform sign-negation identity for P^d A^q E,
+even with arbitrary fixed input/output transformations and a changed
+exchange factor. The argument fails at the endpoint requirement, before
+clock or parity reconstruction is considered.
+
+Close this shared-reversal bridge. Actual word inversion remains valid,
+but it reverses factor order and inverts E; it does not produce the
+family to which the padding theorem applies. A coordinate map for one
+parameter pair or a restricted return section is not excluded. Neither
+such a reduction nor an accelerated canonical computation was obtained
+in this attempt. Do not search for a more elaborate common reversor or
+enlarge its finite verification range as the next research step.
+
 The [split-return calculation](split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.

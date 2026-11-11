@@ -180,3 +180,34 @@ parameters or return section, or operate in a genuinely different
 family whose composition and clock can be evaluated nonliterally.
 Neither that construction nor a subexponential canonical counter is
 obtained here.
+
+## 7. Reproduction and verification limits
+
+```sh
+python -m unittest test_common_reversal -v
+python common_reversal_audit.py results/common-reversal-obstruction.json
+```
+
+Six tests pass. The [saved audit](results/common-reversal-obstruction.json)
+constructs all 2,054 Catalan states at widths two through eight and checks
+20 transitive actions. For the full/tail and first-gate/tail pairs it tries
+every possible image of a root, propagating all forced entries of a
+reversing bijection. For the adjacent-gate pair it restricts to the
+component containing the unique maximum-length first-gate cycle, which
+every putative global reversor would have to preserve. The searches find
+the allowed small-width reversors and none at widths four through eight.
+The graph search is independently compared with all 576 candidate
+bijections across 24 four-point permutation actions.
+
+Separate literal calculations check 16,506 fixed-point cases and 500
+two-step witness statements through width 128, using 748,012 pair-gate
+evaluations. The all-width theorem follows from the proof, not this
+finite range. Compact certificates at width 10^100 retain at most four
+nonzero-prefix coordinates and never construct a state space or period.
+
+Scope checks verify the known reversor for A alone on all 2,054 states,
+8,216 identities for the two-copy extension, and 6,162 reversed physical
+excursions. Of the latter, 1,038 have a nonzero endpoint correction; the
+audit does not silently equate the two local terminal counts. These
+excursions charge 215,456 literal pair-gate evaluations. No shortened
+canonical computation is claimed by any of these checks.

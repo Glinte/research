@@ -246,6 +246,19 @@ queries can be easy despite ambient degree growth. Implicit quotient
 aggregation remains open; global powering of this lift is closed as
 a counting lead.
 
+The [common-reversal theorem](common-reversal-obstruction.md) tests a
+different bridge to the known negative-exponent size reduction. At every
+width n>=4, no bijection of Catalan states simultaneously reverses the
+full and tail sweeps, or the first two local gates. The proof uses the
+unique longest first-gate cycle and two explicit tail steps; it has no
+representation-size or canonical-period assumption. It also excludes
+uniform negation of both return-family parameters with arbitrary fixed
+transformations before and after the program. Six tests and a
+[hashed audit](results/common-reversal-obstruction.json) check exhaustive
+small-domain searches, physical parity corrections, and the boundary
+cases. One-map and parameter-dependent reversals remain possible;
+this attempt gives no reduced canonical computation.
+
 The next [tree-cancellation test](split-return-product.md) identifies
 K=A^-1 F as a return map of two independent ordinary sweeps, where F is
 the leading-one return. First-prime splitting preserves the endpoint,

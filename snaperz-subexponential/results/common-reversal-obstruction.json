@@ -1,0 +1,391 @@
+{
+  "theorem_scope": "No same-domain bijection simultaneously reverses full and tail sweeps, or the first two local gates, at any width >=4.",
+  "direct_certificates": {
+    "maximum_width": 128,
+    "fixed_point_checks": 16506,
+    "square_checks": 500,
+    "literal_gate_calls": 748012,
+    "compact_large_width_controls": [
+      {
+        "width": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "interface": "sweep_tail",
+        "same_domain_reversal_excluded": true,
+        "root_fixing_reversal_excluded": true,
+        "canonical_period_computed": false,
+        "unique_gate_cycle_length": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "fixed_cycle_indices": [
+          0,
+          1
+        ],
+        "forced_cycle_reflection": "b -> (1-b) mod n",
+        "forced_root_image_index": 1,
+        "witness_index": 2,
+        "forced_witness_image_index": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,
+        "witness_prefix": [
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+          2
+        ],
+        "witness_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+        "forced_image_prefix": [
+          1,
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+        ],
+        "forced_image_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+        "witness_fixed_by_square": true,
+        "image_after_square_prefix": [
+          1,
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999997,
+          1,
+          1
+        ],
+        "image_after_square_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999996,
+        "forced_image_fixed_by_square": false
+      },
+      {
+        "width": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "interface": "gate_tail",
+        "same_domain_reversal_excluded": true,
+        "root_fixing_reversal_excluded": true,
+        "canonical_period_computed": false,
+        "unique_gate_cycle_length": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "fixed_cycle_indices": [
+          0,
+          1
+        ],
+        "forced_cycle_reflection": "b -> (1-b) mod n",
+        "forced_root_image_index": 1,
+        "witness_index": 2,
+        "forced_witness_image_index": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,
+        "witness_prefix": [
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+          2
+        ],
+        "witness_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+        "forced_image_prefix": [
+          1,
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+        ],
+        "forced_image_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+        "witness_fixed_by_square": true,
+        "image_after_square_prefix": [
+          1,
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999997,
+          1,
+          1
+        ],
+        "image_after_square_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999996,
+        "forced_image_fixed_by_square": false
+      },
+      {
+        "width": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "interface": "adjacent_gates",
+        "same_domain_reversal_excluded": true,
+        "root_fixing_reversal_excluded": true,
+        "canonical_period_computed": false,
+        "unique_gate_cycle_length": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "fixed_cycle_indices": [
+          0,
+          1
+        ],
+        "forced_cycle_reflection": "b -> (1-b) mod n",
+        "forced_root_image_index": 1,
+        "witness_index": 2,
+        "forced_witness_image_index": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,
+        "witness_prefix": [
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+          2
+        ],
+        "witness_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+        "forced_image_prefix": [
+          1,
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+        ],
+        "forced_image_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998,
+        "witness_fixed_by_square": true,
+        "image_after_square_prefix": [
+          1,
+          9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999997,
+          2
+        ],
+        "image_after_square_zero_tail": 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999997,
+        "forced_image_fixed_by_square": false
+      }
+    ]
+  },
+  "exhaustive_actions": {
+    "catalan_states_constructed": 2054,
+    "primitive_table_entries_constructed": 8214,
+    "actions": [
+      {
+        "width": 2,
+        "interface": "sweep_tail",
+        "reversors_found": 2,
+        "statistics": {
+          "domain_size": 2,
+          "root_images_considered": 2,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 4,
+          "relation_checks": 8
+        }
+      },
+      {
+        "width": 2,
+        "interface": "gate_tail",
+        "reversors_found": 2,
+        "statistics": {
+          "domain_size": 2,
+          "root_images_considered": 2,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 4,
+          "relation_checks": 8
+        }
+      },
+      {
+        "width": 3,
+        "interface": "sweep_tail",
+        "reversors_found": 1,
+        "statistics": {
+          "domain_size": 5,
+          "root_images_considered": 5,
+          "root_images_after_cycle_filter": 3,
+          "forced_assignments": 11,
+          "relation_checks": 18
+        }
+      },
+      {
+        "width": 3,
+        "interface": "gate_tail",
+        "reversors_found": 1,
+        "statistics": {
+          "domain_size": 5,
+          "root_images_considered": 5,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 8,
+          "relation_checks": 14
+        }
+      },
+      {
+        "width": 3,
+        "interface": "adjacent_gates",
+        "reversors_found": 1,
+        "statistics": {
+          "domain_size": 5,
+          "root_images_considered": 5,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 8,
+          "relation_checks": 14
+        }
+      },
+      {
+        "width": 4,
+        "interface": "sweep_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 14,
+          "root_images_considered": 14,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 11,
+          "relation_checks": 14
+        }
+      },
+      {
+        "width": 4,
+        "interface": "gate_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 14,
+          "root_images_considered": 14,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 9,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 4,
+        "interface": "adjacent_gates",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 9,
+          "root_images_considered": 9,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 9,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 5,
+        "interface": "sweep_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 42,
+          "root_images_considered": 42,
+          "root_images_after_cycle_filter": 4,
+          "forced_assignments": 22,
+          "relation_checks": 28
+        }
+      },
+      {
+        "width": 5,
+        "interface": "gate_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 42,
+          "root_images_considered": 42,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 5,
+        "interface": "adjacent_gates",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 14,
+          "root_images_considered": 14,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 6,
+        "interface": "sweep_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 132,
+          "root_images_considered": 132,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 11,
+          "relation_checks": 14
+        }
+      },
+      {
+        "width": 6,
+        "interface": "gate_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 132,
+          "root_images_considered": 132,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 6,
+        "interface": "adjacent_gates",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 20,
+          "root_images_considered": 20,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 7,
+        "interface": "sweep_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 429,
+          "root_images_considered": 429,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 11,
+          "relation_checks": 14
+        }
+      },
+      {
+        "width": 7,
+        "interface": "gate_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 429,
+          "root_images_considered": 429,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 7,
+        "interface": "adjacent_gates",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 27,
+          "root_images_considered": 27,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 8,
+        "interface": "sweep_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 1430,
+          "root_images_considered": 1430,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 11,
+          "relation_checks": 14
+        }
+      },
+      {
+        "width": 8,
+        "interface": "gate_tail",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 1430,
+          "root_images_considered": 1430,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      },
+      {
+        "width": 8,
+        "interface": "adjacent_gates",
+        "reversors_found": 0,
+        "statistics": {
+          "domain_size": 35,
+          "root_images_considered": 35,
+          "root_images_after_cycle_filter": 2,
+          "forced_assignments": 10,
+          "relation_checks": 13
+        }
+      }
+    ]
+  },
+  "brute_force_control": {
+    "transitive_actions": 24,
+    "candidate_bijections_checked": 576
+  },
+  "scope_controls": {
+    "single_sweep_reversor_checks": 2054,
+    "two_copy_reversor_checks": 8216,
+    "reversed_excursion_checks": 6162,
+    "nonzero_endpoint_corrections": 1038,
+    "excursion_literal_gate_calls": 215456,
+    "physical_durations": [
+      1,
+      2,
+      5
+    ]
+  },
+  "source_sha256": {
+    "common_reversal.py": "e0d84c6d2cd7c90def90e2a50cc599eb18c8a2a5739b7fb18949c3aa67dbe5bf",
+    "common_reversal_audit.py": "1a9056d0dc9c38c3039fa326a149faba386121526e21c0ca2d9adff4efa364ba",
+    "test_common_reversal.py": "7babb9395968d6a97203c45c72143d17db0da13905bd0a5b42e91502e6f6a789",
+    "common-reversal-obstruction.md": "9315ef8980c00b398b358055b8072afe4814f47408a998c26afc609e2c1c55f4",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "cut_reflection.py": "ebff42aabb880d0d485b1341646843d441a4b7e379c3e4815b7d1f477b069732"
+  },
+  "limitations": [
+    "The compact certificate computes no canonical period; explicit small-domain audit tables include all cycles.",
+    "One-map, parameter-dependent, and canonical-only transformations remain outside the theorem.",
+    "Two-copy reversible extensions are possible and are checked explicitly.",
+    "No accelerated canonical return or subexponential counter is constructed."
+  ]
+}
