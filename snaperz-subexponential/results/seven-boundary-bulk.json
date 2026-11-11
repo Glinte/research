@@ -1,0 +1,630 @@
+{
+  "source_sha256": {
+    "seven_boundary_bulk.py": "2c66ab54b6d95a35ea0205f0a31e4ec7273037fca94dcd2e4aa8158394ec00e3",
+    "seven_boundary_bulk_audit.py": "fa8ca204eca0825b607d69679b07da7ab519b4e78a159bc66723f1370b50f05f",
+    "test_seven_boundary_bulk.py": "c3df60866f3af33b9964b9c49eab5dd0958a15ae4855e7409204b8b5f650127a",
+    "seven_boundary_symbolic.py": "49d368c79435c32fcffed33018911f0c41af063c75170a6b460e536d746fa077",
+    "seven_boundary_numeric.py": "561854d038cef56eb4963ebecf1d6522d05fe9ca656d4fabfa3678a1c33ab0cf",
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e"
+  },
+  "construction": {
+    "rules": 64,
+    "symbolic_pre_states": 4387,
+    "wide_jump_domains": 205,
+    "maximum_operations": 150,
+    "maximum_jumps": 6,
+    "maximum_clock_degree": 2,
+    "maximum_visits_degree": 1,
+    "maximum_returns_degree": 1
+  },
+  "residue_cycles": [
+    {
+      "residues": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1
+        ]
+      ],
+      "controller_returns": 6,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          0,
+          3
+        ]
+      ],
+      "controller_returns": 12,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "controller_returns": 12,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          0,
+          2
+        ]
+      ],
+      "controller_returns": 4,
+      "shift": [
+        -8,
+        0,
+        8
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "controller_returns": 2,
+      "shift": [
+        0,
+        -12,
+        12
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "controller_returns": 9,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          2,
+          0
+        ]
+      ],
+      "controller_returns": 9,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ],
+      "controller_returns": 2,
+      "shift": [
+        0,
+        -8,
+        8
+      ]
+    },
+    {
+      "residues": [
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "controller_returns": 6,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "controller_returns": 6,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          3,
+          1,
+          0
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "controller_returns": 4,
+      "shift": [
+        0,
+        -20,
+        20
+      ]
+    },
+    {
+      "residues": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "controller_returns": 4,
+      "shift": [
+        0,
+        -20,
+        20
+      ]
+    },
+    {
+      "residues": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "controller_returns": 4,
+      "shift": [
+        0,
+        -20,
+        20
+      ]
+    },
+    {
+      "residues": [
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "controller_returns": 4,
+      "shift": [
+        0,
+        -20,
+        20
+      ]
+    },
+    {
+      "residues": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "controller_returns": 6,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          3,
+          0,
+          1
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "residues": [
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "controller_returns": 2,
+      "shift": [
+        0,
+        -8,
+        8
+      ]
+    },
+    {
+      "residues": [
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "controller_returns": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "drift_residues": 26,
+  "periodic_residues": 38,
+  "maximum_controller_returns": 12,
+  "maximum_guard": 79,
+  "drift_weights_invariant": true,
+  "ordinary_replays": 128,
+  "reference_work": {
+    "local_gates": 9937368,
+    "ordinary_sweeps": 1656228
+  },
+  "binary_controls": {
+    "cases": 64,
+    "maximum_operations": 150,
+    "maximum_parameter_bits": 1004,
+    "maximum_elapsed_bits": 2009
+  },
+  "limitations": [
+    "The table covers Q(b,a,c) only when b,a,c>=64.",
+    "No growing-width canonical counter or period lower bound follows."
+  ]
+}
