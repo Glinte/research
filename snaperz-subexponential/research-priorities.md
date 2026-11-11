@@ -16,7 +16,64 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest construction: output-aware layers with full ordinary readout
+## Latest detour: finite inverse cones, Catalan counts, and a random walk
+
+The [terminal-window theorem](terminal-window-counts.md) counts every
+fixed k-bit terminal word at all widths. An inverse sweep propagates
+information right by at most one cell, so the observation depends on
+the last k initial cells. Exactly C_(k+1) ballot suffixes cover every
+possible cone. Completing a suffix of deficit h uses the explicit
+ballot coefficient [z^(n-k-1)]C(z)^(h+2). Including the small widths
+gives N_w(z)=P_w(z)+Q_w(z)C(z), with integer polynomials of degree
+at most k. Construction is exponential in k, not in queried width.
+
+Prepending silent four-cell cycles embeds any smaller-width history
+into this cone domain. Every valid suffix has completions at every
+larger width, so the k-bit language is identical for all n>=k+1 and
+already contains all possible finite-width words. This says nothing
+about equality of frequencies or infinite histories.
+
+Complete cone certificates exclude section gaps 3,5,7 at every width.
+The odd nonunit minimum is 9, attained on a foreign width-five orbit;
+the canonical width-five period is 13 and does not contain the witness.
+Exact generating functions for all gaps through nine are recorded.
+The old trailing-one rule already excluded gap three; the new result
+includes five and seven, and counts the complete short-gap families.
+
+Uniform-Catalan limiting k-window probabilities are integer multiples
+of 4^(-k), positive precisely on the universal language. A right-to-left
+suffix is generated from deficit h by occupancy a with probability
+(h+3-a)/((h+2)2^(a+1)), 0<=a<=h+1. This is the explicit Doob transform
+H(h)=h+2 of the killed centered geometric walk h->h+1-a. The inverse
+triangle turns it into an exact limiting-window sampler with polynomial
+expected work. It is a full-domain law, not a canonical sampler. The
+terminal process is neither first- nor second-order Markov; higher
+orders and ergodicity remain unclassified.
+
+Seven dedicated tests pass. The audit independently rebuilds 82498
+suffixes and compares 22506 formulas against all 82499 nonempty Catalan
+states through width eleven. It separately charges 742491 scalar sweeps
+and 7122474 gates for those physical controls, as well as cone validation,
+formula construction, and exact-sampler work. Finite sample traces do
+not prove a statistical approximation claim; correctness of the sampler
+comes from exact rational transition products and the telescoping proof.
+
+This bounded detour is complete. The attempted cyclic-bulk connection
+was already covered by the earlier cylinder/seam renewal theorem in
+the notes and supplies no new temporal acceleration. Retain the new
+enumeration and sampler as mathematical tools, rather than expanding
+the small-window catalogue or treating its full-domain probabilities
+as canonical data. The next counting advance still needs to skip
+temporal layers while preserving endpoint, elapsed time, and terminal
+parity. The global subexponential objective remains active and unmet.
+
+One specific algebraic lead is retained: through horizon ten every
+P_w vanishes except P_(0^k)=-1. This cancellation is observed, not proved
+at all horizons. A proof and a closed evolution for Q_w could avoid the
+explicit suffix catalogue for full-domain word statistics. This is a
+possible further detour, with no claimed transfer to canonical counting.
+
+## Previous construction: output-aware layers with full ordinary readout
 
 The [layer compiler](unary-layer-compiler.md) closes the emitted-word
 interface for repeated binary inputs. At each temporal layer it feeds

@@ -3,7 +3,21 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [output-aware layer compiler](unary-layer-compiler.md) constructs
+A [terminal-window detour](terminal-window-counts.md) now gives exact
+all-width counts for every fixed binary observation word. The inverse
+light cone has only k cells for a k-bit history. Ballot completion counts
+give a generating function P(z)+Q(z)C(z), and the possible words stabilize
+at every width n>=k+1. Section gaps 3,5,7 are impossible on every Catalan
+cycle; 9 is the smallest odd nonunit gap, attained on a foreign width-five
+cycle. Uniform-Catalan limiting window probabilities are multiples of
+4^(-k). An explicit Doob transform of a geometric random walk samples
+that limiting law exactly in polynomial expected work, although exact
+enumeration remains exponential in k. This law is neither first- nor
+second-order Markov. Seven tests and complete physical domains through
+width eleven verify the formulas. These are full-domain results, not
+canonical phase statistics or a period-counting algorithm.
+
+The preceding [output-aware layer compiler](unary-layer-compiler.md) constructs
 repeated-input sweep powers without enumerating the complete unary orbit.
 Each new layer inspects at most four local states and carries its emitted
 words in a charged shared grammar. Queries return erasure endpoints and,

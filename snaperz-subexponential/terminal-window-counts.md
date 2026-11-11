@@ -12,15 +12,18 @@ enumerates C_(k+1) possible suffixes and the smaller-width exceptions.
 It does not enumerate a width-n orbit. Its cost is exponential in k,
 so this is a fixed-window enumeration theorem, not a fast period counter.
 
-Two consequences are particularly concrete:
+Several consequences are particularly concrete:
 
+* The set of possible k-bit terminal words is exactly the same at every
+  width n>=k+1, and already contains every word possible at any width.
 * Successive terminal-one visits can never be separated by exactly
   3, 5, or 7 sweeps, at any width or on any Catalan cycle. The smallest
   possible odd gap greater than one is 9, attained at width five.
 * For a uniform Catalan state of width n, every fixed terminal-window
-  probability converges as n grows. Every limit is a dyadic rational.
-  The resulting stationary binary process is neither a first-order nor
-  a second-order Markov chain.
+  probability converges as n grows, to an integer multiple of 4^(-k).
+  An explicit conditioned random walk samples this law exactly in
+  polynomial expected work. The stationary terminal process is neither
+  a first-order nor a second-order Markov chain.
 
 These are full-domain statements. They do not give the distribution
 on the canonical cycle, justify a canonical probability model, or bound
@@ -65,6 +68,24 @@ We therefore reverse the triangle's observations before recording w.
 This use of inversion matters: a forward sweep has no analogous
 one-cell rightward propagation bound.
 
+There is also an exact **language stabilization theorem**. The silent
+four-cell cycle
+
+    (1,2,1,0) -> (3,0,1,0) -> (2,2,0,0) -> (1,2,1,0)
+
+can be prepended any number of times without changing the suffix's
+ordinary history: each intervening gate has left occupancy zero when
+it is reached. Thus any word occurring below width k can first be
+embedded at a width at least k. Equation (2) then realizes it at
+width k+1. Conversely a suffix with deficit h can be completed at
+**every** width n>=k+1 by the prefix
+
+    (n-k+h, 0^(n-k-1)).
+
+Hence the terminal language is independent of width once n>=k+1 and
+equals the union over all widths. This is about possible finite words,
+not equality of their frequencies, or equality of infinite histories.
+
 ## 2. Count completions by their mass deficit
 
 For each suffix s put h=k-sum(s), and let a_(w,h) be the number of
@@ -100,8 +121,9 @@ All coefficients on the right of (6) are nonnegative. The identity
 
 reduces (6) to (1). The prefactor z^(k+1) removes every possible
 negative exponent, because h<=k. The degrees of P_w,Q_w are at most
-k+1. Consequently, beyond the finite polynomial correction, every
-k-bit word count is a linear combination of at most k+2 shifted
+k: every term reducing C^r for r>=2 has a strictly negative exponent
+of z. Consequently, beyond the finite polynomial correction, every
+k-bit word count is a linear combination of at most k+1 shifted
 Catalan numbers. No fitted recurrence is used.
 
 ## 3. Exact short-gap distribution and forbidden waits
@@ -146,9 +168,12 @@ From (4), or the factorial formula for powers of C,
       = sum_h a_(w,h) (h+2)/2^(2k+1-h)
       = Q_w(1/4).                                      (7)
 
-Thus the denominator divides 2^(2k+1). This dyadic law comes from
+Thus the denominator divides 4^k: (h+2)2^h is always even. This law comes from
 ballot enumeration, separately from the dyadic spatial periods of the
 unary layer compiler. It holds for every fixed observation length.
+Language stabilization also shows that a word has positive limiting
+probability if and only if it occurs at any width. Each nonzero
+probability is at least 4^(-k), from any one positive summand in (7).
 
 For each finite n, uniform measure on C_n is A-invariant. Taking limits
 preserves both left and right marginal consistency and stationarity;
@@ -172,7 +197,57 @@ A second-order Markov law would instead give
 P(1001)=P(100)P(001)/P(00)>0. No assertion about all finite Markov
 orders, ergodicity, or typical canonical behavior follows.
 
-## 5. Implementation and scope
+## 5. An exact conditioned-walk representation and sampler
+
+For one fixed valid suffix s of length k and deficit h, (7) gives its
+limiting probability as
+
+    pi(s) = (h+2) / 2^(2k+1-h).                         (8)
+
+Grow the suffix from right to left, starting with height h=0. The next
+occupancy a lies in {0,...,h+1}, and the new height is h'=h+1-a.
+Taking the ratio of (8) for a||s and s gives the exact transition law
+
+    Pr(a | h) = (h+3-a) / ((h+2) 2^(a+1)).             (9)
+
+This is a concrete connection to conditioned random walks. Start with
+the centered geometric increment 1-a, where Pr(a)=2^(-a-1), and kill
+the walk when its height becomes negative. The function H(h)=h+2 is
+positive harmonic for that killed kernel:
+
+    sum_(a=0..h+1) 2^(-a-1) H(h+1-a) = H(h).
+
+For example the finite sum follows by induction: its value S_h obeys
+S_0=2 and S_h=(h+3)/2+S_(h-1)/2=h+2. Multiplying the killed transition
+probabilities by H(h')/H(h), the definition of a Doob transform,
+gives exactly (9). This establishes the connection algebraically;
+no assumption about random typical trajectories is required.
+
+Multiply these transitions along the suffix: the H factors telescope
+and the powers of two give (8). Apply the inverse triangle and reverse
+its observations. This samples precisely the limiting chronological
+k-bit terminal law, rather than approximating it with a large finite
+width or a trained classifier.
+
+The implementation uses integer weights
+
+    weight(a)=(h+3-a) 2^(h+1-a),
+    total=(h+2) 2^(h+2).
+
+An unbiased integer below total chooses a, using binary rejection.
+Each draw accepts with probability greater than one half (or exactly
+one for a power-of-two total). There are k transitions, h<=k, and
+exactly k(k-1)/2 inverse gates. The expected random-bit use and number
+of elementary operations are O(k^2); allowing for O(k)-bit integer
+arithmetic gives a conservative polynomial bit bound. Worst-case
+rejection count is unbounded, with almost-sure termination. The
+claimed exact law assumes unbiased supplied random bits.
+
+This sampler concerns the full-domain limiting law. It does not sample
+canonical phases or compute their probabilities. Its correctness uses
+the exact kernel and telescoping identity, not a statistical fit.
+
+## 6. Implementation and scope
 
 [terminal_window_counts.py](terminal_window_counts.py) returns the
 suffix coefficients, exact small-width counts, P_w,Q_w, arbitrary-width
@@ -190,9 +265,26 @@ implementation still enumerates suffixes explicitly. There is no
 subexponential guarantee when k grows with n, and no canonical
 membership information is supplied by a positive count.
 
-Six tests compare the formulas with independent forward sweeps, verify
+Seven tests compare the formulas with independent forward sweeps, verify
 ballot completions, check normal-form identities and stationarity, and
-cover invalid inputs and resource caps. The independent audit and
-saved construction costs are added separately.
+cover invalid inputs and resource caps. The
+[independent audit](terminal_window_audit.py) reconstructs all suffixes
+from right-to-left ballot inequalities, checks them using full inverse
+states and separate forward gates, and compares every word against
+complete physical domains through width eleven. The
+[saved results](results/terminal-window-counts.json) report every
+construction and reference cost separately. Exact rational kernel
+products verify the sampler law on every suffix through length six;
+seeded sampling controls are implementation checks, not estimates of
+accuracy.
+
+Across horizons 1--10, the polynomial correction simplifies further:
+P_w=-1 for the all-zero word and P_w=0 otherwise. This is a **finite
+observation**, not part of the all-horizon theorem. Proving this
+cancellation, and finding whether the resulting counting polynomials
+have a closed evolution that avoids suffix enumeration, is a possible
+algebraic continuation. It would still concern full-domain statistics;
+transferring it to canonical counting would be a separate problem.
 
     python -m unittest test_terminal_window_counts -v
+    python terminal_window_audit.py

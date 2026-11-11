@@ -49,6 +49,48 @@ def prefix_count(length, excess):
     return (excess + 2) * comb(2 * length + excess, length - 1) // (2 * length + excess)
 
 
+def boundary_transition(height, occupancy):
+    """Limiting right-to-left suffix kernel, with height = mass deficit."""
+    if type(height) is not int or height < 0 or type(occupancy) is not int or occupancy < 0:
+        raise ValueError('nonnegative integer height and occupancy required')
+    if occupancy > height + 1:
+        return Fraction()
+    return Fraction(height + 3 - occupancy, (height + 2) * 2 ** (occupancy + 1))
+
+
+def sample_window(horizon, rng, work=None):
+    """Exactly sample the limiting full-domain terminal-window law.
+
+    rng must supply unbiased getrandbits. No orbit or empirical training
+    distribution is used. Rejection sampling terminates almost surely;
+    expected random-bit use and elementary work are polynomial in horizon.
+    """
+    if type(horizon) is not int or horizon < 1:
+        raise ValueError('positive integer observation horizon required')
+    work = Counter() if work is None else work
+    height, backward = 0, []
+    for _ in range(horizon):
+        total = (height + 2) * 2 ** (height + 2)
+        bits = (total - 1).bit_length()
+        while True:
+            draw = rng.getrandbits(bits)
+            work['random_draws'] += 1
+            work['random_bits'] += bits
+            if draw < total:
+                break
+        for occupancy in range(height + 2):
+            work['kernel_weights'] += 1
+            weight = (height + 3 - occupancy) * 2 ** (height + 1 - occupancy)
+            if draw < weight:
+                break
+            draw -= weight
+        else:
+            raise AssertionError('boundary weights did not sum to one')
+        backward.append(occupancy)
+        height += 1 - occupancy
+    return suffix_history(tuple(reversed(backward)), work)
+
+
 def _power_normal_form(power):
     """Laurent polynomials P,Q with C^power=P+Q*C and z*C^2=C-1."""
     previous, current = ({0: 1}, {}), ({}, {0: 1})

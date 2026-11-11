@@ -1,0 +1,550 @@
+{
+  "complete_physical_work": {
+    "formula_comparisons": 22506,
+    "gates": 7122474,
+    "generated_coordinates": 873885,
+    "states": 82499,
+    "sweeps": 742491,
+    "word_records": 824990
+  },
+  "construction": [
+    {
+      "all_width_words": 2,
+      "horizon": 1,
+      "normal_form_sha256": "21767c95c7768dd8d6d05b58029f02869df0cc28b5a5546f6c083c809aeef60e",
+      "suffix_words": 2,
+      "work": {
+        "generated_coordinates": 4,
+        "suffix_representatives": 2
+      }
+    },
+    {
+      "all_width_words": 4,
+      "horizon": 2,
+      "normal_form_sha256": "d8704bbdc89ab675e449b9fab7dd5281eb4a6917f7c65e2ce715cd553c96bb6a",
+      "suffix_words": 4,
+      "work": {
+        "cone_gates": 5,
+        "cone_sweeps": 5,
+        "generated_coordinates": 16,
+        "small_inverse_gates": 0,
+        "small_inverse_sweeps": 1,
+        "small_states": 1,
+        "suffix_representatives": 5
+      }
+    },
+    {
+      "all_width_words": 8,
+      "horizon": 3,
+      "normal_form_sha256": "ab70b92b0cc8ddc27e484ae7a17338848465b1219833459bc326d9aa0c8dc1fc",
+      "suffix_words": 8,
+      "work": {
+        "cone_gates": 42,
+        "cone_sweeps": 28,
+        "generated_coordinates": 61,
+        "small_inverse_gates": 4,
+        "small_inverse_sweeps": 6,
+        "small_states": 3,
+        "suffix_representatives": 14
+      }
+    },
+    {
+      "all_width_words": 15,
+      "horizon": 4,
+      "normal_form_sha256": "2b95fe697575ae2d703d5fc247d28bd6a6b2b2f32ed591710e3172314e7b81db",
+      "suffix_words": 15,
+      "work": {
+        "cone_gates": 252,
+        "cone_sweeps": 126,
+        "generated_coordinates": 230,
+        "small_inverse_gates": 36,
+        "small_inverse_sweeps": 24,
+        "small_states": 8,
+        "suffix_representatives": 42
+      }
+    },
+    {
+      "all_width_words": 27,
+      "horizon": 5,
+      "normal_form_sha256": "c6710ec066b21b251653f497d582a0aa55c7b224e4d2a25f9da2e927c158f567",
+      "suffix_words": 27,
+      "work": {
+        "cone_gates": 1320,
+        "cone_sweeps": 528,
+        "generated_coordinates": 868,
+        "small_inverse_gates": 216,
+        "small_inverse_sweeps": 88,
+        "small_states": 22,
+        "suffix_representatives": 132
+      }
+    },
+    {
+      "all_width_words": 45,
+      "horizon": 6,
+      "normal_form_sha256": "abf5085983c1e9c41aa90ac01504fdc66fecb7e98e11ba27e7e8d0840e0208c3",
+      "suffix_words": 45,
+      "work": {
+        "cone_gates": 6435,
+        "cone_sweeps": 2145,
+        "generated_coordinates": 3289,
+        "small_inverse_gates": 1110,
+        "small_inverse_sweeps": 320,
+        "small_states": 64,
+        "suffix_representatives": 429
+      }
+    },
+    {
+      "all_width_words": 75,
+      "horizon": 7,
+      "normal_form_sha256": "1cc0193cbca9044a17aed26d1a38c3adce8a8150c98d42e86661e60f9a32063f",
+      "suffix_words": 75,
+      "work": {
+        "cone_gates": 30030,
+        "cone_sweeps": 8580,
+        "generated_coordinates": 12518,
+        "small_inverse_gates": 5292,
+        "small_inverse_sweeps": 1176,
+        "small_states": 196,
+        "suffix_representatives": 1430
+      }
+    },
+    {
+      "all_width_words": 119,
+      "horizon": 8,
+      "normal_form_sha256": "ebbced129ce3c95106cc5693b406a8c4c523699528aec58b03890732aa243a62",
+      "suffix_words": 119,
+      "work": {
+        "cone_gates": 136136,
+        "cone_sweeps": 34034,
+        "generated_coordinates": 47839,
+        "small_inverse_gates": 24192,
+        "small_inverse_sweeps": 4375,
+        "small_states": 625,
+        "suffix_representatives": 4862
+      }
+    },
+    {
+      "all_width_words": 191,
+      "horizon": 9,
+      "normal_form_sha256": "8e34f663c222ab9bd753ba0999d7a21b2ea2e19eb436d0a1fe38663270bd26c5",
+      "suffix_words": 191,
+      "work": {
+        "cone_gates": 604656,
+        "cone_sweeps": 134368,
+        "generated_coordinates": 183481,
+        "small_inverse_gates": 107728,
+        "small_inverse_sweeps": 16440,
+        "small_states": 2055,
+        "suffix_representatives": 16796
+      }
+    },
+    {
+      "all_width_words": 292,
+      "horizon": 10,
+      "normal_form_sha256": "15d0439c8395f58739be00648ca787453c0a11176e8784b8b6a0f1af1b8caef1",
+      "suffix_words": 292,
+      "work": {
+        "cone_gates": 2645370,
+        "cone_sweeps": 529074,
+        "generated_coordinates": 705925,
+        "small_inverse_gates": 471258,
+        "small_inverse_sweeps": 62253,
+        "small_states": 6917,
+        "suffix_representatives": 58786
+      }
+    }
+  ],
+  "exact_sampler_controls": {
+    "rows": [
+      {
+        "first_16": "0101010101010101",
+        "horizon": 16,
+        "last_16": "0101010101010101",
+        "ones": 8,
+        "word_sha256": "b18ff078089b719715e6ad40459ad6d6cf3642910e499ec65f826b33a90db999",
+        "work": {
+          "cone_gates": 120,
+          "cone_sweeps": 15,
+          "kernel_weights": 29,
+          "random_bits": 136,
+          "random_draws": 17
+        }
+      },
+      {
+        "first_16": "0000000000000000",
+        "horizon": 64,
+        "last_16": "0000000000000000",
+        "ones": 0,
+        "word_sha256": "60e05bd1b195af2f94112fa7197a5c88289058840ce7c6df9693756bc6250f55",
+        "work": {
+          "cone_gates": 2016,
+          "cone_sweeps": 63,
+          "kernel_weights": 121,
+          "random_bits": 1034,
+          "random_draws": 76
+        }
+      },
+      {
+        "first_16": "0000000000000000",
+        "horizon": 256,
+        "last_16": "0000000000000000",
+        "ones": 0,
+        "word_sha256": "67f022195ee405142968ca1b53ae2513a8bab0404d70577785316fa95218e8ba",
+        "work": {
+          "cone_gates": 32640,
+          "cone_sweeps": 255,
+          "kernel_weights": 480,
+          "random_bits": 7297,
+          "random_draws": 361
+        }
+      },
+      {
+        "first_16": "0000000000000000",
+        "horizon": 1024,
+        "last_16": "0000000000000000",
+        "ones": 0,
+        "word_sha256": "35ae5091b37e8f0f306833ef57a635f9dc06738d7f4e563a610eec2adb26fe28",
+        "work": {
+          "cone_gates": 523776,
+          "cone_sweeps": 1023,
+          "kernel_weights": 1993,
+          "random_bits": 81497,
+          "random_draws": 1457
+        }
+      }
+    ],
+    "seed": 179,
+    "statistical_accuracy_claim": false
+  },
+  "first_odd_nonunit_gap_witness": [
+    [
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      1,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      1,
+      1,
+      1
+    ]
+  ],
+  "independent_suffix_verification": {
+    "canonical_control_gates": 52,
+    "canonical_control_sweeps": 13,
+    "normal_form_queries": 6138,
+    "suffix_coordinates": 791386,
+    "suffix_forward_gates": 6848492,
+    "suffix_forward_sweeps": 708888,
+    "suffix_inverse_gates": 6848492,
+    "suffix_inverse_sweeps": 708888,
+    "suffixes": 82498,
+    "two_sided_marginal_checks": 1022,
+    "witness_gates": 36,
+    "witness_sweeps": 9
+  },
+  "limitations": [
+    "full Catalan domain, not canonical-cycle statistics",
+    "exponential construction in window length",
+    "no classification of gaps beyond nine",
+    "no assertion excluding all finite Markov orders",
+    "no subexponential canonical pulse counter"
+  ],
+  "observed_polynomial_cancellation": {
+    "formula": "P_w=-1 for the all-zero word; P_w=0 otherwise",
+    "max_horizon": 10,
+    "proved_for_all_horizons": false
+  },
+  "pair_densities": {
+    "00": "11/16",
+    "01": "1/16",
+    "10": "1/16",
+    "11": "3/16"
+  },
+  "physical_domains": [
+    {
+      "states": 1,
+      "width": 1
+    },
+    {
+      "states": 2,
+      "width": 2
+    },
+    {
+      "states": 5,
+      "width": 3
+    },
+    {
+      "states": 14,
+      "width": 4
+    },
+    {
+      "states": 42,
+      "width": 5
+    },
+    {
+      "states": 132,
+      "width": 6
+    },
+    {
+      "states": 429,
+      "width": 7
+    },
+    {
+      "states": 1430,
+      "width": 8
+    },
+    {
+      "states": 4862,
+      "width": 9
+    },
+    {
+      "states": 16796,
+      "width": 10
+    },
+    {
+      "states": 58786,
+      "width": 11
+    }
+  ],
+  "short_gap_formulas": [
+    {
+      "catalan": {
+        "1": 1,
+        "2": -1
+      },
+      "density": "3/16",
+      "forbidden": false,
+      "gap": 1,
+      "polynomial": {},
+      "small_width_counts": {
+        "1": 1
+      },
+      "suffix_coefficients": {
+        "1": 1
+      },
+      "word": "11"
+    },
+    {
+      "catalan": {
+        "2": 1,
+        "3": -1
+      },
+      "density": "3/64",
+      "forbidden": false,
+      "gap": 2,
+      "polynomial": {},
+      "small_width_counts": {
+        "2": 1
+      },
+      "suffix_coefficients": {
+        "1": 1
+      },
+      "word": "101"
+    },
+    {
+      "catalan": {},
+      "density": "0",
+      "forbidden": true,
+      "gap": 3,
+      "polynomial": {},
+      "small_width_counts": {},
+      "suffix_coefficients": {},
+      "word": "1001"
+    },
+    {
+      "catalan": {
+        "3": 1,
+        "4": -1,
+        "5": -1
+      },
+      "density": "11/1024",
+      "forbidden": false,
+      "gap": 4,
+      "polynomial": {},
+      "small_width_counts": {
+        "3": 1
+      },
+      "suffix_coefficients": {
+        "1": 1,
+        "2": 1
+      },
+      "word": "10001"
+    },
+    {
+      "catalan": {},
+      "density": "0",
+      "forbidden": true,
+      "gap": 5,
+      "polynomial": {},
+      "small_width_counts": {},
+      "suffix_coefficients": {},
+      "word": "100001"
+    },
+    {
+      "catalan": {
+        "4": 1,
+        "5": -1,
+        "6": -1,
+        "7": -1
+      },
+      "density": "43/16384",
+      "forbidden": false,
+      "gap": 6,
+      "polynomial": {},
+      "small_width_counts": {
+        "4": 1,
+        "7": 1
+      },
+      "suffix_coefficients": {
+        "0": 1,
+        "1": 2,
+        "2": 2,
+        "3": 1
+      },
+      "word": "1000001"
+    },
+    {
+      "catalan": {},
+      "density": "0",
+      "forbidden": true,
+      "gap": 7,
+      "polynomial": {},
+      "small_width_counts": {},
+      "suffix_coefficients": {},
+      "word": "10000001"
+    },
+    {
+      "catalan": {
+        "5": 1,
+        "6": -1,
+        "7": -1,
+        "8": -2
+      },
+      "density": "21/32768",
+      "forbidden": false,
+      "gap": 8,
+      "polynomial": {},
+      "small_width_counts": {
+        "5": 1,
+        "9": 5
+      },
+      "suffix_coefficients": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 3,
+        "4": 1
+      },
+      "word": "100000001"
+    },
+    {
+      "catalan": {
+        "5": 1,
+        "6": -1,
+        "7": -1,
+        "8": -1,
+        "9": -2,
+        "10": -2
+      },
+      "density": "339/524288",
+      "forbidden": false,
+      "gap": 9,
+      "polynomial": {},
+      "small_width_counts": {
+        "5": 1,
+        "8": 1,
+        "9": 4,
+        "10": 17
+      },
+      "suffix_coefficients": {
+        "0": 17,
+        "1": 19,
+        "2": 15,
+        "3": 9,
+        "4": 4,
+        "5": 1
+      },
+      "word": "1000000001"
+    }
+  ],
+  "source_sha256": {
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "terminal_window_audit.py": "947b083cbb4545daab8337b6e4441090e4f56733c326277d0308805a85dd872d",
+    "terminal_window_counts.py": "9a609efde4b75286c51d4634c0135cf010078046d72fbeaa92880850fe6b613e",
+    "test_terminal_window_counts.py": "4709ac15e44d3a197d06e0d16847d421999be6ba23410cf15534027ceb9ec0f0"
+  },
+  "status": "verified",
+  "triple_densities": {
+    "000": "43/64",
+    "001": "1/64",
+    "010": "3/64",
+    "011": "1/64",
+    "100": "1/64",
+    "101": "3/64",
+    "110": "1/64",
+    "111": "11/64"
+  },
+  "witness_on_canonical_width_five_cycle": false
+}
