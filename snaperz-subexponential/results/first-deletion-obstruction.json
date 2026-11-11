@@ -1,0 +1,196 @@
+{
+  "embedding": "width m+2k+4; first deletion exactly k; endpoint contains A_m^k x",
+  "deterministic_state_bound": "at least 2^k for n>=9k+6",
+  "spatial_rank_bound": "at least binomial(k,floor(k/2)) for n>=10k+6, every field",
+  "deterministic_controls": [
+    {
+      "delay": 1,
+      "width": 15,
+      "input_cut": 19,
+      "output_common_prefix_length": 18,
+      "distinct_residuals": 2,
+      "literal_event_checks": 4,
+      "literal_sweep_evaluations": 8,
+      "literal_gate_evaluations": 88
+    },
+    {
+      "delay": 2,
+      "width": 24,
+      "input_cut": 32,
+      "output_common_prefix_length": 30,
+      "distinct_residuals": 4,
+      "literal_event_checks": 8,
+      "literal_sweep_evaluations": 32,
+      "literal_gate_evaluations": 608
+    },
+    {
+      "delay": 3,
+      "width": 33,
+      "input_cut": 45,
+      "output_common_prefix_length": 42,
+      "distinct_residuals": 8,
+      "literal_event_checks": 16,
+      "literal_sweep_evaluations": 96,
+      "literal_gate_evaluations": 2592
+    },
+    {
+      "delay": 4,
+      "width": 42,
+      "input_cut": 58,
+      "output_common_prefix_length": 54,
+      "distinct_residuals": 16,
+      "literal_event_checks": 32,
+      "literal_sweep_evaluations": 256,
+      "literal_gate_evaluations": 8960
+    },
+    {
+      "delay": 5,
+      "width": 51,
+      "input_cut": 71,
+      "output_common_prefix_length": 66,
+      "distinct_residuals": 32,
+      "literal_event_checks": 64,
+      "literal_sweep_evaluations": 640,
+      "literal_gate_evaluations": 27520
+    },
+    {
+      "delay": 6,
+      "width": 60,
+      "input_cut": 84,
+      "output_common_prefix_length": 78,
+      "distinct_residuals": 64,
+      "literal_event_checks": 128,
+      "literal_sweep_evaluations": 1536,
+      "literal_gate_evaluations": 78336
+    },
+    {
+      "delay": 7,
+      "width": 69,
+      "input_cut": 97,
+      "output_common_prefix_length": 90,
+      "distinct_residuals": 128,
+      "literal_event_checks": 256,
+      "literal_sweep_evaluations": 3584,
+      "literal_gate_evaluations": 211456
+    }
+  ],
+  "rank_controls": [
+    {
+      "delay": 1,
+      "width": 16,
+      "cut": 19,
+      "identity_submatrix_size": 1,
+      "literal_event_checks": 1,
+      "literal_sweep_evaluations": 1,
+      "literal_gate_evaluations": 15,
+      "valid_cross_pairs_checked": 1,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    },
+    {
+      "delay": 2,
+      "width": 26,
+      "cut": 32,
+      "identity_submatrix_size": 2,
+      "literal_event_checks": 2,
+      "literal_sweep_evaluations": 4,
+      "literal_gate_evaluations": 100,
+      "valid_cross_pairs_checked": 4,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    },
+    {
+      "delay": 3,
+      "width": 36,
+      "cut": 45,
+      "identity_submatrix_size": 3,
+      "literal_event_checks": 3,
+      "literal_sweep_evaluations": 9,
+      "literal_gate_evaluations": 315,
+      "valid_cross_pairs_checked": 9,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    },
+    {
+      "delay": 4,
+      "width": 46,
+      "cut": 58,
+      "identity_submatrix_size": 6,
+      "literal_event_checks": 6,
+      "literal_sweep_evaluations": 24,
+      "literal_gate_evaluations": 1080,
+      "valid_cross_pairs_checked": 36,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    },
+    {
+      "delay": 5,
+      "width": 56,
+      "cut": 71,
+      "identity_submatrix_size": 10,
+      "literal_event_checks": 10,
+      "literal_sweep_evaluations": 50,
+      "literal_gate_evaluations": 2750,
+      "valid_cross_pairs_checked": 100,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    },
+    {
+      "delay": 6,
+      "width": 66,
+      "cut": 84,
+      "identity_submatrix_size": 20,
+      "literal_event_checks": 20,
+      "literal_sweep_evaluations": 120,
+      "literal_gate_evaluations": 7800,
+      "valid_cross_pairs_checked": 400,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    },
+    {
+      "delay": 7,
+      "width": 76,
+      "cut": 97,
+      "identity_submatrix_size": 35,
+      "literal_event_checks": 35,
+      "literal_sweep_evaluations": 245,
+      "literal_gate_evaluations": 18375,
+      "valid_cross_pairs_checked": 1225,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    },
+    {
+      "delay": 8,
+      "width": 86,
+      "cut": 110,
+      "identity_submatrix_size": 70,
+      "literal_event_checks": 70,
+      "literal_sweep_evaluations": 560,
+      "literal_gate_evaluations": 47600,
+      "valid_cross_pairs_checked": 4900,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    }
+  ],
+  "padded_controls": [
+    {
+      "delay": 4,
+      "width": 47,
+      "input_cut": 58,
+      "output_common_prefix_length": 54,
+      "distinct_residuals": 16,
+      "literal_event_checks": 32,
+      "literal_sweep_evaluations": 256,
+      "literal_gate_evaluations": 10240
+    },
+    {
+      "delay": 5,
+      "width": 60,
+      "cut": 71,
+      "identity_submatrix_size": 10,
+      "literal_event_checks": 10,
+      "literal_sweep_evaluations": 50,
+      "literal_gate_evaluations": 2950,
+      "valid_cross_pairs_checked": 100,
+      "inner_witness_constructor": "binary_power_rank.rank_witness (separately verified)"
+    }
+  ],
+  "limitations": [
+    "general Catalan finite-first-deletion promise; not canonical-only or erodible-only",
+    "endpoint compilation, not a bound on computing the elapsed time alone",
+    "literal evaluation at these known linear delays is polynomial",
+    "no general counting lower bound or canonical period growth claim"
+  ]
+}
