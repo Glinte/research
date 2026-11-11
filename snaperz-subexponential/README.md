@@ -247,6 +247,17 @@ independent graphs on 82,498 larger states verify the classification.
 These compatible families are a completed structural detour. Computing
 the canonical period still requires handling the changed arrows.
 
+The [native delay-line identity](native-delay-line.md) gives exact long
+transport inside the even sector. An arbitrarily long cap-five clock
+carries any binary pattern of two-unit deficits left by one positive
+site every six sweeps, until the first reaches its driver. Endpoints
+and clocks have direct formulas, and terminal visits are zero. Five
+tests and an independent audit of 66,573 patterns verify the identity;
+a 4,010-cell control replaces 20,036,982 replay gates by direct endpoint
+construction. The fixed prefix excludes canonical membership. Driver
+collisions depend on adjacent deficits and remain outside this power
+interface; this is a structural detour, not a full counter.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

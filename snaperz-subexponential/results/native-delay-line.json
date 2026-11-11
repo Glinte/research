@@ -1,0 +1,358 @@
+{
+  "local_certificate": {
+    "driver_phase_checks": 12,
+    "driver_verification_gates": 48,
+    "receiver_phase_checks": 6,
+    "receiver_verification_gates": 24,
+    "decorated_local_gate_checks": 20,
+    "alignment_and_mass_residue_checks": 36
+  },
+  "canonical_exclusion": {
+    "prefix": [
+      1,
+      1,
+      3,
+      5
+    ],
+    "autonomous_patterns_excluded": 436,
+    "affine_positive_parameter_patterns_excluded": 30,
+    "drain_excluded": true,
+    "minimum_width_with_deficits": 18,
+    "criterion_minimum_width": 17,
+    "queried_width_canonical_orbits_traversed": 0
+  },
+  "patterns": [
+    {
+      "delay_length": 2,
+      "positive_sites": 1,
+      "endpoint_sha256": "1c895d4b751460c856a6dfcade6f0694099883139ab1f5ba1ceaaccd350415e3",
+      "work": {
+        "constructor_output_coordinates": 144,
+        "compared_states": 7,
+        "scalar_transport_sweeps": 6,
+        "scalar_transport_gates": 102,
+        "scalar_collision_sweeps": 4,
+        "scalar_collision_gates": 68,
+        "escape_collision_cases": 1,
+        "patterns": 1
+      }
+    },
+    {
+      "delay_length": 3,
+      "positive_sites": 2,
+      "endpoint_sha256": "8c5a1433605e360975d631bed4d23c91612252d4be1bb0db71c1d7d5b1c00172",
+      "work": {
+        "constructor_output_coordinates": 644,
+        "compared_states": 27,
+        "scalar_transport_sweeps": 24,
+        "scalar_transport_gates": 492,
+        "scalar_collision_sweeps": 12,
+        "scalar_collision_gates": 244,
+        "escape_collision_cases": 2,
+        "patterns": 3,
+        "adjacent_collision_cases": 1
+      }
+    },
+    {
+      "delay_length": 4,
+      "positive_sites": 3,
+      "endpoint_sha256": "888e5ae43642b74396b80815032c546501019c2e0548dc37ae87c3af36c8608b",
+      "work": {
+        "constructor_output_coordinates": 1988,
+        "compared_states": 73,
+        "scalar_transport_sweeps": 66,
+        "scalar_transport_gates": 1578,
+        "scalar_collision_sweeps": 28,
+        "scalar_collision_gates": 660,
+        "escape_collision_cases": 4,
+        "patterns": 7,
+        "adjacent_collision_cases": 3
+      }
+    },
+    {
+      "delay_length": 5,
+      "positive_sites": 4,
+      "endpoint_sha256": "aec6621265190e5f8eb408d66b5c9beda7c67ea25cfb5248d99c38dfcf04ff67",
+      "work": {
+        "constructor_output_coordinates": 5236,
+        "compared_states": 171,
+        "scalar_transport_sweeps": 156,
+        "scalar_transport_gates": 4248,
+        "scalar_collision_sweeps": 60,
+        "scalar_collision_gates": 1604,
+        "escape_collision_cases": 8,
+        "patterns": 15,
+        "adjacent_collision_cases": 7
+      }
+    },
+    {
+      "delay_length": 6,
+      "positive_sites": 5,
+      "endpoint_sha256": "ae4d2d5497dd62d7df27927eaeb59955853317a091f641564a90595711b81af0",
+      "work": {
+        "constructor_output_coordinates": 12676,
+        "compared_states": 373,
+        "scalar_transport_sweeps": 342,
+        "scalar_transport_gates": 10422,
+        "scalar_collision_sweeps": 124,
+        "scalar_collision_gates": 3700,
+        "escape_collision_cases": 16,
+        "patterns": 31,
+        "adjacent_collision_cases": 15
+      }
+    },
+    {
+      "delay_length": 7,
+      "positive_sites": 5,
+      "endpoint_sha256": "19f60f29bfd5eda92f3fe6d060dd69c91fb746fd5576dea616be7106f3b70e44",
+      "work": {
+        "constructor_output_coordinates": 14292,
+        "compared_states": 373,
+        "scalar_transport_sweeps": 342,
+        "scalar_transport_gates": 11790,
+        "scalar_collision_sweeps": 124,
+        "scalar_collision_gates": 4196,
+        "escape_collision_cases": 16,
+        "patterns": 31,
+        "adjacent_collision_cases": 15
+      }
+    },
+    {
+      "delay_length": 8,
+      "positive_sites": 6,
+      "endpoint_sha256": "f70264fb1eae90cc4ecf89105635d8fd4e09fdb6ae47d700226027edb79be024",
+      "work": {
+        "constructor_output_coordinates": 32604,
+        "compared_states": 783,
+        "scalar_transport_sweeps": 720,
+        "scalar_transport_gates": 27108,
+        "scalar_collision_sweeps": 252,
+        "scalar_collision_gates": 9300,
+        "escape_collision_cases": 32,
+        "patterns": 63,
+        "adjacent_collision_cases": 31
+      }
+    },
+    {
+      "delay_length": 9,
+      "positive_sites": 7,
+      "endpoint_sha256": "08813a0593b441f14c49998d3573b10bf66e64517659d999c91324df89aa9f67",
+      "work": {
+        "constructor_output_coordinates": 72308,
+        "compared_states": 1609,
+        "scalar_transport_sweeps": 1482,
+        "scalar_transport_gates": 60426,
+        "scalar_collision_sweeps": 508,
+        "scalar_collision_gates": 20292,
+        "escape_collision_cases": 64,
+        "patterns": 127,
+        "adjacent_collision_cases": 63
+      }
+    },
+    {
+      "delay_length": 10,
+      "positive_sites": 8,
+      "endpoint_sha256": "6ee3cb97a98ea5c0625b8b29fd67259c75aaed87a113c268763679dc79011d84",
+      "work": {
+        "constructor_output_coordinates": 157532,
+        "compared_states": 3267,
+        "scalar_transport_sweeps": 3012,
+        "scalar_transport_gates": 132096,
+        "scalar_collision_sweeps": 1020,
+        "scalar_collision_gates": 43828,
+        "escape_collision_cases": 128,
+        "patterns": 255,
+        "adjacent_collision_cases": 127
+      }
+    },
+    {
+      "delay_length": 11,
+      "positive_sites": 9,
+      "endpoint_sha256": "b2d9f7eb8ec1f229d6ba9c03be4ebd6be59d4ebb78cc366b095b99527dfe05dd",
+      "work": {
+        "constructor_output_coordinates": 339220,
+        "compared_states": 6589,
+        "scalar_transport_sweeps": 6078,
+        "scalar_transport_gates": 285126,
+        "scalar_collision_sweeps": 2044,
+        "scalar_collision_gates": 93988,
+        "escape_collision_cases": 256,
+        "patterns": 511,
+        "adjacent_collision_cases": 255
+      }
+    },
+    {
+      "delay_length": 12,
+      "positive_sites": 10,
+      "endpoint_sha256": "b05a6d0802532a2bc91f824c400449b11e747e7598ac425edb29f91fe084ab77",
+      "work": {
+        "constructor_output_coordinates": 724636,
+        "compared_states": 13239,
+        "scalar_transport_sweeps": 12216,
+        "scalar_transport_gates": 610140,
+        "scalar_collision_sweeps": 4092,
+        "scalar_collision_gates": 200468,
+        "escape_collision_cases": 512,
+        "patterns": 1023,
+        "adjacent_collision_cases": 511
+      }
+    },
+    {
+      "delay_length": 13,
+      "positive_sites": 10,
+      "endpoint_sha256": "dde0d0f65fae96a7b7d2bfcfa318590e58a96926fb2386aa8fd6bfd32d8cc975",
+      "work": {
+        "constructor_output_coordinates": 781684,
+        "compared_states": 13239,
+        "scalar_transport_sweeps": 12216,
+        "scalar_transport_gates": 659004,
+        "scalar_collision_sweeps": 4092,
+        "scalar_collision_gates": 216836,
+        "escape_collision_cases": 512,
+        "patterns": 1023,
+        "adjacent_collision_cases": 511
+      }
+    },
+    {
+      "delay_length": 14,
+      "positive_sites": 11,
+      "endpoint_sha256": "f717a8d7f47079f284bb3647ab7e6bb0c6982639f25fecc0f01749eac3d47b18",
+      "work": {
+        "constructor_output_coordinates": 1653428,
+        "compared_states": 26545,
+        "scalar_transport_sweeps": 24498,
+        "scalar_transport_gates": 1395594,
+        "scalar_collision_sweeps": 8188,
+        "scalar_collision_gates": 458484,
+        "escape_collision_cases": 1024,
+        "patterns": 2047,
+        "adjacent_collision_cases": 1023
+      }
+    },
+    {
+      "delay_length": 15,
+      "positive_sites": 12,
+      "endpoint_sha256": "9e820c29cb8113cab0a81318af26064c485f92c795f325ed47d8eafda29ea29f",
+      "work": {
+        "constructor_output_coordinates": 3483588,
+        "compared_states": 53163,
+        "scalar_transport_sweeps": 49068,
+        "scalar_transport_gates": 2943144,
+        "scalar_collision_sweeps": 16380,
+        "scalar_collision_gates": 966372,
+        "escape_collision_cases": 2048,
+        "patterns": 4095,
+        "adjacent_collision_cases": 2047
+      }
+    },
+    {
+      "delay_length": 16,
+      "positive_sites": 13,
+      "endpoint_sha256": "fec49f99771c096ab2b17c7982824c9275c822629116fa0eb8517e32624f692b",
+      "work": {
+        "constructor_output_coordinates": 7316644,
+        "compared_states": 106405,
+        "scalar_transport_sweeps": 98214,
+        "scalar_transport_gates": 6186390,
+        "scalar_collision_sweeps": 32764,
+        "scalar_collision_gates": 2031316,
+        "escape_collision_cases": 4096,
+        "patterns": 8191,
+        "adjacent_collision_cases": 4095
+      }
+    },
+    {
+      "delay_length": 17,
+      "positive_sites": 14,
+      "endpoint_sha256": "eb4739c4e8676a86af2bbd308f6d738282577fed78e7d37467951a3048883d69",
+      "work": {
+        "constructor_output_coordinates": 15327572,
+        "compared_states": 212895,
+        "scalar_transport_sweeps": 196512,
+        "scalar_transport_gates": 12968532,
+        "scalar_collision_sweeps": 65532,
+        "scalar_collision_gates": 4259524,
+        "escape_collision_cases": 8192,
+        "patterns": 16383,
+        "adjacent_collision_cases": 8191
+      }
+    },
+    {
+      "delay_length": 18,
+      "positive_sites": 15,
+      "endpoint_sha256": "6832befdc2a4f2783bd9a4310900cb26cad3921f38342453c441b23ca9397753",
+      "work": {
+        "constructor_output_coordinates": 32038356,
+        "compared_states": 425881,
+        "scalar_transport_sweeps": 393114,
+        "scalar_transport_gates": 27123426,
+        "scalar_collision_sweeps": 131068,
+        "scalar_collision_gates": 8912564,
+        "escape_collision_cases": 16384,
+        "patterns": 32767,
+        "adjacent_collision_cases": 16383
+      }
+    }
+  ],
+  "controls": {
+    "explicit": {
+      "delay_length": 1000,
+      "width": 4010,
+      "transport_sweeps": 4998,
+      "terminal_one_visits": 0,
+      "first_cap_five_escape": 5002,
+      "single_endpoint_output_coordinates": 4010,
+      "literal_transport_gates": 20036982,
+      "endpoint_sha256": "3206b425471c20fcd206eb03348678d94c3cc0105464e3644bf9dc0d8f8cd179",
+      "work": {
+        "constructor_output_coordinates": 44110,
+        "sampled_endpoint_comparisons": 10,
+        "scalar_verification_sweeps": 5002,
+        "scalar_verification_gates": 20053018
+      }
+    },
+    "symbolic": {
+      "delay_length": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000037,
+      "width": 40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000156,
+      "supplied_deficit_ranks": [
+        8333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333362,
+        8333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333364
+      ],
+      "summary": {
+        "width": 40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000156,
+        "elapsed_sweeps": 50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000172,
+        "terminal_one_visits": 0,
+        "endpoint_phase": 0,
+        "endpoint_deficit_sites": [
+          -1,
+          2
+        ]
+      },
+      "endpoint_coordinate_queries": {
+        "0": 1,
+        "3": 3,
+        "4": 0,
+        "5": 4,
+        "6": 3,
+        "7": 5,
+        "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040": 5,
+        "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000041": 1,
+        "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000044": 0,
+        "40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000155": 0
+      },
+      "constructor_source_sweeps": 0,
+      "full_state_materializations": 0,
+      "scope": "Transport to first driver collision only"
+    }
+  },
+  "source_sha256": {
+    "native_delay_line.py": "5a101a01253ceba929153cfe3b1ccea55bf84fa9deb09fbd87307db3a8ca9993",
+    "native_delay_line_audit.py": "f9c0f3056ed2990d66dd1f3015516a6634c3287f3fe2952204ff9406b070bcbd",
+    "test_native_delay_line.py": "2780011cf6c70fbe647103dc0d877dea83789ab9fc0c225a3e4c4a57ba3c0de9",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
+    "section_prefix_recognizer.py": "10b83df4a92794a7d66c342cdc69e5730befcee34782bbcf0f9d39f1cb71a9c8"
+  }
+}

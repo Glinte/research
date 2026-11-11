@@ -111,9 +111,9 @@ cases in the preceding table.
 Consequently a deficit moves one coordinate left precisely when its
 current background occupancy is four. Its destination was zero, so
 two deficits cannot collide. This proves superposition for arbitrary
-subsets, not just separated defects. In one six-sweep block a rank-one
-site skips the preceding zero, while every other rank moves to the
-preceding positive site. The displayed formula follows by induction.
+subsets, not just separated defects. In one six-sweep block a site
+congruent to one modulo six skips the preceding zero; all deficits
+move to the preceding positive-site rank. The formula follows by induction.
 The driver is unchanged until the first such move into coordinate
 three. The rightmost delay cell's outgoing flux remains the prescribed
 one, so the receiver is unchanged throughout. This proves both ends
@@ -172,3 +172,24 @@ conjugacy of the full finite permutation to a shift: arrival changes
 the driver, and the receiver and mass accounting are part of the
 construction. The next substantive question is whether the driver
 collision admits a closed, parameterized family of transformations.
+
+## 5. Verification
+
+Five tests pass. The [independent scalar audit](results/native-delay-line.json)
+checks all 66,573 nonempty patterns through delay length eighteen,
+comparing 864,639 complete states through their first driver arrivals.
+It also checks the following four-sweep collision in every case. The
+transport replays use 52,419,618 local gates; collision checks use
+17,223,444 more. These are verification costs, not constructor work.
+
+The local certificate checks twelve driver cases, six receiver phases,
+twenty decorated bulk gates, all end-alignment residues, and the exact
+canonical prefix exclusion. Those finite cases support the all-width
+proof; the finite pattern audit is an independent implementation check.
+
+A 4,010-cell control replaces 4,998 source sweeps (20,036,982 local
+gates) by a direct 4,010-coordinate endpoint. Separately charged scalar
+replay verifies that endpoint and the escape four sweeps later. A
+symbolic control uses delay length 10^100+37 and two supplied deficit
+ranks; clock and coordinate queries require no source sweeps or full
+state materialization. Source hashes accompany the audit.
