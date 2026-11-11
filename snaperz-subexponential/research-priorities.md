@@ -16,6 +16,61 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
+## Current transformation: family reversal and exact half-lap counting
+
+The [family reversal theorem](family-reversal.md) supplies a parameter-
+dependent involution for the entire induced family. On a nonnegative
+word of width N and mass M, retiming reads rank m at inverse time m-1,
+using M-1 sweeps rather than N-1. Crossing times prove this is still an
+involution. A particle causality argument then proves D J=L D and
+D L=J D, where L adds one unit at the head and J=A L. Consequently
+D(a,z)=J^a(0,Dz)=E B(a,z), with B(a,z)=(a,Dz).
+
+The algebra gives C_d=P^d B, C_d^2=id and C_d F_(d,q) C_d=F_(d,q)^-1
+for every integer d,q. C_d fixes the canonical root and head. This is
+outside the earlier no-common-reversor theorem: D reverses A and E,
+but conjugating P introduces exchange factors. C_d depends on d;
+there is still no simultaneous reversal of the primitives A and P.
+
+Every zero-prefix section is invariant. After removing r zeros and
+conjugating by P^r, the restricted reversor is C_(d+2r). If x returns
+to y in tau family steps with weight L, the reversed return goes from
+C_d y to C_d x in the same tau steps with weight L+head(y)-head(x).
+Thus 2L+head(y)-head(x) and the normalized clock-derived q_eff are
+invariant on reversed edges. This does not fix the known counterexamples
+to representing the endpoint by F_(d+2r,q_eff).
+
+There is a concrete counting algorithm. After family step s, test whether
+C_d x_s is x_(s-1) or x_s. The first match determines the primitive family
+period as 2s-1 or 2s, respectively. With elapsed weight H, full physical
+period is 2H-(m+d+q) or 2H+head(x_s)-m. When even, its midpoint lies at
+most (m+d+q)/2 ordinary inverse sweeps behind the decoded stopping state.
+Hence the complete physical pulse count needs only ceil(K/2) family
+steps and a short rewind, with no long midpoint replay.
+
+At width 50, the counter executes 468 family steps and rewinds 15 sweeps;
+all construction and readout gates total 8144840 versus 21735390 for
+the previous complete family counter (its period pass alone used
+14485077). At width 69 the counts are 34042570 versus 58426306 gates.
+This is not a uniform speedup: each C_d costs O(m^2+|d|m), and all powers
+are literal and charged. No bound on K has improved asymptotically.
+
+Seven new tests and twenty related tests pass. The saved audit checks
+8007 arbitrary-mass sources, 20550 complete finite permutation cases,
+576 paired section returns, 7500 padding commutations and ten independent
+canonical counts, requiring 1769810 ordinary verification sweeps. All
+seven current source hashes verify. The old pytest arithmetic suite is
+unavailable in the default interpreter; it is not reported as passed.
+
+The next substantive question is whether a root-to-reflection-endpoint
+computation can be recursively constructed, preserving its clock and
+canonical membership, without traversing that half-orbit. Finding an
+arbitrary fixed point of C_d is insufficient: other cycles also have
+fixed points. Preserve the new involution and clock law as constraints
+on transformations. End-zero padding commutes with C_d, so reversing
+the previously solved negative-q padding family only inverts that same
+identity; it does not convert the hard positive q=435 instance to it.
+
 ## Completed bulk detour: exact powers with a proved average-work bound
 
 The [bulk power theorem](bulk-power.md) supplies a positive algorithmic

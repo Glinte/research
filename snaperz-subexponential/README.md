@@ -3,6 +3,22 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [family reversor](family-reversal.md) extends particle retiming to
+arbitrary mass and proves that C_d(a,z)=(a,A^d D(z)) reverses every
+F_(d,q), independently of q. It preserves the head and zero-prefix
+sections; the normalized section reversor is C_(d+2r), with an exact
+endpoint correction for return clocks. This yields a complete canonical
+counter that stops at a reflection-fixed vertex or edge after ceil(K/2)
+family steps and recovers the physical midpoint by a short rewind.
+At width 50 it uses 468 family steps, 15 midpoint rewind sweeps and
+8144840 total local gates, versus 21735390 for the previous family
+counter including its replay. Twenty related tests pass; the audit covers
+8007 arbitrary-mass sources, 20550 family-map cases and 576 section-return
+pairs, plus independent canonical counts through selected width 69.
+The saved work is real but the method still traverses half an orbit;
+its per-step reflection cost can grow quadratically in residual width.
+The failed single-exponent return formula remains false.
+
 The [bulk power theorem](bulk-power.md) gives exact endpoint and
 occupancy-one counts for a typical stationary bulk cell at binary time T.
 For each fixed rational q with 16q(1-q)<1, expected bit work is O(log T),

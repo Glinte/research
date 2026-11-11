@@ -226,3 +226,46 @@ The useful new ingredients are a proved family-wide involution, an
 exact induced-clock boundary law, and the half-lap counter. The next
 asymptotic advance still needs a transformation that reduces hard
 return computations rather than just reversing their order.
+
+## 7. Independent audit and measured work
+
+The [saved audit](results/family-reversal.json) records seven source
+hashes and separates construction, literal verification and normalization
+work. It verifies:
+
+* 8007 arbitrary nonnegative sources of widths 1--6 and masses 0--9,
+  including 7370 with mass different from width; 43680 first-passage
+  coordinates and 60633 coordinates of the particle-local inverse rule.
+* Complete permutations for ten signed/nonnegative parameter pairs
+  through Catalan width eight: 20550 source/parameter cases.
+* 576 first-return pairs, traversing 1875 family steps in each direction;
+  186 require a nonzero clock correction, ranging from -4 to 4. The
+  d+2r normalization and centered clocks hold in every case.
+* 7500 end-zero padding commutations and the three retained failures
+  of single-exponent endpoint closure.
+* Ten complete canonical counts, compared both with the previous family
+  counter and with 1769810 independent ordinary sweeps. The latter
+  verify terminal-section parity as well as the reconstructed midpoint.
+
+Selected complete-count local-gate costs, using the sixteen-cell family:
+
+| Original width | Family period K | Steps executed | Midpoint rewind | New gates | Previous counter gates |
+|---:|---:|---:|---:|---:|---:|
+| 21 | 4 | 2 | 1 | 3949 | 18582 |
+| 35 | 430 | 215 | 0 | 1976700 | 3616550 |
+| 50 | 936 | 468 | 15 | 8144840 | 21735390 |
+| 69 | 2394 | 1197 | 0 | 34042570 | 58426306 |
+
+The new column includes all retiming gates, all P^d reflection powers,
+decoding and the short midpoint rewind. The previous column includes
+its full period pass and, when required, midpoint replay. At width 50
+that previous period pass alone costs 14485077 gates. Coordinate scans
+and integer arithmetic are additional costs; these are gate counts,
+not wall-clock speedup claims. Small cases with a one-state family cycle
+can tie the previous method, and large residual widths may be slower.
+
+Seven dedicated unittest tests pass. The combined family-reversal,
+crossing-duality and common-reversal suites pass twenty tests. The older
+pytest-based arithmetic-family suite was not run: pytest is absent in
+the default interpreter. Its complete-count behavior is independently
+covered here by the canonical comparisons and finite permutation audit.
