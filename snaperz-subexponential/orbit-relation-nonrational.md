@@ -184,3 +184,26 @@ canonical counting is impossible. The product has a permanent silent cut
 and cannot contain the canonical root. Further work should seek arithmetic
 transformations that survive interactions across a canonical cut, rather
 than enlarge an automaton to recognize these already solved products.
+
+## 6. Independent checks
+
+Six stdlib unittest tests pass. The
+[independent audit](orbit_gcd_audit.py), with its
+[saved report](results/orbit-relation-nonrational.json), checks 49 complete
+single-wave cycles and 81 complete product cycles by literal local gates.
+It verifies every earliest hit and all 6,561 source/target combinations
+in the Cartesian test family, including different component widths.
+Of the 81 aligned products, 56 accept their specified target.
+
+This validation uses 125,291 ordinary sweeps and 5,799,827 local gates,
+separately from the arithmetic constructors. It checks 10,000 proposed
+horizontal periods beyond threshold 10^9, and three larger certificates
+with parameters or thresholds up to 6,644 bits. Those large words and
+orbits are not materialized. Three further binary-parameter membership
+controls include a 6,650-bit first hitting time computed with no source
+sweeps. Five source hashes are saved and verified.
+
+The exhaustive controls establish finite implementation agreement; the
+arbitrary-D contradiction in Section 2 proves nonsemilinearity. The audit
+does not construct a nonexistent universal automaton or infer asymptotic
+hardness from the measured clocks.

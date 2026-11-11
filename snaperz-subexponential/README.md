@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [orbit-relation theorem](orbit-relation-nonrational.md) separates
+finite-state representation from arithmetic difficulty. On a regular
+family of two silent waves, orbit membership is exactly
+`gcd(9r+7,9s+7)=1`, with a modular-inverse first clock. A constructive
+nonsemilinearity proof excludes a single uniform asynchronous finite-state
+orbit recognizer, even with equal-width Catalan inputs and occupancy cap
+four promised. It also prevents the direct finite-state-encoding use of
+the bounded-automatic-action orbit theorem. Six tests and an
+[audit](results/orbit-relation-nonrational.json) verify 130 complete cycles,
+6,561 parsed queries and 10,003 arithmetic certificates. This is a
+noncanonical family with easy arithmetic membership, not an exponential
+size bound for width-dependent automata or a canonical counting result.
+
 The [one-guard comb theorem](last-guard-combs.md) completes a positive
 tree detour: for every n>=3, the modified sweep with only its final guard
 has 2^(n-3) explicitly indexed cycles of primitive period 2n-1. Their

@@ -32,6 +32,23 @@ when canonical mass and width both equal n. A renewed prefix project
 needs a growing canonical family, exact clocks and parity, and a bound
 on the construction and composition costs as width grows.
 
+**Completed test of an external orbit algorithm:** the exact sweep
+transducer suggested the bounded-automatic-action framework of Bartholdi's
+2026 preprint. The [orbit-relation theorem](orbit-relation-nonrational.md)
+rules out a direct uniform application through finite-state coordinates.
+Two existing silent waves make orbit membership exactly a coprimality
+test. An explicit arithmetic witness defeats every common eventual
+horizontal period, proving nonsemilinearity and excluding any single
+asynchronous finite-state orbit recognizer, including nondeterministic
+ones. The family itself has polynomial-time membership and first-clock
+queries. This separates representation failure from computational hardness;
+it supplies no canonical lower bound or width-dependent size bound.
+Do not expand this into another automaton hierarchy. The constructive
+target remains arithmetic transformations that handle interaction across
+a canonical cut, with endpoint, clock, parity and construction cost.
+The inverse-ramp proposal examined along the way was already the universal
+word/transposed-stream construction in cap-cancellation, not a new map.
+
 **Completed positive tree detour:** the
 [one-guard comb theorem](last-guard-combs.md) describes 2^(n-3) distinct
 cycles of primitive period 2n-1 at every width n>=3. An arbitrary comb

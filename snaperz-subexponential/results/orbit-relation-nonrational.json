@@ -1,0 +1,79 @@
+{
+  "source_sha256": {
+    "orbit_gcd_relation.py": "c83a63d4451ab98de1c73476d5b060cf82a6b3d8ad5bd3c4c42806cfb6d4d24f",
+    "orbit_gcd_audit.py": "a4ca14bae412f7b212df5b84f0f441736729bfa24265b024d126d80ebb5173f5",
+    "test_orbit_gcd_relation.py": "4a000856328ee437338734f45e6857cc5d9cfc53fa46145b4b6771ddcb036f6c",
+    "bounded_four_wave.py": "75703cef7af742028fdffdc92c33e8f0e7c3bd7b0ef1f09122834ab7c00d8407",
+    "bounded_three.py": "e1514df62450dbf0299346cb3a9709cc2edc6e0a2616a44c6d12df556eb559ae"
+  },
+  "caps": {
+    "single_wave_parameter": 48,
+    "product_parameters": 8,
+    "cycle_cap": "proved primitive period",
+    "horizontal_periods": 10000
+  },
+  "independent_validation_work": {
+    "ordinary_sweeps": 125291,
+    "local_gates": 5799827,
+    "single_wave_cycles": 49,
+    "product_cycles": 81
+  },
+  "construction_work": {
+    "compact_arithmetic_queries": 81,
+    "explicit_word_queries": 6561
+  },
+  "accepted_aligned_products": 56,
+  "horizontal_certificates": 10003,
+  "large_horizontal_certificates": [
+    {
+      "period_bits": 1,
+      "threshold_bits": 4097,
+      "r_bits": 4097,
+      "s_bits": 6,
+      "materialized_words": false
+    },
+    {
+      "period_bits": 2049,
+      "threshold_bits": 4097,
+      "r_bits": 4097,
+      "s_bits": 2054,
+      "materialized_words": false
+    },
+    {
+      "period_bits": 3322,
+      "threshold_bits": 6644,
+      "r_bits": 6644,
+      "s_bits": 3328,
+      "materialized_words": false
+    }
+  ],
+  "binary_membership_queries": [
+    {
+      "r_bits": 2049,
+      "s_bits": 2048,
+      "same_orbit": false,
+      "first_hit_bits": null,
+      "literal_sweeps": 0
+    },
+    {
+      "r_bits": 3322,
+      "s_bits": 3322,
+      "same_orbit": false,
+      "first_hit_bits": null,
+      "literal_sweeps": 0
+    },
+    {
+      "r_bits": 3322,
+      "s_bits": 3322,
+      "same_orbit": true,
+      "first_hit_bits": 6650,
+      "literal_sweeps": 0
+    }
+  ],
+  "scope": "Uniform nonrationality on a noncanonical wave family with easy arithmetic queries.",
+  "limitations": [
+    "Finite tests do not prove nonsemilinearity; the arbitrary-D construction does.",
+    "No lower bound on width-dependent automaton size is asserted.",
+    "No canonical membership or subexponential counting theorem follows."
+  ]
+}
