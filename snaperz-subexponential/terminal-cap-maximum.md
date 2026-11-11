@@ -73,9 +73,11 @@ dynamics. Only some inversion codes lie on permanently silent cycles.
 The exact restricted dynamics is a partial injection on this box; its
 closed cycles are precisely the silent cycles, over every possible mass.
 
-The finite census through width nine suggests the sharper silent capacity
-floor(w^2/4), attained at those widths. That sharper bound is **not proved**.
-Neither the inversion-code correspondence nor the census establishes it.
+The finite census through width nine attains floor(w^2/4), but that
+proposed all-width capacity is **false**. The subsequent
+[delay-cell construction](delay-cell-families.md) gives a width-thirteen
+silent nine-cycle of mass 43, exceeding floor(13^2/4)=42. The proved
+triangular bound above is unaffected.
 
 ## 3. Exact recognition for a periodic boundary word
 
@@ -197,7 +199,8 @@ The [fresh scalar audit](results/terminal-cap-maximum.json) records:
 * Every state of the silent boxes through width nine: 409,113 candidates
   across all masses. The restricted partial graphs contain 2,242 cycles
   and 31,474 cyclic states. Their maximum masses are
-  0,1,2,4,6,9,12,16,20, supporting only the stated finite conjecture.
+  0,1,2,4,6,9,12,16,20. The subsequent width-thirteen counterexample
+  shows why that finite sequence must not be extrapolated.
 * The surplus module's eighteen-step physical period, two terminal visits,
   outgoing fluxes, and exact endpoint and count at time 10^100+7. It uses
   33 summaries and eighteen leaf sweeps; this example establishes domain

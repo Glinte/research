@@ -1,0 +1,156 @@
+# Exact delay-cell insertion and a counterexample to silent square capacity
+
+**The proposed silent-mass bound floor(w^2/4) is false.** The width-thirteen
+state
+
+    (9,0,7,8,8,1,6,1,1,1,0,1,0)
+
+has mass 43 and primitive period nine, and its terminal occupancy is zero
+throughout. Since floor(13^2/4)=42, this disproves that conjecture. The
+[terminal-cap maximum principle](terminal-cap-maximum.md) and its proved
+triangular mass bound remain valid.
+
+The example belongs to an explicit family of silent nine-cycles of every
+width w>=10, with mass 7w-48. More generally, the following insertion law
+passes a particular periodic boundary signal through any number of cells.
+It preserves the temporal clock and shifts the receiver's phase exactly.
+This is an exact spatial transformation under a supplied signal promise;
+it does not supply a canonical counting algorithm.
+
+## 1. A cell that delays the signal by one tick
+
+Fix an integer d>=1 and put p=d+2. All times below are modulo p. Define
+the incoming flux f and cell occupancy h by
+
+    f = (-d, 1^d, 0),
+    h = ( d, 0, (d+1)^d).                                  (1)
+
+The boundary requires the receiving head to equal d at phase zero, so
+the negative input clears it. There are no other incoming requirements.
+
+**Delay lemma.** A cell with occupancy h(t), receiving f(t), outputs
+f(t-1) and has new occupancy h(t+1). Its only requirement on its right
+neighbour is occupancy d at phase one.
+
+At phase zero its effective occupancy is d-d=0, so it stays zero and
+outputs zero. At phase one its effective occupancy is one; pulling the
+required right occupancy d gives d+1 and output -d. At phases two
+through d its effective occupancy is d+2 and it forwards one. At the
+last phase it receives zero, forwards one, and drops from d+1 to d.
+These are exactly the claimed output word and next occupancies.
+
+Thus the entire outgoing frontier, including the head requirement, is
+the incoming frontier shifted by one tick. Repeating cells with profiles
+h(t), h(t-1), ..., h(t-k+1) gives a delay of k modulo p. This is a local
+identity at every phase, not an empirical equality of orbit periods.
+
+At d=1 this recovers the phase-shifted period-three background used in
+earlier bounded-three and wave work. The new statement is the uniform
+amplitude-d insertion identity, together with the capacity application.
+It does not identify the whole system with ordinary whirling or another
+standard permutation action.
+
+## 2. Closing the signal with a head and a receiver
+
+The two-cell head
+
+    H(t) = (p-t, 0 if t=0 else p-1)                       (2)
+
+produces exactly the frontier (1). For t<p-1 its first cell sends one
+right; at t=p-1 it pulls the second cell's p-1 units back. The second
+cell pulls d from its right at phase zero, forwards one at phases
+one through d, and becomes zero at the last phase. These equations
+also recover the next head H(t+1).
+
+Supply a nonempty receiver trajectory Q(0),...,Q(p-1) such that:
+
+* Q(0)'s head is d;
+* adding f(t) to its head and performing its internal ordinary sweep
+  sends Q(t) to Q(t+1);
+* Q(p)=Q(0).
+
+No extra right-boundary gate is performed. The receiver may be the
+actual terminal block, or a block whose external right gate is separately
+known to act trivially. Its construction is not free: the implementation
+verifies all p receiver sweeps under an explicit budget.
+
+**Insertion theorem.** For every k>=0, the ordinary blockless states
+
+    X_k(t) = H(t) || (h(t-j))_(j=0..k-1) || Q(t-k)        (3)
+
+satisfy A X_k(t)=X_k(t+1). Their primitive period is exactly p, since
+the first coordinate takes p distinct values. Their width and mass are
+
+    width(X_k) = 2+k+width(Q),
+    mass(X_k)  = mass(X_0)+kd.                            (4)
+
+The dynamics follows by applying the delay lemma successively and then
+the receiver equations. To prove the mass formula directly, let M(t)
+be the receiver's mass. Then M(t+1)-M(t)=f(t), and
+
+    h(t) = d+f(t-1) = d+M(t)-M(t-1).
+
+The sum over inserted cells telescopes to kd+M(t)-M(t-k). Adding the
+head and shifted receiver proves (4).
+
+Equation (3) gives exact arbitrary-time coordinates using modular
+arithmetic. Explicit expansion costs linear work in the output width.
+Terminal-one counts over any interval come from the periodic observation
+[Q(t-k)_last=1], using a prefix sum for one receiver period and division
+by p. In particular terminal-one parity is retained. The width may be
+supplied in binary if only coordinates and aggregate counts are wanted.
+
+Compiling a width-r receiver costs p sweeps and O(pr) coordinate work,
+plus integer arithmetic. It does not replay k cells over those p sweeps.
+This removes an arbitrarily long spatial middle under the exact boundary
+promise; it does not establish that such a middle occurs in a canonical
+return or that the relevant canonical boundary has period p.
+
+## 3. The nine-period receiver and the capacity counterexample
+
+Take d=7, p=9 and this width-eight receiver:
+
+| Phase | Q(t) |
+| --- | --- |
+| 0 | 7,0,2,0,3,0,1,0 |
+| 1 | 0,0,1,4,0,0,1,0 |
+| 2 | 1,0,5,0,0,0,1,0 |
+| 3 | 1,6,0,0,0,0,1,0 |
+| 4 | 1,6,1,0,0,0,1,0 |
+| 5 | 1,6,1,1,0,0,1,0 |
+| 6 | 1,6,1,1,1,0,1,0 |
+| 7 | 1,6,1,1,1,2,0,0 |
+| 8 | 1,6,1,1,1,2,1,0 |
+
+The nine forced sweeps verify the receiver conditions, and every terminal
+coordinate is zero. Equation (3) therefore gives a silent primitive
+nine-cycle at width 10+k and mass 22+7k. At k=3 its phase-zero state is
+the width-thirteen counterexample above. Widths fourteen and fifteen
+also exceed the proposed square capacity, with masses fifty and
+fifty-seven respectively.
+
+This is a lower-bound family, not a formula for the maximum silent mass.
+The old census through width nine was correct but did not justify an
+all-width conjecture. No replacement sharp capacity is claimed here.
+
+## 4. Discovery, implementation, and scope
+
+The counterexample was found with the existing fixed-period temporal
+transfer graph. Replace its counting operations by maximum and addition,
+weighting each column by its time-zero occupancy. After w-1 columns,
+accept a frontier compatible with an appended all-zero terminal cell.
+No Catalan height constraint is imposed: mass is arbitrary in this
+capacity question. The resulting path reconstructs the counterexample.
+That search is a discovery method, not part of the insertion theorem's
+constructor or a new subexponential transfer algorithm.
+
+The implementation is [delay_cell_families.py](delay_cell_families.py),
+with [six tests](test_delay_cell_families.py). They check the local
+identity, full literal family cycles, the capacity counterexample,
+arbitrary-time coordinates at enormous width, nonsilent receiver
+observations, and invalid inputs or exhausted construction budgets.
+
+The main canonical objective is still open. This result supplies a
+proved interaction rule and corrects a false extrapolation. It does
+not assume that the canonical period grows exponentially, and it does
+not prove a broad impossibility result for canonical counting.

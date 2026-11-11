@@ -136,8 +136,13 @@ and four leaf sweeps in the one-cell control. Nine tests, all 27,131
 small arbitrary-mass states, and complete silent boxes through width
 nine verify the implementation. The actual canonical boundary program
 is still missing; the factorial box does not improve the canonical
-Catalan state bound. A sharper silent-mass capacity floor(w^2/4) remains
-a conjecture supported through width nine.
+Catalan state bound. The subsequent [delay-cell theorem](delay-cell-families.md)
+disproves the tentative silent-mass capacity floor(w^2/4): a width-thirteen
+silent nine-cycle stores 43 units. An exact local rule shifts a periodic
+boundary signal by one tick per inserted cell. Together with a verified
+receiver, it gives silent nine-cycles of every width w>=10 and mass
+7w-48, with direct arbitrary-time coordinates. The receiver and its
+periodic signal are supplied; canonical coverage remains unresolved.
 
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped

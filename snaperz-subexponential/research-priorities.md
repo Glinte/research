@@ -328,12 +328,28 @@ A canonical application still needs a cheap actual boundary constructor
 and a proof of the right-boundary condition. Another large phase table
 or silence-padding search is not that constructor.
 
-As a separate structural conjecture, the largest silent mass might be
-floor(w^2/4); the complete census attains this value through width nine.
-Only w(w-1)/2 is proved. A useful detour would explain the sharper
-capacity or identify the restricted permutation dynamics. Enlarging the
-census or restarting ordinary whirling recognition is not the main
-next action; that earlier comparison has already been tested extensively.
+The separate conjecture that silent mass is at most floor(w^2/4) is now
+disproved by the [delay-cell theorem](delay-cell-families.md). An ordinary
+width-thirteen nine-cycle has mass 43 and remains terminal-zero.
+The earlier census through width nine is still correct. Keep only the
+proved triangular upper bound; no replacement sharp capacity is asserted.
+
+The exact new interaction rule is a cell receiving the frontier
+(-d,1^d,0), with its required head d at phase zero. Its occupancy word
+(d,0,(d+1)^d) shifts the entire frontier by one tick. An arbitrary chain
+therefore shifts a verified receiver's phase by its length, without
+changing the clock. Each added cell increases conserved mass by d.
+At d=7 a nine-step width-eight receiver produces silent nine-cycles of
+every width w>=10 with mass 7w-48. The receiver costs nine sweeps to
+verify; middle cells need no temporal replay. At d=1 the mechanism
+specializes to the already known period-three background.
+
+This is an exact spatial transformation under a concrete periodic
+boundary promise, not a canonical boundary constructor. Keep the rule
+as a tool and investigate a new application only if that promise can
+be proved without reading the full hard interval. More fixed-period
+capacity tables or ordinary whirling recognition are not the main
+next action; the latter comparison has already been tested extensively.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 
