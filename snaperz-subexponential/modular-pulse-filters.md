@@ -142,7 +142,7 @@ pre-gate occupancies, the unique root visit, and the terminal count.
 Accepted counts are exact. A failed modular mask can produce a concrete
 time and local operand values. Budget outcomes never include a period.
 
-The [small-clock bound](modular-clock-obstruction.md) supplies an additional
+The [small-clock bound](interval-clock-obstruction.md) supplies an additional
 polynomial-time filter: on every interval with fixed comparison outcomes,
 the coordinate programs share a clock period L_j. An interval longer than
 L_j repeats a full state and cannot be part of a primitive lap. The checker
@@ -189,7 +189,7 @@ shifts, cyclic closure, repeated laps, malformed DAGs, the clock bound, and
 budget controls. The related suite has 70 passing tests.
 
 The remaining research target is **construction**, with the candidate T
-included in its cost. The [clock obstruction](modular-clock-obstruction.md)
+included in its cost. The [clock obstruction](interval-clock-obstruction.md)
 shows that a subexponential common period cannot improve the complexity
 class of direct simulation. Large clocks with small local dependencies
 remain possible in this interface; neither their canonical representation
