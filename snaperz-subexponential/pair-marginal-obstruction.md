@@ -33,6 +33,12 @@ compatibility constraints. The general subexponential algorithm remains
 unknown. The all-width proof uses a finite exact certificate followed by
 a block-repetition identity; it does not extrapolate solver output.
 
+**Follow-up:** the [Boolean arc-exchange theorem](boolean-pair-obstruction.md)
+separately rejects Boolean pair-balance counting on the full Catalan
+domain at infinitely many widths, and on the erodible domain at width
+fourteen. Those sets include noncanonical states. The stronger Boolean
+formulation restricted to O_n is still outside both results.
+
 ## 1. A stronger occupation-count relaxation
 
 The preceding [prefix-flow result](prefix-flow-obstruction.md) leaves
@@ -279,6 +285,8 @@ certificates. No claim is made that triples suffice for exact counting.
 The integer witness uses weight two, while the bounded witness uses
 fractions. Neither is a Boolean 0/1 subset of O_n. An integer program
 enforcing both integrality and mu<=1 lies outside these two results.
+The separate [Boolean certificates](boolean-pair-obstruction.md) address
+that restriction on larger domains, with their own stated limitations.
 Likewise, direct counting of an exact membership set needs no relaxed
 occupation variables and is unaffected. A model with higher-order hidden
 interactions is not a pairwise potential merely because it starts from

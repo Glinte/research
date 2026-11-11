@@ -132,6 +132,17 @@ of directly counting each member of an exactly represented set once.
 The bounded certificate is fractional; it does not exclude Boolean
 0/1 membership constraints or higher-order compatibility.
 
+The [Boolean extension](boolean-pair-obstruction.md) separately shows
+that pairwise stationarity also accepts genuine root-containing sets
+with size p_n-178 at infinitely many widths. They use nonerodible states
+outside O_n; at widths divisible by sixteen they still preserve the
+exact terminal count. At width fourteen there is also an erodible
+126-state false set, versus p_14=198, preserving the correct terminal
+parity. Hence counting every accepted state once does not fix an
+incorrect pair-balance characterization of membership. Direct counting
+of an exact canonical predicate remains valid. Boolean pair-stationary
+subsets restricted to O_n are not ruled out by these results.
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact

@@ -113,6 +113,19 @@ This also excludes exact additive pairwise phase potentials. Boolean
 0/1 occupation constraints, higher-order interactions, and direct
 membership-set counting remain outside the theorem.
 
+The [Boolean follow-up](boolean-pair-obstruction.md) now rejects 0/1
+pair-stationary sets on the full domain: at every width 16q,16q+1,16q+2,
+a root-containing set has size p_n-178 while satisfying every unary and
+pair balance equation. At widths 16q it retains the exact terminal-one
+count. A finite arc exchange and two nonerodible cycles prove the lift
+to all q. Separately, 126 distinct erodible states pass the same balance
+checks and preserve the correct terminal parity at width fourteen,
+where p_14=198. The infinite family fails the erodibility filter; no
+infinite erodible family is established by the finite example.
+Boolean occupations restricted to the canonical orbit remain unresolved.
+Exact higher-order compatibility and countable membership predicates are
+still constructive candidates; pair balance alone is not sufficient.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):

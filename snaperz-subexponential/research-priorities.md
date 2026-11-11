@@ -252,7 +252,32 @@ assume they can supply an exact counter. A triple observation at cells
 useful third-order hierarchy. A new constructive mechanism needs
 higher-order compatibility with controlled construction and counting
 costs, or an exact Boolean set representation. Simultaneously imposing
-integrality and the bound mu<=1 remains outside the theorem.
+integrality and the bound mu<=1 remains outside that particular theorem.
+
+The [Boolean follow-up](boolean-pair-obstruction.md) now supplies genuine
+sets, not weighted measures. For every n=16q+r, r in {0,1,2}, disjoint
+orbit-segment exchanges give a root-containing set of size p_n-178 with
+all unary/pair marginals stationary. At n=16q the terminal-one count is
+also exact. This infinite family inserts states from two nonerodible
+cycles, so an erodibility filter excludes it. A separate width-fourteen
+certificate has 126 distinct erodible states instead of the true 198.
+Its terminal count is 44 instead of 12, so the correct parity is also
+preserved. Thus Boolean weights, erodibility, and a supplied correct
+epsilon are not universally sufficient for pair-balance counting either.
+An infinite erodible family or an erodible certificate preserving the
+exact terminal count has not been established by these certificates.
+They also do not refute the stronger erodible sixteen-zero suspension
+promise used by the membership-learning experiments.
+
+Do not scale the full-domain Boolean pair-balance optimization as an
+exact counter without a new compatibility condition. The strongest
+remaining version, Boolean weights supported entirely on O_n, is still
+open; the previous fractional proof cannot settle it. Supplying O_n
+cheaply would already solve the static counting problem, so that promise
+alone is not a constructive algorithm. Prioritize an exact countable
+predicate or a specific higher-order constraint with controlled cost,
+and test it against both arc-exchange certificates. Merely increasing
+the observed interaction order has no established subexponential bound.
 
 ## Updated ARRIVAL alternative and queue obstructions
 
