@@ -22,6 +22,14 @@ the invariant family used in the proof. A head-history separation theorem
 for canonical phases therefore remains possible, but it cannot follow
 from a separation claim on the whole Catalan domain.
 
+**Erodible follow-up:** the shielded prefixes above are not needed to
+refute head-only decoding on the known root restrictions. At physical
+width 20, two erodible inputs exactly on the sixteen-zero return section
+have identical infinite first-sixteen-cell histories and equal erasure
+horizons, but different first-deletion clocks and full periods. Another
+such pair has the same full period and different midpoint bits. Section 8
+gives the finite exact certificates and their scope.
+
 ## 1. A four-cell autonomous prefix
 
 Let
@@ -311,7 +319,81 @@ c++ -O3 -std=c++17 -Wall -Wextra -pedantic head_history_export.cpp -o /tmp/snape
 python3 head_observation_audit.py /tmp/snaperz_head_history_export > results/head-observation-audit.json
 ```
 
-## 8. Consequence for the next attempt
+## 8. Erodibility does not restore clock, period, or midpoint decoding
+
+The preceding product families have a shielded core. They do not by
+themselves refute a head-only interface restricted to erodible inputs.
+The following two pairs close that escape, even with more information
+supplied: physical width, chi=eta=0, c=0, exact erasure horizon H, the
+entire section-membership history, and the infinite time history of the
+first sixteen physical cells.
+
+All four inputs have width 20 and start exactly on the sixteen-zero
+section. In the established D_16 coordinates they are:
+
+| Pair | Reduced input | Physical input | H | Full period p | First deletion tau | Midpoint bit |
+|---|---|---|---:|---:|---:|---:|
+| Clock and period | (2,2,0,0) | (18,0^16,1,1,0) | 468 | 936 | 19 | 0 |
+| Clock and period | (2,1,0,1) | (18,0^16,1,0,1) | 468 | 468 | 1 | 1 |
+| Midpoint with p supplied | (1,1,1,1) | (17,0^16,1,1,1) | 467 | 1872 | 1 | 0 |
+| Midpoint with p supplied | (1,2,1,0) | (17,0^16,2,1,0) | 467 | 1872 | 1 | 1 |
+
+Within each pair, the first sixteen coordinates agree at **every** future
+physical time. Their common prefix histories have primitive periods 468
+and 936 respectively. The first pair therefore refutes both a clock
+decoder and a full-period decoder from the listed data. The second pair
+refutes midpoint decoding even when the correct full period is also
+supplied. The two inputs in that pair are phases 936 sweeps apart on the
+same physical cycle.
+
+The small return identities explain the missing multiplicities. With
+F=F_(31,435),
+
+    (2,2,0,0) -> (2,0,1,1) -> (2,2,0,0),
+    (2,1,0,1) -> (2,1,0,1).
+
+Every arrow takes 468 physical sweeps. Both observed reduced head streams
+are the constant two, although one full return cycle needs two arrows.
+For the second pair the return cycle is
+
+    (1,1,1,1) -> (3,1,0,0) -> (1,2,1,0) -> (3,0,1,0) -> (1,1,1,1),
+
+with durations 467,469,467,469. The reduced heads repeat after two arrows;
+the full state needs four. These are identities of the established return
+map, independently checked by literal physical sweeps in the tests.
+
+**Finite proof certificate.**
+[erodible_head_observation.py](erodible_head_observation.py) replays all
+four primitive physical laps, checks their first returns, and compares
+each pair over the least common multiple of its full periods. Closure
+then proves equality of the observed prefixes for all future times.
+It also checks the complete section-indicator streams. Literal erasure
+reaches the empty state in the listed H, proving c=0. The initial prefix
+colors are both zero; their established invariance supplies the whole
+cycle restriction. First positive deletion times and midpoint bits are
+read from the full laps, with no prediction from the head word.
+
+The [saved certificate](results/erodible-head-observation.json) records
+the physical inputs, endpoints, section times, trace hashes, and work.
+The audit uses 5148 physical sweeps and 2808 pair-phase comparisons;
+decoding and erasure work are charged separately. The independent tests
+use the tuple gate implementation and uncached literal erasure, as well
+as the small return identities.
+
+```sh
+python3 erodible_head_observation.py results/erodible-head-observation.json
+python3 -m unittest test_erodible_head_observation test_head_observation
+```
+
+This is an exact information failure at one width, not a growing-width
+complexity bound. The largest heads of these cycles are 18 and 19, so
+none contains R_20. Nor does this extend the arbitrary canonical-tail
+reduction of sections 4 and 5 to erodible inputs. A canonical-only rule or
+an algorithm using additional full-state data remains possible. The
+root pulse formula is not being asserted for these nonroot initial states;
+the claims concern the clock, period, and midpoint interfaces themselves.
+
+## 9. Consequence for the next attempt
 
 A uniform return-family summary must correctly retain the hidden A
 phase in (3) and (5), including the physical midpoint convention. If
@@ -322,7 +404,11 @@ these examples solves the original canonical counting interface through
 
 The alternative is a canonical-specific constructor or verifier with a
 proved restriction excluding these invariant families. The current
-Catalan domain and 16-zero section do not provide that restriction.
+Catalan domain and 16-zero section do not provide that restriction, even
+after intersecting with erodibility and both known root colors. The
+section-8 examples also defeat exact horizon and section-clock refinements
+of a head-only summary. A learned representation should retain enough
+state to separate these examples whenever their requested outputs differ.
 The canonical head-grammar question remains open; the general head-only
 interface is now ruled out, and additional compression measurements
 alone would not repair it.

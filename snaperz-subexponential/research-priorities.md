@@ -108,6 +108,19 @@ period decoder is not refuted. Retain a proved sufficient state description
 on the actual jobs; the combined known invariant restrictions do not make
 terminal history sufficient on their larger domain.
 
+The [erodible head-observation certificates](head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
+now close the corresponding head-only escape more strongly. At width 20,
+two erodible inputs exactly on the sixteen-zero section have identical
+infinite histories in their first sixteen cells and equal H=468, but
+first-deletion clocks 19 and 1 and full periods 936 and 468. Their entire
+section-indicator streams also agree. Another pair has the same observed
+history, H=467 and full period 1872, but different physical midpoint bits.
+These are exact finite information obstructions, not an asymptotic
+hardness result. Neither cycle is canonical. Keep these pairs as checks
+for learned or symbolic summaries; full-state and actual-provenance rules
+remain the useful next target. In particular, the larger root-compatible
+domain does not admit a head-only decoder even with erasure time supplied.
+
 The user suggests looking for additional invariants and embedding states
 in a structure with simpler dynamics. Both remain viable research themes.
 Look for a conserved quantity whose level sets aid counting, or coordinates

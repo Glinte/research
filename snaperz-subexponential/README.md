@@ -3,7 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [erodible event-selection theorem](erodible-event-obstruction.md)
+The latest [erodible head-observation certificates](head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
+refute a head-only clock or period decoder even on erodible inputs exactly
+in the sixteen-zero return section. At width 20, equal infinite histories
+in the first sixteen cells and equal erasure horizon coexist with clocks
+19 and 1 and periods 936 and 468. A second pair has equal full periods
+but different midpoint bits. These exact finite counterexamples also
+satisfy both root colors; they do not lie on the canonical root cycle.
+They are checks for proposed learned summaries, not a counting-time bound.
+
+The preceding [erodible event-selection theorem](erodible-event-obstruction.md)
 proves that a deterministic one-way first-deletion endpoint transducer
 needs at least `2^floor((n-10)/2)` states at every width n>=12, even with
 c=chi=eta=0 and deletion time promised to be one or two. Two fixed
