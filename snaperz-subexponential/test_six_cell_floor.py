@@ -7,6 +7,7 @@ from cubic_boolean_invariants import second_color
 from erasure_profiles import ProfileLimit
 from local_score_obstruction import good_pair, sector
 from scalar_counter import _advance
+from six_cell_certificate import construct
 from six_cell_floor import PATTERNS, SixCellFloorEngine, category, six_cell_color
 from snaperz import states, sweep
 from test_erasure_profiles import reference_profile
@@ -22,6 +23,15 @@ def native_prefix(word):
 
 
 class SixCellFloorTests(unittest.TestCase):
+    def test_independent_graph_and_honest_caps(self):
+        result = construct()
+        self.assertEqual(result['strongly_connected_vertices'], 114)
+        self.assertEqual(result['work']['scalar_sweeps'], 1405)
+        self.assertEqual(result['minimum_prefix_heights'], (0, 2, 3, 3, 5, 5))
+        for options in (dict(node_cap=1), dict(trial_cap=1)):
+            with self.assertRaises(RuntimeError):
+                construct(**options)
+
     def test_complete_abstract_closure_certificate(self):
         checks = 0
         self.assertEqual(len(PATTERNS), 114)
@@ -92,6 +102,10 @@ class SixCellFloorTests(unittest.TestCase):
             self.assertEqual(second_color(source), 1)
         self.assertTrue(six_cell_color(positive))
         self.assertFalse(six_cell_color(negative))
+        current = list(positive)
+        for t in range(1, 21):
+            _advance(current)
+            self.assertEqual(tuple(current) == positive, t == 20)
         source = positive + (1,1)
         for options in (dict(sweep_cap=0), dict(operation_cap=100), dict(record_cap=0)):
             engine = SixCellFloorEngine(**options)
