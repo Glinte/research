@@ -145,6 +145,23 @@ Snaperz count or fast finite-time evaluator follows. Close this uniform
 algebraic-model branch; separate-horizon constructions and irreversible
 or conditional iteration remain open and still need a cost advantage.
 
+The [polynomial-recurrence readout](recurrence-clock-certificates.md)
+extracts every finite step clock compatible with a supplied recurrence
+in polynomial time in its dense encoding and the horizon's bit length.
+It checks integer roots and transition equations without scanning the
+wait, and reports ambiguous or inconsistent certificates. This closes
+the readout problem, not the construction problem: a degree-one relation
+can simply contain an already known clock in its coefficient. The only
+input-derived control here is the previously known short root cone.
+For recurring root markers, polynomial coefficients cannot reduce the
+homogeneous recurrence order below p_n; sparse binary-encoded shifts
+have a different cost model. Eight tests and a
+[hashed audit](results/recurrence-clock-certificates.json) verify the
+readout and keep supplied hard clocks separate from input-derived ones.
+No new hard count or long-time reduction follows. Further work must
+construct the defining coefficients without first computing the clock;
+more fitted recurrences or readout refinements alone are insufficient.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

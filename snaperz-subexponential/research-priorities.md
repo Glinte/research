@@ -257,6 +257,35 @@ without solving the original wait first, and must show how its iteration
 or aggregate evaluation avoids orbit-scale work. More algebraic-model
 restrictions alone do not supply that missing mechanism.
 
+The [polynomial-recurrence attempt](recurrence-clock-certificates.md)
+now resolves a conditional alternative to uniform algebraic powering.
+If a permanent-step trace satisfies a supplied nonzero polynomial
+recurrence, its event time is either an unconstrained initial shift or
+one plus that shift plus an integer root of the first nonzero coefficient.
+Exact root isolation and bounded transition checks enumerate all
+compatible clocks in polynomial time in the dense encoding and log H.
+Ambiguity is retained rather than resolved by selecting the first root.
+
+The full pulse count can use this interface through the physical flag
+that becomes permanently zero at first retraction. A proved recurrence
+with a unique compatible finite clock would give T_n directly. However,
+every already known clock has a degree-one, order-one certificate. Thus
+small representation size is automatic, while a fast proved constructor
+is polynomial-time equivalent to computing the clock. The saved hard
+clocks in the audit are explicitly preencoded controls, not discoveries.
+The sole input-derived family is the old root-cone first event m-1.
+
+Close this readout subtask. Any useful continuation must derive a
+coefficient polynomial from a hard state without first observing its
+event, and prove that it selects the physical clock. A fitted all-one
+prefix gives no such evidence. Polynomial coefficients also cannot
+compress a recurring root marker below homogeneous order p_n, regardless
+of degree; this is an order bound, not a size bound on binary-encoded
+large shifts. Do not extend another recurrence obstruction catalogue or
+optimize the root isolator as the next counting step. The unresolved
+target remains a constructive long-return transformation or implicit
+elimination with an actual cost advantage.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

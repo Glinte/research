@@ -233,6 +233,26 @@ controls: their recurrences are built from their already known delays.
 They show that readout is cheap once the clock is in a coefficient;
 they provide no evidence of a cheap coefficient constructor.
 
+Reproduce the audit with:
+
+```sh
+python -m unittest test_recurrence_clocks
+python recurrence_clock_audit.py > results/recurrence-clock-certificates.json
+```
+
+Run these commands from this directory. The audit checks all nine source
+hashes of the prior stopped-clock artifact and all six of the prior
+period artifact before reusing their labels. Its only new Snaperz work
+is independent root-cone verification at widths 2--20: 190 sweeps and
+2470 local gates. Prior discovery, stopped, erasure, and period costs
+remain explicit, rather than being credited as free construction.
+
+For the preencoded width-69 delay 254160, extraction uses 273 interval
+visits, one integer-leaf check, one transition equation, and no scan of
+the all-one prefix. The supplied 61-digit control uses 665 interval
+visits and the same single boundary check. These are conditional readout
+operation counts only. They do not measure a physical clock constructor.
+
 Close the readout subtask here. The next useful recurrence result must
 derive a valid coefficient polynomial from a hard input without visiting
 the event first, and either isolate one compatible clock or supply a
