@@ -28,6 +28,14 @@ shortest return remains a sound lower bound. Earlier
 corresponding completion-count upper bound stays large; the new result
 constructs explicit false returns, including with only two hidden cells.
 
+The later [pair-marginal theorem](pair-marginal-obstruction.md) goes
+beyond prefixes: stationarity of every coordinate pair, including
+distant pairs, still admits incorrect occupation totals at infinitely
+many widths. Its counterexamples use only true canonical states and
+survive an exact canonical-domain restriction. It separately covers
+integer weights in {0,1,2} and fractional weights bounded by one;
+Boolean 0/1 constraints remain outside that extension.
+
 ## 1. The exact relaxation and its counting objective
 
 Let pi_k(x) be the first k occupancies of x in C_n. Form a directed graph

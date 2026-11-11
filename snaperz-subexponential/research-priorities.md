@@ -227,6 +227,33 @@ requires at least one vertex per canonical visit, or p_n/W vertices
 when each retained step represents at most W physical sweeps. Direct
 canonical-set counting and implicit arithmetic methods are not ruled out.
 
+The [pair-marginal theorem](pair-marginal-obstruction.md) extends the
+failure to observations spread across the entire sequence. For every
+n=16q+r, q>=1 and r in {0,1,2}, an eight-state canonical cube supplies
+an integer occupation measure of mass p_n-36 that satisfies stationarity
+of every unary and pair observable. Its weights are 0,1,2. A separately
+verified rational profile satisfies 0<=mu<=1 and has mass
+p_n-91544/287. Both are supported on the true canonical orbit, so better
+domain filtering cannot repair this particular relaxation. The integer
+profile also preserves terminal parity; at n=16q both profiles retain
+the exact terminal-one count. Rescaling the bounded profile gives
+strictly positive weights at most one, integer total p_n-316, and the
+correct terminal parity at all three remainders. Integral aggregate
+readouts and retaining positive mass on every canonical state therefore
+do not repair the fractional relaxation.
+
+The all-width proof repeats an independently evolving sixteen-cell
+block for a certified finite time interval. It is not a numerical
+extrapolation. The same cube excludes exact phase potentials that are
+sums of arbitrary pairwise functions, even with unlimited tables.
+Do not scale pairwise moment or pairwise additive-potential fits and
+assume they can supply an exact counter. A triple observation at cells
+(2,8,11) rejects these certificates, but that does not establish a
+useful third-order hierarchy. A new constructive mechanism needs
+higher-order compatibility with controlled construction and counting
+costs, or an exact Boolean set representation. Simultaneously imposing
+integrality and the bound mu<=1 remains outside the theorem.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof

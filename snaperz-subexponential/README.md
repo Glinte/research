@@ -100,6 +100,19 @@ true 439822. Finite history in an explicit positive-clock shortest-return
 graph must distinguish every canonical visit to be exact. Nonlocal
 static constraints and implicit arithmetic aggregation remain open.
 
+The [pair-marginal obstruction](pair-marginal-obstruction.md) now rules
+out a stronger aggregate relaxation using every pair of cells, including
+distant ones. At every width 16q, 16q+1, or 16q+2, false occupation weights
+supported entirely on canonical states satisfy all pairwise stationarity
+equations and give the root weight one. An integer certificate undercounts
+by 36; a fractional certificate with strictly positive weights at most
+one gives the integer undercount p_n-316. Both preserve terminal parity;
+at widths 16q both preserve the exact terminal-one total. An eight-state
+cube and a proved block identity supply the infinite-family result.
+This also excludes exact additive pairwise phase potentials. Boolean
+0/1 occupation constraints, higher-order interactions, and direct
+membership-set counting remain outside the theorem.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):

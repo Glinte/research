@@ -123,6 +123,15 @@ length n+p_(k+1)-(k+1). This undercounts for every sufficiently large n
 at each fixed k, and for infinitely many widths with k=n-2. Thus these
 local flow equations cannot replace an exact canonical predicate in (2).
 
+Even stationarity of all distant coordinate pairs is insufficient: the
+[pair-marginal certificate](pair-marginal-obstruction.md) gives false
+occupation measures supported on O_n itself at every width 16q,16q+1,
+or 16q+2. At widths 16q they preserve the exact terminal-one total while
+undercounting p_n. This is a failure of relaxed occupation weights, not
+of directly counting each member of an exactly represented set once.
+The bounded certificate is fractional; it does not exclude Boolean
+0/1 membership constraints or higher-order compatibility.
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact
