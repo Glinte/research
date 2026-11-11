@@ -11,6 +11,59 @@
       "leading_color_checks": 5250
     }
   },
+  "pulse_normalization": {
+    "amplitudes": [
+      1,
+      20
+    ],
+    "idle_lengths": [
+      1,
+      20
+    ],
+    "six_step_head_prefixes": [
+      [
+        1,
+        1,
+        3,
+        5
+      ],
+      [
+        2,
+        0,
+        2,
+        5
+      ],
+      [
+        1,
+        3,
+        0,
+        4
+      ],
+      [
+        4,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        3,
+        0
+      ]
+    ],
+    "all_prefixes_have_eta": 1,
+    "work": {
+      "normalizer_sweeps": 8800,
+      "normalizer_gates": 8800
+    }
+  },
   "family": {
     "receiver": [
       [
@@ -1556,13 +1609,15 @@
   },
   "discovery": "Prior exploratory maximum-weight transfers at periods one through eleven, unsuccessful extrapolated tail templates, and a canonical leading-prefix scan at widths 16,20,30,35,39,50 informed the result. That scan found no matches; the color proof supersedes it. These exploratory costs are excluded from the fresh checks.",
   "source_sha256": {
-    "delay_cell_families.py": "94805c0d4e79f968aec19b17dbd70999b5031751328a9684fbec945c6b791ae5",
-    "delay_cell_audit.py": "70edb690571c05894e80991a318dfb830b5a63f264528e7ff7a15cb0411ee8f9",
-    "test_delay_cell_families.py": "9a0eab7626a9ec6d1bdaeddda4e297185ef360834bb8d78a551540fdeef6f4e9",
-    "delay-cell-families.md": "a222d16d61a49809fc09767e1e34389eb7c84c87ecace7e14f557be26949693f",
+    "delay_cell_families.py": "b88085187c6d9fc09761374387322d77060967c4df18fdb7065060a26d9ba618",
+    "delay_cell_audit.py": "4e46d2ce16b768ef0c3088b8310f4230da5343f32c5c2ddf8cd06c81694f645e",
+    "test_delay_cell_families.py": "e7a0cb49fca9e024bd50be7726af56d80c62ee796c09b75dcf3a04849012d5f9",
+    "delay-cell-families.md": "6daded53c5c211f78c3d24b13c21d0048c9a55ec8b9dc4b1061e7e4879c730f5",
     "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
     "short_cycle_count.py": "382be8d36be91d9ee58c95ff2ea0d6e6dccae1144a719f7dba47d3dcdfd96c10",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
-    "bounded_three.py": "e1514df62450dbf0299346cb3a9709cc2edc6e0a2616a44c6d12df556eb559ae"
+    "bounded_three.py": "e1514df62450dbf0299346cb3a9709cc2edc6e0a2616a44c6d12df556eb559ae",
+    "cubic_boolean_invariants.py": "cdadbae3efbd1e48ecf95ed134208547c85a54af3c6fc18f46cea70851f19c2e",
+    "sector_cap_five_witnesses.py": "288b0c44028eafdd5fd44608d6de7ce50c4a00993ec66b64f50dc7ec3c2cf4b7"
   }
 }

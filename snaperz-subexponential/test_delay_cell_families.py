@@ -1,13 +1,31 @@
 import unittest
 
 from bounded_three import _chi
+from cubic_boolean_invariants import second_color
 from delay_cell_families import (CAPACITY_RECEIVER, DelayFamily,
                                 ReceiverBudgetExceeded, capacity_family,
-                                delay_value, input_flux)
+                                delay_value, input_flux, normalize_value)
+from sector_cap_five_witnesses import HEAD
 from scalar_counter import _advance
 
 
 class DelayCellTests(unittest.TestCase):
+    def test_pulse_normalization_and_six_step_head_exclusion(self):
+        for amplitude in range(1, 21):
+            for idle in range(1, 21):
+                period = amplitude+idle+1
+                dense = period-2
+                for phase in range(period):
+                    incoming = -amplitude if phase == 0 else int(phase <= amplitude)
+                    right = delay_value(dense, phase-1)
+                    pair = [normalize_value(amplitude, idle, phase)+incoming, right]
+                    _advance(pair)
+                    self.assertEqual(pair[0], normalize_value(amplitude, idle, phase+1))
+                    self.assertEqual(pair[1]-right, input_flux(dense, phase-1))
+        for phase, head in enumerate(HEAD):
+            prefix = head+(normalize_value(2, 3, phase-4),)
+            self.assertEqual(second_color(prefix), 1)
+
     def test_leading_delay_prefix_has_foreign_color(self):
         for amplitude in range(1, 101):
             period = amplitude+2

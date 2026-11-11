@@ -6,9 +6,11 @@ import json
 from pathlib import Path
 
 from bounded_three import _chi
+from cubic_boolean_invariants import second_color
 from delay_cell_families import (CAPACITY_RECEIVER, DelayFamily,
-                                capacity_family, delay_value, input_flux)
+                                capacity_family, delay_value, input_flux, normalize_value)
 from scalar_counter import _advance
+from sector_cap_five_witnesses import HEAD
 from short_cycle_count import transfer_graph
 
 
@@ -84,6 +86,24 @@ def family_audit():
                 construction_work=construction, reference_work=dict(work))
 
 
+def normalization_audit():
+    work = Counter()
+    for amplitude in range(1, 21):
+        for idle in range(1, 21):
+            period, dense = amplitude+idle+1, amplitude+idle-1
+            for phase in range(period):
+                incoming = -amplitude if phase == 0 else int(phase <= amplitude)
+                right = delay_value(dense, phase-1)
+                source = [normalize_value(amplitude, idle, phase)+incoming, right]
+                scalar_step(source, work, 'normalizer')
+                assert source[0] == normalize_value(amplitude, idle, phase+1)
+                assert source[1]-right == input_flux(dense, phase-1)
+    prefixes = [head+(normalize_value(2, 3, phase-4),) for phase, head in enumerate(HEAD)]
+    assert all(second_color(prefix) == 1 for prefix in prefixes)
+    return dict(amplitudes=[1, 20], idle_lengths=[1, 20],
+                six_step_head_prefixes=prefixes, all_prefixes_have_eta=1, work=dict(work))
+
+
 def observation_audit():
     construction, work, rows = Counter(), Counter(), []
     for amplitude in range(1, 13):
@@ -139,9 +159,9 @@ def main():
     sources = ('delay_cell_families.py', 'delay_cell_audit.py',
                'test_delay_cell_families.py', 'delay-cell-families.md',
                'scalar_counter.py', 'short_cycle_count.py', 'snaperz.py',
-               'bounded_three.py')
+               'bounded_three.py', 'cubic_boolean_invariants.py', 'sector_cap_five_witnesses.py')
     result = dict(scope='Exact delay-cell insertion and a finite counterexample to square silent capacity; complete constructed cycles are noncanonical',
-                  local_identity=local_identity(), family=family_audit(),
+                  local_identity=local_identity(), pulse_normalization=normalization_audit(), family=family_audit(),
                   terminal_observations=observation_audit(),
                   discovery_reproduction=discovery_reproduction(),
                   discovery='Prior exploratory maximum-weight transfers at periods one through eleven, unsuccessful extrapolated tail templates, and a canonical leading-prefix scan at widths 16,20,30,35,39,50 informed the result. That scan found no matches; the color proof supersedes it. These exploratory costs are excluded from the fresh checks.',

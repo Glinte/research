@@ -28,6 +28,20 @@ def delay_value(amplitude, time):
     return amplitude if phase == 0 else (0 if phase == 1 else amplitude+1)
 
 
+def normalize_value(amplitude, idle, time):
+    """Cell profile taking (-d,1^d,0^idle) to a delayed dense pulse."""
+    amplitude_period(amplitude)
+    if type(idle) is not int or idle < 1:
+        raise ValueError('a positive integer idle-run length is required')
+    period = amplitude+idle+1
+    phase = time % period
+    if phase == 0:
+        return amplitude
+    if phase == 1:
+        return 0
+    return period-1 if phase <= amplitude+1 else period+amplitude-phase
+
+
 class ReceiverBudgetExceeded(RuntimeError):
     pass
 

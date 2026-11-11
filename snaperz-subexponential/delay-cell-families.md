@@ -147,7 +147,7 @@ That search is a discovery method, not part of the insertion theorem's
 constructor or a new subexponential transfer algorithm.
 
 The implementation is [delay_cell_families.py](delay_cell_families.py),
-with [seven tests](test_delay_cell_families.py). They check the local
+with [eight tests](test_delay_cell_families.py). They check the local
 identity, full literal family cycles, the capacity counterexample,
 arbitrary-time coordinates at enormous width, nonsilent receiver
 observations, and invalid inputs or exhausted construction budgets.
@@ -178,7 +178,40 @@ for the intended interval without replaying it. Enlarging this complete
 receiver catalogue, or placing this head at the canonical left boundary,
 cannot supply that application. The main counting objective remains open.
 
-## 5. Reproducible verification
+## 5. Pulse normalization, and the six-step head test
+
+The delay identity extends to a pulse with a longer idle run. Let d>=1,
+q>=1, P=d+q+1 and supply input (-d,1^d,0^q), requiring head d at phase
+zero. A single cell can have the profile
+
+    x(0)=d, x(1)=0,
+    x(t)=P-1                 for 2<=t<=d+1,
+    x(t)=P+d-t               for d+2<=t<=P-1.             (5)
+
+Its outgoing flux is (0,-(P-2),1^(P-2)), with the only next-head
+requirement P-2 at phase one. This is the standard dense delay frontier
+of amplitude P-2 shifted by one tick. At phase zero the cell clears;
+at phase one it pulls P-2; while the unit inputs continue its occupancy
+stays P-1; during the idle run it decreases by one per tick, returning
+to d. These cases prove the local identity. The q=1 case is the earlier
+delay cell. Extra requirements imposed by an upstream physical prefix
+must still be checked.
+
+This covers the six-step input of the earlier native cap-five head:
+after rotating its drain to phase zero, the input is (-2,1,1,0,0,0).
+The normalizer profile is (2,0,5,5,4,3). Placing it after the displayed
+three-cell head would give these leading four-cell phases:
+
+    1135, 2025, 1304, 4003, 3102, 2130.
+
+Every one has the known invariant eta=1, whereas the canonical root has
+eta=0; see the [four-cell formula](cubic-boolean-invariants.md#2-the-uniform-conserved-bit).
+Thus this particular head replacement cannot put the delay mechanism
+at the canonical left boundary, even for a finite interval. This is a
+second concrete application check using existing invariants, not a new
+filter search or an exclusion of arbitrary internal pulse regions.
+
+## 6. Reproducible verification
 
 ```sh
 python -m unittest test_delay_cell_families test_terminal_cap_blocks -v
@@ -195,3 +228,5 @@ maximum-weight transfer certificate at period nine and width thirteen.
 That transfer has 4,055 frontiers and 4,647 weighted edges. Its search
 cost is separate from the nine-sweep, 63-gate receiver constructor;
 the counters do not claim to instrument failed temporal-walk branches.
+The pulse-normalization extension checks 8,800 local phases and all six
+four-cell invariant exclusions independently of any long source orbit.
