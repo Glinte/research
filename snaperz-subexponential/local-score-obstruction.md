@@ -148,6 +148,14 @@ countable score features, followed by exact clock elimination. Raw sums
 of sublinear-scope occupancy or prefix-mass features cannot satisfy the
 current robust certificate on all widths.
 
+The complementary [invariant-score counter](invariant-score-counting.md)
+keeps exact invariance and root normalization, drops Booleanity, and
+floors second moments when J<1. The cube also excludes sublinear local
+interaction order there. Normalization gives the stronger bound
+J>=2^r/(sum_(j<=k) binom(r,j))-1, which grows as 2^(n/2-o(n)) when
+k=o(n). This uses the fixed value at the canonical vertex; it is not
+an unsupported transfer of the earlier Booleanity budget.
+
 ## 5. Reproduction
 
 [local_score_obstruction.py](local_score_obstruction.py) constructs the

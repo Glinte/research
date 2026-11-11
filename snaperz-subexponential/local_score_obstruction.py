@@ -82,6 +82,22 @@ def minimum_allowed_order(width, fixed_pairs=2):
     raise AssertionError('full degree must have zero residual')
 
 
+def normalized_clock_obstruction(width, degree, fixed_pairs=2):
+    """Clock lower bound when the score is invariant and equals one at R.
+
+The strict J<1 certificate fails even at equality in this lower bound.
+"""
+    dimension = _cube_dimension(width, fixed_pairs)
+    degree = _degree(degree)
+    characters = sum(comb(dimension, j) for j in range(min(degree, dimension)+1))
+    floor = Fraction(1 << dimension, characters)-1
+    return {'width': width, 'fixed_pairs': fixed_pairs, 'cube_dimension': dimension,
+            'interaction_order': degree, 'available_characters': characters,
+            'clock_residual_floor': floor, 'clock_budget_strict': 1,
+            'excludes_invariant_score_certificate': floor >= 1,
+            'orbit_sweeps': 0}
+
+
 def projected_cube_score(bits, degree):
     """Orthogonal degree truncation of delta_0, evaluated by Hamming weight."""
     bits = _bits(bits)

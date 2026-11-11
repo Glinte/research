@@ -1,0 +1,149 @@
+# Exact invariant scores permit quadratic synthesis and squared readouts
+
+The approximate score-and-clock route has a useful complementary case:
+retain exact score invariance and root normalization, while allowing
+non-Boolean scores and a positive clock residual. Then **second moments
+and flooring give exact counts**, and synthesis in any supplied rational
+linear feature families is entirely quadratic. No general real-feasibility
+solver or small number of score parameters is required in this interface.
+
+This is a conditional constructive route. A uniformly cheap feature family
+passing the certificate at every width is still unknown.
+
+## 1. A one-sided count certificate
+
+Let A permute a finite domain, let R be its distinguished root, and let
+f be the indicator of the root cycle. Suppose real functions s,h satisfy
+
+    s(Ax)=s(x) for every x,       s(R)=1.
+
+Write
+
+    J=sum_(x!=R) (h(Ax)-h(x)-s(x))^2.
+
+Then
+
+    0 <= sum_x s(x)^2 - sum_x f(x) <= J.                (1)
+
+For every observable w taking values zero or one, also
+
+    0 <= sum_x w(x)s(x)^2 - sum_x w(x)f(x) <= J.        (2)
+
+**Proof.** On the canonical cycle, s=1. On a foreign cycle C of length
+ell, s has a constant value a_C. The h differences telescope, so its
+residuals have sum -ell*a_C. Cauchy--Schwarz gives
+
+    J_C >= ell*a_C^2.
+
+Summing over all foreign cycles bounds their total squared score by J.
+The canonical cycle has no score error, and its contribution to J is
+nonnegative. Equations (1)-(2) follow, including their lower bounds.
+
+Consequently **J<1 suffices** for
+
+    p_n = floor(sum_(x in C_n) s(x)^2),
+    v_n = floor(sum_(x in C_n) x_last*s(x)^2).           (3)
+
+Terminal parity gives the physical pulse count as before. The theorem
+allows signed scores, foreign fixed points, and positive clock error.
+It applies at n=1 as well. Flooring is justified by the one-sided
+overestimate, not by nearest-integer rounding. At J=1, this certificate
+is inconclusive; a foreign fixed point with score one gives a counterexample.
+
+Membership itself is also exact: s(x)=1 holds precisely on the canonical
+cycle, since a foreign value with magnitude at least one would force
+J>=1. On Snaperz, foreign cycles have length at least two, so their score
+magnitude is less than 1/sqrt(2). Neither membership testing nor (3)
+requires a Boolean score or a fourth moment.
+
+## 2. Only second moments are needed
+
+Compile
+
+    I=sum (sA-s)^2,      r=s(R),
+    Q=sum s^2,          V=sum x_last*s^2,
+    J=sum_(x!=R) (hA-h-s)^2.
+
+The mixed moment and sweep-correlation identity from the
+[robust compiler](robust-root-isolation.md#5-the-losses-compile-without-discovering-an-orbit)
+evaluates J, including removal of the root residual. The score moments
+needed here have degree only two. A dense arithmetic bound for d-state
+and e-state weighted automata is O(n^2(d^4+e^4+d^2 e^2)), with polynomial
+rational coefficient-bit cost in n and the supplied encoding.
+
+The exact sufficient conditions are I=0, r=1, J<1. A failed sufficient
+condition does not prove that the threshold score is noncanonical or
+that every other counting certificate fails.
+
+## 3. Joint score and clock synthesis is rational linear algebra
+
+Take supplied rational affine feature families
+
+    s_theta=phi_0+sum_i theta_i phi_i,
+    h_eta=psi_0+sum_j eta_j psi_j.
+
+Both
+
+    F(theta,eta)=I(theta)+(r(theta)-1)^2
+
+and J(theta,eta) are positive semidefinite quadratic polynomials. Every
+coefficient is obtained by the second-moment compiler, without a list of
+the domain states or a canonical orbit.
+
+First minimize F by rational normal equations. If its minimum is
+positive, the entire family fails exact invariance and normalization.
+If its minimum is zero, its complete zero set is an affine space
+
+    z=z_0+N u,       z=(theta,eta),                     (4)
+
+where N spans the kernel of F's Gram matrix. Minimize the quadratic
+J(z_0+N u) by another rational normal-equation solve. Its exact minimum
+is attained. If it is below one, reconstruct the two rational models,
+independently recompile all losses, and use (3). Otherwise no pair in
+the supplied families satisfies this certificate.
+
+Let S include all feature automata, affine offsets, and rational
+encodings. Direct sums, polynomial coefficient expansion, both rational
+eliminations, and re-verification have total bit cost poly(n,S). Therefore
+a uniformly constructed exp(o(n))-size family containing a feasible
+pair suffices for a fully constructive subexponential counter. There is
+no separate q=o(n) score-parameter requirement and no unimplemented
+nonlinear feasibility step in this route. The missing obligation is the
+uniform feasible-family construction.
+
+This does not supersede the fully approximate certificate: exact
+invariance can be a stronger representation demand. The two routes have
+different assumptions and should be compared on actual feature families.
+
+## 4. Local additive score features still cannot work uniformly
+
+The [erodible cube obstruction](local-score-obstruction.md) gives a
+stronger lower bound here because invariance and normalization force
+the score to equal one at the unique canonical cube vertex.
+
+At width n=2m>=6, put r=m-2 and
+
+    L(r,k)=sum_(j=0)^min(k,r) binom(r,j).
+
+A score formed from arbitrary sums of functions of at most k augmented
+cells restricts to a degree-k polynomial on the cube. Its Fourier
+coefficients obey sum_T hat_s(T)=s(0)=1 and have at most L(r,k) allowed
+positions. Cauchy--Schwarz and orthogonality give
+
+    sum_b s(b)^2 >= 2^r/L(r,k).
+
+Only b=0 is canonical, so the clock inequality in section 1 implies
+
+    J >= 2^r/L(r,k)-1.                                 (5)
+
+Thus J<1 requires L(r,k)>2^(r-1), hence k>=ceil(r/2).
+For k=o(n), (5) is 2^(n/2-o(n)), independent of the number of score
+features, their coefficients, or the clock architecture. The witness
+states are all erodible with the known prefix colors zero. This excludes
+the entire sublinear-interaction score class from this new quadratic
+certificate, without assuming exponential growth of p_n.
+
+Global automaton features, products of local tests, and arbitrary
+nonlinear decoders are outside this exclusion. The small global sector
+feature is an explicit example escaping the cube restriction; it still
+accepts foreign cycles in general.
