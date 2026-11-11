@@ -1,7 +1,8 @@
-"""Close the delayed height-three collision into an exact height-four cycle.
+"""Exact full-phase queries for a known two-packet cycle in height coordinates.
 
 All eight stages have fixed local certificates, including primitive-period
-minimality.  The source is the noncanonical H_k of height_three_collision.
+minimality. H_k is A^-1 PacketState(3*k, 1, (1, 0)); its period was already
+proved by the packet-return theorem. See wave-packet-identification.md.
 """
 
 from height_three_collision import (HeightQuery, U, V, W, _check, _graph,
@@ -75,6 +76,18 @@ def advance(k, phase, duration):
     return dict(endpoint=query(k, phase + duration), elapsed=duration,
                 primitive_period=primitive_period(k), terminal_one_visits=0,
                 terminal_parity=0, source_sweeps=0)
+
+
+def packet_query(background_width, time):
+    """Ordinary forward phase of PacketState(b, 1, (1, 0)), for 3 | b.
+
+    This adapter gives the existing packet source direct arbitrary-time
+    coordinate access. Other background residues are not implemented here.
+    """
+    if (type(background_width) is not int or background_width < 6
+            or background_width % 3 or type(time) is not int):
+        raise ValueError('background divisible by three, at least six, and integer time required')
+    return query(background_width // 3, -time - 1)
 
 
 def stage_graphs():

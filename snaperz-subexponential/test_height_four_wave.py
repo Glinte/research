@@ -6,8 +6,10 @@ from arithmetic_return_family import inverse_sweep
 from bounded_four_wave import wave_state
 from height_three_collision import (build_certificate as exit_certificate, first_exit,
                                     query as exit_query, _verify_cones, transport_graph)
-from height_four_wave import advance, build_certificate, primitive_period, query
+from height_four_wave import advance, build_certificate, packet_query, primitive_period, query
+from packet_return_counter import count_packet_cycle
 from snaperz import sweep
+from wave_suffix_return import PacketState
 
 
 class HeightFourWaveTests(unittest.TestCase):
@@ -77,6 +79,28 @@ class HeightFourWaveTests(unittest.TestCase):
         self.assertEqual(answer['endpoint'], query(k, 19+10**1000+29))
         self.assertEqual(answer['terminal_one_visits'], 0)
         self.assertEqual(answer['source_sweeps'], 0)
+
+    def test_packet_identification_and_variable_height_extension(self):
+        for k in range(2, 31):
+            packet = PacketState(3*k, 1, (1, 0))
+            self.assertEqual(sweep(query(k, 0).materialize()), packet.materialize())
+            self.assertEqual(packet_query(3*k, 0).materialize(), packet.materialize())
+            old = count_packet_cycle(packet)
+            self.assertEqual(old['status'], 'complete')
+            self.assertEqual(old['returns'], 2)
+            self.assertEqual(old['period'], primitive_period(k))
+            x = packet.materialize()
+            for t in range(20):
+                self.assertEqual(packet_query(3*k, t).materialize(), x)
+                x = sweep(x)
+            for extra in range(7):
+                original = query(k, 0).materialize()
+                raised = (original[0]+extra,) + original[1:] + (0,)*extra
+                target = PacketState(3*k, extra+1, (1,) + (0,)*(extra+1))
+                self.assertEqual(sweep(raised), target.materialize())
+        for b in (0, 3, 4, 7, True):
+            with self.assertRaises(ValueError):
+                packet_query(b, 0)
 
     def test_minimal_parameter_and_input_validation(self):
         self.assertEqual(primitive_period(2), 27)

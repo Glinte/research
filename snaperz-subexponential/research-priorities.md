@@ -32,15 +32,18 @@ when canonical mass and width both equal n. A renewed prefix project
 needs a growing canonical family, exact clocks and parity, and a bound
 on the construction and composition costs as width grows.
 
-**Completed constructive wave detour:** the
-[height-four cycle](height-four-wave-cycle.md) closes a delayed collision
-through eight uniform repeated-block identities. For every k>=2, width
+**Wave detour, with an identification correction:** the
+[height-four certificate](height-four-wave-cycle.md) rederives an existing
+two-packet cycle through eight uniform repeated-block identities. The
+[one-sweep bridge](wave-packet-identification.md) proves it is precisely
+A^-1 PacketState(3k,1,(1,0)); the period and return closure were already
+known. Do not count this as a new cycle family. For every k>=2, width
 N=3k+2, the source height word (322)^(k-1)32110 has primitive period
 18k-9=6N-21. It stays below height five and is terminal-zero throughout.
 Period and arbitrary-time coordinate queries use polynomial bit work
 in the binary width and clock lengths, without materializing the orbit.
 The finite local proof includes all collision endpoints and a unique
-head marker proving primitive minimality. Five tests and the audit check
+head marker proving primitive minimality. Six tests and the audit check
 63 complete cycles, 3,104 phases, and three huge binary controls.
 
 The same source differs in one height from the earlier silent wave and
@@ -48,12 +51,14 @@ first reaches height four at 6k-1. Hence there is no constant survival
 horizon, and no finite exact preimage-language stabilization, for
 height three. Stop the proposed graph-closure extension at that height;
 larger depth caps cannot make that method close. The eight arithmetic
-identities are the positive result to retain. They show an exact long
-computation continuing through changed boundaries and returning, with
-construction costs included. Canonical relevance is still missing:
-chi=1 excludes these full sources from the canonical orbit. Further
-work needs a corresponding closed sequence on actual canonical return
-inputs, rather than a larger low-height catalogue. The active counting
+identities give an independent full-phase implementation of the earlier
+packet mechanism. Adding r units at the head and r zeros also yields
+the old PacketState(3k,r+1,(1,0^(r+1))) after one sweep. This entire
+variable-height extension has chi=1 and cannot be canonical. Its old
+counter applies when r<=3k-4; that bound must not be extended silently.
+Stop the amplitude/residue catalogue here. Further work needs a closed
+sequence on actual canonical return inputs or a demonstrated cost-bearing
+auxiliary family outside the solved packet model. The active counting
 objective remains unachieved.
 
 **Completed test of an external orbit algorithm:** the exact sweep

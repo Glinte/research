@@ -1,5 +1,12 @@
 # Closing the wave collision: an exact cycle at growing width
 
+**Identification correction:** this is a phase of the existing
+[two-packet cycle](wave-packet-identification.md), with background width
+3k. Its period and closed return dynamics were already proved. The
+construction below is an independent local certificate and explicit
+arbitrary-phase implementation; it does not establish a new period
+family. The initial report did not identify this overlap.
+
 The [delayed height-three collision](height-three-delayed-exit.md) closes
 after three further traversals and two boundary interactions. For every
 k>=2, the height word
@@ -15,10 +22,9 @@ coordinate work in N.
 
 These waves interact across the interior: H_k has strictly positive
 height before its last coordinate, so its occupancy word has no proper
-balanced cut for an independent Catalan product. The family supplies a
-complete positive example
-of composing exact growing-width transformations through changes in
-their boundary states. The family has chi=1 and is therefore noncanonical.
+balanced cut for an independent Catalan product. This representation
+reexpresses the earlier packet interactions as eight local height-word
+identities. The family has chi=1 and is therefore noncanonical.
 There is no subexponential canonical counting result or claim that all
 height-four trajectories have this form.
 
@@ -130,11 +136,11 @@ of the height-three survivor language: the present cycles eventually
 exceed height three. Their subsequent return does not invalidate that
 first-exit obstruction.
 
-The constructive lesson is narrower and useful: a long excursion need
-not return to the same background after its first interaction. Here
-eight identities form a closed sequence, and their repetition counts
-can all be computed arithmetically. This is a proved example of the
-broader transformation strategy requested for canonical computations.
+The eight identities form a closed sequence, and their repetition counts
+can all be computed arithmetically. This is a second certificate of the
+existing packet mechanism, with a full-phase query implementation.
+It should not be counted as another independently discovered solvable
+interaction class.
 
 The canonical bridge remains missing. The source's first occupancies
 are (4,0,1), which give the invariant chi=1, while R_N has chi=0.
@@ -145,10 +151,11 @@ catalogue solely because this family is solvable.
 
 ## 5. Independent verification
 
-Five tests check the fixed certificates, a corrupted certificate,
+Six tests check the fixed certificates, a corrupted certificate,
 every phase of complete cycles for k=2,...,24, the one-coordinate
 difference from the old wave, both sweep directions, and huge binary
-width/time queries. The primitive-period and first-exit claims are
+width/time queries. They also check the packet phase bridge and its
+variable-height extension. The primitive-period and first-exit claims are
 independently checked against inverse occupancy gates.
 
 The [audit](results/height-four-wave-cycle.json) replays all 63 complete
@@ -160,7 +167,9 @@ local-cone ledger. Three binary controls use widths up to 3,324 bits
 and times of 6,644 bits, with zero source sweeps. Their checks cover
 stage boundaries and local transition consistency, not an impossible
 literal replay of the huge periods. The all-width certificates establish
-those periods. Seven proof/code hashes accompany the saved report.
+those periods. The audit additionally checks 436 variable-height
+one-step bridges and all 63 period values against the earlier packet
+counter. Eleven proof/code hashes accompany the saved report.
 
 ```sh
 python -m unittest test_height_four_wave -v

@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 
 from height_three_collision import build_certificate as exit_certificate, first_exit
-from height_four_wave import build_certificate, primitive_period, query
+from height_four_wave import build_certificate, packet_query, primitive_period, query
+from packet_return_counter import count_packet_cycle
+from wave_suffix_return import PacketState
 
 
 def inverse_gates(x, work):
@@ -22,6 +24,19 @@ def inverse_gates(x, work):
                 out[i+1] -= 1
     work['reference_sweeps'] += 1
     work['reference_gates'] += len(out)-1
+    return tuple(out)
+
+
+def forward_gates(x, work):
+    out = list(x)
+    for i in range(len(out)-1):
+        if out[i] == 1:
+            out[i], out[i+1] = out[i+1]+1, 0
+        elif out[i] > 1:
+            out[i] -= 1
+            out[i+1] += 1
+    work['forward_bridge_sweeps'] += 1
+    work['forward_bridge_gates'] += len(out)-1
     return tuple(out)
 
 
@@ -59,6 +74,22 @@ def main():
         controls.append(dict(k=k, width=len(x), primitive_period=t,
                              first_height_four=exit_time, initial_markers=len(marked)))
 
+    bridge, old_tail_work = Counter(), Counter()
+    for k in range(2, 65):
+        initial = query(k, 0).materialize(query_work)
+        packet = PacketState(3*k, 1, (1, 0))
+        assert packet_query(3*k, 0).materialize(query_work) == packet.materialize()
+        old = count_packet_cycle(packet)
+        assert old['status'] == 'complete' and old['returns'] == 2
+        assert old['period'] == primitive_period(k) and old['terminal_visits'] == 0
+        old_tail_work.update(old['tail_work'])
+        bridge['existing_period_controls'] += 1
+        for extra in range(min(6, 3*k-4)+1):
+            raised = (initial[0]+extra,) + initial[1:] + (0,)*extra
+            target = PacketState(3*k, extra+1, (1,)+(0,)*(extra+1))
+            assert forward_gates(raised, bridge) == target.materialize()
+            bridge['raised_source_controls'] += 1
+
     binary = []
     for k in (10**20+3, 2**1000+37, 10**1000+19):
         n, p = 3*k+2, primitive_period(k)
@@ -82,10 +113,12 @@ def main():
     names = ('height_three_collision.py', 'height_four_wave.py',
              'height_four_wave_audit.py', 'test_height_four_wave.py',
              'height_two_certificate.py', 'height-three-delayed-exit.md',
-             'height-four-wave-cycle.md')
+             'height-four-wave-cycle.md', 'wave-packet-identification.md',
+             'packet_return_counter.py', 'wave_suffix_return.py', 'bounded_three.py')
     report = dict(scope='noncanonical interacting waves; canonical counting remains open',
                   certificates=certificates, controls=controls, reference_work=dict(work),
                   materialized_query_work=dict(query_work), binary_controls=binary,
+                  packet_identification=dict(bridge=bridge, old_tail_work=old_tail_work),
                   reference_sha256=digest.hexdigest(),
                   discovery_scope='Prior bounded probes are exploratory, not the local proof. '
                   'They included height-three censuses through width 13, an 18-depth graph '
@@ -97,6 +130,7 @@ def main():
     path.write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(dict(result=str(path), complete_cycles=len(controls),
                           reference_work=dict(work), binary_controls=len(binary),
+                          packet_identification=dict(bridge),
                           source_hashes=len(names))))
 
 

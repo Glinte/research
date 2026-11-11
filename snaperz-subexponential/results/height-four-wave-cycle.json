@@ -596,10 +596,10 @@
     "phase_controls": 3104
   },
   "materialized_query_work": {
-    "height_queries": 379715,
-    "base_coordinates": 1576753,
-    "occupancy_coordinates": 379715,
-    "local_height_updates": 1856047
+    "height_queries": 392441,
+    "base_coordinates": 1614931,
+    "occupancy_coordinates": 392441,
+    "local_height_updates": 1881499
   },
   "binary_controls": [
     {
@@ -636,15 +636,34 @@
       "source_sweeps": 0
     }
   ],
+  "packet_identification": {
+    "bridge": {
+      "existing_period_controls": 63,
+      "forward_bridge_sweeps": 436,
+      "forward_bridge_gates": 45361,
+      "raised_source_controls": 436
+    },
+    "old_tail_work": {
+      "queries": 441,
+      "sweeps": 441,
+      "gates": 315,
+      "recorded_states": 441,
+      "peak_saved_states": 63
+    }
+  },
   "reference_sha256": "a2d3cd660d92d83096574b3d6b16ca1d0a8388a9646720e1ac5bd7c6eb63cadc",
   "discovery_scope": "Prior bounded probes are exploratory, not the local proof. They included height-three censuses through width 13, an 18-depth graph probe, and single-defect tests through width 50. The work totals here cover this reproducible audit, not those earlier exploratory runs.",
   "source_sha256": {
     "height_three_collision.py": "f8e70f4a12153c3acdc7525beb97ac9b7ca668682e861992252259ad75635ff1",
-    "height_four_wave.py": "28355be29ec377b2373324caa44886d0c19eaa8047b30e7dda3745485cdf41b3",
-    "height_four_wave_audit.py": "cc355726448c81a709122374685b4747fe453f987a5499c2f16c39722a733441",
-    "test_height_four_wave.py": "a58647967604e0e0c66994cf48ec193f2ba303c039c27d7e484630efb5783730",
+    "height_four_wave.py": "0e94a4c824e0fe679f6123e89f077120f2db9b641fcbe7e3039f6510a9943eff",
+    "height_four_wave_audit.py": "e46dabc1e62d440b88764e3f89768d08854900bd26848e920b96e151b9a5fcdc",
+    "test_height_four_wave.py": "48de6e516dfa6cdc94de5af0af51013ca238ca5f5007616c79d62d6149745b3d",
     "height_two_certificate.py": "41da0229bd813f2ad943372b0176cceb9193d6d6e642cd00c873151dbff475d0",
     "height-three-delayed-exit.md": "7cb861e2a8c6ee87e14e7a2e89939eda46696175c85b6f830a101c01a0fcc807",
-    "height-four-wave-cycle.md": "fd586cfa7e9af94f2781231c46611c54482fec2938672caffea119bd5a478c0f"
+    "height-four-wave-cycle.md": "45fd989d81e22b45f34f6865b1b68b64a17cfa0f927aee808680aa789db9e1dd",
+    "wave-packet-identification.md": "448018c07d21f00b8710579738c63bec981a06c4f43932e82d54d80564d200aa",
+    "packet_return_counter.py": "465718cc7c099cbcba795ad060d0d499ead24a3da1f39fc6acbae7e9ffb17cdf",
+    "wave_suffix_return.py": "91589b9dff8fce1c292a6684271d84c2c0a47a9c1fa966c52b73a1f457cfb224",
+    "bounded_three.py": "e1514df62450dbf0299346cb3a9709cc2edc6e0a2616a44c6d12df556eb559ae"
   }
 }
