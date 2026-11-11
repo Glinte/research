@@ -1,9 +1,10 @@
 """Construct the least invariant consecutive-window domain containing R_n.
 
-No orbit is supplied or enumerated. Counts are unconditional upper bounds
-on canonical counts, and are exact under the window-representability
-promise explained in window-support-constructor.md. Completion of the
-abstract fixed point alone does not certify that promise.
+No precomputed orbit is supplied. Complete fixed-point counts are upper
+bounds on canonical counts, and are exact under the window-representability
+promise explained in window-support-constructor.md. Intermediate domains
+need not contain the full orbit. At full window width, a relation table
+itself stores the orbit. Completion alone does not certify the promise.
 """
 
 from collections import defaultdict
@@ -125,15 +126,19 @@ def root_tables(width, window):
     return [{root[i:i+window]} for i in range(width-window+1)]
 
 
-def invariant_closure(width, window, edge_cap=None, round_cap=None):
+def invariant_closure(width, window, edge_cap=None, round_cap=None, stop_above=None):
     """Construct the least invariant window domain, not necessarily O_n.
 
     A cap returns status 'incomplete'. A complete result counts an invariant
     root-containing domain and does not assert canonical membership.
+    If stop_above is exceeded, the current domain already proves that the
+    least invariant window domain is larger than that supplied threshold.
     """
     tables = root_tables(width, window)
     if round_cap is not None and (type(round_cap) is not int or round_cap < 1):
         raise ValueError('positive round cap required')
+    if stop_above is not None and (type(stop_above) is not int or stop_above < 1):
+        raise ValueError('positive domain-size threshold required')
     rounds, total_edges, total_nodes = [], 0, 0
     while round_cap is None or len(rounds) < round_cap:
         remaining = None if edge_cap is None else edge_cap-total_edges
@@ -154,6 +159,12 @@ def invariant_closure(width, window, edge_cap=None, round_cap=None):
                        'input_terminal_states': projection['terminal_states'],
                        'table_entries': sum(map(len, tables)), 'new_entries': new_entries,
                        'dag_nodes': projection['dag_nodes'], 'dag_edges': projection['dag_edges']})
+        if stop_above is not None and projection['states'] > stop_above:
+            return {'status': 'domain_threshold', 'width': width, 'window': window,
+                    'states': projection['states'], 'threshold': stop_above,
+                    'rounds': rounds, 'total_dag_nodes': total_nodes,
+                    'total_dag_edges': total_edges,
+                    'domain_is_closed': new_entries == 0}
         if new_entries == 0:
             return {'status': 'complete', 'width': width, 'window': window,
                     'states': projection['states'], 'terminal_states': projection['terminal_states'],

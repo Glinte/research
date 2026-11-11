@@ -78,6 +78,13 @@ class WindowSupportTests(unittest.TestCase):
         with self.assertRaises(ProjectionLimit):
             sweep_projection(8, 2, root_tables(8, 2), edge_cap=5)
 
+    def test_threshold_can_disprove_a_size_bound_before_closure(self):
+        result = invariant_closure(8, 1, stop_above=30)
+        self.assertEqual(result['status'], 'domain_threshold')
+        self.assertGreater(result['states'], 30)
+        self.assertFalse(result['domain_is_closed'])
+        self.assertLess(len(result['rounds']), len(invariant_closure(8, 1)['rounds']))
+
 
 if __name__ == '__main__':
     unittest.main()
