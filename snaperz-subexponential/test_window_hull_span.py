@@ -3,6 +3,8 @@ import unittest
 
 from snaperz import states, sweep
 from window_hull_span import Hull, HullLimit, minimum_span
+from window_hull_span_audit import streaming_erasure
+from eroding_prefix import ErasureClassifier
 
 
 class WindowHullTests(unittest.TestCase):
@@ -42,6 +44,14 @@ class WindowHullTests(unittest.TestCase):
         positive = (256,)+(0,)*255
         result = Hull([positive], 256).count()
         self.assertEqual((result['states'], result['terminal_states']), (1, 0))
+
+    def test_constant_space_erasure_matches_full_graph_classifier(self):
+        classifier = ErasureClassifier()
+        for n in range(1, 8):
+            for x in states(n):
+                result = streaming_erasure(x, 2000)
+                self.assertEqual((result['core'], result['time_to_empty']), classifier.classify(x))
+        self.assertEqual(streaming_erasure((3,0,0), 1)['status'], 'cap')
 
     def test_caps_and_invalid_inputs_do_not_claim_exactness(self):
         with self.assertRaises(HullLimit):

@@ -1,0 +1,6385 @@
+{
+  "profiles": [
+    {
+      "width": 1,
+      "positive_states": 1,
+      "minimum_span": 1,
+      "profiles": {
+        "1": {
+          "states": 1,
+          "terminal_states": 1,
+          "dag_nodes": 1,
+          "peak_layer_nodes": 1,
+          "work": {
+            "validated_cells": 1,
+            "projection_rows": 1,
+            "transition_trials": 0
+          },
+          "work_units": 2
+        }
+      },
+      "witness": null,
+      "witness_work": {},
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "reference_terminal_states": 1,
+      "reference_sweeps": 1,
+      "reference_gates": 0,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 2,
+      "positive_states": 2,
+      "minimum_span": 1,
+      "profiles": {
+        "1": {
+          "states": 2,
+          "terminal_states": 1,
+          "dag_nodes": 3,
+          "peak_layer_nodes": 2,
+          "work": {
+            "validated_cells": 4,
+            "projection_rows": 4,
+            "transition_trials": 4
+          },
+          "work_units": 12
+        }
+      },
+      "witness": null,
+      "witness_work": {},
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "d2f19a5141079961c7cf43d0f96a210ff1bb39b42bac40086d68d7145ce583ab",
+      "reference_terminal_states": 1,
+      "reference_sweeps": 2,
+      "reference_gates": 2,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 3,
+      "positive_states": 5,
+      "minimum_span": 1,
+      "profiles": {
+        "2": {
+          "states": 5,
+          "terminal_states": 2,
+          "dag_nodes": 7,
+          "peak_layer_nodes": 5,
+          "work": {
+            "validated_cells": 15,
+            "projection_rows": 10,
+            "transition_trials": 9
+          },
+          "work_units": 34
+        },
+        "1": {
+          "states": 5,
+          "terminal_states": 2,
+          "dag_nodes": 6,
+          "peak_layer_nodes": 3,
+          "work": {
+            "validated_cells": 15,
+            "projection_rows": 15,
+            "transition_trials": 13
+          },
+          "work_units": 43
+        }
+      },
+      "witness": null,
+      "witness_work": {},
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "bb9e0283a2247921ebab82c736d5fe6fc1f5d70c7ee30217652b591ff96cd8d2",
+      "reference_terminal_states": 2,
+      "reference_sweeps": 5,
+      "reference_gates": 10,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 4,
+      "positive_states": 6,
+      "minimum_span": 2,
+      "profiles": {
+        "2": {
+          "states": 6,
+          "terminal_states": 1,
+          "dag_nodes": 13,
+          "peak_layer_nodes": 6,
+          "work": {
+            "validated_cells": 24,
+            "projection_rows": 18,
+            "transition_trials": 18
+          },
+          "work_units": 60
+        },
+        "1": {
+          "states": 11,
+          "terminal_states": 4,
+          "dag_nodes": 10,
+          "peak_layer_nodes": 4,
+          "work": {
+            "validated_cells": 24,
+            "projection_rows": 24,
+            "transition_trials": 25
+          },
+          "work_units": 73
+        }
+      },
+      "witness": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 24,
+        "projection_rows": 24,
+        "transition_trials": 13
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "c604ab5b91a39c984666073b4c5919232d10e5e0e8a828da16eff25db54de9a4",
+      "reference_terminal_states": 1,
+      "witness_window_phases": [
+        3,
+        1,
+        4,
+        0
+      ],
+      "witness_phase_comparisons": 12,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 8,
+        "work": {
+          "stored_states": 9,
+          "literal_sweeps": 8,
+          "literal_gate_evaluations": 13
+        }
+      },
+      "reference_sweeps": 6,
+      "reference_gates": 18,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 5,
+      "positive_states": 13,
+      "minimum_span": 2,
+      "profiles": {
+        "3": {
+          "states": 13,
+          "terminal_states": 6,
+          "dag_nodes": 25,
+          "peak_layer_nodes": 11,
+          "work": {
+            "validated_cells": 65,
+            "projection_rows": 39,
+            "transition_trials": 32
+          },
+          "work_units": 136
+        },
+        "2": {
+          "states": 13,
+          "terminal_states": 6,
+          "dag_nodes": 24,
+          "peak_layer_nodes": 9,
+          "work": {
+            "validated_cells": 65,
+            "projection_rows": 52,
+            "transition_trials": 42
+          },
+          "work_units": 159
+        },
+        "1": {
+          "states": 33,
+          "terminal_states": 11,
+          "dag_nodes": 15,
+          "peak_layer_nodes": 5,
+          "work": {
+            "validated_cells": 65,
+            "projection_rows": 65,
+            "transition_trials": 49
+          },
+          "work_units": 179
+        }
+      },
+      "witness": [
+        1,
+        1,
+        2,
+        0,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 65,
+        "projection_rows": 65,
+        "transition_trials": 29
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "2a291262f22aaf8e2429bf54f1c904ced9b200a73f7f354bd35c6108564f28c9",
+      "reference_terminal_states": 6,
+      "witness_window_phases": [
+        4,
+        1,
+        5,
+        0,
+        4
+      ],
+      "witness_phase_comparisons": 19,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 8,
+        "work": {
+          "stored_states": 9,
+          "literal_sweeps": 8,
+          "literal_gate_evaluations": 17
+        }
+      },
+      "reference_sweeps": 13,
+      "reference_gates": 52,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 6,
+      "positive_states": 14,
+      "minimum_span": 4,
+      "profiles": {
+        "3": {
+          "states": 17,
+          "terminal_states": 4,
+          "dag_nodes": 36,
+          "peak_layer_nodes": 12,
+          "work": {
+            "validated_cells": 84,
+            "projection_rows": 56,
+            "transition_trials": 52
+          },
+          "work_units": 192
+        },
+        "5": {
+          "states": 14,
+          "terminal_states": 3,
+          "dag_nodes": 25,
+          "peak_layer_nodes": 14,
+          "work": {
+            "validated_cells": 84,
+            "projection_rows": 28,
+            "transition_trials": 16
+          },
+          "work_units": 128
+        },
+        "4": {
+          "states": 14,
+          "terminal_states": 3,
+          "dag_nodes": 33,
+          "peak_layer_nodes": 14,
+          "work": {
+            "validated_cells": 84,
+            "projection_rows": 42,
+            "transition_trials": 37
+          },
+          "work_units": 163
+        }
+      },
+      "witness": [
+        1,
+        3,
+        0,
+        0,
+        2,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 84,
+        "projection_rows": 56,
+        "transition_trials": 15
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "1492d207d0b4015f5b6e215f433e9e2bae1f76e0b69bf70115b0b9596d01e9eb",
+      "reference_terminal_states": 3,
+      "witness_window_phases": [
+        7,
+        7,
+        8,
+        6
+      ],
+      "witness_phase_comparisons": 32,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 7,
+        "work": {
+          "stored_states": 8,
+          "literal_sweeps": 7,
+          "literal_gate_evaluations": 18
+        }
+      },
+      "reference_sweeps": 14,
+      "reference_gates": 70,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 7,
+      "positive_states": 28,
+      "minimum_span": 5,
+      "profiles": {
+        "4": {
+          "states": 34,
+          "terminal_states": 12,
+          "dag_nodes": 75,
+          "peak_layer_nodes": 24,
+          "work": {
+            "validated_cells": 196,
+            "projection_rows": 112,
+            "transition_trials": 110
+          },
+          "work_units": 418
+        },
+        "6": {
+          "states": 28,
+          "terminal_states": 8,
+          "dag_nodes": 52,
+          "peak_layer_nodes": 28,
+          "work": {
+            "validated_cells": 196,
+            "projection_rows": 56,
+            "transition_trials": 30
+          },
+          "work_units": 282
+        },
+        "5": {
+          "states": 28,
+          "terminal_states": 8,
+          "dag_nodes": 67,
+          "peak_layer_nodes": 26,
+          "work": {
+            "validated_cells": 196,
+            "projection_rows": 84,
+            "transition_trials": 66
+          },
+          "work_units": 346
+        }
+      },
+      "witness": [
+        1,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 196,
+        "projection_rows": 112,
+        "transition_trials": 26
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "5bba320198a6bf147b5a20ec6b0cce07e7f1b9885c5a39555411e6edf9706545",
+      "reference_terminal_states": 8,
+      "witness_window_phases": [
+        14,
+        14,
+        15,
+        13
+      ],
+      "witness_phase_comparisons": 60,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 14,
+        "work": {
+          "stored_states": 15,
+          "literal_sweeps": 14,
+          "literal_gate_evaluations": 46
+        }
+      },
+      "reference_sweeps": 28,
+      "reference_gates": 168,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 8,
+      "positive_states": 30,
+      "minimum_span": 5,
+      "profiles": {
+        "4": {
+          "states": 34,
+          "terminal_states": 3,
+          "dag_nodes": 103,
+          "peak_layer_nodes": 28,
+          "work": {
+            "validated_cells": 240,
+            "projection_rows": 150,
+            "transition_trials": 148
+          },
+          "work_units": 538
+        },
+        "6": {
+          "states": 30,
+          "terminal_states": 2,
+          "dag_nodes": 76,
+          "peak_layer_nodes": 30,
+          "work": {
+            "validated_cells": 240,
+            "projection_rows": 90,
+            "transition_trials": 62
+          },
+          "work_units": 392
+        },
+        "5": {
+          "states": 30,
+          "terminal_states": 2,
+          "dag_nodes": 95,
+          "peak_layer_nodes": 32,
+          "work": {
+            "validated_cells": 240,
+            "projection_rows": 120,
+            "transition_trials": 103
+          },
+          "work_units": 463
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 240,
+        "projection_rows": 150,
+        "transition_trials": 37
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "7ab5f70edd314db244f576934fcd2da477a32056d951d0cee4e5a1bc1df8c5ae",
+      "reference_terminal_states": 2,
+      "witness_window_phases": [
+        15,
+        15,
+        16,
+        14,
+        14
+      ],
+      "witness_phase_comparisons": 79,
+      "witness_erasure": {
+        "core": 8,
+        "time_to_empty": null,
+        "work": {
+          "stored_states": 30,
+          "literal_sweeps": 29,
+          "literal_gate_evaluations": 203
+        }
+      },
+      "reference_sweeps": 30,
+      "reference_gates": 210,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 9,
+      "positive_states": 31,
+      "minimum_span": 5,
+      "profiles": {
+        "5": {
+          "states": 31,
+          "terminal_states": 16,
+          "dag_nodes": 130,
+          "peak_layer_nodes": 36,
+          "work": {
+            "validated_cells": 279,
+            "projection_rows": 155,
+            "transition_trials": 142
+          },
+          "work_units": 576
+        },
+        "3": {
+          "states": 91,
+          "terminal_states": 46,
+          "dag_nodes": 142,
+          "peak_layer_nodes": 35,
+          "work": {
+            "validated_cells": 279,
+            "projection_rows": 217,
+            "transition_trials": 245
+          },
+          "work_units": 741
+        },
+        "4": {
+          "states": 49,
+          "terminal_states": 27,
+          "dag_nodes": 144,
+          "peak_layer_nodes": 37,
+          "work": {
+            "validated_cells": 279,
+            "projection_rows": 186,
+            "transition_trials": 209
+          },
+          "work_units": 674
+        }
+      },
+      "witness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 279,
+        "projection_rows": 186,
+        "transition_trials": 21
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "0b91236f246b4b67cc8028e78807ba4a94cccb71dbc3130ea74d4384e25bbe7e",
+      "reference_terminal_states": 16,
+      "witness_window_phases": [
+        8,
+        4,
+        5,
+        6,
+        24,
+        24
+      ],
+      "witness_phase_comparisons": 77,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 40,
+        "work": {
+          "stored_states": 41,
+          "literal_sweeps": 40,
+          "literal_gate_evaluations": 261
+        }
+      },
+      "reference_sweeps": 31,
+      "reference_gates": 248,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 10,
+      "positive_states": 32,
+      "minimum_span": 5,
+      "profiles": {
+        "5": {
+          "states": 32,
+          "terminal_states": 8,
+          "dag_nodes": 157,
+          "peak_layer_nodes": 38,
+          "work": {
+            "validated_cells": 320,
+            "projection_rows": 192,
+            "transition_trials": 178
+          },
+          "work_units": 690
+        },
+        "3": {
+          "states": 131,
+          "terminal_states": 30,
+          "dag_nodes": 183,
+          "peak_layer_nodes": 46,
+          "work": {
+            "validated_cells": 320,
+            "projection_rows": 256,
+            "transition_trials": 312
+          },
+          "work_units": 888
+        },
+        "4": {
+          "states": 53,
+          "terminal_states": 13,
+          "dag_nodes": 189,
+          "peak_layer_nodes": 46,
+          "work": {
+            "validated_cells": 320,
+            "projection_rows": 224,
+            "transition_trials": 270
+          },
+          "work_units": 814
+        }
+      },
+      "witness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 320,
+        "projection_rows": 224,
+        "transition_trials": 25
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "33a47f8d04ff03f1e327918ed284b6e1809a171722ec989ececd4dffe8f84f0c",
+      "reference_terminal_states": 8,
+      "witness_window_phases": [
+        9,
+        4,
+        5,
+        6,
+        25,
+        25,
+        25
+      ],
+      "witness_phase_comparisons": 106,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 41,
+        "work": {
+          "stored_states": 42,
+          "literal_sweeps": 41,
+          "literal_gate_evaluations": 288
+        }
+      },
+      "reference_sweeps": 32,
+      "reference_gates": 288,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 11,
+      "positive_states": 64,
+      "minimum_span": 9,
+      "profiles": {
+        "6": {
+          "states": 83,
+          "terminal_states": 30,
+          "dag_nodes": 234,
+          "peak_layer_nodes": 43,
+          "work": {
+            "validated_cells": 704,
+            "projection_rows": 384,
+            "transition_trials": 262
+          },
+          "work_units": 1350
+        },
+        "9": {
+          "states": 64,
+          "terminal_states": 20,
+          "dag_nodes": 171,
+          "peak_layer_nodes": 61,
+          "work": {
+            "validated_cells": 704,
+            "projection_rows": 192,
+            "transition_trials": 146
+          },
+          "work_units": 1042
+        },
+        "8": {
+          "states": 67,
+          "terminal_states": 22,
+          "dag_nodes": 199,
+          "peak_layer_nodes": 54,
+          "work": {
+            "validated_cells": 704,
+            "projection_rows": 256,
+            "transition_trials": 200
+          },
+          "work_units": 1160
+        }
+      },
+      "witness": [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 704,
+        "projection_rows": 256,
+        "transition_trials": 49
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "4e0cdfd20dbfc26bbecb393b772d466e008aecfde372e7ab7abaa4f41e14a381",
+      "reference_terminal_states": 20,
+      "witness_window_phases": [
+        32,
+        32,
+        33,
+        31
+      ],
+      "witness_phase_comparisons": 132,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 32,
+        "work": {
+          "stored_states": 33,
+          "literal_sweeps": 32,
+          "literal_gate_evaluations": 210
+        }
+      },
+      "reference_sweeps": 64,
+      "reference_gates": 640,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 12,
+      "positive_states": 34,
+      "minimum_span": 8,
+      "profiles": {
+        "6": {
+          "states": 48,
+          "terminal_states": 5,
+          "dag_nodes": 205,
+          "peak_layer_nodes": 36,
+          "work": {
+            "validated_cells": 408,
+            "projection_rows": 238,
+            "transition_trials": 224
+          },
+          "work_units": 870
+        },
+        "9": {
+          "states": 34,
+          "terminal_states": 3,
+          "dag_nodes": 127,
+          "peak_layer_nodes": 34,
+          "work": {
+            "validated_cells": 408,
+            "projection_rows": 136,
+            "transition_trials": 109
+          },
+          "work_units": 653
+        },
+        "8": {
+          "states": 34,
+          "terminal_states": 3,
+          "dag_nodes": 156,
+          "peak_layer_nodes": 35,
+          "work": {
+            "validated_cells": 408,
+            "projection_rows": 170,
+            "transition_trials": 147
+          },
+          "work_units": 725
+        },
+        "7": {
+          "states": 38,
+          "terminal_states": 3,
+          "dag_nodes": 182,
+          "peak_layer_nodes": 35,
+          "work": {
+            "validated_cells": 408,
+            "projection_rows": 204,
+            "transition_trials": 186
+          },
+          "work_units": 798
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 408,
+        "projection_rows": 204,
+        "transition_trials": 44
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "4b6200a72fcce803852deb7be08aad7f15bd45410b71abb4fb0f831f2fafc6b1",
+      "reference_terminal_states": 3,
+      "witness_window_phases": [
+        19,
+        19,
+        21,
+        21,
+        21,
+        21
+      ],
+      "witness_phase_comparisons": 128,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 15,
+        "work": {
+          "stored_states": 16,
+          "literal_sweeps": 15,
+          "literal_gate_evaluations": 91
+        }
+      },
+      "reference_sweeps": 34,
+      "reference_gates": 374,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 13,
+      "positive_states": 129,
+      "minimum_span": 11,
+      "profiles": {
+        "7": {
+          "states": 185,
+          "terminal_states": 106,
+          "dag_nodes": 545,
+          "peak_layer_nodes": 117,
+          "work": {
+            "validated_cells": 1677,
+            "projection_rows": 903,
+            "transition_trials": 676
+          },
+          "work_units": 3256
+        },
+        "10": {
+          "states": 130,
+          "terminal_states": 73,
+          "dag_nodes": 469,
+          "peak_layer_nodes": 130,
+          "work": {
+            "validated_cells": 1677,
+            "projection_rows": 516,
+            "transition_trials": 408
+          },
+          "work_units": 2601
+        },
+        "12": {
+          "states": 129,
+          "terminal_states": 72,
+          "dag_nodes": 254,
+          "peak_layer_nodes": 129,
+          "work": {
+            "validated_cells": 1677,
+            "projection_rows": 258,
+            "transition_trials": 131
+          },
+          "work_units": 2066
+        },
+        "11": {
+          "states": 129,
+          "terminal_states": 72,
+          "dag_nodes": 368,
+          "peak_layer_nodes": 128,
+          "work": {
+            "validated_cells": 1677,
+            "projection_rows": 387,
+            "transition_trials": 270
+          },
+          "work_units": 2334
+        }
+      },
+      "witness": [
+        8,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 1677,
+        "projection_rows": 516,
+        "transition_trials": 382
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "7749fe4457fa418b346acb9eeb57a31bc7adb7b1cc59a2c0339cd6a51384dd91",
+      "reference_terminal_states": 72,
+      "witness_window_phases": [
+        99,
+        67,
+        35,
+        35
+      ],
+      "witness_phase_comparisons": 240,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 30,
+        "work": {
+          "stored_states": 31,
+          "literal_sweeps": 30,
+          "literal_gate_evaluations": 210
+        }
+      },
+      "reference_sweeps": 129,
+      "reference_gates": 1548,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 14,
+      "positive_states": 198,
+      "minimum_span": 12,
+      "profiles": {
+        "7": {
+          "states": 306,
+          "terminal_states": 27,
+          "dag_nodes": 730,
+          "peak_layer_nodes": 148,
+          "work": {
+            "validated_cells": 2772,
+            "projection_rows": 1584,
+            "transition_trials": 962
+          },
+          "work_units": 5318
+        },
+        "11": {
+          "states": 199,
+          "terminal_states": 13,
+          "dag_nodes": 706,
+          "peak_layer_nodes": 197,
+          "work": {
+            "validated_cells": 2772,
+            "projection_rows": 792,
+            "transition_trials": 603
+          },
+          "work_units": 4167
+        },
+        "13": {
+          "states": 198,
+          "terminal_states": 12,
+          "dag_nodes": 388,
+          "peak_layer_nodes": 198,
+          "work": {
+            "validated_cells": 2772,
+            "projection_rows": 396,
+            "transition_trials": 200
+          },
+          "work_units": 3368
+        },
+        "12": {
+          "states": 198,
+          "terminal_states": 12,
+          "dag_nodes": 559,
+          "peak_layer_nodes": 198,
+          "work": {
+            "validated_cells": 2772,
+            "projection_rows": 594,
+            "transition_trials": 404
+          },
+          "work_units": 3770
+        }
+      },
+      "witness": [
+        9,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 2772,
+        "projection_rows": 792,
+        "transition_trials": 562
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "b1d568bbe7898adcd7e9f0a1e400ed7b8a376efde9046d6fb71c10ea22f3da74",
+      "reference_terminal_states": 12,
+      "witness_window_phases": [
+        167,
+        101,
+        165,
+        165
+      ],
+      "witness_phase_comparisons": 602,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 31,
+        "work": {
+          "stored_states": 32,
+          "literal_sweeps": 31,
+          "literal_gate_evaluations": 256
+        }
+      },
+      "reference_sweeps": 198,
+      "reference_gates": 2574,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 15,
+      "positive_states": 225,
+      "minimum_span": 12,
+      "profiles": {
+        "8": {
+          "states": 404,
+          "terminal_states": 107,
+          "dag_nodes": 1176,
+          "peak_layer_nodes": 207,
+          "work": {
+            "validated_cells": 3375,
+            "projection_rows": 1800,
+            "transition_trials": 1416
+          },
+          "work_units": 6591
+        },
+        "12": {
+          "states": 225,
+          "terminal_states": 40,
+          "dag_nodes": 827,
+          "peak_layer_nodes": 220,
+          "work": {
+            "validated_cells": 3375,
+            "projection_rows": 900,
+            "transition_trials": 663
+          },
+          "work_units": 4938
+        },
+        "10": {
+          "states": 251,
+          "terminal_states": 49,
+          "dag_nodes": 1092,
+          "peak_layer_nodes": 212,
+          "work": {
+            "validated_cells": 3375,
+            "projection_rows": 1350,
+            "transition_trials": 1062
+          },
+          "work_units": 5787
+        },
+        "11": {
+          "states": 227,
+          "terminal_states": 40,
+          "dag_nodes": 959,
+          "peak_layer_nodes": 211,
+          "work": {
+            "validated_cells": 3375,
+            "projection_rows": 1125,
+            "transition_trials": 847
+          },
+          "work_units": 5347
+        }
+      },
+      "witness": [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 3375,
+        "projection_rows": 1125,
+        "transition_trials": 204
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "484b0e0d3c2086a44a81e76b79cb9148241a3470f8db8bd58e8128d3cb781e5c",
+      "reference_terminal_states": 40,
+      "witness_window_phases": [
+        36,
+        130,
+        100,
+        100,
+        100
+      ],
+      "witness_phase_comparisons": 471,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 162,
+        "work": {
+          "stored_states": 163,
+          "literal_sweeps": 162,
+          "literal_gate_evaluations": 2064
+        }
+      },
+      "reference_sweeps": 225,
+      "reference_gates": 3150,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 16,
+      "positive_states": 466,
+      "minimum_span": 12,
+      "profiles": {
+        "8": {
+          "states": 683,
+          "terminal_states": 6,
+          "dag_nodes": 1998,
+          "peak_layer_nodes": 357,
+          "work": {
+            "validated_cells": 7456,
+            "projection_rows": 4194,
+            "transition_trials": 2664
+          },
+          "work_units": 14314
+        },
+        "12": {
+          "states": 466,
+          "terminal_states": 2,
+          "dag_nodes": 2034,
+          "peak_layer_nodes": 477,
+          "work": {
+            "validated_cells": 7456,
+            "projection_rows": 2330,
+            "transition_trials": 1858
+          },
+          "work_units": 11644
+        },
+        "10": {
+          "states": 491,
+          "terminal_states": 3,
+          "dag_nodes": 2303,
+          "peak_layer_nodes": 432,
+          "work": {
+            "validated_cells": 7456,
+            "projection_rows": 3262,
+            "transition_trials": 2587
+          },
+          "work_units": 13305
+        },
+        "11": {
+          "states": 469,
+          "terminal_states": 2,
+          "dag_nodes": 2252,
+          "peak_layer_nodes": 458,
+          "work": {
+            "validated_cells": 7456,
+            "projection_rows": 2796,
+            "transition_trials": 2264
+          },
+          "work_units": 12516
+        }
+      },
+      "witness": [
+        8,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 7456,
+        "projection_rows": 2796,
+        "transition_trials": 2068
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "a62c00de98dec0f40efebdb9d647dc7ef4f6a9313a6735ed149a115bb6a34201",
+      "reference_terminal_states": 2,
+      "witness_window_phases": [
+        306,
+        136,
+        136,
+        100,
+        100,
+        100
+      ],
+      "witness_phase_comparisons": 884,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 94,
+        "work": {
+          "stored_states": 95,
+          "literal_sweeps": 94,
+          "literal_gate_evaluations": 1274
+        }
+      },
+      "reference_sweeps": 466,
+      "reference_gates": 6990,
+      "reference_orbit_complete": true
+    },
+    {
+      "width": 17,
+      "positive_states": 467,
+      "minimum_span": 12,
+      "profiles": {
+        "9": {
+          "states": 557,
+          "terminal_states": 522,
+          "dag_nodes": 2533,
+          "peak_layer_nodes": 431,
+          "work": {
+            "validated_cells": 7939,
+            "projection_rows": 4203,
+            "transition_trials": 3176
+          },
+          "work_units": 15318
+        },
+        "13": {
+          "states": 467,
+          "terminal_states": 436,
+          "dag_nodes": 2011,
+          "peak_layer_nodes": 481,
+          "work": {
+            "validated_cells": 7939,
+            "projection_rows": 2335,
+            "transition_trials": 1761
+          },
+          "work_units": 12035
+        },
+        "11": {
+          "states": 470,
+          "terminal_states": 439,
+          "dag_nodes": 2525,
+          "peak_layer_nodes": 475,
+          "work": {
+            "validated_cells": 7939,
+            "projection_rows": 3269,
+            "transition_trials": 2607
+          },
+          "work_units": 13815
+        },
+        "12": {
+          "states": 467,
+          "terminal_states": 436,
+          "dag_nodes": 2321,
+          "peak_layer_nodes": 491,
+          "work": {
+            "validated_cells": 7939,
+            "projection_rows": 2802,
+            "transition_trials": 2207
+          },
+          "work_units": 12948
+        }
+      },
+      "witness": [
+        8,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 7939,
+        "projection_rows": 3269,
+        "transition_trials": 2385
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "a26ce5e36921947d38a0ad47c70aec2519e66248423a136c5dc74e994e20c8d6",
+      "reference_terminal_states": 436,
+      "witness_window_phases": [
+        307,
+        137,
+        137,
+        101,
+        101,
+        101,
+        101
+      ],
+      "witness_phase_comparisons": 992,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 94,
+        "work": {
+          "stored_states": 95,
+          "literal_sweeps": 94,
+          "literal_gate_evaluations": 1275
+        }
+      },
+      "witness_suspension": {
+        "status": "outside_suspension",
+        "width": 17,
+        "removed": 16,
+        "max_gap": 467,
+        "normalization_sweeps": 466,
+        "normalization_gates": 7456,
+        "section_tests": 467,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 467,
+      "reference_gates": 7472,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": false
+    },
+    {
+      "width": 18,
+      "positive_states": 468,
+      "minimum_span": 12,
+      "profiles": {
+        "9": {
+          "states": 558,
+          "terminal_states": 256,
+          "dag_nodes": 3074,
+          "peak_layer_nodes": 495,
+          "work": {
+            "validated_cells": 8424,
+            "projection_rows": 4680,
+            "transition_trials": 3816
+          },
+          "work_units": 16920
+        },
+        "14": {
+          "states": 468,
+          "terminal_states": 218,
+          "dag_nodes": 1984,
+          "peak_layer_nodes": 468,
+          "work": {
+            "validated_cells": 8424,
+            "projection_rows": 2340,
+            "transition_trials": 1695
+          },
+          "work_units": 12459
+        },
+        "12": {
+          "states": 468,
+          "terminal_states": 218,
+          "dag_nodes": 2657,
+          "peak_layer_nodes": 507,
+          "work": {
+            "validated_cells": 8424,
+            "projection_rows": 3276,
+            "transition_trials": 2611
+          },
+          "work_units": 14311
+        },
+        "11": {
+          "states": 471,
+          "terminal_states": 220,
+          "dag_nodes": 2917,
+          "peak_layer_nodes": 508,
+          "work": {
+            "validated_cells": 8424,
+            "projection_rows": 3744,
+            "transition_trials": 3054
+          },
+          "work_units": 15222
+        }
+      },
+      "witness": [
+        8,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 8424,
+        "projection_rows": 3744,
+        "transition_trials": 2734
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "6535f94559293b54800d31c42914b3d34fdfadbced602a9845ca4e23f0c2c47a",
+      "reference_terminal_states": 218,
+      "witness_window_phases": [
+        308,
+        138,
+        138,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "witness_phase_comparisons": 1102,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 94,
+        "work": {
+          "stored_states": 95,
+          "literal_sweeps": 94,
+          "literal_gate_evaluations": 1277
+        }
+      },
+      "witness_suspension": {
+        "status": "outside_suspension",
+        "width": 18,
+        "removed": 16,
+        "max_gap": 468,
+        "normalization_sweeps": 467,
+        "normalization_gates": 7939,
+        "section_tests": 468,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 468,
+      "reference_gates": 7956,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": false
+    },
+    {
+      "width": 19,
+      "positive_states": 936,
+      "minimum_span": 17,
+      "profiles": {
+        "10": {
+          "states": 1945,
+          "terminal_states": 764,
+          "dag_nodes": 4045,
+          "peak_layer_nodes": 528,
+          "work": {
+            "validated_cells": 17784,
+            "projection_rows": 9360,
+            "transition_trials": 4866
+          },
+          "work_units": 32010
+        },
+        "15": {
+          "states": 1005,
+          "terminal_states": 396,
+          "dag_nodes": 3263,
+          "peak_layer_nodes": 825,
+          "work": {
+            "validated_cells": 17784,
+            "projection_rows": 4680,
+            "transition_trials": 2992
+          },
+          "work_units": 25456
+        },
+        "17": {
+          "states": 936,
+          "terminal_states": 364,
+          "dag_nodes": 2556,
+          "peak_layer_nodes": 919,
+          "work": {
+            "validated_cells": 17784,
+            "projection_rows": 2808,
+            "transition_trials": 1892
+          },
+          "work_units": 22484
+        },
+        "16": {
+          "states": 949,
+          "terminal_states": 371,
+          "dag_nodes": 2941,
+          "peak_layer_nodes": 877,
+          "work": {
+            "validated_cells": 17784,
+            "projection_rows": 3744,
+            "transition_trials": 2601
+          },
+          "work_units": 24129
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        3,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 17784,
+        "projection_rows": 3744,
+        "transition_trials": 501
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "a3b2af773d8102a2944282a141d87635e02fed925d84ce0613de983eb23ba17b",
+      "reference_terminal_states": 364,
+      "witness_window_phases": [
+        122,
+        122,
+        224,
+        224
+      ],
+      "witness_phase_comparisons": 696,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 347,
+        "work": {
+          "stored_states": 348,
+          "literal_sweeps": 347,
+          "literal_gate_evaluations": 5102
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          1,
+          1,
+          1
+        ],
+        "section_state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "width": 19,
+        "removed": 16,
+        "max_gap": 469,
+        "normalization_sweeps": 347,
+        "normalization_gates": 6246,
+        "section_tests": 348,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 15,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 936,
+      "reference_gates": 16848,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 20,
+      "positive_states": 470,
+      "minimum_span": 17,
+      "profiles": {
+        "10": {
+          "states": 924,
+          "terminal_states": 152,
+          "dag_nodes": 3672,
+          "peak_layer_nodes": 512,
+          "work": {
+            "validated_cells": 9400,
+            "projection_rows": 5170,
+            "transition_trials": 4258
+          },
+          "work_units": 18828
+        },
+        "15": {
+          "states": 511,
+          "terminal_states": 81,
+          "dag_nodes": 2481,
+          "peak_layer_nodes": 470,
+          "work": {
+            "validated_cells": 9400,
+            "projection_rows": 2820,
+            "transition_trials": 2191
+          },
+          "work_units": 14411
+        },
+        "18": {
+          "states": 470,
+          "terminal_states": 73,
+          "dag_nodes": 1372,
+          "peak_layer_nodes": 470,
+          "work": {
+            "validated_cells": 9400,
+            "projection_rows": 1410,
+            "transition_trials": 937
+          },
+          "work_units": 11747
+        },
+        "17": {
+          "states": 470,
+          "terminal_states": 73,
+          "dag_nodes": 1785,
+          "peak_layer_nodes": 470,
+          "work": {
+            "validated_cells": 9400,
+            "projection_rows": 1880,
+            "transition_trials": 1384
+          },
+          "work_units": 12664
+        },
+        "16": {
+          "states": 480,
+          "terminal_states": 78,
+          "dag_nodes": 2161,
+          "peak_layer_nodes": 470,
+          "work": {
+            "validated_cells": 9400,
+            "projection_rows": 2350,
+            "transition_trials": 1805
+          },
+          "work_units": 13555
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 9400,
+        "projection_rows": 2350,
+        "transition_trials": 351
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "e165a40d034ebfc24364e223059a193986d9a087847f612fcfc9a2f8f791f55a",
+      "reference_terminal_states": 73,
+      "witness_window_phases": [
+        157,
+        157,
+        327,
+        327,
+        327
+      ],
+      "witness_phase_comparisons": 1300,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 313,
+        "work": {
+          "stored_states": 314,
+          "literal_sweeps": 313,
+          "literal_gate_evaluations": 4597
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "width": 20,
+        "removed": 16,
+        "max_gap": 470,
+        "normalization_sweeps": 313,
+        "normalization_gates": 5947,
+        "section_tests": 314,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 30,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 470,
+      "reference_gates": 8930,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 21,
+      "positive_states": 1874,
+      "minimum_span": 19,
+      "profiles": {
+        "11": {
+          "states": 4791,
+          "terminal_states": 2555,
+          "dag_nodes": 7120,
+          "peak_layer_nodes": 1142,
+          "work": {
+            "validated_cells": 39354,
+            "projection_rows": 20614,
+            "transition_trials": 8749
+          },
+          "work_units": 68717
+        },
+        "16": {
+          "states": 2015,
+          "terminal_states": 1074,
+          "dag_nodes": 8218,
+          "peak_layer_nodes": 1708,
+          "work": {
+            "validated_cells": 39354,
+            "projection_rows": 11244,
+            "transition_trials": 8258
+          },
+          "work_units": 58856
+        },
+        "19": {
+          "states": 1874,
+          "terminal_states": 995,
+          "dag_nodes": 5503,
+          "peak_layer_nodes": 1874,
+          "work": {
+            "validated_cells": 39354,
+            "projection_rows": 5622,
+            "transition_trials": 3764
+          },
+          "work_units": 48740
+        },
+        "18": {
+          "states": 1879,
+          "terminal_states": 997,
+          "dag_nodes": 7034,
+          "peak_layer_nodes": 1848,
+          "work": {
+            "validated_cells": 39354,
+            "projection_rows": 7496,
+            "transition_trials": 5555
+          },
+          "work_units": 52405
+        }
+      },
+      "witness": [
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 39354,
+        "projection_rows": 7496,
+        "transition_trials": 1208
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "de2971b461c8e8a40cf3b5211b5dc578d30d5156c3f7707ce76121fc4eb8e810",
+      "reference_terminal_states": 995,
+      "witness_window_phases": [
+        1777,
+        1777,
+        1511,
+        1511
+      ],
+      "witness_phase_comparisons": 6580,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 97,
+        "work": {
+          "stored_states": 98,
+          "literal_sweeps": 97,
+          "literal_gate_evaluations": 1366
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          4,
+          0,
+          0,
+          0,
+          1
+        ],
+        "section_state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": 21,
+        "removed": 16,
+        "max_gap": 471,
+        "normalization_sweeps": 97,
+        "normalization_gates": 1940,
+        "section_tests": 98,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 45,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 1874,
+      "reference_gates": 37480,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 22,
+      "positive_states": 940,
+      "minimum_span": 19,
+      "profiles": {
+        "11": {
+          "states": 2058,
+          "terminal_states": 432,
+          "dag_nodes": 4942,
+          "peak_layer_nodes": 545,
+          "work": {
+            "validated_cells": 20680,
+            "projection_rows": 11280,
+            "transition_trials": 5725
+          },
+          "work_units": 37685
+        },
+        "17": {
+          "states": 961,
+          "terminal_states": 196,
+          "dag_nodes": 4676,
+          "peak_layer_nodes": 853,
+          "work": {
+            "validated_cells": 20680,
+            "projection_rows": 5640,
+            "transition_trials": 4292
+          },
+          "work_units": 30612
+        },
+        "20": {
+          "states": 940,
+          "terminal_states": 192,
+          "dag_nodes": 2771,
+          "peak_layer_nodes": 940,
+          "work": {
+            "validated_cells": 20680,
+            "projection_rows": 2820,
+            "transition_trials": 1877
+          },
+          "work_units": 25377
+        },
+        "19": {
+          "states": 940,
+          "terminal_states": 192,
+          "dag_nodes": 3559,
+          "peak_layer_nodes": 933,
+          "work": {
+            "validated_cells": 20680,
+            "projection_rows": 3760,
+            "transition_trials": 2783
+          },
+          "work_units": 27223
+        },
+        "18": {
+          "states": 943,
+          "terminal_states": 193,
+          "dag_nodes": 4222,
+          "peak_layer_nodes": 903,
+          "work": {
+            "validated_cells": 20680,
+            "projection_rows": 4700,
+            "transition_trials": 3613
+          },
+          "work_units": 28993
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 20680,
+        "projection_rows": 4700,
+        "transition_trials": 675
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "bcfef7093f1afb52dd30107834e422a25706a78362d423c5e27583ed66d30ff8",
+      "reference_terminal_states": 192,
+      "witness_window_phases": [
+        627,
+        627,
+        329,
+        329,
+        329
+      ],
+      "witness_phase_comparisons": 2246,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 313,
+        "work": {
+          "stored_states": 314,
+          "literal_sweeps": 313,
+          "literal_gate_evaluations": 4610
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "section_state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "width": 22,
+        "removed": 16,
+        "max_gap": 472,
+        "normalization_sweeps": 313,
+        "normalization_gates": 6573,
+        "section_tests": 314,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 60,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 940,
+      "reference_gates": 19740,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 23,
+      "positive_states": 1875,
+      "minimum_span": 20,
+      "profiles": {
+        "12": {
+          "states": 6047,
+          "terminal_states": 1241,
+          "dag_nodes": 10673,
+          "peak_layer_nodes": 1567,
+          "work": {
+            "validated_cells": 43125,
+            "projection_rows": 22500,
+            "transition_trials": 12442
+          },
+          "work_units": 78067
+        },
+        "18": {
+          "states": 1894,
+          "terminal_states": 349,
+          "dag_nodes": 10529,
+          "peak_layer_nodes": 1837,
+          "work": {
+            "validated_cells": 43125,
+            "projection_rows": 11250,
+            "transition_trials": 9125
+          },
+          "work_units": 63500
+        },
+        "21": {
+          "states": 1875,
+          "terminal_states": 342,
+          "dag_nodes": 5558,
+          "peak_layer_nodes": 1875,
+          "work": {
+            "validated_cells": 43125,
+            "projection_rows": 5625,
+            "transition_trials": 3741
+          },
+          "work_units": 52491
+        },
+        "20": {
+          "states": 1875,
+          "terminal_states": 342,
+          "dag_nodes": 7337,
+          "peak_layer_nodes": 1875,
+          "work": {
+            "validated_cells": 43125,
+            "projection_rows": 7500,
+            "transition_trials": 5570
+          },
+          "work_units": 56195
+        },
+        "19": {
+          "states": 1877,
+          "terminal_states": 343,
+          "dag_nodes": 9036,
+          "peak_layer_nodes": 1865,
+          "work": {
+            "validated_cells": 43125,
+            "projection_rows": 9375,
+            "transition_trials": 7365
+          },
+          "work_units": 59865
+        }
+      },
+      "witness": [
+        2,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 43125,
+        "projection_rows": 9375,
+        "transition_trials": 2352
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "fc2c3755856ad172c5d366f63183ccc6a4dea7e24bd9351f486076948a3a4e8b",
+      "reference_terminal_states": 342,
+      "witness_window_phases": [
+        261,
+        261,
+        261,
+        1531,
+        1531
+      ],
+      "witness_phase_comparisons": 3850,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 212,
+        "work": {
+          "stored_states": 213,
+          "literal_sweeps": 212,
+          "literal_gate_evaluations": 3152
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          1,
+          3,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "section_state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          1,
+          0,
+          0
+        ],
+        "width": 23,
+        "removed": 16,
+        "max_gap": 473,
+        "normalization_sweeps": 212,
+        "normalization_gates": 4664,
+        "section_tests": 213,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 75,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 1875,
+      "reference_gates": 41250,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 24,
+      "positive_states": 942,
+      "minimum_span": 20,
+      "profiles": {
+        "12": {
+          "states": 2785,
+          "terminal_states": 187,
+          "dag_nodes": 6346,
+          "peak_layer_nodes": 729,
+          "work": {
+            "validated_cells": 22608,
+            "projection_rows": 12246,
+            "transition_trials": 7258
+          },
+          "work_units": 42112
+        },
+        "18": {
+          "states": 965,
+          "terminal_states": 62,
+          "dag_nodes": 6090,
+          "peak_layer_nodes": 928,
+          "work": {
+            "validated_cells": 22608,
+            "projection_rows": 6594,
+            "transition_trials": 5461
+          },
+          "work_units": 34663
+        },
+        "21": {
+          "states": 942,
+          "terminal_states": 58,
+          "dag_nodes": 3713,
+          "peak_layer_nodes": 942,
+          "work": {
+            "validated_cells": 22608,
+            "projection_rows": 3768,
+            "transition_trials": 2816
+          },
+          "work_units": 29192
+        },
+        "20": {
+          "states": 942,
+          "terminal_states": 58,
+          "dag_nodes": 4590,
+          "peak_layer_nodes": 942,
+          "work": {
+            "validated_cells": 22608,
+            "projection_rows": 4710,
+            "transition_trials": 3733
+          },
+          "work_units": 31051
+        },
+        "19": {
+          "states": 944,
+          "terminal_states": 58,
+          "dag_nodes": 5385,
+          "peak_layer_nodes": 939,
+          "work": {
+            "validated_cells": 22608,
+            "projection_rows": 5652,
+            "transition_trials": 4620
+          },
+          "work_units": 32880
+        }
+      },
+      "witness": [
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 22608,
+        "projection_rows": 5652,
+        "transition_trials": 1058
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "b1948109bb703f7fd209f61dfef455020d90427036cb256662a36e377fa90407",
+      "reference_terminal_states": 58,
+      "witness_window_phases": [
+        311,
+        311,
+        177,
+        177,
+        177,
+        177
+      ],
+      "witness_phase_comparisons": 1336,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 163,
+        "work": {
+          "stored_states": 164,
+          "literal_sweeps": 163,
+          "literal_gate_evaluations": 2449
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "width": 24,
+        "removed": 16,
+        "max_gap": 474,
+        "normalization_sweeps": 163,
+        "normalization_gates": 3749,
+        "section_tests": 164,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 90,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 942,
+      "reference_gates": 21666,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 25,
+      "positive_states": 3753,
+      "minimum_span": 23,
+      "profiles": {
+        "13": {
+          "states": 17655,
+          "terminal_states": 8743,
+          "dag_nodes": 18683,
+          "peak_layer_nodes": 2496,
+          "work": {
+            "validated_cells": 93825,
+            "projection_rows": 48789,
+            "transition_trials": 22735
+          },
+          "work_units": 165349
+        },
+        "19": {
+          "states": 4281,
+          "terminal_states": 2048,
+          "dag_nodes": 23974,
+          "peak_layer_nodes": 3576,
+          "work": {
+            "validated_cells": 93825,
+            "projection_rows": 26271,
+            "transition_trials": 21510
+          },
+          "work_units": 141606
+        },
+        "22": {
+          "states": 3763,
+          "terminal_states": 1829,
+          "dag_nodes": 14850,
+          "peak_layer_nodes": 3727,
+          "work": {
+            "validated_cells": 93825,
+            "projection_rows": 15012,
+            "transition_trials": 11211
+          },
+          "work_units": 120048
+        },
+        "24": {
+          "states": 3753,
+          "terminal_states": 1824,
+          "dag_nodes": 7495,
+          "peak_layer_nodes": 3753,
+          "work": {
+            "validated_cells": 93825,
+            "projection_rows": 7506,
+            "transition_trials": 3755
+          },
+          "work_units": 105086
+        },
+        "23": {
+          "states": 3753,
+          "terminal_states": 1824,
+          "dag_nodes": 11199,
+          "peak_layer_nodes": 3743,
+          "work": {
+            "validated_cells": 93825,
+            "projection_rows": 11259,
+            "transition_trials": 7501
+          },
+          "work_units": 112585
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 93825,
+        "projection_rows": 15012,
+        "transition_trials": 2064
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "bf051395c8da6386ef42650aee75a69e9616a096b8808439dd76f83dc4d0a3dd",
+      "reference_terminal_states": 1824,
+      "witness_window_phases": [
+        2972,
+        2972,
+        800,
+        800
+      ],
+      "witness_phase_comparisons": 7548,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 781,
+        "work": {
+          "stored_states": 782,
+          "literal_sweeps": 781,
+          "literal_gate_evaluations": 13462
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0
+        ],
+        "width": 25,
+        "removed": 16,
+        "max_gap": 475,
+        "normalization_sweeps": 313,
+        "normalization_gates": 7512,
+        "section_tests": 314,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 105,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 3753,
+      "reference_gates": 90072,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 26,
+      "positive_states": 4692,
+      "minimum_span": 23,
+      "profiles": {
+        "13": {
+          "states": 16220,
+          "terminal_states": 2385,
+          "dag_nodes": 13611,
+          "peak_layer_nodes": 1615,
+          "work": {
+            "validated_cells": 121992,
+            "projection_rows": 65688,
+            "transition_trials": 17372
+          },
+          "work_units": 205052
+        },
+        "20": {
+          "states": 5026,
+          "terminal_states": 717,
+          "dag_nodes": 24768,
+          "peak_layer_nodes": 4131,
+          "work": {
+            "validated_cells": 121992,
+            "projection_rows": 32844,
+            "transition_trials": 23519
+          },
+          "work_units": 178355
+        },
+        "23": {
+          "states": 4692,
+          "terminal_states": 634,
+          "dag_nodes": 17847,
+          "peak_layer_nodes": 4654,
+          "work": {
+            "validated_cells": 121992,
+            "projection_rows": 18768,
+            "transition_trials": 13875
+          },
+          "work_units": 154635
+        },
+        "22": {
+          "states": 4718,
+          "terminal_states": 648,
+          "dag_nodes": 21152,
+          "peak_layer_nodes": 4522,
+          "work": {
+            "validated_cells": 121992,
+            "projection_rows": 23460,
+            "transition_trials": 17867
+          },
+          "work_units": 163319
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 121992,
+        "projection_rows": 23460,
+        "transition_trials": 3600
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "bcfd8873532b670717037ae931de061a343aad40a2c678922c2cb385280f4318",
+      "reference_terminal_states": 634,
+      "witness_window_phases": [
+        733,
+        733,
+        2241,
+        2241,
+        2241
+      ],
+      "witness_phase_comparisons": 8194,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 211,
+        "work": {
+          "stored_states": 212,
+          "literal_sweeps": 211,
+          "literal_gate_evaluations": 3190
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "section_state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "width": 26,
+        "removed": 16,
+        "max_gap": 476,
+        "normalization_sweeps": 211,
+        "normalization_gates": 5275,
+        "section_tests": 212,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 120,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 4692,
+      "reference_gates": 117300,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 27,
+      "positive_states": 5634,
+      "minimum_span": 25,
+      "profiles": {
+        "14": {
+          "states": 18212,
+          "terminal_states": 8111,
+          "dag_nodes": 38151,
+          "peak_layer_nodes": 5177,
+          "work": {
+            "validated_cells": 152118,
+            "projection_rows": 78876,
+            "transition_trials": 44613
+          },
+          "work_units": 275607
+        },
+        "21": {
+          "states": 5718,
+          "terminal_states": 2461,
+          "dag_nodes": 38422,
+          "peak_layer_nodes": 5618,
+          "work": {
+            "validated_cells": 152118,
+            "projection_rows": 39438,
+            "transition_trials": 33281
+          },
+          "work_units": 224837
+        },
+        "24": {
+          "states": 5636,
+          "terminal_states": 2419,
+          "dag_nodes": 22379,
+          "peak_layer_nodes": 5634,
+          "work": {
+            "validated_cells": 152118,
+            "projection_rows": 22536,
+            "transition_trials": 16851
+          },
+          "work_units": 191505
+        },
+        "26": {
+          "states": 5634,
+          "terminal_states": 2418,
+          "dag_nodes": 11254,
+          "peak_layer_nodes": 5634,
+          "work": {
+            "validated_cells": 152118,
+            "projection_rows": 11268,
+            "transition_trials": 5636
+          },
+          "work_units": 169022
+        },
+        "25": {
+          "states": 5634,
+          "terminal_states": 2418,
+          "dag_nodes": 16839,
+          "peak_layer_nodes": 5634,
+          "work": {
+            "validated_cells": 152118,
+            "projection_rows": 16902,
+            "transition_trials": 11260
+          },
+          "work_units": 180280
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 152118,
+        "projection_rows": 22536,
+        "transition_trials": 3092
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "88fb85144a878f3a9b8767fdfa7b29c51ead3dd3690400e8681ca74aa5aada99",
+      "reference_terminal_states": 2418,
+      "witness_window_phases": [
+        4382,
+        4382,
+        1273,
+        1273
+      ],
+      "witness_phase_comparisons": 11314,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 785,
+        "work": {
+          "stored_states": 786,
+          "literal_sweeps": 785,
+          "literal_gate_evaluations": 14858
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          6,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "section_state": [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "width": 27,
+        "removed": 16,
+        "max_gap": 477,
+        "normalization_sweeps": 313,
+        "normalization_gates": 8138,
+        "section_tests": 314,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 135,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 5634,
+      "reference_gates": 146484,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 28,
+      "positive_states": 7520,
+      "minimum_span": 23,
+      "profiles": {
+        "14": {
+          "states": 16013,
+          "terminal_states": 139,
+          "dag_nodes": 35290,
+          "peak_layer_nodes": 5049,
+          "work": {
+            "validated_cells": 210560,
+            "projection_rows": 112800,
+            "transition_trials": 42754
+          },
+          "work_units": 366114
+        },
+        "21": {
+          "states": 7527,
+          "terminal_states": 78,
+          "dag_nodes": 51778,
+          "peak_layer_nodes": 7410,
+          "work": {
+            "validated_cells": 210560,
+            "projection_rows": 60160,
+            "transition_trials": 47032
+          },
+          "work_units": 317752
+        },
+        "25": {
+          "states": 7520,
+          "terminal_states": 78,
+          "dag_nodes": 28976,
+          "peak_layer_nodes": 7520,
+          "work": {
+            "validated_cells": 210560,
+            "projection_rows": 30080,
+            "transition_trials": 22145
+          },
+          "work_units": 262785
+        },
+        "23": {
+          "states": 7520,
+          "terminal_states": 78,
+          "dag_nodes": 41468,
+          "peak_layer_nodes": 7520,
+          "work": {
+            "validated_cells": 210560,
+            "projection_rows": 45120,
+            "transition_trials": 35529
+          },
+          "work_units": 291209
+        },
+        "22": {
+          "states": 7522,
+          "terminal_states": 78,
+          "dag_nodes": 46890,
+          "peak_layer_nodes": 7486,
+          "work": {
+            "validated_cells": 210560,
+            "projection_rows": 52640,
+            "transition_trials": 41562
+          },
+          "work_units": 304762
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 210560,
+        "projection_rows": 52640,
+        "transition_trials": 9068
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "6149d703e9b1cff208bde96f2cb3e789f0e63b88b4a04218c43aa8d3d891f17f",
+      "reference_terminal_states": 78,
+      "witness_window_phases": [
+        2717,
+        2717,
+        2483,
+        2483,
+        2483,
+        2483,
+        2483
+      ],
+      "witness_phase_comparisons": 17856,
+      "witness_erasure": {
+        "core": 28,
+        "time_to_empty": null,
+        "work": {
+          "stored_states": 6101,
+          "literal_sweeps": 6100,
+          "literal_gate_evaluations": 164700
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          2,
+          1,
+          3,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "width": 28,
+        "removed": 16,
+        "max_gap": 478,
+        "normalization_sweeps": 111,
+        "normalization_gates": 2997,
+        "section_tests": 112,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 150,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 7520,
+      "reference_gates": 203040,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": false
+    },
+    {
+      "width": 29,
+      "positive_states": 11279,
+      "minimum_span": 25,
+      "profiles": {
+        "15": {
+          "states": 32661,
+          "terminal_states": 21129,
+          "dag_nodes": 92993,
+          "peak_layer_nodes": 10793,
+          "work": {
+            "validated_cells": 327091,
+            "projection_rows": 169185,
+            "transition_trials": 105717
+          },
+          "work_units": 601993
+        },
+        "22": {
+          "states": 11350,
+          "terminal_states": 7689,
+          "dag_nodes": 87865,
+          "peak_layer_nodes": 11143,
+          "work": {
+            "validated_cells": 327091,
+            "projection_rows": 90232,
+            "transition_trials": 77623
+          },
+          "work_units": 494946
+        },
+        "26": {
+          "states": 11279,
+          "terminal_states": 7636,
+          "dag_nodes": 44957,
+          "peak_layer_nodes": 11279,
+          "work": {
+            "validated_cells": 327091,
+            "projection_rows": 45116,
+            "transition_trials": 33788
+          },
+          "work_units": 405995
+        },
+        "24": {
+          "states": 11283,
+          "terminal_states": 7636,
+          "dag_nodes": 66774,
+          "peak_layer_nodes": 11239,
+          "work": {
+            "validated_cells": 327091,
+            "projection_rows": 67674,
+            "transition_trials": 56024
+          },
+          "work_units": 450789
+        },
+        "25": {
+          "states": 11279,
+          "terminal_states": 7636,
+          "dag_nodes": 55976,
+          "peak_layer_nodes": 11269,
+          "work": {
+            "validated_cells": 327091,
+            "projection_rows": 56395,
+            "transition_trials": 44977
+          },
+          "work_units": 428463
+        }
+      },
+      "witness": [
+        1,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 327091,
+        "projection_rows": 67674,
+        "transition_trials": 13183
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "575ce2989860169588449d5a91948eb83df2a19a6a72cf4e2fa71f3b55d7dd11",
+      "reference_terminal_states": 7636,
+      "witness_window_phases": [
+        10106,
+        10106,
+        1660,
+        1660,
+        1660,
+        1660
+      ],
+      "witness_phase_comparisons": 26858,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 3511,
+        "work": {
+          "stored_states": 3512,
+          "literal_sweeps": 3511,
+          "literal_gate_evaluations": 95309
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          1,
+          3,
+          1,
+          1,
+          1,
+          5,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "section_state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0,
+          4,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "width": 29,
+        "removed": 16,
+        "max_gap": 479,
+        "normalization_sweeps": 233,
+        "normalization_gates": 6524,
+        "section_tests": 234,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 165,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 11279,
+      "reference_gates": 315812,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 30,
+      "positive_states": 4702,
+      "minimum_span": 27,
+      "profiles": {
+        "15": {
+          "states": 15928,
+          "terminal_states": 651,
+          "dag_nodes": 20567,
+          "peak_layer_nodes": 2286,
+          "work": {
+            "validated_cells": 141060,
+            "projection_rows": 75232,
+            "transition_trials": 24612
+          },
+          "work_units": 240904
+        },
+        "23": {
+          "states": 4789,
+          "terminal_states": 111,
+          "dag_nodes": 30510,
+          "peak_layer_nodes": 4546,
+          "work": {
+            "validated_cells": 141060,
+            "projection_rows": 37616,
+            "transition_trials": 28753
+          },
+          "work_units": 207429
+        },
+        "27": {
+          "states": 4702,
+          "terminal_states": 108,
+          "dag_nodes": 18586,
+          "peak_layer_nodes": 4702,
+          "work": {
+            "validated_cells": 141060,
+            "projection_rows": 18808,
+            "transition_trials": 14050
+          },
+          "work_units": 173918
+        },
+        "25": {
+          "states": 4709,
+          "terminal_states": 109,
+          "dag_nodes": 26553,
+          "peak_layer_nodes": 4693,
+          "work": {
+            "validated_cells": 141060,
+            "projection_rows": 28212,
+            "transition_trials": 23152
+          },
+          "work_units": 192424
+        },
+        "26": {
+          "states": 4704,
+          "terminal_states": 109,
+          "dag_nodes": 23063,
+          "peak_layer_nodes": 4720,
+          "work": {
+            "validated_cells": 141060,
+            "projection_rows": 23510,
+            "transition_trials": 18713
+          },
+          "work_units": 183283
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 141060,
+        "projection_rows": 23510,
+        "transition_trials": 3801
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "2ba7c1b6cfd60a2e9cac7b8fcc59c637caa6056d48883777a67155602cbe4921",
+      "reference_terminal_states": 108,
+      "witness_window_phases": [
+        4455,
+        4455,
+        4325,
+        4325,
+        4325
+      ],
+      "witness_phase_comparisons": 21890,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 247,
+        "work": {
+          "stored_states": 248,
+          "literal_sweeps": 247,
+          "literal_gate_evaluations": 3864
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "section_state": [
+          26,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "width": 30,
+        "removed": 16,
+        "max_gap": 480,
+        "normalization_sweeps": 247,
+        "normalization_gates": 7163,
+        "section_tests": 248,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 180,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 4702,
+      "reference_gates": 136358,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 31,
+      "positive_states": 115318,
+      "minimum_span": 28,
+      "profiles": {
+        "16": {
+          "states": 399287,
+          "terminal_states": 171242,
+          "dag_nodes": 1094574,
+          "peak_layer_nodes": 115416,
+          "work": {
+            "validated_cells": 3574858,
+            "projection_rows": 1845088,
+            "transition_trials": 1226540
+          },
+          "work_units": 6646486
+        },
+        "24": {
+          "states": 116699,
+          "terminal_states": 46378,
+          "dag_nodes": 886790,
+          "peak_layer_nodes": 112835,
+          "work": {
+            "validated_cells": 3574858,
+            "projection_rows": 922544,
+            "transition_trials": 782047
+          },
+          "work_units": 5279449
+        },
+        "28": {
+          "states": 115318,
+          "terminal_states": 45826,
+          "dag_nodes": 458355,
+          "peak_layer_nodes": 115216,
+          "work": {
+            "validated_cells": 3574858,
+            "projection_rows": 461272,
+            "transition_trials": 345458
+          },
+          "work_units": 4381588
+        },
+        "26": {
+          "states": 115432,
+          "terminal_states": 45860,
+          "dag_nodes": 675439,
+          "peak_layer_nodes": 114444,
+          "work": {
+            "validated_cells": 3574858,
+            "projection_rows": 691908,
+            "transition_trials": 567535
+          },
+          "work_units": 4834301
+        },
+        "27": {
+          "states": 115337,
+          "terminal_states": 45832,
+          "dag_nodes": 567505,
+          "peak_layer_nodes": 114917,
+          "work": {
+            "validated_cells": 3574858,
+            "projection_rows": 576590,
+            "transition_trials": 458375
+          },
+          "work_units": 4609823
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        5,
+        0,
+        0,
+        1,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 3574858,
+        "projection_rows": 576590,
+        "transition_trials": 89578
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "fc7ed62d59004ddc6cbdbf2ba1313f829750406e4e536a717c56ff05b9faaaa2",
+      "reference_terminal_states": 45826,
+      "witness_window_phases": [
+        9173,
+        9173,
+        106306,
+        106306,
+        106306
+      ],
+      "witness_phase_comparisons": 337269,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 211,
+        "work": {
+          "stored_states": 212,
+          "literal_sweeps": 211,
+          "literal_gate_evaluations": 3573
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        "section_state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "width": 31,
+        "removed": 16,
+        "max_gap": 481,
+        "normalization_sweeps": 211,
+        "normalization_gates": 6330,
+        "section_tests": 212,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 195,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 115318,
+      "reference_gates": 3459540,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 32,
+      "positive_states": 6590,
+      "minimum_span": 29,
+      "profiles": {
+        "16": {
+          "states": 44893,
+          "terminal_states": 2325,
+          "dag_nodes": 41655,
+          "peak_layer_nodes": 3835,
+          "work": {
+            "validated_cells": 210880,
+            "projection_rows": 112030,
+            "transition_trials": 50054
+          },
+          "work_units": 372964
+        },
+        "24": {
+          "states": 6882,
+          "terminal_states": 278,
+          "dag_nodes": 54912,
+          "peak_layer_nodes": 6432,
+          "work": {
+            "validated_cells": 210880,
+            "projection_rows": 59310,
+            "transition_trials": 51146
+          },
+          "work_units": 321336
+        },
+        "28": {
+          "states": 6593,
+          "terminal_states": 258,
+          "dag_nodes": 32709,
+          "peak_layer_nodes": 6581,
+          "work": {
+            "validated_cells": 210880,
+            "projection_rows": 32950,
+            "transition_trials": 26341
+          },
+          "work_units": 270171
+        },
+        "30": {
+          "states": 6590,
+          "terminal_states": 258,
+          "dag_nodes": 19719,
+          "peak_layer_nodes": 6590,
+          "work": {
+            "validated_cells": 210880,
+            "projection_rows": 19770,
+            "transition_trials": 13174
+          },
+          "work_units": 243824
+        },
+        "29": {
+          "states": 6590,
+          "terminal_states": 258,
+          "dag_nodes": 26261,
+          "peak_layer_nodes": 6608,
+          "work": {
+            "validated_cells": 210880,
+            "projection_rows": 26360,
+            "transition_trials": 19818
+          },
+          "work_units": 257058
+        }
+      },
+      "witness": [
+        1,
+        29,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 210880,
+        "projection_rows": 32950,
+        "transition_trials": 6269
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "cf082438058ccbfa6b36f18124c54a108b22d21cee4bc6b79a3a61acf8c2bc6b",
+      "reference_terminal_states": 258,
+      "witness_window_phases": [
+        3295,
+        3295,
+        3296,
+        3294,
+        3294
+      ],
+      "witness_phase_comparisons": 16479,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 481,
+        "work": {
+          "stored_states": 482,
+          "literal_sweeps": 481,
+          "literal_gate_evaluations": 8153
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "section_state": [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "width": 32,
+        "removed": 16,
+        "max_gap": 482,
+        "normalization_sweeps": 1,
+        "normalization_gates": 31,
+        "section_tests": 2,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 210,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 6590,
+      "reference_gates": 204290,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 33,
+      "positive_states": 36536,
+      "minimum_span": 28,
+      "profiles": {
+        "17": {
+          "states": 83826,
+          "terminal_states": 43964,
+          "dag_nodes": 482445,
+          "peak_layer_nodes": 39007,
+          "work": {
+            "validated_cells": 1205688,
+            "projection_rows": 621112,
+            "transition_trials": 507376
+          },
+          "work_units": 2334176
+        },
+        "25": {
+          "states": 36576,
+          "terminal_states": 19824,
+          "dag_nodes": 326785,
+          "peak_layer_nodes": 36498,
+          "work": {
+            "validated_cells": 1205688,
+            "projection_rows": 328824,
+            "transition_trials": 291139
+          },
+          "work_units": 1825651
+        },
+        "29": {
+          "states": 36536,
+          "terminal_states": 19814,
+          "dag_nodes": 182399,
+          "peak_layer_nodes": 36536,
+          "work": {
+            "validated_cells": 1205688,
+            "projection_rows": 182680,
+            "transition_trials": 146020
+          },
+          "work_units": 1534388
+        },
+        "27": {
+          "states": 36538,
+          "terminal_states": 19814,
+          "dag_nodes": 254943,
+          "peak_layer_nodes": 36536,
+          "work": {
+            "validated_cells": 1205688,
+            "projection_rows": 255752,
+            "transition_trials": 218760
+          },
+          "work_units": 1680200
+        },
+        "28": {
+          "states": 36536,
+          "terminal_states": 19814,
+          "dag_nodes": 218718,
+          "peak_layer_nodes": 36536,
+          "work": {
+            "validated_cells": 1205688,
+            "projection_rows": 219216,
+            "transition_trials": 182429
+          },
+          "work_units": 1607333
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        3,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        8,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 1205688,
+        "projection_rows": 255752,
+        "transition_trials": 41640
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "232fb6bc3e0879ee070854be995569d1d3d77bdea2a35da01a83f917eeb4b832",
+      "reference_terminal_states": 19814,
+      "witness_window_phases": [
+        22144,
+        22144,
+        22246,
+        22246,
+        22246,
+        22246,
+        22246
+      ],
+      "witness_phase_comparisons": 155525,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 2224,
+        "work": {
+          "stored_states": 2225,
+          "literal_sweeps": 2224,
+          "literal_gate_evaluations": 66752
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          1,
+          4,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          3,
+          1,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        "width": 33,
+        "removed": 16,
+        "max_gap": 483,
+        "normalization_sweeps": 347,
+        "normalization_gates": 11104,
+        "section_tests": 348,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 225,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 36536,
+      "reference_gates": 1169152,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 34,
+      "positive_states": 8920,
+      "minimum_span": 26,
+      "profiles": {
+        "17": {
+          "states": 17046,
+          "terminal_states": 5951,
+          "dag_nodes": 68117,
+          "peak_layer_nodes": 6719,
+          "work": {
+            "validated_cells": 303280,
+            "projection_rows": 160560,
+            "transition_trials": 76541
+          },
+          "work_units": 540381
+        },
+        "26": {
+          "states": 8920,
+          "terminal_states": 3492,
+          "dag_nodes": 70910,
+          "peak_layer_nodes": 8920,
+          "work": {
+            "validated_cells": 303280,
+            "projection_rows": 80280,
+            "transition_trials": 64840
+          },
+          "work_units": 448400
+        },
+        "22": {
+          "states": 9287,
+          "terminal_states": 3600,
+          "dag_nodes": 79235,
+          "peak_layer_nodes": 8177,
+          "work": {
+            "validated_cells": 303280,
+            "projection_rows": 115960,
+            "transition_trials": 79151
+          },
+          "work_units": 498391
+        },
+        "24": {
+          "states": 8971,
+          "terminal_states": 3513,
+          "dag_nodes": 77883,
+          "peak_layer_nodes": 8678,
+          "work": {
+            "validated_cells": 303280,
+            "projection_rows": 98120,
+            "transition_trials": 75817
+          },
+          "work_units": 477217
+        },
+        "25": {
+          "states": 8936,
+          "terminal_states": 3494,
+          "dag_nodes": 75707,
+          "peak_layer_nodes": 8863,
+          "work": {
+            "validated_cells": 303280,
+            "projection_rows": 89200,
+            "transition_trials": 71000
+          },
+          "work_units": 463480
+        }
+      },
+      "witness": [
+        1,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 303280,
+        "projection_rows": 89200,
+        "transition_trials": 17449
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "95f2b68b7c50488a45338e58bd1657fca3c1c257b387f4c94fce5765c673f553",
+      "reference_terminal_states": 3492,
+      "witness_window_phases": [
+        8119,
+        8119,
+        8323,
+        8323,
+        8323,
+        8323,
+        8323,
+        8323,
+        8323,
+        8323
+      ],
+      "witness_phase_comparisons": 82832,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 801,
+        "work": {
+          "stored_states": 802,
+          "literal_sweeps": 801,
+          "literal_gate_evaluations": 14900
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          0,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0,
+          7,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          4,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          0
+        ],
+        "width": 34,
+        "removed": 16,
+        "max_gap": 484,
+        "normalization_sweeps": 333,
+        "normalization_gates": 10989,
+        "section_tests": 334,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 240,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 8920,
+      "reference_gates": 294360,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 35,
+      "positive_states": 201661,
+      "minimum_span": 33,
+      "profiles": {
+        "18": {
+          "states": 483736,
+          "terminal_states": 135939,
+          "dag_nodes": 2682521,
+          "peak_layer_nodes": 195378,
+          "work": {
+            "validated_cells": 7058135,
+            "projection_rows": 3629898,
+            "transition_trials": 2825100
+          },
+          "work_units": 13513133
+        },
+        "27": {
+          "states": 202725,
+          "terminal_states": 56715,
+          "dag_nodes": 1732905,
+          "peak_layer_nodes": 199840,
+          "work": {
+            "validated_cells": 7058135,
+            "projection_rows": 1814949,
+            "transition_trials": 1558484
+          },
+          "work_units": 10431568
+        },
+        "31": {
+          "states": 201671,
+          "terminal_states": 56323,
+          "dag_nodes": 995376,
+          "peak_layer_nodes": 201473,
+          "work": {
+            "validated_cells": 7058135,
+            "projection_rows": 1008305,
+            "transition_trials": 801019
+          },
+          "work_units": 8867459
+        },
+        "33": {
+          "states": 201661,
+          "terminal_states": 56320,
+          "dag_nodes": 604740,
+          "peak_layer_nodes": 201661,
+          "work": {
+            "validated_cells": 7058135,
+            "projection_rows": 604983,
+            "transition_trials": 403273
+          },
+          "work_units": 8066391
+        },
+        "32": {
+          "states": 201663,
+          "terminal_states": 56321,
+          "dag_nodes": 800999,
+          "peak_layer_nodes": 201607,
+          "work": {
+            "validated_cells": 7058135,
+            "projection_rows": 806644,
+            "transition_trials": 604752
+          },
+          "work_units": 8469531
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 7058135,
+        "projection_rows": 806644,
+        "transition_trials": 123626
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "18b7e63cd7271dcc6b4cf941b8ff6f3ae00c63bc625dcb6869b5f56bd5af3e79",
+      "reference_terminal_states": 56320,
+      "witness_window_phases": [
+        25977,
+        25977,
+        175713,
+        175713
+      ],
+      "witness_phase_comparisons": 403384,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 750,
+        "work": {
+          "stored_states": 751,
+          "literal_sweeps": 750,
+          "literal_gate_evaluations": 19810
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          3,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        "section_state": [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          2,
+          3,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          2,
+          0
+        ],
+        "width": 35,
+        "removed": 16,
+        "max_gap": 485,
+        "normalization_sweeps": 281,
+        "normalization_gates": 9554,
+        "section_tests": 282,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 255,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 201661,
+      "reference_gates": 6856474,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 36,
+      "positive_states": 37586,
+      "minimum_span": 33,
+      "profiles": {
+        "18": {
+          "states": 120238,
+          "terminal_states": 16947,
+          "dag_nodes": 286054,
+          "peak_layer_nodes": 23417,
+          "work": {
+            "validated_cells": 1353096,
+            "projection_rows": 714134,
+            "transition_trials": 315520
+          },
+          "work_units": 2382750
+        },
+        "27": {
+          "states": 38020,
+          "terminal_states": 7021,
+          "dag_nodes": 306558,
+          "peak_layer_nodes": 35711,
+          "work": {
+            "validated_cells": 1353096,
+            "projection_rows": 375860,
+            "transition_trials": 286864
+          },
+          "work_units": 2015820
+        },
+        "32": {
+          "states": 37592,
+          "terminal_states": 6964,
+          "dag_nodes": 176879,
+          "peak_layer_nodes": 37414,
+          "work": {
+            "validated_cells": 1353096,
+            "projection_rows": 187930,
+            "transition_trials": 147313
+          },
+          "work_units": 1688339
+        },
+        "34": {
+          "states": 37586,
+          "terminal_states": 6962,
+          "dag_nodes": 112543,
+          "peak_layer_nodes": 37586,
+          "work": {
+            "validated_cells": 1353096,
+            "projection_rows": 112758,
+            "transition_trials": 75138
+          },
+          "work_units": 1540992
+        },
+        "33": {
+          "states": 37586,
+          "terminal_states": 6962,
+          "dag_nodes": 147293,
+          "peak_layer_nodes": 37548,
+          "work": {
+            "validated_cells": 1353096,
+            "projection_rows": 150344,
+            "transition_trials": 112555
+          },
+          "work_units": 1615995
+        }
+      },
+      "witness": [
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 1353096,
+        "projection_rows": 187930,
+        "transition_trials": 31165
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "c533b6619fd1e6991c0786be9759e68fda8a9d214189276224bbadcb3a4b5991",
+      "reference_terminal_states": 6962,
+      "witness_window_phases": [
+        2397,
+        2397,
+        35215,
+        35215,
+        35215
+      ],
+      "witness_phase_comparisons": 110444,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 7005,
+        "work": {
+          "stored_states": 7006,
+          "literal_sweeps": 7005,
+          "literal_gate_evaluations": 216273
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          4,
+          0,
+          0,
+          0,
+          5,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "section_state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "width": 36,
+        "removed": 16,
+        "max_gap": 486,
+        "normalization_sweeps": 429,
+        "normalization_gates": 15015,
+        "section_tests": 430,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 270,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 37586,
+      "reference_gates": 1315510,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 37,
+      "positive_states": 386156,
+      "minimum_span": 35,
+      "profiles": {
+        "19": {
+          "states": 909104,
+          "terminal_states": 434461,
+          "dag_nodes": 6506137,
+          "peak_layer_nodes": 433884,
+          "work": {
+            "validated_cells": 14287772,
+            "projection_rows": 7336964,
+            "transition_trials": 6709359
+          },
+          "work_units": 28334095
+        },
+        "28": {
+          "states": 389319,
+          "terminal_states": 201575,
+          "dag_nodes": 3833684,
+          "peak_layer_nodes": 385225,
+          "work": {
+            "validated_cells": 14287772,
+            "projection_rows": 3861560,
+            "transition_trials": 3459790
+          },
+          "work_units": 21609122
+        },
+        "33": {
+          "states": 386234,
+          "terminal_states": 200255,
+          "dag_nodes": 1929268,
+          "peak_layer_nodes": 386156,
+          "work": {
+            "validated_cells": 14287772,
+            "projection_rows": 1930780,
+            "transition_trials": 1543915
+          },
+          "work_units": 17762467
+        },
+        "35": {
+          "states": 386156,
+          "terminal_states": 200216,
+          "dag_nodes": 1158191,
+          "peak_layer_nodes": 386156,
+          "work": {
+            "validated_cells": 14287772,
+            "projection_rows": 1158468,
+            "transition_trials": 772262
+          },
+          "work_units": 16218502
+        },
+        "34": {
+          "states": 386160,
+          "terminal_states": 200218,
+          "dag_nodes": 1543895,
+          "peak_layer_nodes": 386156,
+          "work": {
+            "validated_cells": 14287772,
+            "projection_rows": 1544624,
+            "transition_trials": 1158203
+          },
+          "work_units": 16990599
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 14287772,
+        "projection_rows": 1544624,
+        "transition_trials": 237683
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "8b6fe3211f8660d84cea4cbc9c9909c27fb42264dadc4ec19801c14c7e2c76d8",
+      "reference_terminal_states": 200216,
+      "witness_window_phases": [
+        128330,
+        128330,
+        257857,
+        257857
+      ],
+      "witness_phase_comparisons": 772378,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 5261,
+        "work": {
+          "stored_states": 5262,
+          "literal_sweeps": 5261,
+          "literal_gate_evaluations": 175364
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          4,
+          2,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          3,
+          0,
+          1,
+          1,
+          3,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        "section_state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          5,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "width": 37,
+        "removed": 16,
+        "max_gap": 487,
+        "normalization_sweeps": 111,
+        "normalization_gates": 3996,
+        "section_tests": 112,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 285,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 386156,
+      "reference_gates": 13901616,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 38,
+      "positive_states": 15964,
+      "minimum_span": 32,
+      "profiles": {
+        "19": {
+          "states": 91349,
+          "terminal_states": 5088,
+          "dag_nodes": 176862,
+          "peak_layer_nodes": 12027,
+          "work": {
+            "validated_cells": 606632,
+            "projection_rows": 319280,
+            "transition_trials": 188719
+          },
+          "work_units": 1114631
+        },
+        "29": {
+          "states": 16034,
+          "terminal_states": 552,
+          "dag_nodes": 155462,
+          "peak_layer_nodes": 15860,
+          "work": {
+            "validated_cells": 606632,
+            "projection_rows": 159640,
+            "transition_trials": 141270
+          },
+          "work_units": 907542
+        },
+        "34": {
+          "states": 15964,
+          "terminal_states": 550,
+          "dag_nodes": 79614,
+          "peak_layer_nodes": 15964,
+          "work": {
+            "validated_cells": 606632,
+            "projection_rows": 79820,
+            "transition_trials": 63778
+          },
+          "work_units": 750230
+        },
+        "32": {
+          "states": 15964,
+          "terminal_states": 550,
+          "dag_nodes": 111086,
+          "peak_layer_nodes": 15962,
+          "work": {
+            "validated_cells": 606632,
+            "projection_rows": 111748,
+            "transition_trials": 95449
+          },
+          "work_units": 813829
+        },
+        "31": {
+          "states": 15970,
+          "terminal_states": 550,
+          "dag_nodes": 126298,
+          "peak_layer_nodes": 15943,
+          "work": {
+            "validated_cells": 606632,
+            "projection_rows": 127712,
+            "transition_trials": 111142
+          },
+          "work_units": 845486
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 606632,
+        "projection_rows": 127712,
+        "transition_trials": 22931
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "03a01c556bacdad6eea5ad4487f5e7f7745dbf06ae97881598f443fd05992179",
+      "reference_terminal_states": 550,
+      "witness_window_phases": [
+        15385,
+        15385,
+        15385,
+        15385,
+        15253,
+        15253,
+        15253,
+        15253
+      ],
+      "witness_phase_comparisons": 122560,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 579,
+        "work": {
+          "stored_states": 580,
+          "literal_sweeps": 579,
+          "literal_gate_evaluations": 10360
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          0,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "width": 38,
+        "removed": 16,
+        "max_gap": 488,
+        "normalization_sweeps": 111,
+        "normalization_gates": 4107,
+        "section_tests": 112,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 300,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 15964,
+      "reference_gates": 590668,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 39,
+      "positive_states": 705972,
+      "minimum_span": 36,
+      "profiles": {
+        "20": {
+          "states": 1152227,
+          "terminal_states": 103604,
+          "dag_nodes": 13457472,
+          "peak_layer_nodes": 764165,
+          "work": {
+            "validated_cells": 27532908,
+            "projection_rows": 14119440,
+            "transition_trials": 13538645
+          },
+          "work_units": 55190993
+        },
+        "30": {
+          "states": 706800,
+          "terminal_states": 49102,
+          "dag_nodes": 7008865,
+          "peak_layer_nodes": 704504,
+          "work": {
+            "validated_cells": 27532908,
+            "projection_rows": 7059720,
+            "transition_trials": 6315914
+          },
+          "work_units": 40908542
+        },
+        "35": {
+          "states": 705976,
+          "terminal_states": 48950,
+          "dag_nodes": 3526073,
+          "peak_layer_nodes": 705922,
+          "work": {
+            "validated_cells": 27532908,
+            "projection_rows": 3529860,
+            "transition_trials": 2823342
+          },
+          "work_units": 33886110
+        },
+        "37": {
+          "states": 705972,
+          "terminal_states": 48950,
+          "dag_nodes": 2117688,
+          "peak_layer_nodes": 705972,
+          "work": {
+            "validated_cells": 27532908,
+            "projection_rows": 2117916,
+            "transition_trials": 1411899
+          },
+          "work_units": 31062723
+        },
+        "36": {
+          "states": 705972,
+          "terminal_states": 48950,
+          "dag_nodes": 2823322,
+          "peak_layer_nodes": 705972,
+          "work": {
+            "validated_cells": 27532908,
+            "projection_rows": 2823888,
+            "transition_trials": 2117700
+          },
+          "work_units": 32474496
+        }
+      },
+      "witness": [
+        1,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        3,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 27532908,
+        "projection_rows": 3529860,
+        "transition_trials": 673847
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "f1517c3b6dec4bd2ccfe8abc1d0d1837765e1a94988579f6076bde9b70bdc7c4",
+      "reference_terminal_states": 48950,
+      "witness_window_phases": [
+        397061,
+        397061,
+        308928,
+        308928,
+        308928
+      ],
+      "witness_phase_comparisons": 1720911,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 22967,
+        "work": {
+          "stored_states": 22968,
+          "literal_sweeps": 22967,
+          "literal_gate_evaluations": 870419
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          5,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "section_state": [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          2,
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        "width": 39,
+        "removed": 16,
+        "max_gap": 489,
+        "normalization_sweeps": 1,
+        "normalization_gates": 38,
+        "section_tests": 2,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 315,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 705972,
+      "reference_gates": 26826936,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 40,
+      "positive_states": 21606,
+      "minimum_span": 34,
+      "profiles": {
+        "20": {
+          "states": 91184,
+          "terminal_states": 5159,
+          "dag_nodes": 320931,
+          "peak_layer_nodes": 18892,
+          "work": {
+            "validated_cells": 864240,
+            "projection_rows": 453726,
+            "transition_trials": 329367
+          },
+          "work_units": 1647333
+        },
+        "30": {
+          "states": 21717,
+          "terminal_states": 615,
+          "dag_nodes": 233478,
+          "peak_layer_nodes": 21580,
+          "work": {
+            "validated_cells": 864240,
+            "projection_rows": 237666,
+            "transition_trials": 213859
+          },
+          "work_units": 1315765
+        },
+        "35": {
+          "states": 21606,
+          "terminal_states": 608,
+          "dag_nodes": 129312,
+          "peak_layer_nodes": 21606,
+          "work": {
+            "validated_cells": 864240,
+            "projection_rows": 129636,
+            "transition_trials": 107882
+          },
+          "work_units": 1101758
+        },
+        "33": {
+          "states": 21608,
+          "terminal_states": 609,
+          "dag_nodes": 171997,
+          "peak_layer_nodes": 21606,
+          "work": {
+            "validated_cells": 864240,
+            "projection_rows": 172848,
+            "transition_trials": 150743
+          },
+          "work_units": 1187831
+        },
+        "34": {
+          "states": 21606,
+          "terminal_states": 608,
+          "dag_nodes": 150687,
+          "peak_layer_nodes": 21606,
+          "work": {
+            "validated_cells": 864240,
+            "projection_rows": 151242,
+            "transition_trials": 129354
+          },
+          "work_units": 1144836
+        }
+      },
+      "witness": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 864240,
+        "projection_rows": 172848,
+        "transition_trials": 35868
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "03368374e2b7882e3885cfd481c17f20b7a0ec54e9c7ca314b47240126cef411",
+      "reference_terminal_states": 608,
+      "witness_window_phases": [
+        3303,
+        3303,
+        18325,
+        18325,
+        18325,
+        18325,
+        18325,
+        18325
+      ],
+      "witness_phase_comparisons": 116564,
+      "witness_erasure": {
+        "core": 0,
+        "time_to_empty": 1405,
+        "work": {
+          "stored_states": 1406,
+          "literal_sweeps": 1405,
+          "literal_gate_evaluations": 29011
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 40,
+        "removed": 16,
+        "max_gap": 490,
+        "normalization_sweeps": 1,
+        "normalization_gates": 39,
+        "section_tests": 2,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 330,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 21606,
+      "reference_gates": 842634,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    },
+    {
+      "width": 50,
+      "positive_states": 439822,
+      "minimum_span": 45,
+      "profiles": {
+        "25": {
+          "states": 800928,
+          "terminal_states": 125131,
+          "dag_nodes": 8162963,
+          "peak_layer_nodes": 369520,
+          "work": {
+            "validated_cells": 21991100,
+            "projection_rows": 11435372,
+            "transition_trials": 8175000
+          },
+          "work_units": 41601472
+        },
+        "38": {
+          "states": 441364,
+          "terminal_states": 72108,
+          "dag_nodes": 5436961,
+          "peak_layer_nodes": 437917,
+          "work": {
+            "validated_cells": 21991100,
+            "projection_rows": 5717686,
+            "transition_trials": 5103546
+          },
+          "work_units": 32812332
+        },
+        "44": {
+          "states": 439824,
+          "terminal_states": 71672,
+          "dag_nodes": 3072867,
+          "peak_layer_nodes": 439822,
+          "work": {
+            "validated_cells": 21991100,
+            "projection_rows": 3078754,
+            "transition_trials": 2635528
+          },
+          "work_units": 27705382
+        },
+        "47": {
+          "states": 439822,
+          "terminal_states": 71672,
+          "dag_nodes": 1758419,
+          "peak_layer_nodes": 439822,
+          "work": {
+            "validated_cells": 21991100,
+            "projection_rows": 1759288,
+            "transition_trials": 1319157
+          },
+          "work_units": 25069545
+        },
+        "46": {
+          "states": 439822,
+          "terminal_states": 71672,
+          "dag_nodes": 2197287,
+          "peak_layer_nodes": 439822,
+          "work": {
+            "validated_cells": 21991100,
+            "projection_rows": 2199110,
+            "transition_trials": 1758439
+          },
+          "work_units": 25948649
+        },
+        "45": {
+          "states": 439822,
+          "terminal_states": 71672,
+          "dag_nodes": 2635486,
+          "peak_layer_nodes": 439822,
+          "work": {
+            "validated_cells": 21991100,
+            "projection_rows": 2638932,
+            "transition_trials": 2197317
+          },
+          "work_units": 26827349
+        }
+      },
+      "witness": [
+        1,
+        5,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        5,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        4,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "witness_work": {
+        "validated_cells": 21991100,
+        "projection_rows": 3078754,
+        "transition_trials": 537352
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "99d22f6373be35830952925c6bf0a0dc12987d9f55909e0a85d33f73e9367819",
+      "reference_terminal_states": 71672,
+      "witness_window_phases": [
+        291485,
+        291485,
+        148381,
+        148381,
+        148381,
+        148381,
+        148381
+      ],
+      "witness_phase_comparisons": 1324882,
+      "witness_erasure": {
+        "status": "cap",
+        "state_cap": 100000,
+        "work": {
+          "stored_states": 1,
+          "literal_sweeps": 99999,
+          "literal_gate_evaluations": 4899951
+        },
+        "followup": {
+          "core": 50,
+          "time_to_empty": null,
+          "literal_sweeps": 1934609,
+          "literal_gates": 94795841
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          4,
+          0,
+          3,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "section_state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "width": 50,
+        "removed": 16,
+        "max_gap": 500,
+        "normalization_sweeps": 281,
+        "normalization_gates": 13769,
+        "section_tests": 282,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 480,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 439822,
+      "reference_gates": 21551278,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": false
+    },
+    {
+      "width": 69,
+      "positive_states": 1125011,
+      "minimum_span": 65,
+      "profiles": {
+        "35": {
+          "states": 6033822,
+          "terminal_states": 3591913,
+          "dag_nodes": 27740826,
+          "peak_layer_nodes": 1032824,
+          "work": {
+            "validated_cells": 77625759,
+            "projection_rows": 39375385,
+            "transition_trials": 28174601
+          },
+          "work_units": 145175745
+        },
+        "52": {
+          "states": 1129880,
+          "terminal_states": 794375,
+          "dag_nodes": 20219401,
+          "peak_layer_nodes": 1125011,
+          "work": {
+            "validated_cells": 77625759,
+            "projection_rows": 20250198,
+            "transition_trials": 19101651
+          },
+          "work_units": 116977608
+        },
+        "61": {
+          "states": 1125061,
+          "terminal_states": 791583,
+          "dag_nodes": 10124632,
+          "peak_layer_nodes": 1125015,
+          "work": {
+            "validated_cells": 77625759,
+            "projection_rows": 10125099,
+            "transition_trials": 8999855
+          },
+          "work_units": 96750713
+        },
+        "65": {
+          "states": 1125011,
+          "terminal_states": 791548,
+          "dag_nodes": 5624976,
+          "peak_layer_nodes": 1125011,
+          "work": {
+            "validated_cells": 77625759,
+            "projection_rows": 5625055,
+            "transition_trials": 4500021
+          },
+          "work_units": 87750835
+        },
+        "63": {
+          "states": 1125017,
+          "terminal_states": 791553,
+          "dag_nodes": 7874867,
+          "peak_layer_nodes": 1125013,
+          "work": {
+            "validated_cells": 77625759,
+            "projection_rows": 7875077,
+            "transition_trials": 6749975
+          },
+          "work_units": 92250811
+        },
+        "64": {
+          "states": 1125013,
+          "terminal_states": 791550,
+          "dag_nodes": 6749933,
+          "peak_layer_nodes": 1125012,
+          "work": {
+            "validated_cells": 77625759,
+            "projection_rows": 6750066,
+            "transition_trials": 5625006
+          },
+          "work_units": 90000831
+        }
+      },
+      "witness": [
+        2,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        5,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        6,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1
+      ],
+      "witness_work": {
+        "validated_cells": 77625759,
+        "projection_rows": 6750066,
+        "transition_trials": 1751554
+      },
+      "scope": "exact supplied-set diagnostic; positive-set construction is separate",
+      "work_cap_per_call": 300000000,
+      "status": "complete",
+      "orbit_sha256": "fe65ae8bcb88f001bf32844e6ea83bc5f740c4e6786fa6c24f83b9029c7e1f8c",
+      "reference_terminal_states": 791548,
+      "witness_window_phases": [
+        860315,
+        860315,
+        860315,
+        950033,
+        950033,
+        950033
+      ],
+      "witness_phase_comparisons": 5431050,
+      "witness_erasure": {
+        "status": "cap",
+        "state_cap": 100000,
+        "work": {
+          "stored_states": 1,
+          "literal_sweeps": 99999,
+          "literal_gate_evaluations": 5500164
+        },
+        "followup": {
+          "core": 0,
+          "time_to_empty": 264696,
+          "literal_sweeps": 264696,
+          "literal_gates": 14553535
+        }
+      },
+      "witness_suspension": {
+        "status": "in_suspension",
+        "reduced_state": [
+          2,
+          6,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          4,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          8,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "section_state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          1,
+          1,
+          1,
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "width": 69,
+        "removed": 16,
+        "max_gap": 519,
+        "normalization_sweeps": 178,
+        "normalization_gates": 12104,
+        "section_tests": 179,
+        "decode_work": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 15,
+          "injection_sweeps": 0,
+          "gate_evaluations": 765,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        }
+      },
+      "reference_sweeps": 1125011,
+      "reference_gates": 76500748,
+      "reference_orbit_complete": true,
+      "minimum_certified_on_erodible_suspension": true
+    }
+  ],
+  "orbit_cap": 1500000,
+  "hull_work_cap_per_call": 300000000,
+  "scope": [
+    "exact finite canonical-span diagnostics; no asymptotic lower bound",
+    "complete reference laps supply the positive sets",
+    "a reported span is minimal for arbitrary position-dependent window constraints",
+    "promise equality is claimed only for certified erodible suspension witnesses",
+    "caps do not certify a minimum span"
+  ],
+  "source_sha256": {
+    "window_hull_span.py": "970d6f15d8fe3ca4b71bb31affd12686af45a210e07e8dce0f69e93ccaa8b0e8",
+    "window_hull_span_audit.py": "0f145bf01edf08b280d1cf4312d261e02955df73f15c114de33f460e15f439a6",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "canonical_membership.py": "2a7603f368467d05c3c266472f0e95771454cbfbd7d748ff9aced62251bfeca9",
+    "eroding_prefix.py": "62397b30a39195d6c17b882dcf4582e90592a86c51e3961c79085cc13319cd8e"
+  }
+}
