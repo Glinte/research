@@ -2,11 +2,12 @@
 
 from collections import Counter
 import hashlib
+from functools import lru_cache
 from itertools import product
 import json
 from pathlib import Path
 
-from eight_prefix_four_controller import (BOUND, CUTS, FIELDS, compiled_rules, count_until_core, first_core_return,
+from eight_prefix_four_controller import (BOUND, CUTS, FIELDS, compile_rule, compiled_rules, count_until_core, first_core_return,
                                           in_bulk, in_core, physical, route)
 from five_cell_audit import reference_sweep, require
 from prefix_four_return import first_return
@@ -74,11 +75,21 @@ def ordinary_core_return(point, work):
         require(totals['elapsed'] < 2000000, 'ordinary positive core return cap')
 
 
+@lru_cache(maxsize=1)
+def core_entry_certificate():
+    rule = compile_rule(((94, 94), (78, None), (9, 9), (56, 56)))
+    require(rule.endpoint == ((1, -6), (-1, 9), (-1, 70), (-1, 86)), 'unbounded core entrance endpoint')
+    require(rule.clock == (0, 0, 0, 0, 101) and rule.visits == 1, 'unbounded core entrance readout')
+    return dict(symbolic_pre_states=rule.pre_states, clock=rule.clock,
+                endpoint=rule.endpoint, terminal_visits=rule.visits)
+
+
 def core_formula(d):
     # From (94,d+4,9,56), two H steps reach (3,70,100,d-10).
     # Both intermediate H endpoints are outside the core when d>=74.
     if d < 74:
         raise ValueError('d>=74 required')
+    core_entry_certificate()
     answer = three_phase_formula(70, 100, d-10)
     answer['event'] = 'return'
     answer['elapsed'] += d+106
@@ -155,6 +166,7 @@ def audit():
                 zero_drift_profiles=sum(not any(row['drift']) for row in routes),
                 drifting_profiles=sum(any(row['drift']) for row in routes),
                 maximum_lap=max(len(row['lap']) for row in routes), routes=routes,
+                core_entry_certificate=core_entry_certificate(),
                 controls=dict(controls), ordinary_events=dict(events), ordinary_work=dict(ordinary_work),
                 numeric_reference_work=dict(numeric_work), binary_examples=examples, binary_core_returns=core_examples,
                 limitations=['Core sources outside the bulk return an exact time-zero exit.',

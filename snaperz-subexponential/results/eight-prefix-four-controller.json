@@ -3,7 +3,7 @@
     "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
     "binary_exchange_inverse.py": "d85ba188b37be3ee80e41635a0c0cbe03eb1f2b60f1610dc1c01de8a9b2621dd",
     "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
-    "eight_prefix_four_audit.py": "d5cfe1db2870ecdbcf887f44ae22aefeae713e8c3a8bd439e650c01ffc544ed6",
+    "eight_prefix_four_audit.py": "44fcdf1d5c5e19c6ff8fe7ab013dd46fcca63c03506fc307a80d60f2f0975f2d",
     "eight_prefix_four_controller.py": "674e39a01f95bda802279827365e2eb4091067e66b9ddf4440c6ee760188e639",
     "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
     "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
@@ -2854,6 +2854,35 @@
       "terminal_visits": 2
     }
   ],
+  "core_entry_certificate": {
+    "symbolic_pre_states": 4,
+    "clock": [
+      0,
+      0,
+      0,
+      0,
+      101
+    ],
+    "endpoint": [
+      [
+        1,
+        -6
+      ],
+      [
+        -1,
+        9
+      ],
+      [
+        -1,
+        70
+      ],
+      [
+        -1,
+        86
+      ]
+    ],
+    "terminal_visits": 1
+  },
   "controls": {
     "ordinary_passages": 1161,
     "binary_rules": 43,

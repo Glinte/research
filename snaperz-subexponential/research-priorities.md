@@ -353,6 +353,54 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: exact eight-cell core returns
+
+The [all-width H adapter](prefix-four-return.md) is proved and implemented.
+On positive suffixes its map is G=E P^7 A^5, conjugate through E to the
+existing F_(7,5). The clock difference and exact terminal-one difference
+are endpoint corrections. This identifies the growing-width problem
+precisely; it does not give a new way to iterate the retained family.
+The audit checks 2001 nonempty first returns, 1286 phase transports,
+canonical counts through width twenty and binary masses at width 41.
+
+The [eight-cell controller](eight-prefix-four-controller.md) supplies
+the next actual smaller weighted problem. For H(a,b,c,d), a>=1, the
+closed interior rotates (a,b-6,c-6,d+8). Outside it, states with only
+one coordinate below 64 have 43 finite control modes. Their exact
+unbounded rules use 172 symbolic pre-states; another four verify the
+interior. Lifted controller laps have length at most twelve. Thirty-one
+profiles have zero drift and twelve transfer 8,10 or 20 units between
+two coordinates.
+
+Guarded lap summation gives either a complete primitive cycle or the
+exact first visit to K, the non-bulk section with two coordinates below
+64. One ordinary H return followed by this calculation gives every
+positive first K return in polynomial bit cost. The initial source may
+be in K; it is no longer merely a time-zero stopping case when using
+first_core_return. Binary examples sum 2^1000 laps and return 2004-bit
+clocks with at most twelve explicit controller steps.
+
+Twenty-three related tests pass. The audit has 1161 ordinary passages,
+43 binary rule controls, 43 full numerical controller walks, 160 ordinary
+formula controls and 100 ordinary positive core returns. The ordinary
+work is 473891 sweeps / 3317237 gates. Ten enormous first-arrival formulas
+and ten enormous positive-core-return formulas cover every final-lap
+residue; their evidence is arithmetic certification, not long replay.
+
+Next, compile the first K map on disjoint one-parameter charts at fixed
+mass. Fix two bounded coordinates and the free coordinate modulo 40;
+all controller divisions are by 8,10,20. Compile the first H step,
+maximal safe lap count and final partial lap on whole intervals, keeping
+their weights. A preliminary unrestricted four-return expansion has
+1935 terminal boxes; its full partition and the complete first-K chart
+construction still need verification. Use forward closure of whole
+charts if enumerating every chart is too large. The weighted interval
+engine can only be invoked after endpoint isometries, whole-domain
+coverage and injectivity are checked.
+
+This is not yet a complete eight-cell period counter. The original
+growing-width canonical subexponential objective remains open.
+
 ## Constructive continuation: a complete four-one-prefix family
 
 The [four-one-prefix counter](seven-prefix-four.md) completely solves
@@ -381,11 +429,10 @@ Forty-two related tests pass. The audit includes all 311 native rules,
 binary formulas, and binary phase controls with 2015- and 2018-bit periods.
 All 42 source hashes verify.
 
-The next concrete direction is to find a comparably closed induced family
-among the remaining b>=2 stops, or identify how this prefix-return
-construction changes when the suffix width grows. The latter is the more
-direct bridge to the original objective. No growing-width complexity bound
-or exponential canonical-period theorem follows from the fixed-width result.
+The later all-width adapter and eight-cell core-return construction above
+follow the suffix-width direction. The remaining seven-cell b>=2 stops
+are an alternative continuation. No growing-width complexity bound or
+exponential canonical-period theorem follows from the fixed-width result.
 
 ## Constructive continuation: four more exact corner passages
 

@@ -106,6 +106,21 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [eight-cell prefix controller](eight-prefix-four-controller.md)
+now computes exact positive first returns to the section with two small
+coordinates, in polynomial bit cost in binary mass. Forty-three
+unbounded rules reduce to controller laps of at most twelve steps;
+nonzero translations are summed to the exact first section arrival.
+The audit includes 1161 ordinary passages, 100 positive core returns and
+binary formulas with 2004-bit clocks. A complete interval counter on
+that section remains to be constructed.
+
+Its [all-width prefix adapter](prefix-four-return.md) proves the
+two-or-four head-one-return rule for every suffix width, with exact
+clock and terminal-one phase corrections. The positive branch is
+conjugate to the existing F_(7,5), so this connection retains the earlier
+iteration problem. Twenty-three related tests pass.
+
 The [four-one-prefix counter](seven-prefix-four.md) now computes every
 primitive period and terminal-one count from (1,1,1,1,a,c,d), for all
 nonnegative a,c,d, in polynomial bit cost in binary mass. Its exact

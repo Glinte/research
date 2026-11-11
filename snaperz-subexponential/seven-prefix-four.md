@@ -15,6 +15,12 @@ consists of cycles of length one or three; the invariant complement has
 only 26 interval charts on each fixed-mass shell. Weighted interval
 components then sum the whole primitive cycle without tracing it.
 
+The later [all-width adapter](prefix-four-return.md) identifies the
+positive return with a conjugate of F_(7,5), including exact observation
+transport. Its [eight-cell extension](eight-prefix-four-controller.md)
+now computes positive first returns to a smaller core section; complete
+period counting on that new section remains open.
+
 ```python
 from seven_prefix_four_interval import count
 
