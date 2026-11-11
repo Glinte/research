@@ -1,10 +1,12 @@
 """Independent endpoint replay and exhaustive finite power-language checks."""
 
 import unittest
+from itertools import product
 
 from arithmetic_return_family import Family, inverse_sweep
 from return_program_search import (PowerOrbits, SearchLimit, literal_program,
-    root_sample, sample_return, shortest_endpoint_program, topology_audit, weight_filter)
+    literal_word, root_sample, sample_return, shortest_endpoint_program,
+    synthesize_aeapa, topology_audit, undo_exchange, weight_filter)
 from snaperz import states, sweep
 
 
@@ -23,6 +25,12 @@ class ReturnProgramTests(unittest.TestCase):
                         self.assertEqual(index.power(state, exponent), expected)
         with self.assertRaises(SearchLimit):
             PowerOrbits("A", max_states=2).power((3, 0, 0), 1)
+
+    def test_inverse_exchange_for_every_small_catalan_state(self):
+        from arithmetic_return_family import exchange
+        for dimension in range(1, 8):
+            for state in states(dimension):
+                self.assertEqual(undo_exchange(exchange(state))[0], state)
 
     def test_known_dimension_reductions_with_direct_programs(self):
         controls = [(1, 0, 1, 3, 1), (3, 1, 1, 5, 0), (5, 0, 1, 7, 5),
@@ -82,6 +90,45 @@ class ReturnProgramTests(unittest.TestCase):
             parameters, result = weight_filter(root_sample(dimension), parameters)
             counts.append(result["survivors"])
         self.assertEqual(counts, [109746, 54990, 10857, 721, 47, 0])
+
+    def test_four_power_blocks_are_necessary_and_sufficient_at_width_30(self):
+        sample = root_sample(13)
+        audit = topology_audit(sample, 3)
+        self.assertEqual(len(audit["patterns"]), 49)
+        self.assertTrue(all(not r["contains_target"] for r in audit["patterns"]))
+        word = [{"operator": "A", "exponent": 33}, {"operator": "E"},
+                {"operator": "A", "exponent": 70}, {"operator": "P", "exponent": 2},
+                {"operator": "A", "exponent": -3}]
+        endpoint, work = literal_word(sample["input"], word)
+        self.assertEqual(endpoint, sample["output"])
+        self.assertEqual(work["gate_evaluations"], 1318)
+        self.physical_return_check(sample)
+
+    def test_signature_synthesis_against_exhaustive_programs(self):
+        cases = []
+        for dimension in (2, 3):
+            for state in states(dimension):
+                target, duration = Family(7, 5).step(state)
+                cases.append({"input": state, "output": target, "duration": duration})
+        for exponents in ((0, 1), (-2, -1, 0, 1, 2)):
+            optimum = None
+            for r, s, t, u in product(exponents, repeat=4):
+                word = [{"operator": "A", "exponent": r}, {"operator": "E"},
+                        {"operator": "A", "exponent": s}, {"operator": "P", "exponent": t},
+                        {"operator": "A", "exponent": u}]
+                total = 0
+                for row in cases:
+                    endpoint, work = literal_word(row["input"], word)
+                    if endpoint != row["output"]:
+                        break
+                    total += work["gate_evaluations"]
+                else:
+                    optimum = total if optimum is None else min(optimum, total)
+            result = synthesize_aeapa(cases, exponents)
+            if optimum is None:
+                self.assertEqual(result["status"], "no_fixed_program_in_library")
+            else:
+                self.assertEqual(result["total_execution_gates"], optimum)
 
 
 if __name__ == "__main__":

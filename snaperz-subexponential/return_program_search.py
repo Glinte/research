@@ -96,7 +96,42 @@ def short_patterns(max_powers=2):
     return sorted(patterns, key=lambda value: (len(value), value))
 
 
-def topology_audit(sample, max_powers=2, max_states=1000000):
+def undo_exchange(state):
+    """Inverse injection until the cleared head, in at most total-mass steps."""
+    current = tuple(state)
+    for count in range(1, sum(state) + 1):
+        current = inverse_sweep(current)
+        current = (current[0]-1,) + current[1:]
+        if current[0] == 0:
+            return (count,) + current[1:], count*max(0, len(state)-1)
+    raise ValueError("exchange inverse did not reach a cleared head")
+
+
+def literal_word(state, word):
+    """Execute a supplied general word with no orbit tables."""
+    work = work_ledger()
+    for instruction in word:
+        op = instruction["operator"]
+        if op == "E":
+            state = exchange(state, work)
+            continue
+        exponent = instruction["exponent"]
+        action = sweep if exponent >= 0 else inverse_sweep
+        for _ in range(abs(exponent)):
+            if op == "A":
+                state = action(state)
+                work["full_sweeps"] += 1
+                work["gate_evaluations"] += max(0, len(state)-1)
+            elif op == "P":
+                state = (state[0],) + action(state[1:])
+                work["tail_sweeps"] += 1
+                work["gate_evaluations"] += max(0, len(state)-2)
+            else:
+                raise ValueError("unknown program operator")
+    return state, work
+
+
+def topology_audit(sample, max_powers=2, max_states=1000000, patterns=None):
     a, p, work = PowerOrbits("A", max_states), PowerOrbits("P", max_states), work_ledger()
     levels = {"": {tuple(sample["input"])}}
 
@@ -108,14 +143,50 @@ def topology_audit(sample, max_powers=2, max_states=1000000):
                                else (a if op == "A" else p).close(before))
         return levels[pattern]
 
-    records = []
-    for pattern in short_patterns(max_powers):
+    all_patterns = patterns is None
+    patterns = short_patterns(max_powers) if all_patterns else list(patterns)
+    records, inverse_gates, backtrack_probes = [], 0, 0
+    for pattern in patterns:
+        if pattern.count("E") != 1 or any(op not in "APE" for op in pattern) or len(pattern)-1 > max_powers:
+            raise ValueError("pattern outside the declared grammar")
         values = endpoints(pattern)
-        records.append({"application_order": pattern, "endpoints": len(values),
-                        "contains_target": tuple(sample["output"]) in values})
+        record = {"application_order": pattern, "endpoints": len(values),
+                  "contains_target": tuple(sample["output"]) in values}
+        if record["contains_target"]:
+            current, word = tuple(sample["output"]), []
+            for position in range(len(pattern)-1, -1, -1):
+                op = pattern[position]
+                if op == "E":
+                    current, gates = undo_exchange(current)
+                    inverse_gates += gates
+                    word.append({"operator": "E"})
+                else:
+                    index = a if op == "A" else p
+                    number, _ = index.info(current)
+                    period = len(index.cycles[number])
+                    choices = sorted({signed_representative(i, period) for i in range(period)},
+                                     key=lambda value: (abs(value), value))
+                    for exponent in choices:
+                        backtrack_probes += 1
+                        previous = index.power(current, -exponent)
+                        if previous in levels[pattern[:position]]:
+                            current = previous
+                            word.append({"operator": op, "exponent": exponent})
+                            break
+                    else:
+                        raise AssertionError("missing power predecessor")
+                assert current in levels[pattern[:position]]
+            word.reverse()
+            output, execution = literal_word(sample["input"], word)
+            assert output == tuple(sample["output"])
+            record.update(witness_program=word, witness_execution_work=execution,
+                          witness_cost_optimal=False)
+        records.append(record)
     return {"scope": "all integer exponents; exactly one E and at most the stated number of A/P blocks",
-            "max_power_blocks": max_powers, "patterns": records,
-            "A_orbits": a.statistics(), "P_orbits": p.statistics(), "exchange_work": work}
+            "max_power_blocks": max_powers, "all_topologies_within_bound": all_patterns,
+            "patterns": records, "A_orbits": a.statistics(), "P_orbits": p.statistics(),
+            "exchange_work": work, "witness_backtrack_probes": backtrack_probes,
+            "witness_inverse_exchange_gate_evaluations": inverse_gates}
 
 
 def phase_arrays(sample, bound, max_states=1000000):
@@ -225,3 +296,90 @@ def literal_program(state, u, v, w):
                 work["tail_sweeps"] += 1
                 work["gate_evaluations"] += max(0, len(state)-2)
     return state, work
+
+
+def canonical_samples(dimension, max_steps=100000):
+    """All canonical zero-17 returns, obtained by explicitly replaying F."""
+    root = (dimension+1,) + (0,)*dimension
+    current, elapsed, visits, work = root, 0, [], work_ledger()
+    for step in range(max_steps):
+        if current[0] >= 2 and current[1] == 0:
+            reduced = tail_power((current[0]-1,) + current[2:], 1, work)
+            visits.append((elapsed, reduced))
+        current, duration = Family(31, 435).step(current, work)
+        elapsed += duration
+        if current == root:
+            break
+    else:
+        raise SearchLimit("canonical lap incomplete")
+    rows = []
+    for (time, source), (end, target) in zip(visits, visits[1:] + [(elapsed, visits[0][1])]):
+        rows.append({"physical_width": dimension+17, "time": time, "input": source,
+                     "output": target, "duration": end-time})
+    return rows, {"physical_width": dimension+17, "period": elapsed,
+                  "induced_returns": len(rows), "evaluation_work": work}
+
+
+def synthesize_aeapa(samples, exponents, max_states=1000000):
+    """Exact meet-in-the-middle learning of A^u P^t A^s E A^r.
+
+    A half-program's signature is its full output on EVERY supplied case.
+    Hash tables compare exact tuples, not approximate fingerprints. The
+    search covers |exponents|^4 assignments with two |exponents|^2 tables.
+    It learns fixed parameters only; a negative result is confined to the
+    explicit finite exponent set and this particular topology.
+    """
+    exponents = sorted(set(exponents))
+    if not samples or not exponents:
+        raise ValueError("nonempty samples and exponent library required")
+    a, p, work = PowerOrbits("A", max_states), PowerOrbits("P", max_states), work_ledger()
+    left_starts, right_starts, exchange_costs = {}, {}, {}
+    for r in exponents:
+        before = [a.power(row["input"], r) for row in samples]
+        exchange_costs[r] = sum(min(x[0], len(x)-1)*max(0, len(x)-1) for x in before)
+        left_starts[r] = [exchange(x, work) for x in before]
+        right_starts[r] = [a.power(row["output"], -r) for row in samples]
+    identities = {}
+
+    def identity(state):
+        if state not in identities:
+            identities[state] = len(identities)
+        return identities[state]
+
+    left, total_a, total_p = {}, sum(len(r["input"])-1 for r in samples), sum(max(0, len(r["input"])-2) for r in samples)
+    for r in exponents:
+        for s in exponents:
+            signature = tuple(identity(a.power(x, s)) for x in left_starts[r])
+            candidate = ((abs(r)+abs(s))*total_a + exchange_costs[r], r, s)
+            if signature not in left or candidate < left[signature]:
+                left[signature] = candidate
+    best, matching_right_signatures = None, 0
+    for u in exponents:
+        for t in exponents:
+            signature = tuple(identity(p.power(x, -t)) for x in right_starts[u])
+            if signature in left:
+                matching_right_signatures += 1
+                left_cost, r, s = left[signature]
+                candidate = (left_cost + abs(u)*total_a + abs(t)*total_p, r, s, t, u)
+                if best is None or candidate < best:
+                    best = candidate
+    result = {"samples": len(samples), "exponent_values": exponents,
+              "assignments_covered": len(exponents)**4,
+              "half_programs_per_side": len(exponents)**2,
+              "distinct_left_signatures": len(left), "matching_right_signatures": matching_right_signatures,
+              "A_orbits": a.statistics(), "P_orbits": p.statistics(), "exchange_work": work}
+    if best is None:
+        result["status"] = "no_fixed_program_in_library"
+        return result
+    cost, r, s, t, u = best
+    word = [{"operator": "A", "exponent": r}, {"operator": "E"},
+            {"operator": "A", "exponent": s}, {"operator": "P", "exponent": t},
+            {"operator": "A", "exponent": u}]
+    executed_cost = 0
+    for row in samples:
+        endpoint, execution = literal_word(row["input"], word)
+        assert endpoint == tuple(row["output"])
+        executed_cost += execution["gate_evaluations"]
+    assert cost == executed_cost
+    result.update(status="finite_sample_program", program=word, total_execution_gates=cost)
+    return result
