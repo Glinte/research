@@ -1,0 +1,562 @@
+{
+  "description": "Fixed spatial lookahead, including root anchoring and primitive histories",
+  "rooted_families": [
+    {
+      "ambient_width": 14,
+      "depth": 1,
+      "canonical_period": 198,
+      "supplied_period": 396,
+      "bank_widths": [
+        2,
+        3
+      ],
+      "bank_periods": [
+        2,
+        5
+      ],
+      "bank_gcd": 1,
+      "padding_threshold": 5,
+      "block_length": 10,
+      "independent_choices": 19,
+      "distinct_rooted_profiles": 524288,
+      "padding_counts": [
+        4,
+        0
+      ],
+      "paid_reference_sweeps": 205,
+      "paid_reference_gates": 2586,
+      "sampled_witness_checks": [
+        {
+          "choice_word": "all_zero",
+          "period": 396,
+          "depth": 1,
+          "contact_minima": [
+            0
+          ],
+          "checked_gates": 396,
+          "maximum_displayed_mass": 14,
+          "root_head_visits": 1,
+          "head_sha256": "2b47c573c9635c5488381ad5fccbfe9df46c7df6baab499f38bacef6d24bc469"
+        },
+        {
+          "choice_word": "all_one",
+          "period": 396,
+          "depth": 1,
+          "contact_minima": [
+            0
+          ],
+          "checked_gates": 396,
+          "maximum_displayed_mass": 14,
+          "root_head_visits": 1,
+          "head_sha256": "a36fc425deef6e2f7f4a0916b16306b5b45bae88875c3c565df4b78db827af8f"
+        },
+        {
+          "choice_word": "alternating",
+          "period": 396,
+          "depth": 1,
+          "contact_minima": [
+            0
+          ],
+          "checked_gates": 396,
+          "maximum_displayed_mass": 14,
+          "root_head_visits": 1,
+          "head_sha256": "8e9a304fd5f9e80524bebc731f66508cf428f4f76208cc21bd02734bded70d51"
+        }
+      ]
+    },
+    {
+      "ambient_width": 14,
+      "depth": 2,
+      "canonical_period": 198,
+      "supplied_period": 396,
+      "bank_widths": [
+        3,
+        4
+      ],
+      "bank_periods": [
+        5,
+        6
+      ],
+      "bank_gcd": 1,
+      "padding_threshold": 24,
+      "block_length": 30,
+      "independent_choices": 5,
+      "distinct_rooted_profiles": 32,
+      "padding_counts": [
+        6,
+        3
+      ],
+      "paid_reference_sweeps": 209,
+      "paid_reference_gates": 2602,
+      "sampled_witness_checks": [
+        {
+          "choice_word": "all_zero",
+          "period": 396,
+          "depth": 2,
+          "contact_minima": [
+            0,
+            0
+          ],
+          "checked_gates": 792,
+          "maximum_displayed_mass": 14,
+          "root_head_visits": 1,
+          "head_sha256": "56f116c49651098b302802cea54abfe9b109a0983e5c6d54a1311bac498cf59f"
+        },
+        {
+          "choice_word": "all_one",
+          "period": 396,
+          "depth": 2,
+          "contact_minima": [
+            0,
+            0
+          ],
+          "checked_gates": 792,
+          "maximum_displayed_mass": 14,
+          "root_head_visits": 1,
+          "head_sha256": "a4fc1a565f44644db56b49a0b1c2dc77e21e6b8e05b1cc872472257bc8483622"
+        },
+        {
+          "choice_word": "alternating",
+          "period": 396,
+          "depth": 2,
+          "contact_minima": [
+            0,
+            0
+          ],
+          "checked_gates": 792,
+          "maximum_displayed_mass": 14,
+          "root_head_visits": 1,
+          "head_sha256": "e5c805148438c93b89b80c66e7fa77e264e958bc96eec696e1720066e5e5c7a5"
+        }
+      ]
+    },
+    {
+      "ambient_width": 16,
+      "depth": 3,
+      "canonical_period": 466,
+      "supplied_period": 932,
+      "bank_widths": [
+        4,
+        5
+      ],
+      "bank_periods": [
+        6,
+        13
+      ],
+      "bank_gcd": 1,
+      "padding_threshold": 65,
+      "block_length": 78,
+      "independent_choices": 5,
+      "distinct_rooted_profiles": 32,
+      "padding_counts": [
+        4,
+        4
+      ],
+      "paid_reference_sweeps": 485,
+      "paid_reference_gates": 7060,
+      "sampled_witness_checks": [
+        {
+          "choice_word": "all_zero",
+          "period": 932,
+          "depth": 3,
+          "contact_minima": [
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 2796,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "58d3bb23d194347540a9354c1a46404e1f5fa3ef2886e0256ab2eb3e027b9272"
+        },
+        {
+          "choice_word": "all_one",
+          "period": 932,
+          "depth": 3,
+          "contact_minima": [
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 2796,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "12d670774f74ed5cf237d83f34dddfb9bfca29c35301e513460489a678ad06c5"
+        },
+        {
+          "choice_word": "alternating",
+          "period": 932,
+          "depth": 3,
+          "contact_minima": [
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 2796,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "1a7848fa4d16158781cb491dc0a72d8de39abbe430c8e64bd1bb6bdb64381491"
+        }
+      ]
+    },
+    {
+      "ambient_width": 16,
+      "depth": 4,
+      "canonical_period": 466,
+      "supplied_period": 932,
+      "bank_widths": [
+        5,
+        6
+      ],
+      "bank_periods": [
+        13,
+        14
+      ],
+      "bank_gcd": 1,
+      "padding_threshold": 168,
+      "block_length": 182,
+      "independent_choices": 1,
+      "distinct_rooted_profiles": 2,
+      "padding_counts": [
+        10,
+        11
+      ],
+      "paid_reference_sweeps": 493,
+      "paid_reference_gates": 7112,
+      "sampled_witness_checks": [
+        {
+          "choice_word": "all_zero",
+          "period": 932,
+          "depth": 4,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 3728,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "a6baaf3352855a00b9d5cbfe9ee71b5801d888f1431ed4394bf274ce1f440c45"
+        },
+        {
+          "choice_word": "all_one",
+          "period": 932,
+          "depth": 4,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 3728,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "e92240bc9ec9336a1a04cca7792e115d7bab1540e2e4459f690169ded374a4a1"
+        },
+        {
+          "choice_word": "alternating",
+          "period": 932,
+          "depth": 4,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 3728,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "a6baaf3352855a00b9d5cbfe9ee71b5801d888f1431ed4394bf274ce1f440c45"
+        }
+      ]
+    },
+    {
+      "ambient_width": 16,
+      "depth": 5,
+      "canonical_period": 466,
+      "supplied_period": 932,
+      "bank_widths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "bank_periods": [
+        14,
+        28,
+        30,
+        31
+      ],
+      "bank_gcd": 1,
+      "padding_threshold": 155,
+      "block_length": 28,
+      "independent_choices": 11,
+      "distinct_rooted_profiles": 2048,
+      "padding_counts": [
+        7,
+        0,
+        2,
+        0
+      ],
+      "paid_reference_sweeps": 569,
+      "paid_reference_gates": 7686,
+      "sampled_witness_checks": [
+        {
+          "choice_word": "all_zero",
+          "period": 932,
+          "depth": 5,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 4660,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "5da32039576ed3546c68c6879dcb4fb28558dda1fdca54f03a1c7cc9a689a247"
+        },
+        {
+          "choice_word": "all_one",
+          "period": 932,
+          "depth": 5,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 4660,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "f54df09d21ac48d3aa19520301e08cb8f202a680bd7562bd800b80a079c4d52e"
+        },
+        {
+          "choice_word": "alternating",
+          "period": 932,
+          "depth": 5,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 4660,
+          "maximum_displayed_mass": 16,
+          "root_head_visits": 1,
+          "head_sha256": "be3327893cb6bfbfe939a200b1a4e6a20ed66486a2e02760ca8ce66cfe870f1b"
+        }
+      ]
+    },
+    {
+      "ambient_width": 27,
+      "depth": 6,
+      "canonical_period": 5634,
+      "supplied_period": 11268,
+      "bank_widths": [
+        7,
+        8,
+        9
+      ],
+      "bank_periods": [
+        28,
+        30,
+        31
+      ],
+      "bank_gcd": 1,
+      "padding_threshold": 309,
+      "block_length": 420,
+      "independent_choices": 12,
+      "distinct_rooted_profiles": 4096,
+      "padding_counts": [
+        19,
+        0,
+        2
+      ],
+      "paid_reference_sweeps": 5723,
+      "paid_reference_gates": 147110,
+      "sampled_witness_checks": [
+        {
+          "choice_word": "all_zero",
+          "period": 11268,
+          "depth": 6,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 67608,
+          "maximum_displayed_mass": 27,
+          "root_head_visits": 1,
+          "head_sha256": "44e81e473fbdb5aebf0a0300813d002f20abf247cb20f7b1d3d5422f9a72e388"
+        },
+        {
+          "choice_word": "all_one",
+          "period": 11268,
+          "depth": 6,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 67608,
+          "maximum_displayed_mass": 27,
+          "root_head_visits": 1,
+          "head_sha256": "09fb380ddb78fbaada72179dc6aaf2d69a6f05bb629f60ccfa4795de91a8d746"
+        },
+        {
+          "choice_word": "alternating",
+          "period": 11268,
+          "depth": 6,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 67608,
+          "maximum_displayed_mass": 27,
+          "root_head_visits": 1,
+          "head_sha256": "b35b4dc183b0bc239f87360ca071125f87de16056069cb6947b2d16daeea44a2"
+        }
+      ]
+    },
+    {
+      "ambient_width": 50,
+      "depth": 16,
+      "canonical_period": 439822,
+      "supplied_period": 879644,
+      "bank_widths": [
+        17,
+        18,
+        19
+      ],
+      "bank_periods": [
+        467,
+        468,
+        936
+      ],
+      "bank_gcd": 1,
+      "padding_threshold": 218088,
+      "block_length": 936,
+      "independent_choices": 236,
+      "distinct_rooted_profiles": 110427941548649020598956093796432407239217743554726184882600387580788736,
+      "padding_counts": [
+        98,
+        0,
+        185
+      ],
+      "paid_reference_sweeps": 441693,
+      "paid_reference_gates": 21583554,
+      "sampled_witness_checks": [
+        {
+          "choice_word": "all_zero",
+          "period": 879644,
+          "depth": 16,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 14074304,
+          "maximum_displayed_mass": 50,
+          "root_head_visits": 1,
+          "head_sha256": "118766f32a60e77e73f1d6e3c7ebd48c3e046937e9ca6e6ad771febd43ec345b"
+        },
+        {
+          "choice_word": "all_one",
+          "period": 879644,
+          "depth": 16,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 14074304,
+          "maximum_displayed_mass": 50,
+          "root_head_visits": 1,
+          "head_sha256": "027374189b4d63df8000c49ea6398f1a940babe69d070f19b614a80413195fd7"
+        },
+        {
+          "choice_word": "alternating",
+          "period": 879644,
+          "depth": 16,
+          "contact_minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "checked_gates": 14074304,
+          "maximum_displayed_mass": 50,
+          "root_head_visits": 1,
+          "head_sha256": "dd9a7bf546d73f857ed51987244dacf04f71a6befb0227cb34f3c9c1edfca6ae"
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "fixed_lookahead_obstruction.py": "b4f66fd554f004defcf43b709ffc4b8b831384604af49725bf0c184b0ed439e8",
+    "fixed_lookahead_audit.py": "191dba2dea7c2982361222a5ae2a72f64ebbb6fb39c7ad304fb044828dd986f7",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "Full reference cycles are computed and charged, not supplied by a fast period oracle",
+    "Sampled witnesses check the implementation; the family count follows from the theorem",
+    "A finite bank does not establish the eventual gcd of all canonical periods",
+    "Rooted exponential families use supplied period twice the actual canonical period",
+    "No complete spatial suffix exists for these rooted false positives",
+    "The obstruction concerns explicit profiles after fixed spatial lookahead",
+    "Symbolic families, growing depth, global suffix checks, and scalar algorithms remain open"
+  ]
+}

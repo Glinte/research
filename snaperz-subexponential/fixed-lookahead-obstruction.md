@@ -190,3 +190,35 @@ such symbolic representations.
 
 The witnesses use paid reference cycles. They are lower-bound certificates,
 not a method for obtaining an unknown canonical period or history.
+
+## 6. Reproducible certificates
+
+The [constructor](fixed_lookahead_obstruction.py) computes projected loops,
+constructs a finite-bank padding certificate using shortest paths on
+residues, and emits any selected rooted witness. Its verifier applies
+the ordinary reference sweep to each displayed row, checks every retained
+gate including temporal joins, and checks all contacts and ambient mass
+bounds. It never treats a capped reference lap as a certificate.
+
+The [audit](fixed_lookahead_audit.py) records seven families in
+[the saved results](results/fixed-lookahead-obstruction.json), with three
+selected choice words per family. For depth sixteen and width fifty it
+uses bank widths 17,18,19, with periods 467,468,936. The two equal-length
+blocks come from widths 18 and 19, so L=936; the bank gives C=218088.
+Since p_50=439822, there are 236 independent binary blocks and therefore
+2^236 distinct rooted profiles at period 879644. Each sampled profile
+passes 14074304 local gate checks and has exactly one root-head visit.
+The construction pays 441693 reference sweeps and 21583554 reference gates.
+
+Five focused tests independently compare padding against coin reachability,
+check all two-block choices at depths one through eight, and exhaust all
+66 rooted choices in three smaller families. They verify primitive flux
+periods, distinct time-rotation classes, nonunit bank gcds, and rejection
+of invalid/capped inputs. Together with the existing contact-transfer,
+coaccessibility, prefix-completion, and profile tests, **29 tests pass**.
+The three source hashes in the saved audit match the checked files.
+
+These finite checks validate the implementation. The exponential family
+counts and the all-n fixed-depth conclusions follow from Sections 2--4;
+the audit does not enumerate the large families or identify the eventual
+gcd of the infinite period sequence.
