@@ -367,7 +367,11 @@ the primitive ordinary period and disjointness of the two cycles.
 Eight unbounded certificates prove a transferable four-unit drift,
 the three reset/decrement bridges and W's first Q entrance. Seven tests
 include 207 positive boundary returns, 180 W entrances and 96 complete
-ordinary-cycle replays. The original channel with A divisible by five
+ordinary-cycle replays. The [independent audit](results/seven-boundary-cycles.json)
+checks the complete boundary visit sets (560 states) and 32 first
+channel-to-boundary root times, using 292120 ordinary sweeps / 1752720
+gates. All thirteen source hashes verify, and all nineteen related tests
+pass. The original channel with A divisible by five
 reaches K(q,3,A+4), giving the formula above. The other four channel
 residues, complete fixed-width-seven coverage and a growing-width bound
 remain open. A concrete next target is the unclassified boundary cases

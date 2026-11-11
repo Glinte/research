@@ -143,6 +143,18 @@ Seven tests verify all eight unbounded certificates, independently replay
 the boundary conjugacy and binary parameters with 1001 bits. The binary
 controls evaluate proved identities; they do not simulate those orbits.
 
+The [independent complete-cycle audit](seven_boundary_audit.py) and
+[saved results](results/seven-boundary-cycles.json) use 292,120 ordinary
+sweeps and 1,752,720 local gates for the 96 replays. They check all 560
+boundary states encountered and the predicted first boundary-root time
+from each of 32 original channel sources. Thirteen source hashes identify
+the implementation. All nineteen boundary, original channel and
+continuation regression tests pass.
+
+For example, Y=(1,2,0,2,20,20,4) has primitive period 1550 and 126
+terminal-one visits; its first boundary-root visit is at time 876.
+The binary control uses 1001-bit q and s and obtains a 3004-bit period.
+
 The exact counter constructs the source, mass, period and count using a
 bounded number of additions and multiplications. All results have
 O(log(M+2)) bits, so the cost is polynomial in the bit length of the mass.
@@ -163,5 +175,7 @@ establish the original exp(o(n)) counting objective.
 
 ```sh
 python seven_boundary_certificate.py
-python -m unittest test_seven_boundary_cycles -q
+python seven_boundary_audit.py
+python -m unittest test_seven_boundary_cycles test_seven_cell_channel \
+    test_seven_channel_followup -q
 ```

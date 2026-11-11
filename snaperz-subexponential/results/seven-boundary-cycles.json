@@ -1,0 +1,175 @@
+{
+  "source_sha256": {
+    "seven_boundary_cycles.py": "6839865c9a78309ab8dff55d6335c5f6e38163ae1fd535ce762c6dfa73c3fea8",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_cell_channel.py": "20ed2ea7f0bd36c81e131cb5df40373ec885051d813b3793df0871475f330cf0",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "seven_channel_followup.py": "3eb615b7da27d8ff87af54948963318c3709626b9c44d35f0512e891a903f698",
+    "seven_followup_certificate.py": "d9f06ef3c2050b75486b9cb29ca25b59927b339dced26560f6206c1667c7f702",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "test_seven_boundary_cycles.py": "ce313eebf2e44b29b4312c8be344e5361adc7be787dbd49dd0904f57bd593a18",
+    "seven_boundary_audit.py": "da0176c0594d05c0231c5f0e6f51488adb3e92164cb8036de1322a67c5492ed2"
+  },
+  "symbolic_certificate": [
+    {
+      "kind": "drift:b2:d5",
+      "final_boxes": 36,
+      "symbolic_pre_states": 88,
+      "head_one_returns": 8,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "drift:b2:d6",
+      "final_boxes": 36,
+      "symbolic_pre_states": 88,
+      "head_one_returns": 8,
+      "terminal_visits": 5
+    },
+    {
+      "kind": "drift:b6:d5",
+      "final_boxes": 72,
+      "symbolic_pre_states": 174,
+      "head_one_returns": 8,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "drift:b6:d6",
+      "final_boxes": 72,
+      "symbolic_pre_states": 174,
+      "head_one_returns": 8,
+      "terminal_visits": 5
+    },
+    {
+      "kind": "decrement",
+      "final_boxes": 6,
+      "symbolic_pre_states": 30,
+      "head_one_returns": 10,
+      "terminal_visits": 6
+    },
+    {
+      "kind": "reset2",
+      "final_boxes": 5,
+      "symbolic_pre_states": 26,
+      "head_one_returns": 10,
+      "terminal_visits": 7
+    },
+    {
+      "kind": "reset3",
+      "final_boxes": 6,
+      "symbolic_pre_states": 30,
+      "head_one_returns": 10,
+      "terminal_visits": 7
+    },
+    {
+      "kind": "from_W",
+      "final_boxes": 1,
+      "symbolic_pre_states": 6,
+      "head_one_returns": 6,
+      "terminal_visits": 2
+    }
+  ],
+  "ordinary_checks": {
+    "complete_cycle_replays": 96,
+    "boundary_states_checked": 560,
+    "channel_first_root_checks": 32
+  },
+  "reference_work": {
+    "local_gates": 1752720,
+    "ordinary_sweeps": 292120
+  },
+  "examples": [
+    {
+      "source": [
+        1,
+        1,
+        18,
+        1,
+        2,
+        5,
+        1
+      ],
+      "mass": 29,
+      "period": 210,
+      "terminal_visits": 26,
+      "boundary_returns": 1,
+      "first_boundary_root": 0
+    },
+    {
+      "source": [
+        1,
+        1,
+        22,
+        1,
+        3,
+        24,
+        1
+      ],
+      "mass": 53,
+      "period": 1975,
+      "terminal_visits": 151,
+      "boundary_returns": 5,
+      "first_boundary_root": 0
+    },
+    {
+      "source": [
+        1,
+        1,
+        30,
+        1,
+        3,
+        39,
+        1
+      ],
+      "mass": 76,
+      "period": 5672,
+      "terminal_visits": 321,
+      "boundary_returns": 8,
+      "first_boundary_root": 0
+    },
+    {
+      "source": [
+        1,
+        2,
+        0,
+        2,
+        20,
+        20,
+        4
+      ],
+      "mass": 49,
+      "period": 1550,
+      "terminal_visits": 126,
+      "boundary_returns": 5,
+      "first_boundary_root": 876
+    },
+    {
+      "source": [
+        1,
+        2,
+        0,
+        2,
+        32,
+        55,
+        4
+      ],
+      "mass": 96,
+      "period": 10428,
+      "terminal_visits": 481,
+      "boundary_returns": 12,
+      "first_boundary_root": 8589
+    }
+  ],
+  "binary_control": {
+    "q_bits": 1001,
+    "s_bits": 1001,
+    "mass_bits": 1004,
+    "period_bits": 3004,
+    "terminal_count_bits": 2003,
+    "limitation": "Formula and arithmetic control, not an enormous ordinary-orbit replay."
+  },
+  "scope": "Two unbounded fixed-width-seven families; one original channel residue. Canonical counting remains open."
+}

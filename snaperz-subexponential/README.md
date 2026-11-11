@@ -112,8 +112,10 @@ Y=(1,2,0,2,4q,A,4), q>=5 and A>=20 divisible by five, the primitive period
 is (A/5+1)[q(4q+A+21)+5] and the terminal-one count is q(A+5)+1.
 The broader theorem gives two disjoint cycle families whose boundary map
 is a decrement modulo an explicit integer. Eight unbounded identities
-prove first-return minimality; seven tests include 96 complete ordinary
-cycle replays. These are exact binary-mass counters for unbounded
+prove first-return minimality. A [complete-cycle audit](results/seven-boundary-cycles.json)
+checks 96 ordinary replays, all 560 boundary states and 32 first boundary
+root visits, with thirteen source hashes; all nineteen related tests pass.
+These are exact binary-mass counters for unbounded
 seven-cell families. Canonical membership, the other four channel
 residues and complete seven-cell coverage remain open.
 
