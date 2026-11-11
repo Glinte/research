@@ -104,3 +104,12 @@ Four dedicated tests compare the formula with literal exchange on all
 nonnegative rotation words through width eight and surplus six, audit
 exact finite interval observations and necklace counts, and exercise
 widths through 100 with 1001-bit coordinates and 5001-bit E times.
+
+The [saved joint audit](results/exchange-classification.json) checks
+92368 chamber states through width ten and surplus eight, including
+1992 independently replayed finite interval summaries. It records
+112360 reference exchange evaluations. Larger algebraic controls use
+widths 4,17,69,100 and binary parameters; their census checks retain
+exact integers. Together with the complete four-cell audit, all 56
+related tests pass and all nine source hashes verify. Reproduce with
+`python exchange_classification_audit.py`.

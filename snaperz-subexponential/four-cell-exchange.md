@@ -228,3 +228,13 @@ clock inversion at all states through mass twelve. Large controls use
 1001-bit coordinates and 5001-bit E times, with independent 100-step
 replays. The period and clock formulas follow from the above case
 partition, rather than polynomial fitting to those checks.
+
+The [saved joint audit](results/exchange-classification.json) covers
+135750 states and 30168 complete cycles across masses 1..40 and widths
+1..4. It verifies every canonical address and 259159 clock-inversion
+queries. The largest observed constructor uses nine exchanges and
+72 gates, within the proved 81-gate bound. Nine huge-parameter controls
+use 865 construction gates in total, including repeated membership and
+interval-query construction; their 9000 reference exchanges are charged
+separately. All 56 related tests pass and all nine source hashes verify.
+Reproduce with `python exchange_classification_audit.py`.

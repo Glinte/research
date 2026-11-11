@@ -54,6 +54,13 @@ connection, but the chamber is empty on the canonical diagonal from
 width four onward. Generalizing its boundary dynamics, rather than
 assuming that high-mass behavior extends to M=N, is the unresolved step.
 
+The joint audit exhausts 135750 states and 30168 complete cycles at
+widths one through four and masses through forty, verifies 259159
+clock inversions, and checks 92368 chamber states through width ten.
+The large controls include 5001-bit E times and width 100. Reference
+iteration and construction are charged separately. All 56 related
+tests pass and all nine audit source hashes verify.
+
 ## Previous result: the contact/particle reflection bridge
 
 The [suffix-extension experiment](double-one-return.md) is also resolved

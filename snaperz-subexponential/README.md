@@ -24,6 +24,11 @@ total exchange cycle count is asymptotic to M^(N-1)/N!. This chamber is
 empty at canonical mass M=N for N>=4; four dedicated tests verify the
 implementation through width 100 and huge binary parameters.
 
+Their [joint audit](results/exchange-classification.json) covers 135750
+states / 30168 complete small-mass cycles, 259159 clock inversions and
+92368 chamber states. Binary controls use 5001-bit E times and widths
+through 100. All 56 related tests pass and all nine source hashes verify.
+
 The [suffix-extension check](double-one-return.md) shows that one extra
 cell already changes the five-cell modular clock, even on C_6. The
 broader double-one section closes, but is exactly E F_(3,1) E^-1 with
