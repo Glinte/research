@@ -167,7 +167,68 @@ feasible model rounds to the same integer pair. Half-integer feasibility
 cuts recover those counts in O(n) queries. This general nonlinear solver
 is not implemented; the necessary small-model bound remains unproved.
 
-## 7. The older pair-potential exclusion does not automatically transfer
+## 7. Eliminate clock parameters before searching for the score
+
+Suppose the supplied rational feature families are
+
+    s_theta=phi_0+sum_(i=1)^q theta_i phi_i,
+    h_eta=psi_0+sum_(j=1)^m eta_j psi_j.                 (11)
+
+Let S include all fixed feature automata and their coefficient encodings.
+Direct sums give a representation of polynomial size in S; smaller shared
+architectures are optional and require their own construction bound.
+The clock loss has the form
+
+    J(theta,eta)=eta^T Q eta+2 b(theta)^T eta+c(theta),
+
+where Q is a fixed rational positive semidefinite matrix, b is affine
+in theta, and c is quadratic. For every theta, b(theta) is in the range
+of Q: the residual vector is L eta+a(theta), with Q=L^T L and
+b=L^T a. Thus the rational normal equations can be solved **symbolically
+in theta**, using a constant pivot pattern and setting free variables to
+zero. The solution eta_*(theta) is affine, and
+
+    J_min(theta)=c(theta)+b(theta)^T eta_*(theta)        (12)
+
+is a rational quadratic polynomial. No m clock variables remain in the
+nonlinear feasibility problem. This elimination is implemented, including
+singular Gram matrices and independent rational re-verification after
+instantiation.
+
+For each theta, (2) is feasible for some eta exactly when it holds with
+J replaced by (12). The remaining conditions have degrees at most four,
+and there are only four of them. The count readouts are cubic in theta.
+Expanding these polynomials and performing the elimination costs
+poly(n,S) bit operations. The degree-four expansion has only O((q+1)^4)
+monomials, and rational elimination has polynomial coefficient growth.
+
+The standard one-block real-feasibility bound consequently gives an
+algorithm with total bit cost
+
+    2^O(q) poly(n,S)                                   (13)
+
+that either excludes this certificate family or obtains the true counts
+using O(n) half-integer feasibility queries. This is the constant-degree,
+constant-constraint specialization of Theorem 2.16 in
+[Basu's survey](https://www.math.purdue.edu/~sbasu/raag_survey2011.pdf),
+including its coefficient-bit bound. The reduction to four degree-four
+constraints and the clock elimination are the present construction.
+
+Therefore a uniformly constructed family with q=o(n), total encoding
+S=exp(o(n)), and at least one feasible robust certificate would suffice
+for subexponential counting. The number m of clock coefficients does
+not enter the exponent. This is a weaker representation demand than
+requiring both models to have few arbitrary matrix parameters.
+
+The implementation emits the reduced polynomials and reconstructs the
+optimal clock at supplied rational score parameters. It does not run a
+general multivariate real-feasibility solver. It can already reject some
+whole families: minimize the quadratic J_min over all score coefficients;
+if that lower bound is at least 9/8, no score can pass the clock test.
+A smaller lower bound leaves the Booleanity, invariance, and root checks
+unresolved.
+
+## 8. The older pair-potential exclusion does not automatically transfer
 
 The earlier loss floor concerned E=sum(Delta g)^2 for a score forced to
 be a normalized derivative of h. Here s is independently represented
@@ -184,3 +245,69 @@ J>=16/22404. This positive floor still forbids an exact clock, but lies
 below the new tolerance. It neither proves existence of a passing pair
 potential nor excludes one. A separate argument is needed for this
 robust interface, and the score representation must also be charged.
+
+## 9. Implementation and verified separations
+
+[robust_root_isolation.py](robust_root_isolation.py) compiles all losses
+and cubic readouts, verifies rational certificates, and solves the exact
+conditional clock problem. [robust_root_synthesis.py](robust_root_synthesis.py)
+eliminates clock parameters symbolically and emits a reduced problem in
+score parameters only. Supplied rational score coefficients reconstruct
+the minimizing clock and trigger independent re-verification. There is
+no hidden multivariate feasibility solver.
+
+The [saved audit](results/robust-root-isolation.json) contains:
+
+* Forty-five signed rational comparisons and three coefficientwise
+  symbolic comparisons against literal dynamics, covering 585 Catalan
+  comparison states. These verify the root subtraction in J, mixed
+  dimensions, terminal restrictions, and the cubic readouts.
+* Two hundred independent permutation-cycle cases covering 4085 states,
+  including 123 cases with foreign fixed points. The general clock bound
+  9/16 is used there; 100 constructed approximate cases certify both counts.
+* Five perturbed canonical controls, at widths 2,4,5,8,12, satisfying the
+  combined budget with positive errors. Their one-potential energy is
+  1/32, failing the preceding membership-energy criterion at widths five
+  and above. At width twelve, the raw score sum is 114155/1828 and rounds
+  to 62; the cubic readout certifies the true period 34. The global
+  compiler uses 32776 charged updates there.
+* Exact unary-clock synthesis at widths one through five. At width four,
+  the minimum is J=10/17>0, but the separate robust conditions certify
+  (p,v)=(6,1). The optimal root flux is 92/17 and rounds to five: it is
+  not a count readout. At width five the minimum is
+  513427553/59412944>9/8, so that clock family is excluded for the supplied
+  score. Both score models pay for their source orbits.
+* Symbolic elimination of fourteen clock parameters with either one or
+  two retained score parameters. Eight rational instantiations agree with
+  separately solved conditional clock problems, including singular gauge
+  directions and scores that fail the final certificate.
+* A uniform, label-free exclusion: the known score family 1-theta*chi
+  with the complete unary clock family at width four has joint minimum
+  clock error 95/17. No theta can pass the robust certificate. This
+  construction uses no orbit sweeps or training labels.
+* Separate countercontrols for Booleanity, invariance, root acceptance,
+  and clock isolation. The Booleanity countercontrol passes the other
+  three tests but its cubic readout rounds to the wrong integer.
+
+The perturbed controls have an all-width description *given* an exact
+canonical indicator f and clock h_*. Let N=C_n, epsilon=1/(16 ceil(sqrt N)),
+s=f+epsilon, and h=h_*+(1/8)*1_[root]. For n>=2,
+
+    B<=289/65536,   I=0,
+    J=(N-2)epsilon^2+(1/8-epsilon)^2<=5/256,
+    (s(R)-1)^2<=1/256.
+
+Thus L<=1825/65536<9/256 uniformly. Its one-potential energy stays
+1/32, so it fails E<1/N at every n>=5. This separates the sufficient
+certificate tests; it does not provide a small-model constructor or a
+representation lower bound. The audit explicitly pays for f and h_*.
+
+```sh
+python robust_root_audit.py results/robust-root-isolation.json
+python -m unittest test_robust_root_isolation test_amplified_potential test_approximate_potential test_potential_counter test_algebraic_membership test_binary_power_rank
+```
+
+Forty-three focused tests pass. They include symbolic clock elimination,
+affine offsets, degenerate Gram matrices, rejection of score-dependent
+clock Gram matrices, strict-budget boundaries, and resource caps that
+produce no certificate.
