@@ -94,6 +94,18 @@ all required block outputs but supplies no fast interacting-block
 constructor. Later changing cuts and adaptive coordinate changes remain
 outside this single-cut result.
 
+The [static inventory probe](spatial-inventory-bound.md) tests a separate
+structural route. Unordered positive-occupancy/zero-run blocks have only
+exp(O(n^(2/3))) possible inventories. A subexponential bound on the number
+of canonical arrangements per inventory would therefore bound p_n itself;
+that bound remains unproved. Twelve complete orbit censuses, including
+widths 35, 50 and 69, find small fibres, but the ambient alphabet is much
+larger than those orbits. This does not establish a compression theorem.
+Six tests and an [exact audit](results/spatial-inventory-bound.json) check
+the inventory formula and finite results. No larger census is proposed:
+continuation requires a canonical block-order lemma or an actual long-block
+constructor, rather than another fitted pattern.
+
 The [inner-power experiment](return-terminal-cocycle.md) tests a different
 place to split: intermediate states inside the arithmetic return map can
 have shielded prefixes even when the physical input is erodible. A cold

@@ -1,0 +1,1431 @@
+{
+  "inventory_universe": {
+    "counts": [
+      1,
+      1,
+      2,
+      4,
+      9,
+      20,
+      45,
+      100,
+      220,
+      478,
+      1025,
+      2169,
+      4534,
+      9364,
+      19125,
+      38646,
+      77306,
+      153173,
+      300765,
+      585518,
+      1130612,
+      2166284,
+      4120062,
+      7780817,
+      14595364,
+      27201794,
+      50383690,
+      92768457,
+      169835952,
+      309223286,
+      560036477,
+      1009124256,
+      1809401232,
+      3228940199,
+      5735730725,
+      10143456171,
+      17861290223,
+      31320395315,
+      54699578899,
+      95155744401,
+      164903402689,
+      284717811826,
+      489817865949,
+      839715146428,
+      1434653959110,
+      2442973258894,
+      4146517217485,
+      7015790971640,
+      11834008865484,
+      19901300509887,
+      33370001915211,
+      55793785786546,
+      93024785473819,
+      154675690989307,
+      256496960062127,
+      424232925096922,
+      699862593674492,
+      1151677339554945,
+      1890518818157774,
+      3095886527678785,
+      5057825538844753,
+      8243993501352917,
+      13406824700552985,
+      21754422747234735,
+      35222547132631962,
+      56906665201829593,
+      91746972850520880,
+      147612482736006935,
+      237013531620962926,
+      379802132549946504
+    ],
+    "coefficient_additions": 5832225,
+    "allocated_coefficients": 4900
+  },
+  "complete_domain_controls": [
+    {
+      "width": 0,
+      "catalan_states": 1,
+      "inventory_classes": 1,
+      "largest_full_domain_fibre": 1
+    },
+    {
+      "width": 1,
+      "catalan_states": 1,
+      "inventory_classes": 1,
+      "largest_full_domain_fibre": 1
+    },
+    {
+      "width": 2,
+      "catalan_states": 2,
+      "inventory_classes": 2,
+      "largest_full_domain_fibre": 1
+    },
+    {
+      "width": 3,
+      "catalan_states": 5,
+      "inventory_classes": 4,
+      "largest_full_domain_fibre": 2
+    },
+    {
+      "width": 4,
+      "catalan_states": 14,
+      "inventory_classes": 9,
+      "largest_full_domain_fibre": 3
+    },
+    {
+      "width": 5,
+      "catalan_states": 42,
+      "inventory_classes": 20,
+      "largest_full_domain_fibre": 6
+    },
+    {
+      "width": 6,
+      "catalan_states": 132,
+      "inventory_classes": 45,
+      "largest_full_domain_fibre": 12
+    },
+    {
+      "width": 7,
+      "catalan_states": 429,
+      "inventory_classes": 100,
+      "largest_full_domain_fibre": 30
+    },
+    {
+      "width": 8,
+      "catalan_states": 1430,
+      "inventory_classes": 220,
+      "largest_full_domain_fibre": 60
+    },
+    {
+      "width": 9,
+      "catalan_states": 4862,
+      "inventory_classes": 478,
+      "largest_full_domain_fibre": 105
+    },
+    {
+      "width": 10,
+      "catalan_states": 16796,
+      "inventory_classes": 1025,
+      "largest_full_domain_fibre": 245
+    }
+  ],
+  "canonical_censuses": [
+    {
+      "width": 8,
+      "complete": true,
+      "period": 30,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 23,
+      "distinct_observed_inventories": 29,
+      "pairs_with_same_inventory": 1,
+      "max_observed_multiplicity": 2,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 21,
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 30,
+        "gates": 210,
+        "inventory_coordinates": 240,
+        "blocks_read": 125,
+        "retained_keys": 29,
+        "retained_key_bytes": 231
+      },
+      "all_catalan_inventories": 220,
+      "independent_validation": {
+        "sweeps": 30,
+        "gates": 210,
+        "terminal_visits": 2,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 12,
+      "complete": true,
+      "period": 34,
+      "terminal_visits": 3,
+      "epsilon": 1,
+      "pulses": 57,
+      "distinct_observed_inventories": 34,
+      "pairs_with_same_inventory": 0,
+      "max_observed_multiplicity": 1,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 0,
+        "state": [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventory": [
+          [
+            12,
+            12,
+            1
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 34,
+        "gates": 374,
+        "inventory_coordinates": 408,
+        "blocks_read": 200,
+        "retained_keys": 34,
+        "retained_key_bytes": 306
+      },
+      "all_catalan_inventories": 4534,
+      "independent_validation": {
+        "sweeps": 34,
+        "gates": 374,
+        "terminal_visits": 3,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 16,
+      "complete": true,
+      "period": 466,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 451,
+      "distinct_observed_inventories": 417,
+      "pairs_with_same_inventory": 60,
+      "max_observed_multiplicity": 4,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 347,
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            9
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 466,
+        "gates": 6990,
+        "inventory_coordinates": 7456,
+        "blocks_read": 3600,
+        "retained_keys": 417,
+        "retained_key_bytes": 5844
+      },
+      "all_catalan_inventories": 77306,
+      "independent_validation": {
+        "sweeps": 466,
+        "gates": 6990,
+        "terminal_visits": 2,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 17,
+      "complete": true,
+      "period": 467,
+      "terminal_visits": 436,
+      "epsilon": 0,
+      "pulses": 451,
+      "distinct_observed_inventories": 421,
+      "pairs_with_same_inventory": 57,
+      "max_observed_multiplicity": 4,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 348,
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 467,
+        "gates": 7472,
+        "inventory_coordinates": 7939,
+        "blocks_read": 4052,
+        "retained_keys": 421,
+        "retained_key_bytes": 6045
+      },
+      "all_catalan_inventories": 153173,
+      "independent_validation": {
+        "sweeps": 467,
+        "gates": 7472,
+        "terminal_visits": 436,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 21,
+      "complete": true,
+      "period": 1874,
+      "terminal_visits": 995,
+      "epsilon": 1,
+      "pulses": 3728,
+      "distinct_observed_inventories": 1515,
+      "pairs_with_same_inventory": 443,
+      "max_observed_multiplicity": 5,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 1288,
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 1874,
+        "gates": 37480,
+        "inventory_coordinates": 39354,
+        "blocks_read": 20310,
+        "retained_keys": 1515,
+        "retained_key_bytes": 26370
+      },
+      "all_catalan_inventories": 2166284,
+      "independent_validation": {
+        "sweeps": 1874,
+        "gates": 37480,
+        "terminal_visits": 995,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 24,
+      "complete": true,
+      "period": 942,
+      "terminal_visits": 58,
+      "epsilon": 0,
+      "pulses": 919,
+      "distinct_observed_inventories": 882,
+      "pairs_with_same_inventory": 65,
+      "max_observed_multiplicity": 3,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 401,
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            6
+          ],
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            3,
+            3,
+            2
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 942,
+        "gates": 21666,
+        "inventory_coordinates": 22608,
+        "blocks_read": 11128,
+        "retained_keys": 882,
+        "retained_key_bytes": 15990
+      },
+      "all_catalan_inventories": 14595364,
+      "independent_validation": {
+        "sweeps": 942,
+        "gates": 21666,
+        "terminal_visits": 58,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 28,
+      "complete": true,
+      "period": 7520,
+      "terminal_visits": 78,
+      "epsilon": 0,
+      "pulses": 7493,
+      "distinct_observed_inventories": 7033,
+      "pairs_with_same_inventory": 599,
+      "max_observed_multiplicity": 7,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 7139,
+        "state": [
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          3,
+          3,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 7520,
+        "gates": 203040,
+        "inventory_coordinates": 210560,
+        "blocks_read": 96402,
+        "retained_keys": 7033,
+        "retained_key_bytes": 151275
+      },
+      "all_catalan_inventories": 169835952,
+      "independent_validation": {
+        "sweeps": 7520,
+        "gates": 203040,
+        "terminal_visits": 78,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 31,
+      "complete": true,
+      "period": 115318,
+      "terminal_visits": 45826,
+      "epsilon": 0,
+      "pulses": 115288,
+      "distinct_observed_inventories": 107282,
+      "pairs_with_same_inventory": 9974,
+      "max_observed_multiplicity": 9,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 110543,
+        "state": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          3,
+          2,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 115318,
+        "gates": 3459540,
+        "inventory_coordinates": 3574858,
+        "blocks_read": 1811347,
+        "retained_keys": 107282,
+        "retained_key_bytes": 2653239
+      },
+      "all_catalan_inventories": 1009124256,
+      "independent_validation": {
+        "sweeps": 115318,
+        "gates": 3459540,
+        "terminal_visits": 45826,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 35,
+      "complete": true,
+      "period": 201661,
+      "terminal_visits": 56320,
+      "epsilon": 0,
+      "pulses": 201627,
+      "distinct_observed_inventories": 194880,
+      "pairs_with_same_inventory": 7463,
+      "max_observed_multiplicity": 6,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 187285,
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            5,
+            1,
+            1
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 201661,
+        "gates": 6856474,
+        "inventory_coordinates": 7058135,
+        "blocks_read": 3563099,
+        "retained_keys": 194880,
+        "retained_key_bytes": 5290032
+      },
+      "all_catalan_inventories": 10143456171,
+      "independent_validation": {
+        "sweeps": 201661,
+        "gates": 6856474,
+        "terminal_visits": 56320,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 40,
+      "complete": true,
+      "period": 21606,
+      "terminal_visits": 608,
+      "epsilon": 0,
+      "pulses": 21567,
+      "distinct_observed_inventories": 21475,
+      "pairs_with_same_inventory": 135,
+      "max_observed_multiplicity": 3,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 17885,
+        "state": [
+          3,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          3,
+          1,
+          0,
+          0
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 21606,
+        "gates": 842634,
+        "inventory_coordinates": 864240,
+        "blocks_read": 413027,
+        "retained_keys": 21475,
+        "retained_key_bytes": 598431
+      },
+      "all_catalan_inventories": 164903402689,
+      "independent_validation": {
+        "sweeps": 21606,
+        "gates": 842634,
+        "terminal_visits": 608,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 50,
+      "complete": true,
+      "period": 439822,
+      "terminal_visits": 71672,
+      "epsilon": 0,
+      "pulses": 439773,
+      "distinct_observed_inventories": 438155,
+      "pairs_with_same_inventory": 1766,
+      "max_observed_multiplicity": 5,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 376791,
+        "state": [
+          3,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          5,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            2,
+            5,
+            1
+          ],
+          [
+            3,
+            1,
+            6
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            5,
+            1,
+            1
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 439822,
+        "gates": 21551278,
+        "inventory_coordinates": 21991100,
+        "blocks_read": 10391661,
+        "retained_keys": 438155,
+        "retained_key_bytes": 14742216
+      },
+      "all_catalan_inventories": 33370001915211,
+      "independent_validation": {
+        "sweeps": 439822,
+        "gates": 21551278,
+        "terminal_visits": 71672,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    },
+    {
+      "width": 69,
+      "complete": true,
+      "period": 1125011,
+      "terminal_visits": 791548,
+      "epsilon": 0,
+      "pulses": 1124943,
+      "distinct_observed_inventories": 1124952,
+      "pairs_with_same_inventory": 59,
+      "max_observed_multiplicity": 2,
+      "maximum_is_certified": true,
+      "last_new_maximum": {
+        "phase": 236,
+        "state": [
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "inventory": [
+          [
+            1,
+            1,
+            18
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            1,
+            8
+          ],
+          [
+            3,
+            2,
+            4
+          ]
+        ]
+      },
+      "work": {
+        "sweeps": 1125011,
+        "gates": 76500748,
+        "inventory_coordinates": 77625759,
+        "blocks_read": 37301122,
+        "retained_keys": 1124952,
+        "retained_key_bytes": 46675284
+      },
+      "all_catalan_inventories": 379802132549946504,
+      "independent_validation": {
+        "sweeps": 1125011,
+        "gates": 76500748,
+        "terminal_visits": 791548,
+        "first_root_return_checked": true,
+        "maximum_witness_phase_checked": true
+      }
+    }
+  ],
+  "capped_control": {
+    "width": 35,
+    "complete": false,
+    "period": null,
+    "terminal_visits": null,
+    "epsilon": null,
+    "pulses": null,
+    "distinct_observed_inventories": 100,
+    "pairs_with_same_inventory": 0,
+    "max_observed_multiplicity": 1,
+    "maximum_is_certified": false,
+    "last_new_maximum": {
+      "phase": 0,
+      "state": [
+        35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        [
+          35,
+          35,
+          1
+        ]
+      ]
+    },
+    "work": {
+      "sweeps": 100,
+      "gates": 3400,
+      "inventory_coordinates": 3500,
+      "blocks_read": 1810,
+      "retained_keys": 100,
+      "retained_key_bytes": 1329
+    }
+  },
+  "balanced_rearrangement_controls": [
+    {
+      "width": 5,
+      "inventory": [
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "distinct_catalan_arrangements": 2,
+      "canonical_membership_claimed": false
+    },
+    {
+      "width": 10,
+      "inventory": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          2
+        ]
+      ],
+      "distinct_catalan_arrangements": 6,
+      "canonical_membership_claimed": false
+    },
+    {
+      "width": 20,
+      "inventory": [
+        [
+          2,
+          2,
+          4
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ],
+      "distinct_catalan_arrangements": 70,
+      "canonical_membership_claimed": false
+    },
+    {
+      "width": 40,
+      "inventory": [
+        [
+          2,
+          2,
+          8
+        ],
+        [
+          3,
+          3,
+          8
+        ]
+      ],
+      "distinct_catalan_arrangements": 12870,
+      "canonical_membership_claimed": false
+    },
+    {
+      "width": 80,
+      "inventory": [
+        [
+          2,
+          2,
+          16
+        ],
+        [
+          3,
+          3,
+          16
+        ]
+      ],
+      "distinct_catalan_arrangements": 601080390,
+      "canonical_membership_claimed": false
+    },
+    {
+      "width": 160,
+      "inventory": [
+        [
+          2,
+          2,
+          32
+        ],
+        [
+          3,
+          3,
+          32
+        ]
+      ],
+      "distinct_catalan_arrangements": 1832624140942590534,
+      "canonical_membership_claimed": false
+    }
+  ],
+  "fresh_work": {
+    "census_sweeps": 1914851,
+    "census_gates": 109491306,
+    "independent_sweeps": 1914751,
+    "independent_gates": 109487906,
+    "catalogue_states": 23714,
+    "inventory_realizations": 1905,
+    "coefficient_additions": 5832225
+  },
+  "preliminary_exploration": {
+    "same_twelve_canonical_orbits_traversed_once_before_this_audit": true,
+    "sweeps": 1914751,
+    "gates": 109487906,
+    "sampled_spatial_copy_parsing_used_for_discovery_only": true,
+    "discovery_feature_operations_not_in_fresh_work": true
+  },
+  "source_sha256": {
+    "spatial_inventory.py": "e88e56812c2055600765bea6b7817c9356dd04648b180a7cb577477af045aded",
+    "spatial_inventory_audit.py": "abd52dd4cc55c11eb3d6584db18a0e45fb8276eb9bf7898e79e898dd17114bf9",
+    "test_spatial_inventory.py": "b709600db48dbf28ee3f7ffe9b96c6e773c5a44ab96928be369703227a1e4b44",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  },
+  "limitations": [
+    "The census constructs the full canonical orbit one sweep at a time.",
+    "I_n counts all inventories, not inventories visited by the root.",
+    "Small observed fibres do not prove any bound at untested widths.",
+    "No probability distribution on inventories is assumed.",
+    "Packed-key bytes exclude dictionary, integer, and other allocation overhead.",
+    "No exact long-block transformation or subexponential canonical algorithm follows."
+  ]
+}

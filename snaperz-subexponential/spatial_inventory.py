@@ -99,13 +99,14 @@ def canonical_census(width, max_sweeps):
     root = (width,) + (0,)*(width-1)
     state, visits, largest = root, 0, 0
     counts = {}
-    key_bytes = blocks_read = 0
+    key_bytes = blocks_read = collision_pairs = 0
     witness = None
     for elapsed in range(1, max_sweeps+1):
         triples = inventory(state)
         blocks_read += sum(count for _, _, count in triples)
         key = packed_inventory(triples)
         before = counts.get(key, 0)
+        collision_pairs += before
         if not before:
             key_bytes += len(key)
         counts[key] = multiplicity = before+1
@@ -124,6 +125,7 @@ def canonical_census(width, max_sweeps):
                 epsilon=epsilon,
                 pulses=(1+epsilon)*elapsed-width+1 if complete else None,
                 distinct_observed_inventories=len(counts),
+                pairs_with_same_inventory=collision_pairs,
                 max_observed_multiplicity=largest,
                 maximum_is_certified=complete,
                 last_new_maximum=witness,

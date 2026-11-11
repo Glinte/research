@@ -82,7 +82,45 @@ At width five, root phases three and nine are (2,1,1,1,0) and
 are not dihedrally equivalent. This rejects that specific decoding rule;
 it does not reject a polynomial multiplicity bound.
 
-## Decision and validation
+## Bounded census and decision
+
+The [audit](results/spatial-inventory-bound.json) completes the canonical
+cycles at widths 8, 12, 16, 17, 21, 24, 28, 31, 35, 40, 50, and 69.
+Selected results are:
+
+| n | p_n | All possible inventories I_n | Inventories on the root cycle | Largest canonical fibre M_n |
+| ---: | ---: | ---: | ---: | ---: |
+| 16 | 466 | 77,306 | 417 | 4 |
+| 24 | 942 | 14,595,364 | 882 | 3 |
+| 31 | 115,318 | 1,009,124,256 | 107,282 | 9 |
+| 35 | 201,661 | 10,143,456,171 | 194,880 | 6 |
+| 50 | 439,822 | 33,370,001,915,211 | 438,155 | 5 |
+| 69 | 1,125,011 | 379,802,132,549,946,504 | 1,124,952 | 2 |
+
+These are exact maxima at the listed widths, not estimates. At width 69
+there are only 59 equal-inventory pairs, but the available alphabet has
+about 3.8e17 symbols. Near-uniqueness in an orbit of about 1.1e6 states
+therefore cannot by itself justify a uniform multiplicity bound. There
+is no assumed uniform distribution on inventories and no statistical
+significance claim. In particular, the decreasing maximum from width 31
+to width 69 is not a proved trend.
+
+The census pays 1,914,751 full sweeps; the explicit incomplete control
+pays another 100. Independent in-place replay pays a further 1,914,751
+sweeps and verifies every first root return, terminal sum, and saved
+maximum witness. The inventory table uses 5,832,225 integer additions.
+Separate exhaustive controls cover 23,714 Catalan states through width
+ten and reconstruct all 1,905 inventory classes across those widths.
+The artifact also discloses the preliminary discovery pass over these
+twelve cycles; it is additional work, not a free source of orbit data.
+
+No exact long-block identity was obtained in this attempt. The census
+itself is close to orbit-sized storage, so it is not a candidate fast
+counter. Its purpose is to state and check the new structural question
+without confusing a small ambient alphabet with an efficient orbit
+description.
+
+## Implementation and validation
 
 The implementation supports exact finite census and explicit budgets.
 Packed inventory keys are collision-free integer encodings, not hashes.
@@ -104,4 +142,5 @@ not a successful embedding or an exact long-return transformation.
 
 ```sh
 python -m unittest test_spatial_inventory
+python spatial_inventory_audit.py results/spatial-inventory-bound.json
 ```

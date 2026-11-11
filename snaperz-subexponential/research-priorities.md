@@ -180,6 +180,27 @@ would retain the original long computation. Six tests, 16,944 small
 state/order checks, 3,360 gate-history comparisons and an independently
 enumerated 2,040-order optimizer control support the saved audit.
 
+The [static inventory probe](spatial-inventory-bound.md) is a bounded
+test of the alternative structural direction. The exact unordered
+positive-occupancy/zero-run inventory alphabet has exp(O(n^(2/3)))
+elements. If every inventory had exp(o(n)) arrangements on the canonical
+cycle, direct simulation would consequently be subexponential. No such
+canonical multiplicity bound is proved. This static criterion requires
+neither a conserved quantity nor an autonomous quotient, so the older
+histogram-factor obstructions do not settle it.
+
+The twelve complete censuses have small canonical fibres, including
+maxima six, five and two at widths 35, 50 and 69. Their ambient inventory
+alphabets are far larger than the measured orbits. Do not extrapolate
+these maxima or expand the census as the main next task. An all-domain
+bound is false, and even a canonical dihedral-order decoder fails at
+width five. Neither fact excludes a canonical subexponential fibre bound.
+The next substantive step in this branch would be a proved constraint
+on canonical block order. Without one, retain this as a reformulation
+and return to constructing a nonliteral interacting return reduction.
+Six tests, all Catalan states through width ten, and independently
+replayed complete canonical cycles support the saved finite audit.
+
 The [intermediate shield experiment](return-terminal-cocycle.md) is now
 closed too. E can turn an erodible input into a shielded state, so the
 physical-domain cut obstruction did not itself exclude splitting inner
