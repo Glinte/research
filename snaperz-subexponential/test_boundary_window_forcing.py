@@ -6,6 +6,7 @@ from canonical_membership import suspension_size
 from sixteen_section import is_catalan
 from snaperz import catalan_number, states, sweep
 from suffix_factor_obstruction import suffixes
+from template_synthesis import prefix_color
 
 
 class BoundaryWindowTests(unittest.TestCase):
@@ -52,6 +53,24 @@ class BoundaryWindowTests(unittest.TestCase):
             for n in (threshold, threshold+1, 100, 1000):
                 self.assertGreater(catalan_number(n-k), suspension_size(n, certificate['removed']))
         self.assertIsNone(membership_obstruction(12))
+
+    def test_factor_algorithm_preserves_lossless_and_known_color_controls(self):
+        domain = list(states(7))
+        index = {x: i for i, x in enumerate(domain)}
+        successor = [index[sweep(x)] for x in domain]
+        _, full = autonomous_congruence(domain, successor, 7, 0)
+        self.assertEqual(full['factor_states'], len(domain))
+        _, empty = autonomous_congruence(domain, successor, 0, 0)
+        self.assertEqual(empty['factor_states'], 1)
+        labels, colors = autonomous_congruence(domain, successor, 3, 0)
+        self.assertEqual(colors['factor_states'], 2)
+        observed = {}
+        for state, label in zip(domain, labels):
+            color = prefix_color(state[:3])
+            if color in observed:
+                self.assertEqual(observed[color], label)
+            observed[color] = label
+        self.assertNotEqual(observed[0], observed[1])
 
     def test_bad_pair_inputs_are_rejected(self):
         for prefix, tail, hidden in [((1,), (0,), 2), ((4,), (0,), 3),
