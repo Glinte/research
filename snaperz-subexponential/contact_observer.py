@@ -26,18 +26,21 @@ def next_contacts(rows, cut, work):
     if cut == 0:
         work['wait_entries'] += period
         return [1] * period
-    result = [None] * period
     following = None
-    for time in range(2 * period - 1, -1, -1):
-        if time < period:
-            result[time] = None if following is None else following - time
-        work['contact_bit_checks'] += 1
-        if rows[time % period] & (1 << (cut - 1)):
-            following = time
-    work['wait_entries'] += period
+    bit = 1 << (cut - 1)
+    work['contact_bit_checks'] += period
+    for phase in range(period - 1, -1, -1):
+        if rows[phase] & bit:
+            following = phase + period
     if following is None:
         return None
-    assert all(wait is not None and 1 <= wait <= period for wait in result)
+    result = [0] * period
+    work['contact_bit_checks'] += period
+    work['wait_entries'] += period
+    for phase in range(period - 1, -1, -1):
+        result[phase] = following - phase
+        if rows[phase] & bit:
+            following = phase
     return result
 
 
