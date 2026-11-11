@@ -203,6 +203,38 @@ output, and no efficient pointwise-combination closure is assumed. Learned
 or arithmetic proposals can use the verifier and its exact rejection
 witnesses; raising reference-simulation limits cannot establish this bound.
 
+The [one-gate flow grammar theorem](flow-grammar-obstruction.md) now
+excludes a generic repair by compiling auxiliary SLPs from short
+coordinate and pre-gate SLPs. With a=2^r and b=a+1, two periodic pulse
+words give Catalan rows at width n=2r+4. All input, swept-output, and
+pre-gate coordinate grammars have polynomial total size, but the flow at
+gate one has at least 2^r concatenation nodes. Distinct length-b factors
+give the unconditional lower bound. It also applies to pointwise addition
+of two binary words and, after charging exponent bits, run-length grammars.
+Prepending the known root expansion gives a unique head-n visit and a
+duration below C_n without removing the lower bound. These rows fail
+temporal consistency; the result does not exclude a compiler restricted
+to actual canonical trajectories or early rejection before materialization.
+
+The [modular pulse engine](modular-pulse-filters.md) gives an exact escape
+for supplied arithmetic expressions. It counts truth patterns of k
+single-residue congruences in 2^k polynomial work via generalized CRT and
+subset inversion, including noncoprime moduli. It can locate rare violations
+by exact interval counts. The flow obstruction uses only two pulses, so
+its sweep formula is verified at every time without its exponential flow
+grammar. Four shifted pulses also reject its temporal consistency. The
+audits reach r=128; seven new tests bring the related suite to 63 passing.
+
+The next implementation target is the complete modular decision-program
+certificate layer specified in that note: supply x_i(t) and pre-gate u_i(t),
+check each local gate with its own pulse set, handle interval branches and
+the cyclic closing step, then count the unique head-n visit and terminal
+ones. This would give a deterministic checker with cost 2^k poly(g,n),
+where k is the maximum local pulse dependency, not the union of all pulses.
+The real research target remains direct construction from n with g=exp(o(n))
+and k=o(n). Do not substitute an exact local predicate engine, a small
+finite audit, or compression after a reference lap for that constructor.
+
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an
 astronomical row. Do not raise that frontier cap or treat a larger fixed

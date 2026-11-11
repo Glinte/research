@@ -11,6 +11,14 @@ The unresolved construction problem includes **all auxiliary grammars**.
 Compressing a known explicit lap is only an implementation audit. Neither
 short certificates nor fast synthesis from n have been proved.
 
+The later [flow grammar obstruction](flow-grammar-obstruction.md) makes
+this limitation concrete: short coordinate and pre-gate grammars can
+require exponentially large ordinary flow grammars, even when the swept
+coordinates are also short. Those examples are not temporal trajectories,
+so the canonical promise remains open. An [exact modular arithmetic
+filter](modular-pulse-filters.md) checks that example without materializing
+its flow word and supplies a different construction target.
+
 ## Certificate and local equations
 
 For a proposed duration 1 <= T <= C_n, supply a separate straight-line

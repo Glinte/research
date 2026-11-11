@@ -93,6 +93,25 @@ The construction of small true coordinate **and auxiliary** grammars is
 still open. This is a verifier with controllable false-positive error,
 not an established exact or subexponential canonical counter.
 
+The [flow grammar obstruction](flow-grammar-obstruction.md) now rules out
+a generic polynomial-size auxiliary compiler. Short grammars for all
+coordinates, their swept outputs, and their pre-gate occupancies can force
+one flow grammar to have exponentially many rules. At width 132, the
+supplied grammars have 2,916 nodes while that flow needs at least 2^64
+concatenations. The rows are individual Catalan states, not a canonical
+trajectory; construction under the canonical promise remains open.
+
+The [exact modular pulse filter](modular-pulse-filters.md) avoids this
+particular blowup by retaining arithmetic expressions. Intersections of k
+single-residue modular tests are counted using CRT and subset inversion
+in 2^k polynomial work, with exact violation counts and witnesses. The
+engine checks the obstruction's whole arithmetic word without producing
+its flow grammar. A local modular decision-program representation with
+k=o(n), and a subexponential constructor, would suffice for deterministic
+canonical counting. Those representation and construction bounds remain
+unproved; a complete decision-program certificate checker is the next
+implementation step.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and
