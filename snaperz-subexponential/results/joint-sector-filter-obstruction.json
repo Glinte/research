@@ -1,0 +1,2196 @@
+{
+  "claim": "survivor enumeration inside the joint promise is exponential",
+  "language_controls": {
+    "rows": [
+      {
+        "width": 2,
+        "aligned_root_compositions": 1
+      },
+      {
+        "width": 4,
+        "aligned_root_compositions": 2
+      },
+      {
+        "width": 6,
+        "aligned_root_compositions": 4
+      },
+      {
+        "width": 8,
+        "aligned_root_compositions": 8
+      },
+      {
+        "width": 10,
+        "aligned_root_compositions": 16
+      },
+      {
+        "width": 12,
+        "aligned_root_compositions": 32
+      }
+    ],
+    "paid_erasure_work": {
+      "stored_states": 556,
+      "literal_sweeps": 555,
+      "literal_gate_evaluations": 5385
+    },
+    "canonical_orbit_sweeps": 0
+  },
+  "small_models": {
+    "through_three_states": [
+      {
+        "states": 1,
+        "transition_pairs": 1,
+        "counts": {
+          "reversible_certified": 1
+        },
+        "maximum_fixed_blocks": 0,
+        "maximum_all_one_transient": 0,
+        "inconclusive_models": []
+      },
+      {
+        "states": 2,
+        "transition_pairs": 16,
+        "counts": {
+          "singular_certified": 12,
+          "reversible_certified": 4
+        },
+        "maximum_fixed_blocks": 0,
+        "maximum_all_one_transient": 0,
+        "inconclusive_models": []
+      },
+      {
+        "states": 3,
+        "transition_pairs": 729,
+        "counts": {
+          "singular_certified": 639,
+          "singular_inconclusive": 54,
+          "reversible_certified": 36
+        },
+        "maximum_fixed_blocks": 8,
+        "maximum_all_one_transient": 0,
+        "inconclusive_models": [
+          {
+            "zero": [
+              0,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "zero": [
+              0,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "zero": [
+              0,
+              1,
+              1
+            ],
+            "one": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "zero": [
+              0,
+              2,
+              1
+            ],
+            "one": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              0,
+              2,
+              1
+            ],
+            "one": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "zero": [
+              0,
+              2,
+              2
+            ],
+            "one": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              0,
+              0
+            ],
+            "one": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              0,
+              1
+            ],
+            "one": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "zero": [
+              1,
+              0,
+              2
+            ],
+            "one": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              1,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              1,
+              2
+            ]
+          },
+          {
+            "zero": [
+              1,
+              1,
+              2
+            ],
+            "one": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              2,
+              1
+            ],
+            "one": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              2,
+              2
+            ],
+            "one": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              1,
+              2,
+              2
+            ],
+            "one": [
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "zero": [
+              1,
+              2,
+              2
+            ],
+            "one": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              2,
+              2
+            ],
+            "one": [
+              1,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              2,
+              2
+            ],
+            "one": [
+              2,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              1,
+              2,
+              2
+            ],
+            "one": [
+              2,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              0
+            ],
+            "one": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              1,
+              2
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              0,
+              2
+            ],
+            "one": [
+              2,
+              2,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              0
+            ],
+            "one": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              0
+            ],
+            "one": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              1
+            ],
+            "one": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              1
+            ],
+            "one": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              1
+            ],
+            "one": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              1
+            ],
+            "one": [
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              1
+            ],
+            "one": [
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              1
+            ],
+            "one": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "zero": [
+              2,
+              1,
+              2
+            ],
+            "one": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              2,
+              0
+            ],
+            "one": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "zero": [
+              2,
+              2,
+              1
+            ],
+            "one": [
+              2,
+              0,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "four_state_permutations": {
+      "pairs_checked": 576,
+      "maximum_fixed_blocks": 11
+    }
+  },
+  "literal_repairs": [
+    {
+      "name": "constant",
+      "certificate": {
+        "status": "certified",
+        "claim": "joint_promise_survivors",
+        "automaton": {
+          "zero": [
+            0
+          ],
+          "one": [
+            0
+          ],
+          "start": 0
+        },
+        "prefix": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "block_width": 8,
+        "blocks": [
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "all_one_index": 7,
+        "complete_alphabet": true,
+        "all_one_transient": 0,
+        "phase_period": 1,
+        "component_vertices": [
+          [
+            0,
+            0
+          ]
+        ],
+        "closed_component": true,
+        "work": {
+          "block_transition_evaluations": 8,
+          "phase_vertices_constructed": 1,
+          "phase_edges_constructed": 8,
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "entry_blocks": 0,
+        "repair_blocks": 0,
+        "fixed_blocks": 0,
+        "minimum_whole_blocks": 0
+      },
+      "verification": {
+        "alphabet_size": 8,
+        "fixed_blocks": 0,
+        "minimum_width": 4,
+        "component_size": 1,
+        "phase_period": 1
+      },
+      "widths": [
+        28,
+        30,
+        32,
+        34
+      ],
+      "literal_survivors_checked": 2048,
+      "padding_histogram": {
+        "0": 2048
+      },
+      "example": {
+        "source": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "middle_choices": [
+          0,
+          0,
+          0
+        ],
+        "repair": [],
+        "shortest_repair_blocks": 0,
+        "all_one_padding_blocks": 0,
+        "promise_certificate": {
+          "erasure_core": 0,
+          "chi": 0,
+          "eta": 0,
+          "sector": 0,
+          "root_indicator": 0,
+          "common_final_state": 0,
+          "canonical_membership": "not_determined",
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        }
+      },
+      "canonical_membership": "not_determined",
+      "canonical_orbit_sweeps": 0,
+      "erasure_sweeps": 0
+    },
+    {
+      "name": "singular_merging",
+      "certificate": {
+        "status": "certified",
+        "claim": "joint_promise_survivors",
+        "automaton": {
+          "zero": [
+            0,
+            0,
+            1
+          ],
+          "one": [
+            2,
+            0,
+            0
+          ],
+          "start": 0
+        },
+        "prefix": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "block_width": 8,
+        "blocks": [
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "all_one_index": 7,
+        "complete_alphabet": true,
+        "all_one_transient": 0,
+        "phase_period": 1,
+        "component_vertices": [
+          [
+            0,
+            0
+          ]
+        ],
+        "closed_component": true,
+        "work": {
+          "block_transition_evaluations": 24,
+          "phase_vertices_constructed": 3,
+          "phase_edges_constructed": 24,
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "entry_blocks": 0,
+        "repair_blocks": 0,
+        "fixed_blocks": 0,
+        "minimum_whole_blocks": 0
+      },
+      "verification": {
+        "alphabet_size": 8,
+        "fixed_blocks": 0,
+        "minimum_width": 4,
+        "component_size": 1,
+        "phase_period": 1
+      },
+      "widths": [
+        28,
+        30,
+        32,
+        34
+      ],
+      "literal_survivors_checked": 2048,
+      "padding_histogram": {
+        "0": 2048
+      },
+      "example": {
+        "source": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "middle_choices": [
+          0,
+          0,
+          0
+        ],
+        "repair": [],
+        "shortest_repair_blocks": 0,
+        "all_one_padding_blocks": 0,
+        "promise_certificate": {
+          "erasure_core": 0,
+          "chi": 0,
+          "eta": 0,
+          "sector": 0,
+          "root_indicator": 0,
+          "common_final_state": 0,
+          "canonical_membership": "not_determined",
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        }
+      },
+      "canonical_membership": "not_determined",
+      "canonical_orbit_sweeps": 0,
+      "erasure_sweeps": 0
+    },
+    {
+      "name": "singular_transient",
+      "certificate": {
+        "status": "certified",
+        "claim": "joint_promise_survivors",
+        "automaton": {
+          "zero": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "one": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            15
+          ],
+          "start": 0
+        },
+        "prefix": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "block_width": 8,
+        "blocks": [
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "all_one_index": 7,
+        "complete_alphabet": true,
+        "all_one_transient": 2,
+        "phase_period": 1,
+        "component_vertices": [
+          [
+            15,
+            0
+          ]
+        ],
+        "closed_component": true,
+        "work": {
+          "block_transition_evaluations": 128,
+          "phase_vertices_constructed": 16,
+          "phase_edges_constructed": 128,
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "entry_blocks": 2,
+        "repair_blocks": 0,
+        "fixed_blocks": 2,
+        "minimum_whole_blocks": 2
+      },
+      "verification": {
+        "alphabet_size": 8,
+        "fixed_blocks": 2,
+        "minimum_width": 20,
+        "component_size": 1,
+        "phase_period": 1
+      },
+      "widths": [
+        44,
+        46,
+        48,
+        50
+      ],
+      "literal_survivors_checked": 2048,
+      "padding_histogram": {
+        "0": 2048
+      },
+      "example": {
+        "source": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "middle_choices": [
+          0,
+          0,
+          0
+        ],
+        "repair": [],
+        "shortest_repair_blocks": 0,
+        "all_one_padding_blocks": 0,
+        "promise_certificate": {
+          "erasure_core": 0,
+          "chi": 0,
+          "eta": 0,
+          "sector": 0,
+          "root_indicator": 0,
+          "common_final_state": 15,
+          "canonical_membership": "not_determined",
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        }
+      },
+      "canonical_membership": "not_determined",
+      "canonical_orbit_sweeps": 0,
+      "erasure_sweeps": 0
+    },
+    {
+      "name": "reversible_phase_five",
+      "certificate": {
+        "status": "certified",
+        "claim": "joint_promise_survivors",
+        "automaton": {
+          "zero": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "one": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "start": 0
+        },
+        "prefix": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "block_width": 8,
+        "blocks": [
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "all_one_index": 7,
+        "complete_alphabet": true,
+        "all_one_transient": 0,
+        "phase_period": 5,
+        "component_vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "closed_component": true,
+        "work": {
+          "block_transition_evaluations": 40,
+          "phase_vertices_constructed": 25,
+          "phase_edges_constructed": 200,
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "entry_blocks": 0,
+        "repair_blocks": 24,
+        "fixed_blocks": 24,
+        "minimum_whole_blocks": 24
+      },
+      "verification": {
+        "alphabet_size": 8,
+        "fixed_blocks": 24,
+        "minimum_width": 196,
+        "component_size": 25,
+        "phase_period": 5
+      },
+      "widths": [
+        220,
+        222,
+        224,
+        226
+      ],
+      "literal_survivors_checked": 2048,
+      "padding_histogram": {
+        "20": 2048
+      },
+      "example": {
+        "source": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "middle_choices": [
+          0,
+          0,
+          0
+        ],
+        "repair": [
+          0,
+          0,
+          0,
+          2,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "shortest_repair_blocks": 4,
+        "all_one_padding_blocks": 20,
+        "promise_certificate": {
+          "erasure_core": 0,
+          "chi": 0,
+          "eta": 0,
+          "sector": 0,
+          "root_indicator": 0,
+          "common_final_state": 0,
+          "canonical_membership": "not_determined",
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        }
+      },
+      "canonical_membership": "not_determined",
+      "canonical_orbit_sweeps": 0,
+      "erasure_sweeps": 0
+    },
+    {
+      "name": "known_sector_filter",
+      "certificate": {
+        "status": "certified",
+        "claim": "joint_promise_survivors",
+        "automaton": {
+          "zero": [
+            1,
+            3,
+            5,
+            1,
+            8,
+            8,
+            11,
+            5,
+            8,
+            3,
+            3,
+            14,
+            8,
+            8,
+            11,
+            17,
+            8,
+            8,
+            8,
+            11,
+            11,
+            8
+          ],
+          "one": [
+            2,
+            4,
+            6,
+            7,
+            9,
+            10,
+            2,
+            12,
+            8,
+            4,
+            13,
+            15,
+            7,
+            10,
+            16,
+            18,
+            19,
+            20,
+            15,
+            16,
+            21,
+            20
+          ],
+          "start": 0
+        },
+        "prefix": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "block_width": 8,
+        "blocks": [
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "all_one_index": 7,
+        "complete_alphabet": true,
+        "all_one_transient": 0,
+        "phase_period": 1,
+        "component_vertices": [
+          [
+            3,
+            0
+          ]
+        ],
+        "closed_component": true,
+        "work": {
+          "block_transition_evaluations": 176,
+          "phase_vertices_constructed": 22,
+          "phase_edges_constructed": 176,
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "entry_blocks": 0,
+        "repair_blocks": 0,
+        "fixed_blocks": 0,
+        "minimum_whole_blocks": 0
+      },
+      "verification": {
+        "alphabet_size": 8,
+        "fixed_blocks": 0,
+        "minimum_width": 4,
+        "component_size": 1,
+        "phase_period": 1
+      },
+      "widths": [
+        28,
+        30,
+        32,
+        34
+      ],
+      "literal_survivors_checked": 2048,
+      "padding_histogram": {
+        "0": 2048
+      },
+      "example": {
+        "source": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "middle_choices": [
+          0,
+          0,
+          0
+        ],
+        "repair": [],
+        "shortest_repair_blocks": 0,
+        "all_one_padding_blocks": 0,
+        "promise_certificate": {
+          "erasure_core": 0,
+          "chi": 0,
+          "eta": 0,
+          "sector": 0,
+          "root_indicator": 0,
+          "common_final_state": 3,
+          "canonical_membership": "not_determined",
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        }
+      },
+      "canonical_membership": "not_determined",
+      "canonical_orbit_sweeps": 0,
+      "erasure_sweeps": 0
+    }
+  ],
+  "finite_membership_controls": {
+    "rows": [
+      {
+        "width": 6,
+        "family_size": 1,
+        "canonical_period": 14,
+        "canonical_in_family": 1,
+        "foreign_in_family": 0
+      },
+      {
+        "width": 8,
+        "family_size": 2,
+        "canonical_period": 30,
+        "canonical_in_family": 1,
+        "foreign_in_family": 1
+      },
+      {
+        "width": 10,
+        "family_size": 4,
+        "canonical_period": 32,
+        "canonical_in_family": 1,
+        "foreign_in_family": 3
+      },
+      {
+        "width": 12,
+        "family_size": 8,
+        "canonical_period": 34,
+        "canonical_in_family": 1,
+        "foreign_in_family": 7
+      },
+      {
+        "width": 14,
+        "family_size": 16,
+        "canonical_period": 198,
+        "canonical_in_family": 2,
+        "foreign_in_family": 14
+      },
+      {
+        "width": 16,
+        "family_size": 32,
+        "canonical_period": 466,
+        "canonical_in_family": 1,
+        "foreign_in_family": 31
+      }
+    ],
+    "paid_canonical_sweeps": 774,
+    "scope": "finite controls only; no all-width foreign-state bound inferred"
+  },
+  "large_symbolic_bound": {
+    "status": "certified",
+    "states": 7,
+    "width": 1000000,
+    "block_width": 204,
+    "free_blocks_lower_bound": 4853,
+    "log2_survivor_lower_bound": 490153,
+    "assumptions": [
+      "permutation binary transitions",
+      "acceptance of O_n"
+    ],
+    "canonical_membership": "not_determined",
+    "canonical_orbit_sweeps": 0,
+    "erasure_sweeps": 0,
+    "blocks_enumerated": 0
+  }
+}
