@@ -106,6 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [two-large-parameter Q-return theorem](seven-boundary-faces.md)
+completes all three small-coordinate faces with b>=1 and the other two
+parameters at least 64. Its 956 unbounded rules use modulus four except
+at a=3 and a=7, where modulus twelve is needed. Five tests and an
+[audit of every rule](results/seven-boundary-faces.json) pass, including
+7796930 ordinary sweeps and 956 binary controls. Together with the bulk
+table, this gives every first Q return with at least two large parameters.
+The remaining corner cases have two small parameters. A separate
+[thin-transfer extension](seven-boundary-thin-transfer.md) resolves some
+of them, but a closed orbit counter is still missing.
+
 The [seven-cell bulk passage theorem](seven-boundary-bulk.md) now counts
 from every Q(b,a,c)=(1,1,b,1,a,c,1), b,a,c>=64, to the first Q visit
 with a small parameter, or through its primitive cycle if it stays in

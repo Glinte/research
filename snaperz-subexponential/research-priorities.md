@@ -348,6 +348,32 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: all three two-large-parameter faces
+
+The [complete face theorem](seven-boundary-faces.md) proves the positive
+first Q return whenever b>=1 and at least two of b,a,c are >=64. Three
+large parameters use the existing bulk table. Exactly two large parameters
+use 956 rules on 576 residue boxes, with 69684 symbolic pre-states.
+Only a=3 and a=7 require modulus twelve; the other five source families
+use modulus four. All clocks have degree at most three. Five tests and
+956 ordinary first-return replays pass, with 956 additional binary controls
+and eighteen verified source hashes.
+
+The [extended thin transfer](seven-boundary-thin-transfer.md) lowers its
+middle guard from A>=8 to A>=2. Four new tests, 84 ordinary passages and
+all nineteen related tests pass; dependent audits have been refreshed.
+It resolves Q(12,0,c), but extending first-Q coverage to all one-large
+corners still leaves unsummed passages. Their occurrence is a limitation
+of the current return program, not a lower bound for counting.
+
+The next construction should combine the two-large face rules with bulk
+exit into first returns to Sigma={Q: min(b,a,c)<64}. At fixed mass each
+two-large source face is an interval. Preserve that native interval map
+and its polynomial weights, then count entire runs with the existing
+weighted interval algorithm. The corner sources have only one unbounded
+parameter and may require a broader section or a separate recursion.
+Do not infer a full period from a source family that has not closed.
+
 ## Constructive continuation: complete large-parameter boundary passages
 
 The [bulk passage theorem](seven-boundary-bulk.md) covers every

@@ -1,0 +1,177 @@
+{
+  "source_sha256": {
+    "seven_boundary_faces.py": "cd3282293c393eda9af000b7d152924fa589995c9fb1575094aacf750dd163b0",
+    "seven_boundary_faces_audit.py": "9dcebc374c99225c27ce3ea071aef34b5c09c5271dd1de01dd8f5ca200e7260a",
+    "test_seven_boundary_faces.py": "e2b946d65038fcbb21a6fbd807fc052c4cfeb6a9d6af9279cf085e6d2628eaa8",
+    "seven_boundary_bulk.py": "2c66ab54b6d95a35ea0205f0a31e4ec7273037fca94dcd2e4aa8158394ec00e3",
+    "seven_boundary_bulk_audit.py": "fa8ca204eca0825b607d69679b07da7ab519b4e78a159bc66723f1370b50f05f",
+    "seven_boundary_symbolic.py": "9a157d7b640d4ab61bb58b41f20037e8d3a0fa9aaa7f8424041bd5072a7091c8",
+    "seven_boundary_outer_transfer.py": "15fce65c71aca05fae2ebe00b6466310a2ff5d0e4f9040eb52ddf0e8e2f7c4cc",
+    "seven_boundary_three_transfer.py": "024a6fcb288194a4e18c25de98cb545ca0b5cdca646f0c2b0e3b2ec37c077827",
+    "seven_boundary_numeric.py": "9f21205d8d86015d9dc32a0470b0712fd87815f816960eaea6a308deaffab7e0",
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e"
+  },
+  "construction": {
+    "source_boxes": 576,
+    "rules": 956,
+    "symbolic_pre_states": 69684,
+    "wide_jump_domains": 2274,
+    "maximum_operations": 1805,
+    "maximum_jumps": 59,
+    "maximum_clock_degree": 3,
+    "maximum_visits_degree": 2,
+    "maximum_returns_degree": 2,
+    "thin_jump_domains": 16,
+    "three_jump_domains": 162,
+    "outer_jump_domains": 2
+  },
+  "families": [
+    {
+      "family": [
+        0,
+        1,
+        63,
+        4
+      ],
+      "source_boxes": 64,
+      "rules": 204,
+      "symbolic_pre_states": 11751,
+      "wide_jump_domains": 444,
+      "maximum_operations": 206,
+      "maximum_jumps": 7,
+      "maximum_clock_degree": 2,
+      "maximum_visits_degree": 1,
+      "maximum_returns_degree": 1
+    },
+    {
+      "family": [
+        2,
+        0,
+        63,
+        4
+      ],
+      "source_boxes": 64,
+      "rules": 212,
+      "symbolic_pre_states": 11084,
+      "wide_jump_domains": 434,
+      "maximum_operations": 150,
+      "maximum_jumps": 6,
+      "maximum_clock_degree": 2,
+      "maximum_visits_degree": 1,
+      "maximum_returns_degree": 1
+    },
+    {
+      "family": [
+        1,
+        0,
+        2,
+        4
+      ],
+      "source_boxes": 48,
+      "rules": 48,
+      "symbolic_pre_states": 1108,
+      "thin_jump_domains": 16,
+      "maximum_operations": 101,
+      "maximum_jumps": 3,
+      "maximum_clock_degree": 2,
+      "maximum_visits_degree": 1,
+      "maximum_returns_degree": 1,
+      "wide_jump_domains": 30
+    },
+    {
+      "family": [
+        1,
+        3,
+        3,
+        12
+      ],
+      "source_boxes": 144,
+      "rules": 144,
+      "symbolic_pre_states": 18702,
+      "wide_jump_domains": 491,
+      "maximum_operations": 1805,
+      "maximum_jumps": 59,
+      "maximum_clock_degree": 3,
+      "maximum_visits_degree": 2,
+      "maximum_returns_degree": 2,
+      "three_jump_domains": 105,
+      "outer_jump_domains": 2
+    },
+    {
+      "family": [
+        1,
+        4,
+        6,
+        4
+      ],
+      "source_boxes": 48,
+      "rules": 48,
+      "symbolic_pre_states": 3004,
+      "wide_jump_domains": 76,
+      "maximum_operations": 148,
+      "maximum_jumps": 4,
+      "maximum_clock_degree": 2,
+      "maximum_visits_degree": 1,
+      "maximum_returns_degree": 1
+    },
+    {
+      "family": [
+        1,
+        7,
+        7,
+        12
+      ],
+      "source_boxes": 144,
+      "rules": 144,
+      "symbolic_pre_states": 14046,
+      "wide_jump_domains": 421,
+      "maximum_operations": 347,
+      "maximum_jumps": 7,
+      "maximum_clock_degree": 2,
+      "maximum_visits_degree": 1,
+      "maximum_returns_degree": 1,
+      "three_jump_domains": 57
+    },
+    {
+      "family": [
+        1,
+        8,
+        63,
+        4
+      ],
+      "source_boxes": 64,
+      "rules": 156,
+      "symbolic_pre_states": 9989,
+      "wide_jump_domains": 378,
+      "maximum_operations": 208,
+      "maximum_jumps": 8,
+      "maximum_clock_degree": 2,
+      "maximum_visits_degree": 1,
+      "maximum_returns_degree": 1
+    }
+  ],
+  "ordinary_replays": 956,
+  "reference_work": {
+    "local_gates": 46781580,
+    "ordinary_sweeps": 7796930
+  },
+  "binary_controls": {
+    "cases": 956,
+    "maximum_operations": 1805,
+    "maximum_parameter_bits": 1004,
+    "maximum_elapsed_bits": 3010
+  },
+  "limitations": [
+    "The domain requires b>=1 and at least two parameters >=64.",
+    "The domain is not invariant; corner targets with two small parameters occur.",
+    "This is a first-return counter, not a complete-period or growing-width counter."
+  ]
+}
