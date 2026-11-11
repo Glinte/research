@@ -34,6 +34,14 @@ its padded states R_L||x need not be canonical. The known
 position-dependent 12- and 24-dimensional spectral controls are therefore
 unaffected. No exponential canonical-period growth is assumed.
 
+The subsequent [canonical-only result](canonical-spectral-obstruction.md)
+uses just the first root edge. It forces unitary factors to commute from
+trace conservation through width d^2, and Hermitian factors from width
+two alone. General invertible factors with conserved full spectra must
+have a unipotent commutator. This is a separate, narrower-readout theorem;
+it does not remove the all-input hypothesis for arbitrary polynomial f
+in the theorem above.
+
 ## 1. Extrapolation of invertible matrix powers
 
 We use a simple algebraic lemma, in place of a limiting or positivity

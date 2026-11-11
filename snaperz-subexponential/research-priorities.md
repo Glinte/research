@@ -88,8 +88,27 @@ then removes the full commutator subgroup. The finite-group version
 covers arbitrary class functions. Do not retry this all-input invariant
 language merely with larger fixed matrices or a spectral parameter.
 
-Canonical-only invariance, width-dependent factors, singular factors,
-and more general M(a) remain outside the new theorem. The earlier
+The [canonical-only follow-up](canonical-spectral-obstruction.md) closes
+that escape for unitary/orthogonal trace and full-spectrum models. Fixed
+unitary factors preserving trace on the first root step at widths
+2,...,d^2 must commute, so their entire product loses all state information.
+Hermitian factors, even singular ones, need only width two. A learned
+model passing a few widths is not enough: exact orthogonal controls first
+fail as late as width eight. Under a uniform approximate trace-invariance
+assumption at all widths, a norm bound also limits trace variation; finite
+training error alone does not establish that hypothesis.
+
+For general invertible factors, the canonical first-edge spectrum tests
+through `binom(d,floor(d/2))^2` force a unipotent commutator. Nonidentity
+unipotent commutators remain possible, and this condition is not sufficient
+for invariance. A uniform nonunitary spectral proposal must address this
+remaining case. Arbitrary polynomial readouts are outside this canonical
+extension. Do not spend another model search on conserved unitary traces
+without changing the local-factor language or width dependence.
+
+General nonunitary canonical-only invariance, width-dependent factors,
+non-Hermitian singular factors, and more general M(a) remain outside
+these results. The earlier
 [matrix controls](spectral-matrix-embeddings.md) exclude even singular 2x2
 power-word factors, while an explicit position-dependent 12x12 construction
 encodes the known color in its characteristic polynomial. Spectrum

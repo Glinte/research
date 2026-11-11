@@ -23,6 +23,13 @@ all widths, root-prefix padding, and an invertible recurrence argument.
 The 2x2 result below retains its stronger singular-factor and width-two-only
 scope. Position-dependent spectral encodings remain outside both results.
 
+The [canonical-only extension](canonical-spectral-obstruction.md) also
+excludes informative conserved traces and full spectra for fixed unitary
+or Hermitian factors in every dimension. Its tests use only first root
+steps, with no arbitrary padded contexts. For general invertible factors,
+it instead extracts a necessary unipotent-commutator condition, leaving
+the general nonunitary canonical case open.
+
 ## 1. The uniform two-generator obstruction
 
 Fix two 2x2 matrices U,V over a field K, independently of n, and define

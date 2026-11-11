@@ -3,15 +3,27 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [spectral obstruction](uniform-spectral-obstruction.md) rules
+The latest [canonical spectral obstruction](canonical-spectral-obstruction.md)
+uses only the first step from the canonical root. For fixed unitary dxd
+factors, trace conservation at widths 2,...,d^2 forces the factors to
+commute, making the entire product independent of the state. Hermitian
+factors, including singular ones, need only width two. For general
+invertible factors, full spectrum conservation through width
+`binom(d,floor(d/2))^2` forces a unipotent commutator; this does not yet
+exclude all nonunitary constructions. Exact orthogonal and finite-field
+audits include pairs that pass early widths and fail later. These are
+invariant-language obstructions, not a counting lower bound.
+
+The preceding [spectral obstruction](uniform-spectral-obstruction.md) rules
 out informative conserved polynomial class functions of the uniform
 product `U^(x_1) V ... U^(x_n) V` for invertible U,V in **every fixed finite
 dimension over every field**. Long root prefixes and an invertible
 recurrence force invariance under the commutator subgroup, making the
 readout constant at each width. The finite-group version covers arbitrary
 conjugacy-invariant readouts. This requires fixed factors across widths
-and invariance on all Catalan inputs; canonical-only, width-dependent,
-singular, and position-dependent constructions remain outside its scope.
+and invariance on all Catalan inputs. General nonunitary canonical-only,
+width-dependent, singular, and position-dependent constructions remain
+outside its scope, subject to the specialized obstructions above.
 The independent GL(3,F_2) audit classifies all 28224 ordered pairs.
 
 The preceding [lazy deletion counter](lazy-deletion-counting.md) avoids
