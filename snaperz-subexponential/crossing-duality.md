@@ -214,3 +214,33 @@ The implementation is `crossing_duality.py`. Its tests use literal
 crossings, independent inverse gates, full small cycles, exact interval
 counts and a disjoint-cycle witness. Reversibility is established prior
 work; the result here makes its relation to crossing clocks explicit.
+
+## 6. Independent audit
+
+The [saved audit](results/crossing-duality.json) records constructor work,
+independent verification work and six source hashes. Its checks include:
+
+- Every Catalan source through width nine: 6917 states, 1084165 literal
+  first-passage coordinates and 118558 complete level recurrences.
+- 10266 supplied inverse intervals through width eight, with exact
+  forward endpoints and terminal counts. Of these, 2486 require nonzero
+  boundary corrections; the observed corrections range from -7 to 7.
+- Every cycle on the 23713 Catalan states through width ten, including
+  46 pairs of distinct dual cycles and all particle marginal profiles.
+- Complete canonical orbits at widths 1,2,3,4,8,16,21,35,50: 643867
+  literal sweeps and 29096329 particle-reflection checks. The byte
+  histories, gate counts and periods are explicitly charged. This is
+  verification, not an accelerated counter.
+- A width-1000 product of the silent three-cycle (1210,3010,2200), with
+  both source and dual periods checked directly. The readout computes
+  all 1000 first crossings of level 10^120+173. Their minimality is
+  independently checked at T_i-1 and T_i using the certified period.
+  The retiming construction costs 999 inverse sweeps and 998001 gates;
+  the period checks cost another 5994 gates. The example is noncanonical.
+
+All nineteen tests in the combined suite pass, including seven dedicated tests:
+
+```sh
+python -m unittest test_crossing_duality test_common_reversal test_ring_parking
+python crossing_duality_audit.py
+```

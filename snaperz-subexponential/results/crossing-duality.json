@@ -1,0 +1,246 @@
+{
+  "all_crossings": {
+    "checks": {
+      "level_recurrences": 118558,
+      "first_passage_coordinates": 1084165,
+      "catalan_sources": 6917
+    },
+    "constructor_work": {
+      "particle_search_coordinates": 610428,
+      "inverse_sweeps": 157086,
+      "inverse_gates": 1202406
+    },
+    "independent_work": {
+      "algebra_comparison_gates": 104724,
+      "literal_clock_coordinates": 1596608,
+      "literal_inverse_sweeps": 177837,
+      "literal_inverse_gates": 1359492,
+      "recorded_crossings": 1084165,
+      "dual_forward_sweeps": 125475,
+      "dual_forward_gates": 958690
+    },
+    "certificate_sha256": "2f61abc8c64b4a82b65a44b8d7adca87efff0af320df6555ad669fbdabbe71c2"
+  },
+  "intervals": {
+    "checks": {
+      "supplied_intervals": 10266,
+      "nonzero_corrections": 2486
+    },
+    "boundary_correction_histogram": {
+      "-7": 26,
+      "-6": 19,
+      "-5": 33,
+      "-4": 74,
+      "-3": 134,
+      "-2": 206,
+      "-1": 751,
+      "0": 7780,
+      "1": 751,
+      "2": 206,
+      "3": 134,
+      "4": 74,
+      "5": 33,
+      "6": 19,
+      "7": 26
+    },
+    "constructor_work": {
+      "particle_search_coordinates": 476840,
+      "inverse_sweeps": 134636,
+      "inverse_gates": 896296
+    },
+    "independent_work": {
+      "inverse_gates": 206200,
+      "forward_gates": 403492
+    },
+    "certificate_sha256": "dffebbc0e99c4db48cd027d3252db50da05718bdc94f974fe684df20f0597b82"
+  },
+  "cycles": {
+    "rows": [
+      {
+        "width": 1,
+        "states": 1,
+        "cycles": 1,
+        "exchanged_cycle_pairs": 0
+      },
+      {
+        "width": 2,
+        "states": 2,
+        "cycles": 1,
+        "exchanged_cycle_pairs": 0
+      },
+      {
+        "width": 3,
+        "states": 5,
+        "cycles": 1,
+        "exchanged_cycle_pairs": 0
+      },
+      {
+        "width": 4,
+        "states": 14,
+        "cycles": 3,
+        "exchanged_cycle_pairs": 0
+      },
+      {
+        "width": 5,
+        "states": 42,
+        "cycles": 6,
+        "exchanged_cycle_pairs": 0
+      },
+      {
+        "width": 6,
+        "states": 132,
+        "cycles": 14,
+        "exchanged_cycle_pairs": 0
+      },
+      {
+        "width": 7,
+        "states": 429,
+        "cycles": 29,
+        "exchanged_cycle_pairs": 0
+      },
+      {
+        "width": 8,
+        "states": 1430,
+        "cycles": 79,
+        "exchanged_cycle_pairs": 2
+      },
+      {
+        "width": 9,
+        "states": 4862,
+        "cycles": 188,
+        "exchanged_cycle_pairs": 11
+      },
+      {
+        "width": 10,
+        "states": 16796,
+        "cycles": 504,
+        "exchanged_cycle_pairs": 33
+      }
+    ],
+    "constructor_work": {
+      "particle_search_coordinates": 25499,
+      "inverse_sweeps": 6873,
+      "inverse_gates": 58249
+    },
+    "independent_work": {
+      "cycle_construction_gates": 203526,
+      "marginal_particle_values": 227239
+    }
+  },
+  "canonical": [
+    {
+      "width": 1,
+      "period": 1,
+      "terminal_one_visits": 1,
+      "literal_forward_gates": 0,
+      "particle_reflection_checks": 1,
+      "stored_history_bytes": 1,
+      "history_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 2,
+      "period": 2,
+      "terminal_one_visits": 1,
+      "literal_forward_gates": 2,
+      "particle_reflection_checks": 4,
+      "stored_history_bytes": 4,
+      "history_sha256": "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 3,
+      "period": 5,
+      "terminal_one_visits": 2,
+      "literal_forward_gates": 10,
+      "particle_reflection_checks": 15,
+      "stored_history_bytes": 15,
+      "history_sha256": "a8e00e3c9f337b99a451c70a5c5cde5aa101013fb3587675e60b3884871d8c90",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 4,
+      "period": 6,
+      "terminal_one_visits": 1,
+      "literal_forward_gates": 18,
+      "particle_reflection_checks": 24,
+      "stored_history_bytes": 24,
+      "history_sha256": "07f3b6fbaa2ed0b23520caf539e7e3f39c878f70e982496b4683c06053e614bc",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 8,
+      "period": 30,
+      "terminal_one_visits": 2,
+      "literal_forward_gates": 210,
+      "particle_reflection_checks": 240,
+      "stored_history_bytes": 240,
+      "history_sha256": "334a3fc5b0b58fc83f2f89fcc718fccf598e452e3f64cd16369ee940061a376f",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 16,
+      "period": 466,
+      "terminal_one_visits": 2,
+      "literal_forward_gates": 6990,
+      "particle_reflection_checks": 7456,
+      "stored_history_bytes": 7456,
+      "history_sha256": "b2e63eeb3fa0ab1e175833e315ad2c42a3921db94c8c2755def51095ef362271",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 21,
+      "period": 1874,
+      "terminal_one_visits": 995,
+      "literal_forward_gates": 37480,
+      "particle_reflection_checks": 39354,
+      "stored_history_bytes": 39354,
+      "history_sha256": "06cbf38930a6d3bd0b56190f751369cb8a689635bf0b9f3f223939e6eca62b6d",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 35,
+      "period": 201661,
+      "terminal_one_visits": 56320,
+      "literal_forward_gates": 6856474,
+      "particle_reflection_checks": 7058135,
+      "stored_history_bytes": 7058135,
+      "history_sha256": "642474cb422a5eb00bbd906d442e3d8eeac2cedf860af0b4c9d1b28a1b32a752",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    },
+    {
+      "width": 50,
+      "period": 439822,
+      "terminal_one_visits": 71672,
+      "literal_forward_gates": 21551278,
+      "particle_reflection_checks": 21991100,
+      "stored_history_bytes": 21991100,
+      "history_sha256": "7ce25ea93431d652fbdfa5c4f377f2a75483a6d9e1bd55c2513b1afc7779ace9",
+      "scope": "Complete literal canonical verification; no accelerated period claim."
+    }
+  ],
+  "large_level": {
+    "width": 1000,
+    "certified_period": 3,
+    "level": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000173,
+    "first_crossing": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000173,
+    "last_crossing": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001172,
+    "verified_minimal_crossings": 1000,
+    "constructor_work": {
+      "particle_search_coordinates": 499666,
+      "inverse_sweeps": 999,
+      "inverse_gates": 998001
+    },
+    "period_verification_gates": 5994,
+    "times_sha256": "832babe57f88c7956c4b9a576f522d22e7b9f681e095345e555f248d57eda1c4",
+    "scope": "Noncanonical silent product with a proved three-cycle; not a canonical counter."
+  },
+  "source_sha256": {
+    "crossing_duality.py": "f4b57c1dc2c7b3f980357bdf12a4c7389e5a788ace14c8cbe63fc0cd2a56a460",
+    "crossing_duality_audit.py": "000a3404ce46267c7817efc8fd454bf4193167fa384d1adc10048053fad3e1ef",
+    "test_crossing_duality.py": "327d8221f7b02fd60ae97023de6ea0a18030ee200221c607f581c834ff2bd177",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "controlled_peak.py": "00c623d7c59dcbc0a3f07ae38551d3a41791e8eb4debd03261a59bc9011b9731"
+  }
+}

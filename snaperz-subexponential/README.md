@@ -3,6 +3,20 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [crossing-time duality](crossing-duality.md) turns first-passage
+times of the inverse trajectory into states evolving by the forward
+sweep. Its retiming involution reads particle m from inverse time m-1,
+using exactly (n-1)^2 local gates. On the canonical orbit, particle m
+has identical positions at times t and n-m-t. Supplied inverse intervals
+become forward intervals with the same duration and an exact terminal
+count correction from two short end windows. Reversibility was already
+known; the result identifies the event clocks and every particle's
+reflection phase. Seven dedicated tests and an independent audit check
+over a million first passages, 10,266 intervals and 29,096,329 canonical
+particle reflections. Nineteen related tests pass. The transformation
+preserves width and time, so a smaller closed return problem is still
+needed for a subexponential counter.
+
 The [canonical ramp simplex](canonical-ramp-simplex.md) forces every
 convex sound filter to retain at least 2^floor(n/3) Catalan states,
 independently of canonical period growth. Exact triangular rounding

@@ -16,6 +16,50 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
+## Latest transformation: crossing-time duality and particle reflection
+
+The [crossing theorem](crossing-duality.md) makes the monotone-clock
+interpretation exact. For x_t=I^t x and prefix masses S_i, put
+Q_i(t)=t+1-S_i(x_t). Each Q_i only holds, increments, or jumps to its
+left neighbour. Its first-passage times T_i(k) have differences forming
+a Catalan state Y(k), and the local crossing recurrence proves
+
+    Y(k+1)=A Y(k),
+    T_i(k)=k-1+S_i(A^(k-1)D x).
+
+The source transformation D uses only n-1 inverse sweeps: particle m
+is read at time m-1. It is an involution with D I=A D and D R=O.
+Consequently every canonical particle has its own exact reflection law
+
+    r_m(A^t R_n)=r_m(A^(n-m-t)R_n).
+
+The m=n case recovers the known height symmetry. Reversibility itself
+is prior work; this construction exposes the first-passage clock and
+the reflection phases of all ordered particles. Dual cycles preserve
+each particle's marginal position distribution but can be distinct;
+two explicit disjoint three-cycles at width eight demonstrate this.
+
+A supplied valid interval z=I^T x with terminal count V transforms to
+Dx -> Dz under A in exactly T sweeps, with count V+B(z)-B(x), where
+B is the first n-1 inverse terminal observations. The two boundary
+counts are obtained during the same O(n^2) retiming construction.
+This is an exact endpoint/time/parity transformation, but it reduces
+neither width nor duration and does not verify supplied reachability.
+
+Seven dedicated tests pass, and nineteen related tests pass. The audit
+checks 1084165 first-passage coordinates from all 6917 Catalan sources
+through width nine, 10266 intervals (2486 nonzero boundary corrections),
+all cycles on 23713 states through width ten, and 29096329 particle
+reflections along 643867 literal canonical sweeps. A width-1000 silent
+three-cycle supplies exact crossings of level 10^120+173 after its
+short period is independently certified. It is a noncanonical control.
+
+The next reduction must use additional structure of the actual crossing
+table. Merely replacing states by passage times reproduces the original
+sweep, with k-1 still a long power. A useful continuation needs a proved
+spatial restriction or induced family that closes on smaller queries;
+the passage-time representation alone has now been fully accounted for.
+
 ## Completed detour: the canonical ramp forces exponential convex survivors
 
 The [ramp simplex theorem](canonical-ramp-simplex.md) gives an unconditional
