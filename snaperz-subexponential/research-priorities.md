@@ -363,6 +363,24 @@ constructor cost explicit. A tree coordinate change alone does not meet
 that target; an identity must reduce a hard canonical computation without
 traversing its long interior first.
 
+The [split-return calculation](split-return-product.md) now tests a
+nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
+prime factor determines a product of two independent ordinary sweeps.
+Their periods combine by lcm, and the terminal observable is counted
+exactly. The constructor turns 641,483 paid source sweeps into the exact
+summary of a 21,181,827,520-step K cycle on R_35||R_50; the weighted
+duration is 88,694,944,342. This is not a canonical width-85 count.
+
+The canonical application does not close recursively. Splitting R_n
+gives the original n-cell root predecessor and an empty second factor,
+so its source cost is exactly p_n. Treating the remaining child as an
+ordinary (n-1)-cell sweep would change the dynamics. Moreover F=A K
+alternates K with a coupling operation A; already at R_3 these operators
+do not commute. Retain the product-return identity as a tool, but do not
+increase its split-input benchmark or call its lcm formula a canonical
+counter. A useful next construction must account for the coupling
+between such product excursions, or use a different recursive family.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

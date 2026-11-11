@@ -68,6 +68,10 @@ Now apply E to Prim(v)||w, with v_0=a-1. After clearing the first
 coordinate, its first a-1 injections are exactly the smaller exchange
 construction with an extra trailing zero. That zero remains zero
 throughout these injections, so w executes a-1 independent sweeps.
+Indeed, after j injections the smaller partial state has total mass
+r-a+j and every length-i prefix has mass at least i-(a-1-j).
+These relaxed prefix inequalities are preserved by each gate. They
+bound its last occupancy by one, making the extra boundary gate inert.
 Immediately before the last injection sweep the combined state is
 
     (E_(r-1)v,0) || A_(n-r)^(a-1)w.
@@ -156,3 +160,44 @@ A useful continuation would have to turn an actual canonical excursion
 into split product returns while accounting for the intervening coupling
 operations, or supply a different closed recursive family. The large
 split-input speedup alone does not establish that missing transformation.
+
+## 5. Constructed long-return control and verification
+
+The [counter](split_return.py) constructs the two ordinary orbit summaries
+directly from the input, with a shared sweep budget. It then applies
+(4)--(5). It does not use a supplied period, phase table, or K-power
+oracle. Source state storage is O(n log n) bits; clocks have O(n) bits,
+since each factor period is at most its Catalan state count. The source
+sweeps, gates, input size, and lcm evaluation are charged separately.
+
+For the input R_35||R_50, of width 85, the constructed summaries are
+
+    p_u=201661, h_u=48160;
+    p_z=439822, v_z=71672.
+
+The two periods are coprime. The exact result is
+
+    K period:                 21,181,827,520 steps,
+    weighted product period:  88,694,944,342 ticks,
+    terminal-one visits:      14,453,447,192,
+    terminal parity:          0.
+
+Construction takes 641,483 source sweeps and 28,407,752 local gates,
+followed by one lcm and integer arithmetic. No large K cycle is replayed.
+These numbers are **not** p_85 or the physical pulse count T_85.
+
+The [audit](results/split-return-product.json) independently checks all
+6,917 Catalan states through width 9 and all 906 K cycles on those
+domains, including complete clocks and product terminal traces. Separate
+canonical-root controls through width 24 agree with the midpoint-based
+reference counter and confirm exactly p_n source sweeps at full width.
+Five tests include reversed-factor parity controls, the noncommuting
+A/K example, and a budget exhausted during the second source orbit.
+
+    python -m unittest test_split_return
+    python split_return_audit.py > results/split-return-product.json
+
+The audit records hashes of the implementation, proof, tests, and reused
+sources. Large split-input results are applications of the all-width
+identity to actually constructed source cycles; they are not claimed as
+independent literal verifications of the enormous product period.

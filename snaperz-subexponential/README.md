@@ -216,6 +216,19 @@ This closes the shared linear A/P contract; it does not cover A alone,
 one fixed return schedule, nonlinear updates, or canonical-only algorithms.
 Do not extend this branch merely to classify exceptional small widths.
 
+The next [tree-cancellation test](split-return-product.md) identifies
+K=A^-1 F as a return map of two independent ordinary sweeps, where F is
+the leading-one return. First-prime splitting preserves the endpoint,
+clock, and a specified product terminal observable; an lcm computes the
+complete weighted return. At R_35||R_50 it summarizes a 21.18-billion-step
+K cycle using 641,483 fully charged source sweeps. This is a genuine
+split-input reduction, not a canonical width-85 count. At R_n the first
+factor is the original n-cell canonical cycle, so the same constructor
+still takes p_n sweeps. Five tests and a [hashed audit](results/split-return-product.json)
+verify the rule and that limitation. Direct tree cancellation is closed
+as a canonical shortcut; intervening A operations in F=A K couple the
+pieces and cannot simply be commuted away.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.
