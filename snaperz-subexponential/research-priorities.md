@@ -13,7 +13,57 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: target residual construction, not template compression
+## Latest: constant head period can retain the entire counting problem
+
+The [new observation obstruction](head-observation-obstruction.md) proves
+that a uniform summary based only on an observed prefix's full history
+cannot determine the full return period. The useful strengthening is
+inside the actual F_(31,435) family: two explicitly certified invariant
+prefixes have reduced head streams (4,3) and (6,3), both of period two,
+while arbitrary hidden suffixes execute A^939 and A^941 per visible lap.
+
+For a canonical tail with period p_m, their weighted full returns are
+lcm(939,p_m) and lcm(941,p_m). Since 939 and 941 are coprime, taking the
+gcd recovers p_m exactly. Initializing the normalized suffix at A^15(R_m)
+also makes either physical midpoint bit equal to epsilon_m, because both
+clock constants are odd. These two return-plus-midpoint queries therefore
+recover the complete canonical pulse count with constant width overhead.
+
+This is a precise obstruction to treating a short observed period as
+the full-state return. It is also an exact reduction showing that a
+uniform algorithm on these apparently simple families still has to solve
+the original counting interface. It is not an exponential lower bound.
+The canonical root orbit avoids both invariant families, so a separate
+canonical-specific construction remains possible.
+
+Both all-suffix identities have finite inactive-boundary certificates,
+checked independently in Python and C++ through all 939 and 941 sweeps.
+Eleven focused tests pass, including 2,500 arbitrary-small-suffix family
+transactions, primitive periods, and literal physical midpoint recovery.
+
+The canonical head-separation diagnostic now covers 18 complete laps.
+At L=64, different canonical states share 1,808,218 successive head
+values while their gate branches differ immediately. The shortest
+separating window in residual-return time is 3,850. This rules out the
+specific bound (L-16)^2, but establishes no asymptotic growth law.
+Discovery and direct pair checks cost over 61 million physical sweeps,
+explicitly recorded; these are diagnostics, not acceleration.
+
+**Next acceptance test:** a proposed recursive summary must handle both
+certified product transactions with the correct suffix phase, return
+multiplicity, weight, and physical midpoint. If it discards the suffix,
+it needs a separately proved canonical restriction that excludes this
+ambiguity before counting the orbit. The Catalan constraints and the
+16-zero section alone do not do so. Continue seeking a canonical recursive
+identity with a construction-cost bound; do not promote head-only
+compression into a general return verifier.
+
+The alternative canonical head-word grammar obstruction still requires
+a new canonical-specific argument. Neither the generic invisible-suffix
+theorem nor the finite long-window witnesses settle it. The original
+subexponential counting goal remains active.
+
+## Previous: target residual construction, not template compression
 
 The [reset-word investigation](reset-word-construction.md) changes to
 reset-event time and tests the apparent grammar compression there.

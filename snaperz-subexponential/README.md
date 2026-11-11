@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [reset-word grammar investigation](reset-word-construction.md)
+The latest [head-observation theorem](head-observation-obstruction.md)
+rules out uniform period decoding from observed prefix histories, even
+when those histories are physically valid. Inside F_(31,435), two
+certified invariant families have head periods two while arbitrary
+suffixes advance by 939 or 941 ordinary sweeps. Their two weighted return
+periods recover the original canonical period by a gcd; a phase-corrected
+embedding also recovers the physical midpoint bit. Thus the full counting
+interface survives even in these constant-observation families. This is
+an exact reduction and a uniform-interface obstruction, not a canonical
+subexponential algorithm or a general complexity lower bound.
+
+The preceding [reset-word grammar investigation](reset-word-construction.md)
 proves that constructing a grammar for the physical reset word is
 equivalent, up to constant factors, to constructing one for the head
 sequence of F_(31,435). The known 112-reset template accounts for much

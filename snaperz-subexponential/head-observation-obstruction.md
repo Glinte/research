@@ -258,3 +258,71 @@ and full pulse recovery through suffix width nine.
 ```sh
 python3 -m unittest -v test_head_observation.py
 ```
+
+## 7. Completed canonical and interface audit
+
+The [saved audit](results/head-observation-audit.json) independently
+reconstructs both complete finite prefix certificates in C++. All 939
+and 941 physical states agree with the Python traces, and both
+implementations check the inactive boundary and exact section times.
+The all-suffix conclusion follows from that boundary certificate, not
+from extrapolating the 2,500 small-suffix test transactions.
+
+The same literal C++ gate implementation exports complete canonical
+reset words at 18 widths, including 60,64,69,72. Python independently
+checks complete physical laps at widths 17..24. Every exported residual
+word is primitive, has the unique correct root head, satisfies the fixed
+112-reset template, and gives the observed period by its weight sum.
+The output retains word hashes and executable reproduction instructions.
+
+| L | Physical period | Residual symbols | Shortest separating residual window | Physical head agreement of the witness pair |
+|---:|---:|---:|---:|---:|
+| 31 | 115,318 | 246 | 10 | 4,240 |
+| 35 | 201,661 | 430 | 59 | 27,212 |
+| 50 | 439,822 | 936 | 122 | 56,882 |
+| 56 | 926,640 | 1,972 | 848 | 397,948 |
+| 60 | 7,640,708 | 16,262 | 487 | 228,156 |
+| 64 | 22,789,768 | 48,506 | 3,850 | 1,808,218 |
+| 69 | 1,125,011 | 2,394 | 936 | 439,322 |
+| 72 | 3,778,640 | 8,042 | 936 | 439,322 |
+
+At L=64 the states at physical times 366,996 and 20,615,068 have equal
+heads for exactly 1,808,218 sweeps. Their next heads are 20 and 26.
+A separate full-state replay verifies this agreement directly, without
+using grammar evaluation or the template to infer the agreement. Their
+complete gate-branch words already differ in the first sweep. This
+illustrates why short *full-branch* separation cannot be substituted for
+head separation.
+
+These are finite witnesses, not a proof that the canonical separating
+window is superpolynomial. A bound exactly (L-16)^2 already fails at
+L=64, but larger constants or exponents remain possible. Nor do the
+large matching windows establish small grammars: many other distinct
+factors may still force large grammar size.
+
+The audit charges 37,446,648 full-lap discovery sweeps and 24,298,595
+additional sweeps for reaching and directly comparing selected state
+pairs. Small Python cross-checks, reference-template construction,
+finite interface certificates, and the deliberately capped run are
+charged separately in the result. The capped run reports no period.
+
+```sh
+c++ -O3 -std=c++17 -Wall -Wextra -pedantic head_history_export.cpp -o /tmp/snaperz_head_history_export
+python3 head_observation_audit.py /tmp/snaperz_head_history_export > results/head-observation-audit.json
+```
+
+## 8. Consequence for the next attempt
+
+A uniform return-family summary must correctly retain the hidden A
+phase in (3) and (5), including the physical midpoint convention. If
+it simply identifies the repeating observed heads with a full return,
+these examples refute it. A purported fast solver that *does* handle
+these examples solves the original canonical counting interface through
+(6) and (7); it must expose where that computation becomes cheap.
+
+The alternative is a canonical-specific constructor or verifier with a
+proved restriction excluding these invariant families. The current
+Catalan domain and 16-zero section do not provide that restriction.
+The canonical head-grammar question remains open; the general head-only
+interface is now ruled out, and additional compression measurements
+alone would not repair it.

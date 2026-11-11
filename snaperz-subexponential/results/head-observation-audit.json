@@ -1,0 +1,928 @@
+{
+  "scope": "uniform observation obstruction and finite canonical witnesses; no canonical asymptotic bound",
+  "finite_interface_certificates": [
+    {
+      "physical_width": 21,
+      "physical_prefixes": [
+        [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      ],
+      "normalized_prefixes": [
+        [
+          4,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "durations": [
+        470,
+        469
+      ],
+      "section_times": [
+        0,
+        470,
+        939
+      ],
+      "physical_sweeps": 939,
+      "physical_gate_evaluations": 18780,
+      "boundary_value": 0,
+      "physical_cycle_sha256": "d6128e64e2d4f22fccb0bbe02f477f0dc0e75e39385c664c3e2969723a0fe38e",
+      "independent_cpp_trace_matches": true
+    },
+    {
+      "physical_width": 23,
+      "physical_prefixes": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "normalized_prefixes": [
+        [
+          6,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "durations": [
+        472,
+        469
+      ],
+      "section_times": [
+        0,
+        472,
+        941
+      ],
+      "physical_sweeps": 941,
+      "physical_gate_evaluations": 20702,
+      "boundary_value": 0,
+      "physical_cycle_sha256": "e9ef08d8e562512ccc8973f00a11f09bbc008b5dc371fd0ad836f662ba79b075",
+      "independent_cpp_trace_matches": true
+    }
+  ],
+  "records": [
+    {
+      "width": 17,
+      "status": "complete",
+      "literal_sweeps": 467,
+      "period": 467,
+      "reset_events": 112,
+      "template_matches": true,
+      "residual_symbols": 1,
+      "residual_sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "separation": {
+        "window": 1,
+        "matching_pair": null
+      }
+    },
+    {
+      "width": 18,
+      "status": "complete",
+      "literal_sweeps": 468,
+      "period": 468,
+      "reset_events": 112,
+      "template_matches": true,
+      "residual_symbols": 1,
+      "residual_sha256": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "separation": {
+        "window": 1,
+        "matching_pair": null
+      }
+    },
+    {
+      "width": 19,
+      "status": "complete",
+      "literal_sweeps": 936,
+      "period": 936,
+      "reset_events": 224,
+      "template_matches": true,
+      "residual_symbols": 2,
+      "residual_sha256": "51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
+      "separation": {
+        "window": 1,
+        "matching_pair": [
+          0,
+          1
+        ],
+        "matching_residual_symbols": 0,
+        "matching_physical_sweeps": 0,
+        "physical_start_times": [
+          0,
+          469
+        ],
+        "next_residual_heads": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "width": 20,
+      "status": "complete",
+      "literal_sweeps": 470,
+      "period": 470,
+      "reset_events": 112,
+      "template_matches": true,
+      "residual_symbols": 1,
+      "residual_sha256": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+      "separation": {
+        "window": 1,
+        "matching_pair": null
+      }
+    },
+    {
+      "width": 21,
+      "status": "complete",
+      "literal_sweeps": 1874,
+      "period": 1874,
+      "reset_events": 448,
+      "template_matches": true,
+      "residual_symbols": 4,
+      "residual_sha256": "5739113ba245c2f12bc3f3271b38f7433a61ee52209abe31ebf0a05be203509a",
+      "separation": {
+        "window": 2,
+        "matching_pair": [
+          1,
+          3
+        ],
+        "matching_residual_symbols": 1,
+        "matching_physical_sweeps": 467,
+        "physical_start_times": [
+          471,
+          1407
+        ],
+        "next_residual_heads": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "width": 22,
+      "status": "complete",
+      "literal_sweeps": 940,
+      "period": 940,
+      "reset_events": 224,
+      "template_matches": true,
+      "residual_symbols": 2,
+      "residual_sha256": "553ebf728dc0653dc2c591bb13c321d84cb6c71f662f7a7a10dca39054d4fde8",
+      "separation": {
+        "window": 1,
+        "matching_pair": [
+          0,
+          1
+        ],
+        "matching_residual_symbols": 0,
+        "matching_physical_sweeps": 0,
+        "physical_start_times": [
+          0,
+          472
+        ],
+        "next_residual_heads": [
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "width": 23,
+      "status": "complete",
+      "literal_sweeps": 1875,
+      "period": 1875,
+      "reset_events": 448,
+      "template_matches": true,
+      "residual_symbols": 4,
+      "residual_sha256": "9a44320ee2a125a9a08bc3a1a96d878c00ca9909c78ca015fb52c92451639ef9",
+      "separation": {
+        "window": 2,
+        "matching_pair": [
+          1,
+          3
+        ],
+        "matching_residual_symbols": 1,
+        "matching_physical_sweeps": 467,
+        "physical_start_times": [
+          473,
+          1408
+        ],
+        "next_residual_heads": [
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "width": 24,
+      "status": "complete",
+      "literal_sweeps": 942,
+      "period": 942,
+      "reset_events": 224,
+      "template_matches": true,
+      "residual_symbols": 2,
+      "residual_sha256": "6ca4cc0830388718cf6bf6bd02405e4494b5a40f0476d3788de85942b55ff2e9",
+      "separation": {
+        "window": 1,
+        "matching_pair": [
+          0,
+          1
+        ],
+        "matching_residual_symbols": 0,
+        "matching_physical_sweeps": 0,
+        "physical_start_times": [
+          0,
+          474
+        ],
+        "next_residual_heads": [
+          8,
+          2
+        ]
+      }
+    },
+    {
+      "width": 31,
+      "status": "complete",
+      "literal_sweeps": 115318,
+      "period": 115318,
+      "reset_events": 27552,
+      "template_matches": true,
+      "residual_symbols": 246,
+      "residual_sha256": "779027bb69c3c7a1df0238679325493c1436b1024031ebf2d7fce1d96306b67a",
+      "separation": {
+        "window": 10,
+        "matching_pair": [
+          114,
+          124
+        ],
+        "matching_residual_symbols": 9,
+        "matching_physical_sweeps": 4240,
+        "physical_start_times": [
+          53422,
+          58137
+        ],
+        "next_residual_heads": [
+          9,
+          5
+        ]
+      }
+    },
+    {
+      "width": 35,
+      "status": "complete",
+      "literal_sweeps": 201661,
+      "period": 201661,
+      "reset_events": 48160,
+      "template_matches": true,
+      "residual_symbols": 430,
+      "residual_sha256": "e494bd69f8bba24dd36f68f992927c53a1d257b29a8c32adac5ebe053c8553a3",
+      "separation": {
+        "window": 59,
+        "matching_pair": [
+          154,
+          219
+        ],
+        "matching_residual_symbols": 58,
+        "matching_physical_sweeps": 27212,
+        "physical_start_times": [
+          72218,
+          102716
+        ],
+        "next_residual_heads": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "width": 41,
+      "status": "complete",
+      "literal_sweeps": 382552,
+      "period": 382552,
+      "reset_events": 91392,
+      "template_matches": true,
+      "residual_symbols": 816,
+      "residual_sha256": "e7d57769b5afecdc0e03d98ca3d9132869ca8a80034434d44acf711d97b96c82",
+      "separation": {
+        "window": 42,
+        "matching_pair": [
+          355,
+          421
+        ],
+        "matching_residual_symbols": 41,
+        "matching_physical_sweeps": 19221,
+        "physical_start_times": [
+          166442,
+          197380
+        ],
+        "next_residual_heads": [
+          9,
+          1
+        ]
+      }
+    },
+    {
+      "width": 44,
+      "status": "complete",
+      "literal_sweeps": 38556,
+      "period": 38556,
+      "reset_events": 9184,
+      "template_matches": true,
+      "residual_symbols": 82,
+      "residual_sha256": "60164810b3709bb55c386e0c8abe015609badbd68f2fb12656fc52a5787de88b",
+      "separation": {
+        "window": 9,
+        "matching_pair": [
+          34,
+          41
+        ],
+        "matching_residual_symbols": 8,
+        "matching_physical_sweeps": 3756,
+        "physical_start_times": [
+          16004,
+          19290
+        ],
+        "next_residual_heads": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "width": 50,
+      "status": "complete",
+      "literal_sweeps": 439822,
+      "period": 439822,
+      "reset_events": 104832,
+      "template_matches": true,
+      "residual_symbols": 936,
+      "residual_sha256": "0f068f1a3cdad98cfdbc143cb198cc7fa4c8910cc6d3e02a59d3a7d7b7028645",
+      "separation": {
+        "window": 122,
+        "matching_pair": [
+          156,
+          660
+        ],
+        "matching_residual_symbols": 121,
+        "matching_physical_sweeps": 56882,
+        "physical_start_times": [
+          73340,
+          310100
+        ],
+        "next_residual_heads": [
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "width": 56,
+      "status": "complete",
+      "literal_sweeps": 926640,
+      "period": 926640,
+      "reset_events": 220864,
+      "template_matches": true,
+      "residual_symbols": 1972,
+      "residual_sha256": "bf49519d7485022daa14285f34d871b2e044292d50c4b3c21a201e2e80512fb6",
+      "separation": {
+        "window": 848,
+        "matching_pair": [
+          1,
+          1125
+        ],
+        "matching_residual_symbols": 847,
+        "matching_physical_sweeps": 397948,
+        "physical_start_times": [
+          506,
+          528692
+        ],
+        "next_residual_heads": [
+          2,
+          40
+        ]
+      }
+    },
+    {
+      "width": 60,
+      "status": "complete",
+      "literal_sweeps": 7640708,
+      "period": 7640708,
+      "reset_events": 1821344,
+      "template_matches": true,
+      "residual_symbols": 16262,
+      "residual_sha256": "fa46ff94698549e032d7c6b1f1bd650f50fcf64da8ae93f64d5cb0a042cf0859",
+      "separation": {
+        "window": 487,
+        "matching_pair": [
+          7713,
+          8064
+        ],
+        "matching_residual_symbols": 486,
+        "matching_physical_sweeps": 228156,
+        "physical_start_times": [
+          3624114,
+          3788948
+        ],
+        "next_residual_heads": [
+          2,
+          10
+        ]
+      }
+    },
+    {
+      "width": 64,
+      "status": "complete",
+      "literal_sweeps": 22789768,
+      "period": 22789768,
+      "reset_events": 5432672,
+      "template_matches": true,
+      "residual_symbols": 48506,
+      "residual_sha256": "08a339c0c7966bf8948fec030e247527b94f2f7dbf8c02b64d3642b9e3d1ba9f",
+      "separation": {
+        "window": 3850,
+        "matching_pair": [
+          781,
+          43877
+        ],
+        "matching_residual_symbols": 3849,
+        "matching_physical_sweeps": 1808218,
+        "physical_start_times": [
+          366996,
+          20615068
+        ],
+        "next_residual_heads": [
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "width": 69,
+      "status": "complete",
+      "literal_sweeps": 1125011,
+      "period": 1125011,
+      "reset_events": 268128,
+      "template_matches": true,
+      "residual_symbols": 2394,
+      "residual_sha256": "f2eaa0f3b2c83360e2331e97cebfd122504c0b5206a916bda3b821ef499a70aa",
+      "separation": {
+        "window": 936,
+        "matching_pair": [
+          1,
+          1459
+        ],
+        "matching_residual_symbols": 935,
+        "matching_physical_sweeps": 439322,
+        "physical_start_times": [
+          519,
+          685689
+        ],
+        "next_residual_heads": [
+          4,
+          53
+        ]
+      }
+    },
+    {
+      "width": 72,
+      "status": "complete",
+      "literal_sweeps": 3778640,
+      "period": 3778640,
+      "reset_events": 900704,
+      "template_matches": true,
+      "residual_symbols": 8042,
+      "residual_sha256": "37298ffc19d0ec1d5f55c38dd1f30dec9cb95ad3a91e0651da2d23a592f51711",
+      "separation": {
+        "window": 936,
+        "matching_pair": [
+          1,
+          7107
+        ],
+        "matching_residual_symbols": 935,
+        "matching_physical_sweeps": 439322,
+        "physical_start_times": [
+          522,
+          3339318
+        ],
+        "next_residual_heads": [
+          6,
+          56
+        ]
+      }
+    }
+  ],
+  "literal_pair_checks": [
+    {
+      "width": 24,
+      "first_state": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "second_state": [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "reachability_sweeps": 474,
+      "pair_sweep_evaluations": 0,
+      "matching_head_samples": 0,
+      "separated": true,
+      "first_branch_difference_sweep": -1,
+      "next_physical_heads": [
+        24,
+        18
+      ]
+    },
+    {
+      "width": 31,
+      "first_state": [
+        19,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "second_state": [
+        19,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "reachability_sweeps": 58137,
+      "pair_sweep_evaluations": 8480,
+      "matching_head_samples": 4240,
+      "separated": true,
+      "first_branch_difference_sweep": 0,
+      "next_physical_heads": [
+        25,
+        21
+      ]
+    },
+    {
+      "width": 64,
+      "first_state": [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        3,
+        1,
+        1,
+        1,
+        3,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "second_state": [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        3,
+        1,
+        1,
+        1,
+        3,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "reachability_sweeps": 20615068,
+      "pair_sweep_evaluations": 3616436,
+      "matching_head_samples": 1808218,
+      "separated": true,
+      "first_branch_difference_sweep": 0,
+      "next_physical_heads": [
+        20,
+        26
+      ]
+    }
+  ],
+  "work": {
+    "cpp_lap_sweeps": 37446648,
+    "finite_prefix_physical_sweeps_per_implementation": 1880,
+    "cpp_reference_template_sweeps": 934,
+    "python_crosscheck_sweeps": 7972,
+    "cpp_reachability_and_pair_sweeps": 24298595,
+    "capped_check_sweeps": 100
+  },
+  "capped_check": {
+    "width": 31,
+    "status": "capped",
+    "literal_sweeps": 100,
+    "period": null,
+    "reset_events": 19,
+    "template_matches": true
+  }
+}
