@@ -39,6 +39,17 @@ refitted at each width. Symbolic survivor counting and larger growing
 or singular architectures remain open. Replayable residue certificates,
 fixed-width error replication, and 45 focused tests accompany the proof.
 
+The [balanced-block repair theorem](balanced-block-filter-obstruction.md)
+gives a stronger direct bound. Every reversible deterministic automaton
+with q=o(sqrt(n)) states that accepts the canonical all-one state also
+accepts 4^(n-o(n)) foreign states. No invariance assumption is needed,
+and the model may change with n. A finite graph condition extends the
+construction to singular automata, including the existing sector filter
+after choosing a different shielded prefix and block alphabet. These
+same collisions exclude both score-and-clock certificates for scores
+depending on those automaton states, even with a separate root marker
+and arbitrary clocks. Fifty-three focused tests pass.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

@@ -128,6 +128,14 @@ score. Singular features and larger growing architectures remain
 available to the solver; arbitrary coefficient fitting alone does not
 repair a bounded reversible architecture.
 
+The [balanced-block collision theorem](balanced-block-filter-obstruction.md)
+also excludes scores read from q=o(sqrt(n))-state reversible deterministic
+automata, even with arbitrary width-dependent readouts and a separate
+root marker. Its singular-model extension proves that any score depending
+only on the sector bit, root marker, and n fails this certificate at every
+even n>=6, for **every** clock. The positive width-four control remains
+valid; additional score features remain outside that restriction.
+
 This does not supersede the fully approximate certificate: exact
 invariance can be a stronger representation demand. The two routes have
 different assumptions and should be compared on actual feature families.

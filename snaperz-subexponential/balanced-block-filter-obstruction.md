@@ -180,6 +180,18 @@ survivor set, larger automata, position-dependent transitions, or singular
 models failing the graph condition. It supplies no general counting
 lower bound and no lower bound on p_n.
 
+The indistinguishable states also obstruct the existing score-and-clock
+certificates. Suppose the real score is any function of the automaton's
+final state, n, and optionally the exact root indicator. The constructed
+foreign states and O_n have the same final state and both have root
+indicator zero. They must therefore receive the same score. The
+[invariant-score certificate](invariant-score-counting.md) requires score
+one precisely on the canonical cycle; the
+[robust certificate](robust-root-isolation.md) requires thresholding at
+one half to recover that same cycle. Either requirement contradicts
+the collision. This excludes both certificates whenever a constructed
+family exists, even with an unrestricted clock and a non-Boolean score.
+
 ## 6. A singular sector filter still has exponential survivors
 
 The known aligned/staggered sector indicator has a 22-state deterministic
@@ -206,6 +218,14 @@ make survivor enumeration efficient, even for the existing global
 invariant that escapes the earlier local-score obstruction. Further
 filters might distinguish these states; no conclusion is asserted for
 an unrestricted refinement or an efficiently counted survivor set.
+
+It also excludes every score that is an arbitrary function only of the
+sector bit, the root indicator, and n from either score-and-clock
+certificate at every even n>=6. The clock may be unrestricted. The
+foreign construction has sector bit one and root indicator zero, just
+like O_n, so the collision argument above applies. This strengthens the
+earlier width-six failure of the particular unary-clock fit without
+excluding additional score features.
 
 ## 7. Exact certificates and verification
 

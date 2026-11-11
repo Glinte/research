@@ -1,5 +1,13 @@
 # Reversible finite features collapse even with a decoder fitted at each width
 
+For false-positive filters, the later
+[balanced-block theorem](balanced-block-filter-obstruction.md) gives a
+stronger growing-size result: q=o(sqrt(n)) reversible deterministic
+automata retain 4^(n-o(n)) foreign states if they accept O_n. It also
+handles singular models satisfying a finite graph condition. The
+oscillation theorem below remains useful for arbitrary real readouts
+and quantitative total invariance error, a different conclusion.
+
 The [uniform invertible-score theorem](uniform-invertible-score-obstruction.md)
 required one readout across widths. For a **finite group**, that restriction
 can be removed. The result below permits arbitrary readouts, arbitrary

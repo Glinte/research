@@ -76,6 +76,34 @@ the decoder at each width is insufficient for fixed reversible features.
 The new theorem supplies no positive canonical feature family. Its
 certificates are computed without canonical orbits; 45 focused tests pass.
 
+The [balanced-block construction](balanced-block-filter-obstruction.md)
+substantially strengthens the enumeration obstruction. A q-state
+reversible deterministic automaton accepting O_n retains at least
+C_L^(floor(n/L)-q^2) foreign states whenever L>=4 and floor(n/L)>=q^2.
+Thus q=o(sqrt(n)) still leaves 4^(n-o(n)) false positives. The automaton
+and final decoder may vary with n. Exact canonical recognition by this
+architecture requires q>sqrt(n)/2. No canonical-period growth assumption
+or uniform invariance hypothesis enters.
+
+The proof appends a bounded state-repair word after arbitrary balanced
+blocks, keeping a shielded foreign prefix. A graph certificate extends
+it to singular models when the guard can enter the closed component of
+the all-one block trajectory. With a different guard and a restricted
+alphabet, the existing sector filter itself retains at least
+12^(floor(n/6)-1) foreign states at every even n>=6. Consequently no score
+depending only on that sector bit, n, and a root marker can satisfy
+either score-and-clock certificate at those widths, regardless of the
+clock. This closes the unrestricted-clock escape for that score family.
+
+Continue toward symbolic aggregation and correction of survivor sets,
+or richer score features that distinguish these explicit collisions.
+Singularity alone is insufficient; a learned automaton should first be
+checked against the protected-prefix certificate. The test is sufficient,
+not universal: twenty singular three-state transition pairs fail its
+default graph condition and remain inconclusive for that configuration.
+Fifty-three focused tests and reproducible literal families accompany
+the theorem. The general singular/growing-model problem remains open.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of

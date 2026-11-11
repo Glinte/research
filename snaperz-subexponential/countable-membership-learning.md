@@ -49,6 +49,17 @@ cannot give a subexponential counter. Learning singular transitions,
 growing architectures, or a symbolic method of counting and correcting
 the survivors remains outside the obstruction.
 
+The [balanced-block follow-up](balanced-block-filter-obstruction.md)
+constructs foreign states indistinguishable from O_n. For reversible
+deterministic automata with q=o(sqrt(n)) states it forces 4^(n-o(n))
+false positives. A finite graph test also certifies many singular
+architectures; adapting its guard and alphabet handles the existing
+sector filter. These collisions defeat arbitrary final score readouts,
+including readouts with a root marker, so fit additional features that
+actually distinguish them or count and correct survivors symbolically.
+Failure of this sufficient graph test is inconclusive, not evidence of
+successful canonical recognition.
+
 The complementary [robust score-and-clock construction](robust-root-isolation.md)
 gives a more useful learning target: fixed positive budgets on total
 Booleanity, invariance, and off-root clock errors suffice for exact

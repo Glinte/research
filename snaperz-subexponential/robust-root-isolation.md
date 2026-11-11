@@ -36,6 +36,15 @@ this total-error budget, and therefore fails the clock budget at large
 widths. Its explicit bounds also cover some slowly growing reversible
 models; they do not cover general singular weighted automata.
 
+The [balanced-block theorem](balanced-block-filter-obstruction.md) gives
+a direct score-feature collision instead. Foreign states and O_n share
+the automaton's final state and root-marker value. No readout of those
+features can recover exact canonical threshold membership, so it cannot
+pass this certificate with any clock. This covers growing reversible
+deterministic automata with q=o(sqrt(n)) states and singular models
+passing the stated graph test. The existing sector-bit/root-marker
+architecture is excluded at every even width n>=6.
+
 ## 1. The certificate
 
 Let s be a real-valued score and h a real-valued potential on C_n. Put
