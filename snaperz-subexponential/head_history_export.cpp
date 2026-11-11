@@ -82,6 +82,39 @@ void export_lap(int width, Count limit, const State& pattern) {
     std::cout << "}\n";
 }
 
+// Export the complete state at each certified 16-zero section visit.
+// Normalize the suffix exactly as in decode_canonical, in the forward
+// direction. Labels for a further induced section are formed in Python.
+void export_states(int width, Count limit) {
+    if (width < 18 || !limit) throw std::invalid_argument("width >=18 and positive limit required");
+    State state = root(width);
+    Count time = 0, visits = 0;
+    bool complete = false;
+    do {
+        if (state[0] >= 17 && std::all_of(state.begin() + 1, state.begin() + 17,
+                                       [](int value) { return value == 0; })) {
+            State tail(state.begin() + 17, state.end());
+            for (int i = 0; i < 15; ++i) sweep(tail);
+            State normalized{state[0] - 16};
+            normalized.insert(normalized.end(), tail.begin(), tail.end());
+            std::cout << "{\"kind\":\"visit\",\"width\":" << width
+                      << ",\"time\":" << time << ",\"state\":";
+            array(normalized);
+            std::cout << "}\n";
+            ++visits;
+        }
+        sweep(state);
+        ++time;
+        complete = state[0] == width;
+    } while (!complete && time < limit);
+    std::cout << "{\"kind\":\"lap\",\"width\":" << width
+              << ",\"status\":\"" << (complete ? "complete" : "capped")
+              << "\",\"literal_sweeps\":" << time
+              << ",\"period\":" << (complete ? std::to_string(time) : "null")
+              << ",\"visits\":" << visits
+              << ",\"normalizing_tail_sweeps\":" << 15 * visits << "}\n";
+}
+
 void check_pair(int width, Count first, Count second, Count horizon) {
     State state = root(width), a, b;
     auto end = std::max(first, second);
@@ -156,8 +189,11 @@ int main(int argc, char** argv) {
             auto pattern = template_word();
             Count limit = std::stoull(argv[2]);
             for (int i = 3; i < argc; ++i) export_lap(std::stoi(argv[i]), limit, pattern);
+        } else if (argc >= 4 && std::string(argv[1]) == "states") {
+            Count limit = std::stoull(argv[2]);
+            for (int i = 3; i < argc; ++i) export_states(std::stoi(argv[i]), limit);
         } else {
-            throw std::invalid_argument("usage: laps LIMIT WIDTH... | pair WIDTH TIME1 TIME2 HORIZON | prefix CLOCK");
+            throw std::invalid_argument("usage: laps|states LIMIT WIDTH... | pair WIDTH TIME1 TIME2 HORIZON | prefix CLOCK");
         }
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';
