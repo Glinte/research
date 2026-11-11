@@ -2,9 +2,10 @@ from itertools import product
 import unittest
 
 from deletion_code_counter import CodeLimit, CodeOracle, code_count, erase_with_bit
+from deletion_prefix_cycles import PrefixCycles
 from eroding_prefix import ErasureClassifier
 from scalar_counter import _advance, streaming_count
-from snaperz import states
+from snaperz import states, sweep
 
 
 def literal_code(state, limit=100000):
@@ -67,6 +68,33 @@ class DeletionCodeTests(unittest.TestCase):
             self.assertGreaterEqual(work, result["period"])
         with self.assertRaises(CodeLimit):
             code_count(16, max_queue_steps=3)
+
+    def test_separated_prefix_cycle_jump_against_full_physical_evolution(self):
+        catalogue = PrefixCycles(4)
+        classifier, oracle, checks = ErasureClassifier(), CodeOracle(10), 0
+        for n in range(3, 10):
+            for state in states(n):
+                if classifier.classify(state)[0]:
+                    continue
+                code = oracle.drain(state)
+                jump = catalogue.best_jump(code)
+                if jump is None:
+                    continue
+                k, elapsed = jump["width"], jump["elapsed"]
+                predicted = code[:k] + tuple(t-elapsed for t in code[k:])
+                after = state
+                for step in range(elapsed):
+                    after = sweep(after)
+                    self.assertEqual(after[-1], jump["terminal_bits"][(jump["phase"]+step) % jump["period"]])
+                self.assertEqual(literal_code(after), predicted)
+                checks += 1
+        self.assertGreater(checks, 500)
+
+    def test_prefix_macros_preserve_canonical_marker_and_midpoint_readout(self):
+        for n in (3, 8, 14, 16, 17, 18, 20, 21, 24, 28, 32):
+            actual, expected = code_count(n, prefix_width=8), streaming_count(n)
+            for key in ("period", "epsilon", "pulses"):
+                self.assertEqual(actual[key], expected[key], (n, key))
 
 
 if __name__ == "__main__":

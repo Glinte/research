@@ -3,7 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The newest [eroding-prefix invariant](eroding-prefix-invariant.md) keeps
+The latest [deletion-code counter](deletion-code-counting.md) supplies an
+exact nonlinear coordinate update, a canonical code known without orbit
+construction, and a proved arithmetic skip for separated small prefix
+cycles. It reproduces complete periods and midpoint bits. At width 50,
+prefix macros reduce the outer counter to 32 actions, but constructing
+their required codes still takes 439920 auxiliary sweeps and stores
+438669 code states. The next bottleneck is that auxiliary evaluator;
+the current total cost does not beat scalar counting.
+
+The preceding [eroding-prefix invariant](eroding-prefix-invariant.md) keeps
 the eventual surviving width when each sweep removes a terminal one.
 Balanced-prefix coupling proves that this width is invariant under the
 ordinary closed sweep and is zero on every canonical phase. It supplies

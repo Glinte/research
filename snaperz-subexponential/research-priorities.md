@@ -15,6 +15,22 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [deletion-code counter](deletion-code-counting.md) now supplies an
+exact driven-tail composition law and starts from C(U_n)=R^n without
+constructing the canonical orbit. A separation theorem skips whole small
+prefix cycles while subtracting the elapsed clock from later deletion
+times; it also supplies the terminal bits needed at the physical midpoint.
+The prefix catalogue can be polynomial by limiting its width to O(log n).
+
+The outer counter is no longer the main problem in the larger controls:
+at width 50, prefix macros cut 143344 code actions to 32, but auxiliary
+construction still takes 439920 sweeps and stores 438669 states. A larger
+prefix catalogue does not reduce this work. Investigate lazy code
+evaluation or a proved auxiliary time jump; do not infer a fast counter
+from the small number of outer actions. A canonical width-eight insertion
+already passes through a shielded nonerodible queue, so internal state
+cannot be reduced to finite erasure codes alone.
+
 The user suggests looking for additional invariants and embedding states
 in a structure with simpler dynamics. Both remain viable research themes.
 Look for a conserved quantity whose level sets aid counting, or coordinates

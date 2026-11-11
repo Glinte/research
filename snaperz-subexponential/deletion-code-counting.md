@@ -128,8 +128,90 @@ auxiliary steps and stores 188880 code states, versus physical period
 438669 code states, versus period 439822. This remains near orbit-sized
 work and storage, and is slower than scalar simulation in these tests.
 
-The next experiment is an exact separation rule in these new coordinates:
-when a small valid prefix code completes cycles before the next later
-deletion can influence it, skip repeated prefix cycles while subtracting
-elapsed time from the later deletion coordinates. The prefix catalogue,
-validity condition, terminal readout, and constructor must all be charged.
+## 6. A proved separation rule with an arithmetic clock
+
+Suppose a valid full code begins with a complete code c=C(u) of width k,
+followed by later events whose first time is e. Let u's ordinary cycle
+have period p and maximum erasure time
+
+    M = max_(v on that cycle) H(v).
+
+If L is a positive multiple of p and `L<=e-M-1`, then **L ordinary sweeps
+leave the first k code coordinates unchanged and subtract L from every
+later coordinate**. The physical terminal bits repeat the known terminal
+word of u's cycle, starting at u's phase.
+
+Here is the one-step argument. For a leading S, both the small code and
+the full code simply shift by one. For a leading R, apply P to the
+remaining small code and the later event times decreased by one. The
+auxiliary process driven only by the small code has emptied by H(Au):
+its emptying step is one of its outgoing deletion events. If
+`e-1>H(Au)`, the extra arrivals start after it is empty and are copied
+unchanged. Hence the new full code consists of C(Au) followed by the
+later times decreased by one.
+
+During the proposed L-step jump, the next later time before step j+1 is
+e-j, for 0<=j<L. The bound on L gives `e-j>=M+2`, so the one-step
+condition holds throughout. After a whole number of prefix periods the
+small code returns to c. This proves the endpoint, elapsed clock, and
+terminal readout without evaluating the skipped full states.
+
+The canonical marker cannot be missed inside the jump. A width-k code
+has H>=k, so before the final step the next later event is at least k+2;
+the marker R^n would require that event at k+1. A marker at the jump's
+endpoint is checked normally.
+
+The [prefix catalogue](deletion_prefix_cycles.py) constructs every
+erodible state and cycle through a supplied width b. It charges full-domain
+classification, code extraction, ordinary cycle sweeps, and stored codes.
+Only exact membership in this constructed catalogue permits a jump. A
+bound b=O(log n) keeps the catalogue polynomial in n, since C_b<=4^b;
+this observation does not bound the rest of the counter's work.
+
+This is an actual conditional long-time identity in the new coordinates.
+It is not reuse of identical full states: the later deletion times change
+by a potentially large arithmetic offset. It also does not require the
+universal powered operator excluded by the preceding spatial-rank theorem.
+
+## 7. Full-cost results: the auxiliary evaluator remains the bottleneck
+
+The saved [audit](results/deletion-code-counting.json) independently checks
+periods, midpoint bits, and pulse counts at widths 1--36, 40, and 50, with
+and without prefix cycles through width eight. The relevant work is:
+
+| Width | Physical period | Code actions before | Actions with prefix cycles | Literal auxiliary steps | Cached code states |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 18 | 468 | 436 | 5 | 447 | 603 |
+| 28 | 7520 | 156 | 130 | 7091 | 7466 |
+| 35 | 201661 | 43484 | 1560 | 196877 | 188880 |
+| 40 | 21606 | 1216 | 574 | 16314 | 15208 |
+| 50 | 439822 | 143344 | 32 | 439920 | 438669 |
+
+The auxiliary work and code-cache sizes are unchanged by these prefix
+macros on these examples. At width 50, constructing the universal controls
+uses only 1909 of the 439920 auxiliary steps; most work occurs in later
+insertion evaluations. The width-eight prefix catalogue costs another
+24626 literal gates. Raising its bound to twelve costs 4521712 gates,
+still leaves the same width-50 auxiliary work, and still takes 32 outer
+actions. At width 35 it reduces outer actions further to 576, without
+reducing the auxiliary trajectory construction.
+
+Thus the outer code dynamics can skip substantial physical time, but the
+implemented insertion evaluator reconstructs much of that time internally.
+The larger cases remain slower than scalar simulation. A genuine speedup
+requires a faster or lazy auxiliary evaluator, or another proved rule
+that avoids those erasure trajectories. Increasing the prefix catalogue
+alone is not supported by this experiment.
+
+Seven tests now include exhaustive small separated-prefix jumps checked
+against literal full-state evolution, including every skipped terminal
+bit, and canonical midpoint checks using periodic clock segments.
+
+```sh
+python -m unittest test_deletion_code_counter
+python deletion_code_audit.py results/deletion-code-counting.json
+```
+
+No subexponential counter has been established. The separation theorem
+is a reusable exact rule; the measured total constructor and evaluation
+costs remain the success criterion.

@@ -45,6 +45,8 @@ class Work:
     code_actions: int = 0
     s_run_sweeps: int = 0
     rs_run_sweeps: int = 0
+    prefix_cycle_jumps: int = 0
+    prefix_cycle_sweeps: int = 0
 
 
 class CodeOracle:
@@ -188,8 +190,13 @@ class CodeOracle:
 
 
 def code_count(width, max_queue_steps=1000000, max_actions=1000000,
-               use_shortcuts=True, batch_runs=True):
+               use_shortcuts=True, batch_runs=True, prefix_width=0):
     started = time.monotonic()
+    if prefix_width:
+        from deletion_prefix_cycles import PrefixCycles
+        prefix_cycles = PrefixCycles(min(prefix_width, width-1))
+    else:
+        prefix_cycles = None
     oracle = CodeOracle(width, max_queue_steps, use_shortcuts)
     initial = tuple(range(1, width+1))
     code, clock, segments = initial, 0, []
@@ -197,7 +204,14 @@ def code_count(width, max_queue_steps=1000000, max_actions=1000000,
         if oracle.work.code_actions >= max_actions:
             raise CodeLimit("closed-code action budget exhausted")
         oracle.work.code_actions += 1
-        if code[0] > 1:
+        jump = prefix_cycles.best_jump(code) if prefix_cycles is not None else None
+        if jump is not None:
+            k, elapsed = jump["width"], jump["elapsed"]
+            code = code[:k] + tuple(t-elapsed for t in code[k:])
+            oracle.work.prefix_cycle_jumps += 1
+            oracle.work.prefix_cycle_sweeps += elapsed
+            terminal = jump["terminal_bits"], jump["phase"]
+        elif code[0] > 1:
             elapsed = code[0]-1 if batch_runs else 1
             code = tuple(t-elapsed for t in code)
             oracle.work.s_run_sweeps += elapsed
@@ -218,9 +232,11 @@ def code_count(width, max_queue_steps=1000000, max_actions=1000000,
     if clock % 2 == 0:
         # U_n=A_n^(-n) R_n, so the physical midpoint has this phase.
         target = (width + clock//2) % clock or clock
-        epsilon = next(bit for left, right, bit in segments if left <= target <= right)
+        left, _, payload = next(segment for segment in segments if segment[0] <= target <= segment[1])
+        epsilon = payload if isinstance(payload, int) else payload[0][(payload[1]+target-left) % len(payload[0])]
     return {"width": width, "period": clock, "epsilon": epsilon,
             "pulses": (1+epsilon)*clock-width+1,
             "constructor_work": oracle.constructor_work, "work": oracle.statistics(),
+            "prefix_catalogue_work": prefix_cycles.work if prefix_cycles is not None else None,
             "stored_clock_segments": len(segments),
             "seconds": time.monotonic()-started}
