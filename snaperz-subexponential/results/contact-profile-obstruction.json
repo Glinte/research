@@ -1,0 +1,645 @@
+{
+  "description": "Explicit local-profile lower bounds and exact symbolic spatial pruning",
+  "prefix_completions": [
+    {
+      "period_divisor": 5,
+      "rotation_quotient": true,
+      "frontiers": 9,
+      "transitions": 8,
+      "successful_frontiers": 7,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 30,
+          "terminal_checks": 30,
+          "dp_rows": 30,
+          "walk_nodes": 23,
+          "yielded_columns": 8
+        },
+        "columns": 8,
+        "rotation_canonicalizations": 8,
+        "spatial_pruning": true,
+        "motif_reductions": 0,
+        "discarded_profile_count": 0
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 3,
+        "prefix_width": 1,
+        "period": 5,
+        "prefix_contact_minima": [
+          0
+        ],
+        "prefix_trace_sha256": "03578aae83c31b361352e21587f398688d9adeb0f02f432fb72f86da97651117",
+        "reference_sweeps": 5,
+        "reference_gates": 10,
+        "reference_stored_cells": 15,
+        "prefix_sum_additions": 10
+      },
+      "counts_by_total_width": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "period_divisor": 6,
+      "rotation_quotient": true,
+      "frontiers": 3,
+      "transitions": 2,
+      "successful_frontiers": 3,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 6,
+          "terminal_checks": 6,
+          "dp_rows": 6,
+          "walk_nodes": 0,
+          "yielded_columns": 1
+        },
+        "columns": 2,
+        "rotation_canonicalizations": 2,
+        "spatial_pruning": true,
+        "motif_reductions": 1,
+        "discarded_profile_count": 0
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 4,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 4,
+        "prefix_width": 2,
+        "period": 6,
+        "prefix_contact_minima": [
+          0,
+          0
+        ],
+        "prefix_trace_sha256": "316a9334f1aec371be0e0aa92fddb972f8b244d7aaef8ca6e9fd83ea6a28b808",
+        "reference_sweeps": 6,
+        "reference_gates": 18,
+        "reference_stored_cells": 24,
+        "prefix_sum_additions": 30
+      },
+      "counts_by_total_width": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "period_divisor": 13,
+      "rotation_quotient": true,
+      "frontiers": 158,
+      "transitions": 157,
+      "successful_frontiers": 7,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 2028,
+          "terminal_checks": 2028,
+          "dp_rows": 2028,
+          "walk_nodes": 1100,
+          "yielded_columns": 157
+        },
+        "columns": 157,
+        "rotation_canonicalizations": 157,
+        "spatial_pruning": true,
+        "motif_reductions": 0,
+        "discarded_profile_count": 0
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 6,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 5,
+        "prefix_width": 1,
+        "period": 13,
+        "prefix_contact_minima": [
+          0
+        ],
+        "prefix_trace_sha256": "ba632193a01b37e6a4fad13e527c12ecf7a482b3765f9d1d4379d7ee23e8de56",
+        "reference_sweeps": 13,
+        "reference_gates": 52,
+        "reference_stored_cells": 65,
+        "prefix_sum_additions": 26
+      },
+      "counts_by_total_width": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "period_divisor": 14,
+      "rotation_quotient": true,
+      "frontiers": 955,
+      "transitions": 964,
+      "successful_frontiers": 31,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 13230,
+          "terminal_checks": 13230,
+          "dp_rows": 13230,
+          "walk_nodes": 8042,
+          "yielded_columns": 964
+        },
+        "columns": 964,
+        "rotation_canonicalizations": 964,
+        "spatial_pruning": true,
+        "motif_reductions": 0,
+        "discarded_profile_count": 0
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 14,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 6,
+        "prefix_width": 1,
+        "period": 14,
+        "prefix_contact_minima": [
+          0
+        ],
+        "prefix_trace_sha256": "cb6a474d0eacf469332a3238167e3315e738857b5e6dd3b94c8ccd94551a5a15",
+        "reference_sweeps": 14,
+        "reference_gates": 70,
+        "reference_stored_cells": 84,
+        "prefix_sum_additions": 28
+      },
+      "counts_by_total_width": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "period_divisor": 468,
+      "rotation_quotient": true,
+      "frontiers": 2,
+      "transitions": 1,
+      "successful_frontiers": 2,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 468,
+          "terminal_checks": 468,
+          "dp_rows": 468,
+          "walk_nodes": 0,
+          "yielded_columns": 1
+        },
+        "columns": 1,
+        "rotation_canonicalizations": 1,
+        "spatial_pruning": true,
+        "motif_reductions": 0,
+        "discarded_profile_count": 0
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 18,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 18,
+        "prefix_width": 17,
+        "period": 468,
+        "prefix_contact_minima": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix_trace_sha256": "051d592f09f1e310e22f5ddaedf517d490f418cd2408c6d3d16e62f8ee28f13b",
+        "reference_sweeps": 468,
+        "reference_gates": 7956,
+        "reference_stored_cells": 8424,
+        "prefix_sum_additions": 79560
+      },
+      "counts_by_total_width": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "period_divisor": 470,
+      "rotation_quotient": true,
+      "frontiers": 4,
+      "transitions": 3,
+      "successful_frontiers": 4,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 940,
+          "terminal_checks": 940,
+          "dp_rows": 940,
+          "walk_nodes": 470,
+          "yielded_columns": 2
+        },
+        "columns": 3,
+        "rotation_canonicalizations": 3,
+        "spatial_pruning": true,
+        "motif_reductions": 1,
+        "discarded_profile_count": 9444732965739290427390
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 20,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 20,
+        "prefix_width": 17,
+        "period": 470,
+        "prefix_contact_minima": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix_trace_sha256": "fdb17c4c4fd94897bb51aa6294ece15232cc144d8d97ae83d87cca5073c83f23",
+        "reference_sweeps": 470,
+        "reference_gates": 8930,
+        "reference_stored_cells": 9400,
+        "prefix_sum_additions": 79900
+      },
+      "counts_by_total_width": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "period_divisor": 470,
+      "rotation_quotient": true,
+      "frontiers": 3,
+      "transitions": 2,
+      "successful_frontiers": 3,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 470,
+          "terminal_checks": 470,
+          "dp_rows": 470,
+          "walk_nodes": 0,
+          "yielded_columns": 1
+        },
+        "columns": 2,
+        "rotation_canonicalizations": 2,
+        "spatial_pruning": true,
+        "motif_reductions": 1,
+        "discarded_profile_count": 9444732965739290427390
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 20,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 20,
+        "prefix_width": 18,
+        "period": 470,
+        "prefix_contact_minima": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix_trace_sha256": "b84225bf943f04c435577a56484f93148146f2fc2019247a5b7ff33d8d18b87b",
+        "reference_sweeps": 470,
+        "reference_gates": 8930,
+        "reference_stored_cells": 9400,
+        "prefix_sum_additions": 88830
+      },
+      "counts_by_total_width": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "exact_local_degrees": [
+    {
+      "reference_width": 18,
+      "prefix_width": 17,
+      "status": "complete",
+      "period": 468,
+      "terminal_columns": 1,
+      "internal_columns": 0,
+      "total_columns": 1,
+      "rotation_class_lower_bound": 1,
+      "work": {
+        "count_cells": 234000,
+        "suffix_additions": 438984,
+        "dp_layers": 468,
+        "terminal_checks": 468
+      },
+      "max_cells": 10000000
+    },
+    {
+      "reference_width": 20,
+      "prefix_width": 17,
+      "status": "complete",
+      "period": 470,
+      "terminal_columns": 0,
+      "internal_columns": 1,
+      "total_columns": 1,
+      "rotation_class_lower_bound": 1,
+      "work": {
+        "count_cells": 304560,
+        "suffix_additions": 442740,
+        "dp_layers": 470,
+        "terminal_checks": 470
+      },
+      "max_cells": 10000000
+    },
+    {
+      "reference_width": 20,
+      "prefix_width": 18,
+      "status": "complete",
+      "period": 470,
+      "terminal_columns": 0,
+      "internal_columns": 9444732965739290427391,
+      "total_columns": 9444732965739290427391,
+      "rotation_class_lower_bound": 20095176522849554101,
+      "work": {
+        "count_cells": 305354,
+        "suffix_additions": 442740,
+        "dp_layers": 470,
+        "terminal_checks": 470
+      },
+      "max_cells": 10000000
+    }
+  ],
+  "unpruned_period_470_controls": {
+    "old_walk": {
+      "status": "walk_budget",
+      "period_divisor": 470,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 20,
+        "prefix_width": 17,
+        "period": 470,
+        "prefix_contact_minima": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix_trace_sha256": "fdb17c4c4fd94897bb51aa6294ece15232cc144d8d97ae83d87cca5073c83f23",
+        "reference_sweeps": 470,
+        "reference_gates": 8930,
+        "reference_stored_cells": 9400,
+        "prefix_sum_additions": 79900
+      },
+      "frontiers": 254,
+      "completed_rows": 1,
+      "max_frontiers": 20000,
+      "max_columns": 100000,
+      "max_dp_rows": 10000000,
+      "max_walk_nodes": 300000,
+      "work": {
+        "generator": "walk",
+        "column_work": {
+          "temporal_walk_nodes": 300000,
+          "terminal_checks": 940
+        },
+        "columns": 253,
+        "rotation_canonicalizations": 253,
+        "spatial_pruning": false,
+        "motif_reductions": 0,
+        "discarded_profile_count": 0
+      }
+    },
+    "coaccess": {
+      "status": "frontier_budget",
+      "period_divisor": 470,
+      "prefix": {
+        "status": "supplied_prefix",
+        "reference_width": 20,
+        "prefix_width": 17,
+        "period": 470,
+        "prefix_contact_minima": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix_trace_sha256": "fdb17c4c4fd94897bb51aa6294ece15232cc144d8d97ae83d87cca5073c83f23",
+        "reference_sweeps": 470,
+        "reference_gates": 8930,
+        "reference_stored_cells": 9400,
+        "prefix_sum_additions": 79900
+      },
+      "frontiers": 20000,
+      "completed_rows": 1,
+      "max_frontiers": 20000,
+      "max_columns": 100000,
+      "max_dp_rows": 10000000,
+      "max_walk_nodes": 10000000,
+      "work": {
+        "generator": "coaccess",
+        "column_work": {
+          "height_symbols": 940,
+          "terminal_checks": 940,
+          "dp_rows": 940,
+          "walk_nodes": 160876,
+          "yielded_columns": 20000
+        },
+        "columns": 20000,
+        "rotation_canonicalizations": 20000,
+        "spatial_pruning": false,
+        "motif_reductions": 0,
+        "discarded_profile_count": 0
+      }
+    }
+  },
+  "canonical_period_470_motif": {
+    "period": 470,
+    "independent_choices": 73,
+    "columns": 9444732965739290427391,
+    "rotation_class_lower_bound": 20095176522849554101
+  },
+  "uniform_first_row_bounds": [
+    {
+      "period": 6,
+      "distinct_frontiers": 17,
+      "rotation_class_lower_bound": 3
+    },
+    {
+      "period": 10,
+      "distinct_frontiers": 122,
+      "rotation_class_lower_bound": 13
+    },
+    {
+      "period": 20,
+      "distinct_frontiers": 15126,
+      "rotation_class_lower_bound": 757
+    },
+    {
+      "period": 50,
+      "distinct_frontiers": 28143753122,
+      "rotation_class_lower_bound": 562875063
+    },
+    {
+      "period": 100,
+      "distinct_frontiers": 792070839848372253126,
+      "rotation_class_lower_bound": 7920708398483722532
+    },
+    {
+      "period": 470,
+      "distinct_frontiers": 167567934908967839674321065649931130879284848578281191310271749256584931225527039377063542508776122,
+      "rotation_class_lower_bound": 356527521082910297179406522659427938041031592719747215553769679269329640905376679525667111720801
+    }
+  ],
+  "source_sha256": {
+    "contact_column_coaccess.py": "ed7e6d9c6fee391dbce843f35863eb9f84186a97bf5ec205518485761ccd6810",
+    "contact_prefix_completion.py": "3c3dbaff9071e1df0b5caf283c54a84d7f7d9402ed2c3708f14290fa20b8e65e",
+    "contact_profile_obstruction.py": "4f42fa7a59061ca6ee791ff0c17949cba13622a5327cb9ece02e571f7c677a44",
+    "contact_profile_audit.py": "a8ede34dc8674064693a951c6ace1eb679bfcc5540da94c19a7c6f1a46328405",
+    "periodic_contact_transfer.py": "2fcf4a01e7d7e63781292ed988058e8e22695e2ef05da2eda09bf4777681f140",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "root_terminal_observation.py": "809ab2f33d6b8abdc94149e4401ca911398c0591aca4046fc7ad426259a69797"
+  },
+  "limitations": [
+    "Forward-profile lower bounds do not apply to globally pruned or symbolic representations",
+    "Locally admissible profiles need not extend to complete erodible states",
+    "Canonical reference laps are charged and supplied in full",
+    "The symbolic completion rule covers the proved motif family, not every canonical length",
+    "No subexponential canonical counting algorithm is established"
+  ]
+}

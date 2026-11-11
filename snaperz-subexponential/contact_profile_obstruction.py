@@ -43,6 +43,64 @@ def motif_degree(delays):
             "rotation_class_lower_bound": (number+len(flux)-1)//len(flux)}
 
 
+def terminal_forcing_pattern(flux, required):
+    """Find a three-phase certificate excluding every internal next cell."""
+    from periodic_contact_transfer import contact_heights
+    heights, period = contact_heights(flux), len(flux)
+    return next((t for t in range(period)
+                 if heights[t] == 1 and flux[t] == 0 and required[t] == 0
+                 and flux[(t+1) % period] == 1 and required[(t+2) % period] == 1),
+                None)
+
+
+def recognize_motifs(flux, required):
+    """Recognize the independent-choice family, allowing arbitrary rotation."""
+    word = tuple(zip(flux, required))
+    if not word:
+        return None
+    try:
+        shift = word.index((-2, 2))
+    except ValueError:
+        return None
+    word = word[shift:]+word[:shift]
+    position, delays = 0, []
+    while position < len(word):
+        if word[position] != (-2, 2):
+            return None
+        position += 1
+        idle_start = position
+        while position < len(word) and word[position] == (0, -1):
+            position += 1
+        idles = position-idle_start
+        if idles < 1 or word[position:position+4] != ((0, 0), (1, -1), (1, -1), (0, -1)):
+            return None
+        delays.append(idles-1)
+        position += 4
+    return tuple(delays), shift
+
+
+def productive_motif_column(flux, required):
+    """The unique next column of this family that can reach any acceptance.
+
+    Every other locally admissible column has a terminal-forcing pattern
+    together with a surplus of height three, so it cannot accept or
+    continue. The all-low column admits exactly one terminal cell.
+    """
+    recognized = recognize_motifs(flux, required)
+    if recognized is None:
+        return None
+    delays, shift = recognized
+    outgoing, following, _ = motif_column(delays, (1,)*len(delays))
+    occupancy = tuple(value for delay in delays for value in (2,)+(0,)*(delay+3)+(1, 1))
+    if shift:
+        outgoing = outgoing[-shift:]+outgoing[:-shift]
+        following = following[-shift:]+following[:-shift]
+    first = occupancy[-shift % len(occupancy)]
+    return {"column": (outgoing, following, first),
+            "motifs": len(delays), "local_columns": (1 << len(delays))-1,
+            "discarded_columns": (1 << len(delays))-2}
+
+
 def reset_frontier(bits):
     """A first-column frontier for a nonempty cyclic independent set."""
     bits = tuple(bits)

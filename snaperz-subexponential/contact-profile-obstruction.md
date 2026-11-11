@@ -1,4 +1,4 @@
-# Explicit forward contact profiles still require exponential space
+# Exponential contact profiles and a symbolic completion rule
 
 **Outcome.** The full forward construction of the
 [erodible contact transfer](periodic-contact-transfer.md) cannot itself
@@ -15,6 +15,12 @@ real canonical prefix and starts in I_16. Repeating its time history k
 times gives a valid supplied period 470k and exactly 2^(73k)-1 such
 continuations. The original width-twenty state remains a full erodible
 completion at every k.
+
+**Constructive result.** A three-phase boundary test rejects all 2^73-2
+mixed choices as a family, leaving the unique all-low completion. The
+period-470 prescribed-prefix search now finishes with four states. The
+proof works for the entire independent-choice family at every size,
+so this is symbolic spatial pruning, not a larger enumeration cap.
 
 These are bounds on **locally admissible profiles retained by a forward
 construction**. The profiles need not all extend to complete erodible
@@ -213,11 +219,73 @@ The period-470 forward completion experiment now reaches its 20,000
 frontier cap after completing only the initial row. The exact degree
 bound above explains why increasing this cap is not the next useful
 step. A useful continuation must count or reject entire profile families
-before explicit spatial expansion. The degree itself is an example of
-a cheap scalar aggregate over an exponentially large set; complete
-spatial acceptance and canonical selection remain unresolved.
+before explicit spatial expansion. The next section supplies such a
+rule for this entire motif family: it reduces the completion problem to
+a single two-cell suffix. General canonical selection remains unresolved.
 
-## 6. Verification
+## 6. A three-phase pattern forces the next cell to be terminal
+
+Suppose an incoming frontier, with normalized heights H, has a phase a
+with
+
+    H_a=1, f_a=0, e_a=0,
+    f_(a+1)=1, e_(a+2)=1.                                 (5)
+
+The next occupancy column must have x_a=0. The zero-input gate forces
+x_(a+1)=0. At the next phase its pre-gate occupancy is one, while the
+incoming requirement fixes x_(a+2)=1. Its outgoing flux at a+1 is
+therefore zero and its outgoing requirement is also zero. Its outgoing
+surplus there is H_(a+1)+x_(a+1)-1=0. A further physical cell would be
+required to have occupancy zero following a zero-surplus prefix, which
+violates the Catalan inequality.
+
+Thus **every possible next cell is terminal**. There is no internal
+continuation. The sole possible terminal column is x=1-H, and it exists
+only if every H<=1 and all incoming occupancy requirements agree.
+
+Every low choice in (3) creates pattern (5) in the outgoing frontier,
+at motif phases three, four and five. Every admissible first column
+contains at least one low choice, so the following cell must be
+terminal. But any high choice produces an outgoing height of three,
+making that terminal cell impossible. Consequently:
+
+* Every mixed low/high profile has no spatial completion.
+* The all-low profile has exactly one completion, a terminal cell.
+* The all-high profile was already excluded by the contact condition.
+
+**Uniform completion theorem.** For every r and every nonnegative delay
+list, the incoming motif frontier has exactly one accepting suffix. Its
+length is two, so its suffix generating function is precisely z^2.
+
+This proof handles 2^r-1 profiles together. The recognizer checks the
+incoming motif family in linear time, including rotations, and generates
+only the all-low column. The next column is then terminal. It avoids
+the forward-construction model in section 1 by proving spatial
+nonextendibility before materializing the discarded profiles.
+
+## 7. The period-470 completion is now finished
+
+With the symbolic rule enabled, the first seventeen temporal cells of
+the canonical width-twenty cycle have a **four-state** completion graph.
+There is exactly one completed state, at total width twenty. Starting
+after the eighteenth cell gives the uniform two-cell suffix just proved.
+The 2^73-2 mixed profiles are rejected as a family; their columns are
+never enumerated. This upgrades the earlier capped spatial search to
+an all-width finite certificate for that prescribed prefix.
+
+For the eighteen-cell prefix repeated k times, the same theorem applies
+with 73k motifs and repeated delay blocks. Its unique completion still
+has width twenty and is the original canonical state. Thus this fixed
+prefix history cannot supply wider erodible suspension examples by
+allowing a multiple of its temporal period.
+
+The prefix itself was obtained from a paid full reference lap. No
+subexponential constructor of the canonical temporal history is provided.
+The rule also does not cover arbitrary frontier families. It demonstrates
+a provable symbolic acceptance calculation over an exponentially large
+local superset, rather than a general solution for canonical pulse counts.
+
+## 8. Verification
 
 Tests compare the coaccessibility generator with the original generator
 on every tested reachable frontier through period eleven, and compare
@@ -227,8 +295,15 @@ matching at small widths. The motif tests enumerate every low/high choice
 for small families, verify primitive output periods, and independently
 reconstruct both canonical source prefixes.
 
-The original period-468, seventeen-cell prefix still has exactly one
-completion, at total width eighteen. The period-470 result is a certified
-large local degree and a capped spatial construction, not a finite-width
-or infinite-family certificate. No subexponential canonical algorithm
-has been established.
+Tests also verify that every small mixed motif profile has zero next
+columns, the all-low profile has one terminal column, and the symbolic
+recognizer works under every time rotation. Complete small spatial graphs
+with and without the rule have identical accepted counts. The original
+period-468, seventeen-cell prefix still has exactly one completion, at
+total width eighteen; the period-470 prefix is now certified as described
+above. No subexponential canonical algorithm has been established.
+
+The complete controls, charged reference laps, exact degrees, capped
+unpruned runs, and seven direct source hashes are in
+[results/contact-profile-obstruction.json](results/contact-profile-obstruction.json),
+reproduced by [contact_profile_audit.py](contact_profile_audit.py).

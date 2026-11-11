@@ -41,6 +41,24 @@ class ContactPrefixCompletionTests(unittest.TestCase):
             self.assertEqual(old.counts(25), new.counts(25))
             self.assertEqual(old.summary()["maximum_width"], new.summary()["maximum_width"])
 
+    def test_symbolic_pruning_matches_full_spatial_enumeration(self):
+        for width, cut in ((3, 1), (4, 2), (5, 1), (6, 1)):
+            supplied = canonical_prefix(width, cut)
+            full = completion_graph(supplied, spatial_pruning=False)
+            pruned = completion_graph(supplied)
+            self.assertIsInstance(full, PrefixCompletionGraph)
+            self.assertIsInstance(pruned, PrefixCompletionGraph)
+            self.assertEqual(full.counts(25), pruned.counts(25))
+
+    def test_period_470_prefix_is_completed_symbolically(self):
+        graph = completion_graph(canonical_prefix(20, 17))
+        self.assertIsInstance(graph, PrefixCompletionGraph)
+        summary = graph.summary()
+        self.assertEqual(summary["frontiers"], 4)
+        self.assertEqual(summary["counts_by_total_width"], [0]*20+[1])
+        self.assertEqual(summary["work"]["motif_reductions"], 1)
+        self.assertEqual(summary["work"]["discarded_profile_count"], 2**73-2)
+
     def test_period_468_fixed_prefix_has_unique_completion(self):
         graph = completion_graph(canonical_prefix(18, 17))
         summary = graph.summary()

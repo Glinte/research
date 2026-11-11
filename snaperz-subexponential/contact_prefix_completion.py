@@ -10,6 +10,7 @@ import hashlib
 import json
 
 from contact_column_coaccess import CoaccessBudget, coaccessible_columns, column_work
+from contact_profile_obstruction import productive_motif_column
 from periodic_contact_transfer import (ContactGraph, ContactNodeBudget, accepts,
                                        can_continue, canonical_frontier,
                                        contact_columns, contact_heights)
@@ -80,7 +81,7 @@ class PrefixCompletionGraph:
 
 def completion_graph(prefix, max_frontiers=20000, max_columns=100000,
                      max_dp_rows=10000000, max_walk_nodes=10000000,
-                     generator="coaccess"):
+                     generator="coaccess", spatial_pruning=True):
     if prefix.get("status") != "supplied_prefix":
         raise ValueError("a completed canonical prefix is required")
     if generator not in ("coaccess", "walk"):
@@ -95,7 +96,9 @@ def completion_graph(prefix, max_frontiers=20000, max_columns=100000,
     columns_work = (column_work() if generator == "coaccess" else
                     {"temporal_walk_nodes": 0, "terminal_checks": 0})
     work = {"generator": generator, "column_work": columns_work,
-            "columns": 0, "rotation_canonicalizations": 0}
+            "columns": 0, "rotation_canonicalizations": 0,
+            "spatial_pruning": spatial_pruning, "motif_reductions": 0,
+            "discarded_profile_count": 0}
 
     def capped(reason):
         return {"status": reason, "period_divisor": period,
@@ -109,10 +112,16 @@ def completion_graph(prefix, max_frontiers=20000, max_columns=100000,
         flux, required = pending.popleft()
         row = Counter()
         if can_continue(contact_heights(flux), required):
-            columns = (coaccessible_columns(period, flux, required, columns_work,
-                                            max_dp_rows, max_walk_nodes)
-                       if generator == "coaccess" else
-                       contact_columns(period, flux, required, columns_work, max_walk_nodes))
+            reduction = productive_motif_column(flux, required) if spatial_pruning else None
+            if reduction is not None:
+                work["motif_reductions"] += 1
+                work["discarded_profile_count"] += reduction["discarded_columns"]
+                columns = iter((reduction["column"],))
+            else:
+                columns = (coaccessible_columns(period, flux, required, columns_work,
+                                                max_dp_rows, max_walk_nodes)
+                           if generator == "coaccess" else
+                           contact_columns(period, flux, required, columns_work, max_walk_nodes))
             while True:
                 try:
                     outgoing, following, first = next(columns)
