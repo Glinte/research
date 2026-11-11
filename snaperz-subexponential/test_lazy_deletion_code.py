@@ -74,6 +74,41 @@ class LazyDeletionTests(unittest.TestCase):
         self.assertEqual(tuple(arena.event(output, i) for i in range(8)), literal_code((1,)*8))
         self.assertIn((3, 0, 2, 0, 0), seen)
 
+    def test_driven_composition_and_dynamic_balanced_splitting(self):
+        classifier = ErasureClassifier()
+        pieces = [state for n in range(1, 4) for state in states(n)]
+        arena = LazyCodes(10, split_eroders=True, split_queues=True)
+        checks = 0
+        for prefix in [()]+pieces:
+            if classifier.classify(prefix)[0]:
+                continue
+            for left in pieces:
+                for right in pieces:
+                    full = prefix+left+right
+                    if classifier.classify(full)[0]:
+                        continue
+                    driver = arena.literal(literal_code(prefix))
+                    nested = arena.drive(arena.drive(driver, left), right)
+                    direct = arena.drive(driver, left+right)
+                    expected = literal_code(full)
+                    for stream in (nested, direct):
+                        self.assertEqual(tuple(arena.event(stream, i) for i in range(len(full))), expected)
+                    checks += 1
+        self.assertGreater(checks, 100)
+        self.assertGreater(arena.metrics["driven_splits"], 0)
+
+    def test_discovered_shielded_cycle_skips_to_query_horizon(self):
+        arena = LazyCodes(8)
+        stream = arena.drive(arena.literal((1000000,)), (3, 0, 2, 0, 0))
+        before = arena.oracle.work.literal_queue_steps
+        event, through = arena.request(stream, 0, 100000)
+        self.assertIsNone(event)
+        self.assertGreaterEqual(through, 100000)
+        self.assertLess(arena.oracle.work.literal_queue_steps-before, 20)
+        self.assertGreater(arena.metrics["live_cycle_states"], 0)
+        stream.generator.close()
+        self.assertEqual(arena.metrics["live_cycle_states"], 0)
+
     def test_complete_counter_and_ablation_midpoint_bits(self):
         for n in (*range(1, 29), 31, 35, 50):
             actual, expected = lazy_count(n), streaming_count(n)
@@ -83,6 +118,12 @@ class LazyDeletionTests(unittest.TestCase):
             actual, expected = lazy_count(33, bounded_queries=bounded, cache_edges=cache), streaming_count(33)
             for key in ("period", "epsilon", "pulses"):
                 self.assertEqual(actual[key], expected[key])
+        for split_queues in (False, True):
+            for n in (8, 16, 28, 35):
+                actual = lazy_count(n, split_eroders=True, split_queues=split_queues)
+                expected = streaming_count(n)
+                for key in ("period", "epsilon", "pulses"):
+                    self.assertEqual(actual[key], expected[key])
 
     def test_budget_and_input_failures_are_not_counting_conclusions(self):
         with self.assertRaises(CodeLimit):
