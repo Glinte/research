@@ -3,6 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The new [section-transition obstruction](section-transition-rank.md)
+rules out subexponential universal exact linear/read-once tables for
+exchange E and the actual return map F=P^31 A^435 E. Every ordering or
+binary tree of individual positional-binary bits has an exponential
+interface, even with the common input head and step duration supplied.
+The proof embeds ordinary power-rank witnesses into exchange and protects
+their data through the fixed post-sweeps. It concerns the full Catalan
+domain; canonical-only, erodible-only, and filter-specific projections
+remain open. Seven tests and a separate finite audit pass.
+
 The new [joint-history constructor](joint-history-constructor.md) now
 builds and counts invariant domains defined by space-time patches, keeping
 correlations between sweep times. It needs only n, spatial span w, and
@@ -17,7 +27,9 @@ At width twelve, span four and horizon two shrink the completed domain
 from 36,244 to 3,576, still above the period 34. Certified period bounds
 reject six other parameter choices without traversing those root cycles.
 The compiler handles the ordinary sweep. Transferring its bound to
-section returns still requires a controlled symbolic exchange relation.
+section returns requires a proved restricted-domain or filter-specific
+aggregation interface; the universal exact table approach above cannot
+provide a subexponential interface in the covered representations.
 
 The newest [survival theorem](temporal-filter-survival.md) distinguishes
 late rejection from permanent false positives. At every width 16q,
@@ -33,8 +45,9 @@ both kinds of failure. At widths 20 and 24, some erodible states inside
 the suspension need over 400 sweeps to violate the tested window filters.
 Joint temporal patterns retain more information: a four-value unary
 history separates the width-sixteen quiet cycle even though separate
-triple tests never do. Joint patterns on the induced section, with an
-efficient constructor and counting interface, are the next target.
+triple tests never do. The next targets are a small joint space-time
+area bound for ordinary sweeps and a section compiler that constructs
+and counts the required filtered domains without a universal exact table.
 
 The latest [weak-filter work](lax-filter-cascades.md) follows the user's
 proposal to relax conserved invariants into allowed-value tests with false

@@ -261,8 +261,19 @@ linear in the residual dimension. A polynomial point evaluator for E
 does not imply a small column-diagram interface for counting all inputs.
 One cannot substitute the number of section returns for h in (1) without
 proving the symbolic cost of E, the fixed sweep powers, and their
-composition. A compressed exchange relation, a proved restricted-domain
-compiler, or a direct structural patch-area theorem for A remains needed.
+composition.
+
+The subsequent [section-transition theorem](section-transition-rank.md)
+rules out one proposed bridge: a universal exact table for E or F in
+the covered linear/read-once representations needs exponential interface
+size, for every individual-bit order or binary tree. The witnesses all
+have the same input head and step duration. This is a full-Catalan-domain
+bound, not a canonical-only or erodible-only bound. A filter-specific
+image projection may retain less information than the full transition
+and is not covered by this theorem.
+A proved restricted-domain or direct projection compiler, a different
+implicit representation, or a structural patch-area theorem for A
+remains needed.
 
 The [previous survival result](temporal-filter-survival.md) explains why
 joint histories are worth testing: a four-value unary word distinguishes

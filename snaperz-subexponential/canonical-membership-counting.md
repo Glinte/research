@@ -105,6 +105,14 @@ in (2). At width eight it isolates the canonical 30 states where separate
 time checks retain 300, but no uniform area bound is proved. The induced
 section map's variable exchange step is not yet covered by this compiler.
 
+The [section-transition obstruction](section-transition-rank.md) rules
+out replacing that missing step with a subexponential universal exact
+linear/read-once table in positional binary: every bit order and binary
+tree needs an exponential interface for E and for F=P^31 A^435 E, even
+with the duration supplied. The witnesses have no proved erodibility or
+canonical-membership promise. Restricted-domain counting and direct
+filter projections remain open, as does the ordinary-sweep area bound.
+
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees
 on occupancies and prefix sums. It also verifies invariance by a streaming

@@ -122,7 +122,7 @@ Set a=k+1 and use (1):
     Z_sigma = E(X_sigma) = 1^k || A_(L+1)(1 || u_sigma).   (4)
 
 The one extra sweep in (4) preserves D_sigma and its localization.
-Indeed, the R_4 prefix and the first two in the following buffer absorb
+Indeed, the R_4 prefix and the first buffer cell absorb
 the initial disturbance. Starting at physical coordinate a+5, all cells
 through the end of D_sigma are at least two; the data start at
 
@@ -297,4 +297,3 @@ section compiler with an explicit construction and aggregation bound.
 A short point evaluator or a supplied step clock does not provide the
 missing universal interface. Unrestricted subexponential counting
 remains open.
-

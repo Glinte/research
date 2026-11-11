@@ -73,7 +73,8 @@ this result for an obstruction on the promised domain.
 
 The finite audit also finds erodible suspension witnesses requiring
 434 and 454 sweeps to fail span-four filters at widths 20 and 24.
-Prioritize the induced section map over long physical-time checks.
+Section returns could reduce the required horizon, but their symbolic
+aggregation cost must be proved before using that smaller horizon.
 Joint temporal patterns are a distinct, stronger feature family: at
 width sixteen, (1,1,4,3) at the eleventh coordinate never occurs on the
 canonical orbit but does occur on the quiet false cycle. All its unary
@@ -99,9 +100,29 @@ finite successes or call a completed superset an exact orbit.
 Transferring the compiler to F=P^31 A^435 E is a separate problem.
 E(a,z)=J^a(0,z) has a variable injection count up to the residual width;
 literal unrolling introduces linearly many time layers. A polynomial
-point evaluator is not a bound on symbolic interface size. Seek a
-compressed exchange relation or a proved restricted-domain decomposition
-before claiming the same complexity in the number of section returns.
+point evaluator is not a bound on symbolic interface size.
+
+The new [section-transition theorem](section-transition-rank.md) now
+excludes subexponential universal exact linear/read-once tables for E
+and F, in every order and binary tree of individual positional-binary
+bits. An identity E(R_(k+1)||y)=1^k||A(1||A^k y) embeds the existing
+power-rank witnesses; a positive buffer preserves the varying data
+through all fixed post-sweeps. The resulting lower bound is
+2^(N/324-O(log N)) in residual width N. Supplying the head or duration
+does not help: every witness input has the same values. General tensor
+networks retain the corresponding exponential universal contraction
+interface, although their graph descriptions can be polynomial.
+
+Do not continue searching for a universal exact table within those
+representations. This is not an obstruction to all filter compilers:
+the witnesses have no proved erodibility or canonical-membership promise,
+and a filter projection need not retain the entire transition. The
+constructive section target is a domain D and a direct procedure for
+counting D and projecting F(D) into the chosen features, with synthesis
+and aggregation bounds. A proved restricted-domain decomposition or
+an implicit method outside the covered classes could supply it.
+The ordinary-sweep joint patch-area theorem remains the other primary
+target; no period-growth assumption is needed for either route.
 
 The [window-support constructor](window-support-constructor.md) now gives
 an asymptotic mechanism that includes construction. For consecutive-window
