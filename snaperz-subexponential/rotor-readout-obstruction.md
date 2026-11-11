@@ -119,12 +119,14 @@ is then flipped and the next H outputs are wrong. Induction on the tree
 height proves the distinct-leaf schedule. For general H, use the next
 power of two and obtain fewer than 4H switches.
 
-This finite resource can preserve an external logical decoder for the
-first H boundaries: include the known internal routing phase when
-decoding which leaves have already flipped. At the Hth boundary the
-two initial bit choices still give different complete memories. Indefinite
-reuse is not supplied. The construction shows that the linear memory
-dependence is substantive, rather than an artifact of a weak proof.
+If a fixed logical decoder must also retain the original bit at every
+boundary, append one unreachable switch containing b and decode that bit.
+It stays unchanged while the leaf copies supply the finite output budget.
+This uses 2H switches for H a power of two. Without that extra label, the
+leaf copies alone do not preserve a fixed decoder through the Hth boundary:
+their final memory equals the other bit's initial memory. Indefinite reuse
+is not supplied. The construction shows that the linear memory dependence
+is substantive, rather than an artifact of a weak proof.
 
 ## 4. A branch-reporting Snaperz gate cannot be reused indefinitely
 

@@ -1,0 +1,576 @@
+{
+  "scope": "Finite rotor readout obstruction and matching isolated mass-gate upper bound",
+  "primary_reference": "https://arxiv.org/abs/0904.4507v3",
+  "reference_scope": "standard harmonic rotor potential; interface consequences derived separately",
+  "small_graph_audit": [
+    {
+      "switches": 1,
+      "graphs": 9,
+      "initial_memories": 18,
+      "completed_runs": 16,
+      "nonterminating_next_invocations": 2,
+      "completed_invocations": 80,
+      "rotor_steps": 120,
+      "harmonic_elimination_updates": 10,
+      "prefix_identities_checked": 18,
+      "count_spread_checks": 9,
+      "maximum_observed_count_spread": 1,
+      "requested_invocations_per_memory": 5,
+      "entry_schedule": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "switches": 2,
+      "graphs": 256,
+      "initial_memories": 1024,
+      "completed_runs": 864,
+      "nonterminating_next_invocations": 160,
+      "completed_invocations": 6088,
+      "rotor_steps": 12688,
+      "harmonic_elimination_updates": 1180,
+      "prefix_identities_checked": 1024,
+      "count_spread_checks": 260,
+      "maximum_observed_count_spread": 1,
+      "requested_invocations_per_memory": 7,
+      "entry_schedule": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "switches": 3,
+      "graphs": 15625,
+      "initial_memories": 125000,
+      "completed_runs": 103040,
+      "nonterminating_next_invocations": 21960,
+      "completed_invocations": 936576,
+      "rotor_steps": 2548192,
+      "harmonic_elimination_updates": 183114,
+      "prefix_identities_checked": 125000,
+      "count_spread_checks": 16153,
+      "maximum_observed_count_spread": 3,
+      "requested_invocations_per_memory": 9,
+      "entry_schedule": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "finite_read_controls": [
+    {
+      "horizon": 1,
+      "switches": 2,
+      "twice_harmonic_variation": "1",
+      "first_epoch_count_difference": 1,
+      "runs": [
+        {
+          "logical_bit": 0,
+          "first_epoch_selected_exits": 0,
+          "second_epoch_selected_exits": 1,
+          "rotor_steps": 2,
+          "harmonic_elimination_updates": 2,
+          "fixed_logical_label_preserved": true
+        },
+        {
+          "logical_bit": 1,
+          "first_epoch_selected_exits": 1,
+          "second_epoch_selected_exits": 0,
+          "rotor_steps": 2,
+          "harmonic_elimination_updates": 2,
+          "fixed_logical_label_preserved": true
+        }
+      ]
+    },
+    {
+      "horizon": 2,
+      "switches": 4,
+      "twice_harmonic_variation": "2",
+      "first_epoch_count_difference": 2,
+      "runs": [
+        {
+          "logical_bit": 0,
+          "first_epoch_selected_exits": 0,
+          "second_epoch_selected_exits": 2,
+          "rotor_steps": 8,
+          "harmonic_elimination_updates": 20,
+          "fixed_logical_label_preserved": true
+        },
+        {
+          "logical_bit": 1,
+          "first_epoch_selected_exits": 2,
+          "second_epoch_selected_exits": 0,
+          "rotor_steps": 8,
+          "harmonic_elimination_updates": 20,
+          "fixed_logical_label_preserved": true
+        }
+      ]
+    },
+    {
+      "horizon": 4,
+      "switches": 8,
+      "twice_harmonic_variation": "4",
+      "first_epoch_count_difference": 4,
+      "runs": [
+        {
+          "logical_bit": 0,
+          "first_epoch_selected_exits": 0,
+          "second_epoch_selected_exits": 4,
+          "rotor_steps": 24,
+          "harmonic_elimination_updates": 136,
+          "fixed_logical_label_preserved": true
+        },
+        {
+          "logical_bit": 1,
+          "first_epoch_selected_exits": 4,
+          "second_epoch_selected_exits": 0,
+          "rotor_steps": 24,
+          "harmonic_elimination_updates": 136,
+          "fixed_logical_label_preserved": true
+        }
+      ]
+    },
+    {
+      "horizon": 8,
+      "switches": 16,
+      "twice_harmonic_variation": "8",
+      "first_epoch_count_difference": 8,
+      "runs": [
+        {
+          "logical_bit": 0,
+          "first_epoch_selected_exits": 0,
+          "second_epoch_selected_exits": 8,
+          "rotor_steps": 64,
+          "harmonic_elimination_updates": 784,
+          "fixed_logical_label_preserved": true
+        },
+        {
+          "logical_bit": 1,
+          "first_epoch_selected_exits": 8,
+          "second_epoch_selected_exits": 0,
+          "rotor_steps": 64,
+          "harmonic_elimination_updates": 784,
+          "fixed_logical_label_preserved": true
+        }
+      ]
+    },
+    {
+      "horizon": 16,
+      "switches": 32,
+      "twice_harmonic_variation": "16",
+      "first_epoch_count_difference": 16,
+      "runs": [
+        {
+          "logical_bit": 0,
+          "first_epoch_selected_exits": 0,
+          "second_epoch_selected_exits": 16,
+          "rotor_steps": 160,
+          "harmonic_elimination_updates": 4128,
+          "fixed_logical_label_preserved": true
+        },
+        {
+          "logical_bit": 1,
+          "first_epoch_selected_exits": 16,
+          "second_epoch_selected_exits": 0,
+          "rotor_steps": 160,
+          "harmonic_elimination_updates": 4128,
+          "fixed_logical_label_preserved": true
+        }
+      ]
+    },
+    {
+      "horizon": 32,
+      "switches": 64,
+      "twice_harmonic_variation": "32",
+      "first_epoch_count_difference": 32,
+      "runs": [
+        {
+          "logical_bit": 0,
+          "first_epoch_selected_exits": 0,
+          "second_epoch_selected_exits": 32,
+          "rotor_steps": 384,
+          "harmonic_elimination_updates": 20544,
+          "fixed_logical_label_preserved": true
+        },
+        {
+          "logical_bit": 1,
+          "first_epoch_selected_exits": 32,
+          "second_epoch_selected_exits": 0,
+          "rotor_steps": 384,
+          "harmonic_elimination_updates": 20544,
+          "fixed_logical_label_preserved": true
+        }
+      ]
+    },
+    {
+      "horizon": 64,
+      "switches": 128,
+      "twice_harmonic_variation": "64",
+      "first_epoch_count_difference": 64,
+      "runs": [
+        {
+          "logical_bit": 0,
+          "first_epoch_selected_exits": 0,
+          "second_epoch_selected_exits": 64,
+          "rotor_steps": 896,
+          "harmonic_elimination_updates": 98432,
+          "fixed_logical_label_preserved": true
+        },
+        {
+          "logical_bit": 1,
+          "first_epoch_selected_exits": 64,
+          "second_epoch_selected_exits": 0,
+          "rotor_steps": 896,
+          "harmonic_elimination_updates": 98432,
+          "fixed_logical_label_preserved": true
+        }
+      ]
+    }
+  ],
+  "universal_isolated_mass_gates": [
+    {
+      "mass_bound": 2,
+      "common_period": 2,
+      "reachable_switches": 1,
+      "static_label_switches": 0,
+      "total_switches": 1,
+      "matched_reachable_switch_lower_bound": 1,
+      "lcm_updates": 1,
+      "explicit_weight_bits": 2,
+      "sampled_masses": [
+        2
+      ],
+      "initializations": 2,
+      "initializer_weight_inspections": 4,
+      "literal_pair_gate_checks": 10,
+      "rotor_invocations": 10,
+      "rotor_steps": 10,
+      "decoder_weight_inspections": 12,
+      "independent_recurrent_period": 2,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 3,
+      "common_period": 6,
+      "reachable_switches": 3,
+      "static_label_switches": 1,
+      "total_switches": 4,
+      "matched_reachable_switch_lower_bound": 3,
+      "lcm_updates": 2,
+      "explicit_weight_bits": 8,
+      "sampled_masses": [
+        2,
+        3
+      ],
+      "initializations": 4,
+      "initializer_weight_inspections": 24,
+      "literal_pair_gate_checks": 24,
+      "rotor_invocations": 24,
+      "rotor_steps": 53,
+      "decoder_weight_inspections": 84,
+      "independent_recurrent_period": 6,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 4,
+      "common_period": 12,
+      "reachable_switches": 4,
+      "static_label_switches": 2,
+      "total_switches": 6,
+      "matched_reachable_switch_lower_bound": 4,
+      "lcm_updates": 3,
+      "explicit_weight_bits": 12,
+      "sampled_masses": [
+        2,
+        3,
+        4
+      ],
+      "initializations": 7,
+      "initializer_weight_inspections": 56,
+      "literal_pair_gate_checks": 51,
+      "rotor_invocations": 51,
+      "rotor_steps": 117,
+      "decoder_weight_inspections": 232,
+      "independent_recurrent_period": 12,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 8,
+      "common_period": 840,
+      "reachable_switches": 10,
+      "static_label_switches": 3,
+      "total_switches": 13,
+      "matched_reachable_switch_lower_bound": 10,
+      "lcm_updates": 7,
+      "explicit_weight_bits": 57,
+      "sampled_masses": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "initializations": 19,
+      "initializer_weight_inspections": 380,
+      "literal_pair_gate_checks": 219,
+      "rotor_invocations": 219,
+      "rotor_steps": 486,
+      "decoder_weight_inspections": 2380,
+      "independent_recurrent_period": 840,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 16,
+      "common_period": 720720,
+      "reachable_switches": 20,
+      "static_label_switches": 4,
+      "total_switches": 24,
+      "matched_reachable_switch_lower_bound": 20,
+      "lcm_updates": 15,
+      "explicit_weight_bits": 211,
+      "sampled_masses": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        16
+      ],
+      "initializations": 22,
+      "initializer_weight_inspections": 880,
+      "literal_pair_gate_checks": 318,
+      "rotor_invocations": 318,
+      "rotor_steps": 893,
+      "decoder_weight_inspections": 6800,
+      "independent_recurrent_period": 720720,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 32,
+      "common_period": 144403552893600,
+      "reachable_switches": 48,
+      "static_label_switches": 5,
+      "total_switches": 53,
+      "matched_reachable_switch_lower_bound": 48,
+      "lcm_updates": 31,
+      "explicit_weight_bits": 1177,
+      "sampled_masses": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        16,
+        32
+      ],
+      "initializations": 25,
+      "initializer_weight_inspections": 2400,
+      "literal_pair_gate_checks": 513,
+      "rotor_invocations": 513,
+      "rotor_steps": 1876,
+      "decoder_weight_inspections": 25824,
+      "independent_recurrent_period": null,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 64,
+      "common_period": 1182266884102822267511361600,
+      "reachable_switches": 90,
+      "static_label_switches": 6,
+      "total_switches": 96,
+      "matched_reachable_switch_lower_bound": 90,
+      "lcm_updates": 63,
+      "explicit_weight_bits": 4099,
+      "sampled_masses": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        32,
+        64
+      ],
+      "initializations": 25,
+      "initializer_weight_inspections": 4500,
+      "literal_pair_gate_checks": 801,
+      "rotor_invocations": 801,
+      "rotor_steps": 1652,
+      "decoder_weight_inspections": 74340,
+      "independent_recurrent_period": null,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 128,
+      "common_period": 13353756090997411579403749204440236542538872688049072000,
+      "reachable_switches": 184,
+      "static_label_switches": 7,
+      "total_switches": 191,
+      "matched_reachable_switch_lower_bound": 184,
+      "lcm_updates": 127,
+      "explicit_weight_bits": 17021,
+      "sampled_masses": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        64,
+        128
+      ],
+      "initializations": 25,
+      "initializer_weight_inspections": 9200,
+      "literal_pair_gate_checks": 1377,
+      "rotor_invocations": 1377,
+      "rotor_steps": 4949,
+      "decoder_weight_inspections": 257968,
+      "independent_recurrent_period": null,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    },
+    {
+      "mass_bound": 256,
+      "common_period": 16674490806895842671659008751776385350270324508909651849955453691538889375930032935391666564679008085339616000,
+      "reachable_switches": 363,
+      "static_label_switches": 8,
+      "total_switches": 371,
+      "matched_reachable_switch_lower_bound": 363,
+      "lcm_updates": 255,
+      "explicit_weight_bits": 66069,
+      "sampled_masses": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        128,
+        256
+      ],
+      "initializations": 25,
+      "initializer_weight_inspections": 18150,
+      "literal_pair_gate_checks": 2529,
+      "rotor_invocations": 2529,
+      "rotor_steps": 5649,
+      "decoder_weight_inspections": 927102,
+      "independent_recurrent_period": null,
+      "branch_exit_available": false,
+      "neighbor_update_protocol_available": false
+    }
+  ],
+  "all_graph_branch_horizon_exclusions": [
+    {
+      "switch_budget": 1,
+      "forbidden_common_call_horizon": 12,
+      "mass_two_resets": 6,
+      "mass_three_resets": 4,
+      "count_difference": 2,
+      "rotor_steps": 0,
+      "scope": "all graphs with this switch budget and the specified reusable exit interface"
+    },
+    {
+      "switch_budget": 2,
+      "forbidden_common_call_horizon": 18,
+      "mass_two_resets": 9,
+      "mass_three_resets": 6,
+      "count_difference": 3,
+      "rotor_steps": 0,
+      "scope": "all graphs with this switch budget and the specified reusable exit interface"
+    },
+    {
+      "switch_budget": 3,
+      "forbidden_common_call_horizon": 24,
+      "mass_two_resets": 12,
+      "mass_three_resets": 8,
+      "count_difference": 4,
+      "rotor_steps": 0,
+      "scope": "all graphs with this switch budget and the specified reusable exit interface"
+    },
+    {
+      "switch_budget": 10,
+      "forbidden_common_call_horizon": 66,
+      "mass_two_resets": 33,
+      "mass_three_resets": 22,
+      "count_difference": 11,
+      "rotor_steps": 0,
+      "scope": "all graphs with this switch budget and the specified reusable exit interface"
+    },
+    {
+      "switch_budget": 100,
+      "forbidden_common_call_horizon": 606,
+      "mass_two_resets": 303,
+      "mass_three_resets": 202,
+      "count_difference": 101,
+      "rotor_steps": 0,
+      "scope": "all graphs with this switch budget and the specified reusable exit interface"
+    },
+    {
+      "switch_budget": 10000,
+      "forbidden_common_call_horizon": 60006,
+      "mass_two_resets": 30003,
+      "mass_three_resets": 20002,
+      "count_difference": 10001,
+      "rotor_steps": 0,
+      "scope": "all graphs with this switch budget and the specified reusable exit interface"
+    },
+    {
+      "switch_budget": 1000000,
+      "forbidden_common_call_horizon": 6000006,
+      "mass_two_resets": 3000003,
+      "mass_three_resets": 2000002,
+      "count_difference": 1000001,
+      "rotor_steps": 0,
+      "scope": "all graphs with this switch budget and the specified reusable exit interface"
+    }
+  ],
+  "source_sha256": {
+    "rotor_readout_obstruction.py": "451f2d4bf2141121726528463c65b74c040be2e00d85a9b60ee5405ac9f394b1",
+    "rotor_readout_audit.py": "03d3a47d28f045403cc093d9f9c37df060f66f9b51182084241b4e24a94178e5",
+    "test_rotor_readout_obstruction.py": "a55305e27ac0ee4d9ce3ba541d9e09f33405c9387f1244240db4cd73edf05228",
+    "rotor_pair.py": "0ab852cce765b657e67c1f8dd1a3e9fc897403260c0d176e64317af112827911",
+    "rotor_period.py": "92ce3b02382a90e7ae62c54a54b952fcc15f3ce79e0f03d22adbb84c43f155f8",
+    "arrival_threshold.py": "d512a8e01d7eac875fbf28cd13510f9b300bb068144863a3b271f088fa3562e3",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "No shared-occupancy update protocol or Snaperz-to-ARRIVAL reduction is supplied",
+    "Arithmetic decoding of the isolated gadget is not a rotor read operation",
+    "Exit labels, common graph, and equal input multiplicities are essential",
+    "Internal edge-use counts and input-dependent token reservoirs are outside the R bound",
+    "Canonical schedules need not satisfy the isolated-call promise",
+    "No canonical-period growth theorem or unrestricted counting lower bound follows"
+  ]
+}
