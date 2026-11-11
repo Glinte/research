@@ -124,6 +124,35 @@ an implicit method outside the covered classes could supply it.
 The ordinary-sweep joint patch-area theorem remains the other primary
 target; no period-growth assumption is needed for either route.
 
+The [hierarchical filter constructor](hierarchical-mass-filters.md)
+now gives a second controlled representation class. Each node of an
+ordered interval tree records its child masses and b boundary cells.
+Mass, prefix deficit, and b+1 input boundary cells suffice for exact
+subtree counting. The inverse sweep changes block masses through local
+boundary fluxes, so a downward context pass computes image features
+exactly. Root-seeded closure costs exp(O((b+1) log(n+1))) bit operations,
+including construction, independently of block lengths and tree depth.
+Canonical representability with b=o(n/log n) would suffice for counting;
+fixed b would give a polynomial counter. Neither promise is established.
+
+The same investigation rules out mass-only static filters much more
+broadly: at every width 16q, one noncanonical state matches canonical
+two-adjacent-interval masses at every placement. Any sound conjunction
+or random chain of these static tests accepts it. For trees built from
+balanced sixteen-cell blocks with b<=5, invariant closure contains
+exponentially many foreign states, at least 2^q. All these witnesses are
+nonerodible and fail the sixteen-zero suspension above width sixteen.
+Do not extend this result to the combined promise or to joint temporal
+features.
+
+The next constructive candidate should retain joint temporal boundary
+information, or include an erodibility restriction with a proved exact
+counting interface. Merely adding more static mass tests, tree scales,
+or random choices within that feature family cannot remove its shared
+false positive. Keep the ordinary-sweep joint patch-area target active;
+the hierarchical constructor does not yet compile section returns or
+time-correlated tree features.
+
 The [window-support constructor](window-support-constructor.md) now gives
 an asymptotic mechanism that includes construction. For consecutive-window
 tables of span w, exact symbolic image projection and monotone closure

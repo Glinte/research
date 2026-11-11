@@ -3,6 +3,22 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The new [hierarchical filter constructor](hierarchical-mass-filters.md)
+counts and closes domains defined by nested block masses and b boundary
+cells in exp(O((b+1) log(n+1))) bit operations. Fixed b gives polynomial
+cost even for blocks spanning the whole sequence and arbitrarily deep
+trees. Local inverse-sweep fluxes provide exact image projections; no
+precomputed root orbit or universal exchange table is used.
+
+There is also a new obstruction: at every width 16q, a noncanonical
+state passes every sound static test of two adjacent block masses, at
+every placement. For trees built from balanced sixteen-cell blocks,
+retaining at most five boundary cells forces at least 2^q foreign states
+after invariant closure. These witnesses are nonerodible, so the combined
+erodibility promise remains open. Nine tests and a separate audit pass;
+a b=o(n/log n) representation theorem or richer countable features are
+still needed.
+
 The new [section-transition obstruction](section-transition-rank.md)
 rules out subexponential universal exact linear/read-once tables for
 exchange E and the actual return map F=P^31 A^435 E. Every ordering or

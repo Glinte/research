@@ -275,6 +275,15 @@ A proved restricted-domain or direct projection compiler, a different
 implicit representation, or a structural patch-area theorem for A
 remains needed.
 
+The [hierarchical mass-filter constructor](hierarchical-mass-filters.md)
+provides a different controlled interface for a single inverse sweep.
+Nested interval masses and b boundary cells admit exact root-seeded
+closure in exp(O((b+1) log(n+1))) bit operations, with no block-length
+penalty. It does not yet handle joint temporal tree features. Its
+static mass-only and short-boundary classes have proved noncanonical
+blind spots, motivating time correlations or a countable erodibility
+restriction rather than further static mass tests.
+
 The [previous survival result](temporal-filter-survival.md) explains why
 joint histories are worth testing: a four-value unary word distinguishes
 a width-sixteen quiet cycle that passes every separate consecutive-triple

@@ -113,6 +113,17 @@ with the duration supplied. The witnesses have no proved erodibility or
 canonical-membership promise. Restricted-domain counting and direct
 filter projections remain open, as does the ordinary-sweep area bound.
 
+The [hierarchical alternative](hierarchical-mass-filters.md) supplies
+exact counts and inverse-image projections for nested block-mass and
+boundary-word tables. Its root-seeded closure has total bit cost
+exp(O((b+1) log(n+1))), regardless of block lengths or tree depth.
+Representability with b=o(n/log n) would therefore suffice for the two
+canonical counts. Static adjacent-mass filters already have an
+all-placement false positive at every width 16q; short-boundary aligned
+trees force exponentially many foreign states after invariant closure.
+The witnesses are nonerodible, so a countable restriction to that promise
+or richer temporal features remains a possible escape.
+
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees
 on occupancies and prefix sums. It also verifies invariance by a streaming

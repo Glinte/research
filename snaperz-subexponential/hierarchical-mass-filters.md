@@ -312,7 +312,7 @@ python hierarchical_filter_audit.py results/hierarchical-mass-filters.json
 ~~~
 
 The new constructive requirement is a canonical representation with
-sublinear boundary span, or a richer feature class with equally controlled
+b=o(n/log n), or a richer feature class with equally controlled
 image projection. Joint temporal boundary data and an efficiently
 countable erodibility restriction are possible escapes that still need
 their own construction bounds. Static block masses, even at every scale
