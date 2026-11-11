@@ -3,13 +3,24 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [deletion-code counter](deletion-code-counting.md) supplies an
+The latest [lazy deletion counter](lazy-deletion-counting.md) avoids
+materializing most unused event coordinates and implements an exact
+composition law for driven queues. At width 50 it retains only 114 stream
+nodes and 286 stream event coordinates, plus separately charged controls
+and cycle histories. It still needs 441312 auxiliary sweeps for period
+439822: three long first-deletion waits dominate the work. Splitting
+unforced balanced blocks reduces gate work, while splitting every driven
+queue creates 533486 nodes. Neither beats scalar runtime on the larger
+controls. The next target is a long-time rule for these waits, not more
+literal event-stream expansion.
+
+The preceding [deletion-code counter](deletion-code-counting.md) supplies an
 exact nonlinear coordinate update, a canonical code known without orbit
 construction, and a proved arithmetic skip for separated small prefix
 cycles. It reproduces complete periods and midpoint bits. At width 50,
 prefix macros reduce the outer counter to 32 actions, but constructing
 their required codes still takes 439920 auxiliary sweeps and stores
-438669 code states. The next bottleneck is that auxiliary evaluator;
+438669 code states. Its auxiliary evaluator motivates the lazy experiment;
 the current total cost does not beat scalar counting.
 
 The preceding [eroding-prefix invariant](eroding-prefix-invariant.md) keeps

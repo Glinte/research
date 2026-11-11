@@ -215,3 +215,16 @@ python deletion_code_audit.py results/deletion-code-counting.json
 No subexponential counter has been established. The separation theorem
 is a reusable exact rule; the measured total constructor and evaluation
 costs remain the success criterion.
+
+## 8. Lazy evaluation follow-up
+
+The [lazy counter and queue-composition audit](lazy-deletion-counting.md)
+now tests the proposed evaluator change. It substantially reduces code
+storage in the larger controls, while retaining near-period auxiliary
+work: width 50 takes 441312 literal steps, and three waits for a first
+deletion account for 98.6% of them. An exact driven-queue cascade law
+permits balanced splitting. Splitting only unforced eroders reduces
+literal gates, but splitting every driven queue expands the stream graph
+to 533486 nodes. Neither gives a runtime win over scalar counting in
+the larger controls. The next bottleneck is a proved long-time rule for
+these waits or a compressed cascade evaluation, rather than laziness alone.

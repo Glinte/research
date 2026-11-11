@@ -22,14 +22,23 @@ prefix cycles while subtracting the elapsed clock from later deletion
 times; it also supplies the terminal bits needed at the physical midpoint.
 The prefix catalogue can be polynomial by limiting its width to O(log n).
 
-The outer counter is no longer the main problem in the larger controls:
-at width 50, prefix macros cut 143344 code actions to 32, but auxiliary
-construction still takes 439920 sweeps and stores 438669 states. A larger
-prefix catalogue does not reduce this work. Investigate lazy code
-evaluation or a proved auxiliary time jump; do not infer a fast counter
-from the small number of outer actions. A canonical width-eight insertion
-already passes through a shielded nonerodible queue, so internal state
-cannot be reduced to finite erasure codes alone.
+The [lazy evaluation experiment](lazy-deletion-counting.md) is now
+implemented and audited. At width 50 it uses 114 stream nodes and 286
+stream event coordinates, in addition to its charged controls and cycle
+histories, but still takes 441312 auxiliary sweeps. Three first-deletion
+waits consume 98.6% of those sweeps. Exact lookahead and caching ablations
+do not remove this work. Laziness improves storage in these controls;
+it does not provide the required long-time rule.
+
+Driven queues satisfy Q_(y||z)=Q_z composed with Q_y for balanced Catalan
+blocks. Dynamic unforced splitting reduces gate work, but expanding all
+driven queues creates 533486 stream nodes at width 50. None of the larger
+controls beats scalar runtime. Seek an algebraic simplification of these
+cascades, or a proved first-deletion time-and-endpoint rule on the saved
+long-wait states. Do not infer a fast counter from 32 outer actions, a
+small number of requested events, or a concise one-step circuit. A
+canonical width-eight insertion passes through a shielded nonerodible
+queue, so internal state cannot be reduced to finite erasure codes alone.
 
 The user suggests looking for additional invariants and embedding states
 in a structure with simpler dynamics. Both remain viable research themes.
