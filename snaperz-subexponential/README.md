@@ -26,6 +26,15 @@ The period parameter remains exponential; no all-period acyclicity or
 subexponential canonical counting bound follows. Completed audits cover
 periods 1--20,23,24, with 21 and 22 explicitly capped.
 
+There is now a [uniform obstruction and a symbolic escape](contact-profile-obstruction.md).
+The full forward contact graph needs exponentially many explicit profiles
+already in its first row. But the period-470 prescribed-prefix problem
+admits exact family pruning: a terminal-forcing pattern rejects all mixed
+choices among 2^73-1 local histories, leaving one completion. Its graph
+now has four states and unique total width twenty. The rule is proved for
+the whole independent-choice motif family. A small representation covering
+arbitrary canonical histories is still missing.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

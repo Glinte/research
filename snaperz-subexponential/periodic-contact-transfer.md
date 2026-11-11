@@ -238,9 +238,14 @@ At its root phase the prescribed prefix is (18,0^16), so any hypothetical
 completion would indeed lie in I_16. The test independently reconstructs
 the 468-step prefix and exhausts its local completion choices.
 
-Exploratory period-470 searches with the first seventeen canonical cells
-prescribed exhausted a 300,000-node budget. No finiteness conclusion or
-infinite family follows from those partial searches. Their next useful
-improvement is temporal coaccessibility pruning, rather than extrapolating
-the completed short-period cases. The unrestricted counting goal remains
-open.
+The original period-470 search with seventeen canonical cells prescribed
+exhausted a 300,000-node budget. The
+[symbolic completion follow-up](contact-profile-obstruction.md) now
+finishes it: temporal coaccessibility exposes a true degree of 2^73-1,
+and a proved terminal-forcing rule rejects all mixed profiles together.
+The completed graph has four states and unique total width twenty.
+The same follow-up proves an exponential first-row lower bound for the
+unpruned forward contact construction at every supplied period. This
+does not apply to its symbolic family pruning, nor does the latter supply
+a general canonical-history constructor. The unrestricted counting goal
+remains open.

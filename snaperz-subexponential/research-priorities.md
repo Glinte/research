@@ -57,12 +57,35 @@ small-period cutoff alone is not the next target. Every I_16 section
 return has duration x_0+466>=467, so a family in that suspension needs
 a physical period at least 467. Prescribing the first seventeen temporal
 columns of the canonical width-eighteen orbit gives a complete two-state
-boundary graph at period 468, with only width eighteen possible. The
-period-470, seventeen-column exploratory search is capped. Next use
-temporal coaccessibility or the certified section's forced history to
-avoid enumerating dead temporal prefixes at these relevant periods.
-Neither an all-period acyclicity proof nor a successful pumpable
-erodible suspension family is established.
+boundary graph at period 468, with only width eighteen possible.
+
+The [explicit-profile lower bound](contact-profile-obstruction.md) now
+excludes using the full forward contact graph as the canonical counter.
+At every period t its first row retains at least (L_t-1)/t time-rotation
+classes, where L_t is the Lucas number. Since p_n>=n, constructing that
+graph at the canonical period already costs exp(Omega(n)). This model
+stores all locally admissible profiles; the bound does not apply to
+symbolic sets or spatial coaccessibility proved before expansion.
+
+The same work finishes the previously capped period-470 prefix search.
+After its eighteenth prescribed cell there are exactly 2^73-1 local
+continuation profiles. A uniform three-phase terminal-forcing rule proves
+every mixed low/high choice spatially dead. The entire independent-choice
+family has one accepting two-cell suffix, at every number of motifs and
+every allowed delay. Symbolic pruning therefore completes the seventeen-
+cell prescribed prefix with four graph states and unique total width
+twenty. Repeating the eighteen-cell prefix history cannot yield wider
+erodible completions either. The reference history still costs a full lap.
+
+Temporal coaccessibility is implemented with polynomial delay, but the
+exact local-degree count proves that temporal pruning alone leaves an
+astronomical row. Do not raise that frontier cap. The useful extension
+is to compile more necessary conditions for spatial completion as
+countable profile families, with a proved closure/construction bound, or
+use such rules to settle an infinite promised false-positive family.
+Neither an all-period acyclicity proof nor a successful pumpable erodible
+suspension family is established. The fixed-period machinery remains a
+structural test, not a method to obtain the unknown canonical history.
 
 The constructive priority is now the [sparse-scope graph theorem](sparse-scope-filters.md).
 Scopes may use raw cells or occupancy/prefix-mass pairs. Given tree bags
