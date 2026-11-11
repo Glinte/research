@@ -294,6 +294,35 @@ the bridge makes the tree-cut and particle descriptions interchangeable;
 new cut identities can be tested in either description without treating
 their two reversors as independent symmetries.
 
+## Constructive continuation: one-parameter six-cell return section
+
+The [six-cell section](six-cell-arithmetic-section.md) replaces a growing
+cycle catalogue with an exact induced map. After head-one normalization,
+let S contain tails with at least three coordinates <=5. A 741-box proof
+shows that every tail either belongs to one of two smaller systems,
+closes within twelve head-one returns, reaches S within eleven returns,
+or reaches one arithmetic region within five returns.
+
+In that region T^6(1,A,3,B,C)=(1,A-4,3,B+4,C), with clock M+10 and four
+terminal-one visits. One division by four computes the complete first
+entrance to S, including the final two-return exit and its clock/count.
+Thus each positive S return costs bounded binary work even when its
+ordinary clock is enormous. The implemented complete six-cell counter
+iterates O(M) such section returns, with an explicit cap.
+
+At fixed M, S is a constant number of integer intervals and singletons.
+Splitting interval coordinates modulo four gives a finite symbolic
+construction of a bounded piecewise interval-isometry map with affine
+clock and observation weights. The pointwise return and universal proof
+are implemented; the whole interval compiler and affine-weight orbit
+counter are not yet implemented or claimed as a fast complete solver.
+
+The next concrete step is the affine-weight extension of interval orbit
+counting and an actual compiler, paying for both. This is a different
+input representation from the previously excluded full-domain orders.
+It remains fixed-width; extending the section reduction as width grows
+is still necessary for the canonical objective.
+
 ## Constructive detour: complete five-cell arithmetic dynamics
 
 The [five-cell classification](five-cell-dynamics.md) now closes the

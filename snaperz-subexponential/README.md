@@ -106,6 +106,14 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [six-cell arithmetic section](six-cell-arithmetic-section.md) compresses
+unbounded passages into exact endpoints, clocks and terminal-one counts.
+A 741-box proof reduces the remaining six-cell dynamics to a section with
+one free integer at fixed mass, plus smaller systems and short cycles.
+Its counter uses O(M polylog(M)) work; a residue-refined interval map with
+affine weights is the next route to faster orbit counting. This does not
+yet yield a polynomial-in-log(M) counter or a growing-width result.
+
 The [complete five-cell classification](five-cell-dynamics.md) extends
 the arbitrary-binary-mass solver to every state of width at most five.
 A 73-box exact symbolic certificate proves that only two smaller embedded
