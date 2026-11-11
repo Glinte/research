@@ -13,7 +13,39 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: exact linear latent counting has a rank obstruction
+## Latest: a new clock primitive or input-dependent control is necessary
+
+The [total-clock theorem](return-clock-lattice.md) excludes the entire
+straight-line weighted A/P/E language for the next five- and
+seventeen-zero all-input returns. Summing a signed clock over C_m is a
+homomorphism, and every generated program has total in
+gcd(C_m,C_(m+1)-C_m) Z. At m=4 this is 14 Z, but literal physical
+return totals are 494 and 15447. Every endpoint and time is independently
+checked against the certified arithmetic-family evaluator.
+
+This permits arbitrary word length, negative exponents, nested powers,
+and shared composition circuits. It remains true under arbitrary weighted
+coordinate conjugacy, time-origin potentials, and additional zero-clock
+permutations. In the last enriched language the total-clock condition is
+also sufficient; endpoint freedom cannot repair the failed congruences.
+Even arbitrary integer-coefficient polynomial head clocks retain an even
+total at m=4, so they cannot represent the seventeen-zero return either.
+
+Stop searching for a universally correct next return by merely adding
+signed A/P/E blocks with their natural clocks. A surviving constructor
+must justify a new elapsed-time primitive, use state-dependent control,
+change the section, or prove a canonical-only restriction. An independent
+clock expression is a substantive new obligation, not a cost-free label
+to attach to an endpoint program.
+
+The audit checks R=1,...,20 at m=4. The known 1/2/3/4/8/16 seeds pass;
+R=7 also passes the necessary congruence and is not thereby certified.
+The witnesses use every reduced section input, not just the prescribed
+root orbit. Thus they do not establish a canonical counting lower bound,
+an exponential period bound, or impossibility for other sections.
+The original subexponential counting goal remains open.
+
+## Previous: exact linear latent counting has a rank obstruction
 
 The [linear-model theorem](linear-orbit-obstruction.md) works on the
 canonical root cycle itself. A model z_(t+1)=M z_t with a linear root

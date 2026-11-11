@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [linear-model obstruction](linear-orbit-obstruction.md) applies
+The latest [total-clock obstruction](return-clock-lattice.md) excludes
+every straight-line A/P/E program with its natural signed clock for the
+five- and seventeen-zero all-input return maps. It allows inverses,
+arbitrary powers, shared composition circuits, and arbitrary coordinate
+conjugacies. On C_4 every such program has total clock divisible by 14;
+literal physical returns give 494 and 15447. This is an obstruction to
+the entire weighted language, rather than the existing compiler's
+rules or a bounded program search. Input-dependent control, independently
+proved clock primitives, and canonical-only restrictions remain open.
+
+The preceding [linear-model obstruction](linear-orbit-obstruction.md) applies
 directly to the canonical cycle. An exact linear dynamics with a linear
 root-marker readout needs p_n features; a fixed-degree polynomial readout
 still cannot have subexponential explicit dimension unless direct

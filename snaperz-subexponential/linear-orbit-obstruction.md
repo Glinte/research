@@ -65,7 +65,13 @@ field, including fields whose characteristic divides p. But
 so H factors through K^d and has rank at most d. Therefore d>=p.
 No finite-precision argument or restriction on the encoder was used.
 
-This strengthens the earlier unique-marker no-merging argument.
+This rank argument was already established in the
+[temporal-transfer obstruction](temporal-transfer-obstruction.md), even
+under weaker first-return assumptions. Here it is applied to latent
+models and extended to polynomial decoders; the head-rank and binary-order
+results below are separate additions.
+
+It strengthens the earlier unique-marker no-merging argument.
 That argument required p distinguishable latent *states*, compatible
 with only O(log p) bits. This one requires p independent *linear
 features* when the marker itself is a linear readout.

@@ -5,6 +5,13 @@ arithmetic program family, together with short endpoint programs outside
 that family. It does not give a subexponential counter or an exponential
 canonical period bound.
 
+The later [total-clock obstruction](return-clock-lattice.md) rules out
+the full straight-line signed A/P/E language, without any length or
+power bound, if its natural clock must represent the five- or
+seventeen-zero return on every reduced Catalan input. This is a weighted
+all-input obstruction; the endpoint-only and canonical-only possibilities
+considered below are not excluded by that argument.
+
 **Main result.** The canonical return after removing 17 coordinates cannot
 be represented by at most one exchange, in either direction, and at most
 three arbitrary integer powers of ordinary or tail sweeps, in any order.

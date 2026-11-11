@@ -44,7 +44,8 @@ def physical_section_return(reduced, removed, max_sweeps=100000, visited=None):
     are disjoint. Budgets return an incomplete result, never a clock.
     """
     reduced = tuple(reduced)
-    if not reduced or removed < 1 or max_sweeps < 1:
+    if (not reduced or any(type(v) is not int or v < 1
+                           for v in (removed, max_sweeps))):
         raise ValueError("a state and positive section/budget are required")
     shifted = _inverse_tail(reduced, removed - 1)
     initial = (reduced[0] + removed,) + (0,) * removed + shifted[1:]
@@ -65,7 +66,8 @@ def physical_section_return(reduced, removed, max_sweeps=100000, visited=None):
                     "physical_gate_evaluations": elapsed * (width - 1),
                     "normalization_gate_evaluations": normalization_gates}
     return {"status": "sweep_limit", "input": reduced, "physical_sweeps": max_sweeps,
-            "physical_gate_evaluations": max_sweeps * (width - 1)}
+            "physical_gate_evaluations": max_sweeps * (width - 1),
+            "normalization_gate_evaluations": (removed - 1) * max(0, len(reduced) - 2)}
 
 
 def family_section_return(reduced, removed, max_steps=100000):
@@ -98,7 +100,14 @@ def section_certificate(removed, dimension, max_sweeps=100000, verify_saturation
         direct = physical_section_return(state, removed, max_sweeps, visited)
         if direct["status"] != "complete":
             return {**lattice, "removed": removed, "status": "incomplete",
-                    "completed_states": len(transitions), "failure": direct}
+                    "completed_states": len(transitions), "failure": direct,
+                    "physical_sweeps": sum(r["physical_sweeps"] for r in transitions)
+                                       + direct["physical_sweeps"],
+                    "physical_gate_evaluations": sum(r["physical_gate_evaluations"] for r in transitions)
+                                                + direct["physical_gate_evaluations"],
+                    "normalization_gate_evaluations": sum(r["normalization_gate_evaluations"] for r in transitions)
+                                                     + direct["normalization_gate_evaluations"],
+                    "family_gate_evaluations": sum(r["family_gate_evaluations"] for r in transitions)}
         reference = family_section_return(state, removed, max_steps=max_sweeps)
         assert reference["status"] == "complete"
         assert (reference["output"], reference["duration"]) == (direct["output"], direct["duration"])

@@ -1,6 +1,6 @@
 """Independent weighted permutation and physical return checks."""
 
-from math import gcd
+from math import comb, gcd
 from random import Random
 import unittest
 
@@ -28,6 +28,9 @@ class ReturnClockLatticeTests(unittest.TestCase):
             tables = Tables(dimension)
             for word in words:
                 self.assertEqual(sum(tables.table(word)[1]), word_total_clock(word, dimension))
+            power = 10**40 + 1
+            self.assertEqual(sum(tables.power(tables.atom("E"), power)[1]),
+                             power * clock_lattice(dimension)["head_sum"])
 
     def test_weighted_conjugacy_and_time_potential_cannot_change_total(self):
         tables = Tables(5)
@@ -68,6 +71,22 @@ class ReturnClockLatticeTests(unittest.TestCase):
         self.assertEqual(result["status"], "incomplete")
         self.assertNotIn("total_clock", result)
         self.assertNotIn("clock_residue", result)
+
+    def test_integer_polynomial_head_clocks_and_rational_escape(self):
+        heads = [x[0] for x in states(4)]
+        self.assertEqual([heads.count(h) for h in (1, 2, 3, 4)], [5, 5, 3, 1])
+        self.assertEqual(sum(h % 2 for h in heads), 8)
+        for degree in range(30):
+            self.assertEqual(sum(h**degree for h in heads) % 2, 0)
+        self.assertEqual(sum(h // 4 for h in heads), 1)
+        self.assertEqual(sum(comb(h - 1, 3) for h in heads), 1)
+
+    def test_width_uniform_exponent_fit_fails(self):
+        totals = [section_certificate(5, dimension)["total_clock"] for dimension in (1, 2, 3)]
+        self.assertEqual(totals, [14, 55, 167])
+        ordinary, exchanges = 3 * totals[0] - totals[1], totals[1] - 2 * totals[0]
+        self.assertEqual((ordinary, exchanges), (-13, 27))
+        self.assertEqual(5 * ordinary + 9 * exchanges, 178)
 
 
 if __name__ == "__main__":

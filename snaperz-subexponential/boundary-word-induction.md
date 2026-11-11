@@ -25,6 +25,12 @@ length and powers. Signed words escape that bound. Iterated lifts give
 arbitrary depth without removing the original residual sweep problem,
 so depth must not be used alone as a learning reward.
 
+The subsequent [total-clock theorem](return-clock-lattice.md) goes
+beyond the primitive compiler: even arbitrary signed A/P/E words cannot
+represent the weighted five- or seventeen-zero return on all inputs.
+A new independently justified clock rule or input-dependent control is
+needed for those all-domain targets, regardless of endpoint syntax.
+
 ## 1. Two boundary copies and the full tower
 
 Write A for the ordinary left-to-right sweep, P(a,z)=(a,A(z)),

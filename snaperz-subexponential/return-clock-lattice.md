@@ -202,12 +202,23 @@ The main subexponential counting question remains open.
 
 ## Verification
 
-Six focused tests verify signed clocks against explicit weighted
+Eight focused tests verify signed clocks against explicit weighted
 permutations through dimension six, including 10^40-sized binary powers;
 check coordinate conjugacy and potential cancellation; compare physical
 returns with certified seeds; verify the two complete disjoint tower
-witnesses; and ensure a capped calculation stays explicitly incomplete.
+witnesses; check the integer-polynomial extension and its rational escape;
+and ensure a capped calculation stays explicitly incomplete.
+
+The [audit](return_clock_audit.py) covers every removed width R=1,...,20
+at reduced dimension four, plus the three smaller five-zero cases.
+It rejects R=5,6,9,...,15,17,...,20 by nonzero clock residue. The known
+1/2/3/4/8/16 seeds pass. R=7 also passes this necessary test; that is not
+a weighted-word certificate. The [saved records](results/return-clock-lattice.json)
+include every input, endpoint, duration, and work count: 149819 literal
+physical sweeps, 3057972 physical gates, 10680 normalization gates, and
+908624 gates in the independent arithmetic-family checks.
 
 ```sh
 python -m unittest test_return_clock_lattice -v
+python return_clock_audit.py --output results/return-clock-lattice.json
 ```
