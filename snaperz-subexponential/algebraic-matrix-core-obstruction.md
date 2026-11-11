@@ -191,3 +191,33 @@ meet that contract in subexponential explicit matrix degree. Single-map
 canonical constructions and nonalgebraic arithmetic return rules remain
 outside the theorem. No shortened canonical return computation has
 been constructed in this attempt.
+
+## 6. Reproduction and limits of verification
+
+Run from this directory:
+
+```sh
+python -m unittest test_algebraic_matrix_core.py
+python algebraic_matrix_core_audit.py results/algebraic-matrix-core.json
+```
+
+The six tests check the symbolic factorial comparison against 43,120
+literal small comparisons, the 73/74 threshold, and a supplied 1001-digit
+degree without constructing its factorial. Width certificates reuse
+the existing sufficient alternating-containment test; failure of that
+test is reported as inconclusive, not as a smaller group or a small model.
+
+The complete audit constructs all 622 Catalan states at widths 3--7,
+with 1,244 primitive permutation entries. It checks their scaled simplex
+actions on projective points and mixed signed words. Another 180 checks
+verify representation composition on arbitrary vectors. There are 144
+symmetric-power product checks and 144 Veronese evaluation checks; a
+factored control describes feature degree 10^12+1 without expanding it.
+The infinite-order control has an explicitly supplied five-cycle whose
+scaled matrix has fifth power 32 I. Its infinite order follows
+algebraically, not from the failure of a finite search to find a return.
+
+The audit records its source hashes and the work spent building the
+small permutation tables. No canonical period is computed. These checks
+verify the arithmetic and scope controls; the all-width statement uses
+the proof above and its cited group-theoretic theorems.

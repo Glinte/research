@@ -259,6 +259,19 @@ small-domain searches, physical parity corrections, and the boundary
 cases. One-map and parameter-dependent reversals remain possible;
 this attempt gives no reduced canonical computation.
 
+The [implicit algebraic-model theorem](algebraic-matrix-core-obstruction.md)
+closes another shared-model escape. Even if a huge tensor or projective
+feature space is controlled by small complex matrices, a nonconstant
+full-domain model of both A and P requires base matrix degree at least
+c_n-1 whenever the alternating-containment hypothesis holds and c_n>=74.
+The generated matrix group may be infinite. The proof combines finite
+component lifting with the finite linear-group Jordan bound; six tests
+and a [hashed audit](results/algebraic-matrix-core.json) check arithmetic,
+sharp projective controls, and implicit symmetric powers. This is a
+matrix-degree bound, not a general counting lower bound. Close this
+shared algebraic representation branch; canonical-only transformations
+and nonalgebraic return rules remain outside it.
+
 The next [tree-cancellation test](split-return-product.md) identifies
 K=A^-1 F as a return map of two independent ordinary sweeps, where F is
 the leading-one return. First-prime splitting preserves the endpoint,

@@ -430,6 +430,24 @@ such a reduction nor an accelerated canonical computation was obtained
 in this attempt. Do not search for a more elaborate common reversor or
 enlarge its finite verification range as the next research step.
 
+The [implicit matrix-core theorem](algebraic-matrix-core-obstruction.md)
+also closes the attempt to hide the shared A/P model in high-degree
+algebraic features of small matrices. For a regular action of a complex
+linear algebraic group contained in GL_d, a nonconstant equivariant map
+on all Catalan states forces d>=c_n-1 once c_n>=74 and alternating
+containment holds. Tensor, symmetric and exterior powers, projective
+actions, arbitrary decoder complexity, and infinite-order generating
+matrices do not evade this bound. The finite encoded image is controlled
+by a finite component quotient, to which Borel--Serre and Collins apply.
+
+This is not a reason to strengthen that contract further. A-only and
+canonical-only transformations are outside the theorem, as are
+nonalgebraic arithmetic rules and arbitrary succinct large matrices.
+No shorter canonical return was obtained here. Do not make another
+representation-class obstruction or a larger small-domain audit the
+default continuation; the constructive target remains an actual return
+identity with accounted endpoint, elapsed time, and terminal parity.
+
 The [split-return calculation](split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.

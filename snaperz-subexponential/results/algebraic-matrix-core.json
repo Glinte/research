@@ -1,0 +1,161 @@
+{
+  "theorem_scope": "Shared nonconstant full-domain A/P encoding under a regular complex algebraic group action; base matrix degree at least C_n-1 when alternating containment and C_n>=74 hold.",
+  "external_theorems": [
+    "Borel--Serre Lemma 5.11 (1964)",
+    "Collins characteristic-zero Jordan bound (2007)"
+  ],
+  "factorial_comparison": {
+    "literal_factorial_comparisons": 43120,
+    "largest_literal_factorial_argument": 222,
+    "compact_degree_decimal_digits": 1001,
+    "compact_case_factorials_materialized": false
+  },
+  "width_certificates": [
+    {
+      "width": 5,
+      "catalan_states": 42,
+      "alternating_containment_certified": true,
+      "permutation_degree": 42,
+      "matrix_degree_at_least": null,
+      "status": "outside_selected_large_degree_bound",
+      "jordan_padding_degree": 72,
+      "factorials_materialized": false,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 6,
+      "catalan_states": 132,
+      "alternating_containment_certified": false,
+      "status": "sufficient_group_test_inconclusive",
+      "matrix_degree_at_least": null,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 7,
+      "catalan_states": 429,
+      "alternating_containment_certified": true,
+      "permutation_degree": 429,
+      "matrix_degree_at_least": 428,
+      "status": "certified",
+      "jordan_padding_degree": 72,
+      "factorials_materialized": false,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 11,
+      "catalan_states": 58786,
+      "alternating_containment_certified": true,
+      "permutation_degree": 58786,
+      "matrix_degree_at_least": 58785,
+      "status": "certified",
+      "jordan_padding_degree": 72,
+      "factorials_materialized": false,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 16,
+      "catalan_states": 35357670,
+      "alternating_containment_certified": false,
+      "status": "sufficient_group_test_inconclusive",
+      "matrix_degree_at_least": null,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 50,
+      "catalan_states": 1978261657756160653623774456,
+      "alternating_containment_certified": true,
+      "permutation_degree": 1978261657756160653623774456,
+      "matrix_degree_at_least": 1978261657756160653623774455,
+      "status": "certified",
+      "jordan_padding_degree": 72,
+      "factorials_materialized": false,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 69,
+      "catalan_states": 337485502510215975556783793455058624700,
+      "alternating_containment_certified": true,
+      "permutation_degree": 337485502510215975556783793455058624700,
+      "matrix_degree_at_least": 337485502510215975556783793455058624699,
+      "status": "certified",
+      "jordan_padding_degree": 72,
+      "factorials_materialized": false,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 128,
+      "catalan_states": 44718285453094622775889522153971216184032648852520635911693306722980765510,
+      "alternating_containment_certified": true,
+      "permutation_degree": 44718285453094622775889522153971216184032648852520635911693306722980765510,
+      "matrix_degree_at_least": 44718285453094622775889522153971216184032648852520635911693306722980765509,
+      "status": "certified",
+      "jordan_padding_degree": 72,
+      "factorials_materialized": false,
+      "canonical_period_computed": false
+    },
+    {
+      "width": 512,
+      "catalan_states": 8735388990446336861645545517507472085799820388046270944280873098254919506065184492770144522559286667341460885026546984021457118269739759958479286517790674585714767741726261407456450946200956255414870413460486861822417888981969009626728274722326798172548612952268321179985759259811556339598184725061547590,
+      "alternating_containment_certified": true,
+      "permutation_degree": 8735388990446336861645545517507472085799820388046270944280873098254919506065184492770144522559286667341460885026546984021457118269739759958479286517790674585714767741726261407456450946200956255414870413460486861822417888981969009626728274722326798172548612952268321179985759259811556339598184725061547590,
+      "matrix_degree_at_least": 8735388990446336861645545517507472085799820388046270944280873098254919506065184492770144522559286667341460885026546984021457118269739759958479286517790674585714767741726261407456450946200956255414870413460486861822417888981969009626728274722326798172548612952268321179985759259811556339598184725061547589,
+      "status": "certified",
+      "jordan_padding_degree": 72,
+      "factorials_materialized": false,
+      "canonical_period_computed": false
+    }
+  ],
+  "simplex_representations": {
+    "maximum_width": 7,
+    "catalan_states_constructed": 622,
+    "primitive_table_entries_constructed": 1244,
+    "primitive_table_gate_calls": 6286,
+    "scaled_projective_endpoint_checks": 1244,
+    "signed_word_checks": 622,
+    "arbitrary_vector_composition_checks": 180,
+    "supplied_five_cycle_scalar_power": 32,
+    "canonical_periods_computed": 0
+  },
+  "symmetric_representations": {
+    "matrix_product_checks": 144,
+    "veronese_evaluation_checks": 144,
+    "three_point_permutation_checks": 24,
+    "huge_implicit_control": {
+      "matrix_degree": 2,
+      "symmetric_feature_dimension": 1000000000002,
+      "tensor_feature_dimension": {
+        "base": 2,
+        "exponent": 1000000000001
+      },
+      "encoded_points": 3,
+      "group": "S_3",
+      "veronese_images": "first basis vector; last basis vector; all coordinates -1",
+      "feature_coordinates_materialized": 0,
+      "supplied_feature_degree": 1000000000001,
+      "canonical_period_computed": false
+    }
+  },
+  "nonperiodic_escape": {
+    "checks": 6,
+    "period_is_supplied": true,
+    "finite_latent_orbit": false,
+    "snaperz_period_discovered": false
+  },
+  "source_sha256": {
+    "algebraic_matrix_core.py": "3fbc101ab4db818044dea732e5b0eea8088b2efaf95e4f06b290ae4c53de1f6d",
+    "algebraic_matrix_core_audit.py": "9416912d6f197b7ed3e30e5f712af8f6ffaa4cbb08726785bba57386df43b318",
+    "test_algebraic_matrix_core.py": "1fde926e2534c90b2fb1b7b88327ce6b16fccc6c921a86e01de88e51931f0e39",
+    "algebraic-matrix-core-obstruction.md": "1fde6ca2787f3c8af74ba2749d9e08ee9ca6681cc6812997e780233d3d3dce70",
+    "common_reversal.py": "e0d84c6d2cd7c90def90e2a50cc599eb18c8a2a5739b7fb18949c3aa67dbe5bf",
+    "sweep_tail_group.py": "a2392efa1c924fd6fc80b62c1776b34b86f8104fe1fb54abbc2253638939d82b",
+    "gate_group.py": "ef21ae1f4a9f0826b1469126ab96332e7ebac7d2d8c6b6b0a871a791a8cd4c90",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "Finite audits do not prove either external theorem or the all-width group theorem.",
+    "Inconclusive sufficient group tests produce no claimed bound.",
+    "A-only, canonical-only, nonalgebraic and nonperiodic latent models remain outside the contract.",
+    "This is a matrix-degree obstruction, not a lower bound for arbitrary succinct matrices or canonical counting.",
+    "No accelerated return computation or canonical period is constructed."
+  ]
+}
