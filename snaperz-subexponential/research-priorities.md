@@ -250,15 +250,45 @@ M=o(n) have log L=O(M), while interval-only programs need p_n-1 cuts.
 Do not pursue either small common clocks or purely interval-based fitting
 as a new asymptotic escape. This is separate from the earlier
 [single-floor theorem](modular-clock-obstruction.md), which excludes one
-floor per coordinate per chart even with large moduli. Multi-clock
-decoders with large common period and small local dependency remain open.
+floor per coordinate per chart even with large moduli.
 
-The verifier gap is closed for this interface. The next substantive
-research step must construct a canonical family directly from n with
-g=exp(o(n)) and k=o(n), or prove a further representation obstruction;
-the proposed duration T must be included in the construction cost.
-More generic checker infrastructure, a larger finite audit, or compression
-after a full reference lap does not establish that missing constructor.
+The [sparse-pulse mass theorem](sparse-pulse-mass-obstruction.md) now
+closes the large-clock escape within the full single-residue interface.
+For q time cuts and at most k pulses per coordinate on each interval,
+log p_n <= log(q+1)+O(log n+sqrt(n k log(2+n/k))). The proof replaces
+large-modulus predicates by their default false values. Small clocks have
+period exp(O(B)); the large clocks affect few coordinate/time pairs. Total
+mass bounds the number of rows near each periodic reference vector by
+sum_(j<=d) binomial(n,j) binomial(n+j,j). Optimizing B gives the theorem.
+No independence assumptions, decoder-size bounds, or exponential-period
+growth assumption are used.
+
+For g=exp(o(n)) and the checker's k=o(n), q is subexponential and the
+theorem gives p_n=exp(o(n)) already. Merely increasing the clock moduli
+cannot repair this route as an asymptotic speedup over a long lap. Along
+any lengths with log p_n=Omega(n), a subexponential-cut description needs
+k=Omega(n). This concerns the current full truth-pattern enumeration
+regime; it does not prove all verification algorithms must pay 2^k.
+
+The exact mass-capacity filter rejects huge-clock examples passed by the
+previous lcm-only filter. It preserves injective Catalan clock-product
+state words and the small actual canonical controls. Five new tests bring
+the related total to 75. These are representation and filter audits, not
+new canonical period values. The dense binary-clock example has 2^(n/2)
+distinct Catalan rows with one modular interval predicate per coordinate,
+so the sparse-pulse theorem must not be extended to dense tests at unit
+cost. Those rows are not asserted to follow the Snaperz dynamics.
+
+There are now two honest directions for this branch. An existence proof
+for canonical sparse-pulse descriptions with q=exp(o(n)), k=o(n) would
+prove the desired period bound and make literal simulation subexponential;
+efficient synthesis of those descriptions would not be needed. Alternatively,
+move to a genuinely richer representation: dense clock predicates, larger
+pulse sets with a justified structured verifier, weighted return programs,
+or scalar aggregate formulas. A section-state bound does not bound the
+sum of return gaps. Require an actual canonical construction or a new
+scope-correct theorem; more generic checker infrastructure or larger
+reference-orbit fits are not the missing result.
 
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an

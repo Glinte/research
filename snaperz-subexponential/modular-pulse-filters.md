@@ -127,6 +127,13 @@ subexponential counter. The parameter is the modular dependency of
 each local obligation, not the union of all pulses in the certificate.
 Enumerating every global truth mask would unnecessarily lose this bound.
 
+The later [mass theorem](sparse-pulse-mass-obstruction.md) proves that
+the same small-description, sublinear-dependency regime already forces
+p_n=exp(o(n)), even when the moduli are unbounded. Thus an existence
+theorem for such descriptions would suffice for subexponential literal
+counting; finding them efficiently would no longer be required. No such
+canonical existence theorem has been established.
+
 Neither this representation theorem for true canonical histories nor
 the required constructor is known. General modular interval tests such
 as t mod m < r are not covered by the simple CRT intersection engine;
@@ -188,9 +195,12 @@ tests cover every supplied coordinate/pre-gate word, interval and residue
 shifts, cyclic closure, repeated laps, malformed DAGs, the clock bound, and
 budget controls. The related suite has 70 passing tests.
 
-The remaining research target is **construction**, with the candidate T
-included in its cost. The [clock obstruction](interval-clock-obstruction.md)
-shows that a subexponential common period cannot improve the complexity
-class of direct simulation. Large clocks with small local dependencies
-remain possible in this interface; neither their canonical representation
-nor an efficient constructor has been proved.
+The [clock obstruction](interval-clock-obstruction.md) initially excluded
+small common periods. The [mass-sensitive extension](sparse-pulse-mass-obstruction.md)
+now closes the large-clock escape for sublinear single-residue dependency:
+log p_n <= log(q+1)+O(log n+sqrt(n k log(2+n/k))). Consequently small
+sparse-pulse descriptions cannot change the subexponential classification
+of literal simulation. Proving they exist would instead establish the
+needed period upper bound directly. Dense residue predicates, larger
+pulse sets with a different verification algorithm, weighted return maps,
+and direct scalar methods remain outside this conclusion.

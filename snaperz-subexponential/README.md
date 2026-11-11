@@ -120,8 +120,20 @@ common modular period L, any primitive lap has p_n<=(q+1)L. Interval-only
 programs need p_n-1 cuts. A subexponential common period, including clocks
 bounded by o(n), cannot improve the asymptotic classification of direct
 simulation with subexponential description size. Large common periods
-with small local dependencies remain open. A polynomial-time version of
-the bound finds repeated-state witnesses before full gate verification.
+were left open by that bound. A polynomial-time version finds
+repeated-state witnesses before full gate verification.
+
+The [sparse-pulse mass theorem](sparse-pulse-mass-obstruction.md) now
+covers arbitrarily large clocks as well. With q time cuts and at most k
+single-residue pulses per coordinate per interval,
+log p_n <= log(q+1)+O(log n+sqrt(n k log(2+n/k))). Thus q=exp(o(n)) and
+k=o(n) already imply a subexponential canonical period. Large sparse
+clocks cannot bypass a long lap in this representation. An existence
+proof for such descriptions would now suffice for subexponential literal
+counting, without an efficient description constructor; that existence
+result remains missing. Dense modular predicates and weighted return
+descriptions are outside the theorem. An exact mass-capacity filter and
+positive/negative audits accompany the proof; 75 related tests pass.
 
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite

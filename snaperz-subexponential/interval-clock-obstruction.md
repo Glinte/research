@@ -70,9 +70,12 @@ of the periodic values does not change the argument.
 
 This bound is distinct from the local verification parameter k. Many
 different clocks may be spread among the coordinates while each gate
-depends on only a few. Large global L and small local k remain compatible
-with the exact verifier's sufficient bound. A large L alone does not
-provide a small representation or an efficient constructor.
+depends on only a few. This common-period argument alone allows large
+global L and small local k. The later
+[sparse-pulse mass theorem](sparse-pulse-mass-obstruction.md) shows that
+the single-residue interface still has subexponential p_n when q is
+subexponential and k=o(n), even with unbounded moduli. That stronger result
+does not extend to all of the dense residue tests covered by this note.
 
 The argument also covers modular interval tests, even though the current
 CRT counting engine only supports single-residue pulses. It does not cover
@@ -94,7 +97,8 @@ a deterministic rejection of a claimed primitive lap. With this early
 filter explicitly disabled, the full local-equation checker independently
 locates the incorrect transition at time n-1.
 
-The bound does not exclude all arithmetic certificates, nor prove anything
-about the growth of the true canonical period. The remaining target is a
-small constructible certificate with sufficiently expressive clocks and
-small local verification dependencies.
+Neither bound excludes all arithmetic certificates or establishes the
+growth of the true canonical period. Within the sparse-pulse interface,
+a small-description existence theorem would now prove a short-period
+bound directly. Denser clock predicates and other representations need
+their own construction and verification arguments.
