@@ -129,3 +129,45 @@ have smaller width; same-width loops advance a positive physical clock.
 This removes literal code extraction as a required leaf operation.
 It does not bound the number of jumps, the cache, or the cost of all
 compositions. Those are the next experimental and complexity questions.
+
+## 6. A Catalan-monoid connection and the surviving core map
+
+Let 0=k_0<...<k_b=n be the balanced-prefix lengths of x, and let an
+ordinary loop at x have marker map m. Every one-step marker map preserves
+order: k<l implies k-1[e_k]<=l-1[e_l]. Composition preserves this property.
+The loop also satisfies m(k)<=k and maps the same balanced-prefix chain
+into itself. After indexing that chain by 0,...,b, it is an element of
+the classical Catalan monoid of order-preserving, order-decreasing maps.
+This identifies the marker transformation; it does not identify the
+ordinary sweep with a Catalan-monoid element or assert that all elements
+of that monoid occur as Snaperz loop profiles.
+
+The fixed points have an intrinsic meaning:
+
+    m(k)=k  iff  x[:k] is shielded,
+
+with k=0 included as the empty shield. No marker deletion over the loop
+means that the prefix evolves independently, returns to itself, and has
+terminal zero throughout. The converse follows from shielding.
+
+After at most b iterations every marker is fixed. Order preservation
+then gives the more explicit stabilization formula
+
+    m^b(k) = max {c<=k : c is a shielded balanced-prefix length}.       (2)
+
+Indeed the right side is a fixed lower bound for all iterates; a stabilized
+iterate is itself fixed and cannot exceed that greatest fixed point.
+Thus one paid loop profile determines the eventual erasure-core lengths
+of all initially balanced prefixes. This gives an elementary explanation
+for the absence of nontrivial cycles in the marker dynamics even when
+the ordinary state dynamics has a long period.
+
+The abstract monoid and its relation to Hecke--Kiselman monoids are
+standard; see Ganyushkin and Mazorchuk,
+[On Kiselman quotients of 0-Hecke monoids](https://arxiv.org/abs/1006.0316),
+International Electronic Journal of Algebra 10 (2011), 174--191.
+The Snaperz marker interpretation and (2) are proved here. The earlier
+`round42.md` used the same order-decreasing stabilization principle for
+linear parts of a guarded affine reset word. That was a different object:
+the present map concerns actual balanced-prefix erasure over an ordinary
+state loop, and identifies its fixed points with silent prefixes.

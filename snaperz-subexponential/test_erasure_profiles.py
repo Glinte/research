@@ -123,6 +123,29 @@ class ErasureProfilesTests(unittest.TestCase):
         self.assertEqual(count_with_profiles(1)['pulses'], 1)
         self.assertEqual(count_with_profiles(1)['epsilon'], 0)
 
+    def test_loop_monoid_and_core_stabilization(self):
+        engine = ProfileEngine()
+        for n in range(1, 8):
+            for source in states(n):
+                current, period = list(source), 0
+                while True:
+                    _advance(current)
+                    period += 1
+                    if tuple(current) == source:
+                        break
+                loop = engine.power(source, period)
+                labels = sorted(loop.events)
+                image = [k - len(loop.events[k]) for k in labels]
+                self.assertEqual(image, sorted(image))
+                self.assertTrue(all(m <= k for k, m in zip(labels, image)))
+                fixed = [k for k, m in zip(labels, image) if k == m]
+                stable = engine.repeat(loop, len(labels) - 1)
+                for k in labels:
+                    expected = max(c for c in fixed if c <= k)
+                    self.assertEqual(k - len(stable.events[k]), expected)
+                    self.assertEqual(expected, len(reference_code(source[:k])[1]))
+                    self.assertEqual(k in fixed, not reference_code(source[:k])[0])
+
     def test_caps_do_not_supply_completed_answers(self):
         for options, status in (({'sweep_cap': 0}, 'sweep_cap'),
                                 ({'operation_cap': 0}, 'operation_cap'),
