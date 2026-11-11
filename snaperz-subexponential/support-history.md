@@ -33,6 +33,15 @@ for individual cells, another serialization order, and approximate
 models are outside this bound. The theorem concerns exact compilation
 of the complete mask trajectory, not all counting algorithms.
 
+The [annotated-circuit extension](annotated-circuit-obstruction.md) applies
+this separation to a partial prefix description: a circuit carrying
+prefix masks, coupled to w remaining suffix cells, yields a full-mask
+grammar with at most g_cat C_(w+1)^2 concatenations. It therefore gives
+a single-horizon obstruction even for nondeterministic positive families.
+That follow-up also supplies an explicit example where separate coordinate
+grammars have polynomial total size and their joint-mask grammar requires
+exponential size; those formats must remain distinguished.
+
 ## 1. Differences move along nonmerging characteristics
 
 Let s_i=[x_i>0]. The [local inverse formula](physical-power-rank.md) is

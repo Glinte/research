@@ -66,6 +66,17 @@ the existing transfer-rank bound. The remaining target is a proved small
 circuit constructor for the single horizon C_n, with every intermediate
 construction cost charged.
 
+The [support-annotation obstruction](annotated-circuit-obstruction.md)
+also constrains circuits for that single horizon. If every real terminal
+records the prefix support mask, a suffix-state product extracts a grammar
+for the complete canonical mask lap. Support-history separation forces
+p_n <= (2n-5)(g_cat C_(w+1)^2+1). Thus small annotated circuits with w=o(n)
+cannot improve the subexponential classification of literal simulation.
+Boundary-only circuits with a symbolic validity proof remain open.
+Separate coordinate grammars also escape this theorem, but their joint
+mask word can require exponentially more grammar rules; efficient local
+compatibility checking needs its own argument.
+
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
 minimum bag-size lower bounds of eight at n=48 on the full domain and

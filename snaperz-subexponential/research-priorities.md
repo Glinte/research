@@ -145,16 +145,46 @@ repair. The surviving target is a circuit constructed for the single
 horizon C_n, or a richer arithmetic construction, without flattening it
 into a small one-step automaton.
 
+The [support-annotated circuit theorem](annotated-circuit-obstruction.md)
+now limits that single-horizon escape too. If the real terminals carry
+the k-cell prefix's exact zero/nonzero mask, a Boolean suffix-state product
+extracts the full canonical support word with at most g_cat C_(w+1)^2
+concatenations. The existing support-history separation then gives
+p_n<=(2n-5)(g_cat C_(w+1)^2+1). This allows arbitrary sharing, depth, and
+positive choice families, including ambiguous derivations; it does not
+require a uniform transfer. Hence subexponential annotated size and w=o(n)
+would already make literal simulation subexponential. Exact per-terminal
+prefix-entry context enumeration has the simpler bound E C_(w+1)>=p_n.
+Do not treat adding explicit masks or memoized exact entry states as a
+free certificate for a compact boundary circuit.
+
+The extraction implementation matches full reference mask laps in eight
+cases. At width twenty the constructed circuit grows from 84 bare nodes
+to 845 annotated nodes, and the extracted lap has 470 frames. These are
+constructed sizes, not optimal-grammar lower bounds; the theorem is the
+all-n argument. Five new tests bring the focused total to 48, all passing.
+The stopped-return audit was refreshed after adding annotation support.
+
+Separate coordinate grammars remain outside the theorem. An explicit
+root-concatenation sequence at width 2r has O(r^2) shared coordinate rules
+but needs at least 2^r-1 joint-mask concatenations. At r=64 the input has
+2210 rules. The states are Catalan and erodible, but the sequence is not
+an ordinary sweep trajectory. This is a format separation, not a fast
+Snaperz constructor. A useful coordinate route must prove efficient local
+gate compatibility and construction, rather than assuming cheap merging.
+
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an
 astronomical row. Do not raise that frontier cap or treat a larger fixed
 lookahead as a general repair. Evaluating a supplied compressed family
 against a small suffix is now implemented and proved. The missing step
-is constructing small verified stopped prefix circuits and preserving
-their promises while eliminating columns. Require w=o(n) and
-subexponential total circuit construction; the one-contraction theorem
-now supplies the complete readout. Compression after a full reference
-lap does not meet this target. Alternatively, use
+is constructing small stopped boundary circuits with a validity proof
+that does not expand their joint support masks or enumerate exact entry
+states. Parameterized arithmetic proofs or separately compressed
+coordinates need explicit construction and compatibility bounds. Require
+w=o(n) and subexponential total work; the one-contraction theorem supplies
+the complete readout. Compression after a full reference lap does not
+meet this target. Alternatively, use
 constraints with growing spatial scope and prove a bound on construction
 and counts.
 Neither an all-period acyclicity proof nor a successful pumpable erodible

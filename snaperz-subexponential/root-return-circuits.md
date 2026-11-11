@@ -192,6 +192,15 @@ or a richer arithmetic construction, with all prefix promises proved.
 The one-contraction theorem closes the period-readout gap; it does not
 provide that missing small constructor or settle the original problem.
 
+The later [support-annotation theorem](annotated-circuit-obstruction.md)
+restricts this remaining circuit interface. If every real terminal also
+records the prefix support mask, extraction through the suffix automaton
+forces p_n<=(2n-5)(g_cat C_(w+1)^2+1). This applies even at one chosen
+horizon, without a uniform automaton. A bare boundary circuit is not
+covered automatically: its validity proof must avoid an inexpensive
+explicit mask refinement or exact entry-context enumeration if it is
+to give an asymptotic improvement.
+
 ## 6. Implementation and independent verification
 
 The [implementation](root_return_circuits.py) constructs and trims the
