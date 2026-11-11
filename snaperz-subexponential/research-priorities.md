@@ -485,6 +485,27 @@ and independently replayed. Close fixed word automorphisms here; do not
 continue with tighter matrix-order bounds or a different fixed alphabet.
 Parameterized return transformations remain outside these results.
 
+The [endomorphism follow-up](word-endomorphism-periods.md) includes fixed
+noninvertible substitutions on actual words. For a word of period p,
+Fix(alpha^p) has rank at most the ambient free rank, and alpha restricts
+to an order-p automorphism. Its action on that subgroup's integral
+homology is faithful. Thus the earlier exact cyclotomic degree mu(p)
+also bounds the alphabet rank, without a linear decoder. The width-50
+and width-69 requirements are 219,910 and 3,538. The finite-action
+extension uses a minimum-rank retract and a family fixed subgroup,
+strengthening the shared full-domain bound to C_n-1 under the existing
+alternating-containment and C_n>=74 hypotheses.
+
+This does not treat conjugacy classes, nonperiodic latent words, or
+state-dependent substitution programs. It reuses the old cyclotomic
+envelope: rank d with d log(d+1)=o(n^2) would imply subexponential direct
+simulation, but no such embedding is constructed. Six tests and a
+hashed audit cover erasing substitutions and arithmetic, reusing the
+already charged large periods. No interaction rule shortens the
+width-42 computation. Close noninvertible fixed-word variants too;
+neither another alphabet optimization nor a larger supplied-period
+audit is a constructive continuation.
+
 The [split-return calculation](split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.

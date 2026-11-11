@@ -1,0 +1,624 @@
+{
+  "cyclotomic_controls": {
+    "supplied_periods": 256,
+    "divisor_dp_candidates": 10186,
+    "independent_rank_comparisons": 256,
+    "previous_linear_formula_comparisons": 256,
+    "envelope_checks": 256,
+    "canonical_orbit_sweeps": 0
+  },
+  "word_controls": {
+    "letter_maps": 25,
+    "initial_words": 161,
+    "word_map_pairs": 4025,
+    "literal_substitutions": 9673,
+    "initially_periodic_histogram": {
+      "1": 249,
+      "2": 832,
+      "4": 320
+    },
+    "transient_pairs": 2624,
+    "erasing_cyclic_models": [
+      {
+        "period": 2,
+        "ambient_rank": 2,
+        "periodic_free_factor_rank": 1,
+        "necessary_rank": 1,
+        "erased_generator": 2
+      },
+      {
+        "period": 3,
+        "ambient_rank": 3,
+        "periodic_free_factor_rank": 2,
+        "necessary_rank": 2,
+        "erased_generator": 3
+      },
+      {
+        "period": 4,
+        "ambient_rank": 4,
+        "periodic_free_factor_rank": 3,
+        "necessary_rank": 2,
+        "erased_generator": 4
+      },
+      {
+        "period": 5,
+        "ambient_rank": 5,
+        "periodic_free_factor_rank": 4,
+        "necessary_rank": 4,
+        "erased_generator": 5
+      },
+      {
+        "period": 6,
+        "ambient_rank": 6,
+        "periodic_free_factor_rank": 5,
+        "necessary_rank": 2,
+        "erased_generator": 6
+      },
+      {
+        "period": 7,
+        "ambient_rank": 7,
+        "periodic_free_factor_rank": 6,
+        "necessary_rank": 6,
+        "erased_generator": 7
+      },
+      {
+        "period": 8,
+        "ambient_rank": 8,
+        "periodic_free_factor_rank": 7,
+        "necessary_rank": 4,
+        "erased_generator": 8
+      },
+      {
+        "period": 9,
+        "ambient_rank": 9,
+        "periodic_free_factor_rank": 8,
+        "necessary_rank": 6,
+        "erased_generator": 9
+      },
+      {
+        "period": 10,
+        "ambient_rank": 10,
+        "periodic_free_factor_rank": 9,
+        "necessary_rank": 4,
+        "erased_generator": 10
+      },
+      {
+        "period": 11,
+        "ambient_rank": 11,
+        "periodic_free_factor_rank": 10,
+        "necessary_rank": 10,
+        "erased_generator": 11
+      },
+      {
+        "period": 12,
+        "ambient_rank": 12,
+        "periodic_free_factor_rank": 11,
+        "necessary_rank": 4,
+        "erased_generator": 12
+      },
+      {
+        "period": 13,
+        "ambient_rank": 13,
+        "periodic_free_factor_rank": 12,
+        "necessary_rank": 12,
+        "erased_generator": 13
+      },
+      {
+        "period": 14,
+        "ambient_rank": 14,
+        "periodic_free_factor_rank": 13,
+        "necessary_rank": 6,
+        "erased_generator": 14
+      },
+      {
+        "period": 15,
+        "ambient_rank": 15,
+        "periodic_free_factor_rank": 14,
+        "necessary_rank": 6,
+        "erased_generator": 15
+      }
+    ],
+    "cyclic_model_substitutions": 119,
+    "shared_models": [
+      {
+        "width": 3,
+        "states": 5,
+        "ambient_rank": 6,
+        "tables_materialized": true,
+        "substitutions_are_noninjective": true
+      },
+      {
+        "width": 4,
+        "states": 14,
+        "ambient_rank": 15,
+        "tables_materialized": true,
+        "substitutions_are_noninjective": true
+      },
+      {
+        "width": 5,
+        "states": 42,
+        "ambient_rank": 43,
+        "tables_materialized": true,
+        "substitutions_are_noninjective": true
+      }
+    ],
+    "shared_generator_checks": 122,
+    "shared_construction_and_verification_gates": 758
+  },
+  "scope_controls": {
+    "nonperiodic_erasing_model_steps": 33,
+    "supplied_decoder_period": 1000000000000000000000000000000000000000000000000000000000007,
+    "decoder_finds_snaperz_period": false,
+    "composite_word_period": 15,
+    "composite_word_rank": 8,
+    "composite_required_matrix_rank": 6,
+    "giant_input_period_bits": 1025,
+    "giant_bound_materialized": false,
+    "giant_certificate_trial_divisions": 1025
+  },
+  "known_period_controls": {
+    "previous_audit": "free-word-period-obstruction.json",
+    "previous_audit_sha256": "4f514247dd999b48f475562a415ba85d1e73968ce1751114cd37319fac030502",
+    "previous_source_hashes_verified": 7,
+    "canonical_records": [
+      {
+        "width": 3,
+        "supplied_period": 5,
+        "previously_charged_literal_sweeps": 5,
+        "previously_charged_literal_gates": 10,
+        "new_literal_sweeps": 0,
+        "rank_certificate": {
+          "period": 5,
+          "period_is_supplied": true,
+          "prime_factorization": [
+            [
+              5,
+              1
+            ]
+          ],
+          "prime_power_requirements": [
+            {
+              "prime": 5,
+              "exponent": 1,
+              "prime_power": 5,
+              "totient": 4
+            }
+          ],
+          "least_rational_matrix_dimension": 4,
+          "actual_word_rank_at_least": 4,
+          "minimizing_cyclotomic_blocks": [
+            {
+              "order": 5,
+              "degree": 4
+            }
+          ],
+          "factorization_work": {
+            "trial_divisions": 1,
+            "modular_powers": 0,
+            "subset_lcms": 0,
+            "partition_candidates": 0
+          },
+          "factorization_budget": 1000000,
+          "assembled_blocks": 1,
+          "work_units_are_bit_operations": false,
+          "envelope_at_minimum_rank": {
+            "rank": 4,
+            "split_threshold": 5,
+            "logarithm_ceiling": 4,
+            "large_prime_powers_at_most": 1,
+            "log2_period_at_most": 19,
+            "period_bound_materialized": false
+          },
+          "canonical_orbit_sweeps": 0,
+          "free_group_realization_constructed": false,
+          "applies_to_conjugacy_classes": false
+        }
+      },
+      {
+        "width": 4,
+        "supplied_period": 6,
+        "previously_charged_literal_sweeps": 6,
+        "previously_charged_literal_gates": 18,
+        "new_literal_sweeps": 0,
+        "rank_certificate": {
+          "period": 6,
+          "period_is_supplied": true,
+          "prime_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "prime_power_requirements": [
+            {
+              "prime": 2,
+              "exponent": 1,
+              "prime_power": 2,
+              "totient": 1
+            },
+            {
+              "prime": 3,
+              "exponent": 1,
+              "prime_power": 3,
+              "totient": 2
+            }
+          ],
+          "least_rational_matrix_dimension": 2,
+          "actual_word_rank_at_least": 2,
+          "minimizing_cyclotomic_blocks": [
+            {
+              "order": 6,
+              "degree": 2
+            }
+          ],
+          "factorization_work": {
+            "trial_divisions": 2,
+            "modular_powers": 0,
+            "subset_lcms": 0,
+            "partition_candidates": 0
+          },
+          "factorization_budget": 1000000,
+          "assembled_blocks": 1,
+          "work_units_are_bit_operations": false,
+          "envelope_at_minimum_rank": {
+            "rank": 2,
+            "split_threshold": 3,
+            "logarithm_ceiling": 3,
+            "large_prime_powers_at_most": 1,
+            "log2_period_at_most": 12,
+            "period_bound_materialized": false
+          },
+          "canonical_orbit_sweeps": 0,
+          "free_group_realization_constructed": false,
+          "applies_to_conjugacy_classes": false
+        }
+      },
+      {
+        "width": 16,
+        "supplied_period": 466,
+        "previously_charged_literal_sweeps": 466,
+        "previously_charged_literal_gates": 6990,
+        "new_literal_sweeps": 0,
+        "rank_certificate": {
+          "period": 466,
+          "period_is_supplied": true,
+          "prime_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              233,
+              1
+            ]
+          ],
+          "prime_power_requirements": [
+            {
+              "prime": 2,
+              "exponent": 1,
+              "prime_power": 2,
+              "totient": 1
+            },
+            {
+              "prime": 233,
+              "exponent": 1,
+              "prime_power": 233,
+              "totient": 232
+            }
+          ],
+          "least_rational_matrix_dimension": 232,
+          "actual_word_rank_at_least": 232,
+          "minimizing_cyclotomic_blocks": [
+            {
+              "order": 466,
+              "degree": 232
+            }
+          ],
+          "factorization_work": {
+            "trial_divisions": 9,
+            "modular_powers": 0,
+            "subset_lcms": 0,
+            "partition_candidates": 0
+          },
+          "factorization_budget": 1000000,
+          "assembled_blocks": 1,
+          "work_units_are_bit_operations": false,
+          "envelope_at_minimum_rank": {
+            "rank": 232,
+            "split_threshold": 46,
+            "logarithm_ceiling": 9,
+            "large_prime_powers_at_most": 9,
+            "log2_period_at_most": 219,
+            "period_bound_materialized": false
+          },
+          "canonical_orbit_sweeps": 0,
+          "free_group_realization_constructed": false,
+          "applies_to_conjugacy_classes": false
+        }
+      },
+      {
+        "width": 35,
+        "supplied_period": 201661,
+        "previously_charged_literal_sweeps": 201661,
+        "previously_charged_literal_gates": 6856474,
+        "new_literal_sweeps": 0,
+        "rank_certificate": {
+          "period": 201661,
+          "period_is_supplied": true,
+          "prime_factorization": [
+            [
+              201661,
+              1
+            ]
+          ],
+          "prime_power_requirements": [
+            {
+              "prime": 201661,
+              "exponent": 1,
+              "prime_power": 201661,
+              "totient": 201660
+            }
+          ],
+          "least_rational_matrix_dimension": 201660,
+          "actual_word_rank_at_least": 201660,
+          "minimizing_cyclotomic_blocks": [
+            {
+              "order": 201661,
+              "degree": 201660
+            }
+          ],
+          "factorization_work": {
+            "trial_divisions": 225,
+            "modular_powers": 0,
+            "subset_lcms": 0,
+            "partition_candidates": 0
+          },
+          "factorization_budget": 1000000,
+          "assembled_blocks": 1,
+          "work_units_are_bit_operations": false,
+          "envelope_at_minimum_rank": {
+            "rank": 201660,
+            "split_threshold": 1958,
+            "logarithm_ceiling": 19,
+            "large_prime_powers_at_most": 205,
+            "log2_period_at_most": 9769,
+            "period_bound_materialized": false
+          },
+          "canonical_orbit_sweeps": 0,
+          "free_group_realization_constructed": false,
+          "applies_to_conjugacy_classes": false
+        }
+      },
+      {
+        "width": 50,
+        "supplied_period": 439822,
+        "previously_charged_literal_sweeps": 439822,
+        "previously_charged_literal_gates": 21551278,
+        "new_literal_sweeps": 0,
+        "rank_certificate": {
+          "period": 439822,
+          "period_is_supplied": true,
+          "prime_factorization": [
+            [
+              2,
+              1
+            ],
+            [
+              219911,
+              1
+            ]
+          ],
+          "prime_power_requirements": [
+            {
+              "prime": 2,
+              "exponent": 1,
+              "prime_power": 2,
+              "totient": 1
+            },
+            {
+              "prime": 219911,
+              "exponent": 1,
+              "prime_power": 219911,
+              "totient": 219910
+            }
+          ],
+          "least_rational_matrix_dimension": 219910,
+          "actual_word_rank_at_least": 219910,
+          "minimizing_cyclotomic_blocks": [
+            {
+              "order": 439822,
+              "degree": 219910
+            }
+          ],
+          "factorization_work": {
+            "trial_divisions": 235,
+            "modular_powers": 0,
+            "subset_lcms": 0,
+            "partition_candidates": 0
+          },
+          "factorization_budget": 1000000,
+          "assembled_blocks": 1,
+          "work_units_are_bit_operations": false,
+          "envelope_at_minimum_rank": {
+            "rank": 219910,
+            "split_threshold": 2045,
+            "logarithm_ceiling": 19,
+            "large_prime_powers_at_most": 214,
+            "log2_period_at_most": 10201,
+            "period_bound_materialized": false
+          },
+          "canonical_orbit_sweeps": 0,
+          "free_group_realization_constructed": false,
+          "applies_to_conjugacy_classes": false
+        }
+      },
+      {
+        "width": 69,
+        "supplied_period": 1125011,
+        "previously_charged_literal_sweeps": 1125011,
+        "previously_charged_literal_gates": 76500748,
+        "new_literal_sweeps": 0,
+        "rank_certificate": {
+          "period": 1125011,
+          "period_is_supplied": true,
+          "prime_factorization": [
+            [
+              353,
+              1
+            ],
+            [
+              3187,
+              1
+            ]
+          ],
+          "prime_power_requirements": [
+            {
+              "prime": 353,
+              "exponent": 1,
+              "prime_power": 353,
+              "totient": 352
+            },
+            {
+              "prime": 3187,
+              "exponent": 1,
+              "prime_power": 3187,
+              "totient": 3186
+            }
+          ],
+          "least_rational_matrix_dimension": 3538,
+          "actual_word_rank_at_least": 3538,
+          "minimizing_cyclotomic_blocks": [
+            {
+              "order": 353,
+              "degree": 352
+            },
+            {
+              "order": 3187,
+              "degree": 3186
+            }
+          ],
+          "factorization_work": {
+            "trial_divisions": 178,
+            "modular_powers": 0,
+            "subset_lcms": 0,
+            "partition_candidates": 0
+          },
+          "factorization_budget": 1000000,
+          "assembled_blocks": 2,
+          "work_units_are_bit_operations": false,
+          "envelope_at_minimum_rank": {
+            "rank": 3538,
+            "split_threshold": 215,
+            "logarithm_ceiling": 13,
+            "large_prime_powers_at_most": 32,
+            "log2_period_at_most": 1061,
+            "period_bound_materialized": false
+          },
+          "canonical_orbit_sweeps": 0,
+          "free_group_realization_constructed": false,
+          "applies_to_conjugacy_classes": false
+        }
+      }
+    ],
+    "new_canonical_orbit_sweeps": 0
+  },
+  "shared_certificates": [
+    {
+      "width": 5,
+      "catalan_states": 42,
+      "alternating_containment_certified": true,
+      "actual_word_rank_at_least": null,
+      "status": "outside_selected_large_degree_bound",
+      "canonical_orbit_sweeps": 0,
+      "scope": "nonconstant full-domain A/P action on actual words by fixed endomorphisms",
+      "applies_to_conjugacy_classes": false
+    },
+    {
+      "width": 6,
+      "catalan_states": 132,
+      "alternating_containment_certified": false,
+      "actual_word_rank_at_least": null,
+      "status": "sufficient_group_test_inconclusive",
+      "canonical_orbit_sweeps": 0,
+      "scope": "nonconstant full-domain A/P action on actual words by fixed endomorphisms",
+      "applies_to_conjugacy_classes": false
+    },
+    {
+      "width": 7,
+      "catalan_states": 429,
+      "alternating_containment_certified": true,
+      "actual_word_rank_at_least": 428,
+      "status": "certified",
+      "canonical_orbit_sweeps": 0,
+      "scope": "nonconstant full-domain A/P action on actual words by fixed endomorphisms",
+      "applies_to_conjugacy_classes": false
+    },
+    {
+      "width": 11,
+      "catalan_states": 58786,
+      "alternating_containment_certified": true,
+      "actual_word_rank_at_least": 58785,
+      "status": "certified",
+      "canonical_orbit_sweeps": 0,
+      "scope": "nonconstant full-domain A/P action on actual words by fixed endomorphisms",
+      "applies_to_conjugacy_classes": false
+    },
+    {
+      "width": 16,
+      "catalan_states": 35357670,
+      "alternating_containment_certified": false,
+      "actual_word_rank_at_least": null,
+      "status": "sufficient_group_test_inconclusive",
+      "canonical_orbit_sweeps": 0,
+      "scope": "nonconstant full-domain A/P action on actual words by fixed endomorphisms",
+      "applies_to_conjugacy_classes": false
+    },
+    {
+      "width": 50,
+      "catalan_states": 1978261657756160653623774456,
+      "alternating_containment_certified": true,
+      "actual_word_rank_at_least": 1978261657756160653623774455,
+      "status": "certified",
+      "canonical_orbit_sweeps": 0,
+      "scope": "nonconstant full-domain A/P action on actual words by fixed endomorphisms",
+      "applies_to_conjugacy_classes": false
+    },
+    {
+      "width": 69,
+      "catalan_states": 337485502510215975556783793455058624700,
+      "alternating_containment_certified": true,
+      "actual_word_rank_at_least": 337485502510215975556783793455058624699,
+      "status": "certified",
+      "canonical_orbit_sweeps": 0,
+      "scope": "nonconstant full-domain A/P action on actual words by fixed endomorphisms",
+      "applies_to_conjugacy_classes": false
+    }
+  ],
+  "source_sha256": {
+    "word_endomorphism_periods.py": "288332a4b94817a6ad702f61340d2b2ce43c8ebe34310a5d45a0787742845d7b",
+    "word_endomorphism_audit.py": "fd4f507e5a39d82be2d5ae0f495cc271b409c963270924094392eb0a15232525",
+    "test_word_endomorphism_periods.py": "8e80c9f352a81235d2c8eb6370de1d37c6fc8d24a7712d30a3d5029fcde9c166",
+    "word-endomorphism-periods.md": "ac57cd95b6bbde6856fb06c06bd9ec1e4301734a35c5f3f639d5e3a5f959d26f",
+    "free_word_period.py": "0e94db76b5ba67b38b553f7fdfa2ae3881fe536e12642101ff35b221824cc579",
+    "free_word_period_audit.py": "19be945314f6d0203acacbec0a8397ea2b429456a08357351422752d1fab67da",
+    "linear_orbit_obstruction.py": "8e9fca40eb038a6d9cd18a6e0fe57d456942176dacc54133245f2f0c4fef428b",
+    "linear-orbit-obstruction.md": "aec6df00c0ce7d040a065308576270e3a6249b52b7bd39284c3dede01da22ef5",
+    "algebraic_matrix_core.py": "3fbc101ab4db818044dea732e5b0eea8088b2efaf95e4f06b290ae4c53de1f6d",
+    "sweep_tail_group.py": "a2392efa1c924fd6fc80b62c1776b34b86f8104fe1fb54abbc2253638939d82b",
+    "gate_group.py": "ef21ae1f4a9f0826b1469126ab96332e7ebac7d2d8c6b6b0a871a791a8cd4c90",
+    "common_reversal.py": "e0d84c6d2cd7c90def90e2a50cc599eb18c8a2a5739b7fb18949c3aa67dbe5bf",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "Finite controls do not prove the external fixed-subgroup theorems.",
+    "Matrix-order feasibility is not a free-group or Snaperz embedding.",
+    "Previously validated canonical periods are supplied, not newly computed.",
+    "No efficient retract or fixed-subgroup construction is claimed.",
+    "Actual words and conjugacy classes have different hypotheses.",
+    "No return acceleration or canonical period growth rate is established."
+  ]
+}

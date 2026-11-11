@@ -123,6 +123,15 @@ Suppose phi injectively maps the canonical n-cell cycle into F_d and
 Then phi(R_n) has primitive period p_n. An arbitrary exact decoder
 of these words is permitted. Theorem 1 gives d>=mu(p_n).
 
+The same necessary bound holds if the latent word has a finite
+transient or runs around a longer cycle. A fixed decoder that reports
+the canonical state at every future time forces p_n to divide the
+eventual latent period L. Theorem 1 supplies an order-L matrix;
+raising it to L/p_n gives an order-p_n matrix in the same dimension.
+Thus a finite latent orbit suffices; a state-to-word encoding is a
+convenient stronger hypothesis, not a necessary one. A decoder with
+its own external clock is a different model.
+
 | Width | Previously verified p_n | Necessary actual-word rank |
 | --- | --- | --- |
 | 3 | 5 | 4 |
@@ -208,7 +217,8 @@ statement; it is not used to obtain the canonical-only table above.
 ## 5. Scope and research decision
 
 These results concern a fixed free-group endomorphism and actual finite
-word orbits. They do not cover a state-dependent substitution, a
+word orbits. Ordinary letter substitutions without inverses are included,
+since they extend to endomorphisms of the free group. They do not cover a state-dependent substitution, a
 program that selects different rules using arithmetic guards, or
 words in arbitrary presented groups. Nor does Theorem 2 automatically
 extend to conjugacy classes: fixing classes does not fix their chosen
@@ -233,3 +243,35 @@ matrix-order optimization is not the next research task. A candidate
 using guarded substitutions would need an actual long-return identity
 and its construction cost, just like the unresolved interacting
 return-map route.
+
+## 6. Reproducible checks
+
+The certificate implementation is [word_endomorphism_periods.py](word_endomorphism_periods.py).
+It factors a **supplied** period under an explicit trial-division budget,
+returns a minimizing list of cyclotomic orders and their degrees, and
+keeps the uniform period envelope in binary symbolic form. It does not
+construct a free-group model at that rank. The shared-action certificate
+reuses the existing group-containment and Jordan threshold routines;
+an inconclusive sufficient group test remains inconclusive.
+
+Run the six focused tests and the finite audit with:
+
+```sh
+python -m unittest test_word_endomorphism_periods -v
+python word_endomorphism_audit.py results/word-endomorphism-periods.json
+```
+
+The audit independently minimizes cyclotomic degree by dynamic
+programming over divisors for periods 1--256, with totients counted
+by gcd. It also checks 4,025 word/map pairs for signed-letter and
+erasing substitutions, explicit noninjective models of periods 2--15,
+and noninjective shared A/P basis models at widths 3--5. The latter
+materialize their finite transition tables and charge their construction
+and verification; they are scope controls, not compact models.
+
+The large canonical periods are reused from the previous hashed audit.
+All seven of that audit's dependency hashes are checked, and its literal
+sweep and gate costs remain recorded. No large canonical orbit is
+traversed again. The new saved audit hashes its own thirteen code/proof
+dependencies. Finite checks support the implementation and examples;
+they do not replace the cited fixed-subgroup and finite-group theorems.

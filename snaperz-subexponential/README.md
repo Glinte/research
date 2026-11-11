@@ -298,6 +298,21 @@ This closes the fixed-automorphism attempt; context-dependent word
 programs and nonperiodic latent models remain open. No faster return
 constructor is supplied.
 
+The [endomorphism follow-up](word-endomorphism-periods.md) closes the
+noninvertible-substitution exception for actual words. The subgroup
+fixed by alpha^p has rank at most the alphabet size; alpha acts on it
+with order p, giving a faithful integral matrix of that order. The
+canonical rank bounds become 219,910 at width 50 and 3,538 at width 69,
+even with arbitrary decoding and a finite latent transient. A shared
+nonconstant full-domain A/P word model requires rank at least C_n-1
+under the existing group certificate and large-degree threshold.
+The cyclotomic period envelope was already proved for linear models;
+this extends its scope to fixed word substitutions. Six tests and a
+[hashed audit](results/word-endomorphism-periods.json) check erasing
+models, arithmetic, and reused period certificates. No interaction rule
+or accelerated return constructor is obtained. Close this variant too;
+guarded, state-dependent transformations remain a separate question.
+
 The next [tree-cancellation test](split-return-product.md) identifies
 K=A^-1 F as a return map of two independent ordinary sweeps, where F is
 the leading-one return. First-prime splitting preserves the endpoint,
