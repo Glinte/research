@@ -13,7 +13,49 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Next: conditional clock rules with the full ordered state
+## Next: exact canonical membership with efficient set counts
+
+The user proposes faster canonical orbit membership tests. The new
+[static-count identity](canonical-membership-counting.md) makes this
+route sufficient without phase coordinates: if p is the canonical set
+size and M its number of terminal-one states, then epsilon=M mod 2 for
+n>=2. Root anchoring and terminal preservation of the proved reflection
+pair every other phase. Thus the full pulse count needs only two static
+set counts. A membership route may bypass the saved hard clock queries
+entirely; it need not compute their endpoints or waits.
+
+A fast point test is only part of the requirement. Seek an exact
+countable representation of the canonical set, with subexponential
+construction and aggregation costs. An efficiently evaluable predicate
+queried on every Catalan state, an invariant superset, or an index built
+from the entire root cycle does not satisfy that requirement. ML can
+suggest membership rules, but negatives should include erodible inputs
+inside the certified section suspension, not just easy color failures.
+
+There is now an exact polynomial filter: every cycle in the certified
+sixteen-zero suspension meets its section within n+449 forward sweeps.
+Decoding a hit reduces the remaining membership question by sixteen
+cells. Missing the section certifies nonmembership. The invariant union
+has size C_(n-15)+465 C_(n-16); it is still exponential and much larger
+than the canonical cycle. The cold fallback follows the smaller query
+cycle and reports undecided on a return-budget exhaustion.
+
+At width 50, a complete section index stores 936 states instead of
+439822 physical states, but constructing it still executes 439821
+lower-dimensional sweeps. The saved canonical input and its known
+erodible lookalike both survive the suspension filter. The index
+distinguishes them; the cold lookalike query exceeds 1024 returns.
+Three other erodible root-colored nonmembers are rejected by the filter.
+All canonical memberships through width eleven were independently
+checked, as were eight larger queries against a fresh physical root lap.
+
+The parity identity already removes midpoint replay from a new scalar
+control and powered midpoint access from the symbolic aggregate counter.
+The endpoint/run counters also drop their section-time/interval lists.
+The scalar width-50 run saves 219911 sweeps. These are verified finite
+savings; no subexponential membership constructor or counter is proved.
+
+## Previous: conditional clock rules with the full ordered state
 
 The [surplus-prefix experiment](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
 now computes the saved scalar waits using arbitrary nonnegative prefix

@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [surplus-prefix counter](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
+The latest [canonical membership work](canonical-membership-counting.md)
+proves that two static set counts suffice: the period is the canonical
+orbit's size, and the midpoint bit is the parity of its terminal-one
+subset. Phase ordering and midpoint reconstruction are unnecessary.
+An exact polynomial suspension filter and a smaller section index now
+support membership queries, but the latter still needs a root-cycle
+traversal to construct. The saved width-50 lookalike survives the filter,
+so the remaining membership problem is substantive. The new one-lap
+scalar control saves 219911 sweeps at width 50; an efficiently constructed,
+countable canonical membership representation remains the target.
+
+The preceding [surplus-prefix counter](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
 extends inverse event recursion to unbalanced cuts and both inert boundary
 cases, including overflow clocks at `(1,0)`. It computes the saved long
 scalar waits and complete period/midpoint counts correctly. The width-50

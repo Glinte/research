@@ -1,5 +1,11 @@
 # Round 35 — count marked intervals, and test their compilation
 
+**Later improvement:** the [static canonical-count theorem](canonical-membership-counting.md)
+replaces the stronger time-interval interface below by the canonical
+orbit size and the parity of its terminal-one subset. The aggregate
+implementation now uses that readout and no powered midpoint query.
+The historical construction benchmarks below are unchanged.
+
 Date: 2026-09-11. Objective: exact `exp(o(L))` pulse counting.
 
 **Outcome:** a precise sufficient interface based on three integer counts,

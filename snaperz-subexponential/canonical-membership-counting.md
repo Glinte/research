@@ -83,6 +83,11 @@ the old expensive constructor; this change does not remove its known
 scaling problem. The tests forbid midpoint access and check the entire
 represented set as well as both cardinalities.
 
+The endpoint-fibre and whole-run counters likewise use M or the sum of
+positive run lengths. They retain no list of section times or positive
+intervals. Their endpoint-relation constructor and number of visits are
+unchanged; the simplification removes the extra midpoint bookkeeping.
+
 ## 4. A bounded exact recognizer for the certified suspension
 
 For a certified removal r in {2,3,4,8,16}, put m=n-r and let
@@ -148,3 +153,65 @@ candidate membership rules. The next substantive target is to construct
 an equally exact, countable membership description without paying for
 the root cycle first. The parity identity (1) makes such a description
 sufficient for both period and pulse count.
+
+## 6. Reproducible membership and counting audit
+
+The [audit](results/canonical-membership-counting.json) checks every one
+of the 82499 Catalan states at widths 1..11 against independently
+enumerated root sets. Both the cold membership procedure and the
+completed indexes agree on every input. It separately checks the
+suspension cardinalities in (3). The cold queries use 4510526 gates;
+indexed queries, which do not apply the early color rejection, use
+24808919 gates. Index construction is recorded separately for each
+width. These are full finite-domain tests, not asymptotic bounds.
+
+At width 50, the index has these costs:
+
+| Quantity | Measured value |
+|---|---:|
+| Canonical physical states | 439822 |
+| Stored reduced section states | 936 |
+| Stored state coordinates | 31824 |
+| Coordinates in a full physical orbit list | 21991100 |
+| Construction lower-dimensional sweeps | 439821 |
+| Construction gates | 14485077 |
+
+Coordinate counts exclude container and integer overhead. Construction
+takes 0.574 seconds in this single run. The eight larger query labels
+are generated afresh by an independent complete physical lap, costing
+439822 sweeps and 21551278 gates; they are not guessed from the filter.
+
+The saved canonical target reaches the root after 155 reduced returns,
+with a total physical distance certificate of 73135. Its same-histogram,
+same-first-thirty-cell erodible lookalike is rejected by the constructed
+index. Both normalize to the section after 295 physical sweeps, so this
+pair survives the polynomial suspension filter. The lookalike's cold
+query remains undecided after the 1024-return budget. Indexed queries
+take 14935 gates each, with all preprocessing shown above.
+
+Three other erodible, root-colored nonmembers, `R_4||1^46`, `R_4||R_46`,
+and `R_16||R_34`, are rejected by the new suspension test in 499 physical
+sweeps each. The erodible `R_25||R_25` survives that test and the cold
+return budget; its completed-index query rejects it. These controls
+separate genuine new rejections from inputs already rejected by the
+known colors and from unresolved cold searches.
+
+The static-count audit completes 38 widths: 1..36, 40, and 50. Every
+period, midpoint bit, and pulse count agrees with the original scalar
+counter's independent midpoint replay. At width 50,
+
+    p=439822,  M=71672,  epsilon=0,  pulses=439773.
+
+The new scalar control uses 439822 sweeps instead of 659733, with
+single-run times 0.777 versus 1.196 seconds. The exact saving is 219911
+sweeps; no asymptotic claim rests on the timings.
+
+Reproduction:
+
+```sh
+python canonical_membership_audit.py results/canonical-membership-counting.json
+python -m unittest test_canonical_membership test_static_orbit_counts test_event_fiber_counting
+python -m pytest -q test_aggregate.py -W error
+```
+
+The symbolic tests use the repository's dd and pytest dependencies.
