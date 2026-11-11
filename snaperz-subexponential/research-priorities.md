@@ -40,6 +40,30 @@ an infinite erodible family; canonical feature compatibility and I_16
 membership would still need proofs. Do not assume H(x)<=period(x): even
 every phase of one erodible five-cycle violates that inequality.
 
+The [contact characterization](periodic-contact-transfer.md) now removes
+the unbounded-height issue for every supplied period t. A cycle is
+erodible exactly when every prefix surplus attains zero somewhere on
+that cycle. At a periodic cut this fixes its height from its flux word.
+The resulting erodible spatial language is regular, with a rational width
+series and an exp(O(t log(t+1))) finite transfer construction. A successful
+directed cycle gives an explicit infinite erodible family; an acyclic
+successful graph gives a finite maximum width. Time-rotation multiplicities
+and integrated temporal constraints substantially reduce the audited
+graphs, but do not give a polynomial-size theorem.
+
+The new audit completes periods 1--20,23,24, all with finite width
+support; periods 21 and 22 are capped, not excluded. Increasing that
+small-period cutoff alone is not the next target. Every I_16 section
+return has duration x_0+466>=467, so a family in that suspension needs
+a physical period at least 467. Prescribing the first seventeen temporal
+columns of the canonical width-eighteen orbit gives a complete two-state
+boundary graph at period 468, with only width eighteen possible. The
+period-470, seventeen-column exploratory search is capped. Next use
+temporal coaccessibility or the certified section's forced history to
+avoid enumerating dead temporal prefixes at these relevant periods.
+Neither an all-period acyclicity proof nor a successful pumpable
+erodible suspension family is established.
+
 The constructive priority is now the [sparse-scope graph theorem](sparse-scope-filters.md).
 Scopes may use raw cells or occupancy/prefix-mass pairs. Given tree bags
 covering all scopes and the physical path, their root-seeded least

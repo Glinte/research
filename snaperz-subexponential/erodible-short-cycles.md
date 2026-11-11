@@ -17,6 +17,13 @@ resolve the promised-domain gap in the static triple-filter obstruction.
 Implementation: [erodible_short_cycles.py](erodible_short_cycles.py).
 Independent checks: [test_erodible_short_cycles.py](test_erodible_short_cycles.py).
 
+**Uniform follow-up:** the [prefix-contact theorem](periodic-contact-transfer.md)
+fixes every erodible cut's height from its periodic flux. It constructs a
+finite spatial graph for every supplied t, so the erodible width series is
+always rational and its finite-versus-infinite support is decidable. This
+supersedes the potential nontermination of the reverse-height construction
+below; it does not prove the finite outcome for every t.
+
 ## 1. A forbidden spatial return is exactly a surviving prefix
 
 Use the [fixed-period transfer](short-cycle-counting.md). Its frontier

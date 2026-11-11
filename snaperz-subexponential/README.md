@@ -15,7 +15,16 @@ possible repair of that witness construction. It counts erodible states
 and surviving-core sizes directly in the spatial model. Finite graph
 certificates give complete all-width polynomials for periods 1 through
 14, ruling out unbounded-width erodible families at those periods.
-There is no corresponding all-period theorem or canonical counting bound.
+There is no all-period bounded-width theorem or canonical counting bound.
+
+The [new contact theorem](periodic-contact-transfer.md) does give a uniform
+embedding: erodibility is equivalent to every prefix surplus attaining
+zero on the cycle. At any supplied period this removes the unbounded
+spatial height counter, making the erodible width series rational. A finite
+graph decides bounded width versus an infinite repeated-block family.
+The period parameter remains exponential; no all-period acyclicity or
+subexponential canonical counting bound follows. Completed audits cover
+periods 1--20,23,24, with 21 and 22 explicitly capped.
 
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
