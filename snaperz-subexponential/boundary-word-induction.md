@@ -236,6 +236,13 @@ at the displayed A^5. A useful next rule must handle tower-interior powers
 and remain controlled under subsequent induction, including midpoint
 queries. Merely adding another supplied finite seed postpones this issue.
 
+A subsequent [interval obstruction](tower-interval-obstruction.md) rules
+out making these towers into a small explicit interval representation by
+reordering their bases or phases. It permits arbitrary local orders at
+two nested levels and still forces Omega(C_n) pieces. Thus any successful
+tower extension needs additional arithmetic structure or a canonical
+restriction, rather than a better local rank order.
+
 For a future learning experiment, score proposed transformation rules on
 verified endpoint **and clock** identities, reduction depth, generated
 description size, and access closure. The known reductions are positive

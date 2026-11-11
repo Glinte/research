@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [boundary-word induction](boundary-word-induction.md) constructs
+The latest [tower interval theorem](tower-interval-obstruction.md) rules
+out an entire family of interval representations, even with arbitrary
+base ordering and independently optimized phase permutations at two
+nested tower levels. Every such order needs Omega(C_n) explicit interval
+pieces. Direct affine charts with arbitrary slopes have the same
+exponential obstruction, and factoring into more interval isometries does
+not reduce the total piece count. This is a full-domain representation
+bound; it neither assumes exponential root periods nor proves a lower
+bound for the original counting problem.
+
+The preceding [boundary-word induction](boundary-word-induction.md) constructs
 exact dimension-reducing programs while preserving both state and clock.
 It derives the known reductions through four removed coordinates, then
 stops at an ordinary sweep power that enters the interior of the sweep

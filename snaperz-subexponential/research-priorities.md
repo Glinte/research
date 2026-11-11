@@ -13,7 +13,38 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: exact boundary induction exposes the next closure obligation
+## Latest: no local tower ordering makes interval counting small
+
+The [tower interval theorem](tower-interval-obstruction.md) excludes a
+whole class of possible interval-orbit representations. Group states into
+two levels of the exact sweep tower, allowing **arbitrary** base ordering
+and independent arbitrary phase permutations in every column at both
+levels. Every such order needs at least L_n+1 interval-isometry pieces,
+where L_n=C_(n-1)-4C_(n-2)+3C_(n-3) and L_n/C_n tends to 3/64.
+Direct affine charts with arbitrary slopes also need Omega(C_n) pieces.
+
+The proof uses whole-column images: many interior columns send their top
+outside their entire parent group, independently of the ordering choices.
+It does not assume exponential canonical periods. A composition lemma
+also forces any factorization into k interval-isometry permutations to
+use at least L_n+k pieces in total. Thus more factors or an optimized
+local ordering do not produce a small explicit interval input.
+
+The natural tower rank/unrank is polynomial-time; the failure is in the
+action's representation. The finite audit checks 49 complete orders and
+165,935 domain states. Random orders audit the code; the theorem covers
+all allowed permutations, including optimal ones.
+
+Stop trying to rescue this route by reordering tower phases, selecting
+better base orders, or splitting the sweep into more interval-isometry
+factors. A successor must use arithmetic identities across different
+columns, a noncontiguous representation with a proved evaluator, or a
+canonical restriction. The existing boundary compiler still lacks
+controlled interior powers and midpoint closure. This new full-domain
+representation obstruction is not a lower bound on the original count,
+and does not close the main research goal.
+
+## Previous: exact boundary induction exposes the next closure obligation
 
 The [boundary-word compiler](boundary-word-induction.md) now constructs
 dimension-reduced programs from uniform identities, preserving endpoints
