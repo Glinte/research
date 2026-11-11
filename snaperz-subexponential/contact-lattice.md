@@ -192,3 +192,12 @@ The next mathematical target is (1a): identify the residual rows with
 a smaller dynamical construction, or find a counterexample to their
 integer spanning property. Extending the finite width table alone is
 not the proposed continuation.
+
+The [contact-observer follow-up](contact-observer.md) proves that the
+whole temporal contact history is faithful on erodible states and gives
+all phase erasure clocks in O(np) table work. This does not prove linear
+independence of its columns. The ordinary smaller-width clipping map
+already fails at width four; its known A/P control must be retained.
+Explicit phantom contact words satisfy the necessary local bit rules,
+including the terminal boundary, while violating full rank or integer
+index one. Thus those binary rules alone cannot close the conjecture.

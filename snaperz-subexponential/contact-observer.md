@@ -151,7 +151,8 @@ Each displayed adjacent pair satisfies (5), including the repeated
 of mask 1 is mask 3. The joint temporal period is four. For r>=1 the
 four contact rows cannot span n>4 columns. Thus the local binary rules
 alone cannot prove the period-versus-width or full-rank conjectures.
-The established exact period-four classification allows erodible widths
+The established [exact period-four classification](erodible-short-cycles.md)
+allows erodible widths
 only one and two, so every word in (7) is unrealizable.
 
 Already r=0 has valid deletion codes at *all* four phases:
@@ -186,3 +187,66 @@ information, but it does not prove that the residual integer rows are
 contacts of a smaller physical system. Any such reduction must preserve
 the consistency that excludes (7) and (8). The general contact-lattice
 conjecture and the subexponential pulse-counting objective remain open.
+
+## 7. Implementation and independent checks
+
+[contact_observer.py](contact_observer.py) implements the next-contact
+tables, the all-phase clock dynamic program, inverse-code decoding,
+the exact erodible realizability test, and the deliberately insufficient
+local-bit test. The latter has a separate name and never returns a
+physical-realizability certificate.
+
+Six new tests cover every balanced marker through width eight; all
+phase codes and reconstructions through width nine; finite observation
+windows against every competing state through width six; the known
+terminal aliases and hidden half-period; the phantom families and
+index-two example; and caps and validation. All 25 tests pass with the
+three related suites.
+
+The [charged audit](results/contact-observer.json), reproduced by
+[contact_observer_audit.py](contact_observer_audit.py), enumerates all
+290,511 states through width twelve, in 5,496 ordinary cycles. Every
+one of the 68,630 phases on their 475 erodible cycles has its extracted
+clock compared with an independent erasure classifier. Every erodible
+cycle also passes reconstruction and primitive-period recovery. All
+2,444 erodible phase codes through width nine are compared with literal
+erasure and decoded back to their exact input states.
+
+The ordinary input histories cost 290,511 sweeps and 3,079,518 gates.
+The separate classifier uses 205,808 sweeps and 2,173,806 gates. Clock
+extraction processes 1,516,764 clock entries and 2,674,387 contact-bit
+checks, with zero physical sweeps. Inverse decoding, complete forward
+realizability checks, code references and input-coordinate scans have
+separate ledgers in the artifact.
+
+Fresh canonical histories at widths 35, 50 and 69 give:
+
+| Width | Supplied cycle length, freshly discovered | Minimum H | Maximum H | H(R_n) |
+| ---: | ---: | ---: | ---: | ---: |
+| 35 | 201661 | 35 | 86757 | 2357 |
+| 50 | 439822 | 50 | 366687 | 2372 |
+| 69 | 1125011 | 69 | 439909 | 439841 |
+
+The tables satisfy the previously proved canonical tail-clock identities
+at every phase. Twelve selected values are independently checked by
+literal G trajectories. Input construction and those references remain
+charged. For width 69 alone, extraction uses 77,625,759 clock entries,
+153,001,496 bit checks and at most 3,375,033 scratch entries; it adds no
+physical sweeps to the already constructed input history. No wall-time
+advantage for a complete period counter is asserted.
+
+Eighteen phantom controls cover widths four through 804. Every one
+passes the local bit conditions and is rejected by the exact realizer.
+All nine recorded source hashes match the finished audit.
+
+```sh
+python -m unittest test_contact_observer test_contact_lattice test_completion_from_code test_periodic_contact_transfer
+python -u contact_observer_audit.py results/contact-observer.json
+```
+
+The algorithmic continuation is to construct and query contact histories
+inside the recursive return evaluator, with their construction charged.
+Equation (1) can recover marker events on demand. A compact trace may
+replace eager arrays of all initial markers' deletion events, but the
+number of trace nodes and the long waits still need bounds. No such
+replacement or bound is claimed by the explicit-table implementation.

@@ -16,7 +16,49 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current detour: contact lattices and the period-versus-width question
+## Current result: faithful contact histories and all-phase erasure clocks
+
+The [contact observer](contact-observer.md) gives a positive observation
+theorem independent of the integer contact conjecture. An erasing prefix
+of length k loses a cell at the next sweep exactly when the ordinary
+output has a balanced prefix of length k-1. Its deletion code therefore
+uses n-1 successive next-contact queries, followed by an automatic last
+deletion. The established inverse-code rules reconstruct the input.
+Contact snapshots through H(x)-1 distinguish any erodible x from every
+other same-width Catalan state. The primitive contact period equals
+the full state period, unlike the terminal-only observer.
+
+For a supplied p-phase contact table, a dynamic program computes all p
+erasure times in O(np) arithmetic table work and O(p) scratch entries.
+Input construction remains explicit. A separate polynomial-time-in-the-
+table-size realizer decodes the unique candidate, checks every contact,
+and requires closure. Partial budget results remain inconclusive.
+Six new tests and 25 with the related suites pass. The audit checks
+all 68,630 erodible phases through width twelve, all 2,444 complete
+codes through width nine, and fresh full clock tables at widths 35,
+50 and 69. It charges the ordinary histories and independent references.
+
+The residual-matrix attempt did not give an ordinary smaller sweep:
+clipping at the minimum largest balanced cut already fails on the
+width-four period-five erodible cycle. The known full/stopped controlled
+projection explains the failure and is not a new result. There is a
+new reason to retain physical consistency: period-four binary contact
+words of width 4+8r obey the necessary local contact and terminal rules
+for every r, yet are unrealizable. At width six another such word has
+integer index two. Valid deletion codes at each phase separately also
+do not suffice; the decoded states must match the stated contacts and
+successive ordinary sweeps. The contact-lattice conjecture remains open.
+
+The next constructive question is whether the recursive return engine
+can retain compact contact traces and obtain marker events by next-hit
+queries, replacing its eager arrays for every initial balanced marker.
+Trace concatenation, repetition, and independent spatial products need
+exact query rules, and proper-prefix jumps must construct those traces
+without replaying their long waits. Construction, node count, bit costs
+and canonical workloads must be included. The current explicit-table
+result does not implement that replacement or give a fast period counter.
+
+## Preceding detour: contact lattices and the period-versus-width question
 
 The [contact-lattice theorem](contact-lattice.md) supplies a unimodular
 minor on every erodible cycle containing a prime state. The largest

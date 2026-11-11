@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-A new [contact-lattice detour](contact-lattice.md) proves that every
+The new [contact-observer theorem](contact-observer.md) shows that the
+full balanced-prefix contact history determines an erodible state and
+has exactly its ordinary primitive period. Given a p-phase contact
+table, all phase erasure clocks can be extracted in O(np) table work
+with O(p) scratch space and no additional physical sweeps. The audit
+checks every erodible phase through width twelve and larger canonical
+profiles at 35, 50 and 69. Constructing the contact history remains
+the unresolved cost. Necessary local bit rules admit unrealizable
+histories, so a prospective compressed constructor must preserve more
+than those rules.
+
+The preceding [contact-lattice detour](contact-lattice.md) proves that every
 erodible cycle containing a prime state has a unimodular matrix minor
 among its balanced-prefix contacts. The contacts therefore generate
 Z^n. The conjecture that this holds on *all* erodible cycles would imply
