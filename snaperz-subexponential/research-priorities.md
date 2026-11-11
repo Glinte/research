@@ -26,6 +26,19 @@ explicit; the theorem is not an obstruction on the combined promise.
 The finite certificate uses a different quiet cycle and the longer
 435-step initial history; all 816 residue triples have explicit matches.
 
+The [combined-filter power theorem](filtered-power-rank.md) now closes
+a different promise gap: universal exact spatial sweep-power tables
+still require exponential aligned-binary rank after imposing erodibility,
+both root colors, and I_16 on input and output. The reverse-erasure seed
+already lies in the section; ancestry and balanced-prefix coupling put
+every completed witness there. Any fixed finite collection of these
+section tests can be imposed with a constant overhead. This does not
+extend the static-triple false-positive result above or obstruct scalar
+counting. Do not use the combined promise alone as justification for a
+small exact power table. The constructive filter target remains a sound
+outer approximation with efficient counts or branching; the costs of
+constructing the filters and counting their intersection both matter.
+
 The [erodible fixed-period transfer](erodible-short-cycles.md) now enforces
 the erasure promise without simulating erasure. A nonempty return to its
 initial temporal frontier at height zero is exactly a surviving shielded
@@ -1460,6 +1473,15 @@ power linear in n the rank is at least 2^(n/20-3). Exact small spatial
 linear power tables are now excluded on this domain too. Nonlinear
 implicit evaluation and further proved actual-job restrictions remain
 open; the result does not give a faster first-deletion clock or endpoint.
+
+The [combined-filter extension](filtered-power-rank.md) strengthens this
+power-table result to E intersect I_16, with both root colors, using a
+constant-size section seed and reverse-erasure coding. Its all-width
+bound is 2^floor((n-1385)/9) at a linear power, and its dyadic bound is
+2^(n/20-185) for n>=2048. The seed's finite erasure certificate and every
+cross-pair promise are checked independently. This rules out the
+remaining fixed-section repair for those universal exact tables, not
+canonical-only jobs, scalar counting, or other encodings.
 
 Retire all-r injectivity of the earlier long-wait normalized pairs as a
 primary target: it would repeat the unparameterized selector obstruction

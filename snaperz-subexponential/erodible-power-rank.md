@@ -30,6 +30,14 @@ Catalan joint-color domain. It uses a different transport family whose
 erodibility is unproved; it is not a whole-cell extension of the erodible
 promise proved here.
 
+The subsequent [combined-filter extension](filtered-power-rank.md) adds
+I_16 membership on both sides of the relation, while retaining erodibility
+and both colors. Reverse erasure from a seed already in the section
+supplies that promise for every cross pair. More generally, any fixed
+finite collection of these section filters changes only constants in
+the exponential aligned-binary rank bound. The canonical-only escape
+and alternative representations remain open.
+
 ## 1. Appending a root preserves the erasure core
 
 Let I=A^-1, B(x)=I(x||1), R_h=(h,0^(h-1)), and R_0=empty. For every

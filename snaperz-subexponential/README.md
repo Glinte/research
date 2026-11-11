@@ -643,6 +643,17 @@ linear in n, the bound is at least 2^(n/20-3). The proof uses the new
 identity c(x||R_k)=c(x). This excludes a class of explicit power tables,
 not nonlinear evaluation or canonical scalar counting.
 
+The [combined-filter extension](filtered-power-rank.md) adds the known
+return-section filters, including I_16, on both input and output. It
+proves rank at least 2^r for 5r+917<=k<=8r+936 and n>=4r+468+k.
+Reverse-erasure ancestry supplies section certificates for every cross
+pair, closing the promise gap without assuming section membership is
+preserved by appending cells. Any fixed finite collection of these
+sections can be imposed at a constant overhead. The audit checks 79
+witnesses and 1448 cross-pairs. This concerns exact power tables; scalar
+counting, canonical-only restrictions, and different representations
+remain open.
+
 The preceding [erodible head-observation certificates](head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
 refute a head-only clock or period decoder even on erodible inputs exactly
 in the sixteen-zero return section. At width 20, equal infinite histories
