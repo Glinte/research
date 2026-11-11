@@ -13,7 +13,53 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Next: exact canonical membership with efficient set counts
+## Current: exact conditional reductions and algebraic cancellation
+
+The user's latest direction is to pause the main filter/automaton search
+and try exact transformations of long return computations. Keep the
+existing seventeen-cell recognizer and score certificates as tools. Do
+not continue refining their obstructions as the default next action.
+
+A bounded attempt must construct a transformation preserving endpoint,
+elapsed physical time, and terminal-one parity, and account for the cost
+of constructing it. The desired outcome is a recursively controlled
+family reducing the full canonical problem, including odd widths. An
+isolated identity or a smaller outer iteration count is insufficient.
+
+The [even peak contraction](even-peak-contraction.md) is an explicit
+input-dependent alternative to the failed straight-line natural-clock
+language. Delete the rightmost peak on the alternating even sector and
+merge only R_n with A_n R_n. A parity test selects a full sweep or a
+sweep stopped at the last occupied coordinate of the reduced state.
+The clock is one except for a single two-step edge, and the terminal
+observable is [head odd and terminal coordinate one]. This gives a
+proved reduction from p_n to a cycle of length p_n-1 on one fewer cell.
+
+Every foreign reduced cycle is even; only the canonical cycle is odd.
+For the explicitly signed successor matrix M this yields
+
+    det(I-zM)/det(I+zM)
+      = (1-(-1)^epsilon_n z^(p_n-1))/(1+(-1)^epsilon_n z^(p_n-1)).
+
+The valuation difference at z=1 gives the sign, and the appropriate
+leading-coefficient ratio gives -(p_n-1)/2. This is an algebraic target
+with small final output, not a determinant algorithm. The matrix domain
+and individual determinant coefficients can be exponentially large.
+Any continuation must avoid constructing them or enumerating their cycles.
+Another admissible continuation is recursive induction of the conditional
+map itself, retaining the extra information required by further deletion.
+The next deletion is already many-to-one, so unique lifting cannot simply
+be repeated. Neither continuation has a complexity bound yet.
+
+The explicit lower-cycle atlas is not that constructor. At every even
+width the canonical orbit has p_n-1 distinct ECO parents, so materializing
+their lower cycles already costs at least that much. The bounded probe
+expands 941 parents into 79,609 states at width 24 and exhausts 300,000
+states at widths 30, 31, and 35. Stop that enumeration direction rather
+than increasing its cap. Twenty-five tests and independent physical and
+matrix checks support the new transformation and the scoped cost claim.
+
+## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact
 [invariant score and approximate clock](invariant-score-counting.md).

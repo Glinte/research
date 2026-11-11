@@ -3,6 +3,32 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+**Current direction:** exact transformations of long return computations,
+following the user's request to move the main effort away from further
+filter and automaton refinements. The existing filters remain available
+as supporting tools. A proposed reduction must preserve the endpoint,
+elapsed time, and terminal-visit parity, and pay for its construction.
+
+The first [conditional peak contraction](even-peak-contraction.md) replaces
+the even-width canonical dynamics by a parity-controlled full or stopped
+sweep on one fewer coordinate. It has an explicit domain, a clock of one
+or two, and a local parity observable. The canonical cycle becomes its
+unique odd cycle. A signed determinant ratio consequently cancels every
+foreign cycle and encodes p_n-1 and epsilon_n; succinct evaluation of that
+ratio remains open. Direct iteration still takes p_n-1 steps, and the
+transformation does not yet close recursively or handle odd widths.
+
+The bounded alternative of constructing complete lower ECO cycles is
+closed as a lead: at even widths such a catalogue already needs at least
+p_n-1 states. At width 24 it expands 941 projected states into 79,609 lower
+states, versus canonical period 942. No larger catalogue search is planned.
+The new conditional rule, physical controls through width 50, independent
+determinant checks, and 25 related tests are committed.
+
+The score/filter results below describe the preceding research direction.
+They are retained as proved tools and limitations, rather than the current
+primary construction target.
+
 The [invariant-score counter](invariant-score-counting.md) now gives a
 fully quadratic synthesis route. Require an exactly invariant score s
 with s(R)=1, but allow non-Boolean values and an approximate clock h.
