@@ -4,7 +4,9 @@ from pathlib import Path
 import unittest
 
 from eroding_prefix import ErasureClassifier
-from event_fiber_counting import count_from_table, endpoint_table
+from event_fiber_counting import (
+    count_from_table, count_runs_from_tables, endpoint_table, literal_run_statistics,
+)
 from snaperz import reference_count, states, sweep
 
 
@@ -61,12 +63,37 @@ class EventFiberCountingTests(unittest.TestCase):
             for x, y in table.items():
                 self.assertEqual(classifier.classify(x)[0], classifier.classify(y)[0])
 
+    def test_whole_run_counter_and_independent_run_lengths(self):
+        previous = None
+        for n in range(1, 10):
+            table, _ = endpoint_table(n)
+            counted = count_runs_from_tables(n, table, previous)
+            reference = reference_count(n)
+            for key in ('period', 'epsilon', 'pulses'):
+                self.assertEqual(counted[key], reference[key])
+            initial = state = (1,)*n
+            bits = []
+            while not bits or state != initial:
+                bits.append(state[-1])
+                state = sweep(state)
+            starts = sum(a == 0 and b == 1 for a, b in zip(bits[-1:]+bits[:-1], bits))
+            self.assertEqual(counted['positive_runs'], starts if n > 1 else 1)
+            self.assertEqual(counted['terminal_one_states'], sum(bits))
+            measured = literal_run_statistics(n)
+            for key in ('period', 'positive_runs', 'terminal_one_states',
+                        'maximum_one_run', 'maximum_zero_run'):
+                self.assertEqual(measured[key], counted[key])
+            previous = table
+        with self.assertRaises(ValueError):
+            count_runs_from_tables(2, endpoint_table(2)[0])
+
     def test_explicit_constructor_budget(self):
         for width in (0, -1):
             with self.assertRaises(ValueError):
                 endpoint_table(width)
         with self.assertRaises(ValueError):
             endpoint_table(12, max_states=100)
+        self.assertEqual(literal_run_statistics(4, sweep_limit=1)['status'], 'sweep_limit')
 
 
 if __name__ == '__main__':

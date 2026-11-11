@@ -14,6 +14,22 @@
         "section_endpoint_lookups": 1,
         "section_clocks_retained": 1
       },
+      "run_counter": {
+        "width": 1,
+        "period": 1,
+        "epsilon": 0,
+        "pulses": 1,
+        "positive_runs": 1,
+        "terminal_one_states": 1,
+        "maximum_one_run": 1,
+        "maximum_zero_run": 0,
+        "work": {
+          "endpoint_rows_counted": 0,
+          "endpoint_queries": 0,
+          "fibre_queries": 0,
+          "run_intervals_retained": 1
+        }
+      },
       "relation_constructor_work": {
         "domain_states_constructed": 1,
         "ordinary_cycles": 1,
@@ -43,6 +59,22 @@
         "fibre_counters_retained": 1,
         "section_endpoint_lookups": 1,
         "section_clocks_retained": 1
+      },
+      "run_counter": {
+        "width": 2,
+        "period": 2,
+        "epsilon": 1,
+        "pulses": 3,
+        "positive_runs": 1,
+        "terminal_one_states": 1,
+        "maximum_one_run": 1,
+        "maximum_zero_run": 1,
+        "work": {
+          "endpoint_rows_counted": 3,
+          "endpoint_queries": 2,
+          "fibre_queries": 2,
+          "run_intervals_retained": 1
+        }
       },
       "relation_constructor_work": {
         "domain_states_constructed": 2,
@@ -74,6 +106,22 @@
         "section_endpoint_lookups": 2,
         "section_clocks_retained": 2
       },
+      "run_counter": {
+        "width": 3,
+        "period": 5,
+        "epsilon": 0,
+        "pulses": 3,
+        "positive_runs": 1,
+        "terminal_one_states": 2,
+        "maximum_one_run": 2,
+        "maximum_zero_run": 3,
+        "work": {
+          "endpoint_rows_counted": 7,
+          "endpoint_queries": 2,
+          "fibre_queries": 2,
+          "run_intervals_retained": 1
+        }
+      },
       "relation_constructor_work": {
         "domain_states_constructed": 5,
         "ordinary_cycles": 1,
@@ -103,6 +151,22 @@
         "fibre_counters_retained": 5,
         "section_endpoint_lookups": 1,
         "section_clocks_retained": 1
+      },
+      "run_counter": {
+        "width": 4,
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "positive_runs": 1,
+        "terminal_one_states": 1,
+        "maximum_one_run": 1,
+        "maximum_zero_run": 5,
+        "work": {
+          "endpoint_rows_counted": 16,
+          "endpoint_queries": 2,
+          "fibre_queries": 2,
+          "run_intervals_retained": 1
+        }
       },
       "relation_constructor_work": {
         "domain_states_constructed": 14,
@@ -134,6 +198,22 @@
         "section_endpoint_lookups": 6,
         "section_clocks_retained": 6
       },
+      "run_counter": {
+        "width": 5,
+        "period": 13,
+        "epsilon": 0,
+        "pulses": 9,
+        "positive_runs": 1,
+        "terminal_one_states": 6,
+        "maximum_one_run": 6,
+        "maximum_zero_run": 7,
+        "work": {
+          "endpoint_rows_counted": 43,
+          "endpoint_queries": 2,
+          "fibre_queries": 2,
+          "run_intervals_retained": 1
+        }
+      },
       "relation_constructor_work": {
         "domain_states_constructed": 42,
         "ordinary_cycles": 6,
@@ -163,6 +243,22 @@
         "fibre_counters_retained": 42,
         "section_endpoint_lookups": 3,
         "section_clocks_retained": 3
+      },
+      "run_counter": {
+        "width": 6,
+        "period": 14,
+        "epsilon": 1,
+        "pulses": 23,
+        "positive_runs": 3,
+        "terminal_one_states": 3,
+        "maximum_one_run": 1,
+        "maximum_zero_run": 9,
+        "work": {
+          "endpoint_rows_counted": 119,
+          "endpoint_queries": 6,
+          "fibre_queries": 6,
+          "run_intervals_retained": 3
+        }
       },
       "relation_constructor_work": {
         "domain_states_constructed": 132,
@@ -194,6 +290,22 @@
         "section_endpoint_lookups": 8,
         "section_clocks_retained": 8
       },
+      "run_counter": {
+        "width": 7,
+        "period": 28,
+        "epsilon": 0,
+        "pulses": 22,
+        "positive_runs": 6,
+        "terminal_one_states": 8,
+        "maximum_one_run": 2,
+        "maximum_zero_run": 11,
+        "work": {
+          "endpoint_rows_counted": 360,
+          "endpoint_queries": 12,
+          "fibre_queries": 12,
+          "run_intervals_retained": 6
+        }
+      },
       "relation_constructor_work": {
         "domain_states_constructed": 429,
         "ordinary_cycles": 29,
@@ -223,6 +335,22 @@
         "fibre_counters_retained": 429,
         "section_endpoint_lookups": 2,
         "section_clocks_retained": 2
+      },
+      "run_counter": {
+        "width": 8,
+        "period": 30,
+        "epsilon": 0,
+        "pulses": 23,
+        "positive_runs": 2,
+        "terminal_one_states": 2,
+        "maximum_one_run": 1,
+        "maximum_zero_run": 15,
+        "work": {
+          "endpoint_rows_counted": 1160,
+          "endpoint_queries": 4,
+          "fibre_queries": 4,
+          "run_intervals_retained": 2
+        }
       },
       "relation_constructor_work": {
         "domain_states_constructed": 1430,
@@ -254,6 +382,22 @@
         "section_endpoint_lookups": 16,
         "section_clocks_retained": 16
       },
+      "run_counter": {
+        "width": 9,
+        "period": 31,
+        "epsilon": 0,
+        "pulses": 23,
+        "positive_runs": 1,
+        "terminal_one_states": 16,
+        "maximum_one_run": 16,
+        "maximum_zero_run": 15,
+        "work": {
+          "endpoint_rows_counted": 3738,
+          "endpoint_queries": 2,
+          "fibre_queries": 2,
+          "run_intervals_retained": 1
+        }
+      },
       "relation_constructor_work": {
         "domain_states_constructed": 4862,
         "ordinary_cycles": 188,
@@ -283,6 +427,22 @@
         "fibre_counters_retained": 4862,
         "section_endpoint_lookups": 8,
         "section_clocks_retained": 8
+      },
+      "run_counter": {
+        "width": 10,
+        "period": 32,
+        "epsilon": 0,
+        "pulses": 23,
+        "positive_runs": 8,
+        "terminal_one_states": 8,
+        "maximum_one_run": 1,
+        "maximum_zero_run": 17,
+        "work": {
+          "endpoint_rows_counted": 12743,
+          "endpoint_queries": 16,
+          "fibre_queries": 16,
+          "run_intervals_retained": 8
+        }
       },
       "relation_constructor_work": {
         "domain_states_constructed": 16796,
@@ -314,6 +474,22 @@
         "section_endpoint_lookups": 20,
         "section_clocks_retained": 20
       },
+      "run_counter": {
+        "width": 11,
+        "period": 64,
+        "epsilon": 0,
+        "pulses": 54,
+        "positive_runs": 14,
+        "terminal_one_states": 20,
+        "maximum_one_run": 2,
+        "maximum_zero_run": 19,
+        "work": {
+          "endpoint_rows_counted": 42930,
+          "endpoint_queries": 28,
+          "fibre_queries": 28,
+          "run_intervals_retained": 14
+        }
+      },
       "relation_constructor_work": {
         "domain_states_constructed": 58786,
         "ordinary_cycles": 1218,
@@ -332,11 +508,97 @@
       }
     }
   ],
+  "larger_run_iteration_controls": [
+    {
+      "status": "complete",
+      "width": 16,
+      "period": 466,
+      "terminal_one_states": 2,
+      "positive_runs": 2,
+      "maximum_one_run": 1,
+      "maximum_zero_run": 435,
+      "run_counter_endpoint_queries": 4,
+      "work": {
+        "physical_sweeps": 466,
+        "physical_gate_evaluations": 6990
+      }
+    },
+    {
+      "status": "complete",
+      "width": 20,
+      "period": 470,
+      "terminal_one_states": 73,
+      "positive_runs": 73,
+      "maximum_one_run": 1,
+      "maximum_zero_run": 37,
+      "run_counter_endpoint_queries": 146,
+      "work": {
+        "physical_sweeps": 470,
+        "physical_gate_evaluations": 8930
+      }
+    },
+    {
+      "status": "complete",
+      "width": 28,
+      "period": 7520,
+      "terminal_one_states": 78,
+      "positive_runs": 78,
+      "maximum_one_run": 1,
+      "maximum_zero_run": 6625,
+      "run_counter_endpoint_queries": 156,
+      "work": {
+        "physical_sweeps": 7520,
+        "physical_gate_evaluations": 203040
+      }
+    },
+    {
+      "status": "complete",
+      "width": 35,
+      "period": 201661,
+      "terminal_one_states": 56320,
+      "positive_runs": 19586,
+      "maximum_one_run": 9869,
+      "maximum_zero_run": 86238,
+      "run_counter_endpoint_queries": 39172,
+      "work": {
+        "physical_sweeps": 201661,
+        "physical_gate_evaluations": 6856474
+      }
+    },
+    {
+      "status": "complete",
+      "width": 40,
+      "period": 21606,
+      "terminal_one_states": 608,
+      "positive_runs": 608,
+      "maximum_one_run": 1,
+      "maximum_zero_run": 12491,
+      "run_counter_endpoint_queries": 1216,
+      "work": {
+        "physical_sweeps": 21606,
+        "physical_gate_evaluations": 842634
+      }
+    },
+    {
+      "status": "complete",
+      "width": 50,
+      "period": 439822,
+      "terminal_one_states": 71672,
+      "positive_runs": 71672,
+      "maximum_one_run": 1,
+      "maximum_zero_run": 293551,
+      "run_counter_endpoint_queries": 143344,
+      "work": {
+        "physical_sweeps": 439822,
+        "physical_gate_evaluations": 21551278
+      }
+    }
+  ],
   "limitations": [
     "the implemented relation constructor enumerates every Catalan state",
     "no compact full erodible event-relation constructor is supplied",
     "the clock identity applies to section inputs, not arbitrary interior phases",
     "a promised-domain relation must reject false preimages outside that promise before fibre counting is valid",
-    "the number of section returns is charged and has no subexponential bound here"
+    "whole terminal runs can be batched, but their number still has no subexponential bound here"
   ]
 }
