@@ -1,0 +1,8403 @@
+{
+  "scope": "necessary signatures only; no unbounded impossibility or fast canonical counter",
+  "model": "arbitrary G_m permutation of C_m with root (m,0,...,0), duration x[0]+c_R for all m>=1",
+  "source": {
+    "path": "data/pulses-12gt.csv",
+    "sha256": "f2b3f56aaebe8ce078dc30309aef191df27235d56aba94ad75f474ea9f2467c7",
+    "measurements": 116,
+    "provenance": "supplied pulse measurements; independently recomputed here only through width 40"
+  },
+  "supplied_data_summary": {
+    "rejected_by_periods": [
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      97,
+      99,
+      101,
+      103,
+      105,
+      107,
+      109,
+      111,
+      113,
+      115,
+      117,
+      119,
+      121,
+      123,
+      125,
+      127,
+      129,
+      131,
+      133
+    ],
+    "compatible_necessary_conditions": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      15,
+      16
+    ],
+    "insufficient_data": [
+      135
+    ]
+  },
+  "supplied_data_sieve": [
+    {
+      "removed": 1,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        2,
+        4
+      ],
+      "surviving_base_periods": [
+        2,
+        4
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            5
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2,
+            4
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            6,
+            12
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2,
+            4
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            13
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2,
+            4
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2,
+            4
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2,
+            4
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2,
+            4
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2,
+            4
+          ]
+        }
+      ],
+      "integer_comparisons": 20,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 2,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        5
+      ],
+      "surviving_base_periods": [
+        5
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            6,
+            12
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            13
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            16,
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        }
+      ],
+      "integer_comparisons": 11,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 3,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        6,
+        12
+      ],
+      "surviving_base_periods": [
+        6,
+        12
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            13
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6,
+            12
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6,
+            12
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6,
+            12
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6,
+            12
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6,
+            12
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            16,
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6,
+            12
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            32,
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6,
+            12
+          ]
+        }
+      ],
+      "integer_comparisons": 22,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 4,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        13
+      ],
+      "surviving_base_periods": [
+        13
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            16,
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            32,
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            34,
+            68
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        }
+      ],
+      "integer_comparisons": 12,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 5,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        14,
+        28
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            14,
+            28
+          ],
+          "rejected_base_periods": [
+            14,
+            28
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 6,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        14,
+        28
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [
+            14,
+            28
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 7,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        30
+      ],
+      "surviving_base_periods": [
+        30
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            16,
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            32,
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            34,
+            68
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            129
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            198
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            225
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        }
+      ],
+      "integer_comparisons": 10,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 8,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        31
+      ],
+      "surviving_base_periods": [
+        31
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            16,
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            32,
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            34,
+            68
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            129
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            198
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            225
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            466
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        }
+      ],
+      "integer_comparisons": 10,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 9,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        16,
+        32
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            32,
+            64
+          ],
+          "rejected_base_periods": [
+            16,
+            32
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 10,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        32,
+        64
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            34,
+            68
+          ],
+          "rejected_base_periods": [
+            32,
+            64
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 11,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        34,
+        68
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            129
+          ],
+          "rejected_base_periods": [
+            34,
+            68
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 12,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        129
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            198
+          ],
+          "rejected_base_periods": [
+            129
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 13,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        198
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            225
+          ],
+          "rejected_base_periods": [
+            198
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 14,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        225
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            466
+          ],
+          "rejected_base_periods": [
+            225
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 15,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        466
+      ],
+      "surviving_base_periods": [
+        466
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            467
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            234,
+            468
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            468,
+            936
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            470,
+            940
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            1874,
+            3748
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            470,
+            940
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            1875
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        }
+      ],
+      "integer_comparisons": 12,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 16,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        467
+      ],
+      "surviving_base_periods": [
+        467
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            234,
+            468
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            468,
+            936
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            470,
+            940
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            1874,
+            3748
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            470,
+            940
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            1875
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            942
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        }
+      ],
+      "integer_comparisons": 12,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 17,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        234,
+        468
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            468,
+            936
+          ],
+          "rejected_base_periods": [
+            234,
+            468
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 18,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        468,
+        936
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            470,
+            940
+          ],
+          "rejected_base_periods": [
+            468,
+            936
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 19,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        470,
+        940
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1874,
+            3748
+          ],
+          "rejected_base_periods": [
+            470,
+            940
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 20,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1874,
+        3748
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            470,
+            940
+          ],
+          "rejected_base_periods": [
+            1874,
+            3748
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 21,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        470,
+        940
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1875
+          ],
+          "rejected_base_periods": [
+            470,
+            940
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 22,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1875
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            942
+          ],
+          "rejected_base_periods": [
+            1875
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 23,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        942
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            3753
+          ],
+          "rejected_base_periods": [
+            942
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 24,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        3753
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            2346,
+            4692
+          ],
+          "rejected_base_periods": [
+            3753
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 25,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        2346,
+        4692
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            5634
+          ],
+          "rejected_base_periods": [
+            2346,
+            4692
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 26,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        5634
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            3760,
+            7520
+          ],
+          "rejected_base_periods": [
+            5634
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 27,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        3760,
+        7520
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            11279
+          ],
+          "rejected_base_periods": [
+            3760,
+            7520
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 28,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        11279
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            4702
+          ],
+          "rejected_base_periods": [
+            11279
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 29,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        4702
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            115318
+          ],
+          "rejected_base_periods": [
+            4702
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 30,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        115318
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            6590
+          ],
+          "rejected_base_periods": [
+            115318
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 31,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        6590
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            18268,
+            36536
+          ],
+          "rejected_base_periods": [
+            6590
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 32,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        18268,
+        36536
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            4460,
+            8920
+          ],
+          "rejected_base_periods": [
+            18268,
+            36536
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 33,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        4460,
+        8920
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            201661
+          ],
+          "rejected_base_periods": [
+            4460,
+            8920
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 34,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        201661
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            37586
+          ],
+          "rejected_base_periods": [
+            201661
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 35,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        37586
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            193078,
+            386156
+          ],
+          "rejected_base_periods": [
+            37586
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 36,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        193078,
+        386156
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            7982,
+            15964
+          ],
+          "rejected_base_periods": [
+            193078,
+            386156
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 37,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        7982,
+        15964
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            352986,
+            705972
+          ],
+          "rejected_base_periods": [
+            7982,
+            15964
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 38,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        352986,
+        705972
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            21606
+          ],
+          "rejected_base_periods": [
+            352986,
+            705972
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 39,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        21606
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            382552,
+            765104
+          ],
+          "rejected_base_periods": [
+            21606
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 40,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        382552,
+        765104
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            92722,
+            185444
+          ],
+          "rejected_base_periods": [
+            382552,
+            765104
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 41,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        92722,
+        185444
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            2232314
+          ],
+          "rejected_base_periods": [
+            92722,
+            185444
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 42,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        2232314
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            19278,
+            38556
+          ],
+          "rejected_base_periods": [
+            2232314
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 43,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        19278,
+        38556
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            729889
+          ],
+          "rejected_base_periods": [
+            19278,
+            38556
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 44,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        729889
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            16906,
+            33812
+          ],
+          "rejected_base_periods": [
+            729889
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 45,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        16906,
+        33812
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            21589350
+          ],
+          "rejected_base_periods": [
+            16906,
+            33812
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 46,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        21589350
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            115198
+          ],
+          "rejected_base_periods": [
+            21589350
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 47,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        115198
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            94695837
+          ],
+          "rejected_base_periods": [
+            115198
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 48,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        94695837
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            439822
+          ],
+          "rejected_base_periods": [
+            94695837
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 49,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        439822
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            22472283
+          ],
+          "rejected_base_periods": [
+            439822
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 50,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        22472283
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            763650,
+            1527300
+          ],
+          "rejected_base_periods": [
+            22472283
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 51,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        763650,
+        1527300
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            195992846,
+            391985692
+          ],
+          "rejected_base_periods": [
+            763650,
+            1527300
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 52,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        195992846,
+        391985692
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            2597020,
+            5194040
+          ],
+          "rejected_base_periods": [
+            195992846,
+            391985692
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 53,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        2597020,
+        5194040
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            192734814
+          ],
+          "rejected_base_periods": [
+            2597020,
+            5194040
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 54,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        192734814
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            463320,
+            926640
+          ],
+          "rejected_base_periods": [
+            192734814
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 55,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        463320,
+        926640
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            199206395
+          ],
+          "rejected_base_periods": [
+            463320,
+            926640
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 56,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        199206395
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            7763970
+          ],
+          "rejected_base_periods": [
+            199206395
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 57,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        7763970
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            758740067
+          ],
+          "rejected_base_periods": [
+            7763970
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 58,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        758740067
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            3820354,
+            7640708
+          ],
+          "rejected_base_periods": [
+            758740067
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 59,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        3820354,
+        7640708
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1495623729
+          ],
+          "rejected_base_periods": [
+            3820354,
+            7640708
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 60,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1495623729
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            2372992,
+            4745984
+          ],
+          "rejected_base_periods": [
+            1495623729
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 61,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        2372992,
+        4745984
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            209109131
+          ],
+          "rejected_base_periods": [
+            2372992,
+            4745984
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 62,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        209109131
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            11394884,
+            22789768
+          ],
+          "rejected_base_periods": [
+            209109131
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 63,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        11394884,
+        22789768
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            11871613925
+          ],
+          "rejected_base_periods": [
+            11394884,
+            22789768
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 64,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        11871613925
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            74828050
+          ],
+          "rejected_base_periods": [
+            11871613925
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 65,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        74828050
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            3395067278
+          ],
+          "rejected_base_periods": [
+            74828050
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 66,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        3395067278
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            17303838
+          ],
+          "rejected_base_periods": [
+            3395067278
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 67,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        17303838
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1125011
+          ],
+          "rejected_base_periods": [
+            17303838
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 68,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1125011
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            36449298,
+            72898596
+          ],
+          "rejected_base_periods": [
+            1125011
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 69,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        36449298,
+        72898596
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            19676338157
+          ],
+          "rejected_base_periods": [
+            36449298,
+            72898596
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 70,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        19676338157
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1889320,
+            3778640
+          ],
+          "rejected_base_periods": [
+            19676338157
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 71,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1889320,
+        3778640
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            34274641817
+          ],
+          "rejected_base_periods": [
+            1889320,
+            3778640
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 72,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        34274641817
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            4975168,
+            9950336
+          ],
+          "rejected_base_periods": [
+            34274641817
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 73,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        4975168,
+        9950336
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            241201714954
+          ],
+          "rejected_base_periods": [
+            4975168,
+            9950336
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 74,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        241201714954
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            27322346
+          ],
+          "rejected_base_periods": [
+            241201714954
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 75,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        27322346
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            238870758644,
+            477741517288
+          ],
+          "rejected_base_periods": [
+            27322346
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 76,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        238870758644,
+        477741517288
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            7855560,
+            15711120
+          ],
+          "rejected_base_periods": [
+            238870758644,
+            477741517288
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 77,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        7855560,
+        15711120
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            483270667389
+          ],
+          "rejected_base_periods": [
+            7855560,
+            15711120
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 78,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        483270667389
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            27603476,
+            55206952
+          ],
+          "rejected_base_periods": [
+            483270667389
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 79,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        27603476,
+        55206952
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1139396418105
+          ],
+          "rejected_base_periods": [
+            27603476,
+            55206952
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 80,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1139396418105
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            602990030,
+            1205980060
+          ],
+          "rejected_base_periods": [
+            1139396418105
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 81,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        602990030,
+        1205980060
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            150108929431
+          ],
+          "rejected_base_periods": [
+            602990030,
+            1205980060
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 82,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        150108929431
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            325536334,
+            651072668
+          ],
+          "rejected_base_periods": [
+            150108929431
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 83,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        325536334,
+        651072668
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1217980818815
+          ],
+          "rejected_base_periods": [
+            325536334,
+            651072668
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 84,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1217980818815
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            817810180,
+            1635620360
+          ],
+          "rejected_base_periods": [
+            1217980818815
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 85,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        817810180,
+        1635620360
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            16952000290579
+          ],
+          "rejected_base_periods": [
+            817810180,
+            1635620360
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 86,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        16952000290579
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1118501694,
+            2237003388
+          ],
+          "rejected_base_periods": [
+            16952000290579
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 87,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1118501694,
+        2237003388
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1049757183874
+          ],
+          "rejected_base_periods": [
+            1118501694,
+            2237003388
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 88,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1049757183874
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1401042908,
+            2802085816
+          ],
+          "rejected_base_periods": [
+            1049757183874
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 89,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1401042908,
+        2802085816
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            18604204681252,
+            37208409362504
+          ],
+          "rejected_base_periods": [
+            1401042908,
+            2802085816
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 90,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        18604204681252,
+        37208409362504
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            333244330
+          ],
+          "rejected_base_periods": [
+            18604204681252,
+            37208409362504
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 91,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        333244330
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            17471002496858
+          ],
+          "rejected_base_periods": [
+            333244330
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 92,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        17471002496858
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1361802670,
+            2723605340
+          ],
+          "rejected_base_periods": [
+            17471002496858
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 93,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1361802670,
+        2723605340
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            7253075175388,
+            14506150350776
+          ],
+          "rejected_base_periods": [
+            1361802670,
+            2723605340
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 94,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        7253075175388,
+        14506150350776
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            5782220722
+          ],
+          "rejected_base_periods": [
+            7253075175388,
+            14506150350776
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 95,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        5782220722
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            1265960212,
+            2531920424
+          ],
+          "rejected_base_periods": [
+            5782220722
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 97,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1265960212,
+        2531920424
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            19066196934
+          ],
+          "rejected_base_periods": [
+            1265960212,
+            2531920424
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 99,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        19066196934
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            26385911150,
+            52771822300
+          ],
+          "rejected_base_periods": [
+            19066196934
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 101,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        26385911150,
+        52771822300
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            16774005426,
+            33548010852
+          ],
+          "rejected_base_periods": [
+            26385911150,
+            52771822300
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 103,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        16774005426,
+        33548010852
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            9148582210,
+            18297164420
+          ],
+          "rejected_base_periods": [
+            16774005426,
+            33548010852
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 105,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        9148582210,
+        18297164420
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            121915465774
+          ],
+          "rejected_base_periods": [
+            9148582210,
+            18297164420
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 107,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        121915465774
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            2995361528,
+            5990723056
+          ],
+          "rejected_base_periods": [
+            121915465774
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 109,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        2995361528,
+        5990723056
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            155414300470,
+            310828600940
+          ],
+          "rejected_base_periods": [
+            2995361528,
+            5990723056
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 111,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        155414300470,
+        310828600940
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            1257543705138
+          ],
+          "rejected_base_periods": [
+            155414300470,
+            310828600940
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 113,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1257543705138
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            28426290554,
+            56852581108
+          ],
+          "rejected_base_periods": [
+            1257543705138
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 115,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        28426290554,
+        56852581108
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            116458567600,
+            232917135200
+          ],
+          "rejected_base_periods": [
+            28426290554,
+            56852581108
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 117,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        116458567600,
+        232917135200
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            1387491662678
+          ],
+          "rejected_base_periods": [
+            116458567600,
+            232917135200
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 119,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1387491662678
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            1590326302522,
+            3180652605044
+          ],
+          "rejected_base_periods": [
+            1387491662678
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 121,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1590326302522,
+        3180652605044
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            914830740374
+          ],
+          "rejected_base_periods": [
+            1590326302522,
+            3180652605044
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 123,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        914830740374
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            932339784536,
+            1864679569072
+          ],
+          "rejected_base_periods": [
+            914830740374
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 125,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        932339784536,
+        1864679569072
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            2506792333522,
+            5013584667044
+          ],
+          "rejected_base_periods": [
+            932339784536,
+            1864679569072
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 4,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 127,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        2506792333522,
+        5013584667044
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            7600179982306
+          ],
+          "rejected_base_periods": [
+            2506792333522,
+            5013584667044
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 129,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        7600179982306
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            1693968023386,
+            3387936046772
+          ],
+          "rejected_base_periods": [
+            7600179982306
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 131,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1693968023386,
+        3387936046772
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            7947050992642
+          ],
+          "rejected_base_periods": [
+            1693968023386,
+            3387936046772
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 2,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 133,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        7947050992642
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 3,
+          "target_periods": [
+            24705974057446
+          ],
+          "rejected_base_periods": [
+            7947050992642
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 135,
+      "status": "insufficient_data",
+      "base_period_candidates": [
+        24705974057446
+      ],
+      "surviving_base_periods": [
+        24705974057446
+      ],
+      "checks": [],
+      "integer_comparisons": 0,
+      "orbit_sweeps": 0
+    }
+  ],
+  "literal_counts": [
+    {
+      "status": "verified",
+      "period": 1,
+      "epsilon": 0,
+      "pulses": 1,
+      "length": 1,
+      "sweep_evaluations": 1
+    },
+    {
+      "status": "verified",
+      "period": 2,
+      "epsilon": 1,
+      "pulses": 3,
+      "length": 2,
+      "sweep_evaluations": 3
+    },
+    {
+      "status": "verified",
+      "period": 5,
+      "epsilon": 0,
+      "pulses": 3,
+      "length": 3,
+      "sweep_evaluations": 5
+    },
+    {
+      "status": "verified",
+      "period": 6,
+      "epsilon": 1,
+      "pulses": 9,
+      "length": 4,
+      "sweep_evaluations": 9
+    },
+    {
+      "status": "verified",
+      "period": 13,
+      "epsilon": 0,
+      "pulses": 9,
+      "length": 5,
+      "sweep_evaluations": 13
+    },
+    {
+      "status": "verified",
+      "period": 14,
+      "epsilon": 1,
+      "pulses": 23,
+      "length": 6,
+      "sweep_evaluations": 21
+    },
+    {
+      "status": "verified",
+      "period": 28,
+      "epsilon": 0,
+      "pulses": 22,
+      "length": 7,
+      "sweep_evaluations": 42
+    },
+    {
+      "status": "verified",
+      "period": 30,
+      "epsilon": 0,
+      "pulses": 23,
+      "length": 8,
+      "sweep_evaluations": 45
+    },
+    {
+      "status": "verified",
+      "period": 31,
+      "epsilon": 0,
+      "pulses": 23,
+      "length": 9,
+      "sweep_evaluations": 31
+    },
+    {
+      "status": "verified",
+      "period": 32,
+      "epsilon": 0,
+      "pulses": 23,
+      "length": 10,
+      "sweep_evaluations": 48
+    },
+    {
+      "status": "verified",
+      "period": 64,
+      "epsilon": 0,
+      "pulses": 54,
+      "length": 11,
+      "sweep_evaluations": 96
+    },
+    {
+      "status": "verified",
+      "period": 34,
+      "epsilon": 1,
+      "pulses": 57,
+      "length": 12,
+      "sweep_evaluations": 51
+    },
+    {
+      "status": "verified",
+      "period": 129,
+      "epsilon": 0,
+      "pulses": 117,
+      "length": 13,
+      "sweep_evaluations": 129
+    },
+    {
+      "status": "verified",
+      "period": 198,
+      "epsilon": 0,
+      "pulses": 185,
+      "length": 14,
+      "sweep_evaluations": 297
+    },
+    {
+      "status": "verified",
+      "period": 225,
+      "epsilon": 0,
+      "pulses": 211,
+      "length": 15,
+      "sweep_evaluations": 225
+    },
+    {
+      "status": "verified",
+      "period": 466,
+      "epsilon": 0,
+      "pulses": 451,
+      "length": 16,
+      "sweep_evaluations": 699
+    },
+    {
+      "status": "verified",
+      "period": 467,
+      "epsilon": 0,
+      "pulses": 451,
+      "length": 17,
+      "sweep_evaluations": 467
+    },
+    {
+      "status": "verified",
+      "period": 468,
+      "epsilon": 0,
+      "pulses": 451,
+      "length": 18,
+      "sweep_evaluations": 702
+    },
+    {
+      "status": "verified",
+      "period": 936,
+      "epsilon": 0,
+      "pulses": 918,
+      "length": 19,
+      "sweep_evaluations": 1404
+    },
+    {
+      "status": "verified",
+      "period": 470,
+      "epsilon": 1,
+      "pulses": 921,
+      "length": 20,
+      "sweep_evaluations": 705
+    },
+    {
+      "status": "verified",
+      "period": 1874,
+      "epsilon": 1,
+      "pulses": 3728,
+      "length": 21,
+      "sweep_evaluations": 2811
+    },
+    {
+      "status": "verified",
+      "period": 940,
+      "epsilon": 0,
+      "pulses": 919,
+      "length": 22,
+      "sweep_evaluations": 1410
+    },
+    {
+      "status": "verified",
+      "period": 1875,
+      "epsilon": 0,
+      "pulses": 1853,
+      "length": 23,
+      "sweep_evaluations": 1875
+    },
+    {
+      "status": "verified",
+      "period": 942,
+      "epsilon": 0,
+      "pulses": 919,
+      "length": 24,
+      "sweep_evaluations": 1413
+    },
+    {
+      "status": "verified",
+      "period": 3753,
+      "epsilon": 0,
+      "pulses": 3729,
+      "length": 25,
+      "sweep_evaluations": 3753
+    },
+    {
+      "status": "verified",
+      "period": 4692,
+      "epsilon": 0,
+      "pulses": 4667,
+      "length": 26,
+      "sweep_evaluations": 7038
+    },
+    {
+      "status": "verified",
+      "period": 5634,
+      "epsilon": 0,
+      "pulses": 5608,
+      "length": 27,
+      "sweep_evaluations": 8451
+    },
+    {
+      "status": "verified",
+      "period": 7520,
+      "epsilon": 0,
+      "pulses": 7493,
+      "length": 28,
+      "sweep_evaluations": 11280
+    },
+    {
+      "status": "verified",
+      "period": 11279,
+      "epsilon": 0,
+      "pulses": 11251,
+      "length": 29,
+      "sweep_evaluations": 11279
+    },
+    {
+      "status": "verified",
+      "period": 4702,
+      "epsilon": 0,
+      "pulses": 4673,
+      "length": 30,
+      "sweep_evaluations": 7053
+    },
+    {
+      "status": "verified",
+      "period": 115318,
+      "epsilon": 0,
+      "pulses": 115288,
+      "length": 31,
+      "sweep_evaluations": 172977
+    },
+    {
+      "status": "verified",
+      "period": 6590,
+      "epsilon": 0,
+      "pulses": 6559,
+      "length": 32,
+      "sweep_evaluations": 9885
+    },
+    {
+      "status": "verified",
+      "period": 36536,
+      "epsilon": 0,
+      "pulses": 36504,
+      "length": 33,
+      "sweep_evaluations": 54804
+    },
+    {
+      "status": "verified",
+      "period": 8920,
+      "epsilon": 0,
+      "pulses": 8887,
+      "length": 34,
+      "sweep_evaluations": 13380
+    },
+    {
+      "status": "verified",
+      "period": 201661,
+      "epsilon": 0,
+      "pulses": 201627,
+      "length": 35,
+      "sweep_evaluations": 201661
+    },
+    {
+      "status": "verified",
+      "period": 37586,
+      "epsilon": 0,
+      "pulses": 37551,
+      "length": 36,
+      "sweep_evaluations": 56379
+    },
+    {
+      "status": "verified",
+      "period": 386156,
+      "epsilon": 0,
+      "pulses": 386120,
+      "length": 37,
+      "sweep_evaluations": 579234
+    },
+    {
+      "status": "verified",
+      "period": 15964,
+      "epsilon": 0,
+      "pulses": 15927,
+      "length": 38,
+      "sweep_evaluations": 23946
+    },
+    {
+      "status": "verified",
+      "period": 705972,
+      "epsilon": 0,
+      "pulses": 705934,
+      "length": 39,
+      "sweep_evaluations": 1058958
+    },
+    {
+      "status": "verified",
+      "period": 21606,
+      "epsilon": 0,
+      "pulses": 21567,
+      "length": 40,
+      "sweep_evaluations": 32409
+    }
+  ],
+  "literal_period_sieve": [
+    {
+      "removed": 1,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        2
+      ],
+      "surviving_base_periods": [
+        2
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            5
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            6
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            13
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            14
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            2
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 2,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        5
+      ],
+      "surviving_base_periods": [
+        5
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            6
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            13
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            14
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            5
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 3,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        6
+      ],
+      "surviving_base_periods": [
+        6
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            13
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            14
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            6
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 4,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        13
+      ],
+      "surviving_base_periods": [
+        13
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            14
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            28
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            34
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            13
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 5,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        14
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            28
+          ],
+          "rejected_base_periods": [
+            14
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 6,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        28
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            30
+          ],
+          "rejected_base_periods": [
+            28
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 7,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        30
+      ],
+      "surviving_base_periods": [
+        30
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            31
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            34
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            129
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            198
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            225
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            30
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 8,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        31
+      ],
+      "surviving_base_periods": [
+        31
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            32
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            64
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            34
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            129
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            198
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            225
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            466
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            31
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 9,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        32
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            64
+          ],
+          "rejected_base_periods": [
+            32
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 10,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        64
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            34
+          ],
+          "rejected_base_periods": [
+            64
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 11,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        34
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            129
+          ],
+          "rejected_base_periods": [
+            34
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 12,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        129
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            198
+          ],
+          "rejected_base_periods": [
+            129
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 13,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        198
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            225
+          ],
+          "rejected_base_periods": [
+            198
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 14,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        225
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            466
+          ],
+          "rejected_base_periods": [
+            225
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 15,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        466
+      ],
+      "surviving_base_periods": [
+        466
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            467
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            468
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            936
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            470
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            1874
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            940
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            1875
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            466
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 16,
+      "status": "compatible_necessary_conditions",
+      "base_period_candidates": [
+        467
+      ],
+      "surviving_base_periods": [
+        467
+      ],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            468
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_periods": [
+            936
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_periods": [
+            470
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_periods": [
+            1874
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_periods": [
+            940
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_periods": [
+            1875
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_periods": [
+            942
+          ],
+          "rejected_base_periods": [],
+          "surviving_base_periods": [
+            467
+          ]
+        }
+      ],
+      "integer_comparisons": 7,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 17,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        468
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            936
+          ],
+          "rejected_base_periods": [
+            468
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 18,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        936
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            470
+          ],
+          "rejected_base_periods": [
+            936
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 19,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        470
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1874
+          ],
+          "rejected_base_periods": [
+            470
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 20,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1874
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            940
+          ],
+          "rejected_base_periods": [
+            1874
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 21,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        940
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            1875
+          ],
+          "rejected_base_periods": [
+            940
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 22,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        1875
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            942
+          ],
+          "rejected_base_periods": [
+            1875
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 23,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        942
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            3753
+          ],
+          "rejected_base_periods": [
+            942
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 24,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        3753
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            4692
+          ],
+          "rejected_base_periods": [
+            3753
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 25,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        4692
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            5634
+          ],
+          "rejected_base_periods": [
+            4692
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 26,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        5634
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            7520
+          ],
+          "rejected_base_periods": [
+            5634
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 27,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        7520
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            11279
+          ],
+          "rejected_base_periods": [
+            7520
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 28,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        11279
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            4702
+          ],
+          "rejected_base_periods": [
+            11279
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 29,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        4702
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            115318
+          ],
+          "rejected_base_periods": [
+            4702
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 30,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        115318
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            6590
+          ],
+          "rejected_base_periods": [
+            115318
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 31,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        6590
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            36536
+          ],
+          "rejected_base_periods": [
+            6590
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 32,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        36536
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            8920
+          ],
+          "rejected_base_periods": [
+            36536
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 33,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        8920
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            201661
+          ],
+          "rejected_base_periods": [
+            8920
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 34,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        201661
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            37586
+          ],
+          "rejected_base_periods": [
+            201661
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 35,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        37586
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            386156
+          ],
+          "rejected_base_periods": [
+            37586
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 36,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        386156
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            15964
+          ],
+          "rejected_base_periods": [
+            386156
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 37,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        15964
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            705972
+          ],
+          "rejected_base_periods": [
+            15964
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    },
+    {
+      "removed": 38,
+      "status": "rejected_by_periods",
+      "base_period_candidates": [
+        705972
+      ],
+      "surviving_base_periods": [],
+      "checks": [
+        {
+          "dimension": 2,
+          "target_periods": [
+            21606
+          ],
+          "rejected_base_periods": [
+            705972
+          ],
+          "surviving_base_periods": []
+        }
+      ],
+      "integer_comparisons": 1,
+      "orbit_sweeps": 0
+    }
+  ],
+  "arithmetic_family_parameter_sieve": [
+    {
+      "removed": 1,
+      "status": "compatible_necessary_conditions",
+      "constant": 1,
+      "initial_parameters": 2,
+      "surviving_parameters": [
+        [
+          1,
+          0
+        ]
+      ],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 5,
+          "surviving_parameters": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 6,
+          "surviving_parameters": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 13,
+          "surviving_parameters": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_period": 14,
+          "surviving_parameters": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_period": 28,
+          "surviving_parameters": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_period": 30,
+          "surviving_parameters": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_period": 31,
+          "surviving_parameters": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "work": {
+        "table_evaluations": 8,
+        "states_constructed": 2056,
+        "transition_gate_evaluations": 56834,
+        "permutation_entry_updates": 4112,
+        "family_states_visited": 37
+      }
+    },
+    {
+      "removed": 2,
+      "status": "compatible_necessary_conditions",
+      "constant": 4,
+      "initial_parameters": 5,
+      "surviving_parameters": [
+        [
+          3,
+          1
+        ]
+      ],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 6,
+          "surviving_parameters": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 13,
+          "surviving_parameters": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 14,
+          "surviving_parameters": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_period": 28,
+          "surviving_parameters": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_period": 30,
+          "surviving_parameters": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_period": 31,
+          "surviving_parameters": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_period": 32,
+          "surviving_parameters": [
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "work": {
+        "table_evaluations": 12,
+        "states_constructed": 2067,
+        "transition_gate_evaluations": 56877,
+        "permutation_entry_updates": 10331,
+        "family_states_visited": 29
+      }
+    },
+    {
+      "removed": 3,
+      "status": "compatible_necessary_conditions",
+      "constant": 5,
+      "initial_parameters": 6,
+      "surviving_parameters": [
+        [
+          5,
+          0
+        ]
+      ],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 13,
+          "surviving_parameters": [
+            [
+              5,
+              0
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 14,
+          "surviving_parameters": [
+            [
+              5,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 28,
+          "surviving_parameters": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_period": 30,
+          "surviving_parameters": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_period": 31,
+          "surviving_parameters": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_period": 32,
+          "surviving_parameters": [
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_period": 64,
+          "surviving_parameters": [
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ],
+      "work": {
+        "table_evaluations": 15,
+        "states_constructed": 2088,
+        "transition_gate_evaluations": 57063,
+        "permutation_entry_updates": 10463,
+        "family_states_visited": 42
+      }
+    },
+    {
+      "removed": 4,
+      "status": "compatible_necessary_conditions",
+      "constant": 12,
+      "initial_parameters": 13,
+      "surviving_parameters": [
+        [
+          7,
+          5
+        ]
+      ],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 14,
+          "surviving_parameters": [
+            [
+              11,
+              1
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 28,
+          "surviving_parameters": [
+            [
+              7,
+              5
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 30,
+          "surviving_parameters": [
+            [
+              7,
+              5
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_period": 31,
+          "surviving_parameters": [
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_period": 32,
+          "surviving_parameters": [
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_period": 64,
+          "surviving_parameters": [
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_period": 34,
+          "surviving_parameters": [
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ],
+      "work": {
+        "table_evaluations": 26,
+        "states_constructed": 2159,
+        "transition_gate_evaluations": 57834,
+        "permutation_entry_updates": 21514,
+        "family_states_visited": 49
+      }
+    },
+    {
+      "removed": 7,
+      "status": "rejected_by_periods",
+      "constant": 29,
+      "initial_parameters": 30,
+      "surviving_parameters": [],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 31,
+          "surviving_parameters": [
+            [
+              28,
+              1
+            ],
+            [
+              26,
+              3
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              20,
+              9
+            ],
+            [
+              18,
+              11
+            ],
+            [
+              16,
+              13
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              8,
+              21
+            ],
+            [
+              6,
+              23
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              2,
+              27
+            ],
+            [
+              0,
+              29
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 32,
+          "surviving_parameters": [
+            [
+              26,
+              3
+            ],
+            [
+              16,
+              13
+            ],
+            [
+              6,
+              23
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 64,
+          "surviving_parameters": []
+        }
+      ],
+      "work": {
+        "table_evaluations": 48,
+        "states_constructed": 177,
+        "transition_gate_evaluations": 1038,
+        "permutation_entry_updates": 2088,
+        "family_states_visited": 92
+      }
+    },
+    {
+      "removed": 8,
+      "status": "compatible_necessary_conditions",
+      "constant": 30,
+      "initial_parameters": 31,
+      "surviving_parameters": [
+        [
+          15,
+          15
+        ]
+      ],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 32,
+          "surviving_parameters": [
+            [
+              29,
+              1
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              25,
+              5
+            ],
+            [
+              23,
+              7
+            ],
+            [
+              21,
+              9
+            ],
+            [
+              19,
+              11
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              13,
+              17
+            ],
+            [
+              11,
+              19
+            ],
+            [
+              9,
+              21
+            ],
+            [
+              7,
+              23
+            ],
+            [
+              5,
+              25
+            ],
+            [
+              3,
+              27
+            ],
+            [
+              1,
+              29
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 64,
+          "surviving_parameters": [
+            [
+              25,
+              5
+            ],
+            [
+              23,
+              7
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              13,
+              17
+            ],
+            [
+              5,
+              25
+            ],
+            [
+              3,
+              27
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 34,
+          "surviving_parameters": [
+            [
+              15,
+              15
+            ],
+            [
+              3,
+              27
+            ]
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_period": 129,
+          "surviving_parameters": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_period": 198,
+          "surviving_parameters": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_period": 225,
+          "surviving_parameters": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_period": 466,
+          "surviving_parameters": [
+            [
+              15,
+              15
+            ]
+          ]
+        }
+      ],
+      "work": {
+        "table_evaluations": 57,
+        "states_constructed": 2296,
+        "transition_gate_evaluations": 58789,
+        "permutation_entry_updates": 33784,
+        "family_states_visited": 125
+      }
+    },
+    {
+      "removed": 15,
+      "status": "rejected_by_periods",
+      "constant": 465,
+      "initial_parameters": 466,
+      "surviving_parameters": [],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 467,
+          "surviving_parameters": [
+            [
+              464,
+              1
+            ],
+            [
+              462,
+              3
+            ],
+            [
+              460,
+              5
+            ],
+            [
+              458,
+              7
+            ],
+            [
+              456,
+              9
+            ],
+            [
+              454,
+              11
+            ],
+            [
+              452,
+              13
+            ],
+            [
+              450,
+              15
+            ],
+            [
+              448,
+              17
+            ],
+            [
+              446,
+              19
+            ],
+            [
+              444,
+              21
+            ],
+            [
+              442,
+              23
+            ],
+            [
+              440,
+              25
+            ],
+            [
+              438,
+              27
+            ],
+            [
+              436,
+              29
+            ],
+            [
+              434,
+              31
+            ],
+            [
+              432,
+              33
+            ],
+            [
+              430,
+              35
+            ],
+            [
+              428,
+              37
+            ],
+            [
+              426,
+              39
+            ],
+            [
+              424,
+              41
+            ],
+            [
+              422,
+              43
+            ],
+            [
+              420,
+              45
+            ],
+            [
+              418,
+              47
+            ],
+            [
+              416,
+              49
+            ],
+            [
+              414,
+              51
+            ],
+            [
+              412,
+              53
+            ],
+            [
+              410,
+              55
+            ],
+            [
+              408,
+              57
+            ],
+            [
+              406,
+              59
+            ],
+            [
+              404,
+              61
+            ],
+            [
+              402,
+              63
+            ],
+            [
+              400,
+              65
+            ],
+            [
+              398,
+              67
+            ],
+            [
+              396,
+              69
+            ],
+            [
+              394,
+              71
+            ],
+            [
+              392,
+              73
+            ],
+            [
+              390,
+              75
+            ],
+            [
+              388,
+              77
+            ],
+            [
+              386,
+              79
+            ],
+            [
+              384,
+              81
+            ],
+            [
+              382,
+              83
+            ],
+            [
+              380,
+              85
+            ],
+            [
+              378,
+              87
+            ],
+            [
+              376,
+              89
+            ],
+            [
+              374,
+              91
+            ],
+            [
+              372,
+              93
+            ],
+            [
+              370,
+              95
+            ],
+            [
+              368,
+              97
+            ],
+            [
+              366,
+              99
+            ],
+            [
+              364,
+              101
+            ],
+            [
+              362,
+              103
+            ],
+            [
+              360,
+              105
+            ],
+            [
+              358,
+              107
+            ],
+            [
+              356,
+              109
+            ],
+            [
+              354,
+              111
+            ],
+            [
+              352,
+              113
+            ],
+            [
+              350,
+              115
+            ],
+            [
+              348,
+              117
+            ],
+            [
+              346,
+              119
+            ],
+            [
+              344,
+              121
+            ],
+            [
+              342,
+              123
+            ],
+            [
+              340,
+              125
+            ],
+            [
+              338,
+              127
+            ],
+            [
+              336,
+              129
+            ],
+            [
+              334,
+              131
+            ],
+            [
+              332,
+              133
+            ],
+            [
+              330,
+              135
+            ],
+            [
+              328,
+              137
+            ],
+            [
+              326,
+              139
+            ],
+            [
+              324,
+              141
+            ],
+            [
+              322,
+              143
+            ],
+            [
+              320,
+              145
+            ],
+            [
+              318,
+              147
+            ],
+            [
+              316,
+              149
+            ],
+            [
+              314,
+              151
+            ],
+            [
+              312,
+              153
+            ],
+            [
+              310,
+              155
+            ],
+            [
+              308,
+              157
+            ],
+            [
+              306,
+              159
+            ],
+            [
+              304,
+              161
+            ],
+            [
+              302,
+              163
+            ],
+            [
+              300,
+              165
+            ],
+            [
+              298,
+              167
+            ],
+            [
+              296,
+              169
+            ],
+            [
+              294,
+              171
+            ],
+            [
+              292,
+              173
+            ],
+            [
+              290,
+              175
+            ],
+            [
+              288,
+              177
+            ],
+            [
+              286,
+              179
+            ],
+            [
+              284,
+              181
+            ],
+            [
+              282,
+              183
+            ],
+            [
+              280,
+              185
+            ],
+            [
+              278,
+              187
+            ],
+            [
+              276,
+              189
+            ],
+            [
+              274,
+              191
+            ],
+            [
+              272,
+              193
+            ],
+            [
+              270,
+              195
+            ],
+            [
+              268,
+              197
+            ],
+            [
+              266,
+              199
+            ],
+            [
+              264,
+              201
+            ],
+            [
+              262,
+              203
+            ],
+            [
+              260,
+              205
+            ],
+            [
+              258,
+              207
+            ],
+            [
+              256,
+              209
+            ],
+            [
+              254,
+              211
+            ],
+            [
+              252,
+              213
+            ],
+            [
+              250,
+              215
+            ],
+            [
+              248,
+              217
+            ],
+            [
+              246,
+              219
+            ],
+            [
+              244,
+              221
+            ],
+            [
+              242,
+              223
+            ],
+            [
+              240,
+              225
+            ],
+            [
+              238,
+              227
+            ],
+            [
+              236,
+              229
+            ],
+            [
+              234,
+              231
+            ],
+            [
+              232,
+              233
+            ],
+            [
+              230,
+              235
+            ],
+            [
+              228,
+              237
+            ],
+            [
+              226,
+              239
+            ],
+            [
+              224,
+              241
+            ],
+            [
+              222,
+              243
+            ],
+            [
+              220,
+              245
+            ],
+            [
+              218,
+              247
+            ],
+            [
+              216,
+              249
+            ],
+            [
+              214,
+              251
+            ],
+            [
+              212,
+              253
+            ],
+            [
+              210,
+              255
+            ],
+            [
+              208,
+              257
+            ],
+            [
+              206,
+              259
+            ],
+            [
+              204,
+              261
+            ],
+            [
+              202,
+              263
+            ],
+            [
+              200,
+              265
+            ],
+            [
+              198,
+              267
+            ],
+            [
+              196,
+              269
+            ],
+            [
+              194,
+              271
+            ],
+            [
+              192,
+              273
+            ],
+            [
+              190,
+              275
+            ],
+            [
+              188,
+              277
+            ],
+            [
+              186,
+              279
+            ],
+            [
+              184,
+              281
+            ],
+            [
+              182,
+              283
+            ],
+            [
+              180,
+              285
+            ],
+            [
+              178,
+              287
+            ],
+            [
+              176,
+              289
+            ],
+            [
+              174,
+              291
+            ],
+            [
+              172,
+              293
+            ],
+            [
+              170,
+              295
+            ],
+            [
+              168,
+              297
+            ],
+            [
+              166,
+              299
+            ],
+            [
+              164,
+              301
+            ],
+            [
+              162,
+              303
+            ],
+            [
+              160,
+              305
+            ],
+            [
+              158,
+              307
+            ],
+            [
+              156,
+              309
+            ],
+            [
+              154,
+              311
+            ],
+            [
+              152,
+              313
+            ],
+            [
+              150,
+              315
+            ],
+            [
+              148,
+              317
+            ],
+            [
+              146,
+              319
+            ],
+            [
+              144,
+              321
+            ],
+            [
+              142,
+              323
+            ],
+            [
+              140,
+              325
+            ],
+            [
+              138,
+              327
+            ],
+            [
+              136,
+              329
+            ],
+            [
+              134,
+              331
+            ],
+            [
+              132,
+              333
+            ],
+            [
+              130,
+              335
+            ],
+            [
+              128,
+              337
+            ],
+            [
+              126,
+              339
+            ],
+            [
+              124,
+              341
+            ],
+            [
+              122,
+              343
+            ],
+            [
+              120,
+              345
+            ],
+            [
+              118,
+              347
+            ],
+            [
+              116,
+              349
+            ],
+            [
+              114,
+              351
+            ],
+            [
+              112,
+              353
+            ],
+            [
+              110,
+              355
+            ],
+            [
+              108,
+              357
+            ],
+            [
+              106,
+              359
+            ],
+            [
+              104,
+              361
+            ],
+            [
+              102,
+              363
+            ],
+            [
+              100,
+              365
+            ],
+            [
+              98,
+              367
+            ],
+            [
+              96,
+              369
+            ],
+            [
+              94,
+              371
+            ],
+            [
+              92,
+              373
+            ],
+            [
+              90,
+              375
+            ],
+            [
+              88,
+              377
+            ],
+            [
+              86,
+              379
+            ],
+            [
+              84,
+              381
+            ],
+            [
+              82,
+              383
+            ],
+            [
+              80,
+              385
+            ],
+            [
+              78,
+              387
+            ],
+            [
+              76,
+              389
+            ],
+            [
+              74,
+              391
+            ],
+            [
+              72,
+              393
+            ],
+            [
+              70,
+              395
+            ],
+            [
+              68,
+              397
+            ],
+            [
+              66,
+              399
+            ],
+            [
+              64,
+              401
+            ],
+            [
+              62,
+              403
+            ],
+            [
+              60,
+              405
+            ],
+            [
+              58,
+              407
+            ],
+            [
+              56,
+              409
+            ],
+            [
+              54,
+              411
+            ],
+            [
+              52,
+              413
+            ],
+            [
+              50,
+              415
+            ],
+            [
+              48,
+              417
+            ],
+            [
+              46,
+              419
+            ],
+            [
+              44,
+              421
+            ],
+            [
+              42,
+              423
+            ],
+            [
+              40,
+              425
+            ],
+            [
+              38,
+              427
+            ],
+            [
+              36,
+              429
+            ],
+            [
+              34,
+              431
+            ],
+            [
+              32,
+              433
+            ],
+            [
+              30,
+              435
+            ],
+            [
+              28,
+              437
+            ],
+            [
+              26,
+              439
+            ],
+            [
+              24,
+              441
+            ],
+            [
+              22,
+              443
+            ],
+            [
+              20,
+              445
+            ],
+            [
+              18,
+              447
+            ],
+            [
+              16,
+              449
+            ],
+            [
+              14,
+              451
+            ],
+            [
+              12,
+              453
+            ],
+            [
+              10,
+              455
+            ],
+            [
+              8,
+              457
+            ],
+            [
+              6,
+              459
+            ],
+            [
+              4,
+              461
+            ],
+            [
+              2,
+              463
+            ],
+            [
+              0,
+              465
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 468,
+          "surviving_parameters": [
+            [
+              462,
+              3
+            ],
+            [
+              452,
+              13
+            ],
+            [
+              442,
+              23
+            ],
+            [
+              432,
+              33
+            ],
+            [
+              422,
+              43
+            ],
+            [
+              412,
+              53
+            ],
+            [
+              402,
+              63
+            ],
+            [
+              392,
+              73
+            ],
+            [
+              382,
+              83
+            ],
+            [
+              372,
+              93
+            ],
+            [
+              362,
+              103
+            ],
+            [
+              352,
+              113
+            ],
+            [
+              342,
+              123
+            ],
+            [
+              332,
+              133
+            ],
+            [
+              322,
+              143
+            ],
+            [
+              312,
+              153
+            ],
+            [
+              302,
+              163
+            ],
+            [
+              292,
+              173
+            ],
+            [
+              282,
+              183
+            ],
+            [
+              272,
+              193
+            ],
+            [
+              262,
+              203
+            ],
+            [
+              252,
+              213
+            ],
+            [
+              242,
+              223
+            ],
+            [
+              232,
+              233
+            ],
+            [
+              222,
+              243
+            ],
+            [
+              212,
+              253
+            ],
+            [
+              202,
+              263
+            ],
+            [
+              192,
+              273
+            ],
+            [
+              182,
+              283
+            ],
+            [
+              172,
+              293
+            ],
+            [
+              162,
+              303
+            ],
+            [
+              152,
+              313
+            ],
+            [
+              142,
+              323
+            ],
+            [
+              132,
+              333
+            ],
+            [
+              122,
+              343
+            ],
+            [
+              112,
+              353
+            ],
+            [
+              102,
+              363
+            ],
+            [
+              92,
+              373
+            ],
+            [
+              82,
+              383
+            ],
+            [
+              72,
+              393
+            ],
+            [
+              62,
+              403
+            ],
+            [
+              52,
+              413
+            ],
+            [
+              42,
+              423
+            ],
+            [
+              32,
+              433
+            ],
+            [
+              22,
+              443
+            ],
+            [
+              12,
+              453
+            ],
+            [
+              2,
+              463
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 936,
+          "surviving_parameters": []
+        }
+      ],
+      "work": {
+        "table_evaluations": 746,
+        "states_constructed": 2755,
+        "transition_gate_evaluations": 16184,
+        "permutation_entry_updates": 64568,
+        "family_states_visited": 1446
+      }
+    },
+    {
+      "removed": 16,
+      "status": "compatible_necessary_conditions",
+      "constant": 466,
+      "initial_parameters": 467,
+      "surviving_parameters": [
+        [
+          31,
+          435
+        ]
+      ],
+      "stages": [
+        {
+          "dimension": 2,
+          "target_period": 468,
+          "surviving_parameters": [
+            [
+              465,
+              1
+            ],
+            [
+              463,
+              3
+            ],
+            [
+              461,
+              5
+            ],
+            [
+              459,
+              7
+            ],
+            [
+              457,
+              9
+            ],
+            [
+              455,
+              11
+            ],
+            [
+              453,
+              13
+            ],
+            [
+              451,
+              15
+            ],
+            [
+              449,
+              17
+            ],
+            [
+              447,
+              19
+            ],
+            [
+              445,
+              21
+            ],
+            [
+              443,
+              23
+            ],
+            [
+              441,
+              25
+            ],
+            [
+              439,
+              27
+            ],
+            [
+              437,
+              29
+            ],
+            [
+              435,
+              31
+            ],
+            [
+              433,
+              33
+            ],
+            [
+              431,
+              35
+            ],
+            [
+              429,
+              37
+            ],
+            [
+              427,
+              39
+            ],
+            [
+              425,
+              41
+            ],
+            [
+              423,
+              43
+            ],
+            [
+              421,
+              45
+            ],
+            [
+              419,
+              47
+            ],
+            [
+              417,
+              49
+            ],
+            [
+              415,
+              51
+            ],
+            [
+              413,
+              53
+            ],
+            [
+              411,
+              55
+            ],
+            [
+              409,
+              57
+            ],
+            [
+              407,
+              59
+            ],
+            [
+              405,
+              61
+            ],
+            [
+              403,
+              63
+            ],
+            [
+              401,
+              65
+            ],
+            [
+              399,
+              67
+            ],
+            [
+              397,
+              69
+            ],
+            [
+              395,
+              71
+            ],
+            [
+              393,
+              73
+            ],
+            [
+              391,
+              75
+            ],
+            [
+              389,
+              77
+            ],
+            [
+              387,
+              79
+            ],
+            [
+              385,
+              81
+            ],
+            [
+              383,
+              83
+            ],
+            [
+              381,
+              85
+            ],
+            [
+              379,
+              87
+            ],
+            [
+              377,
+              89
+            ],
+            [
+              375,
+              91
+            ],
+            [
+              373,
+              93
+            ],
+            [
+              371,
+              95
+            ],
+            [
+              369,
+              97
+            ],
+            [
+              367,
+              99
+            ],
+            [
+              365,
+              101
+            ],
+            [
+              363,
+              103
+            ],
+            [
+              361,
+              105
+            ],
+            [
+              359,
+              107
+            ],
+            [
+              357,
+              109
+            ],
+            [
+              355,
+              111
+            ],
+            [
+              353,
+              113
+            ],
+            [
+              351,
+              115
+            ],
+            [
+              349,
+              117
+            ],
+            [
+              347,
+              119
+            ],
+            [
+              345,
+              121
+            ],
+            [
+              343,
+              123
+            ],
+            [
+              341,
+              125
+            ],
+            [
+              339,
+              127
+            ],
+            [
+              337,
+              129
+            ],
+            [
+              335,
+              131
+            ],
+            [
+              333,
+              133
+            ],
+            [
+              331,
+              135
+            ],
+            [
+              329,
+              137
+            ],
+            [
+              327,
+              139
+            ],
+            [
+              325,
+              141
+            ],
+            [
+              323,
+              143
+            ],
+            [
+              321,
+              145
+            ],
+            [
+              319,
+              147
+            ],
+            [
+              317,
+              149
+            ],
+            [
+              315,
+              151
+            ],
+            [
+              313,
+              153
+            ],
+            [
+              311,
+              155
+            ],
+            [
+              309,
+              157
+            ],
+            [
+              307,
+              159
+            ],
+            [
+              305,
+              161
+            ],
+            [
+              303,
+              163
+            ],
+            [
+              301,
+              165
+            ],
+            [
+              299,
+              167
+            ],
+            [
+              297,
+              169
+            ],
+            [
+              295,
+              171
+            ],
+            [
+              293,
+              173
+            ],
+            [
+              291,
+              175
+            ],
+            [
+              289,
+              177
+            ],
+            [
+              287,
+              179
+            ],
+            [
+              285,
+              181
+            ],
+            [
+              283,
+              183
+            ],
+            [
+              281,
+              185
+            ],
+            [
+              279,
+              187
+            ],
+            [
+              277,
+              189
+            ],
+            [
+              275,
+              191
+            ],
+            [
+              273,
+              193
+            ],
+            [
+              271,
+              195
+            ],
+            [
+              269,
+              197
+            ],
+            [
+              267,
+              199
+            ],
+            [
+              265,
+              201
+            ],
+            [
+              263,
+              203
+            ],
+            [
+              261,
+              205
+            ],
+            [
+              259,
+              207
+            ],
+            [
+              257,
+              209
+            ],
+            [
+              255,
+              211
+            ],
+            [
+              253,
+              213
+            ],
+            [
+              251,
+              215
+            ],
+            [
+              249,
+              217
+            ],
+            [
+              247,
+              219
+            ],
+            [
+              245,
+              221
+            ],
+            [
+              243,
+              223
+            ],
+            [
+              241,
+              225
+            ],
+            [
+              239,
+              227
+            ],
+            [
+              237,
+              229
+            ],
+            [
+              235,
+              231
+            ],
+            [
+              233,
+              233
+            ],
+            [
+              231,
+              235
+            ],
+            [
+              229,
+              237
+            ],
+            [
+              227,
+              239
+            ],
+            [
+              225,
+              241
+            ],
+            [
+              223,
+              243
+            ],
+            [
+              221,
+              245
+            ],
+            [
+              219,
+              247
+            ],
+            [
+              217,
+              249
+            ],
+            [
+              215,
+              251
+            ],
+            [
+              213,
+              253
+            ],
+            [
+              211,
+              255
+            ],
+            [
+              209,
+              257
+            ],
+            [
+              207,
+              259
+            ],
+            [
+              205,
+              261
+            ],
+            [
+              203,
+              263
+            ],
+            [
+              201,
+              265
+            ],
+            [
+              199,
+              267
+            ],
+            [
+              197,
+              269
+            ],
+            [
+              195,
+              271
+            ],
+            [
+              193,
+              273
+            ],
+            [
+              191,
+              275
+            ],
+            [
+              189,
+              277
+            ],
+            [
+              187,
+              279
+            ],
+            [
+              185,
+              281
+            ],
+            [
+              183,
+              283
+            ],
+            [
+              181,
+              285
+            ],
+            [
+              179,
+              287
+            ],
+            [
+              177,
+              289
+            ],
+            [
+              175,
+              291
+            ],
+            [
+              173,
+              293
+            ],
+            [
+              171,
+              295
+            ],
+            [
+              169,
+              297
+            ],
+            [
+              167,
+              299
+            ],
+            [
+              165,
+              301
+            ],
+            [
+              163,
+              303
+            ],
+            [
+              161,
+              305
+            ],
+            [
+              159,
+              307
+            ],
+            [
+              157,
+              309
+            ],
+            [
+              155,
+              311
+            ],
+            [
+              153,
+              313
+            ],
+            [
+              151,
+              315
+            ],
+            [
+              149,
+              317
+            ],
+            [
+              147,
+              319
+            ],
+            [
+              145,
+              321
+            ],
+            [
+              143,
+              323
+            ],
+            [
+              141,
+              325
+            ],
+            [
+              139,
+              327
+            ],
+            [
+              137,
+              329
+            ],
+            [
+              135,
+              331
+            ],
+            [
+              133,
+              333
+            ],
+            [
+              131,
+              335
+            ],
+            [
+              129,
+              337
+            ],
+            [
+              127,
+              339
+            ],
+            [
+              125,
+              341
+            ],
+            [
+              123,
+              343
+            ],
+            [
+              121,
+              345
+            ],
+            [
+              119,
+              347
+            ],
+            [
+              117,
+              349
+            ],
+            [
+              115,
+              351
+            ],
+            [
+              113,
+              353
+            ],
+            [
+              111,
+              355
+            ],
+            [
+              109,
+              357
+            ],
+            [
+              107,
+              359
+            ],
+            [
+              105,
+              361
+            ],
+            [
+              103,
+              363
+            ],
+            [
+              101,
+              365
+            ],
+            [
+              99,
+              367
+            ],
+            [
+              97,
+              369
+            ],
+            [
+              95,
+              371
+            ],
+            [
+              93,
+              373
+            ],
+            [
+              91,
+              375
+            ],
+            [
+              89,
+              377
+            ],
+            [
+              87,
+              379
+            ],
+            [
+              85,
+              381
+            ],
+            [
+              83,
+              383
+            ],
+            [
+              81,
+              385
+            ],
+            [
+              79,
+              387
+            ],
+            [
+              77,
+              389
+            ],
+            [
+              75,
+              391
+            ],
+            [
+              73,
+              393
+            ],
+            [
+              71,
+              395
+            ],
+            [
+              69,
+              397
+            ],
+            [
+              67,
+              399
+            ],
+            [
+              65,
+              401
+            ],
+            [
+              63,
+              403
+            ],
+            [
+              61,
+              405
+            ],
+            [
+              59,
+              407
+            ],
+            [
+              57,
+              409
+            ],
+            [
+              55,
+              411
+            ],
+            [
+              53,
+              413
+            ],
+            [
+              51,
+              415
+            ],
+            [
+              49,
+              417
+            ],
+            [
+              47,
+              419
+            ],
+            [
+              45,
+              421
+            ],
+            [
+              43,
+              423
+            ],
+            [
+              41,
+              425
+            ],
+            [
+              39,
+              427
+            ],
+            [
+              37,
+              429
+            ],
+            [
+              35,
+              431
+            ],
+            [
+              33,
+              433
+            ],
+            [
+              31,
+              435
+            ],
+            [
+              29,
+              437
+            ],
+            [
+              27,
+              439
+            ],
+            [
+              25,
+              441
+            ],
+            [
+              23,
+              443
+            ],
+            [
+              21,
+              445
+            ],
+            [
+              19,
+              447
+            ],
+            [
+              17,
+              449
+            ],
+            [
+              15,
+              451
+            ],
+            [
+              13,
+              453
+            ],
+            [
+              11,
+              455
+            ],
+            [
+              9,
+              457
+            ],
+            [
+              7,
+              459
+            ],
+            [
+              5,
+              461
+            ],
+            [
+              3,
+              463
+            ],
+            [
+              1,
+              465
+            ]
+          ]
+        },
+        {
+          "dimension": 3,
+          "target_period": 936,
+          "surviving_parameters": [
+            [
+              461,
+              5
+            ],
+            [
+              459,
+              7
+            ],
+            [
+              451,
+              15
+            ],
+            [
+              449,
+              17
+            ],
+            [
+              441,
+              25
+            ],
+            [
+              439,
+              27
+            ],
+            [
+              431,
+              35
+            ],
+            [
+              429,
+              37
+            ],
+            [
+              421,
+              45
+            ],
+            [
+              419,
+              47
+            ],
+            [
+              411,
+              55
+            ],
+            [
+              409,
+              57
+            ],
+            [
+              401,
+              65
+            ],
+            [
+              399,
+              67
+            ],
+            [
+              391,
+              75
+            ],
+            [
+              389,
+              77
+            ],
+            [
+              381,
+              85
+            ],
+            [
+              379,
+              87
+            ],
+            [
+              371,
+              95
+            ],
+            [
+              369,
+              97
+            ],
+            [
+              361,
+              105
+            ],
+            [
+              359,
+              107
+            ],
+            [
+              351,
+              115
+            ],
+            [
+              349,
+              117
+            ],
+            [
+              341,
+              125
+            ],
+            [
+              339,
+              127
+            ],
+            [
+              331,
+              135
+            ],
+            [
+              329,
+              137
+            ],
+            [
+              321,
+              145
+            ],
+            [
+              319,
+              147
+            ],
+            [
+              311,
+              155
+            ],
+            [
+              309,
+              157
+            ],
+            [
+              301,
+              165
+            ],
+            [
+              299,
+              167
+            ],
+            [
+              291,
+              175
+            ],
+            [
+              289,
+              177
+            ],
+            [
+              281,
+              185
+            ],
+            [
+              279,
+              187
+            ],
+            [
+              271,
+              195
+            ],
+            [
+              269,
+              197
+            ],
+            [
+              261,
+              205
+            ],
+            [
+              259,
+              207
+            ],
+            [
+              251,
+              215
+            ],
+            [
+              249,
+              217
+            ],
+            [
+              241,
+              225
+            ],
+            [
+              239,
+              227
+            ],
+            [
+              231,
+              235
+            ],
+            [
+              229,
+              237
+            ],
+            [
+              221,
+              245
+            ],
+            [
+              219,
+              247
+            ],
+            [
+              211,
+              255
+            ],
+            [
+              209,
+              257
+            ],
+            [
+              201,
+              265
+            ],
+            [
+              199,
+              267
+            ],
+            [
+              191,
+              275
+            ],
+            [
+              189,
+              277
+            ],
+            [
+              181,
+              285
+            ],
+            [
+              179,
+              287
+            ],
+            [
+              171,
+              295
+            ],
+            [
+              169,
+              297
+            ],
+            [
+              161,
+              305
+            ],
+            [
+              159,
+              307
+            ],
+            [
+              151,
+              315
+            ],
+            [
+              149,
+              317
+            ],
+            [
+              141,
+              325
+            ],
+            [
+              139,
+              327
+            ],
+            [
+              131,
+              335
+            ],
+            [
+              129,
+              337
+            ],
+            [
+              121,
+              345
+            ],
+            [
+              119,
+              347
+            ],
+            [
+              111,
+              355
+            ],
+            [
+              109,
+              357
+            ],
+            [
+              101,
+              365
+            ],
+            [
+              99,
+              367
+            ],
+            [
+              91,
+              375
+            ],
+            [
+              89,
+              377
+            ],
+            [
+              81,
+              385
+            ],
+            [
+              79,
+              387
+            ],
+            [
+              71,
+              395
+            ],
+            [
+              69,
+              397
+            ],
+            [
+              61,
+              405
+            ],
+            [
+              59,
+              407
+            ],
+            [
+              51,
+              415
+            ],
+            [
+              49,
+              417
+            ],
+            [
+              41,
+              425
+            ],
+            [
+              39,
+              427
+            ],
+            [
+              31,
+              435
+            ],
+            [
+              29,
+              437
+            ],
+            [
+              21,
+              445
+            ],
+            [
+              19,
+              447
+            ],
+            [
+              11,
+              455
+            ],
+            [
+              9,
+              457
+            ],
+            [
+              1,
+              465
+            ]
+          ]
+        },
+        {
+          "dimension": 4,
+          "target_period": 470,
+          "surviving_parameters": [
+            [
+              451,
+              15
+            ],
+            [
+              439,
+              27
+            ],
+            [
+              421,
+              45
+            ],
+            [
+              409,
+              57
+            ],
+            [
+              391,
+              75
+            ],
+            [
+              379,
+              87
+            ],
+            [
+              361,
+              105
+            ],
+            [
+              349,
+              117
+            ],
+            [
+              331,
+              135
+            ],
+            [
+              319,
+              147
+            ],
+            [
+              301,
+              165
+            ],
+            [
+              289,
+              177
+            ],
+            [
+              271,
+              195
+            ],
+            [
+              259,
+              207
+            ],
+            [
+              241,
+              225
+            ],
+            [
+              229,
+              237
+            ],
+            [
+              211,
+              255
+            ],
+            [
+              199,
+              267
+            ],
+            [
+              181,
+              285
+            ],
+            [
+              169,
+              297
+            ],
+            [
+              151,
+              315
+            ],
+            [
+              139,
+              327
+            ],
+            [
+              121,
+              345
+            ],
+            [
+              109,
+              357
+            ],
+            [
+              91,
+              375
+            ],
+            [
+              79,
+              387
+            ],
+            [
+              61,
+              405
+            ],
+            [
+              49,
+              417
+            ],
+            [
+              31,
+              435
+            ],
+            [
+              19,
+              447
+            ],
+            [
+              1,
+              465
+            ]
+          ]
+        },
+        {
+          "dimension": 5,
+          "target_period": 1874,
+          "surviving_parameters": [
+            [
+              451,
+              15
+            ],
+            [
+              421,
+              45
+            ],
+            [
+              139,
+              327
+            ],
+            [
+              109,
+              357
+            ],
+            [
+              61,
+              405
+            ],
+            [
+              31,
+              435
+            ]
+          ]
+        },
+        {
+          "dimension": 6,
+          "target_period": 940,
+          "surviving_parameters": [
+            [
+              451,
+              15
+            ],
+            [
+              139,
+              327
+            ],
+            [
+              31,
+              435
+            ]
+          ]
+        },
+        {
+          "dimension": 7,
+          "target_period": 1875,
+          "surviving_parameters": [
+            [
+              31,
+              435
+            ]
+          ]
+        },
+        {
+          "dimension": 8,
+          "target_period": 942,
+          "surviving_parameters": [
+            [
+              31,
+              435
+            ]
+          ]
+        }
+      ],
+      "work": {
+        "table_evaluations": 834,
+        "states_constructed": 8212,
+        "transition_gate_evaluations": 134056,
+        "permutation_entry_updates": 197013,
+        "family_states_visited": 1408
+      }
+    }
+  ],
+  "work": {
+    "supplied_data_sieve_orbit_sweeps": 0,
+    "supplied_data_integer_comparisons": 341,
+    "independent_literal_sweeps": 2264989,
+    "arithmetic_tables": {
+      "table_evaluations": 1746,
+      "states_constructed": 21810,
+      "transition_gate_evaluations": 438675,
+      "permutation_entry_updates": 343873,
+      "family_states_visited": 3228
+    }
+  }
+}

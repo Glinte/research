@@ -1,6 +1,6 @@
 """Necessary canonical period signatures for uniform weighted reductions.
 
-The broad model permits ANY permutation of C_m fixing the choice of root,
+The broad model permits ANY permutation of C_m with a distinguished root,
 with step weight x[0] + c_R and c_R independent of the remaining width m.
 A surviving signature is not a return-map certificate or a fast counter.
 """

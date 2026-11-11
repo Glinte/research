@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The latest [canonical period-signature test](return-period-signatures.md)
+constrains any uniform reduction to C_m with duration equal to the head
+plus a width-independent constant, even with an arbitrary successor map.
+Two adjacent canonical periods already reject every removed width 17--94
+in the recorded data; sparse-width checks also reject 95 and the odd
+widths 97--133. Counts through physical width 40 were independently replayed.
+Testing every arithmetic parameter pair on the surviving small offsets
+only recovers the known reductions. This is a finite obstruction and a
+cheap rejection test, not an all-width lower bound. The next candidate
+must change the duration model, controller state, or domain explicitly.
+
 The latest [head-observation theorem](head-observation-obstruction.md)
 rules out uniform period decoding from observed prefix histories, even
 when those histories are physically valid. Inside F_(31,435), two

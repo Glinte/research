@@ -3,9 +3,10 @@
 from itertools import permutations
 import unittest
 
+from arithmetic_return_family import Family
 from return_period_sieve import (cycle_length_interval, family_parameter_sieve,
                                  period_candidates, sieve)
-from snaperz import reference_count, states
+from snaperz import reference_count, states, sweep
 
 
 class ReturnPeriodSieveTests(unittest.TestCase):
@@ -82,6 +83,17 @@ class ReturnPeriodSieveTests(unittest.TestCase):
         result = family_parameter_sieve(30, {31: 10**100})
         self.assertEqual(result["status"], "parameter_budget")
         self.assertNotIn("surviving_parameters", result)
+
+    def test_one_zero_normalization_and_first_return(self):
+        for dimension in range(1, 8):
+            for state in states(dimension):
+                physical = (state[0] + 1, 0) + state[1:]
+                following, duration = Family(1, 0).step(state)
+                for time in range(1, duration + 1):
+                    physical = sweep(physical)
+                    self.assertEqual(physical[0] >= 2 and physical[1] == 0,
+                                     time == duration)
+                self.assertEqual(physical, (following[0] + 1, 0) + following[1:])
 
     def test_validation(self):
         for args in ((0, 1, 2), (1, 0, 2), (1, 1, 1)):

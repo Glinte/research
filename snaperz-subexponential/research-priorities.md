@@ -15,6 +15,23 @@ research step unless the user changes this preference.
 
 ## Latest: constant head period can retain the entire counting problem
 
+**New canonical restriction:** the
+[period-signature theorem](return-period-signatures.md) rules out more than
+another endpoint formula. Any permutation of C_m with step duration
+head+c_R, valid uniformly down to m=1, forces
+p_(R+2) in {p_(R+1)+1, 2*p_(R+1)+1}. Recorded counts reject every R=17--95
+and every odd R=97--133, retaining both possible midpoint interpretations.
+The larger-width exclusions depend on supplied measurements; counts through
+40 were independently recomputed. Exhausting all arithmetic (d,q) at the
+eight surviving small offsets leaves only the existing six reductions.
+
+Consequently, a proposed successor to F_(31,435) must change the duration
+model, add controller states, or explicitly restrict its residual domain.
+Changing the successor alone cannot repair the rejected canonical periods.
+This is a finite exclusion, not a proof that all larger depths fail. It
+provides no new fast constructor. Do not turn a simulated variable-duration
+excursion into a claimed recursive algorithm without an evaluation bound.
+
 The [new observation obstruction](head-observation-obstruction.md) proves
 that a uniform summary based only on an observed prefix's full history
 cannot determine the full return period. The useful strengthening is
