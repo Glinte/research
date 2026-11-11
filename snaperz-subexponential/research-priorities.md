@@ -10,7 +10,68 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: exploratory leads and a modified family with real reduction
+## Next work after the 6 November 2026 continuation
+
+**Recommendation: concentrate on canonical-compatible dimension reduction,
+with one bounded algebraic experiment before another large search.** We
+still have no established subexponential canonical counter or concrete
+recursively closed candidate. This is a research priority, not a claim
+that the missing algorithm is close.
+
+The continuation proves a new restriction on the latest promising control.
+For fixed nonnegative q, the first image of the root under F_(d,q,n) has
+head at most q+1. At q=435 an exact finite cone certificate sharpens this
+to head 2 for every n>=436. Thus the direct right-padding image cannot
+be invariant when it removes two or more coordinates. Here n is the
+reduced-family width, so physical length is n+16. See
+[the proof and scope](exploratory-leads.md#5-direct-positive-power-padding-is-obstructed)
+and [the reproducible audit](padding_obstruction_audit.py).
+
+The next experiment should start from the exact identity
+
+    F_(d,q,n) iota_r = B_(d,q,r,n) iota_r F_(d,0,n-r),
+    B_(d,q,r,n) = P_(d,n) A_n^(q+r) P_(-d,n).
+
+This explicitly identifies the extra evolution absent from the easy
+inverse-power family. The closest previous attempts are direct padding
+and the failed parameter reflection. The additional ingredient is the
+exact correction operator, with a proved obstruction to discarding it.
+It does not yet escape the old long-time evaluation bottleneck.
+
+1. **First deliverable: an explicit candidate that handles this correction.**
+   Derive a changed embedding or a section allowing intermediate states
+   outside the padded image, and state its exact domain, endpoint map and
+   accumulated weight. Check canonical initialization immediately. Allow
+   branch changes; merely recording the intervening branch word repeats
+   the grammar obstruction. If no such formula can be specified, record
+   that result before implementing another enumerative constructor.
+2. **Only then test recurrence and cost.** The candidate must be applicable
+   again after its first reduction, with controlled parameter growth and
+   cheap sweep-power evaluation. To exploit the existing Catalan table
+   solver, aim to reach o(n) remaining coordinates while charging every
+   intermediate construction. Include midpoint recovery for the physical
+   count, not just a formal family period. A fixed number of removed
+   coordinates or orbit-sized discovery does not meet this target.
+3. **Keep direction perturbations as a secondary diagnostic.** The unusual
+   finite shortness of the uniform forward orbit is worth explaining, but
+   more atlas entries alone do not improve counting. Use changed directions
+   to challenge a stated invariant or identity. Gate reordering is already
+   conjugate and should be used as a coordinate choice, not another period
+   search.
+
+Do not reopen BDD tuning, ordinary branch-word compression, fixed-block
+memoization, the rejected ARRIVAL wiring templates, or cap persistence as
+the main counting project without an ingredient that addresses their
+specific recorded limitations. The new padding obstruction does not rule
+out first-return sections, transported embeddings, canonical-only methods,
+or subexponential counting in general. Keep those distinctions explicit.
+
+Validation: the new standard-library audit passes 4,081 prefix-mass checks,
+195 cone comparisons and 2,304 correction-identity checks, and independently
+replays the canonical family's first root image at four widths. It computes
+no new canonical period. No broader experimental search was run this round.
+
+## Previous: exploratory leads and a modified family with real reduction
 
 The user requested experiments and play with leads. The
 [completed exploratory batch](exploratory-leads.md) finds the exact identity

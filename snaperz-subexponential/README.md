@@ -3,6 +3,15 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [current priorities](research-priorities.md) focus on transferring the
+modified-family dimension reduction to the canonical dynamics. The latest
+[padding obstruction](exploratory-leads.md#5-direct-positive-power-padding-is-obstructed)
+rules out the direct transfer: for F_(31,435) at reduced width at least 436,
+right padding cannot remove even two coordinates while preserving its image.
+An exact correction identity identifies the extra evolution a different
+embedding or return section would need to handle. A standalone finite audit
+supports the proof; no canonical counting speedup follows.
+
 The latest [exploratory batch](exploratory-leads.md) tests guarded gates,
 gate directions and signed arithmetic parameters. A right-padding identity
 gives an actual subexponential weighted counter for a modified family with
