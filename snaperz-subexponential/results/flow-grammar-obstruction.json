@@ -1,0 +1,774 @@
+{
+  "description": "Exponential one-gate flow grammar blowup and exact bounded-scope modular filtering",
+  "explicit_factor_checks": [
+    {
+      "bits": 1,
+      "duration": 6,
+      "factor_length": 3,
+      "distinct_factors_checked": 3,
+      "flow_concatenation_lower_bound": 2,
+      "explicit_flow_symbols": 6,
+      "explicit_factor_symbol_reads": 9
+    },
+    {
+      "bits": 2,
+      "duration": 20,
+      "factor_length": 5,
+      "distinct_factors_checked": 15,
+      "flow_concatenation_lower_bound": 4,
+      "explicit_flow_symbols": 20,
+      "explicit_factor_symbol_reads": 75
+    },
+    {
+      "bits": 3,
+      "duration": 72,
+      "factor_length": 9,
+      "distinct_factors_checked": 63,
+      "flow_concatenation_lower_bound": 8,
+      "explicit_flow_symbols": 72,
+      "explicit_factor_symbol_reads": 567
+    },
+    {
+      "bits": 4,
+      "duration": 272,
+      "factor_length": 17,
+      "distinct_factors_checked": 255,
+      "flow_concatenation_lower_bound": 16,
+      "explicit_flow_symbols": 272,
+      "explicit_factor_symbol_reads": 4335
+    },
+    {
+      "bits": 5,
+      "duration": 1056,
+      "factor_length": 33,
+      "distinct_factors_checked": 1023,
+      "flow_concatenation_lower_bound": 32,
+      "explicit_flow_symbols": 1056,
+      "explicit_factor_symbol_reads": 33759
+    },
+    {
+      "bits": 6,
+      "duration": 4160,
+      "factor_length": 65,
+      "distinct_factors_checked": 4095,
+      "flow_concatenation_lower_bound": 64,
+      "explicit_flow_symbols": 4160,
+      "explicit_factor_symbol_reads": 266175
+    }
+  ],
+  "compressed_examples": [
+    {
+      "bits": 8,
+      "width": 20,
+      "horizon": 65812,
+      "construction": {
+        "pulse_periods": [
+          256,
+          257
+        ],
+        "pulse_horizon": 65792,
+        "anchor_rows": 20,
+        "allocated_grammar_nodes": 402,
+        "coordinate_roots": 20,
+        "swept_coordinate_roots": 20,
+        "pre_gate_roots": 19,
+        "gate_trace_sources": 22,
+        "explicit_source_gate_operations": 418,
+        "anchor_symbols_compiled": 1180,
+        "flow_factor_length": 257,
+        "distinct_flow_factors_lower_bound": 65535,
+        "flow_concatenation_lower_bound": 256,
+        "large_flow_grammar_constructed": false,
+        "temporal_trajectory_claimed": false
+      },
+      "grammar_access_validation_times": [
+        0,
+        19,
+        20,
+        275,
+        276,
+        65811
+      ],
+      "independent_gate_checks": 114,
+      "modular_overlay": {
+        "status": "complete",
+        "pulses": [
+          [
+            256,
+            255
+          ],
+          [
+            257,
+            256
+          ]
+        ],
+        "start": 0,
+        "stop": 65792,
+        "truth_pattern_counts": [
+          65280,
+          256,
+          255,
+          1
+        ],
+        "nonempty_patterns": 4,
+        "work": {
+          "CRT_merges": 3,
+          "progression_counts": 4,
+          "Mobius_subtractions": 4,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 84,
+          "pattern_subinterval_queries": 84,
+          "witness_progression_counts": 166,
+          "witness_times_evaluated": 5
+        }
+      },
+      "all_time_sweep_formula_check": {
+        "status": "accepted_exactly",
+        "checked_patterns": 4,
+        "checked_times": 65792
+      },
+      "false_no_collision_claim": {
+        "status": "rejected",
+        "failed_times": 1,
+        "checked_patterns": 4,
+        "witness_mask": 3,
+        "witness_time": 65791
+      },
+      "temporal_partition": {
+        "status": "complete",
+        "pulses": [
+          [
+            256,
+            255
+          ],
+          [
+            257,
+            256
+          ],
+          [
+            256,
+            254
+          ],
+          [
+            257,
+            255
+          ]
+        ],
+        "start": 0,
+        "stop": 65791,
+        "truth_pattern_counts": [
+          64770,
+          255,
+          254,
+          0,
+          255,
+          0,
+          1,
+          0,
+          254,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "nonempty_patterns": 8,
+        "work": {
+          "CRT_merges": 15,
+          "progression_counts": 16,
+          "Mobius_subtractions": 32,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 16,
+          "pattern_subinterval_queries": 16,
+          "witness_progression_counts": 256,
+          "witness_times_evaluated": 1
+        }
+      },
+      "temporal_consistency_check": {
+        "status": "rejected",
+        "failed_times": 65791,
+        "checked_patterns": 8,
+        "witness_mask": 0,
+        "witness_time": 0
+      }
+    },
+    {
+      "bits": 16,
+      "width": 36,
+      "horizon": 4295032868,
+      "construction": {
+        "pulse_periods": [
+          65536,
+          65537
+        ],
+        "pulse_horizon": 4295032832,
+        "anchor_rows": 36,
+        "allocated_grammar_nodes": 760,
+        "coordinate_roots": 36,
+        "swept_coordinate_roots": 36,
+        "pre_gate_roots": 35,
+        "gate_trace_sources": 38,
+        "explicit_source_gate_operations": 1330,
+        "anchor_symbols_compiled": 3852,
+        "flow_factor_length": 65537,
+        "distinct_flow_factors_lower_bound": 4294967295,
+        "flow_concatenation_lower_bound": 65536,
+        "large_flow_grammar_constructed": false,
+        "temporal_trajectory_claimed": false
+      },
+      "grammar_access_validation_times": [
+        0,
+        35,
+        36,
+        65571,
+        65572,
+        4295032867
+      ],
+      "independent_gate_checks": 210,
+      "modular_overlay": {
+        "status": "complete",
+        "pulses": [
+          [
+            65536,
+            65535
+          ],
+          [
+            65537,
+            65536
+          ]
+        ],
+        "start": 0,
+        "stop": 4295032832,
+        "truth_pattern_counts": [
+          4294901760,
+          65536,
+          65535,
+          1
+        ],
+        "nonempty_patterns": 4,
+        "work": {
+          "CRT_merges": 3,
+          "progression_counts": 4,
+          "Mobius_subtractions": 4,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 164,
+          "pattern_subinterval_queries": 164,
+          "witness_progression_counts": 326,
+          "witness_times_evaluated": 5
+        }
+      },
+      "all_time_sweep_formula_check": {
+        "status": "accepted_exactly",
+        "checked_patterns": 4,
+        "checked_times": 4295032832
+      },
+      "false_no_collision_claim": {
+        "status": "rejected",
+        "failed_times": 1,
+        "checked_patterns": 4,
+        "witness_mask": 3,
+        "witness_time": 4295032831
+      },
+      "temporal_partition": {
+        "status": "complete",
+        "pulses": [
+          [
+            65536,
+            65535
+          ],
+          [
+            65537,
+            65536
+          ],
+          [
+            65536,
+            65534
+          ],
+          [
+            65537,
+            65535
+          ]
+        ],
+        "start": 0,
+        "stop": 4295032831,
+        "truth_pattern_counts": [
+          4294770690,
+          65535,
+          65534,
+          0,
+          65535,
+          0,
+          1,
+          0,
+          65534,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "nonempty_patterns": 8,
+        "work": {
+          "CRT_merges": 15,
+          "progression_counts": 16,
+          "Mobius_subtractions": 32,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 32,
+          "pattern_subinterval_queries": 32,
+          "witness_progression_counts": 512,
+          "witness_times_evaluated": 1
+        }
+      },
+      "temporal_consistency_check": {
+        "status": "rejected",
+        "failed_times": 4295032831,
+        "checked_patterns": 8,
+        "witness_mask": 0,
+        "witness_time": 0
+      }
+    },
+    {
+      "bits": 32,
+      "width": 68,
+      "horizon": 18446744078004518980,
+      "construction": {
+        "pulse_periods": [
+          4294967296,
+          4294967297
+        ],
+        "pulse_horizon": 18446744078004518912,
+        "anchor_rows": 68,
+        "allocated_grammar_nodes": 1478,
+        "coordinate_roots": 68,
+        "swept_coordinate_roots": 68,
+        "pre_gate_roots": 67,
+        "gate_trace_sources": 70,
+        "explicit_source_gate_operations": 4690,
+        "anchor_symbols_compiled": 13804,
+        "flow_factor_length": 4294967297,
+        "distinct_flow_factors_lower_bound": 18446744073709551615,
+        "flow_concatenation_lower_bound": 4294967296,
+        "large_flow_grammar_constructed": false,
+        "temporal_trajectory_claimed": false
+      },
+      "grammar_access_validation_times": [
+        0,
+        67,
+        68,
+        4294967363,
+        4294967364,
+        18446744078004518979
+      ],
+      "independent_gate_checks": 402,
+      "modular_overlay": {
+        "status": "complete",
+        "pulses": [
+          [
+            4294967296,
+            4294967295
+          ],
+          [
+            4294967297,
+            4294967296
+          ]
+        ],
+        "start": 0,
+        "stop": 18446744078004518912,
+        "truth_pattern_counts": [
+          18446744069414584320,
+          4294967296,
+          4294967295,
+          1
+        ],
+        "nonempty_patterns": 4,
+        "work": {
+          "CRT_merges": 3,
+          "progression_counts": 4,
+          "Mobius_subtractions": 4,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 324,
+          "pattern_subinterval_queries": 324,
+          "witness_progression_counts": 646,
+          "witness_times_evaluated": 5
+        }
+      },
+      "all_time_sweep_formula_check": {
+        "status": "accepted_exactly",
+        "checked_patterns": 4,
+        "checked_times": 18446744078004518912
+      },
+      "false_no_collision_claim": {
+        "status": "rejected",
+        "failed_times": 1,
+        "checked_patterns": 4,
+        "witness_mask": 3,
+        "witness_time": 18446744078004518911
+      },
+      "temporal_partition": {
+        "status": "complete",
+        "pulses": [
+          [
+            4294967296,
+            4294967295
+          ],
+          [
+            4294967297,
+            4294967296
+          ],
+          [
+            4294967296,
+            4294967294
+          ],
+          [
+            4294967297,
+            4294967295
+          ]
+        ],
+        "start": 0,
+        "stop": 18446744078004518911,
+        "truth_pattern_counts": [
+          18446744060824649730,
+          4294967295,
+          4294967294,
+          0,
+          4294967295,
+          0,
+          1,
+          0,
+          4294967294,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "nonempty_patterns": 8,
+        "work": {
+          "CRT_merges": 15,
+          "progression_counts": 16,
+          "Mobius_subtractions": 32,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 64,
+          "pattern_subinterval_queries": 64,
+          "witness_progression_counts": 1024,
+          "witness_times_evaluated": 1
+        }
+      },
+      "temporal_consistency_check": {
+        "status": "rejected",
+        "failed_times": 18446744078004518911,
+        "checked_patterns": 8,
+        "witness_mask": 0,
+        "witness_time": 0
+      }
+    },
+    {
+      "bits": 64,
+      "width": 132,
+      "horizon": 340282366920938463481821351505477763204,
+      "construction": {
+        "pulse_periods": [
+          18446744073709551616,
+          18446744073709551617
+        ],
+        "pulse_horizon": 340282366920938463481821351505477763072,
+        "anchor_rows": 132,
+        "allocated_grammar_nodes": 2916,
+        "coordinate_roots": 132,
+        "swept_coordinate_roots": 132,
+        "pre_gate_roots": 131,
+        "gate_trace_sources": 134,
+        "explicit_source_gate_operations": 17554,
+        "anchor_symbols_compiled": 52140,
+        "flow_factor_length": 18446744073709551617,
+        "distinct_flow_factors_lower_bound": 340282366920938463463374607431768211455,
+        "flow_concatenation_lower_bound": 18446744073709551616,
+        "large_flow_grammar_constructed": false,
+        "temporal_trajectory_claimed": false
+      },
+      "grammar_access_validation_times": [
+        0,
+        131,
+        132,
+        18446744073709551747,
+        18446744073709551748,
+        340282366920938463481821351505477763203
+      ],
+      "independent_gate_checks": 786,
+      "modular_overlay": {
+        "status": "complete",
+        "pulses": [
+          [
+            18446744073709551616,
+            18446744073709551615
+          ],
+          [
+            18446744073709551617,
+            18446744073709551616
+          ]
+        ],
+        "start": 0,
+        "stop": 340282366920938463481821351505477763072,
+        "truth_pattern_counts": [
+          340282366920938463444927863358058659840,
+          18446744073709551616,
+          18446744073709551615,
+          1
+        ],
+        "nonempty_patterns": 4,
+        "work": {
+          "CRT_merges": 3,
+          "progression_counts": 4,
+          "Mobius_subtractions": 4,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 644,
+          "pattern_subinterval_queries": 644,
+          "witness_progression_counts": 1286,
+          "witness_times_evaluated": 5
+        }
+      },
+      "all_time_sweep_formula_check": {
+        "status": "accepted_exactly",
+        "checked_patterns": 4,
+        "checked_times": 340282366920938463481821351505477763072
+      },
+      "false_no_collision_claim": {
+        "status": "rejected",
+        "failed_times": 1,
+        "checked_patterns": 4,
+        "witness_mask": 3,
+        "witness_time": 340282366920938463481821351505477763071
+      },
+      "temporal_partition": {
+        "status": "complete",
+        "pulses": [
+          [
+            18446744073709551616,
+            18446744073709551615
+          ],
+          [
+            18446744073709551617,
+            18446744073709551616
+          ],
+          [
+            18446744073709551616,
+            18446744073709551614
+          ],
+          [
+            18446744073709551617,
+            18446744073709551615
+          ]
+        ],
+        "start": 0,
+        "stop": 340282366920938463481821351505477763071,
+        "truth_pattern_counts": [
+          340282366920938463408034375210639556610,
+          18446744073709551615,
+          18446744073709551614,
+          0,
+          18446744073709551615,
+          0,
+          1,
+          0,
+          18446744073709551614,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "nonempty_patterns": 8,
+        "work": {
+          "CRT_merges": 15,
+          "progression_counts": 16,
+          "Mobius_subtractions": 32,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 128,
+          "pattern_subinterval_queries": 128,
+          "witness_progression_counts": 2048,
+          "witness_times_evaluated": 1
+        }
+      },
+      "temporal_consistency_check": {
+        "status": "rejected",
+        "failed_times": 340282366920938463481821351505477763071,
+        "checked_patterns": 8,
+        "witness_mask": 0,
+        "witness_time": 0
+      }
+    },
+    {
+      "bits": 128,
+      "width": 260,
+      "horizon": 115792089237316195423570985008687907853610267032561502502920958615344897851652,
+      "construction": {
+        "pulse_periods": [
+          340282366920938463463374607431768211456,
+          340282366920938463463374607431768211457
+        ],
+        "pulse_horizon": 115792089237316195423570985008687907853610267032561502502920958615344897851392,
+        "anchor_rows": 260,
+        "allocated_grammar_nodes": 5794,
+        "coordinate_roots": 260,
+        "swept_coordinate_roots": 260,
+        "pre_gate_roots": 259,
+        "gate_trace_sources": 262,
+        "explicit_source_gate_operations": 67858,
+        "anchor_symbols_compiled": 202540,
+        "flow_factor_length": 340282366920938463463374607431768211457,
+        "distinct_flow_factors_lower_bound": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+        "flow_concatenation_lower_bound": 340282366920938463463374607431768211456,
+        "large_flow_grammar_constructed": false,
+        "temporal_trajectory_claimed": false
+      },
+      "grammar_access_validation_times": [
+        0,
+        259,
+        260,
+        340282366920938463463374607431768211715,
+        340282366920938463463374607431768211716,
+        115792089237316195423570985008687907853610267032561502502920958615344897851651
+      ],
+      "independent_gate_checks": 1554,
+      "modular_overlay": {
+        "status": "complete",
+        "pulses": [
+          [
+            340282366920938463463374607431768211456,
+            340282366920938463463374607431768211455
+          ],
+          [
+            340282366920938463463374607431768211457,
+            340282366920938463463374607431768211456
+          ]
+        ],
+        "start": 0,
+        "stop": 115792089237316195423570985008687907853610267032561502502920958615344897851392,
+        "truth_pattern_counts": [
+          115792089237316195423570985008687907852929702298719625575994209400481361428480,
+          340282366920938463463374607431768211456,
+          340282366920938463463374607431768211455,
+          1
+        ],
+        "nonempty_patterns": 4,
+        "work": {
+          "CRT_merges": 3,
+          "progression_counts": 4,
+          "Mobius_subtractions": 4,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 1284,
+          "pattern_subinterval_queries": 1284,
+          "witness_progression_counts": 2566,
+          "witness_times_evaluated": 5
+        }
+      },
+      "all_time_sweep_formula_check": {
+        "status": "accepted_exactly",
+        "checked_patterns": 4,
+        "checked_times": 115792089237316195423570985008687907853610267032561502502920958615344897851392
+      },
+      "false_no_collision_claim": {
+        "status": "rejected",
+        "failed_times": 1,
+        "checked_patterns": 4,
+        "witness_mask": 3,
+        "witness_time": 115792089237316195423570985008687907853610267032561502502920958615344897851391
+      },
+      "temporal_partition": {
+        "status": "complete",
+        "pulses": [
+          [
+            340282366920938463463374607431768211456,
+            340282366920938463463374607431768211455
+          ],
+          [
+            340282366920938463463374607431768211457,
+            340282366920938463463374607431768211456
+          ],
+          [
+            340282366920938463463374607431768211456,
+            340282366920938463463374607431768211454
+          ],
+          [
+            340282366920938463463374607431768211457,
+            340282366920938463463374607431768211455
+          ]
+        ],
+        "start": 0,
+        "stop": 115792089237316195423570985008687907853610267032561502502920958615344897851391,
+        "truth_pattern_counts": [
+          115792089237316195423570985008687907852249137564877748649067460185617825005570,
+          340282366920938463463374607431768211455,
+          340282366920938463463374607431768211454,
+          0,
+          340282366920938463463374607431768211455,
+          0,
+          1,
+          0,
+          340282366920938463463374607431768211454,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "nonempty_patterns": 8,
+        "work": {
+          "CRT_merges": 15,
+          "progression_counts": 16,
+          "Mobius_subtractions": 32,
+          "time_positions_enumerated": 0,
+          "predicate_evaluations": 8,
+          "witness_bisections": 256,
+          "pattern_subinterval_queries": 256,
+          "witness_progression_counts": 4096,
+          "witness_times_evaluated": 1
+        }
+      },
+      "temporal_consistency_check": {
+        "status": "rejected",
+        "failed_times": 115792089237316195423570985008687907853610267032561502502920958615344897851391,
+        "checked_patterns": 8,
+        "witness_mask": 0,
+        "witness_time": 0
+      }
+    }
+  ],
+  "source_sha256": {
+    "flow_grammar_obstruction.py": "88af19571afc5743fcf491c9f2c9df776addccb6b2bc9a3f51e65a47f7dc5899",
+    "flow_grammar_audit.py": "7b90085edf2906758c0b995bd71dca3db7cea9d348ff689f52b1373b5bdeb65a",
+    "modular_pulse_filters.py": "c9574f86219365426b915272679db439f5adc38904e7feb4abb7de6d99da2dc3",
+    "test_flow_grammar_obstruction.py": "4ff8fa8df1320d721fc884c9ea19f3ca4add1974ebf824c2b0914cda621e8940",
+    "test_modular_pulse_filters.py": "12088cb3037e07caa96220c607a4d6467812107b264aa5be62105bf97b5701b1",
+    "annotated_circuit_obstruction.py": "469089ecc392ad9610e1ba2155856956949d245bfc6a46e9d936e0e34b1d2e10",
+    "coordinate_lap_certificates.py": "7fc230bc364556a42ff22ca186f296ff2a78ba253912ef47105d3aa4503526f2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "Rows are Catalan states, not successive canonical iterates; temporal checks reject them",
+    "The lower bound excludes generic materialization of local flow SLPs, not all verification",
+    "No lower bound on true canonical coordinate or flow grammars is proved",
+    "Modular predicates are supplied analytically; canonical descriptions are not discovered",
+    "Truth-pattern enumeration is exponential in the number of modular atoms checked jointly",
+    "The exact modular engine is a local predicate filter, not a complete canonical counter"
+  ]
+}

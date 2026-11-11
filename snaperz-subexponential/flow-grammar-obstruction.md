@@ -106,6 +106,18 @@ Thus the existing certificate format necessarily pays the exponential
 size for this example. The obstruction already affects a linear
 combination of two short words, A-B', not just nonlinear gate evaluation.
 
+Even nonnegative pointwise addition has this obstruction. The binary
+words A and 1-B' both have O(r)-size grammars, while their sum is
+F-(n-1). A unary relabeling of its three letters recovers F, preserving
+grammar size. Thus its grammar also needs at least 2^r concatenations.
+
+Allowing ordinary run-length rules X=Y^m does not avoid the exponential
+bound. Binary powering expands such a rule into O(log m) concatenations.
+All reachable nonempty words have length at most n+T, with log(n+T)=O(r),
+so a run-length grammar still needs Omega(2^r/r) rules. Charging binary
+exponent encodings gives an Omega(2^r) description-bit lower bound up to
+the constant-factor conversion to concatenation rules.
+
 ## 4. Root anchoring and the Catalan horizon do not remove the example
 
 If desired, prepend the n-row expansion prefix
@@ -144,3 +156,37 @@ next route: intersections are single congruences computable by the
 generalized Chinese remainder algorithm. Any proposed construction must
 charge the number of simultaneous modular tests in each proof obligation,
 as well as the size and construction cost of the expressions.
+
+The [exact modular pulse filter](modular-pulse-filters.md) now implements
+that arithmetic check. It counts all truth patterns of k supplied pulse
+tests by CRT intersections and subset inversion in 2^k polynomial work.
+The same note gives a sufficient local dependency condition for a future
+deterministic subexponential canonical certificate checker. Its missing
+canonical representation and constructor are explicit.
+
+## 6. Reproducible checks
+
+[flow_grammar_obstruction.py](flow_grammar_obstruction.py) builds the
+coordinate, swept-coordinate, and pre-gate grammars using only unary
+letter maps, concatenations, and binary repetitions. It never builds the
+large flow grammar. The [audit](flow_grammar_audit.py) records source hashes
+and construction costs in [its results](results/flow-grammar-obstruction.json).
+
+All rows and gate traces are checked explicitly at r=1,...,5. Distinct
+length-b factors are counted directly at r=1,...,6. Larger instances
+use the four-case arithmetic proof and exact CRT truth counts, together
+with grammar random-access checks at each case and the root anchor.
+
+| r | Width n | All allocated input/output/pre-gate grammar nodes | Proved minimum flow concatenations |
+| ---: | ---: | ---: | ---: |
+| 8 | 20 | 402 | 256 |
+| 16 | 36 | 760 | 65,536 |
+| 32 | 68 | 1,478 | 4,294,967,296 |
+| 64 | 132 | 2,916 | 18,446,744,073,709,551,616 |
+| 128 | 260 | 5,794 | 340,282,366,920,938,463,463,374,607,431,768,211,456 |
+
+For every large example the arithmetic sweep formula passes exactly
+over the entire T-position interval. The separate temporal consistency
+check rejects the rows as a trajectory. The false no-coincidence claim
+has exactly one counterexample, found at T-1 without a time scan.
+Seven new tests bring the related suite to 63 passing tests.

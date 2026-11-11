@@ -1,0 +1,133 @@
+# Exact global filters for a small number of modular pulses
+
+The [flow grammar obstruction](flow-grammar-obstruction.md) shows why an
+arithmetic word such as n+A-B' should sometimes remain an expression.
+This note gives an exact check for local expressions depending on k
+single-residue modular pulses. Its cost is exponential in k, polynomial
+in the encoded integers, and independent of the number of time positions
+apart from their bit length. It does not construct canonical histories.
+
+## 1. Count the truth patterns, not the time positions
+
+Let P_j(t)=[t=r_j mod m_j], j=0,...,k-1, and restrict integer time to
+[L,H). For every subset J compute the intersection of its congruences.
+The generalized Chinese remainder algorithm gives either an empty set
+or one progression t=r_J mod M_J. Moduli need not be coprime. Its count is
+
+```
+S[J] = floor((H-1-r_J)/M_J) - floor((L-1-r_J)/M_J).
+```
+
+The empty intersection is the entire interval. All 2^k intersections
+can be constructed by adding the least set bit to an already computed
+subset; only 2^k-1 CRT merges are required. No residues modulo the
+possibly enormous common multiple are enumerated.
+
+If E[M] is the number of times with **exactly** truth mask M, then
+
+```
+S[J] = sum_(M containing J) E[M].
+```
+
+Upper-subset Möbius inversion obtains every E[M] in k 2^(k-1) integer
+subtractions. Each count is exact. Intersections have moduli whose bit
+length is at most the sum of the supplied modulus bit lengths, so the
+bit complexity is 2^k poly(input size, log(|L|+|H|+2)).
+
+Any supplied predicate on these k bits can now be checked at every
+time by evaluating it only on masks with E[M]>0. Add E[M] over the bad
+masks to obtain the exact violation count. The predicate's evaluation
+cost must be included. Resource caps return inconclusive rather than
+partially checked acceptance.
+
+For a failed mask, inclusion-exclusion using the already computed
+intersections counts its occurrences in any subinterval. Binary search
+locates a genuine bad time in O(log(H-L)) such queries. The final modular
+bits are checked directly. There is no probabilistic error.
+
+## 2. This checks the flow obstruction without constructing its flow word
+
+For a=2^r, b=a+1, and T=ab, use the two pulses A=[t=a-1 mod a] and
+B=[t=b-1 mod b]. Their four exact pattern counts on [0,T) are
+
+| A | B | Count |
+| ---: | ---: | ---: |
+| 0 | 0 | a(a-1) |
+| 1 | 0 | a |
+| 0 | 1 | a-1 |
+| 1 | 1 | 1 |
+
+All coordinate, pre-gate, output, and flow expressions in the obstruction
+are functions of these two bits. Checking four cases verifies the
+pointwise sweep formula over the complete exponentially long word.
+The same engine rejects the false claim that the pulses never coincide,
+locating their sole coincidence at T-1. The flow word still requires at
+least 2^r concatenation nodes; this arithmetic check never produces it.
+
+Temporal consistency is a separate obligation. Add the two shifted
+pulses A(t+1), B(t+1), whose residues are a-2 and b-2. The four-pulse
+check correctly rejects the constructed rows as successive sweeps.
+This demonstrates an escape for a checker that rejects before flow
+materialization, not a canonical counting result.
+
+The implementation is [modular_pulse_filters.py](modular_pulse_filters.py).
+The [shared audit](flow_grammar_audit.py) covers parameters through r=128,
+including exact intersection counts, defect witnesses, and all-time
+arithmetic sweep checks. It records all CRT, Möbius, predicate, and witness
+work. Four tests compare arbitrary noncoprime and duplicate pulse systems
+with literal enumeration, check negative interval endpoints and empty
+intervals, and test huge periods and budget handling.
+
+## 3. A sufficient condition for deterministic subexponential counting
+
+Here is the precise next construction target. Supply a candidate T<=C_n,
+coordinate functions x_i(t), and pre-gate functions u_i(t), each described
+by a finite decision DAG. Leaves are integers in [0,n]. Tests are either
+single-residue modular pulses or interval comparisons t<c, with all
+integers explicitly encoded. Let g include the total encoded size.
+This is a specification for the next certificate layer, not a claim that
+the current module discovers or verifies a complete canonical certificate.
+
+For 0<=t<T-1, enforce the following local conditions. Apply the actual
+gate to (u_i(t),x_(i+1)(t)), obtaining (v_i(t),w_i(t)). Check
+
+```
+u_0(t) = x_0(t),
+v_i(t) = x_i(t+1)                    (0<=i<n-1),
+w_i(t) = u_(i+1)(t)                 (0<=i<n-2),
+w_(n-2)(t) = x_(n-1)(t+1).
+```
+
+These are equalities of at most three supplied functions at a time,
+followed by the fixed gate rule. Shifted pulse tests replace r by r-1;
+shifted interval comparisons replace c by c-1. The final-to-first sweep
+at t=T-1 is checked by direct evaluations with x(0). At n=1 use the
+single unchanged coordinate instead.
+
+Split time at all interval-comparison cut points relevant to each
+obligation. On each resulting interval, simplify those comparisons and
+collect the modular pulses in its remaining decision DAGs. Let k be the
+maximum number of distinct pulses in any one such local check, including
+the range and counting checks below. There are only polynomially many
+checks and intervals in g and n. Their truth counts and all local
+equalities therefore cost 2^k poly(g,n) bit operations.
+
+Also check x(0)=R_n. Count occurrences of the head value n and require
+exactly one; this is a predicate on the head program alone. Count terminal
+ones similarly. Range checks x_0>=1 and x_(n-1)<=1 use the same mechanism.
+If all conditions hold, induction gives the actual closed root trajectory,
+and the unique head-n occurrence forces T=p_n. Terminal parity supplies
+the complete physical pulse count, with the usual n=1 exception.
+
+Thus a constructor producing these programs with g=exp(o(n)) and
+k=o(n), in exp(o(n)) total work, would yield a **deterministic**
+subexponential counter. The parameter is the modular dependency of
+each local obligation, not the union of all pulses in the certificate.
+Enumerating every global truth mask would unnecessarily lose this bound.
+
+Neither this representation theorem for true canonical histories nor
+the required constructor is known. General modular interval tests such
+as t mod m < r are not covered by the simple CRT intersection engine;
+they must not silently be substituted for single-residue pulses.
+Large decision programs or large local pulse sets still cause the
+construction or verification cost to exceed the target.
