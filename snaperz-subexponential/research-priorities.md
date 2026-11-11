@@ -39,6 +39,22 @@ small exact power table. The constructive filter target remains a sound
 outer approximation with efficient counts or branching; the costs of
 constructing the filters and counting their intersection both matter.
 
+The [relaxed-filter trade-off](relaxed-power-filter-tradeoff.md) now
+quantifies the false-positive escape for those power relations. A real
+linear interface of dimension D must retain at least 2^r/D witness
+outputs per input on average. Over any field the corresponding bound
+is D(2B-1)>=2^r. Both extend to randomized filters in expectation, with
+the compiler shared across input queries. Balanced hash controls attain
+the real bound, so small sound filters are possible but leave large
+lists. Materializing the interface and listing every surviving endpoint
+has exponential worst-case work even after the combined promise. This
+does not charge an early-stopping verifier for unexamined candidates or
+rule out symbolic counts of a large accepted set. Keep those distinctions
+when evaluating a learned filter: rejection coverage, final representation
+size, and aggregation are separate obligations. The next constructive
+target remains canonical cardinality or symbolic aggregation, not another
+universal linear endpoint table with an enumerate-all fallback.
+
 The [erodible fixed-period transfer](erodible-short-cycles.md) now enforces
 the erasure promise without simulating erasure. A nonempty return to its
 initial temporal frontier at height zero is exactly a surviving shielded

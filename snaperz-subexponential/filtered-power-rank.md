@@ -21,6 +21,15 @@ sections defined by a large head followed by zeros can be imposed along
 with erodibility. It changes constants, not the exponential rank bound.
 The maximum section width must be fixed independently of n.
 
+The [relaxed-filter trade-off](relaxed-power-filter-tradeoff.md) extends
+this family to sound false-positive relations. Over the reals, a spatial
+dimension D and average survivor count B satisfy D B>=2^r; over every
+field D(2B-1)>=2^r. Balanced hashes attain the real bound. Randomized
+filters obey the corresponding expectation bound, so materializing a
+universal linear filter and listing all surviving outputs cannot both
+take subexponential work. Symbolic aggregation and early-stopping
+verification are separate interfaces and are not ruled out.
+
 ## 1. A section certificate that survives arbitrary balanced extensions
 
 Write G for erasure, I=A^-1, and B(x)=I(x||1). The established identities

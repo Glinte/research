@@ -17,6 +17,16 @@ do not supply a fast constructor or an asymptotic counting algorithm.
 The general subexponential counting problem remains open. The results
 below separate soundness, rejection coverage, and counting cost.
 
+The later [power-filter trade-off](relaxed-power-filter-tradeoff.md)
+addresses a different interface: sound outer approximations to a full
+sweep-power relation, followed by candidate-output enumeration. On an
+exponential family passing erodibility and the known section filters,
+the final real spatial dimension D and average survivor count B obey
+D B>=2^r. A corresponding any-field bound has the same exponential
+consequence. This includes randomized filters and is sharp for balanced
+hashes. It does not apply to arbitrary canonical-set filters, symbolic
+survivor counting, or a verifier that stops before listing all candidates.
+
 There is now an [infinite shared-blind-spot theorem](sparse-triple-obstruction.md)
 for all static triple tests of occupancies together with prefix masses,
 at every width 16q. It allows arbitrary distant positions and nonlinear

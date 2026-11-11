@@ -654,6 +654,16 @@ witnesses and 1448 cross-pairs. This concerns exact power tables; scalar
 counting, canonical-only restrictions, and different representations
 remain open.
 
+The [relaxed power-filter trade-off](relaxed-power-filter-tradeoff.md)
+allows false positives and randomization. On N=2^r witnesses, real
+spatial dimension D and average surviving outputs B obey D B>=N;
+the any-field bound is D(2B-1)>=N. Balanced hashes attain the real
+bound. Thus a universal explicit filter followed by enumeration of
+all its surviving endpoints still requires exponential worst-case
+work. Exact symbolic counting and early-stopping verification remain
+outside this interface. The audit checks 4165 small sound matrices,
+54 further matrices, and exact hash collision probabilities.
+
 The preceding [erodible head-observation certificates](head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
 refute a head-only clock or period decoder even on erodible inputs exactly
 in the sixteen-zero return section. At width 20, equal infinite histories
