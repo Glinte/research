@@ -3,6 +3,20 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [canonical ramp simplex](canonical-ramp-simplex.md) forces every
+convex sound filter to retain at least 2^floor(n/3) Catalan states,
+independently of canonical period growth. Exact triangular rounding
+constructs the witnesses from only a linear number of inverse sweeps.
+Even after the native sector test, 2^(2 floor(n/10)) states survive at
+even widths, with at least half provably foreign for n>=10. This excludes
+convex filtering followed by full survivor enumeration; it does not
+exclude symbolic aggregation or nonconvex filters. Six dedicated tests
+and an audit of 27,300 certificates, all 290,511 Catalan states through
+width twelve, and six width-1,000 certificates verify the construction.
+The initial lecture hall shortcut failed an independent gate check and
+is explicitly withdrawn. This closes the geometric detour; long-return
+clock transformations remain the main unresolved task.
+
 The [parking-current theorem](ring-parking.md) relates every ring state
 of mass at most width to a genuine abelian parking process. Its firing
 vector u satisfies u(Fx)=u(x)-f(x)-[x=all ones]1. Hence signed edge

@@ -43,7 +43,7 @@ An initial proposal incorrectly substituted
 
     V_j=(1^j,n-j,0^(n-j-1)).
 
-These would form a classical lecture hall simplex, but they are not
+These form a classical [lecture hall simplex](https://math.mit.edu/~rstan/papers/lecturehall.pdf), but they are not
 the inverse orbit: I^2(4,0,0,0)=(2,0,2,0), not (1,1,2,0).
 Indeed (1,1,2,0) is absent from the width-four canonical orbit. The
 inverse gates also update the earlier singleton pairs. Consequently
@@ -167,6 +167,26 @@ checks gates in the opposite direction, exact affine reconstruction,
 injectivity, native-sector membership, small full canonical orbits and
 denominator bounds. It also preserves the failed lecture hall shortcut
 as a regression counterexample.
+
+The independent [audit](results/canonical-ramp-simplex.json) checks:
+
+- All 27300 constructed points at widths 1--36 in the ordinary family
+  and even widths 2--60 in the native family, including decoding and
+  dense affine reconstruction. Of the native points, 5458 are certified
+  foreign by their first input bit and chi=1.
+- Every one of the 290511 Catalan states through width twelve, checking
+  the known color, all supported simplex coordinates, and exact small
+  canonical orbits (260 literal canonical sweeps in total).
+- Six certificates at width 1000: three each from families with proved
+  sizes 2^333 and 2^200. The largest observed weight uses 2598 bits.
+  Only these six points are evaluated; the cardinalities follow from
+  injectivity. The two vertex constructors use 533 inverse sweeps and
+  532467 gates, charged separately from independent forward checks.
+
+The JSON records seven source hashes. Six dedicated tests and eleven
+related unittest tests pass. The additional existing pytest-based
+arithmetic-family suite could not load because pytest is absent; no
+claim is made that this separate suite ran.
 
 This closes the convex-filter detour. The unresolved counting task is
 still an exact transformation of long returns preserving endpoint,

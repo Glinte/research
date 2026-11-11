@@ -1,0 +1,568 @@
+{
+  "exhaustive": {
+    "rows": [
+      {
+        "width": 1,
+        "native": false,
+        "dimension": 0,
+        "distinct_points": 1
+      },
+      {
+        "width": 2,
+        "native": false,
+        "dimension": 0,
+        "distinct_points": 1
+      },
+      {
+        "width": 3,
+        "native": false,
+        "dimension": 1,
+        "distinct_points": 2
+      },
+      {
+        "width": 4,
+        "native": false,
+        "dimension": 1,
+        "distinct_points": 2
+      },
+      {
+        "width": 5,
+        "native": false,
+        "dimension": 1,
+        "distinct_points": 2
+      },
+      {
+        "width": 6,
+        "native": false,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 7,
+        "native": false,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 8,
+        "native": false,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 9,
+        "native": false,
+        "dimension": 3,
+        "distinct_points": 8
+      },
+      {
+        "width": 10,
+        "native": false,
+        "dimension": 3,
+        "distinct_points": 8
+      },
+      {
+        "width": 11,
+        "native": false,
+        "dimension": 3,
+        "distinct_points": 8
+      },
+      {
+        "width": 12,
+        "native": false,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 13,
+        "native": false,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 14,
+        "native": false,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 15,
+        "native": false,
+        "dimension": 5,
+        "distinct_points": 32
+      },
+      {
+        "width": 16,
+        "native": false,
+        "dimension": 5,
+        "distinct_points": 32
+      },
+      {
+        "width": 17,
+        "native": false,
+        "dimension": 5,
+        "distinct_points": 32
+      },
+      {
+        "width": 18,
+        "native": false,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 19,
+        "native": false,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 20,
+        "native": false,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 21,
+        "native": false,
+        "dimension": 7,
+        "distinct_points": 128
+      },
+      {
+        "width": 22,
+        "native": false,
+        "dimension": 7,
+        "distinct_points": 128
+      },
+      {
+        "width": 23,
+        "native": false,
+        "dimension": 7,
+        "distinct_points": 128
+      },
+      {
+        "width": 24,
+        "native": false,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 25,
+        "native": false,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 26,
+        "native": false,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 27,
+        "native": false,
+        "dimension": 9,
+        "distinct_points": 512
+      },
+      {
+        "width": 28,
+        "native": false,
+        "dimension": 9,
+        "distinct_points": 512
+      },
+      {
+        "width": 29,
+        "native": false,
+        "dimension": 9,
+        "distinct_points": 512
+      },
+      {
+        "width": 30,
+        "native": false,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 31,
+        "native": false,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 32,
+        "native": false,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 33,
+        "native": false,
+        "dimension": 11,
+        "distinct_points": 2048
+      },
+      {
+        "width": 34,
+        "native": false,
+        "dimension": 11,
+        "distinct_points": 2048
+      },
+      {
+        "width": 35,
+        "native": false,
+        "dimension": 11,
+        "distinct_points": 2048
+      },
+      {
+        "width": 36,
+        "native": false,
+        "dimension": 12,
+        "distinct_points": 4096
+      },
+      {
+        "width": 2,
+        "native": true,
+        "dimension": 0,
+        "distinct_points": 1
+      },
+      {
+        "width": 4,
+        "native": true,
+        "dimension": 0,
+        "distinct_points": 1
+      },
+      {
+        "width": 6,
+        "native": true,
+        "dimension": 0,
+        "distinct_points": 1
+      },
+      {
+        "width": 8,
+        "native": true,
+        "dimension": 0,
+        "distinct_points": 1
+      },
+      {
+        "width": 10,
+        "native": true,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 12,
+        "native": true,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 14,
+        "native": true,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 16,
+        "native": true,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 18,
+        "native": true,
+        "dimension": 2,
+        "distinct_points": 4
+      },
+      {
+        "width": 20,
+        "native": true,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 22,
+        "native": true,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 24,
+        "native": true,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 26,
+        "native": true,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 28,
+        "native": true,
+        "dimension": 4,
+        "distinct_points": 16
+      },
+      {
+        "width": 30,
+        "native": true,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 32,
+        "native": true,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 34,
+        "native": true,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 36,
+        "native": true,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 38,
+        "native": true,
+        "dimension": 6,
+        "distinct_points": 64
+      },
+      {
+        "width": 40,
+        "native": true,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 42,
+        "native": true,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 44,
+        "native": true,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 46,
+        "native": true,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 48,
+        "native": true,
+        "dimension": 8,
+        "distinct_points": 256
+      },
+      {
+        "width": 50,
+        "native": true,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 52,
+        "native": true,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 54,
+        "native": true,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 56,
+        "native": true,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 58,
+        "native": true,
+        "dimension": 10,
+        "distinct_points": 1024
+      },
+      {
+        "width": 60,
+        "native": true,
+        "dimension": 12,
+        "distinct_points": 4096
+      }
+    ],
+    "constructor_work": {
+      "inverse_sweeps": 372,
+      "inverse_gates": 11632,
+      "stored_coordinates": 13600
+    },
+    "verification_work": {
+      "checked_vertex_coordinates": 13600,
+      "point_certificates": 27300,
+      "rounding_terms": 1377448,
+      "dense_reconstruction_terms": 13010491,
+      "decode_back_substitution_terms": 2754896,
+      "catalan_coordinates": 1120059,
+      "max_weight_bits": 60,
+      "independent_forward_sweeps": 372,
+      "independent_forward_gates": 11632,
+      "native_sector_checks": 10920,
+      "certified_native_foreign_points": 5458
+    },
+    "certificate_sha256": "9574eb18a85995b39dbbe5d78634e3d6e6a5238061332838a3d4e800eeafc9a4"
+  },
+  "small_domains": {
+    "rows": [
+      {
+        "width": 1,
+        "canonical_period": 1,
+        "simplex_dimension": 0,
+        "actual_simplex_lattice_points": 1,
+        "constructed_lower_bound": 1
+      },
+      {
+        "width": 2,
+        "canonical_period": 2,
+        "simplex_dimension": 0,
+        "actual_simplex_lattice_points": 1,
+        "constructed_lower_bound": 1
+      },
+      {
+        "width": 3,
+        "canonical_period": 5,
+        "simplex_dimension": 1,
+        "actual_simplex_lattice_points": 3,
+        "constructed_lower_bound": 2
+      },
+      {
+        "width": 4,
+        "canonical_period": 6,
+        "simplex_dimension": 1,
+        "actual_simplex_lattice_points": 4,
+        "constructed_lower_bound": 2
+      },
+      {
+        "width": 5,
+        "canonical_period": 13,
+        "simplex_dimension": 1,
+        "actual_simplex_lattice_points": 5,
+        "constructed_lower_bound": 2
+      },
+      {
+        "width": 6,
+        "canonical_period": 14,
+        "simplex_dimension": 2,
+        "actual_simplex_lattice_points": 16,
+        "constructed_lower_bound": 4
+      },
+      {
+        "width": 7,
+        "canonical_period": 28,
+        "simplex_dimension": 2,
+        "actual_simplex_lattice_points": 22,
+        "constructed_lower_bound": 4
+      },
+      {
+        "width": 8,
+        "canonical_period": 30,
+        "simplex_dimension": 2,
+        "actual_simplex_lattice_points": 29,
+        "constructed_lower_bound": 4
+      },
+      {
+        "width": 9,
+        "canonical_period": 31,
+        "simplex_dimension": 3,
+        "actual_simplex_lattice_points": 73,
+        "constructed_lower_bound": 8
+      },
+      {
+        "width": 10,
+        "canonical_period": 32,
+        "simplex_dimension": 3,
+        "actual_simplex_lattice_points": 103,
+        "constructed_lower_bound": 8
+      },
+      {
+        "width": 11,
+        "canonical_period": 64,
+        "simplex_dimension": 3,
+        "actual_simplex_lattice_points": 141,
+        "constructed_lower_bound": 8
+      },
+      {
+        "width": 12,
+        "canonical_period": 34,
+        "simplex_dimension": 4,
+        "actual_simplex_lattice_points": 518,
+        "constructed_lower_bound": 16
+      }
+    ],
+    "verification_work": {
+      "literal_canonical_sweeps": 260,
+      "literal_canonical_gates": 2080,
+      "catalan_states": 290511,
+      "affine_hull_checks": 1991,
+      "color_verification_sweeps": 290508,
+      "color_verification_gates": 3079516
+    }
+  },
+  "large": {
+    "rows": [
+      {
+        "width": 1000,
+        "native": false,
+        "dimension": 333,
+        "proved_family_size": 17498005798264095394980017816940970922825355447145699491406164851279623993595007385788105416184430592,
+        "evaluated_points": 3,
+        "denominator_bound_bits": 3228,
+        "certificate_sha256": "7841b7a5c3f33e72bc97a28714d6f27e2120726b21a095a634f74b371765ab34"
+      },
+      {
+        "width": 1000,
+        "native": true,
+        "dimension": 200,
+        "proved_family_size": 1606938044258990275541962092341162602522202993782792835301376,
+        "evaluated_points": 3,
+        "denominator_bound_bits": 1962,
+        "certificate_sha256": "966c924fad70d725efbb58bf424b80593266cff6a03736de43e6704d38500b98"
+      }
+    ],
+    "constructor_work": {
+      "inverse_sweeps": 533,
+      "inverse_gates": 532467,
+      "stored_coordinates": 535000
+    },
+    "verification_work": {
+      "checked_vertex_coordinates": 535000,
+      "independent_forward_sweeps": 533,
+      "independent_forward_gates": 532467,
+      "point_certificates": 6,
+      "rounding_terms": 225534,
+      "dense_reconstruction_terms": 1605000,
+      "decode_back_substitution_terms": 451068,
+      "catalan_coordinates": 6000,
+      "max_weight_bits": 2598,
+      "native_sector_checks": 3,
+      "certified_native_foreign_points": 1
+    },
+    "scope": "Only three points per family evaluated; family size follows from the proof."
+  },
+  "scope": "Convex-filter survivor bound only; no canonical period algorithm.",
+  "source_sha256": {
+    "canonical_ramp_simplex.py": "cc68020135be7b04c882cd75fde2820afd2ccfb49f88abb5208a5ed6bdda2f09",
+    "canonical_ramp_audit.py": "54887cfd0ebb5de986018ecb666e89fb10ac65dc8d96464cef92235ae155c7a1",
+    "test_canonical_ramp_simplex.py": "d1596885e5018c2a96300f154a77bd7923dacd75180209399d4216d5b80f3b84",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",
+    "template_synthesis.py": "1a31122e197609bbb3c52adb1cba762bdf49680e7f055822418368f317926909"
+  }
+}

@@ -16,7 +16,42 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest connection: an abelian parking potential with exact boundary drive
+## Completed detour: the canonical ramp forces exponential convex survivors
+
+The [ramp simplex theorem](canonical-ramp-simplex.md) gives an unconditional
+2^floor(n/3) survivor bound for every convex region containing the canonical
+orbit. Its vertices are actual I^j R_n states for j<=floor(n/3), constructed
+in O(n^2) gates. They have triangular support with diagonal n-j. Backward
+rounding gives an injective map from bit words into integer convex
+combinations, with polynomial certificate and decoding cost. This does
+not rely on exponential growth of p_n.
+
+At even widths, rounding to odd coordinates retains 2^(2 floor(n/10))
+points in native sector S1. At least half have chi=1 for n>=10, proving
+exponentially many false positives even after the sector test. The chi
+filter removes that half. There is no theorem here about survivors of
+the full existing nonconvex filter chain or the erasure-core invariant.
+
+The rejected starting proposal matters: (1^j,n-j,0...) is not the inverse
+ramp. Its lecture hall geometry cannot establish a canonical bound.
+The actual proof uses the dynamically constructed triangular vertices;
+the width-four counterexample is retained as a regression check.
+
+Six dedicated tests pass. The audit verifies 27300 complete-family
+certificates, all 290511 Catalan states through width twelve, and six
+certificates at width 1000 representing families of sizes 2^333 and
+2^200 without enumerating them. Construction and dense verification
+work are reported separately. This is a scoped lower bound for convex
+filter-and-enumerate, not a lower bound for all period algorithms.
+
+Close this detour rather than optimizing the exponent or tuning further
+convex filters. Resume the boundary-activity problem below: a useful
+next transformation must compute an exact ordered interval, its endpoint,
+elapsed sweeps and terminal-one parity, with the construction work paid.
+Parking heights supply net currents; geometric certificates supply
+membership exclusions. Neither supplies the missing elapsed clock.
+
+## Previous connection: an abelian parking potential with exact boundary drive
 
 The [parking-current theorem](ring-parking.md) is valid on every ring
 mass shell M<=N. Park particles by retaining one per site and sending
