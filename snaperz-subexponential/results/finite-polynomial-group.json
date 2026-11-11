@@ -1,0 +1,394 @@
+{
+  "scope": "Exponential explicit dimension for finite rational polynomial A/P groups; compact infinite-order polynomial lifts exist.",
+  "external_input": {
+    "author": "Marc Abboud",
+    "theorem": "Theorem A, odd primes only; here p=3",
+    "source": "https://arxiv.org/pdf/2201.11004",
+    "usage": "Finite polynomial 3-groups obey the rational Minkowski bound."
+  },
+  "arithmetic_controls": {
+    "factorial_valuations": 512,
+    "minimal_dimension_bounds": 508,
+    "independent_minkowski_sums": 1025
+  },
+  "gate_controls": {
+    "integer_pairs": 454,
+    "forward_and_inverse_checks": 908
+  },
+  "finite_group_bounds": [
+    {
+      "width": 5,
+      "catalan_states": 42,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 28,
+      "bound": {
+        "permutation_degree": 42,
+        "required_three_valuation": 19,
+        "rational_dimension_at_least": 28,
+        "capacity_at_bound": 19,
+        "capacity_below_bound": 18
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 6,
+      "catalan_states": 132,
+      "alternating_containment_certified": false,
+      "status": "sufficient_group_test_inconclusive",
+      "field_degree": 1,
+      "coordinates_at_least": null,
+      "bound": null,
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 7,
+      "catalan_states": 429,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 286,
+      "bound": {
+        "permutation_degree": 429,
+        "required_three_valuation": 211,
+        "rational_dimension_at_least": 286,
+        "capacity_at_bound": 211,
+        "capacity_below_bound": 210
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 8,
+      "catalan_states": 1430,
+      "alternating_containment_certified": false,
+      "status": "sufficient_group_test_inconclusive",
+      "field_degree": 1,
+      "coordinates_at_least": null,
+      "bound": null,
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 11,
+      "catalan_states": 58786,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 39190,
+      "bound": {
+        "permutation_degree": 58786,
+        "required_three_valuation": 29385,
+        "rational_dimension_at_least": 39190,
+        "capacity_at_bound": 29385,
+        "capacity_below_bound": 29384
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 16,
+      "catalan_states": 35357670,
+      "alternating_containment_certified": false,
+      "status": "sufficient_group_test_inconclusive",
+      "field_degree": 1,
+      "coordinates_at_least": null,
+      "bound": null,
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 25,
+      "catalan_states": 4861946401452,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 3241297600968,
+      "bound": {
+        "permutation_degree": 4861946401452,
+        "required_three_valuation": 2430973200712,
+        "rational_dimension_at_least": 3241297600968,
+        "capacity_at_bound": 2430973200712,
+        "capacity_below_bound": 2430973200710
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 50,
+      "catalan_states": 1978261657756160653623774456,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 1318841105170773769082516304,
+      "bound": {
+        "permutation_degree": 1978261657756160653623774456,
+        "required_three_valuation": 989130828878080326811887202,
+        "rational_dimension_at_least": 1318841105170773769082516304,
+        "capacity_at_bound": 989130828878080326811887202,
+        "capacity_below_bound": 989130828878080326811887199
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 69,
+      "catalan_states": 337485502510215975556783793455058624700,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 224990335006810650371189195636705749800,
+      "bound": {
+        "permutation_degree": 337485502510215975556783793455058624700,
+        "required_three_valuation": 168742751255107987778391896727529312310,
+        "rational_dimension_at_least": 224990335006810650371189195636705749800,
+        "capacity_at_bound": 168742751255107987778391896727529312310,
+        "capacity_below_bound": 168742751255107987778391896727529312307
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 100,
+      "catalan_states": 896519947090131496687170070074100632420837521538745909320,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 597679964726754331124780046716067088280558347692497272880,
+      "bound": {
+        "permutation_degree": 896519947090131496687170070074100632420837521538745909320,
+        "required_three_valuation": 448259973545065748343585035037050316210418760769372954599,
+        "rational_dimension_at_least": 597679964726754331124780046716067088280558347692497272880,
+        "capacity_at_bound": 448259973545065748343585035037050316210418760769372954599,
+        "capacity_below_bound": 448259973545065748343585035037050316210418760769372954598
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    },
+    {
+      "width": 128,
+      "catalan_states": 44718285453094622775889522153971216184032648852520635911693306722980765510,
+      "alternating_containment_certified": true,
+      "status": "certified",
+      "field_degree": 1,
+      "coordinates_at_least": 29812190302063081850593014769314144122688432568347090607795537815320510340,
+      "bound": {
+        "permutation_degree": 44718285453094622775889522153971216184032648852520635911693306722980765510,
+        "required_three_valuation": 22359142726547311387944761076985608092016324426260317955846653361490382682,
+        "rational_dimension_at_least": 29812190302063081850593014769314144122688432568347090607795537815320510340,
+        "capacity_at_bound": 22359142726547311387944761076985608092016324426260317955846653361490382682,
+        "capacity_below_bound": 22359142726547311387944761076985608092016324426260317955846653361490382679
+      },
+      "canonical_sweeps": 0,
+      "scope": "Nonconstant shared full-domain A/P encoding by polynomial automorphisms generating a finite group."
+    }
+  ],
+  "encoded_controls": [
+    {
+      "width": 1,
+      "catalan_states": 1,
+      "encoded_update_checks": 4,
+      "coordinates": 2
+    },
+    {
+      "width": 2,
+      "catalan_states": 2,
+      "encoded_update_checks": 8,
+      "coordinates": 4
+    },
+    {
+      "width": 3,
+      "catalan_states": 5,
+      "encoded_update_checks": 20,
+      "coordinates": 6
+    },
+    {
+      "width": 4,
+      "catalan_states": 14,
+      "encoded_update_checks": 56,
+      "coordinates": 8
+    },
+    {
+      "width": 5,
+      "catalan_states": 42,
+      "encoded_update_checks": 168,
+      "coordinates": 10
+    },
+    {
+      "width": 6,
+      "catalan_states": 132,
+      "encoded_update_checks": 528,
+      "coordinates": 12
+    },
+    {
+      "width": 7,
+      "catalan_states": 429,
+      "encoded_update_checks": 1716,
+      "coordinates": 14
+    },
+    {
+      "width": 8,
+      "catalan_states": 1430,
+      "encoded_update_checks": 5720,
+      "coordinates": 16
+    }
+  ],
+  "off_domain_controls": {
+    "two_sided_inverse_checks": 12,
+    "maximum_returned_rational_bits": 30
+  },
+  "derivative_controls": [
+    {
+      "width": 2,
+      "tail": false,
+      "active_blocks": 1,
+      "active_trace": "-1",
+      "active_determinant": -1,
+      "differentiated_directions": 4,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 2,
+      "tail": true,
+      "active_blocks": 0,
+      "active_trace": "-1",
+      "active_determinant": -1,
+      "differentiated_directions": 4,
+      "infinite_order_certified": false
+    },
+    {
+      "width": 3,
+      "tail": false,
+      "active_blocks": 2,
+      "active_trace": "-2/3",
+      "active_determinant": -1,
+      "differentiated_directions": 6,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 3,
+      "tail": true,
+      "active_blocks": 1,
+      "active_trace": "-2/3",
+      "active_determinant": -1,
+      "differentiated_directions": 6,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 4,
+      "tail": false,
+      "active_blocks": 3,
+      "active_trace": "-1/6",
+      "active_determinant": -1,
+      "differentiated_directions": 8,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 4,
+      "tail": true,
+      "active_blocks": 2,
+      "active_trace": "-1/6",
+      "active_determinant": -1,
+      "differentiated_directions": 8,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 5,
+      "tail": false,
+      "active_blocks": 4,
+      "active_trace": "13/30",
+      "active_determinant": -1,
+      "differentiated_directions": 10,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 5,
+      "tail": true,
+      "active_blocks": 3,
+      "active_trace": "13/30",
+      "active_determinant": -1,
+      "differentiated_directions": 10,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 6,
+      "tail": false,
+      "active_blocks": 5,
+      "active_trace": "11/10",
+      "active_determinant": -1,
+      "differentiated_directions": 12,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 6,
+      "tail": true,
+      "active_blocks": 4,
+      "active_trace": "11/10",
+      "active_determinant": -1,
+      "differentiated_directions": 12,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 7,
+      "tail": false,
+      "active_blocks": 6,
+      "active_trace": "127/70",
+      "active_determinant": -1,
+      "differentiated_directions": 14,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 7,
+      "tail": true,
+      "active_blocks": 5,
+      "active_trace": "127/70",
+      "active_determinant": -1,
+      "differentiated_directions": 14,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 8,
+      "tail": false,
+      "active_blocks": 7,
+      "active_trace": "359/140",
+      "active_determinant": -1,
+      "differentiated_directions": 16,
+      "infinite_order_certified": true
+    },
+    {
+      "width": 8,
+      "tail": true,
+      "active_blocks": 6,
+      "active_trace": "359/140",
+      "active_determinant": -1,
+      "differentiated_directions": 16,
+      "infinite_order_certified": true
+    }
+  ],
+  "totals": {
+    "catalan_states": 2055,
+    "encoded_update_checks": 8220,
+    "differentiated_directions": 140,
+    "complete_canonical_period_traversals": 0
+  },
+  "source_sha256": {
+    "polynomial_group_model.py": "62e6758fa92f6649d4cdb621290cb62d76e9eae6bb66aa8d2590a4254431f368",
+    "polynomial_group_audit.py": "8ade360cd930106deead36475e446fe4f567ef5a466282d2a896ec7f6f9ae46f",
+    "test_polynomial_group.py": "83cc49336e7c756504cae4dfab91b6d046119687ceb6c8409af0af5ce7189ad9",
+    "finite-polynomial-group-obstruction.md": "98d9d707db2c3d21c4fda881c0e234f9d65846d3230e60199189febcb6bdc6e7",
+    "sweep_tail_group.py": "a2392efa1c924fd6fc80b62c1776b34b86f8104fe1fb54abbc2253638939d82b",
+    "sweep-tail-group.md": "2b5c1f4d58cc9bf47fd6e1625600cf2f590c8524d46941cbd18beb05a89e5d53",
+    "gate_group.py": "ef21ae1f4a9f0826b1469126ab96332e7ebac7d2d8c6b6b0a871a791a8cd4c90",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2"
+  },
+  "limitations": [
+    "The finite-group theorem supports arbitrary words in both A and P on all Catalan states.",
+    "Finite encoded trajectories do not imply a finite ambient polynomial group.",
+    "The explicit 2n-coordinate lift provides one-step simulation, not fast powering or counting.",
+    "The audit does not prove an exponential canonical period or an unrestricted algorithmic lower bound."
+  ]
+}

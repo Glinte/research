@@ -216,6 +216,21 @@ This closes the shared linear A/P contract; it does not cover A alone,
 one fixed return schedule, nonlinear updates, or canonical-only algorithms.
 Do not extend this branch merely to classify exceptional small widths.
 
+The [finite polynomial-group extension](finite-polynomial-group-obstruction.md)
+allows arbitrary polynomial degree and arbitrary decoders over number
+fields, while requiring the two ambient updates to generate a finite
+group. Abboud's odd-prime polynomial-group theorem then forces explicit
+rational dimension at least (2/3)c_n-O(log c_n). This is an unconditional
+exponential representation bound, with no assumption on p_n. Finiteness
+is essential: an explicit reversible polynomial lift uses only 2n
+coordinates and O(n^2)-size circuits to implement both sweeps and their
+inverses. Its derivative proves infinite ambient order even though every
+encoded trajectory is finite. Seven tests and a
+[hashed audit](results/finite-polynomial-group.json) check the integer
+bounds, 8,220 encoded updates, global inverse controls, and exact
+derivatives. The lift gives no fast powering or counting algorithm;
+it is a constructive scope control for the finite-group obstruction.
+
 The next [tree-cancellation test](split-return-product.md) identifies
 K=A^-1 F as a return map of two independent ordinary sweeps, where F is
 the leading-one return. First-prime splitting preserves the endpoint,

@@ -181,3 +181,30 @@ succinct algebraic-number representation.
 No long-power evaluation or aggregate-count shortcut follows from the
 lift. Keep it as a concrete scope control, not a new fast-counting lead.
 The original canonical counting objective remains open.
+
+## 6. Reproduction
+
+```sh
+python -m unittest test_polynomial_group -v
+python polynomial_group_audit.py results/finite-polynomial-group.json
+```
+
+Seven tests pass. The saved audit checks 908 forward/inverse gate
+formulas and all four encoded A/P/inverse updates on 2,055 Catalan
+states through width eight, for 8,220 encoded update checks. Twelve
+two-sided inverse controls use rational points outside the encoded set.
+Exact dual-number differentiation of the actual circuits checks 140
+coordinate directions and the block-triangular derivative used above.
+
+The integer bound is independently checked against 512 factorial
+valuations and 1,025 direct Minkowski sums. At width five, N=42 and
+(1) requires at least 28 rational coordinates, whereas the infinite
+lift uses ten. At widths fifty and sixty-nine the certified rational
+lower bounds are respectively
+
+    1,318,841,105,170,773,769,082,516,304,
+    224,990,335,006,810,650,371,189,195,636,705,749,800.
+
+These are representation dimensions, not pulse counts or newly computed
+periods. The audit traverses no complete canonical period and records
+source hashes and the external theorem's exact odd-prime scope.

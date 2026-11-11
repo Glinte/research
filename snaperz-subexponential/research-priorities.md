@@ -363,6 +363,28 @@ constructor cost explicit. A tree coordinate change alone does not meet
 that target; an identity must reduce a hard canonical computation without
 traversing its long interior first.
 
+The [finite polynomial-group follow-up](finite-polynomial-group-obstruction.md)
+changes the model substantially: arbitrary polynomial updates are allowed,
+but the two ambient automorphisms must generate a finite group. Abboud's
+odd-prime theorem, applied to a Sylow 3-subgroup, then gives rational
+dimension at least (2/3)c_n-O(log c_n), unconditionally and independently
+of canonical period growth. Over a number field, explicit dimension is
+charged after restriction of scalars. Arbitrary degree, decoder complexity,
+and a finite kernel do not evade this bound.
+
+The finite-group qualification cannot be inferred from finite encoded
+trajectories. A constructive counterexample now implements both A and P
+in 2n rational coordinates with O(n^2)-size polynomial circuits and
+explicit polynomial inverses. Its derivative at the fixed origin proves
+infinite ambient order. Thus compact nonlinear embeddings exist, while
+compact finite polynomial-group realizations of the shared algebra do
+not. Seven tests and a hashed audit validate the construction and its
+scope. This lift supplies only one-step evaluation and retains exactly
+the physical canonical period; it is not a fast-powering proposal.
+Close the finite-group branch. Any use of the infinite lift for counting
+needs an actual aggregate or long-power mechanism, not another embedding
+or the fact that its circuit is small.
+
 The [split-return calculation](split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.
