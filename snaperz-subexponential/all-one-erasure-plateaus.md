@@ -16,8 +16,9 @@ Consequently, at every width n>=32,
 
 This is an identity at all widths, not an extrapolation from a bounded
 table of erasure times. It proves blocks of 32 equal values arbitrarily
-far out in the sequence. It does **not** prove that H(O_n) depends only
-on floor(log_2 n), or compute the unknown values at multiples of 32.
+far out in the sequence. It does not compute the unknown values at
+multiples of 32. The stronger proposal that H(O_n) depends only on
+floor(log_2 n) is now [disproved at n=224](erasure-front-counterexample.md).
 The ordinary canonical period is not the erasure time.
 
 The explicit words, written as coordinate lists, are
@@ -165,8 +166,10 @@ converts H into p_n or the physical pulse count.
 
 A useful next question is whether these coalescence certificates admit
 a transformation that produces the next scale with controlled cost.
-The observed dyadic bands remain a conjectural stronger pattern. Merely
-constructing longer depth-t cascades would retain a cost proportional
+The [subsequent counterexample](erasure-front-counterexample.md) shows
+that such a transformation must account for the moving boundary:
+H(O_223)=439773, while H(O_224)>=20000172, within the same dyadic band.
+Merely constructing longer depth-t cascades would retain a cost proportional
 to the time parameter and is not the missing subexponential counter.
 
 ## 5. Implementation and independent checks

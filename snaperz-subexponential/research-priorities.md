@@ -33,14 +33,43 @@ Seven new tests and 645 independently computed endpoints pass, with
 all construction and validation work retained separately.
 
 This settles a weaker, uniform version of the observed plateaus.
-The stronger claim that H(O_n) depends only on floor(log_2 n) remains
-unproved. The reduced state X B^(h-1) still has almost the original
+The stronger claim that H(O_n) depends only on floor(log_2 n) is now
+disproved by the follow-up below. The reduced state X B^(h-1) still has almost the original
 width, and its future erasure time is unknown. Keep the identity as a
 tool. A constructive next step must produce the next coalescence scale
 from the preceding description with controlled work, or accelerate a
 later return of the repeated-block state. Increasing cascade depth
 literally would pay for the elapsed time again. Ordinary period and
 physical pulse counting remain separate unsolved obligations.
+
+## Follow-up: a moving boundary breaks the dyadic recursion
+
+The [front calculation](erasure-front-counterexample.md) proves that
+224 is the first failure of the proposed dyadic plateau law:
+H(O_128)=H(O_223)=439773, but H(O_224)>=20000172. Widths 64--223
+have already erased at the first time; widths 224--319 have instead
+coalesced into a nonempty 172-cell state. This does not identify the
+end of their eventual plateau. The uniform 32-cell law is unchanged.
+
+For any Catalan source, all balanced-prefix erasures can be tracked
+by ordered lengths k in one evolving state y. After z=A(y), update
+k to k-[z_(k-1)>0], merge equal lengths, and record absorption times.
+The proof is a boundary-gate calculation. This supplies an exact
+description of the moving boundary, with linear coordinate storage;
+literal propagation still pays for every elapsed sweep.
+
+The all-width inequalities T_n>=H(O_n) and, outside n=2,4,
+p_n>=H(O_n)+n-1 connect that boundary to the actual target. The
+surviving 172-cell state at time 20 million therefore certifies
+p_224>=20000395 and T_224>=20000172. Independent Python boundary
+checks, a standalone long C++ replay, six new tests and forty canonical
+controls verify the implementation, with full costs retained.
+
+Do not pursue a recurrence based only on powers of two or periodic
+bulk size. A useful successor must advance the driving state and its
+moving boundary together without replaying the hard wait, or return
+to an ordinary canonical transformation. Extending the numerical
+survival bound alone is not the next milestone.
 
 ## Completed detour: classify all bounded-three cycles
 

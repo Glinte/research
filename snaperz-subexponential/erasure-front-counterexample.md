@@ -6,6 +6,17 @@ erase the all-one state, exact evaluation gives
     H_128 = H_223 = 439773,
     H_224 > 439773.
 
+A longer capped calculation, checked by a standalone replay, still
+leaves 172 cells at time 20,000,000. Since at most one cell is deleted
+per tick, it certifies
+
+    H_224 >= 20,000,172,
+    p_224 >= 20,000,395,
+    T_224 >= 20,000,172.                                 (0)
+
+The latter two bounds use (1) below. None of these numbers is asserted
+to be an exact period or completion time.
+
 Both 223 and 224 lie in [128,255]. Thus H_n is not a function only of
 floor(log_2 n). The complete prefix calculation below verifies that
 224 is the first n for which H_n differs from H_(2^floor(log_2 n)).
@@ -137,3 +148,53 @@ literal cascade construction, retains the long-time bottleneck.
 The all-width endpoint identity at time 475 and the canonical pulse
 bound (1) survive this counterexample. The general subexponential
 counting objective remains open.
+
+## 5. Reproduction, cost, and verification scope
+
+The [Python marker implementation](balanced_prefix_erasures.py) accepts
+an arbitrary Catalan state, including nonerodible inputs, and shares its
+trajectory among all balanced-prefix queries. Its group ranges refer
+to the ordered list of balanced input prefixes; they do not assert that
+intermediate nonbalanced widths are valid queries. The
+[bounded C++ probe](prefix_erasure_probe.cpp) specializes to all-one
+inputs. Its literal mode has no marker propagation and shares only the
+gate kernel with the coupled mode.
+
+The [audit](results/erasure-front-counterexample.json) retains complete
+endpoints, event blocks, caps, gate counts, marker counts and source
+digests. Its main computations are:
+
+| Computation | Sweeps | Local gates | Marker updates |
+| --- | ---: | ---: | ---: |
+| All prefixes of O_320, through the first failure | 439773 | 117232840 | 1376880 |
+| All prefixes of O_256, extended survival bound | 20000000 | 3420551250 | 20487769 |
+| Standalone O_224 replay to the same horizon | 20000000 | 3420279294 | 0 |
+| Independent Python O_223 and O_224 boundary checks, combined | 879546 | 99689652 | 0 |
+
+The two extended runs agree on the complete 172-cell endpoint. They
+share the C++ gate kernel, so they are not presented as independent
+gate implementations. The Python boundary checks use the existing
+in-place scalar implementation and compare the complete 172-cell state
+at tick 439773. A smaller complete O_40 run checks every compiled event
+and its work counts against the separate Python marker implementation.
+All four C++ runs together use 6,958,116,785 gates; this is literal work,
+not the complexity of a shortcut or a freely supplied certificate.
+
+Forty complete canonical controls at widths 1--40 verify both bounds
+in (1), including the two exceptions to the period bound. They use
+1,583,139 sweeps and 56,647,930 gates and are charged separately.
+The all-width bounds follow from Section 3, not from those controls.
+
+Six new tests check every balanced prefix of every Catalan state through
+width eight over twelve transitions, the positive-boundary test in (2),
+exact small erasure blocks, merged and capped trajectories, nonerodible
+inputs, and validation. Together with the existing all-one and erasure
+tests, all 20 tests pass. No period is inferred when a cap is reached.
+
+```sh
+python -m unittest test_balanced_prefix_erasures test_all_one_erasure test_eroding_prefix
+python erasure_front_audit.py results/erasure-front-counterexample.json
+```
+
+The audit compiles its probe in a temporary directory using g++ with
+`-O3 -std=c++17 -Wall -Wextra -Werror` and removes the executable afterward.

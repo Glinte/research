@@ -288,9 +288,20 @@ certificate proves the identity at all widths; its construction costs
 also gives an exact stopped-sweep transformation at canonical all-one
 entrances. Seven new tests and an independent audit of 645 endpoints
 pass. These infinite families of equal erasure times strengthen the
-old plateau observations, but neither the all-scale dyadic law nor
-the unknown canonical periods follow. The next obligation is a rule
-that constructs a later coalescence scale with controlled cost.
+old plateau observations, but do not compute the unknown canonical
+periods. A later scale must include the moving boundary, as the next
+result demonstrates.
+
+The [erasure-front follow-up](erasure-front-counterexample.md) refutes
+the stronger dyadic-band conjecture: H(O_128)=H(O_223)=439773, while
+H(O_224)>=20000172. The jump at 224 is the first failure of the proposed
+dyadic rule. An exact marker law computes all balanced-prefix erasures
+from one shared trajectory and certifies the complete preceding table.
+A new all-width bound gives T_n>=H(O_n), and p_n>=H(O_n)+n-1 except at
+n=2,4. Thus the verified survivor also proves p_224>=20000395.
+Six new tests and separate literal boundary checks pass. The large run
+retains its full cost; it provides lower bounds, not an exact period or
+an asymptotic speedup. The 32-cell all-width plateau theorem survives.
 
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock

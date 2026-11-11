@@ -134,7 +134,10 @@ For example H(R_33)=2355 whereas p_33=36536.
 
 The streaming samples give H(R_17)=467, H(R_33)=2355,
 H(R_65)=439837, H(R_66)=439838, H(R_96)=439868, and H(R_128)=439900.
-The apparent dyadic-band formula and asymptotic growth remain unproved.
+The apparent dyadic-band formula is now
+[refuted at width 224](erasure-front-counterexample.md); asymptotic
+growth remains unproved. The same follow-up proves T_n>=H(O_n) at every
+width and the stronger same-width bound p_n>=n-1+H(O_n) outside n=2,4.
 The later [all-width plateau theorem](all-one-erasure-plateaus.md) does
 prove the uniform weaker identity H(O_n)=H(O_(32 floor(n/32))) for every
 n>=32. It uses exact trajectory coalescence after 475 erasure steps,
