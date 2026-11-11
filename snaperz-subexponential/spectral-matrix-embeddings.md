@@ -23,6 +23,14 @@ all widths, root-prefix padding, and an invertible recurrence argument.
 The 2x2 result below retains its stronger singular-factor and width-two-only
 scope. Position-dependent spectral encodings remain outside both results.
 
+The subsequent [invertible-score theorem](uniform-invertible-score-obstruction.md)
+also removes the class-function restriction. Uniform invertible letter
+matrices with any polynomial readout cannot yield a nonconstant conserved
+score across all large Catalan widths. Finite-group models with any fixed
+real readout fail even the relaxed total-error target unless they are
+exactly invariant and width-only. Singular or position-dependent models
+and arbitrary width-dependent parameters remain outside those results.
+
 The [canonical-only extension](canonical-spectral-obstruction.md) also
 excludes informative conserved traces and full spectra for fixed unitary
 or Hermitian factors in every dimension. Its tests use only first root

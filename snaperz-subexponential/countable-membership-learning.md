@@ -30,6 +30,16 @@ uniform sector automaton supplies an orbit-free positive control at
 width four, but is not canonical at every width. A uniformly feasible
 family of subexponential total encoding remains missing.
 
+The [uniform invertible-score result](uniform-invertible-score-obstruction.md)
+further constrains shared feature architectures across widths. Fixed
+invertible letter matrices with a fixed polynomial decoder cannot supply
+nonconstant uniform invariants. For finite permutation automata, any
+fixed real decoder with subexponential total invariance loss is forced
+to be exactly invariant and width-only. Permit singular transitions that
+merge states, or retain genuine width dependence in the learned model.
+This does not exclude arbitrary weighted automata or invariance on a
+separately promised domain.
+
 The complementary [robust score-and-clock construction](robust-root-isolation.md)
 gives a more useful learning target: fixed positive budgets on total
 Booleanity, invariance, and off-root clock errors suffice for exact

@@ -21,6 +21,14 @@ both interfaces, regardless of the clock. It does not exclude arbitrary
 global features or automata, and is distinct from the older pair-clock
 obstruction discussed in section 8.
 
+The [finite-group extension](uniform-invertible-score-obstruction.md#6-finite-reversible-features-cannot-hide-a-small-invariance-error)
+also excludes a fixed collection of permutation-automaton features with
+any fixed real decoder from meeting these conditions uniformly. A single
+invariance defect can be repeated on exponentially many Catalan states,
+so a bounded global loss forces exact invariance and a width-only score.
+Arbitrary width-dependent models and singular automata are outside that
+result; average or sampled losses are not the quantities in this theorem.
+
 ## 1. The certificate
 
 Let s be a real-valued score and h a real-valued potential on C_n. Put

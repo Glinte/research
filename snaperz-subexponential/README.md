@@ -15,6 +15,19 @@ synthesis, and re-verification are implemented and polynomial in the
 total feature encoding. A uniformly feasible family of subexponential
 encoding size remains missing.
 
+The [uniform invertible-score theorem](uniform-invertible-score-obstruction.md)
+now restricts one natural global architecture. Fixed invertible letter
+matrices with any fixed polynomial readout cannot give a nonconstant
+score conserved across all sufficiently large Catalan widths. No spectral
+or conjugacy-invariant readout assumption is needed. For finite groups,
+any fixed real decoder with even subexponential total invariance loss
+is forced to be exactly invariant and therefore width-only: a single
+nonzero error can be copied onto 2^t distinct states at widths n_0+D t.
+This includes fixed collections of permutation-automaton features.
+Singular automata, arbitrary width-dependent models, and promised-domain
+invariance remain candidates. All 28,224 GL(3,F_2) matrix pairs have
+replayable arbitrary-readout certificates; 35 related tests pass.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

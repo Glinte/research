@@ -111,6 +111,15 @@ no separate q=o(n) score-parameter requirement and no unimplemented
 nonlinear feasibility step in this route. The missing obligation is the
 uniform feasible-family construction.
 
+The [uniform invertible-score obstruction](uniform-invertible-score-obstruction.md)
+now rules out nontrivial conserved scores built from fixed invertible
+letter matrices and fixed polynomial readouts across all large widths.
+This is a restriction on uniform feature architecture, not on the solver
+above: singular feature automata and arbitrarily width-dependent fitted
+coefficients are allowed here. The uniform sector control below has
+singular transitions. No claim is made that singularity alone produces
+useful canonical features.
+
 This does not supersede the fully approximate certificate: exact
 invariance can be a stronger representation demand. The two routes have
 different assumptions and should be compared on actual feature families.

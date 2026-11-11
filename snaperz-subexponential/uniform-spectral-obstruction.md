@@ -1,5 +1,14 @@
 # Uniform two-generator spectral invariants are constant in every dimension
 
+The later [positive-height context theorem](uniform-invertible-score-obstruction.md)
+removes the class-function hypothesis: any fixed polynomial readout of
+fixed invertible U,V is width-only if it is sweep-invariant on all
+Catalan inputs at all sufficiently large widths. Its finite-group
+version permits any readout. For fixed real finite-group readouts, an
+exponential replication of any defect also excludes nontrivial scores
+with subexponential total invariance loss. The proof below remains a
+valid specialized argument for spectral/class-function readouts.
+
 **Theorem.** Fix a field K, a finite dimension d, invertible matrices
 U,V in GL_d(K), and a polynomial class function f on matrices. None of
 these may depend on the width. For a Catalan state x of width n put
