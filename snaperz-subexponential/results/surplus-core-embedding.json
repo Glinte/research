@@ -1,0 +1,516 @@
+{
+  "result": "native canonical problems embed in surplus-indecomposable color-one blocks",
+  "buffer_cycles": {
+    "16": [
+      [
+        5,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        5,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        5,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        4,
+        3,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        3,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        5,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        5,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "18": [
+      [
+        3,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        3,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        3,
+        3,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        3,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        3,
+        3,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        2,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        5,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "complete_native_transition_checks": 1376,
+  "canonical_controls": [
+    {
+      "width": 2,
+      "embedded_periods": [
+        16,
+        18
+      ],
+      "result": {
+        "period": 2,
+        "epsilon": 1,
+        "pulses": 3
+      }
+    },
+    {
+      "width": 4,
+      "embedded_periods": [
+        48,
+        18
+      ],
+      "result": {
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9
+      }
+    },
+    {
+      "width": 6,
+      "embedded_periods": [
+        112,
+        126
+      ],
+      "result": {
+        "period": 14,
+        "epsilon": 1,
+        "pulses": 23
+      }
+    },
+    {
+      "width": 8,
+      "embedded_periods": [
+        240,
+        90
+      ],
+      "result": {
+        "period": 30,
+        "epsilon": 0,
+        "pulses": 23
+      }
+    },
+    {
+      "width": 10,
+      "embedded_periods": [
+        32,
+        288
+      ],
+      "result": {
+        "period": 32,
+        "epsilon": 0,
+        "pulses": 23
+      }
+    },
+    {
+      "width": 12,
+      "embedded_periods": [
+        272,
+        306
+      ],
+      "result": {
+        "period": 34,
+        "epsilon": 1,
+        "pulses": 57
+      }
+    },
+    {
+      "width": 14,
+      "embedded_periods": [
+        1584,
+        198
+      ],
+      "result": {
+        "period": 198,
+        "epsilon": 0,
+        "pulses": 185
+      }
+    },
+    {
+      "width": 16,
+      "embedded_periods": [
+        3728,
+        4194
+      ],
+      "result": {
+        "period": 466,
+        "epsilon": 0,
+        "pulses": 451
+      }
+    },
+    {
+      "width": 18,
+      "embedded_periods": [
+        1872,
+        468
+      ],
+      "result": {
+        "period": 468,
+        "epsilon": 0,
+        "pulses": 451
+      }
+    },
+    {
+      "width": 20,
+      "embedded_periods": [
+        3760,
+        4230
+      ],
+      "result": {
+        "period": 470,
+        "epsilon": 1,
+        "pulses": 921
+      }
+    },
+    {
+      "width": 22,
+      "embedded_periods": [
+        3760,
+        8460
+      ],
+      "result": {
+        "period": 940,
+        "epsilon": 0,
+        "pulses": 919
+      }
+    },
+    {
+      "width": 24,
+      "embedded_periods": [
+        7536,
+        2826
+      ],
+      "result": {
+        "period": 942,
+        "epsilon": 0,
+        "pulses": 919
+      }
+    }
+  ],
+  "reference_work": {
+    "sweeps": 49882,
+    "gates": 1383610
+  },
+  "source_sha256": {
+    "surplus_core_embedding.py": "90cb387c244f87a8ac42116e7a9b92ba8ef1675082e6e4152bef22a60b71df33",
+    "surplus_profiles.py": "3a209d522da3a3fcd9163c56bde3edc1d280511091a87bb5745e4058af42f23f",
+    "color_one_barrier.py": "6b269dfa1b9eaea29f750fde73fd91ded5213623ba0a71c5723dbbe06fa4a369",
+    "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",
+    "completion_from_code.py": "9a8edd8c1f553e02db70b26bdaab8deee0b5981582e6b26c2c47aba5eb4cb3a1",
+    "erasure_profile_audit.py": "5a2ce64e86126b5eb5c94d78d5f792aed6694102c0bc21d075245fa822405e07",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "This is a reduction, not a runtime lower bound.",
+    "The embedded sources are foreign to their larger canonical cycles.",
+    "The parity readout is an inner coordinate, not the outer terminal.",
+    "Fast powering alone is not claimed to find primitive periods."
+  ]
+}
