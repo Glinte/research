@@ -252,3 +252,11 @@ but more expensive on the saved workloads; it preserves the scalar
 schedule and leaves both width-69 counters capped. The explicit-table
 result here and that recursive replacement establish no fast period
 counter or general bound on trace construction.
+
+The [periodic lift follow-up](contact-lift-obstruction.md) strengthens the
+warning about controlled projections. Its rank-deficient five-step loop
+uses actual erodible snapshots and exact A/P transitions, and has ordinary
+nonerodible realizations at every width from eight onward. A finite graph
+of one additional particle proves that no ordinary erodible realization
+can repeat that projected history at any larger width. The graph accounts
+for lifted periods that are multiples of the supplied word period.

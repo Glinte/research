@@ -16,7 +16,60 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest construction: coupled observers close; pause guard-policy tuning
+## Latest detour: erodible snapshots can hide a silent projected cycle
+
+The [contact-lift result](contact-lift-obstruction.md) tests the proposed
+induction on the full/stopped mass projection. It fails even with strong
+snapshot promises. The five-step A,P,A,A,A loop on six cells consists
+entirely of ordinary erodible states, visits every prefix contact, and
+has exact integer row lattice
+
+    {v in Z^6 : v_3+v_4-v_5-v_6=0},
+
+of rank five and quotient Z. All its states occur on one ordinary
+sixteen-cycle; its P edge bypasses eleven intermediate phases. One omitted
+contact row completes a unit six-by-six minor. Thus the ordinary lattice
+conjecture is not refuted, and arbitrary A/P induction cannot prove it.
+
+There is a new uniform compatibility certificate. For a supplied cyclic
+word of p width-m projected states, construct every one-particle fibre
+(t,r) and its exact A/P successors. There are at most p(m+1) vertices and
+two outgoing labelled edges per vertex. A higher ordinary realization
+must follow a closed walk in this graph, including when its period is a
+multiple of p. If no cyclic vertex has r=0, cut m can never contact zero
+in any periodic ordinary completion, excluding every erodible completion
+at every larger width. Positive graph outcomes remain necessary rather
+than sufficient for a larger ordinary realization. Construction is O(pm)
+selected arithmetic/coordinate work on the supplied word, not a fast
+constructor for that word.
+
+For the six-cell loop, the sixteen-vertex, twenty-two-edge graph has just
+five cyclic vertices, all with positive fibre. Its unique cyclic component
+also requires an upper P, excluding an ordinary width-seven lift. An
+explicit silent ordinary width-eight five-cycle does realize the history.
+Appending any Catalan suffix preserves it, giving C_(N-8) sources with
+the same entire six-mass history. Root-composition tails give 2^(N-9)
+distinct width-N sources with core exactly eight for every N>=9. All
+projected snapshots still satisfy ordinary erodibility. These are fixed-
+retained-mass false positives, not a general algorithmic lower bound.
+
+The audit checks 6,873 actual projected cycles from all 23,712 states
+through physical width ten, including 901 projections of erodible parents
+and 1,787 strictly shorter projected periods. None is falsely excluded.
+All 26 related tests pass. Nineteen current source and two fixture hashes
+match; one amended historical proof-note hash is recorded separately,
+with no historical numerical result substituted for fresh verification.
+A separate period-fourteen erodible example also refutes elimination
+using only raw row pairs modulo previously certified coordinate units.
+
+Do not enlarge the catalogue as the main continuation. The substantive
+question is now whether a nontrivial contact relation generally forces
+a missing contact through particle feedback under the ordinary boundary
+rule. The example supplies one complete instance of that mechanism;
+it does not prove the ordinary erodible lattice conjecture or the counting
+goal. The original subexponential objective remains active and unachieved.
+
+## Previous construction: coupled observers close; pause guard-policy tuning
 
 The [coupled reach construction](coupled-reach-profiles.md) carries the
 first-reaching observation through the existing floor, periodic-prefix

@@ -209,3 +209,12 @@ already fails at width four; its known A/P control must be retained.
 Explicit phantom contact words satisfy the necessary local bit rules,
 including the terminal boundary, while violating full rank or integer
 index one. Thus those binary rules alone cannot close the conjecture.
+
+The subsequent [one-particle lift test](contact-lift-obstruction.md) gives
+a stronger counterexample to unrestricted controlled induction. A closed
+A/P loop of five genuine erodible six-cell states visits every contact but
+has rank five. Its higher fibre graph forces a missing contact in every
+periodic ordinary realization, so all those realizations are nonerodible.
+An explicit silent eight-cell cycle realizes it, with arbitrary independent
+suffixes. This identifies a physical compatibility constraint beyond
+snapshot erodibility; it leaves the ordinary conjecture open.

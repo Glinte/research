@@ -3,7 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [coupled reach observer](coupled-reach-profiles.md) carries
+The latest [contact-lattice detour](contact-lift-obstruction.md) finds a
+five-step full/stopped loop on six cells whose snapshots are all ordinarily
+erodible, yet whose contact lattice has rank five. A sixteen-vertex fibre
+graph proves that no erodible ordinary completion at any larger width can
+repeat that projected history. A silent eight-cell cycle does realize it;
+independent suffixes give at least 2^(N-9) width-N realizations with erasure
+core exactly eight. This refutes the unrestricted controlled induction,
+without refuting the ordinary contact conjecture. All 26 related tests
+pass; the audit verifies 6,873 actual projected cycles without excluding
+an erodible parent. The next structural question is whether general
+contact relations force a missing contact through the fibre feedback.
+
+The [coupled reach observer](coupled-reach-profiles.md) carries
 first-contact information through the optimized coupled engine. Deferred
 trees report newly reached positions into a minimum-time ledger; their
 histories may overlap and arrive out of order. No extra sweeps or child
