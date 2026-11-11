@@ -1,5 +1,6 @@
 import unittest
 
+from arithmetic_return_family import inverse_sweep
 from erasure_profiles import ProfileLimit
 from reset_coupling import ResetCoupledPowers, deficit_factors
 from scalar_counter import _advance
@@ -25,6 +26,27 @@ def reference(source, steps):
 
 
 class ResetCouplingTests(unittest.TestCase):
+    def test_open_map_injectivity_across_masses(self):
+        def words(width, budget):
+            if not width:
+                yield ()
+            else:
+                for head in range(budget + 1):
+                    for tail in words(width - 1, budget - head):
+                        yield (head,) + tail
+        for width in range(1, 5):
+            predecessors = {}
+            for source in words(width, 8):
+                after, _ = reference(source, 1)
+                if after[-1] == 1:
+                    continue
+                output = int(after[-1] >= 2)
+                target = after[:-1] + (after[-1] - output,)
+                self.assertNotIn(target, predecessors)
+                predecessors[target] = source
+                restored = target[:-1] + (target[-1] + int(target[-1] > 0),)
+                self.assertEqual(inverse_sweep(restored), source)
+
     def test_deficit_forest_and_surgery(self):
         engine = ResetCoupledPowers()
         for width in range(8):
