@@ -95,9 +95,9 @@ correct endpoint and 1,198 terminal visits with 65 suffix gates,
 compared with 3,015,965 source replay gates. This is one interval,
 whose clock is linear in background width, not a complete counter.
 
-The returned packet can equal the whole suffix width m. An arithmetic
-packet parameter remains allowed, but its next excursion is not yet
-constructed. Appending further ones does not simply double periods:
+The returned packet can equal the whole suffix width m. The arithmetic
+packet extension below now handles its next excursion under a long
+background promise. Appending further ones does not simply double periods:
 at background width four, tails 0,10,110,1110 give 7,15,31,33.
 Do not extrapolate the first three or hide the larger-packet dynamics
 inside literal source powers.
@@ -105,9 +105,46 @@ inside literal source powers.
 These complete inputs are still in the noncanonical color-one sector.
 Using the local identity inside a canonical computation additionally
 requires a certified inactive incoming boundary for its entire clock.
-The next substantive step is arbitrary-packet closure or that canonical
-coverage mechanism. Without one, change direction rather than extending
-the suffix catalogue as a substitute for the main counting objective.
+The closure is now supplied below; the canonical coverage mechanism
+is still missing. Extending a suffix catalogue alone would not resolve it.
+
+## Closed packet family: complete periods with a small controller
+
+The [packet-return theorem](packet-return-counter.md) handles arbitrary
+packet mass h when k>=h+2. The outgoing packet forms a train of h-1
+twos. On collision it absorbs the current suffix head a, then injects
+h-1 units into the suffix and returns as one packet of mass a+1.
+The exact clock is 3k+h-6, and this is the first positive return to
+the entire packet section. Endpoint and terminal count use two long
+ordinary suffix powers, one collision sweep, and h-1 injected sweeps.
+
+If k>=m+2, every subsequent packet satisfies the same promise. The
+closed controller domain has C_(m+1)-C_m states. Summing its first-return
+clocks and observations gives the complete primitive source period
+and terminal visits in 16^m poly(m,log(k+1)) bit work, including all
+shorter cycle discovery. No literal source sweeps or free power oracle
+are hidden in this bound. Explicit source expansion is optional.
+
+At fixed m the controller depends only on k modulo a finite suffix
+permutation order L_m. The complete period is affine on each such
+residue class; terminal counts are affine along the same classes.
+The two-packet period is 6k-9. For a three-packet root it is 6k-8 at
+odd k and 12k-17 at even k, within the stated background promise.
+
+Seven tests and a charged audit cover 24 complete controller domains,
+14,583 controller states and 2,190 source-cycle checks. Every intermediate
+source phase is checked for premature section return. Independent
+suffix-order certificates and complete small source cycles verify a
+compact k=10^100+7 computation whose period is 30k-45 and whose terminal
+count is 12k-18; construction uses 115 suffix sweeps and 450 gates.
+
+This completes the arithmetic packet closure subtask. The counter is
+subexponential in physical width when the suffix is sublinear, but
+the complete inputs are color one and therefore noncanonical. The
+main next issue is a canonical small-controller representation or a
+certificate allowing these local rules inside canonical suffixes with
+an inactive incoming boundary. Further counts from the solved foreign
+family do not establish that coverage or finish the original goal.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 

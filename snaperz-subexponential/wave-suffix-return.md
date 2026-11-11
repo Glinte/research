@@ -6,10 +6,10 @@ the returning wave. Its mass changes the returned packet, but not the
 round-trip clock. The computation reduces to two ordinary power queries
 on the suffix and its tail, with an exact terminal-count identity.
 
-This is a parameterized transformation, not a period formula or a full
-counter. The returned packet can be arbitrarily large, and a rule for
-its next excursion is still missing. The initial prefixes also lie in
-the noncanonical color-one sector. These limitations remain explicit.
+This note gives a parameterized transformation, not a complete counter.
+The [packet-return extension](packet-return-counter.md) now handles
+arbitrary returned packets and counts full cycles when k>=m+2.
+The initial prefixes still lie in the noncanonical color-one sector.
 
 Code: [wave_suffix_return.py](wave_suffix_return.py).
 Checks: [test_wave_suffix_return.py](test_wave_suffix_return.py).
@@ -252,11 +252,11 @@ Then (2) returns packet m and an all-zero suffix. Thus retaining only
 the single-unit wave type cannot close this transformation.
 
 This is not an obstruction to an arithmetic controller: the packet
-mass needs only O(log m) bits. The missing construction is a compact
-excursion rule for arbitrary returned packet mass, potentially with
-several outbound phase boundaries and further suffix interactions.
-Replacing those dynamics by literal iteration would leave the main
-counting problem unresolved.
+mass needs only O(log m) bits. The [packet-return extension](packet-return-counter.md)
+constructs its next excursion when k>=h+2 and closes the family for
+all packets when k>=m+2. Its first-return clock and finite controller
+give a complete counter on that promise. Literal source iteration is
+not needed; canonical coverage remains unresolved.
 
 A simple repeated-doubling extrapolation already fails. Starting
 with the k=4 background and appending 0, 10, 110, 1110 respectively
@@ -271,6 +271,6 @@ Applying the local identity inside a canonical computation would need
 an additional certificate that its incoming boundary stays inactive
 for the whole interval. No such coverage claim is made here.
 
-The next task should address one of these missing constructions or
-change direction. Enlarging the catalogue of suffix examples alone
-would not supply recursive closure or canonical coverage.
+The remaining task is canonical coverage or a different construction
+that reaches that domain. Enlarging the catalogue of suffix examples
+alone would not establish it.

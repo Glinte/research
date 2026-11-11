@@ -45,8 +45,20 @@ Six tests and an [independent audit](results/wave-suffix-return.json)
 check 18,498 explicit source intervals. One 1,008-cell control uses
 65 suffix gates versus 3,015,965 source replay gates, plus endpoint
 reconstruction. The returned packet can have mass m, so the single-wave
-rule does not yet close recursively. Canonical coverage is also missing;
-the general counting objective remains open.
+rule needs the larger-packet extension below.
+
+The [closed packet counter](packet-return-counter.md) supplies that
+extension when k>=m+2. A mass-h packet forms a moving train, injects
+h-1 units into the suffix, and returns in exactly 3k+h-6 sweeps. The
+first-return map closes on C_(m+1)-C_m controllers, yielding exact
+complete primitive periods and terminal counts in
+16^m poly(m,log(k+1)) bit work. At fixed m, the period is affine on
+each class of a finite congruence partition of k. Seven tests and an
+[independent audit](results/packet-return-counter.json) check 14,583
+controller states and 2,190 complete source cycles, including every
+intermediate phase's first-return condition. The packet closure problem
+is resolved on this promise; canonical coverage remains missing because
+these prefixes have color one. The general counting objective stays open.
 
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped

@@ -84,6 +84,14 @@ class PacketReturnTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             packet_return(PacketState(4, 3, (0, 0, 0)))
 
+    def test_three_packet_parity_formula(self):
+        for k in tuple(range(5, 33))+(10**100+7, 10**100+8):
+            result = count_packet_cycle(PacketState(k, 3, (0, 0, 0)))
+            self.assertEqual(result['status'], 'complete')
+            self.assertEqual(result['period'], 6*k-8 if k % 2 else 12*k-17)
+            self.assertEqual(result['returns'], 2 if k % 2 else 4)
+            self.assertEqual(result['terminal_visits'], 0)
+
     def test_budgets_and_validation(self):
         initial = PacketState(8, 1, (1, 0))
         result = count_packet_cycle(initial, max_returns=1)

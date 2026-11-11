@@ -349,7 +349,8 @@ counter. It also does not classify the other cap-four cycles.
 The [wave/suffix follow-up](wave-suffix-return.md) now resolves one
 interaction with an arbitrary suffix, including exact endpoint, clock
 and terminal visits. It reduces the interval to two shorter power
-queries and returns a larger packet. Rules for that arbitrary packet
-and a certificate of canonical applicability remain missing.
-Increasing the catalogue of independent silent products would not
-resolve either issue.
+queries and returns a larger packet. The [closed packet counter](packet-return-counter.md)
+handles those packets when the background is longer than the suffix,
+including complete periods and terminal counts. A certificate of
+canonical applicability remains missing. Increasing the catalogue
+of independent silent products would not resolve that issue.

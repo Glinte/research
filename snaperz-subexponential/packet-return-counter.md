@@ -162,8 +162,9 @@ To prove that this is the first return, observe that section membership
 requires head at least three and all the other k-1 background cells
 to equal their phase-zero values. During the initial head decay, the
 third cell is positive after the first sweep, so the section cannot
-be reached. At the first fully formed train the same check excludes
-the sole remaining initial head-three case.
+be reached. At the first fully formed train with h>1, the same check
+excludes the sole remaining initial head-three case. For h=1 that
+initial configuration is time zero, which is not a positive return.
 
 Thereafter, until the returning packet reaches the first two cells,
 the head and its neighbors follow the pure background phase t-h.
@@ -286,7 +287,56 @@ every k. Hence, for k>=5,
 P=\begin{cases}6k-8&k\text{ odd},\\12k-17&k\text{ even}.\end{cases}
 \]
 
-## 8. Scope relative to canonical counting
+## 8. Independent verification
+
+The [saved audit](results/packet-return-counter.json), produced by
+[packet_return_counter_audit.py](packet_return_counter_audit.py), covers
+all controller states for suffix widths m=1,...,8 at three background
+widths each: max(4,m+2), one more, and five more. These 24 complete
+domains contain 14,583 controller states. Each controller cycle is
+independently replayed as a complete source cycle, giving 2,190
+cycle checks across the domains.
+
+At every intermediate source phase, the audit checks whether the
+packet section has been reached, and compares all such visits with
+the proposed controller trajectory and its clocks. It also excludes
+an earlier return to the source root. Thus the checks cover both
+primitive periods and the first-return property needed to sum clocks,
+as well as integer terminal counts and parity.
+
+Those source replays cost 448,710 sweeps and 8,406,423 gates.
+Separate controller-map construction and complete-counter runs each
+use 262,433 shorter sweeps and 1,744,414 shorter gates. Both are
+charged; neither is treated as a supplied oracle.
+
+The suffix orders L_m are independently certified by enumerating all
+compositions of mass at most m-1, not only those reached by a selected
+controller. For m=1,...,8 the orders are
+
+    1, 1, 2, 30, 60, 60060, 4084080, 8558471441520.
+
+This costs 8,788 additional suffix sweeps and 58,283 gates. In
+particular L_5=60 gives an all-input certificate for the following
+compact control. With k=10^100+7, h=1 and z=(1,0,1,1,1), the counter
+returns
+
+\[
+P=30k-45,\qquad V=12k-18,
+\]
+
+in ten controller returns, using 115 suffix sweeps and 450 gates.
+The source of width k+5 is not materialized. Two independently replayed
+complete source cycles at k=47 and k=107, together with the certified
+order 60 and the affine-width theorem, verify this result. It is not
+an extrapolation based only on two fitted values.
+
+Seven tests also cover exact single-packet agreement with the previous
+rule, empty subqueries, the two- and three-packet period formulas,
+invalid promises, and both budget-exhaustion paths. Seven source hashes
+are recorded. Preliminary experiments, 7,145 exploratory return checks,
+and unit tests are additional work outside the audit's fresh counters.
+
+## 9. Scope relative to canonical counting
 
 The previous missing packet parameter is now handled, and the return
 family closes with explicit clock and terminal readout. The restriction
