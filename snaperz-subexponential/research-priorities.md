@@ -16,7 +16,39 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current lead: a synchronized completion cycle
+## Current lead: separate completion assembly from deletion-time discovery
+
+The [assembly theorem](completion-from-deletion-code.md) replaces a
+weighted completion's full ordinary power by n arrivals into a growing
+closed suffix and ordinary powers at widths below n. Its arrival times
+are the source's deletion code. Endpoint, clock, and terminal count are
+preserved exactly. The first empty-suffix wait contributes only to the
+clock; later gaps can use paid suffix-cycle discovery.
+
+At width 50 the 366482-sweep completion assembles in 1932 literal sweeps
+from its supplied code; at width 69 the completion with the same clock
+assembles in 764 sweeps. This conditional saving is real, but generating
+each code still takes 366482 erasure sweeps. Across 42 complete counters,
+code extraction takes 3616993 sweeps and assembly adds 136927. The
+literal extraction work remains exactly p_n+H(R_n) per input length.
+
+For a valid n-event code, the next gap after k events is below C_(n-k),
+while the suffix cycle has period at most C_k. Replaying the smaller of
+the gap and the discovered cycle gives a 2^n poly(n) conditional assembly
+bound. This is exponential, and it excludes input-code construction.
+Six tests and an audit of all 2444 erodible states through width nine,
+plus complete canonical controls through forty and at fifty and sixty-nine,
+verify the implementation with all work charged.
+
+The next scalar construction target is the final erasure clock plus
+sufficient deletion-gap data. For endpoint and parity, each gap modulo
+twice its current suffix period suffices; those moduli depend on earlier
+suffix states and need their own paid certificate. Full counts require
+more information. Look for an actual clock/residue transformation on the
+saved hard inputs. A supplied code, an uncharged period catalogue, or
+another short outer query list does not resolve the remaining long waits.
+
+## Preceding lead: a synchronized completion cycle
 
 The [completion-cycle theorem](erasure-completion-counter.md) turns the
 marginal readout into an actual weighted return map B(x)=A^H(x)x.

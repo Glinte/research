@@ -329,6 +329,20 @@ constructor has constant state storage but still takes p_n+H(R_n)
 sweeps. The next missing operation is a faster completion query with
 its full ordinary endpoint, clock, and terminal parity retained.
 
+The [deletion-code assembly identity](completion-from-deletion-code.md)
+reduces that endpoint operation to smaller ordinary powers. Each erased
+prefix cell joins a growing closed suffix; the deletion times specify
+its n arrivals. Between arrivals, the suffix evolves at width below n.
+Paid cycle discovery then reconstructs the full endpoint and terminal
+count. A 366,482-sweep width-50 completion needs 1,932 assembly sweeps
+once its code is supplied, but code extraction still takes all 366,482
+erasure sweeps. Six new tests and a charged audit of 2,444 erodible inputs
+and 42 complete canonical counters pass. The valid-code assembly bound
+is 2^n poly(n), still exponential and excluding code construction.
+For parity, certified gap residues modulo twice the adaptive suffix
+periods suffice, together with the final erasure clock. Constructing that
+information without replaying long waits is the remaining target.
+
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive

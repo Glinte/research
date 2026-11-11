@@ -88,7 +88,25 @@ eroder bound in (4) specifically requires that the times are C(x) for a
 width-n erodible state. The assembler need not solve code validity to
 evaluate a supplied arrival sequence.
 
-## 3. What this removes and what remains hard
+## 3. Exact congruence data suffice for the parity readout
+
+If the current suffix has a certified period p with terminal count v,
+then its endpoint and terminal parity after g sweeps depend only on
+g modulo 2p. Indeed, complete periods contribute floor(g/p)*v visits,
+and adding 2p to g changes that count by the even integer 2v without
+changing the endpoint. Therefore (1) can assemble the full endpoint and
+parity from the successive residues g_j modulo 2p_(j-1), together with
+the final clock H(x). The first empty wait needs no residue.
+
+The moduli are adaptive: each suffix state, and hence its period, depends
+on the preceding responses. Discovering or certifying those periods must
+still be paid for. A residue-only evaluator may have to discover a full
+period even where a supplied small gap would have been cheaper to replay.
+This is a sufficient exact input interface, not a cheap residue oracle.
+Full terminal counts, unlike parity, require the corresponding quotients
+or other additional information.
+
+## 4. What this removes and what remains hard
 
 The completion interface previously required a full ordinary power at
 the erasure clock. Equations (1)--(3) replace that operation by n smaller
@@ -96,11 +114,10 @@ power queries and n one-step arrivals, retaining both endpoint and parity.
 It is therefore possible to audit endpoint reconstruction separately
 from discovering the deletion times.
 
-The first experiment on the saved width-50 and width-69 completion
-sources confirms substantial savings in this conditional reconstruction.
-Exact construction and verification costs will be recorded with the
-implementation audit. Computing the supplied codes by literal erasure
-still costs H(x) sweeps and retains the long first-deletion bottleneck.
+The saved width-50 and width-69 completion sources confirm substantial
+savings in this conditional reconstruction, with costs recorded below.
+Computing the supplied codes by literal erasure still costs H(x) sweeps
+and retains the long first-deletion bottleneck.
 No complete-counter runtime improvement follows from counting only the
 small number of reconstruction steps.
 
@@ -108,3 +125,77 @@ The next unresolved scalar task is to construct the needed deletion
 times, or sufficient certified residues for the powers and terminal
 parity together with the final clock. Merely supplying those residues
 from an earlier full simulation would hide their construction cost.
+
+## 5. Implemented counter and charged audit
+
+[completion_from_code.py](completion_from_code.py) extracts codes by
+literal erasure, assembles their weighted completions by (1), and uses
+the synchronized completion cycle to count the complete canonical period
+and physical pulse count. Both erasure and assembly have separate total
+sweep budgets. Exhausting either returns no period or pulse count. The
+assembler retains only the current suffix, a period-discovery start
+state, and counters; the code stores n event times. Detailed power charts
+are optional. No cache of all intermediate erasure or ordinary states is
+retained.
+
+Six new tests check all erodible inputs through width eight, arbitrary
+supplied arrival streams, a 101-digit power with a paid five-cycle,
+complete canonical counts, invalid inputs, and both budget failures.
+All 39 tests pass with the preceding five suites. The
+[audit](results/completion-from-deletion-code.json) independently checks
+all 2,444 erodible states among the 6,917 Catalan states through width
+nine, including the deletion times, ordinary completion endpoints,
+terminal counts, and the remaining-eroder gap bound. Its scalar verifier
+uses a separate in-place gate implementation.
+
+Complete counters at widths 1--40, 50, and 69 agree with the scalar
+period/midpoint counter. Saved completion endpoints also agree with the
+previous marker-based audit, whose hash is retained. The following rows
+are individual completion queries; their input-code construction is
+included in a separate column, not treated as free.
+
+| Width | H(x) | Code extraction sweeps | Assembly sweeps | Assembly gates |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 70968 | 70968 | 222 | 5725 |
+| 50 | 366482 | 366482 | 1932 | 50647 |
+| 50 | 2372 | 2372 | 1892 | 50459 |
+| 69 | 318688 | 318688 | 7206 | 189106 |
+| 69 | 366482 | 366482 | 764 | 13967 |
+| 69 | 439841 | 439841 | 8095 | 243542 |
+
+For the 366,482-sweep width-50 query, the first 293,346 empty-suffix
+ticks contribute no endpoint work. A later 71,208-sweep gap is handled
+on a width-eight suffix whose period six is first discovered by six
+literal sweeps. The remaining nontrivial waits use widths 26 and 34.
+This reconstructs the full ordinary endpoint and all 35,836 terminal
+visits. Code extraction nevertheless costs 366,482 sweeps and
+17,335,469 gates.
+
+For the width-69 query with that same clock, a 365,965-sweep gap uses
+a width-13 suffix of discovered period 129. Its power, including discovery
+and the final remainder, takes 250 literal sweeps. The whole assembly
+takes 764 sweeps, but its code extraction still costs 366,482 sweeps
+and 20,151,817 gates. Equal completion clocks at different widths do
+not by themselves identify equal source states or deletion codes.
+
+Across the 42 complete counters, 330 completion queries construct 9,945
+event coordinates. Literal code extraction takes 3,616,993 sweeps and
+160,431,309 gates. Assembly adds 136,927 sweeps and 2,529,607 gates;
+its remaining represented time is 2,268,278 ticks skipped through paid
+suffix cycles and 1,211,788 empty-suffix ticks. Thus assembly's complete
+clock accounting is
+
+    136927 + 2268278 + 1211788 = 3616993.
+
+The extraction sweep total remains exactly the preceding counter's
+p_n+H(R_n), summed over controls. Fewer gates on shrinking eroders and
+small suffixes are not a subexponential bound or a measured runtime claim.
+Independent scalar references take 4,049,733 sweeps and 190,141,516 gates.
+Replaying the six focused assemblers to retain their power charts adds
+20,111 sweeps and 553,446 gates; these validation costs are recorded
+separately. The small full-domain check has its own complete work ledger.
+
+```sh
+python -m unittest test_completion_from_code test_erasure_completion_counter test_erasure_marginal_clock test_balanced_prefix_erasures test_all_one_erasure test_eroding_prefix
+python completion_from_code_audit.py results/completion-from-deletion-code.json
+```
