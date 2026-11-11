@@ -18,6 +18,11 @@ The user's suggestions to find more invariants and change the state
 representation motivate this check. The positive lesson is to change the
 invariant's form or its domain, rather than merely its coefficient group.
 
+The later [ordered-product theorem](ordered-product-invariants.md) extends
+exact full-product constancy to noncommutative groups using separate word
+certificates. Spectral invariants are genuinely weaker, as the
+[explicit matrix controls](spectral-matrix-embeddings.md) demonstrate.
+
 ## 1. The class being excluded
 
 Let G be any abelian group, written additively. For x in C_n, let

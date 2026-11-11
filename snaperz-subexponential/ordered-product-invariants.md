@@ -120,8 +120,11 @@ Do not search for an informative exactly conserved invertible matrix
 product merely by enlarging its factors or making them noncommutative.
 A spectral/conjugacy construction, extra memory, or a different input
 domain is a substantive change and remains outside this theorem. The
-next check is whether those weaker quantities can encode a known invariant
-before asking them to reveal a new one or simplify long-time counting.
+[spectral follow-up](spectral-matrix-embeddings.md) gives an explicit 12x12
+positive control encoding the known color, while excluding an informative
+uniform two-generator 2x2 trace encoding. It also demonstrates directly
+that spectrum preservation is weaker than matrix conjugacy. No new counting
+algorithm follows from that control.
 
 ```sh
 python -m unittest test_ordered_product_invariants -v
