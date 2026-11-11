@@ -180,3 +180,26 @@ the complete interval and both packet arrivals. The constructor itself
 only materializes 4,810 coordinates. A symbolic control uses k=6*10^100
 and a supplied deficit rank, with no source sweep or full-state
 materialization. Eight source hashes accompany the audit.
+
+## 6. Bounded continuation: the three clock words do not persist
+
+The [continuation diagnostic](results/native-reflection-continuation.json)
+replays X_120 through time 2,040, with 997,560 scalar gate evaluations.
+At each multiple of 120 starting from the proved endpoint time 720, it
+examines six-cell blocks beginning at positions 4,10,...,118 in the
+original delay interval. The three tested clock words are D, W, and
+(5,5,5,5,0,4).
+
+At time 720 the longest constant run has nineteen W blocks. At times
+1,440, 1,560, 1,680, 1,800 and 1,920, the longest runs among the three
+words have lengths 16, 7, 3, 2 and 1. At time 2,040 none of those aligned
+blocks is any of the three words. Every terminal coordinate remains zero
+through the sampled interval; the maximum observed occupancy is nineteen.
+
+This makes a persistent three-word clock with merely changing endpoints
+an inadequate description of this continuation. It is a single bounded
+diagnostic, not a proof of unbounded controller growth or an obstruction
+to other alignments, clock families, or compressed transformations. The
+proved first-reflection rule remains valid. A further closure attempt
+would need an enlarged structural description; repeating the original
+rule on its new boundary words is still unjustified.

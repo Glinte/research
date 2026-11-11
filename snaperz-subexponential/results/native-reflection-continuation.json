@@ -1,0 +1,149 @@
+{
+  "delay_length": 120,
+  "width": 490,
+  "patterns": [
+    [
+      0,
+      4,
+      5,
+      5,
+      5,
+      5
+    ],
+    [
+      5,
+      5,
+      0,
+      4,
+      5,
+      5
+    ],
+    [
+      5,
+      5,
+      5,
+      5,
+      0,
+      4
+    ]
+  ],
+  "tested_block_starts": [
+    4,
+    10,
+    16,
+    22,
+    28,
+    34,
+    40,
+    46,
+    52,
+    58,
+    64,
+    70,
+    76,
+    82,
+    88,
+    94,
+    100,
+    106,
+    112,
+    118
+  ],
+  "samples": [
+    {
+      "time": 720,
+      "longest_run_blocks": 19,
+      "run_start_block": 1,
+      "pattern_index": 1,
+      "state_sha256": "5498db1c50bd10ce94b13f2f3bd6d0993f896a5e2d4125e6fc7a15b0005da92b"
+    },
+    {
+      "time": 840,
+      "longest_run_blocks": 7,
+      "run_start_block": 7,
+      "pattern_index": 1,
+      "state_sha256": "f52cd03a6ef6e8cc50b40e4d930445d45e9477fcbc64aa8ead817e3b7065604d"
+    },
+    {
+      "time": 960,
+      "longest_run_blocks": 15,
+      "run_start_block": 2,
+      "pattern_index": 1,
+      "state_sha256": "0ace20e3cf40b5421488716a6ad8100576e1ee367cd05e4667f7981a1d868fcf"
+    },
+    {
+      "time": 1080,
+      "longest_run_blocks": 11,
+      "run_start_block": 2,
+      "pattern_index": 1,
+      "state_sha256": "9493b82cabb3cb99f698e07291814b511d89d1545670439dfca102e5532e4df1"
+    },
+    {
+      "time": 1200,
+      "longest_run_blocks": 8,
+      "run_start_block": 12,
+      "pattern_index": 1,
+      "state_sha256": "a698cd1e1fd17804894802b051facbd7f9ace653fe31494fa33f397934ba5150"
+    },
+    {
+      "time": 1320,
+      "longest_run_blocks": 12,
+      "run_start_block": 8,
+      "pattern_index": 1,
+      "state_sha256": "c422d5e0edaaa0f9e29650afbfd879004f69b837739bbdcc8eb6449dc705a2b4"
+    },
+    {
+      "time": 1440,
+      "longest_run_blocks": 16,
+      "run_start_block": 4,
+      "pattern_index": 1,
+      "state_sha256": "cf6e3e342311360f2bad597437dd58b582baed25cdcaba666418d3a1d31b4b8a"
+    },
+    {
+      "time": 1560,
+      "longest_run_blocks": 7,
+      "run_start_block": 13,
+      "pattern_index": 1,
+      "state_sha256": "d0482fe2b5e3f84b096769c32ccee2b2cce5ab5b7ae2501bc1cb32bae1ac74ae"
+    },
+    {
+      "time": 1680,
+      "longest_run_blocks": 3,
+      "run_start_block": 6,
+      "pattern_index": 0,
+      "state_sha256": "546ee714f9fbe24ae05cba9368bd53ba762406e5b27a199678cfc9bd1359099e"
+    },
+    {
+      "time": 1800,
+      "longest_run_blocks": 2,
+      "run_start_block": 7,
+      "pattern_index": 0,
+      "state_sha256": "7e98baa1bfb69ff82a8188a08c9f91b18da37a9ef9b93f1c37ed720e4ed96fc9"
+    },
+    {
+      "time": 1920,
+      "longest_run_blocks": 1,
+      "run_start_block": 9,
+      "pattern_index": 0,
+      "state_sha256": "719f78c3eb645057c1fe443965b335e6917dab48d04f8a97898bdcf4957b6182"
+    },
+    {
+      "time": 2040,
+      "longest_run_blocks": 0,
+      "run_start_block": null,
+      "pattern_index": null,
+      "state_sha256": "62878ac41872168144ec5a02d9794a1e5f7381a63d6e298d3c800ae2edad371f"
+    }
+  ],
+  "terminal_one_visits": 0,
+  "maximum_observed_occupancy": 19,
+  "scalar_sweeps": 2040,
+  "scalar_gates": 997560,
+  "scope": "One bounded aligned-clock diagnostic; no general closure obstruction",
+  "source_sha256": {
+    "native_reflection.py": "fe336e1bb3af39efd78ddac2649b279ad458137053f54917e0db60f9682b7ca1",
+    "native_reflection_continuation.py": "9aece701425b510f023d2a94905c5b1790d1d4987c1fee6e2f6d27d195309b2a",
+    "native_delay_line.py": "3ee33edd785a37af646588853e9044346d37a254e6a7c8b73936d0e92867ae37",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}
