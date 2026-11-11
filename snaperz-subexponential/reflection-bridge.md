@@ -132,3 +132,10 @@ The dedicated tests exhaust C_n through n=9, check the separator lemma
 including empty components, independently compare the original particle
 diagonal through n=7, test gate-word commutations through n=30, transfer
 fixed-point ranks through n=32, and check structured states through n=100.
+
+The saved [joint audit](results/reflection-return.json) independently
+compares all 23713 Catalan states through width ten against both original
+constructions. It also transfers 139 supplied fixed-point ranks through
+width 48. Reference particle/contact gates and constructor gates are
+recorded separately. All 92 related tests pass. Reproduce the artifact
+with `python reflection_return_audit.py`; its 17 source hashes verify.

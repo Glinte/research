@@ -23,6 +23,12 @@ tests compare all states through width nine, formal commutation traces,
 transferred ranks and larger structured inputs. This is a structural
 identification; it does not compute the canonical endpoint or clock.
 
+Their [joint audit](results/reflection-return.json) checks 23713 Catalan
+reflection states, 116279 inverse-exchange inputs, 3002 arbitrary-mass
+first returns, 6917 Catalan count transports and 139 supplied fixed-point
+ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
+and all 17 source hashes verify.
+
 The [boundary-return follow-up](quadratic-five-cell.md) now solves a
 five-cell family whose physical periods are quadratic in binary mass.
 For P(a,b)=(1,1,a,1,b), its first return is addition by two modulo M-4,

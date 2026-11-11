@@ -47,6 +47,21 @@ Retain the bridge when moving between tree cuts and particle first
 passages. The next counting step must still identify the canonical
 partner endpoint and its clock; this identity alone solves neither.
 
+The joint audit covers 23713 Catalan states, 116279 inverse-exchange
+inputs, 3002 arbitrary-mass first returns, 6917 Catalan phase/count
+transports and 139 supplied fixed-point ranks. The five large controls
+use 1443 construction gates at masses up to 1002 bits, with their
+algebraic checks charged separately. All 92 related tests pass and all
+17 saved source hashes verify.
+
+For the next return-map attempt, require a genuine change to the
+retained family or a proved long-iterate shortcut with an exact clock.
+Two leading ones and the earlier alternating contact sections now have
+explicit equivalences to the old family. As a mathematical detour,
+the bridge makes the tree-cut and particle descriptions interchangeable;
+new cut identities can be tested in either description without treating
+their two reversors as independent symmetries.
+
 ## Previous result: closed boundary returns and quadratic clock inversion
 
 The [complete four-cell classification](four-cell-dynamics.md) handles

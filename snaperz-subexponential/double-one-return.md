@@ -154,3 +154,17 @@ mass twelve; replay arbitrary-mass double-one first returns through
 width five and mass eight; verify the two clock/count corrections on
 every reduced Catalan state through width eight; and exercise 1001-bit
 mass inputs with a bounded gate ledger.
+
+The saved [joint audit](results/reflection-return.json) expands this to
+116279 positive-head inverse-exchange inputs, 3002 arbitrary-mass first
+returns and 6917 Catalan phase/count transports. Their literal return
+checks use 88214 sweeps and 763512 gates, recorded separately from
+construction. The observation corrections include nonzero values of
+both signs; equality of uncorrected local counts is not assumed.
+
+Five binary-mass controls, of up to 1002 bits and width 31, use 913
+inverse-exchange gates and 530 gates for their double-one/phase summaries.
+Their algebraic reference checks have a separate ledger. No enormous
+orbit is replayed. The combined regression suite has 92 passing tests,
+and all 17 audit source hashes verify. Reproduce the artifact with
+`python reflection_return_audit.py`.
