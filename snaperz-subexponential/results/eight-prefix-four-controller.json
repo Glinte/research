@@ -3,8 +3,8 @@
     "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
     "binary_exchange_inverse.py": "d85ba188b37be3ee80e41635a0c0cbe03eb1f2b60f1610dc1c01de8a9b2621dd",
     "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
-    "eight_prefix_four_audit.py": "44fcdf1d5c5e19c6ff8fe7ab013dd46fcca63c03506fc307a80d60f2f0975f2d",
-    "eight_prefix_four_controller.py": "674e39a01f95bda802279827365e2eb4091067e66b9ddf4440c6ee760188e639",
+    "eight_prefix_four_audit.py": "066ba5105421f2dc843a327a5d050019b46f2aa02acca800c7f6c0d002faa832",
+    "eight_prefix_four_controller.py": "f96d66fbab1844d712e9b50850b801f5bb96e5722a494e90ee437f5e9986c153",
     "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
     "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
     "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
@@ -15,7 +15,7 @@
     "seven_prefix_four_return.py": "1eacb247a7840f14735f4bb48ff9c51faa45f9c52ee1e0c805d33961d0bc9aaf",
     "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
-    "test_eight_prefix_four.py": "193d83654aa8d3bef0b30f3d60c37fb0de6e09c660a8eeb672f6863d7eec0e46",
+    "test_eight_prefix_four.py": "e9475f0a4a728503c4974cebbb7d89cca12f16d17d21fceda46baf63d0c0b7ba",
     "test_prefix_four_return.py": "820b9b3e7e00d151674b9d6399b95dc289af33b678d0d33f88afbe63be5e28fe",
     "unimodal_return_kernel.py": "999f21d4fd4d1f0905e47d3b7b854c02d50c4e9b0677161e73389f8fbd2e5d2c"
   },
@@ -2889,7 +2889,8 @@
     "binary_passages": 43,
     "bulk_or_core": 5,
     "ordinary_formula": 160,
-    "ordinary_core_returns": 100
+    "ordinary_core_returns": 100,
+    "ordinary_lower_threshold_passages": 1161
   },
   "ordinary_events": {
     "exit": 1088,
@@ -2898,6 +2899,11 @@
   "ordinary_work": {
     "local_gates": 3317237,
     "ordinary_sweeps": 473891
+  },
+  "lower_threshold": 16,
+  "lower_threshold_ordinary_work": {
+    "local_gates": 362656,
+    "ordinary_sweeps": 51808
   },
   "numeric_reference_work": {
     "ordinary_sweeps": 6030,

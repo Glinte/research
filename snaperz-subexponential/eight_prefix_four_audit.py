@@ -13,12 +13,12 @@ from five_cell_audit import reference_sweep, require
 from prefix_four_return import first_return
 
 
-def reference(point, work=None, *, ordinary=False, cap=2000000):
+def reference(point, work=None, *, ordinary=False, cap=2000000, bound=BOUND):
     work = Counter() if work is None else work
     source = state = physical(point)
     totals = dict.fromkeys(FIELDS, 0)
     bulk = in_bulk(point)
-    if not bulk and in_core(point):
+    if not bulk and in_core(point, bound):
         return dict(event='exit', endpoint=state, **totals)
     for _ in range(cap):
         if ordinary:
@@ -36,7 +36,7 @@ def reference(point, work=None, *, ordinary=False, cap=2000000):
         totals['prefix_returns'] += 1
         if state == source:
             return dict(event='cycle', endpoint=state, **totals)
-        if not bulk and in_core(state[4:]):
+        if not bulk and in_core(state[4:], bound):
             return dict(event='exit', endpoint=state, **totals)
     raise AssertionError('independent first-core reference cap exceeded')
 
@@ -61,7 +61,7 @@ def three_phase_formula(b, c, d):
                 terminal_visits=visits, head_one_returns=4*returns, prefix_returns=returns)
 
 
-def ordinary_core_return(point, work):
+def ordinary_core_return(point, work, *, bound=BOUND):
     state, totals = physical(point), dict.fromkeys(FIELDS, 0)
     while True:
         totals['terminal_visits'] += state[-1] == 1
@@ -70,7 +70,7 @@ def ordinary_core_return(point, work):
         totals['head_one_returns'] += state[0] == 1
         if state[:4] == (1,)*4:
             totals['prefix_returns'] += 1
-            if in_core(state[4:]):
+            if in_core(state[4:], bound):
                 return dict(event='return', endpoint=state, **totals)
         require(totals['elapsed'] < 2000000, 'ordinary positive core return cap')
 
@@ -158,6 +158,17 @@ def audit():
         core_examples.append(dict(source=(94, d+4, 9, 56), result=answer, construction=dict(work),
                                   evidence='exact two-H entrance and three-phase formula; not an ordinary replay'))
 
+    lower_work = Counter()
+    lower_rules, lower_bulk = compiled_rules(16)
+    require(lower_rules == rules and lower_bulk == bulk, 'unchanged unbounded rules at threshold 16')
+    for key in lower_rules:
+        for free in product((16, 17, 30), repeat=3):
+            values = iter(free)
+            point = tuple(key[1] if i == key[0] else next(values) for i in range(4))
+            require(count_until_core(*point, bound=16) == reference(point, lower_work, ordinary=True, bound=16),
+                    'ordinary lower-threshold passage/cycle')
+            controls['ordinary_lower_threshold_passages'] += 1
+
     directory = Path(__file__).resolve().parent
     files = set(json.loads((directory/'results/prefix-four-return.json').read_text())['source_sha256'])
     files.update(('eight_prefix_four_controller.py', 'eight_prefix_four_audit.py', 'test_eight_prefix_four.py'))
@@ -168,6 +179,7 @@ def audit():
                 maximum_lap=max(len(row['lap']) for row in routes), routes=routes,
                 core_entry_certificate=core_entry_certificate(),
                 controls=dict(controls), ordinary_events=dict(events), ordinary_work=dict(ordinary_work),
+                lower_threshold=16, lower_threshold_ordinary_work=dict(lower_work),
                 numeric_reference_work=dict(numeric_work), binary_examples=examples, binary_core_returns=core_examples,
                 limitations=['Core sources outside the bulk return an exact time-zero exit.',
                              'First-core passages do not yet give a complete eight-cell period counter.',

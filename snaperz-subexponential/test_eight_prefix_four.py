@@ -28,6 +28,18 @@ class EightPrefixControllerTests(unittest.TestCase):
                 point = tuple(100 if i == decreasing else x for i, x in enumerate(point))
             self.assertEqual(count_until_core(*point), reference(point, cap=1000))
 
+    def test_lower_threshold(self):
+        self.assertEqual(compiled_rules(16), compiled_rules())
+        for key in compiled_rules(16)[0]:
+            for large in (16, 17, 30):
+                point = tuple(key[1] if i == key[0] else large for i in range(4))
+                self.assertEqual(count_until_core(*point, bound=16), reference(point, ordinary=True, bound=16))
+        for point in ((3, 10, 100, 200), (1, 1, 200, 300), (20, 1, 2, 200)):
+            self.assertEqual(first_core_return(*point, bound=16), ordinary_core_return(point, Counter(), bound=16))
+        for bad in (15, True, 16.0):
+            with self.assertRaises(ValueError):
+                count_until_core(1, 1, 1, 1, bound=bad)
+
     def test_enormous_drift_and_final_partial_lap(self):
         for residue in range(10):
             d, work = 64+residue+10*2**1000, Counter()

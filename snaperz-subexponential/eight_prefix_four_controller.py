@@ -37,13 +37,13 @@ def in_bulk(point):
     return all(x >= cut for x, cut in zip(point, CUTS))
 
 
-def in_core(point):
-    return sum(x < BOUND for x in point) >= 2
+def in_core(point, bound=BOUND):
+    return sum(x < bound for x in point) >= 2
 
 
-def profile(point):
+def profile(point, bound=BOUND):
     point = checked_point(point)
-    small = [i for i, x in enumerate(point) if x < BOUND]
+    small = [i for i, x in enumerate(point) if x < bound]
     if len(small) != 1 or point[small[0]] >= CUTS[small[0]]:
         raise ValueError('one small coordinate outside the rotation chamber required')
     return small[0], point[small[0]]
@@ -116,21 +116,22 @@ def compile_rule(suffix_box, *, bulk=False):
         small = [(i, offset) for i, (source, offset) in enumerate(endpoint)
                  if source < 0 and offset < CUTS[i]]
         free = [i for i, (low, high) in enumerate(suffix_box) if low != high]
-        if (len(small) != 1 or sorted(i for i, _ in endpoint if i >= 0) != free
-                or any(BOUND+offset < CUTS[j] for j, (i, offset) in enumerate(endpoint) if i >= 0)):
-            raise AssertionError('controller does not preserve exactly one interior defect')
+        if len(small) != 1 or sorted(i for i, _ in endpoint if i >= 0) != free:
+            raise AssertionError('controller does not transport one fixed defect and the free coordinates')
         target = small[0]
     return Rule(tuple(endpoint), clock, visits, target, pre_states)
 
 
-@lru_cache(maxsize=1)
-def compiled_rules():
+@lru_cache(maxsize=None)
+def compiled_rules(bound=BOUND):
+    if type(bound) is not int or bound < max(CUTS):
+        raise ValueError('integer core threshold at least 16 required')
     rules = {}
     for small, cut in enumerate(CUTS):
         for fixed in range(cut):
             if (small, fixed) == (0, 0):
                 continue
-            box = tuple((fixed, fixed) if i == small else (BOUND, None) for i in range(4))
+            box = tuple((fixed, fixed) if i == small else (bound, None) for i in range(4))
             rules[small, fixed] = compile_rule(box)
     if sorted(rule.target for rule in rules.values()) != sorted(rules):
         raise AssertionError('controller target modes are not a permutation')
@@ -147,8 +148,8 @@ def compose(expressions, endpoint):
 
 
 @lru_cache(maxsize=None)
-def route(source):
-    rules, _ = compiled_rules()
+def route(source, bound=BOUND):
+    rules, _ = compiled_rules(bound)
     if source not in rules:
         raise ValueError('unknown controller profile')
     small, fixed = source
@@ -169,16 +170,16 @@ def route(source):
     return tuple(key for key, _ in steps[:start]), tuple(key for key, _ in steps[start:]), drift
 
 
-def count_until_core(a, b, c, d, work=None):
+def count_until_core(a, b, c, d, work=None, *, bound=BOUND):
     point = source = checked_point((a, b, c, d))
     work = Counter() if work is None else work
-    rules, _ = compiled_rules()
+    rules, _ = compiled_rules(bound)
     totals = dict.fromkeys(FIELDS, 0)
     def result(event):
         return dict(event=event, endpoint=physical(point), **totals)
     def step(mode):
         nonlocal point
-        if profile(point) != mode:
+        if profile(point, bound) != mode:
             raise AssertionError('controller mode disagrees with its concrete point')
         answer = rules[mode].apply(point)
         point = answer['endpoint'][4:]
@@ -191,12 +192,12 @@ def count_until_core(a, b, c, d, work=None):
         totals.update(elapsed=sum(word[:period])+7*period, terminal_visits=period,
                       head_one_returns=4*period, prefix_returns=period)
         return result('cycle')
-    if in_core(point):
+    if in_core(point, bound):
         return result('exit')
-    prefix, lap, drift = route(profile(point))
+    prefix, lap, drift = route(profile(point, bound), bound)
     for mode in prefix:
         step(mode)
-        if in_core(point):
+        if in_core(point, bound):
             return result('exit')
         if point == source:
             return result('cycle')
@@ -220,7 +221,7 @@ def count_until_core(a, b, c, d, work=None):
     if not any(drift):
         for mode in lap:
             step(mode)
-            if in_core(point):
+            if in_core(point, bound):
                 return result('exit')
             if point == source:
                 return result('cycle')
@@ -231,11 +232,11 @@ def count_until_core(a, b, c, d, work=None):
         if origin < 0:
             raise AssertionError('a large coordinate became constant')
         base, slope = entry[origin]+offset, drift[origin]
-        if base < BOUND:
+        if base < bound:
             repeats = 0
             break
         if slope < 0:
-            limit = (base-BOUND)//(-slope)+1
+            limit = (base-bound)//(-slope)+1
             repeats = limit if repeats is None else min(repeats, limit)
     if repeats is None:
         raise AssertionError('nonzero mass-preserving drift has no decreasing guard')
@@ -250,20 +251,22 @@ def count_until_core(a, b, c, d, work=None):
     work['controller_sum_queries'] += 1
     for mode in lap:
         step(mode)
-        if in_core(point):
+        if in_core(point, bound):
             return result('exit')
     raise AssertionError('maximal safe lap sum did not reach the core on the next lap')
 
 
-def first_core_return(a, b, c, d, work=None):
+def first_core_return(a, b, c, d, work=None, *, bound=BOUND):
     """Positive first return on the non-bulk, two-small-coordinate core."""
     from prefix_four_return import first_return
     point = checked_point((a, b, c, d))
-    if in_bulk(point) or not in_core(point):
+    # Validate even when the initial point is already in the core.
+    compiled_rules(bound)
+    if in_bulk(point) or not in_core(point, bound):
         raise ValueError('a non-bulk core source is required')
     work = Counter() if work is None else work
     edge = first_return(point, work)
-    continuation = count_until_core(*edge['reduced'], work)
+    continuation = count_until_core(*edge['reduced'], work, bound=bound)
     if continuation['event'] != 'exit':
         raise AssertionError('a core state entered a disjoint core-free cycle')
     totals = {field: edge[field]+continuation[field] for field in FIELDS[:3]}

@@ -13,6 +13,13 @@ not yet been constructed.
 
 Implementation: [eight_prefix_four_controller.py](eight_prefix_four_controller.py).
 
+The default threshold remains 64 for the formulas below. The same 43
+unbounded rules are now certified with all three free source coordinates
+at least 16. Both counters accept `bound=16`, defining the smaller core
+by two coordinates below 16. The guarded-lap proof is unchanged: a second
+coordinate dropping below the selected threshold ends the passage. An
+additional 1161 ordinary passage/cycle controls check this smaller core.
+
 ```python
 from eight_prefix_four_controller import count_until_core, first_core_return
 
