@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The newest [canonical loop-marker theorem](canonical-loop-markers.md)
+A new [contact-lattice detour](contact-lattice.md) proves that every
+erodible cycle containing a prime state has a unimodular matrix minor
+among its balanced-prefix contacts. The contacts therefore generate
+Z^n. The conjecture that this holds on *all* erodible cycles would imply
+that period is at least width. All 2,106 erodible cycles through width
+fourteen satisfy it, including 765 with no prime state, but that general
+case remains unproved. The precise missing step is a dynamical
+interpretation of a smaller residual integer matrix. This structural
+detour does not yet shorten the canonical counting computation.
+
+The preceding [canonical loop-marker theorem](canonical-loop-markers.md)
 shows that proper prefix markers vanish after one lap, and the full
 marker survives only within at most n-1 final phases. Their erasure-time
 excesses are exactly e,e-1,...,1. It also gives an exact one-completion

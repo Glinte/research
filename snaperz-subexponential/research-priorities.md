@@ -16,7 +16,46 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: canonical loop-map sparsity and a short-tail readout
+## Current detour: contact lattices and the period-versus-width question
+
+The [contact-lattice theorem](contact-lattice.md) supplies a unimodular
+minor on every erodible cycle containing a prime state. The largest
+proper balanced prefix can decrease by at most one per sweep. Between
+a terminal-one phase and a prime phase it must visit every length,
+giving triangular contact rows. Their integer span is Z^n, over every
+field they have rank n, and only the full-width constant survives as
+an additive invariant of balanced-prefix indicators on that cycle.
+The period lower bound p>=n was already known on this prime class;
+the integer-basis statement is the new structural result.
+
+The stronger **integer contact conjecture** says that every erodible
+cycle has row lattice Z^n, including cycles with no prime state. This
+would imply the still-unproved p>=n bound for all erodible states and
+exclude infinite-width erodible families at fixed period. For a
+terminal-visiting cycle with m equal to its minimum largest proper
+balanced cut, the proof always gives a unimodular minor of size n-m.
+Eliminating it leaves an exact integer quotient problem in m columns.
+No smaller Snaperz dynamics producing those residual rows is yet known.
+
+Five new tests and 18 tests with related suites pass. The charged audit
+covers all 3,707,851 states through width fourteen in 39,332 cycles.
+All 2,106 erodible cycles have integer index one, including 765 without
+a prime. Fifty-nine of sixty larger sample runs also certify a full
+basis; one width-69 run remains inconclusive at the 5,000-sweep cap
+with observed rank 68. These runs represent 51 distinct inputs, of
+which 50 are certified. A sampled full basis proves the whole orbit's
+lattice claim without giving its period; a deficient partial basis
+does not refute the conjecture.
+
+The next concrete question is whether the residual integer rows admit
+a smaller dynamical interpretation, or whether a structured nonprime
+cycle disproves the conjecture. More finite-domain enumeration is not
+the main continuation. This detour neither computes the long erasure
+clocks nor establishes a subexponential counter. The initial review of
+the known ternary half-sweep found no new long-wait reduction; do not
+present that existing correspondence as a new counting construction.
+
+## Preceding result: canonical loop-map sparsity and a short-tail readout
 
 The [canonical loop-marker theorem](canonical-loop-markers.md) settles
 the proposed realization detour in a useful direction. Any orbit containing

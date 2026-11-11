@@ -19,14 +19,16 @@ n-by-n minor of determinant +1 or -1. Consequently L(Q)=Z^n, C has
 rank n over every field, and p>=n.
 
 The period bound itself already follows on this class from the earlier
-prime erasure bound H(x)<=p and the elementary H(x)>=n. The new content
-is the explicit integer basis certificate and its implication for
+[prime erasure bound](completion-rotation.md) H(x)<=p and the elementary
+H(x)>=n. The new content is the explicit integer basis certificate and
+its implication for
 balanced-prefix statistics.
 
 ## 1. A triangular minor from the largest proper contact
 
 Let b(t) be the largest proper balanced-prefix length of x_t, with
-b(t)=0 if there is no such prefix. The balanced-prefix coupling says
+b(t)=0 if there is no such prefix. The
+[balanced-prefix coupling](eroding-prefix-invariant.md#2-prefix-coupling) says
 that after one sweep and optional deletion, any balanced prefix of
 length k remains a balanced prefix of length k or k-1. Therefore
 
@@ -45,6 +47,30 @@ first n-1 columns form a unit lower triangular matrix. In row order
 t_0,t_1,...,t_(n-1), the determinant is (-1)^(n-1). This proves the
 claim over the integers, not just modulo a sampled prime. Width one
 has the single matrix entry one.
+
+### Where the same argument stops on a nonprime cycle
+
+For any cycle meeting the terminal-one section, put m=min_t b(t).
+The same drift argument supplies rows r_m,...,r_(n-1). Restrict them
+to columns m+1,...,n. They form a minor of determinant
+(-1)^(n-m-1), so the rank is at least n-m over every field, even when
+m>0. This uses no erodibility assumption beyond the required section
+visit.
+
+There is an exact integer reduction of the remaining question. Subtract
+r_m from every contact row to remove column n. For j=n-1 down to m+1,
+eliminate column j with the row r_j-r_m, whose pivot there is one and
+whose larger proper columns are zero. Keep the first m entries of each
+remainder. Call their row lattice L_res inside Z^m. These are integer
+operations, and the selected rows supply a complementary free summand:
+
+    Z^n / L(Q) is isomorphic to Z^m / L_res.              (1a)
+
+Consequently L(Q)=Z^n exactly when L_res=Z^m. This is a dimension
+reduction of the *supplied contact-matrix problem*. It does not construct
+the trajectory or identify the residual rows with contacts of a smaller
+Snaperz system. The latter identification, or another reason those
+residuals span, is a specific possible route beyond the prime proof.
 
 ## 2. Consequences for additive statistics
 
@@ -79,7 +105,7 @@ exceptions for one particular statistic.
 
 This implies the weaker full-rank conjecture over Q and the desired
 p>=n statement. Conversely, a nonerodible cycle cannot have full rank:
-the existing prefix-contact theorem supplies a proper prefix whose
+the existing [prefix-contact theorem](periodic-contact-transfer.md) supplies a proper prefix whose
 surplus stays positive at every phase, giving an identically zero
 column. Thus (3), if proved, would characterize erodibility by the
 integer span of contacts over the complete ordinary cycle.
@@ -111,5 +137,58 @@ prime alone would not certify it. Once index one is reached, further
 rows cannot change the lattice, but completing the cycle and checking
 its return remain the caller's work.
 
+The basis is reduced above its positive pivots after changes. This
+Hermite normalization prevents avoidable coefficient growth from
+successive unreduced Euclidean exchanges. The arithmetic ledger records
+normalization operations and the largest observed integer bit length;
+these selected operation counts are not a complete bit-complexity bound.
+
 All statements above are either proved or explicitly conjectural.
 Finite-domain audit results are recorded separately from the proof.
+
+The [saved audit](results/contact-lattice.json), reproduced by
+[contact_lattice_audit.py](contact_lattice_audit.py), enumerates all
+3,707,851 nonempty Catalan states through width fourteen in 39,332
+ordinary cycles. Independent literal erasure trajectories classify one
+source on every cycle. All 2,106 erodible cycles have integer index one;
+765 of those cycles, comprising 152,183 states, never contain a prime.
+Thus that nonprime portion checks the unproved extension rather than
+only examples covered by the theorem. Every nonerodible cycle has a
+zero contact column and deficient rank. The contact-drift inequality
+and triangular selections are checked on the complete domains too.
+
+Paid construction uses 3,707,851 ordinary sweeps and 46,762,038 gates.
+The independent erasure references add 2,840,713 sweeps and 33,760,735
+gates. Contact scans inspect 50,469,889 coordinates; integer elimination
+and state encoding have separate work ledgers. The complete-domain
+integer calculation reaches at most eight observed bits. These are
+verification costs, not a proposed counting algorithm's speedup.
+
+Sixty larger runs start from the nonprime width-five example and use
+the proved erodible extensions x -> x||1||1 and inverse sweeps. They
+cover widths seven through sixty-nine and 51 distinct input states.
+Fifty-nine runs, representing 50 distinct inputs, construct a full
+integer basis before their 5,000-sweep cap. This certifies the whole
+orbit's integer lattice even without closing the orbit or learning its
+period. The remaining width-69 run reaches the cap with observed rank
+68; it is inconclusive. No bound on the complete orbit's rank follows
+from that partial rank. Sample construction uses 326 inverse sweeps
+and 7,932 gates; the sampled forward histories use 12,001 sweeps and
+751,290 gates. Observed integer sizes reach 96 bits.
+
+Five new tests check the exact index against independent determinants
+of every maximal minor on small binary matrices, basis normalization
+and membership at widths up to 69, all cycles through width eight,
+the nonprime example, and validation. All 18 tests pass with the two
+related suites. The six recorded implementation/test source hashes
+match the completed audit.
+
+```sh
+python -m unittest test_contact_lattice test_canonical_loop_markers test_periodic_contact_transfer
+python -u contact_lattice_audit.py results/contact-lattice.json
+```
+
+The next mathematical target is (1a): identify the residual rows with
+a smaller dynamical construction, or find a counterexample to their
+integer spanning property. Extending the finite width table alone is
+not the proposed continuation.
