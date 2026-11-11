@@ -270,6 +270,12 @@ remaining costly cores fail to expose a small autonomous prefix, and
 whether their interacting boundary events admit a different exact
 reduction. The subexponential counting objective remains open.
 
+The [independent-cut follow-up](autonomous-cut-obstruction.md) now gives
+an explicit native family on which the smallest proper silent prefix
+retains the full period, and certifies large interacting components in
+actual residual powers. It supplies a coverage limitation without
+changing the counter's measured savings or proving a counting lower bound.
+
 Implementation: [periodic_prefix_profiles.py](periodic_prefix_profiles.py).
 Audit: [periodic_prefix_audit.py](periodic_prefix_audit.py).
 Evidence: [results/periodic-prefix-profiles.json](results/periodic-prefix-profiles.json).

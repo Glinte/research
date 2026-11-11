@@ -16,7 +16,61 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: compile silent surplus prefixes on actual hard powers
+## Current result: independent cuts leave linear native cores
+
+The [autonomous-cut theorem](autonomous-cut-obstruction.md) identifies
+the exact limit of persistent contiguous factorization. A cut can be
+removed while preserving every intermediate ordinary power exactly when
+its signed mass flux is zero on every sweep. The union of active cut
+edges therefore gives the finest independent interval partition. Each
+witness also forbids a permanent cut at every phase of the full cycle.
+
+For even n>=6, the native source V_n=(2,3,1^(n-5),0,0,0) has chi=1,
+eta=0, initial occupancies at most three and height at most three. One
+sweep sends a unit across every cut 1,...,n-3. The joint-color floor
+fixes its last two zeros, proving that its finest permanent component
+widths are exactly (n-2,1,1). It shares a cycle with
+F_n=(n-2,0,2,0^(n-3)) by an explicit n-4-step expansion formula.
+The maximum occupancy of that cycle is exactly n-2, and its unique head
+peak is F_n. No formula for its primitive period P_n is obtained.
+
+The smallest proper permanently terminal-zero prefix has width n-1
+and period P_n. Thus even unlimited period search cannot give this
+family a short autonomous prefix; explicitly listing the successful
+prefix certificate costs at least P_n phases. This excludes a uniform
+decomposition into sublinear independent components on the native
+domain, not arbitrary coupled or arithmetic transformations. The family
+is noncanonical and exponential growth of P_n is unproved, so this is
+not an exponential lower bound for canonical counting.
+
+The fresh observer reproduces all three current hard-code work ledgers.
+Among nineteen selected costly powers, ten have an interval component
+of at least 80% of their width. Two width-34 queries require components
+of widths 31 and 32. Their zero-ending prefixes through width twelve
+all leak within fourteen sweeps. Another query instead has a twelve-cell
+silent prefix of period 152, beyond the compiler's period cap. These
+causes must not be conflated. A width-32 prefix that remains quiet through
+435 sweeps leaks at 1,026, also showing why finite silence is insufficient.
+
+Twelve tests pass. The audit independently checks all interval fluxes,
+bounded prefix probes, 62 family expansion widths and ten complete small
+family cycles. Solver work, observer work, diagnostics and references
+are separate and retained. There is no new counter implementation or
+width-69 run in this follow-up.
+
+Keep the compiler's verified savings, but stop enlarging independent
+prefix tables as the main route. Next attempt a coupled return
+transformation on the second and third retained width-34 queries from
+the width-50 job in results/autonomous-cut-obstruction.json. It must
+summarize multiple actual boundary exchanges and preserve endpoint,
+clock and terminal parity with construction charged. A supplied boundary
+history cannot replace the missing feedback constructor. Do not spend
+another cycle merely strengthening this fixed-cut obstruction or
+cataloguing the new family's periods. Mathematical detours remain
+available if the coupled construction stalls. The original objective
+is unachieved and remains active.
+
+## Previous result: compile silent surplus prefixes on actual hard powers
 
 The [paid prefix compiler](periodic-prefix-profiles.md) follows the
 contact detour with an exact endpoint transformation. A k-cell prefix

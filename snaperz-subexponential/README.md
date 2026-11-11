@@ -3,6 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [independent-cut follow-up](autonomous-cut-obstruction.md) proves a
+coverage limit for autonomous prefix compilation. An explicit native
+family starts with occupancies at most three, but its finest permanent
+independent partition has widths (n-2,1,1). Its smallest proper
+terminal-zero prefix has width n-1 and the full original period, so
+listing that prefix's cycle replays the period. On nineteen actual
+residual powers, ten retain an interacting component of at least 80%
+of the input width. Twelve tests and independent flux checks pass.
+This rules out uniform sublinear independent components on the native
+domain; it does not prove a counting lower bound. Retain the compiler's
+savings below and move to coupled returns on the saved 31-/32-cell cores.
+
 The [silent-prefix compiler](periodic-prefix-profiles.md) now replaces
 some long powers by freshly certified short surplus cycles and smaller
 ordinary Catalan powers. All successful and failed probes are charged.
