@@ -16,7 +16,51 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: exact analytic prefix powers, without a canonical speedup
+## Current result: permanent color-one cuts in the costly foreign powers
+
+The [query-cost audit](query-costs-and-barriers.md) attributes every
+baseline operation to its owning recursive query, subtracting direct
+children to avoid double counting. It reproduces every saved hard-code
+work counter. Powers longer than 100 sweeps consume 74--80% of literal
+gate work. The recurring horizon 435 is traced to the exact prefix code
+C(O_16)=(436,...,451), not a newly discovered temporal scale.
+
+The accompanying all-width theorem combines the known three-cell color
+with local contact propagation. Color one keeps cut 2 absent. The first
+balanced cut beyond it is consequently permanent; its prefix is silent,
+with no proper contact except the first cell. The block's integer
+contact lattice is saturated of rank two, regardless of occupancy.
+Recognizing this shield needs only a coordinate scan. This extends the
+known silent-wave contact structure but does not construct its endpoint.
+
+Every color-one query in all three hard jobs occupies a whole such
+block; there are no proper-barrier power queries or color-one code
+queries. Their exclusive gates total 4862022, 442545, and 442420.
+Therefore directly integrating the new shield recognizer supplies no
+smaller factor on these observed requests. The marker events and visits
+are already trivial. Every proper-prefix completion within such a block
+has duration at most one; an independent power identity is required.
+
+Exact representative width-26 and width-34 powers are retained with
+independently checked endpoints. Their 435-step intervals reach
+occupancy ten, outside the existing cap-four kernels. Repeated literal
+states cover only 12--13% of the gate work in long powers; this diagnostic
+does not support returning to state-cache tuning. The complete small
+transition audit covers 2985 color-one inputs among 6917 Catalan states
+through width nine. Seventeen tests pass with the two existing engine
+suites. Fresh scalar verification costs 518276 sweeps / 23710455 gates;
+observer work and storage are separate and explicitly capped.
+
+Next target: an exact endpoint transformation for whole color-one
+blocks, or a transformation of their surrounding return computation
+that avoids constructing those powers separately. Require overlap with
+the saved hard sources and a parameterized construction bound. A
+fixed-horizon compiler, further shield recognition, or a new easy silent
+family alone does not meet that target. The permanent-cut and lattice
+theorems are valid detour results; the original subexponential counting
+objective remains open.
+
+## Previous result: exact analytic prefix powers, without a canonical speedup
 
 The [analytic-profile construction](analytic-profiles.md) recognizes all
 phases of the cap-four silent waves in linear coordinate work. For each

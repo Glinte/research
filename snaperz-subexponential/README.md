@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [hard-query audit and permanent-cut theorem](query-costs-and-barriers.md)
+identify the main cost of the three saved erasure jobs: 74--80% of literal
+gate work lies in power queries longer than 100 sweeps, commonly the
+435-step wait from the sixteen-cell prefix. In every color-one state,
+the first balanced cut beyond the first cell is permanent; its prefix
+is silent and has a saturated rank-two contact lattice. This gives a
+linear-time shield recognizer without an occupancy bound. All observed
+color-one requests occupy that entire shield, so their endpoints still
+need a different transformation: proper-prefix completion can advance
+them only one sweep at a time. Seventeen tests and independent replay
+pass. The audit preserves every baseline work counter and establishes
+no canonical speedup.
+
 The [analytic-prefix follow-up](analytic-profiles.md) recognizes every
 phase of the known silent waves in O(n) coordinate work. Explicit words
 made from these waves and primitive silent three-cycles now admit exact
