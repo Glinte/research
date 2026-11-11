@@ -9,12 +9,15 @@ is enumerated, and the degree need not be a fixed constant.
 This removes the weight-degree obstruction found in the
 [seven-cell first-return channel](seven-cell-nested-channel.md). That
 channel now compiles to five reflected interval pairings with quadratic
-weights, even at arbitrarily large binary mass. Other seven-cell return
-edges still need construction; this is not a complete seven-cell counter
-or a growing-width canonical algorithm.
+weights, even at arbitrarily large binary mass. Its
+[proved continuation](seven-channel-followup.md) extends these edges to
+connected paths with thirteen pairings and eighteen weight pieces.
+Other seven-cell return edges still need construction; this is not a
+complete seven-cell counter or a growing-width canonical algorithm.
 
 Implementation: [polynomial_interval_orbits.py](polynomial_interval_orbits.py).
 Native partial-return compiler: [seven_channel_intervals.py](seven_channel_intervals.py).
+Connected-path compiler: [seven_channel_paths.py](seven_channel_paths.py).
 
 ## 1. Precisely what is extended
 
@@ -141,6 +144,14 @@ passage weights in at most five output polynomial pieces. This verifies
 that the clock-degree problem is resolved while leaving missing-edge
 coverage explicit.
 
+The continuation compiler adds the next one or two genuine section returns
+from every target above. The complete Y-to-W path has the original clock
+plus (q-1)(M+12), terminal count plus 5(q-1), and head-one return count
+plus 8(q-1). It ends at W=(1,1,5k+12,4,3,4q,a-12). Its thirteen pairings
+and eighteen input weight pieces again produce at most five polynomial
+output pieces. W's outgoing return is not supplied; the extended component
+sum is still a passage weight.
+
 ## 5. Verification and next construction target
 
 Five polynomial-counter tests compare 1,200 seeded small pseudogroups
@@ -156,6 +167,23 @@ validate source/target ranks and weights, and count 1001-bit mass
 controls with five pairings and ten weight pieces. The original affine
 and six-cell counter tests also pass after sharing the pairing engine.
 
+Five continuation tests independently replay 320 first S returns, check
+four unbounded symbolic identities, compile every native path at masses
+48--150 and check a 1001-bit mass with thirteen pairings. The
+[separate audit](polynomial_orbit_audit.py) and
+[saved results](results/polynomial-interval-orbits.json) also test the
+polynomial backend on complete native six-cell orbits. On a coupled
+period-3657 orbit, ordinary gate replay yields the vector
+
+    (sum gaps, sum gaps^2, sum gaps^3, terminal visits, return count)
+      = (3657,81269,2201613,315,299).
+
+The polynomial interval counter agrees exactly. A 1001-bit mass product
+family has independent gap-moment formulas; the seven-cell controls check
+fifteen marked path sums and the entire compressed output. Sixteen source
+hashes record the implementation. The product and path controls use
+independent formulas, not literal enormous-orbit replays.
+
 The next mathematical task is a return construction covering the other
 seven-cell section states, with its entire symbolic construction cost
 bounded. More generally, the polynomial extension removes degree as an
@@ -165,5 +193,6 @@ growing-width bound on its own.
 
 ```sh
 python -m unittest test_polynomial_interval_orbits test_seven_channel_intervals \
-    test_affine_interval_orbits test_six_interval_counter -q
+    test_seven_channel_followup test_affine_interval_orbits test_six_interval_counter -q
+python polynomial_orbit_audit.py
 ```

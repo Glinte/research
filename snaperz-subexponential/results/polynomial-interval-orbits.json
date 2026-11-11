@@ -1,0 +1,161 @@
+{
+  "source_sha256": {
+    "polynomial_interval_orbits.py": "8092e98fb5e3762717976588423d3e2054a8b2aac00c06685d748e409f2a4f17",
+    "affine_interval_orbits.py": "1d942cc5fc34bb60b488f371b6d15c7ff5cd923a71312a9a8afc9b445b200992",
+    "seven_channel_intervals.py": "1f83c03927127a2b24cfb21916d3720d5289188da639cbdb7fabaa563285e5f7",
+    "seven_channel_paths.py": "04730ac383339c1147c4893c039bb473f6442117cb5257dcdb396be80893d3d5",
+    "seven_cell_channel.py": "20ed2ea7f0bd36c81e131cb5df40373ec885051d813b3793df0871475f330cf0",
+    "seven_channel_followup.py": "3eb615b7da27d8ff87af54948963318c3709626b9c44d35f0512e891a903f698",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "seven_followup_certificate.py": "d9f06ef3c2050b75486b9cb29ca25b59927b339dced26560f6206c1667c7f702",
+    "six_interval_counter.py": "bd9d6e8703b6c350cff168310d3c8490c54d7811889b43b2a49553e074f10bee",
+    "six_cell_returns.py": "181aa081ac0f14afa86a4974f43c854f0e89ee81c2b42e07f3ce76e771203630",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "polynomial_orbit_audit.py": "3570b43b0be63871cd8b6f57ec60215abda69b3ddad5cf25d7e1d9bf8baad232"
+  },
+  "coupled_six": {
+    "source": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      33
+    ],
+    "answer": [
+      3657,
+      81269,
+      2201613,
+      315,
+      299
+    ],
+    "reference_work": {
+      "local_gates": 18285,
+      "ordinary_sweeps": 3657
+    },
+    "construction_work": {
+      "symbolic_return_nodes": 37071,
+      "maximum_explicit_returns": 12,
+      "symbolic_gate_nodes": 809568,
+      "compiled_corridor_branches": 16,
+      "compiled_charts": 13212,
+      "compiled_pieces": 18729
+    },
+    "polynomial_counting_work": {
+      "maximum_weight_degree": 3,
+      "input_pairings": 16826,
+      "selected_pairings": 182,
+      "rounds": 174,
+      "maximum_weight_pieces": 12389,
+      "component_prunes": 174,
+      "discarded_pairings": 17,
+      "static_contractions": 41,
+      "transmissions": 219,
+      "isometric_weight_transfers": 172,
+      "truncations": 173,
+      "periodic_weight_transfers": 1,
+      "merger_checks": 187
+    }
+  },
+  "binary_six_product": {
+    "mass_bits": 1001,
+    "answer": [
+      53575430359313366047421252453000090528070240585276680372187519418517552556246806124659918940784792906379733645877657341259357264284615702179922887873492874019672838874121154927105373025311855709389770910765232374917909706336993837795827719730385314572855982388432710838302149158263121934186028340346990,
+      139296118934214751723295256377800235372982625521719368967687550488145636646241695924115789246040461556587307479281909087274328887140000825667799508471081472451149381072715002810473969865810824844413404367989604174786565236476183978269152071299001817889425554209925048179585587811484117028883673684902174,
+      375028012515193562331948767171000633696491684096936762605312635929622867893727642872619432585493550344658135521143601388815500849992309915259460215114450118137709872118848084489737611177182989965728396375356626624425367944358956864570794038112697202009991876719028975868115044107841853539302198382428930,
+      5,
+      21430172143725346418968500981200036211228096234110672148875007767407021022498722449863967576313917162551893458351062936503742905713846280871969155149397149607869135549648461970842149210124742283755908364306092949967163882534797535118331087892154125829142392955373084335320859663305248773674411336138796
+    ],
+    "construction_work": {
+      "symbolic_return_nodes": 37071,
+      "maximum_explicit_returns": 12,
+      "symbolic_gate_nodes": 809568,
+      "compiled_corridor_branches": 16,
+      "compiled_charts": 13212,
+      "compiled_pieces": 18719
+    },
+    "counting_work": {
+      "maximum_weight_degree": 3,
+      "input_pairings": 16827,
+      "selected_pairings": 27,
+      "rounds": 32,
+      "maximum_weight_pieces": 12378,
+      "component_prunes": 32,
+      "discarded_pairings": 0,
+      "static_contractions": 7,
+      "transmissions": 52,
+      "isometric_weight_transfers": 30,
+      "truncations": 31,
+      "merger_checks": 4,
+      "periodic_weight_transfers": 1
+    },
+    "independent_formula": "Each lap has m/g gaps of 2 and m/g gaps of 3."
+  },
+  "seven_followup_certificate": [
+    {
+      "kind": "normal",
+      "final_boxes": 2,
+      "symbolic_pre_states": 12,
+      "head_one_returns": 8,
+      "terminal_visits": 5
+    },
+    {
+      "kind": "exit",
+      "final_boxes": 1,
+      "symbolic_pre_states": 6,
+      "head_one_returns": 6,
+      "terminal_visits": 4
+    },
+    {
+      "kind": "lead",
+      "final_boxes": 1,
+      "symbolic_pre_states": 1,
+      "head_one_returns": 1,
+      "terminal_visits": 1
+    },
+    {
+      "kind": "endpoint",
+      "final_boxes": 1,
+      "symbolic_pre_states": 1,
+      "head_one_returns": 1,
+      "terminal_visits": 0
+    }
+  ],
+  "binary_native_paths": {
+    "mass_bits": 1001,
+    "vertices": 9643577464676405888535825441540016295052643305349802466993753495333159460124425102438785409341262723148352056257978321426684307571230826392386119817228717323541110997341807886878967144556134027690158763937741827485223747140658890803248989551469356623114076829917887950894386848487361948153485101262464,
+    "native_edges": 6964805946710737586164762818890011768649131276085968448384377524407281832312084796205789462302023077829365373964095454363716444357000041283389975423554073622557469053635750140523698493290541242220670218399480208739328261823809198913457603564950090894471277710496252408979279390574205851444183684245113,
+    "components": 2678771517965668302371062622650004526403512029263834018609375970925877627812340306232995947039239645318986682293882867062967863214230785108996144393674643700983641943706057746355268651265592785469488545538261618745895485316849691889791385986519265728642799119421635541915107457913156096709301417017351,
+    "pairings": 13,
+    "input_weight_pieces": 18,
+    "output_weight_pieces": 5,
+    "checked_markers": 15,
+    "marker_work": {
+      "maximum_weight_degree": 2,
+      "input_pairings": 195,
+      "selected_pairings": 39,
+      "rounds": 54,
+      "maximum_weight_pieces": 17,
+      "component_prunes": 54,
+      "discarded_pairings": 0,
+      "static_contractions": 54,
+      "merger_checks": 9,
+      "isometric_weight_transfers": 39,
+      "truncations": 39
+    },
+    "census_work": {
+      "maximum_weight_degree": 2,
+      "rounds": 14,
+      "maximum_weight_pieces": 18,
+      "merger_checks": 7,
+      "isometric_weight_transfers": 13,
+      "truncations": 13,
+      "static_contractions": 5
+    },
+    "limitation": "Components are consecutive return paths, not full ordinary cycles."
+  }
+}

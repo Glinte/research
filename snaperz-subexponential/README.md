@@ -111,9 +111,21 @@ now handles dense integer-polynomial weights with polynomial dependence
 on their degree and coefficient bit lengths. Transfers preserve degree
 and the four-piece growth bound. The proved seven-cell channel compiles
 to five reflected pairings and ten quadratic-weight pieces at arbitrary
-binary mass. These are native first-return edges; the partial graph does
-not yet contain full seven-cell cycles. Eight new tests and the original
-affine/six-cell tests pass, including degree 32 on a 1001-bit interval.
+binary mass. Eight counter/compiler tests and the original affine/six-cell
+tests pass, including degree 32 on a 1001-bit interval. An independent
+[audit](results/polynomial-interval-orbits.json) also checks the first three
+return-gap moments on a complete native six-cell orbit and a binary-mass
+product family, with sixteen implementation hashes.
+
+The [seven-cell continuation theorem](seven-channel-followup.md) covers
+every endpoint of that channel. Depending on a small final coordinate,
+one or two further first returns exchange a large coordinate with a small
+one, with exact clock and visit counts. The connected paths compile
+to thirteen pairings and eighteen polynomial-weight pieces, and their
+complete output needs at most five pieces even at 1001-bit mass. Five
+tests include 320 ordinary first-return replays and four unbounded symbolic
+identities. The final outgoing edge remains missing, so these are proved
+native paths, not complete seven-cell periods or canonical counts.
 
 The [seven-cell nested channel](seven-cell-nested-channel.md) gives exact
 first entrances and positive first returns to a section with only two

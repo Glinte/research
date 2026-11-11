@@ -207,6 +207,10 @@ class _Backend:
 
 
 def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None):
+    work = Counter() if work is None else work
+    weights = list(weights)
+    work['maximum_weight_degree'] = max(work['maximum_weight_degree'],
+                                        max((w.degree for w in weights), default=0))
     return engine.orbit_sums(size, pairings, weights, work, max_rounds=max_rounds, _backend=_Backend)
 
 
@@ -216,6 +220,8 @@ def marked_orbit_sum(size, pairings, weights, root, work=None, *, max_rounds=Non
     work = Counter() if work is None else work
     pairings, weights = list(pairings), list(weights)
     dimension = validate(size, pairings, weights)
+    work['maximum_weight_degree'] = max(work['maximum_weight_degree'],
+                                        max((w.degree for w in weights), default=0))
     marked = [Weight(w.lo, w.hi, w.polynomials + ((0,),)) for w in weights]
     marked.append(constant(root, root, (0,) * dimension + (1,)))
     marked = overlay(marked, 1, size, dimension + 1)

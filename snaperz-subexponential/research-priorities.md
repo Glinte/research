@@ -348,15 +348,29 @@ Coefficient lengths and arithmetic work remain polynomial even when
 degree is an input parameter. The existing affine and six-cell code
 shares the same pairing schedule and passes its regression tests.
 
-The actual seven-cell channel compiles into five residue charts, five
-reflected pairings and at most ten quadratic-weight pieces. Both endpoint
-and all three passage weights are constructed from binary mass. At a
-1001-bit mass, the full weighted output represents Theta(M) native edges
-using at most five polynomial pieces. These partial graph components each
-contain one proved return edge; their weights are passage weights, not
-full seven-cell periods. Thus degree is no longer the missing primitive.
-The next mathematical target is coverage of further native first-return
-families with a controlled construction cost as width grows.
+The original seven-cell channel compiles into five residue charts, five
+reflected pairings and at most ten quadratic-weight pieces. The
+[continuation theorem](seven-channel-followup.md) now covers every one
+of its endpoints Z=(1,1,B,4q,3,4,e), q>=5, B>=12, 2<=e<=6. One or two
+consecutive first S returns reach W=(1,1,B,4,3,4q,e), with total clock
+(q-1)(M+12) and terminal count 5(q-1). Four unbounded symbolic identities
+prove the continuation; 320 ordinary first-return replays check it.
+
+Combining these actual native edges gives thirteen pairings and eighteen
+weight pieces, with two or three returns per path. At a 1001-bit mass,
+the full weighted output represents Theta(M) connected paths using at
+most five polynomial pieces. Their component weights are passage weights,
+not full seven-cell periods: W's outgoing return is absent. Degree is
+no longer the missing primitive. The immediate next target is this W
+family, followed by coverage and construction bounds as width grows.
+
+The [polynomial audit](results/polynomial-interval-orbits.json) also
+checks complete native six-cell return-gap moments. Independent ordinary
+replay gives (sum gaps, sum squares, sum cubes, terminal count, returns)
+=(3657,81269,2201613,315,299). A 1001-bit product family supplies an
+independent moment formula, and the seven-cell control checks both
+marked paths and the entire compressed output. Sixteen source hashes
+record the audited implementation.
 
 ## Constructive continuation: a nested seven-cell channel
 

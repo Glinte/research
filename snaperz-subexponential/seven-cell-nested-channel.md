@@ -231,8 +231,11 @@ as width grows to establish the original subexponential goal. Also,
 clocks after this reduction have higher polynomial degree on a section
 chart. The subsequent [polynomial-weight extension](polynomial-interval-orbits.md)
 now handles these weights and compiles this channel's native edges.
-The missing work is coverage of the other seven-cell returns and a
-construction bound as width grows.
+The [continuation theorem](seven-channel-followup.md) then proves the
+next one or two section returns from every endpoint of this channel.
+Together they compile to thirteen pairings and eighteen polynomial-weight
+pieces. The final outgoing return remains missing, as do coverage of
+the other seven-cell returns and a construction bound as width grows.
 
 Seven tests check the unbounded certificate, 525 independently replayed
 first entrances, 360 independently replayed positive S returns, 33 full
