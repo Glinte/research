@@ -165,14 +165,35 @@ with R; this says nothing uniform about R growing with n.
 
 ## Verification and consequence
 
-The companion `filtered_power_rank.py` will check the finite seed word,
-the reverse-erasure ancestry, physical arrival in the section at the
-certified time, full powered outputs, and identity submatrices. It must
-charge construction and validation work separately. No erasure search
-of completed inputs is needed: their membership has a proof.
+[filtered_power_rank.py](filtered_power_rank.py) checks the finite seed
+word, reverse-erasure ancestry, physical arrival in the section at the
+certified time, full powered outputs, and identity submatrices. The
+[saved audit](results/filtered-power-rank.json) covers every signature
+through r=5, padding and maximum-power controls, and individual r=64,
+r=128, and dyadic k=1024 witnesses. The latter controls are individual
+certificates, not enumeration of their exponentially large families.
+
+All 79 witnesses and 1448 cross-pairs pass. The ledger records 9,919,352
+constructor inverse gates, 10,464,926 prefix-erasure gates, and
+109,597,078 physical power gates; the independent fixed seed certificate
+costs another 6906 gates. Binary-cascade processing and string comparisons
+are additional verification work. Section checkpoint checks share the
+physical replay. Completed inputs are not erased in the audit: their
+erodibility follows from the root-append lemma.
+
+The tests additionally compare the existing section-normalization
+oracle on both input and output, replay a full power with tuple gates,
+check balanced-prefix coupling with a shielded continuation, and check
+the all-width and dyadic parameter inequalities.
+
+```sh
+python filtered_power_rank.py results/filtered-power-rank.json
+python -m unittest test_filtered_power_rank test_erodible_power_rank test_erodible_power_obstruction test_binary_power_rank
+```
 
 The remaining filter target is still a cheap, sound outer approximation
 whose surviving set admits efficient counting or branching. This result
 excludes expecting erodibility plus finitely many fixed section tests
 alone to rescue these particular exact spatial power tables. It does
-not show that filtering is useless for scalar counts.
+not show that filtering is useless for scalar counts, or prove that an
+exponential number of these witnesses are noncanonical false positives.
