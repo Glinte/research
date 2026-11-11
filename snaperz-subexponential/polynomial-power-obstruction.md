@@ -201,3 +201,29 @@ such a calculation has been obtained here. Close the proposed route
 of globally powering this polynomial lift: its constant-size description
 does not compress a long computation into a short arithmetic circuit.
 The canonical counting objective remains unresolved.
+
+## 6. Reproduction
+
+```sh
+python -m unittest test_polynomial_power -v
+python polynomial_power_audit.py results/polynomial-power-obstruction.json
+```
+
+Seven tests pass. The audit constructs all 152 permutations of two
+through five rational points and their forward/inverse interpolants.
+It checks the full polynomial conjugacy in every case and 660 exact
+iterate-degree identities for the 110 non-involutions. Those small
+tables are charged audit inputs; they are not canonical-orbit data.
+
+Separate checks compare the symbolic pair restrictions with 456
+evaluations of the implemented gate extension, verify 114 leading
+coefficients, and replay 56 full-vector lift calls on the invariant
+planes. Bounded rational polynomial expansions reach degree 405 and
+check the cumulative observable as well as endpoints. The involution,
+known three-cycle, and nine-point F_3 controls test the stated limits.
+
+The saved large-horizon controls keep the degree factored. For example,
+at n=50 and the **supplied** horizon t=10^12, the complete ambient
+iterate needs at least 6,000,000,000,006 arithmetic gates under this
+model. This is not a claimed Snaperz period. No canonical period is
+computed by the audit, and caps never produce a counting conclusion.

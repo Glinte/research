@@ -1,0 +1,239 @@
+{
+  "scope": "Linear-in-horizon arithmetic-circuit lower bounds for exact global polynomial shear-lift powers and specified ambient aggregates.",
+  "permutation_controls": {
+    "finite_permutations": 152,
+    "noninvolutions": 110,
+    "involutions": 42,
+    "input_permutation_entries": 718,
+    "interpolation_point_values": 1436,
+    "exact_iterate_degree_checks": 660,
+    "full_polynomial_conjugacy_checks": 152
+  },
+  "gate_polynomial_controls": {
+    "exact_gate_value_checks": 456,
+    "polynomial_degree_checks": 171,
+    "leading_coefficient_checks": 114
+  },
+  "restricted_iterate_controls": [
+    {
+      "width": 2,
+      "steps": 3,
+      "expanded_line_checks": [
+        {
+          "step": 1,
+          "first_degree": 3,
+          "second_degree": 15,
+          "cumulative_terminal_degree": 1,
+          "expanded_terms": 20
+        },
+        {
+          "step": 2,
+          "first_degree": 15,
+          "second_degree": 75,
+          "cumulative_terminal_degree": 3,
+          "expanded_terms": 94
+        },
+        {
+          "step": 3,
+          "first_degree": 75,
+          "second_degree": 375,
+          "cumulative_terminal_degree": 15,
+          "expanded_terms": 466
+        }
+      ]
+    },
+    {
+      "width": 3,
+      "steps": 2,
+      "expanded_line_checks": [
+        {
+          "step": 1,
+          "first_degree": 4,
+          "second_degree": 28,
+          "cumulative_terminal_degree": 1,
+          "expanded_terms": 34
+        },
+        {
+          "step": 2,
+          "first_degree": 28,
+          "second_degree": 196,
+          "cumulative_terminal_degree": 4,
+          "expanded_terms": 229
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "steps": 2,
+      "expanded_line_checks": [
+        {
+          "step": 1,
+          "first_degree": 5,
+          "second_degree": 45,
+          "cumulative_terminal_degree": 1,
+          "expanded_terms": 52
+        },
+        {
+          "step": 2,
+          "first_degree": 45,
+          "second_degree": 405,
+          "cumulative_terminal_degree": 5,
+          "expanded_terms": 456
+        }
+      ]
+    },
+    {
+      "width": 5,
+      "steps": 1,
+      "expanded_line_checks": [
+        {
+          "step": 1,
+          "first_degree": 6,
+          "second_degree": 66,
+          "cumulative_terminal_degree": 1,
+          "expanded_terms": 74
+        }
+      ]
+    }
+  ],
+  "invariant_plane_controls": {
+    "plane_initial_conditions": 28,
+    "full_vector_lift_calls": 56,
+    "maximum_returned_rational_bits": 5256
+  },
+  "scope_controls": {
+    "nonlinear_involution_degree": 2,
+    "global_square_identity_checked": true,
+    "rational_three_cycle": {
+      "point_count": 3,
+      "involution": false,
+      "noninvolution_obstruction_certified": true,
+      "forward_degree": 2,
+      "backward_degree": 2,
+      "difference_degree": 2,
+      "centered_skew_sum": "0"
+    },
+    "rational_three_cycle_ambient_degrees": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "finite_domain_period": 3,
+    "finite_domain_power_rule": "(label + horizon % 3) % 3",
+    "finite_field_scope_control": "Over F_3 the same cycle has f(x)=x+1 and g(x)=x-1.",
+    "finite_field_states_checked": 9,
+    "finite_field_global_sixth_power_identity": true,
+    "snaperz_period_inferred": false
+  },
+  "bound_controls": {
+    "small_integer_bound_checks": 120,
+    "supplied_horizon_controls": [
+      {
+        "width": 2,
+        "horizon": 4,
+        "degree_lower_bound": {
+          "factor": 3,
+          "base": 5,
+          "exponent": 4
+        },
+        "full_iterate_gates_at_least": 10,
+        "terminal_at_horizon_gates_at_least": 8,
+        "cumulative_terminal_gates_at_least": 6,
+        "changed_coordinates": "Charge the forward and inverse coordinate circuits in addition to the query circuit.",
+        "canonical_period_computed": false,
+        "scope": "Exact ambient rational functions, not agreement only on the finite Catalan encoding."
+      },
+      {
+        "width": 3,
+        "horizon": 8,
+        "degree_lower_bound": {
+          "factor": 4,
+          "base": 7,
+          "exponent": 8
+        },
+        "full_iterate_gates_at_least": 18,
+        "terminal_at_horizon_gates_at_least": 16,
+        "cumulative_terminal_gates_at_least": 14,
+        "changed_coordinates": "Charge the forward and inverse coordinate circuits in addition to the query circuit.",
+        "canonical_period_computed": false,
+        "scope": "Exact ambient rational functions, not agreement only on the finite Catalan encoding."
+      },
+      {
+        "width": 16,
+        "horizon": 65536,
+        "degree_lower_bound": {
+          "factor": 17,
+          "base": 33,
+          "exponent": 65536
+        },
+        "full_iterate_gates_at_least": 327685,
+        "terminal_at_horizon_gates_at_least": 327680,
+        "cumulative_terminal_gates_at_least": 327675,
+        "changed_coordinates": "Charge the forward and inverse coordinate circuits in addition to the query circuit.",
+        "canonical_period_computed": false,
+        "scope": "Exact ambient rational functions, not agreement only on the finite Catalan encoding."
+      },
+      {
+        "width": 50,
+        "horizon": 1125899906842624,
+        "degree_lower_bound": {
+          "factor": 51,
+          "base": 101,
+          "exponent": 1125899906842624
+        },
+        "full_iterate_gates_at_least": 6755399441055750,
+        "terminal_at_horizon_gates_at_least": 6755399441055744,
+        "cumulative_terminal_gates_at_least": 6755399441055738,
+        "changed_coordinates": "Charge the forward and inverse coordinate circuits in addition to the query circuit.",
+        "canonical_period_computed": false,
+        "scope": "Exact ambient rational functions, not agreement only on the finite Catalan encoding."
+      },
+      {
+        "width": 69,
+        "horizon": 590295810358705651712,
+        "degree_lower_bound": {
+          "factor": 70,
+          "base": 139,
+          "exponent": 590295810358705651712
+        },
+        "full_iterate_gates_at_least": 4132070672510939561991,
+        "terminal_at_horizon_gates_at_least": 4132070672510939561984,
+        "cumulative_terminal_gates_at_least": 4132070672510939561977,
+        "changed_coordinates": "Charge the forward and inverse coordinate circuits in addition to the query circuit.",
+        "canonical_period_computed": false,
+        "scope": "Exact ambient rational functions, not agreement only on the finite Catalan encoding."
+      },
+      {
+        "width": 128,
+        "horizon": 340282366920938463463374607431768211456,
+        "degree_lower_bound": {
+          "factor": 129,
+          "base": 257,
+          "exponent": 340282366920938463463374607431768211456
+        },
+        "full_iterate_gates_at_least": 2722258935367507707706996859454145691656,
+        "terminal_at_horizon_gates_at_least": 2722258935367507707706996859454145691648,
+        "cumulative_terminal_gates_at_least": 2722258935367507707706996859454145691640,
+        "changed_coordinates": "Charge the forward and inverse coordinate circuits in addition to the query circuit.",
+        "canonical_period_computed": false,
+        "scope": "Exact ambient rational functions, not agreement only on the finite Catalan encoding."
+      }
+    ]
+  },
+  "snaperz_canonical_periods_computed": 0,
+  "source_sha256": {
+    "polynomial_power_obstruction.py": "8a822ce94e12a6ea70cd988f4ac23590629af1a037674e310a78c1efdf9eb2e2",
+    "polynomial_power_audit.py": "41c99aa06e4e01e685d3e3e95e7bcebad4332a1634f054f816d5b0dc5e8a3e18",
+    "test_polynomial_power.py": "a76aa18e3d8cdea09be2476ba9980503b18955b0d961f808bfa42766069a5e17",
+    "polynomial-power-obstruction.md": "ab96d83048f4073aa64b07ef17a2de242d7f92fb5c84eee055f5f53121c7c101",
+    "polynomial_group_model.py": "62e6758fa92f6649d4cdb621290cb62d76e9eae6bb66aa8d2590a4254431f368",
+    "algebraic_membership.py": "4166fcf55c9563cfaa459b56245dad8375b7f89f0db0aafd037bb8d9c2d1efeb"
+  },
+  "limitations": [
+    "Global rational-function identity is essential; agreement only on encoded points is outside the bound.",
+    "The Snaperz invariant plane uses the implemented uniform polynomial gate extensions.",
+    "Only bounded audit polynomials are expanded; large-horizon degree bounds remain factored.",
+    "The proof does not establish exponential growth of p_n or rule out implicit finite-domain aggregation."
+  ]
+}

@@ -231,6 +231,21 @@ bounds, 8,220 encoded updates, global inverse controls, and exact
 derivatives. The lift gives no fast powering or counting algorithm;
 it is a constructive scope control for the finite-group obstruction.
 
+The [global-power follow-up](polynomial-power-obstruction.md) then tests
+whether the compact lift can actually skip time. Its exact ambient
+t-step map and terminal queries require Omega(t log n) arithmetic gates,
+including circuits with division. An invariant plane gives an explicit
+second-order polynomial recurrence whose highest-degree terms cannot
+cancel. More generally, every two-register scalar polynomial lift of
+a non-involutive finite real permutation requires at least t+1 gates
+for its global t-step map, regardless of the interpolants. Charged
+birational coordinate changes retain this obstruction. Seven tests and
+a [hashed audit](results/polynomial-power-obstruction.json) also verify
+the limits: involutions can have cheap global powers, and finite-domain
+queries can be easy despite ambient degree growth. Implicit quotient
+aggregation remains open; global powering of this lift is closed as
+a counting lead.
+
 The next [tree-cancellation test](split-return-product.md) identifies
 K=A^-1 F as a return map of two independent ordinary sweeps, where F is
 the leading-one return. First-prime splitting preserves the endpoint,

@@ -385,6 +385,28 @@ Close the finite-group branch. Any use of the infinite lift for counting
 needs an actual aggregate or long-power mechanism, not another embedding
 or the fact that its circuit is small.
 
+The [global polynomial-power theorem](polynomial-power-obstruction.md)
+closes the obvious next use of that lift. On an invariant plane its
+first data coordinate obeys u_(t+1)=u_(t-1)+(f-g)(u_t), with degrees
+deg f=n+1 and deg(f-g)=deg g=2n+1. Consequently the full ambient power
+has degree at least (n+1)(2n+1)^t. Binary arithmetic circuits, including
+division, need Omega(t log n) gates; the ambient terminal coordinate
+and cumulative terminal sum have the same asymptotic obstruction.
+Birational coordinate changes do not help if both directions and any
+observable decoder are charged.
+
+The general scalar theorem is independent of those particular gate
+extensions: any non-involutive permutation of finitely many distinct
+real numbers forces deg f,deg g,deg(f-g)>=2 in this reversible lift,
+and its exact global t-step map needs at least t+1 gates. Nonlinear
+involutions and finite-field affine cycles are verified scope controls.
+The theorem does not apply to circuits agreeing only on encoded points;
+a known three-cycle illustrates that distinction exactly. An explicit
+coordinate-algebra basis still has Catalan size, or p_n for the root
+indicator's cyclic span. Implicit quotient calculations remain outside
+these bounds, but none is constructed here. Do not optimize the lift's
+literal evaluator or global iterate circuits as the next counting task.
+
 The [split-return calculation](split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.
