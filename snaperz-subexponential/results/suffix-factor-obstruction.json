@@ -1,0 +1,269 @@
+{
+  "theorem_domain": "all Catalan states, not an erodible-only theorem",
+  "forcing_pairs": [
+    {
+      "suffix_width": 1,
+      "same_output_pairs": 1,
+      "recursive_same_tail_pairs": 1
+    },
+    {
+      "suffix_width": 2,
+      "same_output_pairs": 3,
+      "recursive_same_tail_pairs": 3
+    },
+    {
+      "suffix_width": 3,
+      "same_output_pairs": 9,
+      "recursive_same_tail_pairs": 9
+    },
+    {
+      "suffix_width": 4,
+      "same_output_pairs": 28,
+      "recursive_same_tail_pairs": 28
+    },
+    {
+      "suffix_width": 5,
+      "same_output_pairs": 90,
+      "recursive_same_tail_pairs": 90
+    },
+    {
+      "suffix_width": 6,
+      "same_output_pairs": 297,
+      "recursive_same_tail_pairs": 297
+    },
+    {
+      "suffix_width": 7,
+      "same_output_pairs": 1001,
+      "recursive_same_tail_pairs": 1001
+    },
+    {
+      "suffix_width": 8,
+      "same_output_pairs": 3432,
+      "recursive_same_tail_pairs": 3432
+    },
+    {
+      "suffix_width": 9,
+      "same_output_pairs": 11934,
+      "recursive_same_tail_pairs": 11934
+    }
+  ],
+  "full_domain_graphs": [
+    {
+      "width": 2,
+      "states": 2,
+      "physical_cycles": 1,
+      "omit_two": {
+        "retained_cells": 0,
+        "suffix_values": 1,
+        "components": 1,
+        "projected_self_loops": 2,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 2
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 1,
+        "suffix_values": 2,
+        "components": 1,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 2
+      }
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "physical_cycles": 1,
+      "omit_two": {
+        "retained_cells": 1,
+        "suffix_values": 2,
+        "components": 1,
+        "projected_self_loops": 3,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 5
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 2,
+        "suffix_values": 5,
+        "components": 1,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 5
+      }
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "physical_cycles": 3,
+      "omit_two": {
+        "retained_cells": 2,
+        "suffix_values": 5,
+        "components": 1,
+        "projected_self_loops": 5,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 14
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 3,
+        "suffix_values": 14,
+        "components": 3,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 14
+      }
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "physical_cycles": 6,
+      "omit_two": {
+        "retained_cells": 3,
+        "suffix_values": 14,
+        "components": 1,
+        "projected_self_loops": 8,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 42
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 4,
+        "suffix_values": 42,
+        "components": 6,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 42
+      }
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "physical_cycles": 14,
+      "omit_two": {
+        "retained_cells": 4,
+        "suffix_values": 42,
+        "components": 1,
+        "projected_self_loops": 13,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 132
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 5,
+        "suffix_values": 132,
+        "components": 14,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 132
+      }
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "physical_cycles": 29,
+      "omit_two": {
+        "retained_cells": 5,
+        "suffix_values": 132,
+        "components": 1,
+        "projected_self_loops": 21,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 429
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 6,
+        "suffix_values": 429,
+        "components": 29,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 429
+      }
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "physical_cycles": 79,
+      "omit_two": {
+        "retained_cells": 6,
+        "suffix_values": 429,
+        "components": 1,
+        "projected_self_loops": 34,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 1430
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 7,
+        "suffix_values": 1430,
+        "components": 79,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 1430
+      }
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "physical_cycles": 188,
+      "omit_two": {
+        "retained_cells": 7,
+        "suffix_values": 1430,
+        "components": 1,
+        "projected_self_loops": 55,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 4862
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 8,
+        "suffix_values": 4862,
+        "components": 188,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 4862
+      }
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "physical_cycles": 504,
+      "omit_two": {
+        "retained_cells": 8,
+        "suffix_values": 4862,
+        "components": 1,
+        "projected_self_loops": 89,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 16796
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 9,
+        "suffix_values": 16796,
+        "components": 504,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 16796
+      }
+    },
+    {
+      "width": 11,
+      "states": 58786,
+      "physical_cycles": 1218,
+      "omit_two": {
+        "retained_cells": 9,
+        "suffix_values": 16796,
+        "components": 1,
+        "projected_self_loops": 144,
+        "constant_autonomous_factor_certified": true,
+        "edge_union_attempts": 58786
+      },
+      "omit_one_lossless_control": {
+        "retained_cells": 10,
+        "suffix_values": 58786,
+        "components": 1218,
+        "projected_self_loops": 0,
+        "constant_autonomous_factor_certified": false,
+        "edge_union_attempts": 58786
+      }
+    }
+  ],
+  "work": {
+    "forcing_forward_sweeps": 67180,
+    "forcing_forward_gates": 610578,
+    "Catalan_states_enumerated": 82498,
+    "graph_forward_sweeps": 82498,
+    "graph_forward_gates": 791386
+  }
+}
