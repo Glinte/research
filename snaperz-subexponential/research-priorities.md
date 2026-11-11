@@ -105,8 +105,10 @@ inside literal source powers.
 These complete inputs are still in the noncanonical color-one sector.
 Using the local identity inside a canonical computation additionally
 requires a certified inactive incoming boundary for its entire clock.
-The closure is now supplied below; the canonical coverage mechanism
-is still missing. Extending a suffix catalogue alone would not resolve it.
+The closure is now supplied below, and the subsequent canonical
+coverage audit establishes both valid odd-width examples and an
+even-width exclusion. Extending a suffix catalogue alone would not
+resolve its remaining guard cost.
 
 ## Closed packet family: complete periods with a small controller
 
@@ -141,10 +143,37 @@ count is 12k-18; construction uses 115 suffix sweeps and 450 gates.
 This completes the arithmetic packet closure subtask. The counter is
 subexponential in physical width when the suffix is sublinear, but
 the complete inputs are color one and therefore noncanonical. The
-main next issue is a canonical small-controller representation or a
-certificate allowing these local rules inside canonical suffixes with
-an inactive incoming boundary. Further counts from the solved foreign
-family do not establish that coverage or finish the original goal.
+canonical suffix question has now been tested below. Further counts
+from the solved foreign family do not finish the original goal.
+
+## Canonical packet coverage: quiet-boundary transfer is limited
+
+The [coverage theorem and audit](canonical-packet-coverage.md) show that
+at even canonical width every positive even coordinate after the head
+has a zero immediately before it. A packet section begins (h+2,2,0),
+so none can occur anywhere. If an arbitrary phase of a closed packet
+cycle is a canonical suffix, its incoming boundary must interact by
+the next packet-section visit. Recognition at other phases therefore
+does not evade the obstruction to a complete quiet excursion.
+
+Odd canonical widths do contain complete guarded packet returns. A
+width-35 entrance supports three returns over 48 sweeps, preserving
+the exact count of 24 terminal visits. The complete scan at widths
+6--35 finds 893 candidates, of which 230 are safe, covering 1,762 sweep
+positions. Sixty-nine safe returns change the packet mass. Six new
+tests and a charged independent audit verify recognition, first-contact
+rejections, endpoints and terminal counts. The local sector lemma is
+checked on all 3,544 sector states through even width twelve.
+
+The scan costs 415,828 full source sweeps; candidate guards cost 3,625
+prefix sweeps, and the safe packet constructions cost 704 smaller tail
+sweeps. In particular, the guard for a successful T-step return still
+uses T literal prefix sweeps. The existing literal-prefix accounting
+barrier is unchanged. Close the inactive-boundary transfer attempt as
+the main route: a new construction must handle incoming interactions,
+use another background compatible with canonical structure, or pursue
+a different induced map. Another catalogue expansion does not address
+either this all-even-width exclusion or the guard cost.
 
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 

@@ -100,9 +100,57 @@ At width 15, phase 84, a packet suffix is present but contact occurs at
 time two, before its seven-sweep return. Mere suffix recognition does
 not certify applicability.
 
-The reproducible whole-orbit audit and its charged results are recorded
-separately. All discovery and validation work must be counted; the scan
-is an applicability experiment, not a proposed fast membership test.
+The [reproducible audit](canonical_packet_guard_audit.py) scans complete
+canonical orbits at every width 6 through 35. It finds 893 packet-section
+suffixes and 230 valid complete returns. The other 663 receive incoming
+contact too early. There are no candidates at widths not listed below.
+
+| n | Canonical period | Packet candidates | Safe complete returns | Covered sweep positions |
+| --- | --- | --- | --- | --- |
+| 15 | 225 | 2 | 0 | 0 |
+| 23 | 1875 | 25 | 0 | 0 |
+| 25 | 3753 | 16 | 0 | 0 |
+| 29 | 11279 | 87 | 30 | 210 |
+| 31 | 115318 | 242 | 116 | 872 |
+| 33 | 36536 | 85 | 11 | 92 |
+| 35 | 201661 | 436 | 73 | 588 |
+
+The covered positions are the union of all successful half-open intervals,
+not a sum that double-counts overlaps. These particular intervals are
+disjoint. Sixty-nine successful returns change the packet mass; 125 have
+nonzero terminal counts. Each successful endpoint and full integer count,
+and every rejected first-contact time, is checked against a separate
+in-place source simulator and both isolated factor evolutions.
+
+The [saved result](results/canonical-packet-coverage.json) charges 415,828
+full canonical discovery sweeps and 13,170,484 discovery gates. Candidate
+guards cost 3,625 prefix sweeps and 90,562 gates. Successful returns use
+704 smaller suffix sweeps and 498 gates. Independent validation adds
+3,625 full-state sweeps and 7,250 factor sweeps. Coordinate recognition
+is not free: its implementation has an O(n^3) coordinate-work bound per
+input, and the audit records the number of calls and the sum of n^3+n,
+rather than claiming an operation-exact runtime comparison. The four
+consecutive-return controls above are reconstructed and charged separately.
+Exploratory scans preceding the fresh audit are disclosed separately too.
+
+An exhaustive check of the local exclusion lemma covers 3,544 sector
+states among 226,386 Catalan states at even widths through twelve. An
+arbitrary-phase control shows why the stronger statement matters:
+A_8^13 R_8=(1,1,1,3,0,2,0,0) has a five-cell wave suffix. Its isolated
+next packet-section visit is four sweeps away, but incoming contact
+occurs on the first sweep. Arbitrary packet phases can occur even though
+complete quiet excursions are excluded.
+
+Twelve proof and code sources are hashed in the result. Six new tests
+and twelve dependency tests pass. Reproduce with:
+
+```sh
+python -m unittest test_canonical_packet_guard test_packet_return_counter test_inert_cut_clocks
+python canonical_packet_guard_audit.py
+```
+
+All discovery and validation work must be counted; the scan is an
+applicability experiment, not a proposed fast membership test.
 
 The next construction would need to handle incoming interaction or find
 a different canonical reduction. Expanding the same quiet-suffix

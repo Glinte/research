@@ -60,6 +60,20 @@ intermediate phase's first-return condition. The packet closure problem
 is resolved on this promise; canonical coverage remains missing because
 these prefixes have color one. The general counting objective stays open.
 
+The [canonical coverage audit](canonical-packet-coverage.md) now tests
+using packet returns inside balanced suffixes. At even width, a local
+consequence of the alternating-sector theorem excludes every packet
+section. An arbitrary packet phase must receive incoming contact before
+its next section return. Odd-width canonical states can support complete
+quiet packet returns: one width-35 entrance admits three returns over
+48 sweeps with 24 terminal visits. Across complete canonical orbits at
+widths 6--35, 230 of 893 candidate returns are safe, covering 1,762 sweep
+positions. All guard and shorter-power work is charged, and every
+candidate is checked by independent full-state simulation. The literal
+prefix guard still costs one sweep per elapsed step. This closes the
+quiet-boundary transfer attempt as a main counting route; a continuation
+needs incoming interactions or a different canonical reduction.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one
