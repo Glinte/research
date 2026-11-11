@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [analytic-prefix follow-up](analytic-profiles.md) recognizes every
+phase of the known silent waves in O(n) coordinate work. Explicit words
+made from these waves and primitive silent three-cycles now admit exact
+periods, arbitrary powers and marker profiles in polynomial bit time,
+without a supplied decomposition. Their integration into the recursive
+counter passes 31 tests and the matched audit, but saves only 215 sweeps
+on the three hard codes while increasing selected work from 58.9 million
+to 62.3 million operations. Both width-69 counters remain capped. The
+next kernel search should target expensive subqueries actually present
+in those hard jobs; the known silent families do not resolve them.
+
 The [contact-product detour](contact-product-lattices.md) proves the integer
 contact conjecture for every erodible orbit whose occupancies remain at most
 four. Each cycle in the existing complete classification has a certified

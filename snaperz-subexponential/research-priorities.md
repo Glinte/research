@@ -16,7 +16,55 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current detour: contact products and a proved bounded-occupancy case
+## Current result: exact analytic prefix powers, without a canonical speedup
+
+The [analytic-profile construction](analytic-profiles.md) recognizes all
+phases of the cap-four silent waves in linear coordinate work. For each
+of three backgrounds, a unit difference gives at most two returning
+phase candidates; an interval of valid splice positions handles the
+outward phase without scanning all temporal phases. The known contact
+shape makes each block endpoint the first balanced cut of length at
+least three, so arbitrary concatenations of waves and primitive silent
+three-cycles can be parsed in O(n) coordinate work.
+
+The resulting recognized class has polynomial-bit-time exact periods,
+arbitrary powers and all initial marker profiles, from an explicit word
+without a supplied decomposition or phases. A recognized prefix can
+also be separated from an arbitrary suffix: its exact power is built
+directly and the remaining power query has smaller width. Full block
+markers are silent; a balanced first-cell marker loses one singleton
+at time one. These profiles use no expanded ordinary orbit. Tiny
+erodible tails of width at most five have separate exact table kernels.
+
+Six new tests and 31 with related suites pass. The audit repeats the
+baseline's complete small domains, both cut policies, 35 cold canonical
+attempts, three hard codes and three huge-power controls. All 33
+completed canonical counts and all three hard codes match references.
+Both width-69 runs still hit the record cap. Recognition is checked
+on 14,352 wave phases and all 6,917 Catalan states through width nine.
+A width-10,000 arbitrary-phase product with period 58,915,244,968 is
+powered at a 101-digit clock without literal sweeps, using the proved
+closed formulas; a smaller long control has independent factor replay.
+
+The matched hard codes save just 215 sweeps and 236 local gates. Their
+selected work rises from 58,906,834 to 62,260,912. There are no recognized
+silent-prefix matches in these three code workloads; the 92 analytic
+power answers and twelve code answers all concern the tiny tails.
+Failed recognition costs remain charged. Completed large canonical
+controls likewise show no counted-work improvement. Unlike the previous
+contact-trace replacement, this implementation changes the recursive
+schedule, but its matched cases do not cover the costly computations.
+
+Retain the all-phase recognizer and exact restricted power tool. Close
+this known-family integration as the current speedup attempt. Do not
+make miss-cache tuning, cap increases, or another unrelated family of
+fast paths the next step. First identify the expensive erasure/code and
+power requests that actually occur in the saved hard jobs, then seek a
+transformation of those requests with recognition and construction paid.
+The general contact conjecture and original counting objective remain
+open; this restricted nonerodible class does not redefine success.
+
+## Preceding detour: contact products and a proved bounded-occupancy case
 
 The [contact-product theorem](contact-product-lattices.md) gives an exact
 integer generating set for independent periodic factors of periods p,q,
