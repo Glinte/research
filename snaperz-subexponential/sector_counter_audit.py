@@ -39,7 +39,7 @@ def literal_controls(record):
             counts[phase] += 1
             deviations += 1
         rows.append({'width': n, 'aligned': counts[0], 'staggered': counts[1]})
-    padding = 0
+    padding = root_marker_free = 0
     for row in record['sources']:
         x = tuple(row['physical'])
         for n in (8, 10, 16, 40):
@@ -48,12 +48,17 @@ def literal_controls(record):
             actual = subtract(sweep_difference(model, padded), sweep_difference(model, (1,)*n))
             assert actual == row['vector']
             padding += 1
+            if n > 8:
+                root = (n,)+(0,)*(n-1)
+                assert root not in (padded, sweep(padded), (1,)*n, (2, 0)*(n//2))
+                root_marker_free += 1
     for n in range(8, 42, 2):
         foreign = (1, 3, 0, 2, 0, 0)+(1,)*(n-6)
         assert sector(foreign) == 0 and second_color(foreign) == second_color(sweep(foreign)) == 1
         assert second_color((n,)+(0,)*(n-1)) == 0
     return {'by_width': rows, 'integer_deviations_checked': deviations,
-            'physical_padded_edges': padding, 'foreign_color_controls': 17,
+            'physical_padded_edges': padding, 'root_marker_free_paddings': root_marker_free,
+            'foreign_color_controls': 17,
             'canonical_orbit_sweeps': 0}
 
 

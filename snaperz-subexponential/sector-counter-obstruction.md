@@ -146,6 +146,24 @@ Thus the required off-root clock residual J<1 is impossible, regardless
 of the clock architecture. Outside the sector domain the score may have
 arbitrary behavior; this single foreign cycle already suffices.
 
+### A separate root marker does not repair the score
+
+For even n>=10, the same conclusion holds after adding an arbitrary
+multiple beta of the exact root indicator to the additive score.
+Every source has width at most eight, so its padding to n has a nonempty
+all-one suffix. Neither endpoint of the padded source edge is the root:
+the input belongs to S_0, and its image in (1) has positive mass in both
+the prefix and suffix. Neither O_n nor V_n is the root at these widths.
+The marker is therefore zero on every edge used to derive H.
+
+The additive part must still annihilate H, so it is constant on each
+sector. The marker-free edge O_n -> V_n equates the two constants.
+Full score invariance and root normalization give value one at O_n,
+which lies on the root cycle. Thus the additive part is one everywhere
+in the sector domain, including at the root. Root normalization then
+forces beta=0. This excludes the additive counter score plus an
+independent root marker for every clock at all even n>=10.
+
 The same collapse leaves every sector state in a root-value filter based
 on these individually conserved counters. For example the aligned-sector
 root compositions U_j=(1,2j-1,0^(2j-2)) give 2^(n/2-1) distinct accepted
@@ -168,3 +186,23 @@ The source construction examines the 1,578 Catalan states of widths
 for each source plus four reference sweeps. These are finite proof
 inputs, not a constructor that traverses a requested canonical orbit.
 No subexponential pulse counter follows from this obstruction.
+
+The [saved audit](results/sector-counter-obstruction.json) retains the
+complete physical lattice and grammar certificates, as well as an
+independently checked sweep-output graph for the sector automaton. It
+checks 3,544 literal sector deviations through width twelve and 284
+padded physical comparisons. Of the latter, 213 occur above width eight
+and also check that the root marker vanishes at every required endpoint.
+Symbolic padding identities are replayed at widths 10^6 and 10^50 without
+expanding those words. Seventeen conserved-color checks validate the
+foreign-cycle witness family.
+
+```sh
+python sector_counter_audit.py
+python -m unittest test_sector_counter_obstruction test_uniform_dfa_invariants test_root_family_transfer test_canonical_anchor_filters test_joint_sector_filters test_erodible_block_filters test_balanced_block_filters test_fixed_width_reversible test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
+```
+
+All 107 related tests pass. The tests include 5,041 further comparisons
+with arbitrary aligned-sector tails, fixed-width integer annihilators,
+composite modular counters, the separate-root-marker extension,
+inconclusive nonunit basis construction, and forged certificates.

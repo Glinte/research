@@ -122,6 +122,25 @@ class SectorCounterTests(unittest.TestCase):
             self.assertEqual(second_color(sweep(x)), 1)
             self.assertEqual(second_color((n,)+(0,)*(n-1)), 0)
 
+    def test_separate_root_marker_cannot_restore_score_freedom(self):
+        model = self.automaton
+        for n in (10, 16):
+            root = (n,)+(0,)*(n-1)
+            for row in self.record['sources']:
+                x = tuple(row['physical'])+(1,)*(n-len(row['physical']))
+                self.assertNotEqual(x, root)
+                self.assertNotEqual(sweep(x), root)
+            predecessor = (1, n-1)+(0,)*(n-2)
+            self.assertEqual(sweep(predecessor), root)
+            rows = [row['vector']+[0] for row in self.record['basis']]
+            rows += [sweep_difference(model, (1,)*n)+[0], sweep_difference(model, predecessor)+[-1]]
+            result = unit_basis(rows)
+            self.assertEqual(result['status'], 'complete')
+            verify_basis(rows, result['basis'])
+            kernel = list(integer_annihilators(result['basis'], 2*model.size+1))
+            self.assertEqual(len(kernel), 33)
+            self.assertTrue(all(vector[-1] == 0 for vector in kernel))
+
     def test_nonunit_lattices_and_incomplete_source_sets_are_inconclusive(self):
         result = unit_basis([[2, 0], [0, 1]])
         self.assertEqual(result['status'], 'inconclusive')
