@@ -1,0 +1,281 @@
+{
+  "scope": "Necessary real monomial-model dimensions for an exact recurring rational marker; not a counting algorithm.",
+  "canonical_period_source": {
+    "path": "results/rational-readout-obstruction.json",
+    "sha256": "32c987e37acad2adfb18b25bd47c37389e7f3be76d4a39af669ab9ab40587ef3",
+    "verified_source_files": 6,
+    "earlier_paid_snaperz_sweeps": 1037881,
+    "earlier_paid_snaperz_gates": 44439406
+  },
+  "new_snaperz_sweeps": 0,
+  "canonical_supplied_period_controls": [
+    {
+      "width": 16,
+      "supplied_period": 466,
+      "constraints": {
+        "period": 466,
+        "factorization": {
+          "2": 1,
+          "233": 1
+        },
+        "positive_dimension_floor": 232,
+        "signed_dimension_floor": 29,
+        "odd_prime_order_certificates": [
+          {
+            "base": 2,
+            "modulus": 233,
+            "order": 29,
+            "order_factorization": {
+              "29": 1
+            },
+            "power_at_order": 1,
+            "proper_prime_divisor_powers": {
+              "29": 2
+            }
+          }
+        ],
+        "scope": "necessary dimensions for a recurring marker, not a constructor; no bound on decoder degree"
+      }
+    },
+    {
+      "width": 21,
+      "supplied_period": 1874,
+      "constraints": {
+        "period": 1874,
+        "factorization": {
+          "2": 1,
+          "937": 1
+        },
+        "positive_dimension_floor": 936,
+        "signed_dimension_floor": 117,
+        "odd_prime_order_certificates": [
+          {
+            "base": 2,
+            "modulus": 937,
+            "order": 117,
+            "order_factorization": {
+              "3": 2,
+              "13": 1
+            },
+            "power_at_order": 1,
+            "proper_prime_divisor_powers": {
+              "3": 322,
+              "13": 512
+            }
+          }
+        ],
+        "scope": "necessary dimensions for a recurring marker, not a constructor; no bound on decoder degree"
+      }
+    },
+    {
+      "width": 31,
+      "supplied_period": 115318,
+      "constraints": {
+        "period": 115318,
+        "factorization": {
+          "2": 1,
+          "7": 1,
+          "8237": 1
+        },
+        "positive_dimension_floor": 8236,
+        "signed_dimension_floor": 8236,
+        "odd_prime_order_certificates": [
+          {
+            "base": 2,
+            "modulus": 7,
+            "order": 3,
+            "order_factorization": {
+              "3": 1
+            },
+            "power_at_order": 1,
+            "proper_prime_divisor_powers": {
+              "3": 2
+            }
+          },
+          {
+            "base": 2,
+            "modulus": 8237,
+            "order": 8236,
+            "order_factorization": {
+              "2": 2,
+              "29": 1,
+              "71": 1
+            },
+            "power_at_order": 1,
+            "proper_prime_divisor_powers": {
+              "2": 8236,
+              "29": 751,
+              "71": 7890
+            }
+          }
+        ],
+        "scope": "necessary dimensions for a recurring marker, not a constructor; no bound on decoder degree"
+      }
+    },
+    {
+      "width": 35,
+      "supplied_period": 201661,
+      "constraints": {
+        "period": 201661,
+        "factorization": {
+          "201661": 1
+        },
+        "positive_dimension_floor": 201660,
+        "signed_dimension_floor": 201660,
+        "odd_prime_order_certificates": [
+          {
+            "base": 2,
+            "modulus": 201661,
+            "order": 201660,
+            "order_factorization": {
+              "2": 2,
+              "3": 1,
+              "5": 1,
+              "3361": 1
+            },
+            "power_at_order": 1,
+            "proper_prime_divisor_powers": {
+              "2": 201660,
+              "3": 109300,
+              "5": 52411,
+              "3361": 22452
+            }
+          }
+        ],
+        "scope": "necessary dimensions for a recurring marker, not a constructor; no bound on decoder degree"
+      }
+    },
+    {
+      "width": 50,
+      "supplied_period": 439822,
+      "constraints": {
+        "period": 439822,
+        "factorization": {
+          "2": 1,
+          "219911": 1
+        },
+        "positive_dimension_floor": 219910,
+        "signed_dimension_floor": 109955,
+        "odd_prime_order_certificates": [
+          {
+            "base": 2,
+            "modulus": 219911,
+            "order": 109955,
+            "order_factorization": {
+              "5": 1,
+              "21991": 1
+            },
+            "power_at_order": 1,
+            "proper_prime_divisor_powers": {
+              "5": 153695,
+              "21991": 32
+            }
+          }
+        ],
+        "scope": "necessary dimensions for a recurring marker, not a constructor; no bound on decoder degree"
+      }
+    }
+  ],
+  "sharp_positive_controls": [
+    {
+      "prime": 3,
+      "dimension": 2,
+      "literal_steps": 6,
+      "nonzero_integer_power_evaluations": 18,
+      "largest_coordinate_numerator_or_denominator_bits": 65,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "latent_orbit": "infinite by the symbolic formula; literal finite prefixes checked"
+    },
+    {
+      "prime": 5,
+      "dimension": 4,
+      "literal_steps": 10,
+      "nonzero_integer_power_evaluations": 70,
+      "largest_coordinate_numerator_or_denominator_bits": 1025,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "latent_orbit": "infinite by the symbolic formula; literal finite prefixes checked"
+    },
+    {
+      "prime": 7,
+      "dimension": 6,
+      "literal_steps": 14,
+      "nonzero_integer_power_evaluations": 154,
+      "largest_coordinate_numerator_or_denominator_bits": 16385,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "latent_orbit": "infinite by the symbolic formula; literal finite prefixes checked"
+    }
+  ],
+  "signed_controls": [
+    {
+      "period": 7,
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "constants": [
+        1,
+        1,
+        1
+      ],
+      "initial": [
+        -1,
+        1,
+        1
+      ],
+      "dimension": 3,
+      "literal_steps": 21,
+      "decoder_polynomial_degree": 3
+    },
+    {
+      "period": 4,
+      "matrix": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "constants": [
+        1,
+        -1
+      ],
+      "initial": [
+        1,
+        1
+      ],
+      "dimension": 2,
+      "literal_steps": 12,
+      "decoder_polynomial_degree": 2
+    }
+  ],
+  "new_literal_monomial_steps": 63,
+  "source_sha256": {
+    "monomial_readout_bounds.py": "3b5fdd86047ba73a9c7647516eb19c9864b340a35215401b9b56989aa3d80327",
+    "monomial_readout_audit.py": "823b299428faf73f535e70f9978d91f89649c097445d270e6279fe18009340e6",
+    "test_monomial_readout_bounds.py": "cba683b9437ada569065146d16e1c6215c5281226b8c3534bd85fa3b6de2dee9",
+    "monomial-readout-obstruction.md": "4f3799bbb811b6963528e74c545a4c5fd5fc580473df8fde823d1420a2431f25",
+    "rational_readout_bounds.py": "c413740193a2bfd61e58b437b2e3ab2dc1240a8d68c8968f902dc0834fd03246",
+    "rational-readout-obstruction.md": "b319a673c90456848a094a45aceb65f4888a434c5f9e76054d4029966062d31b",
+    "linear_orbit_obstruction.py": "8e9fca40eb038a6d9cd18a6e0fe57d456942176dacc54133245f2f0c4fef428b",
+    "results/rational-readout-obstruction.json": "32c987e37acad2adfb18b25bd47c37389e7f3be76d4a39af669ab9ab40587ef3"
+  }
+}

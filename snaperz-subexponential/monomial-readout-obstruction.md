@@ -251,6 +251,14 @@ certifies every multiplicative order used in the table. These checks
 support the implementation and sharpness examples; the all-dimensional
 claims follow from the proof above.
 
+Run `python -m unittest test_monomial_readout_bounds
+test_rational_readout_bounds test_linear_orbit_obstruction` from this
+directory for the 26 related tests. Run `python monomial_readout_audit.py`
+to regenerate [the audit artifact](results/monomial-readout-obstruction.json).
+It records 63 literal monomial steps, zero new Snaperz sweeps, and eight
+source hashes. The reused canonical audit paid 1,037,881 sweeps and
+44,439,406 local gates; those costs remain explicit.
+
 Close this monomial-model attempt rather than enlarging the control
 catalogue. A construction with additions in its update or a genuinely
 finite-time clock interface remains outside the result. Neither has yet

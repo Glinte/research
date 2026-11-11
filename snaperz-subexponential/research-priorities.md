@@ -201,6 +201,33 @@ clocks nonliterally, supply an independently useful stronger promise, or
 change the construction. Neither this reduction nor the previous recurrent
 embedding proves a general asymptotic impossibility.
 
+The [monomial-model result](monomial-readout-obstruction.md) now covers
+nonlinear products, quotients, and fixed integer powers, with arbitrary
+nonzero real latent coordinates/constants and unrestricted rational
+readouts. A recurring period in a positive model must divide the torsion
+order of the exponent matrix's multiplicative eigenvalue group. This
+inherits the d>=q-1 prime bound without an affine dimension penalty.
+For signed models an affine binary sign orbit contributes another clock;
+the valid odd-prime bound is d>=ord_q(2). A three-dimensional seven-cycle
+refutes extending the positive bound to signs. Both bounds are independent
+of decoder degree and allow an infinite latent orbit.
+
+The uniform signed envelope is p<=2^(7d+4). This excludes fixed d across
+all widths and makes d=o(n) imply a subexponential physical period; it
+does not exclude arbitrary subexponential dimension or prove exponential
+period growth. The proof uses S-unit finiteness and Skolem--Mahler--Lech
+only as existence results, not as effective clock solvers. Its precise
+scope is a recurring rational marker for all sufficiently late times.
+It does not address the preceding finite-time root-basin bit oracle.
+
+Close the monomial branch here. The arithmetic audit reuses verified
+canonical periods and charges 63 new literal steps only to supplied
+monomial controls; it discovers no period. Any next embedding proposal
+needs a substantially different update, such as one involving addition,
+or a finite-time interface with an actual nonliteral evaluator. Refining
+the torsion envelope or extending the control catalogue is not the next
+research task.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

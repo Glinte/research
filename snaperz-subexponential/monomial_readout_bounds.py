@@ -47,6 +47,7 @@ def monomial_step(state, matrix, constants=None):
 
 def positive_marker(state):
     """Quadratic rational marker for the positive cyclotomic control."""
+    state = tuple(Fraction(z) for z in state)
     if len(state) < 2:
         raise ValueError('at least two coordinates required')
     denominator = sum((z - 1) ** 2 for z in state)

@@ -73,6 +73,7 @@ class MonomialReadoutTests(unittest.TestCase):
         self.assertEqual(monomial_step((2,), ((-1,),)), (Fraction(1, 2),))
 
     def test_marker_on_control_directions_at_varied_magnitudes(self):
+        self.assertEqual(positive_marker((3, 2)), Fraction(2, 5))
         for d in range(2, 6):
             for magnitude in (Fraction(2), Fraction(1, 13), Fraction(19, 7)):
                 for active in range(d):

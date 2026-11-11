@@ -111,6 +111,22 @@ convergence alone as a proposed simplification; a nonliteral clock
 constructor is still required, and convergence from every canonical
 phase is not claimed.
 
+The [monomial-model theorem](monomial-readout-obstruction.md) extends the
+algebraic representation bound to nonlinear updates made of products,
+quotients, and fixed integer powers. Initial coordinates and constants
+may be arbitrary nonzero reals, and the rational decoder has no degree
+bound. Positive models still need d>=q-1 for every prime q dividing p_n.
+Signs can carry an extra binary clock, giving the weaker but necessary
+d>=ord_q(2) for odd primes; an explicit seven-cycle in three coordinates
+shows why that distinction is essential. Even signed models at width 35
+need at least 201,660 coordinates. All admitted periods satisfy
+p_n<=2^(7d+4), so d=o(n) already forces subexponential direct simulation.
+This does not settle all subexponential-dimensional models or finite-time
+clock queries. Twenty-six related tests, exact sharp controls, and an
+[audit](results/monomial-readout-obstruction.json) reusing previously paid
+canonical periods support the result. Close this pure monomial attempt;
+updates involving addition and finite-time clock constructions remain open.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.
