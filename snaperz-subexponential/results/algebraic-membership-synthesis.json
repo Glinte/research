@@ -1,0 +1,3418 @@
+{
+  "theorem": "Given a real weighted canonical indicator of dimension <=d, existential-real synthesis and both exact counts cost exp(O(d^2 log(n+d+1))) poly(n); the required representation bound remains unproved",
+  "signed_rational_controls": [
+    {
+      "width": 1,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 18,
+        "dp_layers": 12,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 6,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 44,
+        "dp_layers": 24,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 20,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 88,
+        "dp_layers": 36,
+        "peak_dp_entries": 5,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 66,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 150,
+        "dp_layers": 48,
+        "peak_dp_entries": 6,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 232,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 18,
+        "dp_layers": 12,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 6,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 44,
+        "dp_layers": 24,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 20,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 88,
+        "dp_layers": 36,
+        "peak_dp_entries": 5,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 66,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 1,
+      "values": {
+        "cardinality": 0,
+        "terminal_one_count": 0,
+        "booleanity": 0,
+        "invariance": 0,
+        "root_equation": -1,
+        "sweep_correlation": 0,
+        "moments": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 150,
+        "dp_layers": 48,
+        "peak_dp_entries": 6,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 232,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 1,
+      "values": {
+        "cardinality": {
+          "numerator": -1,
+          "denominator": 4
+        },
+        "terminal_one_count": {
+          "numerator": -1,
+          "denominator": 4
+        },
+        "booleanity": {
+          "numerator": 25,
+          "denominator": 256
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -5,
+          "denominator": 4
+        },
+        "sweep_correlation": {
+          "numerator": 1,
+          "denominator": 16
+        },
+        "moments": [
+          {
+            "numerator": -1,
+            "denominator": 4
+          },
+          {
+            "numerator": 1,
+            "denominator": 16
+          },
+          {
+            "numerator": -1,
+            "denominator": 64
+          },
+          {
+            "numerator": 1,
+            "denominator": 256
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 18,
+        "dp_layers": 12,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 6,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 1,
+      "values": {
+        "cardinality": {
+          "numerator": -1,
+          "denominator": 4
+        },
+        "terminal_one_count": {
+          "numerator": -1,
+          "denominator": 8
+        },
+        "booleanity": {
+          "numerator": 81,
+          "denominator": 2048
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -9,
+          "denominator": 8
+        },
+        "sweep_correlation": {
+          "numerator": 1,
+          "denominator": 32
+        },
+        "moments": [
+          {
+            "numerator": -1,
+            "denominator": 4
+          },
+          {
+            "numerator": 1,
+            "denominator": 32
+          },
+          {
+            "numerator": -1,
+            "denominator": 256
+          },
+          {
+            "numerator": 1,
+            "denominator": 2048
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 44,
+        "dp_layers": 24,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 20,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 1,
+      "values": {
+        "cardinality": {
+          "numerator": -5,
+          "denominator": 16
+        },
+        "terminal_one_count": {
+          "numerator": -1,
+          "denominator": 8
+        },
+        "booleanity": {
+          "numerator": 1445,
+          "denominator": 65536
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -17,
+          "denominator": 16
+        },
+        "sweep_correlation": {
+          "numerator": 5,
+          "denominator": 256
+        },
+        "moments": [
+          {
+            "numerator": -5,
+            "denominator": 16
+          },
+          {
+            "numerator": 5,
+            "denominator": 256
+          },
+          {
+            "numerator": -5,
+            "denominator": 4096
+          },
+          {
+            "numerator": 5,
+            "denominator": 65536
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 88,
+        "dp_layers": 36,
+        "peak_dp_entries": 5,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 66,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 1,
+      "values": {
+        "cardinality": {
+          "numerator": -7,
+          "denominator": 16
+        },
+        "terminal_one_count": {
+          "numerator": -5,
+          "denominator": 32
+        },
+        "booleanity": {
+          "numerator": 7623,
+          "denominator": 524288
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -33,
+          "denominator": 32
+        },
+        "sweep_correlation": {
+          "numerator": 7,
+          "denominator": 512
+        },
+        "moments": [
+          {
+            "numerator": -7,
+            "denominator": 16
+          },
+          {
+            "numerator": 7,
+            "denominator": 512
+          },
+          {
+            "numerator": -7,
+            "denominator": 16384
+          },
+          {
+            "numerator": 7,
+            "denominator": 524288
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 150,
+        "dp_layers": 48,
+        "peak_dp_entries": 6,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 232,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": 1,
+          "denominator": 16
+        },
+        "terminal_one_count": {
+          "numerator": 1,
+          "denominator": 16
+        },
+        "booleanity": {
+          "numerator": 225,
+          "denominator": 65536
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -15,
+          "denominator": 16
+        },
+        "sweep_correlation": {
+          "numerator": 1,
+          "denominator": 256
+        },
+        "moments": [
+          {
+            "numerator": 1,
+            "denominator": 16
+          },
+          {
+            "numerator": 1,
+            "denominator": 256
+          },
+          {
+            "numerator": 1,
+            "denominator": 4096
+          },
+          {
+            "numerator": 1,
+            "denominator": 65536
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 92,
+        "dp_layers": 12,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 18,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": 1,
+          "denominator": 16
+        },
+        "terminal_one_count": {
+          "numerator": 1,
+          "denominator": 32
+        },
+        "booleanity": {
+          "numerator": 961,
+          "denominator": 524288
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -31,
+          "denominator": 32
+        },
+        "sweep_correlation": {
+          "numerator": 1,
+          "denominator": 512
+        },
+        "moments": [
+          {
+            "numerator": 1,
+            "denominator": 16
+          },
+          {
+            "numerator": 1,
+            "denominator": 512
+          },
+          {
+            "numerator": 1,
+            "denominator": 16384
+          },
+          {
+            "numerator": 1,
+            "denominator": 524288
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 234,
+        "dp_layers": 24,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 50,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": 5,
+          "denominator": 256
+        },
+        "terminal_one_count": {
+          "numerator": 1,
+          "denominator": 128
+        },
+        "booleanity": {
+          "numerator": 325125,
+          "denominator": 4294967296
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -255,
+          "denominator": 256
+        },
+        "sweep_correlation": {
+          "numerator": 5,
+          "denominator": 65536
+        },
+        "moments": [
+          {
+            "numerator": 5,
+            "denominator": 256
+          },
+          {
+            "numerator": 5,
+            "denominator": 65536
+          },
+          {
+            "numerator": 5,
+            "denominator": 16777216
+          },
+          {
+            "numerator": 5,
+            "denominator": 4294967296
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 1110,
+        "dp_layers": 36,
+        "peak_dp_entries": 17,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 184,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": -7,
+          "denominator": 512
+        },
+        "terminal_one_count": {
+          "numerator": -5,
+          "denominator": 1024
+        },
+        "booleanity": {
+          "numerator": 7354375,
+          "denominator": 549755813888
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -1025,
+          "denominator": 1024
+        },
+        "sweep_correlation": {
+          "numerator": 7,
+          "denominator": 524288
+        },
+        "moments": [
+          {
+            "numerator": -7,
+            "denominator": 512
+          },
+          {
+            "numerator": 7,
+            "denominator": 524288
+          },
+          {
+            "numerator": -7,
+            "denominator": 536870912
+          },
+          {
+            "numerator": 7,
+            "denominator": 549755813888
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 2084,
+        "dp_layers": 48,
+        "peak_dp_entries": 18,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 616,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": 7,
+          "denominator": 16
+        },
+        "terminal_one_count": {
+          "numerator": 7,
+          "denominator": 16
+        },
+        "booleanity": {
+          "numerator": 3969,
+          "denominator": 65536
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -9,
+          "denominator": 16
+        },
+        "sweep_correlation": {
+          "numerator": 49,
+          "denominator": 256
+        },
+        "moments": [
+          {
+            "numerator": 7,
+            "denominator": 16
+          },
+          {
+            "numerator": 49,
+            "denominator": 256
+          },
+          {
+            "numerator": 343,
+            "denominator": 4096
+          },
+          {
+            "numerator": 2401,
+            "denominator": 65536
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 736,
+        "dp_layers": 12,
+        "peak_dp_entries": 16,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 24,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": -31,
+          "denominator": 64
+        },
+        "terminal_one_count": {
+          "numerator": -19,
+          "denominator": 64
+        },
+        "booleanity": {
+          "numerator": 3318673,
+          "denominator": 16777216
+        },
+        "invariance": {
+          "numerator": 49,
+          "denominator": 2048
+        },
+        "root_equation": {
+          "numerator": -19,
+          "denominator": 16
+        },
+        "sweep_correlation": {
+          "numerator": 57,
+          "denominator": 512
+        },
+        "moments": [
+          {
+            "numerator": -31,
+            "denominator": 64
+          },
+          {
+            "numerator": 505,
+            "denominator": 4096
+          },
+          {
+            "numerator": -8587,
+            "denominator": 262144
+          },
+          {
+            "numerator": 151057,
+            "denominator": 16777216
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 2176,
+        "dp_layers": 24,
+        "peak_dp_entries": 32,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 80,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": 289,
+          "denominator": 256
+        },
+        "terminal_one_count": {
+          "numerator": 127,
+          "denominator": 256
+        },
+        "booleanity": {
+          "numerator": 655762833,
+          "denominator": 4294967296
+        },
+        "invariance": {
+          "numerator": 685,
+          "denominator": 32768
+        },
+        "root_equation": {
+          "numerator": -95,
+          "denominator": 128
+        },
+        "sweep_correlation": {
+          "numerator": 4107,
+          "denominator": 16384
+        },
+        "moments": [
+          {
+            "numerator": 289,
+            "denominator": 256
+          },
+          {
+            "numerator": 17113,
+            "denominator": 65536
+          },
+          {
+            "numerator": 1033525,
+            "denominator": 16777216
+          },
+          {
+            "numerator": 63410065,
+            "denominator": 4294967296
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 4392,
+        "dp_layers": 36,
+        "peak_dp_entries": 32,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 264,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": -1957,
+          "denominator": 1024
+        },
+        "terminal_one_count": {
+          "numerator": -829,
+          "denominator": 1024
+        },
+        "booleanity": {
+          "numerator": 422582358961,
+          "denominator": 1099511627776
+        },
+        "invariance": {
+          "numerator": 41227,
+          "denominator": 524288
+        },
+        "root_equation": {
+          "numerator": -137,
+          "denominator": 128
+        },
+        "sweep_correlation": {
+          "numerator": 129249,
+          "denominator": 524288
+        },
+        "moments": [
+          {
+            "numerator": -1957,
+            "denominator": 1024
+          },
+          {
+            "numerator": 299725,
+            "denominator": 1048576
+          },
+          {
+            "numerator": -48830455,
+            "denominator": 1073741824
+          },
+          {
+            "numerator": 8293145521,
+            "denominator": 1099511627776
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 7392,
+        "dp_layers": 48,
+        "peak_dp_entries": 48,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 928,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": -1,
+          "denominator": 8
+        },
+        "terminal_one_count": {
+          "numerator": -1,
+          "denominator": 8
+        },
+        "booleanity": {
+          "numerator": 81,
+          "denominator": 4096
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -9,
+          "denominator": 8
+        },
+        "sweep_correlation": {
+          "numerator": 1,
+          "denominator": 64
+        },
+        "moments": [
+          {
+            "numerator": -1,
+            "denominator": 8
+          },
+          {
+            "numerator": 1,
+            "denominator": 64
+          },
+          {
+            "numerator": -1,
+            "denominator": 512
+          },
+          {
+            "numerator": 1,
+            "denominator": 4096
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 410,
+        "dp_layers": 12,
+        "peak_dp_entries": 16,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 24,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": 1,
+          "denominator": 32
+        },
+        "terminal_one_count": 0,
+        "booleanity": {
+          "numerator": 961,
+          "denominator": 1048576
+        },
+        "invariance": {
+          "numerator": 1,
+          "denominator": 512
+        },
+        "root_equation": {
+          "numerator": -31,
+          "denominator": 32
+        },
+        "sweep_correlation": 0,
+        "moments": [
+          {
+            "numerator": 1,
+            "denominator": 32
+          },
+          {
+            "numerator": 1,
+            "denominator": 1024
+          },
+          {
+            "numerator": 1,
+            "denominator": 32768
+          },
+          {
+            "numerator": 1,
+            "denominator": 1048576
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 1514,
+        "dp_layers": 24,
+        "peak_dp_entries": 17,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 70,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": 1,
+          "denominator": 64
+        },
+        "terminal_one_count": 0,
+        "booleanity": {
+          "numerator": 16129,
+          "denominator": 134217728
+        },
+        "invariance": {
+          "numerator": 1,
+          "denominator": 8192
+        },
+        "root_equation": {
+          "numerator": -127,
+          "denominator": 128
+        },
+        "sweep_correlation": {
+          "numerator": 1,
+          "denominator": 16384
+        },
+        "moments": [
+          {
+            "numerator": 1,
+            "denominator": 64
+          },
+          {
+            "numerator": 1,
+            "denominator": 8192
+          },
+          {
+            "numerator": 1,
+            "denominator": 1048576
+          },
+          {
+            "numerator": 1,
+            "denominator": 134217728
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 3338,
+        "dp_layers": 36,
+        "peak_dp_entries": 32,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 210,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "numerator": -3,
+          "denominator": 512
+        },
+        "terminal_one_count": 0,
+        "booleanity": {
+          "numerator": 789507,
+          "denominator": 68719476736
+        },
+        "invariance": {
+          "numerator": 3,
+          "denominator": 131072
+        },
+        "root_equation": {
+          "numerator": -513,
+          "denominator": 512
+        },
+        "sweep_correlation": 0,
+        "moments": [
+          {
+            "numerator": -3,
+            "denominator": 512
+          },
+          {
+            "numerator": 3,
+            "denominator": 262144
+          },
+          {
+            "numerator": -3,
+            "denominator": 134217728
+          },
+          {
+            "numerator": 3,
+            "denominator": 68719476736
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 5896,
+        "dp_layers": 48,
+        "peak_dp_entries": 33,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 644,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": 41,
+          "denominator": 16
+        },
+        "terminal_one_count": {
+          "numerator": 41,
+          "denominator": 16
+        },
+        "booleanity": {
+          "numerator": 1050625,
+          "denominator": 65536
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": 25,
+          "denominator": 16
+        },
+        "sweep_correlation": {
+          "numerator": 1681,
+          "denominator": 256
+        },
+        "moments": [
+          {
+            "numerator": 41,
+            "denominator": 16
+          },
+          {
+            "numerator": 1681,
+            "denominator": 256
+          },
+          {
+            "numerator": 68921,
+            "denominator": 4096
+          },
+          {
+            "numerator": 2825761,
+            "denominator": 65536
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 14952,
+        "dp_layers": 12,
+        "peak_dp_entries": 81,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 54,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": 121,
+          "denominator": 16
+        },
+        "terminal_one_count": {
+          "numerator": 125,
+          "denominator": 32
+        },
+        "booleanity": {
+          "numerator": 117021825,
+          "denominator": 524288
+        },
+        "invariance": {
+          "numerator": 1,
+          "denominator": 8
+        },
+        "root_equation": {
+          "numerator": 85,
+          "denominator": 32
+        },
+        "sweep_correlation": {
+          "numerator": 14625,
+          "denominator": 512
+        },
+        "moments": [
+          {
+            "numerator": 121,
+            "denominator": 16
+          },
+          {
+            "numerator": 14657,
+            "denominator": 512
+          },
+          {
+            "numerator": 1777369,
+            "denominator": 16384
+          },
+          {
+            "numerator": 215764673,
+            "denominator": 524288
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 44904,
+        "dp_layers": 24,
+        "peak_dp_entries": 162,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 180,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": 1617,
+          "denominator": 64
+        },
+        "terminal_one_count": {
+          "numerator": 2919,
+          "denominator": 256
+        },
+        "booleanity": {
+          "numerator": 5555808470385,
+          "denominator": 2147483648
+        },
+        "invariance": {
+          "numerator": 164169,
+          "denominator": 16384
+        },
+        "root_equation": {
+          "numerator": 143,
+          "denominator": 64
+        },
+        "sweep_correlation": {
+          "numerator": 521181,
+          "denominator": 4096
+        },
+        "moments": [
+          {
+            "numerator": 1617,
+            "denominator": 64
+          },
+          {
+            "numerator": 4333617,
+            "denominator": 32768
+          },
+          {
+            "numerator": 186031863,
+            "denominator": 262144
+          },
+          {
+            "numerator": 8319746590065,
+            "denominator": 2147483648
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 90120,
+        "dp_layers": 36,
+        "peak_dp_entries": 162,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 594,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": 5629,
+          "denominator": 64
+        },
+        "terminal_one_count": {
+          "numerator": 9561,
+          "denominator": 256
+        },
+        "booleanity": {
+          "numerator": 3909524583503825,
+          "denominator": 137438953472
+        },
+        "invariance": {
+          "numerator": 11632347,
+          "denominator": 131072
+        },
+        "root_equation": {
+          "numerator": 335,
+          "denominator": 1024
+        },
+        "sweep_correlation": {
+          "numerator": 152672433,
+          "denominator": 262144
+        },
+        "moments": [
+          {
+            "numerator": 5629,
+            "denominator": 64
+          },
+          {
+            "numerator": 41076195,
+            "denominator": 65536
+          },
+          {
+            "numerator": 318779395735,
+            "denominator": 67108864
+          },
+          {
+            "numerator": 5129101963937745,
+            "denominator": 137438953472
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 150672,
+        "dp_layers": 48,
+        "peak_dp_entries": 243,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 2088,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": -9,
+          "denominator": 8
+        },
+        "terminal_one_count": {
+          "numerator": -9,
+          "denominator": 8
+        },
+        "booleanity": {
+          "numerator": 23409,
+          "denominator": 4096
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -17,
+          "denominator": 8
+        },
+        "sweep_correlation": {
+          "numerator": 81,
+          "denominator": 64
+        },
+        "moments": [
+          {
+            "numerator": -9,
+            "denominator": 8
+          },
+          {
+            "numerator": 81,
+            "denominator": 64
+          },
+          {
+            "numerator": -729,
+            "denominator": 512
+          },
+          {
+            "numerator": 6561,
+            "denominator": 4096
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 7614,
+        "dp_layers": 12,
+        "peak_dp_entries": 81,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 54,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 3,
+      "values": {
+        "cardinality": 2,
+        "terminal_one_count": {
+          "numerator": 79,
+          "denominator": 32
+        },
+        "booleanity": {
+          "numerator": 7141697,
+          "denominator": 524288
+        },
+        "invariance": {
+          "numerator": 2209,
+          "denominator": 128
+        },
+        "root_equation": {
+          "numerator": -47,
+          "denominator": 32
+        },
+        "sweep_correlation": {
+          "numerator": -1185,
+          "denominator": 512
+        },
+        "moments": [
+          2,
+          {
+            "numerator": 3233,
+            "denominator": 512
+          },
+          {
+            "numerator": 7651,
+            "denominator": 512
+          },
+          {
+            "numerator": 19500353,
+            "denominator": 524288
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 37455,
+        "dp_layers": 24,
+        "peak_dp_entries": 162,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 180,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": -479,
+          "denominator": 64
+        },
+        "terminal_one_count": {
+          "numerator": -59,
+          "denominator": 16
+        },
+        "booleanity": {
+          "numerator": 15860163667,
+          "denominator": 16777216
+        },
+        "invariance": {
+          "numerator": 138199,
+          "denominator": 2048
+        },
+        "root_equation": {
+          "numerator": -11,
+          "denominator": 4
+        },
+        "sweep_correlation": {
+          "numerator": -1471,
+          "denominator": 1024
+        },
+        "moments": [
+          {
+            "numerator": -479,
+            "denominator": 64
+          },
+          {
+            "numerator": 132315,
+            "denominator": 4096
+          },
+          {
+            "numerator": -34610651,
+            "denominator": 262144
+          },
+          {
+            "numerator": 10888038099,
+            "denominator": 16777216
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 82563,
+        "dp_layers": 36,
+        "peak_dp_entries": 162,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 594,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": 10445,
+          "denominator": 512
+        },
+        "terminal_one_count": {
+          "numerator": 8995,
+          "denominator": 512
+        },
+        "booleanity": {
+          "numerator": 1084801818062793,
+          "denominator": 68719476736
+        },
+        "invariance": {
+          "numerator": 57534733,
+          "denominator": 131072
+        },
+        "root_equation": {
+          "numerator": -503,
+          "denominator": 128
+        },
+        "sweep_correlation": {
+          "numerator": -212025,
+          "denominator": 32768
+        },
+        "moments": [
+          {
+            "numerator": 10445,
+            "denominator": 512
+          },
+          {
+            "numerator": 55838533,
+            "denominator": 262144
+          },
+          {
+            "numerator": 232059585995,
+            "denominator": 134217728
+          },
+          {
+            "numerator": 1307793097726921,
+            "denominator": 68719476736
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 142998,
+        "dp_layers": 48,
+        "peak_dp_entries": 243,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 2088,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": -1,
+          "denominator": 8
+        },
+        "terminal_one_count": {
+          "numerator": -1,
+          "denominator": 8
+        },
+        "booleanity": {
+          "numerator": 81,
+          "denominator": 4096
+        },
+        "invariance": 0,
+        "root_equation": {
+          "numerator": -9,
+          "denominator": 8
+        },
+        "sweep_correlation": {
+          "numerator": 1,
+          "denominator": 64
+        },
+        "moments": [
+          {
+            "numerator": -1,
+            "denominator": 8
+          },
+          {
+            "numerator": 1,
+            "denominator": 64
+          },
+          {
+            "numerator": -1,
+            "denominator": 512
+          },
+          {
+            "numerator": 1,
+            "denominator": 4096
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 14919,
+        "dp_layers": 12,
+        "peak_dp_entries": 81,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 54,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 2,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": 21,
+          "denominator": 64
+        },
+        "terminal_one_count": {
+          "numerator": -7,
+          "denominator": 32
+        },
+        "booleanity": {
+          "numerator": 2222689,
+          "denominator": 16777216
+        },
+        "invariance": {
+          "numerator": 2401,
+          "denominator": 2048
+        },
+        "root_equation": {
+          "numerator": -29,
+          "denominator": 64
+        },
+        "sweep_correlation": {
+          "numerator": -245,
+          "denominator": 1024
+        },
+        "moments": [
+          {
+            "numerator": 21,
+            "denominator": 64
+          },
+          {
+            "numerator": 1421,
+            "denominator": 4096
+          },
+          {
+            "numerator": 40131,
+            "denominator": 262144
+          },
+          {
+            "numerator": 1539041,
+            "denominator": 16777216
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 38853,
+        "dp_layers": 24,
+        "peak_dp_entries": 97,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 2,
+        "literal_sweeps": 2,
+        "literal_gates": 2,
+        "weighted_path_updates": 162,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 3,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": 25,
+          "denominator": 256
+        },
+        "terminal_one_count": {
+          "numerator": 83,
+          "denominator": 256
+        },
+        "booleanity": {
+          "numerator": 3188173235,
+          "denominator": 4294967296
+        },
+        "invariance": {
+          "numerator": 38039,
+          "denominator": 16384
+        },
+        "root_equation": {
+          "numerator": -131,
+          "denominator": 256
+        },
+        "sweep_correlation": {
+          "numerator": -33815,
+          "denominator": 65536
+        },
+        "moments": [
+          {
+            "numerator": 25,
+            "denominator": 256
+          },
+          {
+            "numerator": 42263,
+            "denominator": 65536
+          },
+          {
+            "numerator": 303715,
+            "denominator": 16777216
+          },
+          {
+            "numerator": 573927347,
+            "denominator": 4294967296
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 77862,
+        "dp_layers": 36,
+        "peak_dp_entries": 162,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 561,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 3,
+      "values": {
+        "cardinality": {
+          "numerator": -5,
+          "denominator": 512
+        },
+        "terminal_one_count": {
+          "numerator": -65,
+          "denominator": 1024
+        },
+        "booleanity": {
+          "numerator": 736559034123,
+          "denominator": 549755813888
+        },
+        "invariance": {
+          "numerator": 312861,
+          "denominator": 131072
+        },
+        "root_equation": {
+          "numerator": -645,
+          "denominator": 512
+        },
+        "sweep_correlation": {
+          "numerator": -57011,
+          "denominator": 524288
+        },
+        "moments": [
+          {
+            "numerator": -5,
+            "denominator": 512
+          },
+          {
+            "numerator": 568711,
+            "denominator": 524288
+          },
+          {
+            "numerator": -22902071,
+            "denominator": 536870912
+          },
+          {
+            "numerator": 93318887179,
+            "denominator": 549755813888
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 137928,
+        "dp_layers": 48,
+        "peak_dp_entries": 243,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 1989,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    }
+  ],
+  "symbolic_coefficient_comparisons": [
+    {
+      "width": 3,
+      "dimension": 1,
+      "values": {
+        "cardinality": {
+          "variables": 4,
+          "monomials": 1,
+          "degree": 8,
+          "coefficient_sha256": "3d5e2fdf2d7072d3127078777c10f0dc5ab3485b9ed95a3027fe3df01400cf5b"
+        },
+        "terminal_one_count": {
+          "variables": 4,
+          "monomials": 1,
+          "degree": 8,
+          "coefficient_sha256": "a36b1ebc2eef7ff8da5bb035fbf1f043821be2c2c20b171d2703b683988010c3"
+        },
+        "booleanity": {
+          "variables": 4,
+          "monomials": 3,
+          "degree": 32,
+          "coefficient_sha256": "be3aa9ae63f42b05e7ab484bd37a7c0a4b6e6b78c186111d1c8215849ffc268c"
+        },
+        "invariance": {
+          "variables": 4,
+          "monomials": 0,
+          "degree": 0,
+          "coefficient_sha256": "ace73445438101ee4bcee26234f80f9afa134805f732cdb2afdc040d28fb4f46"
+        },
+        "root_equation": {
+          "variables": 4,
+          "monomials": 2,
+          "degree": 8,
+          "coefficient_sha256": "14a49de8510a26af587576ab63fc39a59ffaff5f987a7b19f4d60a5eced3f0a7"
+        },
+        "sweep_correlation": {
+          "variables": 4,
+          "monomials": 1,
+          "degree": 16,
+          "coefficient_sha256": "2bdc1d209834f080b64c474fe388b44206b787f68a7c7eb100df3b201425e11d"
+        },
+        "moments": [
+          {
+            "variables": 4,
+            "monomials": 1,
+            "degree": 8,
+            "coefficient_sha256": "3d5e2fdf2d7072d3127078777c10f0dc5ab3485b9ed95a3027fe3df01400cf5b"
+          },
+          {
+            "variables": 4,
+            "monomials": 1,
+            "degree": 16,
+            "coefficient_sha256": "2bdc1d209834f080b64c474fe388b44206b787f68a7c7eb100df3b201425e11d"
+          },
+          {
+            "variables": 4,
+            "monomials": 1,
+            "degree": 24,
+            "coefficient_sha256": "3c09e22497a7895747d5edd239decf5b211cc75c5ad9f37a67550c9dbf07b188"
+          },
+          {
+            "variables": 4,
+            "monomials": 1,
+            "degree": 32,
+            "coefficient_sha256": "c192785f5a21e20f88f609739396a743b2f4cf4e789a1ab236297be67cce491e"
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 88,
+        "dp_layers": 36,
+        "peak_dp_entries": 5,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 5,
+        "literal_sweeps": 5,
+        "literal_gates": 10,
+        "weighted_path_updates": 66,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 1,
+      "dimension": 2,
+      "values": {
+        "cardinality": {
+          "variables": 12,
+          "monomials": 8,
+          "degree": 4,
+          "coefficient_sha256": "043ee05b5a883b99943a5e759d964d6c49462e1fe278e50082edcad20bb9e3bc"
+        },
+        "terminal_one_count": {
+          "variables": 12,
+          "monomials": 8,
+          "degree": 4,
+          "coefficient_sha256": "043ee05b5a883b99943a5e759d964d6c49462e1fe278e50082edcad20bb9e3bc"
+        },
+        "booleanity": {
+          "variables": 12,
+          "monomials": 397,
+          "degree": 16,
+          "coefficient_sha256": "717716112ef4c4f82e052167ab883eed4031beed601754e777566860236864d4"
+        },
+        "invariance": {
+          "variables": 12,
+          "monomials": 0,
+          "degree": 0,
+          "coefficient_sha256": "360e6d9416983e088d1e51a9acbf4266711c11a498893bb2bb4748b1eabdbf19"
+        },
+        "root_equation": {
+          "variables": 12,
+          "monomials": 9,
+          "degree": 4,
+          "coefficient_sha256": "22c161a2d3fdd034986ce43f5083b43bdcf348a9c8fb13b5e1da24c30bee5140"
+        },
+        "sweep_correlation": {
+          "variables": 12,
+          "monomials": 34,
+          "degree": 8,
+          "coefficient_sha256": "4393da29c3d38f933c455d8613ca478a4aea1f36b8b9aaf9af7dfcdd784ccd8d"
+        },
+        "moments": [
+          {
+            "variables": 12,
+            "monomials": 8,
+            "degree": 4,
+            "coefficient_sha256": "043ee05b5a883b99943a5e759d964d6c49462e1fe278e50082edcad20bb9e3bc"
+          },
+          {
+            "variables": 12,
+            "monomials": 34,
+            "degree": 8,
+            "coefficient_sha256": "4393da29c3d38f933c455d8613ca478a4aea1f36b8b9aaf9af7dfcdd784ccd8d"
+          },
+          {
+            "variables": 12,
+            "monomials": 104,
+            "degree": 12,
+            "coefficient_sha256": "071009f7cde59dba212a0c853bc159e199df66fab2a4b8d34f263981326a0e5c"
+          },
+          {
+            "variables": 12,
+            "monomials": 259,
+            "degree": 16,
+            "coefficient_sha256": "4f83acba7bf923aef8ac2451d5e4f588ecc07d2a844f28551651e70f401b3be1"
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 740,
+        "dp_layers": 12,
+        "peak_dp_entries": 16,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 1,
+        "literal_sweeps": 1,
+        "literal_gates": 0,
+        "weighted_path_updates": 24,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    },
+    {
+      "width": 4,
+      "dimension": 42,
+      "values": {
+        "cardinality": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 14,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -3,
+              "denominator": 1
+            }
+          ]
+        },
+        "terminal_one_count": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 5,
+              "denominator": 1
+            }
+          ]
+        },
+        "booleanity": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 3,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                3
+              ],
+              "numerator": -6,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                4
+              ],
+              "numerator": 3,
+              "denominator": 1
+            }
+          ]
+        },
+        "invariance": {
+          "variables": 1,
+          "terms": []
+        },
+        "root_equation": {
+          "variables": 1,
+          "terms": []
+        },
+        "sweep_correlation": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 14,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -6,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 3,
+              "denominator": 1
+            }
+          ]
+        },
+        "moments": [
+          {
+            "variables": 1,
+            "terms": [
+              {
+                "powers": [
+                  0
+                ],
+                "numerator": 14,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  1
+                ],
+                "numerator": -3,
+                "denominator": 1
+              }
+            ]
+          },
+          {
+            "variables": 1,
+            "terms": [
+              {
+                "powers": [
+                  0
+                ],
+                "numerator": 14,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  1
+                ],
+                "numerator": -6,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  2
+                ],
+                "numerator": 3,
+                "denominator": 1
+              }
+            ]
+          },
+          {
+            "variables": 1,
+            "terms": [
+              {
+                "powers": [
+                  0
+                ],
+                "numerator": 14,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  1
+                ],
+                "numerator": -9,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  2
+                ],
+                "numerator": 9,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  3
+                ],
+                "numerator": -3,
+                "denominator": 1
+              }
+            ]
+          },
+          {
+            "variables": 1,
+            "terms": [
+              {
+                "powers": [
+                  0
+                ],
+                "numerator": 14,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  1
+                ],
+                "numerator": -12,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  2
+                ],
+                "numerator": 18,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  3
+                ],
+                "numerator": -12,
+                "denominator": 1
+              },
+              {
+                "powers": [
+                  4
+                ],
+                "numerator": 3,
+                "denominator": 1
+              }
+            ]
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 456,
+        "dp_layers": 48,
+        "peak_dp_entries": 12,
+        "update_limit": 2000000
+      },
+      "baseline_work": {
+        "enumerated_states": 14,
+        "literal_sweeps": 14,
+        "literal_gates": 42,
+        "weighted_path_updates": 232,
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 20000000
+      }
+    }
+  ],
+  "unrestricted_two_state_width_two": {
+    "variables": 12,
+    "width": 2,
+    "dimension": 2,
+    "values": {
+      "cardinality": {
+        "variables": 12,
+        "monomials": 48,
+        "degree": 6,
+        "coefficient_sha256": "702f2d522275f6c743fbf3e1c3e37c295df278ff8cf6e47bcdf5006520c87000"
+      },
+      "terminal_one_count": {
+        "variables": 12,
+        "monomials": 30,
+        "degree": 6,
+        "coefficient_sha256": "7603875605c17a68ada927f122f0bf645898df193b8d28db514dd141358c07ec"
+      },
+      "booleanity": {
+        "variables": 12,
+        "monomials": 18148,
+        "degree": 24,
+        "coefficient_sha256": "cd907056eecc3e0f1eb5421fef66ee191fb6a35f89583313a36d8250c508dd15"
+      },
+      "invariance": {
+        "variables": 12,
+        "monomials": 466,
+        "degree": 12,
+        "coefficient_sha256": "0d2813232d231fb11c584f3aa5c64a0e4d428bc15505a760872ce7e4343e0750"
+      },
+      "root_equation": {
+        "variables": 12,
+        "monomials": 33,
+        "degree": 6,
+        "coefficient_sha256": "3244fe14623f648ee585a8f78e75d19d96c0d973c0d35eb032bec65c8b282a2c"
+      },
+      "sweep_correlation": {
+        "variables": 12,
+        "monomials": 562,
+        "degree": 12,
+        "coefficient_sha256": "fb2a10b0171295856c2d855e610d8c6fe81ffc96b1d48cf91138b1ab5b8e6974"
+      },
+      "moments": [
+        {
+          "variables": 12,
+          "monomials": 48,
+          "degree": 6,
+          "coefficient_sha256": "702f2d522275f6c743fbf3e1c3e37c295df278ff8cf6e47bcdf5006520c87000"
+        },
+        {
+          "variables": 12,
+          "monomials": 541,
+          "degree": 12,
+          "coefficient_sha256": "f8e43721c52e3f0a59ab606a4fa9094a48a4e2c35cd55a0ecd4938c0a4527531"
+        },
+        {
+          "variables": 12,
+          "monomials": 3348,
+          "degree": 18,
+          "coefficient_sha256": "781041bac3dac260622efc15f3a5c5cb6894121f2e2f2bc1890ebb3acb764ecc"
+        },
+        {
+          "variables": 12,
+          "monomials": 14259,
+          "degree": 24,
+          "coefficient_sha256": "6a1d41ceeb9d6a3dd0208777d42908ff8c1e0f79931b3ac322d4b5ec1d0fec93"
+        }
+      ]
+    },
+    "compiler_work": {
+      "weighted_path_updates": 2200,
+      "dp_layers": 24,
+      "peak_dp_entries": 32,
+      "update_limit": 2000000
+    },
+    "baseline_work": {
+      "enumerated_states": 2,
+      "literal_sweeps": 2,
+      "literal_gates": 2,
+      "weighted_path_updates": 80,
+      "dp_layers": 0,
+      "peak_dp_entries": 0,
+      "update_limit": 20000000
+    }
+  },
+  "color_family_solutions": [
+    {
+      "width": 4,
+      "dimension": 42,
+      "constraints": {
+        "cardinality": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 14,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -3,
+              "denominator": 1
+            }
+          ]
+        },
+        "terminal_one_count": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 5,
+              "denominator": 1
+            }
+          ]
+        },
+        "booleanity": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 3,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                3
+              ],
+              "numerator": -6,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                4
+              ],
+              "numerator": 3,
+              "denominator": 1
+            }
+          ]
+        },
+        "invariance": {
+          "variables": 1,
+          "terms": []
+        },
+        "root_equation": {
+          "variables": 1,
+          "terms": []
+        },
+        "sweep_correlation": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 14,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -6,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 3,
+              "denominator": 1
+            }
+          ]
+        }
+      },
+      "real_feasible_parameters": [
+        0,
+        1
+      ],
+      "minimum_parameter": 1,
+      "minimum_cardinality": 11,
+      "minimum_terminal_count": 5,
+      "solution_certificate": "B=positive_constant*theta^2*(theta-1)^2; I=R=0; S is strictly decreasing in theta",
+      "scope": "Minimum in the supplied known-color family, not canonical counts",
+      "compiler_work": {
+        "weighted_path_updates": 456,
+        "dp_layers": 48,
+        "peak_dp_entries": 12,
+        "update_limit": 2000000
+      },
+      "enumerated_states": 0,
+      "orbit_sweeps": 0
+    },
+    {
+      "width": 12,
+      "dimension": 42,
+      "constraints": {
+        "cardinality": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 208012,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -98838,
+              "denominator": 1
+            }
+          ]
+        },
+        "terminal_one_count": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 58786,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -27404,
+              "denominator": 1
+            }
+          ]
+        },
+        "booleanity": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 98838,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                3
+              ],
+              "numerator": -197676,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                4
+              ],
+              "numerator": 98838,
+              "denominator": 1
+            }
+          ]
+        },
+        "invariance": {
+          "variables": 1,
+          "terms": []
+        },
+        "root_equation": {
+          "variables": 1,
+          "terms": []
+        },
+        "sweep_correlation": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 208012,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -197676,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 98838,
+              "denominator": 1
+            }
+          ]
+        }
+      },
+      "real_feasible_parameters": [
+        0,
+        1
+      ],
+      "minimum_parameter": 1,
+      "minimum_cardinality": 109174,
+      "minimum_terminal_count": 31382,
+      "solution_certificate": "B=positive_constant*theta^2*(theta-1)^2; I=R=0; S is strictly decreasing in theta",
+      "scope": "Minimum in the supplied known-color family, not canonical counts",
+      "compiler_work": {
+        "weighted_path_updates": 3949,
+        "dp_layers": 144,
+        "peak_dp_entries": 60,
+        "update_limit": 2000000
+      },
+      "enumerated_states": 0,
+      "orbit_sweeps": 0
+    },
+    {
+      "width": 50,
+      "dimension": 42,
+      "constraints": {
+        "cardinality": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 1978261657756160653623774456,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -1074725717850035419135190184,
+              "denominator": 1
+            }
+          ]
+        },
+        "terminal_one_count": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 509552245179617138054608572,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -276618025665874631917328202,
+              "denominator": 1
+            }
+          ]
+        },
+        "booleanity": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 1074725717850035419135190184,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                3
+              ],
+              "numerator": -2149451435700070838270380368,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                4
+              ],
+              "numerator": 1074725717850035419135190184,
+              "denominator": 1
+            }
+          ]
+        },
+        "invariance": {
+          "variables": 1,
+          "terms": []
+        },
+        "root_equation": {
+          "variables": 1,
+          "terms": []
+        },
+        "sweep_correlation": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 1978261657756160653623774456,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -2149451435700070838270380368,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 1074725717850035419135190184,
+              "denominator": 1
+            }
+          ]
+        }
+      },
+      "real_feasible_parameters": [
+        0,
+        1
+      ],
+      "minimum_parameter": 1,
+      "minimum_cardinality": 903535939906125234488584272,
+      "minimum_terminal_count": 232934219513742506137280370,
+      "solution_certificate": "B=positive_constant*theta^2*(theta-1)^2; I=R=0; S is strictly decreasing in theta",
+      "scope": "Minimum in the supplied known-color family, not canonical counts",
+      "compiler_work": {
+        "weighted_path_updates": 52285,
+        "dp_layers": 600,
+        "peak_dp_entries": 212,
+        "update_limit": 2000000
+      },
+      "enumerated_states": 0,
+      "orbit_sweeps": 0
+    },
+    {
+      "width": 100,
+      "dimension": 42,
+      "constraints": {
+        "cardinality": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 896519947090131496687170070074100632420837521538745909320,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -495781042087098073678787427854283209462733644062935028980,
+              "denominator": 1
+            }
+          ]
+        },
+        "terminal_one_count": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 227508830794229349661819540395688853956041682601541047340,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -125791684656239265568581206247674899336882086124085171040,
+              "denominator": 1
+            }
+          ]
+        },
+        "booleanity": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 495781042087098073678787427854283209462733644062935028980,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                3
+              ],
+              "numerator": -991562084174196147357574855708566418925467288125870057960,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                4
+              ],
+              "numerator": 495781042087098073678787427854283209462733644062935028980,
+              "denominator": 1
+            }
+          ]
+        },
+        "invariance": {
+          "variables": 1,
+          "terms": []
+        },
+        "root_equation": {
+          "variables": 1,
+          "terms": []
+        },
+        "sweep_correlation": {
+          "variables": 1,
+          "terms": [
+            {
+              "powers": [
+                0
+              ],
+              "numerator": 896519947090131496687170070074100632420837521538745909320,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                1
+              ],
+              "numerator": -991562084174196147357574855708566418925467288125870057960,
+              "denominator": 1
+            },
+            {
+              "powers": [
+                2
+              ],
+              "numerator": 495781042087098073678787427854283209462733644062935028980,
+              "denominator": 1
+            }
+          ]
+        }
+      },
+      "real_feasible_parameters": [
+        0,
+        1
+      ],
+      "minimum_parameter": 1,
+      "minimum_cardinality": 400738905003033423008382642219817422958103877475810880340,
+      "minimum_terminal_count": 101717146137990084093238334148013954619159596477455876300,
+      "solution_certificate": "B=positive_constant*theta^2*(theta-1)^2; I=R=0; S is strictly decreasing in theta",
+      "scope": "Minimum in the supplied known-color family, not canonical counts",
+      "compiler_work": {
+        "weighted_path_updates": 195085,
+        "dp_layers": 1200,
+        "peak_dp_entries": 412,
+        "update_limit": 2000000
+      },
+      "enumerated_states": 0,
+      "orbit_sweeps": 0
+    }
+  ],
+  "root_only_controls": [
+    {
+      "width": 1,
+      "cardinality": 1,
+      "terminal_one_count": 1,
+      "booleanity": 0,
+      "invariance": 0,
+      "root_equation": 0,
+      "moments": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sweep_correlation": 1,
+      "work": {
+        "weighted_path_updates": 21,
+        "dp_layers": 12,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000
+      }
+    },
+    {
+      "width": 2,
+      "cardinality": 1,
+      "terminal_one_count": 0,
+      "booleanity": 0,
+      "invariance": 2,
+      "root_equation": 0,
+      "moments": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sweep_correlation": 0,
+      "work": {
+        "weighted_path_updates": 38,
+        "dp_layers": 24,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000
+      }
+    },
+    {
+      "width": 8,
+      "cardinality": 1,
+      "terminal_one_count": 0,
+      "booleanity": 0,
+      "invariance": 2,
+      "root_equation": 0,
+      "moments": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sweep_correlation": 0,
+      "work": {
+        "weighted_path_updates": 257,
+        "dp_layers": 96,
+        "peak_dp_entries": 5,
+        "update_limit": 2000000
+      }
+    },
+    {
+      "width": 50,
+      "cardinality": 1,
+      "terminal_one_count": 0,
+      "booleanity": 0,
+      "invariance": 2,
+      "root_equation": 0,
+      "moments": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sweep_correlation": 0,
+      "work": {
+        "weighted_path_updates": 6830,
+        "dp_layers": 600,
+        "peak_dp_entries": 26,
+        "update_limit": 2000000
+      }
+    }
+  ],
+  "paid_canonical_controls": [
+    {
+      "width": 4,
+      "dimension": 37,
+      "canonical_period": 6,
+      "accepted_states": 6,
+      "extra_cycle": false,
+      "terminal_one_count": 1,
+      "compiler_work": {
+        "weighted_path_updates": 282,
+        "dp_layers": 48,
+        "peak_dp_entries": 6,
+        "update_limit": 2000000
+      },
+      "isolation_compiler_work": {
+        "weighted_path_updates": 686,
+        "dp_layers": 80,
+        "peak_dp_entries": 24,
+        "update_limit": 2000000
+      },
+      "root_isolation_error": 0,
+      "canonical_certified": true,
+      "certified_counts": {
+        "period": 6,
+        "terminal_one_visits": 1,
+        "epsilon": 1,
+        "pulses": 9
+      },
+      "constructor_work": {
+        "literal_sweeps": 6,
+        "literal_gates": 18,
+        "encoded_bits": 48
+      },
+      "root_isolation": "Known from paid orbit construction"
+    },
+    {
+      "width": 5,
+      "dimension": 79,
+      "canonical_period": 13,
+      "accepted_states": 13,
+      "extra_cycle": false,
+      "terminal_one_count": 6,
+      "compiler_work": {
+        "weighted_path_updates": 619,
+        "dp_layers": 60,
+        "peak_dp_entries": 13,
+        "update_limit": 2000000
+      },
+      "isolation_compiler_work": {
+        "weighted_path_updates": 1495,
+        "dp_layers": 100,
+        "peak_dp_entries": 52,
+        "update_limit": 2000000
+      },
+      "root_isolation_error": 0,
+      "canonical_certified": true,
+      "certified_counts": {
+        "period": 13,
+        "terminal_one_visits": 6,
+        "epsilon": 0,
+        "pulses": 9
+      },
+      "constructor_work": {
+        "literal_sweeps": 13,
+        "literal_gates": 52,
+        "encoded_bits": 130
+      },
+      "root_isolation": "Known from paid orbit construction"
+    },
+    {
+      "width": 8,
+      "dimension": 283,
+      "canonical_period": 30,
+      "accepted_states": 30,
+      "extra_cycle": false,
+      "terminal_one_count": 2,
+      "compiler_work": {
+        "weighted_path_updates": 2217,
+        "dp_layers": 96,
+        "peak_dp_entries": 30,
+        "update_limit": 2000000
+      },
+      "isolation_compiler_work": {
+        "weighted_path_updates": 5353,
+        "dp_layers": 160,
+        "peak_dp_entries": 120,
+        "update_limit": 2000000
+      },
+      "root_isolation_error": 0,
+      "canonical_certified": true,
+      "certified_counts": {
+        "period": 30,
+        "terminal_one_visits": 2,
+        "epsilon": 0,
+        "pulses": 23
+      },
+      "constructor_work": {
+        "literal_sweeps": 30,
+        "literal_gates": 210,
+        "encoded_bits": 480
+      },
+      "root_isolation": "Known from paid orbit construction"
+    }
+  ],
+  "root_isolation_countercontrol": {
+    "width": 4,
+    "dimension": 49,
+    "canonical_period": 6,
+    "accepted_states": 9,
+    "extra_cycle": true,
+    "terminal_one_count": 1,
+    "compiler_work": {
+      "weighted_path_updates": 374,
+      "dp_layers": 48,
+      "peak_dp_entries": 9,
+      "update_limit": 2000000
+    },
+    "isolation_compiler_work": {
+      "weighted_path_updates": 792,
+      "dp_layers": 80,
+      "peak_dp_entries": 27,
+      "update_limit": 2000000
+    },
+    "root_isolation_error": 12,
+    "canonical_certified": false,
+    "certified_counts": null,
+    "constructor_work": {
+      "literal_sweeps": 9,
+      "literal_gates": 27,
+      "encoded_bits": 72
+    },
+    "root_isolation": "False despite all three certification equations"
+  },
+  "root_isolation_equation_controls": {
+    "numeric_controls": [
+      {
+        "width": 1,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": 0,
+        "canonical_certified": true,
+        "compiler_work": {
+          "weighted_path_updates": 114,
+          "dp_layers": 20,
+          "peak_dp_entries": 9,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 1
+      },
+      {
+        "width": 2,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 205,
+          "dp_layers": 40,
+          "peak_dp_entries": 13,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 2
+      },
+      {
+        "width": 3,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": 5,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 395,
+          "dp_layers": 60,
+          "peak_dp_entries": 18,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 5
+      },
+      {
+        "width": 4,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": 49,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 740,
+          "dp_layers": 80,
+          "peak_dp_entries": 22,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 14
+      },
+      {
+        "width": 5,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": 509,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 1185,
+          "dp_layers": 100,
+          "peak_dp_entries": 27,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 42
+      },
+      {
+        "width": 1,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": 0,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 238,
+          "dp_layers": 20,
+          "peak_dp_entries": 16,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 1
+      },
+      {
+        "width": 2,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": {
+          "numerator": 9,
+          "denominator": 2
+        },
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 462,
+          "dp_layers": 40,
+          "peak_dp_entries": 17,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 2
+      },
+      {
+        "width": 3,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": {
+          "numerator": 79,
+          "denominator": 2
+        },
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 1130,
+          "dp_layers": 60,
+          "peak_dp_entries": 32,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 5
+      },
+      {
+        "width": 4,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": {
+          "numerator": 2627,
+          "denominator": 2
+        },
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 2276,
+          "dp_layers": 80,
+          "peak_dp_entries": 33,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 14
+      },
+      {
+        "width": 5,
+        "indicator_dimension": 2,
+        "potential_dimension": 2,
+        "root_isolation_error": 34984,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 3623,
+          "dp_layers": 100,
+          "peak_dp_entries": 48,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 42
+      },
+      {
+        "width": 1,
+        "indicator_dimension": 2,
+        "potential_dimension": 1,
+        "root_isolation_error": 0,
+        "canonical_certified": true,
+        "compiler_work": {
+          "weighted_path_updates": 47,
+          "dp_layers": 20,
+          "peak_dp_entries": 4,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 1
+      },
+      {
+        "width": 2,
+        "indicator_dimension": 2,
+        "potential_dimension": 1,
+        "root_isolation_error": 0,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 93,
+          "dp_layers": 40,
+          "peak_dp_entries": 8,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 2
+      },
+      {
+        "width": 3,
+        "indicator_dimension": 2,
+        "potential_dimension": 1,
+        "root_isolation_error": 0,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 161,
+          "dp_layers": 60,
+          "peak_dp_entries": 8,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 5
+      },
+      {
+        "width": 4,
+        "indicator_dimension": 2,
+        "potential_dimension": 1,
+        "root_isolation_error": 0,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 250,
+          "dp_layers": 80,
+          "peak_dp_entries": 12,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 14
+      },
+      {
+        "width": 5,
+        "indicator_dimension": 2,
+        "potential_dimension": 1,
+        "root_isolation_error": 0,
+        "canonical_certified": false,
+        "compiler_work": {
+          "weighted_path_updates": 360,
+          "dp_layers": 100,
+          "peak_dp_entries": 12,
+          "update_limit": 2000000
+        },
+        "baseline_enumerated_states": 42
+      }
+    ],
+    "symbolic_one_state_pair": {
+      "variables": 8,
+      "root_isolation": {
+        "variables": 8,
+        "terms": [
+          {
+            "powers": [
+              4,
+              4,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "numerator": 2,
+            "denominator": 1
+          }
+        ]
+      },
+      "compiler_work": {
+        "weighted_path_updates": 104,
+        "dp_layers": 40,
+        "peak_dp_entries": 8,
+        "update_limit": 2000000
+      }
+    }
+  },
+  "feasibility_solver": "No general existential-real solver is implemented; the one-parameter color systems are solved exactly by their factored equations",
+  "external_complexity_source": "https://www.math.purdue.edu/~sbasu/raag_survey2011.pdf, Theorem 2.16",
+  "limitations": [
+    "No small-dimensional canonical representation theorem is proved.",
+    "The compiler certifies an invariant root-containing set, not root isolation.",
+    "Numerically small errors are not exact certificates.",
+    "Finite state enumeration is used only by labeled comparison baselines.",
+    "The compiler charges weighted path updates; polynomial coefficient arithmetic is additional work."
+  ]
+}
