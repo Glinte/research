@@ -1,0 +1,181 @@
+{
+  "source_sha256": {
+    "last_guard_combs.py": "42e24828547bf082e14069653cb0b8a64a9f6add65506edc50e191cddcba4332",
+    "last_guard_combs_audit.py": "e06d148c29f568f0405c36d6697dc29423301c6f2ab4ac0f26dde6f702f3840b",
+    "test_last_guard_combs.py": "1de70654c2e9c180cd480b3d58fef24b4aa7a3879375a7a6e19ac9f5c1865943",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "caps": {
+    "binary_source_width": 12,
+    "full_catalan_width": 9,
+    "larger_widths": [
+      64,
+      257,
+      1000
+    ],
+    "family_cycle_sweeps": "2n-1",
+    "escaped_cycle_sweeps": 22
+  },
+  "families": [
+    {
+      "width": 3,
+      "cycles": 1,
+      "states": 5
+    },
+    {
+      "width": 4,
+      "cycles": 2,
+      "states": 14
+    },
+    {
+      "width": 5,
+      "cycles": 4,
+      "states": 36
+    },
+    {
+      "width": 6,
+      "cycles": 8,
+      "states": 88
+    },
+    {
+      "width": 7,
+      "cycles": 16,
+      "states": 208
+    },
+    {
+      "width": 8,
+      "cycles": 32,
+      "states": 480
+    },
+    {
+      "width": 9,
+      "cycles": 64,
+      "states": 1088
+    },
+    {
+      "width": 10,
+      "cycles": 128,
+      "states": 2432
+    },
+    {
+      "width": 11,
+      "cycles": 256,
+      "states": 5376
+    },
+    {
+      "width": 12,
+      "cycles": 512,
+      "states": 11776
+    }
+  ],
+  "full_domains": [
+    {
+      "width": 1,
+      "states": 1,
+      "family_states": 0
+    },
+    {
+      "width": 2,
+      "states": 2,
+      "family_states": 0
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "family_states": 5
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "family_states": 14
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "family_states": 36
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "family_states": 88
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "family_states": 208
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "family_states": 480
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "family_states": 1088
+    }
+  ],
+  "large_queries": [
+    {
+      "width": 64,
+      "phase": 37,
+      "time_bits": 1001,
+      "count_bits": 999,
+      "modified_sweeps": 101
+    },
+    {
+      "width": 257,
+      "phase": 37,
+      "time_bits": 1001,
+      "count_bits": 999,
+      "modified_sweeps": 548
+    },
+    {
+      "width": 1000,
+      "phase": 37,
+      "time_bits": 1001,
+      "count_bits": 999,
+      "modified_sweeps": 2038
+    }
+  ],
+  "canonical_escape": {
+    "width": 6,
+    "time": 6,
+    "state": [
+      2,
+      0,
+      2,
+      0,
+      2,
+      0
+    ],
+    "one_guard_period": 22,
+    "family_period": 11
+  },
+  "independent_validation_work": {
+    "one_guard_sweeps": 31081,
+    "one_guard_gates": 2407934,
+    "source_cycles": 1023,
+    "snaperz_sweeps": 6,
+    "snaperz_gates": 30
+  },
+  "membership_construction_work": {
+    "seed_tests": 97686,
+    "modified_sweeps": 90772,
+    "encoded_input_bits": 1577620,
+    "matching_prefix_bits": 861856
+  },
+  "query_construction_work": {
+    "seed_tests": 19937,
+    "modified_sweeps": 28885,
+    "encoded_input_bits": 4955496,
+    "matching_prefix_bits": 2536508
+  },
+  "scope": "Finite checks of the all-width comb proof for Q_n, not A_n.",
+  "limitations": [
+    "The family need not contain every Q_n cycle of period 2n-1.",
+    "Canonical Snaperz coverage fails at width six, time six.",
+    "No recursive reduction of canonical Snaperz counting is established.",
+    "Sweep ledgers are operation counts, not measured bit-operation counts."
+  ]
+}

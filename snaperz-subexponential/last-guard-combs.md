@@ -165,3 +165,44 @@ The implementation is [last_guard_combs.py](last_guard_combs.py). It
 returns an explicit outside-class status when the input is not certified.
 Its returned counts are modified-system terminal visits; there is no
 original physical-pulse field.
+
+## 5. The direct canonical bridge fails
+
+For the original sweep A, independent local gates give
+
+    A_6^6(6,0,0,0,0,0) = (2,0,2,0,2,0).
+
+The states at times zero through five belong to the certified Q family,
+but this state does not. Its primitive Q period is 22, whereas every
+certified width-six cycle has period 11. Thus covering this family alone
+cannot cover every state visited by the original canonical dynamics.
+Even membership would not identify A's clock with Q's clock; a reduction
+would have to preserve the dynamics and readouts as well.
+
+This closes the proposed direct-coverage test. The result is retained as
+a uniform theorem for a modified model, not a reason to catalogue further
+Q cycle classes without a concrete canonical connection.
+
+## 6. Independent verification
+
+Six stdlib unittest tests pass. The bounded
+[audit](last_guard_combs_audit.py), with its
+[saved report](results/last-guard-combs.json), uses local ordinary whirls
+and the final Snaperz gate, independently of the production contour code.
+It checks all 1,023 binary source cycles through width twelve, including
+primitive periods, complete terminal words, and disjointness. It checks
+the contour formula on all 6,917 Catalan states of widths one through nine,
+and membership and phase on every such state of width at least three.
+
+Every source cycle receives a query with a 1,001-bit time at a nonzero
+phase. Larger controls use widths 64, 257 and 1,000. The width-1,000 query
+uses 2,038 modified sweeps, within the proved bound 4n-4. Its reference
+period and remainder are replayed independently; the huge trajectory is
+not simulated. The audit also checks the canonical escape above.
+
+The report separates membership and query construction from independent
+validation, which uses 31,081 modified reference sweeps and six original
+Snaperz sweeps. The ledgers count sweeps and symbol lengths, not actual
+bit operations. Four source hashes make the finite checks reproducible.
+These checks validate the implementations; the arbitrary-width theorem
+rests on the contour traversal proof above.

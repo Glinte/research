@@ -93,7 +93,7 @@ def evaluate(state, time, work=None):
     """Exact Q endpoint and terminal count, or an explicit outside status.
 
     At most 4n-4 modified sweeps are evaluated, independently of time.
-    Integer arithmetic is charged at the actual time and count bit lengths.
+    The bit-cost bound includes arithmetic on the time and count integers.
     No original Snaperz pulse count is returned by this modified-model API.
     """
     if type(time) is not int or time < 0:

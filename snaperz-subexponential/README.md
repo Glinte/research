@@ -3,6 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [one-guard comb theorem](last-guard-combs.md) completes a positive
+tree detour: for every n>=3, the modified sweep with only its final guard
+has 2^(n-3) explicitly indexed cycles of primitive period 2n-1. Their
+terminal histories, membership, phases and arbitrary-time queries admit
+polynomial-time computation. The proof traces an arbitrary comb tree;
+it does not extrapolate a fixed-width atlas. Six tests and an
+[independent audit](results/last-guard-combs.json) check 1,023 complete
+source cycles, all 6,917 Catalan states through width nine, and 1,001-bit
+time queries through width 1,000. The original canonical orbit leaves
+this family at width six, time six. This is a completed modified-model
+result; further cycle catalogues need a specific canonical application.
+
 The [guard-band detour](guard-band-map.md) interprets Snaperz cycles as
 weighted boundaries obtained by attaching bands to ordinary-whirling
 cycles. A constructive leaf-slide theorem proves that ordinary tree

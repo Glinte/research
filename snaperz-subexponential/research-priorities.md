@@ -24,6 +24,26 @@ must first identify a new ingredient that acts on canonical inputs and
 can compose with a controlled description size as width grows. The
 active subexponential-counting objective is unchanged.
 
+The reason to retain those methods is their exact weighted acceleration:
+an unbounded run can sometimes be replaced by one arithmetic transformation
+on a return section. The reason to stop extending fixed widths is that
+binary mass complexity at fixed dimension does not control complexity
+when canonical mass and width both equal n. A renewed prefix project
+needs a growing canonical family, exact clocks and parity, and a bound
+on the construction and composition costs as width grows.
+
+**Completed positive tree detour:** the
+[one-guard comb theorem](last-guard-combs.md) describes 2^(n-3) distinct
+cycles of primitive period 2n-1 at every width n>=3. An arbitrary comb
+traversal proves their exact terminal histories and gives polynomial-time
+membership, phase and arbitrary-time queries for their union. This is
+the modified sweep Q with only the final guard, not the original A.
+Direct canonical coverage fails: A_6^6 R_6=(2,0,2,0,2,0) has Q period 22
+and is outside the family of period 11. Six tests and the independent
+audit verify 1,023 source cycles, complete membership through width nine,
+and 1,001-bit-time queries through width 1,000. Retain the uniform result;
+do not expand the Q cycle catalogue without a new canonical bridge.
+
 **Completed detour after that reassessment:** the
 [guard-band representation](guard-band-map.md) converts the existing
 guarded-whirling factorization into an exact weighted-boundary problem.
