@@ -117,6 +117,13 @@ cover the three small-coordinate cases missing from the previous boundary
 theorem. Their targets leave the source domain, so period counting still
 requires a closed collection of return rules.
 
+A [third boundary transfer](seven-boundary-three-transfer.md) now replaces
+sixteen head-one returns by a three-unit shift, with clock 2M+21 and
+fifteen terminal visits, on an unbounded domain. It avoids the boundary
+throughout, so repeated passages can be summed exactly. Three tests
+include 320 ordinary passage replays. Incorporating it into a compiler
+with residues modulo twelve is the next coverage step.
+
 The [seven-cell boundary-cycle theorem](seven-boundary-cycles.md) closes
 one of the five original channel residue classes. For
 Y=(1,2,0,2,4q,A,4), q>=5 and A>=20 divisible by five, the primitive period

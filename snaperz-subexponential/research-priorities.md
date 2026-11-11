@@ -378,6 +378,16 @@ The next sources are the small-c target faces, small-b targets such as
 compiled source rules are a positive counting primitive, not yet an
 invariant interval graph or a complete seven-cell counter.
 
+The next uncovered paths have a [proved sixteen-return transfer](seven-boundary-three-transfer.md):
+(1,1,u,2,2,A,C) -> (1,1,u+3,2,2,A-3,C) for u>=7,A>=10,C>=12,
+with clock 2M+21 and fifteen terminal visits. It avoids Q throughout.
+One division sums all repetitions until A lies in {7,8,9}. Its unbounded
+certificate has three final boxes; tests independently replay 36 primitive
+and 284 repeated passages. This transfer is not yet in the compiler.
+The immediate constructive step is to add its division-by-three residue
+tracking (together with division by four) and prove coverage on further
+boundary source families, especially a=3 at the remaining b residues.
+
 ## Constructive continuation: complete seven-cell cycles on one channel residue
 
 The [boundary-cycle theorem](seven-boundary-cycles.md) now closes the
