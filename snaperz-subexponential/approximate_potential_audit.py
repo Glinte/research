@@ -136,7 +136,8 @@ def paid_model_control(width, synthesize=False):
     assert counts['period'] == period and counts['terminal_one_visits'] == visits
     epsilon = visits % 2 if width >= 2 else 0
     assert counts['pulses'] == (1+epsilon)*period-width+1
-    return {'width': width, 'dimension': model.dimension, 'synthesized_gauge': synthesize,
+    dimension = result['exact_synthesis']['dimension'] if synthesize else model.dimension
+    return {'width': width, 'dimension': dimension, 'synthesized_gauge': synthesize,
             'loss': minimum, 'scale_perturbation': delta, 'counts': counts,
             'rounding_certificate': result['rounding_certificate'], 'compiler_work': work,
             'constructor_work': {'orbit_sweeps': period, 'orbit_gates': period*(width-1),

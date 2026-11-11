@@ -752,7 +752,7 @@
       "pulses": 9,
       "terminal_one_visits": 1
     },
-    "dimension": 37,
+    "dimension": 38,
     "fast_constructor": false,
     "loss": {
       "denominator": 1229312,
