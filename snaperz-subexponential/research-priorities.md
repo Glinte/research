@@ -40,6 +40,30 @@ small number of requested events, or a concise one-step circuit. A
 canonical width-eight insertion passes through a shielded nonerodible
 queue, so internal state cannot be reduced to finite erasure codes alone.
 
+The [first-deletion endpoint theorem](first-deletion-obstruction.md) now
+extends the universal power-compilation barriers to one stopping event.
+An inert guard and timer place any A_m^k x inside an event endpoint at
+exactly time k, adding only 2k+4 cells. Universal deterministic endpoint
+transducers and spatial linear relations consequently require exponential
+explicit size in the width. The clock is already supplied on these
+witnesses. This does not rule out a nonlinear implicit evaluator,
+time-only computation, or a solver specialized to erodible/canonical jobs.
+In particular, some guarded inputs have a shielded core, so do not apply
+this bound to the saved canonical-derived waits without a further proof.
+
+The [terminal-observation experiment](terminal-observation.md) also shows
+why erodibility alone is not a sufficient state summary. A conjectured
+injective terminal-history factor passes through width eleven but fails
+at twelve: two erodible cycles have identical infinite terminal words
+and different first-deletion endpoints. A period-146 erodible cycle has
+terminal period 73. Even a 19-sweep erasure time need not bound the
+observation horizon: a saved pair agrees for 701 initial terminal bits.
+These are exact finite certificates, not asymptotic growth claims.
+All aliases found through width thirteen are outside chi=eta=0. The next
+candidate should exploit the actual canonical restriction or retain a
+proved sufficient state description; terminal bits alone do not provide
+one on the larger erodible domain.
+
 The user suggests looking for additional invariants and embedding states
 in a structure with simpler dynamics. Both remain viable research themes.
 Look for a conserved quantity whose level sets aid counting, or coordinates

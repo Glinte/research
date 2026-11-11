@@ -22,6 +22,12 @@ Linear combinations of hidden states and cancellation do not avoid this
 spatial rank obstruction. It is an endpoint-relation bound, not a bound
 on the canonical scalar count, and does not assume exponential periods.
 
+The [event-map extension](first-deletion-obstruction.md) embeds these
+same identity submatrices in a first-deletion endpoint relation. Even
+with the first-event time supplied, universal spatial linear endpoint
+compilation has exponential rank. Erodible-only and canonical-only
+interfaces remain outside that extension.
+
 ## 1. Linear factorization at a spatial cut
 
 Write each aligned binary pair as a prefix pair a followed by a suffix

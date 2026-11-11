@@ -23,6 +23,12 @@ n>=8k+2 it constructs a Catalan-only identity submatrix of size
 binomial(k,floor(k/2)), forcing exponential matrix-product bond dimension
 over every field. It also leaves nonlinear implicit evaluation open.
 
+The [first-deletion follow-up](first-deletion-obstruction.md) transfers
+both compilation bounds to a single event endpoint. A linear-width
+guard and timer give an exactly known deletion time while retaining an
+arbitrary powered sweep in the endpoint. It still concerns general
+inputs, not the canonical-only or erodible-only restrictions.
+
 ## 1. The binary embedding
 
 For a finite occupancy composition a=(a_0,...,a_z), use the word

@@ -275,3 +275,11 @@ Two additional tests verify (4)--(5) on all Catalan states through width
 nine (the appended cases remain in that domain), and compare the two
 literal waits in (6) through width eight. The all-width statements follow
 from the displayed identities, not from those finite checks.
+
+The subsequent [terminal-observation audit](terminal-observation.md)
+shows that deleting the maximal shielded prefix gives an erodible tail
+with the same terminal history. Its converse fails: at width twelve,
+distinct erodible cycles have identical infinite terminal words, and an
+erodible state cycle can have twice its terminal-word period. Those
+counterexamples have eta=1, so they do not prove failure on the joint
+canonical root-color restriction.
