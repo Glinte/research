@@ -1,0 +1,1184 @@
+{
+  "description": "Exact local arithmetic lap verification and a small-clock representation obstruction",
+  "canonical_interval_certificates": [
+    {
+      "width": 1,
+      "construction": {
+        "reference_sweeps": 1,
+        "reference_gates": 0,
+        "annotation_gates": 0,
+        "compiled_values": 1
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 1,
+        "section_visits": 1,
+        "epsilon": 0,
+        "pulses": 1,
+        "width": 1,
+        "horizon": 1,
+        "allocated_program_nodes": 1,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 1,
+        "work": {
+          "validated_nodes": 1,
+          "direct_program_nodes": 2,
+          "cut_discovery_nodes": 1,
+          "primitive_clock_intervals": 1,
+          "interval_simplification_nodes": 5,
+          "obligation_intervals": 4,
+          "singleton_obligation_intervals": 4,
+          "CRT_merges": 0,
+          "progression_counts": 1,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 4,
+          "mask_program_nodes": 4,
+          "closing_gate_operations": 0
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 1,
+        "distinct_time_cuts": 0,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 1
+      },
+      "independent_validation_sweeps": 1,
+      "independent_validation_gates": 0
+    },
+    {
+      "width": 2,
+      "construction": {
+        "reference_sweeps": 2,
+        "reference_gates": 2,
+        "annotation_gates": 2,
+        "compiled_values": 6
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 2,
+        "section_visits": 1,
+        "epsilon": 1,
+        "pulses": 3,
+        "width": 2,
+        "horizon": 2,
+        "allocated_program_nodes": 5,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 2,
+        "work": {
+          "validated_nodes": 5,
+          "direct_program_nodes": 10,
+          "cut_discovery_nodes": 6,
+          "primitive_clock_intervals": 2,
+          "interval_simplification_nodes": 40,
+          "obligation_intervals": 11,
+          "singleton_obligation_intervals": 11,
+          "CRT_merges": 0,
+          "progression_counts": 2,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 11,
+          "mask_program_nodes": 32,
+          "closing_gate_operations": 1
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 5,
+        "distinct_time_cuts": 1,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 2
+      },
+      "independent_validation_sweeps": 2,
+      "independent_validation_gates": 2
+    },
+    {
+      "width": 3,
+      "construction": {
+        "reference_sweeps": 5,
+        "reference_gates": 10,
+        "annotation_gates": 10,
+        "compiled_values": 25
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 5,
+        "section_visits": 2,
+        "epsilon": 0,
+        "pulses": 3,
+        "width": 3,
+        "horizon": 5,
+        "allocated_program_nodes": 18,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 6,
+        "work": {
+          "validated_nodes": 18,
+          "direct_program_nodes": 28,
+          "cut_discovery_nodes": 26,
+          "primitive_clock_intervals": 5,
+          "interval_simplification_nodes": 289,
+          "obligation_intervals": 38,
+          "singleton_obligation_intervals": 36,
+          "CRT_merges": 0,
+          "progression_counts": 6,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 38,
+          "mask_program_nodes": 240,
+          "closing_gate_operations": 2
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 15,
+        "distinct_time_cuts": 4,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 5
+      },
+      "independent_validation_sweeps": 5,
+      "independent_validation_gates": 10
+    },
+    {
+      "width": 4,
+      "construction": {
+        "reference_sweeps": 6,
+        "reference_gates": 18,
+        "annotation_gates": 18,
+        "compiled_values": 42
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 6,
+        "section_visits": 1,
+        "epsilon": 1,
+        "pulses": 9,
+        "width": 4,
+        "horizon": 6,
+        "allocated_program_nodes": 28,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 8,
+        "work": {
+          "validated_nodes": 28,
+          "direct_program_nodes": 37,
+          "cut_discovery_nodes": 42,
+          "primitive_clock_intervals": 6,
+          "interval_simplification_nodes": 470,
+          "obligation_intervals": 53,
+          "singleton_obligation_intervals": 49,
+          "CRT_merges": 0,
+          "progression_counts": 8,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 53,
+          "mask_program_nodes": 391,
+          "closing_gate_operations": 3
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 21,
+        "distinct_time_cuts": 5,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 6
+      },
+      "independent_validation_sweeps": 6,
+      "independent_validation_gates": 18
+    },
+    {
+      "width": 5,
+      "construction": {
+        "reference_sweeps": 13,
+        "reference_gates": 52,
+        "annotation_gates": 52,
+        "compiled_values": 117
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 13,
+        "section_visits": 6,
+        "epsilon": 0,
+        "pulses": 9,
+        "width": 5,
+        "horizon": 13,
+        "allocated_program_nodes": 70,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 18,
+        "work": {
+          "validated_nodes": 70,
+          "direct_program_nodes": 59,
+          "cut_discovery_nodes": 101,
+          "primitive_clock_intervals": 13,
+          "interval_simplification_nodes": 1784,
+          "obligation_intervals": 146,
+          "singleton_obligation_intervals": 136,
+          "CRT_merges": 0,
+          "progression_counts": 18,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 146,
+          "mask_program_nodes": 1511,
+          "closing_gate_operations": 4
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 47,
+        "distinct_time_cuts": 12,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 13
+      },
+      "independent_validation_sweeps": 13,
+      "independent_validation_gates": 52
+    },
+    {
+      "width": 6,
+      "construction": {
+        "reference_sweeps": 14,
+        "reference_gates": 70,
+        "annotation_gates": 70,
+        "compiled_values": 154
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 14,
+        "section_visits": 3,
+        "epsilon": 1,
+        "pulses": 23,
+        "width": 6,
+        "horizon": 14,
+        "allocated_program_nodes": 86,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 20,
+        "work": {
+          "validated_nodes": 86,
+          "direct_program_nodes": 68,
+          "cut_discovery_nodes": 128,
+          "primitive_clock_intervals": 14,
+          "interval_simplification_nodes": 2287,
+          "obligation_intervals": 180,
+          "singleton_obligation_intervals": 168,
+          "CRT_merges": 0,
+          "progression_counts": 20,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 180,
+          "mask_program_nodes": 1930,
+          "closing_gate_operations": 5
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 57,
+        "distinct_time_cuts": 13,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 14
+      },
+      "independent_validation_sweeps": 14,
+      "independent_validation_gates": 70
+    },
+    {
+      "width": 7,
+      "construction": {
+        "reference_sweeps": 28,
+        "reference_gates": 168,
+        "annotation_gates": 168,
+        "compiled_values": 364
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 28,
+        "section_visits": 8,
+        "epsilon": 0,
+        "pulses": 22,
+        "width": 7,
+        "horizon": 28,
+        "allocated_program_nodes": 210,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 42,
+        "work": {
+          "validated_nodes": 210,
+          "direct_program_nodes": 97,
+          "cut_discovery_nodes": 284,
+          "primitive_clock_intervals": 28,
+          "interval_simplification_nodes": 6702,
+          "obligation_intervals": 423,
+          "singleton_obligation_intervals": 395,
+          "CRT_merges": 0,
+          "progression_counts": 42,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 423,
+          "mask_program_nodes": 5682,
+          "closing_gate_operations": 6
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 140,
+        "distinct_time_cuts": 27,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 28
+      },
+      "independent_validation_sweeps": 28,
+      "independent_validation_gates": 168
+    },
+    {
+      "width": 8,
+      "construction": {
+        "reference_sweeps": 30,
+        "reference_gates": 210,
+        "annotation_gates": 210,
+        "compiled_values": 450
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 30,
+        "section_visits": 2,
+        "epsilon": 0,
+        "pulses": 23,
+        "width": 8,
+        "horizon": 30,
+        "allocated_program_nodes": 233,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 49,
+        "work": {
+          "validated_nodes": 233,
+          "direct_program_nodes": 108,
+          "cut_discovery_nodes": 331,
+          "primitive_clock_intervals": 30,
+          "interval_simplification_nodes": 7803,
+          "obligation_intervals": 473,
+          "singleton_obligation_intervals": 434,
+          "CRT_merges": 0,
+          "progression_counts": 49,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 473,
+          "mask_program_nodes": 6584,
+          "closing_gate_operations": 7
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 145,
+        "distinct_time_cuts": 29,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 30
+      },
+      "independent_validation_sweeps": 30,
+      "independent_validation_gates": 210
+    },
+    {
+      "width": 9,
+      "construction": {
+        "reference_sweeps": 31,
+        "reference_gates": 248,
+        "annotation_gates": 248,
+        "compiled_values": 527
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 31,
+        "section_visits": 16,
+        "epsilon": 0,
+        "pulses": 23,
+        "width": 9,
+        "horizon": 31,
+        "allocated_program_nodes": 252,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 52,
+        "work": {
+          "validated_nodes": 252,
+          "direct_program_nodes": 119,
+          "cut_discovery_nodes": 368,
+          "primitive_clock_intervals": 31,
+          "interval_simplification_nodes": 8645,
+          "obligation_intervals": 520,
+          "singleton_obligation_intervals": 469,
+          "CRT_merges": 0,
+          "progression_counts": 52,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 520,
+          "mask_program_nodes": 7268,
+          "closing_gate_operations": 8
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 161,
+        "distinct_time_cuts": 30,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 31
+      },
+      "independent_validation_sweeps": 31,
+      "independent_validation_gates": 248
+    },
+    {
+      "width": 10,
+      "construction": {
+        "reference_sweeps": 32,
+        "reference_gates": 288,
+        "annotation_gates": 288,
+        "compiled_values": 608
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 32,
+        "section_visits": 8,
+        "epsilon": 0,
+        "pulses": 23,
+        "width": 10,
+        "horizon": 32,
+        "allocated_program_nodes": 278,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 54,
+        "work": {
+          "validated_nodes": 278,
+          "direct_program_nodes": 132,
+          "cut_discovery_nodes": 427,
+          "primitive_clock_intervals": 32,
+          "interval_simplification_nodes": 10093,
+          "obligation_intervals": 605,
+          "singleton_obligation_intervals": 556,
+          "CRT_merges": 0,
+          "progression_counts": 54,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 605,
+          "mask_program_nodes": 8487,
+          "closing_gate_operations": 9
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 181,
+        "distinct_time_cuts": 31,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 32
+      },
+      "independent_validation_sweeps": 32,
+      "independent_validation_gates": 288
+    },
+    {
+      "width": 11,
+      "construction": {
+        "reference_sweeps": 64,
+        "reference_gates": 640,
+        "annotation_gates": 640,
+        "compiled_values": 1344
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 64,
+        "section_visits": 20,
+        "epsilon": 0,
+        "pulses": 54,
+        "width": 11,
+        "horizon": 64,
+        "allocated_program_nodes": 638,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 110,
+        "work": {
+          "validated_nodes": 638,
+          "direct_program_nodes": 173,
+          "cut_discovery_nodes": 912,
+          "primitive_clock_intervals": 64,
+          "interval_simplification_nodes": 27024,
+          "obligation_intervals": 1349,
+          "singleton_obligation_intervals": 1231,
+          "CRT_merges": 0,
+          "progression_counts": 110,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 1349,
+          "mask_program_nodes": 22736,
+          "closing_gate_operations": 10
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 410,
+        "distinct_time_cuts": 63,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 64
+      },
+      "independent_validation_sweeps": 64,
+      "independent_validation_gates": 640
+    },
+    {
+      "width": 12,
+      "construction": {
+        "reference_sweeps": 34,
+        "reference_gates": 374,
+        "annotation_gates": 374,
+        "compiled_values": 782
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 34,
+        "section_visits": 3,
+        "epsilon": 1,
+        "pulses": 57,
+        "width": 12,
+        "horizon": 34,
+        "allocated_program_nodes": 323,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 60,
+        "work": {
+          "validated_nodes": 323,
+          "direct_program_nodes": 161,
+          "cut_discovery_nodes": 513,
+          "primitive_clock_intervals": 34,
+          "interval_simplification_nodes": 12111,
+          "obligation_intervals": 700,
+          "singleton_obligation_intervals": 618,
+          "CRT_merges": 0,
+          "progression_counts": 60,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 700,
+          "mask_program_nodes": 10101,
+          "closing_gate_operations": 11
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 201,
+        "distinct_time_cuts": 33,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 34
+      },
+      "independent_validation_sweeps": 34,
+      "independent_validation_gates": 374
+    },
+    {
+      "width": 16,
+      "construction": {
+        "reference_sweeps": 466,
+        "reference_gates": 6990,
+        "annotation_gates": 6990,
+        "compiled_values": 14446
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 466,
+        "section_visits": 2,
+        "epsilon": 0,
+        "pulses": 451,
+        "width": 16,
+        "horizon": 466,
+        "allocated_program_nodes": 6302,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 906,
+        "work": {
+          "validated_nodes": 6302,
+          "direct_program_nodes": 368,
+          "cut_discovery_nodes": 8653,
+          "primitive_clock_intervals": 466,
+          "interval_simplification_nodes": 386017,
+          "obligation_intervals": 12581,
+          "singleton_obligation_intervals": 11561,
+          "CRT_merges": 0,
+          "progression_counts": 906,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 12581,
+          "mask_program_nodes": 322933,
+          "closing_gate_operations": 15
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 3794,
+        "distinct_time_cuts": 465,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 466
+      },
+      "independent_validation_sweeps": 466,
+      "independent_validation_gates": 6990
+    },
+    {
+      "width": 20,
+      "construction": {
+        "reference_sweeps": 470,
+        "reference_gates": 8930,
+        "annotation_gates": 8930,
+        "compiled_values": 18330
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 470,
+        "section_visits": 73,
+        "epsilon": 1,
+        "pulses": 921,
+        "width": 20,
+        "horizon": 470,
+        "allocated_program_nodes": 7489,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 942,
+        "work": {
+          "validated_nodes": 7489,
+          "direct_program_nodes": 440,
+          "cut_discovery_nodes": 11358,
+          "primitive_clock_intervals": 470,
+          "interval_simplification_nodes": 504297,
+          "obligation_intervals": 16680,
+          "singleton_obligation_intervals": 15380,
+          "CRT_merges": 0,
+          "progression_counts": 942,
+          "Mobius_subtractions": 0,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 16680,
+          "mask_program_nodes": 423420,
+          "closing_gate_operations": 19
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 4692,
+        "distinct_time_cuts": 469,
+        "global_moduli": [],
+        "common_clock_period": 1,
+        "primitive_duration_upper_bound": 470
+      },
+      "independent_validation_sweeps": 470,
+      "independent_validation_gates": 8930
+    }
+  ],
+  "canonical_pulse_certificates": [
+    {
+      "width": 2,
+      "construction": {
+        "reference_sweeps": 2,
+        "reference_gates": 2,
+        "annotation_gates": 2,
+        "compiled_values": 6
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 2,
+        "section_visits": 1,
+        "epsilon": 1,
+        "pulses": 3,
+        "width": 2,
+        "horizon": 2,
+        "allocated_program_nodes": 5,
+        "maximum_local_pulses": 2,
+        "maximum_global_interval_pulses": 1,
+        "cached_partitions": 3,
+        "work": {
+          "validated_nodes": 5,
+          "direct_program_nodes": 10,
+          "cut_discovery_nodes": 6,
+          "primitive_clock_intervals": 1,
+          "interval_simplification_nodes": 42,
+          "primitive_clock_lcm_merges": 1,
+          "obligation_intervals": 7,
+          "singleton_obligation_intervals": 3,
+          "CRT_merges": 5,
+          "progression_counts": 8,
+          "Mobius_subtractions": 6,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 11,
+          "mask_program_nodes": 32,
+          "closing_gate_operations": 1
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 5,
+        "distinct_time_cuts": 0,
+        "global_moduli": [
+          2
+        ],
+        "common_clock_period": 2,
+        "primitive_duration_upper_bound": 2
+      }
+    },
+    {
+      "width": 3,
+      "construction": {
+        "reference_sweeps": 5,
+        "reference_gates": 10,
+        "annotation_gates": 10,
+        "compiled_values": 25
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 5,
+        "section_visits": 2,
+        "epsilon": 0,
+        "pulses": 3,
+        "width": 3,
+        "horizon": 5,
+        "allocated_program_nodes": 15,
+        "maximum_local_pulses": 5,
+        "maximum_global_interval_pulses": 5,
+        "cached_partitions": 6,
+        "work": {
+          "validated_nodes": 15,
+          "direct_program_nodes": 22,
+          "cut_discovery_nodes": 22,
+          "primitive_clock_intervals": 1,
+          "interval_simplification_nodes": 114,
+          "primitive_clock_lcm_merges": 1,
+          "obligation_intervals": 9,
+          "singleton_obligation_intervals": 0,
+          "CRT_merges": 78,
+          "progression_counts": 84,
+          "Mobius_subtractions": 172,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 33,
+          "mask_program_nodes": 228,
+          "closing_gate_operations": 2
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 12,
+        "distinct_time_cuts": 0,
+        "global_moduli": [
+          5
+        ],
+        "common_clock_period": 5,
+        "primitive_duration_upper_bound": 5
+      }
+    },
+    {
+      "width": 4,
+      "construction": {
+        "reference_sweeps": 6,
+        "reference_gates": 18,
+        "annotation_gates": 18,
+        "compiled_values": 42
+      },
+      "verification": {
+        "status": "accepted_exactly",
+        "period": 6,
+        "section_visits": 1,
+        "epsilon": 1,
+        "pulses": 9,
+        "width": 4,
+        "horizon": 6,
+        "allocated_program_nodes": 23,
+        "maximum_local_pulses": 6,
+        "maximum_global_interval_pulses": 6,
+        "cached_partitions": 6,
+        "work": {
+          "validated_nodes": 23,
+          "direct_program_nodes": 33,
+          "cut_discovery_nodes": 36,
+          "primitive_clock_intervals": 1,
+          "interval_simplification_nodes": 169,
+          "primitive_clock_lcm_merges": 1,
+          "obligation_intervals": 11,
+          "singleton_obligation_intervals": 0,
+          "CRT_merges": 132,
+          "progression_counts": 138,
+          "Mobius_subtractions": 349,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 46,
+          "mask_program_nodes": 378,
+          "closing_gate_operations": 3
+        }
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 16,
+        "distinct_time_cuts": 0,
+        "global_moduli": [
+          6
+        ],
+        "common_clock_period": 6,
+        "primitive_duration_upper_bound": 6
+      }
+    }
+  ],
+  "rare_defect_controls": [
+    {
+      "width": 4,
+      "horizon": 13,
+      "construction": {
+        "prefix_rows_from_formula": 4,
+        "foreign_cycle_sweeps": 3,
+        "foreign_cycle_gates": 9,
+        "annotation_gates": 21,
+        "compiled_values": 49,
+        "canonical_lap_enumerated": false
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 21,
+        "distinct_time_cuts": 4,
+        "global_moduli": [
+          3
+        ],
+        "common_clock_period": 3,
+        "primitive_duration_upper_bound": 15
+      },
+      "early_duplicate_filter": {
+        "status": "rejected",
+        "reason": "repeated_state_inside_clock_interval",
+        "interval": [
+          4,
+          13
+        ],
+        "local_clock_period": 3,
+        "witness_times": [
+          4,
+          7
+        ],
+        "width": 4,
+        "horizon": 13,
+        "allocated_program_nodes": 30,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 0,
+        "work": {
+          "validated_nodes": 30,
+          "direct_program_nodes": 14,
+          "cut_discovery_nodes": 27,
+          "primitive_clock_intervals": 5,
+          "interval_simplification_nodes": 72,
+          "primitive_clock_lcm_merges": 1
+        }
+      },
+      "full_local_check_without_early_filter": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          3,
+          4
+        ],
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 2,
+        "witness_time": 3,
+        "width": 4,
+        "horizon": 13,
+        "allocated_program_nodes": 30,
+        "maximum_local_pulses": 2,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 7,
+        "work": {
+          "validated_nodes": 30,
+          "direct_program_nodes": 14,
+          "cut_discovery_nodes": 17,
+          "obligation_intervals": 14,
+          "singleton_obligation_intervals": 12,
+          "interval_simplification_nodes": 114,
+          "CRT_merges": 9,
+          "progression_counts": 16,
+          "Mobius_subtractions": 12,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 18,
+          "mask_program_nodes": 127,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "width": 16,
+      "horizon": 35357668,
+      "construction": {
+        "prefix_rows_from_formula": 16,
+        "foreign_cycle_sweeps": 3,
+        "foreign_cycle_gates": 45,
+        "annotation_gates": 285,
+        "compiled_values": 589,
+        "canonical_lap_enumerated": false
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 101,
+        "distinct_time_cuts": 16,
+        "global_moduli": [
+          3
+        ],
+        "common_clock_period": 3,
+        "primitive_duration_upper_bound": 51
+      },
+      "early_duplicate_filter": {
+        "status": "rejected",
+        "reason": "repeated_state_inside_clock_interval",
+        "interval": [
+          16,
+          35357668
+        ],
+        "local_clock_period": 3,
+        "witness_times": [
+          16,
+          19
+        ],
+        "width": 16,
+        "horizon": 35357668,
+        "allocated_program_nodes": 168,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 0,
+        "work": {
+          "validated_nodes": 168,
+          "direct_program_nodes": 62,
+          "cut_discovery_nodes": 152,
+          "primitive_clock_intervals": 17,
+          "interval_simplification_nodes": 1056,
+          "primitive_clock_lcm_merges": 1
+        }
+      },
+      "full_local_check_without_early_filter": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          15,
+          16
+        ],
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 2,
+        "witness_time": 15,
+        "width": 16,
+        "horizon": 35357668,
+        "allocated_program_nodes": 168,
+        "maximum_local_pulses": 2,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 19,
+        "work": {
+          "validated_nodes": 168,
+          "direct_program_nodes": 62,
+          "cut_discovery_nodes": 43,
+          "obligation_intervals": 50,
+          "singleton_obligation_intervals": 48,
+          "interval_simplification_nodes": 560,
+          "CRT_merges": 9,
+          "progression_counts": 28,
+          "Mobius_subtractions": 12,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 54,
+          "mask_program_nodes": 573,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "width": 32,
+      "horizon": 55534064877048197,
+      "construction": {
+        "prefix_rows_from_formula": 32,
+        "foreign_cycle_sweeps": 3,
+        "foreign_cycle_gates": 93,
+        "annotation_gates": 1085,
+        "compiled_values": 2205,
+        "canonical_lap_enumerated": false
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 229,
+        "distinct_time_cuts": 32,
+        "global_moduli": [
+          3
+        ],
+        "common_clock_period": 3,
+        "primitive_duration_upper_bound": 99
+      },
+      "early_duplicate_filter": {
+        "status": "rejected",
+        "reason": "repeated_state_inside_clock_interval",
+        "interval": [
+          32,
+          55534064877048197
+        ],
+        "local_clock_period": 3,
+        "witness_times": [
+          32,
+          35
+        ],
+        "width": 32,
+        "horizon": 55534064877048197,
+        "allocated_program_nodes": 393,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 0,
+        "work": {
+          "validated_nodes": 393,
+          "direct_program_nodes": 126,
+          "cut_discovery_nodes": 340,
+          "primitive_clock_intervals": 33,
+          "interval_simplification_nodes": 4160,
+          "primitive_clock_lcm_merges": 1
+        }
+      },
+      "full_local_check_without_early_filter": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          31,
+          32
+        ],
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 2,
+        "witness_time": 31,
+        "width": 32,
+        "horizon": 55534064877048197,
+        "allocated_program_nodes": 393,
+        "maximum_local_pulses": 2,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 35,
+        "work": {
+          "validated_nodes": 393,
+          "direct_program_nodes": 126,
+          "cut_discovery_nodes": 76,
+          "obligation_intervals": 98,
+          "singleton_obligation_intervals": 96,
+          "interval_simplification_nodes": 1263,
+          "CRT_merges": 9,
+          "progression_counts": 44,
+          "Mobius_subtractions": 12,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 102,
+          "mask_program_nodes": 1276,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "width": 64,
+      "horizon": 368479169875816659479009042713546948,
+      "construction": {
+        "prefix_rows_from_formula": 64,
+        "foreign_cycle_sweeps": 3,
+        "foreign_cycle_gates": 189,
+        "annotation_gates": 4221,
+        "compiled_values": 8509,
+        "canonical_lap_enumerated": false
+      },
+      "clock_footprint": {
+        "coordinate_reachable_nodes": 517,
+        "distinct_time_cuts": 64,
+        "global_moduli": [
+          3
+        ],
+        "common_clock_period": 3,
+        "primitive_duration_upper_bound": 195
+      },
+      "early_duplicate_filter": {
+        "status": "rejected",
+        "reason": "repeated_state_inside_clock_interval",
+        "interval": [
+          64,
+          368479169875816659479009042713546948
+        ],
+        "local_clock_period": 3,
+        "witness_times": [
+          64,
+          67
+        ],
+        "width": 64,
+        "horizon": 368479169875816659479009042713546948,
+        "allocated_program_nodes": 906,
+        "maximum_local_pulses": 0,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 0,
+        "work": {
+          "validated_nodes": 906,
+          "direct_program_nodes": 254,
+          "cut_discovery_nodes": 748,
+          "primitive_clock_intervals": 65,
+          "interval_simplification_nodes": 16512,
+          "primitive_clock_lcm_merges": 1
+        }
+      },
+      "full_local_check_without_early_filter": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          63,
+          64
+        ],
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 2,
+        "witness_time": 63,
+        "width": 64,
+        "horizon": 368479169875816659479009042713546948,
+        "allocated_program_nodes": 906,
+        "maximum_local_pulses": 2,
+        "maximum_global_interval_pulses": 0,
+        "cached_partitions": 67,
+        "work": {
+          "validated_nodes": 906,
+          "direct_program_nodes": 254,
+          "cut_discovery_nodes": 141,
+          "obligation_intervals": 194,
+          "singleton_obligation_intervals": 192,
+          "interval_simplification_nodes": 2830,
+          "CRT_merges": 9,
+          "progression_counts": 76,
+          "Mobius_subtractions": 12,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 198,
+          "mask_program_nodes": 2843,
+          "witness_times_evaluated": 1
+        }
+      }
+    }
+  ],
+  "budget_control": {
+    "status": "inconclusive",
+    "reason": "verification_work_budget",
+    "width": 4,
+    "horizon": 6,
+    "allocated_program_nodes": 28,
+    "maximum_local_pulses": 0,
+    "maximum_global_interval_pulses": 0,
+    "cached_partitions": 0,
+    "work": {
+      "validated_nodes": 1
+    }
+  },
+  "source_sha256": {
+    "modular_lap_certificates.py": "d427769e62f29b9ee8428c9b5bea9039aeab61b6ab6400336fc1da3534841ec1",
+    "modular_lap_audit.py": "7e3cdde9bbeb69c46d7b3c10431407d0cb3b90e4f9df6157d5fcfc5d265ff597",
+    "test_modular_lap_certificates.py": "2fef9ab95b71d5935c4aa978b2b12da9dda2e82d4754cd55c9ff96624c581665",
+    "modular_pulse_filters.py": "c9574f86219365426b915272679db439f5adc38904e7feb4abb7de6d99da2dc3",
+    "coordinate_lap_certificates.py": "7fc230bc364556a42ff22ca186f296ff2a78ba253912ef47105d3aa4503526f2",
+    "flow_grammar_obstruction.py": "88af19571afc5743fcf491c9f2c9df776addccb6b2bc9a3f51e65a47f7dc5899",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "All canonical audit certificates are built after full paid reference simulation",
+    "The interval constructor needs p_n-1 time cut points and has no asymptotic advantage",
+    "No constructor from n with subexponential size and small local pulse dependencies is known",
+    "Only single-residue modular predicates and fixed time comparisons are verified by the engine",
+    "A small common clock period rules out improvement of the simulation complexity class, not all arithmetic methods"
+  ]
+}

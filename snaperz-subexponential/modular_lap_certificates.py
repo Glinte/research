@@ -5,6 +5,7 @@ Only single-residue congruences and ordinary time cut points are supported.
 """
 
 from dataclasses import dataclass
+from math import lcm
 
 from coordinate_lap_certificates import explicit_cycle
 from flow_grammar_obstruction import sweep_with_trace
@@ -99,6 +100,7 @@ class LocalChecker:
         self.max_patterns, self.max_partitions = max_patterns, max_partitions
         self.cut_cache, self.partitions = {}, {}
         self.max_local_pulses = 0
+        self.max_global_interval_pulses = 0
 
     def at(self, root, time):
         while True:
@@ -161,6 +163,28 @@ class LocalChecker:
                 modulus, residue, yes, no = node.arguments
                 root = yes if bits[Pulse(modulus, residue-shift)] else no
 
+    def require_distinct_times(self, coordinates, horizon):
+        """Periodicity on a cut-free interval must not repeat any full state."""
+        endpoints = {0, horizon}
+        for root in coordinates:
+            endpoints.update(cut for cut in self.cuts(root) if 0 < cut < horizon)
+        endpoints = sorted(endpoints)
+        for left, right in zip(endpoints, endpoints[1:]):
+            self.work.charge("primitive_clock_intervals")
+            pulses = set()
+            for root in coordinates:
+                pulses.update(self.active_pulses(root, 0, left))
+            self.max_global_interval_pulses = max(self.max_global_interval_pulses, len(pulses))
+            period = 1
+            for modulus in sorted({pulse.modulus for pulse in pulses}):
+                if period >= right-left:
+                    break
+                self.work.charge("primitive_clock_lcm_merges")
+                period = lcm(period, modulus)
+            if period < right-left:
+                raise InvalidCertificate("repeated_state_inside_clock_interval", interval=(left, right),
+                                         local_clock_period=period, witness_times=(left, left+period))
+
     def partition(self, pulses, start, stop):
         pulses = tuple(sorted(pulses, key=lambda pulse: (pulse.modulus, pulse.residue)))
         self.max_local_pulses = max(self.max_local_pulses, len(pulses))
@@ -175,7 +199,8 @@ class LocalChecker:
             partition = partition_pulses(pulses, start, stop, self.max_patterns)
             assert isinstance(partition, PulsePartition)
             for kind, amount in partition.work.items():
-                self.work.charge(kind, amount)
+                self.work.charge("CRT_time_positions_enumerated" if kind == "time_positions_enumerated" else kind,
+                                 amount)
             self.partitions[key] = partition
         return self.partitions[key]
 
@@ -188,6 +213,7 @@ class LocalChecker:
         answer = 0
         for left, right in zip(endpoints, endpoints[1:]):
             self.work.charge("obligation_intervals")
+            self.work.charge("singleton_obligation_intervals", int(right-left == 1))
             pulses = set()
             for root, shift in references:
                 pulses.update(self.active_pulses(root, shift, left))
@@ -213,7 +239,9 @@ class LocalChecker:
                         previous = dict(partition.work)
                         time = partition.first_time(mask)
                         for kind, amount in partition.work.items():
-                            self.work.charge(kind, amount-previous.get(kind, 0))
+                            difference = amount-previous.get(kind, 0)
+                            if difference:
+                                self.work.charge(kind, difference)
                         details["witness_time"] = time
                     except ProgramBudget as error:
                         details["witness_status"] = "inconclusive: "+str(error)
@@ -226,7 +254,8 @@ def gate(u, b):
 
 
 def verify_modular_lap(certificate, max_nodes=1000000, max_patterns=65536,
-                       max_partitions=100000, max_work=20000000, max_width=10000):
+                       max_partitions=100000, max_work=20000000, max_width=10000,
+                       primitive_clock_check=True):
     if any(type(v) is not int or v < 1 for v in (max_nodes, max_patterns, max_partitions, max_work, max_width)):
         raise ValueError("positive integer verification budgets required")
     n, T = certificate.width, certificate.horizon
@@ -263,6 +292,8 @@ def verify_modular_lap(certificate, max_nodes=1000000, max_patterns=65536,
         initial = tuple(checker.at(root, 0) for root in coordinates)
         if initial != (n,)+(0,)*(n-1):
             raise InvalidCertificate("wrong_initial_state")
+        if primitive_clock_check:
+            checker.require_distinct_times(coordinates, T)
         visits = checker.scan("root_count", ((coordinates[0], 0),), 0, T, lambda value: value == n, True)
         if visits != 1:
             raise InvalidCertificate("nonunique_root_head", head_n_visits=visits)
@@ -297,6 +328,7 @@ def verify_modular_lap(certificate, max_nodes=1000000, max_patterns=65536,
     except ProgramBudget as error:
         result = {"status": "inconclusive", "reason": str(error)}
     return {**result, **metadata, "maximum_local_pulses": checker.max_local_pulses,
+            "maximum_global_interval_pulses": checker.max_global_interval_pulses,
             "cached_partitions": len(checker.partitions), "work": work.counts}
 
 

@@ -42,7 +42,8 @@ class ModularLapTests(unittest.TestCase):
             self.assertEqual(result["status"], "accepted_exactly")
             self.assertEqual({key: result[key] for key in ("period", "epsilon", "pulses")}, reference_count(n))
             self.assertEqual(result["maximum_local_pulses"], 0)
-            self.assertEqual(result["work"]["time_positions_enumerated"], 0)
+            self.assertEqual(result["work"]["CRT_time_positions_enumerated"], 0)
+            self.assertGreater(result["work"]["singleton_obligation_intervals"], 0)
 
     def test_shifted_modular_tests_are_local_after_interval_restriction(self):
         certificate = pulse_decorated_lap(4)
@@ -113,11 +114,33 @@ class ModularLapTests(unittest.TestCase):
             certificate = sparse_defect_modular_lap(n)
             self.assertFalse(certificate.construction["canonical_lap_enumerated"])
             self.assertLessEqual(catalan_number(n)-certificate.horizon, 2)
-            result = verify_modular_lap(certificate, max_patterns=8)
+            preliminary = verify_modular_lap(certificate, max_patterns=8)
+            self.assertEqual(preliminary["reason"], "repeated_state_inside_clock_interval")
+            first, second = preliminary["witness_times"]
+            self.assertNotEqual(first, second)
+            self.assertEqual(tuple(certificate.program.at(root, first) for root in certificate.coordinates),
+                             tuple(certificate.program.at(root, second) for root in certificate.coordinates))
+            result = verify_modular_lap(certificate, max_patterns=8, primitive_clock_check=False)
             self.assertEqual(result["status"], "rejected")
             self.assertEqual(result["witness_time"], n-1)
             self.assertLessEqual(result["maximum_local_pulses"], 3)
-            self.assertEqual(result["work"]["time_positions_enumerated"], 0)
+            self.assertEqual(result["work"]["CRT_time_positions_enumerated"], 0)
+
+    def test_clock_filter_uses_all_coordinates_and_interval_boundaries(self):
+        # A constant two-frame root word cannot be a primitive lap, even though
+        # its complete coordinate programs contain a dormant large modulus.
+        program = TimeProgram()
+        head = program.cut(2, program.value(2), program.pulse(101, 0, program.value(1), program.value(0)))
+        candidate = ModularLap(2, 2, program, (head, program.value(0)), (head,), {})
+        result = verify_modular_lap(candidate)
+        self.assertEqual(result["reason"], "repeated_state_inside_clock_interval")
+        self.assertEqual(result["local_clock_period"], 1)
+        self.assertEqual(result["witness_times"], (0, 1))
+        # A genuine 2-cycle has a modular clock of period two and passes.
+        head = program.pulse(2, 0, program.value(2), program.value(1))
+        tail = program.pulse(2, 0, program.value(0), program.value(1))
+        candidate = ModularLap(2, 2, program, (head, tail), (head,), {})
+        self.assertEqual(verify_modular_lap(candidate)["status"], "accepted_exactly")
 
 
 if __name__ == "__main__":

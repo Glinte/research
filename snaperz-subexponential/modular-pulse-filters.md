@@ -80,13 +80,15 @@ intervals, and test huge periods and budget handling.
 
 ## 3. A sufficient condition for deterministic subexponential counting
 
-Here is the precise next construction target. Supply a candidate T<=C_n,
+The complete certificate interface is now implemented in
+[modular_lap_certificates.py](modular_lap_certificates.py).
+Supply a candidate T<=C_n,
 coordinate functions x_i(t), and pre-gate functions u_i(t), each described
 by a finite decision DAG. Leaves are integers in [0,n]. Tests are either
 single-residue modular pulses or interval comparisons t<c, with all
 integers explicitly encoded. Let g include the total encoded size.
-This is a specification for the next certificate layer, not a claim that
-the current module discovers or verifies a complete canonical certificate.
+The checker verifies supplied complete canonical certificates. It does
+not discover their duration or decision programs from n.
 
 For 0<=t<T-1, enforce the following local conditions. Apply the actual
 gate to (u_i(t),x_(i+1)(t)), obtaining (v_i(t),w_i(t)). Check
@@ -131,3 +133,64 @@ as t mod m < r are not covered by the simple CRT intersection engine;
 they must not silently be substituted for single-residue pulses.
 Large decision programs or large local pulse sets still cause the
 construction or verification cost to exceed the target.
+
+## 4. Complete implementation and validation
+
+`verify_modular_lap` checks DAG structure and bounded leaves, the initial
+root, all local equations, the final-to-first sweep including its supplied
+pre-gate occupancies, the unique root visit, and the terminal count.
+Accepted counts are exact. A failed modular mask can produce a concrete
+time and local operand values. Budget outcomes never include a period.
+
+The [small-clock bound](modular-clock-obstruction.md) supplies an additional
+polynomial-time filter: on every interval with fixed comparison outcomes,
+the coordinate programs share a clock period L_j. An interval longer than
+L_j repeats a full state and cannot be part of a primitive lap. The checker
+reports the two repeated times without enumerating global truth patterns.
+This check can be explicitly disabled for diagnostic comparisons with the
+full gate verifier.
+
+The [audit](modular_lap_audit.py) and its
+[saved results](results/modular-lap-certificates.json) verify fourteen
+known canonical laps, at widths 1--12,16,20, against independent midpoint
+counts. The interval-based reference builder pays for every source sweep
+and annotation. Its head needs p_n-1 distinct cut points, so it is not a
+fast construction. Selected allocated program sizes are:
+
+| Width | Period | Interval-program nodes |
+| ---: | ---: | ---: |
+| 4 | 6 | 28 |
+| 8 | 30 | 233 |
+| 12 | 34 | 323 |
+| 16 | 466 | 6,302 |
+| 20 | 470 | 7,489 |
+
+Pulse-only descriptions at widths two, three, and four also pass, testing
+residue shifts and the wraparound step. A test certificate with more than
+thirty distinct modular predicates uses at most three in any local
+obligation after interval restriction; it passes with an eight-pattern
+budget. The implementation does not combine all certificate predicates
+into a single global truth table.
+
+The false root-prefix/three-cycle family is checked at widths 4,16,32,64.
+At width 64, 906 program nodes describe
+368479169875816659479009042713546948 candidate frames. The early clock
+filter proves that times 64 and 67 have the same state. With that filter
+disabled, the full checker independently finds the wrong sweep at time 63,
+using at most two modular pulses per checked obligation. The constructor
+uses only the known root-expansion prefix and a three-cycle, not a full
+canonical lap.
+
+Work reports distinguish CRT time enumeration (zero) from the number of
+intervals checked, including singleton intervals. The reference constructor
+has many singleton intervals and still pays orbit-scale work. Seven new
+tests cover every supplied coordinate/pre-gate word, interval and residue
+shifts, cyclic closure, repeated laps, malformed DAGs, the clock bound, and
+budget controls. The related suite has 70 passing tests.
+
+The remaining research target is **construction**, with the candidate T
+included in its cost. The [clock obstruction](modular-clock-obstruction.md)
+shows that a subexponential common period cannot improve the complexity
+class of direct simulation. Large clocks with small local dependencies
+remain possible in this interface; neither their canonical representation
+nor an efficient constructor has been proved.

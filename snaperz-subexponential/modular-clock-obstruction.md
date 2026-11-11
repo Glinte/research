@@ -1,182 +1,95 @@
-# A canonical test of single-floor modular trajectory charts
+# Small common clock periods cannot compress a long primitive lap
 
-This continuation tried a concrete branch-changing representation outside
-the sparse-rational class: each physical occupancy is a modular affine
-clock, optionally with a scale, offset, and affine drift. The canonical
-reset pattern rules it out as an asymptotic acceleration of long orbits.
+The [modular decision-program route](modular-pulse-filters.md) now has an
+exact complete checker, but its construction needs more than familiar
+small-period motifs. This note gives a representation bound for any
+piecewise periodic description of a primitive state lap.
 
-**Theorem.** At physical width L>=3, a contiguous chart whose first
-coordinate has the form
+## 1. The interval-period bound
 
-    h(t) = a t + b + c floor(d t + e)
+Suppose a primitive lap x(0),...,x(p-1) is described using constant leaves,
+ordinary time comparisons t<c, and arbitrary tests or functions of t mod m
+for a finite collection of positive moduli. Let q be the number of distinct
+relevant time cut points strictly between 0 and p. Let L be the least
+common multiple of all the coordinate descriptions' moduli; use L=1
+when there are none. Then
 
-with fixed real coefficients can cover at most L+2 consecutive distinct
-canonical states. Consequently an explicit cover of one primitive lap
-by K such charts satisfies
+```
+p <= (q+1)L.
+```
 
-    K >= ceil(p_L/(L+2)).
+To prove this, partition the time interval at the q cut points. On each
+piece every time comparison is fixed, and every coordinate is periodic
+with period L. If a piece contains more than L integer times, its first
+state equals the state L steps later. A primitive lap has distinct states,
+so this is impossible. Each of at most q+1 pieces has length at most L.
 
-Different coordinates and different charts may have different coefficients.
-In particular the theorem includes b+c*((u t+v) mod m), and that expression
-plus an affine trend, for any fixed positive modulus m. Moduli and slopes
-may be enormous and binary encoded. Construction and fitting are granted
-for free; the final explicit chart count already has this lower bound.
+The sharper form uses a different L_j on each piece, taking the lcm only
+of modular tests remaining after its interval comparisons are simplified.
+Every piece must individually have length at most L_j. If it does not,
+the first time and the time L_j later are an exact repeated-state witness.
+This check costs polynomial work in the supplied program size and integer
+bit lengths. It never enumerates all global pulse truth patterns.
 
-This is a bound for **one floor per physical coordinate per chart**.
-It is not a theorem about arbitrary modular arithmetic, sums of multiple
-clocks, nested floors, or a nonlinear decoding of clock registers.
-It does not prove exponential growth of p_L. As in the preceding bounds,
-it excludes changing the subexponential classification of direct simulation
-within the specified representation when p_L is not subexponential.
+All branches of an unresolved modular test may be retained when collecting
+moduli: that can enlarge L_j but cannot invalidate the bound. The check
+therefore does not need a hard reachability oracle for modular branches.
 
-## 1. Canonical reset heights alternate
+## 2. Consequence for subexponential counting proposals
 
-Use the proved first-return section from
-[weighted-return-variants.md](weighted-return-variants.md): physical states
-(u+2,0,c,z) are encoded by y=(u,c,z), and their next section endpoint is
+If q=exp(o(n)) and log L=o(n), the bound already implies p_n=exp(o(n)).
+Literal simulation would then be subexponential as well. Thus a small
+piecewise description with a subexponential common clock period cannot
+improve the asymptotic classification of simulation. This conclusion does
+not assume an exponential lower bound for the canonical period.
 
-    Q(u,c,z) = (c, A J^u(0,A z)),   duration = u+2.
+In particular, suppose every modular clock is at most M=o(n). Then
+L divides lcm(1,...,M), and log L=O(M). Here is an elementary bound that
+does not need a prime-distribution estimate. For a power of two N,
 
-Every intervening first occupancy descends by one until it reaches one,
-then resets to the next section height. The canonical root starts in
-this section at (u,c,z)=(L-2,0,0,...).
+```
+lcm(1,...,N) divides binomial(N,N/2) lcm(1,...,N/2).
+```
 
-The canonical Catalan constraint on the first three physical cells is
+For any prime, its exponent in the lcm can increase by at most one when
+the range doubles. If it increases, the new prime power lies in (N/2,N],
+so the factorial valuation formula gives at least one factor of that prime
+in the central binomial coefficient. Iterating and using binomial(N,N/2)
+<=2^N gives log_2 lcm(1,...,N)<2N. Choose the smallest power of two N>=M,
+which is less than 2M unless M=1. Hence log_2 L<4M.
 
-    u+c >= 1.
+For interval-only programs L=1, so at least p_n-1 cut points are needed.
+The paid reference constructor is in exactly this class. Adding sharing,
+many separate coordinates, arbitrary branching, or arithmetic combinations
+of the periodic values does not change the argument.
 
-If u=0, then J^u is the identity and the leading zero is unchanged by
-the following sweep. Thus
+This bound is distinct from the local verification parameter k. Many
+different clocks may be spread among the coordinates while each gate
+depends on only a few. Large global L and small local k remain compatible
+with the exact verifier's sufficient bound. A large L alone does not
+provide a small representation or an efficient constructor.
 
-    Q(0,c,z) = (c,0,A^2 z),   c>=1.
+The argument also covers modular interval tests, even though the current
+CRT counting engine only supports single-residue pulses. It does not cover
+unrestricted arithmetic dependence on the unbounded time variable, or
+representations whose purported cut points themselves move with time.
 
-If instead u>=1 and c=0, the next first section coordinate is zero.
-The Catalan constraint then forces its second coordinate to be positive.
-It follows inductively that the canonical section states alternate
+## 3. Implemented filter
 
-    (positive,0,...)  <->  (0,positive,...).
+[modular_lap_certificates.py](modular_lap_certificates.py) implements the
+per-interval repeated-state check before its full gate checks. It computes
+the common clock only until it reaches the interval length; larger values
+cannot yield a duplicate witness within that interval. This avoids growing
+an unnecessary integer. Inactive interval branches are excluded.
 
-Their physical heights therefore alternate between H>=3 and exactly 2.
-All heights are at most L by mass conservation. The argument covers the
-terminal L=3 case as well; empty suffix sweeps are identities.
+The long false family consisting of a root-expansion prefix followed by
+a repeated foreign three-cycle is rejected immediately: the suffix has
+clock period three, so times n and n+3 represent the same state. This is
+a deterministic rejection of a claimed primitive lap. With this early
+filter explicitly disabled, the full local-equation checker independently
+locates the incorrect transition at time n-1.
 
-This alternating section structure was already proved in
-[root-flux-relations.md](root-flux-relations.md). It is an input here,
-not a newly discovered canonical invariant.
-
-## 2. A single floor has at most two increments
-
-For every real d and x,
-
-    floor(x+d)-floor(x) is either floor(d) or ceil(d).
-
-To see this, write d=k+r with integer k and 0<=r<1. The difference
-is k plus either zero or one, according to the fractional part of x.
-This includes negative d; if d is integral the two possibilities coincide.
-
-Hence the successive differences of h(t) belong to
-
-    {a+c floor(d), a+c ceil(d)}.
-
-The statement is elementary and does not depend on finite precision,
-coefficient bit lengths, a bound on the modulus, or the method of fitting
-the chart.
-
-If a canonical chart contains two reset transitions, it contains two
-consecutive resets somewhere inside it. By section 1 their target heights
-are 2 and H>=3, in one order or the other. Their increments are therefore
-1 and H-1>=2. Between them is a forward descent, since every section
-height is at least two, giving increment -1. These are three different
-values, contradicting the two-increment property.
-
-Thus a valid chart contains at most one reset transition. Without a reset
-it contains at most L states. With one reset it covers part of two
-consecutive descents of heights h and k, which satisfy
-
-    h+k <= L+2.
-
-It therefore contains at most L+2 states. Covering p_L distinct states
-with K such charts proves the theorem, even if charts overlap at endpoints.
-For a program counting transitions rather than sampled states, a single
-chart has at most L+1 internal transitions; transitions between charts
-must also be accounted for.
-
-## 3. A sharp head-only example, not a full-state constructor
-
-Immediately before returning to the root, the first occupancy is 2,1.
-From the root it descends as L,L-1,...,1. The resulting cyclic window
-has L+2 head samples and the formula
-
-    h(j) = 1 + ((1-j) mod L),   0<=j<=L+1.
-
-This attains the head bound. Those states are distinct: the first root
-section has duration L and the next has duration two, so p_L>=L+2.
-The window may cross the chosen start of the primitive lap. It need not
-be one chart in a partition anchored at the root.
-
-The formula specifies the head only. It makes no assertion that all
-remaining coordinates have compatible single-floor formulas. Its purpose
-is to show that the L+2 bound cannot be improved using only the necessary
-head condition employed in this proof.
-
-## 4. What was tried, and what remains
-
-The closest earlier construction was the flat affine-loop accelerator,
-which never changed branches within a parameterized motif. The proposed
-replacement here allowed modular wraps and arbitrary affine drift. Unlike
-the earlier modular-face formula, its validity was tested against the
-actual canonical orbit and its Catalan reset invariant.
-
-The new obstruction is also distinct from the sparse-rational theorem:
-floor/mod functions can repeatedly take bounded integer values at many
-times and do not satisfy that theorem's root-count hypothesis. Here the
-limitation comes from the allowed *successive differences* and a specific
-canonical invariant.
-
-This attempt did not produce a new canonical acceleration. Do not expand
-a fitting search for this one-floor-per-coordinate model; the final
-description already needs orbit-scale size up to a linear factor.
-The proof does not justify discarding multi-clock arithmetic, floor
-composition, recursive weighted transactions, nonlinear coordinate
-decoders, noncontiguous residue charts, or direct aggregate counting.
-Those require their own concrete construction and cost analysis.
-
-## 5. Bounded two-floor extension and exact audits
-
-The natural short-cycle extension
-
-    h_L(t) = L-t + 2 floor((t+2)/(L+2)) + L floor(t/(L+2))
-
-has period L+2 and alternates descents from L and two. It agrees with
-the actual head stream at L=3,4. At L=5 its first failure is time 7:
-it predicts head 5, whereas the actual head is 4. The actual period is
-13, not 7. Thus merely adding the second floor to repeat the first two
-canonical descents does not give a width-uniform formula. This is an
-explicit counterexample to that candidate, not to all two-floor formulas.
-
-The [audit](modular_clock_audit.py) and
-[saved results](results/modular-clock-obstruction.json) record 25 complete
-canonical laps: L=3 through 24 and L=31,35,50. They charge 766,048 literal
-sweeps, check alternating reset heights, and compute the longest cyclic
-window having at most two distinct increments. Every measured maximum
-equals L+2, as the theorem and sharp head example predict.
-
-| Physical width | Verified period | Chart-count lower bound |
-|---:|---:|---:|
-| 31 | 115,318 | 3,495 |
-| 35 | 201,661 | 5,451 |
-| 50 | 439,822 | 8,459 |
-
-These are necessary chart counts; the audit does not claim to construct
-full-state charts attaining them. The longest-window test is a relaxation
-of fitting a single floor, so it can safely bound that stricter class.
-
-The audit also checks 1,000 rational-coefficient floor formulas, including
-negative slopes and offsets, with exact fractions. Six unit tests check
-the window algorithm against exhaustive intervals, negative-floor semantics,
-canonical windows, the two-floor failure, a 100-digit modulus, and rejected
-inputs. The real-coefficient statement is proved above, not inferred from
-the rational finite audit.
-
-    python3 -m unittest -q test_modular_clock
-    python3 modular_clock_audit.py > results/modular-clock-obstruction.json
+The bound does not exclude all arithmetic certificates, nor prove anything
+about the growth of the true canonical period. The remaining target is a
+small constructible certificate with sufficiently expressive clocks and
+small local verification dependencies.
