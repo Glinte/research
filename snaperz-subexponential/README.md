@@ -229,6 +229,17 @@ verify the rule and that limitation. Direct tree cancellation is closed
 as a canonical shortcut; intervening A operations in F=A K couple the
 pieces and cannot simply be commuted away.
 
+The [coupling audit](split-return-coupling.md) identifies a complete
+failure of direct transfer, beyond the root alone. Every canonical
+leading-one return alternates between head-one and second-zero states,
+so its first prime factor changes at every step. No power of the fixed
+first-prime product return can perform such a step. Combining two steps
+recovers exactly P^3 A E with clock head+4, the existing two-zero
+arithmetic reduction. Independent physical checks also transport terminal
+parity with the necessary endpoint correction. The product proposal has
+returned to the prior unresolved family, rather than closing recursively;
+close this direct transfer attempt instead of extending its benchmarks.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

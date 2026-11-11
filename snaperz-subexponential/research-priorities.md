@@ -381,6 +381,23 @@ increase its split-input benchmark or call its lcm formula a canonical
 counter. A useful next construction must account for the coupling
 between such product excursions, or use a different recursive family.
 
+The [coupling test](split-return-coupling.md) now resolves that immediate
+follow-up. For every n>=2, F exchanges the disjoint head-one and
+second-zero sections, and its canonical orbit stays in their union.
+Its first prime factor changes at every step, whereas all powers of K
+preserve it. Thus there are no uninterrupted K-product excursions in
+that canonical schedule. The exact two-step coupling elimination is
+conjugate to P^3 A E with clock head+4, precisely the old two-zero family.
+The physical section shift has an explicit terminal-bit coboundary,
+checked against full excursions as well as endpoint formulas.
+
+Close direct transfer of the first-prime product shortcut here. Repeating
+the existing arithmetic induction under this new name will reproduce the
+same positive-power bottleneck. Any further coupled-block proposal must
+supply an identity beyond that induction and show a real construction-cost
+advantage; otherwise change construction. No general counting lower bound
+or growth theorem for p_n follows from this failed transfer.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

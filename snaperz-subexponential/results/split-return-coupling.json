@@ -1,0 +1,184 @@
+{
+  "scope": "The canonical F orbit alternates coupling transitions; two-step elimination recovers the existing arithmetic family.",
+  "sector_controls": [
+    {
+      "width": 2,
+      "sector_states": 2,
+      "head_one_states": 1,
+      "second_zero_states": 1,
+      "return_evaluation_gates": 2
+    },
+    {
+      "width": 3,
+      "sector_states": 4,
+      "head_one_states": 2,
+      "second_zero_states": 2,
+      "return_evaluation_gates": 16
+    },
+    {
+      "width": 4,
+      "sector_states": 10,
+      "head_one_states": 5,
+      "second_zero_states": 5,
+      "return_evaluation_gates": 74
+    },
+    {
+      "width": 5,
+      "sector_states": 28,
+      "head_one_states": 14,
+      "second_zero_states": 14,
+      "return_evaluation_gates": 304
+    },
+    {
+      "width": 6,
+      "sector_states": 84,
+      "head_one_states": 42,
+      "second_zero_states": 42,
+      "return_evaluation_gates": 1201
+    },
+    {
+      "width": 7,
+      "sector_states": 264,
+      "head_one_states": 132,
+      "second_zero_states": 132,
+      "return_evaluation_gates": 4680
+    },
+    {
+      "width": 8,
+      "sector_states": 858,
+      "head_one_states": 429,
+      "second_zero_states": 429,
+      "return_evaluation_gates": 18154
+    },
+    {
+      "width": 9,
+      "sector_states": 2860,
+      "head_one_states": 1430,
+      "second_zero_states": 1430,
+      "return_evaluation_gates": 70348
+    }
+  ],
+  "coupling_controls": [
+    {
+      "reduced_width": 1,
+      "physical_width": 3,
+      "reduced_states": 1,
+      "verification_gates": 24,
+      "physical_replay_sweeps": 10,
+      "nonzero_parity_boundary_corrections": 0,
+      "correction_histogram": {
+        "-1": 0,
+        "0": 1,
+        "1": 0
+      }
+    },
+    {
+      "reduced_width": 2,
+      "physical_width": 4,
+      "reduced_states": 2,
+      "verification_gates": 92,
+      "physical_replay_sweeps": 22,
+      "nonzero_parity_boundary_corrections": 0,
+      "correction_histogram": {
+        "-1": 0,
+        "0": 2,
+        "1": 0
+      }
+    },
+    {
+      "reduced_width": 3,
+      "physical_width": 5,
+      "reduced_states": 5,
+      "verification_gates": 407,
+      "physical_replay_sweeps": 58,
+      "nonzero_parity_boundary_corrections": 2,
+      "correction_histogram": {
+        "-1": 1,
+        "0": 3,
+        "1": 1
+      }
+    },
+    {
+      "reduced_width": 4,
+      "physical_width": 6,
+      "reduced_states": 14,
+      "verification_gates": 1645,
+      "physical_replay_sweeps": 168,
+      "nonzero_parity_boundary_corrections": 10,
+      "correction_histogram": {
+        "-1": 5,
+        "0": 4,
+        "1": 5
+      }
+    },
+    {
+      "reduced_width": 5,
+      "physical_width": 7,
+      "reduced_states": 42,
+      "verification_gates": 6459,
+      "physical_replay_sweeps": 516,
+      "nonzero_parity_boundary_corrections": 16,
+      "correction_histogram": {
+        "-1": 8,
+        "0": 26,
+        "1": 8
+      }
+    },
+    {
+      "reduced_width": 6,
+      "physical_width": 8,
+      "reduced_states": 132,
+      "verification_gates": 25102,
+      "physical_replay_sweeps": 1650,
+      "nonzero_parity_boundary_corrections": 32,
+      "correction_histogram": {
+        "-1": 16,
+        "0": 100,
+        "1": 16
+      }
+    },
+    {
+      "reduced_width": 7,
+      "physical_width": 9,
+      "reduced_states": 429,
+      "verification_gates": 97227,
+      "physical_replay_sweeps": 5434,
+      "nonzero_parity_boundary_corrections": 72,
+      "correction_histogram": {
+        "-1": 36,
+        "0": 357,
+        "1": 36
+      }
+    },
+    {
+      "reduced_width": 8,
+      "physical_width": 10,
+      "reduced_states": 1430,
+      "verification_gates": 376361,
+      "physical_replay_sweeps": 18304,
+      "nonzero_parity_boundary_corrections": 240,
+      "correction_histogram": {
+        "-1": 120,
+        "0": 1190,
+        "1": 120
+      }
+    }
+  ],
+  "totals": {
+    "sector_states": 4110,
+    "reduced_states": 2055,
+    "gates": 602096,
+    "physical_replay_sweeps": 26162,
+    "nonzero_boundary_corrections": 372,
+    "canonical_period_traversals": 0
+  },
+  "source_sha256": {
+    "split_coupling_audit.py": "db278e833fedebe00e92309b97a3bd0ae94373b6ef178dc78cc9a6dd36e7c46b",
+    "test_split_coupling.py": "7944443dfdd49e55757c742b17088fa8d80b93cd7b6ae047173ac645838295de",
+    "split-return-coupling.md": "85734f5606482b8988fade2d5866b2b6ce15dfe11470847e66d7fca49345f23e",
+    "split_return.py": "7949b873a01ef1f52b4a17aaefdbdc3796e67589056c1c01bfce5e49be0bf845",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "recursive_invariant_obstruction.py": "ff8aa503426f85a8eff32a529c355b4e8b61979f11c5de6c9ee5c4a79f99200c",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}
