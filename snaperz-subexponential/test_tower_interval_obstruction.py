@@ -4,7 +4,8 @@ import unittest
 
 from interval_order import isometry_pieces
 from snaperz import catalan_number, states, sweep
-from tower_interval_obstruction import (arbitrary_order_bound, audit_order,
+from tower_interval_obstruction import (affine_order_bound, affine_pieces,
+    arbitrary_order_bound, audit_order,
     break_witness, continuations, lower_bound, tower_decode, tower_encode,
     tower_rank, tower_unrank, two_level_order)
 
@@ -69,11 +70,27 @@ class TowerIntervalTests(unittest.TestCase):
                 bound = arbitrary_order_bound(width)
                 self.assertGreaterEqual(result["forced_cuts_checked"], bound["forced_cuts"])
                 self.assertGreaterEqual(result["actual_isometry_pieces"], bound["minimum_isometry_pieces"])
+                if width >= 8:
+                    self.assertGreaterEqual(result["actual_affine_pieces"],
+                                             affine_order_bound(width)["minimum_affine_pieces"])
 
     def test_closed_bound_counts_all_forced_columns(self):
         for width in range(6, 12):
             expected = sum(max(base[0]-3, 0) for base in states(width-2))
             self.assertEqual(arbitrary_order_bound(width)["forced_cuts"], expected)
+            if width >= 8:
+                affine_expected = sum(max(base[0]-5, 0) for base in states(width-2))
+                self.assertEqual(affine_order_bound(width)["forced_cuts"], affine_expected)
+
+    def test_affine_partition_against_independent_dynamic_programming(self):
+        for values in permutations(range(7)):
+            minimum = [0]+[len(values)+1]*len(values)
+            for end in range(1, len(values)+1):
+                for start in range(end):
+                    differences = {values[i+1]-values[i] for i in range(start, end-1)}
+                    if len(differences) <= 1:
+                        minimum[end] = min(minimum[end], minimum[start]+1)
+            self.assertEqual(affine_pieces(values), minimum[-1])
 
     def test_isometry_composition_uses_additive_piece_budget(self):
         # Independent exhaustive check of the composition lemma, including

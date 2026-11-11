@@ -6,6 +6,7 @@ not enumerate an orbit or a Catalan domain.
 """
 
 from functools import lru_cache
+from math import comb
 
 from arithmetic_return_family import exchange, inverse_sweep
 from boundary_word_induction import boundary_encode
@@ -152,6 +153,29 @@ def arbitrary_order_bound(width):
             "minimum_two_generator_piece_sum": cuts+2}
 
 
+def affine_order_bound(width):
+    """Direct piecewise affine charts also require exponentially many pieces."""
+    if width < 8:
+        raise ValueError("the arbitrary-slope affine bound starts at width eight")
+    remaining = width-8
+    cuts = 8*comb(2*remaining+8, remaining)//(2*remaining+8)
+    return {"width": width, "forced_cuts": cuts, "minimum_affine_pieces": cuts+1}
+
+
+def affine_pieces(permutation):
+    """Minimum disjoint contiguous pieces with any constant integer slope."""
+    pieces, start, size = 0, 0, len(permutation)
+    while start < size:
+        pieces += 1
+        end = min(start+2, size)
+        if end < size:
+            slope = permutation[start+1]-permutation[start]
+            while end < size and permutation[end]-permutation[end-1] == slope:
+                end += 1
+        start = end
+    return pieces
+
+
 def arbitrary_order_witnesses(base, inner_orders=None, outer_orders=None):
     """Produce at least max(head(base)-3,0) cuts without a global rank table."""
     order = phases(base, inner_orders)
@@ -176,6 +200,7 @@ def arbitrary_order_witnesses(base, inner_orders=None, outer_orders=None):
         left = top_position-1 if top_position else 0
         inputs = tuple(tower_encode(middle, t) for t in outer[left:left+2])
         witnesses.append({"base": base, "inner_phase": u,
+                          "middle": middle, "outer_order": outer,
                           "adjacent_inputs": inputs,
                           "images": tuple(sweep(x) for x in inputs)})
     assert outputs_inside <= 1
@@ -188,16 +213,26 @@ def audit_order(bases, inner_orders=None, outer_orders=None):
     index = {state: i for i, state in enumerate(domain)}
     assert len(index) == catalan_number(len(domain[0]))
     permutation = [index[sweep(state)] for state in domain]
-    witnessed = []
+    witnessed, affine_columns = [], 0
     for base in bases:
         for witness in arbitrary_order_witnesses(base, inner_orders, outer_orders):
             left, right = (index[state] for state in witness["adjacent_inputs"])
             assert right == left+1
             assert abs(permutation[right]-permutation[left]) != 1
             witnessed.append(left)
+            if witness["middle"][0] >= 3:
+                column = [index[tower_encode(witness["middle"], t)]
+                          for t in witness["outer_order"]]
+                images = [permutation[i] for i in column]
+                assert affine_pieces(images) >= 2
+                affine_columns += 1
     assert len(set(witnessed)) == len(witnessed)
     if len(domain[0]) >= 6:
         assert len(witnessed) >= arbitrary_order_bound(len(domain[0]))["forced_cuts"]
+    if len(domain[0]) >= 8:
+        assert affine_columns >= affine_order_bound(len(domain[0]))["forced_cuts"]
     return {"width": len(domain[0]), "states_enumerated": len(domain),
             "forced_cuts_checked": len(witnessed),
-            "actual_isometry_pieces": isometry_pieces(permutation)}
+            "actual_isometry_pieces": isometry_pieces(permutation),
+            "nonaffine_columns_checked": affine_columns,
+            "actual_affine_pieces": affine_pieces(permutation)}
