@@ -168,6 +168,15 @@ are both sharp. A finite prefix-contact certificate exhausts at depth
 complete catalogue supports exact long-time queries. This does not
 bound general cap-four cycles or transient capped canonical intervals.
 
+The [sharp capped-window bounds](capped-window-bounds.md) address those
+canonical intervals using the stronger I_16 promise. At every width
+n>=17, caps three, four, eight and sixteen permit at most 5, 11, 29 and
+466 consecutive states respectively. All sixteen cap bounds are attained
+at width seventeen. At least p_n/467 states have an occupancy above
+sixteen in the first sixteen cells, so explicitly processing those events
+and compressing only the low-cap gaps gives at most a constant-factor
+reduction in source steps. Parameterized high-occupancy jumps remain open.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

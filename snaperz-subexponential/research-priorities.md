@@ -426,6 +426,30 @@ Close this classification rather than enlarging its census. The full
 cap-four domain remains unclassified; the main algorithmic milestone
 below is unchanged.
 
+The [capped-window follow-up](capped-window-bounds.md) tests whether long
+low-occupancy intervals could supply the missing jumps. The known I_16
+response gives sharp all-width bounds for every cap b<=16, attained on
+the width-seventeen canonical cycle. The initial expansion contributes
+exactly b-1 capped prefix states, the autonomous 436-phase part is fixed,
+and every affine response coordinate increases or stays fixed with the
+absorbed payload. Thus payload one maximizes every possible capped run.
+The bounds at caps 3,4,8,16 are 5,11,29,466.
+
+An independent local certificate gives the five-state bound under just
+chi=eta=0 at every width >=4; with chi alone, six-cell prefixes give the
+sharp fifteen-state bound. Both graphs are DAGs, with independently
+verified decreasing ranks. These are temporal consequences of known
+invariants, not a new invariant search. Five tests and 8,496 exact
+first-exit query controls pass, with all literal work exposed.
+
+Close the proposed cap-sixteen bulk shortcut: at least ceil(p_n/467)
+canonical states exceed that cap in the first sixteen cells. Processing
+each of them literally retains a constant fraction of source steps,
+even if all capped gaps are handled for free. This is period-relative;
+it assumes no exponential lower bound on p_n. Exact transformations
+through large-piston events and separately guarded internal blocks are
+outside the restriction and remain the constructive targets.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do
