@@ -215,3 +215,53 @@ lies outside the polynomial-readout theorem.
 
 No exponential growth of p_n, complexity conjecture, or ETH assumption
 enters any of these conclusions.
+
+## 7. Exact certificates and controls
+
+[invertible_score_obstruction.py](invertible_score_obstruction.py)
+constructs and checks the physical positive-height contexts. The
+[saved audit](results/uniform-invertible-score-obstruction.json) checks
+1,215 such contexts and an explicit degree-20 invertible recurrence for
+a polynomial readout that is not conjugacy invariant.
+
+The finite-group calculation covers all 28,224 ordered pairs in
+GL(3,F_2), using 197 representatives under simultaneous conjugation of
+the **model matrices**, not a conjugacy assumption on the readout. For
+each pair it constructs the equivalence relation forced by literal sweep
+edges. It compares that relation with the complete finite-group range
+of (P(w),(UV)^n) for all Dyck words, computed independently by group
+closure. Every required pair is joined by the saved edges. Thus each
+completed certificate excludes nonconstant conserved readouts on a
+fixed width, even when the readout is an arbitrary lookup table.
+
+All cases complete by width twelve. The search performs 290,511 shared
+literal sweeps and saves 19,690 spanning edges. A separate verifier
+replays those edges using Catalan unranking and verifies every all-width
+range relation, without enumerating full Catalan domains. A capped,
+incomplete finite audit is never reported as a completed certificate.
+
+Two explicit polynomial controls show why a finite invariance check
+alone must retain its width limit:
+
+* One readout is invariant on every Catalan state through width seven,
+  is nonconstant at width four (eleven of fourteen states have value
+  one), and fails on a supplied width-eight sweep.
+* A degree-nine polynomial with sixteen monomials is zero on every
+  Catalan state through width eleven, but fails invariance at width
+  twelve. This is a delayed-visibility control, not a successful
+  canonical classifier.
+
+Both readouts are explicitly nonclass functions over F_2. Neither is
+claimed to satisfy a clock certificate. Further controls verify the
+singular sector automaton (transition ranks 6 and 14 in dimension 21),
+192 lifted word evaluations for polynomial, periodic, and exponential
+width coefficients, and unique decoding of 1,023 positive matrix words.
+
+```sh
+python invertible_score_audit.py results/uniform-invertible-score-obstruction.json
+python -m unittest test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
+```
+
+All 33 focused tests pass. The all-field, all-dimension theorem follows
+from sections 1--5; the finite audits are independent controls rather
+than extrapolations to untested dimensions or widths.

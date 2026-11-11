@@ -6,9 +6,11 @@ certificate joins every pair in its independently computed full Dyck range.
 """
 
 from collections import Counter
+from functools import lru_cache
 
 from arithmetic_return_family import inverse_sweep
-from snaperz import states, sweep
+from interval_order import unrank
+from snaperz import catalan_number, states, sweep
 from uniform_spectral_obstruction import BinaryGeneralLinear
 
 
@@ -149,6 +151,20 @@ case is reported as incomplete, never as a uniform-invariance conclusion.
                                     'multiplicity': x['multiplicity']} for x in pending]}
 
 
+@lru_cache(maxsize=32768)
+def indexed_state(index, max_width):
+    """Unrank one saved forest edge without enumerating its Catalan domain."""
+    if type(index) is not int or index < 0 or type(max_width) is not int or not 1 <= max_width <= 13:
+        raise ValueError('valid finite-audit index and width bound required')
+    remaining = index
+    for n in range(1, max_width+1):
+        size = catalan_number(n)
+        if remaining < size:
+            return unrank(n, remaining)
+        remaining -= size
+    raise ValueError('forest index outside the saved finite domain')
+
+
 def verify_partition_record(group, record):
     """Independently replay the saved forest and its all-width range test."""
     index = {matrix: i for i, matrix in enumerate(group.matrices)}
@@ -157,16 +173,12 @@ def verify_partition_record(group, record):
     if len(requested) != len(record['spanning_sweep_edge_indices']):
         raise ValueError('duplicate forest edge index')
     partition = _Partition(len(group.matrices))
-    offset = used = 0
-    for n in range(1, record['completion_width']+1):
-        for x in states(n):
-            if offset in requested:
-                if not partition.join(group.word(u, v, x), group.word(u, v, sweep(x))):
-                    raise ValueError('saved edge does not extend the forest')
-                used += 1
-            offset += 1
-    if used != len(requested):
-        raise ValueError('forest index outside the saved finite domain')
+    used = 0
+    for offset in record['spanning_sweep_edge_indices']:
+        x = indexed_state(offset, record['completion_width'])
+        if not partition.join(group.word(u, v, x), group.word(u, v, sweep(x))):
+            raise ValueError('saved edge does not extend the forest')
+        used += 1
     reachable = group.dyck_range(u, v)
     if not all(partition.find(a) == partition.find(b) for a, b in reachable):
         raise ValueError('finite edges do not certify every Dyck-range relation')
