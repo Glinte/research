@@ -348,6 +348,40 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: exact periods or first-corner passages
+
+The [weighted interval component counter](seven-boundary-interval.md) is
+now implemented. For every Q(b,a,c) with b>=1 and at least two parameters
+>=64, it computes the primitive period when the Q orbit avoids corners,
+or the exact first visit to a corner with two parameters below 64. Both
+answers include ordinary clock and terminal/head-one/Q/Sigma counts.
+Total bit cost, including native graph construction, is polynomial in
+log(M+2). The counted clock is also bounded by O(M^4) at fixed width.
+
+The constructor explores a forward-closed set of whole Sigma charts and
+verifies source coverage and injective target intervals. Corner targets
+are stopping vertices. Cutting the source's incoming edge turns its
+undirected component into exactly the requested forward passage or its
+full cycle. Source-vertex weights retain the closing return in the latter
+case. Endpoint markers distinguish the two outcomes. A bulk entrance is
+added only to a first-corner answer; a full period is phase-independent.
+
+Five tests pass. Fifteen ordinary replays cover ten cycles and five exits.
+Nine larger cases agree with both numerical Q iteration and an explicit
+directed interval walk. All 1276 admissible mass-160 sources agree, with
+378 cycles, 898 exits and 301 distinct corner endpoints. Four binary
+closed-family controls reach 2703-bit periods. A first-corner query with
+1007-bit Sigma count and 3021-bit clock uses 84 charts and 89 rounds;
+one-step phase transport checks its weight consistency. All twenty-three
+source hashes verify.
+
+The next target is now concrete: compute outgoing passages from the
+corner families actually reached by this counter, or enlarge the section
+to avoid forcing those computations through Q. Finite corner count at
+fixed mass does not make their outgoing passage computation cheap.
+Corner closure, a complete width-seven solver and a growing-width
+subexponential construction remain open.
+
 ## Constructive continuation: native weighted interval returns through the bulk
 
 The [first-Sigma interval compiler](seven-boundary-section.md) now combines
@@ -365,19 +399,10 @@ per chart in those audits. Four tests pass; 3214 numerical comparisons
 include 2472 compressed multi-Q passages, and 46 ordinary first-Sigma
 replays check 1815479 sweeps. All twenty-one source hashes verify.
 
-The next concrete target is an injective partial interval model: two-large
-Sigma sources have outgoing maps; corner targets have no outgoing map yet.
-For a queried source, cut its incoming edge and use the polynomial-weight
-component counter. Source-vertex clock weights preserve the closing
-return in a cycle. Include corner labels as additional constant weights
-to distinguish a first-corner passage from a full period. A forward-closed
-set of charts containing the source may avoid building unrelated charts;
-the interval component algorithm must still select the actual orbit.
-
-The global model and that counting interface are not yet implemented.
-Corner returns, a complete width-seven solver and the growing-width
-subexponential bound remain open. The compiler is a proved construction
-ingredient, not a completed canonical counter.
+The subsequent component counter above implements this native map
+interface, including forward chart closure, the incoming-edge cut and
+corner labels. Corner returns, a complete width-seven solver and the
+growing-width subexponential bound remain open.
 
 ## Constructive continuation: all three two-large-parameter faces
 

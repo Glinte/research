@@ -106,6 +106,18 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [seven-cell interval component counter](seven-boundary-interval.md)
+now computes either a primitive period or the exact first-corner passage
+from every Q state with b>=1 and at least two parameters >=64. It builds
+a forward-closed collection of charts, cuts the query's incoming edge,
+and sums polynomial source weights on the marked component. Total cost,
+including construction, is polynomial in binary mass. Five tests pass;
+the audit checks every admissible source at mass 160, ordinary cycles
+and passages, and binary controls with 2703-bit periods. One first-corner
+query represents a 1007-bit number of section visits using 84 charts and
+89 reduction rounds. Corner outgoing returns and the growing-width
+canonical counter remain open.
+
 The [seven-cell interval-return construction](seven-boundary-section.md)
 now combines the face rules and bulk passages into positive first returns
 to Sigma={Q: min(b,a,c)<64}. With mass fixed, source charts use one
@@ -113,9 +125,8 @@ integer parameter modulo 120. Endpoints remain interval isometries, and
 clock degree is at most three, with a uniform bound of 600 raw pieces per
 chart. All 22920 charts compile at both tested masses, including a
 1001-bit mass. Four tests, 3214 numerical passage comparisons and 46
-ordinary first-return replays pass. The native weighted maps are ready
-for interval component counting; corner sources and the full orbit model
-remain unfinished.
+ordinary first-return replays pass. These native weighted maps now feed
+the component counter above; corner sources remain unfinished.
 
 The [two-large-parameter Q-return theorem](seven-boundary-faces.md)
 completes all three small-coordinate faces with b>=1 and the other two

@@ -1,0 +1,392 @@
+{
+  "source_sha256": {
+    "seven_boundary_interval.py": "cb5a0eca1d74d0006d6197ef2d4e5e225001d72783dbdaa281d6573c2e682c8e",
+    "seven_boundary_interval_audit.py": "fbcab95d81fb7c33981093fcd7d37f35b974c103ebb474bee5a7053da1439089",
+    "test_seven_boundary_interval.py": "a11bbec25ad69eab65589e2c538c59d764079f4a94c8b025b978cdb82f736353",
+    "seven_boundary_section.py": "9f3c7f9313c26075fe26626cc627504d2cc12ffb9035488c35fa5b61e99da0e2",
+    "seven_boundary_faces.py": "cd3282293c393eda9af000b7d152924fa589995c9fb1575094aacf750dd163b0",
+    "seven_boundary_bulk.py": "2c66ab54b6d95a35ea0205f0a31e4ec7273037fca94dcd2e4aa8158394ec00e3",
+    "seven_boundary_bulk_passage.py": "192a08ea5efacfb7e296c0078c74d8889015895f0d42026fbe826c36fb1987b2",
+    "seven_boundary_symbolic.py": "9a157d7b640d4ab61bb58b41f20037e8d3a0fa9aaa7f8424041bd5072a7091c8",
+    "seven_boundary_outer_transfer.py": "15fce65c71aca05fae2ebe00b6466310a2ff5d0e4f9040eb52ddf0e8e2f7c4cc",
+    "seven_boundary_three_transfer.py": "024a6fcb288194a4e18c25de98cb545ca0b5cdca646f0c2b0e3b2ec37c077827",
+    "seven_boundary_numeric.py": "9f21205d8d86015d9dc32a0470b0712fd87815f816960eaea6a308deaffab7e0",
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "six_interval_counter.py": "bd9d6e8703b6c350cff168310d3c8490c54d7811889b43b2a49553e074f10bee",
+    "polynomial_interval_orbits.py": "8092e98fb5e3762717976588423d3e2054a8b2aac00c06685d748e409f2a4f17",
+    "affine_interval_orbits.py": "1d942cc5fc34bb60b488f371b6d15c7ff5cd923a71312a9a8afc9b445b200992"
+  },
+  "ordinary_replays": 15,
+  "ordinary_events": {
+    "exit": 5,
+    "cycle": 10
+  },
+  "reference_work": {
+    "local_gates": 8128692,
+    "ordinary_sweeps": 1354782
+  },
+  "numerical_Q_controls": 9,
+  "explicit_graph_controls": 9,
+  "exhaustive_control": {
+    "mass": 160,
+    "distinct_corner_targets": 301,
+    "sources": 1276,
+    "cycle": 378,
+    "maximum_charts": 14,
+    "maximum_Q_returns": 14,
+    "exit": 898
+  },
+  "numerical_work": {
+    "ordinary_sweeps": 1411402,
+    "local_gates": 13268210,
+    "section_returns": 376202,
+    "injection_sweeps": 1035200,
+    "omitted_injections": 478131445,
+    "explicit_T_steps": 376202,
+    "arithmetic_tail_additions": 134984,
+    "wide_jumps": 16563,
+    "operations": 34,
+    "three_jumps": 51
+  },
+  "construction": {
+    "maximum_compiled_charts": 179,
+    "maximum_compiled_return_pieces": 185,
+    "maximum_ranked_return_pieces": 185,
+    "maximum_corner_vertices": 6,
+    "maximum_model_state_bits": 14,
+    "maximum_cut_incoming_edges": 1,
+    "maximum_weight_degree": 2,
+    "maximum_input_pairings": 185,
+    "maximum_selected_pairings": 185,
+    "maximum_rounds": 179,
+    "maximum_weight_pieces": 187,
+    "maximum_component_prunes": 179,
+    "maximum_discarded_pairings": 9,
+    "maximum_merger_checks": 4881,
+    "maximum_isometric_weight_transfers": 178,
+    "maximum_truncations": 178,
+    "maximum_transmissions": 170,
+    "maximum_explicit_boundary_returns": 12,
+    "maximum_static_contractions": 4,
+    "maximum_periodic_weight_transfers": 1
+  },
+  "examples": [
+    {
+      "source": [
+        66,
+        9871,
+        59
+      ],
+      "result": {
+        "event": "exit",
+        "endpoint": [
+          1,
+          1,
+          61,
+          1,
+          5,
+          9930,
+          1
+        ],
+        "elapsed": 1111792222,
+        "terminal_visits": 555233,
+        "head_one_returns": 900220,
+        "boundary_returns": 5947,
+        "sigma_visits": 65
+      },
+      "charts": 179,
+      "pieces": 185,
+      "virtual_state_bits": 14,
+      "rounds": 179
+    },
+    {
+      "source": [
+        67,
+        3,
+        926
+      ],
+      "result": {
+        "event": "exit",
+        "endpoint": [
+          1,
+          1,
+          4,
+          1,
+          58,
+          934,
+          1
+        ],
+        "elapsed": 14632761,
+        "terminal_visits": 85794,
+        "head_one_returns": 115814,
+        "boundary_returns": 27,
+        "sigma_visits": 27
+      },
+      "charts": 16,
+      "pieces": 17,
+      "virtual_state_bits": 7,
+      "rounds": 18
+    },
+    {
+      "source": [
+        4,
+        500,
+        492
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          4,
+          1,
+          500,
+          492,
+          1
+        ],
+        "elapsed": 2055408,
+        "terminal_visits": 10230,
+        "head_one_returns": 16272,
+        "boundary_returns": 8,
+        "sigma_visits": 8
+      },
+      "charts": 8,
+      "pieces": 8,
+      "virtual_state_bits": 6,
+      "rounds": 8
+    },
+    {
+      "source": [
+        5000,
+        7,
+        4989
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          5000,
+          1,
+          7,
+          4989,
+          1
+        ],
+        "elapsed": 851290506,
+        "terminal_visits": 500189,
+        "head_one_returns": 680300,
+        "boundary_returns": 16,
+        "sigma_visits": 16
+      },
+      "charts": 16,
+      "pieces": 17,
+      "virtual_state_bits": 11,
+      "rounds": 18
+    },
+    {
+      "source": [
+        5001,
+        7,
+        4988
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          5001,
+          1,
+          7,
+          4988,
+          1
+        ],
+        "elapsed": 1702581012,
+        "terminal_visits": 1000378,
+        "head_one_returns": 1360600,
+        "boundary_returns": 32,
+        "sigma_visits": 32
+      },
+      "charts": 32,
+      "pieces": 35,
+      "virtual_state_bits": 12,
+      "rounds": 35
+    },
+    {
+      "source": [
+        5003,
+        7,
+        4986
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          5003,
+          1,
+          7,
+          4986,
+          1
+        ],
+        "elapsed": 333559870,
+        "terminal_visits": 199895,
+        "head_one_returns": 266556,
+        "boundary_returns": 4,
+        "sigma_visits": 4
+      },
+      "charts": 4,
+      "pieces": 5,
+      "virtual_state_bits": 9,
+      "rounds": 5
+    },
+    {
+      "source": [
+        5001,
+        3,
+        4992
+      ],
+      "result": {
+        "event": "exit",
+        "endpoint": [
+          1,
+          1,
+          9924,
+          1,
+          11,
+          61,
+          1
+        ],
+        "elapsed": 104953796313,
+        "terminal_visits": 52443311,
+        "head_one_returns": 83874212,
+        "boundary_returns": 3449,
+        "sigma_visits": 3449
+      },
+      "charts": 84,
+      "pieces": 87,
+      "virtual_state_bits": 13,
+      "rounds": 89
+    },
+    {
+      "source": [
+        5003,
+        3,
+        4990
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          5003,
+          1,
+          3,
+          4990,
+          1
+        ],
+        "elapsed": 225350138,
+        "terminal_visits": 137560,
+        "head_one_returns": 180084,
+        "boundary_returns": 4,
+        "sigma_visits": 4
+      },
+      "charts": 4,
+      "pieces": 4,
+      "virtual_state_bits": 9,
+      "rounds": 4
+    },
+    {
+      "source": [
+        59,
+        5000,
+        4937
+      ],
+      "result": {
+        "event": "cycle",
+        "endpoint": [
+          1,
+          1,
+          59,
+          1,
+          5000,
+          4937,
+          1
+        ],
+        "elapsed": 50080042,
+        "terminal_visits": 25006,
+        "head_one_returns": 40024,
+        "boundary_returns": 3,
+        "sigma_visits": 3
+      },
+      "charts": 3,
+      "pieces": 3,
+      "virtual_state_bits": 8,
+      "rounds": 3
+    }
+  ],
+  "binary_controls": [
+    {
+      "kind": "closed_family",
+      "r": 2,
+      "starts_in_bulk": false,
+      "parameter_bits": 1003,
+      "clock_bits": 2703,
+      "q_return_bits": 1001,
+      "charts": 25,
+      "rounds": 27
+    },
+    {
+      "kind": "closed_family",
+      "r": 2,
+      "starts_in_bulk": true,
+      "parameter_bits": 1002,
+      "clock_bits": 2703,
+      "q_return_bits": 1001,
+      "charts": 25,
+      "rounds": 26
+    },
+    {
+      "kind": "closed_family",
+      "r": 3,
+      "starts_in_bulk": false,
+      "parameter_bits": 1003,
+      "clock_bits": 2703,
+      "q_return_bits": 1001,
+      "charts": 25,
+      "rounds": 27
+    },
+    {
+      "kind": "closed_family",
+      "r": 3,
+      "starts_in_bulk": true,
+      "parameter_bits": 1002,
+      "clock_bits": 2703,
+      "q_return_bits": 1001,
+      "charts": 25,
+      "rounds": 26
+    },
+    {
+      "kind": "first_corner_phase_transport",
+      "parameter_bits": 1007,
+      "clock_bits": 3021,
+      "q_return_bits": 1007,
+      "sigma_visit_bits": 1007,
+      "charts": 84,
+      "rounds": 89,
+      "virtual_state_bits": 1008
+    }
+  ],
+  "limitations": [
+    "A first-corner answer stops there; corner outgoing returns remain unresolved.",
+    "Binary phase transport checks consistency, not an independent huge-orbit replay.",
+    "Fixed width seven does not establish the growing-width canonical goal."
+  ]
+}

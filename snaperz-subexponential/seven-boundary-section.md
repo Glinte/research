@@ -160,10 +160,11 @@ also handles this family's arbitrary-size analogues.
 
 ## 6. The remaining counting construction
 
-This is now a native interval-return constructor, rather than an assumed
-compact graph. The global weighted interval model has not yet been
-assembled. Sources with two small parameters, called corners here, still
-lack a complete outgoing return construction.
+This native interval-return constructor now feeds the subsequent
+[weighted component counter](seven-boundary-interval.md). It implements
+the partial graph and stopped-orbit interface described below. Sources
+with two small parameters, called corners here, still lack a complete
+outgoing return construction.
 
 A next executable target is to assemble the two-large chart maps with
 corner targets as stopping vertices. They form an injective partial
@@ -173,7 +174,7 @@ Weights belong to source vertices, so this retains the final closing
 return's clock in a cycle. A component containing a corner gives the
 first corner passage; one containing none gives a complete primitive
 period. Endpoint labels can be included as additional constant weights.
-This interface and its cost still need implementation and verification.
+That interface and its construction cost are now verified in the follow-up.
 
 It may be sufficient to construct only a forward-closed set of charts
 containing the query, while allowing whole charts as an overapproximation;
