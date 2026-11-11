@@ -1,11 +1,14 @@
 """Exact six-sweep transport up to the first driver collision.
 
-This native even-sector family is noncanonical. Powers after a deficit
-reaches the driver are deliberately outside the interface.
+This native even-sector family is noncanonical. Direct powers stop at
+driver arrival; a separate endpoint routine handles the short collision
+up to the first occupancy above five.
 """
 
 from bisect import bisect_left
 from dataclasses import dataclass
+
+from snaperz import sweep
 
 
 FLUX = (1, 1, 1, 1, 0, -4)
@@ -38,8 +41,8 @@ class NativeDelayLine:
     """A supplied delay length and increasing tuple of two-unit deficit ranks.
 
     Initialization reads the deficit list, not the line. Coordinates use
-    binary search; materialization scans the output once. No sweep or orbit
-    discovery is used by this module.
+    binary search; materialization scans the output once. Transport queries
+    use no sweeps. escape_endpoint replays at most nine collision sweeps.
     """
 
     length: int
@@ -66,6 +69,23 @@ class NativeDelayLine:
     @property
     def first_driver_time(self):
         return 6 * self.deficits[0] if self.deficits else None
+
+    @property
+    def first_cap_five_escape(self):
+        """Exact first occupancy above five; no full post-collision power."""
+        if not self.deficits:
+            return None
+        first = self.deficits[0]
+        following = self.deficits[1:4]
+        if first+1 not in following:
+            delay = 4
+        elif first+2 not in following:
+            delay = 9
+        elif first+3 not in following:
+            delay = 6
+        else:
+            delay = 8
+        return 6 * first + delay
 
     def _check_time(self, time):
         if type(time) is not int or time < 0:
@@ -119,6 +139,21 @@ class NativeDelayLine:
         """Number of terminal-one states at times 0 <= s < time."""
         self._check_time(time)
         return 0
+
+    def escape_endpoint(self, *, max_width=1000000):
+        """Complete first-cap-five-exit endpoint with explicitly charged work."""
+        if not self.deficits:
+            raise ValueError('an undisturbed background never escapes cap five')
+        state = self.state_at(self.first_driver_time, max_width=max_width)
+        duration = self.first_cap_five_escape - self.first_driver_time
+        for _ in range(duration):
+            state = sweep(state)
+        return {'elapsed_sweeps': self.first_cap_five_escape, 'state': state,
+                'terminal_one_visits': 0,
+                'work': {'transport_output_coordinates': self.width,
+                         'source_sweeps_before_arrival': 0,
+                         'collision_sweeps': duration,
+                         'collision_gates': duration*(self.width-1)}}
 
     def transport_summary(self):
         """Symbolic endpoint at first arrival; does not solve the collision."""

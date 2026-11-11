@@ -251,12 +251,14 @@ The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive
 site every six sweeps, until the first reaches its driver. Endpoints
-and clocks have direct formulas, and terminal visits are zero. Five
+and clocks have direct formulas, and terminal visits are zero. Six
 tests and an independent audit of 66,573 patterns verify the identity;
 a 4,010-cell control replaces 20,036,982 replay gates by direct endpoint
-construction. The fixed prefix excludes canonical membership. Driver
-collisions depend on adjacent deficits and remain outside this power
-interface; this is a structural detour, not a full counter.
+construction. Three following deficit bits determine the first overflow
+4, 6, 8, or 9 sweeps after arrival; a finite local certificate proves
+this for every length. The complete first-exit endpoint therefore costs
+linear work too. The fixed prefix excludes canonical membership, and
+subsequent larger-occupancy dynamics remain unresolved.
 
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped

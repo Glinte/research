@@ -10,8 +10,9 @@ counts across a long interval of active boundary interactions.
 This family is **noncanonical**. Its fixed leading four coordinates
 already fail the existing canonical section criterion. The result is a
 mathematical detour and a transport identity, not a complete pulse counter
-or an all-width classification of cap-five cycles. Collisions at the
-driver change the rule and are not hidden in a smaller-power oracle.
+or an all-width classification of cap-five cycles. The first driver
+collision has an exact three-bit escape clock. Its endpoint costs at
+most nine further sweeps; subsequent larger-occupancy dynamics remain open.
 
 ## 1. The clock and its finite ending
 
@@ -139,12 +140,64 @@ five. Their primitive periods exceed 6a+4 (and hence are at least
 6a+6, since the sector alternates). This does not prove unbounded
 periods for cycles that remain capped at five for their entire orbit.
 
-Several deficits can change the collision. If the next deficit is
-one rank behind the first, the fifth coordinate in the middle three
-states is three instead of five, and the last entry of the final
-driver prefix is four instead of six. Therefore one must not extend
-the single-deficit escape clock to arbitrary patterns. The collision
-is a real branching event; the transport interface stops at arrival.
+Several deficits change the collision. If the next deficit is one rank
+behind the first, the fifth coordinate in the middle three states is
+three instead of five, and the last entry of the final driver prefix
+is four instead of six. The complete first-escape clock nevertheless
+depends on just three bits. Let a0=min D and
+
+    b_j = 1_{a0+j belongs to D},       j=1,2,3.
+
+Then the first time any coordinate exceeds five is exactly
+
+    E(k,D) = 6a0 + delta(b_1,b_2,b_3),
+
+| Following deficit bits | delta |
+| --- | --- |
+| 0** | 4 |
+| 10* | 9 |
+| 110 | 6 |
+| 111 | 8 |
+
+Stars mean either bit value. There are no terminal-one visits up to or
+including this escape. In particular every nonempty deficit pattern
+eventually leaves cap five. Long transport intervals cannot be made
+into wholly cap-five cycles merely by choosing a different bit pattern.
+
+**Finite local proof of the collision table.** At arrival, reset the
+clock to zero. The driver is (1,1,3,3); the remaining deficits have
+positive ranks a-a0. Permit any subset of the positive ranks, a slightly
+larger domain than the actual arrival states. A prefix of m coordinates
+after t sweeps depends only on the first m+t input coordinates: one
+left-to-right sweep can inspect at most one extra coordinate on the
+right of that prefix. This follows immediately by following the gates.
+
+Use the cut after physical coordinate nine. Through nine sweeps, both
+the first ten outputs and the flux across this cut depend only on the
+first nineteen input coordinates. For k>=15 these consist of the driver
+and fifteen delay cells, with exactly twelve independent deficit bits.
+[collision_certificate](native_delay_line_audit.py) checks all 2^12
+possibilities using ordinary scalar gates. Before the listed escape,
+all first-ten occupancies are at most five; at that time one exceeds
+five. At every preceding transition, including the escaping transition,
+the outgoing cut flux is the passive delay-line flux: f_t, except that
+at t=5 it is -4+2b_6, where b_6 denotes the sixth remaining deficit bit.
+
+Therefore everything to the right of the cut still follows the proved
+passive transport rule, including the unchanged receiver and zero
+padding. Deficits may leave this right-hand subsystem through its left
+boundary; this argument does not prescribe the driver after arrival.
+All its occupancies remain at most five, and its terminal coordinate
+remains zero. The prefix calculation and the cut certificate together
+prove the first escape and terminal count for every k>=15, independent
+of further bits or the receiver's distance. All subsets for 1<=k<15
+are checked separately with their actual receiver and padding. The
+case k=0 is excluded: no initial delay deficit can arrive from there.
+
+This certificate is finite because the dependence cone and the passive
+right-hand continuation have been proved. It is not extrapolation from
+a finite collection of long orbits. It proves the collision table for
+all lengths, but does not close the dynamics after the first escape.
 
 ## 4. Construction cost and canonical scope
 
@@ -154,9 +207,16 @@ O(h) arithmetic operations, materializes any promised-time state in
 O(N+h) coordinate work, or answers a coordinate query with O(log(h+1))
 integer comparisons and a constant number of arithmetic operations.
 Integer bit costs depend on log(k+t+1). No orbit discovery, lookup of
-a width-dependent period, or source sweep is used. Literal replay of
+a width-dependent period, or source sweep is used for transport. Literal replay of
 the longest single-deficit interval costs Theta(k^2) local gates;
 the explicit endpoint construction costs O(k).
+
+The separate `escape_endpoint` routine then performs delta<=9 ordinary
+sweeps and reports their exact gate cost. It gives the complete endpoint,
+elapsed time E(k,D), and zero terminal-one count at the first cap-five
+exit, still in O(N+h) coordinate work. The first-escape clock alone needs
+only the first four supplied ranks. Direct arbitrary-time coordinate
+queries retain their stated fast bound only through driver arrival.
 
 Every starting state has prefix (1,1,3,5). This matches none of the
 436 autonomous prefixes or thirty affine positive-parameter prefixes
@@ -170,12 +230,13 @@ The useful connection is an exact binary shift register in a moving
 periodic background, valid up to its left boundary. It is not a
 conjugacy of the full finite permutation to a shift: arrival changes
 the driver, and the receiver and mass accounting are part of the
-construction. The next substantive question is whether the driver
-collision admits a closed, parameterized family of transformations.
+construction. The short collision is now resolved through first escape.
+A further counting construction must control the subsequent larger
+occupancies, or transfer a related identity to canonically admitted states.
 
 ## 5. Verification
 
-Five tests pass. The [independent scalar audit](results/native-delay-line.json)
+Six tests pass. The [independent scalar audit](results/native-delay-line.json)
 checks all 66,573 nonempty patterns through delay length eighteen,
 comparing 864,639 complete states through their first driver arrivals.
 It also checks the following four-sweep collision in every case. The
@@ -186,10 +247,16 @@ The local certificate checks twelve driver cases, six receiver phases,
 twenty decorated bulk gates, all end-alignment residues, and the exact
 canonical prefix exclusion. Those finite cases support the all-width
 proof; the finite pattern audit is an independent implementation check.
+The additional collision certificate checks all 4,096 long-prefix bit
+patterns and every shorter ending. It verifies the cut flux, first
+escape, and absence of terminal visits independently of the escape-clock
+implementation.
 
 A 4,010-cell control replaces 4,998 source sweeps (20,036,982 local
 gates) by a direct 4,010-coordinate endpoint. Separately charged scalar
 replay verifies that endpoint and the escape four sweeps later. A
+complete first-escape endpoint costs 16,036 further local gates after
+the 4,010-coordinate transport construction. A
 symbolic control uses delay length 10^100+37 and two supplied deficit
 ranks; clock and coordinate queries require no source sweeps or full
 state materialization. Source hashes accompany the audit.

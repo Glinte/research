@@ -87,6 +87,53 @@ def canonical_exclusion():
             'queried_width_canonical_orbits_traversed': 0}
 
 
+def collision_certificate():
+    """All-width first-escape proof by a prefix cone and a quiet cut.
+
+    At most nine sweeps are needed. Flux across the cut after coordinate
+    nine uses only the first nineteen input coordinates. Fifteen delay
+    cells supply all of them, giving twelve free bits. Smaller endings
+    are covered separately. Beyond the cut the proved passive rule applies.
+    """
+    work, delays, digest = Counter(), Counter(), hashlib.sha256()
+    for length in range(1, 16):
+        capacity = NativeDelayLine(length).capacity
+        for bits in range(1 << capacity):
+            ranks = tuple(a+1 for a in range(capacity) if bits >> a & 1)
+            state = list(NativeDelayLine(length).state_at(0))[:-2*(len(ranks)+1)]
+            state[3] -= 2
+            for rank in ranks:
+                state[4+rank+(rank-1)//5] -= 2
+            assert is_catalan(state) and sector(state) == 0
+            delay = 4 if not bits & 1 else 9 if not bits & 2 else 6 if not bits & 4 else 8
+            assert max(state) <= 5
+            for tick in range(delay):
+                assert state[-1] == 0
+                if length == 15:
+                    prefix = state[:11]
+                    before = prefix[-1]
+                    _advance(prefix)
+                    expected_flux = FLUX[tick % 6] + (2 if tick == 5 and bits & 32 else 0)
+                    assert prefix[-1]-before == expected_flux
+                    work['cut_flux_checks'] += 1
+                    work['cut_flux_verification_gates'] += 10
+                _advance(state)
+                work['scalar_verification_sweeps'] += 1
+                work['scalar_verification_gates'] += len(state)-1
+                assert (max(state) > 5) == (tick+1 == delay)
+                assert state[-1] == 0
+                if length == 15:
+                    assert (max(state[:10]) > 5) == (tick+1 == delay)
+                    assert max(state[10:]) <= 5
+                digest.update(bytes(state))
+            delays[delay] += 1
+            work['long_prefix_patterns' if length == 15 else 'short_ending_patterns'] += 1
+    return {'cut_after_coordinate': 9, 'maximum_checked_sweeps': 9,
+            'initial_prefix_coordinates_needed': 19, 'long_case_delay_length': 15,
+            'free_prefix_bits': 12, 'escape_delay_histogram': dict(sorted(delays.items())),
+            'trace_sha256': digest.hexdigest(), 'work': dict(work)}
+
+
 def audit_patterns(max_length=18):
     rows = []
     for length in range(2, max_length+1):
@@ -124,6 +171,8 @@ def audit_patterns(max_length=18):
                     assert max(state) <= 5
             assert state[3] == (4 if adjacent else 6)
             assert (max(state) > 5) == (not adjacent)
+            if not adjacent:
+                assert line.first_cap_five_escape == line.first_driver_time+4
             work['adjacent_collision_cases' if adjacent else 'escape_collision_cases'] += 1
             work['patterns'] += 1
         rows.append({'delay_length': length, 'positive_sites': capacity,
@@ -156,6 +205,9 @@ def long_controls(length=1000):
         work['scalar_verification_sweeps'] += 1
         work['scalar_verification_gates'] += len(state)-1
         assert (max(state) > 5) == (offset == 4)
+    escape = line.escape_endpoint()
+    assert tuple(state) == escape['state']
+    assert escape['elapsed_sweeps'] == time+4
 
     huge = 10**100+37
     capacity = NativeDelayLine(huge).capacity
@@ -169,19 +221,22 @@ def long_controls(length=1000):
                          'first_cap_five_escape': time+4,
                          'single_endpoint_output_coordinates': line.width,
                          'literal_transport_gates': time*(line.width-1),
+                         'escape_endpoint_constructor_work': escape['work'],
                          'endpoint_sha256': endpoint_hash, 'work': dict(work)},
             'symbolic': {'delay_length': huge, 'width': symbolic.width,
                          'supplied_deficit_ranks': symbolic.deficits,
                          'summary': symbolic.transport_summary(),
+                         'first_cap_five_escape': symbolic.first_cap_five_escape,
                          'endpoint_coordinate_queries': queries,
                          'constructor_source_sweeps': 0,
                          'full_state_materializations': 0,
-                         'scope': 'Transport to first driver collision only'}}
+                         'scope': 'Symbolic transport endpoint and exact first-escape clock'}}
 
 
 def main():
     result = {'local_certificate': local_certificate(),
               'canonical_exclusion': canonical_exclusion(),
+              'collision_certificate': collision_certificate(),
               'patterns': audit_patterns(), 'controls': long_controls()}
     files = ('native_delay_line.py', 'native_delay_line_audit.py',
              'test_native_delay_line.py', 'scalar_counter.py', 'snaperz.py',

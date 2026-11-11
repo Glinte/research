@@ -21,6 +21,28 @@
     "criterion_minimum_width": 17,
     "queried_width_canonical_orbits_traversed": 0
   },
+  "collision_certificate": {
+    "cut_after_coordinate": 9,
+    "maximum_checked_sweeps": 9,
+    "initial_prefix_coordinates_needed": 19,
+    "long_case_delay_length": 15,
+    "free_prefix_bits": 12,
+    "escape_delay_histogram": {
+      "4": 4624,
+      "6": 1156,
+      "8": 1155,
+      "9": 2312
+    },
+    "trace_sha256": "8a3b957c97d54c86cdbde485214d7ded11203c00e6185e5e2e61a522781988f0",
+    "work": {
+      "scalar_verification_sweeps": 55480,
+      "scalar_verification_gates": 2906758,
+      "short_ending_patterns": 5151,
+      "cut_flux_checks": 24576,
+      "cut_flux_verification_gates": 245760,
+      "long_prefix_patterns": 4096
+    }
+  },
   "patterns": [
     {
       "delay_length": 2,
@@ -303,6 +325,12 @@
       "first_cap_five_escape": 5002,
       "single_endpoint_output_coordinates": 4010,
       "literal_transport_gates": 20036982,
+      "escape_endpoint_constructor_work": {
+        "transport_output_coordinates": 4010,
+        "source_sweeps_before_arrival": 0,
+        "collision_sweeps": 4,
+        "collision_gates": 16036
+      },
       "endpoint_sha256": "3206b425471c20fcd206eb03348678d94c3cc0105464e3644bf9dc0d8f8cd179",
       "work": {
         "constructor_output_coordinates": 44110,
@@ -328,6 +356,7 @@
           2
         ]
       },
+      "first_cap_five_escape": 50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000176,
       "endpoint_coordinate_queries": {
         "0": 1,
         "3": 3,
@@ -342,13 +371,13 @@
       },
       "constructor_source_sweeps": 0,
       "full_state_materializations": 0,
-      "scope": "Transport to first driver collision only"
+      "scope": "Symbolic transport endpoint and exact first-escape clock"
     }
   },
   "source_sha256": {
-    "native_delay_line.py": "5a101a01253ceba929153cfe3b1ccea55bf84fa9deb09fbd87307db3a8ca9993",
-    "native_delay_line_audit.py": "f9c0f3056ed2990d66dd1f3015516a6634c3287f3fe2952204ff9406b070bcbd",
-    "test_native_delay_line.py": "2780011cf6c70fbe647103dc0d877dea83789ab9fc0c225a3e4c4a57ba3c0de9",
+    "native_delay_line.py": "3ee33edd785a37af646588853e9044346d37a254e6a7c8b73936d0e92867ae37",
+    "native_delay_line_audit.py": "3202216a8af343190cc41d8f88d5b04ffc595185644783a9792b95e06474b938",
+    "test_native_delay_line.py": "6bc7e11f9198a9949b360fbedc9f30d12f3d4782952de2be2eb29856663335f5",
     "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
     "local_score_obstruction.py": "b89ca1c78df6f530d28703ca796df6c08d97e2baeff3d6a18c580dd2df88f70b",

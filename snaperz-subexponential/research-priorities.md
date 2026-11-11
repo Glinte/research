@@ -600,16 +600,20 @@ clock. Binary two-unit deficits travel independently until the first
 reaches the driver. Every six sweeps removes one positive-site rank;
 the endpoint and elapsed time are direct arithmetic, and terminal visits
 are zero. This handles repeated active boundary contacts with no source
-history construction. Five tests and 66,573 independently replayed
+history construction. Six tests and 66,573 independently replayed
 patterns pass, including a width-4,010 long control.
 
 The existing I_16 certificate excludes the whole family from canonical
 membership using its first four coordinates. Treat this as a detour,
-not evidence of canonical coverage. At the driver, a single deficit
-produces occupancy six four sweeps later; an adjacent second deficit
-changes that event. A next constructive question is the parameterized
-driver collision, not a larger transport or period catalogue. Arbitrarily
-long cap-five intervals do not establish cap-five full-cycle periods.
+not evidence of canonical coverage. The driver collision is now resolved
+through first escape: three following deficit bits give a delay of
+4, 6, 8, or 9 sweeps. A finite prefix-cone and boundary-flux certificate
+proves the table for every length. The full first-exit endpoint costs
+linear work, including at most nine explicitly charged collision sweeps.
+Every nonempty pattern escapes cap five, so these long intervals do not
+establish cap-five full-cycle periods. Further work needs a family closed
+under larger occupancies, or a transport identity on canonically admitted
+states; a larger bit-pattern or period catalogue would not supply either.
 
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the

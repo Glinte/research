@@ -4,6 +4,7 @@ from local_score_obstruction import sector
 from sixteen_section import is_catalan
 from snaperz import sweep
 from native_delay_line import NativeDelayLine, deficit_site
+from native_delay_line_audit import collision_certificate
 
 
 class NativeDelayTests(unittest.TestCase):
@@ -85,6 +86,28 @@ class NativeDelayTests(unittest.TestCase):
             deficit_site(0, 0)
         with self.assertRaises(ValueError):
             line.coordinate(0, line.width)
+
+    def test_all_width_collision_certificate_and_escape_clock(self):
+        result = collision_certificate()
+        self.assertEqual(result['work']['long_prefix_patterns'], 4096)
+        for length in range(2, 13):
+            capacity = NativeDelayLine(length).capacity
+            for bits in range(1, 1 << capacity):
+                ranks = tuple(a+1 for a in range(capacity) if bits >> a & 1)
+                line = NativeDelayLine(length, ranks)
+                state = line.state_at(line.first_driver_time)
+                duration = line.first_cap_five_escape - line.first_driver_time
+                for tick in range(1, duration+1):
+                    state = sweep(state)
+                    self.assertEqual(max(state) > 5, tick == duration)
+                result = line.escape_endpoint()
+                self.assertEqual(result['state'], state)
+                self.assertEqual(result['elapsed_sweeps'], line.first_cap_five_escape)
+                self.assertEqual(result['work']['collision_sweeps'], duration)
+                self.assertEqual(result['terminal_one_visits'], 0)
+        self.assertIsNone(NativeDelayLine(20).first_cap_five_escape)
+        with self.assertRaises(ValueError):
+            NativeDelayLine(20).escape_endpoint()
 
 
 if __name__ == '__main__':
