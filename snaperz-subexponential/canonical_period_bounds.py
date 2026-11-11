@@ -53,9 +53,10 @@ def prefix_successors(n, prefix):
 def elementary_lower(n):
     if n <= 2:
         return n
-    # The first two coordinates are (n-t,1) for 1<=t<n,
-    # and (2,0) at t=n. Thus there is no return by time n.
-    return n + 1
+    # After n-1 sweeps the state is all ones. Its rightmost unit needs
+    # at least n-1 further sweeps to reach the root: each sweep moves
+    # a given unit left by at most one cell. See prefix-flow-obstruction.md.
+    return 2*n-2
 
 
 def alternating_checkpoint(n):
