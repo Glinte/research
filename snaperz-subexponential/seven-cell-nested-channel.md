@@ -228,9 +228,11 @@ The next constructive question is whether the other seven-cell passages
 close under a controlled collection of such identities. Even a complete
 fixed-width seven-cell solver would still need a bound on construction
 as width grows to establish the original subexponential goal. Also,
-clocks after this reduction can have higher polynomial degree on a
-section chart; the implemented affine-weight interval counter cannot
-silently be used for those weights without an extension and proof.
+clocks after this reduction have higher polynomial degree on a section
+chart. The subsequent [polynomial-weight extension](polynomial-interval-orbits.md)
+now handles these weights and compiles this channel's native edges.
+The missing work is coverage of the other seven-cell returns and a
+construction bound as width grows.
 
 Seven tests check the unbounded certificate, 525 independently replayed
 first entrances, 360 independently replayed positive S returns, 33 full

@@ -12,6 +12,11 @@ theorem does not itself give a growing-width Snaperz counter.
 
 Implementation: [affine_interval_orbits.py](affine_interval_orbits.py).
 
+The subsequent [polynomial-weight extension](polynomial-interval-orbits.md)
+preserves the same piece bound and pairing schedule while allowing any
+explicitly supplied dense polynomial degree. Affine callers retain their
+original interface; both implementations share the pairing engine.
+
 ## 1. Source algorithm and the extension
 
 Agol, Hass and Thurston prove polynomial-time orbit counting for explicitly

@@ -339,6 +339,25 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: polynomial weights and native channel compilation
+
+The [polynomial interval-orbit extension](polynomial-interval-orbits.md)
+is proved and implemented. Power sums fold dense integer polynomials
+without increasing degree; shared residue cuts preserve the m+4s bound.
+Coefficient lengths and arithmetic work remain polynomial even when
+degree is an input parameter. The existing affine and six-cell code
+shares the same pairing schedule and passes its regression tests.
+
+The actual seven-cell channel compiles into five residue charts, five
+reflected pairings and at most ten quadratic-weight pieces. Both endpoint
+and all three passage weights are constructed from binary mass. At a
+1001-bit mass, the full weighted output represents Theta(M) native edges
+using at most five polynomial pieces. These partial graph components each
+contain one proved return edge; their weights are passage weights, not
+full seven-cell periods. Thus degree is no longer the missing primitive.
+The next mathematical target is coverage of further native first-return
+families with a controlled construction cost as width grows.
+
 ## Constructive continuation: a nested seven-cell channel
 
 The [seven-cell passage theorem](seven-cell-nested-channel.md) removes
@@ -362,7 +381,7 @@ clock and count differences are respectively -40(M+12) and -200.
 Therefore the natural residue-refined compilation needs polynomial
 weights; retaining only affine weights costs Omega(M) pieces on this
 family alone. This is a specific representation bound with an evident
-possible extension, not a seven-cell counting lower bound.
+extension, now implemented above, not a seven-cell counting lower bound.
 
 All twelve channel/arithmetic-section regression tests pass. The new
 audit independently replays 837 primitive branch cases, including all
@@ -377,8 +396,8 @@ classification. The useful next action is to find further parameterized
 controller identities and establish coverage, not to equate the finite
 probe with a seven-cell theorem. This family is not claimed canonically
 reachable at growing width. Fixed-width seven remains unsolved. Any
-interval integration must also account for higher-degree clock weights;
-the affine implementation alone does not do that.
+interval integration must use the polynomial weights above rather than
+silently treating these clocks as affine.
 
 ## Constructive continuation: affine interval-orbit sums
 

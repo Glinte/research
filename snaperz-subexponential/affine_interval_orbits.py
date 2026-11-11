@@ -54,28 +54,37 @@ class Weight:
     def at(self, x):
         return tuple(a * x + b for a, b in zip(self.slope, self.offset))
 
+    @property
+    def signature(self):
+        return self.slope, self.offset
+
+    def resized(self, lo, hi):
+        return Weight(lo, hi, self.slope, self.offset)
+
+    def recoordinate(self, sign, shift):
+        ends = (sign * self.lo + shift, sign * self.hi + shift)
+        slope = tuple(sign * a for a in self.slope)
+        return Weight(min(ends), max(ends), slope,
+                      tuple(b - a * shift for a, b in zip(slope, self.offset)))
+
 
 def _push(result, piece):
     if piece.lo > piece.hi:
         return
-    if (result and result[-1].hi + 1 == piece.lo
-            and result[-1].slope == piece.slope and result[-1].offset == piece.offset):
+    if result and result[-1].hi + 1 == piece.lo and result[-1].signature == piece.signature:
         old = result.pop()
-        piece = Weight(old.lo, piece.hi, piece.slope, piece.offset)
+        piece = piece.resized(old.lo, piece.hi)
     result.append(piece)
 
 
 def _clip(weights, lo, hi):
-    return [Weight(max(lo, w.lo), min(hi, w.hi), w.slope, w.offset)
+    return [w.resized(max(lo, w.lo), min(hi, w.hi))
             for w in weights if w.lo <= hi and w.hi >= lo]
 
 
 def _recoordinate(piece, sign, shift):
     """New coordinate y=sign*x+shift, retaining the weight at old x."""
-    ends = (sign * piece.lo + shift, sign * piece.hi + shift)
-    slope = tuple(sign * a for a in piece.slope)
-    return Weight(min(ends), max(ends), slope,
-                  tuple(b - a * shift for a, b in zip(slope, piece.offset)))
+    return piece.recoordinate(sign, shift)
 
 
 def overlay(pieces, lo, hi, dimension):
@@ -195,7 +204,7 @@ def _contract(pairings, weights, size, output, output_size, work):
         while index < len(weights) and weights[index].lo <= hi:
             w = weights[index]
             if w.hi >= lo:
-                pieces.append(Weight(max(lo, w.lo), min(hi, w.hi), w.slope, w.offset))
+                pieces.append(w.resized(max(lo, w.lo), min(hi, w.hi)))
             index += 1
         return pieces
     live, mapping, cursor, new_size = [], [], 1, 0
@@ -239,7 +248,8 @@ def _validate(size, pairings, weights):
     return dimension
 
 
-def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None, _marker=False):
+def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None, _marker=False,
+               _backend=None):
     """Return a compressed affine list, one output coordinate per orbit.
 
     The input weights must partition [1,size]. Each output point represents
@@ -248,7 +258,12 @@ def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None, _marker=F
     """
     work = Counter() if work is None else work
     pairings, weights = list(pairings), list(weights)
-    dimension = _validate(size, pairings, weights)
+    # The polynomial extension shares this exact pairing schedule. Only
+    # validation, weight transfers and marker readout vary by weight type.
+    validate = _validate if _backend is None else _backend.validate
+    move_weights = transfer if _backend is None else _backend.transfer
+    find_marker = _marked_point if _backend is None else _backend.marked_point
+    dimension = validate(size, pairings, weights)
     if max_rounds is None:
         # A conservative polynomial ceiling from the AHT complexity-drop
         # proof; an explicit caller cap may deliberately be smaller.
@@ -262,14 +277,16 @@ def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None, _marker=F
         pairings = sorted(set(g for g in pairings if not g.identity),
                           key=lambda g: (g.d, -g.c, g.a, g.sign))
         if _marker:
-            marked_weight, marked_point = _marked_point(weights)
+            marked_weight, marked_point = find_marker(weights)
             kept = _root_component(pairings, marked_point)
             work['component_prunes'] += 1
             work['discarded_pairings'] += len(pairings) - len(kept)
             pairings = kept
             if not pairings:
-                return dict(orbits=1, weights=[Weight(1, 1, (0,) * dimension,
-                                                       marked_weight.at(marked_point))])
+                values = marked_weight.at(marked_point)
+                result = (Weight(1, 1, (0,) * dimension, values) if _backend is None
+                          else _backend.constant(1, 1, values))
+                return dict(orbits=1, weights=[result])
         pairings, weights, size, output_size = _contract(
             pairings, weights, size, output, output_size, work)
         if size == 0:
@@ -289,7 +306,7 @@ def orbit_sums(size, pairings, weights, work=None, *, max_rounds=None, _marker=F
         shorter = max([maximal.c - 1] + [g.d for g in pairings])
         if shorter >= size:
             raise AssertionError('transmission did not expose a truncation')
-        weights = transfer(weights, maximal, size, dimension, work)
+        weights = move_weights(weights, maximal, size, dimension, work)
         if shorter >= maximal.c:
             removed = size - shorter
             pairings.append(Pairing(maximal.a, maximal.b - removed, maximal.c,

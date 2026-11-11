@@ -106,6 +106,15 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [polynomial-weight interval counter](polynomial-interval-orbits.md)
+now handles dense integer-polynomial weights with polynomial dependence
+on their degree and coefficient bit lengths. Transfers preserve degree
+and the four-piece growth bound. The proved seven-cell channel compiles
+to five reflected pairings and ten quadratic-weight pieces at arbitrary
+binary mass. These are native first-return edges; the partial graph does
+not yet contain full seven-cell cycles. Eight new tests and the original
+affine/six-cell tests pass, including degree 32 on a 1001-bit interval.
+
 The [seven-cell nested channel](seven-cell-nested-channel.md) gives exact
 first entrances and positive first returns to a section with only two
 large tail coordinates. One division removes both an unbounded controller
@@ -114,8 +123,8 @@ family has elapsed time 9r^3+35r^2+9r+23, terminal-one count 5r^2+4 and
 an explicit endpoint. On fixed-mass residue charts, the endpoint is an
 interval isometry but the clock is quadratic: affine weights would require
 Omega(M) pieces. Seven tests and a separate 837-case literal branch audit
-pass. Coverage of other seven-cell returns, polynomial-weight interval
-integration and the growing-width problem remain open.
+pass. Polynomial-weight integration is now implemented above; coverage
+of other seven-cell returns and the growing-width problem remain open.
 
 The [six-cell interval counter](six-cell-interval-counter.md) now computes
 the primitive period and terminal-one count of every six-cell state in
