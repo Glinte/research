@@ -6,8 +6,6 @@ exp(O((b+h+1) log(n+1))) bit cost. Canonical representability is unproved.
 """
 
 from collections import defaultdict
-from itertools import product
-
 from arithmetic_return_family import inverse_sweep
 from hierarchical_mass_filters import _flux, _join, _node_feature, features, interval_tree, validate_tree
 
@@ -125,13 +123,57 @@ def temporal_projection(tree, boundary, horizon, tables, work_cap=None):
     reach = horizon+1
     keep = boundary+reach
     memo, edges, leaf_images = {}, {}, {}
-    work = {'context_calls': 0, 'interface_guesses': 0, 'candidate_tests': 0,
+    prefix_index, suffix_index = {}, {}
+    work = {'static_support_candidates': 0, 'static_support_edges': 0,
+            'context_calls': 0, 'interface_guesses': 0, 'candidate_tests': 0,
+            'boundary_index_entries': 0,
             'cone_flux_evaluations': 0, 'live_edges': 0}
 
     def charge(kind):
         work[kind] += 1
         if work_cap is not None and sum(work.values()) > work_cap:
             raise TemporalTreeLimit(work)
+
+    # Obtain necessary static support first, including global Catalan
+    # completion. This is counted work, not a supplied positive dataset.
+    # Interface guesses then use compatible boundary words from actual
+    # static subtree pairs, rather than independent leaf-value products.
+    support, support_edges = [], []
+    for index, node in enumerate(tree):
+        current, combinations = set(), defaultdict(list)
+        if node.length == 1:
+            for value in domains[node.lo]:
+                charge('static_support_candidates')
+                current.add((value, max(0, 1-value), (value,), (value,)))
+        else:
+            for left in support[node.left]:
+                for right in support[node.right]:
+                    charge('static_support_candidates')
+                    if left[0]+right[0] > width:
+                        continue
+                    combined = _join(left, right, tree[node.left].length, keep)
+                    if _node_feature(node, combined, left[0], boundary) not in initial_allowed[index]:
+                        continue
+                    current.add(combined)
+                    combinations[combined].append((left, right))
+        support.append(current)
+        support_edges.append(dict(combinations))
+    live_support = [set() for _ in tree]
+    live_support[-1] = {s for s in support[-1] if s[0] == width and s[1] == 0}
+    interfaces = [set() for _ in tree]
+    for index in range(len(tree)-1, -1, -1):
+        node = tree[index]
+        if node.length == 1:
+            domains[node.lo] = tuple(sorted(s[0] for s in live_support[index]))
+            continue
+        left_size = min(reach, tree[node.left].length)
+        right_size = min(reach, tree[node.right].length)
+        for combined in live_support[index]:
+            for left, right in support_edges[index][combined]:
+                charge('static_support_edges')
+                live_support[node.left].add(left)
+                live_support[node.right].add(right)
+                interfaces[index].add((left[3][-left_size:], right[2][:right_size]))
 
     def solve(index, outside_left, outside_right):
         key = (index, outside_left, outside_right)
@@ -150,27 +192,21 @@ def temporal_projection(tree, boundary, horizon, tables, work_cap=None):
                     counts[summary] = 1
                     leaf_tags[summary] = word[1:]
         else:
-            left_node, right_node = tree[node.left], tree[node.right]
-            left_size, right_size = min(reach, left_node.length), min(reach, right_node.length)
-            interface_domains = (domains[left_node.hi-left_size:left_node.hi]
-                                 + domains[right_node.lo:right_node.lo+right_size])
-            for guessed in product(*interface_domains):
+            left_node = tree[node.left]
+            for left_end, right_start in sorted(interfaces[index]):
                 charge('interface_guesses')
-                left_end, right_start = tuple(guessed[:left_size]), tuple(guessed[left_size:])
                 left_right = (right_start+outside_right)[:reach]
                 right_left = (outside_left+left_end)[-reach:]
-                left_key, left_counts = solve(node.left, outside_left, left_right)
-                right_key, right_counts = solve(node.right, right_left, outside_right)
-                for left, left_count in left_counts.items():
-                    if left[3][-left_size:] != left_end:
-                        continue
-                    for right, right_count in right_counts.items():
-                        if right[2][:right_size] != right_start:
-                            continue
+                left_key, _ = solve(node.left, outside_left, left_right)
+                right_key, _ = solve(node.right, right_left, outside_right)
+                for left, left_count in suffix_index[left_key].get(left_end, ()):
+                    for right, right_count in prefix_index[right_key].get(right_start, ()):
                         charge('candidate_tests')
                         if left[0]+right[0] > width:
                             continue
                         summary = _join(left, right, left_node.length, keep)
+                        if summary not in live_support[index]:
+                            continue
                         if _node_feature(node, summary, left[0], boundary) not in initial_allowed[index]:
                             continue
                         word = cone_history(tree, index, boundary, reach, left, right,
@@ -182,6 +218,13 @@ def temporal_projection(tree, boundary, horizon, tables, work_cap=None):
         memo[key] = dict(counts)
         edges[key] = dict(choices)
         leaf_images[key] = leaf_tags
+        prefixes, suffixes = defaultdict(list), defaultdict(list)
+        size = min(reach, node.length)
+        for summary, count in counts.items():
+            charge('boundary_index_entries')
+            prefixes[summary[2][:size]].append((summary, count))
+            suffixes[summary[3][-size:]].append((summary, count))
+        prefix_index[key], suffix_index[key] = dict(prefixes), dict(suffixes)
         return key, memo[key]
 
     root_key, root_counts = solve(len(tree)-1, (), ())
