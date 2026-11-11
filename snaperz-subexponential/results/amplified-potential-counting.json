@@ -1,0 +1,1831 @@
+{
+  "constant_interval_controls": [
+    {
+      "aggregate_error_squared": {
+        "denominator": 60383398797144661635864873295812302254670739526663046854019300803929986598274381633378027602842540280663494000492221518396329354078796682120982948022923136698390325231616,
+        "numerator": 2809222272011429416218645322727406287691496034808989132537629146266637147558924428272059036551412893095647173514470108194632366700321430379610710370543267078216868450721
+      },
+      "amplifier_degree": 95,
+      "enumerated_states": 0,
+      "score": {
+        "denominator": 16,
+        "numerator": -1
+      },
+      "target": 0,
+      "width": 50,
+      "work": {
+        "cached_transition_rows": 192,
+        "constructed_multisets": 96,
+        "dp_layers": 200,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1248,
+        "uniform_multiset_bound": 96,
+        "update_limit": 2000000,
+        "weighted_path_updates": 248613
+      }
+    },
+    {
+      "aggregate_error_squared": {
+        "denominator": 60383398797144661635864873295812302254670739526663046854019300803929986598274381633378027602842540280663494000492221518396329354078796682120982948022923136698390325231616,
+        "numerator": 2809222272011429416218645322727406287691496034808989132537629146266637147558924428272059036551412893095647173514470108194632366700321430379610710370543267078216868450721
+      },
+      "amplifier_degree": 95,
+      "enumerated_states": 0,
+      "score": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "target": 0,
+      "width": 50,
+      "work": {
+        "cached_transition_rows": 192,
+        "constructed_multisets": 96,
+        "dp_layers": 200,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1248,
+        "uniform_multiset_bound": 96,
+        "update_limit": 2000000,
+        "weighted_path_updates": 248613
+      }
+    },
+    {
+      "aggregate_error_squared": {
+        "denominator": 60383398797144661635864873295812302254670739526663046854019300803929986598274381633378027602842540280663494000492221518396329354078796682120982948022923136698390325231616,
+        "numerator": 2809222272011429416218645322727406287691496034808989132537629146266637147558924428272059036551412893095647173514470108194632366700321430379610710370543267078216868450721
+      },
+      "amplifier_degree": 95,
+      "enumerated_states": 0,
+      "score": {
+        "denominator": 16,
+        "numerator": 15
+      },
+      "target": 1,
+      "width": 50,
+      "work": {
+        "cached_transition_rows": 192,
+        "constructed_multisets": 96,
+        "dp_layers": 200,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1248,
+        "uniform_multiset_bound": 96,
+        "update_limit": 2000000,
+        "weighted_path_updates": 248613
+      }
+    },
+    {
+      "aggregate_error_squared": {
+        "denominator": 60383398797144661635864873295812302254670739526663046854019300803929986598274381633378027602842540280663494000492221518396329354078796682120982948022923136698390325231616,
+        "numerator": 2809222272011429416218645322727406287691496034808989132537629146266637147558924428272059036551412893095647173514470108194632366700321430379610710370543267078216868450721
+      },
+      "amplifier_degree": 95,
+      "enumerated_states": 0,
+      "score": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "target": 1,
+      "width": 50,
+      "work": {
+        "cached_transition_rows": 192,
+        "constructed_multisets": 96,
+        "dp_layers": 200,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1248,
+        "uniform_multiset_bound": 96,
+        "update_limit": 2000000,
+        "weighted_path_updates": 248613
+      }
+    }
+  ],
+  "large_moment_control": {
+    "degree": 101,
+    "dimension": 2,
+    "enumerated_states": 0,
+    "sum_magnitude_bits": 4855,
+    "sum_sha256": "6292f36f1b7dbb50761c17492f18dce027003d0e8062442859bede4cd90ee399",
+    "width": 30,
+    "work": {
+      "cached_transition_rows": 10506,
+      "constructed_multisets": 5253,
+      "dp_layers": 120,
+      "multiset_cap": 50000,
+      "ordered_tensor_states_at_top_degree": 2535301200456458802993406410752,
+      "peak_dp_entries": 1632,
+      "uniform_multiset_bound": 5253,
+      "update_limit": 2000000,
+      "weighted_path_updates": 221032
+    }
+  },
+  "limits": "No uniform canonical model constructor and no general nonlinear real-feasibility implementation. Successful canonical controls pay for their full source orbits. Degree, multiset, and operation caps are inconclusive.",
+  "moment_controls": [
+    {
+      "degree": 0,
+      "dimension": 1,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4
+      },
+      "sum": 1,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7
+      },
+      "terminal_sum": 1,
+      "width": 1
+    },
+    {
+      "degree": 1,
+      "dimension": 1,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 4,
+        "constructed_multisets": 2,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 2,
+        "update_limit": 2000000,
+        "weighted_path_updates": 6
+      },
+      "terminal_sum": 0,
+      "width": 1
+    },
+    {
+      "degree": 2,
+      "dimension": 1,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 6,
+        "constructed_multisets": 3,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 8
+      },
+      "terminal_sum": 0,
+      "width": 1
+    },
+    {
+      "degree": 3,
+      "dimension": 1,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 8,
+        "constructed_multisets": 4,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 10
+      },
+      "terminal_sum": 0,
+      "width": 1
+    },
+    {
+      "degree": 4,
+      "dimension": 1,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 10,
+        "constructed_multisets": 5,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 5,
+        "update_limit": 2000000,
+        "weighted_path_updates": 12
+      },
+      "terminal_sum": 0,
+      "width": 1
+    },
+    {
+      "degree": 0,
+      "dimension": 1,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000,
+        "weighted_path_updates": 11
+      },
+      "sum": 2,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 2,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 14
+      },
+      "terminal_sum": 1,
+      "width": 2
+    },
+    {
+      "degree": 1,
+      "dimension": 1,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 4,
+        "constructed_multisets": 2,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 2,
+        "update_limit": 2000000,
+        "weighted_path_updates": 8
+      },
+      "terminal_sum": 0,
+      "width": 2
+    },
+    {
+      "degree": 2,
+      "dimension": 1,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 6,
+        "constructed_multisets": 3,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 10
+      },
+      "terminal_sum": 0,
+      "width": 2
+    },
+    {
+      "degree": 3,
+      "dimension": 1,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 8,
+        "constructed_multisets": 4,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 12
+      },
+      "terminal_sum": 0,
+      "width": 2
+    },
+    {
+      "degree": 4,
+      "dimension": 1,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 10,
+        "constructed_multisets": 5,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 5,
+        "update_limit": 2000000,
+        "weighted_path_updates": 14
+      },
+      "terminal_sum": 0,
+      "width": 2
+    },
+    {
+      "degree": 0,
+      "dimension": 1,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 39
+      },
+      "sum": 14,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 3,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 42
+      },
+      "terminal_sum": 5,
+      "width": 4
+    },
+    {
+      "degree": 1,
+      "dimension": 1,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 16
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 4,
+        "constructed_multisets": 2,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 2,
+        "update_limit": 2000000,
+        "weighted_path_updates": 12
+      },
+      "terminal_sum": 0,
+      "width": 4
+    },
+    {
+      "degree": 2,
+      "dimension": 1,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 16
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 6,
+        "constructed_multisets": 3,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 14
+      },
+      "terminal_sum": 0,
+      "width": 4
+    },
+    {
+      "degree": 3,
+      "dimension": 1,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 16
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 8,
+        "constructed_multisets": 4,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 16
+      },
+      "terminal_sum": 0,
+      "width": 4
+    },
+    {
+      "degree": 4,
+      "dimension": 1,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 16
+      },
+      "sum": 0,
+      "symmetric_work": {
+        "cached_transition_rows": 10,
+        "constructed_multisets": 5,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 5,
+        "update_limit": 2000000,
+        "weighted_path_updates": 18
+      },
+      "terminal_sum": 0,
+      "width": 4
+    },
+    {
+      "degree": 0,
+      "dimension": 2,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4
+      },
+      "sum": 1,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7
+      },
+      "terminal_sum": 1,
+      "width": 1
+    },
+    {
+      "degree": 1,
+      "dimension": 2,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000,
+        "weighted_path_updates": 12
+      },
+      "sum": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 5,
+        "constructed_multisets": 3,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 2,
+        "peak_dp_entries": 2,
+        "uniform_multiset_bound": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 27
+      },
+      "terminal_sum": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "width": 1
+    },
+    {
+      "degree": 2,
+      "dimension": 2,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 40
+      },
+      "sum": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 9,
+        "constructed_multisets": 6,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 4,
+        "peak_dp_entries": 3,
+        "uniform_multiset_bound": 6,
+        "update_limit": 2000000,
+        "weighted_path_updates": 62
+      },
+      "terminal_sum": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "width": 1
+    },
+    {
+      "degree": 3,
+      "dimension": 2,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 8,
+        "update_limit": 2000000,
+        "weighted_path_updates": 144
+      },
+      "sum": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 14,
+        "constructed_multisets": 10,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 8,
+        "peak_dp_entries": 4,
+        "uniform_multiset_bound": 10,
+        "update_limit": 2000000,
+        "weighted_path_updates": 112
+      },
+      "terminal_sum": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "width": 1
+    },
+    {
+      "degree": 4,
+      "dimension": 2,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 16,
+        "update_limit": 2000000,
+        "weighted_path_updates": 544
+      },
+      "sum": {
+        "denominator": 256,
+        "numerator": 1
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 20,
+        "constructed_multisets": 15,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 16,
+        "peak_dp_entries": 5,
+        "uniform_multiset_bound": 15,
+        "update_limit": 2000000,
+        "weighted_path_updates": 189
+      },
+      "terminal_sum": {
+        "denominator": 256,
+        "numerator": 1
+      },
+      "width": 1
+    },
+    {
+      "degree": 0,
+      "dimension": 2,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000,
+        "weighted_path_updates": 11
+      },
+      "sum": 2,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 2,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 14
+      },
+      "terminal_sum": 1,
+      "width": 2
+    },
+    {
+      "degree": 1,
+      "dimension": 2,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 40
+      },
+      "sum": {
+        "denominator": 8,
+        "numerator": 3
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 6,
+        "constructed_multisets": 3,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 2,
+        "peak_dp_entries": 4,
+        "uniform_multiset_bound": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 57
+      },
+      "terminal_sum": {
+        "denominator": 16,
+        "numerator": 3
+      },
+      "width": 2
+    },
+    {
+      "degree": 2,
+      "dimension": 2,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 8,
+        "update_limit": 2000000,
+        "weighted_path_updates": 152
+      },
+      "sum": {
+        "denominator": 128,
+        "numerator": 9
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 12,
+        "constructed_multisets": 6,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 4,
+        "peak_dp_entries": 6,
+        "uniform_multiset_bound": 6,
+        "update_limit": 2000000,
+        "weighted_path_updates": 135
+      },
+      "terminal_sum": {
+        "denominator": 256,
+        "numerator": 9
+      },
+      "width": 2
+    },
+    {
+      "degree": 3,
+      "dimension": 2,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 16,
+        "update_limit": 2000000,
+        "weighted_path_updates": 592
+      },
+      "sum": {
+        "denominator": 2048,
+        "numerator": 27
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 20,
+        "constructed_multisets": 10,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 8,
+        "peak_dp_entries": 8,
+        "uniform_multiset_bound": 10,
+        "update_limit": 2000000,
+        "weighted_path_updates": 246
+      },
+      "terminal_sum": {
+        "denominator": 4096,
+        "numerator": 27
+      },
+      "width": 2
+    },
+    {
+      "degree": 4,
+      "dimension": 2,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 32,
+        "update_limit": 2000000,
+        "weighted_path_updates": 2336
+      },
+      "sum": {
+        "denominator": 32768,
+        "numerator": 81
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 30,
+        "constructed_multisets": 15,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 16,
+        "peak_dp_entries": 10,
+        "uniform_multiset_bound": 15,
+        "update_limit": 2000000,
+        "weighted_path_updates": 424
+      },
+      "terminal_sum": {
+        "denominator": 65536,
+        "numerator": 81
+      },
+      "width": 2
+    },
+    {
+      "degree": 0,
+      "dimension": 2,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 39
+      },
+      "sum": 14,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 3,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 42
+      },
+      "terminal_sum": 5,
+      "width": 4
+    },
+    {
+      "degree": 1,
+      "dimension": 2,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 6,
+        "update_limit": 2000000,
+        "weighted_path_updates": 152
+      },
+      "sum": {
+        "denominator": 128,
+        "numerator": -99
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 6,
+        "constructed_multisets": 3,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 2,
+        "peak_dp_entries": 6,
+        "uniform_multiset_bound": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 169
+      },
+      "terminal_sum": {
+        "denominator": 256,
+        "numerator": -81
+      },
+      "width": 4
+    },
+    {
+      "degree": 2,
+      "dimension": 2,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 12,
+        "update_limit": 2000000,
+        "weighted_path_updates": 600
+      },
+      "sum": {
+        "denominator": 32768,
+        "numerator": 10287
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 12,
+        "constructed_multisets": 6,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 4,
+        "peak_dp_entries": 9,
+        "uniform_multiset_bound": 6,
+        "update_limit": 2000000,
+        "weighted_path_updates": 387
+      },
+      "terminal_sum": {
+        "denominator": 65536,
+        "numerator": 7533
+      },
+      "width": 4
+    },
+    {
+      "degree": 3,
+      "dimension": 2,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 24,
+        "update_limit": 2000000,
+        "weighted_path_updates": 2384
+      },
+      "sum": {
+        "denominator": 8388608,
+        "numerator": -305451
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 20,
+        "constructed_multisets": 10,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 8,
+        "peak_dp_entries": 12,
+        "uniform_multiset_bound": 10,
+        "update_limit": 2000000,
+        "weighted_path_updates": 666
+      },
+      "terminal_sum": {
+        "denominator": 16777216,
+        "numerator": -234009
+      },
+      "width": 4
+    },
+    {
+      "degree": 4,
+      "dimension": 2,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 48,
+        "update_limit": 2000000,
+        "weighted_path_updates": 9504
+      },
+      "sum": {
+        "denominator": 2147483648,
+        "numerator": 17996823
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 30,
+        "constructed_multisets": 15,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 16,
+        "peak_dp_entries": 15,
+        "uniform_multiset_bound": 15,
+        "update_limit": 2000000,
+        "weighted_path_updates": 1124
+      },
+      "terminal_sum": {
+        "denominator": 4294967296,
+        "numerator": 13364757
+      },
+      "width": 4
+    },
+    {
+      "degree": 0,
+      "dimension": 3,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4
+      },
+      "sum": 1,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 1,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7
+      },
+      "terminal_sum": 1,
+      "width": 1
+    },
+    {
+      "degree": 1,
+      "dimension": 3,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 36
+      },
+      "sum": {
+        "denominator": 4,
+        "numerator": -3
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 8,
+        "constructed_multisets": 4,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 3,
+        "peak_dp_entries": 3,
+        "uniform_multiset_bound": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 63
+      },
+      "terminal_sum": {
+        "denominator": 4,
+        "numerator": -3
+      },
+      "width": 1
+    },
+    {
+      "degree": 2,
+      "dimension": 3,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 9,
+        "update_limit": 2000000,
+        "weighted_path_updates": 324
+      },
+      "sum": {
+        "denominator": 16,
+        "numerator": 9
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 20,
+        "constructed_multisets": 10,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 9,
+        "peak_dp_entries": 6,
+        "uniform_multiset_bound": 10,
+        "update_limit": 2000000,
+        "weighted_path_updates": 254
+      },
+      "terminal_sum": {
+        "denominator": 16,
+        "numerator": 9
+      },
+      "width": 1
+    },
+    {
+      "degree": 3,
+      "dimension": 3,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 27,
+        "update_limit": 2000000,
+        "weighted_path_updates": 2916
+      },
+      "sum": {
+        "denominator": 64,
+        "numerator": -27
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 40,
+        "constructed_multisets": 20,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 27,
+        "peak_dp_entries": 10,
+        "uniform_multiset_bound": 20,
+        "update_limit": 2000000,
+        "weighted_path_updates": 751
+      },
+      "terminal_sum": {
+        "denominator": 64,
+        "numerator": -27
+      },
+      "width": 1
+    },
+    {
+      "degree": 4,
+      "dimension": 3,
+      "enumerated_comparison_states": 1,
+      "ordered_work": {
+        "dp_layers": 4,
+        "peak_dp_entries": 81,
+        "update_limit": 2000000,
+        "weighted_path_updates": 26244
+      },
+      "sum": {
+        "denominator": 256,
+        "numerator": 81
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 70,
+        "constructed_multisets": 35,
+        "dp_layers": 4,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 81,
+        "peak_dp_entries": 15,
+        "uniform_multiset_bound": 35,
+        "update_limit": 2000000,
+        "weighted_path_updates": 1800
+      },
+      "terminal_sum": {
+        "denominator": 256,
+        "numerator": 81
+      },
+      "width": 1
+    },
+    {
+      "degree": 0,
+      "dimension": 3,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 2,
+        "update_limit": 2000000,
+        "weighted_path_updates": 11
+      },
+      "sum": 2,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 2,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 14
+      },
+      "terminal_sum": 1,
+      "width": 2
+    },
+    {
+      "degree": 1,
+      "dimension": 3,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 6,
+        "update_limit": 2000000,
+        "weighted_path_updates": 99
+      },
+      "sum": {
+        "denominator": 32,
+        "numerator": 37
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 8,
+        "constructed_multisets": 4,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 3,
+        "peak_dp_entries": 6,
+        "uniform_multiset_bound": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 117
+      },
+      "terminal_sum": {
+        "denominator": 32,
+        "numerator": 37
+      },
+      "width": 2
+    },
+    {
+      "degree": 2,
+      "dimension": 3,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 18,
+        "update_limit": 2000000,
+        "weighted_path_updates": 891
+      },
+      "sum": {
+        "denominator": 1024,
+        "numerator": 1369
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 20,
+        "constructed_multisets": 10,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 9,
+        "peak_dp_entries": 12,
+        "uniform_multiset_bound": 10,
+        "update_limit": 2000000,
+        "weighted_path_updates": 443
+      },
+      "terminal_sum": {
+        "denominator": 1024,
+        "numerator": 1369
+      },
+      "width": 2
+    },
+    {
+      "degree": 3,
+      "dimension": 3,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 54,
+        "update_limit": 2000000,
+        "weighted_path_updates": 8019
+      },
+      "sum": {
+        "denominator": 32768,
+        "numerator": 50653
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 40,
+        "constructed_multisets": 20,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 27,
+        "peak_dp_entries": 20,
+        "uniform_multiset_bound": 20,
+        "update_limit": 2000000,
+        "weighted_path_updates": 1287
+      },
+      "terminal_sum": {
+        "denominator": 32768,
+        "numerator": 50653
+      },
+      "width": 2
+    },
+    {
+      "degree": 4,
+      "dimension": 3,
+      "enumerated_comparison_states": 2,
+      "ordered_work": {
+        "dp_layers": 8,
+        "peak_dp_entries": 162,
+        "update_limit": 2000000,
+        "weighted_path_updates": 72171
+      },
+      "sum": {
+        "denominator": 1048576,
+        "numerator": 1874161
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 70,
+        "constructed_multisets": 35,
+        "dp_layers": 8,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 81,
+        "peak_dp_entries": 30,
+        "uniform_multiset_bound": 35,
+        "update_limit": 2000000,
+        "weighted_path_updates": 2914
+      },
+      "terminal_sum": {
+        "denominator": 1048576,
+        "numerator": 1874161
+      },
+      "width": 2
+    },
+    {
+      "degree": 0,
+      "dimension": 3,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 3,
+        "update_limit": 2000000,
+        "weighted_path_updates": 39
+      },
+      "sum": 14,
+      "symmetric_work": {
+        "cached_transition_rows": 2,
+        "constructed_multisets": 1,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 1,
+        "peak_dp_entries": 3,
+        "uniform_multiset_bound": 1,
+        "update_limit": 2000000,
+        "weighted_path_updates": 42
+      },
+      "terminal_sum": 5,
+      "width": 4
+    },
+    {
+      "degree": 1,
+      "dimension": 3,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 9,
+        "update_limit": 2000000,
+        "weighted_path_updates": 351
+      },
+      "sum": {
+        "denominator": 256,
+        "numerator": -2995
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 8,
+        "constructed_multisets": 4,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 3,
+        "peak_dp_entries": 9,
+        "uniform_multiset_bound": 4,
+        "update_limit": 2000000,
+        "weighted_path_updates": 327
+      },
+      "terminal_sum": {
+        "denominator": 512,
+        "numerator": -2103
+      },
+      "width": 4
+    },
+    {
+      "degree": 2,
+      "dimension": 3,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 27,
+        "update_limit": 2000000,
+        "weighted_path_updates": 3159
+      },
+      "sum": {
+        "denominator": 131072,
+        "numerator": 2532561
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 20,
+        "constructed_multisets": 10,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 9,
+        "peak_dp_entries": 18,
+        "uniform_multiset_bound": 10,
+        "update_limit": 2000000,
+        "weighted_path_updates": 1171
+      },
+      "terminal_sum": {
+        "denominator": 262144,
+        "numerator": 2602567
+      },
+      "width": 4
+    },
+    {
+      "degree": 3,
+      "dimension": 3,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 81,
+        "update_limit": 2000000,
+        "weighted_path_updates": 28431
+      },
+      "sum": {
+        "denominator": 67108864,
+        "numerator": -1530955363
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 40,
+        "constructed_multisets": 20,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 27,
+        "peak_dp_entries": 30,
+        "uniform_multiset_bound": 20,
+        "update_limit": 2000000,
+        "weighted_path_updates": 3331
+      },
+      "terminal_sum": {
+        "denominator": 134217728,
+        "numerator": -1296784089
+      },
+      "width": 4
+    },
+    {
+      "degree": 4,
+      "dimension": 3,
+      "enumerated_comparison_states": 14,
+      "ordered_work": {
+        "dp_layers": 16,
+        "peak_dp_entries": 243,
+        "update_limit": 2000000,
+        "weighted_path_updates": 255879
+      },
+      "sum": {
+        "denominator": 34359738368,
+        "numerator": 1475863914981
+      },
+      "symmetric_work": {
+        "cached_transition_rows": 70,
+        "constructed_multisets": 35,
+        "dp_layers": 16,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 81,
+        "peak_dp_entries": 45,
+        "uniform_multiset_bound": 35,
+        "update_limit": 2000000,
+        "weighted_path_updates": 7156
+      },
+      "terminal_sum": {
+        "denominator": 68719476736,
+        "numerator": 1598831573299
+      },
+      "width": 4
+    }
+  ],
+  "paid_canonical_controls": [
+    {
+      "aggregation": {
+        "degree": 9,
+        "dimension": 187,
+        "sum": {
+          "denominator": 59031562240000000,
+          "numerator": 354211332890817937
+        },
+        "terminal_sum": {
+          "denominator": 295157811200000000,
+          "numerator": 295208143211303519
+        },
+        "work": {
+          "cached_transition_rows": 5075,
+          "constructed_multisets": 4117,
+          "dp_layers": 16,
+          "multiset_cap": 250000,
+          "ordered_tensor_states_at_top_degree": 279624009566694318427,
+          "peak_dp_entries": 675,
+          "uniform_multiset_bound": 976325290056480,
+          "update_limit": 2000000,
+          "weighted_path_updates": 13215
+        }
+      },
+      "amplifier": {
+        "aggregate_error_squared": {
+          "denominator": 17179869184,
+          "numerator": 2109289329
+        },
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          126,
+          -420,
+          540,
+          -315,
+          70
+        ],
+        "decay": {
+          "denominator": 16,
+          "numerator": 9
+        },
+        "degree": 9,
+        "method": "direct_binomial",
+        "radius": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "state_count": 14
+      },
+      "canonical_counts": {
+        "epsilon": 1,
+        "period": 6,
+        "pulses": 9,
+        "terminal_one_visits": 1
+      },
+      "composition_work": {
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 2000000,
+        "weighted_path_updates": 68
+      },
+      "constructor_work": {
+        "encoded_bits": 48,
+        "orbit_gates": 18,
+        "orbit_sweeps": 6
+      },
+      "fast_constructor": false,
+      "loss": {
+        "denominator": 280,
+        "numerator": 1
+      },
+      "loss_compiler_work": {
+        "dp_layers": 40,
+        "peak_dp_entries": 8,
+        "root_neighbor_gate_evaluations": 9,
+        "update_limit": 2000000,
+        "weighted_path_updates": 543
+      },
+      "membership_error_squared": {
+        "denominator": 80,
+        "numerator": 1
+      },
+      "potential_dimension": 37,
+      "raw_rounding_certificate": {
+        "all_certified": false,
+        "canonical_counts": null,
+        "cycle_constant": {
+          "denominator": 2,
+          "numerator": 455
+        },
+        "loss": {
+          "denominator": 280,
+          "numerator": 1
+        },
+        "membership_certified": true,
+        "membership_squared_error_bound": {
+          "denominator": 80,
+          "numerator": 1
+        },
+        "readouts": {
+          "period": {
+            "candidate": 6,
+            "certified": false,
+            "distance_to_other_integer": {
+              "denominator": 4,
+              "numerator": 3
+            },
+            "readout": {
+              "denominator": 4,
+              "numerator": 25
+            }
+          },
+          "terminal_one_visits": {
+            "candidate": 1,
+            "certified": true,
+            "distance_to_other_integer": {
+              "denominator": 140,
+              "numerator": 131
+            },
+            "readout": {
+              "denominator": 140,
+              "numerator": 149
+            }
+          }
+        },
+        "squared_error_bound": {
+          "denominator": 16,
+          "numerator": 13
+        },
+        "state_count": 14,
+        "uniform_half_unit_bound": false,
+        "width": 4
+      },
+      "score_dimension": 187,
+      "status": "certified_amplified",
+      "width": 4
+    },
+    {
+      "aggregation": {
+        "degree": 25,
+        "dimension": 1417,
+        "sum": {
+          "denominator": 46856751952899806475537606394956434682359462609165812430731461111665125647303311360000000000000000000000,
+          "numerator": 1405702558586994194634729646468077409414563948464597027868464397638555975032937941673386247732240513314739
+        },
+        "terminal_sum": {
+          "denominator": 2928546997056237904721100399684777167647466413072863276920716319479070352956456960000000000000000000000000,
+          "numerator": 5857093994112475809522247729252036365534490166972844611481031006858762723020484383564269562748937156057289
+        },
+        "work": {
+          "cached_transition_rows": 283277,
+          "constructed_multisets": 194576,
+          "dp_layers": 32,
+          "multiset_cap": 250000,
+          "ordered_tensor_states_at_top_degree": 6084799273107336990640449397158096899814783593602893298113879998550319713226057,
+          "peak_dp_entries": 15028,
+          "uniform_multiset_bound": 492739306665196260197367687521042559424444518037383192,
+          "update_limit": 2000000,
+          "weighted_path_updates": 690160
+        }
+      },
+      "amplifier": {
+        "aggregate_error_squared": {
+          "denominator": 316912650057057350374175801344,
+          "numerator": 40778599861974148854896727225
+        },
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5200300,
+          -57946200,
+          297457160,
+          -929553625,
+          1968466500,
+          -2974571600,
+          3287684400,
+          -2677114440,
+          1593520500,
+          -676039000,
+          193993800,
+          -33801950,
+          2704156
+        ],
+        "decay": {
+          "denominator": 16,
+          "numerator": 9
+        },
+        "degree": 25,
+        "method": "direct_binomial",
+        "radius": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "state_count": 1430
+      },
+      "canonical_counts": {
+        "epsilon": 0,
+        "period": 30,
+        "pulses": 23,
+        "terminal_one_visits": 2
+      },
+      "composition_work": {
+        "dp_layers": 0,
+        "peak_dp_entries": 0,
+        "update_limit": 2000000,
+        "weighted_path_updates": 565
+      },
+      "constructor_work": {
+        "encoded_bits": 480,
+        "orbit_gates": 210,
+        "orbit_sweeps": 30
+      },
+      "fast_constructor": false,
+      "loss": {
+        "denominator": 35960,
+        "numerator": 1
+      },
+      "loss_compiler_work": {
+        "dp_layers": 80,
+        "peak_dp_entries": 42,
+        "root_neighbor_gate_evaluations": 21,
+        "update_limit": 2000000,
+        "weighted_path_updates": 4255
+      },
+      "membership_error_squared": {
+        "denominator": 14384,
+        "numerator": 143
+      },
+      "potential_dimension": 283,
+      "raw_rounding_certificate": {
+        "all_certified": false,
+        "canonical_counts": null,
+        "cycle_constant": {
+          "denominator": 2,
+          "numerator": 487367595
+        },
+        "loss": {
+          "denominator": 35960,
+          "numerator": 1
+        },
+        "membership_certified": true,
+        "membership_squared_error_bound": {
+          "denominator": 14384,
+          "numerator": 143
+        },
+        "readouts": {
+          "period": {
+            "candidate": 30,
+            "certified": false,
+            "distance_to_other_integer": {
+              "denominator": 4,
+              "numerator": 3
+            },
+            "readout": {
+              "denominator": 4,
+              "numerator": 121
+            }
+          },
+          "terminal_one_visits": {
+            "candidate": 2,
+            "certified": false,
+            "distance_to_other_integer": {
+              "denominator": 8990,
+              "numerator": 8829
+            },
+            "readout": {
+              "denominator": 8990,
+              "numerator": 18141
+            }
+          }
+        },
+        "squared_error_bound": {
+          "denominator": 14384,
+          "numerator": 97473519
+        },
+        "state_count": 1430,
+        "uniform_half_unit_bound": false,
+        "width": 8
+      },
+      "score_dimension": 1417,
+      "status": "certified_amplified",
+      "width": 8
+    }
+  ],
+  "separated_language_control": {
+    "aggregation": {
+      "degree": 79,
+      "dimension": 3,
+      "sum": {
+        "denominator": 6901746346790563787434755862277025452451108972170386555162524223799296,
+        "numerator": 6901757939263768369413671359734293402874445678124526735279521385025029
+      },
+      "terminal_sum": {
+        "denominator": 6901746346790563787434755862277025452451108972170386555162524223799296,
+        "numerator": 3121050479107629112162149364190221336045789860427332084171459015
+      },
+      "work": {
+        "cached_transition_rows": 12800,
+        "constructed_multisets": 6400,
+        "dp_layers": 80,
+        "multiset_cap": 50000,
+        "ordered_tensor_states_at_top_degree": 49269609804781974438694403402127765867,
+        "peak_dp_entries": 26620,
+        "uniform_multiset_bound": 88560,
+        "update_limit": 5000000,
+        "weighted_path_updates": 1293758
+      }
+    },
+    "amplifier": {
+      "aggregate_error_squared": {
+        "denominator": 8343699359066055009355553539724812947666814540455674882605631280555545803830627148527195652096,
+        "numerator": 726354836966941504192246045119186363538471181017320825591340275776824451243408465427462869025
+      },
+      "coefficients": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        53753604366668088230810,
+        -2045259092975663844879600,
+        37934686510191479408600200,
+        -456980642146027589154765200,
+        4019352466148015386429412100,
+        -27510234657190860867116865040,
+        152502387773558033067713056200,
+        -703643235988635544671089420400,
+        2755936007622155883295100229900,
+        -9298940542725097402138569483200,
+        27338885195611786362287394280608,
+        -70662002733755954055823033345600,
+        161707275486864587166210403233200,
+        -329516712312856139885862708475200,
+        600627023236925609474495783437600,
+        -982844219842241906412811281988800,
+        1447940145303302808554588049358500,
+        -1924609811300984538099390513492000,
+        2311743968746584876222831134022000,
+        -2511778906274166261587340161676000,
+        2469915924502930157227551158981400,
+        -2198051642414785620015150914316000,
+        1769399342647679333413955794662000,
+        -1287057906936269163159633821652000,
+        844631751426926638323509695459125,
+        -498982450073753583255734958548160,
+        264611905342142051726526114381600,
+        -125504154109208336308103596539200,
+        52996502050316965541867275009200,
+        -19810786373631729248034343681600,
+        6509258379907568181496998638240,
+        -1863168005153006794340349451200,
+        459322667937025980549183371650,
+        -96097395035392733165956172400,
+        16729196750994442419192688200,
+        -2358020113473502360038588432,
+        258554837003673504390196100,
+        -20691647187377170586509200,
+        1075072087333361764616200,
+        -27217014869199032015600
+      ],
+      "decay": {
+        "denominator": 16,
+        "numerator": 9
+      },
+      "degree": 79,
+      "method": "direct_binomial",
+      "radius": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "state_count": 6564120420
+    },
+    "constructor_orbit_sweeps": 0,
+    "dimension": 3,
+    "enumerated_states": 0,
+    "raw_sum": {
+      "denominator": 4,
+      "numerator": 3282060213
+    },
+    "target": "the single root state, not canonical membership",
+    "true_cardinality": 1,
+    "true_terminal_count": 0,
+    "width": 20
+  },
+  "theorem": "A supplied o(n)-state potential with fixed-gap loss E<=c/C_n, c<1, admits subexponential exact counting by polynomial amplification and symmetric moments"
+}

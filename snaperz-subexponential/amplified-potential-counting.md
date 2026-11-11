@@ -183,3 +183,54 @@ fully enumerated canonical orbit is a validation control, even when
 the final aggregation is compact. A generic fast membership oracle
 also does not imply (1): the proof requires the supplied weighted
 automaton structure and a certified global margin.
+
+## 6. Implementation and exact controls
+
+[symmetric_moments.py](symmetric_moments.py) constructs the quotient
+transitions on demand, retaining multinomial initial weights and all
+signed cancellations. It supports rational and symbolic-polynomial
+weights. [amplified_potential.py](amplified_potential.py) builds the
+normalized score, verifies its loss-based gap, chooses an explicit
+amplifier, and rounds the two exact aggregated values. The old direct
+rounding test is tried first. Insufficient gap returns no counts; degree,
+operation, and multiset caps are inconclusive.
+
+The [saved audit](results/amplified-potential-counting.json) checks:
+
+* Forty-five moment cases, comparing the multiset transfer with both
+  ordered tensor powers and literal Catalan enumeration. The independent
+  comparisons cover 255 states, signed weights, moments zero through
+  four, dimensions one through three, and terminal restrictions.
+* A 101st moment at width thirty with a signed two-state model. The
+  transfer constructs all 5253 possible multisets through that degree,
+  versus 2^101 ordered states in the top tensor power. It uses 221032
+  charged updates and agrees with an independently known scalar formula.
+* A three-state score at width twenty for the singleton root language.
+  Its raw sum is 3282060213/4; amplification rounds the cardinality to
+  one and the terminal count to zero, without enumerating any states.
+  This is an aggregation control, not canonical membership at that width.
+* Four width-fifty constant-score controls, including negative scores
+  and scores above one. Degree 95 suffices; each run constructs 96
+  multisets and uses 248613 updates, without Catalan enumeration.
+* Actual Snaperz potential controls at widths four and eight. Their
+  positive losses fail the old raw-rounding certificate, while the new
+  degree-9 and degree-25 amplifiers give (p,v)=(6,1) and (30,2).
+  Aggregation uses 13215 and 690160 updates respectively. Their supplied
+  potentials have 37 and 283 states, so these are finite correctness
+  controls, not examples satisfying the asymptotic d=o(n) promise.
+
+Both canonical controls explicitly pay for their complete source orbit.
+The audit reports potential dimension, composed-score dimension,
+constructed multisets, worst-case multiset bound, arithmetic update cap,
+and source construction work separately. It does not mistake sparsity
+on these small examples for a uniform model-size theorem.
+
+```sh
+python amplified_potential_audit.py results/amplified-potential-counting.json
+python -m unittest test_amplified_potential test_approximate_potential test_potential_counter test_algebraic_membership test_binary_power_rank
+```
+
+Thirty-three focused tests pass, including coefficientwise symbolic
+comparison, multiplicity factors, transducer terminal outputs, both
+amplifier constructions, the successful positive-loss control, and cap
+failures that produce no count certificate.
