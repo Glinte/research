@@ -26,6 +26,12 @@ the nonerodible guards, and still permit arbitrary delayed emissions.
 This does not extend the spatial-rank or stopping-event theorem below
 to the erodible domain.
 
+The separate [erodible event-selection theorem](erodible-event-obstruction.md)
+does cover an unparameterized first-deletion endpoint table at every
+width, using clocks one and two. It is an explicit-state obstruction
+caused by selecting the clock after reading the input. The known-clock
+erodible stopping-event interface remains open.
+
 The [spatial-rank follow-up](binary-power-rank.md) extends the obstruction
 to exact linear compression of the powered input/output relation. At
 n>=8k+2 it constructs a Catalan-only identity submatrix of size

@@ -63,17 +63,29 @@ remove the exponential representation bounds.
 In particular, some guarded inputs have a shielded core, so do not apply
 this bound to the saved canonical-derived waits without a further proof.
 
-A new [reverse-erasure construction](erodible-power-obstruction.md)
-supplies a more precise next proof target. It gives two fixed completions
-of each encoded prefix, both erodible with chi=eta=0. Unlike the earlier
-guard, it carries an erodibility certificate through every construction
-step. For fixed powers it already proves an exponential deterministic
-transducer bound on this restricted domain. For first-deletion endpoints,
-removing each output pair's common prefix gives 2^r distinct normalized
-pairs through r=12; these are finite certificates only. Prove all-r
-injectivity of those pairs, or find its failure, before claiming the
-stopping-event extension. Common prefixes vary and can contain zeros,
-so the fixed-power proof's all-one-prefix argument cannot be reused.
+The [erodible event-selection theorem](erodible-event-obstruction.md) now
+settles the unparameterized deterministic endpoint-table question inside
+c=chi=eta=0. At width n>=12 the state bound is 2^floor((n-10)/2), using
+two fixed erodible completions with first-deletion times one and two.
+Their endpoint heads always differ, so any output emitted before reading
+the completion contains only ones. Equal machine states would force equal
+complete endpoints, contradicting an explicit injective parent family.
+This handles arbitrary output delays without the earlier guard's
+shielded-core problem.
+
+The clock interface is essential. Supplying the time first allows a
+constant-size transducer on these short-event witnesses, and storing the
+input in linear memory gives inexpensive evaluation. This is not a
+long-wait computation-time lower bound. The general guard theorem still
+has the stronger supplied-clock promise on a larger input domain; no
+known-clock erodible extension or erodible spatial-rank bound follows.
+
+Retire all-r injectivity of the earlier long-wait normalized pairs as a
+primary target: it would repeat the unparameterized selector obstruction
+now proved by the simpler construction. Reopen that family only if it
+yields a genuinely stronger clock promise or a useful implicit update.
+The counting target remains a clock-and-endpoint rule on the actual
+auxiliary jobs, with their full state and parent/driver provenance.
 
 The [terminal-observation experiment](terminal-observation.md) also shows
 why erodibility alone is not a sufficient state summary. A conjectured
@@ -209,9 +221,9 @@ satisfying c=chi=eta=0. Taking the largest power of two k<=n gives a bound
 of at least 2^(n/10-3). This applies at an actual repeated-squaring stage.
 The witnesses have polynomial constructors and two common erodible
 completions. Their encoded prefixes have linear erasure time, but no such
-bound is claimed for the completed inputs. This strengthens deterministic
-power compilation only; neither the first-event nor spatial-rank bound
-has yet been extended to erodible inputs at all widths.
+bound is claimed for the completed inputs. The separate event-selection
+theorem above covers the unparameterized erodible first-event map.
+The known-clock event and spatial-rank extensions remain unproved.
 
 Stop trying to flatten the binary cascade into a small universal state
 table: repeated squaring already hits exponential size at k=Theta(n).

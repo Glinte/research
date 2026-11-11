@@ -194,6 +194,14 @@ does not exhibit two simultaneously section-aligned inputs with the same
 history. A jump rule must retain the state information needed to establish
 its endpoint, or prove that its specific input class removes the ambiguity.
 
+The [erodible event-selection theorem](erodible-event-obstruction.md)
+also rules out a small deterministic one-way endpoint table on the
+erodible joint-color domain, even with first-event time one or two.
+This concerns selecting the clock at the right boundary: a supplied
+clock or ordinary linear state storage escapes the short-event witness.
+It does not show that the actual long waits require exponential
+computation. The desired implicit clock-and-state evaluator remains open.
+
 This is a diagnosis and an exact composition implementation, not a general
 lower bound. A better implicit circuit, a new time-jump identity, or a
 different invariant language remains open. No exponential lower bound on

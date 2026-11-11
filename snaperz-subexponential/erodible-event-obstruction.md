@@ -19,7 +19,7 @@ takes at most two sweeps, linear work, and linear state storage. There
 is no exponential computation-time claim.
 
 The result does not require the unproved all-width injectivity of the
-earlier [long-wait output pairs](erodible-power-obstruction.md#6-a-finite-first-deletion-follow-up-with-an-explicit-missing-lemma).
+earlier [long-wait output pairs](erodible-power-obstruction.md#6-the-original-finite-first-deletion-follow-up).
 Two different, short completions give a simpler exact argument. The
 known-clock erodible interface and canonical-only counting remain open.
 

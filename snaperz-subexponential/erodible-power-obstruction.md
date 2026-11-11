@@ -25,7 +25,10 @@ for the preceding [deterministic power-compilation theorem](binary-sweep-transdu
 It does not bound arbitrary computation time: these powers can be
 evaluated literally in O(n^2) gates. Nor does it establish a bound for a
 canonical-only solver, the first-deletion endpoint map, or a spatial
-linear representation. The latter two remain separate questions.
+linear representation. A separate
+[event-selection theorem](erodible-event-obstruction.md) now covers the
+unparameterized first-deletion map on erodible inputs; its supplied-clock
+version and spatial linear representations remain separate questions.
 
 The construction uses erodibility directly, through reverse erasure
 steps. It does not apply the earlier guard and then assume that its
@@ -220,7 +223,14 @@ The first-deletion guard theorem is not automatically strengthened by
 this result: its guard can destroy erodibility, and its stopping-event
 interface is different from the fixed powers proved hard here.
 
-## 6. A finite first-deletion follow-up, with an explicit missing lemma
+## 6. The original finite first-deletion follow-up
+
+**Later status.** The [two-short-completion construction](erodible-event-obstruction.md)
+now proves an all-width erodible state bound for the unparameterized
+first-event selector. The specific injectivity question below remains
+open, but is no longer needed for that obstruction. A further proof here
+should justify a stronger clock interface or useful implicit evaluation,
+not repeat the newly settled selector bound.
 
 The same pairs (5) give finite first-deletion endpoint certificates. Let
 D remove the terminal one at the first positive event. For each sigma,

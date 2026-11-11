@@ -3,15 +3,26 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [erodible power-transducer theorem](erodible-power-obstruction.md)
+The latest [erodible event-selection theorem](erodible-event-obstruction.md)
+proves that a deterministic one-way first-deletion endpoint transducer
+needs at least `2^floor((n-10)/2)` states at every width n>=12, even with
+c=chi=eta=0 and deletion time promised to be one or two. Two fixed
+completions select different endpoint heads, forcing the machine to
+retain the encoded prefix. This is an explicit-state and streaming-memory
+bound. Supplying the clock first permits a constant-size transducer on
+these short events; ordinary linear-memory evaluation is also inexpensive.
+The known-clock erodible interface and canonical counting remain open.
+
+The preceding [erodible power-transducer theorem](erodible-power-obstruction.md)
 closes the erodible-domain escape for deterministic power compilation.
 Even with c=chi=eta=0, a universal exact transducer for the largest dyadic
 power k<=n requires at least `2^(n/10-3)` states. Reverse erasure constructs
 the witnesses with two fixed valid completions; arbitrary output delay
 does not avoid the bound. Implicit evaluation, canonical-only rules, and
-spatial linear representations are outside this extension. The same
-inputs give finite first-deletion certificates through r=12, but proving
-their normalized output pairs distinct for all r remains open.
+spatial linear representations are outside this extension. Its original
+long-wait first-deletion pairs remain finite certificates, but their
+all-width injectivity is no longer needed for the unparameterized
+event-selection obstruction above.
 
 The preceding [actual-job audit](lazy-deletion-counting.md#5-canonical-origin-does-not-imply-a-canonical-auxiliary-cycle)
 finds that two dominant waits in the width-50 count lie on noncanonical
