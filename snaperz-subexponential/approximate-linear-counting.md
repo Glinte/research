@@ -206,6 +206,21 @@ already supplying p_n, and obtaining the terminal-section count parity
 needed for the physical pulse count. A compact parameterization after
 paying for the answer is not evidence of a fast constructor.
 
+There is a precise sufficient learning target. Let H=C_n and suppose a
+constructor, given n alone, produces a model with fast random-time
+evaluation and a proved absolute error below 1/2 for both cumulative
+root visits and cumulative terminal-one visits, through time H+1.
+Binary-search for the first t>=1 at which the approximate cumulative
+root count exceeds 3/2. The true count is ceil(t/p_n), so this first
+time is p_n+1. The search takes O(log H)=O(n) evaluations. Evaluate and
+round the cumulative terminal count at p_n to obtain v_n, and use
+T_n=(1+(v_n mod 2))p_n-n+1 for n>=2. Handle n=1 separately.
+Thus a uniformly certified model with subexponential total construction
+and evaluation cost would suffice. This is a conditional reduction,
+not a construction or an empirically validated uniform-error guarantee.
+It also explains why an average error metric, or relative accuracy on
+large cumulative counts, is inadequate: the rounding margin is absolute.
+
 The Snaperz subexponential counting problem remains open.
 
 ## 4. Verification and numerical controls

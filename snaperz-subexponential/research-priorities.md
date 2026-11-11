@@ -1694,6 +1694,32 @@ The original subexponential counting goal remains open.
 
 ## Previous: exact linear latent counting has a rank obstruction
 
+The new [approximate-clock result](approximate-linear-counting.md) extends
+the obstruction to models with accumulated absolute false weight B:
+d >= p_n |c|/(|c|+B), where c is the predicted root amplitude. Small
+pointwise test error is insufficient; charge its accumulated weight
+over the relevant time interval. If d and B/|c| are subexponential,
+direct simulation is already subexponential. Fixed-degree polynomial
+readouts inherit the corresponding monomial-dimension bound.
+
+Do not extend this conclusion to every approximate cumulative readout.
+Given p, a sparse random Fourier model of polylogarithmic real dimension
+approximates ceil(t/p) within 1/2 simultaneously for every integer time
+with high probability. Rounding gives exact counts despite large
+absolute errors in the differentiated root detector. The numerical
+period-2048 control uses 465 real coordinates and passes every residue;
+it is explicitly not a certified floating-point counter. All these
+coefficients are constructed from p itself. A future learned-clock
+proposal must construct its coefficients from n without supplying the
+period, and must recover terminal-section parity as well. The remaining
+bottleneck is construction, not a blanket rank barrier for rounded models.
+One sufficient target is uniform absolute error below 1/2 for cumulative
+root and terminal visits through C_n+1, with fast random-time evaluation.
+Binary search then locates the second root visit in O(n) evaluations,
+and a rounded terminal count at p_n yields its parity. This remains a
+conditional interface; neither training error nor a supplied-period
+Fourier control establishes its constructor or uniform error guarantee.
+
 The [linear-model theorem](linear-orbit-obstruction.md) works on the
 canonical root cycle itself. A model z_(t+1)=M z_t with a linear root
 marker needs at least p_n features, over any field. With affine dynamics

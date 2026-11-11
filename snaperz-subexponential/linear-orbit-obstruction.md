@@ -27,6 +27,16 @@ latent dynamics, unrestricted nonlinear decoding, implicit algebraic
 representations, and growing-degree decoders remain outside the main
 obstruction. No new subexponential canonical counter is supplied.
 
+The [approximate extension](approximate-linear-counting.md) now shows
+d >= p |c|/(|c|+B) when the root amplitude is c and the total absolute
+false weight on each relevant length-p window is at most B. If B<|c|,
+the full bound d>=p survives. This is an error-budget obstruction, not
+an exclusion of rounded approximate outputs: given p, a sparse random
+Fourier construction approximates every cumulative root count within
+1/2 using polylogarithmic real dimension. Rounding recovers those counts
+exactly. Its coefficients already contain p, so it is a control for
+the scope of the lower bound rather than a Snaperz period constructor.
+
 ## 1. Model and scope
 
 Let x_t=A_n^t R_n, with primitive period p=p_n. A homogeneous linear model

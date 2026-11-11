@@ -820,6 +820,20 @@ audit finds full head rank at 40 of 41 tested widths; width 28 has rank
 7518 at period 7520, disproving an all-width full-rank guess. These are
 representation bounds, not an exponential canonical-period theorem.
 
+The [approximate-clock extension](approximate-linear-counting.md) gives
+an error-sensitive version: dimension d >= p_n |c|/(|c|+B), where c is
+the root amplitude and B bounds accumulated absolute false weight.
+Subexponential dimension and relative false weight therefore imply that
+literal simulation was already subexponential. Rounded cumulative outputs
+escape this result: with p supplied, sparse Fourier sampling gives a
+polylogarithmic-dimensional model whose cumulative counts round exactly
+with high probability. The coefficient constructor still needs the
+unknown period, and terminal parity is not recovered. A numerical
+period-2048 control uses 465 coordinates and passes every residue; its
+large accumulated absolute error exposes the cancellation used by this
+escape. Nine new tests pass, with numerical controls labeled separately
+from the exact rank and sampling proofs.
+
 The preceding [positive-word ceiling](boundary-depth-ceiling.md) proves that
 the primitive boundary compiler admits at most three successive reductions
 of any positive A/P/E word containing an exchange, regardless of length
