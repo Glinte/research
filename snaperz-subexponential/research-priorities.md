@@ -16,6 +16,52 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
+## Current result: compile silent surplus prefixes on actual hard powers
+
+The [paid prefix compiler](periodic-prefix-profiles.md) follows the
+contact detour with an exact endpoint transformation. A k-cell prefix
+q of mass k+s is simulated until it leaks, reaches the explicit period
+cap, or returns with terminal zero at every phase. A certified silent
+cycle supplies its endpoint at arbitrary time. Its fixed height s
+forces permanent first crossings of levels s-1 through zero. Removing
+their separator zeros gives ordinary Catalan factors whose widths,
+together with q padded by s zeros, sum to the original width. The padded
+prefix is answered directly, even if it retains the whole original
+width. The implemented native nonzero-color guard also supplies exact
+marker histories and terminal parity.
+
+Defaults are prefix width at most twelve, period at most sixty-four,
+and power horizon at least 128. Existing joint-floor splits take
+priority. Every probe and stored phase is charged, including failed
+recognition; a period-capped probe is not a proof of eventual leakage.
+Completed runs have exactly one fresh compiler sweep per retained memo
+entry. The silent-capacity prefilter bounds the mass at each width, and
+all retained states end in zero, giving exp(O(B log(B+1))) possible
+entries at maximum width B, independently of the outer length.
+This bounds accumulated fresh probe work and storage, while leaving
+repeated recognition and unresolved recursive powers uncontrolled.
+
+The actual width-34, horizon-435 query drops from 63,572 to 6,417 selected
+operations, including its thirty-phase certificate. Across the three
+hard codes, selected work falls from 52,491,743 to 50,315,503 (4.15%),
+and gates from 11,858,496 to 11,350,231 (4.29%). Complete width-50 counters
+save 4.06% and 4.41% under the two policies. Width 35 is slightly worse.
+Twenty-three tests and the matched audit pass: all 33 completed canonical
+controls and all three hard codes agree with independent references.
+The discovery diagnostic is saved separately and supplies no table to
+the cold solver. Both width-69 attempts still cap at the same outer
+checkpoints as joint floors; neither returns a period.
+
+Keep this exact transformation and its bounded compiler. The next
+question is which remaining costly cores require a longer autonomous
+period, and which require an interacting boundary description. Seek an
+exact transformation for one of those actual inputs, preserving endpoint,
+elapsed time and terminal parity with all construction charged. Merely
+raising width/period caps or collecting more isolated silent cycles
+does not resolve coverage or bound the recursive computation. A useful
+detour remains welcome if this structural question stalls. The complete
+subexponential counting objective is still open.
+
 ## Completed detour: synchronized native products create integer torsion
 
 The [phase-product theorem](phase-contact-torsion.md) gives a structural

@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [silent-prefix compiler](periodic-prefix-profiles.md) now replaces
+some long powers by freshly certified short surplus cycles and smaller
+ordinary Catalan powers. All successful and failed probes are charged.
+On the three hard deletion codes, selected work falls another 4.15%
+and gates 4.29% relative to joint floors; the two complete width-50
+policies save 4.06% and 4.41%. Twenty-three related tests and the matched
+audit pass. At fixed prefix width, the accumulated compiler table is
+bounded independently of the outer length, but recursive requests and
+unrecognized powers remain uncontrolled. The width-35 control is slightly
+worse, and both width-69 runs remain capped. The next target is an exact
+reduction of the remaining interacting cores, with its full construction
+cost included; the finite saving is not a subexponential guarantee.
+
 The [synchronized-contact detour](phase-contact-torsion.md) gives native
 silent families with contact-lattice torsion Z/3, Z/4 and Z/8, although
 every component lattice is saturated. Their exact integer structure is

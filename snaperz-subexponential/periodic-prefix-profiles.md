@@ -108,6 +108,8 @@ Memoization records every visited phase, including failed probes. If a
 probe leaks, all preceding phases on that isolated cycle are nonsilent.
 If it fails to return within P_max, the primitive period of every visited
 phase exceeds P_max, since the isolated fixed-mass sweep is a permutation.
+Indeed, on a pair of total mass m, the local gate fixes left occupancy
+zero and cycles the positive left occupancies 1,m,m-1,...,2.
 Thus those phases cannot satisfy the current short-period search either.
 A later probe stops as soon as it meets a recorded rejection. A stored
 successful cycle already contains every one of its phases.
@@ -140,17 +142,31 @@ The same bound covers successful and unsuccessful probes. A run stopped
 inside a live probe has at most one additional incomplete trace, and
 its work is still charged by the execution caps.
 
-The compiler's gates and stored coordinates are O(B R(n,B)). Successful
-cycle payload references add at most another R(n,B) plus the number of
-cycles. Testing candidate keys additionally costs O(B^2) coordinate work
-per eligible power request, and a successful factorization pays for its
-full scans and endpoint join. Thus (4)--(5) bound this compiler's table,
-not the number or cost of all recursive requests.
+The implemented mass prefilter gives a stronger bound. Put
 
-For fixed B this table bound is polynomial in n. More generally it is
-exp(o(n)) when B=o(n), by the binomial bound. That does not imply a
-subexponential counter: no theorem ensures that enough costly powers
-have such a prefix, or bounds the remaining construction tree.
+    U_k = min(n, 1+(k-1)(k-2)/2),
+    K(n,B) = sum_(k=4..B) binom(U_k+k-1,k-1).             (6)
+
+Every retained key has terminal zero: after a leaking update the probe
+stops before appending the new state. Its mass is conserved and at most
+U_k. Stars and bars counts the possible remaining k-1 coordinates by
+the summand in (6). Hence the entries in (5) are also bounded by K(n,B).
+Since U_k=O(k^2), this is exp(O(B log(B+1))), independently of n.
+For fixed B the accumulated compiler table is therefore bounded
+independently of the outer length, although the bound is very loose.
+
+The compiler's gates and stored coordinates are
+O(B min(R(n,B),K(n,B))). Successful cycle payload references add at most
+one reference per stored phase plus the number of cycles. Testing
+candidate keys additionally costs O(B^2) coordinate work per eligible
+power request, and a successful factorization pays for its full scans
+and endpoint join. These are bounds on this compiler's table and fresh
+probe work, not the number or cost of all recursive requests.
+
+More generally the R bound is exp(o(n)) when B=o(n), by the binomial
+bound. That does not imply a subexponential counter: no theorem ensures
+that enough costly powers have such a prefix, or bounds the remaining
+construction tree.
 
 ## 4. One actual 435-step query
 
