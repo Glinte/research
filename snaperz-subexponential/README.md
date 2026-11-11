@@ -3,24 +3,24 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The [approximate-potential construction](approximate-potential-counting.md)
-now certifies exact counts even when the static invariance loss is
-positive. With N=C_n, loss E<1/N certifies threshold membership, while
-E<3/(N(N^2-1)) suffices to round both count readouts exactly. The
-thresholds have O(n) bits and are checked by exact rational aggregation,
-without traversing an orbit. Exact membership alone does not justify
-summing unrounded predictions; a width-four control demonstrates this.
+The [amplified-potential construction](amplified-potential-counting.md)
+now turns a supplied compact membership score into exact counts. A
+d-state potential with loss E<=c/C_n for fixed c<1 has a certified
+score gap. An explicit degree-O(n) polynomial sharpens that score,
+and symmetric powers aggregate it using binom(5d+2+K,K) multisets
+instead of ordered tensor states. The total work is subexponential
+when d=o(n) and the supplied encoding size is subexponential. A cheap
+uniform constructor for such a canonical model is still missing.
 
-The [single-potential compiler](potential-only-counting.md) evaluates the
-loss from second moments. Its rational quadratic solver now feeds an
-implemented rounding verifier, so a positive minimum can still yield
-certified counts. The relaxed target remains out of reach for arbitrary
-augmented-pair features: at widths 16q,16q+1,16q+2 their loss is at least
-8/(8n+18950359), too large even for the membership certificate.
-Twenty-six focused tests pass. Successful approximate models remain paid
-controls. The next target is a uniformly cheap richer feature family
-meeting the explicit loss budget; an exact clock potential is sufficient
-but no longer necessary.
+The [earlier direct-rounding criterion](approximate-potential-counting.md)
+requires the stronger loss E<3/(C_n(C_n^2-1)), but has polynomial cost
+in the model size. Both routes are implemented. Amplification recovers
+the counts in two positive-loss controls that fail direct rounding;
+these controls still pay for their source orbits. Thirty-three focused
+tests pass. The augmented-pair loss floor at widths 16q,16q+1,16q+2
+remains too large for either route. The next target is a richer compact
+architecture meeting the weaker fixed-gap loss budget, with its full
+construction cost charged.
 
 The preceding [algebraic membership construction](algebraic-membership-synthesis.md)
 provides a constructive route from compact static models to the exact

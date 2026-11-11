@@ -16,7 +16,15 @@ research step unless the user changes this preference.
 ## Next: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact
-[approximate potential with certified loss](approximate-potential-counting.md).
+[potential with a certified membership gap](amplified-potential-counting.md).
+For loss E<=c/C_n with fixed c<1, a degree-O(n) polynomial sharpens
+the normalized score. The implemented symmetric-power transfer sums it
+using binom(5d+2+K,K) multiplicity states, so a supplied d=o(n) potential
+with subexponential encoding size admits subexponential exact counting.
+This weakens the earlier required loss from order C_n^-3 to order C_n^-1,
+at the cost of a stronger model-dimension requirement. Construction of
+the model must still be uniform and charged.
+
 The [single-potential construction](potential-only-counting.md) supplies
 the exact starting point. For a static h,
 put P=1+h(R)-h(AR) and g=hA-h+P*1_[root]. The sole equation
@@ -33,12 +41,16 @@ potentials in the span, but need not prevent exact counting. With N=C_n,
 the new bounds certify threshold membership when E<1/N and both rounded
 integer counts when E<3/(N(N^2-1)). A readout-dependent test can succeed
 at a larger loss too. Exact rational wrappers implement both certificates.
+When raw rounding fails, polynomial amplification can now exploit a
+fixed membership margin if its symmetric-power dimension is affordable.
 
 A uniformly constructed exp(o(n))-size rational feature family meeting
-the counting loss budget would give the required bound. It need not span
-an exact potential. The general nonlinear synthesis bound likewise only
-needs this approximation target; its polynomial inequality adds O(n)
-coefficient bits. No uniformly cheap family meeting it has been found.
+the stronger direct-rounding loss budget would give the required bound.
+For the weaker fixed-gap budget, additionally control the dimension in
+the symmetric-power bound. General nonlinear existential-real synthesis
+retains exp(O(d^2 log(n+d))) cost with the weaker loss target: compile
+the amplified polynomial sums and use half-integer feasibility cuts.
+No uniformly cheap family meeting either target has been found.
 
 Unary occupancy families work at widths 1--3 and have strictly positive
 minimum loss at widths four and five. Pair families work at widths 3--5,
@@ -49,7 +61,7 @@ this potential-certificate interface, not every possible threshold
 classifier. The finite fits are synthesis controls, not a reason to
 enlarge pair tables. Seek richer ordered features or a compact nonlinear
 matrix architecture, with construction and coefficient costs charged.
-Twenty-six focused tests pass. General nonlinear real feasibility remains
+Thirty-three focused tests pass. General nonlinear real feasibility remains
 theoretical; a small floating-point loss is not a certificate.
 
 The preceding constructive route is [algebraic membership synthesis](algebraic-membership-synthesis.md).

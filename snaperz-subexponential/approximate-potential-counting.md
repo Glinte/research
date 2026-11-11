@@ -6,6 +6,13 @@ rigorous rounding certificate when its loss is positive and small enough.
 This relaxes the representation target for both linear feature discovery
 and general weighted-automaton synthesis.
 
+The subsequent [amplification theorem](amplified-potential-counting.md)
+can count from the much weaker loss E<=c/C_n for fixed c<1. It sharpens
+the score with a degree-O(n) polynomial and computes its moments using
+multisets of automaton states. This costs subexponential work for a
+supplied o(n)-state model of subexponential encoding size. The direct
+rounding method below remains useful for larger, more accurate models.
+
 Let N=|C_n| be the Catalan number, and use the definitions from the
 [exact potential construction](potential-only-counting.md):
 

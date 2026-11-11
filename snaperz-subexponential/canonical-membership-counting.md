@@ -44,6 +44,14 @@ aggregated readouts. The rational verifier is implemented. A width-four
 control passes the membership certificate while its raw period sum is
 wrong; the counting test correctly rejects it.
 
+The [amplified counter](amplified-potential-counting.md) now supplies an
+aggregation route for a compact weighted score with a fixed certified
+membership gap. Apply a degree-O(n) polynomial and compute its sums by
+symmetric powers. A supplied d=o(n) potential with E<=c/C_n, fixed c<1,
+and subexponential encoding size suffices. The implemented construction
+does not enumerate threshold-accepted states. Its missing ingredient is
+a uniformly cheap canonical model, not aggregation of a supplied model.
+
 The [mass-sensitive constructor bounds](mass-bounded-filter-complexity.md)
 now make static span w=o(n), or hierarchical boundary plus horizon
 b+h=o(n), sufficient representation promises. The [finite span audit](window-hull-spans.md)

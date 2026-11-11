@@ -39,6 +39,14 @@ solver and verifier can accept a family containing no exact potential.
 The successful examples still pay for orbit-derived features; a cheap
 uniform family remains missing.
 
+The [polynomial-amplification follow-up](amplified-potential-counting.md)
+weakens the needed loss to E<=c/C_n for fixed c<1 when the learned
+potential has o(n) states. Symmetric powers evaluate a degree-O(n)
+sharpening polynomial in subexponential work. This supports a fixed
+membership margin instead of the much tighter raw-sum accuracy. The
+engine is implemented; constructing a uniformly small canonical model
+with that certified margin remains open.
+
 The subsequent [partition theorem](leaf-partition-obstruction.md) rules
 out repairing the same tree by arbitrary relabeling: for n>=65 every
 invariant or autonomous factor through its leaf ID is constant on C_n.
