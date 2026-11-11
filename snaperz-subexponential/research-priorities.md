@@ -16,7 +16,61 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest construction: exact first-contact guards, but no counter speedup
+## Latest construction: coupled observers close; pause guard-policy tuning
+
+The [coupled reach construction](coupled-reach-profiles.md) carries the
+first-reaching observation through the existing floor, periodic-prefix
+and deferred-reset shortcuts. Unlike additive terminal counts, this
+existential observation needs no unique rightmost-tree owner. Collect
+position/time witnesses from all materialized trees and take suffix
+minima. Deferred intervals can overlap and arrive out of temporal order.
+Tree birth supports are inherited from consumed operands, except that
+grafting two empty trees creates a singleton at the following actual
+sweep. The proof treats that event explicitly. Only the first prefix
+kernel interval needs inspection; a first emission or pull reaches its
+last coordinate and makes later prefix observations redundant.
+
+This observer preserves the coupled construction schedule before caps,
+adding metadata but no sweeps or child queries. Native whole-floor powers
+also have an optional finite-guard entry point, with at most one guard
+before their coupled remainder. All work and live ledger storage share
+the existing caps, including failed probes and cleanup.
+
+The fair three-way comparison rejects this guard policy as a performance
+replacement. Nineteen cold powers cost 723,072 / 769,131 / 907,320 selected
+operations for the existing coupled engine, observer, and guarded variant;
+gates are 104,864 / 104,864 / 128,325. No individual guarded power improves
+either measure over the existing coupled engine. At width 50, selected
+operations are 37,676,346 / 41,444,823 / 66,610,116 under the largest cut,
+and 34,366,371 / 37,664,213 / 58,687,133 under balanced cuts. The three hard
+codes total 39,850,902 / 43,708,355 / 71,614,762 operations. The observer
+preserves every completed counter's and code's gate/sweep totals.
+
+Both variants reproduce all 33 complete canonical controls and all three
+hard codes. All four width-69 attempts remain capped at completed outer
+clocks 68 or 439,841, with no new period. The audit checks 8,220 full small
+profiles per cut policy, 18,459 direct reset queries, huge supplied powers,
+and the saved stopping controls. Twenty-nine related tests pass; all 27
+source and three fixture hashes match. Reference work is separately paid.
+
+Whole-power first-contact probing also loses on both saved completions:
+49,506 versus 20,708 operations at first contact 174, and 51,397 versus
+18,449 at contact 155. Retain direct stopping and the original coupled
+performance baseline. The implementation gap from the preceding turn is
+closed; do not continue with guard threshold or cut-search tuning. A
+counting advance needs a structural identity for the smaller stopping
+clocks with a bounded construction, rather than more observer plumbing.
+
+The reusable theorem is that first-occurrence observations can tolerate
+overlapping component histories when edit births inherit their witnesses
+or explicitly report new ones. It is a valid research result without a
+counter speedup. The next mathematical detour can return to the exact
+residual integer quotient for nonprime erodible contact lattices: seek a
+dynamical explanation under interacting prefixes, rather than a larger
+census or more nonerodible torsion examples. The original counting goal
+remains active and unachieved.
+
+## Preceding construction: exact first-contact guards, but no counter speedup
 
 The [reach-profile construction](reach-guard-profiles.md) supplies the
 previously missing finite zero-buffer guard. For a width-n ordinary
@@ -80,11 +134,11 @@ The guard is now constructed, but this implementation is not cheap
 enough. It extends the original completion/split engine and does not yet
 carry reach envelopes through the later floor, periodic-prefix and
 coupled-reset shortcuts. Thus the complete comparison does not isolate
-guard overhead from the loss of those accelerations. Next construct the
-same observation on the coupled engine: kernel interval reach times and
-the rightmost nonempty forest tree must both be tracked, including
-intervals when the entire right forest is empty. Retain shared budgets
-and measure the combined implementation before judging that route.
+guard overhead from the loss of those accelerations. The subsequent
+[coupled observation](coupled-reach-profiles.md) above now closes that gap,
+including intervals when the entire right forest is empty. Its minimum
+ledger avoids tracking a unique rightmost tree, and the complete fair
+comparison still rejects the tested guard policy as a counter speedup.
 
 The larger target remains a structural clock or compressed identity for
 these smaller stopping computations, with a controlled construction cost.

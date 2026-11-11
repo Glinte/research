@@ -3,7 +3,20 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [first-contact construction](reach-guard-profiles.md) closes
+The latest [coupled reach observer](coupled-reach-profiles.md) carries
+first-contact information through the optimized coupled engine. Deferred
+trees report newly reached positions into a minimum-time ledger; their
+histories may overlap and arrive out of order. No extra sweeps or child
+queries are needed, though metadata costs work. All 29 related tests and
+the complete audit pass. Across nineteen saved powers the observer adds
+6.37% selected work; adding finite guards improves neither work nor gates
+on any control. At width 50, guards cost 66.6 million operations versus
+37.7 million for the existing coupled counter. Both variants reproduce
+33 completed canonical controls; width 69 remains capped. Keep the
+observer as an exact tool and pause guard-policy tuning. The missing
+counting step is a cheaper construction of the stopping clocks themselves.
+
+The preceding [first-contact construction](reach-guard-profiles.md) closes
 finite zero-buffer guards on smaller ordinary power profiles. Compact
 first-reaching records compose through completion jumps, and a stopping
 query constructs the guard without an external clock. A verified
