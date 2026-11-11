@@ -6,6 +6,7 @@ one or two **augmented cells**, where cell i contains both its occupancy
 x_i and its prefix mass s_i=sum_(j<i) x_j. The functions may depend on
 width, position, and arbitrarily distant pairs, with values in any
 abelian group. There is no coefficient, table-size, or unique-code bound.
+Replacing prefix mass by the Dyck-path height s_i-i gives the same class.
 
 At every n=16q+r, q>=1 and r in {0,1,2}, a faithfully reusable rotor
 simulation with this data charge and autonomous clock modules of combined
@@ -65,8 +66,8 @@ Its time moment is 236. These twelve states split into blocks of lengths
 8,3,5. The first block takes three values of mass eight; the second takes
 three values of mass six; the last takes two values of mass two. Every
 pair of whole-block values has signed multiplicity zero. This can be
-checked directly from twelve short literal trajectories, or by comparing
-the stored block-value tables.
+checked directly from twelve recorded states along the literal history,
+or by comparing the stored block-value tables.
 
 Since each earlier block has fixed mass, an augmented cell depends only
 on the choice of its own block. Thus an arbitrary function of two
@@ -172,3 +173,39 @@ This does not refute all three-coordinate potentials, or their use in
 learning. It shows exactly why the reported fit is not a fast constructor
 and why validation should cross changes in the interaction between blocks,
 not merely change width within a long interval of repeated block behavior.
+
+## 5. Reproducible checks and cost
+
+`pair_charge_clock.py` supplies the integer certificate, augmented-pair
+checker, uniform lift, necessary clock divisor, and capped rational phase
+learner. `pair_charge_audit.py` writes the [audit and frozen learned
+coefficients](results/pair-charge-clock.json). The learner reports its
+source orbit cost and never labels a fitted model as a fast constructor.
+Feature, elimination, and sweep caps produce an inconclusive result or
+an explicit source-cap exception, not a successful fit.
+
+The audit checks both whole-block trades, then directly verifies the
+fourteen-state relation at twelve lifted widths from 16 through 130.
+These checks cover 33,736 augmented-cell scopes and 472,304 signed
+histogram insertions. Independent literal lifts cost 5,220 sweeps and
+313,200 gates, in addition to the 435-sweep base certificate.
+
+The width-sixteen fit pays another 466 sweeps, retains 7,456 source
+coordinates, and uses 7,083 encountered features. Exact elimination takes
+2,205,679 rational row-entry updates, plus recorded normalization and
+back-substitution work. Four transfer runs at widths 32,48,64,128 each
+find the first failure at sweep 437. A separate two-step, eighteen-cell
+calculation proves the uniform failure after the lifted prefix: its
+potential values are -16,-15,-1374. No larger-width period is used.
+
+Six focused tests and all 161 related tests pass:
+
+```sh
+python -m pytest -q test_pair_charge_clock.py test_recurrent_rotor_counting.py \
+  test_pair_marginal_obstruction.py test_rotor_period.py test_rotor_clock_obstruction.py -W error
+python pair_charge_audit.py results/pair-charge-clock.json
+```
+
+The all-width statements follow from the integral trade, block lift,
+charge argument, and prefix-dependence proof. The finite checks verify
+their certificates and implementation; no asymptotic fit is used.
