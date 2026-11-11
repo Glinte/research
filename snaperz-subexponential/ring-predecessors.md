@@ -243,7 +243,54 @@ of the critical count, independent of the transfer-matrix arithmetic.
 The binary-height exception is a property of a target of one step.
 Height range and Z are not asserted invariant along a trajectory.
 
-## 6. Scope and verification
+## 6. An exact section for the entire noninvertible part
+
+Let E_N contain all critical words with height range at most one,
+including all ones. Its size is exactly `2^N-1`. Every word outside
+E_N has exactly one predecessor. It follows that every positive orbit
+started in E_N returns to E_N: otherwise it eventually enters a cycle
+outside E_N from elsewhere, giving that cycle entry two predecessors.
+
+Interiors of first-return paths from different section sources cannot
+intersect, since every interior vertex has exactly one predecessor.
+All remaining states lie on disjoint cycles entirely outside E_N.
+For the latter assertion, trace the unique predecessors of a remaining
+state backward. Either they reach E_N, contrary to the state remaining,
+or finiteness gives a cycle, and then the state already belongs to it.
+
+Consequently the whole critical functional graph consists of a weighted
+map on E_N, with its edges expanded by their exact first-return gaps,
+plus independent permutation cycles that never meet E_N. The indegree
+of each contracted section target is its original indegree. If B_N is
+the union of section sources and all return interiors, then
+
+    |B_N|=sum_(x in E_N) tau(x).                      (15)
+
+`critical_first_return` constructs an endpoint, elapsed clock, and the
+number and parity of positive-time observations `x_last=1`. Composition
+therefore preserves these observables exactly. It still uses literal
+sweeps. A failed cap retains the partial state and a strict clock lower
+bound, and does not report a finished endpoint. Explicitly constructing
+all section edges takes exactly |B_N| sweeps; the section itself is
+already exponential in N.
+
+Even one-step section returns have a simple interpretation. Normalize
+a nonconstant section height word to h in {0,1}. Its image stays in
+the section exactly when h has no cyclic adjacent ones. In that case
+its unnormalized image height is
+
+    h'_i = [h_(i-1)=0 and h_i=0].                    (16)
+
+If adjacent ones occur, they give an output height two, while a one-to-
+zero boundary leaves an output height zero, so the image exits E_N.
+If they do not occur, direct use of (1) gives (16). All ones as an
+occupancy state is handled separately and stays fixed. Thus the number
+of unit-clock section returns is the number of independent vertex sets
+of the labelled cycle: the sequence L_N(1) from (11), with values
+1,3,4,7,11,18,... at N=1,2,3,4,5,6,... . The longer gaps require the
+full integer dynamics; (16) does not evaluate them.
+
+## 7. Scope and verification
 
 The missing-image fraction at criticality is exponentially small,
 approximately `sqrt(pi N) 2^(-N)`, yet these exceptional transitions
@@ -265,8 +312,47 @@ embedding through width nine, and exercise the formulas at masses
 above 10^60. The matching formulas are proved by the transfer argument;
 finite agreement alone is not their justification.
 
+The [independent ring audit](results/ring-dynamics.json) verifies 72
+complete mass shells through width nine, containing 227,238 states and
+227,238 constructed predecessor edges. A three-periodic input padding
+followed by the old inverse gate sweep independently evaluates every
+ring edge; it is compared with the new simultaneous flux implementation.
+There are 33,098 critical height checks and 33,098 subcritical forest
+certificates. All seven ring tests and 30 related tests pass.
+
+The section audit constructs all 8,178 sources across widths one through
+twelve, using 518,738 sweeps, and independently replays every return.
+Interiors are explicitly checked to be disjoint, as required by (15).
+At width twelve its 4,095 sources cover 360,296 states; the longest gap
+is 710. At width eleven the longest gap is 732. These finite results
+are not a monotonicity or asymptotic clock bound.
+
+Two controls assess its relevance to counting:
+
+* Removing the separator does not preserve the root period. For width
+  nineteen, the critical ring root has no repeated state through
+  100,000 steps, while the ordinary canonical period is 936. The ring
+  run is censored, not assigned a putative period.
+* The [canonical checkpoint audit](results/ring-canonical-section.json)
+  finds very few binary-height states, but their gaps retain almost the
+  whole computation. It uses two forward implementations on every step
+  and saves each endpoint, gap, terminal-one count, and parity.
+
+| Canonical width | Period | Binary-height checkpoints | Largest gap |
+| ---: | ---: | ---: | ---: |
+| 16 | 466 | 6 | 288 |
+| 21 | 1,874 | 13 | 467 |
+| 35 | 201,661 | 5 | 201,645 |
+| 50 | 439,822 | 6 | 439,518 |
+
+These last gaps belong to the ordinary canonical permutation, not the
+different critical-ring first-return map. Each row's gaps sum to its
+period, and the visit counts sum to the full canonical section count.
+
 For the original objective, (2) preserves exactly the unresolved
 canonical computation. The new constructive tool is an O(N) recognizer
 of one-step branching and loss on a broader ambient system, together
 with exact aggregate counts. A useful next reduction must turn that
-tool into faster long intervals or a canonical scalar count.
+tool into faster long intervals or a canonical scalar count. Expanding
+the critical-ring census or compiling more explicit section edges is
+not justified as the main counting direction by these controls.

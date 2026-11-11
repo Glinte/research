@@ -160,3 +160,45 @@ def carrier_monoid():
                 seen.add(h)
                 pending.append(h)
     return tuple(sorted(seen))
+
+
+def critical_section_states(width):
+    """All 2^width-1 critical targets of height range at most one.
+
+    This is explicit exponential enumeration, not a succinct membership test.
+    """
+    if type(width) is not int or width < 1:
+        raise ValueError('positive integer width required')
+    yield (1,) * width
+    for mask in range(1, 2 ** width - 1):
+        h = tuple((mask >> i) & 1 for i in range(width))
+        yield tuple(1 + h[i] - h[i - 1] for i in range(width))
+
+
+def critical_first_return(state, sweep_cap=10000, work=None):
+    """Exact first return to binary height, or a censored lower bound.
+
+    Count coordinate-last equal to one at positive times 1,...,elapsed.
+    All gaps are still constructed by literal sweeps. None is a proved
+    terminating uncapped mode, not a promise of a fast computation.
+    """
+    state = occupancy(state)
+    if critical_certificate(state)['height_span'] > 1:
+        raise ValueError('critical binary-height section input required')
+    if sweep_cap is not None and (type(sweep_cap) is not int or sweep_cap < 0):
+        raise ValueError('nonnegative integer sweep cap or None required')
+    if work is None:
+        work = Counter()
+    x, elapsed, visits = state, 0, 0
+    while sweep_cap is None or elapsed < sweep_cap:
+        x = ring_inverse(x, work)
+        elapsed += 1
+        visits += x[-1] == 1
+        work['return_sweeps'] += 1
+        work['height_query_coordinates'] += len(x)
+        if critical_certificate(x)['height_span'] <= 1:
+            return dict(status='complete', endpoint=x, clock=elapsed,
+                        observed_one_visits=visits, parity=visits % 2)
+    return dict(status='censored', current_state=x, elapsed=elapsed,
+                clock_lower_bound=elapsed + 1, partial_observed_one_visits=visits,
+                partial_parity=visits % 2)

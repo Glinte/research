@@ -1,0 +1,1071 @@
+{
+  "root_controls": [
+    {
+      "canonical_period": 5,
+      "canonical_terminal_visits": 2,
+      "constructor_work": {
+        "ring_coordinate_updates": 12,
+        "ring_flux_edges": 12
+      },
+      "critical_ring": {
+        "distinct_states": 4,
+        "elapsed": 4,
+        "period": 3,
+        "status": "complete",
+        "transient": 1
+      },
+      "independent_work": {
+        "canonical_inverse_gates": 10,
+        "padded_inverse_gates": 32,
+        "padded_inverse_sweeps": 4
+      },
+      "scope": "different mass/boundary problems; no period identity asserted",
+      "width": 3
+    },
+    {
+      "canonical_period": 6,
+      "canonical_terminal_visits": 1,
+      "constructor_work": {
+        "ring_coordinate_updates": 16,
+        "ring_flux_edges": 16
+      },
+      "critical_ring": {
+        "distinct_states": 4,
+        "elapsed": 4,
+        "period": 1,
+        "status": "complete",
+        "transient": 3
+      },
+      "independent_work": {
+        "canonical_inverse_gates": 18,
+        "padded_inverse_gates": 44,
+        "padded_inverse_sweeps": 4
+      },
+      "scope": "different mass/boundary problems; no period identity asserted",
+      "width": 4
+    },
+    {
+      "canonical_period": 13,
+      "canonical_terminal_visits": 6,
+      "constructor_work": {
+        "ring_coordinate_updates": 55,
+        "ring_flux_edges": 55
+      },
+      "critical_ring": {
+        "distinct_states": 11,
+        "elapsed": 11,
+        "period": 7,
+        "status": "complete",
+        "transient": 4
+      },
+      "independent_work": {
+        "canonical_inverse_gates": 52,
+        "padded_inverse_gates": 154,
+        "padded_inverse_sweeps": 11
+      },
+      "scope": "different mass/boundary problems; no period identity asserted",
+      "width": 5
+    },
+    {
+      "canonical_period": 466,
+      "canonical_terminal_visits": 2,
+      "constructor_work": {
+        "ring_coordinate_updates": 8064,
+        "ring_flux_edges": 8064
+      },
+      "critical_ring": {
+        "distinct_states": 504,
+        "elapsed": 504,
+        "period": 30,
+        "status": "complete",
+        "transient": 474
+      },
+      "independent_work": {
+        "canonical_inverse_gates": 6990,
+        "padded_inverse_gates": 23688,
+        "padded_inverse_sweeps": 504
+      },
+      "scope": "different mass/boundary problems; no period identity asserted",
+      "width": 16
+    },
+    {
+      "canonical_period": 936,
+      "canonical_terminal_visits": 364,
+      "constructor_work": {
+        "ring_coordinate_updates": 1900000,
+        "ring_flux_edges": 1900000
+      },
+      "critical_ring": {
+        "current_state": [
+          1,
+          2,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          4,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2
+        ],
+        "detail": "no repeated state through the stated horizon",
+        "distinct_states": 100001,
+        "elapsed": 100000,
+        "status": "censored"
+      },
+      "independent_work": {
+        "canonical_inverse_gates": 16848,
+        "padded_inverse_gates": 5600000,
+        "padded_inverse_sweeps": 100000
+      },
+      "scope": "different mass/boundary problems; no period identity asserted",
+      "width": 19
+    }
+  ],
+  "sections": [
+    {
+      "constructor_work": {
+        "height_query_coordinates": 1,
+        "return_sweeps": 1,
+        "ring_coordinate_updates": 1,
+        "ring_flux_edges": 1
+      },
+      "covered_states": 1,
+      "gap_histogram": {
+        "1": 1
+      },
+      "independent_work": {
+        "padded_inverse_gates": 2,
+        "padded_inverse_sweeps": 1
+      },
+      "largest": {
+        "clock": 1,
+        "endpoint": [
+          1
+        ],
+        "observed_one_visits": 1,
+        "parity": 1,
+        "source": [
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 1,
+      "states_on_disjoint_unvisited_cycles": 0,
+      "total_domain": 1,
+      "total_observed_one_visits": 1,
+      "width": 1
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 6,
+        "return_sweeps": 3,
+        "ring_coordinate_updates": 6,
+        "ring_flux_edges": 6
+      },
+      "covered_states": 3,
+      "gap_histogram": {
+        "1": 3
+      },
+      "independent_work": {
+        "padded_inverse_gates": 15,
+        "padded_inverse_sweeps": 3
+      },
+      "largest": {
+        "clock": 1,
+        "endpoint": [
+          1,
+          1
+        ],
+        "observed_one_visits": 1,
+        "parity": 1,
+        "source": [
+          1,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 3,
+      "states_on_disjoint_unvisited_cycles": 0,
+      "total_domain": 3,
+      "total_observed_one_visits": 3,
+      "width": 2
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 30,
+        "return_sweeps": 10,
+        "ring_coordinate_updates": 30,
+        "ring_flux_edges": 30
+      },
+      "covered_states": 10,
+      "gap_histogram": {
+        "1": 4,
+        "2": 3
+      },
+      "independent_work": {
+        "padded_inverse_gates": 80,
+        "padded_inverse_sweeps": 10
+      },
+      "largest": {
+        "clock": 2,
+        "endpoint": [
+          1,
+          2,
+          0
+        ],
+        "observed_one_visits": 0,
+        "parity": 0,
+        "source": [
+          2,
+          1,
+          0
+        ],
+        "status": "complete"
+      },
+      "section_size": 7,
+      "states_on_disjoint_unvisited_cycles": 0,
+      "total_domain": 10,
+      "total_observed_one_visits": 3,
+      "width": 3
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 140,
+        "return_sweeps": 35,
+        "ring_coordinate_updates": 140,
+        "ring_flux_edges": 140
+      },
+      "covered_states": 35,
+      "gap_histogram": {
+        "1": 7,
+        "3": 4,
+        "4": 4
+      },
+      "independent_work": {
+        "padded_inverse_gates": 385,
+        "padded_inverse_sweeps": 35
+      },
+      "largest": {
+        "clock": 4,
+        "endpoint": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "observed_one_visits": 0,
+        "parity": 0,
+        "source": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "status": "complete"
+      },
+      "section_size": 15,
+      "states_on_disjoint_unvisited_cycles": 0,
+      "total_domain": 35,
+      "total_observed_one_visits": 10,
+      "width": 4
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 555,
+        "return_sweeps": 111,
+        "ring_coordinate_updates": 555,
+        "ring_flux_edges": 555
+      },
+      "covered_states": 111,
+      "gap_histogram": {
+        "1": 11,
+        "2": 5,
+        "5": 5,
+        "6": 5,
+        "7": 5
+      },
+      "independent_work": {
+        "padded_inverse_gates": 1554,
+        "padded_inverse_sweeps": 111
+      },
+      "largest": {
+        "clock": 7,
+        "endpoint": [
+          2,
+          1,
+          1,
+          0,
+          1
+        ],
+        "observed_one_visits": 2,
+        "parity": 0,
+        "source": [
+          2,
+          1,
+          1,
+          0,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 31,
+      "states_on_disjoint_unvisited_cycles": 15,
+      "total_domain": 126,
+      "total_observed_one_visits": 31,
+      "width": 5
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 2160,
+        "return_sweeps": 360,
+        "ring_coordinate_updates": 2160,
+        "ring_flux_edges": 2160
+      },
+      "covered_states": 360,
+      "gap_histogram": {
+        "1": 18,
+        "2": 9,
+        "6": 6,
+        "7": 6,
+        "8": 12,
+        "10": 6,
+        "15": 6
+      },
+      "independent_work": {
+        "padded_inverse_gates": 6120,
+        "padded_inverse_sweeps": 360
+      },
+      "largest": {
+        "clock": 15,
+        "endpoint": [
+          2,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "observed_one_visits": 4,
+        "parity": 0,
+        "source": [
+          2,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 63,
+      "states_on_disjoint_unvisited_cycles": 102,
+      "total_domain": 462,
+      "total_observed_one_visits": 105,
+      "width": 6
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 8092,
+        "return_sweeps": 1156,
+        "ring_coordinate_updates": 8092,
+        "ring_flux_edges": 8092
+      },
+      "covered_states": 1156,
+      "gap_histogram": {
+        "1": 29,
+        "2": 7,
+        "3": 14,
+        "4": 7,
+        "9": 7,
+        "11": 7,
+        "12": 7,
+        "13": 21,
+        "15": 14,
+        "17": 7,
+        "31": 7
+      },
+      "independent_work": {
+        "padded_inverse_gates": 23120,
+        "padded_inverse_sweeps": 1156
+      },
+      "largest": {
+        "clock": 31,
+        "endpoint": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "observed_one_visits": 8,
+        "parity": 0,
+        "source": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 127,
+      "states_on_disjoint_unvisited_cycles": 560,
+      "total_domain": 1716,
+      "total_observed_one_visits": 335,
+      "width": 7
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 24920,
+        "return_sweeps": 3115,
+        "ring_coordinate_updates": 24920,
+        "ring_flux_edges": 24920
+      },
+      "covered_states": 3115,
+      "gap_histogram": {
+        "1": 47,
+        "2": 24,
+        "3": 4,
+        "4": 12,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "10": 8,
+        "12": 8,
+        "13": 16,
+        "14": 48,
+        "15": 8,
+        "18": 8,
+        "20": 8,
+        "23": 8,
+        "33": 8,
+        "36": 8,
+        "67": 8
+      },
+      "independent_work": {
+        "padded_inverse_gates": 71645,
+        "padded_inverse_sweeps": 3115
+      },
+      "largest": {
+        "clock": 67,
+        "endpoint": [
+          2,
+          1,
+          0,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "observed_one_visits": 33,
+        "parity": 1,
+        "source": [
+          2,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 255,
+      "states_on_disjoint_unvisited_cycles": 3320,
+      "total_domain": 6435,
+      "total_observed_one_visits": 898,
+      "width": 8
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 92673,
+        "return_sweeps": 10297,
+        "ring_coordinate_updates": 92673,
+        "ring_flux_edges": 92673
+      },
+      "covered_states": 10297,
+      "gap_histogram": {
+        "1": 76,
+        "2": 30,
+        "4": 9,
+        "5": 9,
+        "6": 18,
+        "8": 9,
+        "9": 9,
+        "12": 9,
+        "13": 9,
+        "14": 9,
+        "15": 63,
+        "16": 36,
+        "18": 18,
+        "19": 27,
+        "20": 9,
+        "21": 18,
+        "22": 9,
+        "23": 9,
+        "25": 9,
+        "27": 9,
+        "29": 18,
+        "31": 9,
+        "33": 9,
+        "35": 9,
+        "41": 9,
+        "49": 18,
+        "50": 9,
+        "55": 9,
+        "68": 18,
+        "94": 9
+      },
+      "independent_work": {
+        "padded_inverse_gates": 267722,
+        "padded_inverse_sweeps": 10297
+      },
+      "largest": {
+        "clock": 94,
+        "endpoint": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2
+        ],
+        "observed_one_visits": 35,
+        "parity": 1,
+        "source": [
+          2,
+          1,
+          1,
+          1,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 511,
+      "states_on_disjoint_unvisited_cycles": 14013,
+      "total_domain": 24310,
+      "total_observed_one_visits": 2976,
+      "width": 9
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 331330,
+        "return_sweeps": 33133,
+        "ring_coordinate_updates": 331330,
+        "ring_flux_edges": 331330
+      },
+      "covered_states": 33133,
+      "gap_histogram": {
+        "1": 123,
+        "2": 45,
+        "3": 40,
+        "4": 10,
+        "5": 5,
+        "6": 45,
+        "7": 45,
+        "12": 30,
+        "13": 10,
+        "14": 10,
+        "15": 10,
+        "16": 40,
+        "17": 20,
+        "18": 30,
+        "19": 30,
+        "20": 40,
+        "21": 30,
+        "22": 20,
+        "25": 10,
+        "26": 40,
+        "28": 10,
+        "29": 10,
+        "30": 10,
+        "32": 30,
+        "33": 20,
+        "34": 10,
+        "37": 10,
+        "40": 10,
+        "43": 10,
+        "46": 20,
+        "47": 40,
+        "48": 10,
+        "49": 10,
+        "50": 10,
+        "51": 20,
+        "52": 10,
+        "56": 10,
+        "57": 10,
+        "58": 10,
+        "61": 10,
+        "67": 10,
+        "68": 10,
+        "72": 10,
+        "81": 10,
+        "98": 10,
+        "103": 10,
+        "109": 10,
+        "115": 10,
+        "149": 10,
+        "200": 10,
+        "334": 10
+      },
+      "independent_work": {
+        "padded_inverse_gates": 960857,
+        "padded_inverse_sweeps": 33133
+      },
+      "largest": {
+        "clock": 334,
+        "endpoint": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          2,
+          1,
+          0,
+          2
+        ],
+        "observed_one_visits": 99,
+        "parity": 1,
+        "source": [
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 1023,
+      "states_on_disjoint_unvisited_cycles": 59245,
+      "total_domain": 92378,
+      "total_observed_one_visits": 9489,
+      "width": 10
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 1212431,
+        "return_sweeps": 110221,
+        "ring_coordinate_updates": 1212431,
+        "ring_flux_edges": 1212431
+      },
+      "covered_states": 110221,
+      "gap_histogram": {
+        "1": 199,
+        "2": 88,
+        "3": 22,
+        "4": 44,
+        "5": 11,
+        "6": 11,
+        "7": 44,
+        "8": 77,
+        "9": 22,
+        "11": 33,
+        "12": 55,
+        "15": 55,
+        "16": 11,
+        "17": 33,
+        "18": 11,
+        "19": 22,
+        "20": 22,
+        "21": 77,
+        "23": 22,
+        "24": 11,
+        "25": 22,
+        "26": 55,
+        "27": 22,
+        "28": 33,
+        "29": 22,
+        "30": 11,
+        "31": 11,
+        "32": 11,
+        "33": 33,
+        "34": 22,
+        "35": 11,
+        "36": 11,
+        "39": 11,
+        "41": 33,
+        "42": 22,
+        "44": 11,
+        "45": 22,
+        "47": 22,
+        "49": 33,
+        "50": 22,
+        "51": 22,
+        "52": 11,
+        "53": 11,
+        "55": 22,
+        "56": 44,
+        "57": 11,
+        "58": 11,
+        "62": 11,
+        "63": 22,
+        "64": 11,
+        "65": 33,
+        "66": 11,
+        "67": 11,
+        "68": 11,
+        "71": 22,
+        "72": 11,
+        "74": 11,
+        "75": 11,
+        "77": 11,
+        "79": 11,
+        "80": 11,
+        "84": 11,
+        "89": 11,
+        "90": 33,
+        "91": 11,
+        "92": 11,
+        "93": 11,
+        "94": 11,
+        "98": 11,
+        "104": 22,
+        "105": 22,
+        "109": 11,
+        "111": 22,
+        "112": 11,
+        "117": 22,
+        "118": 11,
+        "121": 11,
+        "138": 11,
+        "139": 11,
+        "141": 11,
+        "144": 11,
+        "147": 11,
+        "162": 11,
+        "167": 11,
+        "172": 11,
+        "217": 11,
+        "232": 11,
+        "251": 11,
+        "302": 11,
+        "382": 11,
+        "401": 11,
+        "732": 11
+      },
+      "independent_work": {
+        "padded_inverse_gates": 3527072,
+        "padded_inverse_sweeps": 110221
+      },
+      "largest": {
+        "clock": 732,
+        "endpoint": [
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        "observed_one_visits": 327,
+        "parity": 1,
+        "source": [
+          2,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 2047,
+      "states_on_disjoint_unvisited_cycles": 242495,
+      "total_domain": 352716,
+      "total_observed_one_visits": 30940,
+      "width": 11
+    },
+    {
+      "constructor_work": {
+        "height_query_coordinates": 4323552,
+        "return_sweeps": 360296,
+        "ring_coordinate_updates": 4323552,
+        "ring_flux_edges": 4323552
+      },
+      "covered_states": 360296,
+      "gap_histogram": {
+        "1": 322,
+        "2": 117,
+        "3": 4,
+        "4": 76,
+        "5": 12,
+        "6": 30,
+        "7": 18,
+        "8": 84,
+        "9": 48,
+        "10": 30,
+        "11": 36,
+        "12": 60,
+        "13": 12,
+        "14": 36,
+        "15": 90,
+        "17": 12,
+        "18": 48,
+        "19": 12,
+        "20": 48,
+        "21": 24,
+        "22": 36,
+        "23": 24,
+        "25": 12,
+        "26": 48,
+        "27": 36,
+        "28": 60,
+        "29": 72,
+        "30": 48,
+        "31": 12,
+        "32": 48,
+        "33": 48,
+        "35": 12,
+        "36": 72,
+        "37": 24,
+        "38": 60,
+        "39": 12,
+        "40": 36,
+        "42": 60,
+        "43": 12,
+        "45": 12,
+        "46": 48,
+        "47": 36,
+        "49": 12,
+        "50": 48,
+        "51": 24,
+        "52": 36,
+        "53": 24,
+        "54": 36,
+        "55": 12,
+        "57": 12,
+        "58": 12,
+        "59": 48,
+        "61": 12,
+        "62": 36,
+        "63": 12,
+        "64": 24,
+        "65": 24,
+        "66": 24,
+        "67": 24,
+        "69": 36,
+        "71": 48,
+        "72": 48,
+        "73": 48,
+        "74": 24,
+        "75": 12,
+        "76": 12,
+        "81": 12,
+        "82": 12,
+        "84": 12,
+        "85": 12,
+        "86": 36,
+        "87": 12,
+        "88": 24,
+        "89": 12,
+        "91": 12,
+        "92": 12,
+        "93": 12,
+        "94": 12,
+        "96": 12,
+        "97": 12,
+        "99": 36,
+        "101": 24,
+        "105": 48,
+        "108": 12,
+        "109": 12,
+        "111": 36,
+        "113": 12,
+        "114": 12,
+        "115": 24,
+        "116": 24,
+        "117": 12,
+        "118": 24,
+        "119": 12,
+        "120": 12,
+        "121": 12,
+        "122": 12,
+        "123": 12,
+        "125": 12,
+        "126": 24,
+        "128": 24,
+        "130": 12,
+        "131": 12,
+        "132": 12,
+        "135": 12,
+        "138": 12,
+        "144": 24,
+        "146": 12,
+        "147": 12,
+        "149": 12,
+        "150": 12,
+        "154": 12,
+        "156": 24,
+        "157": 12,
+        "160": 12,
+        "162": 24,
+        "164": 24,
+        "165": 12,
+        "168": 12,
+        "169": 12,
+        "170": 12,
+        "171": 12,
+        "172": 12,
+        "174": 24,
+        "177": 12,
+        "178": 12,
+        "181": 24,
+        "192": 12,
+        "195": 12,
+        "197": 12,
+        "198": 12,
+        "199": 12,
+        "200": 12,
+        "202": 12,
+        "205": 24,
+        "209": 12,
+        "210": 12,
+        "212": 12,
+        "213": 24,
+        "215": 12,
+        "217": 12,
+        "228": 12,
+        "240": 12,
+        "242": 12,
+        "254": 12,
+        "258": 12,
+        "265": 12,
+        "278": 12,
+        "287": 24,
+        "291": 12,
+        "301": 24,
+        "315": 12,
+        "323": 12,
+        "325": 12,
+        "344": 12,
+        "349": 12,
+        "355": 12,
+        "393": 12,
+        "396": 12,
+        "429": 12,
+        "487": 12,
+        "521": 12,
+        "530": 12,
+        "615": 12,
+        "664": 12,
+        "710": 12
+      },
+      "independent_work": {
+        "padded_inverse_gates": 12610360,
+        "padded_inverse_sweeps": 360296
+      },
+      "largest": {
+        "clock": 710,
+        "endpoint": [
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "observed_one_visits": 222,
+        "parity": 0,
+        "source": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "status": "complete"
+      },
+      "section_size": 4095,
+      "states_on_disjoint_unvisited_cycles": 991782,
+      "total_domain": 1352078,
+      "total_observed_one_visits": 101320,
+      "width": 12
+    }
+  ],
+  "shells": {
+    "checks": {
+      "complete_mass_shells": 72,
+      "constructed_predecessors": 227238,
+      "critical_height_certificates": 33098,
+      "forest_certificates": 33098,
+      "graph_states": 227238
+    },
+    "constructor_work": {
+      "carrier_category_transitions": 5894412,
+      "carrier_gates": 5894412,
+      "cut_scan_coordinates": 571722,
+      "forest_coordinates": 571722,
+      "predecessor_gates": 1964804,
+      "ring_coordinate_updates": 2250665,
+      "ring_flux_edges": 2250665
+    },
+    "independent_work": {
+      "component_inverse_gates": 184880,
+      "padded_inverse_gates": 11334348,
+      "padded_inverse_sweeps": 454476
+    }
+  },
+  "source_sha256": {
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "bulk_stationary.py": "b0c21d0eba51340926f72bae847509506ffcf71296f1ea82c263e343c01f1cbf",
+    "ring_dynamics.py": "e0f759daf6825ce9a4e54c2ab15ce9b0e8bb0863b3c7117be3e846ce1ad851f1",
+    "ring_dynamics_audit.py": "b62dd43480d3cdd75042063dcb4c412e3b1d830a4bea7dc083b6b21c7d965a11",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "test_bulk_stationary.py": "6d2249d6b5d655611541f3e7898162702283b500923efd897aba358a41bccd80",
+    "test_ring_dynamics.py": "bf212a02895d59367cd1790c80627ad892e9c3a6e48138fedf7e27f0009c16ca"
+  }
+}

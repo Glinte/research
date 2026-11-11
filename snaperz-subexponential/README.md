@@ -10,9 +10,13 @@ in O(N) gates; there are at most three. A weighted cycle-matching formula
 counts each indegree at every mass. At criticality the nonunique cases
 are exactly binary height profiles, with the parity of their number of
 minima deciding zero versus two predecessors (all ones is explicit).
-Six tests verify full predecessor sets, cyclic forests, and closed counts.
-The embedding retains the canonical period and terminal parity; it does
-not yet give a faster way to compute them.
+Seven ring tests and 30 related tests pass; an independent audit checks
+227,238 graph states and all 8,178 exceptional-section sources through
+width twelve. This section contains the entire noninvertible part of
+the ring graph, with exact clocks and observation parity. The canonical
+width-50 audit has only six binary-height checkpoints, but one gap is
+439,518 of its 439,822 sweeps. The embedding retains the period and
+terminal parity without yet giving a faster way to compute them.
 
 The [bulk renewal theorem](bulk-renewal.md) proves that below mean
 occupancy one, stationary geometric input splits into finite Catalan

@@ -40,13 +40,40 @@ minimum positions is odd or even. Range zero is the all-one exception.
 Every nonconstant binary height word occurs exactly once, giving a
 second proof of the count. Height range itself is not conserved.
 
-Six tests check entire small functional graphs, separator invariance
+Seven tests check entire small functional graphs, separator invariance
 under rotations and dynamics, every rotated Catalan embedding through
-width nine, and arithmetic counts at masses above 10^60. This is an
-exact one-step image and branching recognizer in a larger ambient
-system, not a canonical orbit-membership or temporal-power algorithm.
-The next target is whether the sparse exceptional set gives a useful
-induced return or surgery with an efficiently constructed clock.
+width nine, and arithmetic counts at masses above 10^60; all 30 related
+tests pass. The independent ring audit covers 72 mass shells, 227,238
+states and predecessor edges, and 33,098 certificates in each of the
+critical and subcritical domains.
+
+The binary-height section E_N has 2^N-1 states and meets every component
+where merging occurs. Outside it, indegree is one, so every section
+source returns; return interiors are disjoint. The remaining components
+are isolated permutation cycles. The exact weighted section graph
+preserves endpoint, elapsed time, and positive-time last-cell-one parity,
+but its constructor still performs literal sweeps. All 8,178 section
+sources through width twelve need 518,738 sweeps, independently replayed.
+At width twelve the 4,095-source graph covers 360,296 physical states.
+Unit-clock returns are a Boolean NOR rule on cyclic independent sets;
+their count is L_N(1). Longer excursions require the integer dynamics.
+
+The direct canonical audit makes the remaining clock issue explicit:
+widths 16,21,35,50 have 6,13,5,6 binary-height checkpoints, respectively,
+with largest gaps 288,467,201645,439518. At width 50 that last gap
+contains nearly the whole 439822-period orbit. Every gap, endpoint,
+terminal-one count and parity is saved; both forward implementations
+agree over each full lap. These are ordinary canonical gaps, not the
+critical-ring return clocks. The separator-free width-19 ring root
+has no repetition through 100000 steps, versus canonical period 936,
+so simply removing the separator is also not a counting shortcut.
+
+Retain the exact predecessor certificate and matching formulas as
+structural tools. Do not make a larger ring census or more explicit
+section edges the next counting task. The unresolved construction is
+an exact transformation of the long canonical gap, with a clock that
+can be obtained without replaying it. This ambient model has supplied
+an exact embedding and tests, not that transformation.
 
 ## Previous detour: a stationary renewal forest below density one
 

@@ -3,7 +3,8 @@ from math import comb
 import unittest
 
 from arithmetic_return_family import inverse_sweep
-from ring_dynamics import (carrier_monoid, critical_certificate, decompose_subcritical, predecessors,
+from ring_dynamics import (carrier_monoid, critical_certificate, critical_first_return,
+                           critical_section_states, decompose_subcritical, predecessors,
                            preimage_count, ring_inverse, shell_preimage_counts)
 from snaperz import states
 from test_bulk_stationary import compositions
@@ -93,6 +94,38 @@ class RingDynamicsTests(unittest.TestCase):
                 if result['height_span'] == 1:
                     exceptional[result['minimum_positions']] += 1
             self.assertEqual(exceptional, {k: comb(n, k) for k in range(1, n)})
+
+    def test_section_covers_every_nonpermutation_component(self):
+        for n in range(1, 8):
+            domain = set(compositions(n, n))
+            section = set(critical_section_states(n))
+            self.assertEqual(len(section), 2 ** n - 1)
+            covered, clock_sum = set(section), 0
+            for x in section:
+                result = critical_first_return(x, sweep_cap=None)
+                y, elapsed, visits = x, 0, 0
+                while True:
+                    y = inverse_sweep(y * 3)[n:2 * n]
+                    elapsed += 1
+                    visits += y[-1] == 1
+                    if y in section:
+                        break
+                    self.assertNotIn(y, covered)
+                    covered.add(y)
+                self.assertEqual(result['endpoint'], y)
+                self.assertEqual(result['clock'], elapsed)
+                self.assertEqual(result['observed_one_visits'], visits)
+                clock_sum += elapsed
+            outside = domain - covered
+            self.assertEqual(clock_sum, len(covered))
+            self.assertEqual({ring_inverse(x) for x in outside}, outside)
+            self.assertTrue(all(preimage_count(x) == 1 for x in outside))
+        source = (1, 2, 1, 0)
+        self.assertEqual(critical_first_return(source)['clock'], 3)
+        censored = critical_first_return(source, sweep_cap=2)
+        self.assertEqual(censored['status'], 'censored')
+        self.assertEqual(censored['clock_lower_bound'], 3)
+        self.assertNotIn('endpoint', censored)
 
 
 if __name__ == '__main__':
