@@ -32,6 +32,36 @@ from the entire root cycle does not satisfy that requirement. ML can
 suggest membership rules, but negatives should include erodible inputs
 inside the certified section suspension, not just easy color failures.
 
+The user's newest direction is to relax invariants into sound filters
+with false positives and chain them. The [weak-filter analysis](lax-filter-cascades.md)
+supports this: require restricted allowed feature values on the canonical
+orbit, not conservation of each value. On the sixteen-zero section,
+all-pair allowed-value constraints followed by one return isolate the
+complete canonical set at widths 34 and 40. At width 50 the same family
+has at least 23,007 adversarial false positives despite rejecting every
+sampled negative. The first 32 challenges leave within two returns;
+there is no uniform two-return bound. Complete positive laps supplied
+these pilot tables, so their construction is not accelerated.
+
+The current concrete target is a low-diversity feature family with
+complementary rejection coverage and a proved short exit bound for false
+positives. Count surviving states or prove a small superset bound, rather
+than multiplying marginal error rates. A shared blind spot survives any
+random chain from a family that never rejects it. Explicit uniformly
+random raw-state hash whitelists need expected total storage proportional
+to p_n for constant rejection probability; structured features can escape
+that interface by having much smaller canonical diversity.
+
+There is now a constructor for window filters checked at times 0,...,h:
+close their time-h+1 projections from the first h+1 root states. It builds
+the least invariant represented domain in exp(O((h+2)w log(n+1))) bit
+operations, without a supplied orbit. Thus the next representation target
+is (h+1)w=o(n/log n), extending the static span target below. Longer time
+checks strictly improve some finite domains, but no such asymptotic bound
+is established. A separate sufficient route is a provably
+subexponential-size sound superset: that alone bounds the literal root
+simulation, even with false positives left in the set.
+
 The [window-support constructor](window-support-constructor.md) now gives
 an asymptotic mechanism that includes construction. For consecutive-window
 tables of span w, exact symbolic image projection and monotone closure
@@ -52,8 +82,8 @@ on p_n. It rejects span six at widths 17 and 20, and span three at widths
 conclusion. Do not extrapolate these finite outcomes to an all-width
 span lower bound or call a completed abstract domain the canonical set.
 
-The concrete next target in this class is a proved subexponential span
-bound, or a uniform obstruction excluding that regime. Arbitrary distant
+For the static subclass, seek a proved subexponential span bound or a
+uniform obstruction excluding that regime. Arbitrary distant
 tuple constraints and hidden-variable encodings are different classes;
 the projection/counting complexity must be re-established if using them.
 ML can help propose structure or coordinates, but a larger learned table

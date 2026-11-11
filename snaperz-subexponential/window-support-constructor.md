@@ -18,6 +18,13 @@ completion does not certify an exact period. Small fixed windows fail
 in the audited examples. Thus this is a uniform conditional algorithm,
 not a solution of the unrestricted counting problem.
 
+The [short-time extension](lax-filter-cascades.md#5-automatic-construction-for-short-time-window-chains)
+now allows a noninvariant window predicate checked at times 0,...,h.
+The least invariant domain in that larger class has an automatic
+constructor of cost exp(O((h+2)w log(n+1))). The present construction
+is its h=0 case. Longer checks can strictly shrink the resulting domain;
+canonical exactness and a subexponential parameter bound remain unproved.
+
 ## 1. Representation class and exact closure
 
 For each start i=0,...,n-w, let T_i be a table of allowed w-tuples. Define

@@ -76,6 +76,18 @@ would therefore settle the counting goal within this class without a
 separate synthesis hypothesis. The required span bound remains unproved.
 Absent that promise, its completed counts describe an invariant superset.
 
+The [weak-filter extension](lax-filter-cascades.md) permits a noninvariant
+window predicate checked at sweep times 0,...,h. Its automatic constructor
+builds the least invariant domain of that form from the root, in
+exp(O((h+2)w log(n+1))) bit operations. Hence a representation with
+(h+1)w=o(n/log n) is another sufficient hypothesis, still unproved.
+Supplied pair-value filters on the reduced section become exact after
+one return at widths 34 and 40, but their pilot construction uses complete
+canonical laps. Random filter chains require a uniform per-nonmember
+rejection bound and efficient intersection counts; sampled error alone
+does not provide either. Alternatively, a proved subexponential-size
+sound superset already bounds the cost of literal canonical simulation.
+
 The subsequent [threshold-tree pilot](countable-membership-learning.md)
 implements one concrete polynomial counting interface: decision trees
 on occupancies and prefix sums. It also verifies invariance by a streaming

@@ -3,6 +3,25 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The latest [weak-filter work](lax-filter-cascades.md) follows the user's
+proposal to relax conserved invariants into allowed-value tests with false
+positives. On the reduced section, supplied pair-value filters checked
+before and after one return exactly isolate the canonical set at widths
+34 and 40. At width 50, every sampled negative is rejected, yet an
+adversarial search finds over 23,000 false positives; sampled accuracy
+does not establish a uniform guarantee. The positive tables still cost
+complete root laps to obtain.
+
+A new automatic constructor removes that training cost for consecutive
+window filters checked at sweep times 0 through h. It builds the least
+invariant represented domain from the root alone in
+exp(O((h+2)w log(n+1))) bit operations. A representation theorem with
+(h+1)w=o(n/log n) would suffice for subexponential counting; it remains
+unproved. The same note gives exact cascade probability formulas, a
+shared triple-local blind spot, and an orbit-size storage barrier for
+explicit random-hash whitelists. Complementary low-diversity features
+and short-time rejection bounds are the next constructive targets.
+
 The latest [canonical membership work](canonical-membership-counting.md)
 proves that two static set counts suffice: the period is the canonical
 orbit's size, and the midpoint bit is the parity of its terminal-one
