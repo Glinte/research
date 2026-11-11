@@ -13,7 +13,58 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: exact optimization of additive reset-clock sums
+## Latest: target residual construction, not template compression
+
+The [reset-word investigation](reset-word-construction.md) changes to
+reset-event time and tests the apparent grammar compression there.
+It proves that constructing the physical reset-word grammar is equivalent,
+up to constant factors, to constructing the first-coordinate word of the
+canonical F_(31,435) orbit. The fixed 112-reset template can be inserted
+or extracted on the grammar itself, without expanding its word.
+
+At L=50 the full word has 104,832 symbols and the simple shared grammar
+has 690 rules. Removing the known template leaves 936 variable symbols,
+with a 361-rule grammar. Reinserting the template gives 434 rules. These
+are representations of supplied words, not constructors from L. All
+31 audited laps were enumerated, costing 803,628 physical sweeps; the
+independent family check costs another 801,839 sweeps. Eight tests pass.
+
+Weighted grammar descent does locate a physical time and recover the
+first two cells. It does not yet recover the terminal midpoint bit.
+Two mass-five cycles have identical infinite head histories but opposite
+terminal bits; this rejects a generic head-only decoder, while leaving
+canonical-specific formulas open. A fabricated L=18 template word passes
+the root-marker and two-cell constraints but predicts duration 935 instead
+of the actual 468. Those constraints do not verify canonical realizability.
+
+**Keep working on these two targets, in this order:**
+
+1. **Canonical recursive construction.** Work directly with F_(31,435)
+   and a variable-depth return section. Seek a family allowing internal
+   state-dependent resets and retaining enough suffix information for
+   exact successor, duration, and midpoint queries. The first useful
+   milestone is two successive reductions in the same family, with their
+   full-suffix identities checked. The eventual requirement is unbounded
+   closure and a subexponential construction/evaluation bound; two finite
+   reductions alone do not establish it. The failed fixed sixteen-cell
+   peel and head-dependent-exponent variants are not new candidates.
+2. **A head-word grammar obstruction.** This requires a new separation
+   theorem for canonical head histories. Existing full-branch itinerary
+   bounds do not apply to this projection. Exact residual substring
+   counts give finite concatenation-rule lower bounds 64,86,115 at
+   L=31,35,50, but no asymptotic theorem. Their shortest distinguishing
+   windows have lengths 10,59,122, so a bound of just L-16 already fails.
+   A polynomial window bound would give a period-relative obstruction
+   for a genuinely additional class of methods.
+
+Do not prioritize more additive-clock fitting, ordinary transfer matrices,
+fixed-branch grammars, or compression ratios measured only after orbit
+enumeration. A new experiment should test a specified recursive identity
+or separation statement. Neither a subexponential counter nor an
+exponential lower bound on the canonical period has been proved. The
+original goal remains active.
+
+## Previous: exact optimization of additive reset-clock sums
 
 The [multi-clock attempt](reset-clock-sums.md) allows signed sums of
 periodic reset impulses, hence sums of unit-numerator floor terms for

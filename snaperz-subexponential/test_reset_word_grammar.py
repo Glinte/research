@@ -4,6 +4,7 @@ from random import Random
 import unittest
 
 from reset_word_grammar import Grammar, TEMPLATE, reset_heights
+from reset_word_grammar_audit import cyclic_factor_statistics
 from snaperz import sweep
 
 
@@ -115,6 +116,28 @@ class ResetWordGrammarTests(unittest.TestCase):
             grammar.locate(root, 2)
         with self.assertRaises(ValueError):
             grammar.project(root, 0)
+
+    def test_exact_cyclic_factor_counts(self):
+        rng = Random(56)
+        for length in range(1, 40):
+            word = [99] + [rng.randrange(1, 5) for _ in range(length - 1)]
+            stats = cyclic_factor_statistics(word)
+            doubled = word + word
+            counts = {k: len({tuple(doubled[i:i + k]) for i in range(length)})
+                      for k in range(1, length + 1)}
+            self.assertEqual(stats["separating_window"],
+                             min(k for k, count in counts.items() if count == length))
+            if length > 1:
+                self.assertEqual(stats["concat_rule_lower_bound"], max(
+                    (count + k - 2) // (k - 1) - 1 for k, count in counts.items() if k > 1))
+            grammar = Grammar()
+            root = grammar.from_word(word)
+            self.assertLessEqual(stats["concat_rule_lower_bound"],
+                                 sum(node.value is None for node in grammar.nodes))
+        with self.assertRaises(ValueError):
+            cyclic_factor_statistics([1, 2, 1, 2])
+        with self.assertRaises(ValueError):
+            cyclic_factor_statistics([])
 
 
 if __name__ == "__main__":

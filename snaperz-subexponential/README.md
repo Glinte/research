@@ -3,7 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [additive reset-clock attempt](reset-clock-sums.md) builds an
+The latest [reset-word grammar investigation](reset-word-construction.md)
+proves that constructing a grammar for the physical reset word is
+equivalent, up to constant factors, to constructing one for the head
+sequence of F_(31,435). The known 112-reset template accounts for much
+of the apparent compression: at L=50, 104,832 heights reduce to 936
+variable heights, for which the tested grammar uses 361 rules. The audit
+still enumerates the orbit. Weighted access is implemented, but canonical
+construction and terminal midpoint decoding remain open. Two exact
+counterexamples show why the template and a head-only interface do not
+supply those missing pieces. See the [next priorities](research-priorities.md).
+
+The preceding [additive reset-clock attempt](reset-clock-sums.md) builds an
 exact signed optimizer for supplied prime-power-period words and certified
 minima for some twice-prime cases. All 13 certified canonical optima in
 the audit still need one clock per reset, including 104,832 clocks at

@@ -125,3 +125,65 @@ for the midpoint bit, or prove a separate canonical formula for epsilon.
 If investigating a head-word grammar obstruction instead, it needs a new
 canonical substring/separation argument: the full-branch theorem and the
 generic nonobservability example above do not prove one.
+
+## 6. Completed audit and its implications
+
+The [audit](results/reset-word-grammar.json) covers 31 complete canonical
+laps: L=3..31,35,50. It explicitly charges 803,628 physical discovery
+sweeps. Independent F_(31,435) evaluation verifies every residual symbol
+at L>=17 and charges another 801,839 full, tail, and injection sweeps.
+For remaining dimension at least three this verification again needs
+exactly p_L-1 sweeps per case. No step of orbit discovery is hidden in
+the reported rule counts.
+
+The grammar builder uses balanced adjacent pairing and shares equal
+rules. These are upper bounds from one heuristic, not minimum sizes.
+
+| L | Physical period | Reset symbols | Full-word rules | Residual symbols | Residual rules | Rules after reinflation |
+|---:|---:|---:|---:|---:|---:|---:|
+| 18 | 468 | 112 | 32 | 1 | 1 | 32 |
+| 24 | 942 | 224 | 44 | 2 | 3 | 41 |
+| 29 | 11,279 | 2,688 | 123 | 24 | 28 | 94 |
+| 31 | 115,318 | 27,552 | 373 | 246 | 162 | 249 |
+| 35 | 201,661 | 48,160 | 507 | 430 | 245 | 339 |
+| 50 | 439,822 | 104,832 | 690 | 936 | 361 | 434 |
+
+At L=50 the apparent compression of 104,832 heights into 690 rules
+therefore includes a fixed 112-to-one template reduction. The remaining
+936 heights use 361 rules; even that representation was constructed
+only after reading the residual word. No growth rate follows from this
+small sample.
+
+There are also rigorous finite grammar lower bounds. If D_k is the
+number of distinct cyclic length-k factors in U, then a binary grammar
+with g concatenation rules satisfies
+
+    D_k <= (g+1)(k-1),    2 <= k <= |U|.
+
+Indeed, append one rule for UU. Assign each distinct length-k factor to
+the lowest concatenation boundary that it crosses and its crossing
+offset. Each rule contributes at most k-1 possibilities. The audit uses
+exact doubled ranks to count factors, with no probabilistic fingerprints.
+
+| L | Smallest window distinguishing all residual phases | Certified concatenation-rule lower bound |
+|---:|---:|---:|
+| 29 | 5 | 13 |
+| 31 | 10 | 64 |
+| 35 | 59 | 86 |
+| 50 | 122 | 115 |
+
+The bounds apply to any binary word grammar for these particular residual
+words. They are not an all-length obstruction. In particular, a proposed
+separation bound of just L-16 reset symbols already fails at L=35 and
+L=50. A polynomial separation bound with a larger exponent remains an
+open possible route to a broader grammar obstruction.
+
+Eight focused tests pass, including every canonical two-cell state through
+L=24, exact residue projections, an exponentially long supplied word
+with 3*2^120 symbols, the two counterexamples, and an independent literal
+check of the factor-count lower bounds.
+
+```sh
+python3 -m unittest -v test_reset_word_grammar.py
+python3 reset_word_grammar_audit.py > results/reset-word-grammar.json
+```
