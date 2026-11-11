@@ -32,6 +32,11 @@ are granted for free. It does not exclude scalar counting, dense modular
 interval tests, arbitrary arithmetic functions of time, or other word
 representations.
 
+Equivalently, along any lengths with log p_n=Omega(n), a description
+with q=exp(o(n)) must have k=Omega(n). The complete truth-pattern checker
+would then have exponential local enumeration cost. This is a conditional
+statement about long periods, not an assertion that those periods occur.
+
 ## 1. Work on one interval and count exceptional coordinates
 
 Let I be an interval of T consecutive integer times on which all ordinary
@@ -142,6 +147,11 @@ sqrt(n k log(2+n/k))/n
     = sqrt((k/n) log(2+n/k)) -> 0.
 ```
 
+The qualitative conclusion has an even simpler threshold choice:
+B=ceil(sqrt(nk)) gives B=o(n) and d=O(sqrt(nk))=o(n) whenever
+1<=k=o(n). Then log V(n,d)=O(d log(1+n/d))=o(n) and log L_B=o(n).
+Thus the subexponential conclusion does not depend on optimizing B.
+
 ## 4. Application to the complete certificate interface
 
 The exact checker uses the union of pulses in each local gate equation.
@@ -162,6 +172,10 @@ these small descriptions would suffice to prove a subexponential bound
 on p_n. One would then run literal simulation and would not need to find
 the descriptions efficiently. No such canonical existence theorem is
 currently established.
+Literal simulation can accumulate the terminal-visit parity along with
+the period, so this existence implication supplies the complete physical
+pulse count in subexponential time, not just a period bound, if its
+representation hypothesis is eventually proved.
 
 ## 5. A sharper finite filter
 
@@ -210,3 +224,47 @@ by choosing the smaller side as the exceptional event.
 Dense arithmetic decoders and binary clock digits remain outside this
 obstruction, as do arbitrary scalar counting methods. Their verification
 and canonical construction require separate arguments.
+
+Weighted return-map descriptions also remain outside the physical-time
+conclusion. Applying this argument to successive section states can bound
+the number of section visits, but not the sum of possibly large return
+gaps. A separate gap-construction and gap-counting theorem would be needed.
+
+## 7. Exact implementation and audits
+
+[sparse_pulse_mass_obstruction.py](sparse_pulse_mass_obstruction.py) computes
+both the universal injective-interval bound (1) and the profile-specific
+distinct-row bound (3). It keeps their meanings separate: (1) does not
+bound all distinct rows seen over an arbitrarily long noninjective word.
+It enumerates thresholds and exception radii, never the time interval.
+Budget outcomes carry no accepted bound.
+
+The [audit](sparse_pulse_mass_audit.py) and
+[saved results](results/sparse-pulse-mass-obstruction.json) include:
+
+* Huge-clock candidates with a unique root head and valid Catalan rows.
+  Their root-expansion prefix is followed by the two-pulse construction
+  from the flow-grammar obstruction. The previous common-period filter
+  passes because the active lcm equals the suffix length. The new mass
+  filter excludes them, including the case n=132 with clocks 2^64 and
+  2^64+1. No complete canonical lap is used to build these candidates.
+* Injective Catalan state words that record every residue of several
+  clocks in pairs (2-b,b). Their period is the clocks' lcm and each
+  coordinate uses one pulse. The filter accepts them as not excluded,
+  as it must. At width 762 their period is 32,589,158,477,190,044,730.
+  These are state words, not claimed Snaperz trajectories.
+* Actual small canonical pulse descriptions at widths 2,3,4, all of
+  which survive the necessary filter.
+* Exact integer evaluations of (1), explicitly labelled as conditional
+  representation bounds rather than computed canonical periods.
+  With one pulse per coordinate, the per-interval upper bound has at
+  most 1,357 bits at width 4,096 and 27,577 bits at width 1,048,576.
+* Dense binary-clock state words demonstrating why modular interval
+  predicates cannot be assigned the same unit cost as single-residue
+  pulses.
+
+Five tests check the exceptional-state capacity against literal bounded-
+mass vectors, arbitrary correlated pulse decoders, injective clock-product
+words, huge common periods, duplicate predicates, and budget outcomes.
+The related suite has 75 passing tests. The proof, rather than these
+finite checks, supplies the all-n result.

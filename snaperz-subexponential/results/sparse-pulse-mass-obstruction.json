@@ -1,0 +1,1356 @@
+{
+  "description": "Mass-sensitive obstruction to sparse modular lap descriptions with unrestricted clocks",
+  "huge_clock_controls": [
+    {
+      "bits": 4,
+      "width": 12,
+      "horizon": 284,
+      "allocated_program_nodes": 123,
+      "construction": {
+        "prefix_rows_from_formula": 12,
+        "two_pulse_case_rows": 4,
+        "explicit_gate_operations": 176,
+        "compiled_source_values": 368,
+        "canonical_lap_enumerated": false
+      },
+      "previous_common_clock_filter": "not_excluded",
+      "common_clock_filter_work": {
+        "cut_discovery_nodes": 94,
+        "primitive_clock_intervals": 13,
+        "interval_simplification_nodes": 620,
+        "primitive_clock_lcm_merges": 2
+      },
+      "mass_profile_filter": {
+        "status": "excluded",
+        "width": 12,
+        "interval": [
+          12,
+          284
+        ],
+        "interval_length": 272,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 16,
+        "radius": 0,
+        "small_clock_period": 16,
+        "rare_coordinate_time_incidences": 32,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 16,
+        "far_time_bound": 32,
+        "distinct_rows_upper_bound": 48,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 4,
+          "progression_counts": 4,
+          "mass_ball_terms": 12,
+          "lcm_merges": 2,
+          "thresholds_evaluated": 3,
+          "radius_bounds_evaluated": 39,
+          "time_positions_enumerated": 0
+        }
+      },
+      "uniform_mass_bound": {
+        "status": "complete",
+        "width": 12,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 12,
+        "radius": 2,
+        "universal_small_clock_period": 27720,
+        "mass_ball_capacity": 6163,
+        "injective_interval_length_upper_bound": 341676720,
+        "bound_bits": 29,
+        "work": {
+          "lcm_merges": 11,
+          "mass_ball_terms": 2
+        }
+      },
+      "full_local_checker_rejection": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          11,
+          12
+        ],
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 1,
+        "witness_time": 11,
+        "width": 12,
+        "horizon": 284,
+        "allocated_program_nodes": 123,
+        "maximum_local_pulses": 1,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 15,
+        "work": {
+          "validated_nodes": 123,
+          "direct_program_nodes": 45,
+          "cut_discovery_nodes": 94,
+          "primitive_clock_intervals": 13,
+          "interval_simplification_nodes": 984,
+          "primitive_clock_lcm_merges": 2,
+          "obligation_intervals": 38,
+          "singleton_obligation_intervals": 36,
+          "CRT_merges": 3,
+          "progression_counts": 18,
+          "Mobius_subtractions": 3,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 40,
+          "mask_program_nodes": 401,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "bits": 8,
+      "width": 20,
+      "horizon": 65812,
+      "allocated_program_nodes": 228,
+      "construction": {
+        "prefix_rows_from_formula": 20,
+        "two_pulse_case_rows": 4,
+        "explicit_gate_operations": 456,
+        "compiled_source_values": 936,
+        "canonical_lap_enumerated": false
+      },
+      "previous_common_clock_filter": "not_excluded",
+      "common_clock_filter_work": {
+        "cut_discovery_nodes": 170,
+        "primitive_clock_intervals": 21,
+        "interval_simplification_nodes": 1664,
+        "primitive_clock_lcm_merges": 2
+      },
+      "mass_profile_filter": {
+        "status": "excluded",
+        "width": 20,
+        "interval": [
+          20,
+          65812
+        ],
+        "interval_length": 65792,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 256,
+        "radius": 0,
+        "small_clock_period": 256,
+        "rare_coordinate_time_incidences": 512,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 256,
+        "far_time_bound": 512,
+        "distinct_rows_upper_bound": 768,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 4,
+          "progression_counts": 4,
+          "mass_ball_terms": 20,
+          "lcm_merges": 2,
+          "thresholds_evaluated": 3,
+          "radius_bounds_evaluated": 63,
+          "time_positions_enumerated": 0
+        }
+      },
+      "uniform_mass_bound": {
+        "status": "complete",
+        "width": 20,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 12,
+        "radius": 2,
+        "universal_small_clock_period": 27720,
+        "mass_ball_capacity": 44311,
+        "injective_interval_length_upper_bound": 2456601840,
+        "bound_bits": 32,
+        "work": {
+          "lcm_merges": 11,
+          "mass_ball_terms": 2
+        }
+      },
+      "full_local_checker_rejection": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          19,
+          20
+        ],
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 1,
+        "witness_time": 19,
+        "width": 20,
+        "horizon": 65812,
+        "allocated_program_nodes": 228,
+        "maximum_local_pulses": 1,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 23,
+        "work": {
+          "validated_nodes": 228,
+          "direct_program_nodes": 77,
+          "cut_discovery_nodes": 170,
+          "primitive_clock_intervals": 21,
+          "interval_simplification_nodes": 2343,
+          "primitive_clock_lcm_merges": 2,
+          "obligation_intervals": 62,
+          "singleton_obligation_intervals": 60,
+          "CRT_merges": 3,
+          "progression_counts": 26,
+          "Mobius_subtractions": 3,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 64,
+          "mask_program_nodes": 732,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "bits": 16,
+      "width": 36,
+      "horizon": 4295032868,
+      "allocated_program_nodes": 461,
+      "construction": {
+        "prefix_rows_from_formula": 36,
+        "two_pulse_case_rows": 4,
+        "explicit_gate_operations": 1400,
+        "compiled_source_values": 2840,
+        "canonical_lap_enumerated": false
+      },
+      "previous_common_clock_filter": "not_excluded",
+      "common_clock_filter_work": {
+        "cut_discovery_nodes": 334,
+        "primitive_clock_intervals": 37,
+        "interval_simplification_nodes": 5284,
+        "primitive_clock_lcm_merges": 2
+      },
+      "mass_profile_filter": {
+        "status": "excluded",
+        "width": 36,
+        "interval": [
+          36,
+          4295032868
+        ],
+        "interval_length": 4295032832,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 0,
+        "radius": 1,
+        "small_clock_period": 1,
+        "rare_coordinate_time_incidences": 262146,
+        "mass_ball_capacity": 1333,
+        "near_reference_capacity": 1333,
+        "far_time_bound": 131073,
+        "distinct_rows_upper_bound": 132406,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 4,
+          "progression_counts": 4,
+          "mass_ball_terms": 36,
+          "lcm_merges": 2,
+          "thresholds_evaluated": 3,
+          "radius_bounds_evaluated": 111,
+          "time_positions_enumerated": 0
+        }
+      },
+      "uniform_mass_bound": {
+        "status": "complete",
+        "width": 36,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 12,
+        "radius": 2,
+        "universal_small_clock_period": 27720,
+        "mass_ball_capacity": 444223,
+        "injective_interval_length_upper_bound": 24627723120,
+        "bound_bits": 35,
+        "work": {
+          "lcm_merges": 11,
+          "mass_ball_terms": 2
+        }
+      },
+      "full_local_checker_rejection": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          35,
+          36
+        ],
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 1,
+        "witness_time": 35,
+        "width": 36,
+        "horizon": 4295032868,
+        "allocated_program_nodes": 461,
+        "maximum_local_pulses": 1,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 39,
+        "work": {
+          "validated_nodes": 461,
+          "direct_program_nodes": 141,
+          "cut_discovery_nodes": 334,
+          "primitive_clock_intervals": 37,
+          "interval_simplification_nodes": 6654,
+          "primitive_clock_lcm_merges": 2,
+          "obligation_intervals": 110,
+          "singleton_obligation_intervals": 108,
+          "CRT_merges": 3,
+          "progression_counts": 42,
+          "Mobius_subtractions": 3,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 112,
+          "mask_program_nodes": 1455,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "bits": 32,
+      "width": 68,
+      "horizon": 18446744078004518980,
+      "allocated_program_nodes": 982,
+      "construction": {
+        "prefix_rows_from_formula": 68,
+        "two_pulse_case_rows": 4,
+        "explicit_gate_operations": 4824,
+        "compiled_source_values": 9720,
+        "canonical_lap_enumerated": false
+      },
+      "previous_common_clock_filter": "not_excluded",
+      "common_clock_filter_work": {
+        "cut_discovery_nodes": 690,
+        "primitive_clock_intervals": 69,
+        "interval_simplification_nodes": 18664,
+        "primitive_clock_lcm_merges": 2
+      },
+      "mass_profile_filter": {
+        "status": "excluded",
+        "width": 68,
+        "interval": [
+          68,
+          18446744078004518980
+        ],
+        "interval_length": 18446744078004518912,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 0,
+        "radius": 2,
+        "small_clock_period": 1,
+        "rare_coordinate_time_incidences": 17179869186,
+        "mass_ball_capacity": 5506063,
+        "near_reference_capacity": 5506063,
+        "far_time_bound": 5726623062,
+        "distinct_rows_upper_bound": 5732129125,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 4,
+          "progression_counts": 4,
+          "mass_ball_terms": 68,
+          "lcm_merges": 2,
+          "thresholds_evaluated": 3,
+          "radius_bounds_evaluated": 207,
+          "time_positions_enumerated": 0
+        }
+      },
+      "uniform_mass_bound": {
+        "status": "complete",
+        "width": 68,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 12,
+        "radius": 2,
+        "universal_small_clock_period": 27720,
+        "mass_ball_capacity": 5506063,
+        "injective_interval_length_upper_bound": 305256132720,
+        "bound_bits": 39,
+        "work": {
+          "lcm_merges": 11,
+          "mass_ball_terms": 2
+        }
+      },
+      "full_local_checker_rejection": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          67,
+          68
+        ],
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 1,
+        "witness_time": 67,
+        "width": 68,
+        "horizon": 18446744078004518980,
+        "allocated_program_nodes": 982,
+        "maximum_local_pulses": 1,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 71,
+        "work": {
+          "validated_nodes": 982,
+          "direct_program_nodes": 269,
+          "cut_discovery_nodes": 690,
+          "primitive_clock_intervals": 69,
+          "interval_simplification_nodes": 21557,
+          "primitive_clock_lcm_merges": 2,
+          "obligation_intervals": 206,
+          "singleton_obligation_intervals": 204,
+          "CRT_merges": 3,
+          "progression_counts": 74,
+          "Mobius_subtractions": 3,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 208,
+          "mask_program_nodes": 3042,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "bits": 64,
+      "width": 132,
+      "horizon": 340282366920938463481821351505477763204,
+      "allocated_program_nodes": 2143,
+      "construction": {
+        "prefix_rows_from_formula": 132,
+        "two_pulse_case_rows": 4,
+        "explicit_gate_operations": 17816,
+        "compiled_source_values": 35768,
+        "canonical_lap_enumerated": false
+      },
+      "previous_common_clock_filter": "not_excluded",
+      "common_clock_filter_work": {
+        "cut_discovery_nodes": 1462,
+        "primitive_clock_intervals": 133,
+        "interval_simplification_nodes": 69996,
+        "primitive_clock_lcm_merges": 2
+      },
+      "mass_profile_filter": {
+        "status": "excluded",
+        "width": 132,
+        "interval": [
+          132,
+          340282366920938463481821351505477763204
+        ],
+        "interval_length": 340282366920938463481821351505477763072,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 0,
+        "radius": 5,
+        "small_clock_period": 1,
+        "rare_coordinate_time_incidences": 73786976294838206466,
+        "mass_ball_capacity": 115716348458778145,
+        "near_reference_capacity": 115716348458778145,
+        "far_time_bound": 12297829382473034411,
+        "distinct_rows_upper_bound": 12413545730931812556,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 4,
+          "progression_counts": 4,
+          "mass_ball_terms": 132,
+          "lcm_merges": 2,
+          "thresholds_evaluated": 3,
+          "radius_bounds_evaluated": 399,
+          "time_positions_enumerated": 0
+        }
+      },
+      "uniform_mass_bound": {
+        "status": "complete",
+        "width": 132,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 12,
+        "radius": 2,
+        "universal_small_clock_period": 27720,
+        "mass_ball_capacity": 77062063,
+        "injective_interval_length_upper_bound": 4272320772720,
+        "bound_bits": 42,
+        "work": {
+          "lcm_merges": 11,
+          "mass_ball_terms": 2
+        }
+      },
+      "full_local_checker_rejection": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          131,
+          132
+        ],
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 1,
+        "witness_time": 131,
+        "width": 132,
+        "horizon": 340282366920938463481821351505477763204,
+        "allocated_program_nodes": 2143,
+        "maximum_local_pulses": 1,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 135,
+        "work": {
+          "validated_nodes": 2143,
+          "direct_program_nodes": 525,
+          "cut_discovery_nodes": 1462,
+          "primitive_clock_intervals": 133,
+          "interval_simplification_nodes": 76236,
+          "primitive_clock_lcm_merges": 2,
+          "obligation_intervals": 398,
+          "singleton_obligation_intervals": 396,
+          "CRT_merges": 3,
+          "progression_counts": 138,
+          "Mobius_subtractions": 3,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 400,
+          "mask_program_nodes": 6517,
+          "witness_times_evaluated": 1
+        }
+      }
+    },
+    {
+      "bits": 128,
+      "width": 260,
+      "horizon": 115792089237316195423570985008687907853610267032561502502920958615344897851652,
+      "allocated_program_nodes": 4712,
+      "construction": {
+        "prefix_rows_from_formula": 260,
+        "two_pulse_case_rows": 4,
+        "explicit_gate_operations": 68376,
+        "compiled_source_values": 137016,
+        "canonical_lap_enumerated": false
+      },
+      "previous_common_clock_filter": "not_excluded",
+      "common_clock_filter_work": {
+        "cut_discovery_nodes": 3130,
+        "primitive_clock_intervals": 261,
+        "interval_simplification_nodes": 270960,
+        "primitive_clock_lcm_merges": 2
+      },
+      "mass_profile_filter": {
+        "status": "excluded",
+        "width": 260,
+        "interval": [
+          260,
+          115792089237316195423570985008687907853610267032561502502920958615344897851652
+        ],
+        "interval_length": 115792089237316195423570985008687907853610267032561502502920958615344897851392,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 0,
+        "radius": 10,
+        "small_clock_period": 1,
+        "rare_coordinate_time_incidences": 1361129467683753853853498429727072845826,
+        "mass_ball_capacity": 156725886272202487999095289994161953,
+        "near_reference_capacity": 156725886272202487999095289994161953,
+        "far_time_bound": 123739042516704895804863493611552076893,
+        "distinct_rows_upper_bound": 123895768402977098292862588901546238846,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 4,
+          "progression_counts": 4,
+          "mass_ball_terms": 260,
+          "lcm_merges": 2,
+          "thresholds_evaluated": 3,
+          "radius_bounds_evaluated": 783,
+          "time_positions_enumerated": 0
+        }
+      },
+      "uniform_mass_bound": {
+        "status": "complete",
+        "width": 260,
+        "coordinate_pulse_occurrences": 4,
+        "threshold": 12,
+        "radius": 2,
+        "universal_small_clock_period": 27720,
+        "mass_ball_capacity": 1151278831,
+        "injective_interval_length_upper_bound": 63826898390640,
+        "bound_bits": 46,
+        "work": {
+          "lcm_merges": 11,
+          "mass_ball_terms": 2
+        }
+      },
+      "full_local_checker_rejection": {
+        "status": "rejected",
+        "reason": "violated_local_equation",
+        "obligation": "left_output:0",
+        "interval": [
+          259,
+          260
+        ],
+        "values": [
+          1,
+          1,
+          3
+        ],
+        "violating_mask_occurrences": 1,
+        "local_pulses": 1,
+        "witness_time": 259,
+        "width": 260,
+        "horizon": 115792089237316195423570985008687907853610267032561502502920958615344897851652,
+        "allocated_program_nodes": 4712,
+        "maximum_local_pulses": 1,
+        "maximum_global_interval_pulses": 2,
+        "cached_partitions": 263,
+        "work": {
+          "validated_nodes": 4712,
+          "direct_program_nodes": 1037,
+          "cut_discovery_nodes": 3130,
+          "primitive_clock_intervals": 261,
+          "interval_simplification_nodes": 284515,
+          "primitive_clock_lcm_merges": 2,
+          "obligation_intervals": 782,
+          "singleton_obligation_intervals": 780,
+          "CRT_merges": 3,
+          "progression_counts": 266,
+          "Mobius_subtractions": 3,
+          "CRT_time_positions_enumerated": 0,
+          "predicate_evaluations": 784,
+          "mask_program_nodes": 14088,
+          "witness_times_evaluated": 1
+        }
+      }
+    }
+  ],
+  "injective_clock_product_controls": [
+    {
+      "width": 10,
+      "clock_moduli": [
+        2,
+        3
+      ],
+      "primitive_state_word_period": 6,
+      "maximum_coordinate_pulses": 1,
+      "state_word_injectivity_proof": "all clock residues are recorded",
+      "constructed_pulse_occurrences": 10,
+      "literal_rows_checked": 3,
+      "literal_prefix_additions": 30,
+      "literal_pulse_evaluations": 30,
+      "Snaperz_trajectory_claimed": false,
+      "filter": {
+        "status": "not_excluded",
+        "width": 10,
+        "interval": [
+          0,
+          6
+        ],
+        "interval_length": 6,
+        "coordinate_pulse_occurrences": 10,
+        "threshold": 3,
+        "radius": 0,
+        "small_clock_period": 6,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 6,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 6,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 10,
+          "progression_counts": 10,
+          "mass_ball_terms": 10,
+          "lcm_merges": 2,
+          "thresholds_evaluated": 3,
+          "radius_bounds_evaluated": 33,
+          "time_positions_enumerated": 0
+        }
+      }
+    },
+    {
+      "width": 34,
+      "clock_moduli": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "primitive_state_word_period": 210,
+      "maximum_coordinate_pulses": 1,
+      "state_word_injectivity_proof": "all clock residues are recorded",
+      "constructed_pulse_occurrences": 34,
+      "literal_rows_checked": 3,
+      "literal_prefix_additions": 102,
+      "literal_pulse_evaluations": 102,
+      "Snaperz_trajectory_claimed": false,
+      "filter": {
+        "status": "not_excluded",
+        "width": 34,
+        "interval": [
+          0,
+          210
+        ],
+        "interval_length": 210,
+        "coordinate_pulse_occurrences": 34,
+        "threshold": 7,
+        "radius": 0,
+        "small_clock_period": 210,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 210,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 210,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 34,
+          "progression_counts": 34,
+          "mass_ball_terms": 34,
+          "lcm_merges": 4,
+          "thresholds_evaluated": 5,
+          "radius_bounds_evaluated": 175,
+          "time_positions_enumerated": 0
+        }
+      }
+    },
+    {
+      "width": 154,
+      "clock_moduli": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "primitive_state_word_period": 9699690,
+      "maximum_coordinate_pulses": 1,
+      "state_word_injectivity_proof": "all clock residues are recorded",
+      "constructed_pulse_occurrences": 154,
+      "literal_rows_checked": 3,
+      "literal_prefix_additions": 462,
+      "literal_pulse_evaluations": 462,
+      "Snaperz_trajectory_claimed": false,
+      "filter": {
+        "status": "not_excluded",
+        "width": 154,
+        "interval": [
+          0,
+          9699690
+        ],
+        "interval_length": 9699690,
+        "coordinate_pulse_occurrences": 154,
+        "threshold": 19,
+        "radius": 0,
+        "small_clock_period": 9699690,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 9699690,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 9699690,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 154,
+          "progression_counts": 154,
+          "mass_ball_terms": 154,
+          "lcm_merges": 8,
+          "thresholds_evaluated": 9,
+          "radius_bounds_evaluated": 1395,
+          "time_positions_enumerated": 0
+        }
+      }
+    },
+    {
+      "width": 762,
+      "clock_moduli": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53
+      ],
+      "primitive_state_word_period": 32589158477190044730,
+      "maximum_coordinate_pulses": 1,
+      "state_word_injectivity_proof": "all clock residues are recorded",
+      "constructed_pulse_occurrences": 762,
+      "literal_rows_checked": 3,
+      "literal_prefix_additions": 2286,
+      "literal_pulse_evaluations": 2286,
+      "Snaperz_trajectory_claimed": false,
+      "filter": {
+        "status": "not_excluded",
+        "width": 762,
+        "interval": [
+          0,
+          32589158477190044730
+        ],
+        "interval_length": 32589158477190044730,
+        "coordinate_pulse_occurrences": 762,
+        "threshold": 53,
+        "radius": 0,
+        "small_clock_period": 32589158477190044730,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 32589158477190044730,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 32589158477190044730,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 762,
+          "progression_counts": 762,
+          "mass_ball_terms": 762,
+          "lcm_merges": 16,
+          "thresholds_evaluated": 17,
+          "radius_bounds_evaluated": 12971,
+          "time_positions_enumerated": 0
+        }
+      }
+    },
+    {
+      "width": 3702,
+      "clock_moduli": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131
+      ],
+      "primitive_state_word_period": 525896479052627740771371797072411912900610967452630,
+      "maximum_coordinate_pulses": 1,
+      "state_word_injectivity_proof": "all clock residues are recorded",
+      "constructed_pulse_occurrences": 3702,
+      "literal_rows_checked": 3,
+      "literal_prefix_additions": 11106,
+      "literal_pulse_evaluations": 11106,
+      "Snaperz_trajectory_claimed": false,
+      "filter": {
+        "status": "not_excluded",
+        "width": 3702,
+        "interval": [
+          0,
+          525896479052627740771371797072411912900610967452630
+        ],
+        "interval_length": 525896479052627740771371797072411912900610967452630,
+        "coordinate_pulse_occurrences": 3702,
+        "threshold": 131,
+        "radius": 0,
+        "small_clock_period": 525896479052627740771371797072411912900610967452630,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 525896479052627740771371797072411912900610967452630,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 525896479052627740771371797072411912900610967452630,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 3702,
+          "progression_counts": 3702,
+          "mass_ball_terms": 3702,
+          "lcm_merges": 32,
+          "thresholds_evaluated": 33,
+          "radius_bounds_evaluated": 122199,
+          "time_positions_enumerated": 0
+        }
+      }
+    }
+  ],
+  "canonical_positive_controls": [
+    {
+      "width": 2,
+      "period": 2,
+      "reference_sweeps": 2,
+      "reference_gates": 2,
+      "compiled_values": 4,
+      "filter": {
+        "status": "not_excluded",
+        "width": 2,
+        "interval": [
+          0,
+          2
+        ],
+        "interval_length": 2,
+        "coordinate_pulse_occurrences": 2,
+        "threshold": 2,
+        "radius": 0,
+        "small_clock_period": 2,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 2,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 2,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 2,
+          "progression_counts": 2,
+          "mass_ball_terms": 2,
+          "lcm_merges": 1,
+          "thresholds_evaluated": 2,
+          "radius_bounds_evaluated": 6,
+          "time_positions_enumerated": 0
+        }
+      }
+    },
+    {
+      "width": 3,
+      "period": 5,
+      "reference_sweeps": 5,
+      "reference_gates": 10,
+      "compiled_values": 15,
+      "filter": {
+        "status": "not_excluded",
+        "width": 3,
+        "interval": [
+          0,
+          5
+        ],
+        "interval_length": 5,
+        "coordinate_pulse_occurrences": 8,
+        "threshold": 5,
+        "radius": 0,
+        "small_clock_period": 5,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 5,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 5,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 8,
+          "progression_counts": 8,
+          "mass_ball_terms": 3,
+          "lcm_merges": 1,
+          "thresholds_evaluated": 2,
+          "radius_bounds_evaluated": 8,
+          "time_positions_enumerated": 0
+        }
+      }
+    },
+    {
+      "width": 4,
+      "period": 6,
+      "reference_sweeps": 6,
+      "reference_gates": 18,
+      "compiled_values": 24,
+      "filter": {
+        "status": "not_excluded",
+        "width": 4,
+        "interval": [
+          0,
+          6
+        ],
+        "interval_length": 6,
+        "coordinate_pulse_occurrences": 11,
+        "threshold": 6,
+        "radius": 0,
+        "small_clock_period": 6,
+        "rare_coordinate_time_incidences": 0,
+        "mass_ball_capacity": 1,
+        "near_reference_capacity": 6,
+        "far_time_bound": 0,
+        "distinct_rows_upper_bound": 6,
+        "assumption": "all rows are nonnegative integer vectors of total mass at most width",
+        "work": {
+          "input_pulse_occurrences": 11,
+          "progression_counts": 11,
+          "mass_ball_terms": 4,
+          "lcm_merges": 1,
+          "thresholds_evaluated": 2,
+          "radius_bounds_evaluated": 10,
+          "time_positions_enumerated": 0
+        }
+      }
+    }
+  ],
+  "conditional_bound_scaling": [
+    {
+      "width": 64,
+      "coordinate_pulses_max": 1,
+      "total_coordinate_pulses_bound": 64,
+      "threshold": 22,
+      "radius": 12,
+      "conditional_interval_bound_bits": 116,
+      "small_clock_bits": 28,
+      "mass_ball_bits": 87,
+      "bound_sha256": "26b988052e857fc5d01e3fa208b68e0af523aec34a1f7e32cb936996505525fe",
+      "work": {
+        "lcm_merges": 21,
+        "mass_ball_terms": 12
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 64,
+      "coordinate_pulses_max": 4,
+      "total_coordinate_pulses_bound": 256,
+      "threshold": 36,
+      "radius": 29,
+      "conditional_interval_bound_bits": 189,
+      "small_clock_bits": 48,
+      "mass_ball_bits": 141,
+      "bound_sha256": "215d272c58fa63e66f770153806b5f6c505911fae5c5c9002e4ffd445836b256",
+      "work": {
+        "lcm_merges": 35,
+        "mass_ball_terms": 29
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 64,
+      "coordinate_pulses_max": 16,
+      "total_coordinate_pulses_bound": 1024,
+      "threshold": 56,
+      "radius": 64,
+      "conditional_interval_bound_bits": 238,
+      "small_clock_bits": 78,
+      "mass_ball_bits": 159,
+      "bound_sha256": "2ae6543ab7efea00f840fce6bddeee94b49278369aa9cc46d2b776022cac21cb",
+      "work": {
+        "lcm_merges": 55,
+        "mass_ball_terms": 64
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 256,
+      "coordinate_pulses_max": 1,
+      "total_coordinate_pulses_bound": 256,
+      "threshold": 49,
+      "radius": 21,
+      "conditional_interval_bound_bits": 278,
+      "small_clock_bits": 72,
+      "mass_ball_bits": 206,
+      "bound_sha256": "16f447888e7d8d9e3b4fa6f6212e5bdcdc7983b8ca26d64549432f1706c099b3",
+      "work": {
+        "lcm_merges": 48,
+        "mass_ball_terms": 21
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 256,
+      "coordinate_pulses_max": 4,
+      "total_coordinate_pulses_bound": 1024,
+      "threshold": 85,
+      "radius": 49,
+      "conditional_interval_bound_bits": 490,
+      "small_clock_bits": 123,
+      "mass_ball_bits": 367,
+      "bound_sha256": "efff70974114d747da2dc6fe0413a3e7f6cea2d588c2c2cded4b1fdb568f0c6f",
+      "work": {
+        "lcm_merges": 84,
+        "mass_ball_terms": 49
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 256,
+      "coordinate_pulses_max": 16,
+      "total_coordinate_pulses_bound": 4096,
+      "threshold": 144,
+      "radius": 114,
+      "conditional_interval_bound_bits": 781,
+      "small_clock_bits": 205,
+      "mass_ball_bits": 576,
+      "bound_sha256": "eea694d593f9c8a524149d2dbe237d5ca77b05f842e0d96374fd518a7e72a5c3",
+      "work": {
+        "lcm_merges": 143,
+        "mass_ball_terms": 114
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1024,
+      "coordinate_pulses_max": 1,
+      "total_coordinate_pulses_bound": 1024,
+      "threshold": 107,
+      "radius": 39,
+      "conditional_interval_bound_bits": 630,
+      "small_clock_bits": 156,
+      "mass_ball_bits": 473,
+      "bound_sha256": "9d488876bcb71a1b552fecbf8d32063c4b588a508a7f88b7c0cf02bccd2fd8a0",
+      "work": {
+        "lcm_merges": 106,
+        "mass_ball_terms": 39
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1024,
+      "coordinate_pulses_max": 4,
+      "total_coordinate_pulses_bound": 4096,
+      "threshold": 193,
+      "radius": 85,
+      "conditional_interval_bound_bits": 1130,
+      "small_clock_bits": 283,
+      "mass_ball_bits": 847,
+      "bound_sha256": "1f88343ad6dccac9662472b6259446c57a46c68061c53ef770b117f6b0056ece",
+      "work": {
+        "lcm_merges": 192,
+        "mass_ball_terms": 85
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1024,
+      "coordinate_pulses_max": 16,
+      "total_coordinate_pulses_bound": 16384,
+      "threshold": 339,
+      "radius": 194,
+      "conditional_interval_bound_bits": 1961,
+      "small_clock_bits": 482,
+      "mass_ball_bits": 1478,
+      "bound_sha256": "0acfce770540a64022128aa03ee76e0f5b4639ff63e724232b356f5b152ab58a",
+      "work": {
+        "lcm_merges": 338,
+        "mass_ball_terms": 194
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 4096,
+      "coordinate_pulses_max": 1,
+      "total_coordinate_pulses_bound": 4096,
+      "threshold": 231,
+      "radius": 71,
+      "conditional_interval_bound_bits": 1357,
+      "small_clock_bits": 329,
+      "mass_ball_bits": 1027,
+      "bound_sha256": "1f83042806614388b4fe755185f29c4eaf080938fa1fb4985393ce21a72a57d2",
+      "work": {
+        "lcm_merges": 230,
+        "mass_ball_terms": 71
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 4096,
+      "coordinate_pulses_max": 4,
+      "total_coordinate_pulses_bound": 16384,
+      "threshold": 425,
+      "radius": 155,
+      "conditional_interval_bound_bits": 2512,
+      "small_clock_bits": 609,
+      "mass_ball_bits": 1902,
+      "bound_sha256": "d10db3fb3029f03e5e83eb4249c6269b59c07c312db640b59fab5322f31f6d77",
+      "work": {
+        "lcm_merges": 424,
+        "mass_ball_terms": 155
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 4096,
+      "coordinate_pulses_max": 16,
+      "total_coordinate_pulses_bound": 65536,
+      "threshold": 769,
+      "radius": 341,
+      "conditional_interval_bound_bits": 4534,
+      "small_clock_bits": 1115,
+      "mass_ball_bits": 3418,
+      "bound_sha256": "ab19ce9730fa82a671ca5b3408cca97a8d24a77cc80a99ef500a3dc42db9bfb2",
+      "work": {
+        "lcm_merges": 768,
+        "mass_ball_terms": 341
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 65536,
+      "coordinate_pulses_max": 1,
+      "total_coordinate_pulses_bound": 65536,
+      "threshold": 1056,
+      "radius": 249,
+      "conditional_interval_bound_bits": 6242,
+      "small_clock_bits": 1529,
+      "mass_ball_bits": 4712,
+      "bound_sha256": "e1c521172cb49d2ec5c5bdad7ae217002b150ac4523a71a16eaede4580f86384",
+      "work": {
+        "lcm_merges": 1055,
+        "mass_ball_terms": 249
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 65536,
+      "coordinate_pulses_max": 4,
+      "total_coordinate_pulses_bound": 262144,
+      "threshold": 1983,
+      "radius": 529,
+      "conditional_interval_bound_bits": 11706,
+      "small_clock_bits": 2834,
+      "mass_ball_bits": 8871,
+      "bound_sha256": "f5cbae7bd1d8c717947bc11206eaa7dab3f344a00a15eb11536ad6ef38afba75",
+      "work": {
+        "lcm_merges": 1982,
+        "mass_ball_terms": 529
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 65536,
+      "coordinate_pulses_max": 16,
+      "total_coordinate_pulses_bound": 1048576,
+      "threshold": 3693,
+      "radius": 1136,
+      "conditional_interval_bound_bits": 21891,
+      "small_clock_bits": 5334,
+      "mass_ball_bits": 16557,
+      "bound_sha256": "a0d9041db1efdfc0f8a9c907bd04796ee8d876c2b3a66ab1b0526c5240170cf2",
+      "work": {
+        "lcm_merges": 3692,
+        "mass_ball_terms": 1136
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1048576,
+      "coordinate_pulses_max": 1,
+      "total_coordinate_pulses_bound": 1048576,
+      "threshold": 4693,
+      "radius": 894,
+      "conditional_interval_bound_bits": 27577,
+      "small_clock_bits": 6778,
+      "mass_ball_bits": 20798,
+      "bound_sha256": "afcc6e7808ab0280e8a568d2f4a314bcc975b77a6e5994f579b7cc02c2354623",
+      "work": {
+        "lcm_merges": 4692,
+        "mass_ball_terms": 894
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1048576,
+      "coordinate_pulses_max": 4,
+      "total_coordinate_pulses_bound": 4194304,
+      "threshold": 8928,
+      "radius": 1880,
+      "conditional_interval_bound_bits": 52572,
+      "small_clock_bits": 12855,
+      "mass_ball_bits": 39716,
+      "bound_sha256": "4d308967574a073529057ea0ba6c9cf1100c44d28ed6842e6c9a4aaba4b8a4c8",
+      "work": {
+        "lcm_merges": 8927,
+        "mass_ball_terms": 1880
+      },
+      "canonical_period_computed": false
+    },
+    {
+      "width": 1048576,
+      "coordinate_pulses_max": 16,
+      "total_coordinate_pulses_bound": 16777216,
+      "threshold": 16889,
+      "radius": 3974,
+      "conditional_interval_bound_bits": 99732,
+      "small_clock_bits": 24349,
+      "mass_ball_bits": 75383,
+      "bound_sha256": "788990960b4f8b9d957c0ef7face1e2b93a6e15f2665cef081ed9ec617b6ce87",
+      "work": {
+        "lcm_merges": 16888,
+        "mass_ball_terms": 3974
+      },
+      "canonical_period_computed": false
+    }
+  ],
+  "dense_predicate_boundary": [
+    {
+      "width": 8,
+      "state_word_period": 16,
+      "dense_modular_interval_tests_per_coordinate": 1,
+      "equivalent_single_residue_occurrences": 30,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 16
+    },
+    {
+      "width": 16,
+      "state_word_period": 256,
+      "dense_modular_interval_tests_per_coordinate": 1,
+      "equivalent_single_residue_occurrences": 510,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 256
+    },
+    {
+      "width": 32,
+      "state_word_period": 65536,
+      "dense_modular_interval_tests_per_coordinate": 1,
+      "equivalent_single_residue_occurrences": 131070,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0
+    },
+    {
+      "width": 64,
+      "state_word_period": 4294967296,
+      "dense_modular_interval_tests_per_coordinate": 1,
+      "equivalent_single_residue_occurrences": 8589934590,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0
+    },
+    {
+      "width": 128,
+      "state_word_period": 18446744073709551616,
+      "dense_modular_interval_tests_per_coordinate": 1,
+      "equivalent_single_residue_occurrences": 36893488147419103230,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0
+    },
+    {
+      "width": 256,
+      "state_word_period": 340282366920938463463374607431768211456,
+      "dense_modular_interval_tests_per_coordinate": 1,
+      "equivalent_single_residue_occurrences": 680564733841876926926749214863536422910,
+      "Snaperz_trajectory_claimed": false,
+      "literal_rows_checked": 0
+    }
+  ],
+  "source_sha256": {
+    "sparse_pulse_mass_obstruction.py": "29653f4eb5cbc95466f9ee74212d59086e38ddc0019374fdff767809e2e6c26d",
+    "sparse_pulse_mass_audit.py": "c4b97dfa2c4c695bf849c34f0f357f30cf7b3a39e74e5b6a10c11e02e99aa693",
+    "test_sparse_pulse_mass_obstruction.py": "06101e8c88811455730932bcdb779cee070e1a0adf6bfe89076cd856cc197894",
+    "modular_lap_certificates.py": "d427769e62f29b9ee8428c9b5bea9039aeab61b6ab6400336fc1da3534841ec1",
+    "modular_pulse_filters.py": "c9574f86219365426b915272679db439f5adc38904e7feb4abb7de6d99da2dc3",
+    "flow_grammar_obstruction.py": "88af19571afc5743fcf491c9f2c9df776addccb6b2bc9a3f51e65a47f7dc5899",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "No small sparse-pulse description for the actual canonical family has been proved",
+    "The theorem bounds injective consecutive intervals, not all distinct rows appearing over an arbitrarily long word",
+    "A not_excluded filter result proves neither injectivity nor Snaperz gate consistency",
+    "Numerical scaling entries are conditional format bounds, not computed canonical periods",
+    "Dense modular interval predicates and unrestricted arithmetic decoders are outside the sparse-pulse theorem",
+    "No unconditional exponential growth of p_n or unrestricted counting lower bound is claimed"
+  ]
+}
