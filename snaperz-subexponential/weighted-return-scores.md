@@ -61,6 +61,20 @@ whether that family meets this sufficient certificate. It still needs
 the exact aggregate coefficients; a tabulated implementation does not
 make those aggregates cheap on an exponentially large section.
 
+If H is unrestricted, there is also a sharp cyclewise formula. Write
+S_D=sum_D t*s and B_D=sum_D b. On a foreign cycle D the minimum loss
+is S_D^2/B_D: choose its edge residuals as -S_D*b/B_D, after which the
+required increments of H sum to zero. On the root cycle every included
+edge can be made exact. Thus the full minimum is
+
+    min_H J_b = sum_(foreign cycles D) S_D^2/B_D.       (3a)
+
+For an exactly invariant score and b=t, this is precisely the elapsed
+squared-readout excess in (3). The clock test is then sharp. Formula
+(3a) is not a cheap evaluation rule: obtaining its cycle decomposition
+may itself be costly. It also explains why a clock loss alone cannot
+isolate arbitrary signed scores, whose weighted cycle means may cancel.
+
 ## 3. Why duration division is the exact contraction
 
 Replace each y by t(y) physical phases (y,0),...,(y,t(y)-1), with the
@@ -174,3 +188,61 @@ are known, but neither a uniformly feasible feature family nor a cheap
 general return-correlation compiler is supplied here. On the terminal-one
 section, q=1 simplifies the observable, while obtaining exact t remains
 part of the original hard problem. No subexponential counter follows yet.
+
+## 7. Implementation and finite verification
+
+`weighted_return_scores.py` implements exact rational verification of
+both certificates, random access to the minimizing physical clock, and
+constrained quadratic synthesis for supplied affine feature tables.
+It also minimizes clocks for fixed nearly Boolean scores. All section
+rows are read; no claim of compressed construction is made. Invalid
+permutations, nonpositive durations, out-of-range observables, floating
+point inputs, and exceeded synthesis caps cannot produce a certificate.
+
+`weighted_return_score_audit.py` constructs every return state at residual
+widths one through six, decodes it physically, and executes its complete
+excursion. Across these widths it checks 196 return edges and 91,764
+physical sweeps, including their exact terminal-one counts and the
+absence of earlier section returns. A separately executed physical root
+counter agrees with every recovered period and observable parity.
+
+The coordinate family has a constant and every indicator [y_i=a] for
+0<=a<m, with separate affine coefficients for score and clock. Its exact
+constrained optima are:
+
+| Physical width | Section states | Root return visits | Period | Terminal-one visits | Minimum J_t |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 17 | 1 | 1 | 467 | 436 | 0 |
+| 18 | 2 | 1 | 468 | 218 | 0 |
+| 19 | 5 | 2 | 936 | 364 | 0 |
+| 20 | 14 | 1 | 470 | 73 | 0 |
+| 21 | 42 | 4 | 1874 | 995 | approximately 18552.91139 |
+| 22 | 132 | 2 | 940 | 192 | 60869 |
+
+The width-21 minimum is stored as an exact rational in the artifact.
+The last two results exclude this whole affine family for the
+exact-invariant certificate at those widths. They do not exclude other
+scores, the robust route, or the same family at other widths. Successful
+positive robust controls use explicitly paid root labels and small
+rational perturbations, so they test the theorem without pretending to
+discover an efficient membership representation.
+
+The saved audit also reproduces the width-48 foreign periods in section
+6 by return-cycle traversal, charging every reduced sweep, and independently
+computes the canonical physical period. It does not execute full physical
+laps of the three foreign cycles.
+
+Reproduce the artifact and the 31 focused tests with:
+
+```sh
+python weighted_return_score_audit.py
+python -m unittest test_weighted_return_scores test_invariant_score_counter test_robust_root_isolation
+```
+
+The new tests include independent minimization of expanded physical
+clocks, the exact cycle-balance optimum (3a), signed invariant scores,
+foreign return fixed points, strict budget boundaries, randomized
+permutations, dyadic denominator bounds, and binary durations as large
+as 10^100 without phase expansion. The artifact is
+`results/weighted-return-scores.json`, with hashes of its implementation
+and verification sources.

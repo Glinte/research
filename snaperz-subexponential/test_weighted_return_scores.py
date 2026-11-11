@@ -118,6 +118,42 @@ class WeightedReturnScoresTests(unittest.TestCase):
         self.assertEqual(result['verification']['robust']['counts'], {'elapsed': 935, 'observable': 50})
         self.assertEqual(result['minimum_clock_loss'], Q(469, 100000000))
 
+    def test_unrestricted_clock_optimum_matches_cycle_balance(self):
+        rng = Random(847)
+        for trial in range(18):
+            size = rng.randrange(2, 9)
+            image = list(range(size))
+            rng.shuffle(image)
+            table = ReturnTable(image, [rng.randrange(1, 12) for _ in image], [0]*size)
+            s = [Q(rng.randrange(-3, 5), 3) for _ in image]
+            unseen, cycles = set(range(size)), []
+            while unseen:
+                i, cycle = min(unseen), []
+                while i in unseen:
+                    unseen.remove(i)
+                    cycle.append(i)
+                    i = image[i]
+                cycles.append(cycle)
+            for mode in ('exact', 'dyadic'):
+                b = (table.durations if mode == 'exact' else
+                     [1 << (t.bit_length()-1) for t in table.durations])
+                expected = sum(sum(table.durations[i]*s[i] for i in c)**2/sum(b[i] for i in c)
+                               for c in cycles if table.root not in c)
+                result = solve_linear(table, [()]*size,
+                                      [[int(i == j) for j in range(size)] for i in range(size)],
+                                      score_offset=s, normalization=mode, require_invariance=False)
+                self.assertEqual(result['minimum_clock_loss'], expected)
+
+    def test_actual_snaperz_sections_include_terminal_visit_weights(self):
+        from weighted_return_score_audit import audit_width
+        for m in (1, 4):
+            row = audit_width(m)
+            expected = row['independent_physical_counter']
+            counts = row['coordinate_feature_family']['synthesis']['verification']['exact']['counts']
+            self.assertEqual(counts['elapsed'], expected['period'])
+            self.assertEqual(counts['observable'] % 2, expected['epsilon'])
+            self.assertGreater(row['complete_construction_work']['literal_excursion_sweeps'], 400)
+
     def test_random_permutations_against_direct_root_cycles(self):
         rng, exact_passes, robust_passes = Random(819), 0, 0
         for trial in range(100):

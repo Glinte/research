@@ -1,0 +1,3671 @@
+{
+  "statement": "Weighted return losses exactly contract physical clock losses.",
+  "normalization_control": {
+    "endpoint_error_300": {
+      "exact": {
+        "normalization": "exact",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": {
+          "numerator": 90000,
+          "denominator": 467
+        },
+        "squared_readout": {
+          "elapsed": 934,
+          "observable": 3
+        },
+        "cubic_readout": {
+          "elapsed": 934,
+          "observable": 3
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": false
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": {
+            "numerator": 90000,
+            "denominator": 467
+          }
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": {
+            "numerator": 90000,
+            "denominator": 467
+          },
+          "combined_budget_certified": false,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": 0,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 160000,
+            "denominator": 467
+          },
+          "counts": {
+            "elapsed": 934,
+            "observable": 3
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 3,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "dyadic": {
+        "normalization": "dyadic",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": {
+          "numerator": 5625,
+          "denominator": 16
+        },
+        "squared_readout": {
+          "elapsed": 934,
+          "observable": 3
+        },
+        "cubic_readout": {
+          "elapsed": 934,
+          "observable": 3
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": false
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": {
+            "numerator": 5625,
+            "denominator": 16
+          }
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": false
+          },
+          "canonical_certified": false,
+          "combined_loss": {
+            "numerator": 5625,
+            "denominator": 16
+          },
+          "combined_budget_certified": false,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 625,
+          "counts": null
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 3,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "unit": {
+        "normalization": "unit",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": 90000,
+        "squared_readout": {
+          "elapsed": 934,
+          "observable": 3
+        },
+        "cubic_readout": {
+          "elapsed": 934,
+          "observable": 3
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": false
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": 90000
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": false
+          },
+          "canonical_certified": false,
+          "combined_loss": 90000,
+          "combined_budget_certified": false,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": null,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 160000,
+          "counts": null
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 3,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      }
+    },
+    "dyadic_endpoint_error_200": {
+      "normalization": "dyadic",
+      "booleanity": 0,
+      "invariance": 0,
+      "root_value": 1,
+      "clock_loss": {
+        "numerator": 625,
+        "denominator": 4
+      },
+      "squared_readout": {
+        "elapsed": 934,
+        "observable": 3
+      },
+      "cubic_readout": {
+        "elapsed": 934,
+        "observable": 3
+      },
+      "exact": {
+        "checks": {
+          "invariance": true,
+          "root_normalization": true,
+          "clock_budget": false
+        },
+        "certified": false,
+        "counts": null,
+        "readout_excess_bound": {
+          "numerator": 625,
+          "denominator": 4
+        }
+      },
+      "robust": {
+        "checks": {
+          "booleanity": true,
+          "invariance": true,
+          "root_acceptance": true,
+          "clock_isolation": true
+        },
+        "canonical_certified": true,
+        "combined_loss": {
+          "numerator": 625,
+          "denominator": 4
+        },
+        "combined_budget_certified": false,
+        "threshold_count_error_bound": 0,
+        "count_error_bound": 0,
+        "minimum_foreign_cycle_length": 467,
+        "clock_budget": {
+          "numerator": 4203,
+          "denominator": 16
+        },
+        "accepted_foreign_mass_bound": {
+          "numerator": 2500,
+          "denominator": 9
+        },
+        "counts": {
+          "elapsed": 934,
+          "observable": 3
+        }
+      },
+      "foreign_physical_duration_lower_bound": 467,
+      "work": {
+        "section_rows": 3,
+        "physical_phases_expanded": 0,
+        "maximum_duration_bits": 9,
+        "input_table_construction_included": false
+      }
+    }
+  },
+  "Snaperz_sections": [
+    {
+      "residual_width": 1,
+      "physical_width": 17,
+      "section_states": 1,
+      "complete_construction_work": {
+        "return_table": {
+          "ordinary_power_table": {
+            "states": 1,
+            "cycles": 1,
+            "sweep_evaluations": 1,
+            "gate_evaluations": 0
+          },
+          "tail_power_table": {
+            "states": 1,
+            "cycles": 1,
+            "sweep_evaluations": 1,
+            "gate_evaluations": 0
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 0,
+            "gate_evaluations": 0,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 2
+        },
+        "decode": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "literal_excursion_sweeps": 467,
+        "literal_excursion_gates": 7472,
+        "physical_state_stream_sha256": "a26ce5e36921947d38a0ad47c70aec2519e66248423a136c5dc74e994e20c8d6"
+      },
+      "paid_score_and_clock_construction": {
+        "root_return_edges_followed": 1,
+        "root_elapsed": 467,
+        "root_observable": 436
+      },
+      "paid_exact_control": {
+        "normalization": "exact",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": 0,
+        "squared_readout": {
+          "elapsed": 467,
+          "observable": 436
+        },
+        "cubic_readout": {
+          "elapsed": 467,
+          "observable": 436
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": true
+          },
+          "certified": true,
+          "counts": {
+            "elapsed": 467,
+            "observable": 436
+          },
+          "readout_excess_bound": 0
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": 0,
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": 0,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 0,
+          "counts": {
+            "elapsed": 467,
+            "observable": 436
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 1,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "paid_perturbed_robust_control": {
+        "normalization": "dyadic",
+        "booleanity": {
+          "numerator": 21808890660001,
+          "denominator": 1018475630000000000000000
+        },
+        "invariance": 0,
+        "root_value": {
+          "numerator": 4669999,
+          "denominator": 4670000
+        },
+        "clock_loss": 0,
+        "squared_readout": {
+          "elapsed": {
+            "numerator": 21808890660001,
+            "denominator": 46700000000
+          },
+          "observable": {
+            "numerator": 2377169081940109,
+            "denominator": 5452225000000
+          }
+        },
+        "cubic_readout": {
+          "elapsed": {
+            "numerator": 50923781499992995001,
+            "denominator": 109044500000000000
+          },
+          "observable": {
+            "numerator": 5550692183499236455109,
+            "denominator": 12730945375000000000
+          }
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": false,
+            "clock_budget": true
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": null
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": {
+            "numerator": 21855590660001,
+            "denominator": 1018475630000000000000000
+          },
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": {
+            "numerator": 152662234620007,
+            "denominator": 1145785083750000000000000
+          },
+          "count_error_bound": {
+            "numerator": 152662234620007,
+            "denominator": 1145785083750000000000000
+          },
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 0,
+          "counts": {
+            "elapsed": 467,
+            "observable": 436
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 1,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 467,
+        "epsilon": 0,
+        "pulses": 451,
+        "length": 17,
+        "sweep_evaluations": 467,
+        "elapsed_seconds": 0.0003379940171726048
+      },
+      "coordinate_feature_family": {
+        "definition": "constant and [x_i=a], all i, 0<=a<m; separate score/clock coefficients",
+        "feature_evaluations": 2,
+        "features_per_family": 2,
+        "synthesis": {
+          "status": "certified",
+          "minimum_clock_loss": 0,
+          "feasible_affine_dimension": 3,
+          "score_parameters": [
+            1,
+            0
+          ],
+          "clock_parameters": [
+            0,
+            0
+          ],
+          "scores": [
+            1
+          ],
+          "potentials": [
+            0
+          ],
+          "verification": {
+            "normalization": "exact",
+            "booleanity": 0,
+            "invariance": 0,
+            "root_value": 1,
+            "clock_loss": 0,
+            "squared_readout": {
+              "elapsed": 467,
+              "observable": 436
+            },
+            "cubic_readout": {
+              "elapsed": 467,
+              "observable": 436
+            },
+            "exact": {
+              "checks": {
+                "invariance": true,
+                "root_normalization": true,
+                "clock_budget": true
+              },
+              "certified": true,
+              "counts": {
+                "elapsed": 467,
+                "observable": 436
+              },
+              "readout_excess_bound": 0
+            },
+            "robust": {
+              "checks": {
+                "booleanity": true,
+                "invariance": true,
+                "root_acceptance": true,
+                "clock_isolation": true
+              },
+              "canonical_certified": true,
+              "combined_loss": 0,
+              "combined_budget_certified": true,
+              "threshold_count_error_bound": 0,
+              "count_error_bound": 0,
+              "minimum_foreign_cycle_length": 467,
+              "clock_budget": {
+                "numerator": 4203,
+                "denominator": 16
+              },
+              "accepted_foreign_mass_bound": 0,
+              "counts": {
+                "elapsed": 467,
+                "observable": 436
+              }
+            },
+            "foreign_physical_duration_lower_bound": 467,
+            "work": {
+              "section_rows": 1,
+              "physical_phases_expanded": 0,
+              "maximum_duration_bits": 9,
+              "input_table_construction_included": false
+            }
+          },
+          "work": {
+            "elimination_entry_updates": 5,
+            "elimination_update_cap": 2000000,
+            "section_rows_compiled": 1,
+            "feature_entries_read": 4,
+            "physical_phases_expanded": 0
+          }
+        }
+      }
+    },
+    {
+      "residual_width": 2,
+      "physical_width": 18,
+      "section_states": 2,
+      "complete_construction_work": {
+        "return_table": {
+          "ordinary_power_table": {
+            "states": 2,
+            "cycles": 1,
+            "sweep_evaluations": 2,
+            "gate_evaluations": 2
+          },
+          "tail_power_table": {
+            "states": 2,
+            "cycles": 2,
+            "sweep_evaluations": 2,
+            "gate_evaluations": 0
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 2,
+            "gate_evaluations": 2,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 4
+        },
+        "decode": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 0,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 0
+        },
+        "literal_excursion_sweeps": 935,
+        "literal_excursion_gates": 15895,
+        "physical_state_stream_sha256": "2919d79f3794b69bd64d6bd2c7fa31a018621e3385fde763f05be23f06ec96ef"
+      },
+      "paid_score_and_clock_construction": {
+        "root_return_edges_followed": 1,
+        "root_elapsed": 468,
+        "root_observable": 218
+      },
+      "paid_exact_control": {
+        "normalization": "exact",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": 0,
+        "squared_readout": {
+          "elapsed": 468,
+          "observable": 218
+        },
+        "cubic_readout": {
+          "elapsed": 468,
+          "observable": 218
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": true
+          },
+          "certified": true,
+          "counts": {
+            "elapsed": 468,
+            "observable": 218
+          },
+          "readout_excess_bound": 0
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": 0,
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": 0,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 0,
+          "counts": {
+            "elapsed": 468,
+            "observable": 218
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 2,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "paid_perturbed_robust_control": {
+        "normalization": "dyadic",
+        "booleanity": {
+          "numerator": 87422518700001,
+          "denominator": 8174003750000000000000000
+        },
+        "invariance": 0,
+        "root_value": {
+          "numerator": 9350001,
+          "denominator": 9350000
+        },
+        "clock_loss": {
+          "numerator": 218089,
+          "denominator": 22380160000000000
+        },
+        "squared_readout": {
+          "elapsed": {
+            "numerator": 43758009360001,
+            "denominator": 93500000000
+          },
+          "observable": {
+            "numerator": 19058109076600467,
+            "denominator": 87422500000000
+          }
+        },
+        "cubic_readout": {
+          "elapsed": {
+            "numerator": 191271687749999985974999,
+            "denominator": 408700187500000000000
+          },
+          "observable": {
+            "numerator": 89096640875000434775031,
+            "denominator": 408700187500000000000
+          }
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": false,
+            "clock_budget": true
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": null
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": {
+            "numerator": 653006321521,
+            "denominator": 31929702148437500000000
+          },
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": {
+            "numerator": 67995292322223,
+            "denominator": 1021750468750000000000000
+          },
+          "count_error_bound": {
+            "numerator": 67995292322223,
+            "denominator": 1021750468750000000000000
+          },
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 218089,
+            "denominator": 12588840000000000
+          },
+          "counts": {
+            "elapsed": 468,
+            "observable": 218
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 2,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 468,
+        "epsilon": 0,
+        "pulses": 451,
+        "length": 18,
+        "sweep_evaluations": 702,
+        "elapsed_seconds": 0.0005380399816203862
+      },
+      "coordinate_feature_family": {
+        "definition": "constant and [x_i=a], all i, 0<=a<m; separate score/clock coefficients",
+        "feature_evaluations": 10,
+        "features_per_family": 5,
+        "synthesis": {
+          "status": "certified",
+          "minimum_clock_loss": 0,
+          "feasible_affine_dimension": 9,
+          "score_parameters": [
+            1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "clock_parameters": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0,
+            1
+          ],
+          "potentials": [
+            0,
+            0
+          ],
+          "verification": {
+            "normalization": "exact",
+            "booleanity": 0,
+            "invariance": 0,
+            "root_value": 1,
+            "clock_loss": 0,
+            "squared_readout": {
+              "elapsed": 468,
+              "observable": 218
+            },
+            "cubic_readout": {
+              "elapsed": 468,
+              "observable": 218
+            },
+            "exact": {
+              "checks": {
+                "invariance": true,
+                "root_normalization": true,
+                "clock_budget": true
+              },
+              "certified": true,
+              "counts": {
+                "elapsed": 468,
+                "observable": 218
+              },
+              "readout_excess_bound": 0
+            },
+            "robust": {
+              "checks": {
+                "booleanity": true,
+                "invariance": true,
+                "root_acceptance": true,
+                "clock_isolation": true
+              },
+              "canonical_certified": true,
+              "combined_loss": 0,
+              "combined_budget_certified": true,
+              "threshold_count_error_bound": 0,
+              "count_error_bound": 0,
+              "minimum_foreign_cycle_length": 467,
+              "clock_budget": {
+                "numerator": 4203,
+                "denominator": 16
+              },
+              "accepted_foreign_mass_bound": 0,
+              "counts": {
+                "elapsed": 468,
+                "observable": 218
+              }
+            },
+            "foreign_physical_duration_lower_bound": 467,
+            "work": {
+              "section_rows": 2,
+              "physical_phases_expanded": 0,
+              "maximum_duration_bits": 9,
+              "input_table_construction_included": false
+            }
+          },
+          "work": {
+            "elimination_entry_updates": 52,
+            "elimination_update_cap": 2000000,
+            "section_rows_compiled": 2,
+            "feature_entries_read": 20,
+            "physical_phases_expanded": 0
+          }
+        }
+      }
+    },
+    {
+      "residual_width": 3,
+      "physical_width": 19,
+      "section_states": 5,
+      "complete_construction_work": {
+        "return_table": {
+          "ordinary_power_table": {
+            "states": 5,
+            "cycles": 1,
+            "sweep_evaluations": 5,
+            "gate_evaluations": 10
+          },
+          "tail_power_table": {
+            "states": 5,
+            "cycles": 4,
+            "sweep_evaluations": 5,
+            "gate_evaluations": 5
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 8,
+            "gate_evaluations": 16,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 10
+        },
+        "decode": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 75,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 75
+        },
+        "literal_excursion_sweeps": 2339,
+        "literal_excursion_gates": 42102,
+        "physical_state_stream_sha256": "ca1653b05dc6e5c24dd078604a5433801f8eddede87926d1bb702182d2394622"
+      },
+      "paid_score_and_clock_construction": {
+        "root_return_edges_followed": 2,
+        "root_elapsed": 936,
+        "root_observable": 364
+      },
+      "paid_exact_control": {
+        "normalization": "exact",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": 0,
+        "squared_readout": {
+          "elapsed": 936,
+          "observable": 364
+        },
+        "cubic_readout": {
+          "elapsed": 936,
+          "observable": 364
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": true
+          },
+          "certified": true,
+          "counts": {
+            "elapsed": 936,
+            "observable": 364
+          },
+          "readout_excess_bound": 0
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": 0,
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": 0,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 0,
+          "counts": {
+            "elapsed": 936,
+            "observable": 364
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 5,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "paid_perturbed_robust_control": {
+        "normalization": "dyadic",
+        "booleanity": {
+          "numerator": 547092109300001,
+          "denominator": 127964842190000000000000000
+        },
+        "invariance": {
+          "numerator": 1,
+          "denominator": 68386512500000
+        },
+        "root_value": {
+          "numerator": 23389999,
+          "denominator": 23390000
+        },
+        "clock_loss": {
+          "numerator": 437113,
+          "denominator": 70027788800000000
+        },
+        "squared_readout": {
+          "elapsed": {
+            "numerator": 218930399960001,
+            "denominator": 233900000000
+          },
+          "observable": {
+            "numerator": 39828304880000187,
+            "denominator": 109418420000000
+          }
+        },
+        "cubic_readout": {
+          "elapsed": {
+            "numerator": 5988754614492016384695469,
+            "denominator": 6398242109500000000000
+          },
+          "observable": {
+            "numerator": 2328960127858007262595223,
+            "denominator": 6398242109500000000000
+          }
+        },
+        "exact": {
+          "checks": {
+            "invariance": false,
+            "root_normalization": false,
+            "clock_budget": true
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": null
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": {
+            "numerator": 1347952917893751,
+            "denominator": 127964842190000000000000000
+          },
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": {
+            "numerator": 3829644765100007,
+            "denominator": 143960447463750000000000000
+          },
+          "count_error_bound": {
+            "numerator": 3829644765100007,
+            "denominator": 143960447463750000000000000
+          },
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 437113,
+            "denominator": 39390631200000000
+          },
+          "counts": {
+            "elapsed": 936,
+            "observable": 364
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 5,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 936,
+        "epsilon": 0,
+        "pulses": 918,
+        "length": 19,
+        "sweep_evaluations": 1404,
+        "elapsed_seconds": 0.0011523320281412452
+      },
+      "coordinate_feature_family": {
+        "definition": "constant and [x_i=a], all i, 0<=a<m; separate score/clock coefficients",
+        "feature_evaluations": 50,
+        "features_per_family": 10,
+        "synthesis": {
+          "status": "certified",
+          "minimum_clock_loss": 0,
+          "feasible_affine_dimension": 17,
+          "score_parameters": [
+            2,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clock_parameters": [
+            0,
+            0,
+            -467,
+            -467,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "potentials": [
+            -467,
+            -467,
+            -467,
+            -467,
+            0
+          ],
+          "verification": {
+            "normalization": "exact",
+            "booleanity": 0,
+            "invariance": 0,
+            "root_value": 1,
+            "clock_loss": 0,
+            "squared_readout": {
+              "elapsed": 936,
+              "observable": 364
+            },
+            "cubic_readout": {
+              "elapsed": 936,
+              "observable": 364
+            },
+            "exact": {
+              "checks": {
+                "invariance": true,
+                "root_normalization": true,
+                "clock_budget": true
+              },
+              "certified": true,
+              "counts": {
+                "elapsed": 936,
+                "observable": 364
+              },
+              "readout_excess_bound": 0
+            },
+            "robust": {
+              "checks": {
+                "booleanity": true,
+                "invariance": true,
+                "root_acceptance": true,
+                "clock_isolation": true
+              },
+              "canonical_certified": true,
+              "combined_loss": 0,
+              "combined_budget_certified": true,
+              "threshold_count_error_bound": 0,
+              "count_error_bound": 0,
+              "minimum_foreign_cycle_length": 467,
+              "clock_budget": {
+                "numerator": 4203,
+                "denominator": 16
+              },
+              "accepted_foreign_mass_bound": 0,
+              "counts": {
+                "elapsed": 936,
+                "observable": 364
+              }
+            },
+            "foreign_physical_duration_lower_bound": 467,
+            "work": {
+              "section_rows": 5,
+              "physical_phases_expanded": 0,
+              "maximum_duration_bits": 9,
+              "input_table_construction_included": false
+            }
+          },
+          "work": {
+            "elimination_entry_updates": 558,
+            "elimination_update_cap": 2000000,
+            "section_rows_compiled": 5,
+            "feature_entries_read": 100,
+            "physical_phases_expanded": 0
+          }
+        }
+      }
+    },
+    {
+      "residual_width": 4,
+      "physical_width": 20,
+      "section_states": 14,
+      "complete_construction_work": {
+        "return_table": {
+          "ordinary_power_table": {
+            "states": 14,
+            "cycles": 3,
+            "sweep_evaluations": 14,
+            "gate_evaluations": 42
+          },
+          "tail_power_table": {
+            "states": 14,
+            "cycles": 8,
+            "sweep_evaluations": 14,
+            "gate_evaluations": 28
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 27,
+            "gate_evaluations": 81,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 28
+        },
+        "decode": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 420,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 210
+        },
+        "literal_excursion_sweeps": 6552,
+        "literal_excursion_gates": 124488,
+        "physical_state_stream_sha256": "7fd1bafd8dfe89c7d0f217b1a810fc2f768b60c80c8d0659dc8b070094d4f4b3"
+      },
+      "paid_score_and_clock_construction": {
+        "root_return_edges_followed": 1,
+        "root_elapsed": 470,
+        "root_observable": 73
+      },
+      "paid_exact_control": {
+        "normalization": "exact",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": 0,
+        "squared_readout": {
+          "elapsed": 470,
+          "observable": 73
+        },
+        "cubic_readout": {
+          "elapsed": 470,
+          "observable": 73
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": true
+          },
+          "certified": true,
+          "counts": {
+            "elapsed": 470,
+            "observable": 73
+          },
+          "readout_excess_bound": 0
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": 0,
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": 0,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 0,
+          "counts": {
+            "elapsed": 470,
+            "observable": 73
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 14,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "paid_perturbed_robust_control": {
+        "normalization": "dyadic",
+        "booleanity": {
+          "numerator": 330220801443077,
+          "denominator": 216360668160000000000000000
+        },
+        "invariance": {
+          "numerator": 1,
+          "denominator": 268304400000000
+        },
+        "root_value": {
+          "numerator": 65520001,
+          "denominator": 65520000
+        },
+        "clock_loss": {
+          "numerator": 355681,
+          "denominator": 137371852800000000
+        },
+        "squared_readout": {
+          "elapsed": {
+            "numerator": 23688000723077,
+            "denominator": 50400000000
+          },
+          "observable": {
+            "numerator": 313379548765922339,
+            "denominator": 4292870400000000
+          }
+        },
+        "cubic_readout": {
+          "elapsed": {
+            "numerator": 33049092061440275773679999,
+            "denominator": 70317217152000000000000
+          },
+          "observable": {
+            "numerator": 10266313704192215528040361,
+            "denominator": 140634434304000000000000
+          }
+        },
+        "exact": {
+          "checks": {
+            "invariance": false,
+            "root_normalization": false,
+            "clock_budget": true
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": null
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": {
+            "numerator": 891275176443077,
+            "denominator": 216360668160000000000000000
+          },
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": {
+            "numerator": 330220801443077,
+            "denominator": 34772250240000000000000000
+          },
+          "count_error_bound": {
+            "numerator": 330220801443077,
+            "denominator": 34772250240000000000000000
+          },
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 355681,
+            "denominator": 77271667200000000
+          },
+          "counts": {
+            "elapsed": 470,
+            "observable": 73
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 14,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 470,
+        "epsilon": 1,
+        "pulses": 921,
+        "length": 20,
+        "sweep_evaluations": 705,
+        "elapsed_seconds": 0.0006030910008121282
+      },
+      "coordinate_feature_family": {
+        "definition": "constant and [x_i=a], all i, 0<=a<m; separate score/clock coefficients",
+        "feature_evaluations": 238,
+        "features_per_family": 17,
+        "synthesis": {
+          "status": "certified",
+          "minimum_clock_loss": 0,
+          "feasible_affine_dimension": 28,
+          "score_parameters": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clock_parameters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "potentials": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "verification": {
+            "normalization": "exact",
+            "booleanity": 0,
+            "invariance": 0,
+            "root_value": 1,
+            "clock_loss": 0,
+            "squared_readout": {
+              "elapsed": 470,
+              "observable": 73
+            },
+            "cubic_readout": {
+              "elapsed": 470,
+              "observable": 73
+            },
+            "exact": {
+              "checks": {
+                "invariance": true,
+                "root_normalization": true,
+                "clock_budget": true
+              },
+              "certified": true,
+              "counts": {
+                "elapsed": 470,
+                "observable": 73
+              },
+              "readout_excess_bound": 0
+            },
+            "robust": {
+              "checks": {
+                "booleanity": true,
+                "invariance": true,
+                "root_acceptance": true,
+                "clock_isolation": true
+              },
+              "canonical_certified": true,
+              "combined_loss": 0,
+              "combined_budget_certified": true,
+              "threshold_count_error_bound": 0,
+              "count_error_bound": 0,
+              "minimum_foreign_cycle_length": 467,
+              "clock_budget": {
+                "numerator": 4203,
+                "denominator": 16
+              },
+              "accepted_foreign_mass_bound": 0,
+              "counts": {
+                "elapsed": 470,
+                "observable": 73
+              }
+            },
+            "foreign_physical_duration_lower_bound": 467,
+            "work": {
+              "section_rows": 14,
+              "physical_phases_expanded": 0,
+              "maximum_duration_bits": 9,
+              "input_table_construction_included": false
+            }
+          },
+          "work": {
+            "elimination_entry_updates": 3781,
+            "elimination_update_cap": 2000000,
+            "section_rows_compiled": 14,
+            "feature_entries_read": 476,
+            "physical_phases_expanded": 0
+          }
+        }
+      }
+    },
+    {
+      "residual_width": 5,
+      "physical_width": 21,
+      "section_states": 42,
+      "complete_construction_work": {
+        "return_table": {
+          "ordinary_power_table": {
+            "states": 42,
+            "cycles": 6,
+            "sweep_evaluations": 42,
+            "gate_evaluations": 168
+          },
+          "tail_power_table": {
+            "states": 42,
+            "cycles": 18,
+            "sweep_evaluations": 42,
+            "gate_evaluations": 126
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 89,
+            "gate_evaluations": 356,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 84
+        },
+        "decode": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 1890,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 630
+        },
+        "literal_excursion_sweeps": 19662,
+        "literal_excursion_gates": 393240,
+        "physical_state_stream_sha256": "4a9d7285b61931f1037c2f5f011ab30c0292658cde31865c4aef7d146af71232"
+      },
+      "paid_score_and_clock_construction": {
+        "root_return_edges_followed": 4,
+        "root_elapsed": 1874,
+        "root_observable": 995
+      },
+      "paid_exact_control": {
+        "normalization": "exact",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": 0,
+        "squared_readout": {
+          "elapsed": 1874,
+          "observable": 995
+        },
+        "cubic_readout": {
+          "elapsed": 1874,
+          "observable": 995
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": true
+          },
+          "certified": true,
+          "counts": {
+            "elapsed": 1874,
+            "observable": 995
+          },
+          "readout_excess_bound": 0
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": 0,
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": 0,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 0,
+          "counts": {
+            "elapsed": 1874,
+            "observable": 995
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 42,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "paid_perturbed_robust_control": {
+        "normalization": "dyadic",
+        "booleanity": {
+          "numerator": 38659424400040001,
+          "denominator": 76012160255280000000000000000
+        },
+        "invariance": {
+          "numerator": 1,
+          "denominator": 604053506250000
+        },
+        "root_value": {
+          "numerator": 196620001,
+          "denominator": 196620000
+        },
+        "clock_loss": {
+          "numerator": 2994277,
+          "denominator": 3298937548800000000
+        },
+        "squared_readout": {
+          "elapsed": {
+            "numerator": 3684658800040001,
+            "denominator": 1966200000000
+          },
+          "observable": {
+            "numerator": 1602755303266385273,
+            "denominator": 1610809350000000
+          }
+        },
+        "cubic_readout": {
+          "elapsed": {
+            "numerator": 3561169707959870346758009999,
+            "denominator": 1900304006382000000000000
+          },
+          "observable": {
+            "numerator": 945401243175045336367664923,
+            "denominator": 950152003191000000000000
+          }
+        },
+        "exact": {
+          "checks": {
+            "invariance": false,
+            "root_normalization": false,
+            "clock_budget": true
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": null
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": {
+            "numerator": 107779580182071251,
+            "denominator": 76012160255280000000000000000
+          },
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": {
+            "numerator": 270615970800280007,
+            "denominator": 85513680287190000000000000000
+          },
+          "count_error_bound": {
+            "numerator": 270615970800280007,
+            "denominator": 85513680287190000000000000000
+          },
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 2994277,
+            "denominator": 1855652371200000000
+          },
+          "counts": {
+            "elapsed": 1874,
+            "observable": 995
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 42,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 1874,
+        "epsilon": 1,
+        "pulses": 3728,
+        "length": 21,
+        "sweep_evaluations": 2811,
+        "elapsed_seconds": 0.002485664008418098
+      },
+      "coordinate_feature_family": {
+        "definition": "constant and [x_i=a], all i, 0<=a<m; separate score/clock coefficients",
+        "feature_evaluations": 1092,
+        "features_per_family": 26,
+        "synthesis": {
+          "status": "certificate_infeasible_in_family",
+          "minimum_clock_loss": {
+            "numerator": 50815510636790303389444064725922795047844423767050374527184,
+            "denominator": 2738950753789535624315905640020166094037916191215839699
+          },
+          "feasible_affine_dimension": 38,
+          "score_parameters": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clock_parameters": [
+            0,
+            0,
+            {
+              "numerator": -1344920467993849311259902870737891040185697703040660766349,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1408326436229919583420544115136005016155593687948767987621,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1438730740324172268572263053183019727395115970948043503739,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1579539793754225827576316963676108047768499758876947857937,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": 363638736431527973839529966763911313517034607493016117811,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": 286201541285667978044260491023451801166607293976460076899,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": 118957206035444540969036279366405646498134988496117531263,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": 429469202405664148543904903612384787787025449235879744727,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            0,
+            {
+              "numerator": 169175577896970987032413058917806896300788789431089715972,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": 16064652307152042174391098337243603027451778307468268526,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            0,
+            0,
+            0,
+            {
+              "numerator": 18816835023701788836631170920506021006304234093703025704,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -139274445771040243835452682648309734626324302441542757724,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "potentials": [
+            {
+              "numerator": -1181928720172069534876703964025505370617962933198275178648,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1042654274401029291041251281377195635991638630756732420924,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1039902091684479544379011208793933218012786174970497663746,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1197993372479221577051095062362748973645414711505743447174,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1039902091684479544379011208793933218012786174970497663746,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1196062129832474027093906215101988232013098227554996276838,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1056787684061433783258453532453678497386773925113453519114,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1191081774627550939279844322113735769653806702143371940856,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1349173055422292971951928175682551525286435238678617724284,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1207146426934702981454235420450979372681258480450840209382,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -727458852667512386846953737287193335091579230279988279946,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -885550133462254419519037590856009090724207766815234063374,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -14924911495886971723813147421487400480761292227179825888,
+              "denominator": 46422894132026027530778061695257052441320613410437961
+            },
+            {
+              "numerator": -1156928055073176535390858640899578122878604679515868024673,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1167897493262279811242075732683159834237431604589826359008,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1028623047491239567406623050034850099611107302148283601284,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1025870864774689820744382977451587681632254846362048844106,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1183962145569431853416466831020403437264883382897294627534,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1025870864774689820744382977451587681632254846362048844106,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1092223762818320862179323247843056053314521906982760952474,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -952949317047280618343870565194746318688197604541218194750,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1087243407613397774365261354854803590955230381571136616492,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1245334688408139807037345208423619346587858918106382399920,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1103308059920549816539652453192047193982682159878604885018,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1101376817273802266582463605931286452350365675927857714682,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1259468098068544299254547459500102207982994212463103498110,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1254487742863621211440485566511849745623702687051479162128,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -790864820903582659007594981685307311061475215188095501218,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1045190871766713551535772710149611252203616876465480427680,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -905916425995673307700320027501301517577292574023937669956,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1040210516561790463721710817161358789844325351053856091698,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1198301797356532496393794670730174545476953887589101875126,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1056275168868942505896101915498602392871777129361324360224,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -964536786117831514658958332321255008921415653446790685164,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1122628066912573547331042185890070764554044189982036468592,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1117647711707650459516980292901818302194752664570412132610,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1131781121368054951734182543978301163589887958927133230800,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1027908644402025077867742767073883816944372127859138998450,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1185999925196767110539826620642699572577000664394384781878,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1181019569991844022725764727654447110217709138982760445896,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": -1105345839547885073663012242814343329294799441375695039362,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            {
+              "numerator": 551631149352200749708574196602224230824127631017808859487,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            }
+          ],
+          "verification": {
+            "normalization": "exact",
+            "booleanity": 0,
+            "invariance": 0,
+            "root_value": 1,
+            "clock_loss": {
+              "numerator": 50815510636790303389444064725922795047844423767050374527184,
+              "denominator": 2738950753789535624315905640020166094037916191215839699
+            },
+            "squared_readout": {
+              "elapsed": 19662,
+              "observable": 6552
+            },
+            "cubic_readout": {
+              "elapsed": 19662,
+              "observable": 6552
+            },
+            "exact": {
+              "checks": {
+                "invariance": true,
+                "root_normalization": true,
+                "clock_budget": false
+              },
+              "certified": false,
+              "counts": null,
+              "readout_excess_bound": {
+                "numerator": 50815510636790303389444064725922795047844423767050374527184,
+                "denominator": 2738950753789535624315905640020166094037916191215839699
+              }
+            },
+            "robust": {
+              "checks": {
+                "booleanity": true,
+                "invariance": true,
+                "root_acceptance": true,
+                "clock_isolation": false
+              },
+              "canonical_certified": false,
+              "combined_loss": {
+                "numerator": 50815510636790303389444064725922795047844423767050374527184,
+                "denominator": 2738950753789535624315905640020166094037916191215839699
+              },
+              "combined_budget_certified": false,
+              "threshold_count_error_bound": 0,
+              "count_error_bound": null,
+              "minimum_foreign_cycle_length": 467,
+              "clock_budget": {
+                "numerator": 4203,
+                "denominator": 16
+              },
+              "accepted_foreign_mass_bound": {
+                "numerator": 813048170188644854231105035614764720765510780272805992434944,
+                "denominator": 24650556784105820618843150760181494846341245720942557291
+              },
+              "counts": null
+            },
+            "foreign_physical_duration_lower_bound": 467,
+            "work": {
+              "section_rows": 42,
+              "physical_phases_expanded": 0,
+              "maximum_duration_bits": 9,
+              "input_table_construction_included": false
+            }
+          },
+          "work": {
+            "elimination_entry_updates": 18958,
+            "elimination_update_cap": 2000000,
+            "section_rows_compiled": 42,
+            "feature_entries_read": 2184,
+            "physical_phases_expanded": 0
+          }
+        }
+      }
+    },
+    {
+      "residual_width": 6,
+      "physical_width": 22,
+      "section_states": 132,
+      "complete_construction_work": {
+        "return_table": {
+          "ordinary_power_table": {
+            "states": 132,
+            "cycles": 14,
+            "sweep_evaluations": 132,
+            "gate_evaluations": 660
+          },
+          "tail_power_table": {
+            "states": 132,
+            "cycles": 42,
+            "sweep_evaluations": 132,
+            "gate_evaluations": 528
+          },
+          "exchange": {
+            "family_steps": 0,
+            "full_sweeps": 0,
+            "tail_sweeps": 0,
+            "injection_sweeps": 296,
+            "gate_evaluations": 1480,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "power_lookups": 264
+        },
+        "decode": {
+          "family_steps": 0,
+          "full_sweeps": 0,
+          "tail_sweeps": 0,
+          "injection_sweeps": 0,
+          "gate_evaluations": 7920,
+          "midpoint_physical_sweeps": 0,
+          "decoding_inverse_sweeps": 1980
+        },
+        "literal_excursion_sweeps": 61809,
+        "literal_excursion_gates": 1297989,
+        "physical_state_stream_sha256": "4095c9dc4a816c2f0cc8700b09a049606e01ba1f60bdef9c60740a2453fd85f6"
+      },
+      "paid_score_and_clock_construction": {
+        "root_return_edges_followed": 2,
+        "root_elapsed": 940,
+        "root_observable": 192
+      },
+      "paid_exact_control": {
+        "normalization": "exact",
+        "booleanity": 0,
+        "invariance": 0,
+        "root_value": 1,
+        "clock_loss": 0,
+        "squared_readout": {
+          "elapsed": 940,
+          "observable": 192
+        },
+        "cubic_readout": {
+          "elapsed": 940,
+          "observable": 192
+        },
+        "exact": {
+          "checks": {
+            "invariance": true,
+            "root_normalization": true,
+            "clock_budget": true
+          },
+          "certified": true,
+          "counts": {
+            "elapsed": 940,
+            "observable": 192
+          },
+          "readout_excess_bound": 0
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": 0,
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": 0,
+          "count_error_bound": 0,
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": 0,
+          "counts": {
+            "elapsed": 940,
+            "observable": 192
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 132,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "paid_perturbed_robust_control": {
+        "normalization": "dyadic",
+        "booleanity": {
+          "numerator": 127345082700046667,
+          "denominator": 787107221660430000000000000000
+        },
+        "invariance": {
+          "numerator": 1,
+          "denominator": 1989766917187500
+        },
+        "root_value": {
+          "numerator": 618090001,
+          "denominator": 618090000
+        },
+        "clock_loss": {
+          "numerator": 3191051,
+          "denominator": 10866780390400000000
+        },
+        "squared_readout": {
+          "elapsed": {
+            "numerator": 1936682000026667,
+            "denominator": 2060300000000
+          },
+          "observable": {
+            "numerator": 12225127939200003277,
+            "denominator": 63672541350000000
+          }
+        },
+        "cubic_readout": {
+          "elapsed": {
+            "numerator": 110982118254120685562273414999,
+            "denominator": 118066083249064500000000000
+          },
+          "observable": {
+            "numerator": 708396499494387558540891461,
+            "denominator": 3689565101533265625000000
+          }
+        },
+        "exact": {
+          "checks": {
+            "invariance": false,
+            "root_normalization": false,
+            "clock_budget": true
+          },
+          "certified": false,
+          "counts": null,
+          "readout_excess_bound": null
+        },
+        "robust": {
+          "checks": {
+            "booleanity": true,
+            "invariance": true,
+            "root_acceptance": true,
+            "clock_isolation": true
+          },
+          "canonical_certified": true,
+          "combined_loss": {
+            "numerator": 89719568214171823,
+            "denominator": 196776805415107500000000000000
+          },
+          "combined_budget_certified": true,
+          "threshold_count_error_bound": {
+            "numerator": 891415578900326669,
+            "denominator": 885495624367983750000000000000
+          },
+          "count_error_bound": {
+            "numerator": 891415578900326669,
+            "denominator": 885495624367983750000000000000
+          },
+          "minimum_foreign_cycle_length": 467,
+          "clock_budget": {
+            "numerator": 4203,
+            "denominator": 16
+          },
+          "accepted_foreign_mass_bound": {
+            "numerator": 3191051,
+            "denominator": 6112563969600000000
+          },
+          "counts": {
+            "elapsed": 940,
+            "observable": 192
+          }
+        },
+        "foreign_physical_duration_lower_bound": 467,
+        "work": {
+          "section_rows": 132,
+          "physical_phases_expanded": 0,
+          "maximum_duration_bits": 9,
+          "input_table_construction_included": false
+        }
+      },
+      "independent_physical_counter": {
+        "status": "verified",
+        "period": 940,
+        "epsilon": 0,
+        "pulses": 919,
+        "length": 22,
+        "sweep_evaluations": 1410,
+        "elapsed_seconds": 0.0013059600023552775
+      },
+      "coordinate_feature_family": {
+        "definition": "constant and [x_i=a], all i, 0<=a<m; separate score/clock coefficients",
+        "feature_evaluations": 4884,
+        "features_per_family": 37,
+        "synthesis": {
+          "status": "certificate_infeasible_in_family",
+          "minimum_clock_loss": 60869,
+          "feasible_affine_dimension": 54,
+          "score_parameters": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clock_parameters": [
+            0,
+            0,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "potentials": [
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            -468,
+            0
+          ],
+          "verification": {
+            "normalization": "exact",
+            "booleanity": 0,
+            "invariance": 0,
+            "root_value": 1,
+            "clock_loss": 60869,
+            "squared_readout": {
+              "elapsed": 61809,
+              "observable": 19662
+            },
+            "cubic_readout": {
+              "elapsed": 61809,
+              "observable": 19662
+            },
+            "exact": {
+              "checks": {
+                "invariance": true,
+                "root_normalization": true,
+                "clock_budget": false
+              },
+              "certified": false,
+              "counts": null,
+              "readout_excess_bound": 60869
+            },
+            "robust": {
+              "checks": {
+                "booleanity": true,
+                "invariance": true,
+                "root_acceptance": true,
+                "clock_isolation": false
+              },
+              "canonical_certified": false,
+              "combined_loss": 60869,
+              "combined_budget_certified": false,
+              "threshold_count_error_bound": 0,
+              "count_error_bound": null,
+              "minimum_foreign_cycle_length": 467,
+              "clock_budget": {
+                "numerator": 4203,
+                "denominator": 16
+              },
+              "accepted_foreign_mass_bound": {
+                "numerator": 973904,
+                "denominator": 9
+              },
+              "counts": null
+            },
+            "foreign_physical_duration_lower_bound": 467,
+            "work": {
+              "section_rows": 132,
+              "physical_phases_expanded": 0,
+              "maximum_duration_bits": 9,
+              "input_table_construction_included": false
+            }
+          },
+          "work": {
+            "elimination_entry_updates": 60520,
+            "elimination_update_cap": 2000000,
+            "section_rows_compiled": 132,
+            "feature_entries_read": 9768,
+            "physical_phases_expanded": 0
+          }
+        }
+      }
+    }
+  ],
+  "surviving_block_cycles": {
+    "queries": [
+      {
+        "width": 32,
+        "word": "01",
+        "member_construction": {
+          "status": "complete",
+          "width": 32,
+          "whole_blocks": 2,
+          "remainder": 0,
+          "prefix_width": 0,
+          "suffix_width": 0,
+          "first_free_block": 0,
+          "end_free_block": 2,
+          "free_blocks": 2,
+          "bits": [
+            0,
+            1
+          ],
+          "physical": [
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "parent": [
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "membership": {
+          "width": 32,
+          "removed": 16,
+          "normalization": {
+            "status": "in_suspension",
+            "reduced_state": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              3,
+              0,
+              0,
+              1,
+              1,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "section_state": [
+              20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "width": 32,
+            "removed": 16,
+            "max_gap": 482,
+            "normalization_sweeps": 437,
+            "normalization_gates": 13547,
+            "section_tests": 438,
+            "decode_work": {
+              "family_steps": 0,
+              "full_sweeps": 0,
+              "tail_sweeps": 15,
+              "injection_sweeps": 0,
+              "gate_evaluations": 210,
+              "midpoint_physical_sweeps": 0,
+              "decoding_inverse_sweeps": 0
+            }
+          },
+          "return_work": {
+            "family_steps": 6,
+            "full_sweeps": 2610,
+            "tail_sweeps": 186,
+            "injection_sweeps": 18,
+            "gate_evaluations": 42024,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "status": "canonical",
+          "reason": "reaches_root",
+          "elapsed_to_root": 3251,
+          "return_steps": 6,
+          "total_gates": 55781
+        }
+      },
+      {
+        "width": 48,
+        "word": "001",
+        "member_construction": {
+          "status": "complete",
+          "width": 48,
+          "whole_blocks": 3,
+          "remainder": 0,
+          "prefix_width": 0,
+          "suffix_width": 0,
+          "first_free_block": 0,
+          "end_free_block": 3,
+          "free_blocks": 3,
+          "bits": [
+            0,
+            0,
+            1
+          ],
+          "physical": [
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "parent": [
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "membership": {
+          "width": 48,
+          "removed": 16,
+          "normalization": {
+            "status": "in_suspension",
+            "reduced_state": [
+              2,
+              0,
+              3,
+              1,
+              0,
+              2,
+              0,
+              0,
+              3,
+              1,
+              1,
+              1,
+              0,
+              2,
+              0,
+              0,
+              1,
+              3,
+              0,
+              0,
+              1,
+              5,
+              0,
+              0,
+              0,
+              2,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "section_state": [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              1,
+              1,
+              0,
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "width": 48,
+            "removed": 16,
+            "max_gap": 498,
+            "normalization_sweeps": 437,
+            "normalization_gates": 20539,
+            "section_tests": 438,
+            "decode_work": {
+              "family_steps": 0,
+              "full_sweeps": 0,
+              "tail_sweeps": 15,
+              "injection_sweeps": 0,
+              "gate_evaluations": 450,
+              "midpoint_physical_sweeps": 0,
+              "decoding_inverse_sweeps": 0
+            }
+          },
+          "return_work": {
+            "family_steps": 1850,
+            "full_sweeps": 804750,
+            "tail_sweeps": 57350,
+            "injection_sweeps": 6924,
+            "gate_evaluations": 26882394,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "status": "noncanonical",
+          "reason": "other_return_cycle",
+          "query_cycle_period": 869024,
+          "return_steps": 1850,
+          "total_gates": 26903383
+        }
+      },
+      {
+        "width": 48,
+        "word": "010",
+        "member_construction": {
+          "status": "complete",
+          "width": 48,
+          "whole_blocks": 3,
+          "remainder": 0,
+          "prefix_width": 0,
+          "suffix_width": 0,
+          "first_free_block": 0,
+          "end_free_block": 3,
+          "free_blocks": 3,
+          "bits": [
+            0,
+            1,
+            0
+          ],
+          "physical": [
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0
+          ],
+          "parent": [
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "membership": {
+          "width": 48,
+          "removed": 16,
+          "normalization": {
+            "status": "in_suspension",
+            "reduced_state": [
+              6,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              1,
+              1,
+              5,
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              1,
+              3,
+              0,
+              0
+            ],
+            "section_state": [
+              22,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              4,
+              1,
+              3,
+              0,
+              0,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              1,
+              1,
+              0
+            ],
+            "width": 48,
+            "removed": 16,
+            "max_gap": 498,
+            "normalization_sweeps": 437,
+            "normalization_gates": 20539,
+            "section_tests": 438,
+            "decode_work": {
+              "family_steps": 0,
+              "full_sweeps": 0,
+              "tail_sweeps": 15,
+              "injection_sweeps": 0,
+              "gate_evaluations": 450,
+              "midpoint_physical_sweeps": 0,
+              "decoding_inverse_sweeps": 0
+            }
+          },
+          "return_work": {
+            "family_steps": 963,
+            "full_sweeps": 418905,
+            "tail_sweeps": 29853,
+            "injection_sweeps": 3744,
+            "gate_evaluations": 13997709,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "status": "noncanonical",
+          "reason": "other_return_cycle",
+          "query_cycle_period": 452502,
+          "return_steps": 963,
+          "total_gates": 14018698
+        }
+      },
+      {
+        "width": 48,
+        "word": "011",
+        "member_construction": {
+          "status": "complete",
+          "width": 48,
+          "whole_blocks": 3,
+          "remainder": 0,
+          "prefix_width": 0,
+          "suffix_width": 0,
+          "first_free_block": 0,
+          "end_free_block": 3,
+          "free_blocks": 3,
+          "bits": [
+            0,
+            1,
+            1
+          ],
+          "physical": [
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "parent": [
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "canonical_orbit_sweeps": 0,
+          "erasure_sweeps": 0
+        },
+        "membership": {
+          "width": 48,
+          "removed": 16,
+          "normalization": {
+            "status": "in_suspension",
+            "reduced_state": [
+              2,
+              0,
+              1,
+              5,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              3,
+              3,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "section_state": [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              2,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "width": 48,
+            "removed": 16,
+            "max_gap": 498,
+            "normalization_sweeps": 437,
+            "normalization_gates": 20539,
+            "section_tests": 438,
+            "decode_work": {
+              "family_steps": 0,
+              "full_sweeps": 0,
+              "tail_sweeps": 15,
+              "injection_sweeps": 0,
+              "gate_evaluations": 450,
+              "midpoint_physical_sweeps": 0,
+              "decoding_inverse_sweeps": 0
+            }
+          },
+          "return_work": {
+            "family_steps": 493,
+            "full_sweeps": 214455,
+            "tail_sweeps": 15283,
+            "injection_sweeps": 1986,
+            "gate_evaluations": 7168161,
+            "midpoint_physical_sweeps": 0,
+            "decoding_inverse_sweeps": 0
+          },
+          "status": "noncanonical",
+          "reason": "other_return_cycle",
+          "query_cycle_period": 231724,
+          "return_steps": 493,
+          "total_gates": 7189150
+        }
+      }
+    ],
+    "independent_width_48_counter": {
+      "status": "verified",
+      "period": 115198,
+      "epsilon": 0,
+      "pulses": 115151,
+      "length": 48,
+      "sweep_evaluations": 172797,
+      "elapsed_seconds": 0.3113528280227911
+    },
+    "scope": "Foreign periods use the proved first-return conjugacy; no full foreign physical lap was run."
+  },
+  "limits": [
+    "All section tables and moment matrices are explicitly enumerated.",
+    "Paid positive controls construct root labels by return-cycle traversal.",
+    "The coordinate-family exclusions are finite and certificate-specific.",
+    "No subexponential constructor or canonical period bound follows."
+  ],
+  "source_sha256": {
+    "weighted_return_scores.py": "5fa0dbd59406aa6fdbab721374fc1bec96a4c3ec763e1821f158a9b38d0f6b52",
+    "weighted_return_score_audit.py": "6329950019f9179cfac1f0d23b08ac36f2f524fe0a4e29f36c6c42cd96d6f7cc",
+    "test_weighted_return_scores.py": "c5cb011fb824a3574541f971a488873a3aa5fc0b73c8e967e1f5bb9717d44a59",
+    "invariant_score_counter.py": "1bb2922fa79d3c5b7e893e2c0e293188a206a4a10aa56d84cd849a810a978157",
+    "robust_root_isolation.py": "2efaf6fb064f252b8dbf737f0199801e7b9a42e83e5e198e6944b8c6cacb9888",
+    "algebraic_membership.py": "4166fcf55c9563cfaa459b56245dad8375b7f89f0db0aafd037bb8d9c2d1efeb",
+    "approximate_potential.py": "9f3c8e35b14cd246b33086c2474947cbb8788b5ed2365e9f272d3ffa79bc6ed7",
+    "return_cubic_invariants.py": "b31925346057b1eff586bf46d37261fbe02ad3fe18c1d95bae2c52fdeac16620",
+    "return_program_search.py": "1a66c11c154a209d09af533232c09bbe82606459e36ac1f8b073c5aa19936064",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "canonical_membership.py": "2a7603f368467d05c3c266472f0e95771454cbfbd7d748ff9aced62251bfeca9",
+    "joint_counter_collisions.py": "e6fcfca151d7032b98664fdc72b1eb2266cca6f26f307155c6052df9294cf829",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}
