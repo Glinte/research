@@ -78,6 +78,22 @@ queue by sweep 260. Five tests and a
 [charged audit](results/inert-cut-clocks.json) verify these statements.
 No nonliteral waiting-time constructor or complete faster counter follows.
 
+The [gate-history retiming test](gate-history-retiming.md) considers an
+order-dependent change of coordinates before choosing an independent cut.
+Each gate receives exactly its old input/output sequence shifted by an
+explicit integer h_i<=i. An all-order optimizer consequently needs only
+integer delay cases. On SOURCE_42, every fixed order and cut using at most
+forty left cells has first interaction by time 260, versus 245 before
+rescheduling. The optimizer uses 245 forward and 39 inverse source sweeps;
+it does not traverse or receive the 71,209-sweep terminal wait.
+Six tests and a [charged audit](results/gate-history-retiming.json) verify
+the coordinate formula, full gate histories and maximizing witness.
+The terminal trace has a known global shift, giving an endpoint correction
+on open blocks and unchanged visit counts on full cycles. This preserves
+all required block outputs but supplies no fast interacting-block
+constructor. Later changing cuts and adaptive coordinate changes remain
+outside this single-cut result.
+
 The [inner-power experiment](return-terminal-cocycle.md) tests a different
 place to split: intermediate states inside the arithmetic return map can
 have shielded prefixes even when the physical input is erodible. A cold

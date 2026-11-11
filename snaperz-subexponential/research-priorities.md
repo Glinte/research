@@ -148,6 +148,38 @@ for all later changing cuts. Close independent phase-coincidence search;
 the next construction must include actual interactions or compute the
 one-factor first hit without traversing it.
 
+The [fixed-order retiming test](gate-history-retiming.md) now considers
+changing the sweep schedule and its state coordinates before choosing
+the independent cut. The earlier conjugacy can be written as layered
+inverse suffix sweeps. Its new prefix formula shows that gate i sees
+exactly its ordinary history shifted by h_i, where h_0=0 and successive
+heights increase by zero or one. A cut after k cells can postpone its
+first interaction by at most k-1 sweeps, regardless of how the order
+was selected from the input.
+
+The exact optimizer checks 820 cut/height cases on SOURCE_42, covering
+every fixed order and cuts 1..40. It discovers the ordinary contacts in
+245 sweeps, reads 39 inverse sweeps, and proves maximum first contact
+260. The maximizing 16|26 split survives 259 sweeps; its witness
+conjugation costs 495 gates. Independent full/product replay and endpoint
+decoding verify this block. No long terminal clock is supplied, and the
+previous 71,209-sweep comparison is reused with its hashes checked.
+
+The terminal observable is transported exactly: if H is the last gate's
+height and Q_H sums the previous H terminal values, then an ordinary
+block's count is the scheduled count minus Q_H at its input plus Q_H at
+its endpoint. Full-cycle counts agree, so the old midpoint decoder is
+unnecessary for complete rescheduled canonical cycles. On the actual
+259-sweep block the raw counts are one and zero; the correction is real.
+
+Close a larger fixed-order search for this initial independent block.
+The result does not rule out changing cuts after interactions or computing
+the same contact clock by a nonliteral method. A continuation must supply
+such a constructor; another schedule atlas or the coordinate change alone
+would retain the original long computation. Six tests, 16,944 small
+state/order checks, 3,360 gate-history comparisons and an independently
+enumerated 2,040-order optimizer control support the saved audit.
+
 The [intermediate shield experiment](return-terminal-cocycle.md) is now
 closed too. E can turn an erodible input into a shielded state, so the
 physical-domain cut obstruction did not itself exclude splitting inner
