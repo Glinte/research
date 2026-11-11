@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from math import lcm
 
 from polynomial_interval_orbits import Weight, marked_orbit_sum, pairing, substitute
+from seven_boundary_bulk import BOUND, checked_bound
 from seven_boundary_bulk_passage import passage as bulk_passage
 from seven_boundary_section import MODULUS, chart, compile_chart
 from six_interval_counter import restrict, value
@@ -23,29 +24,30 @@ def physical(point):
     return (1, 1, point[0], 1, point[1], point[2], 1)
 
 
-def checked_point(values):
+def checked_point(values, bound=BOUND):
+    checked_bound(bound)
     if (len(values) != 3 or any(type(x) is not int or x < 0 for x in values)
-            or values[0] < 1 or sum(x >= 64 for x in values) < 2):
-        raise ValueError('b>=1,a,c>=0 and at least two parameters >=64 required')
+            or values[0] < 1 or sum(x >= bound for x in values) < 2):
+        raise ValueError(f'b>=1,a,c>=0 and at least two parameters >={bound} required')
     return tuple(values)
 
 
-def chart_address(point):
-    small = [i for i, x in enumerate(point) if x < 64]
+def chart_address(point, bound=BOUND):
+    small = [i for i, x in enumerate(point) if x < bound]
     if len(small) != 1 or point[0] < 1:
         raise ValueError('one small parameter and positive b required for a Sigma chart')
     large = [i for i in range(3) if i != small[0]]
     return (small[0], point[small[0]], point[large[0]] % MODULUS), point[large[0]] // MODULUS
 
 
-def target_parts(domain, endpoint):
+def target_parts(domain, endpoint, bound):
     pending = [(domain, 0)]
     while pending:
         region, index = pending.pop()
         if index == 3:
             yield region
             continue
-        for low, high in ((0, 63), (64, None)):
+        for low, high in ((0, bound-1), (bound, None)):
             part = restrict(region, endpoint[index], low, high)
             if part is not None:
                 pending.append((part, index+1))
@@ -64,9 +66,10 @@ class Arc:
 
 
 class SectionModel:
-    def __init__(self, point, work=None, *, max_charts=None):
-        self.source = checked_point(point)
-        source_key, source_parameter = chart_address(self.source)
+    def __init__(self, point, work=None, *, max_charts=None, bound=BOUND):
+        self.source = checked_point(point, bound)
+        self.bound = bound
+        source_key, source_parameter = chart_address(self.source, bound)
         if max_charts is not None and (type(max_charts) is not int or max_charts < 1):
             raise ValueError('positive optional chart cap required')
         self.mass = sum(point)+4
@@ -78,21 +81,21 @@ class SectionModel:
                 continue
             if max_charts is not None and len(charts) >= max_charts:
                 raise RuntimeError('chart construction cap exceeded; no count supplied')
-            domain, _ = chart(self.mass, *key)
+            domain, _ = chart(self.mass, *key, bound=bound)
             if domain[0] > domain[1]:
                 raise AssertionError('empty chart was reached')
             charts[key] = domain
-            pieces = compile_chart(self.mass, *key)
+            pieces = compile_chart(self.mass, *key, bound=bound)
             self.work['compiled_charts'] += 1
             self.work['compiled_return_pieces'] += len(pieces)
             for piece in pieces:
-                for region in target_parts(piece.domain, piece.endpoint):
+                for region in target_parts(piece.domain, piece.endpoint, bound):
                     sample = tuple(value(x, region[0]) for x in piece.endpoint)
                     if sample[0] < 1 or sum(sample) != self.mass-4:
                         raise AssertionError('invalid section endpoint')
-                    large = [i for i, x in enumerate(sample) if x >= 64]
+                    large = [i for i, x in enumerate(sample) if x >= bound]
                     if len(large) == 2:
-                        target_key, _ = chart_address(sample)
+                        target_key, _ = chart_address(sample, bound)
                         small = target_key[0]
                         if piece.endpoint[small][0] and region[0] != region[1]:
                             raise AssertionError('small target parameter varies on a nonsingleton interval')
@@ -173,7 +176,7 @@ class SectionModel:
         point = tuple(point)
         if point in self.corner_ranks:
             return self.corner_ranks[point]
-        key, parameter = chart_address(point)
+        key, parameter = chart_address(point, self.bound)
         if (sum(point)+4 != self.mass or key not in self.charts
                 or not self.charts[key][0] <= parameter <= self.charts[key][1]):
             raise ValueError('point outside this model')
@@ -212,21 +215,21 @@ class SectionModel:
         return dict(event=event, endpoint=physical(endpoint), **dict(zip(FIELDS, counts)))
 
 
-def count_until_corner(b, a, c, work=None, *, max_charts=None):
-    source = checked_point((b, a, c))
+def count_until_corner(b, a, c, work=None, *, max_charts=None, bound=BOUND):
+    source = checked_point((b, a, c), bound)
     if max_charts is not None and (type(max_charts) is not int or max_charts < 1):
         raise ValueError('positive optional chart cap required')
     work = Counter() if work is None else work
     point, prefix = source, None
-    if min(source) >= 64:
-        prefix = bulk_passage(*source, work)
+    if min(source) >= bound:
+        prefix = bulk_passage(*source, work, bound=bound)
         prefix['sigma_visits'] = int(prefix['event'] == 'exit')
         if prefix['event'] == 'cycle':
             return prefix
         point = tuple(prefix['endpoint'][i] for i in (2, 4, 5))
-        if sum(x < 64 for x in point) >= 2:
+        if sum(x < bound for x in point) >= 2:
             return prefix
-    result = SectionModel(point, work, max_charts=max_charts).count()
+    result = SectionModel(point, work, max_charts=max_charts, bound=bound).count()
     if result['event'] == 'cycle':
         # A full period is independent of its starting phase. Adding the
         # entrance prefix would count it twice on a bulk-start query.

@@ -1,4 +1,4 @@
-"""Exact first-Q returns and finite residue control when b,a,c>=64.
+"""Exact first-Q returns and finite residue control at thresholds 18 and 64.
 
 Q(b,a,c)=(1,1,b,1,a,c,1).  The constructor proves all 64 unbounded
 residue domains modulo four.  It uses only native head-one returns and
@@ -19,6 +19,12 @@ BOUND = 64
 INDICES = (1, 3, 4)
 IDENTITY = tuple((i, 0) for i in range(3))
 WEIGHTS = ('clock', 'visits', 'returns')
+
+
+def checked_bound(bound):
+    if type(bound) is not int or bound not in (18, 64):
+        raise ValueError('certified boundary threshold must be 18 or 64')
+    return bound
 
 
 def substitute(polynomial, images):
@@ -42,13 +48,14 @@ def compose(after, before):
                  for index, offset in after)
 
 
-@lru_cache(maxsize=1)
-def compiled_rules():
+@lru_cache(maxsize=None, typed=True)
+def compiled_rules(bound=BOUND):
+    checked_bound(bound)
     verify_drifts()
     rules, work = {}, Counter()
     for residues in product(range(4), repeat=3):
         pieces, costs = compile_domain(
-            ((1, 1), (BOUND, None), (1, 1), (BOUND, None), (BOUND, None), (1, 1)),
+            ((1, 1), (bound, None), (1, 1), (bound, None), (bound, None), (1, 1)),
             dict(zip(INDICES, residues)), modulus=4, cap=151, use_three=False)
         if len(pieces) != 1:
             raise AssertionError('bulk residue domain did not have one rule')
@@ -78,9 +85,10 @@ class Controller:
     residue_period: int
 
 
-@lru_cache(maxsize=1)
-def controllers():
-    rules, _ = compiled_rules()
+@lru_cache(maxsize=None, typed=True)
+def controllers(bound=BOUND):
+    checked_bound(bound)
+    rules, _ = compiled_rules(bound)
     following, maps = {}, {}
     for residues, piece in rules.items():
         transform = tuple((INDICES.index(piece.tail[i][0]), piece.tail[i][1]) for i in INDICES)
@@ -119,24 +127,25 @@ def controllers():
         if any(shift) and any(substitute(polynomial, tuple((i, d) for i, d in enumerate(shift))) != polynomial
                               for polynomial in weights.values()):
             raise AssertionError('controller weights change along a drift')
-        guard = [BOUND] * 3
+        guard = [bound] * 3
         for prefix in prefixes:
             for index, offset in prefix:
-                guard[index] = max(guard[index], BOUND - offset)
+                guard[index] = max(guard[index], bound - offset)
         result[initial] = Controller(initial, tuple(phases), tuple(prefixes), tuple(guard),
                                      shift, weights, residue_period)
     return result
 
 
-def first_return(b, a, c):
-    if any(type(value) is not int or value < BOUND for value in (b, a, c)):
-        raise ValueError('integer parameters b,a,c>=64 required')
-    return compiled_rules()[0][b % 4, a % 4, c % 4].apply((1, b, 1, a, c, 1))
+def first_return(b, a, c, *, bound=BOUND):
+    checked_bound(bound)
+    if any(type(value) is not int or value < bound for value in (b, a, c)):
+        raise ValueError(f'integer parameters b,a,c>={bound} required')
+    return compiled_rules(bound)[0][b % 4, a % 4, c % 4].apply((1, b, 1, a, c, 1))
 
 
-def construction_report():
-    rules, construction = compiled_rules()
-    programs = controllers()
+def construction_report(bound=BOUND):
+    rules, construction = compiled_rules(bound)
+    programs = controllers(bound)
     cycles, seen = [], set()
     for residues, program in programs.items():
         if residues in seen:

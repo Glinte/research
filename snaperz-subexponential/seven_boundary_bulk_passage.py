@@ -7,19 +7,20 @@ mass, including the finite unbounded-domain certificate construction.
 
 from collections import Counter
 
-from seven_boundary_bulk import BOUND, controllers, first_return
+from seven_boundary_bulk import BOUND, checked_bound, controllers, first_return
 from seven_boundary_symbolic import evaluate
 
 
 FIELDS = {'clock': 'elapsed', 'visits': 'terminal_visits', 'returns': 'head_one_returns'}
 
 
-def passage(b, a, c, work=None):
+def passage(b, a, c, work=None, *, bound=BOUND):
+    checked_bound(bound)
     source = (b, a, c)
-    if any(type(value) is not int or value < BOUND for value in source):
-        raise ValueError('integer parameters b,a,c>=64 required')
+    if any(type(value) is not int or value < bound for value in source):
+        raise ValueError(f'integer parameters b,a,c>={bound} required')
     work = Counter() if work is None else work
-    program = controllers()[tuple(value % 4 for value in source)]
+    program = controllers(bound)[tuple(value % 4 for value in source)]
     point = source
     totals = {field: 0 for field in FIELDS.values()}
     totals['boundary_returns'] = 0
@@ -43,14 +44,14 @@ def passage(b, a, c, work=None):
         work['summed_controller_cycles'] += repeats
         work['summed_boundary_returns'] += count
         point = tuple(value + repeats*delta for value, delta in zip(point, program.shift))
-        if min(point) < BOUND:
+        if min(point) < bound:
             return answer('exit')
 
     # A zero-shift controller closes within its bounded number of phases.
     # After maximal drift summation, or if its initial guard failed, the
     # first failing prefix gives an exit within the same bounded number.
     for _ in program.phases:
-        step = first_return(*point)
+        step = first_return(*point, bound=bound)
         point = tuple(step['endpoint'][i] for i in (2, 4, 5))
         for field in FIELDS.values():
             totals[field] += step[field]
@@ -58,7 +59,7 @@ def passage(b, a, c, work=None):
         work['explicit_boundary_returns'] += 1
         if point == source:
             return answer('cycle')
-        if min(point) < BOUND:
+        if min(point) < bound:
             return answer('exit')
     raise AssertionError('proved bulk controller failed to close or exit')
 

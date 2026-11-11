@@ -106,6 +106,17 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [threshold-eighteen extension](seven-boundary-threshold.md) expands
+the seven-cell counter to every Q state with b>=1 and at least two
+parameters >=18. The bulk formulas remain unchanged; 945 certified face
+rules supply the larger domain. At fixed mass the unresolved corner
+bound falls from 12288 to 972. Two previously stopped queries now give
+complete primitive periods, 2387601371 and 17259012. Thirty related
+tests pass; the new audit checks all 894 admissible mass-64 sources,
+every face rule and binary controls. Use `bound=18`; the default remains
+64. The outgoing corner returns and growing-width canonical goal remain
+unresolved.
+
 The [seven-cell interval component counter](seven-boundary-interval.md)
 now computes either a primitive period or the exact first-corner passage
 from every Q state with b>=1 and at least two parameters >=64. It builds

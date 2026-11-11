@@ -1,5 +1,9 @@
 # Complete Q returns with two large parameters
 
+The subsequent [threshold-eighteen extension](seven-boundary-threshold.md)
+covers the larger domain with two parameters >=18 using 945 rules.
+The threshold-64 table below remains available as the API default.
+
 For Q(b,a,c)=(1,1,b,1,a,c,1), the positive first Q return is now
 computable in polynomial time in binary mass whenever
 

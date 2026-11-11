@@ -42,6 +42,11 @@ an occurrence at a large time alone does not exclude earlier laps.
 The current seven-cell closed families below have cubic periods in mass,
 with fast counting formulas. They establish neither exponential canonical
 growth nor a lower bound against exact counting algorithms.
+An all-length growth theorem needs the delayed visit for every sufficiently
+large n; a proof on a subsequence establishes only the corresponding
+subsequence bound. A nested passage that must complete two smaller
+passages before its endpoint is a possible lower-bound mechanism, but
+both canonical membership and that forced ordering would need proof.
 
 **User direction, 15 September 2026:** keep the research internal. Outreach
 was declined and its draft deleted. Do not make external review the next
@@ -347,6 +352,39 @@ outside the previously rejected full-domain orders. Its width is fixed
 at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
+
+## Constructive continuation: lowering the stopping threshold to eighteen
+
+The [threshold extension](seven-boundary-threshold.md) proves the same
+period-or-first-corner algorithm whenever b>=1 and at least two Q
+parameters are >=18. All 64 bulk polynomial identities remain unchanged.
+The full prefix guards now have maximum 33. Complete face coverage uses
+945 rules on 576 unbounded residue boxes, incorporating the proved thin
+transfer at A>=2. No minimality of threshold 18 is claimed.
+
+There are at most 6360 charts, 750 raw pieces per chart and 972 corners
+at fixed mass. Singleton endpoint normalization handles bounded branches
+whose off-domain symbolic slopes do not conserve mass. The weighted
+component proof still gives polynomial total bit cost in log(M+2), and
+the counted ordinary clock is O(M^4). The API uses the explicit option
+bound=18, retaining the default 64 computations for comparison.
+
+Thirty related tests pass. The new audit checks all 945 face rules against
+ordinary sweeps and binary numerical controls, thirteen ordinary counter
+replays, every one of the 894 admissible mass-64 sources, and all 6360
+charts at two masses including a 501-bit mass. Four binary closed-family
+controls and additive transport from an old stopping point also pass.
+All twenty-six source hashes and the five refreshed earlier reports
+verify.
+
+Q(66,9871,59) and Q(67,3,926) now give full primitive periods 2387601371
+and 17259012, respectively. Q(5001,3,4992) passes its old corner and
+reaches Q(9972,12,12) after 106006117762 sweeps. The next concrete target
+is an outgoing first-Sigma_18 return for Q(b,12,12), or a broader section
+that handles it. Any additional corner edge must preserve positive first
+Sigma returns; skipping intervening corner states would invalidate the
+component accounting. A complete seven-cell solver and the growing-width
+canonical goal remain unresolved.
 
 ## Constructive continuation: exact periods or first-corner passages
 

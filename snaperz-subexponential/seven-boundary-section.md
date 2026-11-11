@@ -1,5 +1,9 @@
 # Compact interval returns through the seven-cell bulk
 
+The subsequent [threshold-eighteen extension](seven-boundary-threshold.md)
+also constructs first Sigma_18 returns. The threshold-64 constants below
+describe the original construction and remain the API default.
+
 Let Q(b,a,c)=(1,1,b,1,a,c,1), and define
 
     Sigma = {Q(b,a,c): b>=1 and min(b,a,c)<64}.

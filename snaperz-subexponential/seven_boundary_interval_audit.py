@@ -20,7 +20,7 @@ NUMERIC_CASES = ((66, 9871, 59), (67, 3, 926), (4, 500, 492),
                  (5001, 3, 4992), (5003, 3, 4990), (59, 5000, 4937))
 
 
-def ordinary_count(point, work=None):
+def ordinary_count(point, work=None, *, bound=64):
     source = physical(point)
     state = source
     totals = dict.fromkeys(FIELDS, 0)
@@ -34,25 +34,25 @@ def ordinary_count(point, work=None):
         on_q = state[0] == state[1] == state[3] == state[6] == 1
         totals['boundary_returns'] += on_q
         if on_q:
-            small = sum(state[i] < 64 for i in (2, 4, 5))
+            small = sum(state[i] < bound for i in (2, 4, 5))
             totals['sigma_visits'] += small >= 1
             event = 'cycle' if state == source else 'exit' if small >= 2 else None
             if event:
                 return dict(event=event, endpoint=state, **totals)
 
 
-def numerical_count(point, work=None, cap=100000):
+def numerical_count(point, work=None, cap=100000, *, bound=64):
     source = tuple(point)
     totals = dict.fromkeys(FIELDS, 0)
     work = Counter() if work is None else work
     for _ in range(cap):
-        step = first_return(*point, work)
+        step = first_return(*point, work, thin_lower=2 if bound == 18 else 8)
         for name in FIELDS[:3]:
             totals[name] += step[name]
         point = tuple(step['endpoint'][i] for i in (2, 4, 5))
         totals['boundary_returns'] += 1
-        totals['sigma_visits'] += min(point) < 64
-        event = 'cycle' if point == source else 'exit' if sum(x < 64 for x in point) >= 2 else None
+        totals['sigma_visits'] += min(point) < bound
+        event = 'cycle' if point == source else 'exit' if sum(x < bound for x in point) >= 2 else None
         if event:
             return dict(event=event, endpoint=physical(point), **totals)
     raise AssertionError('numerical Q-return cap exceeded')

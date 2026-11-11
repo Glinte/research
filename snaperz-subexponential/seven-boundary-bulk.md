@@ -1,5 +1,9 @@
 # Exact bulk passages for the seven-cell boundary
 
+The same bulk formulas now apply for b,a,c>=18; see the
+[threshold-eighteen extension](seven-boundary-threshold.md). This document
+records the threshold-64 guards and construction, still the API default.
+
 Write Q(b,a,c)=(1,1,b,1,a,c,1), with mass M=b+a+c+4. There is now an
 exact algorithm, polynomial in log(M+2), which starts at any Q(b,a,c)
 with b,a,c>=64 and returns one of:
