@@ -74,6 +74,12 @@ class ColorFloorEngine(ProfileEngine):
     def _plan(self, source):
         return floor_plan(source, self.charge)
 
+    def _use_plan(self, source, plan):
+        return plan is not None and plan.widths(len(source))[0] < len(source)
+
+    def _leading_power(self, word, steps, plan):
+        return self._power(word, steps)
+
     def _code(self, source):
         self.charge('floor_cache_guard_coordinates', len(source))
         if source in self.codes:
@@ -97,7 +103,7 @@ class ColorFloorEngine(ProfileEngine):
             if key in self.powers:
                 return super()._power(source, steps)
         plan = self._plan(source)
-        if plan is None or plan.widths(len(source))[0] == len(source):
+        if not self._use_plan(source, plan):
             return super()._power(source, steps)
         self.charge('power_calls')
         if self.power_cache:
@@ -109,7 +115,8 @@ class ColorFloorEngine(ProfileEngine):
             self.charge('floor_level_' + str(plan.kappa) + '_answers')
             self.charge('floor_factor_coordinates', len(source))
             words = factor_words(source, plan)
-            parts = tuple(self._power(word, steps) if word else None for word in words)
+            parts = (self._leading_power(words[0], steps, plan),) + tuple(
+                self._power(word, steps) if word else None for word in words[1:])
             assert parts[0].visits == 0
             endpoints = tuple(part.state if part else () for part in parts)
             self.charge('floor_endpoint_coordinates', len(source))
