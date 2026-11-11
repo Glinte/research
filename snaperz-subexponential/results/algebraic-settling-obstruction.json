@@ -1,0 +1,551 @@
+{
+  "scope": "Uniform all-time rational readouts of settling runs; horizon-specific and irreversible polynomial constructions are outside the exclusion.",
+  "prior_clock_source": {
+    "path": "results/stopped-root-basin.json",
+    "sha256": "9ecf92b49ec5cb7c91187f7a7d6cb92c820cdd17da8610fd9d246f02a8e173c5",
+    "verified_source_files": 9
+  },
+  "earlier_selected_control_work": {
+    "discovery_sweeps": 1327139,
+    "discovery_gates": 83364694,
+    "stopped_sweeps": 775859,
+    "stopped_gates": 44152593,
+    "erasure_sweeps": 775859,
+    "erasure_gates": 43376734
+  },
+  "new_snaperz_sweeps": 0,
+  "stopped_clock_constraints": [
+    {
+      "prior_group": "canonical_section_controls",
+      "prior_index": 0,
+      "width": 17,
+      "entrance": {
+        "kind": "canonical_phase",
+        "phase": 16
+      },
+      "terminal_bit_monomial_dimension_floor": 436,
+      "full_endpoint_monomial_dimension_floor": 451,
+      "uniform_automorphism_rational_readout_possible": false
+    },
+    {
+      "prior_group": "canonical_section_controls",
+      "prior_index": 1,
+      "width": 35,
+      "entrance": {
+        "kind": "canonical_phase",
+        "phase": 6209
+      },
+      "terminal_bit_monomial_dimension_floor": 9869,
+      "full_endpoint_monomial_dimension_floor": 10209,
+      "uniform_automorphism_rational_readout_possible": false
+    },
+    {
+      "prior_group": "canonical_section_controls",
+      "prior_index": 2,
+      "width": 69,
+      "entrance": {
+        "kind": "canonical_phase",
+        "phase": 435426
+      },
+      "terminal_bit_monomial_dimension_floor": 254160,
+      "full_endpoint_monomial_dimension_floor": 323103,
+      "uniform_automorphism_rational_readout_possible": false
+    },
+    {
+      "prior_group": "canonical_ones_controls",
+      "prior_index": 0,
+      "width": 33,
+      "entrance": {
+        "kind": "all_ones"
+      },
+      "terminal_bit_monomial_dimension_floor": 436,
+      "full_endpoint_monomial_dimension_floor": 2323,
+      "uniform_automorphism_rational_readout_possible": false
+    },
+    {
+      "prior_group": "canonical_ones_controls",
+      "prior_index": 1,
+      "width": 65,
+      "entrance": {
+        "kind": "all_ones"
+      },
+      "terminal_bit_monomial_dimension_floor": 436,
+      "full_endpoint_monomial_dimension_floor": 439773,
+      "uniform_automorphism_rational_readout_possible": false
+    }
+  ],
+  "sharp_monomial_controls": [
+    {
+      "dimension": 1,
+      "signed": false,
+      "first_permanent_zero": 1,
+      "literal_monomial_steps": 5,
+      "bounds": {
+        "dimension": 1,
+        "rational_rank_certificate": {
+          "index": 1,
+          "ranks": [
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 2,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 1,
+          "ranks": [
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 2,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 1,
+        "signed_delay_limit": 1
+      }
+    },
+    {
+      "dimension": 2,
+      "signed": false,
+      "first_permanent_zero": 2,
+      "literal_monomial_steps": 7,
+      "bounds": {
+        "dimension": 2,
+        "rational_rank_certificate": {
+          "index": 2,
+          "ranks": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 3,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 2,
+          "ranks": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 3,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 2,
+        "signed_delay_limit": 2
+      }
+    },
+    {
+      "dimension": 4,
+      "signed": false,
+      "first_permanent_zero": 4,
+      "literal_monomial_steps": 11,
+      "bounds": {
+        "dimension": 4,
+        "rational_rank_certificate": {
+          "index": 4,
+          "ranks": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 5,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 4,
+          "ranks": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 5,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 4,
+        "signed_delay_limit": 4
+      }
+    },
+    {
+      "dimension": 8,
+      "signed": false,
+      "first_permanent_zero": 8,
+      "literal_monomial_steps": 19,
+      "bounds": {
+        "dimension": 8,
+        "rational_rank_certificate": {
+          "index": 8,
+          "ranks": [
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 9,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 8,
+          "ranks": [
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 9,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 8,
+        "signed_delay_limit": 8
+      }
+    },
+    {
+      "dimension": 16,
+      "signed": false,
+      "first_permanent_zero": 16,
+      "literal_monomial_steps": 35,
+      "bounds": {
+        "dimension": 16,
+        "rational_rank_certificate": {
+          "index": 16,
+          "ranks": [
+            16,
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 17,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 16,
+          "ranks": [
+            16,
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 17,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 16,
+        "signed_delay_limit": 16
+      }
+    },
+    {
+      "dimension": 1,
+      "signed": true,
+      "first_permanent_zero": 1,
+      "literal_monomial_steps": 5,
+      "bounds": {
+        "dimension": 1,
+        "rational_rank_certificate": {
+          "index": 0,
+          "ranks": [
+            1,
+            1
+          ],
+          "matrix_products": 1,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 1,
+          "ranks": [
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 2,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 0,
+        "signed_delay_limit": 1
+      }
+    },
+    {
+      "dimension": 2,
+      "signed": true,
+      "first_permanent_zero": 2,
+      "literal_monomial_steps": 7,
+      "bounds": {
+        "dimension": 2,
+        "rational_rank_certificate": {
+          "index": 0,
+          "ranks": [
+            2,
+            2
+          ],
+          "matrix_products": 1,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 2,
+          "ranks": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 3,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 0,
+        "signed_delay_limit": 2
+      }
+    },
+    {
+      "dimension": 4,
+      "signed": true,
+      "first_permanent_zero": 4,
+      "literal_monomial_steps": 11,
+      "bounds": {
+        "dimension": 4,
+        "rational_rank_certificate": {
+          "index": 0,
+          "ranks": [
+            4,
+            4
+          ],
+          "matrix_products": 1,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 4,
+          "ranks": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 5,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 0,
+        "signed_delay_limit": 4
+      }
+    },
+    {
+      "dimension": 8,
+      "signed": true,
+      "first_permanent_zero": 8,
+      "literal_monomial_steps": 19,
+      "bounds": {
+        "dimension": 8,
+        "rational_rank_certificate": {
+          "index": 0,
+          "ranks": [
+            8,
+            8
+          ],
+          "matrix_products": 1,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 8,
+          "ranks": [
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 9,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 0,
+        "signed_delay_limit": 8
+      }
+    },
+    {
+      "dimension": 16,
+      "signed": true,
+      "first_permanent_zero": 16,
+      "literal_monomial_steps": 35,
+      "bounds": {
+        "dimension": 16,
+        "rational_rank_certificate": {
+          "index": 0,
+          "ranks": [
+            16,
+            16
+          ],
+          "matrix_products": 1,
+          "field": "Q"
+        },
+        "binary_rank_certificate": {
+          "index": 16,
+          "ranks": [
+            16,
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            0
+          ],
+          "matrix_products": 17,
+          "field": "F_2"
+        },
+        "positive_delay_limit": 0,
+        "signed_delay_limit": 16
+      }
+    }
+  ],
+  "finite_horizon_escapes": [
+    {
+      "delay": 3,
+      "horizon": 5,
+      "latent_dimension": 1,
+      "polynomial_degree": 5,
+      "supplied_values": 6,
+      "value_at_horizon_plus_one": -10,
+      "scope": "one finite horizon only; the supplied delay is not discovered"
+    },
+    {
+      "delay": 8,
+      "horizon": 16,
+      "latent_dimension": 1,
+      "polynomial_degree": 16,
+      "supplied_values": 17,
+      "value_at_horizon_plus_one": -11440,
+      "scope": "one finite horizon only; the supplied delay is not discovered"
+    },
+    {
+      "delay": 17,
+      "horizon": 32,
+      "latent_dimension": 1,
+      "polynomial_degree": 32,
+      "supplied_values": 33,
+      "value_at_horizon_plus_one": 601080390,
+      "scope": "one finite horizon only; the supplied delay is not discovered"
+    }
+  ],
+  "irreversible_polynomial_escapes": [
+    {
+      "supplied_delay": 1,
+      "latent_dimension": 2,
+      "update_degree": 2,
+      "decoder_total_degree": 1,
+      "interpolation_values": 1,
+      "literal_quadratic_steps": 5,
+      "scope": "irreversible polynomial escape with the clock preencoded; not a Snaperz constructor"
+    },
+    {
+      "supplied_delay": 2,
+      "latent_dimension": 2,
+      "update_degree": 2,
+      "decoder_total_degree": 2,
+      "interpolation_values": 2,
+      "literal_quadratic_steps": 7,
+      "scope": "irreversible polynomial escape with the clock preencoded; not a Snaperz constructor"
+    },
+    {
+      "supplied_delay": 8,
+      "latent_dimension": 2,
+      "update_degree": 2,
+      "decoder_total_degree": 8,
+      "interpolation_values": 8,
+      "literal_quadratic_steps": 19,
+      "scope": "irreversible polynomial escape with the clock preencoded; not a Snaperz constructor"
+    },
+    {
+      "supplied_delay": 16,
+      "latent_dimension": 2,
+      "update_degree": 2,
+      "decoder_total_degree": 16,
+      "interpolation_values": 16,
+      "literal_quadratic_steps": 35,
+      "scope": "irreversible polynomial escape with the clock preencoded; not a Snaperz constructor"
+    },
+    {
+      "supplied_delay": 32,
+      "latent_dimension": 2,
+      "update_degree": 2,
+      "decoder_total_degree": 32,
+      "interpolation_values": 32,
+      "literal_quadratic_steps": 67,
+      "scope": "irreversible polynomial escape with the clock preencoded; not a Snaperz constructor"
+    }
+  ],
+  "new_literal_monomial_steps": 154,
+  "new_literal_quadratic_steps": 133,
+  "source_sha256": {
+    "algebraic_settling.py": "ccb7139ef926fe169d7db612ccd94274b1781d185e52225e6c904277efe102ef",
+    "algebraic_settling_audit.py": "e431a51f4342ff837a2e652955fb21b5680fc3e9d5df25122be438faead70e32",
+    "test_algebraic_settling.py": "9f653c5ee9d1e5913bda1e1a57798eb79f0961e2974a0c5ff7ad7c26f6b9c403",
+    "algebraic-settling-obstruction.md": "e04b9de085f4412e7e3317d2ccc5622be231612ef3f9220d8e2ed9665ac23604",
+    "monomial_readout_bounds.py": "3b5fdd86047ba73a9c7647516eb19c9864b340a35215401b9b56989aa3d80327",
+    "monomial-readout-obstruction.md": "4f3799bbb811b6963528e74c545a4c5fd5fc580473df8fde823d1420a2431f25",
+    "rational_readout_bounds.py": "c413740193a2bfd61e58b437b2e3ab2dc1240a8d68c8968f902dc0834fd03246",
+    "linear_orbit_obstruction.py": "8e9fca40eb038a6d9cd18a6e0fe57d456942176dacc54133245f2f0c4fef428b",
+    "results/stopped-root-basin.json": "9ecf92b49ec5cb7c91187f7a7d6cb92c820cdd17da8610fd9d246f02a8e173c5"
+  }
+}

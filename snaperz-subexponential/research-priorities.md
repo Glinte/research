@@ -228,6 +228,35 @@ or a finite-time interface with an actual nonliteral evaluator. Refining
 the torsion envelope or extending the control catalogue is not the next
 research task.
 
+The [delayed-settling result](algebraic-settling-obstruction.md) now
+tests uniform algebraic powering against the actual finite-time clock
+interface. A rational output of any finite-dimensional algebraic
+automorphism cannot become permanently constant after a nontrivial
+transient. The proof uses invariance of the forward-orbit Zariski closure
+and does not restrict polynomial degree or require a finite latent orbit.
+Adding a time coordinate or reversible history registers does not change
+that conclusion while the readout remains a fixed rational function.
+
+For nonzero real monomial dynamics the exact transient bound is the
+maximum zero-eigenvalue index of the exponent matrix over Q and F_2,
+at most its dimension. The rational index alone suffices for positive
+coordinates. The real-coordinate restriction matters, and signed and
+positive nilpotent controls attain the respective bounds. Thus a uniform
+model of the saved width-69 stopped terminal bit needs dimension at least
+254160; recovering the full state needs at least its absorption time
+323103. The inverse forced-clock latch is covered by the same eventual
+constant argument.
+
+This closes only these **uniform all-time** algebraic power models.
+Finite-horizon fits and irreversible polynomial updates are checked
+escapes, with their clocks explicitly supplied to the controls. They
+are not clock constructors. Do not extend the theorem to arbitrary
+polynomial dynamics or to a representation built separately for each
+queried horizon. The next constructive attempt must obtain its parameters
+without solving the original wait first, and must show how its iteration
+or aggregate evaluation avoids orbit-scale work. More algebraic-model
+restrictions alone do not supply that missing mechanism.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

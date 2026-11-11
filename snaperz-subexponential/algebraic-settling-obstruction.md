@@ -269,6 +269,22 @@ The tests enumerate every affine binary orbit in dimensions one through
 three and confirm that its worst transient equals the binary index.
 The all-dimensional theorems follow from the proofs, not this enumeration.
 
+Run from this directory:
+
+```sh
+python -m unittest test_algebraic_settling test_monomial_readout_bounds test_stopped_root_tail
+python algebraic_settling_audit.py > results/algebraic-settling-obstruction.json
+```
+
+The 21 related tests pass. The
+[audit artifact](results/algebraic-settling-obstruction.json) checks all
+nine source hashes in the prior stopped-clock artifact and records nine
+source hashes for this result. It performs zero new Snaperz sweeps,
+154 literal monomial control steps, and 133 literal quadratic control
+steps. Its reused discovery, stopped-run, and erasure work are separate
+ledger entries. Those old clocks are arithmetic inputs to the new
+dimension bounds, not results of the new control computations.
+
 This closes the proposed uniform algebraic power models for the absorbing
 clock formulation. It does not close the finite-time oracle problem.
 A new constructor must exploit a genuinely different interface or an

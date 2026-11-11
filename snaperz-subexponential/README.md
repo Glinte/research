@@ -127,6 +127,24 @@ clock queries. Twenty-six related tests, exact sharp controls, and an
 canonical periods support the result. Close this pure monomial attempt;
 updates involving addition and finite-time clock constructions remain open.
 
+The [settling theorem](algebraic-settling-obstruction.md) tests a uniform
+algebraic evaluator for the finite-time stopped clock. An algebraic
+automorphism with a fixed rational readout cannot reproduce a delayed
+permanent change, regardless of dimension or degree. A monomial model
+on d nonzero real coordinates permits such a change only by time d;
+exact rank-stabilization indices over Q and F_2 give a sharper bound.
+The saved width-69 run therefore needs at least 254,160 coordinates for
+its terminal bit, or 323,103 for its full endpoint, in that monomial
+interface. Nilpotent shift controls attain the dimension bound. These
+claims require one model correct at every time: a finite-horizon
+interpolating polynomial and an irreversible quadratic update explicitly
+escape them. Twenty-one related tests and a
+[hashed audit](results/algebraic-settling-obstruction.json) verify the
+controls and application to previously paid stopped clocks. No new
+Snaperz count or fast finite-time evaluator follows. Close this uniform
+algebraic-model branch; separate-horizon constructions and irreversible
+or conditional iteration remain open and still need a cost advantage.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.
