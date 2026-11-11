@@ -189,6 +189,19 @@ Five tests and a [hashed audit](results/powered-oracle-counting.json)
 verify the conjugacy and coupling calculations without treating supplied
 large oracle periods as Snaperz discoveries.
 
+The [local-gate group theorem](gate-group-obstruction.md) gives an
+unconditional exponential dimension bound for shared linear models of
+the actual Snaperz gates. At prime width p>=5 those gates generate at
+least Alt(C_p). An elementary permutation-module argument then forces
+D>=|C_p|-1 over every field, even with nonlinear features and nonlinear
+decoders. Restricting to a prime tail gives exp(Omega(n)) at every width
+when either the root test or terminal-one bit is retained. Affine updates
+inherit the bound. Six tests and a [hashed audit](results/gate-group-obstruction.json)
+check the gate words, isolated prime cycles, primitivity, and field
+identities. The requirement is arbitrary local schedules; a representation
+only of the prescribed full sweep, or nonlinear return arithmetic, remains
+outside this theorem. No growth assumption on p_n is used.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

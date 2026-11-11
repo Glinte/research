@@ -223,3 +223,16 @@ python -m unittest test_gate_group
 These finite checks verify the constructors and algebraic identities;
 they do not substitute for the all-width proof or independently verify
 Jordan's theorem. No canonical root orbit is traversed by these checks.
+
+The reproducible audit additionally constructs the first-gate cycle
+table on all 58,786 width-eleven Catalan states. It independently verifies
+the isolated eleven-cycle using that literal permutation table. This is
+explicitly paid finite verification, not a succinct permutation compiler.
+Large-width dimension bounds are evaluated from Catalan numbers without
+constructing any corresponding states. All enumerated states, local gate
+checks, block-closure propagation, and linear-relation controls are
+reported separately; these are operation counts, not bit-operation bounds.
+
+```sh
+python gate_group_audit.py > results/gate-group-obstruction.json
+```

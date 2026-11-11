@@ -327,6 +327,23 @@ than assuming fast stepping completes the counter. Keep seeking a
 Snaperz-specific constructor; another refinement of the oracle exponent
 does not supply it.
 
+The [local-gate group theorem](gate-group-obstruction.md) closes a broader
+linearization contract without relying on canonical-period growth. At
+prime widths the independently applied actual gates generate the full
+alternating group or symmetric group on the Catalan states. A shared
+linear encoding with arbitrary nonlinear features and decoder therefore
+needs |C_p|-1 dimensions over every field. A prime-tail restriction makes
+the bound exponential at all widths when the exact root marker or
+terminal-one bit is retained; affine models have the same consequence.
+
+The proof's stronger interface is essential: it allows arbitrary words
+of local gates. It does not establish exponential dimension for an
+encoding of the prescribed full sweep alone. Do not continue cataloguing
+finite gate groups or seek only sharper constants. A useful constructor
+must exploit its prescribed schedule, use nonlinear updates, or aggregate
+the return computation without maintaining this shared linear state.
+The canonical period and pulse-count problem remains open.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact

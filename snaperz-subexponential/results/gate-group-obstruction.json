@@ -1,0 +1,340 @@
+{
+  "scope": "Exact shared linear models of all local gates; no bound on a single prescribed-sweep algorithm.",
+  "literature": {
+    "theorem": "Jordan prime-cycle theorem, as stated in Jones Theorem 1.1",
+    "url": "https://arxiv.org/pdf/1209.5169"
+  },
+  "transitivity_controls": [
+    {
+      "width": 1,
+      "enumerated_states": 1,
+      "constructor_powered_gate_calls": 0,
+      "independent_literal_gates": 0
+    },
+    {
+      "width": 2,
+      "enumerated_states": 2,
+      "constructor_powered_gate_calls": 1,
+      "independent_literal_gates": 1
+    },
+    {
+      "width": 3,
+      "enumerated_states": 5,
+      "constructor_powered_gate_calls": 6,
+      "independent_literal_gates": 7
+    },
+    {
+      "width": 4,
+      "enumerated_states": 14,
+      "constructor_powered_gate_calls": 28,
+      "independent_literal_gates": 37
+    },
+    {
+      "width": 5,
+      "enumerated_states": 42,
+      "constructor_powered_gate_calls": 120,
+      "independent_literal_gates": 176
+    },
+    {
+      "width": 6,
+      "enumerated_states": 132,
+      "constructor_powered_gate_calls": 495,
+      "independent_literal_gates": 794
+    },
+    {
+      "width": 7,
+      "enumerated_states": 429,
+      "constructor_powered_gate_calls": 2002,
+      "independent_literal_gates": 3473
+    },
+    {
+      "width": 8,
+      "enumerated_states": 1430,
+      "constructor_powered_gate_calls": 8008,
+      "independent_literal_gates": 14893
+    },
+    {
+      "width": 9,
+      "enumerated_states": 4862,
+      "constructor_powered_gate_calls": 31824,
+      "independent_literal_gates": 63004
+    }
+  ],
+  "prime_controls": [
+    {
+      "width": 2,
+      "enumerated_states": 2,
+      "exponent": 1,
+      "exponent_bits": 1,
+      "first_gate_cycle_histogram": {
+        "2": 1
+      },
+      "isolated_support": 2,
+      "isolated_cycle_length": 2,
+      "independent_literal_gates": 2,
+      "constructor_powered_gate_calls": 2,
+      "cycle_table_entries_visited": 2,
+      "jordan_hypotheses_apply": false
+    },
+    {
+      "width": 3,
+      "enumerated_states": 5,
+      "exponent": 4,
+      "exponent_bits": 3,
+      "first_gate_cycle_histogram": {
+        "2": 1,
+        "3": 1
+      },
+      "isolated_support": 3,
+      "isolated_cycle_length": 3,
+      "independent_literal_gates": 10,
+      "constructor_powered_gate_calls": 5,
+      "cycle_table_entries_visited": 5,
+      "jordan_hypotheses_apply": false,
+      "primitivity_checks": 4,
+      "primitivity_work": {
+        "pairs_processed": 36,
+        "class_merges": 16,
+        "generator_edges": 32
+      },
+      "permutation_validation_entries": 40
+    },
+    {
+      "width": 5,
+      "enumerated_states": 42,
+      "exponent": 36,
+      "exponent_bits": 6,
+      "first_gate_cycle_histogram": {
+        "2": 5,
+        "3": 5,
+        "4": 3,
+        "5": 1
+      },
+      "isolated_support": 5,
+      "isolated_cycle_length": 5,
+      "independent_literal_gates": 168,
+      "constructor_powered_gate_calls": 42,
+      "cycle_table_entries_visited": 42,
+      "jordan_hypotheses_apply": true,
+      "primitivity_checks": 41,
+      "primitivity_work": {
+        "pairs_processed": 6765,
+        "class_merges": 1681,
+        "generator_edges": 6724
+      },
+      "permutation_validation_entries": 6888
+    },
+    {
+      "width": 7,
+      "enumerated_states": 429,
+      "exponent": 120,
+      "exponent_bits": 7,
+      "first_gate_cycle_histogram": {
+        "2": 42,
+        "3": 42,
+        "4": 28,
+        "5": 14,
+        "6": 5,
+        "7": 1
+      },
+      "isolated_support": 7,
+      "isolated_cycle_length": 7,
+      "independent_literal_gates": 2574,
+      "constructor_powered_gate_calls": 429,
+      "cycle_table_entries_visited": 429,
+      "jordan_hypotheses_apply": true,
+      "primitivity_checks": 428,
+      "primitivity_work": {
+        "pairs_processed": 1099532,
+        "class_merges": 183184,
+        "generator_edges": 1099104
+      },
+      "permutation_validation_entries": 1101672
+    },
+    {
+      "width": 11,
+      "enumerated_states": 58786,
+      "exponent": 2520,
+      "exponent_bits": 12,
+      "first_gate_cycle_histogram": {
+        "2": 4862,
+        "3": 4862,
+        "4": 3432,
+        "5": 2002,
+        "6": 1001,
+        "7": 429,
+        "8": 154,
+        "9": 44,
+        "10": 9,
+        "11": 1
+      },
+      "isolated_support": 11,
+      "isolated_cycle_length": 11,
+      "independent_literal_gates": 58786,
+      "constructor_powered_gate_calls": 58786,
+      "cycle_table_entries_visited": 58786,
+      "jordan_hypotheses_apply": true
+    }
+  ],
+  "all_field_linear_lemma_controls": [
+    {
+      "characteristic": 0,
+      "coefficient_vectors_considered": 243,
+      "nonconstant_relations_checked": 240,
+      "constructor_cycle_differences": 480,
+      "independent_cycle_differences": 480
+    },
+    {
+      "characteristic": 2,
+      "coefficient_vectors_considered": 243,
+      "nonconstant_relations_checked": 210,
+      "constructor_cycle_differences": 420,
+      "independent_cycle_differences": 420
+    },
+    {
+      "characteristic": 3,
+      "coefficient_vectors_considered": 243,
+      "nonconstant_relations_checked": 240,
+      "constructor_cycle_differences": 480,
+      "independent_cycle_differences": 480
+    },
+    {
+      "characteristic": 5,
+      "coefficient_vectors_considered": 243,
+      "nonconstant_relations_checked": 240,
+      "constructor_cycle_differences": 480,
+      "independent_cycle_differences": 480
+    }
+  ],
+  "prime_tail_controls": [
+    {
+      "width": 6,
+      "prime_tail_width": 5,
+      "enumerated_tail_states": 42,
+      "gate_identity_checks": 168,
+      "independent_literal_gates": 336
+    },
+    {
+      "width": 8,
+      "prime_tail_width": 7,
+      "enumerated_tail_states": 429,
+      "gate_identity_checks": 2574,
+      "independent_literal_gates": 5148
+    },
+    {
+      "width": 10,
+      "prime_tail_width": 7,
+      "enumerated_tail_states": 429,
+      "gate_identity_checks": 2574,
+      "independent_literal_gates": 5148
+    }
+  ],
+  "dimension_bounds": [
+    {
+      "width": 5,
+      "prime_tail_width": 5,
+      "prime_tail_states": 42,
+      "linear_dimension_at_least": 41,
+      "affine_dimension_at_least": 40,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 7,
+      "prime_tail_width": 7,
+      "prime_tail_states": 429,
+      "linear_dimension_at_least": 428,
+      "affine_dimension_at_least": 427,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 16,
+      "prime_tail_width": 13,
+      "prime_tail_states": 742900,
+      "linear_dimension_at_least": 742899,
+      "affine_dimension_at_least": 742898,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 31,
+      "prime_tail_width": 31,
+      "prime_tail_states": 14544636039226909,
+      "linear_dimension_at_least": 14544636039226908,
+      "affine_dimension_at_least": 14544636039226907,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 35,
+      "prime_tail_width": 31,
+      "prime_tail_states": 14544636039226909,
+      "linear_dimension_at_least": 14544636039226908,
+      "affine_dimension_at_least": 14544636039226907,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 50,
+      "prime_tail_width": 47,
+      "prime_tail_states": 33868773757191046886429490,
+      "linear_dimension_at_least": 33868773757191046886429489,
+      "affine_dimension_at_least": 33868773757191046886429488,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 64,
+      "prime_tail_width": 61,
+      "prime_tail_states": 6182127958584855650487080847216336,
+      "linear_dimension_at_least": 6182127958584855650487080847216335,
+      "affine_dimension_at_least": 6182127958584855650487080847216334,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 69,
+      "prime_tail_width": 67,
+      "prime_tail_states": 22033725021956517463358552614056949950,
+      "linear_dimension_at_least": 22033725021956517463358552614056949949,
+      "affine_dimension_at_least": 22033725021956517463358552614056949948,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 128,
+      "prime_tail_width": 127,
+      "prime_tail_states": 11311095732253345760960290897769189975961199415637572612957718759342193629,
+      "linear_dimension_at_least": 11311095732253345760960290897769189975961199415637572612957718759342193628,
+      "affine_dimension_at_least": 11311095732253345760960290897769189975961199415637572612957718759342193627,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    },
+    {
+      "width": 1000,
+      "prime_tail_width": 997,
+      "prime_tail_states": 32114698345794713298306428294654118250800576949038919267154417602130351681035052311935891923224932194990071079330885255880448471509650007803571677616002180783874044326881268103661053453042122216058000954480928752116528535980351275289956949563645114955633028777495255954879438315981007832047547525924694299287864204552478795332148831069037536944492651324705709607237368465020221508564512413645775070293243604881049835500588506676447850942862935174163085769473514814883517907962694433226378410172328239904728739491324555025800812051909954645704334271162611610278050837876970628496992503675209976000,
+      "linear_dimension_at_least": 32114698345794713298306428294654118250800576949038919267154417602130351681035052311935891923224932194990071079330885255880448471509650007803571677616002180783874044326881268103661053453042122216058000954480928752116528535980351275289956949563645114955633028777495255954879438315981007832047547525924694299287864204552478795332148831069037536944492651324705709607237368465020221508564512413645775070293243604881049835500588506676447850942862935174163085769473514814883517907962694433226378410172328239904728739491324555025800812051909954645704334271162611610278050837876970628496992503675209975999,
+      "affine_dimension_at_least": 32114698345794713298306428294654118250800576949038919267154417602130351681035052311935891923224932194990071079330885255880448471509650007803571677616002180783874044326881268103661053453042122216058000954480928752116528535980351275289956949563645114955633028777495255954879438315981007832047547525924694299287864204552478795332148831069037536944492651324705709607237368465020221508564512413645775070293243604881049835500588506676447850942862935174163085769473514814883517907962694433226378410172328239904728739491324555025800812051909954645704334271162611610278050837876970628496992503675209975998,
+      "scope": "one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states",
+      "physical_orbit_sweeps": 0
+    }
+  ],
+  "totals": {
+    "enumerated_state_records": 67081,
+    "constructor_powered_gate_calls": 101748,
+    "independent_literal_gates": 154557,
+    "primitivity_pair_checks": 473,
+    "primitivity_generator_edges": 1105860,
+    "nonconstant_linear_relations": 930,
+    "canonical_orbit_sweeps": 0
+  },
+  "source_sha256": {
+    "gate_group.py": "ef21ae1f4a9f0826b1469126ab96332e7ebac7d2d8c6b6b0a871a791a8cd4c90",
+    "gate_group_audit.py": "a4b0191aeee4bc2892dc08a8ebdbf3b251cc36aa8f422d2fb3b56e69d4302520",
+    "test_gate_group.py": "3f7fa1b3ff5c118f11c27c0fe6729ef6fe7bffd8fb49f25c6a22075800c962cc",
+    "gate-group-obstruction.md": "9cad2fe241772346c425a5f1760d8eef3fe35004c7ba04a66c994989121c6b39",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}

@@ -172,5 +172,5 @@ def dimension_bound(width):
     return dict(width=width, prime_tail_width=prime, prime_tail_states=degree,
                 linear_dimension_at_least=degree - 1,
                 affine_dimension_at_least=degree - 2,
-                scope='one shared encoding, every local gate, exact root readout on all Catalan states',
+                scope='one shared encoding, every local gate, exact root or terminal-bit readout on all Catalan states',
                 physical_orbit_sweeps=0)
