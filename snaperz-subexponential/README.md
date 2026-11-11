@@ -3,6 +3,16 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [suffix-extension check](double-one-return.md) shows that one extra
+cell already changes the five-cell modular clock, even on C_6. The
+broader double-one section closes, but is exactly E F_(3,1) E^-1 with
+an endpoint correction to its clock. An explicit variable phase also
+transports terminal-one counts to the existing two-zero section. The
+adapter preserves all three required outputs but retains the old family
+iteration cost. A reusable inverse-exchange constructor takes at most
+N-1 inverse sweeps, with polynomial cost in binary mass. Eight dedicated
+tests check literal returns, clock/count transport and huge-mass inputs.
+
 The [reflection bridge](reflection-bridge.md) proves on every Catalan
 state that the old contact/tree reflection K and particle reflection D
 satisfy D=A^(n-1)K. A separator lemma for the positive triangular gate

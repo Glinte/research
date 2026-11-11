@@ -18,6 +18,17 @@ research step unless the user changes this preference.
 
 ## Current result: the contact/particle reflection bridge
 
+The [suffix-extension experiment](double-one-return.md) is also resolved
+at its intended scope. Appending one cell changes the five-cell macro
+clock on valid Catalan states: (1,1,2,1,0,1) returns in 16 sweeps rather
+than 11, and (1,1,2,1,1,0) in 12 rather than 17. The broader (1,1,y)
+section closes after two head-one returns, but its map is E F_(3,1) E^-1.
+Its clock differs from the existing natural clock by the change in head.
+An explicit phase from the two-zero section also gives a telescoping
+terminal-count correction. Retain the exact adapter and the new bounded
+inverse-exchange implementation; do not relabel this as a new counting
+reduction. Eight dedicated tests verify its scope, including binary mass.
+
 The [reflection bridge](reflection-bridge.md) proves
 D_n=A_n^(n-1)K_n on the entire Catalan domain. The proof combines the
 positive suffix triangle's idle-separator lemma with the prime-contact
