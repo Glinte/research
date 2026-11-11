@@ -9,7 +9,8 @@ from contact_lattice import ContactLattice, contact_row
 from controlled_peak import occupancies
 from particle_contact_transfer import (Ledger, ParticleGraph, next_profiles,
                                        normalize, particle_graph)
-from period21_erodible import family, history, verify_certificate
+from period21_erodible import (erasure_clock, family, history, verify_certificate,
+                              verify_erasure_reduction)
 from periodic_contact_transfer import ContactGraph, contact_graph
 from scalar_counter import _advance
 from snaperz import states
@@ -128,6 +129,7 @@ def audit():
         assert state == source and union == (1 << len(source)) - 1
         result = erasure(source, work)
         assert result['core'] == 0
+        assert result['elapsed'] == erasure_clock(k)
         pump_checks.append(dict(repetitions=k, width=len(source), period=21,
                                 terminal_visits=sum(x[-1] for x in phases), **result))
     lattice = ContactLattice(35)
@@ -153,6 +155,7 @@ def audit():
                'contact_lattice.py', 'snaperz.py', 'scalar_counter.py',
                'results/period21-particle-pump.json')
     return dict(status='verified', finite_certificate=verify_certificate(),
+                erasure_reduction=verify_erasure_reduction(),
                 source_sha256={name: sha256((here / name).read_bytes()).hexdigest()
                                for name in sources},
                 fresh_literal_width=10, fresh_literal_cycles=cycles,

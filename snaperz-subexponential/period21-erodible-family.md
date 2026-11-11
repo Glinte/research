@@ -103,13 +103,55 @@ Run:
 
     python -m unittest test_period21_erodible
 
-At k=0,1,2 the observed erasure times are 37,100,163. No general erasure
-formula is asserted here. The terminal-one count is six on these
-21-cycles; its possible use in a more general family readout is separate
-from the canonical-root counting objective.
+The [particle transfer audit](particle-contact-transfer.md#4-fresh-verification-and-the-first-infinite-case)
+also supplies a width-22, period-21 erodible counterexample and certifies
+that no smaller width violates p>=n. The family above is retained because
+its explicit repeated block proves unbounded width.
 
 The discovery came from exploring contact-normalized **particle**
 frontiers at a supplied period. The old cell-flux transfer had exhausted
 its budget at period 21. A completed particle quotient found 48,560
 frontiers and a spatial loop of length 21 with zero phase shift. The
 finite certificate above can be checked without rerunning that search.
+
+## 4. An exact block-erasure transformation
+
+The same certificate gives a closed erasure clock, rather than just a
+periodic ordinary trajectory. Write F_k=U V^k and let G denote sweep
+followed by terminal-one deletion. For 0<=t<21 define
+
+    d(t) = 54-t + 21 [t>=8].
+
+**Reduction theorem.** For every k>=1 and every such phase,
+
+    G^d(t)(A^t F_k) = A^12 F_(k-1).
+
+Exactly 21 particles have been deleted on this segment. In particular,
+d(12)=63, so all subsequent copies use the same phase and cost 63 sweeps.
+The complete erasure time is
+
+    H(A^t F_k) = 63k + 37-t + 21 [t>=8],
+    H(F_k) = 63k+37.
+
+**Proof.** Balanced-prefix coupling makes the next deletion from current
+width j occur at the next strictly positive time when cut j-1 is
+balanced in the ambient ordinary orbit. In particle coordinates this is
+the next time H_j=1. Starting from phase t, apply these next-contact maps
+in reverse order to the 21 profiles in W. The finite certificate gives
+elapsed time d(t) and final phase 12 for every t. This calculation is
+independent of k because those temporal profiles repeat exactly.
+After 21 deletions the remaining particle profiles are B W^(k-1), so
+coupling identifies the actual endpoint with A^12 F_(k-1).
+
+The same finite next-contact calculation through B gives
+H(A^t F_0)=37-t+21[t>=8], in particular H(A^12 F_0)=46. For k>=1,
+the total is d(t)+63(k-1)+46, as claimed. The verifier checks all 21
+finite phase maps, and independent scalar tests check both the endpoint
+reduction and complete erasure clocks at multiple widths and every phase.
+
+The ordinary terminal-one count is six per period for every k, since
+the final particle profile is unchanged. This is an actual repeatable
+transformation with a known endpoint and clock. Its restriction to this
+fixed-period family is essential; it does not yet reduce canonical-root
+computations. On a compressed input k the clock needs only O(log(k+1))
+bit work, while explicitly outputting F_k costs its width.

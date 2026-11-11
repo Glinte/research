@@ -90,3 +90,34 @@ def history(repetitions):
     return tuple(occupancies(tuple(i + 1 - h[t]
                                    for i, (h, _) in enumerate(profiles)))
                  for t in range(PERIOD))
+
+
+def verify_erasure_reduction():
+    """Check the finite next-contact maps that prove a uniform block erasure."""
+    verify_certificate()
+    data = certificate()
+    records = {}
+    for name in ('head', 'block'):
+        delays, endpoints = [], []
+        for phase in range(PERIOD):
+            elapsed = 0
+            for h, _ in reversed(data[name]):
+                elapsed += next(wait for wait in range(1, PERIOD + 1)
+                                if h[(phase + elapsed + wait) % PERIOD] == 1)
+            delays.append(elapsed)
+            endpoints.append((phase + elapsed) % PERIOD)
+        records[name] = dict(delays=delays, endpoint_phases=endpoints)
+    assert records['block']['delays'] == [54 - t + 21 * (t >= 8) for t in range(21)]
+    assert records['block']['endpoint_phases'] == [12] * 21
+    assert records['head']['delays'] == [37 - t + 21 * (t >= 8) for t in range(21)]
+    return records
+
+
+def erasure_clock(repetitions, phase=0):
+    """Exact time to empty A^phase(HEAD BLOCK^k), without expanding the word."""
+    if type(repetitions) is not int or repetitions < 0:
+        raise ValueError('nonnegative integer repetition count required')
+    if type(phase) is not int:
+        raise ValueError('integer phase required')
+    phase %= PERIOD
+    return 63 * repetitions + 37 - phase + 21 * (phase >= 8)
