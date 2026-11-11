@@ -1,0 +1,195 @@
+# Membership learning with exact counting and invariance checks
+
+The static counting identity changes what a learned rule should deliver.
+It need not predict a phase or reconstruct a trajectory. It must describe
+the canonical set exactly and allow its size and terminal-one subset to
+be counted cheaply.
+
+This experiment implements a rule language with those aggregation
+operations: decision trees comparing occupancies and prefix sums with
+integer thresholds. Counting and sweep-invariance verification are
+polynomial in the supplied tree size and width. The learned tree fails
+both classification and exact verification. No subexponential membership
+constructor or counter follows.
+
+## 1. A countable rule language
+
+A tree can test the width n, an occupancy from either end, or a prefix
+surplus `S_k-k`, where `S_k=sum_(i<k) x_i`. A suffix deficit is the same
+feature at the complementary prefix:
+
+    k-sum(last k occupancies) = S_(n-k)-(n-k).
+
+Out-of-range occupancy features are zero. Prefix/suffix lengths are
+clamped at n, making their whole-word surplus/deficit zero. These
+conventions give one finite rule a precise interpretation at every width.
+The experiment's window is 32 positions from each end, covering every
+coordinate at its sampled widths. This is no claim of sufficiency at
+unbounded widths.
+
+An accepting root-to-leaf path intersects the Catalan domain with bounds
+
+    l_i <= x_i <= u_i,
+    a_k <= S_k <= b_k.
+
+For a fixed width, each width test is constant. The other tests tighten
+one of these integer intervals. Distinct accepting paths are disjoint.
+
+For one leaf, dynamic programming over `(position, prefix mass)` counts
+its states. From mass s at position i, try every next occupancy v allowed
+by the coordinate and new prefix bounds. The final mass is n. On the last
+transition, also accumulate the choices v=1. Summing across accepted
+leaves gives exactly
+
+    |D|,       |D intersect {x_last=1}|.                  (1)
+
+For L accepting leaves this takes O(L n^3) integer additions and
+polynomial bookkeeping in the tree encoding. All path counts have O(n)
+bits, since even unrestricted partial mass-n words have fewer than 4^n
+prefixes of length at most n. Thus the bit cost is polynomial too.
+No Catalan-state enumeration or trajectory is used in this count.
+
+If a separately proved constructor supplies an exact canonical predicate
+of subexponential size in subexponential work, (1) and the
+[section-parity identity](canonical-membership-counting.md) supply the
+full physical answer. This conditional implication does not construct
+the predicate.
+
+## 2. Exact sweep-invariance verification
+
+For an input leaf B and output leaf C, count
+
+    {x in B : A(x) in C}.
+
+Read the input through the ordinary sweep as a streaming gate computation.
+After reading a prefix, retain its input mass s and the current un-emitted
+carrier c. The total mass already emitted is exactly s-c. Consequently
+the state needs only `(position,s,c)`, rather than another independent
+output-prefix sum.
+
+When the next input b arrives, apply the exact gate to `(c,b)`. Check the
+input coordinate/prefix constraints against B, and the emitted coordinate
+and prefix against C. At the end check the last carrier. This counts the
+desired intersection in O(n^4) integer additions per leaf pair.
+
+Summing over the L^2 ordered accepting-leaf pairs gives
+
+    J = |D intersect A^(-1)(D)|.
+
+Since A is a permutation of the Catalan domain, `J=|D|` is equivalent to
+`A(D)=D`. Thus invariance is decidable in O(L^2 n^4) additions, with
+polynomial bit complexity. A configured transition cap yields
+**undecided**, never an invariance conclusion.
+
+This is a symbolic verifier of a supplied set. An invariant D containing
+the root may contain other cycles, so invariance alone does not certify
+canonical membership. This is the same root-isolation issue present in
+the older invariant searches. The construction task remains essential.
+
+## 3. Frozen supervised experiment
+
+The [experiment](membership_tree_learning.py) fixes its choices before
+training:
+
+- Training widths 20--36; validation widths 37,38,40; held-out test widths
+  39,41,42,43,44,50. Entire widths, hence entire cycles, stay in one split.
+- 256 canonical and 256 noncanonical examples per width. Canonical
+  examples are uniform reservoir samples from complete physical laps.
+- Negatives start as concatenations of roots with first block at least
+  17 cells. The root-append theorem proves erodibility. They lie directly
+  on the sixteen-zero section. Comparing with the complete canonical
+  section set rejects canonical seeds, then shifting within the proved
+  excursion supplies negative physical phases. Every retained negative
+  therefore survives the erodibility, root-color, and suspension filters.
+- Trees use at most 8,32,128,512,2048 leaves, with equal weight per width
+  and class. Selection minimizes mean balanced validation error, breaking
+  ties by node count. No changes follow inspection of the test widths.
+
+The negative distribution is deliberately constructive and biased; it is
+not uniform over the difficult domain or all noncanonical cycles. Some
+negative examples can share a cycle within one width. Width separation
+prevents those cycles leaking across training, validation, and test sets.
+
+The selected model has 128 leaves and 255 nodes. Its mean training error
+is 20.09%, validation error 28.19%, and held-out balanced error 31.45%.
+The larger candidates have worse validation errors, 35.03% and 39.65%.
+This supplies no evidence that increasing the leaf cap alone will help.
+
+| Held-out width | False negatives | False positives |
+|---:|---:|---:|
+| 39 | 30.47% | 28.13% |
+| 41 | 29.69% | 38.28% |
+| 42 | 4.69% | 45.70% |
+| 43 | 29.69% | 39.84% |
+| 44 | 45.31% | 30.08% |
+| 50 | 18.75% | 36.72% |
+
+The saved width-50 canonical state and erodible lookalike are both
+independently checked against the newly collected canonical section set.
+The model reverses their labels: it rejects the canonical state and
+accepts the lookalike. These are errors inside the intended difficult
+domain, so adding those existing filters does not repair them.
+
+## 4. Exact aggregation exposes the candidate's scope
+
+As a complete predicate on C_50, the raw tree accepts
+
+    1298574302731945635622381046 states,
+
+of which `285333089722700822010281183` end in one. The actual canonical
+counts are 439822 and 71672. Its period count is wrong at all 26 widths.
+These are exact dynamic-programming counts, not estimates from sampling.
+
+This count does **not** intersect the tree with the erodible suspension.
+The experiment trained only inside that promise. Therefore the huge raw
+count rejects treating the tree alone as a complete canonical recognizer;
+it does not measure the cardinality of a filtered candidate. The errors
+in Section 3 already reject that filtered candidate on promised inputs.
+An efficient counting procedure for the combined predicate is an
+additional obligation, not something supplied by cheap point filters.
+
+At each of the 26 widths, a saved valid sweep edge changes the tree's
+output. This is an exact noninvariance witness. The separate whole-domain
+leaf-pair verifier at width 20 hits its two-million-transition cap and
+correctly reports undecided; we do not infer noninvariance from that cap.
+
+As a positive control, a hand-written tree for the proved chi=0 invariant
+has exact width-50 counts
+
+    |D| = 903535939906125234488584272,
+    |D intersect {last=1}| = 232934219513742506137280370.
+
+Its size matches `C_49+3 C_48`. The count takes 99374 DP transitions, and
+the uncapped invariance verifier proves zero escaping states using
+1518418 transitions. This checks a nontrivial invariant on an enormous
+domain without enumerating it. The domain still includes many cycles.
+
+## 5. Work, reproducibility, and next decision
+
+The [saved audit](results/membership-tree-learning.json) contains the
+selected exact tree, all split errors, counts, counterexamples, source
+digests, and operation ledgers. Label construction traverses 4858678
+physical root sweeps and 196470970 gates. Negative phase construction
+adds 1577947 sweeps and 50135724 gates. There are 13312 labeled examples.
+The exact raw-tree counts across 26 widths take 5063939 DP transitions.
+Construction and verification are separate costs; none is presented as
+an accelerated canonical counter.
+
+The pure tests compare exact counts and escaping-state counts with
+complete enumeration through width seven for 30 generated trees. They
+also check the full Catalan count, terminal-one section size, the known
+color formula, and honest budget exhaustion.
+
+    python -m unittest test_countable_membership
+    /tmp/snaperz-sequence-venv/bin/python membership_tree_learning.py results/membership-tree-learning.json
+
+The environment uses the already installed NumPy and scikit-learn;
+versions are recorded in the audit. Timings are single-run diagnostics.
+
+The useful new component is the exact aggregation/verifier for proposed
+membership rules. This supervised feature language supplies no successful
+rule to promote. Further learning should test a new arithmetic or
+recursive structural hypothesis, with root isolation and construction
+cost proved separately. More width samples or a larger tree alone would
+repeat a failed experiment. The original subexponential counting goal
+remains open.

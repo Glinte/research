@@ -11,6 +11,28 @@ class CountLimit(Exception):
     pass
 
 
+def root_color_tree():
+    """Known chi=0 invariant as a positive control, not root membership."""
+    # Each tuple is (feature, threshold, true subtree, false subtree).
+    expression = (0, 1, (1, 1, 1, (2, 0, 1, 0)),
+                  (1, 0, (0, 2, 1, (2, 0, 1, 0)), (1, 1, 1, 0)))
+    nodes = []
+
+    def emit(item):
+        index = len(nodes)
+        nodes.append({})
+        if isinstance(item, int):
+            nodes[index] = {'label': item}
+        else:
+            feature, threshold, yes, no = item
+            left, right = emit(yes), emit(no)
+            nodes[index] = dict(feature=feature, threshold=threshold, left=left, right=right)
+        return index
+
+    emit(expression)
+    return {'features': [['left', i] for i in range(3)], 'nodes': nodes}
+
+
 @dataclass
 class Box:
     coordinate_low: list
