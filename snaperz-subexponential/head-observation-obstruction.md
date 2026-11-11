@@ -9,6 +9,12 @@ canonical Snaperz instance of arbitrary width.
 The obstruction also holds **inside the F_(31,435) return family**, not
 just outside its section. A certified two-step prefix has visible heads
 4,3 and fixed total weight 939, while its hidden suffix executes A^939.
+Another has heads 6,3 and total weight 941. The two weighted full-return
+periods recover the hidden suffix's original period by taking their gcd.
+Thus the original canonical period problem reduces, with constant width
+overhead, to return counting in these constant-observation subfamilies.
+With the correct suffix phase, their physical midpoint bit is also the
+canonical midpoint bit, giving a reduction of the complete counting interface.
 
 This is an information obstruction to an interface, not a computational
 lower bound for the canonical root problem. The canonical orbit avoids
@@ -153,7 +159,78 @@ its first 21 cells would stay on the autonomous Q cycle and its head
 would be at most 21, whereas a root of width 21+m has head 21+m.
 Thus (3) does not itself prove a canonical complexity lower bound.
 
-## 5. Exact separation diagnostics
+## 5. Two constant head streams retain the original counting problem
+
+A second independently checked finite prefix gives
+
+    W_0=(6,0,1,0,0,0,0),  W_1=(3,0,1,3,0,0,0),
+    F(W_0||z) = W_1||A^472(z),
+    F(W_1||z) = W_0||A^469(z).                          (5)
+
+Its physical prefixes have width 23:
+
+    (22,0^17,1,0,0,0,0),
+    (19,0^17,2,1,1,0,0).
+
+The certificate checks 941 sweeps, zero boundary throughout, and section
+times exactly 0,472,941. The six-cell tails of W_0 and W_1 have isolated
+A-periods one and six with zero boundary. The same conjugacy argument
+therefore proves (5) for arbitrary suffixes, not only sampled ones.
+
+Let an exact weighted-period oracle for F return B_939 on V_0||R_m and
+B_941 on W_0||R_m. Equations (3) and (5) imply
+
+    B_939 = lcm(939,p_m),  B_941 = lcm(941,p_m),
+    gcd(B_939,B_941) = p_m,                              (6)
+
+because gcd(939,941)=1. These inputs have reduced widths m+5 and m+7.
+Constructing them takes O(m) space and time. The gcd has polynomial bit
+cost, since both periods have O(m) bits. This is an exact reduction of
+the original canonical **period** problem to weighted F-period counting
+on two families whose infinite head streams have period two.
+
+This makes the information issue precise even if the proposed algorithm
+also receives the initial suffix state: small observed period alone does
+not remove the original counting problem. A subexponential uniform solver
+on these families would supply a subexponential canonical period solver.
+Conversely, once p_m is supplied, their weighted periods are immediate.
+No exponential lower bound for either task is inferred.
+
+An infinite periodic head description and a finite complete state lap
+must be distinguished. The latter repeats the two heads an unknown
+p_m/gcd(p_m,c) times. If that repetition count is already supplied, it
+contains the missing return-length information. The reduction does not
+claim a constant-size *complete-lap* word with its multiplicity known.
+
+### The midpoint reduction
+
+To retain the full pulse-count observable, use V_0||A_m^15(R_m) and
+W_0||A_m^15(R_m) instead. This takes only 15 ordinary sweeps to construct.
+Their physical decodings are exactly Q_0||R_m and its 23-cell counterpart,
+because the D_16 suffix conjugacy cancels the chosen initial phase.
+Their full periods are still B_c=lcm(c,p_m).
+
+Both c=939 and c=941 are odd. Thus B_c and p_m have the same parity,
+and B_c/p_m=c/gcd(c,p_m) is odd. When p_m is even,
+
+    A_m^(B_c/2)(R_m) = A_m^(p_m/2)(R_m).
+
+The last physical cell lies in this suffix, so either embedded system's
+midpoint positivity bit equals the canonical epsilon_m. When p_m is odd,
+both periods are odd and both bits are defined as zero.
+
+Consequently, from the two exact weighted periods and either physical
+midpoint bit e, recover the original complete pulse count as
+
+    (1+e) gcd(B_939,B_941) - m + 1.                     (7)
+
+This is a constant-overhead reduction to the **period-plus-midpoint
+interface** on general F inputs. It does not assert that the usual
+root-pulse formula describes an actual retraction experiment from those
+nonroot embedded states. It also does not supply the two required return
+periods or their midpoint bits without solving their hidden dynamics.
+
+## 6. Exact separation diagnostics
 
 [head_observation.py](head_observation.py) computes the smallest separating
 window of a supplied primitive cyclic word using exact doubling ranks.
@@ -167,13 +244,16 @@ exactly sum_(j<k)(u_j+466) matching physical head values, by the previously
 certified reset-template identity. This supplies a physical-time witness,
 not the maximum over all possible physical starting times.
 
-Ten focused tests check the four-cell product identity on every Catalan suffix
+Eleven focused tests check the four-cell product identity on every Catalan suffix
 through width eight, root-tail product periods through width thirteen,
 the different-period example, exact factor separation against every pair
 in small supplied words, and weighted access against expanded head values.
-They also check the full 939-sweep interface certificate, both F identities
-on every Catalan suffix through width seven (1,250 transactions), and
-the primitive-period formula on canonical suffixes through width nine.
+They also check both finite interface certificates, all four F identities
+on every Catalan suffix through width seven (2,500 transactions), and
+both primitive-period formulas and gcd recovery on canonical suffixes
+through width nine.
+Literal physical midpoint sweeps additionally check the phase correction
+and full pulse recovery through suffix width nine.
 
 ```sh
 python3 -m unittest -v test_head_observation.py

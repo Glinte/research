@@ -4,12 +4,12 @@ from math import gcd, lcm
 from random import Random
 import unittest
 
-from arithmetic_return_family import Family, sweep_power
-from head_observation import (FAMILY_DURATIONS, FAMILY_PREFIXES, SEALED_CYCLE,
-                              certify_family_prefix, hidden_suffix,
+from arithmetic_return_family import Family, decode_canonical, sweep_power
+from head_observation import (FAMILY_EXAMPLES, SEALED_CYCLE,
+                              canonical_embedding, certify_family_prefix, hidden_suffix,
                               separating_window, weighted_witness)
 from reset_word_grammar import Grammar
-from snaperz import states, sweep
+from snaperz import reference_count, states, sweep
 
 
 def lap(root):
@@ -54,37 +54,66 @@ class HeadObservationTests(unittest.TestCase):
             self.assertTrue(all(x[:4] not in SEALED_CYCLE for x in canonical))
 
     def test_family_prefix_interface_certificate(self):
-        certificate = certify_family_prefix()
-        self.assertEqual(certificate["section_times"], [0, 470, 939])
-        self.assertEqual(certificate["boundary_value"], 0)
+        for clock, first in ((939, 470), (941, 472)):
+            certificate = certify_family_prefix(clock)
+            self.assertEqual(certificate["section_times"], [0, first, clock])
+            self.assertEqual(certificate["boundary_value"], 0)
 
     def test_family_product_against_all_small_suffixes(self):
         family = Family(31, 435)
-        for phase, prefix in enumerate(FAMILY_PREFIXES):
-            duration = FAMILY_DURATIONS[phase]
-            for width in range(1, 8):
-                for suffix in states(width):
-                    actual, weight = family.step(prefix + suffix)
-                    self.assertEqual(weight, duration)
-                    self.assertEqual(actual, FAMILY_PREFIXES[1 - phase] +
-                                     sweep_power(suffix, duration))
+        for example in FAMILY_EXAMPLES.values():
+            for phase, prefix in enumerate(example["prefixes"]):
+                duration = example["durations"][phase]
+                for width in range(1, 8):
+                    for suffix in states(width):
+                        actual, weight = family.step(prefix + suffix)
+                        self.assertEqual(weight, duration)
+                        self.assertEqual(actual, example["prefixes"][1 - phase] +
+                                         sweep_power(suffix, duration))
 
     def test_family_hidden_period_formula(self):
         family = Family(31, 435)
         for width in range(1, 10):
             suffix = (width,) + (0,) * (width - 1)
             period = len(lap(suffix))
-            root = FAMILY_PREFIXES[0] + suffix
-            state, steps, elapsed = root, 0, 0
-            while True:
-                self.assertEqual(state[:5], FAMILY_PREFIXES[steps % 2])
-                state, duration = family.step(state)
-                steps += 1
-                elapsed += duration
-                if state == root:
-                    break
-            self.assertEqual(steps, 2 * period // gcd(period, 939))
-            self.assertEqual(elapsed, 939 * period // gcd(period, 939))
+            returns = []
+            for clock, example in FAMILY_EXAMPLES.items():
+                prefixes = example["prefixes"]
+                root = prefixes[0] + suffix
+                state, steps, elapsed = root, 0, 0
+                while True:
+                    self.assertEqual(state[:len(prefixes[0])], prefixes[steps % 2])
+                    state, duration = family.step(state)
+                    steps += 1
+                    elapsed += duration
+                    if state == root:
+                        break
+                self.assertEqual(steps, 2 * period // gcd(period, clock))
+                self.assertEqual(elapsed, clock * period // gcd(period, clock))
+                returns.append(elapsed)
+            self.assertEqual(gcd(*returns), period)
+
+    def test_canonical_midpoint_and_pulse_reduction(self):
+        for width in range(1, 10):
+            suffix = (width,) + (0,) * (width - 1)
+            reference = reference_count(width)
+            period = reference["period"]
+            returns, bits = [], []
+            for clock, example in FAMILY_EXAMPLES.items():
+                state = decode_canonical(canonical_embedding(width, clock), 16)
+                prefix = decode_canonical(example["prefixes"][0], 16)
+                self.assertEqual(state, prefix + suffix)
+                elapsed = lcm(clock, period)
+                returns.append(elapsed)
+                bit = 0
+                if elapsed % 2 == 0:
+                    midpoint = sweep_power(state, elapsed // 2)
+                    bit = int(midpoint[-1] > 0)
+                bits.append(bit)
+                self.assertEqual(bit, reference["epsilon"])
+            recovered = gcd(*returns)
+            self.assertEqual((1 + bits[0]) * recovered - width + 1,
+                             reference["pulses"])
 
     def test_exact_windows_against_all_phase_pairs(self):
         rng = Random(20261106)
