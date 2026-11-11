@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [compatibility-rank theorem](fibre-compatibility-rank.md) rules
+The latest [correlated-counting result](correlated-fibre-counting.md) shows
+that a generic nonlinear constraint compiler also needs a structural
+restriction. Pairwise exclusions between actual future hold decisions
+make a uniform fibre count exactly independent-set counting. Under #ETH,
+even bounded occurrence and O(N) factors do not permit a deterministic
+subexponential algorithm. The exclusions are externally supplied; this
+does not prove hardness of the canonical pulse count. A verified frontier
+counter handles the restricted case in 2^O(w) poly(N) bit operations, but
+no suitable canonical width bound or long-time composition has been found.
+
+The preceding [compatibility-rank theorem](fibre-compatibility-rank.md) rules
 out a small separated linear interface between an arbitrary deleted ECO
 fibre and a proposed retained history. Its compatibility kernel contains
 an identity minor of order 2^r, where r=min(k,m-2) for retained/deleted

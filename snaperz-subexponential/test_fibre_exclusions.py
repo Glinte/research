@@ -5,6 +5,8 @@ import random
 import unittest
 
 from fibre_exclusions import HistoryExclusions, grid_exclusions, path_exclusions, split_matching
+from fibre_compatibility import physical_controls
+from snaperz import sweep
 
 
 def direct_count(length, edges):
@@ -77,6 +79,20 @@ class FibreExclusionTests(unittest.TestCase):
             self.assertEqual(HistoryExclusions(length, ()).frontier_count()["matching_physical_completions"], 1 << length)
             clique = HistoryExclusions(length, tuple(combinations(range(length), 2)))
             self.assertEqual(clique.frontier_count()["matching_physical_completions"], length + 1)
+
+    def test_known_canonical_checkpoint_is_always_accepted(self):
+        for length in range(1, 25):
+            problem = HistoryExclusions(length, tuple(combinations(range(length), 2)))
+            witness = problem.witness((1 << length) - 1)
+            state = (problem.physical_width,) + (0,) * (problem.physical_width - 1)
+            for _ in range(length + 1):
+                state = sweep(state)
+            self.assertEqual(state, witness.physical_at(0))
+            word, _ = physical_controls(state, length + 2, length)
+            self.assertEqual(word, (1,) * length)
+            self.assertTrue(problem.accepts(word))
+            if length >= 2:
+                self.assertFalse(problem.accepts((0, 0) + word[2:]))
 
     def test_budget_and_validation(self):
         problem = path_exclusions(8)

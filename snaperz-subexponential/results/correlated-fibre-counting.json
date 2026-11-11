@@ -1,0 +1,332 @@
+{
+  "scope": "conditioned fibre counts, not canonical pulse counts",
+  "conditional_barrier": {
+    "assumption": "#ETH",
+    "source_result": "Curticapean, Corollary 4.4",
+    "source": "https://arxiv.org/pdf/1511.02910#page=15",
+    "physical_width_for_r_graph_vertices": "2*r+2",
+    "actual_sweep_horizon": "r"
+  },
+  "exhaustive_small_graphs": [
+    {
+      "history_bits": 1,
+      "graphs_checked": 1,
+      "physical_completions_checked": 2,
+      "counts_sha256": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "counter_assignment_extensions": 2,
+      "literal_work": {
+        "physical_sweeps": 2,
+        "physical_gates": 6,
+        "projected_ordinary_gates": 4,
+        "projected_partial_gates": 2
+      }
+    },
+    {
+      "history_bits": 2,
+      "graphs_checked": 2,
+      "physical_completions_checked": 8,
+      "counts_sha256": "055c2404d67e357896b6e9ec3373cdb6fe02bb2fe4ffdd9efb761dc2175a67d5",
+      "counter_assignment_extensions": 10,
+      "literal_work": {
+        "physical_sweeps": 16,
+        "physical_gates": 80,
+        "projected_ordinary_gates": 48,
+        "projected_partial_gates": 20
+      }
+    },
+    {
+      "history_bits": 3,
+      "graphs_checked": 8,
+      "physical_completions_checked": 64,
+      "counts_sha256": "317d2a516e21faa737b68d5f9c422bc7d3ce512f43cd45e34a5418ae14473c0f",
+      "counter_assignment_extensions": 78,
+      "literal_work": {
+        "physical_sweeps": 192,
+        "physical_gates": 1344,
+        "projected_ordinary_gates": 768,
+        "projected_partial_gates": 288
+      }
+    },
+    {
+      "history_bits": 4,
+      "graphs_checked": 64,
+      "physical_completions_checked": 1024,
+      "counts_sha256": "9a568b09774fadcc17eb088a441d15a2f176b0dc221535a31542e4d85cfeaf92",
+      "counter_assignment_extensions": 1094,
+      "literal_work": {
+        "physical_sweeps": 4096,
+        "physical_gates": 36864,
+        "projected_ordinary_gates": 20480,
+        "projected_partial_gates": 7168
+      }
+    },
+    {
+      "history_bits": 5,
+      "graphs_checked": 1024,
+      "physical_completions_checked": 32768,
+      "counts_sha256": "979d655b0c6fd9af43c58cc2270165280856dc13c202b65bca1ae77442eaccd8",
+      "counter_assignment_extensions": 28734,
+      "literal_work": {
+        "physical_sweeps": 163840,
+        "physical_gates": 1802240,
+        "projected_ordinary_gates": 983040,
+        "projected_partial_gates": 327680
+      }
+    }
+  ],
+  "large_path_counters": [
+    {
+      "status": "complete",
+      "history_bits": 126,
+      "physical_width": 254,
+      "exclusions": 125,
+      "frontier_width": 1,
+      "peak_table_entries": 2,
+      "assignment_extensions": 502,
+      "processed_variables": 126,
+      "state_budget": 100000,
+      "transition_budget": 10000000,
+      "physical_sweeps_in_counter": 0,
+      "matching_physical_completions": 251728825683549488150424261
+    },
+    {
+      "status": "complete",
+      "history_bits": 510,
+      "physical_width": 1022,
+      "exclusions": 509,
+      "frontier_width": 1,
+      "peak_table_entries": 2,
+      "assignment_extensions": 2038,
+      "processed_variables": 510,
+      "state_budget": 100000,
+      "transition_budget": 10000000,
+      "physical_sweeps_in_counter": 0,
+      "matching_physical_completions": 44893845313309942978077298160660626646181883623886239791269694466661322268805744081870933775586567858979269
+    },
+    {
+      "status": "complete",
+      "history_bits": 1022,
+      "physical_width": 2046,
+      "exclusions": 1021,
+      "frontier_width": 1,
+      "peak_table_entries": 2,
+      "assignment_extensions": 4086,
+      "processed_variables": 1022,
+      "state_budget": 100000,
+      "transition_budget": 10000000,
+      "physical_sweeps_in_counter": 0,
+      "matching_physical_completions": 4506699633677819813104383235728886049367860596218604830803023149600030645708721396248792609141030396244873266580345011219530209367425581019871067646094200262285202346655868899711089246778413354004103631553925405243
+    }
+  ],
+  "same_matching_different_orders": {
+    "pairs": 32,
+    "chronological": {
+      "status": "state_budget",
+      "history_bits": 64,
+      "physical_width": 130,
+      "exclusions": 32,
+      "frontier_width": 32,
+      "peak_table_entries": 4096,
+      "assignment_extensions": 12287,
+      "processed_variables": 12,
+      "state_budget": 4096,
+      "transition_budget": 10000000,
+      "physical_sweeps_in_counter": 0
+    },
+    "interleaved": {
+      "status": "complete",
+      "history_bits": 64,
+      "physical_width": 130,
+      "exclusions": 32,
+      "frontier_width": 1,
+      "peak_table_entries": 2,
+      "assignment_extensions": 192,
+      "processed_variables": 64,
+      "state_budget": 100000,
+      "transition_budget": 10000000,
+      "physical_sweeps_in_counter": 0,
+      "matching_physical_completions": 1853020188851841
+    }
+  },
+  "square_grid_counters": [
+    {
+      "rows": 6,
+      "columns": 6,
+      "counter": {
+        "status": "complete",
+        "history_bits": 36,
+        "physical_width": 74,
+        "exclusions": 60,
+        "frontier_width": 6,
+        "peak_table_entries": 26,
+        "assignment_extensions": 1398,
+        "processed_variables": 36,
+        "state_budget": 100000,
+        "transition_budget": 10000000,
+        "physical_sweeps_in_counter": 0,
+        "matching_physical_completions": 5598861
+      },
+      "independent_row_transfer_count": 5598861
+    },
+    {
+      "rows": 8,
+      "columns": 8,
+      "counter": {
+        "status": "complete",
+        "history_bits": 64,
+        "physical_width": 130,
+        "exclusions": 112,
+        "frontier_width": 8,
+        "peak_table_entries": 68,
+        "assignment_extensions": 6760,
+        "processed_variables": 64,
+        "state_budget": 100000,
+        "transition_budget": 10000000,
+        "physical_sweeps_in_counter": 0,
+        "matching_physical_completions": 660647962955
+      },
+      "independent_row_transfer_count": 660647962955
+    }
+  ],
+  "separate_canonical_projection_probe": {
+    "scope": "finite canonical counterexample; no all-width projection stabilization theorem",
+    "retained": 12,
+    "physical_width": 14,
+    "canonical_period": 198,
+    "projected_states": 120,
+    "distinct_base_cycles": 6,
+    "cycles": [
+      {
+        "period": 34,
+        "least_state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "projected_states_on_cycle": 34,
+        "cycle_sha256": "2d15714ec9b0109fd78865997dd631596e828e037300b27371a47ba029e49024"
+      },
+      {
+        "period": 64,
+        "least_state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          0,
+          0
+        ],
+        "projected_states_on_cycle": 60,
+        "cycle_sha256": "3eb0a983ea606a57306bac3c76ae2c9ce3bd262c49f25172d69c9994780b22d1"
+      },
+      {
+        "period": 127,
+        "least_state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0
+        ],
+        "projected_states_on_cycle": 10,
+        "cycle_sha256": "0b7d4fd202efbe6f451d9aa7dca2666bb05d474b5fc4d9bc709dcb2ad8667867"
+      },
+      {
+        "period": 95,
+        "least_state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        "projected_states_on_cycle": 2,
+        "cycle_sha256": "b08e004dfa549f5a97abc00a21b2bff9c90453742cc519647accb5d74894fbc4"
+      },
+      {
+        "period": 64,
+        "least_state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "projected_states_on_cycle": 6,
+        "cycle_sha256": "c4d510401abf829f520056fa57f1878a80b1c598aef33da7b601557909d29465"
+      },
+      {
+        "period": 32,
+        "least_state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+        ],
+        "projected_states_on_cycle": 8,
+        "cycle_sha256": "f5539522742ff05bd8e0deae2842a59699f0813ed7c17fab7f872261b888bd44"
+      }
+    ],
+    "physical_sweeps": 198,
+    "physical_gates": 2574,
+    "base_cycle_sweeps": 416,
+    "base_cycle_gates": 4576
+  },
+  "work": {
+    "exhaustive_literal_work": {
+      "physical_sweeps": 168146,
+      "physical_gates": 1840534,
+      "projected_ordinary_gates": 1004340,
+      "projected_partial_gates": 335158
+    },
+    "exhaustive_counter_assignment_extensions": 29918,
+    "large_counter_assignment_extensions": 27263,
+    "large_counter_physical_sweeps": 0,
+    "large_witness_families_enumerated": 0,
+    "canonical_laps_in_separate_probe": 1
+  }
+}

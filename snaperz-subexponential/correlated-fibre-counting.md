@@ -1,7 +1,7 @@
 # Correlated history counts: a conditional barrier beyond linear summaries
 
 **Result:** counting fixed physical fibre completions subject to arbitrary
-pairwise exclusions between future release decisions is exactly independent-set
+pairwise exclusions between future hold decisions is exactly independent-set
 counting. Under #ETH, this uniform task has no deterministic exp(o(N))-time
 algorithm, even with only O(N) exclusions and a constant number involving
 each decision. This applies to general nonlinear algorithms, not just
@@ -40,11 +40,11 @@ The alternatives differ, so the release indicator R_t(X_B) is unambiguous
 and equals B_t. These are r ordinary sweeps of one fixed physical state.
 
 The additional input is a simple graph G on the r time indices. An edge
-{i,j} means that releases at both times i and j are forbidden. The required
+{i,j} means that holds at both times i and j are forbidden. The required
 answer is
 
     Z(G) = #{X_B : for every {i,j} in E(G),
-                       not (R_i(X_B)=1 and R_j(X_B)=1)}.           (1)
+                       not (R_i(X_B)=0 and R_j(X_B)=0)}.           (1)
 
 The family is specified implicitly, not listed as input. The graph only
 defines the acceptance condition; it does not change any physical gate.
@@ -53,7 +53,7 @@ Time indices joined by an edge need not be close chronologically.
 ## 2. Exact reduction and the conditional lower bound
 
 The map B -> X_B is a bijection. By the readout identity, X_B satisfies
-all exclusions precisely when {i:B_i=1} is an independent set of G.
+all exclusions precisely when {i:B_i=0} is an independent set of G.
 Consequently
 
     Z(G) = number of independent sets of G.                       (2)
@@ -62,6 +62,11 @@ This is a parsimonious reduction with physical width 2r+2 and horizon r,
 and a description constructible in polynomial time. It does not enumerate
 the 2^r witnesses. It is also an equivalence: evaluating the requested
 count by an independent-set counter gives exactly (1).
+
+Every instance even has a supplied accepting canonical witness: the
+all-one word gives X_B=A_N^(r+1) R_N and has no holds. Thus the counting
+obstruction does not require hiding whether any physical completion is
+accepted. Knowing one canonical accepting state does not count the others.
 
 The external complexity input is Curticapean's Corollary 4.4: under #ETH,
 exact independent-set counting has no subexponential algorithm even on
@@ -86,7 +91,7 @@ exact algorithms; no approximation or randomized lower bound is inferred.
 
 The pointwise acceptance function is nevertheless the compact product
 
-    product_({i,j} in E(G)) (1-B_i B_j).                           (3)
+    product_({i,j} in E(G)) (1-(1-B_i)(1-B_j)).                   (3)
 
 Every factor has degree two, takes values zero or one, and has a fixed
 four-entry truth table. On the bounded-degree instances, each bit occurs
@@ -101,7 +106,8 @@ processed vertices with at least one unprocessed neighbour. Let
 
     w = max_t |F_t|.
 
-Maintain a table indexed by assignments to F_t. A table entry counts
+Use one to mark a hold, complementing the physical release bits. Maintain
+a table indexed by these hold assignments to F_t. A table entry counts
 all assignments to processed vertices satisfying every exclusion whose
 endpoints have both been processed, with the indicated frontier values.
 
@@ -164,13 +170,29 @@ open, and the conditioned counter is not offered as its replacement.
 ## 5. Verification
 
 [The implementation](fibre_exclusions.py) includes physical enumeration
-for small audits and the separate frontier counter. Seven tests compare
+for small audits and the separate frontier counter. Eight tests compare
 every simple graph through four vertices against literal physical readouts;
 check random variable orders independently; verify path, matching, grid,
-empty-graph and clique counts; and enforce explicit budget failures.
+empty-graph and clique counts; verify the accepting canonical checkpoint;
+and enforce explicit budget failures.
 The tests establish the reduction's implementation and counter correctness;
 the asymptotic conditional bound uses the cited theorem, not these samples.
 
+The [reproducible audit](fibre_exclusions_audit.py) compares all 1,099
+simple graphs through five vertices with literal physical completions and
+independent bit-mask enumeration. It checks path counts through 1,022
+history bits, two orders of the same 32-edge matching, and square-grid
+counts against an independent row transfer. Large conditioned counts use
+no physical sweep enumeration. All budgets and operation counts are in
+[the raw results](results/correlated-fibre-counting.json).
+
+A separate canonical probe in that audit projects the width-14 root lap
+to mass 12. Its 120 projected states meet six smaller A-cycles, with
+periods 32,34,64,64,95,127. Only those six cycles are explored. This rejects
+the tentative one-or-two-cycle shortcut; it supplies no asymptotic growth
+law and no general explanation for smaller projections' apparent stability.
+
 ```sh
 python3 -m unittest -v test_fibre_exclusions.py
+python3 fibre_exclusions_audit.py > results/correlated-fibre-counting.json
 ```

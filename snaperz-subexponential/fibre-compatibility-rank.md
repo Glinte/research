@@ -14,6 +14,13 @@ which depends on the canonical period. The present exponential bound is
 unconditional but applies to a **uniform fibre/history compatibility
 interface**, not to the single canonical pulse-count query.
 
+The subsequent [correlated-counting reduction](correlated-fibre-counting.md)
+addresses summation of compact products: arbitrary pairwise exclusions on
+the same physical control bits already encode independent-set counting.
+Its general computational barrier is conditional on #ETH, while the rank
+bound here is unconditional. Neither transfers to the canonical count
+without an additional reduction.
+
 The same compatibility function has a product formula with only r factors.
 Consequently this theorem is not a lower bound for general implicit
 algorithms or general tensor-network contraction. It identifies a specific

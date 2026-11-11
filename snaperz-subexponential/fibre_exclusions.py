@@ -1,4 +1,4 @@
-"""Count fixed physical fibre completions under pairwise history exclusions.
+"""Count fixed physical fibre completions under pairwise hold exclusions.
 
 The physical reduction is exact. The counter is ordinary frontier dynamic
 programming on the supplied correlation graph, not a canonical pulse counter.
@@ -37,7 +37,9 @@ class HistoryExclusions:
         word = tuple(word)
         if len(word) != self.length or any(type(b) is not int or b not in (0, 1) for b in word):
             raise ValueError("binary control word of the declared length required")
-        return all(not (word[u] and word[v]) for u, v in self.edges)
+        # A zero denotes the exceptional P/hold decision. Ordinary releases
+        # are ones, so the known all-release canonical checkpoint is accepted.
+        return all(word[u] or word[v] for u, v in self.edges)
 
     def witness(self, code):
         return PackedFibre(self.length + 2, self.length, code)
@@ -61,9 +63,10 @@ class HistoryExclusions:
     def frontier_count(self, order=None, max_states=100000, max_transitions=10000000):
         """Exact count or an explicit budget result without a guessed answer.
 
-        At each cut, a key stores only selected processed vertices with
-        unprocessed neighbours. Its value counts all compatible forgotten
-        assignments. Global bit positions cost O(length) bits per key.
+        A selected vertex denotes a hold (physical control zero). At each
+        cut a key stores selected processed vertices with unprocessed
+        neighbours; its value counts compatible forgotten assignments.
+        Global bit positions cost O(length) bits per key.
         """
         if any(type(v) is not int or v < 1 for v in (max_states, max_transitions)):
             raise ValueError("positive integer work budgets required")

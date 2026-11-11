@@ -13,74 +13,69 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: preserve nonlinear fibre/history compatibility
+## Latest: prove canonical correlation bounds before building a compiler
 
-The [fibre-readout construction](fibre-readout-obstruction.md) supplies the
-missing temporal compatibility in the previous obstruction: one fixed
-physical completion realizes each r-bit control word, with
-r=min(k,m-2), at fixed retained/deleted widths m,k. All completions have
-the same initial projection and exact head. After any observed prefix of
-ell decisions, every history still has 2^(r-ell) compatible completions.
-Remembering the entire observed past therefore cannot predict the unread
-choices uniformly.
+The [correlated-counting reduction](correlated-fibre-counting.md) closes a
+gap left by the compact product representation. For r control bits, a
+family of fixed physical completions at N=2r+2 realizes every word during
+r genuine sweeps. Supplying pairwise prohibitions on simultaneous holds
+makes their exact aggregate count equal to independent-set counting on
+the graph of prohibited pairs. Under #ETH, no deterministic exp(o(N))
+uniform solver exists, even with O(N) factors and bounded occurrences.
+This uses an external complexity theorem with a proved linear-width
+physical reduction; it is conditional, not an unconditional lower bound.
 
-This rules out uniform exact predictive summaries with o(N) hidden bits
-at a balanced split, including nonlinear updates and arbitrary observed
-history. Bounded-error summaries also require Omega(N) bits. Explicit
-profile catalogues need exp(Omega(N)) entries. These conclusions do not
-depend on canonical period growth or on changing completions mid-trajectory.
+The graph of exclusions is supplied externally. It has not been derived
+from canonical return or midpoint constraints, so the result is not a
+hardness theorem for the original pulse count. The all-release canonical
+checkpoint is always an accepting witness, but counting all accepted
+completions remains hard under the assumption. The result rejects a generic
+nonlinear compiler justified only by sparse, constant-size factors.
 
-The new [compatibility-rank theorem](fibre-compatibility-rank.md) goes beyond
-explicit catalogues and bit counts. Exact compatibility of a fixed hidden
-completion with a candidate history contains a 2^r identity minor. Any
-separated linear feature interface needs at least 2^r dimensions, allowing
-arbitrary basis functions, unlimited scalar precision, and signed weights
-over any field. A degree-D polynomial decoder using d arbitrary completion
-features needs binomial(d+D,D)>=2^r. Thus a small linear basis or a few
-unrestricted scalars with bounded-degree decoding cannot enforce this
-uniform compatibility at a balanced cut.
+The implemented counter succeeds when a supplied variable order has
+frontier width w: it takes 2^O(w) poly(N) bit operations, including its
+construction. Paths have w=1; square grids give w=O(sqrt(N)). A long-range
+matching has an exponential chronological table but a constant-size table
+after reordering, so one poor elimination order proves no general hardness.
+No good order, special factor algebra, or temporal compression has yet
+been proved for the actual canonical counting constraints.
 
-There is a matching structural escape: the compatibility predicate is a
-product of r bit-equality factors. It can be evaluated without expanding
-the exponential linear basis. Prescribing q distinct consistent control
-bits leaves exactly 2^(r-q) completions. These are implemented compact
-queries, so the rank result must not be presented as a general symbolic
-constraint, aggregate-counting, or tensor-network impossibility theorem.
-A cut separating the entire completion from its entire history is the
-specific boundary covered by the rank bound.
-
-The matching packed construction matters just as much: r bits suffice to
-evaluate this whole short excursion by a closed formula. Linear information
-is compatible with polynomial computation. The new theorem therefore
-does not rule out an implicit controller or give an exponential counting
-lower bound. Only the all-one witness is proved to be a canonical
-checkpoint; the other words must not be treated as canonical entropy.
+The earlier [fibre-readout theorem](fibre-readout-obstruction.md) requires
+linear hidden information for uniform prediction, even with the entire
+observed history. The [compatibility-rank theorem](fibre-compatibility-rank.md)
+requires 2^r separated linear features, allowing arbitrary basis functions,
+scalar precision, and signed weights. Bounded-degree decoding obeys
+binomial(d+D,D)>=2^r. These unconditional representation bounds coexist
+with a compact product decoder and cheap counts for independent prescribed
+bits. Correlations, rather than factor size alone, are the new issue.
 
 **Keep the counting objective centered on these remaining possibilities:**
 
-1. **Nonlinear hidden data with weighted composition.** Preserve factored
-   constraints instead of flattening them into a small linear boundary
-   vector or enumerating the possible profiles. The
-   packed formula demonstrates this escape for a positive-head excursion,
-   but not through the subsequent resets. A useful successor must compose
-   long excursions and recover duration and midpoint without replaying
-   them. Merely packing the full state or adding another finite return
-   section does not supply this missing operation.
-2. **Canonical or aggregate restrictions.** A proved canonical invariant
-   can exclude generic completions; an aggregate duration query need not
-   predict their endpoints. The witness family has the same readout
-   duration for every word, so its information bound cannot be transferred
-   to counts. A candidate should exploit one of these precise gaps in the
-   obstruction and state its construction cost before implementation.
+1. **Canonical constraints with controlled composition.** Derive the
+   actual constraints for a weighted first return and midpoint, then bound
+   their interaction and intermediate descriptions without orbit replay.
+   The new ingredient must be a canonical restriction or compositional
+   identity that avoids the arbitrary-correlation barrier. A small final
+   formula or a few finite return sections does not provide that mechanism.
+2. **Canonical period growth.** A proved subexponential upper bound on
+   p_N would make direct simulation sufficient. An exponential lower bound
+   would strengthen existing period-relative obstructions. Neither is
+   established. Do not infer either from finite growth fits or the generic
+   fibre constructions, whose witnesses all have the same readout duration.
 
 Stop trying to repair the memoryless compiler using observed history
 alone, sublinear hidden profiles, a small separated linear basis, or a
-full explicit alphabet. The first reset of a packed positive composition
-reduces to the already studied one-zero weighted section; that recoding
-does not provide a new long-time closure. Do not
-promote the packed short-excursion evaluator into a full counter. No new
-closed long-time composition law has yet been found, and the original
-subexponential counting goal remains open.
+full explicit alphabet. Do not assume that arbitrary sparse nonlinear
+constraints can be eliminated cheaply. The first reset of a packed
+positive composition reduces to the already studied one-zero section;
+that recoding provides no new long-time closure.
+
+A separate finite canonical probe also rejects a proposed one-or-two-base-
+cycles shortcut: projecting the width-14 root lap to mass 12 visits six
+distinct smaller cycles, of lengths 32,34,64,64,95,127. The audit replays
+198 physical sweeps and 416 smaller-cycle sweeps. Apparent stabilization
+in still smaller projections does not prove an all-width reduction or
+period bound. The original subexponential counting goal remains open.
 
 ## Previous: retain ECO history or use an implicit interface
 
