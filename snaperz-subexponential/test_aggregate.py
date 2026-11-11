@@ -1,4 +1,5 @@
 import pytest
+from unittest.mock import patch
 from dd.autoref import BDD
 
 from aggregate import AggregateCounter, exact_cardinality
@@ -20,6 +21,13 @@ def test_aggregate_counter(n, order):
     assert represented == orbit
     substitution = dict(zip(counter.flat_names, counter.powers[0]))
     assert counter.bdd.let(substitution, counter.hits[-1]) == counter.hits[-1]
+    assert counter.terminal_one_states == sum(x[-1] for x in orbit)
+
+
+def test_static_readout_never_queries_a_powered_midpoint():
+    counter = AggregateCounter(6)
+    with patch.object(counter, 'jump', side_effect=AssertionError('midpoint access forbidden')):
+        assert counter.count() == reference_count(6)
 
 
 def test_integer_count_with_complemented_edges_and_skipped_variables():

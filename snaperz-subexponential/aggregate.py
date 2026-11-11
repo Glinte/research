@@ -4,7 +4,8 @@ import argparse
 import json
 import time
 
-from snaperz import catalan_number, height, sweep
+from snaperz import catalan_number, sweep
+from static_orbit_counts import pulse_count_from_orbit_counts
 from symbolic import SymbolicCounter
 
 
@@ -64,18 +65,12 @@ class AggregateCounter(SymbolicCounter):
             hit = self.hits[-1]
             self.hits.append(hit | self.bdd.let(substitution, hit))
             # Once the whole cycle is covered, the final global power is unused.
-            # Prior powers suffice for the midpoint exponent <= 2**k.
             if not self.evaluate(self.hits[-1], start):
                 self.powers.append([self.bdd.let(substitution, f) for f in self.powers[-1]])
         period = exact_cardinality(self.bdd, self.hits[-1], len(self.flat_names))
-        midpoint, exponent = self.root, period // 2
-        if period % 2 == 0:
-            for j in range(exponent.bit_length()):
-                if exponent >> j & 1:
-                    midpoint = self.jump(j, midpoint)
-        epsilon = int(period % 2 == 0 and height(midpoint) == 1)
-        return {"period": period, "epsilon": epsilon,
-                "pulses": (1 + epsilon) * period - self.n + 1}
+        terminal_members = self.hits[-1] & self.equal(self.inputs[-1], 1)
+        self.terminal_one_states = exact_cardinality(self.bdd, terminal_members, len(self.flat_names))
+        return pulse_count_from_orbit_counts(self.n, period, self.terminal_one_states)
 
 
 def main():
