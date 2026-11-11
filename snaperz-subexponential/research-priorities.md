@@ -1832,6 +1832,23 @@ Future ML validation must cross block interactions and other changes in
 the observed dynamics; holding out widths while staying inside this
 common prefix is insufficient. Six focused tests and 161 related tests pass.
 
+The bounded [tree-memory construction attempt](tree-charge-obstruction.md)
+also fails. The same integral relation cancels arbitrary functions of
+each node's degree, prefix mass, parent and subtree endpoint jointly,
+and arbitrary functions of each Dyck position's bit, height and matching
+partner jointly. A rightmost-leaf graft proof lifts this cancellation to
+every width 16q,16q+1,16q+2, again forcing p_n | lcm(4,M) when other
+memory consists of autonomous clocks. This includes injective parent
+pointer and ancestor-indicator encodings: retaining the full tree does
+not remove the charge constraint. The theorem permits arbitrary graph
+size and descriptor functions; it does not cover nonlinear depth or
+joint descriptors at multiple nodes. An explicit nonzero depth trade
+guards that limit. Six tests and an independent geometry/lift audit pass.
+Do not expand this feature catalogue or fit another paid phase as the
+next step. Reopening the rotor construction requires an explicit fixed
+update using joint data/control geometry or data-dependent activation;
+none is currently supplied. The general canonical simulator remains open.
+
 The [stateless streaming obstruction](streaming-rotor-obstruction.md) now
 restricts data-dependent control implemented as reusable query modules.
 In a quiescent rotor network, two query words with the same aggregate

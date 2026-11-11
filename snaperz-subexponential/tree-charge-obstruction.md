@@ -149,3 +149,21 @@ the feature catalogue or fit another finite-orbit phase as its next
 step. Reopening it requires an explicit fixed rotor update using joint
 geometry or data-dependent activation, with its construction cost paid.
 The canonical counting problem remains open.
+
+## 5. Reproduction
+
+```sh
+python -m unittest test_tree_charge -v
+python tree_charge_audit.py results/tree-charge-obstruction.json
+```
+
+The audit independently reconstructs geometry on all 2,055 Catalan
+states through width eight, using recursive tree traversal and Dyck
+height returns rather than the production stack parsers. It checks
+1,728 arbitrary small block/tail grafts, including ancestry crossing
+copy boundaries. Literal lift controls at twelve widths through 130
+use 5,655 sweeps and 319,725 gates in total, including the base history.
+They check 2,257 descriptor histograms with 31,598 signed insertions.
+No complete canonical period is traversed. A changed trade coefficient
+fails the certificate, and the nonlinear-depth control prevents widening
+the scope to all tree features.

@@ -26,6 +26,12 @@ over any abelian group. At widths 16q,16q+1,16q+2 it gives
 p_n | lcm(4,M), using an integral fourteen-state relation. General joint
 encodings and higher-order interactions remain outside that extension.
 
+The [tree-geometry extension](tree-charge-obstruction.md) obtains the
+same bound for additive joint degree/prefix/parent/subtree-endpoint
+descriptors and joint bit/height/matching-partner Dyck descriptors.
+Their nonlocal information does not repair the charge interface.
+Nonlinear tree depth and arbitrary joint data/control codes remain open.
+
 ## 1. Reusable simulation and internal observables
 
 Fix a finite graph of N binary alternating switches, an entry o, and one

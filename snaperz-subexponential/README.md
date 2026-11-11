@@ -682,6 +682,19 @@ counterexample calls for validation across block interactions, beyond
 changing width inside a protected repeated-block prefix. Six focused
 tests and all 161 related tests pass; no fast constructor is supplied.
 
+The bounded [tree-memory attempt](tree-charge-obstruction.md) closes
+another concrete rotor encoding. Arbitrary functions of a node's degree,
+prefix mass, parent and subtree endpoint jointly, summed over nodes,
+still force p_n | lcm(4,M) with autonomous clocks. The same holds for
+joint bit/height/matching-partner descriptors of the Dyck word. These
+coordinates preserve the full tree, but their additive charge cannot
+supply the required phase. An integer certificate and rightmost-leaf
+grafting prove this at every width 16q,16q+1,16q+2. Nonlinear tree depth
+and general joint data/control encodings remain outside the theorem.
+Six tests, independent geometry parsers, and literal lift controls through
+width 130 verify the implementation without computing another period.
+Close this encoding attempt; no rotor construction or fast counter follows.
+
 The [streaming rotor theorem](streaming-rotor-obstruction.md) limits a
 different repair: stateless query modules with data-dependent internal
 routing. Equal aggregate token injections force identical final memory

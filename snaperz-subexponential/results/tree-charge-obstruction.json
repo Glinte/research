@@ -1,0 +1,624 @@
+{
+  "scope": "Additive joint tree-node and Dyck-matching descriptors cannot supply the reusable canonical rotor phase.",
+  "base_certificate": {
+    "width": 16,
+    "literal_sweeps": 435,
+    "literal_gates": 6525,
+    "trade": [
+      [
+        35,
+        -2
+      ],
+      [
+        47,
+        2
+      ],
+      [
+        71,
+        15
+      ],
+      [
+        99,
+        -2
+      ],
+      [
+        103,
+        -15
+      ],
+      [
+        145,
+        -2
+      ],
+      [
+        169,
+        -15
+      ],
+      [
+        177,
+        15
+      ],
+      [
+        203,
+        15
+      ],
+      [
+        235,
+        2
+      ],
+      [
+        247,
+        -15
+      ],
+      [
+        301,
+        2
+      ],
+      [
+        347,
+        -13
+      ],
+      [
+        379,
+        13
+      ]
+    ],
+    "coefficient_sum": 0,
+    "time_moment": 4,
+    "terminal_leaf_parent_on_trade_support": 8,
+    "cancellation": {
+      "cancels": true,
+      "descriptor_checks": 49,
+      "histogram_insertions": 686
+    },
+    "states": [
+      {
+        "time": 35,
+        "coefficient": -2,
+        "state": [
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 47,
+        "coefficient": 2,
+        "state": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          1,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 71,
+        "coefficient": 15,
+        "state": [
+          2,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 99,
+        "coefficient": -2,
+        "state": [
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 103,
+        "coefficient": -15,
+        "state": [
+          2,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 145,
+        "coefficient": -2,
+        "state": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          1,
+          3,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 169,
+        "coefficient": -15,
+        "state": [
+          2,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          4,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 177,
+        "coefficient": 15,
+        "state": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          4,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 203,
+        "coefficient": 15,
+        "state": [
+          2,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          4,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 235,
+        "coefficient": 2,
+        "state": [
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 247,
+        "coefficient": -15,
+        "state": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          4,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 301,
+        "coefficient": 2,
+        "state": [
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          1,
+          3,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 347,
+        "coefficient": -13,
+        "state": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 379,
+        "coefficient": 13,
+        "state": [
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "independent_geometry_controls": [
+    {
+      "width": 1,
+      "states": 1
+    },
+    {
+      "width": 2,
+      "states": 2
+    },
+    {
+      "width": 3,
+      "states": 5
+    },
+    {
+      "width": 4,
+      "states": 14
+    },
+    {
+      "width": 5,
+      "states": 42
+    },
+    {
+      "width": 6,
+      "states": 132
+    },
+    {
+      "width": 7,
+      "states": 429
+    },
+    {
+      "width": 8,
+      "states": 1430
+    }
+  ],
+  "generic_graft_controls": {
+    "cases": 1728,
+    "full_geometry_coordinates_compared": 59580
+  },
+  "literal_lifts": [
+    {
+      "width": 16,
+      "copies": 1,
+      "tail_width": 0,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 49,
+        "histogram_insertions": 686
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 6525,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 17,
+      "copies": 1,
+      "tail_width": 1,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 52,
+        "histogram_insertions": 728
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 6960,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 18,
+      "copies": 1,
+      "tail_width": 2,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 55,
+        "histogram_insertions": 770
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 7395,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 32,
+      "copies": 2,
+      "tail_width": 0,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 97,
+        "histogram_insertions": 1358
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 13485,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 33,
+      "copies": 2,
+      "tail_width": 1,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 100,
+        "histogram_insertions": 1400
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 13920,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 34,
+      "copies": 2,
+      "tail_width": 2,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 103,
+        "histogram_insertions": 1442
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 14355,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 64,
+      "copies": 4,
+      "tail_width": 0,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 193,
+        "histogram_insertions": 2702
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 27405,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 65,
+      "copies": 4,
+      "tail_width": 1,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 196,
+        "histogram_insertions": 2744
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 27840,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 66,
+      "copies": 4,
+      "tail_width": 2,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 199,
+        "histogram_insertions": 2786
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 28275,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 128,
+      "copies": 8,
+      "tail_width": 0,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 385,
+        "histogram_insertions": 5390
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 55245,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 129,
+      "copies": 8,
+      "tail_width": 1,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 388,
+        "histogram_insertions": 5432
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 55680,
+      "root_free_states_checked": 436
+    },
+    {
+      "width": 130,
+      "copies": 8,
+      "tail_width": 2,
+      "geometry_states_checked": 14,
+      "cancellation": {
+        "cancels": true,
+        "descriptor_checks": 391,
+        "histogram_insertions": 5474
+      },
+      "literal_sweeps": 435,
+      "literal_gates": 56115,
+      "root_free_states_checked": 436
+    }
+  ],
+  "nonlinear_depth_outside_scope": {
+    "node": 12,
+    "indicator_depth": 5,
+    "indicator_trade_sum": -19,
+    "squared_depth_trade_sum": -26,
+    "interpretation": "Nonlinear depth is outside the theorem; no phase formula or rotor update is inferred."
+  },
+  "totals": {
+    "independent_catalan_geometry_states": 2055,
+    "generic_graft_cases": 1728,
+    "literal_sweeps": 5655,
+    "literal_gates": 319725,
+    "descriptor_histograms": 2257,
+    "histogram_insertions": 31598,
+    "complete_canonical_period_traversals": 0
+  },
+  "source_sha256": {
+    "tree_charge_obstruction.py": "66cf77ba63c7ac2045570567ef63fdd89d0d8c72ba877fb8cbd2fae21a4ee963",
+    "tree_charge_audit.py": "887bbd4dd7e966f62cc8a32a82243543f02886760ec03741792dc7bfce1170d0",
+    "test_tree_charge.py": "a6196eac0162d82942260d26befda062feab44ef418224e63cb13f905b2797ce",
+    "tree-charge-obstruction.md": "e01566f6853ad0358b207aa414d63629a8cf217dacf9ddd9f561ac69018ce0d0",
+    "pair_charge_clock.py": "cee02e506079d412547b1155f36f20373038744f1c3434d6967bfbf72b962d94",
+    "pair_marginal_obstruction.py": "ed52d2a6c6fd0a406df05119b86a910c1348d3b61c32db2d352ec243ba82731a",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "The all-width theorem uses the finite certificate and the proved graft laws, not extrapolation from audited widths.",
+    "The rotor conclusion assumes additive descriptor charge and autonomous clock modules called once per sweep.",
+    "Joint data/control memory and nonlinear depth or multiple-node interactions remain outside this theorem.",
+    "No rotor simulator, canonical period bound, or subexponential counting algorithm is constructed."
+  ]
+}
