@@ -1,0 +1,734 @@
+{
+  "description": "Single-horizon support-annotation obstruction and its precise escape cases",
+  "canonical_extractions": [
+    {
+      "width": 3,
+      "cut": 1,
+      "horizon": 5,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 3,
+          "prefix_width": 1,
+          "suffix_width": 2,
+          "kept_prefix_states": 4,
+          "kept_prefix_edges": 5,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 5,
+            "enumerated_prefix_states": 4
+          }
+        },
+        "horizon": 5,
+        "allocated_circuit_nodes": 31,
+        "reachable_circuit_nodes": 11,
+        "constructor_work": {
+          "symbolic_products": 28,
+          "symbolic_alternatives": 3,
+          "matrix_products": 4
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 3,
+          "prefix_width": 1,
+          "suffix_width": 2,
+          "kept_prefix_states": 4,
+          "kept_prefix_edges": 5,
+          "work": {
+            "internal_prefix_gates": 0,
+            "candidate_edges": 5,
+            "enumerated_prefix_states": 4
+          }
+        },
+        "horizon": 5,
+        "allocated_circuit_nodes": 34,
+        "reachable_circuit_nodes": 11,
+        "constructor_work": {
+          "symbolic_products": 28,
+          "symbolic_alternatives": 3,
+          "matrix_products": 4
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 1,
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "input_nodes": 11,
+        "input_concatenations": 6,
+        "output_concatenation_upper_bound": 150,
+        "work": {
+          "pair_products": 7,
+          "evaluated_nodes": 11,
+          "letter_state_checks": 15,
+          "peak_matrix_rows": 25,
+          "chosen_concatenation_entries": 7
+        },
+        "output_length": 5,
+        "allocated_output_nodes": 9,
+        "reachable_output_nodes": 8,
+        "output_concatenations": 4,
+        "output_terminals": 4
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 3,
+        "period": 5,
+        "epsilon": 0,
+        "pulses": 3,
+        "horizon": 5
+      },
+      "support_grammar_concatenation_lower_bound": 4,
+      "independent_validation_sweeps": 5,
+      "independent_validation_gates": 10,
+      "support_word_sha256": "e4d0e0b87dd4b1a46f37f775397b45901c5da17f9a9ebe530416300ca065b669"
+    },
+    {
+      "width": 4,
+      "cut": 2,
+      "horizon": 14,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 14,
+        "allocated_circuit_nodes": 284,
+        "reachable_circuit_nodes": 30,
+        "constructor_work": {
+          "symbolic_products": 236,
+          "symbolic_alternatives": 58,
+          "matrix_products": 6
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 4,
+          "prefix_width": 2,
+          "suffix_width": 2,
+          "kept_prefix_states": 10,
+          "kept_prefix_edges": 12,
+          "work": {
+            "internal_prefix_gates": 9,
+            "candidate_edges": 12,
+            "enumerated_prefix_states": 10
+          }
+        },
+        "horizon": 14,
+        "allocated_circuit_nodes": 289,
+        "reachable_circuit_nodes": 30,
+        "constructor_work": {
+          "symbolic_products": 236,
+          "symbolic_alternatives": 58,
+          "matrix_products": 6
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 2,
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "input_nodes": 30,
+        "input_concatenations": 22,
+        "output_concatenation_upper_bound": 550,
+        "work": {
+          "pair_products": 23,
+          "evaluated_nodes": 30,
+          "letter_state_checks": 25,
+          "peak_matrix_rows": 60,
+          "chosen_concatenation_entries": 23
+        },
+        "output_length": 6,
+        "allocated_output_nodes": 22,
+        "reachable_output_nodes": 10,
+        "output_concatenations": 5,
+        "output_terminals": 5
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 4,
+        "period": 6,
+        "epsilon": 1,
+        "pulses": 9,
+        "horizon": 14
+      },
+      "support_grammar_concatenation_lower_bound": 1,
+      "independent_validation_sweeps": 6,
+      "independent_validation_gates": 18,
+      "support_word_sha256": "4bee512e88a35074eb551bef404b571cd1a48f8d03a1794fc4a8648609fc6e26"
+    },
+    {
+      "width": 5,
+      "cut": 3,
+      "horizon": 42,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 5,
+          "prefix_width": 3,
+          "suffix_width": 2,
+          "kept_prefix_states": 19,
+          "kept_prefix_edges": 22,
+          "work": {
+            "internal_prefix_gates": 36,
+            "candidate_edges": 22,
+            "enumerated_prefix_states": 19
+          }
+        },
+        "horizon": 42,
+        "allocated_circuit_nodes": 2970,
+        "reachable_circuit_nodes": 173,
+        "constructor_work": {
+          "symbolic_products": 1918,
+          "symbolic_alternatives": 1083,
+          "matrix_products": 8
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 5,
+          "prefix_width": 3,
+          "suffix_width": 2,
+          "kept_prefix_states": 19,
+          "kept_prefix_edges": 22,
+          "work": {
+            "internal_prefix_gates": 36,
+            "candidate_edges": 22,
+            "enumerated_prefix_states": 19
+          }
+        },
+        "horizon": 42,
+        "allocated_circuit_nodes": 2980,
+        "reachable_circuit_nodes": 178,
+        "constructor_work": {
+          "symbolic_products": 1918,
+          "symbolic_alternatives": 1083,
+          "matrix_products": 8
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 3,
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "input_nodes": 178,
+        "input_concatenations": 142,
+        "output_concatenation_upper_bound": 3550,
+        "work": {
+          "pair_products": 116,
+          "evaluated_nodes": 178,
+          "letter_state_checks": 45,
+          "peak_matrix_rows": 245,
+          "chosen_concatenation_entries": 116
+        },
+        "output_length": 13,
+        "allocated_output_nodes": 110,
+        "reachable_output_nodes": 22,
+        "output_concatenations": 12,
+        "output_terminals": 10
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 5,
+        "period": 13,
+        "epsilon": 0,
+        "pulses": 9,
+        "horizon": 42
+      },
+      "support_grammar_concatenation_lower_bound": 2,
+      "independent_validation_sweeps": 13,
+      "independent_validation_gates": 52,
+      "support_word_sha256": "1b21757cd36a315f64d43b2d7ea81fcf0e7df4a6e43232a9cc5b6e5c16f93ad6"
+    },
+    {
+      "width": 6,
+      "cut": 4,
+      "horizon": 132,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 6,
+          "prefix_width": 4,
+          "suffix_width": 2,
+          "kept_prefix_states": 22,
+          "kept_prefix_edges": 24,
+          "work": {
+            "internal_prefix_gates": 63,
+            "candidate_edges": 24,
+            "enumerated_prefix_states": 22
+          }
+        },
+        "horizon": 132,
+        "allocated_circuit_nodes": 6681,
+        "reachable_circuit_nodes": 598,
+        "constructor_work": {
+          "symbolic_products": 3974,
+          "symbolic_alternatives": 2750,
+          "matrix_products": 9
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 6,
+          "prefix_width": 4,
+          "suffix_width": 2,
+          "kept_prefix_states": 22,
+          "kept_prefix_edges": 24,
+          "work": {
+            "internal_prefix_gates": 63,
+            "candidate_edges": 24,
+            "enumerated_prefix_states": 22
+          }
+        },
+        "horizon": 132,
+        "allocated_circuit_nodes": 6693,
+        "reachable_circuit_nodes": 605,
+        "constructor_work": {
+          "symbolic_products": 3974,
+          "symbolic_alternatives": 2750,
+          "matrix_products": 9
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 4,
+        "suffix_width": 2,
+        "suffix_states": 5,
+        "input_nodes": 605,
+        "input_concatenations": 422,
+        "output_concatenation_upper_bound": 10550,
+        "work": {
+          "pair_products": 236,
+          "evaluated_nodes": 605,
+          "letter_state_checks": 40,
+          "peak_matrix_rows": 585,
+          "chosen_concatenation_entries": 236
+        },
+        "output_length": 14,
+        "allocated_output_nodes": 210,
+        "reachable_output_nodes": 24,
+        "output_concatenations": 13,
+        "output_terminals": 11
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 6,
+        "period": 14,
+        "epsilon": 1,
+        "pulses": 23,
+        "horizon": 132
+      },
+      "support_grammar_concatenation_lower_bound": 1,
+      "independent_validation_sweeps": 14,
+      "independent_validation_gates": 70,
+      "support_word_sha256": "1d28b823d58b7c111ba5cb6385f26d04f980307840906dc00968c98fa4f0d10c"
+    },
+    {
+      "width": 8,
+      "cut": 7,
+      "horizon": 1430,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 8,
+          "prefix_width": 7,
+          "suffix_width": 1,
+          "kept_prefix_states": 31,
+          "kept_prefix_edges": 31,
+          "work": {
+            "internal_prefix_gates": 180,
+            "candidate_edges": 31,
+            "enumerated_prefix_states": 31
+          }
+        },
+        "horizon": 1430,
+        "allocated_circuit_nodes": 425,
+        "reachable_circuit_nodes": 35,
+        "constructor_work": {
+          "symbolic_products": 496,
+          "symbolic_alternatives": 0,
+          "matrix_products": 16
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 8,
+          "prefix_width": 7,
+          "suffix_width": 1,
+          "kept_prefix_states": 31,
+          "kept_prefix_edges": 31,
+          "work": {
+            "internal_prefix_gates": 180,
+            "candidate_edges": 31,
+            "enumerated_prefix_states": 31
+          }
+        },
+        "horizon": 1430,
+        "allocated_circuit_nodes": 494,
+        "reachable_circuit_nodes": 69,
+        "constructor_work": {
+          "symbolic_products": 496,
+          "symbolic_alternatives": 0,
+          "matrix_products": 16
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 7,
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "input_nodes": 69,
+        "input_concatenations": 44,
+        "output_concatenation_upper_bound": 176,
+        "work": {
+          "pair_products": 52,
+          "evaluated_nodes": 69,
+          "letter_state_checks": 48,
+          "peak_matrix_rows": 52,
+          "chosen_concatenation_entries": 52
+        },
+        "output_length": 30,
+        "allocated_output_nodes": 74,
+        "reachable_output_nodes": 50,
+        "output_concatenations": 28,
+        "output_terminals": 22
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 8,
+        "period": 30,
+        "epsilon": 0,
+        "pulses": 23,
+        "horizon": 1430
+      },
+      "support_grammar_concatenation_lower_bound": 2,
+      "independent_validation_sweeps": 30,
+      "independent_validation_gates": 210,
+      "support_word_sha256": "b7d12e0e484997372119f1f51d5dd6a64c9a12b236203997e6d8a423ab5766bd"
+    },
+    {
+      "width": 12,
+      "cut": 11,
+      "horizon": 208012,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 12,
+          "prefix_width": 11,
+          "suffix_width": 1,
+          "kept_prefix_states": 35,
+          "kept_prefix_edges": 35,
+          "work": {
+            "internal_prefix_gates": 340,
+            "candidate_edges": 35,
+            "enumerated_prefix_states": 35
+          }
+        },
+        "horizon": 208012,
+        "allocated_circuit_nodes": 778,
+        "reachable_circuit_nodes": 46,
+        "constructor_work": {
+          "symbolic_products": 875,
+          "symbolic_alternatives": 0,
+          "matrix_products": 25
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 12,
+          "prefix_width": 11,
+          "suffix_width": 1,
+          "kept_prefix_states": 35,
+          "kept_prefix_edges": 35,
+          "work": {
+            "internal_prefix_gates": 340,
+            "candidate_edges": 35,
+            "enumerated_prefix_states": 35
+          }
+        },
+        "horizon": 208012,
+        "allocated_circuit_nodes": 877,
+        "reachable_circuit_nodes": 91,
+        "constructor_work": {
+          "symbolic_products": 875,
+          "symbolic_alternatives": 0,
+          "matrix_products": 25
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 11,
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "input_nodes": 91,
+        "input_concatenations": 59,
+        "output_concatenation_upper_bound": 236,
+        "work": {
+          "pair_products": 74,
+          "evaluated_nodes": 91,
+          "letter_state_checks": 62,
+          "peak_matrix_rows": 66,
+          "chosen_concatenation_entries": 74
+        },
+        "output_length": 34,
+        "allocated_output_nodes": 100,
+        "reachable_output_nodes": 62,
+        "output_concatenations": 33,
+        "output_terminals": 29
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 12,
+        "period": 34,
+        "epsilon": 1,
+        "pulses": 57,
+        "horizon": 208012
+      },
+      "support_grammar_concatenation_lower_bound": 1,
+      "independent_validation_sweeps": 34,
+      "independent_validation_gates": 374,
+      "support_word_sha256": "507af94813d15d9b9071dfd9a7d6ca2990649ad7156d998ccda0b365ed4bb608"
+    },
+    {
+      "width": 16,
+      "cut": 15,
+      "horizon": 35357670,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 16,
+          "prefix_width": 15,
+          "suffix_width": 1,
+          "kept_prefix_states": 467,
+          "kept_prefix_edges": 467,
+          "work": {
+            "internal_prefix_gates": 6524,
+            "candidate_edges": 467,
+            "enumerated_prefix_states": 467
+          }
+        },
+        "horizon": 35357670,
+        "allocated_circuit_nodes": 14405,
+        "reachable_circuit_nodes": 95,
+        "constructor_work": {
+          "symbolic_products": 17746,
+          "symbolic_alternatives": 0,
+          "matrix_products": 38
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 16,
+          "prefix_width": 15,
+          "suffix_width": 1,
+          "kept_prefix_states": 467,
+          "kept_prefix_edges": 467,
+          "work": {
+            "internal_prefix_gates": 6524,
+            "candidate_edges": 467,
+            "enumerated_prefix_states": 467
+          }
+        },
+        "horizon": 35357670,
+        "allocated_circuit_nodes": 17359,
+        "reachable_circuit_nodes": 677,
+        "constructor_work": {
+          "symbolic_products": 17746,
+          "symbolic_alternatives": 0,
+          "matrix_products": 38
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 15,
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "input_nodes": 677,
+        "input_concatenations": 427,
+        "output_concatenation_upper_bound": 1708,
+        "work": {
+          "pair_products": 705,
+          "evaluated_nodes": 677,
+          "letter_state_checks": 498,
+          "peak_matrix_rows": 502,
+          "chosen_concatenation_entries": 705
+        },
+        "output_length": 466,
+        "allocated_output_nodes": 1110,
+        "reachable_output_nodes": 617,
+        "output_concatenations": 383,
+        "output_terminals": 234
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 16,
+        "period": 466,
+        "epsilon": 0,
+        "pulses": 451,
+        "horizon": 35357670
+      },
+      "support_grammar_concatenation_lower_bound": 17,
+      "independent_validation_sweeps": 466,
+      "independent_validation_gates": 6990,
+      "support_word_sha256": "c315ebc716379d02ece778c1d2c952eaafff31b2c085e7431d901fbb22676a6f"
+    },
+    {
+      "width": 20,
+      "cut": 19,
+      "horizon": 6564120420,
+      "bare_construction": {
+        "prefix_graph": {
+          "width": 20,
+          "prefix_width": 19,
+          "suffix_width": 1,
+          "kept_prefix_states": 471,
+          "kept_prefix_edges": 471,
+          "work": {
+            "internal_prefix_gates": 8460,
+            "candidate_edges": 471,
+            "enumerated_prefix_states": 471
+          }
+        },
+        "horizon": 6564120420,
+        "allocated_circuit_nodes": 16854,
+        "reachable_circuit_nodes": 84,
+        "constructor_work": {
+          "symbolic_products": 21195,
+          "symbolic_alternatives": 0,
+          "matrix_products": 45
+        },
+        "support_annotations": false
+      },
+      "annotated_construction": {
+        "prefix_graph": {
+          "width": 20,
+          "prefix_width": 19,
+          "suffix_width": 1,
+          "kept_prefix_states": 471,
+          "kept_prefix_edges": 471,
+          "work": {
+            "internal_prefix_gates": 8460,
+            "candidate_edges": 471,
+            "enumerated_prefix_states": 471
+          }
+        },
+        "horizon": 6564120420,
+        "allocated_circuit_nodes": 21033,
+        "reachable_circuit_nodes": 845,
+        "constructor_work": {
+          "symbolic_products": 21195,
+          "symbolic_alternatives": 0,
+          "matrix_products": 45
+        },
+        "support_annotations": true
+      },
+      "extraction": {
+        "status": "suffix_witness",
+        "prefix_width": 19,
+        "suffix_width": 1,
+        "suffix_states": 2,
+        "input_nodes": 845,
+        "input_concatenations": 486,
+        "output_concatenation_upper_bound": 1944,
+        "work": {
+          "pair_products": 580,
+          "evaluated_nodes": 845,
+          "letter_state_checks": 716,
+          "peak_matrix_rows": 720,
+          "chosen_concatenation_entries": 580
+        },
+        "output_length": 470,
+        "allocated_output_nodes": 1069,
+        "reachable_output_nodes": 778,
+        "output_concatenations": 441,
+        "output_terminals": 337
+      },
+      "decoded": {
+        "status": "complete",
+        "width": 20,
+        "period": 470,
+        "epsilon": 1,
+        "pulses": 921,
+        "horizon": 6564120420
+      },
+      "support_grammar_concatenation_lower_bound": 13,
+      "independent_validation_sweeps": 470,
+      "independent_validation_gates": 8930,
+      "support_word_sha256": "267901c516f09a431d6cc155225e2d5da8f9e53271ec70abef1b2b7a5d768100"
+    }
+  ],
+  "coordinate_grammar_examples": [
+    {
+      "physical_width": 8,
+      "word_length": 16,
+      "shared_coordinate_nodes": 20,
+      "joint_mask_concatenation_lower_bound": 15,
+      "serialized_concatenation_lower_bound": 3,
+      "dynamical_trajectory_claimed": false
+    },
+    {
+      "physical_width": 16,
+      "word_length": 256,
+      "shared_coordinate_nodes": 54,
+      "joint_mask_concatenation_lower_bound": 255,
+      "serialized_concatenation_lower_bound": 18,
+      "dynamical_trajectory_claimed": false
+    },
+    {
+      "physical_width": 32,
+      "word_length": 65536,
+      "shared_coordinate_nodes": 170,
+      "joint_mask_concatenation_lower_bound": 65535,
+      "serialized_concatenation_lower_bound": 2115,
+      "dynamical_trajectory_claimed": false
+    },
+    {
+      "physical_width": 64,
+      "word_length": 4294967296,
+      "shared_coordinate_nodes": 594,
+      "joint_mask_concatenation_lower_bound": 4294967295,
+      "serialized_concatenation_lower_bound": 68174085,
+      "dynamical_trajectory_claimed": false
+    },
+    {
+      "physical_width": 128,
+      "word_length": 18446744073709551616,
+      "shared_coordinate_nodes": 2210,
+      "joint_mask_concatenation_lower_bound": 18446744073709551615,
+      "serialized_concatenation_lower_bound": 145249953336295683,
+      "dynamical_trajectory_claimed": false
+    }
+  ],
+  "source_sha256": {
+    "annotated_circuit_obstruction.py": "469089ecc392ad9610e1ba2155856956949d245bfc6a46e9d936e0e34b1d2e10",
+    "annotated_circuit_audit.py": "f69776c08cd4dd05c9f4369603cac4b09ffc82eb727549a1ff3e219f1154ee00",
+    "root_return_circuits.py": "f613ee2f32ca0fbf58bfa5a7981fa6e56f113999d444bfff260a8ad171173717",
+    "symbolic_suffix_counting.py": "21572812ccf016bf9c2844f5190a27a5e7a754fff615cf89ff3081195a86fcf3",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "The theorem assumes sound prefix paths and accurate per-step joint support annotations",
+    "The generic extractor checks suffix paths, not the independent prefix-validity promise",
+    "The automatic annotated constructor pays its full prefix enumeration and circuit construction",
+    "The bound does not cover circuits carrying only boundary information or arithmetic annotation rules",
+    "Coordinate-grammar examples are Catalan erodible state sequences, not claimed sweep trajectories",
+    "No exponential canonical-period growth or unrestricted counting lower bound is proved"
+  ]
+}

@@ -36,7 +36,8 @@
           "symbolic_products": 6,
           "symbolic_alternatives": 0,
           "matrix_products": 2
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -85,7 +86,8 @@
           "symbolic_products": 28,
           "symbolic_alternatives": 3,
           "matrix_products": 4
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -134,7 +136,8 @@
           "symbolic_products": 24,
           "symbolic_alternatives": 0,
           "matrix_products": 4
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -183,7 +186,8 @@
           "symbolic_products": 158,
           "symbolic_alternatives": 74,
           "matrix_products": 6
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -232,7 +236,8 @@
           "symbolic_products": 236,
           "symbolic_alternatives": 58,
           "matrix_products": 6
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -281,7 +286,8 @@
           "symbolic_products": 42,
           "symbolic_alternatives": 0,
           "matrix_products": 6
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -330,7 +336,8 @@
           "symbolic_products": 490,
           "symbolic_alternatives": 316,
           "matrix_products": 8
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -379,7 +386,8 @@
           "symbolic_products": 4968,
           "symbolic_alternatives": 4092,
           "matrix_products": 8
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -428,7 +436,8 @@
           "symbolic_products": 1918,
           "symbolic_alternatives": 1083,
           "matrix_products": 8
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -477,7 +486,8 @@
           "symbolic_products": 112,
           "symbolic_alternatives": 0,
           "matrix_products": 8
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -526,7 +536,8 @@
           "symbolic_products": 1050,
           "symbolic_alternatives": 763,
           "matrix_products": 9
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -623,7 +634,8 @@
           "symbolic_products": 3974,
           "symbolic_alternatives": 2750,
           "matrix_products": 9
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -672,7 +684,8 @@
           "symbolic_products": 135,
           "symbolic_alternatives": 0,
           "matrix_products": 9
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -721,7 +734,8 @@
           "symbolic_products": 2879,
           "symbolic_alternatives": 2283,
           "matrix_products": 14
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -866,7 +880,8 @@
           "symbolic_products": 406,
           "symbolic_alternatives": 0,
           "matrix_products": 14
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -915,7 +930,8 @@
           "symbolic_products": 5233,
           "symbolic_alternatives": 4329,
           "matrix_products": 16
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1084,7 +1100,8 @@
           "symbolic_products": 496,
           "symbolic_alternatives": 0,
           "matrix_products": 16
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1133,7 +1150,8 @@
           "symbolic_products": 875,
           "symbolic_alternatives": 0,
           "matrix_products": 25
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1182,7 +1200,8 @@
           "symbolic_products": 17746,
           "symbolic_alternatives": 0,
           "matrix_products": 38
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1231,7 +1250,8 @@
           "symbolic_products": 21195,
           "symbolic_alternatives": 0,
           "matrix_products": 45
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1285,7 +1305,8 @@
           "symbolic_products": 12,
           "symbolic_alternatives": 0,
           "matrix_products": 1
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1332,7 +1353,8 @@
           "symbolic_products": 72,
           "symbolic_alternatives": 0,
           "matrix_products": 4
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1382,7 +1404,8 @@
           "symbolic_products": 80,
           "symbolic_alternatives": 0,
           "matrix_products": 4
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1432,7 +1455,8 @@
           "symbolic_products": 101,
           "symbolic_alternatives": 2,
           "matrix_products": 5
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1482,7 +1506,8 @@
           "symbolic_products": 178,
           "symbolic_alternatives": 30,
           "matrix_products": 5
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1532,7 +1557,8 @@
           "symbolic_products": 8720,
           "symbolic_alternatives": 7131,
           "matrix_products": 26
-        }
+        },
+        "support_annotations": false
       },
       "contraction": {
         "status": "complete_modular",
@@ -1555,7 +1581,7 @@
     }
   ],
   "source_sha256": {
-    "root_return_circuits.py": "6862bc8ed8e502cce14edf8c3796e7b8c1c13a95be07670d666628dc5dc15e6b",
+    "root_return_circuits.py": "f613ee2f32ca0fbf58bfa5a7981fa6e56f113999d444bfff260a8ad171173717",
     "root_return_audit.py": "64fec4535d61e0503bba1a44e1346be73deb3796627a07aa3f038a18ea8c628b",
     "symbolic_suffix_counting.py": "21572812ccf016bf9c2844f5190a27a5e7a754fff615cf89ff3081195a86fcf3",
     "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"

@@ -30,6 +30,12 @@ class StoppedCircuit(BoundaryCircuit):
     def stop(self):
         return self._node("stop", (), 1)
 
+    def observed(self, flux, required, support):
+        if type(support) is not int or support < 0:
+            raise ValueError("a nonnegative integer prefix support mask is required")
+        self.letter(flux, required)  # Validate the physical letter; interning charges this node.
+        return self._node("observed", (flux, required, support), 1)
+
 
 @dataclass(frozen=True)
 class PrefixGraph:
@@ -127,15 +133,17 @@ class StoppedCertificate:
     circuit: StoppedCircuit
     root: int | None
     work: dict
+    support_annotations: bool = False
 
     def summary(self):
         return {"prefix_graph": self.graph.summary(), "horizon": self.horizon,
                 "allocated_circuit_nodes": len(self.circuit.nodes),
                 "reachable_circuit_nodes": (0 if self.root is None else len(self.circuit.reachable(self.root))),
-                "constructor_work": self.work}
+                "constructor_work": self.work, "support_annotations": self.support_annotations}
 
 
-def compile_stopped_graph(graph, horizon, max_nodes=100000, max_products=1000000):
+def compile_stopped_graph(graph, horizon, max_nodes=100000, max_products=1000000,
+                          support_annotations=False):
     if type(horizon) is not int or horizon < 1:
         raise ValueError("positive integer horizon required")
     if any(type(cap) is not int or cap < 1 for cap in (max_nodes, max_products)):
@@ -163,10 +171,16 @@ def compile_stopped_graph(graph, horizon, max_nodes=100000, max_products=1000000
 
     try:
         power = []
-        for edges in graph.rows:
+        for source, edges in enumerate(graph.rows):
             row = {}
             for target, letter in edges:
-                node = circuit.stop() if letter is None else circuit.letter(*letter)
+                if letter is None:
+                    node = circuit.stop()
+                elif support_annotations:
+                    mask = sum(int(value > 0) << j for j, value in enumerate(graph.states[source]))
+                    node = circuit.observed(*letter, mask)
+                else:
+                    node = circuit.letter(*letter)
                 row[target] = circuit.add(row[target], node) if target in row else node
             power.append(row)
         result = [{i: circuit.empty} for i in range(len(graph.rows))]
@@ -181,7 +195,7 @@ def compile_stopped_graph(graph, horizon, max_nodes=100000, max_products=1000000
         return {"status": str(error), "prefix_graph": graph.summary(), "horizon": horizon,
                 "allocated_circuit_nodes": len(circuit.nodes), "work": work,
                 "max_nodes": max_nodes, "max_products": max_products}
-    return StoppedCertificate(graph, horizon, circuit, result[0].get(1), work)
+    return StoppedCertificate(graph, horizon, circuit, result[0].get(1), work, support_annotations)
 
 
 def evaluate_stopped_circuit(circuit, root, suffix_width, horizon, modulus=None,
@@ -265,11 +279,11 @@ def evaluate_stopped_circuit(circuit, root, suffix_width, horizon, modulus=None,
                 value = [{i: (1, 0, 1)} for i in range(size)]
             elif node.kind == "stop":
                 value = [{zero: (1, 0, 1)} if i == zero else empty_row for i in range(size)]
-            elif node.kind == "letter":
+            elif node.kind in ("letter", "observed"):
                 value = []
                 for state in configurations:
                     work["letter_state_checks"] += 1
-                    target = indices.get(suffix_step(state, node.arguments))
+                    target = indices.get(suffix_step(state, node.arguments[:2]))
                     value.append(empty_row if target is None else
                                  {target: (1, 1, (modulus-1) if state[-1] else 1)})
             elif node.kind in ("join", "add"):

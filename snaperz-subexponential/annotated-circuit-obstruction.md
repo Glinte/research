@@ -191,3 +191,48 @@ Another finite improvement in support-annotated compression is not the
 next target. The missing work is a controlled construction and verification
 mechanism for one of the surviving interfaces, or a broader obstruction
 that actually covers it.
+
+## 7. Verified extraction and format controls
+
+The [extractor](annotated_circuit_obstruction.py) stores one output grammar
+witness per feasible suffix-state pair. It uses Boolean feasibility, so
+duplicate accepting derivations do not affect the extracted word. Padding
+is erased during composition. Explicit state, product, matrix-storage,
+and output-grammar caps return incomplete results without a claimed lap.
+
+The [prefix constructor](root_return_circuits.py) can now emit accurate
+support annotations from its already enumerated physical prefix states.
+The generic extractor itself checks only suffix compatibility; the
+certificate wrapper requires this separately justified annotated source.
+
+The [audit](results/annotated-circuit-obstruction.json) completes eight
+canonical extractions and compares every output mask against an
+independent physical reference lap. Selected constructed sizes are:
+
+| n | Prefix cells | Bare circuit nodes | Annotated circuit nodes | Extracted lap length | Output concatenations |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 4 | 598 | 605 | 14 | 13 |
+| 8 | 7 | 35 | 69 | 30 | 28 |
+| 16 | 15 | 95 | 677 | 466 | 383 |
+| 20 | 19 | 84 | 845 | 470 | 441 |
+
+Circuit columns count all reachable nodes, not just g_cat. These are
+sizes produced by this constructor, not claims of optimal annotation
+size. Both input constructions pay the prefix enumeration and every
+allocated circuit node. The all-n bound follows from Sections 2--3.
+
+For the independent-coordinate control with r=64, the shared grammar
+has exactly (r^2+5r+4)/2=2210 nodes and represents 128 coordinate words
+of length 2^64. The joint-mask concatenation lower bound is 2^64-1;
+the time-major binary lower bound is 145249953336295683. Neither long
+word is materialized. Finite checks through r=8 verify all frames,
+Catalan inequalities, and distinct masks, and explicitly check that
+the sequence is not an ordinary sweep trajectory when r>=2.
+
+Five new tests cover complete extraction, padding erasure, ambiguous
+derivations, missing annotations, incomplete budgets, huge shared
+repetitions, and the coordinate-format separation. The combined focused
+suite has **48 passing tests**. The earlier stopped-return audit was
+rerun after adding annotation support; all five new and four existing
+source hashes match. No subexponential canonical constructor has been
+obtained.
