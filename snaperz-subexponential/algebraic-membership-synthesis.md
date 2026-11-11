@@ -204,7 +204,19 @@ This existence argument places no small-dimension bound on h.
 
 Equation (8) alone is insufficient: f=1_[root], S=1, and h=0 satisfy
 it at every width, but f fails sweep invariance on a nontrivial root
-cycle. Every constraint is necessary for this certificate's interpretation.
+cycle. Invariance and root acceptance are essential. Booleanity, however,
+becomes redundant once the clock equation is imposed: summing that
+equation around every nonroot cycle forces its constant f value to zero,
+and root acceptance fixes f=1 on the root cycle. The earlier claim that
+all four equations were necessary was too strong.
+
+The subsequent [potential-only theorem](potential-only-counting.md)
+eliminates f entirely. Set P=1+h(root)-h(A root) and
+g=h A-h+P*1_[root], then require only sum(g A-g)^2=0. It compiles with
+second moments and a fixed two-sweep correlation. For a supplied linear
+feature family, this loss is quadratic and an implemented exact rational
+solver finds a certificate or proves infeasibility in the whole family.
+The all-width representation problem remains open.
 
 The new polynomial also compiles without orbit traversal. Set
 

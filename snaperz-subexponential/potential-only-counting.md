@@ -14,7 +14,7 @@ cycle, and is constant on every other cycle. Whenever E(h)=0,
 
     g=1_[canonical cycle],
     P=p_n,
-    v_n=sum_(x in C_n) x_last*(h(Ax)-h(x))+P*r(R_n)*R_last. (2)
+    v_n=sum_(x in C_n) x_last*(h(Ax)-h(x))+P*R_last.       (2)
 
 The final term is zero for n>=2 and is P=1 for n=1. The usual terminal
 parity formula then gives the complete pulse count, with the width-one
@@ -178,7 +178,59 @@ potential has p_n distinct values on the canonical cycle, so at most
 one is zero. A potential supported on K individually listed states
 therefore requires K>=p_n-1.
 
-The implementation and audit will check the loss identity against literal
-cycle dynamics, exact quadratic synthesis, terminal readouts, and complete
-weighted-trie controls with their construction cost charged. Finding a
-compact all-width architecture remains the next substantive task.
+## 6. Exact synthesis and verification results
+
+[potential_counter.py](potential_counter.py) implements the single-loss
+compiler, fixed two-layer correlation, and `solve_linear_family`. The
+solver expands the quadratic loss, solves its rational normal equations,
+and independently recompiles the resulting rational model. Only an
+exactly zero loss produces a `canonical_counts` result. A positive minimum
+is reported as `infeasible_in_family`; a nonquadratic model is rejected
+by this linear solver, while its general polynomial can still be compiled.
+
+The [saved audit](results/potential-only-counting.json) compares 45 signed
+rational cases and three symbolic cases with independent physical sweeps,
+covering 597 enumerated comparison states. The unrestricted two-state
+potential has 503 loss monomials at width two and 4286 at width three;
+all coefficients agree with the independent enumerator. This contrasts
+with 18148 monomials for the older width-two Booleanity polynomial, which
+is no longer needed. The comparison is between explicit compiled
+polynomials, not a lower bound on minimal circuit size.
+
+The new solver constructs two parameterized coordinate families directly
+from n, without a supplied orbit or period:
+
+* Every sum of unary occupancy-value tables. It synthesizes exact counts
+  at widths 1--3. At width four its global minimum loss is
+  34470/45373; at width five it is 3518256039031/3002686839322. Thus no
+  real coefficients in those complete unary families work at those widths.
+* Every sum of pair occupancy-value tables. It synthesizes exact counts
+  at widths 3--5, including the proper six-state canonical component
+  inside the fourteen-state width-four domain. These are finite recovery
+  controls; the earlier pair obstruction rules out this family as an
+  all-width solution.
+
+At width five the pair architecture has 176 automaton states and 155
+parameters. Synthesis uses 21489 weighted path updates and 487500
+Gaussian-elimination entry updates; rational re-verification uses another
+19523 weighted path updates. Its normal-equation rank is 36, and the
+selected coefficients have at most eight numerator/denominator bits.
+It returns p=13, v=6, and pulses=9. The separately charged reference
+lap runs only after synthesis and supplies none of its constraints.
+
+The twelve synthesis controls include a constant gauge, singular feature
+directions, and exact positive-minimum examples. Additional tests cover
+affine offsets and rejection of a genuinely nonlinear parameterization.
+Paid phase tries at widths 1,4,8,12 test the general certificate, with
+their full orbit construction costs retained. The auditor distinguishes
+those controls from the coordinate-family synthesis above.
+
+```sh
+python potential_counter_audit.py results/potential-only-counting.json
+python -m unittest test_potential_counter test_algebraic_membership test_binary_power_rank
+```
+
+Eighteen focused tests pass. Finding a uniformly cheap richer feature
+family, or proving a size bound for a nonlinear potential architecture,
+remains the next substantive task. Increasing a pair table or a paid
+phase trie is not such a construction.
