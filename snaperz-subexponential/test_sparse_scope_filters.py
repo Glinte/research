@@ -25,6 +25,30 @@ def brute(layout, tables):
 
 
 class SparseScopeTests(unittest.TestCase):
+    def test_independent_scope_tables_and_unrealizable_rows(self):
+        rng = random.Random(238401)
+        for with_mass in (False, True):
+            layout = standard_layout(7, 'fan', with_mass)
+            full = tables_for(states(7), layout.scopes, with_mass)
+            for _ in range(8):
+                tables = [set(rng.sample(sorted(table), rng.randint(1, len(table)))) for table in full]
+                for scope, table in zip(layout.scopes, tables):
+                    table.add(tuple((7,7) if with_mass else 7 for _ in scope))
+                actual = scope_projection(layout, tables)
+                self.assertEqual((actual['states'], actual['terminal_states'], actual['image_tables']),
+                                 brute(layout, tables))
+
+    def test_nontrivial_branched_separator_join_matches_literal_domain(self):
+        rng = random.Random(928002)
+        domain = list(states(10))
+        for with_mass in (False, True):
+            layout = standard_layout(10, 'balanced', with_mass)
+            self.assertTrue(any(len(children) > 1 for children in layout.children))
+            tables = tables_for(rng.sample(domain, 23), layout.scopes, with_mass)
+            actual = scope_projection(layout, tables)
+            self.assertEqual((actual['states'], actual['terminal_states'], actual['image_tables']),
+                             brute(layout, tables))
+
     def test_prefix_mass_features_have_exact_counts_and_local_inverse_updates(self):
         rng = random.Random(92881)
         for n in range(1, 8):
