@@ -4,6 +4,7 @@ from random import Random
 import unittest
 
 from bounded_three import NormalForm, TAIL_CYCLES, shield_block
+from bounded_four_wave import wave_period, wave_state
 from capped_erodible_catalogue import CYCLES
 from contact_lattice import ContactLattice, contact_row
 from contact_product_lattice import (capped_three_lattice, determinant,
@@ -106,6 +107,24 @@ class ContactProductLatticeTests(unittest.TestCase):
             selected = [rows[i] for i in certificate['row_indices']]
             self.assertEqual(determinant(selected), certificate['determinant'])
             self.assertEqual(abs(certificate['determinant']), 1)
+
+    def test_wave_lattice_and_correlated_silent_product(self):
+        for width in range(5, 41):
+            current = list(wave_state(width))
+            lattice = ContactLattice(width)
+            observed = set()
+            for _ in range(wave_period(width)):
+                mask = contact_row(current)
+                observed.add(mask)
+                lattice.add(mask)
+                _advance(current)
+            self.assertEqual(tuple(current), wave_state(width))
+            self.assertEqual(observed, {1 << (width - 1), (1 << (width - 1)) | 1})
+            self.assertEqual(lattice.rank, 2)
+        # The coprime rank formula cannot discard correlations at equal periods.
+        same = capped_three_lattice(shield_block(4, 0) + shield_block(4, 0))
+        shifted = capped_three_lattice(shield_block(4, 0) + shield_block(4, 1))
+        self.assertEqual((same.rank, shifted.rank), (2, 3))
 
     def test_integer_determinants_and_inconclusive_search(self):
         rng = Random(23)
