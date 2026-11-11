@@ -189,6 +189,60 @@ def verify_residue_certificate(group, record):
             'full_catalan_domains_enumerated': 0}
 
 
+def extend_root_contexts(group, certificate, rounds=2):
+    """Add literal inert root-prefix contexts to a possibly partial forest.
+
+This is a finite acceleration, not an assumption that these contexts are
+complete. Only the independent all-range check can certify completion.
+"""
+    if type(rounds) is not int or rounds < 0:
+        raise ValueError('nonnegative context-round bound required')
+    result = dict(certificate)
+    result['forest'] = list(certificate['forest'])
+    result['work'] = dict(certificate['work'])
+    result['limits'] = dict(certificate['limits'], root_context_rounds=rounds)
+    u, v, modulus = result['u'], result['v'], result['modulus']
+    partitions = [_Partition(len(group.product)) for _ in range(modulus)]
+    for edge in result['forest']:
+        partitions[edge['residue']].join(edge['before'], edge['after'])
+    target = residue_range(group, u, v, modulus)
+
+    def unresolved():
+        return sorted({r for a, b, r in target if partitions[r].find(a) != partitions[r].find(b)})
+
+    roots = []
+    for width in range(3, modulus+3):
+        source = root(width)
+        image = (width-1, 1)+(0,)*(width-2)
+        roots.append((source, group.word(u, v, source), group.word(u, v, image)))
+    candidates = literal_sweeps = used_rounds = 0
+    for _ in range(rounds):
+        if not unresolved():
+            break
+        used_rounds += 1
+        for edge in list(result['forest']):
+            for prefix, left, right in roots:
+                candidates += 1
+                before, after = group.product[left][edge['before']], group.product[right][edge['after']]
+                width = len(prefix)+edge['width']
+                residue = width % modulus
+                if partitions[residue].join(before, after):
+                    source = prefix+tuple(edge['source'])
+                    assert is_ballot(source, 0) and group.word(u, v, source) == before
+                    assert group.word(u, v, sweep(source)) == after
+                    literal_sweeps += 1
+                    result['forest'].append({'residue': residue, 'width': width, 'source': list(source),
+                                             'before': before, 'after': after})
+    remaining = unresolved()
+    result['status'] = 'incomplete' if remaining else 'complete'
+    result['unresolved_residues'] = remaining
+    result['maximum_witness_width'] = max((e['width'] for e in result['forest']), default=0)
+    result['work'].update({'root_context_rounds': used_rounds, 'root_prefix_candidates': candidates,
+                           'root_prefix_literal_sweeps': literal_sweeps,
+                           'literal_sweeps': result['work']['literal_sweeps']+literal_sweeps})
+    return result
+
+
 def neutral_filler(group, u, v, width):
     """A neutral, inert prefix at every sufficiently large multiple of M."""
     modulus = 3*lcm(group.orders[u], group.orders[v])
