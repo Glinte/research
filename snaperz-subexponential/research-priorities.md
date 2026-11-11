@@ -123,6 +123,26 @@ those widths. These finite numbers do not prove an exponential gap.
 Neither the shielded guards nor the bad-sector root guard can simply
 be used under the full joint promise. Sixty-two focused tests pass.
 
+The [joint-sector survivor theorem](joint-sector-filter-obstruction.md)
+now resolves the enumeration part of that gap. The aligned-sector root
+compositions are exactly concatenations of U_j=(1,2j-1,0^(2j-2)). They
+give 2^(L/2-1) interchangeable width-L blocks, all erodible. After fixing
+O_4 to preserve the root colors, phase-graph repairs yield at least
+2^(n/2-o(n)) joint-promise survivors for reversible q=o(sqrt(n))-state
+automata. A closed-component certificate covers some singular models
+as well. Neither canonical-period growth nor false-positive labels are
+needed to rule out enumeration of every survivor.
+
+The stronger all-width foreign-state bound inside the joint promise is
+still open. This distinction matters: the new theorem alone does not
+exclude exact membership or score-and-clock certificates. Finite tests
+of O_4 followed by sector root compositions already have two canonical
+members at n=14, so a singleton assertion for that language is false.
+There are 10,240 literal repaired candidates in the saved audit and 71
+passing related tests. Further filter discovery should target models
+whose accepted sets can be counted and corrected symbolically; merely
+reducing an exponential candidate list is insufficient for this route.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of

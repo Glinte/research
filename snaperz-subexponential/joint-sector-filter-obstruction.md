@@ -135,3 +135,49 @@ survivor sets without enumerating them.
 The stronger task of constructing exponentially many *certified foreign*
 states inside this joint promise remains open. The observed scarcity
 of canonical states among words in U_1 and U_2 does not prove it.
+
+## 5. Implementation and independent controls
+
+[joint_sector_filters.py](joint_sector_filters.py) constructs and verifies
+the closed-component certificates, counts their families, and supplies
+individual repaired states. Every point certificate says canonical
+membership is undetermined. The universal symbolic bound can return
+just the base-two logarithm, without constructing the block alphabet,
+the survivor family, or a large integer count.
+
+The [saved audit](results/joint-sector-filter-obstruction.json) contains:
+
+* Exact agreement between the block-language generator and exhaustive
+  Catalan-state filtering at even widths through twelve. All 63 generated
+  nonempty language states also pass independent literal erasure,
+  paying for 555 memoized sweeps and 5,385 local gates.
+* All 746 binary transition pairs through three states, with initial
+  state zero. All 41 reversible cases and 651 singular cases pass;
+  54 singular cases remain inconclusive. Relabeling states covers other
+  initial states for this exhaustive transition-table collection.
+  All 576 four-state permutation pairs also pass.
+* 10,240 distinct-within-family literal construction checks across five
+  models and all four even remainders modulo eight. These include a
+  genuine transient, the existing sector filter, and a five-state
+  permutation model with a 25-vertex phase graph and 24 repair blocks.
+  These checks use neither erasure trajectories nor canonical orbits.
+* At n=1,000,000, q=7, and L=204, the symbolic bound is 2^490153 joint
+  survivors, computed without enumerating any block or candidate.
+
+Separate finite membership controls pay for 774 canonical sweeps:
+
+| n | O_4 followed by a sector root composition | Canonical members | Foreign members |
+|---:|---:|---:|---:|
+| 6 | 1 | 1 | 0 |
+| 8 | 2 | 1 | 1 |
+| 10 | 4 | 1 | 3 |
+| 12 | 8 | 1 | 7 |
+| 14 | 16 | 2 | 14 |
+| 16 | 32 | 1 | 31 |
+
+In particular the tempting claim that only O_n is canonical in this
+larger language is already false at n=14. No asymptotic foreign count
+is extrapolated from the table: O_8||U_3=(1^9,5,0^4) is the second
+canonical member at that width. Nine focused tests and 62 related tests
+pass, including certificate tampering, explicit caps, nontrivial phase
+padding, and the distinction between survivors and foreign states.

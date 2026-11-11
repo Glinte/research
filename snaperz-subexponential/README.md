@@ -55,9 +55,20 @@ replaces shielded prefixes by a bad-sector root composition. At even
 widths, q=o(sqrt(n)) reversible filters still retain 2^(n-o(n)) false
 positives inside c=chi=eta=0. All free and repair blocks preserve that
 promise by the root-append theorem. The sector filter rejects this new
-family, so the combined erodible-sector domain remains an explicit gap.
+family, leaving a gap for the combined erodible-sector domain.
 Independent erasure controls, 9,216 constructed promised false positives,
 and 62 focused tests accompany the proof.
+
+The [joint-sector follow-up](joint-sector-filter-obstruction.md) closes
+that gap for **survivor enumeration**. After erodibility, both colors,
+and the sector constraint, any reversible q=o(sqrt(n))-state filter
+accepting O_n still retains 2^(n/2-o(n)) states at even widths. Free and
+repair blocks are aligned-sector root compositions. The proof counts
+survivors; it does not certify that they are foreign, exclude compact
+membership, or obstruct symbolic aggregation. A closed-component test
+also covers some singular models. The audit checks 10,240 literal
+survivors, and 71 related tests pass. Symbolically counting and correcting
+survivor sets remains the constructive priority.
 
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot

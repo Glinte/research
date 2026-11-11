@@ -29,6 +29,12 @@ This note does not establish an exponential collision family inside
 the intersection of erodibility and the canonical sector, nor inside
 the sixteen-zero suspension. Those stronger promises remain separate.
 
+**Follow-up:** the [joint-sector survivor bound](joint-sector-filter-obstruction.md)
+now rules out enumeration after the combined erodible-sector-color
+prefilters and reversible q=o(sqrt(n))-state models. It counts at least
+2^(n/2-o(n)) survivors, without asserting that all are false positives.
+The stronger certified-foreign family inside that promise remains open.
+
 ## 1. Root compositions are erodible and have exponential multiplicity
 
 For a positive composition lambda_1+...+lambda_k=L, concatenate the
