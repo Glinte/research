@@ -82,6 +82,20 @@ related tests and five independently replayed canonical controls support
 the audit. Close this linearization attempt; nonlinear updates and an
 implicit determinant constructor remain outside the theorem.
 
+The [stopped-sweep embedding](stopped-sweep-embedding.md) shows that
+constant stopped controls are not automatically a simpler base case.
+Fixed quiet buffers embed every ordinary n-cell trajectory into stopped
+dynamics with only seven or eight extra cells, preserving endpoints,
+time, and an explicitly located terminal observable. The two stopped
+periods are lcm(4,p_n) and lcm(11,p_n); their gcd recovers p_n, and the
+odd buffer preserves the needed inner parity. The constructor costs
+O(n), with only 15 constant buffer-verification sweeps. This is a
+reduction, not a general time lower bound. The padded states are outside
+the larger canonical orbit and its stopped root basin. Further stopped
+work needs a proved entrance restriction or a method that accelerates
+ordinary dynamics too. Fifteen related tests, 103,755 whole-domain phase
+checks, and charged complete-cycle controls through width 35 verify it.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

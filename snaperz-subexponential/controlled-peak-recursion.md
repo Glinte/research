@@ -181,6 +181,13 @@ boundary gate has left occupancy zero and is inert. The displayed
 example comes from the terminal-avoiding three-cycle at width four.
 This excludes the convergence shortcut, not efficient powering of P.
 
+The later [constant-overhead embedding](stopped-sweep-embedding.md) gives
+a stronger comparison: arbitrary ordinary A_n trajectories occur inside
+P_(n+7) with every step and a specified inner terminal observable intact.
+A second fixed buffer removes period-factor ambiguity with a gcd. Thus
+unrestricted constant stopped runs include the original counting task;
+canonical entrance or P-root basin promises require separate analysis.
+
 ## 6. Bounded audit and research decision
 
 Run from this directory:

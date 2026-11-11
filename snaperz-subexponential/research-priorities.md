@@ -156,6 +156,28 @@ transformation. A new constructive attempt must provide a nonlinear
 composition, implicit elimination, or nonliteral first-event rule with
 its construction cost, endpoint, clock, and terminal parity accounted for.
 
+The [constant stopped-run reduction](stopped-sweep-embedding.md) now
+prevents treating P^t on arbitrary Catalan inputs as an easier subproblem.
+Two explicit surplus buffers give product embeddings of A_n into both
+A_(n+7),P_(n+7) and A_(n+8),P_(n+8); all choices of outer control have
+the same effect on these states. Every inner endpoint, unit clock, and
+terminal observation is preserved. The two primitive stopped periods
+are lcm(4,p_n),lcm(11,p_n), whose gcd is p_n. A specified inner-coordinate
+parity on the odd-buffer orbit supplies epsilon_n. The outer terminal
+coordinate is always one and cannot substitute for that observable.
+
+This uses the known inert-boundary mechanism with an explicit constant
+mass surplus, not a new identification of independent quiet blocks.
+Construction is linear in n and costs only 15 fixed buffer sweeps. A
+general subexponential stopped period/coordinate-count algorithm would
+therefore solve the original objective. This is not an impossibility
+theorem for such an algorithm. A solver restricted to actual canonical
+entrances or a proved P-root basin remains outside the reduction: the
+padded states have a permanent final marker and never enter that basin.
+Do not enlarge the buffer catalogue or benchmark more literal stopped
+periods; a future constant-control shortcut must establish its additional
+entrance promise and exploit it constructively.
+
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact
