@@ -21,6 +21,20 @@ feature families are synthesized by exact quadratic minimization, with
 full-domain re-verification. No orbit labels or general real-feasibility
 solver are needed by this procedure.
 
+For deterministic global automata, the
+[uniform invariant compiler](uniform-dfa-invariants.md) now removes
+final-state label learning as well. Given transition tables, it computes
+every invariant readout on all Catalan widths, or on all sufficiently
+large allowed widths with an exact exception cutoff. Root normalization
+gives the smallest sound Boolean filter and the complete affine scalar
+score family. The compiler admits singular transitions and does not
+enumerate domain states or orbits. Use learning to propose the transition
+structure, then certify its readout and fit the clock exactly. Finite
+cascades require a joint model with its full product size charged;
+empirical rejection rates cannot be multiplied without a dependence
+argument. This sufficient invariant-filter architecture does not cover
+all predicates that happen to accept the canonical cycle.
+
 The [local-score theorem](local-score-obstruction.md) rules out arbitrary
 additive sums of sublinear-scope augmented-cell features for this and the
 fully approximate robust certificate, even inside the erodible domain

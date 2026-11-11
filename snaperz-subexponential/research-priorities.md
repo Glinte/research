@@ -188,6 +188,36 @@ The transfer is useful for exact aggregate diagnostics and for rejecting
 enumeration strategies whose fixed filters have productive branching.
 Eighty-seven related tests pass; no subexponential pulse algorithm follows.
 
+The [uniform DFA invariant compiler](uniform-dfa-invariants.md) provides
+an exact replacement for anchor-only soundness checks when the transition
+tables and decoder are fixed across widths. A nonempty-Dyck grammar
+computes the components on which every invariant readout must be
+constant. Positive-width dependency cycles distinguish defects at
+arbitrarily large widths from finite exceptions, whose exact last widths
+are computed by a DAG recurrence. Root-word summaries then force the
+components needed for canonical acceptance. This handles singular
+transitions and explicit width residues without orbit enumeration.
+
+Use this as a certification stage for proposed global automata. It
+exports both the smallest normalized Boolean filter and the complete
+affine scalar family; the latter feeds the existing exact clock solver.
+For cascades, use a joint product automaton and charge its size, rather
+than multiply sampled rejection rates. Exponential root-family growth of
+the minimum excludes survivor enumeration for every invariant normalized
+decoder of those tables, but still permits symbolic aggregation.
+
+All 746 architectures with at most three states, under both unrestricted
+and even widths, compile successfully and have exponential minimum
+root-family growth. This is a compiler audit, not a strengthening of the
+previous three-state bound. The known sector architecture supplies a
+nonconstant invariant control; exact-root exceptions at widths 2,4,8,20
+give cutoffs 3,5,9,21. Exported sector scores with unary clocks certify
+width four and fail at width six. Ninety-seven related tests pass. Search
+next for richer singular transition structures with useful invariant
+components and a feasible score/clock pair. This still does not cover
+arbitrary rules sound only on the canonical cycle or extra promised
+domains; whole-domain invariance is a sufficient, stronger contract.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of

@@ -93,6 +93,21 @@ for arbitrary model size. This predicate has false negatives. The new
 counter covers an explicit noninvariant subfamily, not the full canonical
 orbit. All 5,898 small models are audited and 87 related tests pass.
 
+The [uniform DFA compiler](uniform-dfa-invariants.md) now supplies the
+missing soundness test for fixed transition tables, including singular
+ones. A finite Dyck grammar computes **all** invariant final-state
+readouts, either at every allowed width or after finitely many exceptions.
+It gives exact exception cutoffs and the smallest root-normalized Boolean
+filter, which therefore accepts the whole canonical cycle at those widths.
+It also exports the complete affine scalar score family to the exact
+clock solver. No Catalan domain or canonical orbit is enumerated by the
+compiler. All 1,492 small architecture/width-condition cases retain
+exponential root-family survivors; larger controls recover the sector
+invariant and exact finite defects. The score export succeeds at width
+four and fails with unary clocks at width six. Ninety-seven related tests
+pass. The next learning target is transition structure with a passing
+clock certificate, rather than final-state labels inferred from samples.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

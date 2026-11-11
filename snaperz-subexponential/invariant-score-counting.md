@@ -120,6 +120,17 @@ coefficients are allowed here. The uniform sector control below has
 singular transitions. No claim is made that singularity alone produces
 useful canonical features.
 
+The [uniform DFA compiler](uniform-dfa-invariants.md) now constructs the
+complete normalized invariant score family for fixed deterministic
+transition tables, including singular ones. Final-state coefficients
+are constant on exactly computed components; root components are fixed
+to one and every other component has a free parameter. A finite Dyck
+grammar also handles eventual invariance, with an exact common width
+cutoff valid for the whole affine family. No canonical labels enter.
+This supplies an input family to the solver above, not a guarantee that
+its clock residual passes. Requiring one invariant architecture across
+widths is stronger than solving at a single width with arbitrary features.
+
 For finite reversible features, the
 [fixed-width theorem](fixed-width-reversible-obstruction.md) also covers
 arbitrary width-dependent fitted coefficients or decoders. At a single
