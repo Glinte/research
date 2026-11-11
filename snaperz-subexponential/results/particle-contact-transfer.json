@@ -1,0 +1,1015 @@
+{
+  "status": "verified",
+  "finite_certificate": {
+    "period": 21,
+    "head_width": 14,
+    "block_width": 21,
+    "local_phase_checks": 714,
+    "distinct_head_phases": 21
+  },
+  "source_sha256": {
+    "particle_contact_transfer.py": "1fbe0767acc4de1f70354bc12bdd05d47a650e6b3ba3dcb36dd476b15132f178",
+    "particle_contact_audit.py": "8f7365b7c8c4a347672150b74cf2208d7d50030638b1945559f657e5f28d467c",
+    "period21_erodible.py": "6c067c2b91bb0b9f6d79151b7d1e32fdab79568b0f898154eaa24979e6964c49",
+    "controlled_peak.py": "00c623d7c59dcbc0a3f07ae38551d3a41791e8eb4debd03261a59bc9011b9731",
+    "periodic_contact_transfer.py": "2fcf4a01e7d7e63781292ed988058e8e22695e2ef05da2eda09bf4777681f140",
+    "root_terminal_observation.py": "809ab2f33d6b8abdc94149e4401ca911398c0591aca4046fc7ad426259a69797",
+    "contact_lattice.py": "95b20e6cf79f5320a56de1e7ddf27e5ee09802389d68a3306c4c20ecdb5ef57f",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "results/period21-particle-pump.json": "aa1ba2abeccc3ed6a55b4d4c7233f12577241f64db11d7e6a2bc7752bfb0ca21"
+  },
+  "fresh_literal_width": 10,
+  "fresh_literal_cycles": 826,
+  "literal_counts": {
+    "1": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "2": [
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "3": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "4": [
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "5": [
+      1,
+      1,
+      0,
+      5,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "6": [
+      1,
+      1,
+      2,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "7": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "8": [
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "9": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "10": [
+      1,
+      1,
+      2,
+      5,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "11": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "12": [
+      1,
+      1,
+      2,
+      0,
+      6,
+      0,
+      12,
+      12,
+      0,
+      0,
+      0
+    ],
+    "13": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      13,
+      13,
+      13,
+      0,
+      0,
+      0
+    ],
+    "14": [
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      14,
+      14,
+      28,
+      14,
+      28
+    ],
+    "15": [
+      1,
+      1,
+      0,
+      5,
+      5,
+      5,
+      0,
+      0,
+      15,
+      0,
+      0
+    ],
+    "16": [
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      32,
+      16,
+      16,
+      16,
+      32
+    ],
+    "17": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17,
+      0,
+      0
+    ],
+    "18": [
+      1,
+      1,
+      2,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "19": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "20": [
+      1,
+      1,
+      2,
+      5,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "21": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      21,
+      21
+    ]
+  },
+  "independent_work": {
+    "ordinary_sweeps": 23839,
+    "ordinary_gates": 212388,
+    "erasure_sweeps": 19829,
+    "erasure_gates": 231615
+  },
+  "fresh_cell_transfer_work": {
+    "candidate_columns": 54767,
+    "contact_rejections": 0,
+    "next_prefix_rejections": 0,
+    "rotation_canonicalizations": 54767,
+    "temporal_walk_nodes": 3600395,
+    "terminal_checks": 310944
+  },
+  "periods": [
+    {
+      "period_divisor": 1,
+      "rotation_quotient": true,
+      "frontiers": 1,
+      "transitions": 0,
+      "successful_frontiers": 1,
+      "work": {
+        "local_rule_evaluations": 4,
+        "selected_work": 6,
+        "temporal_walk_nodes": 2
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 2,
+      "rotation_quotient": true,
+      "frontiers": 2,
+      "transitions": 1,
+      "successful_frontiers": 2,
+      "work": {
+        "local_rule_evaluations": 16,
+        "selected_work": 32,
+        "temporal_walk_nodes": 8,
+        "yielded_profile_coordinates": 4,
+        "rotation_profile_coordinates": 4
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 2,
+      "coefficients": [
+        1,
+        1,
+        2
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 3,
+      "rotation_quotient": true,
+      "frontiers": 2,
+      "transitions": 1,
+      "successful_frontiers": 1,
+      "work": {
+        "local_rule_evaluations": 22,
+        "selected_work": 54,
+        "temporal_walk_nodes": 14,
+        "yielded_profile_coordinates": 9,
+        "rotation_profile_coordinates": 9
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 4,
+      "rotation_quotient": true,
+      "frontiers": 3,
+      "transitions": 2,
+      "successful_frontiers": 2,
+      "work": {
+        "local_rule_evaluations": 44,
+        "selected_work": 119,
+        "temporal_walk_nodes": 27,
+        "yielded_profile_coordinates": 24,
+        "rotation_profile_coordinates": 24
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 2,
+      "coefficients": [
+        1,
+        1,
+        2
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 5,
+      "rotation_quotient": true,
+      "frontiers": 8,
+      "transitions": 7,
+      "successful_frontiers": 5,
+      "work": {
+        "local_rule_evaluations": 154,
+        "selected_work": 403,
+        "temporal_walk_nodes": 99,
+        "yielded_profile_coordinates": 75,
+        "rotation_profile_coordinates": 75
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "coefficients": [
+        1,
+        1,
+        0,
+        5,
+        5,
+        5
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 6,
+      "rotation_quotient": true,
+      "frontiers": 7,
+      "transitions": 6,
+      "successful_frontiers": 5,
+      "work": {
+        "local_rule_evaluations": 166,
+        "selected_work": 495,
+        "temporal_walk_nodes": 101,
+        "yielded_profile_coordinates": 114,
+        "rotation_profile_coordinates": 114
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 4,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        6
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 7,
+      "rotation_quotient": true,
+      "frontiers": 7,
+      "transitions": 6,
+      "successful_frontiers": 1,
+      "work": {
+        "local_rule_evaluations": 182,
+        "selected_work": 743,
+        "temporal_walk_nodes": 141,
+        "yielded_profile_coordinates": 210,
+        "rotation_profile_coordinates": 210
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 8,
+      "rotation_quotient": true,
+      "frontiers": 11,
+      "transitions": 10,
+      "successful_frontiers": 2,
+      "work": {
+        "local_rule_evaluations": 320,
+        "selected_work": 1339,
+        "temporal_walk_nodes": 235,
+        "yielded_profile_coordinates": 392,
+        "rotation_profile_coordinates": 392
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 2,
+      "coefficients": [
+        1,
+        1,
+        2
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 9,
+      "rotation_quotient": true,
+      "frontiers": 14,
+      "transitions": 13,
+      "successful_frontiers": 1,
+      "work": {
+        "local_rule_evaluations": 444,
+        "selected_work": 2241,
+        "temporal_walk_nodes": 375,
+        "yielded_profile_coordinates": 711,
+        "rotation_profile_coordinates": 711
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 10,
+      "rotation_quotient": true,
+      "frontiers": 28,
+      "transitions": 27,
+      "successful_frontiers": 6,
+      "work": {
+        "local_rule_evaluations": 1024,
+        "selected_work": 4521,
+        "temporal_walk_nodes": 757,
+        "yielded_profile_coordinates": 1370,
+        "rotation_profile_coordinates": 1370
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "coefficients": [
+        1,
+        1,
+        2,
+        5,
+        5,
+        5
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 11,
+      "rotation_quotient": true,
+      "frontiers": 34,
+      "transitions": 33,
+      "successful_frontiers": 5,
+      "work": {
+        "local_rule_evaluations": 1408,
+        "selected_work": 7189,
+        "temporal_walk_nodes": 1095,
+        "yielded_profile_coordinates": 2343,
+        "rotation_profile_coordinates": 2343
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "coefficients": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        11
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 12,
+      "rotation_quotient": true,
+      "frontiers": 182,
+      "transitions": 181,
+      "successful_frontiers": 11,
+      "work": {
+        "local_rule_evaluations": 8552,
+        "selected_work": 25012,
+        "temporal_walk_nodes": 5108,
+        "yielded_profile_coordinates": 5676,
+        "rotation_profile_coordinates": 5676
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 7,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        6,
+        0,
+        12,
+        12
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 13,
+      "rotation_quotient": true,
+      "frontiers": 276,
+      "transitions": 276,
+      "successful_frontiers": 12,
+      "work": {
+        "local_rule_evaluations": 14604,
+        "selected_work": 42322,
+        "temporal_walk_nodes": 8062,
+        "yielded_profile_coordinates": 9828,
+        "rotation_profile_coordinates": 9828
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 7,
+      "coefficients": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        13,
+        13,
+        13
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 14,
+      "rotation_quotient": true,
+      "frontiers": 775,
+      "transitions": 774,
+      "successful_frontiers": 23,
+      "work": {
+        "local_rule_evaluations": 44232,
+        "selected_work": 110951,
+        "temporal_walk_nodes": 23207,
+        "yielded_profile_coordinates": 21756,
+        "rotation_profile_coordinates": 21756
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 14,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        14,
+        14,
+        28,
+        14,
+        28,
+        0,
+        14,
+        14,
+        14
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 15,
+      "rotation_quotient": true,
+      "frontiers": 184,
+      "transitions": 183,
+      "successful_frontiers": 12,
+      "work": {
+        "local_rule_evaluations": 10774,
+        "selected_work": 62440,
+        "temporal_walk_nodes": 7836,
+        "yielded_profile_coordinates": 21915,
+        "rotation_profile_coordinates": 21915
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 8,
+      "coefficients": [
+        1,
+        1,
+        0,
+        5,
+        5,
+        5,
+        0,
+        0,
+        15
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 16,
+      "rotation_quotient": true,
+      "frontiers": 502,
+      "transitions": 501,
+      "successful_frontiers": 18,
+      "work": {
+        "local_rule_evaluations": 31390,
+        "selected_work": 134026,
+        "temporal_walk_nodes": 20524,
+        "yielded_profile_coordinates": 41056,
+        "rotation_profile_coordinates": 41056
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 11,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        32,
+        16,
+        16,
+        16,
+        32,
+        16
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 17,
+      "rotation_quotient": true,
+      "frontiers": 409,
+      "transitions": 408,
+      "successful_frontiers": 8,
+      "work": {
+        "local_rule_evaluations": 26850,
+        "selected_work": 174715,
+        "temporal_walk_nodes": 19753,
+        "yielded_profile_coordinates": 64056,
+        "rotation_profile_coordinates": 64056
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 8,
+      "coefficients": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 18,
+      "rotation_quotient": true,
+      "frontiers": 615,
+      "transitions": 614,
+      "successful_frontiers": 5,
+      "work": {
+        "local_rule_evaluations": 41990,
+        "selected_work": 291625,
+        "temporal_walk_nodes": 31187,
+        "yielded_profile_coordinates": 109224,
+        "rotation_profile_coordinates": 109224
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 4,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        6
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 19,
+      "rotation_quotient": true,
+      "frontiers": 905,
+      "transitions": 904,
+      "successful_frontiers": 1,
+      "work": {
+        "local_rule_evaluations": 64234,
+        "selected_work": 484038,
+        "temporal_walk_nodes": 48924,
+        "yielded_profile_coordinates": 185440,
+        "rotation_profile_coordinates": 185440
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 20,
+      "rotation_quotient": true,
+      "frontiers": 1407,
+      "transitions": 1406,
+      "successful_frontiers": 6,
+      "work": {
+        "local_rule_evaluations": 104702,
+        "selected_work": 815338,
+        "temporal_walk_nodes": 79076,
+        "yielded_profile_coordinates": 315780,
+        "rotation_profile_coordinates": 315780
+      },
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "coefficients": [
+        1,
+        1,
+        2,
+        5,
+        5,
+        5
+      ],
+      "representation": "particle_height_and_join_requirement"
+    },
+    {
+      "period_divisor": 21,
+      "rotation_quotient": true,
+      "frontiers": 48560,
+      "transitions": 48742,
+      "successful_frontiers": 156,
+      "work": {
+        "local_rule_evaluations": 4290790,
+        "selected_work": 9355090,
+        "temporal_walk_nodes": 2038116,
+        "yielded_profile_coordinates": 1513092,
+        "rotation_profile_coordinates": 1513092
+      },
+      "status": "infinitely_many_widths",
+      "representation": "particle_height_and_join_requirement",
+      "counts_through_100": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21,
+        21,
+        0,
+        0,
+        0,
+        21,
+        21,
+        0,
+        84,
+        63,
+        42,
+        42,
+        21,
+        63,
+        84,
+        147,
+        84,
+        63,
+        63,
+        126,
+        252,
+        147,
+        105,
+        63,
+        168,
+        126,
+        42,
+        63,
+        63,
+        147,
+        42,
+        63,
+        0,
+        42,
+        84,
+        126,
+        126,
+        42,
+        63,
+        63,
+        210,
+        189,
+        105,
+        147,
+        63,
+        168,
+        84,
+        42,
+        63,
+        63,
+        147,
+        42,
+        63,
+        0,
+        42,
+        84,
+        126,
+        126,
+        42,
+        63,
+        63,
+        210,
+        189,
+        105,
+        147,
+        63,
+        168,
+        84,
+        42,
+        63,
+        63,
+        147,
+        42,
+        63,
+        0,
+        42,
+        84,
+        126,
+        126,
+        42,
+        63,
+        63,
+        210,
+        189,
+        105,
+        147,
+        63,
+        168,
+        84,
+        42,
+        63,
+        63
+      ]
+    }
+  ],
+  "family_checks": [
+    {
+      "repetitions": 0,
+      "width": 14,
+      "period": 21,
+      "terminal_visits": 6,
+      "core": 0,
+      "elapsed": 37
+    },
+    {
+      "repetitions": 1,
+      "width": 35,
+      "period": 21,
+      "terminal_visits": 6,
+      "core": 0,
+      "elapsed": 100
+    },
+    {
+      "repetitions": 2,
+      "width": 56,
+      "period": 21,
+      "terminal_visits": 6,
+      "core": 0,
+      "elapsed": 163
+    },
+    {
+      "repetitions": 3,
+      "width": 77,
+      "period": 21,
+      "terminal_visits": 6,
+      "core": 0,
+      "elapsed": 226
+    },
+    {
+      "repetitions": 10,
+      "width": 224,
+      "period": 21,
+      "terminal_visits": 6,
+      "core": 0,
+      "elapsed": 667
+    }
+  ],
+  "width35_contact_rank": 21,
+  "smallest_width_counterexample": {
+    "source": [
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      3,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0,
+      0
+    ],
+    "period": 21,
+    "width": 22,
+    "rank": 21,
+    "erasure": {
+      "core": 0,
+      "elapsed": 59
+    },
+    "construction_work": {
+      "edge_checks": 39955,
+      "local_rule_evaluations": 2160,
+      "selected_work": 158863,
+      "temporal_walk_nodes": 21757,
+      "yielded_profile_coordinates": 67473,
+      "rotation_profile_coordinates": 67473
+    }
+  },
+  "limitations": [
+    "supplied temporal period, not a canonical-period algorithm",
+    "partial transfer graphs never certify counts",
+    "no asserted suspension or canonical-feature compatibility"
+  ]
+}
