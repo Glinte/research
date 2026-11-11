@@ -55,6 +55,45 @@ The endpoint/run counters also drop their section-time/interval lists.
 The scalar width-50 run saves 219911 sweeps. These are verified finite
 savings; no subexponential membership constructor or counter is proved.
 
+## Updated ARRIVAL alternative and queue obstructions
+
+The other agent's report supplies an independent physical-payload proof
+of the same parity identity. Its newer external algorithm was checked
+against the primary paper: the October 2026 ARRIVAL preprint gives
+`2^O(N^(1/3) log^(2/3) N)` time. A faithful O(n^2)-vertex construction
+would therefore suffice, without a treewidth hypothesis. See the
+[budget update](arrival-budget-update.md) for the model promises and
+transfer of the existing exact marked-edge counting reduction. The
+threshold implementation now guarantees sink reachability for every
+query vertex under its terminating-run promise.
+
+This changes the size budget, not the correctness requirements. The
+old Omega(n) bound per private variable-mass gadget no longer excludes
+a quadratic total by size alone. It supplies no matching construction,
+and the failed shared-register interfaces remain failed. A useful next
+ARRIVAL result would give a joint data/control invariant for overlapping
+scheduled gates, including the changing pair mass and scratch memory.
+Increasing the old wiring search or implementing a full solver first
+would not supply that result.
+
+The [queue theorem](queue-arrival-obstruction.md) excludes every fixed
+halting abelian network with nonnegative additive input and monotone
+absorbing-count output, irrespective of its size. A fixed controller
+does not escape this interface. On canonical initial states, a single
+extra input can suppress all n eventual departures. For the same root,
+arrival ticks 1 and n both terminate, but the later input finishes two
+ticks earlier; tick 2 instead produces a full-width noneroding core for
+n>=3. The supplied finite-to-infinite example alone did not establish
+nonmonotonicity of completion time; the two finite runs do.
+
+The primary membership target is unchanged: construct and count the
+exact canonical set cheaply. For ML, compare canonical points with
+noncanonical erodible points surviving the same suspension filter, hold
+out entire cycles and widths, and distill any success into a countable
+rule. Mere separation by an already known invariant or a high held-out
+accuracy does not certify an exact counter. Prefer new rule forms over
+scaling the failed conserved-score predictor.
+
 ## Previous: conditional clock rules with the full ordered state
 
 The [surplus-prefix experiment](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
@@ -1687,6 +1726,8 @@ overlapping gates with persistent shared storage and a construction that
 extends to further cells; a joint-orbit table does not qualify. No such
 encoding is known. See [Round 49](round49.md) for the source, counting
 lemma, novelty check, and conditions for further work.
+The later [cube-root budget update](arrival-budget-update.md) also admits
+quadratic-size graphs without this additional width condition.
 
 **Completed component test, Round 48:** a positive pair gate at fixed mass
 s has a proved optimal ceil(log2 s)-switch construction, including reset,
@@ -1697,12 +1738,13 @@ follows from the common recurrent period of rotor-router invocation maps,
 and allows nonunique encodings and scratch that never resets. Stop the
 private O(log n)-switch variable-mass component route: n independent
 universal components would exceed the original size-only ARRIVAL budget.
-Round 49 identifies an additional treewidth-dependent solver that permits
-larger graphs, without invalidating this size lower bound. A surviving
-attempt would need an explicit globally scheduled or shared-memory
-invariant for which isolated repetition is invalid; none is constructed
-here. Do not promote that remaining possibility to a reduction or start
-building a full solver. See [Round 48](round48.md) for proofs and scope.
+Round 49's treewidth-dependent solver and the later cube-root general
+solver permit larger graphs, without invalidating this size lower bound.
+Under the new budget, a constructive linear-size universal component
+could be useful if its neighboring-cell interface is faithful. No such
+compositional construction is supplied. Do not promote that possibility
+to a reduction or start building a full solver. See [Round 48](round48.md)
+for proofs and scope, and the [new budget](arrival-budget-update.md).
 
 **Original applicability proposal, Round 47:** investigate a faithful,
 scheduled Snaperz encoding into O(n log n) ARRIVAL switches. That target
@@ -1716,6 +1758,8 @@ This specification falls outside Round 41's direct unary and fixed-count
 encodings, but that does not prove it implementable. Do not build a full
 ARRIVAL solver until a faithful encoding and acceptable size bound exist.
 See [Round 47](round47.md) for the proof, source, and stop conditions.
+Its original O(n log n) target is now relaxed to O(n^2) by the verified
+October 2026 solver; its exact counting reduction remains applicable.
 
 **Strategic correction after Round 46:** the least forward distance b_n
 across the proposed bridge satisfies b_n=(-(n+732938)) mod p_n. For

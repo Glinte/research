@@ -14,6 +14,20 @@ so the remaining membership problem is substantive. The new one-lap
 scalar control saves 219911 sweeps at width 50; an efficiently constructed,
 countable canonical membership representation remains the target.
 
+The separately supplied agent report confirms the section-parity identity
+with an independent physical-payload proof. Its October 2026 ARRIVAL
+reference gives an [updated reduction budget](arrival-budget-update.md):
+a faithful quadratic-size construction would now suffice for subexponential
+counting. No such construction is known. The exact marked-edge readout
+already transfers, including the solver's sink-reachability promise.
+The [queue obstruction](queue-arrival-obstruction.md) rules out direct
+nonnegative additive-input, absorbing-count encodings regardless of size.
+We strengthen it to total suppression of all departures, and prove that
+delaying one input can make two terminating runs finish in reverse order.
+Ordinary arrival-time coordinates therefore do not supply monotonicity
+either. Static canonical-set counting remains the primary direction;
+a scheduled ARRIVAL encoding is a separate, newly less restrictive target.
+
 The preceding [surplus-prefix counter](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
 extends inverse event recursion to unbalanced cuts and both inert boundary
 cases, including overflow clocks at `(1,0)`. It computes the saved long

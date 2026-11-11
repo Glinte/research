@@ -2,6 +2,13 @@
 
 Date: 2026-09-14.
 
+**7 November 2026 budget update:** the newer
+[cube-root ARRIVAL algorithm](arrival-budget-update.md) makes quadratic
+switch count sufficient for the desired subexponential transfer. The
+square-root budget below is historical. The threshold-counting lemma
+still applies; its implementation now cleans up unused sinkless vertices
+to satisfy the new solver's promise. No faithful Snaperz encoding is known.
+
 **Outcome of the authorized component test:** [Round 48](round48.md)
 constructs the logarithmic-size fixed-mass gate, but proves a linear size
 lower bound for a reusable gadget supporting all masses up to n. The

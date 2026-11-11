@@ -2,6 +2,13 @@
 
 Date: 2026-09-14.
 
+**7 November 2026 budget update:** the verified
+[cube-root ARRIVAL algorithm](arrival-budget-update.md) permits quadratic
+total size without a treewidth restriction. The Omega(B) component bound
+below remains valid, but no longer excludes a quadratic construction by
+size alone. Such a construction and its shared-occupancy interface are
+still missing; the lower bound is not a constructive upper bound.
+
 **Later algorithmic-budget update:** [Round 49](round49.md) identifies a
 treewidth-dependent ARRIVAL solver that was omitted here. The size lower
 bound below remains valid, but polynomial-size components could still be
