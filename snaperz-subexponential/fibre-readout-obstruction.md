@@ -15,6 +15,12 @@ the original count. A packed representation attains the information bound
 and evaluates this short excursion in polynomial time. Canonical-only and
 aggregate-only algorithms remain outside the obstruction.
 
+The subsequent [compatibility-rank theorem](fibre-compatibility-rank.md)
+uses these trajectories to exclude small separated linear interfaces over
+any field, even with arbitrary basis functions and scalar precision. Its
+compact product decoder also shows explicitly why nonlinear constraints
+can avoid an exponential linear representation.
+
 ## 1. A fixed physical completion for every word
 
 Write A_N for the ordinary sweep and pi_m for clipping cumulative mass to

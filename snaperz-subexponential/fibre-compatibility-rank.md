@@ -173,6 +173,20 @@ integer degree-capacity bounds. Seven tests compare every matrix entry
 through r=7, exhaustive partial queries, unbalanced splits, and arithmetic
 in small characteristics. Large packed examples never enumerate a matrix.
 
+The [audit](fibre_compatibility_audit.py) checks identity minors through
+r=9 and unbalanced splits, then verifies compact queries on literal
+physical readouts through r=1,022. It records exact polynomial-capacity
+bounds, including minimum degree 303 with 1,022 arbitrary features and
+degree 67 with 1,044,484 features. These remain necessary bounds, not
+constructed decoders. Small verified prime fields independently check
+the high-degree, one-feature escape on every input pair.
+
+The [raw results](results/fibre-compatibility-rank.json) charge 10,010
+physical sweeps, 2,789,806 physical gate evaluations, and the additional
+projected gate checks. No complete physical lap or large compatibility
+matrix is materialized.
+
 ```sh
 python3 -m unittest -v test_fibre_compatibility.py
+python3 fibre_compatibility_audit.py > results/fibre-compatibility-rank.json
 ```

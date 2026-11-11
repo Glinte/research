@@ -3,19 +3,22 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [fibre-readout theorem](fibre-readout-obstruction.md) strengthens
-the ECO obstruction using actual physical trajectories. At retained width
-m and deleted width k, all 2^r binary control words occur among fixed
-completions with the same initial projection and head, where
-r=min(k,m-2). Even the complete observed history leaves every unread bit
-undetermined. A uniform exact predictive profile needs at least r bits;
-bounded-error prediction still needs linear information. An explicit
-catalogue is exponential for a balanced split, but an r-bit packed
-representation evaluates this short excursion in polynomial time. This
-does not exclude an implicit counting algorithm, establish canonical
-entropy, or distinguish the witnesses' full periods. The next target is
-long-time weighted composition with compact hidden data, or a proved
-canonical/aggregate restriction that avoids uniform prediction.
+The latest [compatibility-rank theorem](fibre-compatibility-rank.md) rules
+out a small separated linear interface between an arbitrary deleted ECO
+fibre and a proposed retained history. Its compatibility kernel contains
+an identity minor of order 2^r, where r=min(k,m-2) for retained/deleted
+widths m,k. Arbitrary basis functions, unlimited scalar precision, and
+signed cancellation do not reduce this rank. Bounded-degree polynomial
+decoders also satisfy an explicit feature/degree tradeoff.
+
+The witnesses are actual trajectories from the
+[fibre-readout construction](fibre-readout-obstruction.md), not independently
+chosen local completions. Yet their exact compatibility has a compact
+product formula, and partially prescribed bits admit direct aggregate
+counts. Keeping this nonlinear structure avoids the linear rank bound.
+Neither theorem proves a canonical counting lower bound or excludes
+general implicit algorithms. The next target remains long-time weighted
+composition through resets, with a proved construction-cost bound.
 
 The preceding [mass-prefix theorem](mass-prefix-obstruction.md) gives an
 unconditional exponential obstruction to an explicit memoryless ECO

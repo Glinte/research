@@ -13,7 +13,7 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: observed history does not replace hidden fibre information
+## Latest: preserve nonlinear fibre/history compatibility
 
 The [fibre-readout construction](fibre-readout-obstruction.md) supplies the
 missing temporal compatibility in the previous obstruction: one fixed
@@ -30,6 +30,25 @@ history. Bounded-error summaries also require Omega(N) bits. Explicit
 profile catalogues need exp(Omega(N)) entries. These conclusions do not
 depend on canonical period growth or on changing completions mid-trajectory.
 
+The new [compatibility-rank theorem](fibre-compatibility-rank.md) goes beyond
+explicit catalogues and bit counts. Exact compatibility of a fixed hidden
+completion with a candidate history contains a 2^r identity minor. Any
+separated linear feature interface needs at least 2^r dimensions, allowing
+arbitrary basis functions, unlimited scalar precision, and signed weights
+over any field. A degree-D polynomial decoder using d arbitrary completion
+features needs binomial(d+D,D)>=2^r. Thus a small linear basis or a few
+unrestricted scalars with bounded-degree decoding cannot enforce this
+uniform compatibility at a balanced cut.
+
+There is a matching structural escape: the compatibility predicate is a
+product of r bit-equality factors. It can be evaluated without expanding
+the exponential linear basis. Prescribing q distinct consistent control
+bits leaves exactly 2^(r-q) completions. These are implemented compact
+queries, so the rank result must not be presented as a general symbolic
+constraint, aggregate-counting, or tensor-network impossibility theorem.
+A cut separating the entire completion from its entire history is the
+specific boundary covered by the rank bound.
+
 The matching packed construction matters just as much: r bits suffice to
 evaluate this whole short excursion by a closed formula. Linear information
 is compatible with polynomial computation. The new theorem therefore
@@ -39,8 +58,9 @@ checkpoint; the other words must not be treated as canonical entropy.
 
 **Keep the counting objective centered on these remaining possibilities:**
 
-1. **Compact hidden data with weighted composition.** Retain a linear-size
-   symbolic suffix instead of enumerating its possible profiles. The new
+1. **Nonlinear hidden data with weighted composition.** Preserve factored
+   constraints instead of flattening them into a small linear boundary
+   vector or enumerating the possible profiles. The
    packed formula demonstrates this escape for a positive-head excursion,
    but not through the subsequent resets. A useful successor must compose
    long excursions and recover duration and midpoint without replaying
@@ -54,7 +74,10 @@ checkpoint; the other words must not be treated as canonical entropy.
    obstruction and state its construction cost before implementation.
 
 Stop trying to repair the memoryless compiler using observed history
-alone, sublinear hidden profiles, or a full explicit alphabet. Do not
+alone, sublinear hidden profiles, a small separated linear basis, or a
+full explicit alphabet. The first reset of a packed positive composition
+reduces to the already studied one-zero weighted section; that recoding
+does not provide a new long-time closure. Do not
 promote the packed short-excursion evaluator into a full counter. No new
 closed long-time composition law has yet been found, and the original
 subexponential counting goal remains open.

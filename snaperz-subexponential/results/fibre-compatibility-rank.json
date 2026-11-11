@@ -1,0 +1,380 @@
+{
+  "scope": "exact uniform fibre/history compatibility, not the canonical pulse-count query",
+  "identity_minor_certificates": [
+    {
+      "retained": 3,
+      "removed": 1,
+      "physical_width": 4,
+      "readout_steps": 1,
+      "identity_minor_order": 2,
+      "rank_over_every_field": 2,
+      "boolean_rectangle_cover": 2,
+      "literal_distinct_readouts": 2,
+      "work": {
+        "physical_sweeps": 2,
+        "physical_gates": 6,
+        "projected_ordinary_gates": 4,
+        "projected_partial_gates": 2
+      }
+    },
+    {
+      "retained": 4,
+      "removed": 2,
+      "physical_width": 6,
+      "readout_steps": 2,
+      "identity_minor_order": 4,
+      "rank_over_every_field": 4,
+      "boolean_rectangle_cover": 4,
+      "literal_distinct_readouts": 4,
+      "work": {
+        "physical_sweeps": 8,
+        "physical_gates": 40,
+        "projected_ordinary_gates": 24,
+        "projected_partial_gates": 10
+      }
+    },
+    {
+      "retained": 5,
+      "removed": 3,
+      "physical_width": 8,
+      "readout_steps": 3,
+      "identity_minor_order": 8,
+      "rank_over_every_field": 8,
+      "boolean_rectangle_cover": 8,
+      "literal_distinct_readouts": 8,
+      "work": {
+        "physical_sweeps": 24,
+        "physical_gates": 168,
+        "projected_ordinary_gates": 96,
+        "projected_partial_gates": 36
+      }
+    },
+    {
+      "retained": 6,
+      "removed": 4,
+      "physical_width": 10,
+      "readout_steps": 4,
+      "identity_minor_order": 16,
+      "rank_over_every_field": 16,
+      "boolean_rectangle_cover": 16,
+      "literal_distinct_readouts": 16,
+      "work": {
+        "physical_sweeps": 64,
+        "physical_gates": 576,
+        "projected_ordinary_gates": 320,
+        "projected_partial_gates": 112
+      }
+    },
+    {
+      "retained": 7,
+      "removed": 5,
+      "physical_width": 12,
+      "readout_steps": 5,
+      "identity_minor_order": 32,
+      "rank_over_every_field": 32,
+      "boolean_rectangle_cover": 32,
+      "literal_distinct_readouts": 32,
+      "work": {
+        "physical_sweeps": 160,
+        "physical_gates": 1760,
+        "projected_ordinary_gates": 960,
+        "projected_partial_gates": 320
+      }
+    },
+    {
+      "retained": 8,
+      "removed": 6,
+      "physical_width": 14,
+      "readout_steps": 6,
+      "identity_minor_order": 64,
+      "rank_over_every_field": 64,
+      "boolean_rectangle_cover": 64,
+      "literal_distinct_readouts": 64,
+      "work": {
+        "physical_sweeps": 384,
+        "physical_gates": 4992,
+        "projected_ordinary_gates": 2688,
+        "projected_partial_gates": 864
+      }
+    },
+    {
+      "retained": 9,
+      "removed": 7,
+      "physical_width": 16,
+      "readout_steps": 7,
+      "identity_minor_order": 128,
+      "rank_over_every_field": 128,
+      "boolean_rectangle_cover": 128,
+      "literal_distinct_readouts": 128,
+      "work": {
+        "physical_sweeps": 896,
+        "physical_gates": 13440,
+        "projected_ordinary_gates": 7168,
+        "projected_partial_gates": 2240
+      }
+    },
+    {
+      "retained": 10,
+      "removed": 8,
+      "physical_width": 18,
+      "readout_steps": 8,
+      "identity_minor_order": 256,
+      "rank_over_every_field": 256,
+      "boolean_rectangle_cover": 256,
+      "literal_distinct_readouts": 256,
+      "work": {
+        "physical_sweeps": 2048,
+        "physical_gates": 34816,
+        "projected_ordinary_gates": 18432,
+        "projected_partial_gates": 5632
+      }
+    },
+    {
+      "retained": 11,
+      "removed": 9,
+      "physical_width": 20,
+      "readout_steps": 9,
+      "identity_minor_order": 512,
+      "rank_over_every_field": 512,
+      "boolean_rectangle_cover": 512,
+      "literal_distinct_readouts": 512,
+      "work": {
+        "physical_sweeps": 4608,
+        "physical_gates": 87552,
+        "projected_ordinary_gates": 46080,
+        "projected_partial_gates": 13824
+      }
+    },
+    {
+      "retained": 12,
+      "removed": 4,
+      "physical_width": 16,
+      "readout_steps": 4,
+      "identity_minor_order": 16,
+      "rank_over_every_field": 16,
+      "boolean_rectangle_cover": 16,
+      "literal_distinct_readouts": 16,
+      "work": {
+        "physical_sweeps": 64,
+        "physical_gates": 960,
+        "projected_ordinary_gates": 704,
+        "projected_partial_gates": 112
+      }
+    },
+    {
+      "retained": 6,
+      "removed": 12,
+      "physical_width": 18,
+      "readout_steps": 4,
+      "identity_minor_order": 16,
+      "rank_over_every_field": 16,
+      "boolean_rectangle_cover": 16,
+      "literal_distinct_readouts": 16,
+      "work": {
+        "physical_sweeps": 64,
+        "physical_gates": 1088,
+        "projected_ordinary_gates": 320,
+        "projected_partial_gates": 112
+      }
+    }
+  ],
+  "compact_product_samples": [
+    {
+      "bits": 30,
+      "physical_width": 62,
+      "separated_rank": 1073741824,
+      "product_factors_per_query": 30,
+      "equal_query": 1,
+      "unequal_query": 0,
+      "partial_query_distinct_bits": 10,
+      "partial_query_matching_completions": 1048576,
+      "profile_catalogue_enumerated": false,
+      "work": {
+        "physical_sweeps": 30,
+        "physical_gates": 1830,
+        "projected_ordinary_gates": 930,
+        "projected_partial_gates": 216
+      }
+    },
+    {
+      "bits": 126,
+      "physical_width": 254,
+      "separated_rank": 85070591730234615865843651857942052864,
+      "product_factors_per_query": 126,
+      "equal_query": 1,
+      "unequal_query": 0,
+      "partial_query_distinct_bits": 42,
+      "partial_query_matching_completions": 19342813113834066795298816,
+      "profile_catalogue_enumerated": false,
+      "work": {
+        "physical_sweeps": 126,
+        "physical_gates": 31878,
+        "projected_ordinary_gates": 16002,
+        "projected_partial_gates": 3326
+      }
+    },
+    {
+      "bits": 510,
+      "physical_width": 1022,
+      "separated_rank": 3351951982485649274893506249551461531869841455148098344430890360930441007518386744200468574541725856922507964546621512713438470702986642486608412251521024,
+      "product_factors_per_query": 510,
+      "equal_query": 1,
+      "unequal_query": 0,
+      "partial_query_distinct_bits": 170,
+      "partial_query_matching_completions": 2239744742177804210557442280568444278121645497234649534899989100963791871180160945380877493271607115776,
+      "profile_catalogue_enumerated": false,
+      "work": {
+        "physical_sweeps": 510,
+        "physical_gates": 520710,
+        "projected_ordinary_gates": 260610,
+        "projected_partial_gates": 52632
+      }
+    },
+    {
+      "bits": 1022,
+      "physical_width": 2046,
+      "separated_rank": 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304,
+      "product_factors_per_query": 1022,
+      "equal_query": 1,
+      "unequal_query": 0,
+      "partial_query_distinct_bits": 341,
+      "partial_query_matching_completions": 10032913020226237310869197622070557910061530690809581488606035047662224110216294903018315384440590765432325303757053790498770584583633048750167493382743608188543746320969475933440520778435368952314936164352,
+      "profile_catalogue_enumerated": false,
+      "work": {
+        "physical_sweeps": 1022,
+        "physical_gates": 2089990,
+        "projected_ordinary_gates": 1045506,
+        "projected_partial_gates": 210123
+      }
+    }
+  ],
+  "polynomial_degree_capacity_bounds": [
+    {
+      "bits": 8,
+      "completion_features": 1,
+      "minimum_degree_allowed_by_rank": 255,
+      "monomials_one_degree_below": 255,
+      "monomials_at_bound": 256,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 8,
+      "completion_features": 8,
+      "minimum_degree_allowed_by_rank": 4,
+      "monomials_one_degree_below": 165,
+      "monomials_at_bound": 495,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 8,
+      "completion_features": 64,
+      "minimum_degree_allowed_by_rank": 2,
+      "monomials_one_degree_below": 65,
+      "monomials_at_bound": 2145,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 32,
+      "completion_features": 1,
+      "minimum_degree_allowed_by_rank": 4294967295,
+      "monomials_one_degree_below": 4294967295,
+      "monomials_at_bound": 4294967296,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 32,
+      "completion_features": 32,
+      "minimum_degree_allowed_by_rank": 11,
+      "monomials_one_degree_below": 1471442973,
+      "monomials_at_bound": 5752004349,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 32,
+      "completion_features": 1024,
+      "minimum_degree_allowed_by_rank": 4,
+      "monomials_one_degree_below": 180007425,
+      "monomials_at_bound": 46261908225,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 128,
+      "completion_features": 1,
+      "minimum_degree_allowed_by_rank": 340282366920938463463374607431768211455,
+      "monomials_one_degree_below": 340282366920938463463374607431768211455,
+      "monomials_at_bound": 340282366920938463463374607431768211456,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 128,
+      "completion_features": 128,
+      "minimum_degree_allowed_by_rank": 40,
+      "monomials_one_degree_below": 191157752937743298697684574655916069005,
+      "monomials_at_bound": 802862562338521854530275213554847489821,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 128,
+      "completion_features": 16384,
+      "minimum_degree_allowed_by_rank": 11,
+      "monomials_one_degree_below": 385384236397761671512593825643722753,
+      "monomials_at_bound": 574397686885572964040815979220803139585,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 1022,
+      "completion_features": 1,
+      "minimum_degree_allowed_by_rank": 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034303,
+      "monomials_one_degree_below": 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034303,
+      "monomials_at_bound": 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 1022,
+      "completion_features": 1022,
+      "minimum_degree_allowed_by_rank": 303,
+      "monomials_one_degree_below": 14989157436068989041508920907123547698284509080001194098816194174904504223264484819229097784813933025270097945470519295584605548599682762586703383532925670130584776075057710239361291414860981789069116511865746202975745062057392900458627475323569528967286779978121486748186616367588687902603734763455977157120,
+      "monomials_at_bound": 65546645553767031287126469313329045215270543006605881785252334263196264342658225694648694933592281381131616428212666886632350996351748054215782122709988491495131446532843122333840630774557098582562968244957471019613406624508401297385087144566764441853646810135349735780023982465528090663201150368248084928000,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    },
+    {
+      "bits": 1022,
+      "completion_features": 1044484,
+      "minimum_degree_allowed_by_rank": 67,
+      "monomials_one_degree_below": 32550927368859365647531125136410593535388174476753258857847248889281919191366051530156211334305956296667298133345163157080002545524790908890926523656967568959016495771732975950766389845543890409970724759047019648241466399573967005503310326709422592104913815571975382259595247470249614072164559097026337375,
+      "monomials_at_bound": 507479160209991332037228123766609281910197806535329750645122413052959969750158216296659712021800312770748103469907813744642891625827848786163077480782225837667308054848648533766402735515712183158587022653542140605824954763304280739783407538427672806056415387604812798726007094631294098935724811482954593005875,
+      "meaning": "necessary capacity only, not a decoder constructor"
+    }
+  ],
+  "one_feature_high_degree_escape": [
+    {
+      "bits": 4,
+      "supplied_verified_prime": 17,
+      "completion_features": 1,
+      "polynomial_degree": 16,
+      "minimum_degree_allowed_by_rank": 15,
+      "matrix_entries_checked": 256,
+      "modular_power_multiplications_at_most": 10,
+      "linear_rank_still": 16
+    },
+    {
+      "bits": 8,
+      "supplied_verified_prime": 257,
+      "completion_features": 1,
+      "polynomial_degree": 256,
+      "minimum_degree_allowed_by_rank": 255,
+      "matrix_entries_checked": 65536,
+      "modular_power_multiplications_at_most": 18,
+      "linear_rank_still": 256
+    }
+  ],
+  "work": {
+    "physical_sweeps": 10010,
+    "physical_gates": 2789806,
+    "projected_ordinary_gates": 1399844,
+    "projected_partial_gates": 289561,
+    "complete_physical_laps_enumerated": 0,
+    "large_compatibility_matrices_materialized": 0,
+    "finite_field_entries_checked": 65792
+  }
+}
