@@ -225,15 +225,40 @@ its sweep formula is verified at every time without its exponential flow
 grammar. Four shifted pulses also reject its temporal consistency. The
 audits reach r=128; seven new tests bring the related suite to 63 passing.
 
-The next implementation target is the complete modular decision-program
-certificate layer specified in that note: supply x_i(t) and pre-gate u_i(t),
-check each local gate with its own pulse set, handle interval branches and
-the cyclic closing step, then count the unique head-n visit and terminal
-ones. This would give a deterministic checker with cost 2^k poly(g,n),
-where k is the maximum local pulse dependency, not the union of all pulses.
-The real research target remains direct construction from n with g=exp(o(n))
-and k=o(n). Do not substitute an exact local predicate engine, a small
-finite audit, or compression after a reference lap for that constructor.
+The complete modular decision-program layer is now implemented. It takes
+x_i(t) and pre-gate u_i(t), checks each gate with its own pulse set, handles
+interval branches and the cyclic closing step, and verifies the unique
+head-n visit and terminal ones. Accepted counts are exact. Its cost is
+2^k poly(g,n), where k is the maximum local pulse dependency, not the union
+of all pulses. Fourteen canonical interval certificates and three small
+pulse-only certificates pass. The 70-test related suite includes stream
+corruption, repeated laps, closure, shifts, and budget handling. Every
+canonical source constructor in this audit still enumerates a full lap.
+
+The [interval-clock obstruction](interval-clock-obstruction.md) gives the
+necessary bound p_n<=(q+1)L for q distinct time cuts and common modular
+period L. On any cut-free interval, identical clock residues give identical
+full states; its length cannot exceed its active common period. This yields
+an exact polynomial-time repeated-state filter, implemented before the
+gate checks. At width 64 the 906-node false certificate of Catalan-sized
+length repeats its state at times 64 and 67. With that preliminary filter
+disabled, the gate checker independently rejects the transition at time 63.
+
+For q=exp(o(n)) and log L=o(n), the representation bound makes literal
+simulation subexponential already. In particular, moduli bounded by
+M=o(n) have log L=O(M), while interval-only programs need p_n-1 cuts.
+Do not pursue either small common clocks or purely interval-based fitting
+as a new asymptotic escape. This is separate from the earlier
+[single-floor theorem](modular-clock-obstruction.md), which excludes one
+floor per coordinate per chart even with large moduli. Multi-clock
+decoders with large common period and small local dependency remain open.
+
+The verifier gap is closed for this interface. The next substantive
+research step must construct a canonical family directly from n with
+g=exp(o(n)) and k=o(n), or prove a further representation obstruction;
+the proposed duration T must be included in the construction cost.
+More generic checker infrastructure, a larger finite audit, or compression
+after a full reference lap does not establish that missing constructor.
 
 Temporal coaccessibility is implemented with polynomial delay, but the
 exact local-degree count proves that temporal pruning alone leaves an

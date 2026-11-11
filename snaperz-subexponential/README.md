@@ -109,8 +109,19 @@ engine checks the obstruction's whole arithmetic word without producing
 its flow grammar. A local modular decision-program representation with
 k=o(n), and a subexponential constructor, would suffice for deterministic
 canonical counting. Those representation and construction bounds remain
-unproved; a complete decision-program certificate checker is the next
-implementation step.
+unproved. The complete decision-program checker is now implemented: it
+validates the closing sweep, primitive period, and terminal parity, with
+exact accepted counts. The reference audit agrees at widths 1--12,16,20;
+its source construction still pays a complete lap.
+
+The [interval-clock bound](interval-clock-obstruction.md) further narrows
+the construction target. If a description has q time cut points and a
+common modular period L, any primitive lap has p_n<=(q+1)L. Interval-only
+programs need p_n-1 cuts. A subexponential common period, including clocks
+bounded by o(n), cannot improve the asymptotic classification of direct
+simulation with subexponential description size. Large common periods
+with small local dependencies remain open. A polynomial-time version of
+the bound finds repeated-state witnesses before full gate verification.
 
 The [recombination certificates](scope-recombination.md) constrain every
 exact scope layout, rather than a few selected layouts. They prove finite
