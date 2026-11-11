@@ -3,21 +3,33 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [first-deletion obstruction](first-deletion-obstruction.md)
+The latest [actual-job audit](lazy-deletion-counting.md#5-canonical-origin-does-not-imply-a-canonical-auxiliary-cycle)
+finds that two dominant waits in the width-50 count lie on noncanonical
+cycles at their own widths. Their waits total 141946 auxiliary sweeps.
+A same-width root-cycle rule would miss these inputs; a learning or
+symbolic-rule experiment should retain the actual parent/driver context.
+
+The [first-deletion obstruction](first-deletion-obstruction.md)
 embeds any k-sweep endpoint into a first event at the known time k, with
 linear width overhead. A universal first-deletion endpoint transducer
 therefore needs exponentially many states, and its spatial linear relation
-has exponential rank. This applies to general Catalan inputs with a finite
+has exponential rank. The hard inputs can start exactly in the certified
+sixteen-zero section. This applies to general Catalan inputs with a finite
 first event; erodible-only and canonical-only solvers remain outside it.
 
 The accompanying [terminal-history audit](terminal-observation.md) refutes
 a stronger erodible-observability conjecture at width twelve. Two disjoint
 period-53 cycles have identical infinite terminal histories but different
 deletion endpoints and erasure times. Another erodible cycle has state
-period 146 and terminal period 73. The examples have chi=0, eta=1, so
-they do not settle the joint canonical root-color restriction. The next
-counting target remains a time-and-endpoint rule on the actual long-wait
-jobs, with enough state retained to avoid these ambiguities.
+period 146 and terminal period 73. The stronger
+[root-restriction audit](root-terminal-observation.md) now finds erodible
+aliases with chi=eta=0 at width fourteen, and inside the sixteen-zero
+invariant suspension at width 25. An erodible section input at width 27
+has full period 468 and terminal period 234. No canonical-cycle aliases
+or aliases between simultaneously section-aligned inputs occur in the
+audited ranges; neither absence is an all-width theorem. The next counting
+target remains a time-and-endpoint rule on the actual long-wait jobs,
+with enough state retained to avoid these ambiguities.
 
 The preceding [canonical spectral obstruction](canonical-spectral-obstruction.md)
 uses only the first step from the canonical root. For fixed unitary dxd

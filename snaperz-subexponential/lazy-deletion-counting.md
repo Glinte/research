@@ -182,15 +182,17 @@ Two follow-ups narrow that target. The
 [first-deletion compilation theorem](first-deletion-obstruction.md) embeds
 an arbitrary powered sweep inside a known-time event endpoint, ruling
 out small universal deterministic or spatial linear endpoint tables in
-the current binary coordinates. Its finite-first-event promise is broader
+the current binary coordinates, even for inputs starting exactly in the
+certified sixteen-zero section. Its finite-first-event promise is broader
 than erodibility, so it does not settle these canonical-derived jobs.
-The [terminal-history counterexamples](terminal-observation.md) do lie in
-the erodible domain: identical infinite terminal histories can have
-different deletion endpoints, and terminal periods can hide a state
-phase. Their eta color is one, so the joint root-color restriction
-remains a possible additional hypothesis. A jump rule must retain the
-state information needed to establish its endpoint, or prove that its
-specific input class removes the ambiguity.
+The [root-restriction terminal counterexamples](root-terminal-observation.md)
+do lie in the erodible domain with chi=eta=0: identical infinite terminal
+histories can have different deletion endpoints, including inside the
+sixteen-zero invariant suspension. An erodible input exactly at that
+section has physical period 468 but terminal period 234. This last example
+does not exhibit two simultaneously section-aligned inputs with the same
+history. A jump rule must retain the state information needed to establish
+its endpoint, or prove that its specific input class removes the ambiguity.
 
 This is a diagnosis and an exact composition implementation, not a general
 lower bound. A better implicit circuit, a new time-jump identity, or a

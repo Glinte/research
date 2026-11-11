@@ -283,3 +283,11 @@ distinct erodible cycles have identical infinite terminal words, and an
 erodible state cycle can have twice its terminal-word period. Those
 counterexamples have eta=1, so they do not prove failure on the joint
 canonical root-color restriction.
+
+The [stronger follow-up](root-terminal-observation.md) does close that
+escape: erodible width-fourteen states with chi=eta=0 have identical
+infinite terminal histories and different first-deletion endpoints.
+Aliases also occur in the sixteen-zero invariant suspension. Its erodible
+width-27 section input with state period 468 and terminal period 234
+refutes identifying those two periods. These are still supersets of the
+canonical cycle; no canonical-only nonobservability theorem follows.

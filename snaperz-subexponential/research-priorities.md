@@ -30,6 +30,15 @@ waits consume 98.6% of those sweeps. Exact lookahead and caching ablations
 do not remove this work. Laziness improves storage in these controls;
 it does not provide the required long-time rule.
 
+The [actual-job audit](lazy-deletion-counting.md#5-canonical-origin-does-not-imply-a-canonical-auxiliary-cycle)
+also shows that canonical origin does not imply a same-width canonical
+cycle: the dominant width-42 and width-48 jobs have complete periods
+228794 and 540550, with maximum heads only 28 and 32. Their combined waits
+are 141946 sweeps. Both are erodible and inside the sixteen-zero invariant
+suspension. A same-width root-cycle model would omit them. Preserve
+parent/driver provenance when collecting learning or symbolic-rule data,
+and prove that any proposed restriction covers the actual auxiliary calls.
+
 Driven queues satisfy Q_(y||z)=Q_z composed with Q_y for balanced Catalan
 blocks. Dynamic unforced splitting reduces gate work, but expanding all
 driven queues creates 533486 stream nodes at width 50. None of the larger
@@ -48,6 +57,9 @@ transducers and spatial linear relations consequently require exponential
 explicit size in the width. The clock is already supplied on these
 witnesses. This does not rule out a nonlinear implicit evaluator,
 time-only computation, or a solver specialized to erodible/canonical jobs.
+The existing guards already have chi=eta=0 for k>=2 and start exactly
+in the certified sixteen-zero section for k>=15. Those promises do not
+remove the exponential representation bounds.
 In particular, some guarded inputs have a shielded core, so do not apply
 this bound to the saved canonical-derived waits without a further proof.
 
@@ -59,10 +71,18 @@ and different first-deletion endpoints. A period-146 erodible cycle has
 terminal period 73. Even a 19-sweep erasure time need not bound the
 observation horizon: a saved pair agrees for 701 initial terminal bits.
 These are exact finite certificates, not asymptotic growth claims.
-All aliases found through width thirteen are outside chi=eta=0. The next
-candidate should exploit the actual canonical restriction or retain a
-proved sufficient state description; terminal bits alone do not provide
-one on the larger erodible domain.
+The [root-restriction follow-up](root-terminal-observation.md) closes the
+joint-color escape at width fourteen: erodible period-40 cycles share
+their entire terminal history but have different deletion endpoints and
+erasure times. Aliases also occur inside the sixteen-zero invariant
+suspension at width 25. At width 27 an erodible input exactly on the section
+has full period 468 and terminal period 234. No alias involving a canonical
+root cycle or two simultaneously section-aligned inputs occurs in the
+audited ranges; these are finite negative findings only. No two different
+full periods share a history in these controls, so an arbitrary scalar
+period decoder is not refuted. Retain a proved sufficient state description
+on the actual jobs; the combined known invariant restrictions do not make
+terminal history sufficient on their larger domain.
 
 The user suggests looking for additional invariants and embedding states
 in a structure with simpler dynamics. Both remain viable research themes.

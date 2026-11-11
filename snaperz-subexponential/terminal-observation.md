@@ -17,6 +17,14 @@ canonical-only nonobservability result follows. The finite scan through
 width thirteen finds no ambiguity inside that stronger restriction;
 this is not an all-width injectivity theorem.
 
+The subsequent [root-restriction audit](root-terminal-observation.md)
+finds erodible aliases with chi=eta=0 at width fourteen and inside the
+sixteen-zero invariant suspension at width 25. At width 27 an erodible
+input starting exactly on that section has state period 468 and terminal
+period 234. The earlier finite negative finding therefore does not extend
+to all widths. Canonical-cycle observability and simultaneous section
+alignment remain separate questions, not settled by those examples.
+
 ## 1. A factor that does preserve the whole observation
 
 For any Catalan state x, let c(x) be its eventual erasure width and put
