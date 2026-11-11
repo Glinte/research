@@ -191,3 +191,12 @@ size. It does not construct a canonical membership rule, count the whole
 erodible-sector domain, or give the requested subexponential pulse
 counter. Symbolic aggregation remains available; the unresolved part is
 isolating the canonical contribution within such aggregate counts.
+
+**Follow-up and limit.** The [root-family transfer](root-family-transfer.md)
+counts the complete explicit family with q+q^3 unary states and decides
+its growth exactly for any fixed accepting set. It also gives a ten-state
+regular predicate that accepts both anchors but only those two canonical
+states on each Catalan domain. Its root-family count is identically one.
+This filter is not sound, but it rules out extending the two-anchor
+premise alone to arbitrary model size. The three-state theorem above
+and the general sufficient repair criterion remain valid.

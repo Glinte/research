@@ -77,6 +77,15 @@ symbolic block compiler makes the sufficient test polynomial in block
 width and model size for larger proposed filters. These are enumeration
 barriers; exact membership with symbolic aggregation remains open.
 
+The [root-family transfer](root-family-transfer.md) supplies exact
+aggregate counts and a complete growth test for this explicit family
+under any fixed DFA. It also supplies a useful negative control for
+learning: a ten-state regular rule accepts both canonical anchors and
+no foreign Catalan states, yet misses the rest of the canonical orbit.
+Its accepted root-family count is one at every width. Anchor agreement
+or high precision therefore cannot replace a no-false-negative guarantee
+and the global certificate needed for exact counting.
+
 The complementary [robust score-and-clock construction](robust-root-isolation.md)
 gives a more useful learning target: fixed positive budgets on total
 Booleanity, invariance, and off-root clock errors suffice for exact

@@ -80,6 +80,13 @@ the exponentially many compositions. It complements the earlier
 O(m^2 q^2) [block-profile recurrence](canonical-anchor-filter-obstruction.md),
 which remains useful as an independent exact control.
 
+The terminal-one count has a second exact readout. For m>=1, the last
+physical coordinate is one exactly when the last block is U_1. Those
+are precisely final transfer edges from a main state to an accepting
+main state. At m=0 the fixed prefix O_4 also ends in one. Sequential
+evaluation and matrix powering compute both readouts without midpoint
+reconstruction.
+
 ## 3. A complete growth classification
 
 Keep only vertices reachable from the initial state and able to reach
@@ -141,3 +148,68 @@ finite-state models. Extending the three-state result therefore needs
 additional dynamics or soundness evidence. Increasing the alphabet
 width or improving a closed-component search cannot overcome this
 counterexample to the anchor-only implication.
+
+[The implementation](root_family_transfer.py) constructs a ten-state
+reachable product DFA for (3). Its first factor has prefix states for
+the initial 10, a one-run state, a zero-run state, and a rejecting sink;
+its second factor recognizes (10)*. The product accepts when either
+factor accepts. This construction proves the language identity at every
+word length, independently of finite tests. The counterexample has no
+foreign accepted Catalan states, but it has false negatives and therefore
+cannot supply a sound canonical filter or an exact canonical count.
+
+## 5. Verification and research consequence
+
+[root_family_transfer.py](root_family_transfer.py) implements the graph,
+exact count and terminal-bit readouts, polynomial/exponential growth
+certificates, and decoding of exponential path families into physical
+states. Graph and arithmetic caps return a budget result. A partial
+graph is never treated as an exact transfer. The exponential witness
+verifier checks actual walks and their equal lengths; it does not infer
+growth from fitting a numerical sequence.
+
+The [saved audit](results/root-family-transfer.json), reproduced by
+[root_family_transfer_audit.py](root_family_transfer_audit.py), checks all
+746 binary transition pairs through three states with every accepting
+set: 5,898 complete models. Their root-family growth classifications are:
+
+| Classification | Models |
+|---|---:|
+| Zero series | 2,559 |
+| Polynomial, degree zero | 108 |
+| Exponential on an arithmetic progression | 3,231 |
+
+All 76,674 width controls through half-width twelve agree with the
+independent block-composition recurrence, for both counts and terminal
+readouts. Every exponential case has a literally checked physical
+witness. Three additional controls, including the singular sector
+automaton, each reconstruct 256 distinct accepted states at one width.
+No canonical periods or erasure paths are traversed.
+
+A six-state filter accepting words with at most one run of consecutive
+ones of length at least two gives a separate nonconstant polynomial
+control. Within (1), this means at most one part j>=2, so its exact count
+is 1+binomial(m,2). The graph reports degree two. At m=1,000,000 the
+powered count is 499,999,500,001, with 499,998,500,002 terminal-one states,
+using 401 integer products. For the constant accepting filter, the
+m=100,000 count is 2^99999 and the terminal count is 2^99998, using 168
+integer products. These integers have large bit lengths; the product
+counts are not bit-operation bounds.
+
+Eight focused tests and 79 related tests pass. Tests cover literal
+enumeration, exact regular-language controls, finite support, polynomial
+degrees, exponential witness distinctness, matrix powering, incomplete
+graphs, arithmetic caps, and tampered certificates.
+
+The transfer makes symbolic aggregation concrete for a useful explicit
+family, and gives a complete decision for that family's growth under a
+fixed DFA. It also proves why the preceding two-anchor strategy cannot
+establish a universal result for arbitrary-size automata.
+
+The canonical counting goal remains open. Family (1) is not invariant
+under the sweep and does not contain the full canonical cycle. Even an
+exact count of its canonical members would still need appropriate return
+times and terminal-visit information to recover the physical answer.
+The constructive target remains a countable representation of the full
+canonical contribution, such as a globally certified score and clock;
+passing anchor checks alone cannot certify it.

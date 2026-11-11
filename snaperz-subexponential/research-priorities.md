@@ -163,6 +163,31 @@ separates the canonical contribution. Merely computing the explicit
 root-composition subfamily's output histogram does not close that gap.
 Seventy-nine related tests pass, with 17,904 verified finite certificates.
 
+The [root-family transfer](root-family-transfer.md) gives an exact
+polynomial-size aggregation for arbitrary fixed DFA filters: q+q^3
+unary transfer states count all O_4-prefixed aligned-sector root
+compositions and their terminal-one subset. Strongly connected components
+give a complete decision of finite, polynomial, or exponential growth
+for this whole family. An exponential result supplies distinct physical
+witnesses on an arithmetic progression. The proof holds for every q;
+5,898 small models and 76,674 independent width controls audit the code.
+
+Do not attempt to generalize the two-anchor implication to every finite
+automaton by larger alphabet searches alone. The regular language
+(10)* union 10 1* 0* accepts exactly O_n and A^(-1)R_n on each Catalan
+domain n>=3. Its ten-state product DFA keeps only O_n from the entire
+O_4-prefixed family, at every width. Thus the two-anchor premise permits
+a constant survivor count once false negatives are allowed. Additional
+dynamics or a soundness certificate is essential.
+
+The new rational counter is not a canonical counter: this root family
+is not invariant, and isolating its canonical intersection would still
+require weighted return information. Continue toward full-domain score
+and clock certification or a proved weighted section construction.
+The transfer is useful for exact aggregate diagnostics and for rejecting
+enumeration strategies whose fixed filters have productive branching.
+Eighty-seven related tests pass; no subexponential pulse algorithm follows.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of

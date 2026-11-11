@@ -81,6 +81,18 @@ padding loops. A polynomial recurrence compiles an entire exponential
 root-block alphabet without enumeration. Seventy-nine related tests pass;
 the result still concerns survivor enumeration, not symbolic counting.
 
+The [root-family transfer](root-family-transfer.md) now counts the entire
+O_4-prefixed root-composition family accepted by any fixed q-state DFA
+using at most q+q^3 transfer states. Its rational series has an exact
+finite-support/polynomial/exponential growth decision, with physical
+witnesses in the exponential case. This avoids an inconclusive repair
+test for that family. It also exposes a limit: a ten-state regular
+predicate accepts both canonical anchors but only two canonical states
+overall, so anchor acceptance alone cannot force an exponential bound
+for arbitrary model size. This predicate has false negatives. The new
+counter covers an explicit noninvariant subfamily, not the full canonical
+orbit. All 5,898 small models are audited and 87 related tests pass.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,
