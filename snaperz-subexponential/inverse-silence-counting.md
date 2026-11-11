@@ -313,3 +313,99 @@ zero-boundary-only extension as an audit control.
 ```sh
 python -m unittest test_surplus_silence_counting
 ```
+
+## 7. Cold-cache surplus audit: less gate work, more total overhead
+
+The [audit](results/surplus-silence-counting.json) computes the three saved
+width-50 scalar exceptions from their actual ordered states. It first
+replays their 5/9/9 timer-normalization steps, checking that none has an
+earlier terminal event. Independent literal queries then verify the
+remaining clocks 293547/1393/1393 and the exact endpoints. Adding the
+normalization recovers the original 293552/1402/1402 clocks. No reference
+clock or endpoint is supplied to the generalized solver.
+
+The largest normalized query starts with an empty cache for every row:
+
+| b=B | Boundary rule | Literal leaf sweeps | Catalogue sweeps | Total inverse gates | Event-cache entries | Seconds |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| -- | Literal reference | 293,547 | 0 | 14,383,803 | 0 | 0.892 |
+| 4 | Zero only | 293,330 | 40 | 11,424,272 | 262,451 | 3.292 |
+| 4 | All inert pairs | 293,364 | 46 | 10,952,162 | 214,173 | 2.820 |
+| 8 | Zero only | 200,568 | 2,002 | 5,387,719 | 269,069 | 3.559 |
+| 8 | All inert pairs | 208,164 | 2,266 | 5,347,863 | 246,278 | 3.437 |
+| 10 | Zero only | 125,914 | 12,804 | 2,828,737 | 177,301 | 2.483 |
+| 10 | All inert pairs | 128,973 | 14,172 | 2,794,107 | 176,603 | 2.629 |
+| 12 | Zero only | 96,075 | 73,790 | 2,432,273 | 140,388 | 2.455 |
+| 12 | All inert pairs | 97,060 | 81,534 | 2,446,835 | 146,021 | 2.727 |
+
+Allowing `(1,0)` makes more cuts valid, but does not guarantee better
+reuse: the greedy cut choice changes which prefix queries are constructed.
+At b=12, zero-boundary recursion reuses a 56715-step event at prefix
+width 39 and mass 40; the all-inert variant reuses the related 56714-step
+overflow event at width 38 and mass 40. These are actual constructed
+events. The audit separately replays the largest reused event of every
+distinct tested case, checking its first-event property and endpoint.
+Sixteen distinct checks cost 233011 sweeps and 8820640 gates; this is
+verification work, separate from constructor performance.
+
+The two smaller normalized jobs are also correct, but their b=10
+catalogue construction costs 6166--7386 sweeps for a 1393-step query.
+In the all-inert cases, even total gate work slightly exceeds literal
+evaluation. A single warm full-input hit is included as a scope control:
+once the entire hard query is solved, replaying that same query needs no
+new sweep. That hit is explicitly excluded from the cold result and is
+not a method for constructing the answer.
+
+### Complete period, midpoint, and pulse counts
+
+Thirty-six cold small configurations (widths 1--18, with and without
+memoization) agree with independent forward counts. Six larger runs also
+agree on period, epsilon, and pulses. With both inert boundary cases:
+
+| Width | b=B | Literal leaves | Catalogue sweeps | Total inverse gates | Seconds | Scalar seconds |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 8 | 140 | 477 | 3,317 | 0.002 | <0.001 |
+| 28 | 8 | 4,647 | 1,862 | 85,774 | 0.067 | 0.012 |
+| 35 | 8 | 83,269 | 21,138 | 1,485,228 | 2.155 | 0.273 |
+| 35 | 12 | 45,841 | 981,682 | 9,613,726 | 4.015 | 0.273 |
+| 50 | 8 | 336,530 | 2,266 | 8,462,841 | 6.603 | 1.187 |
+| 50 | 12 | 167,597 | 86,420 | 3,762,689 | 6.543 | 1.187 |
+
+At width 50, p=439822, epsilon=0, and the exact pulse count is 439773.
+The midpoint is at inverse phase 219960 from the all-one marker, so the
+clock ledger accounts for 659782 steps. The b=12 run stores 330716 event
+entries and 86420 suffix states, representing 21752560 retained state
+coordinates. It makes 902106 event calls and checks 11313586 cut candidates.
+Those costs explain why a large reduction from the scalar reference's
+32326917 gates does not translate to lower wall time. Retained coordinates
+are logical table entries, not a measured heap-byte count.
+
+At width 35, increasing b from eight to twelve makes catalogue work
+dominate and raises gate work above the scalar baseline's 6856474 gates.
+These are single-run timings in the recorded environment, not a statistical
+benchmark or an asymptotic estimate. The implementation has not beaten
+the scalar counter in the tested larger cases.
+
+### Consequence for the next construction
+
+The silence identity now covers both fixed inputs of the inverse
+boundary gate, arbitrary nonnegative prefix masses, and both required
+event thresholds. A learned choice among these cuts can change work and
+reuse but cannot defeat the elapsed-time ledger by itself. With no
+memoization, the generalized scheme still has one literal leaf per unit
+of represented time. More generally, if every uncached analytic leaf
+advances at most H(n), at least `(elapsed-reused_clock)/H(n)` such leaves
+are required. Subexponential H(n) cannot remove an exponential traversal
+without sufficiently large justified reuse or another global mechanism.
+
+The actual large cached events are a positive control for sharing between
+different full states. They do not prove that enough such sharing persists
+at larger widths, and a polynomial suffix catalogue does not bound the
+much larger prefix-event cache. Further larger-cap sweeps alone are not
+the next asymptotic mechanism. The remaining task is to derive a new
+clock rule, bound substantial reuse, or avoid enumerating individual
+section events in the complete count.
+
+```sh
+python surplus_silence_audit.py results/surplus-silence-counting.json
+```

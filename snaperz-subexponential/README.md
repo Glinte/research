@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [invariant-learning pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
+The latest [surplus-prefix counter](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
+extends inverse event recursion to unbalanced cuts and both inert boundary
+cases, including overflow clocks at `(1,0)`. It computes the saved long
+scalar waits and complete period/midpoint counts correctly. The width-50
+run reduces gate work substantially, including a certified 56714-step
+cache reuse, but remains slower than the scalar counter and stores many
+prefix events. The exact clock ledger still excludes an asymptotic gain
+from uncached delegation alone. A small suffix catalogue does not bound
+the event cache; no subexponential complexity claim follows.
+
+The preceding [invariant-learning pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
 trains on complete erodible cycles with both known colors fixed. Its
 learned score still varies substantially within held-out cycles, and
 the extracted rule has exact counterexamples. No new conserved quantity

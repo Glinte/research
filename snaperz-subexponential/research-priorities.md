@@ -15,6 +15,36 @@ research step unless the user changes this preference.
 
 ## Next: conditional clock rules with the full ordered state
 
+The [surplus-prefix experiment](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
+now computes the saved scalar waits using arbitrary nonnegative prefix
+masses, rather than only balanced Catalan cuts. A second exact case uses
+the fixed inverse boundary `(1,0)`: when the standalone suffix has leading
+zero, wait for prefix overflow to two. These exhaust the inert boundary
+inputs. Cache keys retain the event threshold. Complete counting uses the
+all-one section marker and its shifted midpoint, since unbalanced jumps
+can skip the root itself.
+
+The cold largest normalized wait still requires 96075 literal leaves
+plus 73790 catalogue sweeps at b=12 with zero boundaries, or 97060 plus
+81534 using both inert cases. It does reuse actual events of clocks
+56715 and 56714, independently replayed. This is a finite improvement in
+gate work, not a new arithmetic formula for that long clock. All variants
+remain slower than literal evaluation. At full width 50, the all-inert
+b=12 counter uses 3.76 million gates versus 32.3 million scalar gates,
+but takes 6.54 versus 1.19 seconds and retains 21.8 million logical state
+coordinates. At width 35, the same larger catalogue costs nearly a
+million construction sweeps and loses even on gates.
+
+The generalized clock ledger remains exact for every tested configuration:
+literal leaf time plus actually reused cached clock equals physical time.
+Choosing different inert cuts, adding surplus prefixes, or using a larger
+small-block catalogue does not change that identity. Do not pursue larger
+caps alone. A new rule must bypass long elapsed time, prove enough event
+reuse to control total construction, or aggregate section visits without
+enumerating them. The original long clock is now independently computed
+by another exact mechanism, but its subexponential evaluation remains
+unresolved. Full-state conditional arithmetic remains open.
+
 The [invariant pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
 has now executed the proposed multi-trajectory experiment. It fixes
 erodibility and both known colors, uses complete cycles, and penalizes
@@ -42,7 +72,8 @@ The next useful candidate must include a proved arithmetic advance or
 dimension reduction and compute an exact endpoint/clock on the saved
 expensive jobs. Invariant discovery remains possible with other forms,
 but this experiment supplies no positive formula to promote into a
-counter. The 293552-step wait remains the immediate unresolved target.
+counter. The asymptotically cheap evaluation of the 293552-step wait
+remains the immediate unresolved target.
 
 The [bit-layout and tensor-interface theorem](bit-layout-rank.md) now
 closes arbitrary input/output bit-order escapes for universal exact
