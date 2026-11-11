@@ -236,11 +236,24 @@ equal to one: an unbalanced prefix may end with several units. If no
 such event exists, the identity holds forever. A caller with a finite
 horizon only needs the identity up to that horizon.
 
-The [generalized counter](surplus_silence_counting.py) chooses zero cuts
+There is one further fixed-boundary case. The inverse pair gate fixes
+exactly the inputs with left value zero, and `(1,0)`. The first coordinate
+of a standalone inverse-evolved word stays zero if it is initially zero,
+and stays positive otherwise. Consequently, when v_0=0, the same product
+identity remains valid until the first time the prefix terminal value
+is at least two. Its endpoint is included, just as for the zero boundary.
+When v_0>0, the threshold remains one. These are all fixed inputs of the
+boundary gate; there is no other inert case to add by changing the cut
+selection heuristic.
+
+The [generalized counter](surplus_silence_counting.py) chooses inert cuts
 before suffixes of width at most b and mass at most B. It enumerates
 only encountered complete suffix cycles, then recurses on the prefix
-up to the earlier of its first positive terminal event and the suffix's
-first positive terminal event. Arbitrary nonnegative fixed-mass words
+up to the earlier of its required boundary event and the suffix's
+requested terminal event. Queries carry threshold one or two, and the
+cache key includes it. The thresholds cannot share a cache entry: `(1,1)`
+has a positive terminal event after two inverse steps but never has
+terminal value two. Arbitrary nonnegative fixed-mass words
 are permuted by each inverse gate, so these cycles are well-defined even
 outside the Catalan domain. The table can contain at most
 
@@ -253,8 +266,8 @@ coordinates, recursive calls, input checks, and cut searches are charged.
 
 For a finite-event input, an unlimited recursive prefix request remains
 finite. Such a request occurs only when the standalone suffix has no
-positive terminal event. If the prefix were silent forever too, the
-boundary would remain inert forever and the whole state would have no
+event at the requested threshold. If the prefix boundary stayed inert
+forever too, the whole state would have no
 event, contradicting the caller's promise. Bounded requests need no
 erodibility assumption. An explicit work cap reports failure without
 claiming an event time or count.
@@ -290,10 +303,12 @@ improvement must come from reusable exact prefix events or a new
 analytic leaf. No bound on event-cache size or subexponential total
 work is proved by the small suffix-catalogue bound.
 
-Five tests independently check all bounded events on small arbitrary
+Six tests independently check all bounded events on small arbitrary
 nonnegative words, the unbalanced boundary identity, complete canonical
 counts through width eighteen, the shifted midpoint, positive-versus-one
-events, cold-cache clock accounting, and budget failure.
+and overflow events, both fixed-boundary cases, cold-cache clock accounting,
+and budget failure. Setting `allow_unit_boundary=False` retains the
+zero-boundary-only extension as an audit control.
 
 ```sh
 python -m unittest test_surplus_silence_counting
