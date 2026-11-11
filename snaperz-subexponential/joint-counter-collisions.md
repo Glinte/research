@@ -1,11 +1,14 @@
-# Exponential counter collisions inside the complete known promise
+# Exponential unordered-summary collisions inside the joint promise
 
 **Theorem.** At every even width n>=16, there are at least
 
     2^floor(n/16)
 
 distinct Catalan states with the same complete transition-count vector
-and final state of the known sector DFA as the canonical phase A_n^8 O_n.
+and final state of the known sector DFA as the canonical phase A_n^14 O_n.
+They also have exactly the same multiset of aligned occupancy pairs,
+separately within each even/odd pair-position class. This includes the
+complete single-cell occupancy histogram, with no cap on occupancies.
 Every constructed state also satisfies
 
     c=0, chi=eta=0, sector=S_0,
@@ -17,8 +20,9 @@ to construct or certify this family.
 Consequently, any sound filter based only on these features retains
 exponentially many states even after erodibility, both known colors,
 and the sector test. Arbitrarily many additive transition counters,
-arbitrary weights or moduli, and arbitrary joint nonlinear readouts
-are included. The result concerns survivors, not an all-width count of
+arbitrary statistics of these pair histograms, arbitrary weights or
+moduli, and arbitrary joint nonlinear readouts are included. The result
+concerns survivors, not an all-width count of
 foreign states. It obstructs enumerating the survivors, while leaving
 symbolic aggregation and general exact canonical membership open.
 
@@ -37,14 +41,14 @@ on position or on a richer product automaton's evolving state.
 Let R_j=(j,0^(j-1)). Define two width-sixteen root compositions
 
     Z_0 = R_4 || R_4 || R_4 || R_4,
-    Z_1 = R_2 || R_2 || R_12.
+    Z_1 = R_4 || R_4 || R_4 || R_2 || R_2.
 
-Five ordinary sweeps give
+Eleven ordinary sweeps give
 
-    B_0=A^5 Z_0=(1,5,0,0,0,2,0,0,1,5,0,0,0,2,0,0),
-    B_1=A^5 Z_1=(1,1,1,9,0,2,0,2,0,0,0,0,0,0,0,0).  (2)
+    B_0=A^11 Z_0=(1,1,1,1,3,1,0,0,1,1,1,1,3,1,0,0),
+    B_1=A^11 Z_1=(1,1,1,1,3,1,0,0,3,1,1,1,1,1,0,0). (2)
 
-At each of the five positive times, both block trajectories have final
+At each of the eleven positive times, both block trajectories have final
 coordinate zero. The finite certificate stores and independently replays
 all their local gates. Both output blocks lie in S_0 and have chi=eta=0.
 
@@ -63,6 +67,13 @@ any counter weights, modular reductions, or nonlinear decoder are
 chosen. The two physical blocks are different, so each choice records
 one recoverable bit even though the feature vector loses that bit.
 
+In aligned-pair notation put U=(1,1), V=(3,1), and Z=(0,0). The blocks
+are respectively UUVZUUVZ and UUVZVUUZ. They differ by exchanging pair
+positions four and six, both even, using zero-based indexing. Thus their
+pair multisets agree within each parity class, and their first eight
+occupancies agree exactly. Concatenating sixteen-cell blocks preserves
+this global pair-position parity. The final tail is common as well.
+
 ## 2. Why independent substitution preserves erodibility
 
 For any balanced Catalan words u,v, if the final coordinate of A(u)
@@ -76,10 +87,10 @@ ordinary internal sweep. Applying this at each boundary proves the
 same statement for any finite list of such blocks and an arbitrary
 final Catalan suffix.
 
-The five-step zero-terminal certificates for Z_0 and Z_1 therefore give
+The eleven-step zero-terminal certificates for Z_0 and Z_1 therefore give
 
-    A^5(Z_(b_1)||...||Z_(b_k)||T)
-      =B_(b_1)||...||B_(b_k)||A^5(T)                 (5)
+    A^11(Z_(b_1)||...||Z_(b_k)||T)
+      =B_(b_1)||...||B_(b_k)||A^11(T)                (5)
 
 for every bit word b and every Catalan tail T. This is an exact global
 sweep identity, not an approximation by independent subsystems.
@@ -95,7 +106,7 @@ assumption that arbitrary erodible blocks can be concatenated safely.
 Write n=16k+r, where r is even and 0<=r<16. Let
 
     T_r=R_4^floor(r/4) || R_2^((r mod 4)/2),
-    Y_r=A_r^5(T_r),                                 (6)
+    Y_r=A_r^11(T_r),                                (6)
 
 with empty tails allowed. Define
 
@@ -106,9 +117,9 @@ canonical, because three sweeps from O_n give
 
     A_n^3 O_n=R_4^floor(n/4)||R_2^((n mod 4)/2).
 
-Equation (5) then proves X_(0^k)=A_n^8 O_n. The tails require only
+Equation (5) then proves X_(0^k)=A_n^14 O_n. The tails require only
 the eight fixed widths 0,2,...,14; the certificate includes their
-five-step traces. No period of width n is used.
+eleven-step traces. No period of width n is used.
 
 The block and tail sectors are aligned. The block colors are zero by
 their first four entries, so the whole word has chi=eta=0. The first
