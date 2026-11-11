@@ -1,0 +1,7069 @@
+{
+  "status": "verified",
+  "max_width": 12,
+  "finite_clock_factors": [
+    {
+      "width": 1,
+      "states": 1,
+      "F_cycles": 1,
+      "mean_bound": {
+        "states": 1,
+        "mean_classes": 1,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 1,
+        "mean_levels": [
+          {
+            "mean": "2",
+            "states": 1
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 1,
+        "factor_states": 1,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 1
+        },
+        "refinement_rounds": 1,
+        "refinement_rows": 1,
+        "successor_label_reads": 2,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 1,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 0,
+        "gate_evaluations": 0,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 2,
+        "gates": 2
+      },
+      "certificate_equations_checked": 1,
+      "cycle_mean_state_visits": 1
+    },
+    {
+      "width": 2,
+      "states": 2,
+      "F_cycles": 1,
+      "mean_bound": {
+        "states": 2,
+        "mean_classes": 1,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 1,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 2
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 2,
+        "factor_states": 1,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "2": 1
+        },
+        "refinement_rounds": 1,
+        "refinement_rows": 2,
+        "successor_label_reads": 4,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": false,
+      "integer_clock_total_lower_bound": 2,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 0,
+        "injection_sweeps": 2,
+        "gate_evaluations": 2,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 5,
+        "gates": 10
+      },
+      "certificate_equations_checked": 2,
+      "cycle_mean_state_visits": 2
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "F_cycles": 3,
+      "mean_bound": {
+        "states": 5,
+        "mean_classes": 2,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 5,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 2
+          },
+          {
+            "mean": "3",
+            "states": 3
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 5,
+        "factor_states": 5,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 5
+        },
+        "refinement_rounds": 3,
+        "refinement_rows": 15,
+        "successor_label_reads": 30,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 5,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 5,
+        "injection_sweeps": 8,
+        "gate_evaluations": 21,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 14,
+        "gates": 42
+      },
+      "certificate_equations_checked": 5,
+      "cycle_mean_state_visits": 5
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "F_cycles": 6,
+      "mean_bound": {
+        "states": 14,
+        "mean_classes": 5,
+        "fibre_size_divides": 2,
+        "minimum_factor_states": 7,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 2
+          },
+          {
+            "mean": "11/4",
+            "states": 4
+          },
+          {
+            "mean": "3",
+            "states": 2
+          },
+          {
+            "mean": "13/4",
+            "states": 4
+          },
+          {
+            "mean": "7/2",
+            "states": 2
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 14,
+        "factor_states": 14,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 14
+        },
+        "refinement_rounds": 3,
+        "refinement_rows": 42,
+        "successor_label_reads": 84,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 1,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 14,
+        "injection_sweeps": 27,
+        "gate_evaluations": 109,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 42,
+        "gates": 168
+      },
+      "certificate_equations_checked": 14,
+      "cycle_mean_state_visits": 14
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "F_cycles": 14,
+      "mean_bound": {
+        "states": 42,
+        "mean_classes": 7,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 42,
+        "mean_levels": [
+          {
+            "mean": "8/3",
+            "states": 12
+          },
+          {
+            "mean": "3",
+            "states": 10
+          },
+          {
+            "mean": "13/4",
+            "states": 4
+          },
+          {
+            "mean": "10/3",
+            "states": 3
+          },
+          {
+            "mean": "7/2",
+            "states": 8
+          },
+          {
+            "mean": "15/4",
+            "states": 4
+          },
+          {
+            "mean": "4",
+            "states": 1
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 42,
+        "factor_states": 42,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 42
+        },
+        "refinement_rounds": 4,
+        "refinement_rows": 168,
+        "successor_label_reads": 336,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 7,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 42,
+        "injection_sweeps": 89,
+        "gate_evaluations": 482,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 132,
+        "gates": 660
+      },
+      "certificate_equations_checked": 42,
+      "cycle_mean_state_visits": 42
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "F_cycles": 29,
+      "mean_bound": {
+        "states": 132,
+        "mean_classes": 13,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 132,
+        "mean_levels": [
+          {
+            "mean": "8/3",
+            "states": 6
+          },
+          {
+            "mean": "49/18",
+            "states": 18
+          },
+          {
+            "mean": "17/6",
+            "states": 18
+          },
+          {
+            "mean": "3",
+            "states": 15
+          },
+          {
+            "mean": "13/4",
+            "states": 12
+          },
+          {
+            "mean": "10/3",
+            "states": 3
+          },
+          {
+            "mean": "27/8",
+            "states": 8
+          },
+          {
+            "mean": "7/2",
+            "states": 26
+          },
+          {
+            "mean": "11/3",
+            "states": 3
+          },
+          {
+            "mean": "15/4",
+            "states": 8
+          },
+          {
+            "mean": "31/8",
+            "states": 8
+          },
+          {
+            "mean": "4",
+            "states": 4
+          },
+          {
+            "mean": "13/3",
+            "states": 3
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 132,
+        "factor_states": 132,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 132
+        },
+        "refinement_rounds": 4,
+        "refinement_rows": 528,
+        "successor_label_reads": 1056,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 4,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 132,
+        "injection_sweeps": 296,
+        "gate_evaluations": 2008,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 429,
+        "gates": 2574
+      },
+      "certificate_equations_checked": 132,
+      "cycle_mean_state_visits": 132
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "F_cycles": 79,
+      "mean_bound": {
+        "states": 429,
+        "mean_classes": 27,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 429,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 2
+          },
+          {
+            "mean": "8/3",
+            "states": 6
+          },
+          {
+            "mean": "43/16",
+            "states": 16
+          },
+          {
+            "mean": "11/4",
+            "states": 32
+          },
+          {
+            "mean": "17/6",
+            "states": 18
+          },
+          {
+            "mean": "32/11",
+            "states": 44
+          },
+          {
+            "mean": "35/12",
+            "states": 12
+          },
+          {
+            "mean": "3",
+            "states": 39
+          },
+          {
+            "mean": "37/12",
+            "states": 12
+          },
+          {
+            "mean": "16/5",
+            "states": 5
+          },
+          {
+            "mean": "13/4",
+            "states": 12
+          },
+          {
+            "mean": "53/16",
+            "states": 16
+          },
+          {
+            "mean": "10/3",
+            "states": 6
+          },
+          {
+            "mean": "27/8",
+            "states": 16
+          },
+          {
+            "mean": "41/12",
+            "states": 12
+          },
+          {
+            "mean": "7/2",
+            "states": 48
+          },
+          {
+            "mean": "29/8",
+            "states": 8
+          },
+          {
+            "mean": "11/3",
+            "states": 21
+          },
+          {
+            "mean": "15/4",
+            "states": 28
+          },
+          {
+            "mean": "23/6",
+            "states": 18
+          },
+          {
+            "mean": "31/8",
+            "states": 8
+          },
+          {
+            "mean": "35/9",
+            "states": 9
+          },
+          {
+            "mean": "4",
+            "states": 12
+          },
+          {
+            "mean": "33/8",
+            "states": 8
+          },
+          {
+            "mean": "25/6",
+            "states": 6
+          },
+          {
+            "mean": "13/3",
+            "states": 9
+          },
+          {
+            "mean": "14/3",
+            "states": 6
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 429,
+        "factor_states": 429,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 429
+        },
+        "refinement_rounds": 6,
+        "refinement_rows": 2574,
+        "successor_label_reads": 5148,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 3,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 429,
+        "injection_sweeps": 1000,
+        "gate_evaluations": 8145,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 1430,
+        "gates": 10010
+      },
+      "certificate_equations_checked": 429,
+      "cycle_mean_state_visits": 429
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "F_cycles": 188,
+      "mean_bound": {
+        "states": 1430,
+        "mean_classes": 49,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 1430,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 4
+          },
+          {
+            "mean": "21/8",
+            "states": 16
+          },
+          {
+            "mean": "8/3",
+            "states": 6
+          },
+          {
+            "mean": "11/4",
+            "states": 8
+          },
+          {
+            "mean": "25/9",
+            "states": 36
+          },
+          {
+            "mean": "14/5",
+            "states": 40
+          },
+          {
+            "mean": "157/56",
+            "states": 56
+          },
+          {
+            "mean": "17/6",
+            "states": 18
+          },
+          {
+            "mean": "149/52",
+            "states": 52
+          },
+          {
+            "mean": "23/8",
+            "states": 40
+          },
+          {
+            "mean": "29/10",
+            "states": 10
+          },
+          {
+            "mean": "35/12",
+            "states": 24
+          },
+          {
+            "mean": "135/46",
+            "states": 46
+          },
+          {
+            "mean": "68/23",
+            "states": 46
+          },
+          {
+            "mean": "3",
+            "states": 115
+          },
+          {
+            "mean": "37/12",
+            "states": 12
+          },
+          {
+            "mean": "31/10",
+            "states": 10
+          },
+          {
+            "mean": "19/6",
+            "states": 60
+          },
+          {
+            "mean": "16/5",
+            "states": 5
+          },
+          {
+            "mean": "13/4",
+            "states": 32
+          },
+          {
+            "mean": "33/10",
+            "states": 10
+          },
+          {
+            "mean": "10/3",
+            "states": 51
+          },
+          {
+            "mean": "27/8",
+            "states": 16
+          },
+          {
+            "mean": "17/5",
+            "states": 10
+          },
+          {
+            "mean": "41/12",
+            "states": 12
+          },
+          {
+            "mean": "55/16",
+            "states": 32
+          },
+          {
+            "mean": "7/2",
+            "states": 158
+          },
+          {
+            "mean": "43/12",
+            "states": 12
+          },
+          {
+            "mean": "29/8",
+            "states": 16
+          },
+          {
+            "mean": "11/3",
+            "states": 72
+          },
+          {
+            "mean": "37/10",
+            "states": 10
+          },
+          {
+            "mean": "15/4",
+            "states": 60
+          },
+          {
+            "mean": "23/6",
+            "states": 24
+          },
+          {
+            "mean": "31/8",
+            "states": 48
+          },
+          {
+            "mean": "35/9",
+            "states": 18
+          },
+          {
+            "mean": "39/10",
+            "states": 10
+          },
+          {
+            "mean": "47/12",
+            "states": 12
+          },
+          {
+            "mean": "95/24",
+            "states": 24
+          },
+          {
+            "mean": "4",
+            "states": 57
+          },
+          {
+            "mean": "49/12",
+            "states": 24
+          },
+          {
+            "mean": "37/9",
+            "states": 9
+          },
+          {
+            "mean": "33/8",
+            "states": 16
+          },
+          {
+            "mean": "25/6",
+            "states": 12
+          },
+          {
+            "mean": "17/4",
+            "states": 12
+          },
+          {
+            "mean": "13/3",
+            "states": 21
+          },
+          {
+            "mean": "35/8",
+            "states": 8
+          },
+          {
+            "mean": "9/2",
+            "states": 12
+          },
+          {
+            "mean": "14/3",
+            "states": 18
+          },
+          {
+            "mean": "5",
+            "states": 10
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 1430,
+        "factor_states": 1430,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 1430
+        },
+        "refinement_rounds": 6,
+        "refinement_rows": 8580,
+        "successor_label_reads": 17160,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 5,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 1430,
+        "injection_sweeps": 3431,
+        "gate_evaluations": 32597,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 4862,
+        "gates": 38896
+      },
+      "certificate_equations_checked": 1430,
+      "cycle_mean_state_visits": 1430
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "F_cycles": 504,
+      "mean_bound": {
+        "states": 4862,
+        "mean_classes": 91,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 4862,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 6
+          },
+          {
+            "mean": "13/5",
+            "states": 20
+          },
+          {
+            "mean": "21/8",
+            "states": 16
+          },
+          {
+            "mean": "8/3",
+            "states": 12
+          },
+          {
+            "mean": "19/7",
+            "states": 14
+          },
+          {
+            "mean": "71/26",
+            "states": 26
+          },
+          {
+            "mean": "11/4",
+            "states": 52
+          },
+          {
+            "mean": "61/22",
+            "states": 44
+          },
+          {
+            "mean": "25/9",
+            "states": 18
+          },
+          {
+            "mean": "95/34",
+            "states": 34
+          },
+          {
+            "mean": "113/40",
+            "states": 40
+          },
+          {
+            "mean": "17/6",
+            "states": 66
+          },
+          {
+            "mean": "91/32",
+            "states": 32
+          },
+          {
+            "mean": "149/52",
+            "states": 52
+          },
+          {
+            "mean": "23/8",
+            "states": 96
+          },
+          {
+            "mean": "55/19",
+            "states": 38
+          },
+          {
+            "mean": "29/10",
+            "states": 60
+          },
+          {
+            "mean": "331/114",
+            "states": 114
+          },
+          {
+            "mean": "93/32",
+            "states": 64
+          },
+          {
+            "mean": "172/59",
+            "states": 118
+          },
+          {
+            "mean": "35/12",
+            "states": 84
+          },
+          {
+            "mean": "41/14",
+            "states": 14
+          },
+          {
+            "mean": "47/16",
+            "states": 32
+          },
+          {
+            "mean": "68/23",
+            "states": 46
+          },
+          {
+            "mean": "71/24",
+            "states": 24
+          },
+          {
+            "mean": "101/34",
+            "states": 34
+          },
+          {
+            "mean": "381/128",
+            "states": 128
+          },
+          {
+            "mean": "3",
+            "states": 343
+          },
+          {
+            "mean": "73/24",
+            "states": 24
+          },
+          {
+            "mean": "49/16",
+            "states": 32
+          },
+          {
+            "mean": "37/12",
+            "states": 36
+          },
+          {
+            "mean": "34/11",
+            "states": 22
+          },
+          {
+            "mean": "31/10",
+            "states": 20
+          },
+          {
+            "mean": "25/8",
+            "states": 24
+          },
+          {
+            "mean": "22/7",
+            "states": 7
+          },
+          {
+            "mean": "19/6",
+            "states": 90
+          },
+          {
+            "mean": "16/5",
+            "states": 10
+          },
+          {
+            "mean": "167/52",
+            "states": 52
+          },
+          {
+            "mean": "13/4",
+            "states": 88
+          },
+          {
+            "mean": "36/11",
+            "states": 22
+          },
+          {
+            "mean": "33/10",
+            "states": 20
+          },
+          {
+            "mean": "10/3",
+            "states": 117
+          },
+          {
+            "mean": "67/20",
+            "states": 20
+          },
+          {
+            "mean": "47/14",
+            "states": 28
+          },
+          {
+            "mean": "27/8",
+            "states": 32
+          },
+          {
+            "mean": "149/44",
+            "states": 44
+          },
+          {
+            "mean": "95/28",
+            "states": 28
+          },
+          {
+            "mean": "17/5",
+            "states": 35
+          },
+          {
+            "mean": "55/16",
+            "states": 32
+          },
+          {
+            "mean": "31/9",
+            "states": 36
+          },
+          {
+            "mean": "83/24",
+            "states": 48
+          },
+          {
+            "mean": "7/2",
+            "states": 392
+          },
+          {
+            "mean": "53/15",
+            "states": 30
+          },
+          {
+            "mean": "269/76",
+            "states": 76
+          },
+          {
+            "mean": "57/16",
+            "states": 16
+          },
+          {
+            "mean": "43/12",
+            "states": 24
+          },
+          {
+            "mean": "18/5",
+            "states": 10
+          },
+          {
+            "mean": "29/8",
+            "states": 48
+          },
+          {
+            "mean": "73/20",
+            "states": 20
+          },
+          {
+            "mean": "11/3",
+            "states": 225
+          },
+          {
+            "mean": "37/10",
+            "states": 20
+          },
+          {
+            "mean": "56/15",
+            "states": 30
+          },
+          {
+            "mean": "15/4",
+            "states": 196
+          },
+          {
+            "mean": "23/6",
+            "states": 120
+          },
+          {
+            "mean": "31/8",
+            "states": 80
+          },
+          {
+            "mean": "35/9",
+            "states": 45
+          },
+          {
+            "mean": "39/10",
+            "states": 20
+          },
+          {
+            "mean": "47/12",
+            "states": 36
+          },
+          {
+            "mean": "55/14",
+            "states": 14
+          },
+          {
+            "mean": "63/16",
+            "states": 32
+          },
+          {
+            "mean": "95/24",
+            "states": 24
+          },
+          {
+            "mean": "255/64",
+            "states": 64
+          },
+          {
+            "mean": "4",
+            "states": 221
+          },
+          {
+            "mean": "49/12",
+            "states": 24
+          },
+          {
+            "mean": "37/9",
+            "states": 54
+          },
+          {
+            "mean": "33/8",
+            "states": 32
+          },
+          {
+            "mean": "29/7",
+            "states": 14
+          },
+          {
+            "mean": "25/6",
+            "states": 78
+          },
+          {
+            "mean": "21/5",
+            "states": 10
+          },
+          {
+            "mean": "17/4",
+            "states": 80
+          },
+          {
+            "mean": "115/27",
+            "states": 27
+          },
+          {
+            "mean": "13/3",
+            "states": 66
+          },
+          {
+            "mean": "61/14",
+            "states": 14
+          },
+          {
+            "mean": "35/8",
+            "states": 24
+          },
+          {
+            "mean": "9/2",
+            "states": 56
+          },
+          {
+            "mean": "41/9",
+            "states": 9
+          },
+          {
+            "mean": "55/12",
+            "states": 12
+          },
+          {
+            "mean": "14/3",
+            "states": 60
+          },
+          {
+            "mean": "44/9",
+            "states": 18
+          },
+          {
+            "mean": "5",
+            "states": 32
+          },
+          {
+            "mean": "16/3",
+            "states": 15
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 4862,
+        "factor_states": 4862,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 4862
+        },
+        "refinement_rounds": 7,
+        "refinement_rows": 34034,
+        "successor_label_reads": 68068,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 11,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 4862,
+        "injection_sweeps": 11933,
+        "gate_evaluations": 129498,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 16796,
+        "gates": 151164
+      },
+      "certificate_equations_checked": 4862,
+      "cycle_mean_state_visits": 4862
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "F_cycles": 1218,
+      "mean_bound": {
+        "states": 16796,
+        "mean_classes": 182,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 16796,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 16
+          },
+          {
+            "mean": "13/5",
+            "states": 30
+          },
+          {
+            "mean": "21/8",
+            "states": 72
+          },
+          {
+            "mean": "79/30",
+            "states": 30
+          },
+          {
+            "mean": "53/20",
+            "states": 20
+          },
+          {
+            "mean": "8/3",
+            "states": 6
+          },
+          {
+            "mean": "27/10",
+            "states": 70
+          },
+          {
+            "mean": "71/26",
+            "states": 52
+          },
+          {
+            "mean": "11/4",
+            "states": 60
+          },
+          {
+            "mean": "155/56",
+            "states": 56
+          },
+          {
+            "mean": "211/76",
+            "states": 76
+          },
+          {
+            "mean": "89/32",
+            "states": 32
+          },
+          {
+            "mean": "14/5",
+            "states": 20
+          },
+          {
+            "mean": "45/16",
+            "states": 48
+          },
+          {
+            "mean": "79/28",
+            "states": 56
+          },
+          {
+            "mean": "113/40",
+            "states": 40
+          },
+          {
+            "mean": "147/52",
+            "states": 52
+          },
+          {
+            "mean": "17/6",
+            "states": 198
+          },
+          {
+            "mean": "193/68",
+            "states": 136
+          },
+          {
+            "mean": "241/84",
+            "states": 84
+          },
+          {
+            "mean": "23/8",
+            "states": 176
+          },
+          {
+            "mean": "121/42",
+            "states": 42
+          },
+          {
+            "mean": "133/46",
+            "states": 46
+          },
+          {
+            "mean": "81/28",
+            "states": 56
+          },
+          {
+            "mean": "55/19",
+            "states": 38
+          },
+          {
+            "mean": "255/88",
+            "states": 88
+          },
+          {
+            "mean": "29/10",
+            "states": 180
+          },
+          {
+            "mean": "267/92",
+            "states": 92
+          },
+          {
+            "mean": "151/52",
+            "states": 52
+          },
+          {
+            "mean": "93/32",
+            "states": 32
+          },
+          {
+            "mean": "483/166",
+            "states": 166
+          },
+          {
+            "mean": "169/58",
+            "states": 58
+          },
+          {
+            "mean": "35/12",
+            "states": 24
+          },
+          {
+            "mean": "73/25",
+            "states": 50
+          },
+          {
+            "mean": "117/40",
+            "states": 40
+          },
+          {
+            "mean": "41/14",
+            "states": 70
+          },
+          {
+            "mean": "47/16",
+            "states": 48
+          },
+          {
+            "mean": "50/17",
+            "states": 136
+          },
+          {
+            "mean": "259/88",
+            "states": 176
+          },
+          {
+            "mean": "53/18",
+            "states": 126
+          },
+          {
+            "mean": "68/23",
+            "states": 92
+          },
+          {
+            "mean": "71/24",
+            "states": 24
+          },
+          {
+            "mean": "74/25",
+            "states": 150
+          },
+          {
+            "mean": "77/26",
+            "states": 52
+          },
+          {
+            "mean": "243/82",
+            "states": 164
+          },
+          {
+            "mean": "95/32",
+            "states": 64
+          },
+          {
+            "mean": "107/36",
+            "states": 36
+          },
+          {
+            "mean": "119/40",
+            "states": 40
+          },
+          {
+            "mean": "697/234",
+            "states": 234
+          },
+          {
+            "mean": "453/152",
+            "states": 152
+          },
+          {
+            "mean": "3",
+            "states": 1126
+          },
+          {
+            "mean": "175/58",
+            "states": 58
+          },
+          {
+            "mean": "139/46",
+            "states": 46
+          },
+          {
+            "mean": "109/36",
+            "states": 36
+          },
+          {
+            "mean": "73/24",
+            "states": 96
+          },
+          {
+            "mean": "67/22",
+            "states": 22
+          },
+          {
+            "mean": "119/39",
+            "states": 78
+          },
+          {
+            "mean": "55/18",
+            "states": 18
+          },
+          {
+            "mean": "49/16",
+            "states": 16
+          },
+          {
+            "mean": "43/14",
+            "states": 84
+          },
+          {
+            "mean": "37/12",
+            "states": 108
+          },
+          {
+            "mean": "34/11",
+            "states": 44
+          },
+          {
+            "mean": "99/32",
+            "states": 96
+          },
+          {
+            "mean": "31/10",
+            "states": 30
+          },
+          {
+            "mean": "143/46",
+            "states": 46
+          },
+          {
+            "mean": "25/8",
+            "states": 32
+          },
+          {
+            "mean": "401/128",
+            "states": 128
+          },
+          {
+            "mean": "116/37",
+            "states": 74
+          },
+          {
+            "mean": "22/7",
+            "states": 7
+          },
+          {
+            "mean": "63/20",
+            "states": 20
+          },
+          {
+            "mean": "215/68",
+            "states": 68
+          },
+          {
+            "mean": "19/6",
+            "states": 204
+          },
+          {
+            "mean": "35/11",
+            "states": 44
+          },
+          {
+            "mean": "16/5",
+            "states": 85
+          },
+          {
+            "mean": "45/14",
+            "states": 14
+          },
+          {
+            "mean": "97/30",
+            "states": 60
+          },
+          {
+            "mean": "13/4",
+            "states": 312
+          },
+          {
+            "mean": "36/11",
+            "states": 44
+          },
+          {
+            "mean": "59/18",
+            "states": 18
+          },
+          {
+            "mean": "23/7",
+            "states": 21
+          },
+          {
+            "mean": "79/24",
+            "states": 48
+          },
+          {
+            "mean": "33/10",
+            "states": 30
+          },
+          {
+            "mean": "10/3",
+            "states": 276
+          },
+          {
+            "mean": "147/44",
+            "states": 44
+          },
+          {
+            "mean": "67/20",
+            "states": 20
+          },
+          {
+            "mean": "121/36",
+            "states": 72
+          },
+          {
+            "mean": "27/8",
+            "states": 88
+          },
+          {
+            "mean": "149/44",
+            "states": 44
+          },
+          {
+            "mean": "61/18",
+            "states": 72
+          },
+          {
+            "mean": "95/28",
+            "states": 28
+          },
+          {
+            "mean": "17/5",
+            "states": 125
+          },
+          {
+            "mean": "41/12",
+            "states": 48
+          },
+          {
+            "mean": "24/7",
+            "states": 28
+          },
+          {
+            "mean": "55/16",
+            "states": 144
+          },
+          {
+            "mean": "31/9",
+            "states": 45
+          },
+          {
+            "mean": "69/20",
+            "states": 80
+          },
+          {
+            "mean": "83/24",
+            "states": 24
+          },
+          {
+            "mean": "97/28",
+            "states": 28
+          },
+          {
+            "mean": "167/48",
+            "states": 192
+          },
+          {
+            "mean": "209/60",
+            "states": 60
+          },
+          {
+            "mean": "279/80",
+            "states": 80
+          },
+          {
+            "mean": "7/2",
+            "states": 974
+          },
+          {
+            "mean": "127/36",
+            "states": 36
+          },
+          {
+            "mean": "113/32",
+            "states": 64
+          },
+          {
+            "mean": "53/15",
+            "states": 60
+          },
+          {
+            "mean": "85/24",
+            "states": 96
+          },
+          {
+            "mean": "32/9",
+            "states": 54
+          },
+          {
+            "mean": "57/16",
+            "states": 16
+          },
+          {
+            "mean": "229/64",
+            "states": 128
+          },
+          {
+            "mean": "43/12",
+            "states": 60
+          },
+          {
+            "mean": "18/5",
+            "states": 90
+          },
+          {
+            "mean": "65/18",
+            "states": 90
+          },
+          {
+            "mean": "47/13",
+            "states": 52
+          },
+          {
+            "mean": "29/8",
+            "states": 112
+          },
+          {
+            "mean": "73/20",
+            "states": 60
+          },
+          {
+            "mean": "95/26",
+            "states": 26
+          },
+          {
+            "mean": "11/3",
+            "states": 624
+          },
+          {
+            "mean": "81/22",
+            "states": 22
+          },
+          {
+            "mean": "59/16",
+            "states": 48
+          },
+          {
+            "mean": "133/36",
+            "states": 36
+          },
+          {
+            "mean": "37/10",
+            "states": 40
+          },
+          {
+            "mean": "89/24",
+            "states": 72
+          },
+          {
+            "mean": "119/32",
+            "states": 32
+          },
+          {
+            "mean": "56/15",
+            "states": 30
+          },
+          {
+            "mean": "15/4",
+            "states": 520
+          },
+          {
+            "mean": "19/5",
+            "states": 95
+          },
+          {
+            "mean": "61/16",
+            "states": 32
+          },
+          {
+            "mean": "23/6",
+            "states": 366
+          },
+          {
+            "mean": "50/13",
+            "states": 52
+          },
+          {
+            "mean": "31/8",
+            "states": 216
+          },
+          {
+            "mean": "35/9",
+            "states": 153
+          },
+          {
+            "mean": "39/10",
+            "states": 80
+          },
+          {
+            "mean": "47/12",
+            "states": 120
+          },
+          {
+            "mean": "55/14",
+            "states": 56
+          },
+          {
+            "mean": "59/15",
+            "states": 30
+          },
+          {
+            "mean": "63/16",
+            "states": 128
+          },
+          {
+            "mean": "71/18",
+            "states": 18
+          },
+          {
+            "mean": "95/24",
+            "states": 72
+          },
+          {
+            "mean": "589/148",
+            "states": 148
+          },
+          {
+            "mean": "255/64",
+            "states": 64
+          },
+          {
+            "mean": "4",
+            "states": 638
+          },
+          {
+            "mean": "273/68",
+            "states": 68
+          },
+          {
+            "mean": "129/32",
+            "states": 32
+          },
+          {
+            "mean": "65/16",
+            "states": 48
+          },
+          {
+            "mean": "49/12",
+            "states": 84
+          },
+          {
+            "mean": "37/9",
+            "states": 234
+          },
+          {
+            "mean": "33/8",
+            "states": 152
+          },
+          {
+            "mean": "29/7",
+            "states": 42
+          },
+          {
+            "mean": "25/6",
+            "states": 174
+          },
+          {
+            "mean": "113/27",
+            "states": 27
+          },
+          {
+            "mean": "21/5",
+            "states": 15
+          },
+          {
+            "mean": "101/24",
+            "states": 48
+          },
+          {
+            "mean": "59/14",
+            "states": 14
+          },
+          {
+            "mean": "38/9",
+            "states": 18
+          },
+          {
+            "mean": "17/4",
+            "states": 248
+          },
+          {
+            "mean": "115/27",
+            "states": 81
+          },
+          {
+            "mean": "43/10",
+            "states": 10
+          },
+          {
+            "mean": "69/16",
+            "states": 16
+          },
+          {
+            "mean": "13/3",
+            "states": 246
+          },
+          {
+            "mean": "61/14",
+            "states": 42
+          },
+          {
+            "mean": "48/11",
+            "states": 22
+          },
+          {
+            "mean": "35/8",
+            "states": 120
+          },
+          {
+            "mean": "277/63",
+            "states": 63
+          },
+          {
+            "mean": "31/7",
+            "states": 14
+          },
+          {
+            "mean": "9/2",
+            "states": 222
+          },
+          {
+            "mean": "41/9",
+            "states": 36
+          },
+          {
+            "mean": "32/7",
+            "states": 35
+          },
+          {
+            "mean": "55/12",
+            "states": 24
+          },
+          {
+            "mean": "23/5",
+            "states": 20
+          },
+          {
+            "mean": "14/3",
+            "states": 216
+          },
+          {
+            "mean": "19/4",
+            "states": 32
+          },
+          {
+            "mean": "43/9",
+            "states": 9
+          },
+          {
+            "mean": "44/9",
+            "states": 54
+          },
+          {
+            "mean": "104/21",
+            "states": 21
+          },
+          {
+            "mean": "5",
+            "states": 96
+          },
+          {
+            "mean": "166/33",
+            "states": 33
+          },
+          {
+            "mean": "46/9",
+            "states": 9
+          },
+          {
+            "mean": "31/6",
+            "states": 6
+          },
+          {
+            "mean": "21/4",
+            "states": 8
+          },
+          {
+            "mean": "16/3",
+            "states": 54
+          },
+          {
+            "mean": "11/2",
+            "states": 6
+          },
+          {
+            "mean": "17/3",
+            "states": 18
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 16796,
+        "factor_states": 16796,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 16796
+        },
+        "refinement_rounds": 9,
+        "refinement_rows": 151164,
+        "successor_label_reads": 302328,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 2,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 16796,
+        "injection_sweeps": 41989,
+        "gate_evaluations": 512269,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 58786,
+        "gates": 587860
+      },
+      "certificate_equations_checked": 16796,
+      "cycle_mean_state_visits": 16796
+    },
+    {
+      "width": 11,
+      "states": 58786,
+      "F_cycles": 3452,
+      "mean_bound": {
+        "states": 58786,
+        "mean_classes": 383,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 58786,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 48
+          },
+          {
+            "mean": "13/5",
+            "states": 70
+          },
+          {
+            "mean": "21/8",
+            "states": 80
+          },
+          {
+            "mean": "79/30",
+            "states": 30
+          },
+          {
+            "mean": "53/20",
+            "states": 60
+          },
+          {
+            "mean": "8/3",
+            "states": 84
+          },
+          {
+            "mean": "123/46",
+            "states": 46
+          },
+          {
+            "mean": "27/10",
+            "states": 150
+          },
+          {
+            "mean": "65/24",
+            "states": 24
+          },
+          {
+            "mean": "19/7",
+            "states": 28
+          },
+          {
+            "mean": "30/11",
+            "states": 22
+          },
+          {
+            "mean": "52/19",
+            "states": 76
+          },
+          {
+            "mean": "11/4",
+            "states": 476
+          },
+          {
+            "mean": "36/13",
+            "states": 26
+          },
+          {
+            "mean": "61/22",
+            "states": 22
+          },
+          {
+            "mean": "25/9",
+            "states": 18
+          },
+          {
+            "mean": "114/41",
+            "states": 82
+          },
+          {
+            "mean": "39/14",
+            "states": 140
+          },
+          {
+            "mean": "67/24",
+            "states": 24
+          },
+          {
+            "mean": "14/5",
+            "states": 120
+          },
+          {
+            "mean": "45/16",
+            "states": 16
+          },
+          {
+            "mean": "79/28",
+            "states": 28
+          },
+          {
+            "mean": "113/40",
+            "states": 120
+          },
+          {
+            "mean": "65/23",
+            "states": 92
+          },
+          {
+            "mean": "280/99",
+            "states": 198
+          },
+          {
+            "mean": "17/6",
+            "states": 546
+          },
+          {
+            "mean": "329/116",
+            "states": 232
+          },
+          {
+            "mean": "91/32",
+            "states": 32
+          },
+          {
+            "mean": "37/13",
+            "states": 156
+          },
+          {
+            "mean": "405/142",
+            "states": 142
+          },
+          {
+            "mean": "117/41",
+            "states": 82
+          },
+          {
+            "mean": "137/48",
+            "states": 96
+          },
+          {
+            "mean": "20/7",
+            "states": 56
+          },
+          {
+            "mean": "163/57",
+            "states": 114
+          },
+          {
+            "mean": "103/36",
+            "states": 36
+          },
+          {
+            "mean": "63/22",
+            "states": 66
+          },
+          {
+            "mean": "23/8",
+            "states": 264
+          },
+          {
+            "mean": "72/25",
+            "states": 50
+          },
+          {
+            "mean": "121/42",
+            "states": 42
+          },
+          {
+            "mean": "127/44",
+            "states": 44
+          },
+          {
+            "mean": "26/9",
+            "states": 54
+          },
+          {
+            "mean": "133/46",
+            "states": 46
+          },
+          {
+            "mean": "81/28",
+            "states": 56
+          },
+          {
+            "mean": "55/19",
+            "states": 76
+          },
+          {
+            "mean": "29/10",
+            "states": 140
+          },
+          {
+            "mean": "325/112",
+            "states": 112
+          },
+          {
+            "mean": "331/114",
+            "states": 114
+          },
+          {
+            "mean": "151/52",
+            "states": 104
+          },
+          {
+            "mean": "61/21",
+            "states": 168
+          },
+          {
+            "mean": "93/32",
+            "states": 32
+          },
+          {
+            "mean": "67/23",
+            "states": 138
+          },
+          {
+            "mean": "169/58",
+            "states": 58
+          },
+          {
+            "mean": "172/59",
+            "states": 118
+          },
+          {
+            "mean": "35/12",
+            "states": 48
+          },
+          {
+            "mean": "181/62",
+            "states": 62
+          },
+          {
+            "mean": "73/25",
+            "states": 50
+          },
+          {
+            "mean": "111/38",
+            "states": 152
+          },
+          {
+            "mean": "38/13",
+            "states": 130
+          },
+          {
+            "mean": "193/66",
+            "states": 264
+          },
+          {
+            "mean": "117/40",
+            "states": 40
+          },
+          {
+            "mean": "199/68",
+            "states": 136
+          },
+          {
+            "mean": "161/55",
+            "states": 110
+          },
+          {
+            "mean": "1019/348",
+            "states": 348
+          },
+          {
+            "mean": "41/14",
+            "states": 168
+          },
+          {
+            "mean": "129/44",
+            "states": 88
+          },
+          {
+            "mean": "173/59",
+            "states": 118
+          },
+          {
+            "mean": "44/15",
+            "states": 60
+          },
+          {
+            "mean": "323/110",
+            "states": 110
+          },
+          {
+            "mean": "47/16",
+            "states": 144
+          },
+          {
+            "mean": "191/65",
+            "states": 130
+          },
+          {
+            "mean": "259/88",
+            "states": 88
+          },
+          {
+            "mean": "156/53",
+            "states": 106
+          },
+          {
+            "mean": "53/18",
+            "states": 72
+          },
+          {
+            "mean": "619/210",
+            "states": 210
+          },
+          {
+            "mean": "519/176",
+            "states": 176
+          },
+          {
+            "mean": "59/20",
+            "states": 60
+          },
+          {
+            "mean": "62/21",
+            "states": 168
+          },
+          {
+            "mean": "65/22",
+            "states": 44
+          },
+          {
+            "mean": "201/68",
+            "states": 68
+          },
+          {
+            "mean": "68/23",
+            "states": 230
+          },
+          {
+            "mean": "71/24",
+            "states": 168
+          },
+          {
+            "mean": "74/25",
+            "states": 150
+          },
+          {
+            "mean": "151/51",
+            "states": 102
+          },
+          {
+            "mean": "771/260",
+            "states": 260
+          },
+          {
+            "mean": "86/29",
+            "states": 58
+          },
+          {
+            "mean": "92/31",
+            "states": 310
+          },
+          {
+            "mean": "95/32",
+            "states": 64
+          },
+          {
+            "mean": "101/34",
+            "states": 68
+          },
+          {
+            "mean": "107/36",
+            "states": 72
+          },
+          {
+            "mean": "589/198",
+            "states": 198
+          },
+          {
+            "mean": "119/40",
+            "states": 40
+          },
+          {
+            "mean": "265/89",
+            "states": 178
+          },
+          {
+            "mean": "143/48",
+            "states": 48
+          },
+          {
+            "mean": "149/50",
+            "states": 200
+          },
+          {
+            "mean": "301/101",
+            "states": 202
+          },
+          {
+            "mean": "173/58",
+            "states": 116
+          },
+          {
+            "mean": "263/88",
+            "states": 88
+          },
+          {
+            "mean": "269/90",
+            "states": 90
+          },
+          {
+            "mean": "305/102",
+            "states": 102
+          },
+          {
+            "mean": "413/138",
+            "states": 138
+          },
+          {
+            "mean": "461/154",
+            "states": 154
+          },
+          {
+            "mean": "3",
+            "states": 3806
+          },
+          {
+            "mean": "319/106",
+            "states": 106
+          },
+          {
+            "mean": "295/98",
+            "states": 98
+          },
+          {
+            "mean": "271/90",
+            "states": 90
+          },
+          {
+            "mean": "265/88",
+            "states": 88
+          },
+          {
+            "mean": "217/72",
+            "states": 144
+          },
+          {
+            "mean": "202/67",
+            "states": 134
+          },
+          {
+            "mean": "181/60",
+            "states": 60
+          },
+          {
+            "mean": "175/58",
+            "states": 58
+          },
+          {
+            "mean": "163/54",
+            "states": 108
+          },
+          {
+            "mean": "121/40",
+            "states": 120
+          },
+          {
+            "mean": "333/110",
+            "states": 110
+          },
+          {
+            "mean": "109/36",
+            "states": 36
+          },
+          {
+            "mean": "103/34",
+            "states": 34
+          },
+          {
+            "mean": "97/32",
+            "states": 32
+          },
+          {
+            "mean": "85/28",
+            "states": 28
+          },
+          {
+            "mean": "225/74",
+            "states": 148
+          },
+          {
+            "mean": "73/24",
+            "states": 96
+          },
+          {
+            "mean": "347/114",
+            "states": 114
+          },
+          {
+            "mean": "67/22",
+            "states": 44
+          },
+          {
+            "mean": "61/20",
+            "states": 220
+          },
+          {
+            "mean": "119/39",
+            "states": 78
+          },
+          {
+            "mean": "177/58",
+            "states": 58
+          },
+          {
+            "mean": "58/19",
+            "states": 38
+          },
+          {
+            "mean": "55/18",
+            "states": 18
+          },
+          {
+            "mean": "52/17",
+            "states": 34
+          },
+          {
+            "mean": "257/84",
+            "states": 84
+          },
+          {
+            "mean": "49/16",
+            "states": 32
+          },
+          {
+            "mean": "43/14",
+            "states": 56
+          },
+          {
+            "mean": "114/37",
+            "states": 74
+          },
+          {
+            "mean": "37/12",
+            "states": 312
+          },
+          {
+            "mean": "34/11",
+            "states": 110
+          },
+          {
+            "mean": "371/120",
+            "states": 120
+          },
+          {
+            "mean": "99/32",
+            "states": 256
+          },
+          {
+            "mean": "31/10",
+            "states": 160
+          },
+          {
+            "mean": "335/108",
+            "states": 108
+          },
+          {
+            "mean": "87/28",
+            "states": 168
+          },
+          {
+            "mean": "28/9",
+            "states": 9
+          },
+          {
+            "mean": "165/53",
+            "states": 106
+          },
+          {
+            "mean": "355/114",
+            "states": 114
+          },
+          {
+            "mean": "81/26",
+            "states": 52
+          },
+          {
+            "mean": "103/33",
+            "states": 66
+          },
+          {
+            "mean": "25/8",
+            "states": 272
+          },
+          {
+            "mean": "401/128",
+            "states": 128
+          },
+          {
+            "mean": "116/37",
+            "states": 74
+          },
+          {
+            "mean": "22/7",
+            "states": 14
+          },
+          {
+            "mean": "393/125",
+            "states": 250
+          },
+          {
+            "mean": "63/20",
+            "states": 140
+          },
+          {
+            "mean": "41/13",
+            "states": 156
+          },
+          {
+            "mean": "101/32",
+            "states": 64
+          },
+          {
+            "mean": "139/44",
+            "states": 44
+          },
+          {
+            "mean": "493/156",
+            "states": 156
+          },
+          {
+            "mean": "215/68",
+            "states": 68
+          },
+          {
+            "mean": "19/6",
+            "states": 552
+          },
+          {
+            "mean": "235/74",
+            "states": 74
+          },
+          {
+            "mean": "35/11",
+            "states": 66
+          },
+          {
+            "mean": "51/16",
+            "states": 192
+          },
+          {
+            "mean": "83/26",
+            "states": 78
+          },
+          {
+            "mean": "16/5",
+            "states": 140
+          },
+          {
+            "mean": "157/49",
+            "states": 98
+          },
+          {
+            "mean": "77/24",
+            "states": 168
+          },
+          {
+            "mean": "61/19",
+            "states": 114
+          },
+          {
+            "mean": "45/14",
+            "states": 28
+          },
+          {
+            "mean": "29/9",
+            "states": 36
+          },
+          {
+            "mean": "97/30",
+            "states": 90
+          },
+          {
+            "mean": "68/21",
+            "states": 84
+          },
+          {
+            "mean": "13/4",
+            "states": 912
+          },
+          {
+            "mean": "209/64",
+            "states": 64
+          },
+          {
+            "mean": "157/48",
+            "states": 48
+          },
+          {
+            "mean": "36/11",
+            "states": 110
+          },
+          {
+            "mean": "59/18",
+            "states": 54
+          },
+          {
+            "mean": "23/7",
+            "states": 63
+          },
+          {
+            "mean": "79/24",
+            "states": 120
+          },
+          {
+            "mean": "33/10",
+            "states": 70
+          },
+          {
+            "mean": "73/22",
+            "states": 44
+          },
+          {
+            "mean": "93/28",
+            "states": 28
+          },
+          {
+            "mean": "10/3",
+            "states": 909
+          },
+          {
+            "mean": "187/56",
+            "states": 56
+          },
+          {
+            "mean": "147/44",
+            "states": 88
+          },
+          {
+            "mean": "97/29",
+            "states": 58
+          },
+          {
+            "mean": "67/20",
+            "states": 80
+          },
+          {
+            "mean": "181/54",
+            "states": 108
+          },
+          {
+            "mean": "57/17",
+            "states": 68
+          },
+          {
+            "mean": "27/8",
+            "states": 328
+          },
+          {
+            "mean": "71/21",
+            "states": 63
+          },
+          {
+            "mean": "61/18",
+            "states": 72
+          },
+          {
+            "mean": "17/5",
+            "states": 355
+          },
+          {
+            "mean": "109/32",
+            "states": 32
+          },
+          {
+            "mean": "75/22",
+            "states": 110
+          },
+          {
+            "mean": "191/56",
+            "states": 56
+          },
+          {
+            "mean": "41/12",
+            "states": 264
+          },
+          {
+            "mean": "24/7",
+            "states": 91
+          },
+          {
+            "mean": "151/44",
+            "states": 44
+          },
+          {
+            "mean": "103/30",
+            "states": 60
+          },
+          {
+            "mean": "55/16",
+            "states": 240
+          },
+          {
+            "mean": "31/9",
+            "states": 135
+          },
+          {
+            "mean": "69/20",
+            "states": 240
+          },
+          {
+            "mean": "38/11",
+            "states": 88
+          },
+          {
+            "mean": "83/24",
+            "states": 216
+          },
+          {
+            "mean": "97/28",
+            "states": 28
+          },
+          {
+            "mean": "52/15",
+            "states": 15
+          },
+          {
+            "mean": "111/32",
+            "states": 128
+          },
+          {
+            "mean": "59/17",
+            "states": 68
+          },
+          {
+            "mean": "153/44",
+            "states": 44
+          },
+          {
+            "mean": "167/48",
+            "states": 48
+          },
+          {
+            "mean": "251/72",
+            "states": 72
+          },
+          {
+            "mean": "7/2",
+            "states": 3292
+          },
+          {
+            "mean": "281/80",
+            "states": 240
+          },
+          {
+            "mean": "123/35",
+            "states": 140
+          },
+          {
+            "mean": "211/60",
+            "states": 120
+          },
+          {
+            "mean": "183/52",
+            "states": 52
+          },
+          {
+            "mean": "169/48",
+            "states": 48
+          },
+          {
+            "mean": "141/40",
+            "states": 80
+          },
+          {
+            "mean": "67/19",
+            "states": 76
+          },
+          {
+            "mean": "127/36",
+            "states": 72
+          },
+          {
+            "mean": "113/32",
+            "states": 64
+          },
+          {
+            "mean": "53/15",
+            "states": 165
+          },
+          {
+            "mean": "311/88",
+            "states": 176
+          },
+          {
+            "mean": "85/24",
+            "states": 48
+          },
+          {
+            "mean": "397/112",
+            "states": 224
+          },
+          {
+            "mean": "71/20",
+            "states": 20
+          },
+          {
+            "mean": "199/56",
+            "states": 56
+          },
+          {
+            "mean": "32/9",
+            "states": 126
+          },
+          {
+            "mean": "57/16",
+            "states": 112
+          },
+          {
+            "mean": "25/7",
+            "states": 28
+          },
+          {
+            "mean": "343/96",
+            "states": 96
+          },
+          {
+            "mean": "143/40",
+            "states": 40
+          },
+          {
+            "mean": "43/12",
+            "states": 288
+          },
+          {
+            "mean": "201/56",
+            "states": 56
+          },
+          {
+            "mean": "273/76",
+            "states": 76
+          },
+          {
+            "mean": "18/5",
+            "states": 255
+          },
+          {
+            "mean": "101/28",
+            "states": 28
+          },
+          {
+            "mean": "65/18",
+            "states": 72
+          },
+          {
+            "mean": "289/80",
+            "states": 80
+          },
+          {
+            "mean": "47/13",
+            "states": 52
+          },
+          {
+            "mean": "163/45",
+            "states": 90
+          },
+          {
+            "mean": "29/8",
+            "states": 528
+          },
+          {
+            "mean": "131/36",
+            "states": 36
+          },
+          {
+            "mean": "91/25",
+            "states": 150
+          },
+          {
+            "mean": "51/14",
+            "states": 42
+          },
+          {
+            "mean": "73/20",
+            "states": 100
+          },
+          {
+            "mean": "95/26",
+            "states": 26
+          },
+          {
+            "mean": "11/3",
+            "states": 1950
+          },
+          {
+            "mean": "191/52",
+            "states": 52
+          },
+          {
+            "mean": "103/28",
+            "states": 168
+          },
+          {
+            "mean": "81/22",
+            "states": 44
+          },
+          {
+            "mean": "59/16",
+            "states": 208
+          },
+          {
+            "mean": "133/36",
+            "states": 72
+          },
+          {
+            "mean": "37/10",
+            "states": 160
+          },
+          {
+            "mean": "89/24",
+            "states": 120
+          },
+          {
+            "mean": "26/7",
+            "states": 140
+          },
+          {
+            "mean": "119/32",
+            "states": 64
+          },
+          {
+            "mean": "67/18",
+            "states": 36
+          },
+          {
+            "mean": "56/15",
+            "states": 60
+          },
+          {
+            "mean": "15/4",
+            "states": 1700
+          },
+          {
+            "mean": "169/45",
+            "states": 90
+          },
+          {
+            "mean": "79/21",
+            "states": 21
+          },
+          {
+            "mean": "83/22",
+            "states": 22
+          },
+          {
+            "mean": "34/9",
+            "states": 45
+          },
+          {
+            "mean": "53/14",
+            "states": 42
+          },
+          {
+            "mean": "125/33",
+            "states": 66
+          },
+          {
+            "mean": "19/5",
+            "states": 325
+          },
+          {
+            "mean": "61/16",
+            "states": 160
+          },
+          {
+            "mean": "23/6",
+            "states": 1146
+          },
+          {
+            "mean": "50/13",
+            "states": 78
+          },
+          {
+            "mean": "77/20",
+            "states": 60
+          },
+          {
+            "mean": "27/7",
+            "states": 14
+          },
+          {
+            "mean": "247/64",
+            "states": 64
+          },
+          {
+            "mean": "139/36",
+            "states": 36
+          },
+          {
+            "mean": "85/22",
+            "states": 44
+          },
+          {
+            "mean": "31/8",
+            "states": 536
+          },
+          {
+            "mean": "35/9",
+            "states": 450
+          },
+          {
+            "mean": "39/10",
+            "states": 340
+          },
+          {
+            "mean": "82/21",
+            "states": 42
+          },
+          {
+            "mean": "47/12",
+            "states": 324
+          },
+          {
+            "mean": "51/13",
+            "states": 26
+          },
+          {
+            "mean": "157/40",
+            "states": 40
+          },
+          {
+            "mean": "55/14",
+            "states": 238
+          },
+          {
+            "mean": "409/104",
+            "states": 104
+          },
+          {
+            "mean": "59/15",
+            "states": 30
+          },
+          {
+            "mean": "63/16",
+            "states": 256
+          },
+          {
+            "mean": "205/52",
+            "states": 156
+          },
+          {
+            "mean": "71/18",
+            "states": 162
+          },
+          {
+            "mean": "79/20",
+            "states": 100
+          },
+          {
+            "mean": "649/164",
+            "states": 164
+          },
+          {
+            "mean": "95/24",
+            "states": 216
+          },
+          {
+            "mean": "99/25",
+            "states": 25
+          },
+          {
+            "mean": "103/26",
+            "states": 26
+          },
+          {
+            "mean": "123/31",
+            "states": 62
+          },
+          {
+            "mean": "127/32",
+            "states": 64
+          },
+          {
+            "mean": "167/42",
+            "states": 42
+          },
+          {
+            "mean": "589/148",
+            "states": 148
+          },
+          {
+            "mean": "255/64",
+            "states": 128
+          },
+          {
+            "mean": "4",
+            "states": 1983
+          },
+          {
+            "mean": "273/68",
+            "states": 68
+          },
+          {
+            "mean": "611/152",
+            "states": 152
+          },
+          {
+            "mean": "129/32",
+            "states": 96
+          },
+          {
+            "mean": "121/30",
+            "states": 60
+          },
+          {
+            "mean": "113/28",
+            "states": 56
+          },
+          {
+            "mean": "97/24",
+            "states": 72
+          },
+          {
+            "mean": "81/20",
+            "states": 20
+          },
+          {
+            "mean": "73/18",
+            "states": 54
+          },
+          {
+            "mean": "65/16",
+            "states": 96
+          },
+          {
+            "mean": "179/44",
+            "states": 44
+          },
+          {
+            "mean": "57/14",
+            "states": 14
+          },
+          {
+            "mean": "49/12",
+            "states": 288
+          },
+          {
+            "mean": "425/104",
+            "states": 104
+          },
+          {
+            "mean": "139/34",
+            "states": 68
+          },
+          {
+            "mean": "131/32",
+            "states": 64
+          },
+          {
+            "mean": "41/10",
+            "states": 20
+          },
+          {
+            "mean": "263/64",
+            "states": 64
+          },
+          {
+            "mean": "37/9",
+            "states": 666
+          },
+          {
+            "mean": "181/44",
+            "states": 44
+          },
+          {
+            "mean": "33/8",
+            "states": 464
+          },
+          {
+            "mean": "29/7",
+            "states": 112
+          },
+          {
+            "mean": "262/63",
+            "states": 126
+          },
+          {
+            "mean": "25/6",
+            "states": 558
+          },
+          {
+            "mean": "113/27",
+            "states": 54
+          },
+          {
+            "mean": "67/16",
+            "states": 96
+          },
+          {
+            "mean": "21/5",
+            "states": 270
+          },
+          {
+            "mean": "101/24",
+            "states": 120
+          },
+          {
+            "mean": "59/14",
+            "states": 42
+          },
+          {
+            "mean": "38/9",
+            "states": 72
+          },
+          {
+            "mean": "17/4",
+            "states": 812
+          },
+          {
+            "mean": "115/27",
+            "states": 243
+          },
+          {
+            "mean": "30/7",
+            "states": 14
+          },
+          {
+            "mean": "43/10",
+            "states": 60
+          },
+          {
+            "mean": "69/16",
+            "states": 32
+          },
+          {
+            "mean": "82/19",
+            "states": 38
+          },
+          {
+            "mean": "13/3",
+            "states": 819
+          },
+          {
+            "mean": "61/14",
+            "states": 112
+          },
+          {
+            "mean": "48/11",
+            "states": 44
+          },
+          {
+            "mean": "35/8",
+            "states": 328
+          },
+          {
+            "mean": "79/18",
+            "states": 126
+          },
+          {
+            "mean": "545/124",
+            "states": 124
+          },
+          {
+            "mean": "277/63",
+            "states": 189
+          },
+          {
+            "mean": "22/5",
+            "states": 45
+          },
+          {
+            "mean": "53/12",
+            "states": 48
+          },
+          {
+            "mean": "31/7",
+            "states": 28
+          },
+          {
+            "mean": "71/16",
+            "states": 96
+          },
+          {
+            "mean": "40/9",
+            "states": 45
+          },
+          {
+            "mean": "521/117",
+            "states": 117
+          },
+          {
+            "mean": "179/40",
+            "states": 80
+          },
+          {
+            "mean": "9/2",
+            "states": 738
+          },
+          {
+            "mean": "41/9",
+            "states": 90
+          },
+          {
+            "mean": "73/16",
+            "states": 16
+          },
+          {
+            "mean": "32/7",
+            "states": 98
+          },
+          {
+            "mean": "55/12",
+            "states": 60
+          },
+          {
+            "mean": "124/27",
+            "states": 27
+          },
+          {
+            "mean": "23/5",
+            "states": 50
+          },
+          {
+            "mean": "152/33",
+            "states": 33
+          },
+          {
+            "mean": "83/18",
+            "states": 18
+          },
+          {
+            "mean": "37/8",
+            "states": 8
+          },
+          {
+            "mean": "125/27",
+            "states": 27
+          },
+          {
+            "mean": "51/11",
+            "states": 33
+          },
+          {
+            "mean": "93/20",
+            "states": 40
+          },
+          {
+            "mean": "14/3",
+            "states": 741
+          },
+          {
+            "mean": "159/34",
+            "states": 34
+          },
+          {
+            "mean": "89/19",
+            "states": 38
+          },
+          {
+            "mean": "47/10",
+            "states": 10
+          },
+          {
+            "mean": "127/27",
+            "states": 27
+          },
+          {
+            "mean": "19/4",
+            "states": 176
+          },
+          {
+            "mean": "100/21",
+            "states": 21
+          },
+          {
+            "mean": "43/9",
+            "states": 45
+          },
+          {
+            "mean": "29/6",
+            "states": 12
+          },
+          {
+            "mean": "44/9",
+            "states": 189
+          },
+          {
+            "mean": "104/21",
+            "states": 63
+          },
+          {
+            "mean": "5",
+            "states": 328
+          },
+          {
+            "mean": "166/33",
+            "states": 99
+          },
+          {
+            "mean": "106/21",
+            "states": 21
+          },
+          {
+            "mean": "76/15",
+            "states": 60
+          },
+          {
+            "mean": "46/9",
+            "states": 153
+          },
+          {
+            "mean": "31/6",
+            "states": 12
+          },
+          {
+            "mean": "26/5",
+            "states": 20
+          },
+          {
+            "mean": "21/4",
+            "states": 36
+          },
+          {
+            "mean": "16/3",
+            "states": 189
+          },
+          {
+            "mean": "38/7",
+            "states": 7
+          },
+          {
+            "mean": "49/9",
+            "states": 18
+          },
+          {
+            "mean": "11/2",
+            "states": 34
+          },
+          {
+            "mean": "17/3",
+            "states": 87
+          },
+          {
+            "mean": "35/6",
+            "states": 12
+          },
+          {
+            "mean": "6",
+            "states": 19
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 58786,
+        "factor_states": 58786,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 58786
+        },
+        "refinement_rounds": 9,
+        "refinement_rows": 529074,
+        "successor_label_reads": 1058148,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 13,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 58786,
+        "injection_sweeps": 149225,
+        "gate_evaluations": 2021324,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 208012,
+        "gates": 2288132
+      },
+      "certificate_equations_checked": 58786,
+      "cycle_mean_state_visits": 58786
+    },
+    {
+      "width": 12,
+      "states": 208012,
+      "F_cycles": 8978,
+      "mean_bound": {
+        "states": 208012,
+        "mean_classes": 846,
+        "fibre_size_divides": 1,
+        "minimum_factor_states": 208012,
+        "mean_levels": [
+          {
+            "mean": "5/2",
+            "states": 142
+          },
+          {
+            "mean": "31/12",
+            "states": 36
+          },
+          {
+            "mean": "13/5",
+            "states": 170
+          },
+          {
+            "mean": "21/8",
+            "states": 160
+          },
+          {
+            "mean": "79/30",
+            "states": 60
+          },
+          {
+            "mean": "37/14",
+            "states": 70
+          },
+          {
+            "mean": "53/20",
+            "states": 40
+          },
+          {
+            "mean": "101/38",
+            "states": 38
+          },
+          {
+            "mean": "8/3",
+            "states": 132
+          },
+          {
+            "mean": "123/46",
+            "states": 46
+          },
+          {
+            "mean": "91/34",
+            "states": 68
+          },
+          {
+            "mean": "75/28",
+            "states": 28
+          },
+          {
+            "mean": "59/22",
+            "states": 22
+          },
+          {
+            "mean": "43/16",
+            "states": 32
+          },
+          {
+            "mean": "27/10",
+            "states": 350
+          },
+          {
+            "mean": "119/44",
+            "states": 88
+          },
+          {
+            "mean": "65/24",
+            "states": 24
+          },
+          {
+            "mean": "19/7",
+            "states": 14
+          },
+          {
+            "mean": "239/88",
+            "states": 88
+          },
+          {
+            "mean": "49/18",
+            "states": 36
+          },
+          {
+            "mean": "30/11",
+            "states": 22
+          },
+          {
+            "mean": "52/19",
+            "states": 76
+          },
+          {
+            "mean": "11/4",
+            "states": 976
+          },
+          {
+            "mean": "215/78",
+            "states": 78
+          },
+          {
+            "mean": "193/70",
+            "states": 70
+          },
+          {
+            "mean": "105/38",
+            "states": 38
+          },
+          {
+            "mean": "199/72",
+            "states": 72
+          },
+          {
+            "mean": "47/17",
+            "states": 68
+          },
+          {
+            "mean": "36/13",
+            "states": 26
+          },
+          {
+            "mean": "133/48",
+            "states": 48
+          },
+          {
+            "mean": "61/22",
+            "states": 110
+          },
+          {
+            "mean": "25/9",
+            "states": 36
+          },
+          {
+            "mean": "39/14",
+            "states": 182
+          },
+          {
+            "mean": "53/19",
+            "states": 152
+          },
+          {
+            "mean": "67/24",
+            "states": 48
+          },
+          {
+            "mean": "151/54",
+            "states": 54
+          },
+          {
+            "mean": "375/134",
+            "states": 134
+          },
+          {
+            "mean": "14/5",
+            "states": 330
+          },
+          {
+            "mean": "157/56",
+            "states": 112
+          },
+          {
+            "mean": "73/26",
+            "states": 26
+          },
+          {
+            "mean": "45/16",
+            "states": 64
+          },
+          {
+            "mean": "197/70",
+            "states": 70
+          },
+          {
+            "mean": "107/38",
+            "states": 38
+          },
+          {
+            "mean": "31/11",
+            "states": 132
+          },
+          {
+            "mean": "299/106",
+            "states": 106
+          },
+          {
+            "mean": "79/28",
+            "states": 84
+          },
+          {
+            "mean": "175/62",
+            "states": 124
+          },
+          {
+            "mean": "271/96",
+            "states": 96
+          },
+          {
+            "mean": "65/23",
+            "states": 92
+          },
+          {
+            "mean": "277/98",
+            "states": 98
+          },
+          {
+            "mean": "181/64",
+            "states": 128
+          },
+          {
+            "mean": "17/6",
+            "states": 1794
+          },
+          {
+            "mean": "193/68",
+            "states": 68
+          },
+          {
+            "mean": "335/118",
+            "states": 118
+          },
+          {
+            "mean": "551/194",
+            "states": 194
+          },
+          {
+            "mean": "145/51",
+            "states": 102
+          },
+          {
+            "mean": "91/32",
+            "states": 64
+          },
+          {
+            "mean": "128/45",
+            "states": 90
+          },
+          {
+            "mean": "37/13",
+            "states": 182
+          },
+          {
+            "mean": "245/86",
+            "states": 86
+          },
+          {
+            "mean": "57/20",
+            "states": 200
+          },
+          {
+            "mean": "97/34",
+            "states": 408
+          },
+          {
+            "mean": "331/116",
+            "states": 116
+          },
+          {
+            "mean": "217/76",
+            "states": 76
+          },
+          {
+            "mean": "20/7",
+            "states": 56
+          },
+          {
+            "mean": "163/57",
+            "states": 114
+          },
+          {
+            "mean": "63/22",
+            "states": 110
+          },
+          {
+            "mean": "106/37",
+            "states": 148
+          },
+          {
+            "mean": "471/164",
+            "states": 164
+          },
+          {
+            "mean": "655/228",
+            "states": 456
+          },
+          {
+            "mean": "23/8",
+            "states": 1104
+          },
+          {
+            "mean": "259/90",
+            "states": 90
+          },
+          {
+            "mean": "121/42",
+            "states": 210
+          },
+          {
+            "mean": "945/328",
+            "states": 328
+          },
+          {
+            "mean": "323/112",
+            "states": 224
+          },
+          {
+            "mean": "101/35",
+            "states": 140
+          },
+          {
+            "mean": "127/44",
+            "states": 176
+          },
+          {
+            "mean": "283/98",
+            "states": 98
+          },
+          {
+            "mean": "335/116",
+            "states": 116
+          },
+          {
+            "mean": "26/9",
+            "states": 162
+          },
+          {
+            "mean": "185/64",
+            "states": 64
+          },
+          {
+            "mean": "133/46",
+            "states": 46
+          },
+          {
+            "mean": "81/28",
+            "states": 56
+          },
+          {
+            "mean": "55/19",
+            "states": 190
+          },
+          {
+            "mean": "359/124",
+            "states": 372
+          },
+          {
+            "mean": "139/48",
+            "states": 48
+          },
+          {
+            "mean": "255/88",
+            "states": 88
+          },
+          {
+            "mean": "29/10",
+            "states": 620
+          },
+          {
+            "mean": "325/112",
+            "states": 112
+          },
+          {
+            "mean": "331/114",
+            "states": 114
+          },
+          {
+            "mean": "151/52",
+            "states": 104
+          },
+          {
+            "mean": "215/74",
+            "states": 74
+          },
+          {
+            "mean": "349/120",
+            "states": 120
+          },
+          {
+            "mean": "227/78",
+            "states": 78
+          },
+          {
+            "mean": "195/67",
+            "states": 134
+          },
+          {
+            "mean": "163/56",
+            "states": 56
+          },
+          {
+            "mean": "99/34",
+            "states": 136
+          },
+          {
+            "mean": "629/216",
+            "states": 216
+          },
+          {
+            "mean": "67/23",
+            "states": 92
+          },
+          {
+            "mean": "172/59",
+            "states": 118
+          },
+          {
+            "mean": "35/12",
+            "states": 108
+          },
+          {
+            "mean": "937/321",
+            "states": 642
+          },
+          {
+            "mean": "289/99",
+            "states": 198
+          },
+          {
+            "mean": "181/62",
+            "states": 62
+          },
+          {
+            "mean": "327/112",
+            "states": 112
+          },
+          {
+            "mean": "73/25",
+            "states": 100
+          },
+          {
+            "mean": "403/138",
+            "states": 138
+          },
+          {
+            "mean": "479/164",
+            "states": 164
+          },
+          {
+            "mean": "187/64",
+            "states": 128
+          },
+          {
+            "mean": "38/13",
+            "states": 52
+          },
+          {
+            "mean": "193/66",
+            "states": 198
+          },
+          {
+            "mean": "117/40",
+            "states": 160
+          },
+          {
+            "mean": "79/27",
+            "states": 216
+          },
+          {
+            "mean": "199/68",
+            "states": 136
+          },
+          {
+            "mean": "679/232",
+            "states": 232
+          },
+          {
+            "mean": "41/14",
+            "states": 154
+          },
+          {
+            "mean": "208/71",
+            "states": 284
+          },
+          {
+            "mean": "381/130",
+            "states": 130
+          },
+          {
+            "mean": "557/190",
+            "states": 190
+          },
+          {
+            "mean": "129/44",
+            "states": 88
+          },
+          {
+            "mean": "173/59",
+            "states": 118
+          },
+          {
+            "mean": "44/15",
+            "states": 90
+          },
+          {
+            "mean": "223/76",
+            "states": 152
+          },
+          {
+            "mean": "179/61",
+            "states": 122
+          },
+          {
+            "mean": "135/46",
+            "states": 92
+          },
+          {
+            "mean": "226/77",
+            "states": 154
+          },
+          {
+            "mean": "323/110",
+            "states": 440
+          },
+          {
+            "mean": "47/16",
+            "states": 624
+          },
+          {
+            "mean": "435/148",
+            "states": 148
+          },
+          {
+            "mean": "641/218",
+            "states": 218
+          },
+          {
+            "mean": "153/52",
+            "states": 52
+          },
+          {
+            "mean": "156/53",
+            "states": 106
+          },
+          {
+            "mean": "53/18",
+            "states": 180
+          },
+          {
+            "mean": "801/272",
+            "states": 272
+          },
+          {
+            "mean": "271/92",
+            "states": 276
+          },
+          {
+            "mean": "165/56",
+            "states": 224
+          },
+          {
+            "mean": "56/19",
+            "states": 114
+          },
+          {
+            "mean": "59/20",
+            "states": 340
+          },
+          {
+            "mean": "785/266",
+            "states": 266
+          },
+          {
+            "mean": "183/62",
+            "states": 124
+          },
+          {
+            "mean": "62/21",
+            "states": 420
+          },
+          {
+            "mean": "65/22",
+            "states": 176
+          },
+          {
+            "mean": "201/68",
+            "states": 340
+          },
+          {
+            "mean": "473/160",
+            "states": 320
+          },
+          {
+            "mean": "68/23",
+            "states": 782
+          },
+          {
+            "mean": "343/116",
+            "states": 232
+          },
+          {
+            "mean": "763/258",
+            "states": 258
+          },
+          {
+            "mean": "139/47",
+            "states": 188
+          },
+          {
+            "mean": "71/24",
+            "states": 144
+          },
+          {
+            "mean": "645/218",
+            "states": 218
+          },
+          {
+            "mean": "74/25",
+            "states": 300
+          },
+          {
+            "mean": "225/76",
+            "states": 304
+          },
+          {
+            "mean": "151/51",
+            "states": 102
+          },
+          {
+            "mean": "379/128",
+            "states": 128
+          },
+          {
+            "mean": "77/26",
+            "states": 52
+          },
+          {
+            "mean": "1031/348",
+            "states": 348
+          },
+          {
+            "mean": "80/27",
+            "states": 216
+          },
+          {
+            "mean": "403/136",
+            "states": 136
+          },
+          {
+            "mean": "741/250",
+            "states": 250
+          },
+          {
+            "mean": "83/28",
+            "states": 224
+          },
+          {
+            "mean": "421/142",
+            "states": 142
+          },
+          {
+            "mean": "169/57",
+            "states": 114
+          },
+          {
+            "mean": "86/29",
+            "states": 58
+          },
+          {
+            "mean": "261/88",
+            "states": 88
+          },
+          {
+            "mean": "617/208",
+            "states": 208
+          },
+          {
+            "mean": "89/30",
+            "states": 60
+          },
+          {
+            "mean": "451/152",
+            "states": 152
+          },
+          {
+            "mean": "457/154",
+            "states": 154
+          },
+          {
+            "mean": "92/31",
+            "states": 62
+          },
+          {
+            "mean": "279/94",
+            "states": 188
+          },
+          {
+            "mean": "843/284",
+            "states": 284
+          },
+          {
+            "mean": "95/32",
+            "states": 320
+          },
+          {
+            "mean": "98/33",
+            "states": 132
+          },
+          {
+            "mean": "725/244",
+            "states": 244
+          },
+          {
+            "mean": "107/36",
+            "states": 72
+          },
+          {
+            "mean": "116/39",
+            "states": 156
+          },
+          {
+            "mean": "119/40",
+            "states": 160
+          },
+          {
+            "mean": "390/131",
+            "states": 262
+          },
+          {
+            "mean": "131/44",
+            "states": 176
+          },
+          {
+            "mean": "265/89",
+            "states": 178
+          },
+          {
+            "mean": "137/46",
+            "states": 184
+          },
+          {
+            "mean": "143/48",
+            "states": 48
+          },
+          {
+            "mean": "149/50",
+            "states": 200
+          },
+          {
+            "mean": "155/52",
+            "states": 52
+          },
+          {
+            "mean": "158/53",
+            "states": 106
+          },
+          {
+            "mean": "173/58",
+            "states": 174
+          },
+          {
+            "mean": "179/60",
+            "states": 60
+          },
+          {
+            "mean": "919/308",
+            "states": 308
+          },
+          {
+            "mean": "197/66",
+            "states": 66
+          },
+          {
+            "mean": "215/72",
+            "states": 144
+          },
+          {
+            "mean": "233/78",
+            "states": 156
+          },
+          {
+            "mean": "251/84",
+            "states": 84
+          },
+          {
+            "mean": "269/90",
+            "states": 450
+          },
+          {
+            "mean": "837/280",
+            "states": 280
+          },
+          {
+            "mean": "281/94",
+            "states": 94
+          },
+          {
+            "mean": "305/102",
+            "states": 102
+          },
+          {
+            "mean": "329/110",
+            "states": 220
+          },
+          {
+            "mean": "344/115",
+            "states": 230
+          },
+          {
+            "mean": "365/122",
+            "states": 122
+          },
+          {
+            "mean": "3",
+            "states": 11226
+          },
+          {
+            "mean": "919/306",
+            "states": 306
+          },
+          {
+            "mean": "535/178",
+            "states": 178
+          },
+          {
+            "mean": "445/148",
+            "states": 444
+          },
+          {
+            "mean": "1215/404",
+            "states": 404
+          },
+          {
+            "mean": "340/113",
+            "states": 226
+          },
+          {
+            "mean": "337/112",
+            "states": 112
+          },
+          {
+            "mean": "301/100",
+            "states": 100
+          },
+          {
+            "mean": "283/94",
+            "states": 94
+          },
+          {
+            "mean": "271/90",
+            "states": 90
+          },
+          {
+            "mean": "265/88",
+            "states": 88
+          },
+          {
+            "mean": "241/80",
+            "states": 80
+          },
+          {
+            "mean": "217/72",
+            "states": 72
+          },
+          {
+            "mean": "202/67",
+            "states": 268
+          },
+          {
+            "mean": "199/66",
+            "states": 264
+          },
+          {
+            "mean": "365/121",
+            "states": 242
+          },
+          {
+            "mean": "181/60",
+            "states": 60
+          },
+          {
+            "mean": "175/58",
+            "states": 58
+          },
+          {
+            "mean": "163/54",
+            "states": 108
+          },
+          {
+            "mean": "157/52",
+            "states": 156
+          },
+          {
+            "mean": "1667/552",
+            "states": 552
+          },
+          {
+            "mean": "145/48",
+            "states": 336
+          },
+          {
+            "mean": "133/44",
+            "states": 396
+          },
+          {
+            "mean": "1439/476",
+            "states": 476
+          },
+          {
+            "mean": "130/43",
+            "states": 172
+          },
+          {
+            "mean": "853/282",
+            "states": 282
+          },
+          {
+            "mean": "121/40",
+            "states": 80
+          },
+          {
+            "mean": "333/110",
+            "states": 110
+          },
+          {
+            "mean": "109/36",
+            "states": 180
+          },
+          {
+            "mean": "315/104",
+            "states": 104
+          },
+          {
+            "mean": "103/34",
+            "states": 34
+          },
+          {
+            "mean": "100/33",
+            "states": 132
+          },
+          {
+            "mean": "497/164",
+            "states": 164
+          },
+          {
+            "mean": "97/32",
+            "states": 192
+          },
+          {
+            "mean": "276/91",
+            "states": 182
+          },
+          {
+            "mean": "91/30",
+            "states": 30
+          },
+          {
+            "mean": "85/28",
+            "states": 112
+          },
+          {
+            "mean": "82/27",
+            "states": 54
+          },
+          {
+            "mean": "79/26",
+            "states": 312
+          },
+          {
+            "mean": "73/24",
+            "states": 384
+          },
+          {
+            "mean": "213/70",
+            "states": 70
+          },
+          {
+            "mean": "67/22",
+            "states": 220
+          },
+          {
+            "mean": "131/43",
+            "states": 86
+          },
+          {
+            "mean": "317/104",
+            "states": 104
+          },
+          {
+            "mean": "555/182",
+            "states": 546
+          },
+          {
+            "mean": "61/20",
+            "states": 420
+          },
+          {
+            "mean": "119/39",
+            "states": 156
+          },
+          {
+            "mean": "177/58",
+            "states": 116
+          },
+          {
+            "mean": "58/19",
+            "states": 152
+          },
+          {
+            "mean": "171/56",
+            "states": 112
+          },
+          {
+            "mean": "55/18",
+            "states": 144
+          },
+          {
+            "mean": "52/17",
+            "states": 34
+          },
+          {
+            "mean": "361/118",
+            "states": 118
+          },
+          {
+            "mean": "257/84",
+            "states": 84
+          },
+          {
+            "mean": "358/117",
+            "states": 234
+          },
+          {
+            "mean": "153/50",
+            "states": 100
+          },
+          {
+            "mean": "101/33",
+            "states": 132
+          },
+          {
+            "mean": "251/82",
+            "states": 82
+          },
+          {
+            "mean": "49/16",
+            "states": 320
+          },
+          {
+            "mean": "46/15",
+            "states": 90
+          },
+          {
+            "mean": "583/190",
+            "states": 190
+          },
+          {
+            "mean": "221/72",
+            "states": 72
+          },
+          {
+            "mean": "43/14",
+            "states": 420
+          },
+          {
+            "mean": "1229/400",
+            "states": 400
+          },
+          {
+            "mean": "375/122",
+            "states": 244
+          },
+          {
+            "mean": "163/53",
+            "states": 106
+          },
+          {
+            "mean": "1095/356",
+            "states": 356
+          },
+          {
+            "mean": "523/170",
+            "states": 170
+          },
+          {
+            "mean": "40/13",
+            "states": 234
+          },
+          {
+            "mean": "511/166",
+            "states": 166
+          },
+          {
+            "mean": "117/38",
+            "states": 114
+          },
+          {
+            "mean": "114/37",
+            "states": 74
+          },
+          {
+            "mean": "265/86",
+            "states": 86
+          },
+          {
+            "mean": "37/12",
+            "states": 816
+          },
+          {
+            "mean": "179/58",
+            "states": 58
+          },
+          {
+            "mean": "173/56",
+            "states": 112
+          },
+          {
+            "mean": "34/11",
+            "states": 264
+          },
+          {
+            "mean": "371/120",
+            "states": 120
+          },
+          {
+            "mean": "133/43",
+            "states": 172
+          },
+          {
+            "mean": "365/118",
+            "states": 118
+          },
+          {
+            "mean": "99/32",
+            "states": 544
+          },
+          {
+            "mean": "223/72",
+            "states": 144
+          },
+          {
+            "mean": "31/10",
+            "states": 580
+          },
+          {
+            "mean": "369/119",
+            "states": 476
+          },
+          {
+            "mean": "335/108",
+            "states": 216
+          },
+          {
+            "mean": "121/39",
+            "states": 156
+          },
+          {
+            "mean": "211/68",
+            "states": 68
+          },
+          {
+            "mean": "329/106",
+            "states": 106
+          },
+          {
+            "mean": "323/104",
+            "states": 104
+          },
+          {
+            "mean": "87/28",
+            "states": 308
+          },
+          {
+            "mean": "317/102",
+            "states": 102
+          },
+          {
+            "mean": "28/9",
+            "states": 279
+          },
+          {
+            "mean": "977/314",
+            "states": 314
+          },
+          {
+            "mean": "305/98",
+            "states": 98
+          },
+          {
+            "mean": "249/80",
+            "states": 80
+          },
+          {
+            "mean": "165/53",
+            "states": 212
+          },
+          {
+            "mean": "137/44",
+            "states": 176
+          },
+          {
+            "mean": "355/114",
+            "states": 114
+          },
+          {
+            "mean": "81/26",
+            "states": 78
+          },
+          {
+            "mean": "134/43",
+            "states": 86
+          },
+          {
+            "mean": "187/60",
+            "states": 120
+          },
+          {
+            "mean": "293/94",
+            "states": 94
+          },
+          {
+            "mean": "184/59",
+            "states": 118
+          },
+          {
+            "mean": "181/58",
+            "states": 174
+          },
+          {
+            "mean": "103/33",
+            "states": 66
+          },
+          {
+            "mean": "231/74",
+            "states": 222
+          },
+          {
+            "mean": "487/156",
+            "states": 156
+          },
+          {
+            "mean": "25/8",
+            "states": 784
+          },
+          {
+            "mean": "97/31",
+            "states": 62
+          },
+          {
+            "mean": "72/23",
+            "states": 92
+          },
+          {
+            "mean": "119/38",
+            "states": 152
+          },
+          {
+            "mean": "401/128",
+            "states": 256
+          },
+          {
+            "mean": "257/82",
+            "states": 82
+          },
+          {
+            "mean": "163/52",
+            "states": 156
+          },
+          {
+            "mean": "116/37",
+            "states": 148
+          },
+          {
+            "mean": "533/170",
+            "states": 170
+          },
+          {
+            "mean": "69/22",
+            "states": 44
+          },
+          {
+            "mean": "389/124",
+            "states": 124
+          },
+          {
+            "mean": "973/310",
+            "states": 310
+          },
+          {
+            "mean": "113/36",
+            "states": 180
+          },
+          {
+            "mean": "383/122",
+            "states": 122
+          },
+          {
+            "mean": "333/106",
+            "states": 212
+          },
+          {
+            "mean": "22/7",
+            "states": 63
+          },
+          {
+            "mean": "459/146",
+            "states": 146
+          },
+          {
+            "mean": "85/27",
+            "states": 108
+          },
+          {
+            "mean": "148/47",
+            "states": 94
+          },
+          {
+            "mean": "63/20",
+            "states": 420
+          },
+          {
+            "mean": "227/72",
+            "states": 360
+          },
+          {
+            "mean": "41/13",
+            "states": 104
+          },
+          {
+            "mean": "101/32",
+            "states": 96
+          },
+          {
+            "mean": "19/6",
+            "states": 1896
+          },
+          {
+            "mean": "431/136",
+            "states": 136
+          },
+          {
+            "mean": "203/64",
+            "states": 128
+          },
+          {
+            "mean": "165/52",
+            "states": 52
+          },
+          {
+            "mean": "73/23",
+            "states": 46
+          },
+          {
+            "mean": "127/40",
+            "states": 40
+          },
+          {
+            "mean": "235/74",
+            "states": 74
+          },
+          {
+            "mean": "197/62",
+            "states": 124
+          },
+          {
+            "mean": "35/11",
+            "states": 154
+          },
+          {
+            "mean": "121/38",
+            "states": 152
+          },
+          {
+            "mean": "223/70",
+            "states": 70
+          },
+          {
+            "mean": "51/16",
+            "states": 272
+          },
+          {
+            "mean": "683/214",
+            "states": 214
+          },
+          {
+            "mean": "83/26",
+            "states": 156
+          },
+          {
+            "mean": "115/36",
+            "states": 72
+          },
+          {
+            "mean": "473/148",
+            "states": 148
+          },
+          {
+            "mean": "16/5",
+            "states": 310
+          },
+          {
+            "mean": "173/54",
+            "states": 54
+          },
+          {
+            "mean": "157/49",
+            "states": 196
+          },
+          {
+            "mean": "141/44",
+            "states": 88
+          },
+          {
+            "mean": "109/34",
+            "states": 34
+          },
+          {
+            "mean": "77/24",
+            "states": 288
+          },
+          {
+            "mean": "199/62",
+            "states": 248
+          },
+          {
+            "mean": "61/19",
+            "states": 228
+          },
+          {
+            "mean": "167/52",
+            "states": 52
+          },
+          {
+            "mean": "45/14",
+            "states": 182
+          },
+          {
+            "mean": "119/37",
+            "states": 74
+          },
+          {
+            "mean": "103/32",
+            "states": 128
+          },
+          {
+            "mean": "29/9",
+            "states": 252
+          },
+          {
+            "mean": "97/30",
+            "states": 210
+          },
+          {
+            "mean": "55/17",
+            "states": 102
+          },
+          {
+            "mean": "68/21",
+            "states": 84
+          },
+          {
+            "mean": "473/146",
+            "states": 146
+          },
+          {
+            "mean": "13/4",
+            "states": 2728
+          },
+          {
+            "mean": "166/51",
+            "states": 204
+          },
+          {
+            "mean": "209/64",
+            "states": 64
+          },
+          {
+            "mean": "405/124",
+            "states": 124
+          },
+          {
+            "mean": "49/15",
+            "states": 60
+          },
+          {
+            "mean": "157/48",
+            "states": 48
+          },
+          {
+            "mean": "36/11",
+            "states": 308
+          },
+          {
+            "mean": "95/29",
+            "states": 116
+          },
+          {
+            "mean": "249/76",
+            "states": 76
+          },
+          {
+            "mean": "59/18",
+            "states": 252
+          },
+          {
+            "mean": "105/32",
+            "states": 96
+          },
+          {
+            "mean": "151/46",
+            "states": 92
+          },
+          {
+            "mean": "23/7",
+            "states": 224
+          },
+          {
+            "mean": "125/38",
+            "states": 76
+          },
+          {
+            "mean": "79/24",
+            "states": 264
+          },
+          {
+            "mean": "145/44",
+            "states": 132
+          },
+          {
+            "mean": "211/64",
+            "states": 64
+          },
+          {
+            "mean": "33/10",
+            "states": 270
+          },
+          {
+            "mean": "119/36",
+            "states": 72
+          },
+          {
+            "mean": "53/16",
+            "states": 272
+          },
+          {
+            "mean": "179/54",
+            "states": 54
+          },
+          {
+            "mean": "93/28",
+            "states": 56
+          },
+          {
+            "mean": "133/40",
+            "states": 40
+          },
+          {
+            "mean": "10/3",
+            "states": 2775
+          },
+          {
+            "mean": "187/56",
+            "states": 56
+          },
+          {
+            "mean": "147/44",
+            "states": 220
+          },
+          {
+            "mean": "421/126",
+            "states": 126
+          },
+          {
+            "mean": "117/35",
+            "states": 70
+          },
+          {
+            "mean": "97/29",
+            "states": 116
+          },
+          {
+            "mean": "67/20",
+            "states": 220
+          },
+          {
+            "mean": "295/88",
+            "states": 88
+          },
+          {
+            "mean": "161/48",
+            "states": 48
+          },
+          {
+            "mean": "47/14",
+            "states": 42
+          },
+          {
+            "mean": "84/25",
+            "states": 50
+          },
+          {
+            "mean": "121/36",
+            "states": 72
+          },
+          {
+            "mean": "37/11",
+            "states": 88
+          },
+          {
+            "mean": "91/27",
+            "states": 54
+          },
+          {
+            "mean": "27/8",
+            "states": 992
+          },
+          {
+            "mean": "311/92",
+            "states": 184
+          },
+          {
+            "mean": "71/21",
+            "states": 126
+          },
+          {
+            "mean": "203/60",
+            "states": 60
+          },
+          {
+            "mean": "44/13",
+            "states": 52
+          },
+          {
+            "mean": "237/70",
+            "states": 70
+          },
+          {
+            "mean": "61/18",
+            "states": 126
+          },
+          {
+            "mean": "95/28",
+            "states": 196
+          },
+          {
+            "mean": "129/38",
+            "states": 38
+          },
+          {
+            "mean": "231/68",
+            "states": 68
+          },
+          {
+            "mean": "17/5",
+            "states": 1005
+          },
+          {
+            "mean": "143/42",
+            "states": 42
+          },
+          {
+            "mean": "109/32",
+            "states": 32
+          },
+          {
+            "mean": "75/22",
+            "states": 154
+          },
+          {
+            "mean": "41/12",
+            "states": 492
+          },
+          {
+            "mean": "219/64",
+            "states": 192
+          },
+          {
+            "mean": "137/40",
+            "states": 120
+          },
+          {
+            "mean": "233/68",
+            "states": 68
+          },
+          {
+            "mean": "24/7",
+            "states": 539
+          },
+          {
+            "mean": "247/72",
+            "states": 72
+          },
+          {
+            "mean": "103/30",
+            "states": 60
+          },
+          {
+            "mean": "371/108",
+            "states": 108
+          },
+          {
+            "mean": "55/16",
+            "states": 704
+          },
+          {
+            "mean": "289/84",
+            "states": 84
+          },
+          {
+            "mean": "523/152",
+            "states": 152
+          },
+          {
+            "mean": "117/34",
+            "states": 136
+          },
+          {
+            "mean": "179/52",
+            "states": 104
+          },
+          {
+            "mean": "675/196",
+            "states": 196
+          },
+          {
+            "mean": "31/9",
+            "states": 387
+          },
+          {
+            "mean": "193/56",
+            "states": 56
+          },
+          {
+            "mean": "69/20",
+            "states": 200
+          },
+          {
+            "mean": "221/64",
+            "states": 64
+          },
+          {
+            "mean": "38/11",
+            "states": 88
+          },
+          {
+            "mean": "235/68",
+            "states": 136
+          },
+          {
+            "mean": "83/24",
+            "states": 336
+          },
+          {
+            "mean": "187/54",
+            "states": 54
+          },
+          {
+            "mean": "97/28",
+            "states": 56
+          },
+          {
+            "mean": "52/15",
+            "states": 180
+          },
+          {
+            "mean": "763/220",
+            "states": 220
+          },
+          {
+            "mean": "111/32",
+            "states": 96
+          },
+          {
+            "mean": "229/66",
+            "states": 264
+          },
+          {
+            "mean": "583/168",
+            "states": 168
+          },
+          {
+            "mean": "125/36",
+            "states": 36
+          },
+          {
+            "mean": "389/112",
+            "states": 112
+          },
+          {
+            "mean": "139/40",
+            "states": 160
+          },
+          {
+            "mean": "73/21",
+            "states": 63
+          },
+          {
+            "mean": "153/44",
+            "states": 220
+          },
+          {
+            "mean": "167/48",
+            "states": 240
+          },
+          {
+            "mean": "87/25",
+            "states": 100
+          },
+          {
+            "mean": "195/56",
+            "states": 56
+          },
+          {
+            "mean": "223/64",
+            "states": 128
+          },
+          {
+            "mean": "237/68",
+            "states": 136
+          },
+          {
+            "mean": "251/72",
+            "states": 216
+          },
+          {
+            "mean": "279/80",
+            "states": 80
+          },
+          {
+            "mean": "461/132",
+            "states": 132
+          },
+          {
+            "mean": "7/2",
+            "states": 9164
+          },
+          {
+            "mean": "491/140",
+            "states": 140
+          },
+          {
+            "mean": "463/132",
+            "states": 132
+          },
+          {
+            "mean": "379/108",
+            "states": 108
+          },
+          {
+            "mean": "351/100",
+            "states": 200
+          },
+          {
+            "mean": "1025/292",
+            "states": 292
+          },
+          {
+            "mean": "295/84",
+            "states": 84
+          },
+          {
+            "mean": "281/80",
+            "states": 160
+          },
+          {
+            "mean": "267/76",
+            "states": 76
+          },
+          {
+            "mean": "239/68",
+            "states": 136
+          },
+          {
+            "mean": "225/64",
+            "states": 64
+          },
+          {
+            "mean": "211/60",
+            "states": 120
+          },
+          {
+            "mean": "619/176",
+            "states": 352
+          },
+          {
+            "mean": "197/56",
+            "states": 56
+          },
+          {
+            "mean": "535/152",
+            "states": 152
+          },
+          {
+            "mean": "169/48",
+            "states": 96
+          },
+          {
+            "mean": "155/44",
+            "states": 88
+          },
+          {
+            "mean": "451/128",
+            "states": 128
+          },
+          {
+            "mean": "141/40",
+            "states": 120
+          },
+          {
+            "mean": "60/17",
+            "states": 68
+          },
+          {
+            "mean": "353/100",
+            "states": 200
+          },
+          {
+            "mean": "113/32",
+            "states": 192
+          },
+          {
+            "mean": "763/216",
+            "states": 216
+          },
+          {
+            "mean": "53/15",
+            "states": 750
+          },
+          {
+            "mean": "99/28",
+            "states": 196
+          },
+          {
+            "mean": "191/54",
+            "states": 216
+          },
+          {
+            "mean": "283/80",
+            "states": 160
+          },
+          {
+            "mean": "85/24",
+            "states": 504
+          },
+          {
+            "mean": "319/90",
+            "states": 180
+          },
+          {
+            "mean": "39/11",
+            "states": 132
+          },
+          {
+            "mean": "227/64",
+            "states": 128
+          },
+          {
+            "mean": "71/20",
+            "states": 340
+          },
+          {
+            "mean": "199/56",
+            "states": 56
+          },
+          {
+            "mean": "32/9",
+            "states": 351
+          },
+          {
+            "mean": "811/228",
+            "states": 228
+          },
+          {
+            "mean": "185/52",
+            "states": 52
+          },
+          {
+            "mean": "121/34",
+            "states": 136
+          },
+          {
+            "mean": "57/16",
+            "states": 672
+          },
+          {
+            "mean": "271/76",
+            "states": 76
+          },
+          {
+            "mean": "371/104",
+            "states": 104
+          },
+          {
+            "mean": "157/44",
+            "states": 264
+          },
+          {
+            "mean": "357/100",
+            "states": 100
+          },
+          {
+            "mean": "25/7",
+            "states": 203
+          },
+          {
+            "mean": "243/68",
+            "states": 68
+          },
+          {
+            "mean": "143/40",
+            "states": 40
+          },
+          {
+            "mean": "229/64",
+            "states": 64
+          },
+          {
+            "mean": "587/164",
+            "states": 164
+          },
+          {
+            "mean": "673/188",
+            "states": 188
+          },
+          {
+            "mean": "43/12",
+            "states": 852
+          },
+          {
+            "mean": "201/56",
+            "states": 112
+          },
+          {
+            "mean": "79/22",
+            "states": 176
+          },
+          {
+            "mean": "115/32",
+            "states": 128
+          },
+          {
+            "mean": "331/92",
+            "states": 184
+          },
+          {
+            "mean": "18/5",
+            "states": 740
+          },
+          {
+            "mean": "461/128",
+            "states": 128
+          },
+          {
+            "mean": "663/184",
+            "states": 184
+          },
+          {
+            "mean": "101/28",
+            "states": 56
+          },
+          {
+            "mean": "433/120",
+            "states": 120
+          },
+          {
+            "mean": "65/18",
+            "states": 306
+          },
+          {
+            "mean": "271/75",
+            "states": 75
+          },
+          {
+            "mean": "217/60",
+            "states": 60
+          },
+          {
+            "mean": "76/21",
+            "states": 42
+          },
+          {
+            "mean": "239/66",
+            "states": 66
+          },
+          {
+            "mean": "163/45",
+            "states": 90
+          },
+          {
+            "mean": "29/8",
+            "states": 1648
+          },
+          {
+            "mean": "98/27",
+            "states": 54
+          },
+          {
+            "mean": "69/19",
+            "states": 76
+          },
+          {
+            "mean": "40/11",
+            "states": 22
+          },
+          {
+            "mean": "131/36",
+            "states": 144
+          },
+          {
+            "mean": "91/25",
+            "states": 300
+          },
+          {
+            "mean": "51/14",
+            "states": 98
+          },
+          {
+            "mean": "175/48",
+            "states": 96
+          },
+          {
+            "mean": "73/20",
+            "states": 400
+          },
+          {
+            "mean": "95/26",
+            "states": 104
+          },
+          {
+            "mean": "395/108",
+            "states": 108
+          },
+          {
+            "mean": "11/3",
+            "states": 6150
+          },
+          {
+            "mean": "719/196",
+            "states": 196
+          },
+          {
+            "mean": "191/52",
+            "states": 104
+          },
+          {
+            "mean": "103/28",
+            "states": 224
+          },
+          {
+            "mean": "92/25",
+            "states": 200
+          },
+          {
+            "mean": "265/72",
+            "states": 144
+          },
+          {
+            "mean": "81/22",
+            "states": 66
+          },
+          {
+            "mean": "199/54",
+            "states": 108
+          },
+          {
+            "mean": "129/35",
+            "states": 105
+          },
+          {
+            "mean": "59/16",
+            "states": 672
+          },
+          {
+            "mean": "155/42",
+            "states": 84
+          },
+          {
+            "mean": "347/94",
+            "states": 94
+          },
+          {
+            "mean": "133/36",
+            "states": 144
+          },
+          {
+            "mean": "37/10",
+            "states": 400
+          },
+          {
+            "mean": "533/144",
+            "states": 144
+          },
+          {
+            "mean": "237/64",
+            "states": 64
+          },
+          {
+            "mean": "289/78",
+            "states": 78
+          },
+          {
+            "mean": "89/24",
+            "states": 336
+          },
+          {
+            "mean": "141/38",
+            "states": 76
+          },
+          {
+            "mean": "193/52",
+            "states": 52
+          },
+          {
+            "mean": "26/7",
+            "states": 56
+          },
+          {
+            "mean": "327/88",
+            "states": 88
+          },
+          {
+            "mean": "119/32",
+            "states": 128
+          },
+          {
+            "mean": "67/18",
+            "states": 234
+          },
+          {
+            "mean": "41/11",
+            "states": 154
+          },
+          {
+            "mean": "179/48",
+            "states": 48
+          },
+          {
+            "mean": "97/26",
+            "states": 52
+          },
+          {
+            "mean": "56/15",
+            "states": 270
+          },
+          {
+            "mean": "71/19",
+            "states": 76
+          },
+          {
+            "mean": "15/4",
+            "states": 5680
+          },
+          {
+            "mean": "169/45",
+            "states": 315
+          },
+          {
+            "mean": "293/78",
+            "states": 78
+          },
+          {
+            "mean": "109/29",
+            "states": 116
+          },
+          {
+            "mean": "79/21",
+            "states": 42
+          },
+          {
+            "mean": "113/30",
+            "states": 30
+          },
+          {
+            "mean": "211/56",
+            "states": 56
+          },
+          {
+            "mean": "407/108",
+            "states": 108
+          },
+          {
+            "mean": "181/48",
+            "states": 48
+          },
+          {
+            "mean": "83/22",
+            "states": 22
+          },
+          {
+            "mean": "151/40",
+            "states": 40
+          },
+          {
+            "mean": "34/9",
+            "states": 324
+          },
+          {
+            "mean": "121/32",
+            "states": 32
+          },
+          {
+            "mean": "53/14",
+            "states": 70
+          },
+          {
+            "mean": "125/33",
+            "states": 66
+          },
+          {
+            "mean": "91/24",
+            "states": 24
+          },
+          {
+            "mean": "205/54",
+            "states": 54
+          },
+          {
+            "mean": "19/5",
+            "states": 1140
+          },
+          {
+            "mean": "137/36",
+            "states": 36
+          },
+          {
+            "mean": "61/16",
+            "states": 368
+          },
+          {
+            "mean": "191/50",
+            "states": 50
+          },
+          {
+            "mean": "172/45",
+            "states": 90
+          },
+          {
+            "mean": "153/40",
+            "states": 40
+          },
+          {
+            "mean": "23/6",
+            "states": 3552
+          },
+          {
+            "mean": "123/32",
+            "states": 32
+          },
+          {
+            "mean": "173/45",
+            "states": 90
+          },
+          {
+            "mean": "50/13",
+            "states": 130
+          },
+          {
+            "mean": "77/20",
+            "states": 280
+          },
+          {
+            "mean": "185/48",
+            "states": 48
+          },
+          {
+            "mean": "27/7",
+            "states": 42
+          },
+          {
+            "mean": "247/64",
+            "states": 64
+          },
+          {
+            "mean": "139/36",
+            "states": 144
+          },
+          {
+            "mean": "197/51",
+            "states": 204
+          },
+          {
+            "mean": "85/22",
+            "states": 110
+          },
+          {
+            "mean": "209/54",
+            "states": 54
+          },
+          {
+            "mean": "31/8",
+            "states": 1872
+          },
+          {
+            "mean": "163/42",
+            "states": 42
+          },
+          {
+            "mean": "35/9",
+            "states": 1539
+          },
+          {
+            "mean": "179/46",
+            "states": 46
+          },
+          {
+            "mean": "109/28",
+            "states": 28
+          },
+          {
+            "mean": "39/10",
+            "states": 1040
+          },
+          {
+            "mean": "281/72",
+            "states": 72
+          },
+          {
+            "mean": "82/21",
+            "states": 84
+          },
+          {
+            "mean": "125/32",
+            "states": 96
+          },
+          {
+            "mean": "219/56",
+            "states": 112
+          },
+          {
+            "mean": "47/12",
+            "states": 1152
+          },
+          {
+            "mean": "200/51",
+            "states": 204
+          },
+          {
+            "mean": "51/13",
+            "states": 65
+          },
+          {
+            "mean": "157/40",
+            "states": 120
+          },
+          {
+            "mean": "55/14",
+            "states": 490
+          },
+          {
+            "mean": "224/57",
+            "states": 114
+          },
+          {
+            "mean": "173/44",
+            "states": 44
+          },
+          {
+            "mean": "409/104",
+            "states": 104
+          },
+          {
+            "mean": "59/15",
+            "states": 90
+          },
+          {
+            "mean": "63/16",
+            "states": 928
+          },
+          {
+            "mean": "130/33",
+            "states": 66
+          },
+          {
+            "mean": "205/52",
+            "states": 156
+          },
+          {
+            "mean": "71/18",
+            "states": 468
+          },
+          {
+            "mean": "79/20",
+            "states": 240
+          },
+          {
+            "mean": "87/22",
+            "states": 22
+          },
+          {
+            "mean": "269/68",
+            "states": 136
+          },
+          {
+            "mean": "649/164",
+            "states": 164
+          },
+          {
+            "mean": "95/24",
+            "states": 576
+          },
+          {
+            "mean": "99/25",
+            "states": 100
+          },
+          {
+            "mean": "103/26",
+            "states": 104
+          },
+          {
+            "mean": "107/27",
+            "states": 27
+          },
+          {
+            "mean": "111/28",
+            "states": 336
+          },
+          {
+            "mean": "115/29",
+            "states": 232
+          },
+          {
+            "mean": "587/148",
+            "states": 148
+          },
+          {
+            "mean": "123/31",
+            "states": 62
+          },
+          {
+            "mean": "131/33",
+            "states": 33
+          },
+          {
+            "mean": "143/36",
+            "states": 36
+          },
+          {
+            "mean": "159/40",
+            "states": 200
+          },
+          {
+            "mean": "167/42",
+            "states": 84
+          },
+          {
+            "mean": "589/148",
+            "states": 296
+          },
+          {
+            "mean": "203/51",
+            "states": 51
+          },
+          {
+            "mean": "215/54",
+            "states": 162
+          },
+          {
+            "mean": "255/64",
+            "states": 320
+          },
+          {
+            "mean": "263/66",
+            "states": 66
+          },
+          {
+            "mean": "351/88",
+            "states": 88
+          },
+          {
+            "mean": "4",
+            "states": 6480
+          },
+          {
+            "mean": "433/108",
+            "states": 108
+          },
+          {
+            "mean": "417/104",
+            "states": 104
+          },
+          {
+            "mean": "313/78",
+            "states": 78
+          },
+          {
+            "mean": "305/76",
+            "states": 76
+          },
+          {
+            "mean": "273/68",
+            "states": 204
+          },
+          {
+            "mean": "611/152",
+            "states": 152
+          },
+          {
+            "mean": "193/48",
+            "states": 240
+          },
+          {
+            "mean": "515/128",
+            "states": 128
+          },
+          {
+            "mean": "161/40",
+            "states": 80
+          },
+          {
+            "mean": "149/37",
+            "states": 148
+          },
+          {
+            "mean": "145/36",
+            "states": 36
+          },
+          {
+            "mean": "419/104",
+            "states": 104
+          },
+          {
+            "mean": "129/32",
+            "states": 512
+          },
+          {
+            "mean": "121/30",
+            "states": 330
+          },
+          {
+            "mean": "113/28",
+            "states": 112
+          },
+          {
+            "mean": "222/55",
+            "states": 110
+          },
+          {
+            "mean": "105/26",
+            "states": 52
+          },
+          {
+            "mean": "101/25",
+            "states": 50
+          },
+          {
+            "mean": "97/24",
+            "states": 168
+          },
+          {
+            "mean": "85/21",
+            "states": 21
+          },
+          {
+            "mean": "81/20",
+            "states": 220
+          },
+          {
+            "mean": "721/178",
+            "states": 356
+          },
+          {
+            "mean": "235/58",
+            "states": 116
+          },
+          {
+            "mean": "389/96",
+            "states": 96
+          },
+          {
+            "mean": "73/18",
+            "states": 162
+          },
+          {
+            "mean": "211/52",
+            "states": 52
+          },
+          {
+            "mean": "617/152",
+            "states": 152
+          },
+          {
+            "mean": "65/16",
+            "states": 304
+          },
+          {
+            "mean": "179/44",
+            "states": 44
+          },
+          {
+            "mean": "57/14",
+            "states": 126
+          },
+          {
+            "mean": "257/63",
+            "states": 63
+          },
+          {
+            "mean": "49/12",
+            "states": 1056
+          },
+          {
+            "mean": "425/104",
+            "states": 104
+          },
+          {
+            "mean": "139/34",
+            "states": 68
+          },
+          {
+            "mean": "131/32",
+            "states": 128
+          },
+          {
+            "mean": "209/51",
+            "states": 153
+          },
+          {
+            "mean": "41/10",
+            "states": 130
+          },
+          {
+            "mean": "279/68",
+            "states": 68
+          },
+          {
+            "mean": "197/48",
+            "states": 96
+          },
+          {
+            "mean": "115/28",
+            "states": 56
+          },
+          {
+            "mean": "263/64",
+            "states": 192
+          },
+          {
+            "mean": "37/9",
+            "states": 2052
+          },
+          {
+            "mean": "329/80",
+            "states": 80
+          },
+          {
+            "mean": "181/44",
+            "states": 220
+          },
+          {
+            "mean": "395/96",
+            "states": 96
+          },
+          {
+            "mean": "177/43",
+            "states": 172
+          },
+          {
+            "mean": "103/25",
+            "states": 50
+          },
+          {
+            "mean": "33/8",
+            "states": 1728
+          },
+          {
+            "mean": "157/38",
+            "states": 38
+          },
+          {
+            "mean": "62/15",
+            "states": 30
+          },
+          {
+            "mean": "149/36",
+            "states": 108
+          },
+          {
+            "mean": "29/7",
+            "states": 350
+          },
+          {
+            "mean": "257/62",
+            "states": 62
+          },
+          {
+            "mean": "133/32",
+            "states": 32
+          },
+          {
+            "mean": "262/63",
+            "states": 252
+          },
+          {
+            "mean": "183/44",
+            "states": 88
+          },
+          {
+            "mean": "487/117",
+            "states": 117
+          },
+          {
+            "mean": "25/6",
+            "states": 1932
+          },
+          {
+            "mean": "263/63",
+            "states": 63
+          },
+          {
+            "mean": "71/17",
+            "states": 153
+          },
+          {
+            "mean": "46/11",
+            "states": 44
+          },
+          {
+            "mean": "113/27",
+            "states": 135
+          },
+          {
+            "mean": "67/16",
+            "states": 256
+          },
+          {
+            "mean": "21/5",
+            "states": 630
+          },
+          {
+            "mean": "101/24",
+            "states": 288
+          },
+          {
+            "mean": "59/14",
+            "states": 126
+          },
+          {
+            "mean": "135/32",
+            "states": 128
+          },
+          {
+            "mean": "38/9",
+            "states": 288
+          },
+          {
+            "mean": "93/22",
+            "states": 22
+          },
+          {
+            "mean": "203/48",
+            "states": 144
+          },
+          {
+            "mean": "55/13",
+            "states": 26
+          },
+          {
+            "mean": "191/45",
+            "states": 225
+          },
+          {
+            "mean": "17/4",
+            "states": 2700
+          },
+          {
+            "mean": "115/27",
+            "states": 783
+          },
+          {
+            "mean": "64/15",
+            "states": 15
+          },
+          {
+            "mean": "77/18",
+            "states": 18
+          },
+          {
+            "mean": "30/7",
+            "states": 28
+          },
+          {
+            "mean": "103/24",
+            "states": 96
+          },
+          {
+            "mean": "43/10",
+            "states": 170
+          },
+          {
+            "mean": "69/16",
+            "states": 224
+          },
+          {
+            "mean": "151/35",
+            "states": 70
+          },
+          {
+            "mean": "82/19",
+            "states": 76
+          },
+          {
+            "mean": "121/28",
+            "states": 28
+          },
+          {
+            "mean": "13/3",
+            "states": 2700
+          },
+          {
+            "mean": "139/32",
+            "states": 32
+          },
+          {
+            "mean": "87/20",
+            "states": 80
+          },
+          {
+            "mean": "61/14",
+            "states": 336
+          },
+          {
+            "mean": "48/11",
+            "states": 176
+          },
+          {
+            "mean": "118/27",
+            "states": 54
+          },
+          {
+            "mean": "35/8",
+            "states": 1016
+          },
+          {
+            "mean": "289/66",
+            "states": 132
+          },
+          {
+            "mean": "79/18",
+            "states": 378
+          },
+          {
+            "mean": "545/124",
+            "states": 248
+          },
+          {
+            "mean": "277/63",
+            "states": 567
+          },
+          {
+            "mean": "22/5",
+            "states": 170
+          },
+          {
+            "mean": "53/12",
+            "states": 204
+          },
+          {
+            "mean": "199/45",
+            "states": 90
+          },
+          {
+            "mean": "239/54",
+            "states": 108
+          },
+          {
+            "mean": "31/7",
+            "states": 84
+          },
+          {
+            "mean": "319/72",
+            "states": 72
+          },
+          {
+            "mean": "257/58",
+            "states": 58
+          },
+          {
+            "mean": "71/16",
+            "states": 272
+          },
+          {
+            "mean": "40/9",
+            "states": 288
+          },
+          {
+            "mean": "89/20",
+            "states": 60
+          },
+          {
+            "mean": "521/117",
+            "states": 351
+          },
+          {
+            "mean": "285/64",
+            "states": 64
+          },
+          {
+            "mean": "107/24",
+            "states": 48
+          },
+          {
+            "mean": "281/63",
+            "states": 63
+          },
+          {
+            "mean": "58/13",
+            "states": 52
+          },
+          {
+            "mean": "85/19",
+            "states": 38
+          },
+          {
+            "mean": "179/40",
+            "states": 200
+          },
+          {
+            "mean": "103/23",
+            "states": 92
+          },
+          {
+            "mean": "121/27",
+            "states": 216
+          },
+          {
+            "mean": "157/35",
+            "states": 70
+          },
+          {
+            "mean": "445/99",
+            "states": 99
+          },
+          {
+            "mean": "9/2",
+            "states": 2410
+          },
+          {
+            "mean": "149/33",
+            "states": 66
+          },
+          {
+            "mean": "77/17",
+            "states": 34
+          },
+          {
+            "mean": "145/32",
+            "states": 64
+          },
+          {
+            "mean": "68/15",
+            "states": 30
+          },
+          {
+            "mean": "59/13",
+            "states": 39
+          },
+          {
+            "mean": "109/24",
+            "states": 24
+          },
+          {
+            "mean": "50/11",
+            "states": 22
+          },
+          {
+            "mean": "41/9",
+            "states": 387
+          },
+          {
+            "mean": "73/16",
+            "states": 80
+          },
+          {
+            "mean": "137/30",
+            "states": 90
+          },
+          {
+            "mean": "32/7",
+            "states": 273
+          },
+          {
+            "mean": "119/26",
+            "states": 52
+          },
+          {
+            "mean": "55/12",
+            "states": 228
+          },
+          {
+            "mean": "101/22",
+            "states": 22
+          },
+          {
+            "mean": "124/27",
+            "states": 81
+          },
+          {
+            "mean": "23/5",
+            "states": 425
+          },
+          {
+            "mean": "152/33",
+            "states": 66
+          },
+          {
+            "mean": "83/18",
+            "states": 54
+          },
+          {
+            "mean": "37/8",
+            "states": 72
+          },
+          {
+            "mean": "125/27",
+            "states": 81
+          },
+          {
+            "mean": "139/30",
+            "states": 90
+          },
+          {
+            "mean": "51/11",
+            "states": 165
+          },
+          {
+            "mean": "167/36",
+            "states": 36
+          },
+          {
+            "mean": "65/14",
+            "states": 14
+          },
+          {
+            "mean": "209/45",
+            "states": 45
+          },
+          {
+            "mean": "223/48",
+            "states": 96
+          },
+          {
+            "mean": "79/17",
+            "states": 34
+          },
+          {
+            "mean": "93/20",
+            "states": 80
+          },
+          {
+            "mean": "121/26",
+            "states": 26
+          },
+          {
+            "mean": "14/3",
+            "states": 2430
+          },
+          {
+            "mean": "159/34",
+            "states": 102
+          },
+          {
+            "mean": "89/19",
+            "states": 114
+          },
+          {
+            "mean": "155/33",
+            "states": 66
+          },
+          {
+            "mean": "47/10",
+            "states": 160
+          },
+          {
+            "mean": "127/27",
+            "states": 54
+          },
+          {
+            "mean": "33/7",
+            "states": 14
+          },
+          {
+            "mean": "85/18",
+            "states": 18
+          },
+          {
+            "mean": "52/11",
+            "states": 22
+          },
+          {
+            "mean": "71/15",
+            "states": 90
+          },
+          {
+            "mean": "90/19",
+            "states": 38
+          },
+          {
+            "mean": "128/27",
+            "states": 27
+          },
+          {
+            "mean": "19/4",
+            "states": 748
+          },
+          {
+            "mean": "157/33",
+            "states": 33
+          },
+          {
+            "mean": "100/21",
+            "states": 63
+          },
+          {
+            "mean": "43/9",
+            "states": 144
+          },
+          {
+            "mean": "29/6",
+            "states": 156
+          },
+          {
+            "mean": "131/27",
+            "states": 27
+          },
+          {
+            "mean": "73/15",
+            "states": 30
+          },
+          {
+            "mean": "39/8",
+            "states": 16
+          },
+          {
+            "mean": "44/9",
+            "states": 603
+          },
+          {
+            "mean": "59/12",
+            "states": 24
+          },
+          {
+            "mean": "79/16",
+            "states": 32
+          },
+          {
+            "mean": "104/21",
+            "states": 189
+          },
+          {
+            "mean": "5",
+            "states": 1196
+          },
+          {
+            "mean": "166/33",
+            "states": 297
+          },
+          {
+            "mean": "136/27",
+            "states": 27
+          },
+          {
+            "mean": "106/21",
+            "states": 63
+          },
+          {
+            "mean": "76/15",
+            "states": 180
+          },
+          {
+            "mean": "46/9",
+            "states": 477
+          },
+          {
+            "mean": "128/25",
+            "states": 75
+          },
+          {
+            "mean": "41/8",
+            "states": 8
+          },
+          {
+            "mean": "77/15",
+            "states": 15
+          },
+          {
+            "mean": "36/7",
+            "states": 21
+          },
+          {
+            "mean": "31/6",
+            "states": 90
+          },
+          {
+            "mean": "574/111",
+            "states": 111
+          },
+          {
+            "mean": "326/63",
+            "states": 63
+          },
+          {
+            "mean": "1076/207",
+            "states": 207
+          },
+          {
+            "mean": "26/5",
+            "states": 80
+          },
+          {
+            "mean": "47/9",
+            "states": 45
+          },
+          {
+            "mean": "157/30",
+            "states": 30
+          },
+          {
+            "mean": "21/4",
+            "states": 204
+          },
+          {
+            "mean": "142/27",
+            "states": 27
+          },
+          {
+            "mean": "69/13",
+            "states": 13
+          },
+          {
+            "mean": "16/3",
+            "states": 648
+          },
+          {
+            "mean": "27/5",
+            "states": 5
+          },
+          {
+            "mean": "103/19",
+            "states": 19
+          },
+          {
+            "mean": "38/7",
+            "states": 28
+          },
+          {
+            "mean": "49/9",
+            "states": 54
+          },
+          {
+            "mean": "11/2",
+            "states": 142
+          },
+          {
+            "mean": "50/9",
+            "states": 9
+          },
+          {
+            "mean": "67/12",
+            "states": 12
+          },
+          {
+            "mean": "28/5",
+            "states": 30
+          },
+          {
+            "mean": "45/8",
+            "states": 8
+          },
+          {
+            "mean": "17/3",
+            "states": 327
+          },
+          {
+            "mean": "125/22",
+            "states": 22
+          },
+          {
+            "mean": "23/4",
+            "states": 20
+          },
+          {
+            "mean": "35/6",
+            "states": 60
+          },
+          {
+            "mean": "71/12",
+            "states": 24
+          },
+          {
+            "mean": "6",
+            "states": 102
+          },
+          {
+            "mean": "37/6",
+            "states": 18
+          },
+          {
+            "mean": "19/3",
+            "states": 18
+          }
+        ]
+      },
+      "rational_clock_factor": {
+        "input_states": 208012,
+        "factor_states": 208012,
+        "generator_count": 2,
+        "jointly_transitive": true,
+        "fibre_size_counts": {
+          "1": 208012
+        },
+        "refinement_rounds": 9,
+        "refinement_rows": 1872108,
+        "successor_label_reads": 3744216,
+        "table_construction_is_supplied": true
+      },
+      "integer_clock_on_that_factor": true,
+      "integer_clock_total_lower_bound": 7,
+      "table_construction": {
+        "family_steps": 0,
+        "full_sweeps": 0,
+        "tail_sweeps": 208012,
+        "injection_sweeps": 534887,
+        "gate_evaluations": 7963877,
+        "midpoint_physical_sweeps": 0,
+        "decoding_inverse_sweeps": 0
+      },
+      "physical_return_check": {
+        "sweeps": 742900,
+        "gates": 8914800
+      },
+      "certificate_equations_checked": 208012,
+      "cycle_mean_state_visits": 208012
+    }
+  ],
+  "principal_work": {
+    "domain_states_generated": 290511,
+    "ordinary_sweeps_for_tables": 290511,
+    "ordinary_gates_for_tables": 3079518,
+    "physical_return_sweeps": 1033410,
+    "physical_return_gates": 11994318,
+    "refinement_rows": 2598290,
+    "successor_label_reads": 5196580,
+    "return_table_family_steps": 0,
+    "return_table_full_sweeps": 0,
+    "return_table_tail_sweeps": 290508,
+    "return_table_injection_sweeps": 742887,
+    "return_table_gate_evaluations": 10670332,
+    "return_table_midpoint_physical_sweeps": 0,
+    "return_table_decoding_inverse_sweeps": 0
+  },
+  "isolated_charge_controls": {
+    "A": [
+      2,
+      3,
+      4,
+      5,
+      0,
+      1
+    ],
+    "F": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+    ],
+    "factor_statistics": {
+      "input_states": 6,
+      "factor_states": 3,
+      "generator_count": 2,
+      "jointly_transitive": true,
+      "fibre_size_counts": {
+        "2": 3
+      }
+    },
+    "unit_charge_rational_certificate": {
+      "labels": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "quotient": [
+        1,
+        2,
+        0
+      ],
+      "clock": [
+        "1/6",
+        "1/6",
+        "1/6"
+      ],
+      "potential": [
+        "0",
+        "-5/6",
+        "-2/3",
+        "-1/2",
+        "-1/3",
+        "-1/6"
+      ],
+      "integral_clock": false
+    },
+    "unit_charge_integer_rejected": true,
+    "double_charge_integer_certificate": {
+      "labels": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "quotient": [
+        1,
+        2,
+        0
+      ],
+      "clock": [
+        "1",
+        "0",
+        "0"
+      ],
+      "potential": [
+        "0",
+        "-1",
+        "-1",
+        "-1",
+        "0",
+        "0"
+      ],
+      "integral_clock": true
+    }
+  },
+  "source_sha256": {
+    "potential_factor.py": "f96642571cb293b59b384ff0a90f3dbefd342f4f7531a122653dccb48aab2339",
+    "potential_factor_audit.py": "54726a2efc635a7e4df66b77686804d189654c1db48a89f1aa8de0ab156f9d2e",
+    "joint_factor_obstruction.py": "f5b17fee648a634a6ee733cba4da15bf36f8d372313a792b264e3fe2a0a0a8f8",
+    "recursive_invariant_obstruction.py": "ff8aa503426f85a8eff32a529c355b4e8b61979f11c5de6c9ee5c4a79f99200c",
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb"
+  },
+  "elapsed_seconds": 11.85995361401001,
+  "limitations": [
+    "Full-domain enumeration and refinement are charged; this is not a subexponential constructor.",
+    "Duration-only injectivity at widths 3 through max_width is finite evidence, not an all-width theorem.",
+    "The all-width isolated-charge theorem needs a shared autonomous representation, joint transitivity, and integer quotient charges.",
+    "Arbitrary rational charges, implicit encodings, scheduled interfaces, and direct static counting remain outside that exponential-table theorem.",
+    "Principal operation counts omit validation, hashing, and rational arithmetic bit costs; no runtime bound is inferred from them."
+  ]
+}
