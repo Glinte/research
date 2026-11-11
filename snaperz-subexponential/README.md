@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [four-cell exchange classification](four-cell-exchange.md) supplies
+an exact branch-changing long-iterate primitive for E. Every positive-head
+word through width four has a canonical orbit address, binary-time powers,
+exact input-head sums and terminal-one observations after at most nine
+construction exchanges. At mass M the only potentially long four-cell
+cycles have periods M-1 and 4M-14; the latter is a cyclic counter whose
+accumulated head sum is M^2-12. Every other period is at most nine.
+An exact census covers the whole domain. These are exchange steps and
+exchange clocks, not an identification with canonical physical pulses.
+Five dedicated tests pass; growing-width exchange counting remains open.
+
 The [suffix-extension check](double-one-return.md) shows that one extra
 cell already changes the five-cell modular clock, even on C_6. The
 broader double-one section closes, but is exactly E F_(3,1) E^-1 with

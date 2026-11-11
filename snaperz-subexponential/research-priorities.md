@@ -16,7 +16,34 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: the contact/particle reflection bridge
+## Current result: a complete branch-changing exchange base case
+
+The [four-cell exchange theorem](four-cell-exchange.md) gives exact
+membership, primitive periods, long powers, input-head sums, terminal-one
+observations and inversion of the exchange clock at binary mass and time.
+Its constructor needs at most nine E evaluations, or 81 local gates.
+The full census follows from a disjoint all-mass partition into bounded
+rotations/swaps, one embedded pair sweep and one cyclic counter.
+
+At mass M the counter has E-period 4M-14 and accumulated input-head
+sum M^2-12. Its macro increases a coordinate until a wrap, where the
+return shortens from four exchanges to two. Arithmetic quotient and
+remainder handle the wrap and changing gate branches without expanding
+the long cycle. The other unbounded family has period M-1; all remaining
+periods belong to {1,2,3,4,6,8,9}. The head-one induced map is E_3 P^2,
+so this also solves that particular three-cell return family exactly.
+
+This is a mathematical detour and an exact base case for return-program
+evaluation. It does not close the family as width grows. In particular,
+the head sum is the exchange clock, and the terminal bit is sampled at
+E boundaries; neither is silently substituted for ordinary pulse data.
+The existing exchange embedding warns that general larger-width E powers
+retain ordinary sweep computations. A further canonical reduction must
+actually reach the proved base domain or generalize its arithmetic rule.
+Five dedicated tests pass, including exhaustive small mass shells and
+1001-bit coordinate controls.
+
+## Previous result: the contact/particle reflection bridge
 
 The [suffix-extension experiment](double-one-return.md) is also resolved
 at its intended scope. Appending one cell changes the five-cell macro
