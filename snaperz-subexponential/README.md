@@ -3,6 +3,21 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [reflection-pair order](reflection-order.md) extends the fixed-point
+constructor to polynomial-time ranking and unranking of the full Catalan
+domain. In these coordinates D has at most two interval-isometry pieces.
+The companion H=A^-1 D remains expensive: lexicographic fallback forces
+Theta(C_n) pieces, while using the new order recursively forces at least
+1+g(n-11,1,1) pieces for odd n>=11, with exponential limsup growth.
+Two four-cell seeds certify the second obstruction. These results exclude
+explicit interval-pairing inputs in the two specified orders, without
+assuming anything about canonical period growth. They leave other orders,
+implicit recursion and canonical-only constructions open. The audit checks
+237140 state/phase/order cases, 660 small witnesses, 18 large witnesses
+through width 201 and 64 supplied-rank queries. Canonical membership and
+the clock along the root component remain unresolved. All 37 related tests
+pass, including nine dedicated to the new construction.
+
 The [recursive fixed-point theorem](reflection-fixed-points.md) counts
 and constructs both reflection endpoint sets without orbit traversal.
 Their generating functions are algebraic; all counts through width n

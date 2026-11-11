@@ -246,3 +246,34 @@ recursion. Do not make further optimization of these explicit pairing
 lists the next research task. The unresolved constructive question is
 how to compose the two recursive involutions along the root component,
 including its clock, without expanding its path or their interval pieces.
+
+## 6. Verification
+
+The nine dedicated tests cover full rank bijections, head/run coordinates,
+parked-forest pair labels, the exact lex embedding, both witness families,
+the six finite seed phases, invalid inputs, and large supplied ranks.
+Together with the fixed-point, family-reversal, crossing-duality and
+common-reversal suites, all 37 tests pass.
+The [audit](reflection_order_audit.py), saved in
+[results/reflection-order.json](results/reflection-order.json), checks:
+
+* 237140 state/phase/order cases across both versions through width ten;
+* all 197 lex witnesses at widths 7--13 and all 463 recursive witnesses
+  at odd widths 11--19, including distinctness of their forced cuts;
+* 18 supplied large witnesses through width 201 and 64 supplied-rank
+  round trips through width 200;
+* the exact seed cycles and all eight recorded source hashes.
+
+The full-domain piece counts at width ten are 8974 for H and A with lex
+fallback, and 6699 for both with recursive fallback. These finite counts
+are diagnostics, not the proof of exponential growth. The small screen
+explicitly lists its domain; large constructions do not. Operation ledgers
+count selected arithmetic operations and local gates, not all bit work.
+No canonical period is computed by this audit.
+
+Reproduce with:
+
+```sh
+python -m unittest test_reflection_order -q
+python reflection_order_audit.py
+```

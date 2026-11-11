@@ -16,7 +16,56 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current structure: recursive reflection endpoints and an exact cycle census
+## Current result: polynomial reflection coordinates and their interval obstruction
+
+The [full reflection-pair construction](reflection-order.md) now extends
+the endpoint recursion to every Catalan state. Write
+X_(a,b)(z)=(a,J^(b-1)(0,z)), where a is the head and b the initial
+positive-run length. Then D swaps a,b and acts by AD on z. Its interior
+sweep rule is the old tower, so this identity is not a new return reduction.
+
+Choose a representative for every nontrivial D-pair recursively, using
+the first nonfixed block of a forest to choose its side. Place fixed
+states first and the two pair halves in opposite orders. The resulting
+polynomial rank/unrank map makes D identity on one interval and a single
+reflection on the rest. No orbit discovery or full-state table is used.
+This order is outside the previously excluded contiguous tower orders.
+
+Two versions of the unconstrained-block ordering were tested and proved
+insufficient for explicit interval counting:
+
+* With ordinary lex fallback, x(v)=(1,2,0)||A v embeds the full old
+  lexicographic H action between two contiguous rank blocks. Thus both
+  H and A require Theta(C_n) interval-isometry pieces.
+* With recursive D-normal fallback, two H-fixed four-cell seeds create
+  a bad rank adjacency in every odd phase. Nesting them through fixed
+  forests gives at least 1+g(n-11,1,1) pieces for H at odd n>=11.
+  The lower bound has exponential limsup growth at least 2 sqrt(2).
+
+The second argument uses just cycles of lengths three and six and
+polynomial witness constructors. The lower bounds do not assume the
+canonical period grows exponentially. They also force exponentially many
+partial interval pairings that directly represent H's nontrivial edges.
+Other normalizing orders, other generators, auxiliary states, implicit
+algorithms and restrictions to the canonical orbit are outside their scope.
+
+The independent audit covers 237140 state/phase/order cases through width
+ten, 197 lex and 463 recursive witnesses, 18 large witnesses through width
+201, and 64 supplied full-domain ranks through width 200. All eight source
+hashes verify and all 37 related tests pass. These experiments support
+the implementation; the uniform
+bounds follow from the displayed embeddings and the six-row seed proof.
+
+Stop optimizing explicit interval lists in these two orders. Keep the
+full-domain constructors as a tool. A further constructive attempt should
+act on the recursive two-involution graph directly: identify which fixed
+endpoint is paired with a supplied one, and compute the intervening clock,
+without expanding the path. An endpoint count or a fast supplied-rank
+decoder alone does not meet that target. If that does not produce an
+actual closed transformation, take a mathematical detour rather than
+continuing to tune coordinate orders or enlarge finite screens.
+
+## Previous structure: recursive reflection endpoints and an exact cycle census
 
 The [fixed-point recursion](reflection-fixed-points.md) completes the
 endpoint-construction part of the previous proposal, but does not select
@@ -72,13 +121,11 @@ Eight new tests and twenty-eight related tests pass. The audit covers
 instances (6251 cycles), 36 supplied-rank queries through width 200, and
 six known canonical endpoints. All nine source hashes verify.
 
-The next substantive direction is a common recursive description of
-the two involutions' paths, carrying the clock. Matched head/run peeling
-may extend beyond fixed states, but compatible coordinates for both
-involutions have not been constructed. The older lexicographic/ECO
-interval-pairing obstruction still applies to those old orders; a new
-order needs its own construction and complexity proof. The fixed-point
-recursion alone does not bypass that requirement.
+The follow-up above extends head/run peeling beyond fixed states and
+constructs an order normalizing either chosen reflection. It also proves
+that two natural versions leave the other reflection exponentially
+fragmented. A common implicit description of their paths, carrying the
+clock, remains unresolved; the endpoint recursion alone does not supply it.
 
 ## Previous transformation: family reversal and exact half-lap counting
 
