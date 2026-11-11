@@ -12,6 +12,40 @@ from snaperz import catalan_number, states, sweep
 
 
 GUARD = (1, 2, 1, 0)
+ERODIBLE_GUARD = (1, 1, 1, 1, 2, 0)
+
+
+def is_root_composition(state):
+    """Recognize the uniquely factored concatenation of physical roots."""
+    state = tuple(state)
+    position = 0
+    while position < len(state):
+        width = state[position]
+        if type(width) is not int or width < 1 or position+width > len(state):
+            return False
+        if any(type(x) is not int or x != 0 for x in state[position+1:position+width]):
+            return False
+        position += width
+    return True
+
+
+def root_composition_states(width):
+    """One state for each choice of cuts in a composition of width."""
+    if type(width) is not int or width < 0:
+        raise ValueError('nonnegative integer width required')
+    if width == 0:
+        yield ()
+        return
+    for mask in range(1 << (width-1)):
+        state, part = [], 1
+        for cut in range(width-1):
+            if mask >> cut & 1:
+                state.extend((part,)+(0,)*(part-1))
+                part = 1
+            else:
+                part += 1
+        state.extend((part,)+(0,)*(part-1))
+        yield tuple(state)
 
 
 @dataclass(frozen=True)
@@ -100,7 +134,7 @@ def _graph(automaton, blocks, period):
 
 
 def block_certificate(automaton, width=4, blocks=None, max_blocks=10000, max_vertices=100000,
-                      guard=GUARD, guard_cycle_cap=10000):
+                      guard=GUARD, guard_cycle_cap=10000, guard_proof='shielded'):
     if type(width) is not int or width < 4:
         raise ValueError('block width at least four required')
     if any(type(x) is not int or x < 1 for x in (max_blocks, max_vertices, guard_cycle_cap)):
@@ -108,25 +142,35 @@ def block_certificate(automaton, width=4, blocks=None, max_blocks=10000, max_ver
     guard = tuple(guard)
     if not guard or len(guard) > width or not is_ballot(guard, 0):
         raise ValueError('a nonempty Catalan guard fitting the block width is required')
+    if guard_proof not in ('shielded', 'erodible_even_sector'):
+        raise ValueError('unknown foreign-state proof')
+    erodible = guard_proof == 'erodible_even_sector'
     guard_cycle, current = [], guard
-    for _ in range(guard_cycle_cap):
-        if current[-1] != 0 or current[0] >= len(guard):
-            raise ValueError('guard is not a shielded foreign prefix')
-        guard_cycle.append(current)
-        current = sweep(current)
-        if current == guard:
-            break
+    if erodible:
+        if guard != ERODIBLE_GUARD or width % 2:
+            raise ValueError('the erodible guard requires its exact six-cell prefix and even block width')
     else:
-        return {'status': 'budget', 'reason': 'guard cycle did not close within its cap'}
+        for _ in range(guard_cycle_cap):
+            if current[-1] != 0 or current[0] >= len(guard):
+                raise ValueError('guard is not a shielded foreign prefix')
+            guard_cycle.append(current)
+            current = sweep(current)
+            if current == guard:
+                break
+        else:
+            return {'status': 'budget', 'reason': 'guard cycle did not close within its cap'}
     if blocks is None:
-        if catalan_number(width) > max_blocks:
-            return {'status': 'budget', 'reason': 'Catalan block alphabet exceeds its explicit cap'}
-        blocks = list(states(width))
+        alphabet_size = (1 << (width-1)) if erodible else catalan_number(width)
+        if alphabet_size > max_blocks:
+            return {'status': 'budget', 'reason': 'block alphabet exceeds its explicit cap'}
+        blocks = list(root_composition_states(width) if erodible else states(width))
     blocks = [tuple(block) for block in blocks]
     if not blocks or len(blocks) > max_blocks or len(set(blocks)) != len(blocks):
         raise ValueError('a nonempty, distinct block alphabet within the cap is required')
     if any(len(block) != width or not is_ballot(block, 0) for block in blocks):
         raise ValueError('every block must be a Catalan state of the supplied width')
+    if erodible and any(not is_root_composition(block) for block in blocks):
+        raise ValueError('the erodible proof requires root compositions for every free and repair block')
     all_one, guard_block = (1,)*width, guard+(1,)*(width-len(guard))
     if all_one not in blocks or guard_block not in blocks:
         raise ValueError('alphabet must contain the all-one block and protected guard')
@@ -164,6 +208,12 @@ def block_certificate(automaton, width=4, blocks=None, max_blocks=10000, max_ver
                        'phase_edges_constructed': len(graph)*len(blocks),
                        'guard_verification_sweeps': len(guard_cycle),
                        'canonical_orbit_sweeps': 0, 'width_n_states_enumerated': 0}}
+    if erodible:
+        record.pop('shielded_guard')
+        record.pop('guard_cycle')
+        record.update({'guard_proof': guard_proof, 'erodible_guard': list(guard),
+                       'required_width_parity': 0,
+                       'complete_root_composition_alphabet': len(blocks) == 1 << (width-1)})
     if record['status'] == 'certified':
         prefix = [guard_index]+entry
         repair = len(component)-1
@@ -188,15 +238,27 @@ def verify_block_certificate(record):
         raise ValueError('invalid block alphabet')
     if any(len(b) != width or not is_ballot(b, 0) for b in blocks):
         raise ValueError('non-Catalan block')
-    guard = tuple(record['shielded_guard'])
-    cycle = [tuple(x) for x in record['guard_cycle']]
-    if not guard or len(guard) > width or not cycle or cycle[0] != guard or len(cycle) != len(set(cycle)):
-        raise ValueError('invalid guard cycle')
-    for i, x in enumerate(cycle):
-        if len(x) != len(guard) or not is_ballot(x, 0) or x[-1] != 0 or x[0] >= len(guard):
-            raise ValueError('guard cycle is not a shielded foreign cycle')
-        if sweep(x) != cycle[(i+1) % len(cycle)]:
-            raise ValueError('guard cycle has an incorrect sweep edge')
+    proof = record.get('guard_proof', 'shielded')
+    if proof == 'erodible_even_sector':
+        guard = tuple(record['erodible_guard'])
+        if guard != ERODIBLE_GUARD or width < 6 or width % 2 or record['required_width_parity'] != 0:
+            raise ValueError('incorrect erodible sector guard or width restriction')
+        if any(not is_root_composition(b) for b in blocks):
+            raise ValueError('erodibility is not certified for an arbitrary Catalan repair block')
+        if record['complete_root_composition_alphabet'] != (len(blocks) == 1 << (width-1)):
+            raise ValueError('incorrect root-composition alphabet completeness claim')
+    elif proof == 'shielded':
+        guard = tuple(record['shielded_guard'])
+        cycle = [tuple(x) for x in record['guard_cycle']]
+        if not guard or len(guard) > width or not cycle or cycle[0] != guard or len(cycle) != len(set(cycle)):
+            raise ValueError('invalid guard cycle')
+        for i, x in enumerate(cycle):
+            if len(x) != len(guard) or not is_ballot(x, 0) or x[-1] != 0 or x[0] >= len(guard):
+                raise ValueError('guard cycle is not a shielded foreign cycle')
+            if sweep(x) != cycle[(i+1) % len(cycle)]:
+                raise ValueError('guard cycle has an incorrect sweep edge')
+    else:
+        raise ValueError('unknown foreign-state proof')
     one_index, guard_index = record['all_one_index'], record['guard_index']
     if any(type(i) is not int or not 0 <= i < len(blocks) for i in (one_index, guard_index)):
         raise ValueError('invalid distinguished block indices')
@@ -257,6 +319,8 @@ def certified_count(record, width):
     verification = verify_block_certificate(record)
     if type(width) is not int or width < verification['minimum_width']:
         raise ValueError('width below the certified construction threshold')
+    if 'required_width_parity' in record and width % 2 != record['required_width_parity']:
+        raise ValueError('this certificate does not apply at the supplied width parity')
     whole, remainder = divmod(width, record['block_width'])
     middle = whole-record['fixed_blocks']
     return {'width': width, 'free_blocks': middle, 'tail_ones': remainder,
@@ -290,9 +354,12 @@ def construct_false_positive(record, width, middle):
     repair = path+[record['all_one_index']]*padding
     labels += repair
     physical = tuple(a for label in labels for a in blocks[label])+(1,)*remainder
-    guard = tuple(record['shielded_guard'])
+    guard = tuple(record['erodible_guard'] if record.get('guard_proof') == 'erodible_even_sector'
+                  else record['shielded_guard'])
     assert len(physical) == width and physical[:len(guard)] == guard and is_ballot(physical, 0)
     assert automaton.read(physical) == automaton.read((1,)*width)
+    if record.get('guard_proof') == 'erodible_even_sector':
+        assert width % 2 == 0 and is_root_composition(physical)
     return {'source': physical, 'middle_choices': middle, 'repair': repair,
             'shortest_repair_blocks': len(path), 'all_one_padding_blocks': padding,
             'common_final_state': automaton.read(physical), 'width': width,
