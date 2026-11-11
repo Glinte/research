@@ -5,9 +5,22 @@ prefix is held fixed. These are congruence derivations, NOT trajectories
 of the original full-width sweep. See recursive-invariant-obstruction.md.
 """
 
+from arithmetic_return_family import exchange, tail_power
 from scalar_counter import _advance
 from sixteen_section import is_catalan
 from snaperz import sweep
+
+
+def leading_one_return(state, work=None):
+    """Return (F(y), y_0+1), where A^(y_0+1)(1||y)=1||F(y).
+
+    F=E P, with P the tail sweep. This is the actual first-return map
+    on the leading-one section, not the ordinary lower-width sweep A.
+    """
+    state = tuple(state)
+    if not is_catalan(state):
+        raise ValueError('nonempty Catalan state required')
+    return exchange(tail_power(state, 1, work), work), state[0]+1
 
 
 def context_reduction(state):
