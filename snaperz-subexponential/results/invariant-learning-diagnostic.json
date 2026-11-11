@@ -1,0 +1,1433 @@
+{
+  "status": "post hoc diagnostic; no independent new test set",
+  "source_sha256": "9a6a26d89f902af7d48f09696ab2833fd02cd1569bef84f7d2452450f690ba63",
+  "regenerated_dataset": {
+    "widths": [
+      {
+        "width": 4,
+        "all_Catalan_states_enumerated": 14,
+        "joint_color_states": 6,
+        "joint_color_cycles_by_core": {
+          "0": 1
+        },
+        "erodible_cycles": 1,
+        "erodible_states": 6,
+        "cycle_lengths": [
+          6
+        ]
+      },
+      {
+        "width": 5,
+        "all_Catalan_states_enumerated": 42,
+        "joint_color_states": 13,
+        "joint_color_cycles_by_core": {
+          "0": 1
+        },
+        "erodible_cycles": 1,
+        "erodible_states": 13,
+        "cycle_lengths": [
+          13
+        ]
+      },
+      {
+        "width": 6,
+        "all_Catalan_states_enumerated": 132,
+        "joint_color_states": 34,
+        "joint_color_cycles_by_core": {
+          "0": 2,
+          "6": 1
+        },
+        "erodible_cycles": 2,
+        "erodible_states": 27,
+        "cycle_lengths": [
+          14,
+          13
+        ]
+      },
+      {
+        "width": 7,
+        "all_Catalan_states_enumerated": 429,
+        "joint_color_states": 98,
+        "joint_color_cycles_by_core": {
+          "0": 3,
+          "6": 1,
+          "7": 2
+        },
+        "erodible_cycles": 3,
+        "erodible_states": 69,
+        "cycle_lengths": [
+          28,
+          27,
+          14
+        ]
+      },
+      {
+        "width": 8,
+        "all_Catalan_states_enumerated": 1430,
+        "joint_color_states": 300,
+        "joint_color_cycles_by_core": {
+          "0": 6,
+          "8": 5,
+          "6": 1,
+          "7": 2
+        },
+        "erodible_cycles": 6,
+        "erodible_states": 167,
+        "cycle_lengths": [
+          30,
+          41,
+          53,
+          14,
+          14,
+          15
+        ]
+      },
+      {
+        "width": 9,
+        "all_Catalan_states_enumerated": 4862,
+        "joint_color_states": 957,
+        "joint_color_cycles_by_core": {
+          "0": 11,
+          "8": 5,
+          "9": 10,
+          "6": 1,
+          "7": 2
+        },
+        "erodible_cycles": 11,
+        "erodible_states": 519,
+        "cycle_lengths": [
+          31,
+          31,
+          41,
+          70,
+          56,
+          120,
+          56,
+          14,
+          26,
+          43,
+          31
+        ]
+      },
+      {
+        "width": 10,
+        "all_Catalan_states_enumerated": 16796,
+        "joint_color_states": 3146,
+        "joint_color_cycles_by_core": {
+          "0": 22,
+          "10": 34,
+          "8": 7,
+          "9": 10,
+          "6": 2,
+          "7": 6
+        },
+        "erodible_cycles": 22,
+        "erodible_states": 1483,
+        "cycle_lengths": [
+          32,
+          31,
+          31,
+          32,
+          95,
+          124,
+          84,
+          56,
+          42,
+          269,
+          58,
+          149,
+          67,
+          94,
+          56,
+          28,
+          14,
+          27,
+          14,
+          44,
+          73,
+          63
+        ]
+      },
+      {
+        "width": 11,
+        "all_Catalan_states_enumerated": 58786,
+        "joint_color_states": 10582,
+        "joint_color_cycles_by_core": {
+          "0": 44,
+          "10": 34,
+          "11": 80,
+          "8": 9,
+          "9": 14,
+          "6": 3,
+          "7": 10
+        },
+        "erodible_cycles": 44,
+        "erodible_states": 4748,
+        "cycle_lengths": [
+          64,
+          63,
+          32,
+          63,
+          63,
+          33,
+          95,
+          97,
+          96,
+          334,
+          168,
+          56,
+          31,
+          279,
+          68,
+          85,
+          229,
+          84,
+          260,
+          209,
+          138,
+          188,
+          229,
+          55,
+          244,
+          242,
+          149,
+          85,
+          127,
+          58,
+          110,
+          78,
+          27,
+          40,
+          28,
+          59,
+          44,
+          87,
+          73,
+          119,
+          31,
+          31,
+          32,
+          65
+        ]
+      },
+      {
+        "width": 12,
+        "all_Catalan_states_enumerated": 208012,
+        "joint_color_states": 36244,
+        "joint_color_cycles_by_core": {
+          "0": 96,
+          "12": 217,
+          "10": 54,
+          "11": 80,
+          "8": 18,
+          "9": 18,
+          "6": 11,
+          "7": 10
+        },
+        "erodible_cycles": 96,
+        "erodible_states": 15182,
+        "cycle_lengths": [
+          34,
+          127,
+          64,
+          64,
+          95,
+          32,
+          126,
+          127,
+          31,
+          66,
+          32,
+          33,
+          199,
+          28,
+          276,
+          67,
+          492,
+          412,
+          201,
+          304,
+          794,
+          343,
+          273,
+          254,
+          42,
+          369,
+          143,
+          32,
+          86,
+          86,
+          206,
+          251,
+          68,
+          191,
+          84,
+          112,
+          86,
+          126,
+          332,
+          268,
+          422,
+          622,
+          114,
+          138,
+          188,
+          252,
+          238,
+          106,
+          289,
+          183,
+          67,
+          228,
+          266,
+          281,
+          362,
+          216,
+          96,
+          100,
+          40,
+          122,
+          150,
+          112,
+          168,
+          85,
+          416,
+          249,
+          236,
+          58,
+          14,
+          28,
+          56,
+          28,
+          96,
+          112,
+          56,
+          55,
+          40,
+          28,
+          151,
+          206,
+          86,
+          104,
+          44,
+          72,
+          191,
+          59,
+          60,
+          61,
+          122,
+          90,
+          190,
+          96,
+          97,
+          65,
+          113,
+          102
+        ]
+      },
+      {
+        "width": 13,
+        "all_Catalan_states_enumerated": 742900,
+        "joint_color_states": 125970,
+        "joint_color_cycles_by_core": {
+          "0": 191,
+          "13": 535,
+          "12": 217,
+          "10": 62,
+          "11": 118,
+          "8": 29,
+          "9": 38,
+          "6": 26,
+          "7": 18
+        },
+        "erodible_cycles": 191,
+        "erodible_states": 48847,
+        "cycle_lengths": [
+          129,
+          65,
+          193,
+          98,
+          66,
+          32,
+          64,
+          285,
+          159,
+          64,
+          128,
+          318,
+          258,
+          193,
+          63,
+          64,
+          31,
+          65,
+          33,
+          33,
+          168,
+          255,
+          28,
+          451,
+          706,
+          192,
+          474,
+          468,
+          227,
+          1025,
+          215,
+          232,
+          153,
+          387,
+          638,
+          426,
+          55,
+          56,
+          461,
+          295,
+          240,
+          916,
+          276,
+          371,
+          416,
+          535,
+          662,
+          198,
+          239,
+          942,
+          171,
+          491,
+          88,
+          484,
+          470,
+          622,
+          86,
+          316,
+          144,
+          32,
+          33,
+          763,
+          583,
+          146,
+          86,
+          114,
+          332,
+          172,
+          258,
+          87,
+          336,
+          206,
+          262,
+          389,
+          252,
+          229,
+          663,
+          673,
+          271,
+          379,
+          201,
+          113,
+          371,
+          295,
+          736,
+          763,
+          308,
+          267,
+          103,
+          811,
+          355,
+          292,
+          243,
+          719,
+          255,
+          433,
+          310,
+          764,
+          587,
+          702,
+          260,
+          247,
+          279,
+          675,
+          224,
+          300,
+          131,
+          113,
+          60,
+          289,
+          312,
+          67,
+          296,
+          523,
+          281,
+          164,
+          475,
+          274,
+          95,
+          221,
+          193,
+          100,
+          120,
+          294,
+          225,
+          327,
+          657,
+          278,
+          150,
+          167,
+          112,
+          67,
+          67,
+          251,
+          169,
+          170,
+          463,
+          193,
+          249,
+          199,
+          142,
+          200,
+          58,
+          148,
+          232,
+          98,
+          14,
+          233,
+          56,
+          211,
+          69,
+          66,
+          55,
+          137,
+          231,
+          28,
+          28,
+          58,
+          29,
+          152,
+          528,
+          284,
+          217,
+          230,
+          102,
+          91,
+          158,
+          436,
+          176,
+          89,
+          146,
+          119,
+          135,
+          60,
+          61,
+          211,
+          63,
+          126,
+          126,
+          130,
+          126,
+          31,
+          222,
+          193,
+          94,
+          258,
+          67,
+          132,
+          97,
+          113,
+          230
+        ]
+      }
+    ],
+    "state_digest": "d2104acaecb7151385b9852d95f1ea562c8c6b30cbe4176a30fd492a03038306",
+    "generation_work": {
+      "cycle_forward_sweeps": 177350,
+      "cycle_forward_gates": 2055042,
+      "independent_inverse_sweeps": 71061,
+      "independent_inverse_gates": 819933,
+      "Catalan_states_enumerated": 1033403
+    },
+    "erasure_membership_work": {
+      "stored_states": 73948,
+      "literal_sweeps": 73947,
+      "literal_gate_evaluations": 849811
+    }
+  },
+  "rows": [
+    {
+      "width": 6,
+      "states": 27,
+      "cycles": 2,
+      "neural": {
+        "mean": -0.10679904322375311,
+        "within": 0.20202440437737001,
+        "between": 0.7395969646397231,
+        "total": 0.9416213690170931,
+        "within_fraction": 0.21454951111427326,
+        "maximum_cycle_range": 1.930824488401413
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.5082417582417582,
+          "within": 0.17294106991909197,
+          "between": 0.0769910035019925,
+          "total": 0.24993207342108448,
+          "within_fraction": 0.6919522874830139,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.2857142857142857,
+          "within": 0.12244897959183673,
+          "between": 0.08163265306122448,
+          "total": 0.20408163265306123,
+          "within_fraction": 0.6,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 10,
+      "simplified_rule_changed_edges": 2,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 15,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 27
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 12,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 27
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 11,
+          "components": 1,
+          "projected_self_loops": 8,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 27
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 19,
+          "components": 1,
+          "projected_self_loops": 4,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 27
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 27,
+          "components": 2,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 27
+        }
+      ]
+    },
+    {
+      "width": 7,
+      "states": 69,
+      "cycles": 3,
+      "neural": {
+        "mean": 0.14189060610871781,
+        "within": 0.46088164401846826,
+        "between": 0.49973786264368414,
+        "total": 0.9606195066621523,
+        "within_fraction": 0.47977543743608286,
+        "maximum_cycle_range": 2.7919169664382935
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.6472663139329806,
+          "within": 0.186575590455661,
+          "between": 0.041737042324931806,
+          "total": 0.2283126327805928,
+          "within_fraction": 0.8171934604904632,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.4779541446208113,
+          "within": 0.18152254042906604,
+          "between": 0.06799143983153388,
+          "total": 0.24951398026059993,
+          "within_fraction": 0.7275044878827167,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 29,
+      "simplified_rule_changed_edges": 12,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 43,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 69
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 23,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 69
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 14,
+          "components": 1,
+          "projected_self_loops": 18,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 69
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 29,
+          "components": 1,
+          "projected_self_loops": 12,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 69
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 49,
+          "components": 1,
+          "projected_self_loops": 6,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 69
+        },
+        {
+          "retained_cells": 6,
+          "suffix_values": 69,
+          "components": 3,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 69
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "states": 167,
+      "cycles": 6,
+      "neural": {
+        "mean": -0.03663986285047418,
+        "within": 0.32597439305935794,
+        "between": 0.6272373595402074,
+        "total": 0.9532117525995654,
+        "within_fraction": 0.3419747943417316,
+        "maximum_cycle_range": 3.449831008911133
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.5904593897690998,
+          "within": 0.15180841528674952,
+          "between": 0.0900086835158526,
+          "total": 0.2418170988026021,
+          "within_fraction": 0.6277819725670944,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.4356028897216196,
+          "within": 0.1421605886552443,
+          "between": 0.10369242353254982,
+          "total": 0.24585301218779412,
+          "within_fraction": 0.5782340732382621,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 76,
+      "simplified_rule_changed_edges": 24,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 113,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 167
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 62,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 167
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 14,
+          "components": 1,
+          "projected_self_loops": 30,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 167
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 38,
+          "components": 1,
+          "projected_self_loops": 24,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 167
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 74,
+          "components": 1,
+          "projected_self_loops": 16,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 167
+        },
+        {
+          "retained_cells": 6,
+          "suffix_values": 122,
+          "components": 1,
+          "projected_self_loops": 8,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 167
+        },
+        {
+          "retained_cells": 7,
+          "suffix_values": 167,
+          "components": 6,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 167
+        }
+      ]
+    },
+    {
+      "width": 9,
+      "states": 519,
+      "cycles": 11,
+      "neural": {
+        "mean": 0.04668252777392368,
+        "within": 0.7784050768066877,
+        "between": 0.3314981744770929,
+        "total": 1.1099032512837805,
+        "within_fraction": 0.7013269633243598,
+        "maximum_cycle_range": 3.888043999671936
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.6423587730647728,
+          "within": 0.1912442051985054,
+          "between": 0.03848977453298708,
+          "total": 0.22973397973149248,
+          "within_fraction": 0.8324593750651385,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.5182556503261679,
+          "within": 0.19311357894448308,
+          "between": 0.0565531522866856,
+          "total": 0.24966673123116867,
+          "within_fraction": 0.7734854299256936,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 289,
+      "simplified_rule_changed_edges": 58,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 381,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 519
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 230,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 519
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 14,
+          "components": 1,
+          "projected_self_loops": 101,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 519
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 42,
+          "components": 1,
+          "projected_self_loops": 45,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 519
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 120,
+          "components": 1,
+          "projected_self_loops": 36,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 519
+        },
+        {
+          "retained_cells": 6,
+          "suffix_values": 231,
+          "components": 1,
+          "projected_self_loops": 24,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 519
+        },
+        {
+          "retained_cells": 7,
+          "suffix_values": 379,
+          "components": 1,
+          "projected_self_loops": 12,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 519
+        },
+        {
+          "retained_cells": 8,
+          "suffix_values": 519,
+          "components": 11,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 519
+        }
+      ]
+    },
+    {
+      "width": 10,
+      "states": 1483,
+      "cycles": 22,
+      "neural": {
+        "mean": -0.0514027093779253,
+        "within": 0.6766600616052186,
+        "between": 0.33770488872636917,
+        "total": 1.0143649503315877,
+        "within_fraction": 0.667077526075821,
+        "maximum_cycle_range": 4.184646129608154
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.6090779053067904,
+          "within": 0.19098705868352084,
+          "between": 0.047114951890362036,
+          "total": 0.23810201057388286,
+          "within_fraction": 0.8021228305598777,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.46406146069351467,
+          "within": 0.1822485877101948,
+          "between": 0.0664598336823214,
+          "total": 0.2487084213925162,
+          "within_fraction": 0.7327801233660952,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 822,
+      "simplified_rule_changed_edges": 164,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 1149,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 744,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 14,
+          "components": 1,
+          "projected_self_loops": 406,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 42,
+          "components": 1,
+          "projected_self_loops": 154,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 132,
+          "components": 1,
+          "projected_self_loops": 60,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 6,
+          "suffix_values": 371,
+          "components": 1,
+          "projected_self_loops": 48,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 7,
+          "suffix_values": 686,
+          "components": 1,
+          "projected_self_loops": 32,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 8,
+          "suffix_values": 1103,
+          "components": 1,
+          "projected_self_loops": 16,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 1483
+        },
+        {
+          "retained_cells": 9,
+          "suffix_values": 1483,
+          "components": 22,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 1483
+        }
+      ]
+    },
+    {
+      "width": 11,
+      "states": 4748,
+      "cycles": 44,
+      "neural": {
+        "mean": 0.0002279306984996318,
+        "within": 0.5486524595318261,
+        "between": 0.5401396293584254,
+        "total": 1.0887920888902514,
+        "within_fraction": 0.5039093001594444,
+        "maximum_cycle_range": 4.150639533996582
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.6420751476348536,
+          "within": 0.1547069571187544,
+          "between": 0.07510769530578011,
+          "total": 0.22981465242453453,
+          "within_fraction": 0.6731814333272608,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.5180778363265607,
+          "within": 0.14712457857154695,
+          "between": 0.1025486132622031,
+          "total": 0.24967319183375006,
+          "within_fraction": 0.5892686254818772,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 2792,
+      "simplified_rule_changed_edges": 382,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 3710,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 2623,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 14,
+          "components": 1,
+          "projected_self_loops": 1479,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 42,
+          "components": 1,
+          "projected_self_loops": 734,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 132,
+          "components": 1,
+          "projected_self_loops": 253,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 6,
+          "suffix_values": 429,
+          "components": 1,
+          "projected_self_loops": 90,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 7,
+          "suffix_values": 1213,
+          "components": 1,
+          "projected_self_loops": 72,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 8,
+          "suffix_values": 2218,
+          "components": 1,
+          "projected_self_loops": 48,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 9,
+          "suffix_values": 3548,
+          "components": 1,
+          "projected_self_loops": 24,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 4748
+        },
+        {
+          "retained_cells": 10,
+          "suffix_values": 4748,
+          "components": 44,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 4748
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "states": 15182,
+      "cycles": 96,
+      "neural": {
+        "mean": -0.059615154587285064,
+        "within": 0.5637631971474982,
+        "between": 0.5448201129266009,
+        "total": 1.1085833100740992,
+        "within_fraction": 0.5085438252807681,
+        "maximum_cycle_range": 4.167172193527222
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.63496059651219,
+          "within": 0.14532322219619806,
+          "between": 0.08646241519287579,
+          "total": 0.23178563738907385,
+          "within_fraction": 0.6269725071543559,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.5239417687823532,
+          "within": 0.14561079017897877,
+          "between": 0.10381600152859356,
+          "total": 0.24942679170757232,
+          "within_fraction": 0.5837816747035446,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 9044,
+      "simplified_rule_changed_edges": 1128,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 12216,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 8903,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 14,
+          "components": 1,
+          "projected_self_loops": 5921,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 42,
+          "components": 1,
+          "projected_self_loops": 3174,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 132,
+          "components": 1,
+          "projected_self_loops": 1386,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 6,
+          "suffix_values": 429,
+          "components": 1,
+          "projected_self_loops": 417,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 7,
+          "suffix_values": 1430,
+          "components": 1,
+          "projected_self_loops": 143,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 8,
+          "suffix_values": 4066,
+          "components": 1,
+          "projected_self_loops": 114,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 9,
+          "suffix_values": 7257,
+          "components": 1,
+          "projected_self_loops": 76,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 10,
+          "suffix_values": 11463,
+          "components": 1,
+          "projected_self_loops": 38,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 15182
+        },
+        {
+          "retained_cells": 11,
+          "suffix_values": 15182,
+          "components": 96,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 15182
+        }
+      ]
+    },
+    {
+      "width": 13,
+      "states": 48847,
+      "cycles": 191,
+      "neural": {
+        "mean": -0.007336545783844825,
+        "within": 0.6240996368211409,
+        "between": 0.4480941812444834,
+        "total": 1.0721938180656243,
+        "within_fraction": 0.5820772572137163,
+        "maximum_cycle_range": 4.236398458480835
+      },
+      "threshold_test": {
+        "cycle_interval_components": 1,
+        "separating_gaps": [],
+        "nonconstant_exact_threshold_exists_on_computed_values": false
+      },
+      "post_hoc_baselines": {
+        "terminal_zero": {
+          "mean": 0.6600370634703603,
+          "within": 0.15481146220353295,
+          "between": 0.06957667611225092,
+          "total": 0.22438813831578386,
+          "within_fraction": 0.6899271207717099,
+          "maximum_cycle_range": 1.0
+        },
+        "terminal_zero_with_penultimate_at_most_one": {
+          "mean": 0.5483613960897916,
+          "within": 0.1533199748836206,
+          "between": 0.09434120048462571,
+          "total": 0.2476611753682463,
+          "within_fraction": 0.6190714982098013,
+          "maximum_cycle_range": 1.0
+        }
+      },
+      "simplified_rule_one_states": 29194,
+      "simplified_rule_changed_edges": 3254,
+      "suffix_graphs": [
+        {
+          "retained_cells": 1,
+          "suffix_values": 2,
+          "components": 1,
+          "projected_self_loops": 39351,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 2,
+          "suffix_values": 5,
+          "components": 1,
+          "projected_self_loops": 29424,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 3,
+          "suffix_values": 14,
+          "components": 1,
+          "projected_self_loops": 19692,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 4,
+          "suffix_values": 42,
+          "components": 1,
+          "projected_self_loops": 12330,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 5,
+          "suffix_values": 132,
+          "components": 1,
+          "projected_self_loops": 6193,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 6,
+          "suffix_values": 429,
+          "components": 1,
+          "projected_self_loops": 2455,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 7,
+          "suffix_values": 1430,
+          "components": 1,
+          "projected_self_loops": 633,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 8,
+          "suffix_values": 4857,
+          "components": 1,
+          "projected_self_loops": 211,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 9,
+          "suffix_values": 13652,
+          "components": 1,
+          "projected_self_loops": 168,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 10,
+          "suffix_values": 23879,
+          "components": 1,
+          "projected_self_loops": 112,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 11,
+          "suffix_values": 37297,
+          "components": 1,
+          "projected_self_loops": 56,
+          "constant_autonomous_factor_certified": true,
+          "edge_union_attempts": 48847
+        },
+        {
+          "retained_cells": 12,
+          "suffix_values": 48847,
+          "components": 191,
+          "projected_self_loops": 0,
+          "constant_autonomous_factor_certified": false,
+          "edge_union_attempts": 48847
+        }
+      ]
+    }
+  ],
+  "diagnostic_work": {
+    "checkpoint_state_evaluations": 73307,
+    "reconstructed_tree_fit_rows": 2265,
+    "pointwise_tree_simplification_checks": 71042,
+    "suffix_graph_edge_checks": 819863,
+    "scope": "regenerated data work is separate; original tree reconstructed with unchanged parameters, not a new candidate search"
+  },
+  "limitations": [
+    "finite threshold test uses the saved floating-point evaluations, not a real-arithmetic neural certificate",
+    "connected restricted-domain suffix graphs are finite evidence, not an all-width erodible theorem",
+    "baseline choices followed inspection of the fitted tree; they are not prespecified competitors",
+    "no larger neural model or new training run was selected from this diagnostic"
+  ]
+}

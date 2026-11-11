@@ -13,7 +13,36 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Next: implicit composition or a new invariant language
+## Next: conditional clock rules with the full ordered state
+
+The [invariant pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
+has now executed the proposed multi-trajectory experiment. It fixes
+erodibility and both known colors, uses complete cycles, and penalizes
+full-cycle variation rather than adjacent-step disagreement. Three
+frozen GRU fits yield no conserved quantity: the selected score has
+within-cycle fractions 0.509 and 0.582 on widths 12 and 13, and its
+distilled Boolean rule changes on 1128 and 3254 edges. The training
+objective is also far from solved, so this is not a capacity lower bound.
+Do not scale the same predictor without a concrete new rule language.
+
+The learned rule mostly uses terminal cells. A separate exact
+[suffix-factor theorem](suffix-factor-obstruction.md) rules out every
+nonconstant autonomous factor of the last n-2 occupancies on all C_n,
+with arbitrary nonlinear encoding and update. Explicit same-output
+completions remove one observed coordinate at a time. The final n-1
+occupancies are lossless, so this is a sharp information threshold.
+On the canonical cycle, the consecutive suffix alias R_n, A R_n already
+forces constancy. The full-domain induction does not preserve erodibility;
+the all-width erodible joint-color extension remains unproved despite
+connected projected graphs through width thirteen. This theorem does
+not rule out the full-input neural model, conditional updates, histories,
+or direct clock prediction.
+
+The next useful candidate must include a proved arithmetic advance or
+dimension reduction and compute an exact endpoint/clock on the saved
+expensive jobs. Invariant discovery remains possible with other forms,
+but this experiment supplies no positive formula to promote into a
+counter. The 293552-step wait remains the immediate unresolved target.
 
 The [bit-layout and tensor-interface theorem](bit-layout-rank.md) now
 closes arbitrary input/output bit-order escapes for universal exact
@@ -51,16 +80,16 @@ digest-identified exhaustive marker-cut audit. Large matrix sizes are
 proved, not enumerated. No shortcut for the saved long scalar wait was
 obtained; its exact arithmetic computation remains the primary gap.
 
-The [next learning specification](return-learning.md#next-target-invariants-that-support-conditional-arithmetic-coordinates)
+The [learning specification](return-learning.md#next-target-invariants-that-support-conditional-arithmetic-coordinates)
 puts the user's two suggestions together: learn candidate conserved
 information from several trajectories, then seek conditional arithmetic
 coordinates with a cheap jump law. Canonical-only invariant training is
 uninformative about orbit separation, and one common nonzero abelian phase
 increment on all C_n is already impossible by the coprime-cycle lemma.
 Neither a supplied period nor an orbit-enumerated phase map qualifies as
-a constructor. Prioritize a distilled rule with an exact endpoint and
-clock on the saved expensive jobs; the new experiment is specified, not
-executed, and no positive transformed update has yet been found.
+a constructor. The bounded invariant fit above has now been executed;
+it found no positive transformed update. Retain exact endpoint/clock
+obligations for any next proposal on the saved expensive jobs.
 
 The [histogram theorem](histogram-obstruction.md) rules out a broad
 unordered embedding even on the canonical cycle: any exact autonomous

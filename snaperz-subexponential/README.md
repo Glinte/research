@@ -3,7 +3,20 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [bit-layout and tensor-interface theorem](bit-layout-rank.md)
+The latest [invariant-learning pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
+trains on complete erodible cycles with both known colors fixed. Its
+learned score still varies substantially within held-out cycles, and
+the extracted rule has exact counterexamples. No new conserved quantity
+or long-wait shortcut emerged. A separate
+[suffix-factor theorem](suffix-factor-obstruction.md) proves that every
+exact autonomous representation based only on the final n-2 occupancies
+is constant on all Catalan states, regardless of nonlinearity or model
+size. The canonical-only conclusion holds too; the all-width erodible
+joint-color restriction is not established. Keeping the final n-1 cells
+is lossless. Conditional updates, additional head information, histories,
+and direct scalar counting remain open.
+
+The preceding [bit-layout and tensor-interface theorem](bit-layout-rank.md)
 rules out subexponential universal exact power and first-event tables in
 every ordering and every binary tree of individual positional-binary input
 and output bits. It also forces an exponential dense intermediate in

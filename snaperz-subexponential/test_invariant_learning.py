@@ -73,6 +73,22 @@ class InvariantLearningTests(unittest.TestCase):
         torch.testing.assert_close(together, separately, atol=1e-6, rtol=1e-6)
         torch.testing.assert_close(together, reverse, atol=1e-6, rtol=1e-6)
 
+    def test_threshold_diagnostic_and_small_symbolic_counterexample(self):
+        from invariant_learning_diagnostic import simplified_rule, threshold_components
+        self.assertEqual(threshold_components([0, 2, 1, 3], [2, 2])['cycle_interval_components'], 1)
+        separated = threshold_components([0, 1, 2, 3], [2, 2])
+        self.assertEqual(separated['separating_gaps'], [[1., 2.]])
+        from snaperz import sweep
+        from eroding_prefix import ErasureClassifier
+        from template_synthesis import prefix_color
+        from cubic_boolean_invariants import second_color
+        x = (2, 0, 2, 0, 2, 0)
+        self.assertEqual(sweep(x), (1, 3, 0, 0, 1, 1))
+        self.assertEqual(ErasureClassifier().classify(x)[0], 0)
+        self.assertEqual((prefix_color(x[:3]), second_color(x)), (0, 0))
+        self.assertTrue(simplified_rule(x))
+        self.assertFalse(simplified_rule(sweep(x)))
+
 
 if __name__ == '__main__':
     unittest.main()

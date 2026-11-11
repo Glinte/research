@@ -292,7 +292,8 @@ return rule or subexponential counter has been obtained here.
 
 ## Next target: invariants that support conditional arithmetic coordinates
 
-**Proposed, not trained or proved.** Prioritize an embedding with cheap
+**Invariant pilot executed below; no new invariant or jump law found.**
+Prioritize an embedding with cheap
 long-time composition; use invariant discovery to identify useful branches
 of that embedding. The recent [bit-layout obstruction](bit-layout-rank.md)
 rules out universal explicit operator tables in every ordinary bit order,
@@ -352,7 +353,129 @@ transformation with measured saved work. A better classifier score, a
 visually clustered embedding, or a larger model alone would not supply
 that mechanism. These experiments and proof obligations do not use ETH.
 
-Reproduce the pilot with Python 3.14.8, CPU PyTorch 2.9.1, NumPy 2.5.4,
+## Invariant pilot: complete cycles reject the learned conserved score
+
+The [pilot](invariant_learning.py) and its protocol were frozen in commit
+`63f4068` before fitting. This changes the learning objective from return
+classification to conserved-quantity discovery. Every input is erodible
+with chi=eta=0. Width and known invariant classes therefore cannot supply
+the sought distinction between cycles of the same width. Complete cycles,
+including transitions back to their starts, are used throughout.
+
+| Split | Widths | Complete cycles | States |
+| --- | --- | ---: | ---: |
+| Training | 6--10 | 44 | 2,265 |
+| Validation | 11 | 44 | 4,748 |
+| Test | 12--13 | 287 | 64,029 |
+
+These widths are held out from this fit, not from earlier mathematical
+research. Dataset construction enumerates 1,033,403 Catalan states through
+width thirteen, then selects the stated domain using the exact erasure
+classifier. It charges 177,350 cycle sweeps / 2,055,042 gates, 73,947
+erasure-membership sweeps / 849,811 gates, and 71,061 independent inverse
+edge checks / 819,933 gates. The extra width-four/five cycles are dataset
+controls, not training examples. No cheap membership constructor is claimed.
+
+Three bidirectional GRUs have 2,433 parameters each and train for 300
+full-batch epochs with equal weight per width, then per cycle, then per
+state in that cycle. The loss discourages within-cycle variation and
+collapsed outputs. Specifically, W is the mean within-cycle variance,
+B is the variance of cycle means, and V=W+B. The score W/V is zero for
+a nonconstant exact invariant; a constant output is rejected rather
+than credited with zero error. Computing variation over whole cycles
+also rejects slowly changing phase signals that fool an adjacent-step
+consistency loss. Six focused tests include those two controls.
+
+Validation selects seed two, epoch 200. Its training W/V ranges from
+0.215 to 0.701 across widths, so this bounded fit has not even solved
+the training invariant problem. Its new-width scores are:
+
+| Width | Neural W/V | Distilled rule changed edges | Cycles with changing rule |
+| --- | ---: | ---: | ---: |
+| 12 | 0.50854 | 1,128 / 15,182 | 90 / 96 |
+| 13 | 0.58208 | 3,254 / 48,847 | 182 / 191 |
+
+Thus substantial variation remains inside individual cycles. This is a
+negative result for the frozen fit, not an architectural or mathematical
+impossibility theorem. The loss, every checkpoint score, selected weights,
+dataset digest, and principal operation counts are saved in
+[the result](results/invariant-learning.json). The 900 optimizer steps
+process 2,038,500 training states and 4,273,200 checkpoint-validation
+states, with validation counted separately from backpropagation.
+
+### The extracted rule and its exact counterexample
+
+A depth-four tree fitted to the training scalar's median split agrees
+with 93.95% of those neural labels. That agreement is not invariant
+accuracy. The rule is mostly about the right boundary. Its zero-terminal
+branch simplifies to
+
+    x[-1]=0:  predict 1 iff x[-2]<=1
+              or (x[-4]>=2 and number_of_ones<=1).
+
+On a terminal one, its other branch tests at least six balanced contacts,
+the seventh cell from the right being zero (or absent at width six), and
+maximum occupancy at most two. This complete simplified rule is compared
+pointwise with the reconstructed original tree on all 71,042 fit/audit
+states, not just by aggregate accuracy. It already fails at width six:
+
+    202020 -> 130011,       predicted bits 1 -> 0.
+
+Both states are erodible and have both known root colors zero. The exact
+transition is a counterexample to conservation, independent of rounding
+in the neural weights. No learned clock is installed in the counter.
+
+The [post hoc diagnostic](results/invariant-learning-diagnostic.json)
+also checks all possible scalar thresholds on the saved finite neural
+evaluations. The intervals between each cycle's minimum and maximum
+overlap into one component at every width 6--13. Consequently no threshold
+of these computed scores gives a nonconstant exact invariant on any of
+those domains. This is a finite floating-point diagnostic, not a proof
+about the real-arithmetic network at every input.
+
+Two suffix baselines chosen after inspecting the tree have test W/V
+0.627/0.690 for terminal-zero, and 0.584/0.619 for terminal-zero with
+penultimate occupancy at most one. The neural score improves on those
+post hoc controls but does not become conserved. They do not fully
+explain its signal and are not prespecified competitors. No model was
+retuned after these observations; the test widths are now development
+data for any follow-up.
+
+### An exact consequence for suffix-based embeddings
+
+The terminal-cell diagnosis motivated a separate
+[suffix-factor theorem](suffix-factor-obstruction.md): on all C_n, every
+exact autonomous factor determined by the final n-2 occupancies is
+constant, with arbitrary nonlinear encoder and update. Its proof uses
+explicit Catalan completion pairs and induction, not ML evidence. On
+the canonical cycle the same conclusion follows from the consecutive
+states R_n and A R_n sharing that suffix. The full-domain argument does
+not establish the all-width erodible-only conclusion.
+
+As a finite additional check, the diagnostic builds projected graphs of
+the erodible joint-color cycles. At each width 6--13, every suffix length
+through n-2 gives a connected graph with a self-loop, hence only a constant
+autonomous factor on that finite domain. Retaining n-1 cells is lossless
+and preserves all physical cycle components. These finite observations
+are not substituted for an all-width restricted-domain proof.
+
+The next construction must still supply a cheap conditional arithmetic
+update or exact clock rule. The pilot found no extra conserved quantity,
+no long-wait shortcut, and no reason to scale this same model before
+introducing a concrete new representation or rule primitive.
+
+```sh
+python -m unittest test_invariant_learning test_suffix_factor_obstruction
+python invariant_learning.py results/invariant-learning.json
+python invariant_learning_diagnostic.py results/invariant-learning-diagnostic.json
+```
+
+These commands need the same NumPy, scikit-learn and CPU PyTorch versions
+listed below. The diagnostic regenerates and charges its small-domain
+dataset separately, reloads the saved selected checkpoint, and reconstructs
+the original tree with unchanged settings; it performs no new neural fit.
+
+Reproduce the earlier sequence pilot with Python 3.14.8, CPU PyTorch 2.9.1, NumPy 2.5.4,
 and scikit-learn 1.8.0:
 
 ```sh
