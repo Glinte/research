@@ -110,6 +110,20 @@ division-based jump. Its endpoint, clock and readout are all included.
 The runtime stops at the first actual section visit; it does not infer
 a first return merely from a symbolic return identity.
 
+For a concrete unbounded example, take q>=1 and the physical section
+state (1,10,0,4q+7,3,4), of mass M=4q+25. Its first head-one excursion
+costs eleven sweeps, contributes one terminal-one visit, and reaches
+Y(4q+6,8,6). The first S return is therefore
+
+    (1,10,0,4q+7,3,4) -> (1,1,4q+10,1,10,2),
+    elapsed = 4q^2+35q+20,
+    visits = 4q+2,
+    head-one returns = 6q+3.
+
+The implementation uses one explicit head-one excursion and one
+arithmetic jump for this whole quadratic-time passage. These are first
+return gaps, not a claim about the primitive period of this family.
+
 ## 3. A finite union of integer intervals
 
 Fix the mass M. A tail in S has at most two coordinates greater than five.
@@ -187,7 +201,34 @@ shells; replay 252 arithmetic-region passages; exercise all four residues
 with 1001-bit-scale parameters; test all certificate boxes at large mass;
 and compare the exact counter on complete small six-cell cycles.
 
+The [full-cycle audit](six_return_audit.py), saved in
+[results/six-cell-arithmetic-section.json](results/six-cell-arithmetic-section.json),
+enumerates all 1947792 six-cell states at masses 0..30, covering 53116
+cycles. It compares every cycle's primitive period and terminal count
+with the new counter, and checks 232841 first passages at head-one
+states outside the smaller pieces. Endpoints, elapsed times, head-one
+return counts and terminal-one counts all agree. Another 45415 head-one
+states belong to the separately solved smaller pieces.
+
+The reference uses 1947792 ordinary sweeps and 9738960 local gates.
+Pointwise return checks use at most nine explicit T steps and one jump
+on these shells; the universal theorem allows thirteen. At mass 30 the
+longest ordinary period is 2261 and the largest number of section returns
+used by the counter is 315. These are finite audit values, not asymptotic
+formulas.
+
+All 741 certificate boxes also have large binary controls, reaching
+2004-bit entrance clocks with at most twelve explicit T steps. Four
+additional actual S inputs test all residues of a long arithmetic passage:
+their masses have 1002 bits and their first-return clocks have 2000 bits.
+Independent seven-return decompositions check the endpoint, clock and
+readout identities using 796 gates. Neither the skipped return sequence
+nor its physical time interval is enumerated. Construction/query work is
+recorded separately from reference replay. All eleven source hashes
+verify, and all 26 related tests pass.
+
 ```sh
 python six_return_certificate.py
 python -m unittest test_six_cell_returns -q
+python six_return_audit.py
 ```

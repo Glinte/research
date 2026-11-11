@@ -317,6 +317,16 @@ clock and observation weights. The pointwise return and universal proof
 are implemented; the whole interval compiler and affine-weight orbit
 counter are not yet implemented or claimed as a fast complete solver.
 
+The [audit](results/six-cell-arithmetic-section.json) checks every period
+and terminal count on 53116 complete cycles (1947792 states, masses
+0..30), plus all 232841 nontrivial head-one first passages. Reference
+work is 1947792 sweeps and 9738960 gates. Large controls cover all 741
+symbolic boxes and four first returns with 2000-bit elapsed clocks;
+independent seven-return decompositions use 796 gates. All 26 related
+tests and eleven source hashes pass. The audit selects cycle sources
+by one ordered composition pass, avoiding repeated whole-set minimum
+scans while preserving the same representatives and coverage.
+
 The next concrete step is the affine-weight extension of interval orbit
 counting and an actual compiler, paying for both. This is a different
 input representation from the previously excluded full-domain orders.

@@ -113,6 +113,10 @@ one free integer at fixed mass, plus smaller systems and short cycles.
 Its counter uses O(M polylog(M)) work; a residue-refined interval map with
 affine weights is the next route to faster orbit counting. This does not
 yet yield a polynomial-in-log(M) counter or a growing-width result.
+Its [audit](results/six-cell-arithmetic-section.json) covers 1947792 states,
+53116 cycles and 232841 first passages, plus 741 binary box controls and
+four section returns with 2000-bit clocks. All 26 related tests and eleven
+source hashes pass.
 
 The [complete five-cell classification](five-cell-dynamics.md) extends
 the arbitrary-binary-mass solver to every state of width at most five.
