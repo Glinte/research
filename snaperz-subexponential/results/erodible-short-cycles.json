@@ -1,0 +1,356 @@
+{
+  "description": "Complete erodible fixed-period counting polynomials, including the empty state",
+  "max_period": 14,
+  "profiles": [
+    {
+      "period_divisor": 1,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 2,
+        "temporal_transitions": 3,
+        "reverse_predecessor_checks": 1,
+        "forward_transition_checks": 3,
+        "coefficient_updates": 1
+      },
+      "reverse_configurations": 2,
+      "maximum_reverse_height": 0,
+      "successful_configurations": 2,
+      "successful_edges": 1,
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ]
+    },
+    {
+      "period_divisor": 2,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 6,
+        "temporal_transitions": 9,
+        "reverse_predecessor_checks": 5,
+        "forward_transition_checks": 9,
+        "coefficient_updates": 5
+      },
+      "reverse_configurations": 6,
+      "maximum_reverse_height": 1,
+      "successful_configurations": 6,
+      "successful_edges": 5,
+      "status": "finite_polynomial",
+      "maximum_width": 2,
+      "coefficients": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "period_divisor": 3,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 14,
+        "temporal_transitions": 21,
+        "reverse_predecessor_checks": 12,
+        "forward_transition_checks": 9,
+        "coefficient_updates": 1
+      },
+      "reverse_configurations": 10,
+      "maximum_reverse_height": 1,
+      "successful_configurations": 2,
+      "successful_edges": 1,
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ]
+    },
+    {
+      "period_divisor": 4,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 30,
+        "temporal_transitions": 41,
+        "reverse_predecessor_checks": 27,
+        "forward_transition_checks": 21,
+        "coefficient_updates": 5
+      },
+      "reverse_configurations": 22,
+      "maximum_reverse_height": 2,
+      "successful_configurations": 6,
+      "successful_edges": 5,
+      "status": "finite_polynomial",
+      "maximum_width": 2,
+      "coefficients": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "period_divisor": 5,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 102,
+        "temporal_transitions": 133,
+        "reverse_predecessor_checks": 54,
+        "forward_transition_checks": 113,
+        "coefficient_updates": 36
+      },
+      "reverse_configurations": 44,
+      "maximum_reverse_height": 2,
+      "successful_configurations": 37,
+      "successful_edges": 36,
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "coefficients": [
+        1,
+        1,
+        0,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "period_divisor": 6,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 162,
+        "temporal_transitions": 213,
+        "reverse_predecessor_checks": 99,
+        "forward_transition_checks": 99,
+        "coefficient_updates": 29
+      },
+      "reverse_configurations": 77,
+      "maximum_reverse_height": 3,
+      "successful_configurations": 30,
+      "successful_edges": 29,
+      "status": "finite_polynomial",
+      "maximum_width": 4,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        6
+      ]
+    },
+    {
+      "period_divisor": 7,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 562,
+        "temporal_transitions": 661,
+        "reverse_predecessor_checks": 194,
+        "forward_transition_checks": 129,
+        "coefficient_updates": 1
+      },
+      "reverse_configurations": 140,
+      "maximum_reverse_height": 3,
+      "successful_configurations": 2,
+      "successful_edges": 1,
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ]
+    },
+    {
+      "period_divisor": 8,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 1662,
+        "temporal_transitions": 1993,
+        "reverse_predecessor_checks": 405,
+        "forward_transition_checks": 261,
+        "coefficient_updates": 5
+      },
+      "reverse_configurations": 301,
+      "maximum_reverse_height": 4,
+      "successful_configurations": 6,
+      "successful_edges": 5,
+      "status": "finite_polynomial",
+      "maximum_width": 2,
+      "coefficients": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "period_divisor": 9,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 4055,
+        "temporal_transitions": 4647,
+        "reverse_predecessor_checks": 620,
+        "forward_transition_checks": 513,
+        "coefficient_updates": 1
+      },
+      "reverse_configurations": 457,
+      "maximum_reverse_height": 4,
+      "successful_configurations": 2,
+      "successful_edges": 1,
+      "status": "finite_polynomial",
+      "maximum_width": 1,
+      "coefficients": [
+        1,
+        1
+      ]
+    },
+    {
+      "period_divisor": 10,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 8776,
+        "temporal_transitions": 9919,
+        "reverse_predecessor_checks": 931,
+        "forward_transition_checks": 1409,
+        "coefficient_updates": 40
+      },
+      "reverse_configurations": 647,
+      "maximum_reverse_height": 5,
+      "successful_configurations": 41,
+      "successful_edges": 40,
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "coefficients": [
+        1,
+        1,
+        2,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "period_divisor": 11,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 21243,
+        "temporal_transitions": 23455,
+        "reverse_predecessor_checks": 1065,
+        "forward_transition_checks": 2830,
+        "coefficient_updates": 56
+      },
+      "reverse_configurations": 735,
+      "maximum_reverse_height": 5,
+      "successful_configurations": 57,
+      "successful_edges": 56,
+      "status": "finite_polynomial",
+      "maximum_width": 5,
+      "coefficients": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        11
+      ]
+    },
+    {
+      "period_divisor": 12,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 55614,
+        "temporal_transitions": 60557,
+        "reverse_predecessor_checks": 2119,
+        "forward_transition_checks": 17319,
+        "coefficient_updates": 125
+      },
+      "reverse_configurations": 1457,
+      "maximum_reverse_height": 6,
+      "successful_configurations": 126,
+      "successful_edges": 125,
+      "status": "finite_polynomial",
+      "maximum_width": 7,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        6,
+        0,
+        12,
+        12
+      ]
+    },
+    {
+      "period_divisor": 13,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 151309,
+        "temporal_transitions": 168730,
+        "reverse_predecessor_checks": 4300,
+        "forward_transition_checks": 11339,
+        "coefficient_updates": 183
+      },
+      "reverse_configurations": 2746,
+      "maximum_reverse_height": 6,
+      "successful_configurations": 184,
+      "successful_edges": 183,
+      "status": "finite_polynomial",
+      "maximum_width": 7,
+      "coefficients": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        13,
+        13,
+        13
+      ]
+    },
+    {
+      "period_divisor": 14,
+      "configuration_cap": 100000,
+      "work": {
+        "temporal_frontiers": 447964,
+        "temporal_transitions": 504919,
+        "reverse_predecessor_checks": 7966,
+        "forward_transition_checks": 100781,
+        "coefficient_updates": 439
+      },
+      "reverse_configurations": 5136,
+      "maximum_reverse_height": 6,
+      "successful_configurations": 440,
+      "successful_edges": 439,
+      "status": "finite_polynomial",
+      "maximum_width": 14,
+      "coefficients": [
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        14,
+        14,
+        28,
+        14,
+        28,
+        0,
+        14,
+        14,
+        14
+      ]
+    }
+  ],
+  "source_sha256": {
+    "erodible_short_cycles.py": "3415aee3ef8dace788a8fc64c517d206fabfeb1b64309b0ab0efa927bc195d07",
+    "erodible_short_cycle_audit.py": "9277cdaccba4342b235011ade7dbee66ffd78c270cf3c2dd0ae1b7b03680d940",
+    "short_cycle_count.py": "382be8d36be91d9ee58c95ff2ea0d6e6dccae1144a719f7dba47d3dcdfd96c10",
+    "eroding_prefix.py": "62397b30a39195d6c17b882dcf4582e90592a86c51e3961c79085cc13319cd8e",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "No claim that every period has finitely many erodible widths",
+    "No all-width period-at-least-width theorem",
+    "No canonical component selection or subexponential counting bound",
+    "The temporal graph is built before the reverse configuration cap applies"
+  ]
+}
