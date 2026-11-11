@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The newest [canonical loop-marker theorem](canonical-loop-markers.md)
+shows that proper prefix markers vanish after one lap, and the full
+marker survives only within at most n-1 final phases. Their erasure-time
+excesses are exactly e,e-1,...,1. It also gives an exact one-completion
+counter when the root-completion endpoint lies in the short inverse tail
+of the root. Twelve of 42 complete controls use that exit; all counts
+match independent scalar laps. The hard width-50 and width-69 clocks
+remain unchanged. General silent states realize exponentially many loop
+maps, while the canonical orbit has at most 2n-1 ranked shapes. The
+remaining counting difficulty lies in constructing weighted clocks.
+
 **Current direction:** exact transformations of long return computations,
 following the user's request to move the main effort away from further
 filter and automaton refinements. The existing filters remain available
