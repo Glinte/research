@@ -1,10 +1,12 @@
 import random
 import unittest
+from itertools import product
 
 from joint_history_windows import (
     JointProjectionLimit, history_patches, joint_closure, joint_projection,
 )
 from snaperz import states, sweep
+from temporal_window_filters import temporal_projection
 from window_support_closure import invariant_closure, sweep_projection
 
 
@@ -52,6 +54,19 @@ class JointHistoryTests(unittest.TestCase):
                 new = joint_closure(n, w, 0)
                 self.assertEqual(new['tables'], tables)
                 self.assertEqual(new['states'], old['states'])
+
+    def test_independent_time_filters_embed_in_joint_history_tables(self):
+        for n in range(2, 7):
+            xs = [(n,)+(0,)*(n-1), (1,)*n]
+            for w in (1, 2):
+                separate = [{x[i:i+w] for x in xs} for i in range(n-w+1)]
+                for h in (1, 2):
+                    joint = [{tuple(zip(*rows)) for rows in product(table, repeat=h+1)}
+                             for table in separate]
+                    expected = temporal_projection(n, w, h, separate)
+                    actual = joint_projection(n, w, h, joint)
+                    self.assertEqual(actual['states'], expected['states'])
+                    self.assertEqual(actual['terminal_states'], expected['terminal_states'])
 
     def test_closure_is_invariant_and_contains_root(self):
         for n in range(2, 8):

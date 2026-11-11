@@ -14,7 +14,7 @@ from snaperz import sweep
 class JointProjectionLimit(Exception):
     def __init__(self, candidates, gates, edges):
         self.candidates, self.gates, self.edges = candidates, gates, edges
-        super().__init__('joint-history candidate budget reached; projection incomplete')
+        super().__init__('joint-history work budget reached; projection incomplete')
 
 
 def validate_dimensions(width, window, horizon):
