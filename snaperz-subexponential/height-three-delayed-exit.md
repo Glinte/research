@@ -142,3 +142,9 @@ graph cap. The useful object retained here is the exact moving-boundary
 transformation (2). Extending it past (3) would require a new identity
 for its changed boundary and height-four endpoint; neither is supplied
 by the present theorem.
+
+The [subsequent closed-cycle construction](height-four-wave-cycle.md)
+does supply those further identities. It gives primitive period 18k-9,
+height at most four, and arbitrary-time arithmetic phase queries for
+this entire family. The first-exit theorem and finite-horizon obstruction
+above remain valid: those cycles leave height three before returning.

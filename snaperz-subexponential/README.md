@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [closed wave-collision theorem](height-four-wave-cycle.md) gives a
+positive growing-width transformation example. The height word
+`(322)^(k-1)32110`, k>=2, has primitive period `18k-9` and exact
+arbitrary-time coordinates from eight repeated-block identities. Their
+finite local certificates preserve all boundary interactions and prove
+primitive-period minimality. A single height defect in an old wave
+[first exits height three](height-three-delayed-exit.md) at time `6k-1`,
+so the finite-horizon stabilization used at height two cannot extend
+to height three. Five tests and an [audit](results/height-four-wave-cycle.json)
+check 63 complete cycles, 3,104 phases and binary widths up to 3,324 bits.
+The cycle is silent and noncanonical; this is a complete arithmetic
+interaction model, not a canonical counting algorithm.
+
 The [orbit-relation theorem](orbit-relation-nonrational.md) separates
 finite-state representation from arithmetic difficulty. On a regular
 family of two silent waves, orbit membership is exactly

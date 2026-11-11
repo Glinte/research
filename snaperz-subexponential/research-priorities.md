@@ -32,6 +32,30 @@ when canonical mass and width both equal n. A renewed prefix project
 needs a growing canonical family, exact clocks and parity, and a bound
 on the construction and composition costs as width grows.
 
+**Completed constructive wave detour:** the
+[height-four cycle](height-four-wave-cycle.md) closes a delayed collision
+through eight uniform repeated-block identities. For every k>=2, width
+N=3k+2, the source height word (322)^(k-1)32110 has primitive period
+18k-9=6N-21. It stays below height five and is terminal-zero throughout.
+Period and arbitrary-time coordinate queries use polynomial bit work
+in the binary width and clock lengths, without materializing the orbit.
+The finite local proof includes all collision endpoints and a unique
+head marker proving primitive minimality. Five tests and the audit check
+63 complete cycles, 3,104 phases, and three huge binary controls.
+
+The same source differs in one height from the earlier silent wave and
+first reaches height four at 6k-1. Hence there is no constant survival
+horizon, and no finite exact preimage-language stabilization, for
+height three. Stop the proposed graph-closure extension at that height;
+larger depth caps cannot make that method close. The eight arithmetic
+identities are the positive result to retain. They show an exact long
+computation continuing through changed boundaries and returning, with
+construction costs included. Canonical relevance is still missing:
+chi=1 excludes these full sources from the canonical orbit. Further
+work needs a corresponding closed sequence on actual canonical return
+inputs, rather than a larger low-height catalogue. The active counting
+objective remains unachieved.
+
 **Completed test of an external orbit algorithm:** the exact sweep
 transducer suggested the bounded-automatic-action framework of Bartholdi's
 2026 preprint. The [orbit-relation theorem](orbit-relation-nonrational.md)
