@@ -1,0 +1,1242 @@
+{
+  "result": "Periodic fibre compatibility excludes an erodible physical realization of a rank-deficient controlled loop",
+  "witness": {
+    "controlled_states": [
+      [
+        1,
+        1,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "controls": [
+      "A",
+      "P",
+      "A",
+      "A",
+      "A"
+    ],
+    "contact_rows": [
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "annihilator": [
+      0,
+      0,
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "rank": 5,
+    "quotient": "Z",
+    "five_column_minor": 1,
+    "ordinary_cycle": [
+      [
+        1,
+        1,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "ordinary_period": 16,
+    "ordinary_selected_phases": [
+      0,
+      1,
+      13,
+      14,
+      15
+    ],
+    "omitted_unit_witness_phase": 4,
+    "six_column_minor": 1,
+    "erasure_references": [
+      {
+        "core": 0,
+        "elapsed": 19,
+        "deletion_times": [
+          3,
+          12,
+          13,
+          16,
+          18,
+          19
+        ]
+      },
+      {
+        "core": 0,
+        "elapsed": 18,
+        "deletion_times": [
+          2,
+          11,
+          12,
+          15,
+          17,
+          18
+        ]
+      },
+      {
+        "core": 0,
+        "elapsed": 11,
+        "deletion_times": [
+          2,
+          3,
+          4,
+          8,
+          10,
+          11
+        ]
+      },
+      {
+        "core": 0,
+        "elapsed": 10,
+        "deletion_times": [
+          1,
+          2,
+          3,
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "core": 0,
+        "elapsed": 20,
+        "deletion_times": [
+          4,
+          13,
+          14,
+          17,
+          19,
+          20
+        ]
+      }
+    ],
+    "one_particle_graph": {
+      "width": 6,
+      "supplied_period": 5,
+      "upper_controls": [
+        "A",
+        "P"
+      ],
+      "vertices": 16,
+      "labeled_edges": 22,
+      "cyclic_vertices": 5,
+      "terminal_cyclic_vertices": 0,
+      "periodic_controlled_lift_possible": true,
+      "terminal_visiting_controlled_lift_possible": false,
+      "work": {
+        "validation_coordinates": 30,
+        "selected_operations": 456,
+        "height_coordinates": 60,
+        "vertices": 16,
+        "base_sweeps": 10,
+        "base_gates": 44,
+        "partial_boundary_coordinates": 30,
+        "base_comparison_coordinates": 60,
+        "lower_control_tests": 16,
+        "fibre_table_queries": 22,
+        "edge_references": 44,
+        "forward_roots": 16,
+        "forward_stack_steps": 38,
+        "reverse_roots": 16,
+        "reverse_stack_steps": 16,
+        "component_references": 16,
+        "reverse_edge_steps": 22
+      },
+      "cyclic_nodes": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "edges": [
+        {
+          "source": [
+            0,
+            0
+          ],
+          "target": [
+            1,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            0,
+            0
+          ],
+          "target": [
+            1,
+            0
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            0,
+            1
+          ],
+          "target": [
+            1,
+            1
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            0,
+            1
+          ],
+          "target": [
+            1,
+            1
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            0,
+            2
+          ],
+          "target": [
+            1,
+            3
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            0,
+            2
+          ],
+          "target": [
+            1,
+            3
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "target": [
+            2,
+            2
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "target": [
+            2,
+            3
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "target": [
+            3,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "target": [
+            3,
+            0
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "target": [
+            3,
+            2
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "target": [
+            3,
+            2
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "target": [
+            3,
+            1
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "target": [
+            3,
+            2
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            3,
+            0
+          ],
+          "target": [
+            4,
+            1
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            3,
+            0
+          ],
+          "target": [
+            4,
+            1
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            3,
+            1
+          ],
+          "target": [
+            4,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            3,
+            1
+          ],
+          "target": [
+            4,
+            1
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            4,
+            0
+          ],
+          "target": [
+            0,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            4,
+            0
+          ],
+          "target": [
+            0,
+            0
+          ],
+          "control": "P"
+        },
+        {
+          "source": [
+            4,
+            1
+          ],
+          "target": [
+            0,
+            2
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            4,
+            1
+          ],
+          "target": [
+            0,
+            2
+          ],
+          "control": "P"
+        }
+      ]
+    },
+    "ordinary_one_particle_graph": {
+      "width": 6,
+      "supplied_period": 5,
+      "upper_controls": [
+        "A"
+      ],
+      "vertices": 16,
+      "labeled_edges": 11,
+      "cyclic_vertices": 0,
+      "terminal_cyclic_vertices": 0,
+      "periodic_controlled_lift_possible": false,
+      "terminal_visiting_controlled_lift_possible": false,
+      "work": {
+        "validation_coordinates": 30,
+        "selected_operations": 401,
+        "height_coordinates": 60,
+        "vertices": 16,
+        "base_sweeps": 10,
+        "base_gates": 44,
+        "partial_boundary_coordinates": 30,
+        "base_comparison_coordinates": 60,
+        "lower_control_tests": 16,
+        "fibre_table_queries": 11,
+        "edge_references": 22,
+        "forward_roots": 16,
+        "forward_stack_steps": 27,
+        "reverse_roots": 16,
+        "reverse_stack_steps": 16,
+        "component_references": 16,
+        "reverse_edge_steps": 11
+      },
+      "cyclic_nodes": [],
+      "edges": [
+        {
+          "source": [
+            0,
+            0
+          ],
+          "target": [
+            1,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            0,
+            1
+          ],
+          "target": [
+            1,
+            1
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            0,
+            2
+          ],
+          "target": [
+            1,
+            3
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "target": [
+            2,
+            2
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "target": [
+            3,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "target": [
+            3,
+            2
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "target": [
+            3,
+            1
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            3,
+            0
+          ],
+          "target": [
+            4,
+            1
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            3,
+            1
+          ],
+          "target": [
+            4,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            4,
+            0
+          ],
+          "target": [
+            0,
+            0
+          ],
+          "control": "A"
+        },
+        {
+          "source": [
+            4,
+            1
+          ],
+          "target": [
+            0,
+            2
+          ],
+          "control": "A"
+        }
+      ]
+    }
+  },
+  "silent_realization_cycle": [
+    [
+      1,
+      1,
+      2,
+      0,
+      3,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      1,
+      4,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      1,
+      1,
+      2,
+      1,
+      0
+    ]
+  ],
+  "product_controls": [
+    {
+      "suffix_width": 0,
+      "sources": 1,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 1,
+      "sources": 1,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 2,
+      "sources": 2,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 3,
+      "sources": 5,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 4,
+      "sources": 14,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 5,
+      "sources": 42,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 6,
+      "sources": 132,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 7,
+      "sources": 429,
+      "tested_horizon": 10
+    },
+    {
+      "suffix_width": 8,
+      "sources": 1430,
+      "tested_horizon": 10
+    }
+  ],
+  "fixed_core_product_controls": [
+    {
+      "suffix_width": 0,
+      "distinct_core_eight_sources": 1
+    },
+    {
+      "suffix_width": 1,
+      "distinct_core_eight_sources": 1
+    },
+    {
+      "suffix_width": 2,
+      "distinct_core_eight_sources": 2
+    },
+    {
+      "suffix_width": 3,
+      "distinct_core_eight_sources": 4
+    },
+    {
+      "suffix_width": 4,
+      "distinct_core_eight_sources": 8
+    },
+    {
+      "suffix_width": 5,
+      "distinct_core_eight_sources": 16
+    },
+    {
+      "suffix_width": 6,
+      "distinct_core_eight_sources": 32
+    },
+    {
+      "suffix_width": 7,
+      "distinct_core_eight_sources": 64
+    },
+    {
+      "suffix_width": 8,
+      "distinct_core_eight_sources": 128
+    }
+  ],
+  "small_actual_projections": [
+    {
+      "width": 2,
+      "states": 2,
+      "ordinary_cycles": 1,
+      "erodible_cycles": 1,
+      "projected_cycles": 1,
+      "erodible_projected_cycles": 1,
+      "shorter_projected_periods": 1
+    },
+    {
+      "width": 3,
+      "states": 5,
+      "ordinary_cycles": 1,
+      "erodible_cycles": 1,
+      "projected_cycles": 2,
+      "erodible_projected_cycles": 2,
+      "shorter_projected_periods": 1
+    },
+    {
+      "width": 4,
+      "states": 14,
+      "ordinary_cycles": 3,
+      "erodible_cycles": 2,
+      "projected_cycles": 9,
+      "erodible_projected_cycles": 6,
+      "shorter_projected_periods": 3
+    },
+    {
+      "width": 5,
+      "states": 42,
+      "ordinary_cycles": 6,
+      "erodible_cycles": 3,
+      "projected_cycles": 24,
+      "erodible_projected_cycles": 12,
+      "shorter_projected_periods": 6
+    },
+    {
+      "width": 6,
+      "states": 132,
+      "ordinary_cycles": 14,
+      "erodible_cycles": 5,
+      "projected_cycles": 70,
+      "erodible_projected_cycles": 25,
+      "shorter_projected_periods": 18
+    },
+    {
+      "width": 7,
+      "states": 429,
+      "ordinary_cycles": 29,
+      "erodible_cycles": 8,
+      "projected_cycles": 174,
+      "erodible_projected_cycles": 48,
+      "shorter_projected_periods": 46
+    },
+    {
+      "width": 8,
+      "states": 1430,
+      "ordinary_cycles": 79,
+      "erodible_cycles": 15,
+      "projected_cycles": 553,
+      "erodible_projected_cycles": 105,
+      "shorter_projected_periods": 127
+    },
+    {
+      "width": 9,
+      "states": 4862,
+      "ordinary_cycles": 188,
+      "erodible_cycles": 27,
+      "projected_cycles": 1504,
+      "erodible_projected_cycles": 216,
+      "shorter_projected_periods": 375
+    },
+    {
+      "width": 10,
+      "states": 16796,
+      "ordinary_cycles": 504,
+      "erodible_cycles": 54,
+      "projected_cycles": 4536,
+      "erodible_projected_cycles": 486,
+      "shorter_projected_periods": 1210
+    }
+  ],
+  "actual_projection_graph_work": {
+    "validation_coordinates": 866930,
+    "selected_operations": 15302484,
+    "height_coordinates": 1733860,
+    "vertices": 602896,
+    "base_sweeps": 321048,
+    "base_gates": 1130964,
+    "partial_boundary_coordinates": 866930,
+    "base_comparison_coordinates": 1733860,
+    "lower_control_tests": 602896,
+    "fibre_table_queries": 885724,
+    "edge_references": 1771448,
+    "forward_roots": 602896,
+    "forward_stack_steps": 1488620,
+    "reverse_roots": 602896,
+    "reverse_stack_steps": 602896,
+    "reverse_edge_steps": 885724,
+    "component_references": 602896
+  },
+  "row_pair_peeling_counterexample": {
+    "source": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      0,
+      0,
+      1,
+      2,
+      1,
+      0
+    ],
+    "ordinary_period": 14,
+    "rows": [
+      2463,
+      2186,
+      2185,
+      2440,
+      3960,
+      3368,
+      2855,
+      3810,
+      3489,
+      2912,
+      2336,
+      2336,
+      2272,
+      2208
+    ],
+    "removed_stages": [
+      [
+        7
+      ],
+      [
+        10
+      ],
+      [
+        5
+      ]
+    ],
+    "unresolved_columns": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      11,
+      12
+    ],
+    "final_projected_rows": [
+      0,
+      2185,
+      2186,
+      2208,
+      2336,
+      2343,
+      2440,
+      2447,
+      3234,
+      3368,
+      3489
+    ]
+  },
+  "longer_period_lift_control": {
+    "width": 1,
+    "supplied_period": 1,
+    "upper_controls": [
+      "A"
+    ],
+    "vertices": 2,
+    "labeled_edges": 2,
+    "cyclic_vertices": 2,
+    "terminal_cyclic_vertices": 1,
+    "periodic_controlled_lift_possible": true,
+    "terminal_visiting_controlled_lift_possible": true,
+    "work": {
+      "validation_coordinates": 1,
+      "selected_operations": 32,
+      "height_coordinates": 2,
+      "vertices": 2,
+      "base_sweeps": 2,
+      "base_gates": 0,
+      "partial_boundary_coordinates": 1,
+      "base_comparison_coordinates": 2,
+      "lower_control_tests": 2,
+      "fibre_table_queries": 2,
+      "edge_references": 4,
+      "forward_roots": 2,
+      "forward_stack_steps": 4,
+      "reverse_roots": 2,
+      "reverse_stack_steps": 2,
+      "reverse_edge_steps": 2,
+      "component_references": 2
+    },
+    "cyclic_nodes": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "edges": [
+      {
+        "source": [
+          0,
+          0
+        ],
+        "target": [
+          0,
+          1
+        ],
+        "control": "A"
+      },
+      {
+        "source": [
+          0,
+          1
+        ],
+        "target": [
+          0,
+          0
+        ],
+        "control": "A"
+      }
+    ]
+  },
+  "capped_controls": [
+    {
+      "options": {
+        "vertex_cap": 15
+      },
+      "status": "vertex_cap",
+      "work": {
+        "validation_coordinates": 30,
+        "selected_operations": 212,
+        "height_coordinates": 54,
+        "vertices": 14,
+        "base_sweeps": 8,
+        "base_gates": 34,
+        "partial_boundary_coordinates": 24,
+        "base_comparison_coordinates": 48
+      }
+    },
+    {
+      "options": {
+        "operation_cap": 0
+      },
+      "status": "operation_cap",
+      "work": {
+        "validation_coordinates": 6,
+        "selected_operations": 6
+      }
+    },
+    {
+      "options": {
+        "operation_cap": 300
+      },
+      "status": "operation_cap",
+      "work": {
+        "validation_coordinates": 30,
+        "selected_operations": 302,
+        "height_coordinates": 60,
+        "vertices": 16,
+        "base_sweeps": 10,
+        "base_gates": 44,
+        "partial_boundary_coordinates": 30,
+        "base_comparison_coordinates": 60,
+        "lower_control_tests": 10,
+        "fibre_table_queries": 14,
+        "edge_references": 28
+      }
+    }
+  ],
+  "independent_reference_work": {
+    "ordinary_sweeps": 64867,
+    "ordinary_gates": 637585,
+    "erasure_sweeps": 29472,
+    "erasure_gates": 228797,
+    "contact_coordinates": 204,
+    "projection_source_coordinates": 6246111,
+    "projection_particle_coordinates": 9532569,
+    "period_symbol_comparisons": 291868
+  },
+  "arithmetic_work": {
+    "determinant_calls": 2,
+    "bareiss_entries": 85,
+    "peak_determinant_integer_bits": 2,
+    "peeling_pair_tests": 600
+  },
+  "historical_document_updates": [
+    {
+      "path": "controlled-peak-recursion.md",
+      "historical_sha256": "9bb2d55ec6b944a1df02e960a995f930e61dd237d32cf74447a655f47ed0cebb",
+      "current_sha256": "98a99c6ad5cbfd1186821a4e7abcb4751cfa3a17beab97e1fc37790064ccc1d0"
+    }
+  ],
+  "source_sha256": {
+    "arithmetic_return_family.py": "17d5798c22cecda2b9d264cf5f421dbc0798d97c0f9f91b576916c9e0dad35e2",
+    "contact_lattice.py": "95b20e6cf79f5320a56de1e7ddf27e5ee09802389d68a3306c4c20ecdb5ef57f",
+    "contact_lattice_audit.py": "c4e5da978dded4b169ca022e9dedcf79e7b65a1e50e1f289cb4db0418b902a07",
+    "contact_lift_audit.py": "68b16917c00c0cdcec8f8dedf68a5d1035e60d69d1efc2f0d9b28583f9ec5269",
+    "contact_lift_obstruction.py": "0e6feef568dff126a13a61b3e5cb0cb6b910bd474a41082007ccfec557471a4b",
+    "contact_observer.py": "1487e7b063fbd271b9ef43275aa4ea0b7b233894801ad2a8800fe7449325959a",
+    "contact_product_lattice.py": "05453d9145299e3b9cefd26b055fc36fc970585bc047d05bad1867cf3fd428f1",
+    "controlled-peak-recursion.md": "98a99c6ad5cbfd1186821a4e7abcb4751cfa3a17beab97e1fc37790064ccc1d0",
+    "controlled_peak.py": "00c623d7c59dcbc0a3f07ae38551d3a41791e8eb4debd03261a59bc9011b9731",
+    "controlled_peak_audit.py": "d669e27309b3cd510115f849d684efdf3854a6626c82187bb6be5c5c2ce00cee",
+    "erasure_marginal_clock.py": "d141ee825e27a4bd0de84a29267c76e1c2babed4011ec23c69d4fd305cb3750a",
+    "erasure_profiles.py": "6522af456f2f0fcfe5b034b221dce4d0dd297ba8ebd2b7034928047c972d5a30",
+    "even_peak_contraction.py": "da55a4e73b5e904e757e8d8b6881f0948673dc56a9935b8903b7e9f82eba735f",
+    "mass_prefix.py": "dd2111a13305008a6d0fdb008b08080e3642925ae05554c62975825d7588dc94",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "test_contact_lattice.py": "f07330e514c20472b65803752207a82c80d761787222ba3a995e3129690ad9a4",
+    "test_contact_lift_obstruction.py": "0d847cfb39be4c941d2e98b4e03b68223d0229c9a3a2c691b9877ba6bf5aac51",
+    "test_controlled_peak.py": "b93a51fb646a71b2c7b413f05620fbf1c042c50e973bfb116b2516655fd35c66"
+  },
+  "fixture_sha256": {
+    "results/contact-lattice.json": "9ddb54517a1d7639704d44431e941d37d5b4f35414614c3c9d1bffc6a9c81950",
+    "results/controlled-peak-recursion.json": "8832f92e283700e196c263da4119308ef026d2404f28469c1ad5ae5dabb8570d"
+  },
+  "limitations": [
+    "The integer contact conjecture for ordinary erodible cycles remains open.",
+    "The supplied projected cyclic word is input; its discovery cost is not removed.",
+    "A terminal-visiting controlled fibre cycle is necessary, not sufficient, for an erodible ordinary completion.",
+    "The six-cell loop uses one genuine P edge; it is not an ordinary five-cycle.",
+    "The ordinary eight-cell realizations and all their independent extensions are nonerodible.",
+    "No subexponential canonical counting algorithm or general counting lower bound is established.",
+    "Selected operations are not full bit complexity or resident-memory measurements.",
+    "Exploratory searches and unit tests are outside the fresh audit work totals."
+  ]
+}
