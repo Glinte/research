@@ -27,6 +27,12 @@ latent dynamics, unrestricted nonlinear decoding, implicit algebraic
 representations, and growing-degree decoders remain outside the main
 obstruction. No new subexponential canonical counter is supplied.
 
+The later [rational-readout theorem](rational-readout-obstruction.md)
+addresses arbitrary decoder degree and division when the update matrix
+has rational entries. Even a nonperiodic latent trajectory then requires
+d>=q-1 for every prime divisor q of p_n. Its proof and its restrictions on
+the update coefficients differ from the fixed-degree result here.
+
 The [approximate extension](approximate-linear-counting.md) now shows
 d >= p |c|/(|c|+B) when the root amplitude is c and the total absolute
 false weight on each relevant length-p window is at most B. If B<|c|,

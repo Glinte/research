@@ -66,6 +66,22 @@ continuation must construct long excursions without reading their
 interior prefix states. Fifteen tests, complete controls through width
 50, and independent largest-jump replays support the implementation.
 
+The [rational-readout theorem](rational-readout-obstruction.md) rules out
+another proposed shortcut: a small rational linear update with an
+arbitrarily complicated rational decoder. If it reports exact recurring
+root visits, its dimension is at least q-1 for every prime q dividing
+p_n. Neither unlimited decoder degree, division, nor a nonperiodic latent
+orbit escapes this bound. Widths 35 and 50 respectively require at least
+201,660 and 219,910 rational linear coordinates. The prime bound is sharp;
+explicit scaled cyclotomic controls attain it with quadratic division.
+Every admitted period also divides an explicit envelope of size 2^O(D).
+This excludes fixed dimension across all widths, and shows D=o(n) would
+already imply a subexponential physical period. It does not exclude all
+subexponential-size models or prove exponential period growth. Nineteen
+related tests and five independently replayed canonical controls support
+the audit. Close this linearization attempt; nonlinear updates and an
+implicit determinant constructor remain outside the theorem.
+
 The score/filter results below describe the preceding research direction.
 They are retained as proved tools and limitations, rather than the current
 primary construction target.

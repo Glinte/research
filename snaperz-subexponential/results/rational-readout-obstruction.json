@@ -1,0 +1,234 @@
+{
+  "scope": "Necessary rational-linear dimensions, with arbitrary rational decoder degree; periods are discovered by paid blockless simulation.",
+  "canonical_controls": [
+    {
+      "width": 16,
+      "direct_counter": {
+        "status": "verified",
+        "period": 466,
+        "epsilon": 0,
+        "pulses": 451,
+        "length": 16,
+        "sweep_evaluations": 699,
+        "elapsed_seconds": 0.00047348899533972144
+      },
+      "direct_gate_evaluations": 10485,
+      "rational_readout_constraints": {
+        "period": 466,
+        "factorization": {
+          "2": 1,
+          "233": 1
+        },
+        "carmichael_exponent": 232,
+        "carmichael_factorization": {
+          "2": 3,
+          "29": 1
+        },
+        "prime_dimension_floor": 232,
+        "galois_dimension_floor": 37,
+        "rational_linear_dimension_floor": 232,
+        "scope": "necessary dimension for an exact recurring rational root/count readout; not a model constructor"
+      }
+    },
+    {
+      "width": 21,
+      "direct_counter": {
+        "status": "verified",
+        "period": 1874,
+        "epsilon": 1,
+        "pulses": 3728,
+        "length": 21,
+        "sweep_evaluations": 2811,
+        "elapsed_seconds": 0.0023260570014826953
+      },
+      "direct_gate_evaluations": 56220,
+      "rational_readout_constraints": {
+        "period": 1874,
+        "factorization": {
+          "2": 1,
+          "937": 1
+        },
+        "carmichael_exponent": 936,
+        "carmichael_factorization": {
+          "2": 3,
+          "3": 2,
+          "13": 1
+        },
+        "prime_dimension_floor": 936,
+        "galois_dimension_floor": 30,
+        "rational_linear_dimension_floor": 936,
+        "scope": "necessary dimension for an exact recurring rational root/count readout; not a model constructor"
+      }
+    },
+    {
+      "width": 31,
+      "direct_counter": {
+        "status": "verified",
+        "period": 115318,
+        "epsilon": 0,
+        "pulses": 115288,
+        "length": 31,
+        "sweep_evaluations": 172977,
+        "elapsed_seconds": 0.20871929201530293
+      },
+      "direct_gate_evaluations": 5189310,
+      "rational_readout_constraints": {
+        "period": 115318,
+        "factorization": {
+          "2": 1,
+          "7": 1,
+          "8237": 1
+        },
+        "carmichael_exponent": 24708,
+        "carmichael_factorization": {
+          "2": 2,
+          "3": 1,
+          "29": 1,
+          "71": 1
+        },
+        "prime_dimension_floor": 8236,
+        "galois_dimension_floor": 107,
+        "rational_linear_dimension_floor": 8236,
+        "scope": "necessary dimension for an exact recurring rational root/count readout; not a model constructor"
+      }
+    },
+    {
+      "width": 35,
+      "direct_counter": {
+        "status": "verified",
+        "period": 201661,
+        "epsilon": 0,
+        "pulses": 201627,
+        "length": 35,
+        "sweep_evaluations": 201661,
+        "elapsed_seconds": 0.2870526390033774
+      },
+      "direct_gate_evaluations": 6856474,
+      "rational_readout_constraints": {
+        "period": 201661,
+        "factorization": {
+          "201661": 1
+        },
+        "carmichael_exponent": 201660,
+        "carmichael_factorization": {
+          "2": 2,
+          "3": 1,
+          "5": 1,
+          "3361": 1
+        },
+        "prime_dimension_floor": 201660,
+        "galois_dimension_floor": 3373,
+        "rational_linear_dimension_floor": 201660,
+        "scope": "necessary dimension for an exact recurring rational root/count readout; not a model constructor"
+      }
+    },
+    {
+      "width": 50,
+      "direct_counter": {
+        "status": "verified",
+        "period": 439822,
+        "epsilon": 0,
+        "pulses": 439773,
+        "length": 50,
+        "sweep_evaluations": 659733,
+        "elapsed_seconds": 1.2147107369964942
+      },
+      "direct_gate_evaluations": 32326917,
+      "rational_readout_constraints": {
+        "period": 439822,
+        "factorization": {
+          "2": 1,
+          "219911": 1
+        },
+        "carmichael_exponent": 219910,
+        "carmichael_factorization": {
+          "2": 1,
+          "5": 1,
+          "21991": 1
+        },
+        "prime_dimension_floor": 219910,
+        "galois_dimension_floor": 21998,
+        "rational_linear_dimension_floor": 219910,
+        "scope": "necessary dimension for an exact recurring rational root/count readout; not a model constructor"
+      }
+    }
+  ],
+  "sharp_nonperiodic_controls": [
+    {
+      "prime": 3,
+      "rational_dimension": 2,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "literal_steps": 9,
+      "matrix_coordinate_updates": 18,
+      "maximum_integer_bits": 10,
+      "latent_orbit": "infinite",
+      "marker_period": "supplied prime; exact symbolic control, not a Snaperz construction"
+    },
+    {
+      "prime": 5,
+      "rational_dimension": 4,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "literal_steps": 15,
+      "matrix_coordinate_updates": 60,
+      "maximum_integer_bits": 16,
+      "latent_orbit": "infinite",
+      "marker_period": "supplied prime; exact symbolic control, not a Snaperz construction"
+    },
+    {
+      "prime": 7,
+      "rational_dimension": 6,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "literal_steps": 21,
+      "matrix_coordinate_updates": 126,
+      "maximum_integer_bits": 22,
+      "latent_orbit": "infinite",
+      "marker_period": "supplied prime; exact symbolic control, not a Snaperz construction"
+    },
+    {
+      "prime": 11,
+      "rational_dimension": 10,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "literal_steps": 33,
+      "matrix_coordinate_updates": 330,
+      "maximum_integer_bits": 34,
+      "latent_orbit": "infinite",
+      "marker_period": "supplied prime; exact symbolic control, not a Snaperz construction"
+    },
+    {
+      "prime": 17,
+      "rational_dimension": 16,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "literal_steps": 51,
+      "matrix_coordinate_updates": 816,
+      "maximum_integer_bits": 52,
+      "latent_orbit": "infinite",
+      "marker_period": "supplied prime; exact symbolic control, not a Snaperz construction"
+    },
+    {
+      "prime": 31,
+      "rational_dimension": 30,
+      "decoder_numerator_degree": 2,
+      "decoder_denominator_degree": 2,
+      "literal_steps": 93,
+      "matrix_coordinate_updates": 2790,
+      "maximum_integer_bits": 94,
+      "latent_orbit": "infinite",
+      "marker_period": "supplied prime; exact symbolic control, not a Snaperz construction"
+    }
+  ],
+  "total_direct_sweeps": 1037881,
+  "total_direct_gate_evaluations": 44439406,
+  "source_sha256": {
+    "rational_readout_bounds.py": "c413740193a2bfd61e58b437b2e3ab2dc1240a8d68c8968f902dc0834fd03246",
+    "rational_readout_audit.py": "fcb9490dc321a7ce0f992ebb4453d46912d6a1aa900b8da11ec90067e4ea2b98",
+    "test_rational_readout_bounds.py": "d5439066f19bbf82d0fc2802fc1b05aab7742d4ce71c4c80b2a29d0766973193",
+    "rational-readout-obstruction.md": "b319a673c90456848a094a45aceb65f4888a434c5f9e76054d4029966062d31b",
+    "linear_orbit_obstruction.py": "8e9fca40eb038a6d9cd18a6e0fe57d456942176dacc54133245f2f0c4fef428b",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8"
+  }
+}
