@@ -1,0 +1,3022 @@
+{
+  "scope": "Universal stateless query interfaces, not closed canonical simulations",
+  "all_small_graphs": [
+    {
+      "switches": 1,
+      "graphs": 9,
+      "stream_pairs": 18,
+      "completed_pairs": 16,
+      "nonterminating_pairs": 2,
+      "literal_rotor_steps": 144,
+      "independent_invocations": 34
+    },
+    {
+      "switches": 2,
+      "graphs": 256,
+      "stream_pairs": 4096,
+      "completed_pairs": 3520,
+      "nonterminating_pairs": 576,
+      "literal_rotor_steps": 44208,
+      "independent_invocations": 7712
+    }
+  ],
+  "dual_rail_and": {
+    "graph_even": [
+      -1,
+      -1
+    ],
+    "graph_odd": [
+      -2,
+      -1
+    ],
+    "one_shot_controls": [
+      {
+        "bits": [
+          0,
+          0
+        ],
+        "signals": 0,
+        "literal_rotor_steps": 2
+      },
+      {
+        "bits": [
+          0,
+          1
+        ],
+        "signals": 0,
+        "literal_rotor_steps": 2
+      },
+      {
+        "bits": [
+          1,
+          0
+        ],
+        "signals": 0,
+        "literal_rotor_steps": 2
+      },
+      {
+        "bits": [
+          1,
+          1
+        ],
+        "signals": 1,
+        "literal_rotor_steps": 2
+      }
+    ],
+    "streams": [
+      {
+        "inputs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "desired_signals": [
+          0,
+          1
+        ],
+        "actual_signals": [
+          0,
+          1
+        ],
+        "aggregate_code": [
+          2,
+          2
+        ],
+        "run": {
+          "status": "complete",
+          "reason": null,
+          "phase_after_completed_frames": 0,
+          "frames_completed": 2,
+          "frames": [
+            {
+              "before": 0,
+              "after": 0,
+              "even_counts": [
+                0,
+                1
+              ],
+              "odd_counts": [
+                0,
+                1
+              ],
+              "exit_counts": [
+                2,
+                0
+              ]
+            },
+            {
+              "before": 0,
+              "after": 0,
+              "even_counts": [
+                1,
+                0
+              ],
+              "odd_counts": [
+                1,
+                0
+              ],
+              "exit_counts": [
+                1,
+                1
+              ]
+            }
+          ],
+          "even_counts": [
+            1,
+            1
+          ],
+          "odd_counts": [
+            1,
+            1
+          ],
+          "exit_counts": [
+            3,
+            1
+          ],
+          "rotor_steps": 4,
+          "tokens_completed": 4,
+          "requested_tokens": 4
+        }
+      },
+      {
+        "inputs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "desired_signals": [
+          0,
+          0
+        ],
+        "actual_signals": [
+          0,
+          1
+        ],
+        "aggregate_code": [
+          2,
+          2
+        ],
+        "run": {
+          "status": "complete",
+          "reason": null,
+          "phase_after_completed_frames": 0,
+          "frames_completed": 2,
+          "frames": [
+            {
+              "before": 0,
+              "after": 3,
+              "even_counts": [
+                1,
+                1
+              ],
+              "odd_counts": [
+                0,
+                0
+              ],
+              "exit_counts": [
+                2,
+                0
+              ]
+            },
+            {
+              "before": 3,
+              "after": 0,
+              "even_counts": [
+                0,
+                0
+              ],
+              "odd_counts": [
+                1,
+                1
+              ],
+              "exit_counts": [
+                1,
+                1
+              ]
+            }
+          ],
+          "even_counts": [
+            1,
+            1
+          ],
+          "odd_counts": [
+            1,
+            1
+          ],
+          "exit_counts": [
+            3,
+            1
+          ],
+          "rotor_steps": 4,
+          "tokens_completed": 4,
+          "requested_tokens": 4
+        }
+      }
+    ],
+    "scope": "one-shot correct, stateless reuse fails at query two"
+  },
+  "canonical_prefix_pair_query_obstruction": [
+    {
+      "width": 16,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 136,
+        "histogram_insertions": 1088
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 120,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 17,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 153,
+        "histogram_insertions": 1224
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 128,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 18,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 171,
+        "histogram_insertions": 1368
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 136,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 32,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 528,
+        "histogram_insertions": 4224
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 248,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 33,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 561,
+        "histogram_insertions": 4488
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 256,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 34,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 595,
+        "histogram_insertions": 4760
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 264,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 64,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 2080,
+        "histogram_insertions": 16640
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 504,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 65,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 2145,
+        "histogram_insertions": 17160
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 512,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 66,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 2211,
+        "histogram_insertions": 17688
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 520,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 128,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 8256,
+        "histogram_insertions": 66048
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 1016,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 129,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 8385,
+        "histogram_insertions": 67080
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 1024,
+      "query_order_is_canonical_execution": false
+    },
+    {
+      "width": 130,
+      "query_times_from_all_ones": [
+        [
+          71,
+          177,
+          203,
+          379
+        ],
+        [
+          103,
+          169,
+          247,
+          347
+        ]
+      ],
+      "updated_coordinate": 11,
+      "updated_values": [
+        [
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      "output_totals": [
+        5,
+        9
+      ],
+      "prefix_aware_pair_code_certificate": {
+        "cancels": true,
+        "scope_checks": 8515,
+        "histogram_insertions": 68120
+      },
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 1032,
+      "query_order_is_canonical_execution": false
+    }
+  ],
+  "consecutive_canonical_block_query_obstruction": [
+    {
+      "width": 16,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 8,
+      "second_group_cells": 8,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 120,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 17,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 9,
+      "second_group_cells": 8,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 128,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 18,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 10,
+      "second_group_cells": 8,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 136,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 32,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 16,
+      "second_group_cells": 16,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 248,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 33,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 17,
+      "second_group_cells": 16,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 256,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 34,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 18,
+      "second_group_cells": 16,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 264,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 64,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 32,
+      "second_group_cells": 32,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 504,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 65,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 33,
+      "second_group_cells": 32,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 512,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 66,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 34,
+      "second_group_cells": 32,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 520,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 128,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 64,
+      "second_group_cells": 64,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 1016,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 129,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 65,
+      "second_group_cells": 64,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 1024,
+      "initial_memory_independent_of_start_phase_required": true
+    },
+    {
+      "width": 130,
+      "arc_starts_from_all_ones": [
+        174,
+        278
+      ],
+      "queries_per_arc": 4,
+      "query_order_is_canonical_execution": true,
+      "first_group_cells": 66,
+      "second_group_cells": 64,
+      "encoding_scope": "arbitrary separate functions on the two entire groups",
+      "updated_coordinate": 7,
+      "updated_values": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "output_totals": [
+        5,
+        3
+      ],
+      "literal_successor_sweeps": 8,
+      "literal_successor_gates": 1032,
+      "initial_memory_independent_of_start_phase_required": true
+    }
+  ],
+  "consecutive_base_arcs": {
+    "174": [
+      [
+        3,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        2,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        0,
+        0,
+        1,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        4,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "278": [
+      [
+        3,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "base_history_cost": {
+    "sweeps": 435,
+    "gates": 6525
+  },
+  "all_width_affine_query_obstruction": [
+    {
+      "width": 3,
+      "coefficients": [
+        1,
+        -2,
+        1
+      ],
+      "states": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "successor_heads": [
+        2,
+        1,
+        3
+      ],
+      "output_contrast": 3,
+      "queries_per_witness_word": 2,
+      "literal_sweeps": 3,
+      "literal_gates": 6
+    },
+    {
+      "width": 4,
+      "coefficients": [
+        2,
+        -3,
+        1
+      ],
+      "states": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          0
+        ]
+      ],
+      "successor_heads": [
+        3,
+        2,
+        4
+      ],
+      "output_contrast": 4,
+      "queries_per_witness_word": 3,
+      "literal_sweeps": 3,
+      "literal_gates": 9
+    },
+    {
+      "width": 8,
+      "coefficients": [
+        6,
+        -7,
+        1
+      ],
+      "states": [
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "successor_heads": [
+        7,
+        6,
+        8
+      ],
+      "output_contrast": 8,
+      "queries_per_witness_word": 7,
+      "literal_sweeps": 3,
+      "literal_gates": 21
+    },
+    {
+      "width": 16,
+      "coefficients": [
+        14,
+        -15,
+        1
+      ],
+      "states": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "successor_heads": [
+        15,
+        14,
+        16
+      ],
+      "output_contrast": 16,
+      "queries_per_witness_word": 15,
+      "literal_sweeps": 3,
+      "literal_gates": 45
+    },
+    {
+      "width": 32,
+      "coefficients": [
+        30,
+        -31,
+        1
+      ],
+      "states": [
+        [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "successor_heads": [
+        31,
+        30,
+        32
+      ],
+      "output_contrast": 32,
+      "queries_per_witness_word": 31,
+      "literal_sweeps": 3,
+      "literal_gates": 93
+    },
+    {
+      "width": 64,
+      "coefficients": [
+        62,
+        -63,
+        1
+      ],
+      "states": [
+        [
+          64,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          63,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          63,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "successor_heads": [
+        63,
+        62,
+        64
+      ],
+      "output_contrast": 64,
+      "queries_per_witness_word": 63,
+      "literal_sweeps": 3,
+      "literal_gates": 189
+    },
+    {
+      "width": 256,
+      "coefficients": [
+        254,
+        -255,
+        1
+      ],
+      "states": [
+        [
+          256,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          255,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "successor_heads": [
+        255,
+        254,
+        256
+      ],
+      "output_contrast": 256,
+      "queries_per_witness_word": 255,
+      "literal_sweeps": 3,
+      "literal_gates": 765
+    }
+  ],
+  "literal_timestamp_controls": {
+    "cases": 340,
+    "literal_rotor_steps": 11140,
+    "encoder_iterations": 1252,
+    "decoder_iterations": 1252
+  },
+  "arithmetic_timestamp_controls": [
+    {
+      "horizon": 16,
+      "encoded_tokens": 30747657,
+      "worst_case_tokens": 43046720,
+      "encoded_token_bits": 25,
+      "worst_case_token_bits": 26,
+      "decoded_inner_product": 5,
+      "encoder_iterations": 16,
+      "external_decoder_iterations": 16,
+      "literal_rotor_steps": 0,
+      "time_dependent_code": true,
+      "nonlinear_external_readout": true
+    },
+    {
+      "horizon": 64,
+      "encoded_tokens": 2452631300208937489041320778057,
+      "worst_case_tokens": 3433683820292512484657849089280,
+      "encoded_token_bits": 101,
+      "worst_case_token_bits": 102,
+      "decoded_inner_product": 21,
+      "encoder_iterations": 64,
+      "external_decoder_iterations": 64,
+      "literal_rotor_steps": 0,
+      "time_dependent_code": true,
+      "nonlinear_external_readout": true
+    },
+    {
+      "horizon": 256,
+      "encoded_tokens": 99291751697960523403528419135472359367299179148949384279717731735740051878404597100715549395792578229865475386106356739657,
+      "worst_case_tokens": 139008452377144732764939786789661303114218850808529137991604824430036072629766435941001769154109609521811665540548899435520,
+      "encoded_token_bits": 406,
+      "worst_case_token_bits": 406,
+      "decoded_inner_product": 85,
+      "encoder_iterations": 256,
+      "external_decoder_iterations": 256,
+      "literal_rotor_steps": 0,
+      "time_dependent_code": true,
+      "nonlinear_external_readout": true
+    }
+  ],
+  "time_dependent_code_capacity_bounds": [
+    {
+      "log2_horizon": 4,
+      "switches": 4,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 16,
+        "input_sites": 4,
+        "total_token_bound": 16,
+        "floor_log2_input_capacity": 12,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 16
+    },
+    {
+      "log2_horizon": 4,
+      "switches": 4,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 16,
+        "input_sites": 4,
+        "total_token_bound": 256,
+        "floor_log2_input_capacity": 27,
+        "passes_necessary_condition": true,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 32
+    },
+    {
+      "log2_horizon": 4,
+      "switches": 8,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 16,
+        "input_sites": 8,
+        "total_token_bound": 256,
+        "floor_log2_input_capacity": 48,
+        "passes_necessary_condition": true,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 64
+    },
+    {
+      "log2_horizon": 4,
+      "switches": 8,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 16,
+        "input_sites": 8,
+        "total_token_bound": 4096,
+        "floor_log2_input_capacity": 80,
+        "passes_necessary_condition": true,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 96
+    },
+    {
+      "log2_horizon": 8,
+      "switches": 8,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 256,
+        "input_sites": 8,
+        "total_token_bound": 256,
+        "floor_log2_input_capacity": 48,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 64
+    },
+    {
+      "log2_horizon": 8,
+      "switches": 8,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 256,
+        "input_sites": 8,
+        "total_token_bound": 65536,
+        "floor_log2_input_capacity": 112,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 128
+    },
+    {
+      "log2_horizon": 8,
+      "switches": 16,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 256,
+        "input_sites": 16,
+        "total_token_bound": 65536,
+        "floor_log2_input_capacity": 211,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 256
+    },
+    {
+      "log2_horizon": 8,
+      "switches": 16,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 256,
+        "input_sites": 16,
+        "total_token_bound": 16777216,
+        "floor_log2_input_capacity": 339,
+        "passes_necessary_condition": true,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 384
+    },
+    {
+      "log2_horizon": 16,
+      "switches": 16,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 65536,
+        "input_sites": 16,
+        "total_token_bound": 65536,
+        "floor_log2_input_capacity": 211,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 256
+    },
+    {
+      "log2_horizon": 16,
+      "switches": 16,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 65536,
+        "input_sites": 16,
+        "total_token_bound": 4294967296,
+        "floor_log2_input_capacity": 467,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 512
+    },
+    {
+      "log2_horizon": 16,
+      "switches": 32,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 65536,
+        "input_sites": 32,
+        "total_token_bound": 4294967296,
+        "floor_log2_input_capacity": 906,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 1024
+    },
+    {
+      "log2_horizon": 16,
+      "switches": 32,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 65536,
+        "input_sites": 32,
+        "total_token_bound": 281474976710656,
+        "floor_log2_input_capacity": 1418,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 1536
+    },
+    {
+      "log2_horizon": 32,
+      "switches": 32,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 4294967296,
+        "input_sites": 32,
+        "total_token_bound": 4294967296,
+        "floor_log2_input_capacity": 906,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 1024
+    },
+    {
+      "log2_horizon": 32,
+      "switches": 32,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 4294967296,
+        "input_sites": 32,
+        "total_token_bound": 18446744073709551616,
+        "floor_log2_input_capacity": 1930,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 2048
+    },
+    {
+      "log2_horizon": 32,
+      "switches": 64,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 4294967296,
+        "input_sites": 64,
+        "total_token_bound": 18446744073709551616,
+        "floor_log2_input_capacity": 3800,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 4096
+    },
+    {
+      "log2_horizon": 32,
+      "switches": 64,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 4294967296,
+        "input_sites": 64,
+        "total_token_bound": 79228162514264337593543950336,
+        "floor_log2_input_capacity": 5848,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 6144
+    },
+    {
+      "log2_horizon": 64,
+      "switches": 64,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 18446744073709551616,
+        "input_sites": 64,
+        "total_token_bound": 18446744073709551616,
+        "floor_log2_input_capacity": 3800,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 4096
+    },
+    {
+      "log2_horizon": 64,
+      "switches": 64,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 18446744073709551616,
+        "input_sites": 64,
+        "total_token_bound": 340282366920938463463374607431768211456,
+        "floor_log2_input_capacity": 7896,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 8192
+    },
+    {
+      "log2_horizon": 64,
+      "switches": 128,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 18446744073709551616,
+        "input_sites": 128,
+        "total_token_bound": 340282366920938463463374607431768211456,
+        "floor_log2_input_capacity": 15667,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 16384
+    },
+    {
+      "log2_horizon": 64,
+      "switches": 128,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 18446744073709551616,
+        "input_sites": 128,
+        "total_token_bound": 6277101735386680763835789423207666416102355444464034512896,
+        "floor_log2_input_capacity": 23859,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 24576
+    },
+    {
+      "log2_horizon": 256,
+      "switches": 256,
+      "token_budget_per_frame": false,
+      "exact_total_capacity": {
+        "horizon": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "input_sites": 256,
+        "total_token_bound": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "floor_log2_input_capacity": 63852,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 65536
+    },
+    {
+      "log2_horizon": 256,
+      "switches": 256,
+      "token_budget_per_frame": true,
+      "exact_total_capacity": {
+        "horizon": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "input_sites": 256,
+        "total_token_bound": 13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096,
+        "floor_log2_input_capacity": 129388,
+        "passes_necessary_condition": false,
+        "encoding_constructed": false
+      },
+      "box_capacity_bits": 131072
+    }
+  ],
+  "source_sha256": {
+    "streaming_rotor.py": "aed94b7f6dcccd6aae76ae763202e84526e1dbbac349d7c4db47accf40e20660",
+    "streaming_rotor_audit.py": "fb2a082ee3973cfa0a51d253c36c5a5c3e9e41cb5f6d82819c0fd291b3b30c47",
+    "test_streaming_rotor.py": "4ea888cbeb677c37d8b040751368052911b8eb6a90bdbbf6d29398e354520e09",
+    "arrival_threshold.py": "d512a8e01d7eac875fbf28cd13510f9b300bb068144863a3b271f088fa3562e3",
+    "rotor_pair.py": "0ab852cce765b657e67c1f8dd1a3e9fc897403260c0d176e64317af112827911",
+    "pair_charge_clock.py": "cee02e506079d412547b1155f36f20373038744f1c3434d6967bfbf72b962d94",
+    "pair_marginal_obstruction.py": "ed52d2a6c6fd0a406df05119b86a910c1348d3b61c32db2d352ec243ba82731a",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  },
+  "limitations": [
+    "Correctness on arbitrary query words is stronger than correctness on the canonical schedule",
+    "Input-dependent resets, coupled nonlinear encoders, and ordered external readouts change the interface",
+    "The timestamp construction pays linear input bit capacity and external decoding work in its horizon",
+    "Passing an injection-capacity test is not a compiler construction",
+    "No growth assumption on p_n or unrestricted Snaperz counting lower bound is used"
+  ]
+}
