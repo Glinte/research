@@ -97,7 +97,8 @@ on cumulative input needed.
 
 Now let one fixed, supplied pulse word have net input zero and maximum
 cumulative input d. Consider cycles of its return map through states
-that are fixed under A and have head zero. The preceding barrier remains
+that are fixed under A and have head zero at every pulse boundary.
+The preceding barrier remains
 in place after every repetition, since the cumulative budget repeats.
 All changes are in the prefix of length k=d+m, of unchanged mass m.
 
@@ -144,6 +145,20 @@ input word itself has primitive period P because it has just one
 negative symbol. Any full state-and-phase return must thus occur after
 an integer number of pulses, and one pulse exchanges the endpoints.
 
+A larger exact example uses the 37-sweep word
+
+    W = (1,1,0,1,0,1, 0^30, -4).
+
+On five-cell quiet words it acts as
+
+    00001 -> 01000 -> 00100 -> 00001,       00010 -> 00010.
+
+Every displayed drain encounters head four. These finite identities are
+checked with the independent scalar sweep in the tests. Padding W with
+arbitrary zeros therefore gives a quiet return cycle of length three.
+This does not claim optimality for budget four or attainability of the
+general binomial bound.
+
 A zero can be appended to the three-cell block, followed by any fixed
 suffix beginning after that zero. The barrier theorem then proves that
 the appended part never changes. The toggle is a driven memory element,
@@ -176,3 +191,39 @@ hypothesis does not apply to it. An internal canonical block might
 satisfy the spatial hypothesis, but using the result there also needs
 a certified incoming history and its cumulative bound. That unresolved
 construction must not be replaced by a free boundary oracle.
+
+## 6. Implementation and verification
+
+[quiet_boundary.py](quiet_boundary.py) validates the whole fixed input,
+locates the capacity barrier, computes the input grammar's exact prefix
+extrema, and uses the existing partial-map evaluator with D_k as its
+domain. It returns the full endpoint, elapsed clock, full terminal-one
+count, and the changing prefix terminal count. Physical drain and
+zero-reset requirements are retained. Missing barriers are domain errors;
+illegal input words return an undefined result. A construction budget
+raises an explicit exception instead of returning an unverified answer.
+
+Six focused tests and the nine existing terminal-cap tests pass. The
+[fresh audit](results/quiet-boundary-locality.json), produced by
+[quiet_boundary_audit.py](quiet_boundary_audit.py), checks:
+
+- 6,916 suffix-capacity states through width eight and 133,360 exact
+  one-step factorizations, including arbitrary-mass, nonfixed right tails;
+- all 3,906 input words of length at most five over unit input, drains
+  one/two, free idle, and a head-zero reset, on 34 fixed backgrounds;
+  12,304 cases are legal and 120,500 are correctly rejected;
+- a 10,004-cell word receiving 10^100+1 toggles, each followed by 10^100
+  idle sweeps. Its exact elapsed time is (10^100+5)(10^100+1).
+
+The last constructor processes 882 grammar nodes, creates 1,331 cached
+summaries, and uses twelve three-cell sweeps (24 gates). It also charges
+the full background validation and endpoint reconstruction. Its changing
+prefix terminal count is independently checked from the two-phase toggle
+formula; its full terminal stays one. The finite scalar controls cost
+447,250 sweeps and 3,728,348 gates in total, separately from construction.
+These counts cover the fresh audit, not exploratory pulse searches.
+
+This closes the proposed cascade through arbitrarily long **fixed**
+backgrounds at bounded cumulative input. Oscillating backgrounds, growing
+input budgets, and supplied interacting boundary programs remain outside
+the result. The canonical counting problem is still open.

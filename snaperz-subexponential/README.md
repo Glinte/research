@@ -177,6 +177,20 @@ sixteen in the first sixteen cells, so explicitly processing those events
 and compressing only the low-cap gaps gives at most a constant-factor
 reduction in source steps. Parameterized high-occupancy jumps remain open.
 
+The [quiet-boundary theorem](quiet-boundary-locality.md) supplies a different
+exact transformation: on a fixed background with zero head, cumulative
+input bounded above by d can affect at most the first 2d cells, provided
+the separating zero exists (guaranteed at width at least 2d+2). Zero-net
+pulses returning to such fixed states have at most binomial(d,floor(d/2))
+memory states. Budget two admits exactly one possible nontrivial action,
+the three-cell toggle 001 <-> 010. Supplied compressed inputs retain exact
+endpoints, clocks and counts on a Catalan-sized local state space. Six
+focused tests and 266,164 independent factorization/word controls pass;
+a roughly 10^200-sweep supplied calculation uses twelve local sweeps.
+This is a driven-block detour: the barrier prevents propagation through
+an arbitrarily long fixed background, and no canonical input constructor
+has been obtained.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

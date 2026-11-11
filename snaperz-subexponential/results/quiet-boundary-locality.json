@@ -1,0 +1,63 @@
+{
+  "barrier": {
+    "domain_states": 6916,
+    "factorizations": 133360,
+    "work": {
+      "scalar_sweeps": 266720,
+      "scalar_gates": 1561988
+    }
+  },
+  "words": {
+    "words": 3906,
+    "backgrounds": 34,
+    "valid": 12304,
+    "invalid": 120500,
+    "construction_work": {
+      "grammar_metadata_nodes": 1062874,
+      "background_coordinate_budget": 1726452,
+      "barrier_scan_cells": 222621,
+      "endpoint_coordinate_budget": 1726452,
+      "summary_entries": 325134,
+      "domain_coordinate_budget": 866138,
+      "leaf_sweeps": 110216,
+      "leaf_gates": 119228,
+      "cache_hits": 10338
+    },
+    "reference_work": {
+      "input_checks": 301030,
+      "scalar_sweeps": 180530,
+      "scalar_gates": 2166360
+    }
+  },
+  "large": {
+    "width": 10004,
+    "prefix_width": 3,
+    "domain_state_bound": 14,
+    "quiet_state_bound": 2,
+    "grammar_nodes": 882,
+    "idle": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+    "repeats": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+    "elapsed": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005,
+    "terminal_visits": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005,
+    "prefix_terminal_visits": 50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002,
+    "work": {
+      "grammar_metadata_nodes": 882,
+      "background_coordinate_budget": 10004,
+      "barrier_scan_cells": 4,
+      "endpoint_coordinate_budget": 10004,
+      "summary_entries": 1331,
+      "domain_coordinate_budget": 4029,
+      "leaf_sweeps": 12,
+      "leaf_gates": 24,
+      "cache_hits": 1308
+    }
+  },
+  "source_sha256": {
+    "quiet_boundary.py": "6b263974dc07d7ca6bb3f848381572614a3f6aa0a145051e7ea6a5325ccfa6ce",
+    "quiet_boundary_audit.py": "382ba7a16bf6d99c1c125ee2aa4f3c086bd40a9595697cb2a05c139a8d1ac1d2",
+    "test_quiet_boundary.py": "9220a0b0181e6cd2e99f27e291e056ead829ccb8041e710823a93c5705ca5365",
+    "terminal_cap_blocks.py": "5281c2ffe67c0eaf1b0bdc131c4d2d4edddc24a1001280a883b5087a9094e850",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c"
+  }
+}

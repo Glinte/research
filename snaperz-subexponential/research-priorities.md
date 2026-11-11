@@ -450,6 +450,33 @@ it assumes no exponential lower bound on p_n. Exact transformations
 through large-piston events and separately guarded internal blocks are
 outside the restriction and remain the constructive targets.
 
+The subsequent [quiet-boundary detour](quiet-boundary-locality.md) tests
+whether arbitrarily padded pulse-driven memory can replace literal waits.
+A three-cell toggle and a five-cell three-cycle do retain their state
+through any idle padding. But a fixed background with zero head has a
+capacity barrier at its (d+1)-st zero whenever cumulative input stays
+below d. All affected cells lie before that barrier, at distance at most
+2d. A zero-net quiet return has at most binomial(d,m) possible prefix
+states, where m is its initial prefix mass. This proves that the tested
+budget-two toggles cannot propagate through arbitrarily many fixed cells.
+
+The same proof gives an exact supplied-input evaluator with state bound
+C_(2d+1), independent of the background width. It preserves endpoints,
+elapsed time and terminal counts, with head-drain demands and grammar
+construction work exposed. Six focused tests, 133,360 scalar barrier
+factorizations and 132,804 input/background controls pass. A supplied
+10,004-cell computation of roughly 10^200 sweeps uses twelve local sweeps,
+882 grammar metadata nodes and 1,331 summaries. This is not a canonical
+acceleration: the incoming program and its budget must already be known.
+
+Close the fixed-background cascade search at bounded cumulative input.
+Do not expand the quiet-state catalogue to obtain longer spatial
+transmission; the theorem forbids it. Interactions on oscillating
+backgrounds and symbolic large-piston reductions remain possible, but
+need an actual composable boundary or a reduction of canonical return
+work. The goal is still an exact canonical counter, not a larger family
+of externally driven examples.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do
