@@ -140,6 +140,12 @@ At width five, the [quadratic boundary family](quadratic-five-cell.md)
 has an unbounded number of head-one returns. That follow-up supplies a
 different arithmetic reduction instead of reusing a bounded state list.
 
+The subsequent [complete five-cell classification](five-cell-dynamics.md)
+now proves that this quadratic family, two embedded smaller systems and
+section cycles of at most six states exhaust the entire five-cell domain.
+It extends exact membership, periods, powers and terminal counts to every
+five-cell input at binary mass and time.
+
 Five tests exhaustively compare small cycle censuses, canonical orbit
 names, phases and terminal counts, check the section observable on wider
 arbitrary tails, and exercise 201-digit masses with 1001-digit times.

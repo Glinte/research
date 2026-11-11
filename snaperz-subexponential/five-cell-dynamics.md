@@ -181,6 +181,22 @@ and prefix count; and exercise all 73 symbolic boxes with 401-bit-scale
 parameters and a 2001-bit time. The latter checks use independent
 80-sweep intervals after the large jump, not full-period replay.
 
+The [full audit](five_cell_audit.py), saved in
+[results/five-cell-dynamics.json](results/five-cell-dynamics.json),
+enumerates every five-cell state at masses 0 through 32: 435897 states
+and 14007 cycles. Every period, address, reconstructed state and terminal
+prefix agrees with independent gate replay. The census also checks the
+maximum-period formula and the complete quadratic exception. The reference
+uses 435897 sweeps and 1743588 gates; constructor and query work is
+recorded separately. Constructors use at most six section transitions
+and at most 111 local gates on these inputs.
+
+Another 77 controls cover all certificate boxes and four additional
+large-head inputs. Masses reach 1004 bits, periods 2006 bits, and the
+elapsed time 5001 bits. Independent predecessor and 128-sweep interval
+checks use 9933 sweeps and 39732 gates. No large orbit is enumerated.
+All nine source hashes verify, and all 21 related tests pass.
+
 This supplies a complete arithmetic base case one dimension beyond the
 previous solver. It supports the search for a larger induced-map family,
 but does not establish closure as width grows. The main canonical
@@ -189,4 +205,5 @@ subexponential counting problem remains open.
 ```sh
 python -m unittest test_five_cell_dynamics -q
 python five_cell_certificate.py
+python five_cell_audit.py
 ```

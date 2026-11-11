@@ -311,6 +311,15 @@ M>=7, exactly M^2+M-19 states have period above max(M+9,2M-4): the
 quadratic family is the entire long-period exception. The maximum period
 is its larger quadratic period for every M>=6.
 
+The complete-shell audit covers 435897 states and 14007 cycles at
+masses 0..32, with 435897 reference sweeps and 1743588 reference gates.
+It checks every address, state and prefix count, as well as both census
+claims. Another 77 controls reach 1004-bit mass and 5001-bit time; their
+independent local replay uses 9933 sweeps and 39732 gates. Constructors
+use at most six section returns. All 21 related tests and nine source
+hashes pass; full construction/query work is separately recorded in
+[the saved audit](results/five-cell-dynamics.json).
+
 This is a positive classification beyond the former isolated family,
 and a useful solved base for induced maps. It does not remove the width
 dependence. A next constructive step should identify a reusable return

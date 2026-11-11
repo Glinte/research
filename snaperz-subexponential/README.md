@@ -115,6 +115,10 @@ membership, powers and terminal-one counts require no mass-sized orbit.
 The quadratic family accounts for every period above max(M+9,2M-4),
 and gives the exact maximum period for every M>=6. This is a complete
 fixed-width base case, not an unbounded-width canonical counter.
+The [audit](results/five-cell-dynamics.json) checks all 435897 states and
+14007 cycles through mass 32, plus 77 binary controls with masses up to
+1004 bits and a 5001-bit time. All 21 related tests and nine source
+hashes pass.
 
 The [boundary-return follow-up](quadratic-five-cell.md) solves a
 five-cell family whose physical periods are quadratic in binary mass.

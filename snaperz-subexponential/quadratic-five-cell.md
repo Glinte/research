@@ -185,6 +185,12 @@ period-eleven foreign cycle; the canonical root has period thirteen.
 Thus (1) is not a formula for the canonical p_M. An unbounded-width
 extension still needs a proved smaller-map family and cost bound.
 
+The later [complete five-cell theorem](five-cell-dynamics.md) establishes
+that this family is the entire superlinear-period exception at width
+five. Every other cycle reduces to smaller dynamics or at most six
+head-one returns. That completeness result supplies a solver for all
+five-cell states, while leaving the growing-width question open.
+
 Six tests verify all macro branches over a parameter grid, every phase
 of complete small cycles, exact membership on full small mass shells,
 clock/count prefixes, and 201-digit parameters with 1001-digit times.
