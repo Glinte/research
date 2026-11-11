@@ -124,3 +124,39 @@ Symbolically counting a large accepted set and correcting it remains
 outside this cardinality argument. Neither this theorem nor the
 [integer counter-collapse theorem](sector-counter-obstruction.md)
 settles the general subexponential pulse-counting problem.
+
+## 5. Implementation and checks
+
+[sector_counter_collisions.py](sector_counter_collisions.py) checks the
+generic two-loop condition, constructs foreign states from Dyck words,
+computes their exact common feature vector, and returns the exact
+Catalan count or a symbolic exponential lower bound. The interface
+reports an inconclusive result when the sufficient loop condition fails.
+It does not declare the corresponding architecture free of collisions.
+
+The [saved audit](results/sector-counter-collisions.json) checks all 2,858
+members of these families at widths 8,10,...,34. Each check verifies
+prefix admissibility, the wrong conserved color, the entire transition
+histogram, final state, terminal coordinate, and root flag. The canonical
+comparison states are independently obtained with 28 total sweeps from
+the corresponding all-one states; no complete root orbit is traversed.
+
+At width 10^6 the symbolic bound gives at least 2^499962 foreign states.
+The audit computes their common transition histogram without expanding
+a single physical word. A second symbolic control uses width 10^50.
+Tests cover other qualifying automata, products, failed loop conditions,
+forged certificates, and invalid Dyck words.
+
+```sh
+python sector_counter_collision_audit.py
+python -m unittest test_sector_counter_collisions test_sector_counter_obstruction test_uniform_dfa_invariants test_root_family_transfer test_canonical_anchor_filters test_joint_sector_filters test_erodible_block_filters test_balanced_block_filters test_fixed_width_reversible test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
+```
+
+All 115 related tests pass. The practical next target is additional
+state that changes future transitions or records order between blocks,
+with soundness checked on the relevant promised domain. Increasing the
+precision or number of counters on the same base automaton cannot
+recover order already discarded by (3). The known color chi is a simple
+example of an additional feature that distinguishes this family; a
+counter-collision obstruction inside the full known filtered domain
+would require a different construction.

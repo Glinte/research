@@ -35,6 +35,20 @@ empirical rejection rates cannot be multiplied without a dependence
 argument. This sufficient invariant-filter architecture does not cover
 all predicates that happen to accept the canonical cycle.
 
+The [counter-collision result](sector-counter-collisions.md) identifies
+information a learned readout cannot recover. For the known sector DFA,
+the entire vector of transition counts coincides on one canonical state
+and exponentially many foreign states at every even width n>=8. Thus
+neither linear fitting nor an unrestricted nonlinear decoder of those
+counts can identify the canonical cycle. Larger moduli and more parallel
+additive counters preserve the same collision. A separate integer-lattice
+proof shows that individually conserved additive counters are constant
+throughout the sector domain, even with weights fitted at each width.
+Learn state refinements that preserve order or affect future transitions,
+and evaluate their additional information inside the known promise.
+The color chi rejects this particular family, so the theorem does not
+exclude models with that extra feature or the full filtered-domain task.
+
 The [local-score theorem](local-score-obstruction.md) rules out arbitrary
 additive sums of sublinear-scope augmented-cell features for this and the
 fully approximate robust certificate, even inside the erodible domain

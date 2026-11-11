@@ -108,6 +108,26 @@ four and fails with unary clocks at width six. Ninety-seven related tests
 pass. The next learning target is transition structure with a passing
 clock certificate, rather than final-state labels inferred from samples.
 
+The [counter-collision theorem](sector-counter-collisions.md) rules out a
+natural extension of the known sector automaton. At each even n>=8,
+a canonical state shares its **entire transition-count vector** with
+C_floor(n/4)-C_(floor(n/4)-1)=2^(n/2-O(log n)) provably foreign states.
+Arbitrary nonlinear readouts, counter weights and moduli, and a separate
+root flag cannot distinguish them. A generic two-loop condition extends
+the construction to other base automata and products. The result excludes
+exact membership, survivor enumeration, and both score/clock certificates
+for this feature interface. The known color chi rejects these witnesses,
+so this is not an obstruction inside the full known filtered domain.
+
+A separate [integer-lattice certificate](sector-counter-obstruction.md)
+classifies the additive invariant counters: every such statistic on the
+sector automaton is constant throughout its accepted domain at each even
+n>=8, even with width-dependent weights in arbitrary abelian groups.
+The two results suggest learning additional state that retains order or
+changes future transitions. More counter precision alone cannot help this
+architecture. Complete finite certificates, 2,858 literal counter
+collisions, and 115 related tests accompany the results.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

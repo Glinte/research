@@ -147,6 +147,17 @@ only on the sector bit, root marker, and n fails this certificate at every
 even n>=6, for **every** clock. The positive width-four control remains
 valid; additional score features remain outside that restriction.
 
+The [commutative-counter collision theorem](sector-counter-collisions.md)
+also excludes scores given by **any** readout of the complete transition
+histogram of the sector DFA, with arbitrary counter weights, moduli,
+and a separate root marker. At every even n>=8, the canonical phase
+A^2 O_n shares those features with exponentially many states of color
+chi=1. An invariant normalized score therefore equals one on a foreign
+cycle, forcing J>=1 for every clock. The same collision excludes the
+fully approximate robust certificate via its exact threshold-membership
+conclusion. It does not exclude an extra chi feature, which distinguishes
+these witnesses, or arbitrary refinements of the base automaton.
+
 The [erodible-domain version](erodible-block-filter-obstruction.md) shows
 that adding erasure-core and known-color flags does not rescue a score
 read from a q=o(sqrt(n))-state reversible automaton at even widths.

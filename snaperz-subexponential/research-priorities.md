@@ -218,6 +218,37 @@ components and a feasible score/clock pair. This still does not cover
 arbitrary rules sound only on the canonical cycle or extra promised
 domains; whole-domain invariance is a sufficient, stronger contract.
 
+The next counter experiment produced two all-width obstructions. The
+[integer certificate](sector-counter-obstruction.md) proves that every
+additive invariant transition statistic of the known sector DFA is
+constant on S_0 union S_1 at each even n>=8. The counter group and all
+weights may vary with n. Seventy-one physical source rows generate ten
+integer directions; two complete Dyck grammars show that these directions
+contain all within-sector deviations. Padding brings the physical source
+constraints to the requested width, so no common coefficients across
+widths are assumed. A separate root marker does not repair the additive
+score for any clock at even n>=10.
+
+The stronger [counter-collision construction](sector-counter-collisions.md)
+does not require the counters themselves to be conserved. Put P=(1,3),
+Q=(0,0). The canonical state A^2 O_n=(PQ)^m||(1,1)^r, n=4m+2r, has
+the same complete sector-DFA edge histogram as every Dyck reordering
+of the P and Q blocks. The C_m-C_(m-1) reorderings starting PP have
+chi=1 and are foreign. Thus arbitrary nonlinear decoders of those
+counters retain exponentially many false positives, and neither the
+exact nor approximate score/clock certificate can pass. The proof
+extends to any base automaton satisfying the same two-loop condition,
+including products, without a bound on counter size or decoder power.
+
+The limitation matters: adding the known chi filter removes this witness
+family. This is not yet a counter-feature obstruction on the full
+erodible, root-color, sector promise. For the finite-state route, target
+order-sensitive state refinements or feedback, and test them on that
+promise. Merely adding weighted or modular transition totals to the
+sector automaton cannot solve the membership problem. The audit checks
+2,858 explicit collisions and symbolic counts at widths 10^6 and 10^50;
+115 related tests pass. Symbolic counting and correction remain open.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of

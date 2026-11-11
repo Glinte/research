@@ -52,6 +52,16 @@ inputs and still leaves the clock unrestricted. Its witnesses are
 outside the canonical sectors, so it does not establish the same
 exclusion inside the full erodible-sector promise.
 
+The [commutative-counter collision theorem](sector-counter-collisions.md)
+extends the sector architecture exclusion to arbitrary readouts of its
+entire transition-count vector, with unrestricted counter weights and
+moduli. At each even n>=8 the canonical phase A^2 O_n and exponentially
+many foreign states share that vector, final state, terminal coordinate,
+and root flag. No score depending only on these data can have the exact
+threshold membership implied by (2), regardless of the clock. The known
+prefix color chi rejects this family; extra color features and the full
+joint promise remain outside this collision argument.
+
 ## 1. The certificate
 
 Let s be a real-valued score and h a real-valued potential on C_n. Put

@@ -26,6 +26,13 @@ not cover nonlinear invariant decoders of counters that themselves
 change, counters with feedback, different transition structures, or
 additional erasure-core/prefix-color features.
 
+The subsequent [commutative-counter collision theorem](sector-counter-collisions.md)
+also excludes arbitrary nonlinear decoders of the full transition-count
+vector, including counters that are not individually invariant. It uses
+explicit canonical/foreign collisions rather than this lattice argument.
+The theorem below gives the stronger classification of additive conserved
+statistics themselves: they are constant everywhere in the sector domain.
+
 ## 1. The counter feature and a physical padding identity
 
 Let C(x) in Z^44 count the traversals of all labeled transitions of the
