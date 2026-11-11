@@ -16,7 +16,50 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: faithful contact histories and all-phase erasure clocks
+## Current result: exact recursive contact traces, without a cost improvement
+
+The [contact-trace construction](contact-traces.md) completes the proposed
+replacement of eager marker arrays. Shared temporal words support exact
+next-hit queries, time slicing, repetition and spatial products. Proper-
+prefix jumps construct ordinary contacts from a smaller erasing prefix
+and a driven suffix. Cropping at queried full-marker events constructs
+erasure traces. Physical consistency follows from those exact recursive
+moves, not from the insufficient local binary-contact rules.
+
+Nine new tests and 40 tests with related suites pass. The charged audit
+checks every contact row of codes and powers for all 2,055 states through
+width eight under both cut policies. All 33 completed cold canonical
+controls and the three saved hard codes match exact references. Both
+width-69 counters remain incomplete: the largest-cut variant hits its
+500,000 live-node cap, and the near-half variant hits the 200,000 record
+cap. Neither returns a guessed period.
+
+For fixed input, policy and cache setting, the replacement preserves all
+recursive scheduling decisions and literal sweeps until a cap interrupts
+one engine. This follows because the schedule depends only on endpoints,
+horizons, full-prefix deletion times and shield certificates. Every
+completed paired control confirms the same calls and scalar work.
+On the three hard codes, explicit stored event coordinates fall from
+22,264 to 5,808, but 1,818,124 trace nodes are created and selected work
+rises from 58,906,834 to 67,656,386. Fewer event coordinates do not imply
+less memory after including the trace structures. Large completed
+canonical controls also use more counted work.
+
+Close this direct representation replacement as the current speedup
+attempt. Do not make cap increases or interning tuning the main next
+step. Retain the exact tool for a future return transformation that
+actually reduces scalar construction or the number of recursive calls.
+No subexponential bound or general compression obstruction follows.
+
+A worthwhile independent continuation is the contact-lattice detour:
+find a physical argument for the residual integer rows on nonprime
+erodible cycles, or an actual erodible counterexample. The ordinary
+smaller-sweep projection already fails, and binary contact constraints
+alone admit phantom histories. Work on a new mechanism, not a larger
+census. A proof of the general period-versus-width statement would be
+a useful mathematical result even without a pulse-counting speedup.
+
+## Preceding result: faithful contact histories and all-phase erasure clocks
 
 The [contact observer](contact-observer.md) gives a positive observation
 theorem independent of the integer contact conjecture. An erasing prefix
@@ -49,14 +92,10 @@ integer index two. Valid deletion codes at each phase separately also
 do not suffice; the decoded states must match the stated contacts and
 successive ordinary sweeps. The contact-lattice conjecture remains open.
 
-The next constructive question is whether the recursive return engine
-can retain compact contact traces and obtain marker events by next-hit
-queries, replacing its eager arrays for every initial balanced marker.
-Trace concatenation, repetition, and independent spatial products need
-exact query rules, and proper-prefix jumps must construct those traces
-without replaying their long waits. Construction, node count, bit costs
-and canonical workloads must be included. The current explicit-table
-result does not implement that replacement or give a fast period counter.
+The subsequent recursive contact-trace experiment above implements the
+proposed next-hit replacement and charges its construction. It is exact
+but more costly on the saved workloads. The explicit-table result here
+remains useful independently; it does not give a fast period counter.
 
 ## Preceding detour: contact lattices and the period-versus-width question
 

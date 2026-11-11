@@ -244,9 +244,11 @@ python -m unittest test_contact_observer test_contact_lattice test_completion_fr
 python -u contact_observer_audit.py results/contact-observer.json
 ```
 
-The algorithmic continuation is to construct and query contact histories
-inside the recursive return evaluator, with their construction charged.
-Equation (1) can recover marker events on demand. A compact trace may
-replace eager arrays of all initial markers' deletion events, but the
-number of trace nodes and the long waits still need bounds. No such
-replacement or bound is claimed by the explicit-table implementation.
+The subsequent [recursive contact-trace experiment](contact-traces.md)
+constructs and queries these histories inside the return evaluator.
+Equation (1) recovers marker events on demand, replacing eager arrays
+for all initial markers. The complete charged implementation is exact
+but more expensive on the saved workloads; it preserves the scalar
+schedule and leaves both width-69 counters capped. The explicit-table
+result here and that recursive replacement establish no fast period
+counter or general bound on trace construction.

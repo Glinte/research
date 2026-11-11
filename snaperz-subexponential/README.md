@@ -3,7 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The new [contact-observer theorem](contact-observer.md) shows that the
+The [recursive contact-trace experiment](contact-traces.md) now implements
+exact contact words inside the return counter, replacing eager event lists
+for every initial marker. All 33 completed canonical controls and the three
+saved hard codes pass; 40 tests pass with related suites. This replacement
+preserves the recursive schedule and scalar sweeps. On the hard codes,
+selected work increases from 58.9 million to 67.7 million operations, and
+both width-69 counters still hit storage limits. Retain the verified trace
+tool, but close this direct replacement as a speedup attempt. A new return
+transformation must reduce the underlying construction work.
+
+The preceding [contact-observer theorem](contact-observer.md) shows that the
 full balanced-prefix contact history determines an erodible state and
 has exactly its ordinary primitive period. Given a p-phase contact
 table, all phase erasure clocks can be extracted in O(np) table work
