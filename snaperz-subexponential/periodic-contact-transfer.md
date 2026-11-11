@@ -165,7 +165,38 @@ many accepted widths by (5). For an explicit repeated physical block,
 lift it to the unquotiented graph; repeating the quotient cycle enough
 times closes the residual time rotation. At most t repetitions suffice.
 
-## 5. Verification and limits
+## 5. Enforcing contact constraints during column generation
+
+Filtering completed temporal columns wastes work on prefixes that cannot
+be extended. The integrated generator applies the same conditions while
+traversing the time circle. Write H_r for the incoming surplus, x_r for
+the new occupancy and K_r=H_r+x_r-1 for the outgoing surplus. Require
+K_r>=0 throughout and K_r=0 at least once.
+
+For an internal column, when the pre-gate occupancy is one, the next
+temporal occupancy y>=1 determines outgoing requirement y-1. The next
+physical prefix will be possible only if
+
+    K_r+(y-1)>=1,       equivalently y>=max(1,2-K_r).        (6)
+
+The other two local branches force y=0 or y=a-1 and impose no next-cell
+requirement. Equation (6), the input requirements, and the cyclic closing
+condition are all enforced before further recursion.
+
+There is at most one terminal column. Its outgoing surplus is identically
+zero, so x_r=1-H_r. This is possible exactly when all H_r<=1 and these
+occupancies satisfy the incoming requirements. The local rule then gives
+zero outgoing flux and requirements in {-1,0}. Because H has minimum
+zero, some x_r is one; this terminal column fails (6) at some phase.
+It is therefore generated separately, with no overlap with the internal
+columns. These two cases are exhaustive.
+
+Every weighted edge of the integrated and original filtered generators
+agrees in the test through period twelve. The new generator also charges
+and caps recursive temporal-walk nodes. This cap is separate from yielded
+column candidates and stored frontiers.
+
+## 6. Verification and limits
 
 The tests compare (1) with independent erasure classification on every
 Catalan cycle through width ten. They compare both the unquotiented and
@@ -181,8 +212,35 @@ contact-normalized, pruned rotation quotient has 1,082, of which 35
 can reach acceptance, and returns the same complete polynomial. This
 is a measured reduction at that period, not a polynomial-size theorem.
 
-The saved audit also checks direct source hashes and independent literal
-cycle counts. Its caps count stored frontiers and **yielded column
-candidates**, not internal recursion nodes or elapsed time. The theoretical
-construction bound accounts for the entire column generation; a capped
-experiment makes no completion claim.
+The [saved audit](results/periodic-contact-transfer.json), reproduced by
+[periodic_contact_audit.py](periodic_contact_audit.py), checks six direct
+source hashes and independent literal cycle counts. It enumerates 290,511
+nonempty Catalan states through width twelve in 5,496 cycles, using
+3,079,518 sweep gates. Independent erasure classification uses another
+1,565,771 gates. Every completed transfer count agrees with those literal
+counts through width twelve.
+
+The all-width certificates complete for periods 1--20, 23 and 24. They
+are all polynomials; period 24 has largest erodible width seventeen.
+Periods 21 and 22 hit the twenty-million temporal-walk-node cap, with
+84,299 and 102,097 stored frontiers respectively. Those two cases remain
+inconclusive. The caps are 200,000 frontiers, two million yielded columns
+and twenty million walk nodes per profile; none is an elapsed-time bound.
+
+There is also a separately verified restriction inside the suspension.
+Prescribe the complete time history of the first seventeen cells of the
+canonical width-eighteen, period-468 orbit. Its boundary frontier has
+exactly one admissible erodible completion column, which accepts and
+cannot continue. Thus the only possible total width is eighteen. This
+is an all-width statement for that **fixed temporal prefix**; it does not
+exclude other period-468 histories or every fixed-period family in I_16.
+At its root phase the prescribed prefix is (18,0^16), so any hypothetical
+completion would indeed lie in I_16. The test independently reconstructs
+the 468-step prefix and exhausts its local completion choices.
+
+Exploratory period-470 searches with the first seventeen canonical cells
+prescribed exhausted a 300,000-node budget. No finiteness conclusion or
+infinite family follows from those partial searches. Their next useful
+improvement is temporal coaccessibility pruning, rather than extrapolating
+the completed short-period cases. The unrestricted counting goal remains
+open.

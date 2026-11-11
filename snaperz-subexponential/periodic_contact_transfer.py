@@ -40,6 +40,73 @@ def can_continue(heights, requirements):
                for t, value in enumerate(requirements))
 
 
+class ContactNodeBudget(Exception):
+    pass
+
+
+def contact_columns(period, flux, requirements, work, max_nodes):
+    """Generate only contact-normalized columns that may accept or continue.
+
+    The terminal column is unique when it exists. For an internal column,
+    enforce nonnegative surpluses and the next-prefix requirement while
+    traversing time, before expanding further branches.
+    """
+    heights = contact_heights(flux)
+    terminal = tuple(1-height for height in heights)
+    work["terminal_checks"] += period
+    if all(value >= 0 and requirements[t] in (-1, value)
+           for t, value in enumerate(terminal)):
+        following = tuple(0 if terminal[(t+1) % period] else -1
+                          for t in range(period))
+        yield (0,)*period, following, terminal[0]
+
+    def allowed(t, value):
+        return (0 <= value <= period and heights[t]+value >= 1
+                and requirements[t] in (-1, value))
+
+    def visit(occupancy, outgoing, following, has_contact):
+        if work["temporal_walk_nodes"] == max_nodes:
+            raise ContactNodeBudget
+        work["temporal_walk_nodes"] += 1
+        t = len(occupancy)-1
+        value = occupancy[-1]
+        before = value+flux[t]
+        if before < 0:
+            return
+        next_height = heights[t]+value-1
+        contact = has_contact or next_height == 0
+        if t == period-1:
+            choices = (occupancy[0],)
+        elif before == 0:
+            choices = (0,)
+        elif before == 1:
+            choices = range(max(1, 2-next_height), period+1)
+        else:
+            choices = (before-1,)
+        for after in choices:
+            if not allowed((t+1) % period, after):
+                continue
+            sent = before-after
+            if before == 0 and sent != 0:
+                continue
+            if before == 1 and (sent > 0 or next_height-sent < 1):
+                continue
+            if before >= 2 and sent != 1:
+                continue
+            next_outgoing = outgoing+(sent,)
+            next_required = following+(-sent if before == 1 else -1,)
+            if t == period-1:
+                if contact:
+                    yield next_outgoing, next_required, occupancy[0]
+            else:
+                yield from visit(occupancy+(after,), next_outgoing,
+                                 next_required, contact)
+
+    for first in range(period+1):
+        if allowed(0, first):
+            yield from visit((first,), (), (), False)
+
+
 @dataclass
 class ContactGraph:
     period: int
@@ -116,36 +183,49 @@ class ContactGraph:
 
 
 def contact_graph(period, rotation_quotient=True, max_frontiers=100000,
-                  max_columns=3000000):
+                  max_columns=3000000, max_nodes=10000000,
+                  integrated_columns=True):
     """Build the exact graph, or return an inconclusive explicit budget result.
 
-    max_columns counts yielded temporal-column candidates. It does not
-    count the internal recursion nodes of the existing column generator.
-    Neither budget is a wall-clock bound. No partial graph can be used
-    for exact counts or an all-width finiteness claim.
+    max_columns counts yielded candidates; max_nodes separately caps the
+    integrated generator's recursive visits. The optional original
+    generator is retained as an independent check and has no node cap.
+    None is a wall-clock bound. Partial graphs cannot certify counts.
     """
     if type(period) is not int or period < 1:
         raise ValueError("positive integer period required")
-    if any(type(cap) is not int or cap < 1 for cap in (max_frontiers, max_columns)):
+    if any(type(cap) is not int or cap < 1
+           for cap in (max_frontiers, max_columns, max_nodes)):
         raise ValueError("positive integer budgets required")
     initial = ((0,)*period, (-1,)*period)
     indices, frontiers = {initial: 0}, [initial]
     pending, rows = deque([initial]), []
     work = {"candidate_columns": 0, "contact_rejections": 0,
-            "next_prefix_rejections": 0, "rotation_canonicalizations": 0}
+            "next_prefix_rejections": 0, "rotation_canonicalizations": 0,
+            "temporal_walk_nodes": 0, "terminal_checks": 0}
 
     def budget(reason):
         return {"status": reason, "period_divisor": period,
                 "rotation_quotient": rotation_quotient,
                 "stored_frontiers": len(frontiers), "completed_rows": len(rows),
                 "max_frontiers": max_frontiers, "max_columns": max_columns,
+                "max_nodes": max_nodes, "integrated_columns": integrated_columns,
                 "work": work}
 
     while pending:
         flux, requirements = pending.popleft()
         heights, row = contact_heights(flux), Counter()
         if can_continue(heights, requirements):
-            for outgoing, following, first in column_choices(period, flux, requirements):
+            candidates = (contact_columns(period, flux, requirements, work, max_nodes)
+                          if integrated_columns else
+                          column_choices(period, flux, requirements))
+            while True:
+                try:
+                    outgoing, following, first = next(candidates)
+                except StopIteration:
+                    break
+                except ContactNodeBudget:
+                    return budget("node_budget")
                 if work["candidate_columns"] == max_columns:
                     return budget("column_budget")
                 work["candidate_columns"] += 1
@@ -180,9 +260,10 @@ if __name__ == "__main__":
     parser.add_argument("period", type=int)
     parser.add_argument("--max-frontiers", type=int, default=100000)
     parser.add_argument("--max-columns", type=int, default=3000000)
+    parser.add_argument("--max-nodes", type=int, default=10000000)
     args = parser.parse_args()
     result = contact_graph(args.period, max_frontiers=args.max_frontiers,
-                           max_columns=args.max_columns)
+                           max_columns=args.max_columns, max_nodes=args.max_nodes)
     if isinstance(result, ContactGraph):
         result = result.all_width_summary()
     print(json.dumps(result, indent=2))

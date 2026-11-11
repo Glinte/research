@@ -4,7 +4,9 @@ import unittest
 
 from erodible_short_cycles import all_width_certificate, erodible_fixed_counts
 from eroding_prefix import ErasureClassifier
-from periodic_contact_transfer import ContactGraph, contact_graph, contact_heights
+from periodic_contact_transfer import (ContactGraph, accepts, can_continue,
+                                       canonical_frontier, contact_columns,
+                                       contact_graph, contact_heights)
 from snaperz import states, sweep
 
 
@@ -63,9 +65,22 @@ class ContactTransferTests(unittest.TestCase):
         self.assertEqual(result["coefficients"], [1, 1, 0, 5, 5, 5])
         self.assertTrue(any(m > 1 for row in graph.rows for _, m in row))
 
+    def test_integrated_generator_preserves_every_weighted_edge(self):
+        def edge_map(graph):
+            return {graph.frontiers[source]:
+                    {graph.frontiers[target]: multiplicity for target, multiplicity in row}
+                    for source, row in enumerate(graph.rows)}
+        for period in range(1, 13):
+            original = contact_graph(period, integrated_columns=False)
+            integrated = contact_graph(period)
+            self.assertEqual(edge_map(original), edge_map(integrated))
+
     def test_budgets_are_inconclusive(self):
         self.assertEqual(contact_graph(5, max_frontiers=1)["status"], "frontier_budget")
         self.assertEqual(contact_graph(5, max_columns=1)["status"], "column_budget")
+        result = contact_graph(5, max_nodes=1)
+        self.assertEqual(result["status"], "node_budget")
+        self.assertEqual(result["work"]["temporal_walk_nodes"], 1)
 
     def test_infinite_support_detection_on_a_control_graph(self):
         # Exercise the graph-theoretic branch; this is not claimed to be
@@ -75,6 +90,29 @@ class ContactTransferTests(unittest.TestCase):
                              frozenset({0, 2}), {})
         self.assertEqual(graph.all_width_summary()["status"], "infinitely_many_widths")
         self.assertEqual(graph.counts(5), [1, 0, 1, 1, 1, 1])
+
+    def test_period_468_canonical_prefix_has_only_one_tail(self):
+        root = (18,)+(0,)*17
+        orbit, current = [], root
+        while not orbit or current != root:
+            orbit.append(current)
+            current = sweep(current)
+            self.assertLessEqual(len(orbit), 468)
+        self.assertEqual(len(orbit), 468)
+        cut, period = 17, len(orbit)
+        flux = tuple(sum(orbit[t][:cut])-sum(orbit[(t+1) % period][:cut])
+                     for t in range(period))
+        required = tuple(orbit[t][cut]
+                         if orbit[(t+1) % period][cut-1]+flux[t] == 1 else -1
+                         for t in range(period))
+        flux, required = canonical_frontier(flux, required)
+        self.assertFalse(accepts((flux, required)))
+        work = {"temporal_walk_nodes": 0, "terminal_checks": 0}
+        columns = list(contact_columns(period, flux, required, work, 10000))
+        self.assertEqual(len(columns), 1)
+        outgoing, following, _ = columns[0]
+        self.assertTrue(accepts((outgoing, following)))
+        self.assertFalse(can_continue(contact_heights(outgoing), following))
 
 
 if __name__ == "__main__":
