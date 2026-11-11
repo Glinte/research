@@ -212,6 +212,28 @@ one at every width n>=2. Five tests and exhaustive checks on 290,511
 Catalan states validate the implementation. These are global parity
 identities; they do not identify the canonical period.
 
+The [payload record-maxima theorem](payload-record-maxima.md) classifies
+every finite physical payload map: only one interval of initial payload
+positions can merge, and its endpoint is the maximum piston position
+visited. Constant-size summaries retain endpoints and exact terminal
+counts under concatenation and powering. Above any supplied base cycle,
+the theorem gives all physical cycles, transient counts, settling depths
+and power ranks. Five tests and independent graphs on 23,712 physical
+states verify the implementation. The base history remains an input.
+
+The [sweep-surgery follow-up](payload-sweep-surgery.md) factors the
+physical sweep as an idempotent retraction after the ordinary sweep.
+Its changed arrows are indexed by C_(N-2), giving an exact weighted
+section for A_N that includes the canonical root at every N>=3.
+A constant-size partial-injection summary locates the first changed
+arrow in a supplied compressed height history. Six tests, all 2,055
+small section returns and canonical checks through width 24 pass.
+Explicit shared smaller cycles recover exactly the earlier complete
+cycle catalogue: width 24 still constructs 79,609 smaller states for
+a 942-step canonical orbit. That construction route is closed; useful
+continuation requires compressed histories or partial returns without
+materializing those smaller cycles.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

@@ -527,6 +527,46 @@ characteristic determinants is not the characteristic determinant of
 their composition. In particular, the explicit sign and terminal twist
 must not be mistaken for an evaluator of the canonical root resolvent.
 
+## Completed payload detour and the surviving compressed-event question
+
+The [record-maxima theorem](payload-record-maxima.md) gives a complete
+normal form for physical payload histories, including transients.
+Only the interval through the largest visited piston position can
+merge. All physical cycles above a supplied base cycle, their transient
+basins and exact settling depths follow. A constant-size summary also
+retains exact terminal counts, so supplied concatenation programs and
+large repetitions can be evaluated without replay. Five tests and
+independent functional graphs on 23,712 states verify the formulas.
+Constructing the base history is still a separate problem.
+
+The [sweep-surgery theorem](payload-sweep-surgery.md) proves
+P_n=D_n A_(n+1) with D_n idempotent. The changed arrows are explicitly
+labelled by C_(n-1). Their first-return map therefore gives an exact
+weighted section for A_N on C_(N-2), retaining R_N as the label R_(N-2).
+The safe partial payload maps have at most two surviving low inputs,
+plus an identity tail. They compose in constant arithmetic work and
+locate the first exceptional step in a supplied compressed height
+program. The endpoint, clock and terminal count are all retained.
+
+Six further tests and all 2,055 section edges through source width ten
+pass. Canonical controls through width 24 also verify exact readouts.
+The reference constructor builds a full A_(N-1) cycle per new query.
+Sharing those cycles fixes repeated work but provably recovers exactly
+the old full-cycle catalogue. At even widths it still requires at least
+p_N-1 states, and at every width at least ceil(p_N/N). Width 24 builds
+17 lower cycles with 79,609 states for 93 section returns and p_24=942.
+Do not enlarge this catalogue experiment: its cost is now understood.
+
+The surviving question is whether the required height history and base
+endpoint query admit a compressed recursive construction that avoids
+complete smaller cycles. A smaller-period oracle alone is insufficient,
+since the event query uses the order of the height increments. The new
+section is not the original smaller sweep: H_4 already fixes both C_2
+states whereas A_2 exchanges them. Require a closed parameterized family
+or a demonstrated reduction inside an unconstructed long history before
+claiming algorithmic progress. The functional-graph and payload results
+remain worthwhile completed detours independently of that open problem.
+
 The user's algorithmic direction is to pause the main filter/automaton search
 and try exact transformations of long return computations. Keep the
 existing seventeen-cell recognizer and score certificates as tools. Do
