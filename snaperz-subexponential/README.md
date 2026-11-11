@@ -89,6 +89,17 @@ Complete checks through width twelve still force every state at widths
 3--12, but that duration-only observation is not an all-width theorem.
 Direct static counting and return-specific arithmetic remain open.
 
+The [prefix-flow theorem](prefix-flow-obstruction.md) now excludes a
+natural aggregate alternative: minimizing stationary flow between
+observed prefixes. Keeping k leading cells admits a spurious return of
+length n+p_(k+1)-(k+1), with every edge witnessed by an erodible Catalan
+state. Since p_n>=2n-2, every fixed k fails at all sufficiently large
+widths. Even retaining the first n-2 cells fails at infinitely many
+widths. At width 50, sixteen-cell flow admits 500 steps instead of the
+true 439822. Finite history in an explicit positive-clock shortest-return
+graph must distinguish every canonical visit to be exact. Nonlocal
+static constraints and implicit arithmetic aggregation remain open.
+
 The separately supplied agent report confirms the section-parity identity
 with an independent physical-payload proof. Its October 2026 ARRIVAL
 reference gives an [updated reduction budget](arrival-budget-update.md):

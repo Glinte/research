@@ -116,6 +116,13 @@ queries in (2), which need no common autonomous rooted-counter factor.
 Duration-only potential factors have an exact cycle-mean criterion, but
 no all-width constructive compression is currently available.
 
+An aggregate [prefix-flow relaxation](prefix-flow-obstruction.md) also
+fails without nonlocal compatibility. Even with erodible witnesses,
+stationary k-cell edge counts and a unit root count admit a return of
+length n+p_(k+1)-(k+1). This undercounts for every sufficiently large n
+at each fixed k, and for infinitely many widths with k=n-2. Thus these
+local flow equations cannot replace an exact canonical predicate in (2).
+
 ## 3. Implemented consequences
 
 [static_orbit_counts.py](static_orbit_counts.py) implements the exact

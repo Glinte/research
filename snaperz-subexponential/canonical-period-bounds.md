@@ -43,9 +43,19 @@ Every actual root lap projects to an abstract root walk. Therefore the
 shortest positive abstract root cycle is a lower bound on the actual
 primitive period p_n. Breadth-first search computes it.
 
-We also retain the elementary lower bound p_n>=n+1 for n>=3:
-the first two coordinates are (n-t,1) for 1<=t<n and (2,0) at t=n.
-For n=1,2 the periods are 1,2.
+The elementary lower bound is now p_n>=2n-2 for n>=2. After n-1
+sweeps the state is all ones, and its rightmost unit needs at least
+n-1 more sweeps to reach the root because a sweep moves a unit left by
+at most one cell. For n=1,2 the periods are 1,2. The older saved audit
+used the weaker p_n>=n+1 bound for n>=3.
+
+The [prefix-flow follow-up](prefix-flow-obstruction.md) constructs an
+abstract return of length n+p_(k+1)-(k+1), even when all edge witnesses
+are erodible. Thus the shortest abstract return is provably wrong for
+every sufficiently large n at each fixed k. Retaining all but two
+leading cells still fails at infinitely many widths. This strengthens
+the limitation below from a loose upper bound to an explicit spurious
+minimum-flow return.
 
 ### Upper bound
 
@@ -120,7 +130,7 @@ B(l,0)=B(l,1)=C_l for l>=1.
 \boxed{U_k(n)\ge C_{n-k}.}
 \]
 
-Its reported lower bound is at most (n+1)^k. Consequently, if
+Its reported lower bound is at most max(2n-2,(n+1)^k). Consequently, if
 
 \[
 k=o(n/\log n),
@@ -136,7 +146,8 @@ the gap between these upper and lower bounds obeys
 **Proof.** The reachable set S must contain the alternating checkpoint's
 prefix, so its whole completion fiber is counted in U_k. A shortest
 abstract root cycle has no repeated internal vertices, hence length at
-most the number of abstract states. Combining the Catalan asymptotic
+most the number of abstract states; the additional elementary lower
+bound is only linear in n. Combining the Catalan asymptotic
 log C_m=m log4-O(log m) with k log(n+1)=o(n) gives the gap.
 
 Thus these polynomial-size prefix abstractions cannot obtain the proposed
@@ -204,6 +215,9 @@ construction cost and needs a new complexity argument.
 Prefix widths 1,2,3,4,6,8,12,16,24,32 were tested when admissible, at
 lengths 5,8,12,17,24,31,35,50,100,250. Each abstraction had a 100,000-node
 and 1,000,000-edge budget: 60 closed and 23 hit the node limit.
+These are historical measurements predating the strengthened elementary
+lower bound 2n-2. The lower-bound column below records those original
+outputs; the current implementation additionally takes max with 2n-2.
 
 The first version, retaining one or two coordinates, left the upper bound
 equal to C_n. The wider-prefix variant reduced it, sometimes substantially,

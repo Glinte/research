@@ -206,6 +206,27 @@ cheap constructor. A new approach should compute static canonical counts
 directly or use a scheduled/return-only interface, without assuming that
 a shared rooted integer counter can be compressed by a potential.
 
+The [prefix-flow obstruction](prefix-flow-obstruction.md) rejects one
+aggregate relaxation outside that deterministic-factor interface.
+Stationary edge counts between k-cell prefixes admit an erodible-witness
+root circulation of length n+p_(k+1)-(k+1). The physical lower bound
+p_n>=2n-2 makes this strictly false at every sufficiently large width
+for fixed k. Taking k=n-2 and using the same lower bound proves failure
+at infinitely many widths even with only two hidden cells. Fractional
+flows, integer flows, and maximum-root-density formulations all have
+the same shortest-cycle optimum and inherit the obstruction.
+
+This strengthens the older prefix-bound result, which showed a large
+gap to a loose upper bound. The new construction gives explicit false
+minimum returns, and all its edge witnesses survive an erodibility
+promise. Do not treat local stationarity plus a unit root count as a
+characterization of the canonical occupation measure. A new nonlocal
+compatibility constraint must exclude the inconsistent hidden suffixes.
+Encoding all phase compatibility in an explicit positive-clock graph
+requires at least one vertex per canonical visit, or p_n/W vertices
+when each retained step represents at most W physical sweeps. Direct
+canonical-set counting and implicit arithmetic methods are not ruled out.
+
 ## Updated ARRIVAL alternative and queue obstructions
 
 The other agent's report supplies an independent physical-payload proof
