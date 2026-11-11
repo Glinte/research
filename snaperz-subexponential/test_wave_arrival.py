@@ -111,6 +111,28 @@ class WaveArrivalTests(unittest.TestCase):
         self.assertEqual(limited['status'], 'sweep_budget')
         self.assertEqual(limited['elapsed'], 0)
 
+    def test_even_sector_packet_exclusion(self):
+        def compatible(word):
+            def good(a, b):
+                return (a == 0 and b % 2 == 0) or (a % 2 == b % 2 == 1)
+            return any(all(good(word[j], word[j+1])
+                           for j in range(offset, len(word)-1, 2))
+                       for offset in (0, 1))
+        for width in range(5, 50):
+            for phase in range(3*width-8):
+                self.assertEqual(compatible(WavePhase(width, phase).materialize()),
+                                 width == 5 and phase in (3, 5))
+        for m in range(1, 6):
+            k = max(5, m+2)
+            for controller in states(m+1):
+                if controller[0] < 2:
+                    continue
+                initial = PacketState(k, controller[0]-1, controller[1:])
+                source = initial.materialize()
+                for _ in range(3*k+initial.packet-6):
+                    self.assertFalse(compatible(source[:5]), (initial, source))
+                    source = sweep(source)
+
     def test_validation(self):
         for width in (4, True, 5.5):
             with self.assertRaises(ValueError):

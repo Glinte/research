@@ -175,6 +175,46 @@ use another background compatible with canonical structure, or pursue
 a different induced map. Another catalogue expansion does not address
 either this all-even-width exclusion or the guard cost.
 
+## Incoming wave absorption and complete even-sector exclusion
+
+The [incoming-wave calculation](wave-arrival-absorption.md) supplies
+an exact rule beyond an inactive boundary. A wave of period p=3n-8
+absorbs a prepended singleton precisely at phase zero or positive
+phases congruent to one modulo three. Its new width is n+1 and its
+new phase is explicit. Arbitrary supplied waiting gaps need only
+modular arithmetic. For a packet X(k,h,z), q arrival--idle pairs give
+X(k+q,h,A^(2q)z), with duration 2q and the exact shorter terminal count.
+No k>=h+2 promise is needed for this input identity. Compact evaluation
+uses one charged suffix power, rather than q growing source sweeps.
+
+A moving-cut constructor applies the rule to real prefix deletions.
+Canonical controls at widths 29 and 33 absorb two incoming cells each,
+advancing 11 and 23 sweeps with 11 and 23 terminal visits. Prefix event
+times remain literal and charged; the construction does not accelerate
+those waits. Eight new tests and thirteen dependency tests pass. The
+fresh audit checks 15,845 wave phases, 18,048 explicit driven schedules,
+8,574 packet input blocks and a compact 10^100+7-pair control.
+
+More decisively, the whole closed packet family has an all-phase
+even-sector obstruction. For k>=5, the first five coordinates of every
+phase fail both good-pair alignments, by the outgoing-train and returning
+packet formulas. The proof covers every suffix and packet mass under
+the closure promise k>=m+2. A separate 357,481-phase audit supports it.
+The only remaining k=4 domains have 29 states; exactly four words are
+pair-compatible, namely the two eligible five-cell wave phases with
+an optional final singleton. Each receives an immediate incoming
+contact in an even canonical computation, and the input changes its
+color so it leaves the packet family.
+
+This closes all-width transfer through the same background, including
+arbitrary phases and the new incoming-growth identities. Retain the
+proved identities for odd-width local use and as a mathematical result.
+The next construction needs a different state family compatible with
+the even canonical sectors; test that necessary condition before
+developing its long-time rules. Do not enlarge this solved packet
+catalogue or treat a supplied arrival schedule as a free prefix clock.
+The general counting objective remains open.
+
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 
 The user's algorithmic direction is to pause the main filter/automaton search

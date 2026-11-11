@@ -74,6 +74,25 @@ prefix guard still costs one sweep per elapsed step. This closes the
 quiet-boundary transfer attempt as a main counting route; a continuation
 needs incoming interactions or a different canonical reduction.
 
+The [incoming-wave identities](wave-arrival-absorption.md) handle one
+class of those interactions: at an explicit phase condition, a wave
+absorbs the incoming singleton into a wave one cell longer. Arbitrary
+supplied arrival gaps are handled arithmetically. Repeated arrival--idle
+pairs also have an exact larger-packet formula, with full terminal
+counts reduced to one shorter suffix power. Two canonical odd-width
+controls each absorb two genuine incoming contacts. Twenty-one tests
+and an independent charged audit verify these rules.
+
+The same analysis strengthens the even-width limit substantially:
+**no phase of a closed packet with background width at least five
+can occur anywhere in an even sector state**. Its first five cells
+already violate both possible pair alignments. The complete constant
+boundary case leaves only four small phases, all requiring immediate
+interaction that exits the family. Thus changing the phase or incoming
+schedule cannot give all-width coverage through this represented
+family. Keep the identities, but require a sector-compatible state
+family for the next counting construction.
+
 The first [conditional peak contraction](even-peak-contraction.md) replaces
 the even-width canonical dynamics by a parity-controlled full or stopped
 sweep on one fewer coordinate. It has an explicit domain, a clock of one

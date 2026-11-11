@@ -11,7 +11,10 @@ wave one cell longer, and every other phase leaves this wave family.
 This gives an exact driven block, with arbitrary waiting times handled
 arithmetically. It also gives a repeated-input identity for the larger
 packet family. Actual canonical examples cross incoming contacts using
-these rules. The prefix's arrival times still require construction; no
+these rules. A stronger all-phase exclusion closes the even-width
+applicability question: only four tiny packet phases are pair-compatible,
+and every such occurrence receives an immediate interaction that leaves
+the family. The prefix's arrival times still require construction; no
 subexponential canonical counter is established.
 
 Code: [wave_arrival.py](wave_arrival.py).
@@ -172,25 +175,161 @@ prefix cell, such a block has q<=|u| in a fixed finite physical state.
 
 There is also a useful limit: an erodible full input cannot absorb its
 entire nonempty prefix while all arrivals remain in the wave family.
-Afterward the wave would be a permanent silent balanced prefix. Thus
-on a canonical input with such a decomposition there must be an
+Afterward the wave would be a permanent silent balanced prefix. By the
+[prefix monotonicity theorem](eroding-prefix-invariant.md), every
+balanced prefix of an erodible state is itself erodible, so its
+deletion stream is finite and consumes every cell. On a canonical
+input with such a decomposition there must therefore be an
 unsupported arrival, after at most |u|-1 accepted arrivals. This bounds
 the number of successful growth events, not the time spent waiting for
 them. It supplies no fast constructor for the prefix deletion times.
 
-## 5. Verification and remaining construction
+## 5. Stronger even-width exclusion: every phase of a long packet
 
-The tests compare every phase at widths 5--79 with literal prepending
-and sweeping, verify the forbidden colors, replay explicit arrival
-schedules and compressed paired drives, and check (6) on complete
-small suffix domains. The moving-cut checks include canonical inputs
-reconstructed from R_29 and R_33, with two genuine incoming contacts
-absorbed in each case. A fresh charged audit records the larger finite
-controls and source hashes separately.
+The incoming identities allow a stronger applicability audit than the
+earlier exclusion of packet sections alone.
 
-The formula handles a specific class of incoming interactions. The
-next unresolved case is an arrival at an unsupported phase: its
-result need not remain a small perturbation of this background.
-Neither the supplied-time transducer nor the literal prefix constructor
-solves that case or the original canonical period problem. Repeating
-the old quiet-suffix census would not resolve these two costs.
+**Theorem.** If k>=5 and k>=m+2, no phase of any closed packet cycle
+X(k,h,z) can occur as a contiguous subword of a state in either even
+sector S_0 or S_1. In particular it cannot be a canonical suffix at
+even width, regardless of when one tries to apply the packet rule.
+
+**Proof.** A subword of a sector state must be compatible with one of
+the two pair alignments: every complete internal pair at that alignment
+must be good, of the form (0,even) or (odd,odd). For the packet cycles
+in the theorem, their first five coordinates already fail both
+alignments at every phase.
+
+During formation and passage of the outgoing train, and its subsequent
+collision, the leading fragment is one of
+
+    (a,2), a>0;        (1,2);        (3,0,1).
+
+The first two have a positive even cell preceded by a positive cell,
+which no good-pair alignment permits. For (3,0,1), one alignment contains
+(3,0) and the other contains (0,1), both bad. These fragments follow
+directly from the train formula: through time h its second coordinate
+is two; at time h+1 the leading pair is (1,2); afterward the head follows
+the background's three phases until the reflected packet returns.
+For k=5 the stopping column is at index three, and the first fully
+restored head at time h+2 is also the end of the collision. For k>5
+the stopping column is farther right. Thus it supplies no extra head
+case during this part of the excursion.
+
+During return write H>=1 for the reflected mass and q for the remaining
+time to the section. Apart from its first reflected position k-1,
+the packet is at floor(q/2), and the background phase is -q modulo
+three. Until the packet reaches the first three cells, the pure
+background head is already excluded. The only additional cases are:
+
+| Packet position | q | Leading fragment |
+| --- | --- | --- |
+| 0 | 1 | (3+H,0,1) |
+| 1 | 2 | (1,2+H,2) |
+| 1 | 3 | (2,2+H,0) |
+| 2 | 4, k=5 | (3,0,1+H,1,0) |
+| 2 | 4, k>=6 | (3,0,1+H,2,0) |
+| 2 | 5 | (1,2,...) |
+
+Every row fails both alignments. In the q=4 rows the first alignment
+contains (3,0); the other contains (1,0) or (2,0), respectively.
+At the section itself the leading pair is again (H+2,2). This exhausts
+one full first-return interval. Closure of the controller lets the same
+argument cover the complete cycle. No incoming-schedule assumption or
+canonical-orbit enumeration enters this proof.
+
+**Wave corollary.** For W_n(t), the only pair-compatible words are
+
+    W_5(3)=(3,0,2,0,0),
+    W_5(5)=(1,3,1,0,0).
+
+All n>=6 are excluded by the theorem with k=n-1, m=1. Checking the
+seven phases of W_5 proves the remaining assertion. Both displayed
+words require the alignment whose internal pairs start at index one.
+Neither is an accepted arrival phase, and its ordinary successor is
+incompatible with both alignments. Therefore any such wave appearing
+after a balanced prefix in an even canonical state receives an incoming
+interaction on the very next sweep, and that arrival leaves the wave
+family. There is no complete quiet sweep or successful wave absorption
+to skip there.
+
+This is a structural restriction on the whole represented family, not
+merely a cost bound on the literal prefix constructor. It leaves open
+the post-escape dynamics and different background families. It does
+not prove any lower bound on p_n or on unrestricted counting algorithms.
+
+The constant boundary case k=4 in the closed family has m<=2. Its
+complete domains contain only 29 source phases: the seven phases at
+m=1, and two cycles of lengths seven and fifteen at m=2. Directly
+checking these finite words leaves exactly the two displayed W_5
+phases, either alone or followed by a singleton. Thus the immediate
+incoming contact conclusion holds for **every closed-family packet
+phase that can occur in an even sector**, not only for the pure waves.
+At that input, prepending the arriving singleton changes its prefix
+color to zero, so it cannot be absorbed into another packet-cycle phase,
+all of which have color one. This finite base check, together with
+the all-k proof, exhausts the stated family.
+
+## 6. Verification and remaining construction
+
+The [fresh audit](wave_arrival_audit.py) and
+[saved result](results/wave-arrival-absorption.json) record:
+
+* 15,845 one-arrival phase checks over 95 widths, including 129, 257
+  and 503. Exactly 5,345 satisfy the absorption criterion. All wave
+  phases are also checked for internal pair compatibility.
+* 18,048 explicit three-arrival schedules, checked through their
+  supported horizons or first unsupported inputs. Independent replay
+  uses 115,488 source sweeps and 1,358,448 gates.
+* 8,574 repeated-input packet controls, including 1,128 outside the
+  ordinary return promise k>=h+2 and 3,804 with nonzero terminal counts.
+  The shorter constructors use 32,644 tail sweeps and 184,910 gates;
+  independent growing-width replay uses 45,728 sweeps and 696,268 gates.
+* 357,481 phase checks across 9,722 complete first-return intervals,
+  verifying the five-cell exclusion at every intermediate phase. The
+  constant k=4 boundary is checked on all 29 states, leaving exactly
+  the four compatible words listed in the result.
+
+A compact q=10^100+7 paired drive on an eight-cell suffix constructs
+the exact endpoint and terminal count with 13 suffix sweeps and 91
+gates. An independently traversed suffix cycle has period thirteen
+and six terminal visits, certifying the huge-duration count by quotient
+and remainder. Neither growing physical background is expanded. Small
+full-wave controls check the separate arithmetic formula (4).
+
+The canonical moving-cut controls are reconstructed from their roots;
+their membership sweeps are charged separately. The prefix constructor
+and full source simulation agree as follows:
+
+| Width | Root phase | Initial left width | Wave width, phase | Supported time | Accepted arrivals | First unsupported tick | Terminal visits |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 8 | 13 | 3 | 5, 3 | 0 | 0 | 1 | 0 |
+| 8 | 21 | 3 | 5, 5 | 0 | 0 | 1 | 0 |
+| 29 | 2847 | 23 | 5, 0 | 11 | 2 | 12 | 11 |
+| 31 | 1590 | 26 | 5, 0 | 23 | 0 | 24 | 0 |
+| 33 | 8945 | 26 | 6, 0 | 23 | 2 | 24 | 23 |
+| 35 | 5944 | 25 | 8, 0 | 57 | 0 | 58 | 28 |
+
+In the two growing canonical controls the cut moves left twice, crossing
+actual contacts that the quiet-boundary constructor cannot cross. The
+incoming times are still found by prefix simulation. The even controls
+illustrate immediate escape at both possible wave phases; their general
+exclusion follows from the proof, not these examples.
+
+Eight new tests and thirteen dependency tests pass. Twelve source hashes
+are saved; preliminary exploratory scans are disclosed separately from
+the fresh work totals. Reproduce with:
+
+```sh
+python -m unittest test_wave_arrival test_bounded_four_wave test_packet_return_counter
+python wave_arrival_audit.py
+```
+
+This completes the absorption subtask on its stated input class. The
+strong even-sector exclusion closes the hoped-for all-width transfer
+through this same packet family, including arbitrary phases and these
+incoming-growth rules. Unsupported arrivals need a different state
+family, and prefix event times still need a nonliteral constructor.
+For a new background proposal, check compatibility with the even
+canonical sectors before building its long-time dynamics. No faster
+canonical counter or unrestricted counting lower bound is claimed.
