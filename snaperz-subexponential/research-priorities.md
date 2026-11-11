@@ -16,7 +16,44 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current result: a new six-cell invariant, with no total-work improvement
+## Completed detour: synchronized native products create integer torsion
+
+The [phase-product theorem](phase-contact-torsion.md) gives a structural
+limitation on transferring integer contact properties through independent
+blocks. A native silent block of period 2q with only the first proper
+contact has rows e_w+[head=1]e_1. Concatenating its q even phase shifts
+makes odd rows the common endpoint indicator, while even rows are that
+indicator plus a cyclic-convolution matrix C of the even head-contact
+word. The ambient quotient is exactly
+
+    Z^(wq-q-1) (+) (Z^q / row_Z(C)).
+
+The known period-sixteen and period-eighteen buffers and the new
+twenty-cycle give determinants 3, 4 and -8. Exact congruences identify
+their finite quotients as Z/3, Z/4 and Z/8, not merely groups of those
+orders. Every component lattice is saturated. Products have widths
+80,90,120 and ranks 9,10,11 respectively. Appending phase-zero component
+copies preserves rank and torsion, giving three all-width arithmetic
+families with occupancy at most six and fixed primitive periods.
+
+Fourteen related tests pass. The audit independently checks all component
+phases, rational determinants, integer bases, ranks in four characteristics,
+and explicit full-coordinate integer combinations witnessing the torsion.
+Twelve product controls are replayed completely; symbolic widths above
+10^100 use only fixed component construction and coordinate queries.
+The result disproves saturation preservation for arbitrary synchronized
+products, without affecting the earlier coprime-period theorem.
+
+All these examples are nonerodible. No proof of the general erodible
+integer-contact conjecture, or of its residual-row induction, was
+obtained. Do not treat the examples as counterexamples to that conjecture
+or as a complexity obstruction to general counters. The detour is
+complete: more isolated torsion orders are not the next target. A useful
+continuation either uses erodibility to control the remaining integer
+relations, or returns to exact endpoint/clock transformations on the
+costly canonical computations. The subexponential objective stays open.
+
+## Previous result: a new six-cell invariant, with no total-work improvement
 
 The [six-cell theorem](six-cell-floor.md) resolves the previous proposed
 prefix-reachability test. A fixed graph of 114 normalized prefixes and

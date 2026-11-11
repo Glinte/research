@@ -3,6 +3,17 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [synchronized-contact detour](phase-contact-torsion.md) gives native
+silent families with contact-lattice torsion Z/3, Z/4 and Z/8, although
+every component lattice is saturated. Their exact integer structure is
+controlled by a cyclic-convolution matrix of the component's head-contact
+word. Repeating component columns gives arbitrarily large widths, with
+primitive periods fixed at 16, 18 and 20. Fourteen related tests and
+independent scalar, determinant and integer-witness checks pass. These
+families are nonerodible: the general erodible contact conjecture remains
+open, as does the canonical counting objective. The result identifies
+why saturation needs temporal-correlation control in product arguments.
+
 The [six-cell invariant](six-cell-floor.md) supplies a new conserved bit
 on the native even sectors, independent of the two earlier bits. A
 114-pattern set has a finite closure certificate valid at arbitrary
