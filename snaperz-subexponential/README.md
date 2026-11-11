@@ -3,6 +3,19 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The latest [complete-counter integration](coupled-profile-counter.md)
+uses deferred forest endpoints and the native floor's exact marker
+histories in full profiles. Recursive children, kernel construction,
+live forests and caches share one set of caps. At width 50, selected
+operations fall 19.97% and 21.49% under the two existing cut policies;
+local gates fall 25.63% and 27.43%. All 33 completed canonical controls
+and three hard codes match independent references; 28 related tests
+pass. Both width-69 attempts remain capped. Persistent kernel retention
+also caps at width 50, so the default releases kernels after each
+top-level reset query while retaining the ordinary child-profile cache.
+The finite work savings do not remove explicit controller-return
+iteration or establish a wall-time or subexponential guarantee.
+
 The latest [mathematical detour](wave-contact-marginals.md) proves that
 complete phase groups of the explicit cap-four waves have saturated
 contact lattices, even with arbitrary common factors among their periods.
@@ -24,7 +37,8 @@ depends on initial suffix mass and unit arrivals, without multiplying by
 every untouched tree. The exact same prefix controller still processes
 every return, so its iteration barrier remains. A proposed 208-sweep
 controller loop fails on its second lap; the bounded check is retained.
-No full canonical counter integration or new period is claimed.
+Those isolated controls preceded the complete-counter integration above;
+neither experiment establishes a new canonical period.
 
 The [coupled reset transformation](reset-coupling.md) now handles actual
 interacting cores. A prefix kernel constructs the zero/unit input schedule
@@ -34,7 +48,7 @@ pulls detach root children, and quiet gaps use smaller ordinary powers.
 The injective open prefix map lets every kernel state be swept and stored
 once. Across nineteen cold residual powers, selected work falls 28.34%
 and gates 58.67%; eighteen related tests pass. Two controls are worse,
-and no complete-counter integration is claimed. Explicit iteration still
+and these original controls cover isolated powers. Explicit iteration still
 obeys H<=K R for K compiled states and R processed return blocks when
 there is no quiet-cycle answer. The next target is a proved composition
 of several coupled returns, beyond enumerating their individual pulls.

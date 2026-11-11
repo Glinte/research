@@ -16,6 +16,55 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
+## Latest counting result: full forest profiles under shared budgets
+
+The [complete-counter integration](coupled-profile-counter.md) closes the
+endpoint-only gap on whole native positive-color shields. When the joint
+floor leaves a full-width leading factor, the whole word is terminal-zero
+and its only proper initial balanced prefixes have width one or two.
+Their known deletion codes supply all marker histories independently of
+the endpoint constructor. The deferred forest therefore gives a full
+profile on this class. Smaller floor factors and accepted short-period
+prefixes keep their earlier reductions. All coupled ordinary child
+queries have smaller width and return to the same outer profile engine.
+
+One ledger now includes all ordinary and kernel sweeps, selected work,
+retained caches and live forest/compiler records. The default kernel
+cache lasts for a top-level reset-power call and its recursive children;
+ordinary child-profile caches persist. A persistent-kernel control reaches
+the record cap at width 50, outer clock 170,631. Query-local release avoids
+that failure, but permits recompilation in later queries. Do not carry
+the once-per-state compiler claim across separate released tables.
+Ordinary exact full-word loop detection is retained in 1,024-sweep blocks
+so huge supplied horizons on short silent cycles still complete. This
+is not a new compressed controller identity.
+
+Under the same 2-million-sweep, 300-million-operation, 200,000-reference
+caps, width 50 completes with 37,676,346 selected operations for largest
+cut and 34,366,371 for balanced cut, reductions of 19.97% and 21.49% from
+the periodic-prefix baseline. Gates fall 25.63% and 27.43%. The three hard
+deletion codes use 39,850,902 selected operations versus 50,315,503. Width
+35 makes no coupled query and has 0.0892% guard overhead. Both width-69
+runs remain capped at the same completed outer clocks, 68 and 439,841.
+Their smaller partial work counts do not establish completed-run savings.
+Wall times are mixed; report the explicit work improvements precisely.
+
+All 33 completed canonical controls and three full hard codes match
+independent references. Twenty-eight related tests pass. The audit checks
+8,220 small full profiles per cut policy, nineteen fresh paired residual
+powers, two horizon-10^50+13 controls, cleanup and common-budget ledgers.
+All 21 source and two fixture hashes match. Full records and the proof
+of marker substitution are retained in the linked note.
+
+This is the current full-counter implementation for evaluating new
+coupled identities. The next substantive target remains a transformation
+that skips several actual controller returns, retaining feedback,
+endpoint, clock and terminal parity with all construction charged. Do
+not replace that target with cache-size tuning or more literal-chain
+catalogues. The H<=K R barrier for literal kernels and explicit return
+iteration remains; no subexponential counter or new canonical period is
+proved. Mathematical detours remain welcome when this search stalls.
+
 ## Completed detour: wave contacts are consistent signed marginals
 
 The [wave-contact theorem](wave-contact-marginals.md) proves an all-width
@@ -69,7 +118,7 @@ The main unresolved target remains a constructor that skips multiple
 actual controller returns with feedback, endpoint, clock and terminal
 parity retained. The original counting goal is active and unachieved.
 
-## Latest counting result: defer forest powers until their next contact
+## Previous counting result: defer forest powers until their next contact
 
 The [deferred forest construction](deferred-reset-coupling.md) batches
 child computations across successive coupled returns. At global time t,
@@ -101,7 +150,8 @@ controls have more gates. Fewer child queries do not guarantee less
 recursive gate work on each input. Four longer cold controls also agree.
 Twenty-three related tests pass, and the audit checks 8,220 small queries,
 mass/query/record bounds, terminal clocks, caps and independent references.
-No complete canonical counter integration or new width-69 run is claimed.
+That standalone audit preceded the complete-counter integration above;
+it did not run a complete canonical counter or a new width-69 attempt.
 
 The attempted repeated controller segment has a precise failure. At
 clock 53 of source A, its seventeen-cell prefix q with 00||3110||0 on

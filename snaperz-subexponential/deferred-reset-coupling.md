@@ -17,6 +17,13 @@ that skips controller returns. The bound H<=K R from
 [reset coupling](reset-coupling.md) still applies. No subexponential
 canonical counter or new canonical period follows.
 
+The subsequent [full-profile integration](coupled-profile-counter.md)
+uses the native floor to supply marker histories on whole shields and
+shares all budgets with the outer counter. It demonstrates complete
+width-50 work savings and documents capped width-69 attempts. The separate
+constructor/tail budgets and isolated-power totals below describe this
+earlier standalone audit.
+
 ## 1. An exact representation at unequal timestamps
 
 Recall the unique deficient-suffix factorization

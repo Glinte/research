@@ -25,6 +25,12 @@ and batches untouched child trees across several returns, with exact
 terminal observations. It reduces the measured forest work further,
 while retaining the same K, R and iteration barrier.
 
+The later [complete-counter integration](coupled-profile-counter.md)
+supplies exact marker histories on native whole shields and brings all
+recursive work under shared caps. Its full-counter results are separate
+from the isolated power measurements and persistent compiler accounting
+in this original construction.
+
 ## 1. Every deficient suffix is an invariant forest
 
 Let
