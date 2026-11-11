@@ -16,7 +16,39 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Current lead: concentrate the period on positive erasure delays
+## Current lead: a synchronized completion cycle
+
+The [completion-cycle theorem](erasure-completion-counter.md) turns the
+marginal readout into an actual weighted return map B(x)=A^H(x)x.
+Start at a=B(R_n), then follow B until a returns. A cyclic erasure marker
+must span the whole state at every root visit, synchronizing all initial
+marker trajectories. This proves that B has a unique canonical directed
+cycle and that its lap has clock exactly p_n, with terminal count v_n.
+The root itself need not be assumed to lie on that completion cycle.
+
+The lift t+H(A^t x) is nondecreasing, with jumps equal to the positive
+marginals. Its image has exactly k_n points. The synchronized B cycle
+uses q_n<=min(k_n,floor(p_n/n)) of them, grouping consecutive marginal
+weights into actual ordinary intervals. Width 35 has q=30 versus k=32;
+widths 50 and 69 each have q=3. The three width-69 clocks are 318688,
+366482, and 439841. The initial anchor query is additional construction
+work and is excluded from the period sum.
+
+This is a substantive change of interface: it needs no positive-support
+tests or supplied orbit chart. Six new tests and a full-cost audit check
+117 erodible cycles and 42 canonical controls. Generic erodible cycles
+do not have the winding-one guarantee: (3,0,0,2,0) has period five but
+a fixed completion point with clock ten.
+
+The next constructive target is the weighted B query: full ordinary
+endpoint, erasure clock, and terminal parity. A rule must close on its
+produced completion states and include all construction work. Merely
+computing H or observing a short B cycle is insufficient. The literal
+counter takes p_n+H(R_n) sweeps, whereas direct parity counting takes
+p_n. Keep its constant-state-storage implementation as an exact baseline;
+do not present the small number of expensive calls as a runtime bound.
+
+## Preceding lead: concentrate the period on positive erasure delays
 
 The [marginal-clock theorem](erasure-marginal-clock.md) assigns
 omega(u||1)=H(u||1)-H(u)>=0 and zero weight off the terminal-one

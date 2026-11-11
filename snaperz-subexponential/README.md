@@ -316,6 +316,19 @@ two earlier hard erasure jobs, including one at the original width.
 Finding the positive successors and their skipped terminal-visit parity
 cheaply remains open; the diagnostic constructor still traverses the lap.
 
+The [completion-cycle theorem](erasure-completion-counter.md) now avoids
+that support chart. Put B(x)=A^H(x)x and begin at a=B(R_n). A cyclic
+erasure marker synchronizes whenever the ordinary state reaches the
+root, proving that B has a unique canonical cycle and that its lap from
+a has elapsed time exactly p_n. Its terminal counts give v_n. There
+are at most min(k_n,floor(p_n/n)) cycle queries, where k_n counts positive
+marginals. Width 35 needs 30 completion steps rather than 32 positive
+events; widths 50 and 69 each need three. Six new tests and a charged
+audit of 117 erodible cycles and 42 canonical controls pass. The literal
+constructor has constant state storage but still takes p_n+H(R_n)
+sweeps. The next missing operation is a faster completion query with
+its full ordinary endpoint, clock, and terminal parity retained.
+
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive

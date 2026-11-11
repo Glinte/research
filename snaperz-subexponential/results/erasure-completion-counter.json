@@ -1,0 +1,9084 @@
+{
+  "result": "The canonical completion cycle has exactly one ordinary lap",
+  "small_complete_domain": {
+    "widths": [
+      {
+        "width": 1,
+        "catalan_states": 1,
+        "erodible_states": 1,
+        "cycles": [
+          {
+            "period": 1,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 2,
+        "catalan_states": 2,
+        "erodible_states": 2,
+        "cycles": [
+          {
+            "period": 2,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 3,
+        "catalan_states": 5,
+        "erodible_states": 5,
+        "cycles": [
+          {
+            "period": 5,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 4,
+        "catalan_states": 14,
+        "erodible_states": 11,
+        "cycles": [
+          {
+            "period": 6,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 5,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 5,
+        "catalan_states": 42,
+        "erodible_states": 29,
+        "cycles": [
+          {
+            "period": 13,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 5,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 2
+              }
+            ]
+          },
+          {
+            "period": 11,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 6,
+        "catalan_states": 132,
+        "erodible_states": 71,
+        "cycles": [
+          {
+            "period": 14,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 13,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 16,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 16,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 12,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 7,
+        "catalan_states": 429,
+        "erodible_states": 193,
+        "cycles": [
+          {
+            "period": 28,
+            "canonical": true,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 27,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 14,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 34,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 16,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 49,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 12,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 13,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 8,
+        "catalan_states": 1430,
+        "erodible_states": 558,
+        "cycles": [
+          {
+            "period": 30,
+            "canonical": true,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 41,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 53,
+            "canonical": false,
+            "positive_marginals": 4,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 14,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 14,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 15,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 22,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 35,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 16,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 128,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 17,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 43,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 66,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 37,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 27,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 9,
+        "catalan_states": 4862,
+        "erodible_states": 1574,
+        "cycles": [
+          {
+            "period": 31,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 31,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 41,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 70,
+            "canonical": false,
+            "positive_marginals": 4,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 56,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 120,
+            "canonical": false,
+            "positive_marginals": 7,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 56,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 14,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 2
+              }
+            ]
+          },
+          {
+            "period": 26,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 43,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 31,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 69,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 22,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 35,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 36,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 16,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 112,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 149,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 35,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 135,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 157,
+            "canonical": false,
+            "positive_marginals": 6,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 21,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 100,
+            "canonical": false,
+            "positive_marginals": 5,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 38,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 37,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 38,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 55,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 10,
+        "catalan_states": 16796,
+        "erodible_states": 5017,
+        "cycles": [
+          {
+            "period": 32,
+            "canonical": true,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 31,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 31,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 32,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 95,
+            "canonical": false,
+            "positive_marginals": 7,
+            "completion_cycles": [
+              {
+                "completion_steps": 7,
+                "ordinary_laps": 2
+              }
+            ]
+          },
+          {
+            "period": 124,
+            "canonical": false,
+            "positive_marginals": 5,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 84,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 56,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 42,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 269,
+            "canonical": false,
+            "positive_marginals": 6,
+            "completion_cycles": [
+              {
+                "completion_steps": 6,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 58,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 149,
+            "canonical": false,
+            "positive_marginals": 6,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 67,
+            "canonical": false,
+            "positive_marginals": 4,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 94,
+            "canonical": false,
+            "positive_marginals": 5,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 56,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 28,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              },
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 14,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 2
+              }
+            ]
+          },
+          {
+            "period": 27,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 14,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 44,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 73,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 63,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 41,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 207,
+            "canonical": false,
+            "positive_marginals": 4,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 70,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 36,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 73,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 66,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 16,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 113,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 16,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 2
+              }
+            ]
+          },
+          {
+            "period": 149,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 186,
+            "canonical": false,
+            "positive_marginals": 4,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 331,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 21,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 71,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 175,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 381,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 98,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 344,
+            "canonical": false,
+            "positive_marginals": 4,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 122,
+            "canonical": false,
+            "positive_marginals": 5,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 116,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 101,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 71,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 38,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 91,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 95,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 50,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 75,
+            "canonical": false,
+            "positive_marginals": 4,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 37,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 167,
+            "canonical": false,
+            "positive_marginals": 5,
+            "completion_cycles": [
+              {
+                "completion_steps": 4,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 38,
+            "canonical": false,
+            "positive_marginals": 1,
+            "completion_cycles": [
+              {
+                "completion_steps": 1,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 83,
+            "canonical": false,
+            "positive_marginals": 3,
+            "completion_cycles": [
+              {
+                "completion_steps": 3,
+                "ordinary_laps": 1
+              }
+            ]
+          },
+          {
+            "period": 56,
+            "canonical": false,
+            "positive_marginals": 2,
+            "completion_cycles": [
+              {
+                "completion_steps": 2,
+                "ordinary_laps": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "work": {
+      "erasure": {
+        "stored_states": 23714,
+        "literal_sweeps": 23713,
+        "literal_gate_evaluations": 203526
+      },
+      "ordinary_sweeps": 7461,
+      "ordinary_gates": 63325,
+      "completion_successor_arithmetic_queries": 7461
+    }
+  },
+  "canonical_controls": [
+    {
+      "status": "complete",
+      "width": 1,
+      "seed": {
+        "status": "complete",
+        "source": [
+          1
+        ],
+        "state": [
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 1,
+        "work": {
+          "sweeps": 1,
+          "gates": 0,
+          "marker_updates": 1
+        },
+        "clock": 1
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 2,
+        "gates": 0,
+        "marker_updates": 2,
+        "completion_calls": 2,
+        "seed_sweeps": 1,
+        "cycle_sweeps": 1
+      },
+      "period": 1,
+      "terminal_visits": 1,
+      "epsilon": 0,
+      "pulses": 1,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 1,
+        "gate_evaluations": 0,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 1,
+        "gates": 0
+      },
+      "largest_completion_clock": 1,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 2,
+      "seed": {
+        "status": "complete",
+        "source": [
+          2,
+          0
+        ],
+        "state": [
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 1,
+        "work": {
+          "sweeps": 2,
+          "gates": 2,
+          "marker_updates": 2
+        },
+        "clock": 2
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 4,
+        "gates": 4,
+        "marker_updates": 4,
+        "completion_calls": 2,
+        "seed_sweeps": 2,
+        "cycle_sweeps": 2
+      },
+      "period": 2,
+      "terminal_visits": 1,
+      "epsilon": 1,
+      "pulses": 3,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2,
+        "gate_evaluations": 1,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 3,
+        "gates": 3
+      },
+      "largest_completion_clock": 2,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 3,
+      "seed": {
+        "status": "complete",
+        "source": [
+          3,
+          0,
+          0
+        ],
+        "state": [
+          3,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 2,
+        "work": {
+          "sweeps": 5,
+          "gates": 10,
+          "marker_updates": 5
+        },
+        "clock": 5
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 10,
+        "gates": 20,
+        "marker_updates": 10,
+        "completion_calls": 2,
+        "seed_sweeps": 5,
+        "cycle_sweeps": 5
+      },
+      "jumps": [
+        {
+          "status": "complete",
+          "source": [
+            3,
+            0,
+            0
+          ],
+          "state": [
+            3,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 2,
+          "work": {
+            "sweeps": 5,
+            "gates": 10,
+            "marker_updates": 5
+          },
+          "clock": 5
+        }
+      ],
+      "period": 5,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 3,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 5,
+        "gate_evaluations": 6,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 5,
+        "gates": 10
+      },
+      "largest_completion_clock": 5,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 4,
+      "seed": {
+        "status": "complete",
+        "source": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 1,
+        "work": {
+          "sweeps": 6,
+          "gates": 18,
+          "marker_updates": 6
+        },
+        "clock": 6
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 12,
+        "gates": 36,
+        "marker_updates": 12,
+        "completion_calls": 2,
+        "seed_sweeps": 6,
+        "cycle_sweeps": 6
+      },
+      "period": 6,
+      "terminal_visits": 1,
+      "epsilon": 1,
+      "pulses": 9,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 6,
+        "gate_evaluations": 12,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 9,
+        "gates": 27
+      },
+      "largest_completion_clock": 6,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 5,
+      "seed": {
+        "status": "complete",
+        "source": [
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 6,
+        "work": {
+          "sweeps": 13,
+          "gates": 52,
+          "marker_updates": 13
+        },
+        "clock": 13
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 26,
+        "gates": 104,
+        "marker_updates": 26,
+        "completion_calls": 2,
+        "seed_sweeps": 13,
+        "cycle_sweeps": 13
+      },
+      "period": 13,
+      "terminal_visits": 6,
+      "epsilon": 0,
+      "pulses": 9,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 13,
+        "gate_evaluations": 37,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 13,
+        "gates": 52
+      },
+      "largest_completion_clock": 13,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 6,
+      "seed": {
+        "status": "complete",
+        "source": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 3,
+        "work": {
+          "sweeps": 14,
+          "gates": 70,
+          "marker_updates": 14
+        },
+        "clock": 14
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 28,
+        "gates": 140,
+        "marker_updates": 28,
+        "completion_calls": 2,
+        "seed_sweeps": 14,
+        "cycle_sweeps": 14
+      },
+      "period": 14,
+      "terminal_visits": 3,
+      "epsilon": 1,
+      "pulses": 23,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 14,
+        "gate_evaluations": 47,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 21,
+        "gates": 105
+      },
+      "largest_completion_clock": 14,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 7,
+      "seed": {
+        "status": "complete",
+        "source": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 5,
+        "work": {
+          "sweeps": 15,
+          "gates": 90,
+          "marker_updates": 15
+        },
+        "clock": 15
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 43,
+        "gates": 258,
+        "marker_updates": 43,
+        "completion_calls": 3,
+        "seed_sweeps": 15,
+        "cycle_sweeps": 28
+      },
+      "period": 28,
+      "terminal_visits": 8,
+      "epsilon": 0,
+      "pulses": 22,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 15,
+        "gate_evaluations": 62,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 42,
+        "gates": 252
+      },
+      "largest_completion_clock": 15,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 8,
+      "seed": {
+        "status": "complete",
+        "source": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 1,
+        "work": {
+          "sweeps": 16,
+          "gates": 112,
+          "marker_updates": 16
+        },
+        "clock": 16
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 46,
+        "gates": 322,
+        "marker_updates": 46,
+        "completion_calls": 3,
+        "seed_sweeps": 16,
+        "cycle_sweeps": 30
+      },
+      "period": 30,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 23,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 16,
+        "gate_evaluations": 76,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 45,
+        "gates": 315
+      },
+      "largest_completion_clock": 16,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 9,
+      "seed": {
+        "status": "complete",
+        "source": [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 16,
+        "work": {
+          "sweeps": 31,
+          "gates": 248,
+          "marker_updates": 31
+        },
+        "clock": 31
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 62,
+        "gates": 496,
+        "marker_updates": 62,
+        "completion_calls": 2,
+        "seed_sweeps": 31,
+        "cycle_sweeps": 31
+      },
+      "period": 31,
+      "terminal_visits": 16,
+      "epsilon": 0,
+      "pulses": 23,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 31,
+        "gate_evaluations": 197,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 31,
+        "gates": 248
+      },
+      "largest_completion_clock": 31,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 10,
+      "seed": {
+        "status": "complete",
+        "source": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 8,
+        "work": {
+          "sweeps": 32,
+          "gates": 288,
+          "marker_updates": 32
+        },
+        "clock": 32
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 64,
+        "gates": 576,
+        "marker_updates": 64,
+        "completion_calls": 2,
+        "seed_sweeps": 32,
+        "cycle_sweeps": 32
+      },
+      "period": 32,
+      "terminal_visits": 8,
+      "epsilon": 0,
+      "pulses": 23,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 32,
+        "gate_evaluations": 215,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 48,
+        "gates": 432
+      },
+      "largest_completion_clock": 32,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 11,
+      "seed": {
+        "status": "complete",
+        "source": [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 11,
+        "work": {
+          "sweeps": 33,
+          "gates": 330,
+          "marker_updates": 33
+        },
+        "clock": 33
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 97,
+        "gates": 970,
+        "marker_updates": 97,
+        "completion_calls": 3,
+        "seed_sweeps": 33,
+        "cycle_sweeps": 64
+      },
+      "period": 64,
+      "terminal_visits": 20,
+      "epsilon": 0,
+      "pulses": 54,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 33,
+        "gate_evaluations": 238,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 96,
+        "gates": 960
+      },
+      "largest_completion_clock": 33,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 12,
+      "seed": {
+        "status": "complete",
+        "source": [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 3,
+        "work": {
+          "sweeps": 34,
+          "gates": 374,
+          "marker_updates": 34
+        },
+        "clock": 34
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 68,
+        "gates": 748,
+        "marker_updates": 68,
+        "completion_calls": 2,
+        "seed_sweeps": 34,
+        "cycle_sweeps": 34
+      },
+      "period": 34,
+      "terminal_visits": 3,
+      "epsilon": 1,
+      "pulses": 57,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 34,
+        "gate_evaluations": 260,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 51,
+        "gates": 561
+      },
+      "largest_completion_clock": 34,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 13,
+      "seed": {
+        "status": "complete",
+        "source": [
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 15,
+        "work": {
+          "sweeps": 35,
+          "gates": 420,
+          "marker_updates": 35
+        },
+        "clock": 35
+      },
+      "completed_cycle_jumps": 4,
+      "work": {
+        "sweeps": 164,
+        "gates": 1968,
+        "marker_updates": 164,
+        "completion_calls": 5,
+        "seed_sweeps": 35,
+        "cycle_sweeps": 129
+      },
+      "period": 129,
+      "terminal_visits": 72,
+      "epsilon": 0,
+      "pulses": 117,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 35,
+        "gate_evaluations": 307,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 129,
+        "gates": 1548
+      },
+      "largest_completion_clock": 35,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 4
+    },
+    {
+      "status": "complete",
+      "width": 14,
+      "seed": {
+        "status": "complete",
+        "source": [
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 5,
+        "work": {
+          "sweeps": 36,
+          "gates": 468,
+          "marker_updates": 36
+        },
+        "clock": 36
+      },
+      "completed_cycle_jumps": 3,
+      "work": {
+        "sweeps": 234,
+        "gates": 3042,
+        "marker_updates": 234,
+        "completion_calls": 4,
+        "seed_sweeps": 36,
+        "cycle_sweeps": 198
+      },
+      "period": 198,
+      "terminal_visits": 12,
+      "epsilon": 0,
+      "pulses": 185,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 36,
+        "gate_evaluations": 333,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 297,
+        "gates": 3861
+      },
+      "largest_completion_clock": 130,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 3
+    },
+    {
+      "status": "complete",
+      "width": 15,
+      "seed": {
+        "status": "complete",
+        "source": [
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 15,
+        "work": {
+          "sweeps": 37,
+          "gates": 518,
+          "marker_updates": 37
+        },
+        "clock": 37
+      },
+      "completed_cycle_jumps": 5,
+      "work": {
+        "sweeps": 262,
+        "gates": 3668,
+        "marker_updates": 262,
+        "completion_calls": 6,
+        "seed_sweeps": 37,
+        "cycle_sweeps": 225
+      },
+      "period": 225,
+      "terminal_visits": 40,
+      "epsilon": 0,
+      "pulses": 211,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 37,
+        "gate_evaluations": 364,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 225,
+        "gates": 3150
+      },
+      "largest_completion_clock": 63,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 5
+    },
+    {
+      "status": "complete",
+      "width": 16,
+      "seed": {
+        "status": "complete",
+        "source": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 1,
+        "work": {
+          "sweeps": 38,
+          "gates": 570,
+          "marker_updates": 38
+        },
+        "clock": 38
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 504,
+        "gates": 7560,
+        "marker_updates": 504,
+        "completion_calls": 3,
+        "seed_sweeps": 38,
+        "cycle_sweeps": 466
+      },
+      "jumps": [
+        {
+          "status": "complete",
+          "source": [
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "state": [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1,
+          "work": {
+            "sweeps": 428,
+            "gates": 6420,
+            "marker_updates": 428
+          },
+          "clock": 428
+        },
+        {
+          "status": "complete",
+          "source": [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1,
+          "work": {
+            "sweeps": 38,
+            "gates": 570,
+            "marker_updates": 38
+          },
+          "clock": 38
+        }
+      ],
+      "period": 466,
+      "terminal_visits": 2,
+      "epsilon": 0,
+      "pulses": 451,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 38,
+        "gate_evaluations": 394,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 699,
+        "gates": 10485
+      },
+      "largest_completion_clock": 428,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 17,
+      "seed": {
+        "status": "complete",
+        "source": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 436,
+        "work": {
+          "sweeps": 467,
+          "gates": 7472,
+          "marker_updates": 467
+        },
+        "clock": 467
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 934,
+        "gates": 14944,
+        "marker_updates": 934,
+        "completion_calls": 2,
+        "seed_sweeps": 467,
+        "cycle_sweeps": 467
+      },
+      "period": 467,
+      "terminal_visits": 436,
+      "epsilon": 0,
+      "pulses": 451,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 467,
+        "gate_evaluations": 6901,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 467,
+        "gates": 7472
+      },
+      "largest_completion_clock": 467,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 18,
+      "seed": {
+        "status": "complete",
+        "source": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 218,
+        "work": {
+          "sweeps": 468,
+          "gates": 7956,
+          "marker_updates": 468
+        },
+        "clock": 468
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 936,
+        "gates": 15912,
+        "marker_updates": 936,
+        "completion_calls": 2,
+        "seed_sweeps": 468,
+        "cycle_sweeps": 468
+      },
+      "period": 468,
+      "terminal_visits": 218,
+      "epsilon": 0,
+      "pulses": 451,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 468,
+        "gate_evaluations": 6935,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 702,
+        "gates": 11934
+      },
+      "largest_completion_clock": 468,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 19,
+      "seed": {
+        "status": "complete",
+        "source": [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 183,
+        "work": {
+          "sweeps": 469,
+          "gates": 8442,
+          "marker_updates": 469
+        },
+        "clock": 469
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 1405,
+        "gates": 25290,
+        "marker_updates": 1405,
+        "completion_calls": 3,
+        "seed_sweeps": 469,
+        "cycle_sweeps": 936
+      },
+      "period": 936,
+      "terminal_visits": 364,
+      "epsilon": 0,
+      "pulses": 918,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 469,
+        "gate_evaluations": 6974,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 1404,
+        "gates": 25272
+      },
+      "largest_completion_clock": 469,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 20,
+      "seed": {
+        "status": "complete",
+        "source": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 73,
+        "work": {
+          "sweeps": 470,
+          "gates": 8930,
+          "marker_updates": 470
+        },
+        "clock": 470
+      },
+      "completed_cycle_jumps": 1,
+      "work": {
+        "sweeps": 940,
+        "gates": 17860,
+        "marker_updates": 940,
+        "completion_calls": 2,
+        "seed_sweeps": 470,
+        "cycle_sweeps": 470
+      },
+      "period": 470,
+      "terminal_visits": 73,
+      "epsilon": 1,
+      "pulses": 921,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 470,
+        "gate_evaluations": 7012,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 705,
+        "gates": 13395
+      },
+      "largest_completion_clock": 470,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 1
+    },
+    {
+      "status": "complete",
+      "width": 21,
+      "seed": {
+        "status": "complete",
+        "source": [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 217,
+        "work": {
+          "sweeps": 471,
+          "gates": 9420,
+          "marker_updates": 471
+        },
+        "clock": 471
+      },
+      "completed_cycle_jumps": 4,
+      "work": {
+        "sweeps": 2345,
+        "gates": 46900,
+        "marker_updates": 2345,
+        "completion_calls": 5,
+        "seed_sweeps": 471,
+        "cycle_sweeps": 1874
+      },
+      "period": 1874,
+      "terminal_visits": 995,
+      "epsilon": 1,
+      "pulses": 3728,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 471,
+        "gate_evaluations": 7075,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 2811,
+        "gates": 56220
+      },
+      "largest_completion_clock": 471,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 4
+    },
+    {
+      "status": "complete",
+      "width": 22,
+      "seed": {
+        "status": "complete",
+        "source": [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 96,
+        "work": {
+          "sweeps": 472,
+          "gates": 9912,
+          "marker_updates": 472
+        },
+        "clock": 472
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 1412,
+        "gates": 29652,
+        "marker_updates": 1412,
+        "completion_calls": 3,
+        "seed_sweeps": 472,
+        "cycle_sweeps": 940
+      },
+      "period": 940,
+      "terminal_visits": 192,
+      "epsilon": 0,
+      "pulses": 919,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 472,
+        "gate_evaluations": 7117,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 1410,
+        "gates": 29610
+      },
+      "largest_completion_clock": 472,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 23,
+      "seed": {
+        "status": "complete",
+        "source": [
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 137,
+        "work": {
+          "sweeps": 473,
+          "gates": 10406,
+          "marker_updates": 473
+        },
+        "clock": 473
+      },
+      "completed_cycle_jumps": 4,
+      "work": {
+        "sweeps": 2348,
+        "gates": 51656,
+        "marker_updates": 2348,
+        "completion_calls": 5,
+        "seed_sweeps": 473,
+        "cycle_sweeps": 1875
+      },
+      "period": 1875,
+      "terminal_visits": 342,
+      "epsilon": 0,
+      "pulses": 1853,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 473,
+        "gate_evaluations": 7164,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 1875,
+        "gates": 41250
+      },
+      "largest_completion_clock": 473,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 4
+    },
+    {
+      "status": "complete",
+      "width": 24,
+      "seed": {
+        "status": "complete",
+        "source": [
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 29,
+        "work": {
+          "sweeps": 474,
+          "gates": 10902,
+          "marker_updates": 474
+        },
+        "clock": 474
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 1416,
+        "gates": 32568,
+        "marker_updates": 1416,
+        "completion_calls": 3,
+        "seed_sweeps": 474,
+        "cycle_sweeps": 942
+      },
+      "period": 942,
+      "terminal_visits": 58,
+      "epsilon": 0,
+      "pulses": 919,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 474,
+        "gate_evaluations": 7210,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 1413,
+        "gates": 32499
+      },
+      "largest_completion_clock": 474,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 25,
+      "seed": {
+        "status": "complete",
+        "source": [
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 232,
+        "work": {
+          "sweeps": 475,
+          "gates": 11400,
+          "marker_updates": 475
+        },
+        "clock": 475
+      },
+      "completed_cycle_jumps": 6,
+      "work": {
+        "sweeps": 4228,
+        "gates": 101472,
+        "marker_updates": 4228,
+        "completion_calls": 7,
+        "seed_sweeps": 475,
+        "cycle_sweeps": 3753
+      },
+      "jumps": [
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 352,
+          "work": {
+            "sweeps": 936,
+            "gates": 22464,
+            "marker_updates": 936
+          },
+          "clock": 936
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "state": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 330,
+          "work": {
+            "sweeps": 468,
+            "gates": 11232,
+            "marker_updates": 468
+          },
+          "clock": 468
+        },
+        {
+          "status": "complete",
+          "source": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 331,
+          "work": {
+            "sweeps": 470,
+            "gates": 11280,
+            "marker_updates": 470
+          },
+          "clock": 470
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 167,
+          "work": {
+            "sweeps": 468,
+            "gates": 11232,
+            "marker_updates": 468
+          },
+          "clock": 468
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          "state": [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 412,
+          "work": {
+            "sweeps": 936,
+            "gates": 22464,
+            "marker_updates": 936
+          },
+          "clock": 936
+        },
+        {
+          "status": "complete",
+          "source": [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 232,
+          "work": {
+            "sweeps": 475,
+            "gates": 11400,
+            "marker_updates": 475
+          },
+          "clock": 475
+        }
+      ],
+      "period": 3753,
+      "terminal_visits": 1824,
+      "epsilon": 0,
+      "pulses": 3729,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 475,
+        "gate_evaluations": 7377,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 3753,
+        "gates": 90072
+      },
+      "largest_completion_clock": 936,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 7
+    },
+    {
+      "status": "complete",
+      "width": 26,
+      "seed": {
+        "status": "complete",
+        "source": [
+          26,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          4,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 115,
+        "work": {
+          "sweeps": 476,
+          "gates": 11900,
+          "marker_updates": 476
+        },
+        "clock": 476
+      },
+      "completed_cycle_jumps": 10,
+      "work": {
+        "sweeps": 5168,
+        "gates": 129200,
+        "marker_updates": 5168,
+        "completion_calls": 11,
+        "seed_sweeps": 476,
+        "cycle_sweeps": 4692
+      },
+      "period": 4692,
+      "terminal_visits": 634,
+      "epsilon": 0,
+      "pulses": 4667,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 476,
+        "gate_evaluations": 7427,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 7038,
+        "gates": 175950
+      },
+      "largest_completion_clock": 476,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 10
+    },
+    {
+      "status": "complete",
+      "width": 27,
+      "seed": {
+        "status": "complete",
+        "source": [
+          27,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 142,
+        "work": {
+          "sweeps": 477,
+          "gates": 12402,
+          "marker_updates": 477
+        },
+        "clock": 477
+      },
+      "completed_cycle_jumps": 10,
+      "work": {
+        "sweeps": 6111,
+        "gates": 158886,
+        "marker_updates": 6111,
+        "completion_calls": 11,
+        "seed_sweeps": 477,
+        "cycle_sweeps": 5634
+      },
+      "period": 5634,
+      "terminal_visits": 2418,
+      "epsilon": 0,
+      "pulses": 5608,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 477,
+        "gate_evaluations": 7482,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 8451,
+        "gates": 219726
+      },
+      "largest_completion_clock": 940,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 10
+    },
+    {
+      "status": "complete",
+      "width": 28,
+      "seed": {
+        "status": "complete",
+        "source": [
+          28,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 39,
+        "work": {
+          "sweeps": 478,
+          "gates": 12906,
+          "marker_updates": 478
+        },
+        "clock": 478
+      },
+      "completed_cycle_jumps": 2,
+      "work": {
+        "sweeps": 7998,
+        "gates": 215946,
+        "marker_updates": 7998,
+        "completion_calls": 3,
+        "seed_sweeps": 478,
+        "cycle_sweeps": 7520
+      },
+      "period": 7520,
+      "terminal_visits": 78,
+      "epsilon": 0,
+      "pulses": 7493,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 478,
+        "gate_evaluations": 7536,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 11280,
+        "gates": 304560
+      },
+      "largest_completion_clock": 7042,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 2
+    },
+    {
+      "status": "complete",
+      "width": 29,
+      "seed": {
+        "status": "complete",
+        "source": [
+          29,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 256,
+        "work": {
+          "sweeps": 479,
+          "gates": 13412,
+          "marker_updates": 479
+        },
+        "clock": 479
+      },
+      "completed_cycle_jumps": 10,
+      "work": {
+        "sweeps": 11758,
+        "gates": 329224,
+        "marker_updates": 11758,
+        "completion_calls": 11,
+        "seed_sweeps": 479,
+        "cycle_sweeps": 11279
+      },
+      "period": 11279,
+      "terminal_visits": 7636,
+      "epsilon": 0,
+      "pulses": 11251,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 479,
+        "gate_evaluations": 7615,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 11279,
+        "gates": 315812
+      },
+      "largest_completion_clock": 6106,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 10
+    },
+    {
+      "status": "complete",
+      "width": 30,
+      "seed": {
+        "status": "complete",
+        "source": [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 30,
+        "work": {
+          "sweeps": 480,
+          "gates": 13920,
+          "marker_updates": 480
+        },
+        "clock": 480
+      },
+      "completed_cycle_jumps": 4,
+      "work": {
+        "sweeps": 5182,
+        "gates": 150278,
+        "marker_updates": 5182,
+        "completion_calls": 5,
+        "seed_sweeps": 480,
+        "cycle_sweeps": 4702
+      },
+      "period": 4702,
+      "terminal_visits": 108,
+      "epsilon": 0,
+      "pulses": 4673,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 480,
+        "gate_evaluations": 7673,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 7053,
+        "gates": 204537
+      },
+      "largest_completion_clock": 1872,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 4
+    },
+    {
+      "status": "complete",
+      "width": 31,
+      "seed": {
+        "status": "complete",
+        "source": [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 82,
+        "work": {
+          "sweeps": 481,
+          "gates": 14430,
+          "marker_updates": 481
+        },
+        "clock": 481
+      },
+      "completed_cycle_jumps": 42,
+      "work": {
+        "sweeps": 115799,
+        "gates": 3473970,
+        "marker_updates": 115799,
+        "completion_calls": 43,
+        "seed_sweeps": 481,
+        "cycle_sweeps": 115318
+      },
+      "period": 115318,
+      "terminal_visits": 45826,
+      "epsilon": 0,
+      "pulses": 115288,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 481,
+        "gate_evaluations": 7736,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 172977,
+        "gates": 5189310
+      },
+      "largest_completion_clock": 10781,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 45
+    },
+    {
+      "status": "complete",
+      "width": 32,
+      "seed": {
+        "status": "complete",
+        "source": [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 3,
+        "work": {
+          "sweeps": 482,
+          "gates": 14942,
+          "marker_updates": 482
+        },
+        "clock": 482
+      },
+      "completed_cycle_jumps": 8,
+      "work": {
+        "sweeps": 7072,
+        "gates": 219232,
+        "marker_updates": 7072,
+        "completion_calls": 9,
+        "seed_sweeps": 482,
+        "cycle_sweeps": 6590
+      },
+      "period": 6590,
+      "terminal_visits": 258,
+      "epsilon": 0,
+      "pulses": 6559,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 482,
+        "gate_evaluations": 7798,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 9885,
+        "gates": 306435
+      },
+      "largest_completion_clock": 1872,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 8
+    },
+    {
+      "status": "complete",
+      "width": 33,
+      "seed": {
+        "status": "complete",
+        "source": [
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          3,
+          0,
+          0,
+          0,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 1488,
+        "work": {
+          "sweeps": 2355,
+          "gates": 75360,
+          "marker_updates": 2355
+        },
+        "clock": 2355
+      },
+      "completed_cycle_jumps": 17,
+      "work": {
+        "sweeps": 38891,
+        "gates": 1244512,
+        "marker_updates": 38891,
+        "completion_calls": 18,
+        "seed_sweeps": 2355,
+        "cycle_sweeps": 36536
+      },
+      "period": 36536,
+      "terminal_visits": 19814,
+      "epsilon": 0,
+      "pulses": 36504,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2355,
+        "gate_evaluations": 54269,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 54804,
+        "gates": 1753728
+      },
+      "largest_completion_clock": 7488,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 18
+    },
+    {
+      "status": "complete",
+      "width": 34,
+      "seed": {
+        "status": "complete",
+        "source": [
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 694,
+        "work": {
+          "sweeps": 2356,
+          "gates": 77748,
+          "marker_updates": 2356
+        },
+        "clock": 2356
+      },
+      "completed_cycle_jumps": 3,
+      "work": {
+        "sweeps": 11276,
+        "gates": 372108,
+        "marker_updates": 11276,
+        "completion_calls": 4,
+        "seed_sweeps": 2356,
+        "cycle_sweeps": 8920
+      },
+      "period": 8920,
+      "terminal_visits": 3492,
+      "epsilon": 0,
+      "pulses": 8887,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2356,
+        "gate_evaluations": 54335,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 13380,
+        "gates": 441540
+      },
+      "largest_completion_clock": 4692,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 3
+    },
+    {
+      "status": "complete",
+      "width": 35,
+      "seed": {
+        "status": "complete",
+        "source": [
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 847,
+        "work": {
+          "sweeps": 2357,
+          "gates": 80138,
+          "marker_updates": 2357
+        },
+        "clock": 2357
+      },
+      "completed_cycle_jumps": 30,
+      "work": {
+        "sweeps": 204018,
+        "gates": 6936612,
+        "marker_updates": 204018,
+        "completion_calls": 31,
+        "seed_sweeps": 2357,
+        "cycle_sweeps": 201661
+      },
+      "jumps": [
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "state": [
+            23,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 458,
+          "work": {
+            "sweeps": 936,
+            "gates": 31824,
+            "marker_updates": 936
+          },
+          "clock": 936
+        },
+        {
+          "status": "complete",
+          "source": [
+            23,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "state": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 192,
+          "work": {
+            "sweeps": 473,
+            "gates": 16082,
+            "marker_updates": 473
+          },
+          "clock": 473
+        },
+        {
+          "status": "complete",
+          "source": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            3,
+            1,
+            0,
+            3,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 170,
+          "work": {
+            "sweeps": 469,
+            "gates": 15946,
+            "marker_updates": 469
+          },
+          "clock": 469
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            3,
+            1,
+            0,
+            3,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            5,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1352,
+          "work": {
+            "sweeps": 2339,
+            "gates": 79526,
+            "marker_updates": 2339
+          },
+          "clock": 2339
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            5,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            4,
+            0,
+            3,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 9549,
+          "work": {
+            "sweeps": 9844,
+            "gates": 334696,
+            "marker_updates": 9844
+          },
+          "clock": 9844
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            4,
+            0,
+            3,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            2,
+            3,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 650,
+          "work": {
+            "sweeps": 10309,
+            "gates": 350506,
+            "marker_updates": 10309
+          },
+          "clock": 10309
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            2,
+            3,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            1,
+            2,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 5470,
+          "work": {
+            "sweeps": 11261,
+            "gates": 382874,
+            "marker_updates": 11261
+          },
+          "clock": 11261
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            1,
+            2,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "state": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 4267,
+          "work": {
+            "sweeps": 7030,
+            "gates": 239020,
+            "marker_updates": 7030
+          },
+          "clock": 7030
+        },
+        {
+          "status": "complete",
+          "source": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            2,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 434,
+          "work": {
+            "sweeps": 3752,
+            "gates": 127568,
+            "marker_updates": 3752
+          },
+          "clock": 3752
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            2,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "state": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1323,
+          "work": {
+            "sweeps": 3282,
+            "gates": 111588,
+            "marker_updates": 3282
+          },
+          "clock": 3282
+        },
+        {
+          "status": "complete",
+          "source": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            2,
+            1,
+            3,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1448,
+          "work": {
+            "sweeps": 3281,
+            "gates": 111554,
+            "marker_updates": 3281
+          },
+          "clock": 3281
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            2,
+            1,
+            3,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "state": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1787,
+          "work": {
+            "sweeps": 1875,
+            "gates": 63750,
+            "marker_updates": 1875
+          },
+          "clock": 1875
+        },
+        {
+          "status": "complete",
+          "source": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 213,
+          "work": {
+            "sweeps": 940,
+            "gates": 31960,
+            "marker_updates": 940
+          },
+          "clock": 940
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            2,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 219,
+          "work": {
+            "sweeps": 86320,
+            "gates": 2934880,
+            "marker_updates": 86320
+          },
+          "clock": 86320
+        },
+        {
+          "status": "complete",
+          "source": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            2,
+            0
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 392,
+          "work": {
+            "sweeps": 470,
+            "gates": 15980,
+            "marker_updates": 470
+          },
+          "clock": 470
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            3,
+            4,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1719,
+          "work": {
+            "sweeps": 1875,
+            "gates": 63750,
+            "marker_updates": 1875
+          },
+          "clock": 1875
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            3,
+            4,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "state": [
+            22,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1322,
+          "work": {
+            "sweeps": 3281,
+            "gates": 111554,
+            "marker_updates": 3281
+          },
+          "clock": 3281
+        },
+        {
+          "status": "complete",
+          "source": [
+            22,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            2,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1314,
+          "work": {
+            "sweeps": 3282,
+            "gates": 111588,
+            "marker_updates": 3282
+          },
+          "clock": 3282
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            4,
+            0,
+            0,
+            0,
+            1,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            2,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            5,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 239,
+          "work": {
+            "sweeps": 2343,
+            "gates": 79662,
+            "marker_updates": 2343
+          },
+          "clock": 2343
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            5,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            0,
+            3,
+            0,
+            1,
+            0,
+            2,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 620,
+          "work": {
+            "sweeps": 2344,
+            "gates": 79696,
+            "marker_updates": 2344
+          },
+          "clock": 2344
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            0,
+            3,
+            0,
+            1,
+            0,
+            2,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "state": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            3,
+            1,
+            0,
+            3,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 3647,
+          "work": {
+            "sweeps": 3754,
+            "gates": 127636,
+            "marker_updates": 3754
+          },
+          "clock": 3754
+        },
+        {
+          "status": "complete",
+          "source": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            3,
+            1,
+            0,
+            3,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            1,
+            4,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 83,
+          "work": {
+            "sweeps": 2341,
+            "gates": 79594,
+            "marker_updates": 2341
+          },
+          "clock": 2341
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            1,
+            4,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "state": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            3,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 5567,
+          "work": {
+            "sweeps": 11261,
+            "gates": 382874,
+            "marker_updates": 11261
+          },
+          "clock": 11261
+        },
+        {
+          "status": "complete",
+          "source": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            3,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            1,
+            0,
+            3,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 470,
+          "work": {
+            "sweeps": 1408,
+            "gates": 47872,
+            "marker_updates": 1408
+          },
+          "clock": 1408
+        },
+        {
+          "status": "complete",
+          "source": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            1,
+            0,
+            3,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0,
+            2,
+            1,
+            4,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 191,
+          "work": {
+            "sweeps": 8901,
+            "gates": 302634,
+            "marker_updates": 8901
+          },
+          "clock": 8901
+        },
+        {
+          "status": "complete",
+          "source": [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0,
+            2,
+            1,
+            4,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "state": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 10886,
+          "work": {
+            "sweeps": 12183,
+            "gates": 414222,
+            "marker_updates": 12183
+          },
+          "clock": 12183
+        },
+        {
+          "status": "complete",
+          "source": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "state": [
+            23,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 191,
+          "work": {
+            "sweeps": 469,
+            "gates": 15946,
+            "marker_updates": 469
+          },
+          "clock": 469
+        },
+        {
+          "status": "complete",
+          "source": [
+            23,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "state": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            4,
+            0,
+            1,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 228,
+          "work": {
+            "sweeps": 473,
+            "gates": 16082,
+            "marker_updates": 473
+          },
+          "clock": 473
+        },
+        {
+          "status": "complete",
+          "source": [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            4,
+            0,
+            1,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "state": [
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 1072,
+          "work": {
+            "sweeps": 2808,
+            "gates": 95472,
+            "marker_updates": 2808
+          },
+          "clock": 2808
+        },
+        {
+          "status": "complete",
+          "source": [
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 847,
+          "work": {
+            "sweeps": 2357,
+            "gates": 80138,
+            "marker_updates": 2357
+          },
+          "clock": 2357
+        }
+      ],
+      "period": 201661,
+      "terminal_visits": 56320,
+      "epsilon": 0,
+      "pulses": 201627,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2357,
+        "gate_evaluations": 54406,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 201661,
+        "gates": 6856474
+      },
+      "largest_completion_clock": 86320,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 32
+    },
+    {
+      "status": "complete",
+      "width": 36,
+      "seed": {
+        "status": "complete",
+        "source": [
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 270,
+        "work": {
+          "sweeps": 2358,
+          "gates": 82530,
+          "marker_updates": 2358
+        },
+        "clock": 2358
+      },
+      "completed_cycle_jumps": 9,
+      "work": {
+        "sweeps": 39944,
+        "gates": 1398040,
+        "marker_updates": 39944,
+        "completion_calls": 10,
+        "seed_sweeps": 2358,
+        "cycle_sweeps": 37586
+      },
+      "period": 37586,
+      "terminal_visits": 6962,
+      "epsilon": 0,
+      "pulses": 37551,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2358,
+        "gate_evaluations": 54476,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 56379,
+        "gates": 1973265
+      },
+      "largest_completion_clock": 8924,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 11
+    },
+    {
+      "status": "complete",
+      "width": 37,
+      "seed": {
+        "status": "complete",
+        "source": [
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 1046,
+        "work": {
+          "sweeps": 2359,
+          "gates": 84924,
+          "marker_updates": 2359
+        },
+        "clock": 2359
+      },
+      "completed_cycle_jumps": 37,
+      "work": {
+        "sweeps": 388515,
+        "gates": 13986540,
+        "marker_updates": 388515,
+        "completion_calls": 38,
+        "seed_sweeps": 2359,
+        "cycle_sweeps": 386156
+      },
+      "period": 386156,
+      "terminal_visits": 200216,
+      "epsilon": 0,
+      "pulses": 386120,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2359,
+        "gate_evaluations": 54571,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 579234,
+        "gates": 20852424
+      },
+      "largest_completion_clock": 52023,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 40
+    },
+    {
+      "status": "complete",
+      "width": 38,
+      "seed": {
+        "status": "complete",
+        "source": [
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 231,
+        "work": {
+          "sweeps": 2360,
+          "gates": 87320,
+          "marker_updates": 2360
+        },
+        "clock": 2360
+      },
+      "completed_cycle_jumps": 6,
+      "work": {
+        "sweeps": 18324,
+        "gates": 677988,
+        "marker_updates": 18324,
+        "completion_calls": 7,
+        "seed_sweeps": 2360,
+        "cycle_sweeps": 15964
+      },
+      "period": 15964,
+      "terminal_visits": 550,
+      "epsilon": 0,
+      "pulses": 15927,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2360,
+        "gate_evaluations": 54645,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 23946,
+        "gates": 886002
+      },
+      "largest_completion_clock": 4232,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 7
+    },
+    {
+      "status": "complete",
+      "width": 39,
+      "seed": {
+        "status": "complete",
+        "source": [
+          39,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          1,
+          2,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 380,
+        "work": {
+          "sweeps": 2361,
+          "gates": 89718,
+          "marker_updates": 2361
+        },
+        "clock": 2361
+      },
+      "completed_cycle_jumps": 35,
+      "work": {
+        "sweeps": 708333,
+        "gates": 26916654,
+        "marker_updates": 708333,
+        "completion_calls": 36,
+        "seed_sweeps": 2361,
+        "cycle_sweeps": 705972
+      },
+      "period": 705972,
+      "terminal_visits": 48950,
+      "epsilon": 0,
+      "pulses": 705934,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2361,
+        "gate_evaluations": 54724,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 1058958,
+        "gates": 40240404
+      },
+      "largest_completion_clock": 84870,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 37
+    },
+    {
+      "status": "complete",
+      "width": 40,
+      "seed": {
+        "status": "complete",
+        "source": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          2,
+          3,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 48,
+        "work": {
+          "sweeps": 2362,
+          "gates": 92118,
+          "marker_updates": 2362
+        },
+        "clock": 2362
+      },
+      "completed_cycle_jumps": 7,
+      "work": {
+        "sweeps": 23968,
+        "gates": 934752,
+        "marker_updates": 23968,
+        "completion_calls": 8,
+        "seed_sweeps": 2362,
+        "cycle_sweeps": 21606
+      },
+      "period": 21606,
+      "terminal_visits": 608,
+      "epsilon": 0,
+      "pulses": 21567,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2362,
+        "gate_evaluations": 54802,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 32409,
+        "gates": 1263951
+      },
+      "largest_completion_clock": 12680,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 7
+    },
+    {
+      "status": "complete",
+      "width": 50,
+      "seed": {
+        "status": "complete",
+        "source": [
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          6,
+          0,
+          2,
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "marker_width": 0,
+        "terminal_visits": 462,
+        "work": {
+          "sweeps": 2372,
+          "gates": 116228,
+          "marker_updates": 2372
+        },
+        "clock": 2372
+      },
+      "completed_cycle_jumps": 3,
+      "work": {
+        "sweeps": 442194,
+        "gates": 21667506,
+        "marker_updates": 442194,
+        "completion_calls": 4,
+        "seed_sweeps": 2372,
+        "cycle_sweeps": 439822
+      },
+      "jumps": [
+        {
+          "status": "complete",
+          "source": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            6,
+            0,
+            2,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "state": [
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 35374,
+          "work": {
+            "sweeps": 70968,
+            "gates": 3477432,
+            "marker_updates": 70968
+          },
+          "clock": 70968
+        },
+        {
+          "status": "complete",
+          "source": [
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 35836,
+          "work": {
+            "sweeps": 366482,
+            "gates": 17957618,
+            "marker_updates": 366482
+          },
+          "clock": 366482
+        },
+        {
+          "status": "complete",
+          "source": [
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            6,
+            0,
+            2,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 462,
+          "work": {
+            "sweeps": 2372,
+            "gates": 116228,
+            "marker_updates": 2372
+          },
+          "clock": 2372
+        }
+      ],
+      "period": 439822,
+      "terminal_visits": 71672,
+      "epsilon": 0,
+      "pulses": 439773,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 2372,
+        "gate_evaluations": 63063,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 659733,
+        "gates": 32326917
+      },
+      "largest_completion_clock": 366482,
+      "root_observed_on_completion_cycle": true,
+      "positive_marginal_count": 3
+    },
+    {
+      "status": "complete",
+      "width": 69,
+      "seed": {
+        "status": "complete",
+        "source": [
+          69,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          7,
+          1,
+          0,
+          0,
+          0,
+          2,
+          3,
+          1,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "marker_width": 0,
+        "terminal_visits": 273110,
+        "work": {
+          "sweeps": 439841,
+          "gates": 29909188,
+          "marker_updates": 439841
+        },
+        "clock": 439841
+      },
+      "completed_cycle_jumps": 3,
+      "work": {
+        "sweeps": 1564852,
+        "gates": 106409936,
+        "marker_updates": 1564852,
+        "completion_calls": 4,
+        "seed_sweeps": 439841,
+        "cycle_sweeps": 1125011
+      },
+      "jumps": [
+        {
+          "status": "complete",
+          "source": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            7,
+            1,
+            0,
+            0,
+            0,
+            2,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "state": [
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 313966,
+          "work": {
+            "sweeps": 318688,
+            "gates": 21670784,
+            "marker_updates": 318688
+          },
+          "clock": 318688
+        },
+        {
+          "status": "complete",
+          "source": [
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "state": [
+            69,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_width": 0,
+          "terminal_visits": 204472,
+          "work": {
+            "sweeps": 366482,
+            "gates": 24920776,
+            "marker_updates": 366482
+          },
+          "clock": 366482
+        },
+        {
+          "status": "complete",
+          "source": [
+            69,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "state": [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            7,
+            1,
+            0,
+            0,
+            0,
+            2,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "marker_width": 0,
+          "terminal_visits": 273110,
+          "work": {
+            "sweeps": 439841,
+            "gates": 29909188,
+            "marker_updates": 439841
+          },
+          "clock": 439841
+        }
+      ],
+      "period": 1125011,
+      "terminal_visits": 791548,
+      "epsilon": 0,
+      "pulses": 1124943,
+      "seed_erasure_reference": {
+        "status": "empty",
+        "elapsed_sweeps": 439841,
+        "gate_evaluations": 23136685,
+        "state": []
+      },
+      "reference_work": {
+        "sweeps": 1125011,
+        "gates": 76500748
+      },
+      "largest_completion_clock": 439841,
+      "root_observed_on_completion_cycle": true
+    }
+  ],
+  "foreign_winding_two_witness": {
+    "completion": {
+      "status": "complete",
+      "source": [
+        3,
+        0,
+        0,
+        2,
+        0
+      ],
+      "state": [
+        3,
+        0,
+        0,
+        2,
+        0
+      ],
+      "marker_width": 0,
+      "terminal_visits": 6,
+      "work": {
+        "sweeps": 10,
+        "gates": 40,
+        "marker_updates": 10
+      },
+      "clock": 10
+    },
+    "ordinary_period": 5
+  },
+  "work_totals": {
+    "completion_counter_sweeps": 3616993,
+    "completion_counter_gates": 185577550,
+    "completion_counter_marker_updates": 3616993,
+    "completion_queries": 330,
+    "seed_construction_sweeps": 469021,
+    "cycle_sweeps": 3147972,
+    "scalar_reference_sweeps": 4049733,
+    "scalar_reference_gates": 190141516,
+    "seed_erasure_reference_sweeps": 469021,
+    "seed_erasure_reference_gates": 23755557,
+    "foreign_completion_sweeps": 10,
+    "foreign_completion_gates": 40,
+    "foreign_ordinary_sweeps": 5,
+    "foreign_ordinary_gates": 20
+  },
+  "marginal_fixture": "results/erasure-marginal-clock.json",
+  "marginal_fixture_sha256": "b237bf840a05365769133f30a624a8511929b751f5dfcc5d6ff17eb3772f2bd4",
+  "source_sha256": {
+    "erasure_completion_counter.py": "61778588dc62e6a20848f75dc859892fb26b04a6865d5e5389c69e4c88b3bc34",
+    "erasure_completion_audit.py": "6fdefb558dbb14ee283cee5e0d9fbebe7d1f7b3133ccfde68d6b943263cd62ae",
+    "test_erasure_completion_counter.py": "fdce6ace2ffa696cf6b8b33abba2e8e676a5a1a81d2beffaab6f447ba9aca285",
+    "erasure_marginal_clock.py": "d141ee825e27a4bd0de84a29267c76e1c2babed4011ec23c69d4fd305cb3750a",
+    "erasure_marginal_audit.py": "79d6bf8cdafd5a8001a878629bca6b1ea7d163734d8070492ebfdde369467bf1",
+    "eroding_prefix.py": "62397b30a39195d6c17b882dcf4582e90592a86c51e3961c79085cc13319cd8e",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb"
+  },
+  "limitations": [
+    "the literal counter uses p_n+H(R_n) full ordinary sweeps",
+    "small completion-query count does not bound query construction cost",
+    "the root is observed on the completion cycle but that stronger fact is not used or proved",
+    "the one-lap theorem is canonical; general erodible cycles can wind more than once",
+    "the independently implemented scalar reference uses the same mathematical gate rule",
+    "retaining jump charts is optional and costs additional state storage",
+    "no fast completion evaluator or subexponential counting bound is established"
+  ]
+}
