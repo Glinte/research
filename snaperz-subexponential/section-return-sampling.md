@@ -27,6 +27,12 @@ The proof is a finite return-tower count, together with the classical
 cycle-lemma sampler for Catalan paths. The new use here is exact
 Snaperz return-label generation with a uniform cost guarantee.
 
+The [exceptional-return sampler](exceptional-return-sampling.md) now
+removes every minimum-clock case while keeping exact uniformity on
+the remaining targets and linear expected work. This uses the same
+source sampler and tower identity, plus an explicit acceptance lower
+bound. It includes all exceptional trailing-run lengths.
+
 ## 1. Counting return towers
 
 On a cycle of length p that meets S_n in v states, its v consecutive

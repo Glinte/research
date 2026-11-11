@@ -5,9 +5,9 @@ import unittest
 from unittest.mock import patch
 
 from arithmetic_return_family import inverse_sweep
-from exceptional_return_sampling import bounds, classify, density_interval, sample_exception
+from exceptional_return_sampling import bound_report, bounds, classify, density_interval, sample_exception
 from snaperz import catalan_number, states
-from terminal_boltzmann import compile_polynomials
+from terminal_boltzmann import PolynomialLimit, compile_polynomials
 
 
 def literal_return(source):
@@ -89,6 +89,13 @@ class ExceptionalSamplingTests(unittest.TestCase):
             previous = current
         self.assertLess(previous['lower'], Fraction(56234, 10 ** 7))
         self.assertGreater(previous['upper'], Fraction(56234, 10 ** 7))
+        with self.assertRaises(PolynomialLimit) as failure:
+            density_interval(10, max_frontiers=20)
+        self.assertEqual(failure.exception.work['frontier_attempts'], 20)
+        report = bound_report(4096, 1000, 10000)
+        self.assertLess(len(report['selection_failure_probability_bound']), 100)
+        base = 1 - 1 / bounds(4096)['expected_proposals_upper_bound']
+        self.assertEqual(report['selection_failure_probability_bound'], f'({base})^1000')
 
     def test_inputs(self):
         for n in (0, 4, True, 5.0):

@@ -3,6 +3,18 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+The [exception sampler](exceptional-return-sampling.md) now conditions
+uniformly on failure of every known minimum-clock case. It needs fewer
+than sixteen proposals and fewer than 1,024 return sweeps in expectation,
+uniformly in width; rejected proposals are included in its expected
+O(n) coordinate work. The exception density has a proved large-width
+limit near 0.56234 percent, enclosed by exact finite-window polynomials.
+All 23,714 small section targets, exact conditional bridge multiplicities,
+and 432 sampled labels through width 4,096 are independently checked.
+This supplies focused transformation examples, not canonical phase
+samples or a solution of the long canonical waits. The two equal
+width-50 gaps are explained by an existing shared-suffix rule.
+
 The [exact section sampler](section-return-sampling.md) generates a
 uniform terminal-one state and its next-return endpoint, clock, and
 parity in expected O(n) coordinate work. The expected clock is less

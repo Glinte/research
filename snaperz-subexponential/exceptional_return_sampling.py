@@ -12,7 +12,7 @@ import random
 
 from inverse_silence_counting import easy_fibre_clock
 from section_return_sampling import clock_bound, sample_source, section_return
-from terminal_boltzmann import compile_polynomials
+from terminal_boltzmann import PolynomialLimit, compile_polynomials
 
 
 def parameters(width, proposal_cap=None, sweep_cap=None):
@@ -68,6 +68,17 @@ def bounds(width, proposal_cap=None, sweep_cap=None):
     return result
 
 
+def bound_report(width, proposal_cap=None, sweep_cap=None):
+    """Exact compact text; do not expand a large rational to the proposal cap."""
+    parameters(width, proposal_cap, sweep_cap)
+    values = bounds(width, sweep_cap=sweep_cap)
+    result = {key: str(value) for key, value in values.items()}
+    if proposal_cap is not None:
+        base = 1 - 1 / values['expected_proposals_upper_bound']
+        result['selection_failure_probability_bound'] = f'({base})^{proposal_cap}'
+    return result
+
+
 def sample_exception(width, rng, *, proposal_cap=1000, sweep_cap=10000, work=None):
     """Uniform on nonminimal targets, conditional on finding a source before cap.
 
@@ -109,18 +120,26 @@ def density_interval(horizon=10, *, max_frontiers=200000, max_gates=2000000):
         if type(cap) is not int or cap < 1:
             raise ValueError('positive integer construction caps required')
     work, rows, total = Counter(), [], Fraction()
-    for k in range(1, horizon + 1):
-        remaining_frontiers = max_frontiers - work['frontier_attempts']
-        remaining_gates = max_gates - work['frontier_gates']
-        if min(remaining_frontiers, remaining_gates) <= 0:
-            raise RuntimeError('density construction cap exhausted')
-        data = compile_polynomials(k, target='0' * k,
-                                   max_frontiers=remaining_frontiers, max_gates=remaining_gates)
-        for key, value in data.work.items():
+
+    def charge(cost):
+        for key, value in cost.items():
             if key == 'peak_live_frontier_cells':
                 work[key] = max(work[key], value)
             else:
                 work[key] += value
+
+    for k in range(1, horizon + 1):
+        remaining_frontiers = max_frontiers - work['frontier_attempts']
+        remaining_gates = max_gates - work['frontier_gates']
+        if min(remaining_frontiers, remaining_gates) <= 0:
+            raise PolynomialLimit('density construction cap exhausted', work)
+        try:
+            data = compile_polynomials(k, target='0' * k,
+                                       max_frontiers=remaining_frontiers, max_gates=remaining_gates)
+        except PolynomialLimit as error:
+            charge(error.work)
+            raise PolynomialLimit(str(error), work) from error
+        charge(data.work)
         probability = data.probability('0' * k)
         total += probability / 4 ** k
         rows.append(dict(horizon=k, polynomial=data.polynomial('0' * k),
@@ -147,5 +166,4 @@ if __name__ == '__main__':
             args.width, rng, proposal_cap=args.proposal_cap,
             sweep_cap=args.sweep_cap, work=work)), sort_keys=True))
     print(json.dumps(dict(kind='summary', width=args.width, work=dict(work),
-                          bounds={k: str(v) for k, v in bounds(
-                              args.width, args.proposal_cap, args.sweep_cap).items()}), sort_keys=True))
+                          bounds=bound_report(args.width, args.proposal_cap, args.sweep_cap)), sort_keys=True))

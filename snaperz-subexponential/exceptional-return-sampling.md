@@ -156,9 +156,9 @@ In particular, putting h_K=1/4-sum_(k=1)^K 4^(-k)Q_k(1/4),
 The error also follows from Q_k(1/4)<=3/4, since a zero window is
 contained in the single-zero event. Ten finite cone constructions give
 
-    0.005623385683065862 <= h <= 0.005623624101644964,
+    3091488973/549755813888 <= h <= 3091620045/549755813888,
 
-where the implementation retains exact rational endpoints. Thus about
+an interval approximately [0.005623386, 0.005623624]. Thus about
 0.56234 percent of the full section is exceptional in the large-width
 limit. The proposal acceptance probability converges to 16h, about
 0.08998; its expected number of proposals converges to about 11.11.
@@ -184,3 +184,42 @@ charged in the accompanying audit. The 293,552-sweep gap remains open.
 The useful next experiment is to propose exact endpoint/clock identities
 on these uniformly sampled exceptions, and test surviving identities on
 the saved canonical gaps. Generic sample accuracy is still insufficient.
+
+## 6. Reproducible checks
+
+The [audit](results/exceptional-return-sampling.json) constructs all
+82,499 states through width eleven and checks the predicate against
+actual inverse gaps obtained from independently traversed forward cycles.
+It checks all 23,714 section targets, including 361 exceptions, and
+verifies the exact count formula (4). Reference construction costs
+82,499 sweeps and 791,386 gates. Predicate work is separately charged.
+
+All 33,094 bridges at proposal-prefix widths two through eight are
+decoded and filtered. Every accepted source has exactly 2m+1 preimages,
+and the accepted set equals the independently identified exception set.
+This checks the exact conditional distribution without a statistical fit.
+
+The seeded sampler constructs 432 labels at widths 16, 50, 128, 512 and
+4,096. All complete within the chosen caps of 256 proposals and 5,000
+return sweeps. There are 4,063 proposals, 3,631 minimum-clock rejections,
+5,357 predicate sweeps using 2,364,509 gates, and 7,235 return sweeps using
+3,243,633 gates. Source construction uses 3,695,893 bridge bits and
+54,365,392 random bits. Independent return replay charges another
+7,235 sweeps and 3,243,633 gates. Finite observed costs do not prove
+the expectation theorem; Sections 1 and 2 do.
+
+The ten-horizon density construction uses 62,946 attempted frontiers
+and 515,764 inverse gates. Its exact rational interval is saved, along
+with every zero-window polynomial. Shared-budget failure reports the
+cumulative construction work, including previously completed horizons.
+
+The width-50 block explanation costs 4,222 smaller sweeps and 99,910
+gates; the two independent full-state controls cost 2,804 sweeps and
+137,396 gates. This illustrates fewer gates but no new saving in elapsed
+leaf clock. The largest saved canonical gap is linked by source hash
+and its exact exception certificate; it is not recomputed in this audit.
+
+Separate forced controls verify source-selection failure and censored
+return output. Six focused tests and the preceding related tests pass.
+Source hashes, seeds, complete work ledgers and selected hard examples
+are retained in the artifact.

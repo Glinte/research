@@ -16,7 +16,46 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest construction: exact random section labels in linear expected work
+## Latest construction: uniform labels after all minimum cases are removed
+
+The [exception sampler](exceptional-return-sampling.md) samples exactly
+uniformly from H_n, the targets whose inverse clock exceeds the proved
+minimum for their maximal trailing-one run. Every such target has at
+least three trailing ones. Proposing uniformly from that stratum and
+applying the exact prefix test retains all exceptions with their correct
+conditional weights. The subset v||(2,0,1,1,1) proves acceptance above
+1/16. Predicate sweeps average at most two per proposal; return-tower
+counting bounds the accepted clock by C_n/C_(n-5)<1024 in expectation.
+Rejected proposals, source construction and return evaluation together
+have expected O(n) coordinate work. This is not the canonical distribution.
+
+An exact count formula in terms of zero-window polynomials also proves
+lim |H_n|/C_(n-1) = 1/4 - sum_(k>=1) 4^(-k) Q_(0^k)(1/4).
+Ten finite cones enclose this density between
+3091488973/549755813888 and 3091620045/549755813888, near 0.56234 percent.
+The summation error is at most 4^(-K-1). This limit concerns a bounded
+predicate, not an interchange of width limits with unbounded clocks.
+
+The audit checks all 23,714 section targets through width eleven,
+including 361 exceptions, and 33,094 bridges with exact conditional
+multiplicities. It constructs 432 exceptional labels through width 4,096
+using 4,063 proposals and 7,235 return sweeps, all independently replayed.
+Predicate and random-source costs are charged separately. No random
+cap occurs; forced controls retain the correct censored/selection outputs.
+
+The two 1,402-step canonical targets at width 50 share their final
+26 cells. Their balanced 24-cell prefixes stay silent until times
+1,408 and 1,412, so the existing independent-prefix rule explains their
+common suffix return. This closes the matching-clock probe without a
+new long-time construction. The 293,552-step wait remains unresolved.
+
+Use these uniform exceptions for exact transformation discovery and
+counterexamples; test canonical waits separately. Do not keep expanding
+sample counts or classifier scores without proposing a new identity.
+The next counting advance still needs an exact long-time transformation
+or an aggregate computation with its construction cost bounded.
+
+## Previous construction: exact random section labels in linear expected work
 
 The [section sampler](section-return-sampling.md) uses the cycle lemma
 to sample a uniform C_(n-1) prefix and append one. Its source is uniform
