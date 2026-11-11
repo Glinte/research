@@ -1,0 +1,134 @@
+{
+  "source_sha256": {
+    "seven_boundary_symbolic.py": "49d368c79435c32fcffed33018911f0c41af063c75170a6b460e536d746fa077",
+    "seven_boundary_outer_transfer.py": "15fce65c71aca05fae2ebe00b6466310a2ff5d0e4f9040eb52ddf0e8e2f7c4cc",
+    "seven_boundary_a3_rules.py": "309f4cac030158f9235e156182015830b9df67ba898113d4da619cb0ca83944b",
+    "seven_boundary_numeric.py": "561854d038cef56eb4963ebecf1d6522d05fe9ca656d4fabfa3678a1c33ab0cf",
+    "seven_boundary_reset_rules.py": "27de903bd245e7e8b32a4ef45757e036dc8a96ff1d64a71bab71c06d9086fc83",
+    "seven_boundary_three_transfer.py": "024a6fcb288194a4e18c25de98cb545ca0b5cdca646f0c2b0e3b2ec37c077827",
+    "seven_boundary_drift_certificate.py": "84a7452117dad53bcea9eb6efc7ddc9cec173a17e7f907bc3c9f7d6832c7adc9",
+    "seven_boundary_certificate.py": "9aa66d8c3fc3de0fb1cb7328c19af5ffcf141c718c6203f127cae6f4ff53aa63",
+    "seven_channel_certificate.py": "375a938a7278125e28cbb99f5da52b2898ec27f7104031d072fa47758973b121",
+    "six_return_certificate.py": "52c84c49b60992a710d4f34500cc1f3e8cc0f8d29b094204d5897051004d0957",
+    "five_cell_certificate.py": "9a797b2fe928321844e43e366c477cfea31ff480d5049e00282f482e96cab309",
+    "four_cell_dynamics.py": "c6726e20a2cba41cf6fd1f1c879699bbcf100bb13ec9ef3650446eba03565293",
+    "binary_mass_retiming.py": "b6ab2be3da982d3d8dd35af92a48ece45e0ab0220f1bad088419c40608501d92",
+    "five_cell_audit.py": "6b1c4ba9ecef746a842c72dce316a6ceab253b87caf77e018cdf7663830ed33e",
+    "test_seven_boundary_a3_rules.py": "2a4f4d20bfbfe4b8881eab445f2afa34a0bb106a4d1a5d282fe0cc12f293be87",
+    "test_seven_boundary_outer_transfer.py": "50d1841caa37ca5764a31703f1697d1502462ac62b78d55466afd3c2d1780169",
+    "seven_boundary_a3_audit.py": "3c9170960a7b20f6df1463a9a63a02489e3b9e4a554e6721261e284558be9899"
+  },
+  "construction": {
+    "rules": 153,
+    "symbolic_pre_states": 25217,
+    "wide_jump_domains": 680,
+    "maximum_operations": 1805,
+    "maximum_jumps": 59,
+    "maximum_clock_degree": 3,
+    "maximum_visits_degree": 2,
+    "maximum_returns_degree": 2,
+    "three_jump_domains": 123,
+    "outer_jump_domains": 2
+  },
+  "outer_certificate": {
+    "first": {
+      "symbolic_pre_states": 140,
+      "wide_jump_domains": 5,
+      "maximum_operations": 139,
+      "maximum_jumps": 5
+    },
+    "second": {
+      "symbolic_pre_states": 16,
+      "wide_jump_domains": 1,
+      "maximum_operations": 15,
+      "maximum_jumps": 1
+    },
+    "endpoint": "F(A,C+4,D-4)",
+    "clock": "((M+8)^2+4)/2",
+    "terminal_visits": "5(M+8)/2",
+    "head_one_returns": "4M+20"
+  },
+  "ordinary_replays": 306,
+  "rules_exercised": 153,
+  "reference_work": {
+    "local_gates": 11229750,
+    "ordinary_sweeps": 1871625
+  },
+  "binary_controls": {
+    "maximum_operations": 1805,
+    "maximum_explicit_T_steps": 1746,
+    "maximum_wide_jumps": 54,
+    "maximum_three_jumps": 5,
+    "maximum_outer_jumps": 1,
+    "maximum_parameter_bits": 1004,
+    "maximum_elapsed_bits": 3010,
+    "cases": 153
+  },
+  "examples": [
+    {
+      "b": 67,
+      "c": 20,
+      "result": {
+        "endpoint": [
+          1,
+          1,
+          67,
+          1,
+          2,
+          21,
+          1
+        ],
+        "elapsed": 104508,
+        "terminal_visits": 5362,
+        "head_one_returns": 7950
+      },
+      "operations": 1805,
+      "outer_jumps": 1
+    },
+    {
+      "b": 100003,
+      "c": 200000,
+      "result": {
+        "endpoint": [
+          1,
+          1,
+          100003,
+          1,
+          2,
+          200001,
+          1
+        ],
+        "elapsed": 1125330021100242,
+        "terminal_visits": 18755375047,
+        "head_one_returns": 30006700086
+      },
+      "operations": 1805,
+      "outer_jumps": 1
+    },
+    {
+      "b": 100007,
+      "c": 200000,
+      "result": {
+        "endpoint": [
+          1,
+          1,
+          100007,
+          1,
+          2,
+          200001,
+          1
+        ],
+        "elapsed": 1125360029000562,
+        "terminal_visits": 18755625122,
+        "head_one_returns": 30007100174
+      },
+      "operations": 1789,
+      "outer_jumps": 1
+    }
+  ],
+  "limitations": [
+    "The a=3 source family is not invariant.",
+    "Binary controls execute proved jumps, not enormous ordinary cycles.",
+    "No complete seven-cell or canonical growing-width counter is claimed."
+  ]
+}

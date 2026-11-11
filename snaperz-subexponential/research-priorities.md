@@ -348,6 +348,39 @@ at six; the next main question is whether the induced-section construction
 admits controlled growth as width increases. Fixed-width polynomial binary
 mass is not a canonical subexponential bound and does not complete the goal.
 
+## Constructive continuation: nested returns close the full a=3 source domain
+
+The [outer-transfer theorem and modulo-twelve compiler](seven-boundary-outer-return.md)
+prove complete positive first Q returns from (1,1,b,1,3,c,1), b>=18,
+c>=19. There are 153 rules on 144 residue quadrants. The complete
+unbounded calculation has 25217 pre-states, maximum depth 1805 and at
+most 59 arithmetic jumps. Clocks have degree at most three, counts at
+most two. Exact geometric partition checks cover every initial quadrant.
+
+The essential new passage is F(A,C,D)=(1,1,9,1,A,C,D) to
+F(A,C+4,D-4), for A>=17,C>=14,D>=27 and residues (1,2,3) mod 4.
+Its clock is ((M+8)^2+4)/2, terminal count 5(M+8)/2, T count 4M+20.
+Two positive F-section returns prove it via parameter rotations
+(A,C,D)->(C+2,D+7,A-9)->(A,C+4,D-4). Both avoid Q. Summing all
+(D-23)/4 outer laps gives a cubic passage clock with one division.
+
+This resolves the two exceptional a=3 input quadrants, (b,c)=(7,8)
+or (11,8) modulo twelve; merely increasing the previous replay cap did
+not terminate them uniformly. The sixteen-return three-unit transfer is
+also now integrated. Sparse exact polynomials replace the old quadratic
+bivariate-only clock representation in the general proof constructor.
+
+Eight tests and a [306-return audit](results/seven-boundary-a3-rules.json)
+pass. The ordinary audit exercises all 153 rules using 1871625 sweeps /
+11229750 gates. Binary numerical-jump controls reach 1004-bit parameters
+and 3010-bit elapsed time. All seventeen source hashes verify.
+
+The source domain is still not invariant. For example (b,a,c)=(67,3,20)
+returns to (67,2,21), outside the old b=2 mod 4 reset family. The next
+constructive target is a=2 at general b residues and the remaining small
+boundary faces. A closed induced system and its full orbit counter remain
+missing, as does any growing-width subexponential construction bound.
+
 ## Constructive continuation: uniform returns for three boundary resets
 
 The [unbounded reset compiler](seven-boundary-reset-rules.md) now covers
@@ -383,10 +416,9 @@ The next uncovered paths have a [proved sixteen-return transfer](seven-boundary-
 with clock 2M+21 and fifteen terminal visits. It avoids Q throughout.
 One division sums all repetitions until A lies in {7,8,9}. Its unbounded
 certificate has three final boxes; tests independently replay 36 primitive
-and 284 repeated passages. This transfer is not yet in the compiler.
-The immediate constructive step is to add its division-by-three residue
-tracking (together with division by four) and prove coverage on further
-boundary source families, especially a=3 at the remaining b residues.
+and 284 repeated passages. Its division-by-three residue tracking is now
+integrated in the general compiler above, along with division by four and
+the new outer transfer needed for complete a=3 coverage.
 
 ## Constructive continuation: complete seven-cell cycles on one channel residue
 

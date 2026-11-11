@@ -139,10 +139,12 @@ all reachable target families. The present module does not invent closing
 edges or identify partial passage weights with primitive periods.
 
 The next return targets are the small-c faces (especially c=1), the small-b
-targets such as b=3 and b=5, and boundary a=3 at b residues not covered
-by the old b=4q-2 theorem. The current source domain is demonstrably not
-closed, so neither a complete seven-cell counter nor the growing-width
-canonical objective is established.
+targets such as b=3 and b=5. The subsequent
+[nested-return compiler](seven-boundary-outer-return.md) covers boundary
+a=3 at all b residues in its stated domain, using 153 additional rules.
+Its targets can have a=2 at new b residues. The current source families
+are not closed, so neither a complete seven-cell counter nor the
+growing-width canonical objective is established.
 
 ## 5. Verification
 

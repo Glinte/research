@@ -106,6 +106,16 @@ first returns, 6917 Catalan count transports and 139 supplied fixed-point
 ranks. The large controls reach 1002-bit mass. All 92 related tests pass,
 and all 17 source hashes verify.
 
+The [nested boundary passage and a=3 compiler](seven-boundary-outer-return.md)
+now resolve the two residue cases that repeated long arithmetic passages.
+Two proved parameter rotations combine into a four-unit transfer with
+clock ((M+8)^2+4)/2, avoiding the boundary throughout. One division sums
+all outer repetitions. A compiler using residues modulo twelve then proves
+153 complete first-return rules for (1,1,b,1,3,c,1), b>=18,c>=19,
+including cubic clocks. Eight tests and a [306-return audit](results/seven-boundary-a3-rules.json)
+pass, with seventeen source hashes. Targets can have a=2 at new b residues,
+so closure and complete-period counting remain open.
+
 The [boundary reset compiler](seven-boundary-reset-rules.md) constructs
 complete positive first returns for (1,1,b,1,a,c,1), b>=18, a=4,5,6,
 c>=19. Its 49 unbounded residue rules have affine endpoints and
@@ -121,8 +131,8 @@ A [third boundary transfer](seven-boundary-three-transfer.md) now replaces
 sixteen head-one returns by a three-unit shift, with clock 2M+21 and
 fifteen terminal visits, on an unbounded domain. It avoids the boundary
 throughout, so repeated passages can be summed exactly. Three tests
-include 320 ordinary passage replays. Incorporating it into a compiler
-with residues modulo twelve is the next coverage step.
+include 320 ordinary passage replays. It is now incorporated in the
+modulo-twelve compiler above, together with the subsequent outer transfer.
 
 The [seven-cell boundary-cycle theorem](seven-boundary-cycles.md) closes
 one of the five original channel residue classes. For

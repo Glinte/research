@@ -33,13 +33,14 @@ with a 1001-bit A. The binary control checks the proved formula; it is
 not a literal simulation of that enormous passage.
 
 This rule was found while examining the a=3 boundary cases at b residues
-other than two modulo four. It is not yet used by the
-[49-rule reset compiler](seven-boundary-reset-rules.md). Adding it there
-requires residue domains compatible with division by both three and four,
-for example modulo twelve. The next task is to prove coverage of the
-new target families with that enlarged compiler. This identity alone
-does not give an additional complete period family or a uniform counting
-algorithm for all seven-cell states.
+other than two modulo four. It remains separate from the
+[49-rule reset compiler](seven-boundary-reset-rules.md). The subsequent
+[nested-return construction](seven-boundary-outer-return.md) now uses it
+with residues modulo twelve and an additional outer transfer to complete
+all a=3 first returns on the stated unbounded source domain. That source
+family is not invariant; full orbit counting and further target coverage
+remain open. This identity alone does not give an additional complete
+period family or a uniform counter for all seven-cell states.
 
 ```sh
 python seven_boundary_three_transfer.py
