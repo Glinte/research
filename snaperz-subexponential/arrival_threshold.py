@@ -50,17 +50,54 @@ def with_visit_threshold(graph, vertex, port, threshold):
     return SwitchGraph(tuple(even), tuple(odd), graph.start)
 
 
+def sink_reachable_part(graph):
+    """Meet the all-vertices-can-reach-a-sink promise for a halting run.
+
+    Remove vertices having no directed path to either sink and redirect
+    their incoming ports to -1. A terminating run never takes those ports,
+    so its trajectory (up to renumbering) and destination are unchanged.
+    This is not a termination test: it may change nonterminating runs.
+    """
+    predecessors = [[] for _ in graph.even]
+    good = set()
+    for source, ports in enumerate(zip(graph.even, graph.odd)):
+        for target in ports:
+            if target < 0:
+                good.add(source)
+            else:
+                predecessors[target].append(source)
+    pending = list(good)
+    while pending:
+        for source in predecessors[pending.pop()]:
+            if source not in good:
+                good.add(source)
+                pending.append(source)
+    if graph.start not in good:
+        raise ValueError('start has no directed path to a sink')
+    retained = sorted(good)
+    renumber = {vertex: i for i, vertex in enumerate(retained)}
+
+    def destination(vertex):
+        return vertex if vertex < 0 else renumber.get(vertex, -1)
+
+    return SwitchGraph(tuple(destination(graph.even[v]) for v in retained),
+                       tuple(destination(graph.odd[v]) for v in retained),
+                       renumber[graph.start])
+
+
 def count_port(graph, vertex, port, decides_alarm):
     """Count one port of a terminating run using a supplied decision oracle.
 
     The callback must return True exactly when its graph reaches sink -2.
-    A simulator callback verifies this reduction but gives no speedup.
+    Every query vertex has a directed path to a sink. A simulator callback
+    verifies this reduction but gives no speedup.
     """
     n = len(graph.even)
     lower, upper = 0, n * (1 << n)
     while lower < upper:
         middle = (lower + upper + 1) // 2
-        if decides_alarm(with_visit_threshold(graph, vertex, port, middle)):
+        query = sink_reachable_part(with_visit_threshold(graph, vertex, port, middle))
+        if decides_alarm(query):
             lower = middle
         else:
             upper = middle - 1

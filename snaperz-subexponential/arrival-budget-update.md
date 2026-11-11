@@ -39,6 +39,12 @@ graph reachability computation. The counter detour preserves the run
 until its alarm, and adds paths to a sink. No orbit knowledge is needed
 for this cleanup.
 
+`arrival_threshold.count_port` now performs this cleanup before each
+oracle call. Exhaustive terminating graphs of one and two switches check
+that the destination is preserved, and every query vertex can reach a
+sink. This is a promise adapter, not a Snaperz reduction or a termination
+test for arbitrary switch graphs.
+
 ## 2. Which earlier conclusions change
 
 The [variable-mass component bound](round48.md) still requires
