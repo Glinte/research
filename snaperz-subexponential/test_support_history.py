@@ -7,6 +7,7 @@ from arithmetic_return_family import inverse_sweep
 from snaperz import states, sweep
 from support_history import (AmbiguousHistory, grammar_bound, reconstruct,
                              separating_frames, support)
+from support_history_audit import decoder_audit, saved_job_audit, separation_audit
 
 
 def history(state, frames):
@@ -78,6 +79,27 @@ class SupportHistoryTests(unittest.TestCase):
         self.assertEqual(grammar_bound(50, 439822), 4629)
         self.assertEqual(grammar_bound(50, 439822, serialized=True), 91)
         self.assertEqual(grammar_bound(50, 10), 0)
+
+    def test_independent_finite_optimality_and_work_accounting(self):
+        result = separation_audit(8)
+        self.assertEqual([r['finite_optimal_frames'] for r in result['widths']],
+                         [1, 1, 2, 3, 5, 6, 8, 10])
+        self.assertEqual(result['work']['catalogue_inverse_sweeps'], 2055)
+        checked = decoder_audit(6)
+        self.assertEqual(checked['decoder_physical_sweeps'], 0)
+        frames = sum(r['states_recovered'] * r['frames'] * r['width'] for r in checked['widths'])
+        self.assertEqual(checked['decoder_work']['constraint_cells'], frames)
+
+    def test_saved_long_waits_have_independently_checked_short_history_aliases(self):
+        result = saved_job_audit()
+        self.assertEqual([r['minimum_unique_frames_for_this_state'] for r in result['jobs']],
+                         [9, 17, 17])
+        for row in result['jobs']:
+            a, b = row['previous_history_ambiguity_witnesses']
+            frames = row['minimum_unique_frames_for_this_state'] - 1
+            self.assertNotEqual(a, b)
+            self.assertEqual(history(a, frames), history(b, frames))
+        self.assertEqual(result['literal_observation_work']['inverse_sweeps'], 359)
 
 
 if __name__ == '__main__':

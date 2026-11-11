@@ -3,7 +3,15 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [scalar congruence theorem](scalar-clock-congruence.md) rules
+The latest [support-history theorem](support-history.md) proves that,
+for n>=3, 2n-4 zero/nonzero masks determine the full Catalan state, with a
+polynomial-time decoder that also certifies ambiguity of shorter
+histories. Ordinary grammars of the complete mask trajectory therefore
+still need p/poly(n) size. Dropping magnitudes does not rescue that
+counting format. The three normalized hard states are recoverable from
+9,17,17 masks, but their long clocks remain unresolved.
+
+The preceding [scalar congruence theorem](scalar-clock-congruence.md) rules
 out exact section-clock formulas built from integer constants and +,-,*,
 regardless of degree or circuit size, even on erodible inputs with both
 root colors zero. Same-parity targets have opposite clock parities at

@@ -193,3 +193,49 @@ The implementation and tests are `support_history.py` and
 ```sh
 python -m unittest test_support_history
 ```
+
+## 6. Independent audit and the actual long-wait states
+
+[`support_history_audit.py`](support_history_audit.py) saves
+[`results/support-history.json`](results/support-history.json).
+An exhaustive partition refinement on all 290511 Catalan states through
+width twelve finds the exact smallest separating frame counts
+
+    1, 1, 2, 3, 5, 6, 8, 10, 12, 14, 16, 18.
+
+These finite optima are not extrapolated. The audit saves a longest
+ambiguous pair at each nontrivial width and checks its first differing
+masks. It charges 290511 catalogue inverse sweeps, 4706558 refinement
+keys, and 168 further inverse sweeps for these pairs.
+
+Separately, the interval decoder reconstructs all 23713 states through
+width ten. Generating their observations costs 335918 inverse sweeps
+and 2911980 gates. The decoder itself executes no sweeps and records
+3475137 cell constraints, 3247898 affine cell updates, and its interval
+and backtracking costs.
+
+The three saved normalized width-50 hard states have remaining clocks
+293547,1393,1393. Their minimum unique history lengths among all C_50
+are only **9,17,17**. All their observed terminal bits are zero, so
+this is information in the full masks, not in the terminal sequence.
+The audit independently replays two distinct Catalan witnesses for each
+immediately shorter history. Those ambiguity witnesses are not claimed
+to be erodible. Observation generation and these checks use 359 inverse
+sweeps and 17591 gates; the long clock labels are reused from their
+hashed, previously verified source. Recovering the state does not
+evaluate the remaining wait.
+
+Verified canonical periods are also reused with source hashes. At width
+35, p=201661 gives a lower bound of 3102 mask concatenation rules. At
+width 50, p=439822 gives 4629. The respective time-major bit bounds are
+87 and 91. These are format-specific necessary sizes, not estimates of
+optimal grammars or general counting complexity.
+
+Seven focused tests cover exact reconstruction, every short-history
+compatibility class through width seven, forward-window separation,
+large states, long aliases, invalid inputs, finite optimality, charged
+work, and the saved hard-state ambiguity certificates.
+
+```sh
+python support_history_audit.py results/support-history.json
+```

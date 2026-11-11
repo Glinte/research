@@ -15,6 +15,25 @@ research step unless the user changes this preference.
 
 ## Next: implicit composition or a new invariant language
 
+The [support-history theorem](support-history.md) makes the history
+escape precise. For n>=3, 2n-4 consecutive zero/nonzero masks distinguish
+all Catalan states. A new exact interval decoder reconstructs the state
+in polynomial work, or supplies two compatible states when a shorter
+history is ambiguous. The normalized width-50 long-wait inputs need
+only 9,17,17 frames for uniqueness among all C_50; the shorter aliases
+are independently replayed, without claiming they are erodible.
+
+This also extends the ordinary branch-grammar obstruction to masks
+alone: a full-lap mask grammar needs at least ceil(p/(2n-5))-1 binary
+concatenations. Time-major bit serialization still needs p/poly(n)
+size. Do not pursue an ordinary full-mask grammar as a way to change
+the asymptotic classification of traversal. Conditional/arithmetic
+generators, separate per-cell representations, and scalar counting
+remain open. Knowing how to recover a state from observations does not
+compute its future clock. The driven positive-boundary normalization
+also agrees with I until the first terminal event, so literal
+normalization does not remove the long-wait bottleneck.
+
 The [scalar congruence theorem](scalar-clock-congruence.md) now gives a
 direct erodible-domain obstruction for scalar clocks. At each n>=7,
 same-parity section inputs with chi=eta=0 have opposite clock parities.

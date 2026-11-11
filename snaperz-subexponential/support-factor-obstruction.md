@@ -31,6 +31,12 @@ approximate models, histories, occupancy-dependent encodings, or a model
 required to work only on the canonical cycle. The proof uses several
 erodible cycles and does not show that all witnesses are canonical.
 
+The later [support-history theorem](support-history.md) gives a concrete
+escape: O(n) consecutive masks recover the full state in polynomial work.
+It also rules out an asymptotic improvement from compiling the complete
+mask trajectory into an ordinary grammar. This does not exclude a
+different arithmetic long-time rule on the recovered state.
+
 ## 1. Every support has an erodible completion with a controlled step
 
 Take any nonempty binary mask s with s_1=1. If s is all ones, set

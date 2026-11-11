@@ -1,0 +1,1130 @@
+{
+  "scope": "exact support observability and ordinary grammar size; no general counting-time lower bound",
+  "finite_optimality": {
+    "widths": [
+      {
+        "width": 1,
+        "states": 1,
+        "uniform_proved_frames": 1,
+        "finite_optimal_frames": 1,
+        "classes_at_each_frame_count": [
+          1
+        ]
+      },
+      {
+        "width": 2,
+        "states": 2,
+        "uniform_proved_frames": 1,
+        "finite_optimal_frames": 1,
+        "classes_at_each_frame_count": [
+          2
+        ]
+      },
+      {
+        "width": 3,
+        "states": 5,
+        "uniform_proved_frames": 2,
+        "finite_optimal_frames": 2,
+        "classes_at_each_frame_count": [
+          4,
+          5
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "common_frames": 1,
+        "first_different_masks": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 4,
+        "states": 14,
+        "uniform_proved_frames": 4,
+        "finite_optimal_frames": 3,
+        "classes_at_each_frame_count": [
+          8,
+          12,
+          14
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            1,
+            0
+          ]
+        ],
+        "common_frames": 2,
+        "first_different_masks": [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 5,
+        "states": 42,
+        "uniform_proved_frames": 6,
+        "finite_optimal_frames": 5,
+        "classes_at_each_frame_count": [
+          16,
+          29,
+          37,
+          41,
+          42
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            1,
+            0
+          ]
+        ],
+        "common_frames": 4,
+        "first_different_masks": [
+          [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 6,
+        "states": 132,
+        "uniform_proved_frames": 8,
+        "finite_optimal_frames": 6,
+        "classes_at_each_frame_count": [
+          32,
+          70,
+          98,
+          119,
+          130,
+          132
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "common_frames": 5,
+        "first_different_masks": [
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 7,
+        "states": 429,
+        "uniform_proved_frames": 10,
+        "finite_optimal_frames": 8,
+        "classes_at_each_frame_count": [
+          64,
+          169,
+          259,
+          341,
+          396,
+          422,
+          428,
+          429
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "common_frames": 7,
+        "first_different_masks": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 8,
+        "states": 1430,
+        "uniform_proved_frames": 12,
+        "finite_optimal_frames": 10,
+        "classes_at_each_frame_count": [
+          128,
+          408,
+          685,
+          977,
+          1199,
+          1336,
+          1398,
+          1422,
+          1429,
+          1430
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "common_frames": 9,
+        "first_different_masks": [
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 9,
+        "states": 4862,
+        "uniform_proved_frames": 14,
+        "finite_optimal_frames": 12,
+        "classes_at_each_frame_count": [
+          256,
+          985,
+          1812,
+          2800,
+          3634,
+          4229,
+          4564,
+          4741,
+          4824,
+          4853,
+          4861,
+          4862
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "common_frames": 11,
+        "first_different_masks": [
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 10,
+        "states": 16796,
+        "uniform_proved_frames": 16,
+        "finite_optimal_frames": 14,
+        "classes_at_each_frame_count": [
+          512,
+          2378,
+          4794,
+          8026,
+          11021,
+          13400,
+          14929,
+          15863,
+          16380,
+          16638,
+          16748,
+          16787,
+          16795,
+          16796
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "common_frames": 13,
+        "first_different_masks": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 11,
+        "states": 58786,
+        "uniform_proved_frames": 18,
+        "finite_optimal_frames": 16,
+        "classes_at_each_frame_count": [
+          1024,
+          5741,
+          12685,
+          23012,
+          33417,
+          42481,
+          48909,
+          53230,
+          55866,
+          57396,
+          58199,
+          58580,
+          58730,
+          58775,
+          58785,
+          58786
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "common_frames": 15,
+        "first_different_masks": [
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "width": 12,
+        "states": 208012,
+        "uniform_proved_frames": 20,
+        "finite_optimal_frames": 18,
+        "classes_at_each_frame_count": [
+          2048,
+          13860,
+          33569,
+          66001,
+          101347,
+          134675,
+          160392,
+          179051,
+          191271,
+          198955,
+          203479,
+          205974,
+          207204,
+          207745,
+          207942,
+          208001,
+          208011,
+          208012
+        ],
+        "maximal_ambiguous_pair": [
+          [
+            1,
+            3,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "common_frames": 17,
+        "first_different_masks": [
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "work": {
+      "catalogue_inverse_sweeps": 290511,
+      "catalogue_inverse_gates": 3079518,
+      "catalogue_states": 290511,
+      "support_cells_read": 3371739,
+      "alias_scan_entries": 559198,
+      "refinement_keys": 4706558,
+      "inverse_sweeps": 168,
+      "inverse_gates": 1392,
+      "constraint_cells": 1710,
+      "affine_cells": 1560,
+      "prefix_interval_steps": 150,
+      "backtrack_steps": 150
+    },
+    "scope": "optimality only at audited widths; all-width bound has a separate proof"
+  },
+  "reconstruction": {
+    "widths": [
+      {
+        "width": 1,
+        "states_recovered": 1,
+        "frames": 1
+      },
+      {
+        "width": 2,
+        "states_recovered": 2,
+        "frames": 1
+      },
+      {
+        "width": 3,
+        "states_recovered": 5,
+        "frames": 2
+      },
+      {
+        "width": 4,
+        "states_recovered": 14,
+        "frames": 4
+      },
+      {
+        "width": 5,
+        "states_recovered": 42,
+        "frames": 6
+      },
+      {
+        "width": 6,
+        "states_recovered": 132,
+        "frames": 8
+      },
+      {
+        "width": 7,
+        "states_recovered": 429,
+        "frames": 10
+      },
+      {
+        "width": 8,
+        "states_recovered": 1430,
+        "frames": 12
+      },
+      {
+        "width": 9,
+        "states_recovered": 4862,
+        "frames": 14
+      },
+      {
+        "width": 10,
+        "states_recovered": 16796,
+        "frames": 16
+      }
+    ],
+    "literal_observation_work": {
+      "support_cells_read": 3475137,
+      "inverse_sweeps": 335918,
+      "inverse_gates": 2911980
+    },
+    "decoder_work": {
+      "constraint_cells": 3475137,
+      "prefix_interval_steps": 227239,
+      "backtrack_steps": 227239,
+      "affine_cells": 3247898
+    },
+    "decoder_physical_sweeps": 0
+  },
+  "actual_long_wait_states": {
+    "source": "scalar-fibre-audit.json",
+    "source_sha256": "c4f48b2c36eb2f308049148ffcbea548357f4d5204149fbc9a7b9c841f6816fc",
+    "jobs": [
+      {
+        "width": 50,
+        "remaining_reference_clock": 293547,
+        "source_state_sha256": "2b34b0603fb1398916d34d8347891d433ff77075af85f9676d9bb278517086ed",
+        "uniform_frames": 96,
+        "minimum_unique_frames_for_this_state": 9,
+        "ambiguity_domain": "all Catalan states, without an erodibility promise",
+        "previous_history_ambiguity_witnesses": [
+          [
+            2,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            4,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            0,
+            3,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "all_observed_terminal_bits_zero": true,
+        "label_status": "long clock reused from verified source; no long wait replayed"
+      },
+      {
+        "width": 50,
+        "remaining_reference_clock": 1393,
+        "source_state_sha256": "c3831a6011dfbe33f7645863b80736d726bf52c1afedfd2c2240dde4647afe8d",
+        "uniform_frames": 96,
+        "minimum_unique_frames_for_this_state": 17,
+        "ambiguity_domain": "all Catalan states, without an erodibility promise",
+        "previous_history_ambiguity_witnesses": [
+          [
+            6,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "all_observed_terminal_bits_zero": true,
+        "label_status": "long clock reused from verified source; no long wait replayed"
+      },
+      {
+        "width": 50,
+        "remaining_reference_clock": 1393,
+        "source_state_sha256": "9460d5912e872e65401ce237be1af5d6005d099ff5a2350bf587263186a961a3",
+        "uniform_frames": 96,
+        "minimum_unique_frames_for_this_state": 17,
+        "ambiguity_domain": "all Catalan states, without an erodibility promise",
+        "previous_history_ambiguity_witnesses": [
+          [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            1,
+            3,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            1,
+            3,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "all_observed_terminal_bits_zero": true,
+        "label_status": "long clock reused from verified source; no long wait replayed"
+      }
+    ],
+    "literal_observation_work": {
+      "inverse_sweeps": 359,
+      "inverse_gates": 17591,
+      "support_cells_read": 18400
+    },
+    "adaptive_decoder_work": {
+      "constraint_cells": 17550,
+      "prefix_interval_steps": 2150,
+      "backtrack_steps": 4150,
+      "affine_cells": 15400
+    }
+  },
+  "canonical_grammar_bounds": {
+    "source": "inverse-silence-counting.json",
+    "source_sha256": "bd00c484254d01bee1b72ae110b37ea9a0aa5a166774f674664f238af606a314",
+    "bounds": [
+      {
+        "width": 16,
+        "reference_period": 466,
+        "separating_frames": 28,
+        "mask_concatenation_rules_at_least": 17,
+        "time_major_bit_rules_at_least": 1
+      },
+      {
+        "width": 20,
+        "reference_period": 470,
+        "separating_frames": 36,
+        "mask_concatenation_rules_at_least": 13,
+        "time_major_bit_rules_at_least": 0
+      },
+      {
+        "width": 28,
+        "reference_period": 7520,
+        "separating_frames": 52,
+        "mask_concatenation_rules_at_least": 147,
+        "time_major_bit_rules_at_least": 5
+      },
+      {
+        "width": 35,
+        "reference_period": 201661,
+        "separating_frames": 66,
+        "mask_concatenation_rules_at_least": 3102,
+        "time_major_bit_rules_at_least": 87
+      },
+      {
+        "width": 40,
+        "reference_period": 21606,
+        "separating_frames": 76,
+        "mask_concatenation_rules_at_least": 288,
+        "time_major_bit_rules_at_least": 7
+      },
+      {
+        "width": 50,
+        "reference_period": 439822,
+        "separating_frames": 96,
+        "mask_concatenation_rules_at_least": 4629,
+        "time_major_bit_rules_at_least": 91
+      }
+    ],
+    "label_status": "verified periods reused; lower bounds follow from the uniform theorem",
+    "new_physical_sweeps": 0
+  },
+  "limitations": [
+    "scalar terminal histories and separate per-cell grammars are not covered",
+    "conditional/arithmetic generators may escape the ordinary grammar bound",
+    "no exponential canonical-period growth or fast long-time update is proved"
+  ]
+}
