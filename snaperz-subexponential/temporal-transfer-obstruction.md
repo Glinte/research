@@ -90,8 +90,10 @@ series
 
 In an ordinary duration-labelled path model, an edge with duration ell
 and scalar weight c contributes c z^ell. Zero-duration edges are allowed
-under the invertibility assumption. Matrix inversion sums all walks
-algebraically; positivity is not required.
+under the invertibility assumption. For positive durations the inverse
+is the usual formal walk sum. Zero-duration feedback is interpreted by
+its algebraic inverse, without claiming convergence of an infinite sum
+of zero-duration walks. Positivity is not required.
 
 By the adjugate formula, F=N/D with
 
@@ -184,3 +186,32 @@ or construct long weighted returns without expanding them into bounded
 duration states. No such canonical composition has been established in
 this continuation. The active goal is not marked complete by this
 representation bound.
+
+## 6. Finite audits and reproducibility
+
+The [audit](temporal_transfer_audit.py) uses exact integer arithmetic and
+finite-field elimination, with [saved records](results/temporal-transfer-obstruction.json).
+It checks:
+
+- 128 prescribed first-return gaps with arbitrary later coefficients,
+  over fields of characteristics 2, 3, 5, and 101. Both shifted and
+  primitive-first-return Hankel ranks attain the proved lower bounds.
+- Literal canonical trajectories at every width 1 through 14, including
+  a second physical lap, followed by both rank checks over all four fields.
+- 960 signed polynomial-duration transfer instances, over the integers
+  and three finite fields. Every observed first positive coefficient obeys
+  its dimension/degree bound. No-support records are bounded observations,
+  not claims based on an unbounded search.
+- The one-state delay-257 escape: its temporal Hankel rank is 257 despite
+  having one graph vertex. This validates the need to charge duration.
+- The partial two-column relation's spurious return at width 6 and time 8;
+  the literal canonical period is 14.
+
+Seven unit tests cover characteristic dividing the period, arbitrary
+post-return coefficients, signed cancellation, sharp duration bounds,
+large-delay escape, vanishing acceptance modulo a prime, and invalid
+audit inputs. The all-field and all-width claims follow from the proofs,
+not from these finite checks.
+
+    python3 -m unittest -q test_temporal_transfer
+    python3 temporal_transfer_audit.py > results/temporal-transfer-obstruction.json

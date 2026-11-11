@@ -1,5 +1,13 @@
 # Root-marked arithmetic temporal relations
 
+**Follow-up:** the [temporal-transfer obstruction](temporal-transfer-obstruction.md)
+shows that enforcing the complete canonical first-return condition in a
+uniform explicit linear transfer requires unit-time dimension at least p_L,
+or dimension times maximum polynomial duration degree at least p_L. This
+allows signed and finite-field cancellation and needs no state decoder.
+The partial relation below remains useful, but completing it while retaining
+a small bounded-duration matrix is no longer a surviving acceleration route.
+
 ## Outcome
 
 There is a compact arithmetic representation of exponentially many candidate

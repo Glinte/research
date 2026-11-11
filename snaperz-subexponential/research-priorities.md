@@ -13,7 +13,42 @@ no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
-## Latest: a bound for branch-changing sparse rational trajectory formulas
+## Latest: exact temporal transfers cannot remain small
+
+The [temporal-transfer theorem](temporal-transfer-obstruction.md) closes
+another specific continuation: completing the compact two-column history
+relation as a small time-homogeneous linear transfer. If its output is zero
+at every positive nonreturn before p_L and nonzero at p_L, a unit-duration
+transfer has dimension at least p_L. A polynomial duration matrix of
+dimension d and maximum entry degree W must satisfy dW>=p_L.
+
+The proof uses an antitriangular Hankel minor. It permits nondeterministic
+paths, signed weights, finite fields, arbitrary coefficients after the
+first return, and no physical-state decoder. Thus signed cancellation is
+not a cheap way to remove all spurious histories from the current partial
+relation. This goes beyond the earlier deterministic unique-marker bound
+and is independent of the sparse-coordinate-formula theorem.
+
+The modular/reset review did not produce a new admissible arithmetic
+transaction. The old isolated modular face remains outside the canonical
+Catalan domain. The concrete new result is the aggregate-transfer bound,
+not an implemented modular counter or a proof against all modular methods.
+
+Next work must use a mechanism outside both representation classes:
+nonlinear modular/reset computation, a genuinely succinct transfer with a
+proved evaluator, or recursively constructed long-duration summaries.
+A single z^p self-loop is a one-state representation of the root series,
+so binary-encoded long durations can escape the transfer bound; constructing
+that duration from L without first counting the orbit remains the task.
+Likewise, a final nonlinear test of a linear output is not covered.
+
+The theorem does not prove exponential canonical period growth. It proves
+that explicit bounded-duration transfers cannot turn a nonsubexponential
+canonical orbit into a subexponential construction. The active goal remains
+open. Seven focused tests and the exact audit pass, including 960 signed
+duration transfers and all-field rank witnesses on small canonical laps.
+
+## Previous: a bound for branch-changing sparse rational trajectory formulas
 
 The [new theorem](sparse-trajectory-obstruction.md) rules out compressing
 an orbit into a small explicit collection of sparse rational formulas

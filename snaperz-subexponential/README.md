@@ -3,7 +3,15 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
-The latest [representation theorem](sparse-trajectory-obstruction.md) covers
+The latest [temporal-transfer theorem](temporal-transfer-obstruction.md)
+shows that an exact linear root-return transfer needs dimension at least
+p_L, even with nondeterministic paths, signed weights, and finite-field
+cancellation. Polynomial duration labels give the bound dW>=p_L. This
+rules out cheaply completing the small candidate-history matrix within
+that model; binary-encoded long durations and nonlinear methods remain
+outside its scope. No general counting lower bound follows.
+
+The preceding [representation theorem](sparse-trajectory-obstruction.md) covers
 branch-changing sparse rational formulas for orbit coordinates. Any explicit
 chart cover of the canonical lap requires support charge at least p_L/(L+1),
 even with enormous binary-encoded exponents and free discovery. Such charts
