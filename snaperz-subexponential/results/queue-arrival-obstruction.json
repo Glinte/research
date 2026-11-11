@@ -1,0 +1,6646 @@
+{
+  "status": "verified",
+  "queue_tick_cap_per_run": 2000000,
+  "finite_horizon_witness": [
+    {
+      "status": "complete",
+      "elapsed_ticks": 1,
+      "departures": [
+        1
+      ],
+      "departure_count": 1,
+      "remaining_state": [],
+      "work": {
+        "sweep_ticks": 1,
+        "local_gates": 0,
+        "cycle_states_retained": 0
+      }
+    },
+    {
+      "status": "work_limit",
+      "elapsed_ticks": 1,
+      "departures": [],
+      "departure_count": 0,
+      "remaining_state": [
+        2,
+        0
+      ],
+      "work": {
+        "sweep_ticks": 1,
+        "local_gates": 1,
+        "cycle_states_retained": 0
+      }
+    }
+  ],
+  "eventual_count_witness": [
+    {
+      "status": "complete",
+      "elapsed_ticks": 4,
+      "departures": [
+        1,
+        3,
+        4
+      ],
+      "departure_count": 3,
+      "remaining_state": [],
+      "work": {
+        "sweep_ticks": 4,
+        "local_gates": 4,
+        "cycle_states_retained": 0
+      }
+    },
+    {
+      "status": "silent_cycle",
+      "elapsed_ticks": 4,
+      "departures": [],
+      "departure_count": 0,
+      "remaining_state": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "work": {
+        "sweep_ticks": 4,
+        "local_gates": 12,
+        "cycle_states_retained": 3
+      },
+      "cycle_length": 3
+    }
+  ],
+  "whole_core_certificates": [
+    {
+      "root_width": 3,
+      "balanced_prefix_lengths": [
+        1,
+        4
+      ],
+      "chi": 1,
+      "certified_core_width": 4,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 4
+    },
+    {
+      "root_width": 4,
+      "balanced_prefix_lengths": [
+        1,
+        5
+      ],
+      "chi": 1,
+      "certified_core_width": 5,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 5
+    },
+    {
+      "root_width": 5,
+      "balanced_prefix_lengths": [
+        1,
+        6
+      ],
+      "chi": 1,
+      "certified_core_width": 6,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 6
+    },
+    {
+      "root_width": 6,
+      "balanced_prefix_lengths": [
+        1,
+        7
+      ],
+      "chi": 1,
+      "certified_core_width": 7,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 7
+    },
+    {
+      "root_width": 7,
+      "balanced_prefix_lengths": [
+        1,
+        8
+      ],
+      "chi": 1,
+      "certified_core_width": 8,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 8
+    },
+    {
+      "root_width": 8,
+      "balanced_prefix_lengths": [
+        1,
+        9
+      ],
+      "chi": 1,
+      "certified_core_width": 9,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 9
+    },
+    {
+      "root_width": 9,
+      "balanced_prefix_lengths": [
+        1,
+        10
+      ],
+      "chi": 1,
+      "certified_core_width": 10,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 10
+    },
+    {
+      "root_width": 10,
+      "balanced_prefix_lengths": [
+        1,
+        11
+      ],
+      "chi": 1,
+      "certified_core_width": 11,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 11
+    },
+    {
+      "root_width": 11,
+      "balanced_prefix_lengths": [
+        1,
+        12
+      ],
+      "chi": 1,
+      "certified_core_width": 12,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 12
+    },
+    {
+      "root_width": 12,
+      "balanced_prefix_lengths": [
+        1,
+        13
+      ],
+      "chi": 1,
+      "certified_core_width": 13,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 13
+    },
+    {
+      "root_width": 13,
+      "balanced_prefix_lengths": [
+        1,
+        14
+      ],
+      "chi": 1,
+      "certified_core_width": 14,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 14
+    },
+    {
+      "root_width": 14,
+      "balanced_prefix_lengths": [
+        1,
+        15
+      ],
+      "chi": 1,
+      "certified_core_width": 15,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 15
+    },
+    {
+      "root_width": 15,
+      "balanced_prefix_lengths": [
+        1,
+        16
+      ],
+      "chi": 1,
+      "certified_core_width": 16,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 16
+    },
+    {
+      "root_width": 16,
+      "balanced_prefix_lengths": [
+        1,
+        17
+      ],
+      "chi": 1,
+      "certified_core_width": 17,
+      "certified_eventual_departures": 0,
+      "independently_classified_core": 17
+    },
+    {
+      "root_width": 17,
+      "balanced_prefix_lengths": [
+        1,
+        18
+      ],
+      "chi": 1,
+      "certified_core_width": 18,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 18,
+      "balanced_prefix_lengths": [
+        1,
+        19
+      ],
+      "chi": 1,
+      "certified_core_width": 19,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 19,
+      "balanced_prefix_lengths": [
+        1,
+        20
+      ],
+      "chi": 1,
+      "certified_core_width": 20,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 20,
+      "balanced_prefix_lengths": [
+        1,
+        21
+      ],
+      "chi": 1,
+      "certified_core_width": 21,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 21,
+      "balanced_prefix_lengths": [
+        1,
+        22
+      ],
+      "chi": 1,
+      "certified_core_width": 22,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 22,
+      "balanced_prefix_lengths": [
+        1,
+        23
+      ],
+      "chi": 1,
+      "certified_core_width": 23,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 23,
+      "balanced_prefix_lengths": [
+        1,
+        24
+      ],
+      "chi": 1,
+      "certified_core_width": 24,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 24,
+      "balanced_prefix_lengths": [
+        1,
+        25
+      ],
+      "chi": 1,
+      "certified_core_width": 25,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 25,
+      "balanced_prefix_lengths": [
+        1,
+        26
+      ],
+      "chi": 1,
+      "certified_core_width": 26,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 26,
+      "balanced_prefix_lengths": [
+        1,
+        27
+      ],
+      "chi": 1,
+      "certified_core_width": 27,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 27,
+      "balanced_prefix_lengths": [
+        1,
+        28
+      ],
+      "chi": 1,
+      "certified_core_width": 28,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 28,
+      "balanced_prefix_lengths": [
+        1,
+        29
+      ],
+      "chi": 1,
+      "certified_core_width": 29,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 29,
+      "balanced_prefix_lengths": [
+        1,
+        30
+      ],
+      "chi": 1,
+      "certified_core_width": 30,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 30,
+      "balanced_prefix_lengths": [
+        1,
+        31
+      ],
+      "chi": 1,
+      "certified_core_width": 31,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 31,
+      "balanced_prefix_lengths": [
+        1,
+        32
+      ],
+      "chi": 1,
+      "certified_core_width": 32,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 32,
+      "balanced_prefix_lengths": [
+        1,
+        33
+      ],
+      "chi": 1,
+      "certified_core_width": 33,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 33,
+      "balanced_prefix_lengths": [
+        1,
+        34
+      ],
+      "chi": 1,
+      "certified_core_width": 34,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 34,
+      "balanced_prefix_lengths": [
+        1,
+        35
+      ],
+      "chi": 1,
+      "certified_core_width": 35,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 35,
+      "balanced_prefix_lengths": [
+        1,
+        36
+      ],
+      "chi": 1,
+      "certified_core_width": 36,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 36,
+      "balanced_prefix_lengths": [
+        1,
+        37
+      ],
+      "chi": 1,
+      "certified_core_width": 37,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 37,
+      "balanced_prefix_lengths": [
+        1,
+        38
+      ],
+      "chi": 1,
+      "certified_core_width": 38,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 38,
+      "balanced_prefix_lengths": [
+        1,
+        39
+      ],
+      "chi": 1,
+      "certified_core_width": 39,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 39,
+      "balanced_prefix_lengths": [
+        1,
+        40
+      ],
+      "chi": 1,
+      "certified_core_width": 40,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 40,
+      "balanced_prefix_lengths": [
+        1,
+        41
+      ],
+      "chi": 1,
+      "certified_core_width": 41,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 41,
+      "balanced_prefix_lengths": [
+        1,
+        42
+      ],
+      "chi": 1,
+      "certified_core_width": 42,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 42,
+      "balanced_prefix_lengths": [
+        1,
+        43
+      ],
+      "chi": 1,
+      "certified_core_width": 43,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 43,
+      "balanced_prefix_lengths": [
+        1,
+        44
+      ],
+      "chi": 1,
+      "certified_core_width": 44,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 44,
+      "balanced_prefix_lengths": [
+        1,
+        45
+      ],
+      "chi": 1,
+      "certified_core_width": 45,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 45,
+      "balanced_prefix_lengths": [
+        1,
+        46
+      ],
+      "chi": 1,
+      "certified_core_width": 46,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 46,
+      "balanced_prefix_lengths": [
+        1,
+        47
+      ],
+      "chi": 1,
+      "certified_core_width": 47,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 47,
+      "balanced_prefix_lengths": [
+        1,
+        48
+      ],
+      "chi": 1,
+      "certified_core_width": 48,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 48,
+      "balanced_prefix_lengths": [
+        1,
+        49
+      ],
+      "chi": 1,
+      "certified_core_width": 49,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 49,
+      "balanced_prefix_lengths": [
+        1,
+        50
+      ],
+      "chi": 1,
+      "certified_core_width": 50,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 50,
+      "balanced_prefix_lengths": [
+        1,
+        51
+      ],
+      "chi": 1,
+      "certified_core_width": 51,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 51,
+      "balanced_prefix_lengths": [
+        1,
+        52
+      ],
+      "chi": 1,
+      "certified_core_width": 52,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 52,
+      "balanced_prefix_lengths": [
+        1,
+        53
+      ],
+      "chi": 1,
+      "certified_core_width": 53,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 53,
+      "balanced_prefix_lengths": [
+        1,
+        54
+      ],
+      "chi": 1,
+      "certified_core_width": 54,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 54,
+      "balanced_prefix_lengths": [
+        1,
+        55
+      ],
+      "chi": 1,
+      "certified_core_width": 55,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 55,
+      "balanced_prefix_lengths": [
+        1,
+        56
+      ],
+      "chi": 1,
+      "certified_core_width": 56,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 56,
+      "balanced_prefix_lengths": [
+        1,
+        57
+      ],
+      "chi": 1,
+      "certified_core_width": 57,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 57,
+      "balanced_prefix_lengths": [
+        1,
+        58
+      ],
+      "chi": 1,
+      "certified_core_width": 58,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 58,
+      "balanced_prefix_lengths": [
+        1,
+        59
+      ],
+      "chi": 1,
+      "certified_core_width": 59,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 59,
+      "balanced_prefix_lengths": [
+        1,
+        60
+      ],
+      "chi": 1,
+      "certified_core_width": 60,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 60,
+      "balanced_prefix_lengths": [
+        1,
+        61
+      ],
+      "chi": 1,
+      "certified_core_width": 61,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 61,
+      "balanced_prefix_lengths": [
+        1,
+        62
+      ],
+      "chi": 1,
+      "certified_core_width": 62,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 62,
+      "balanced_prefix_lengths": [
+        1,
+        63
+      ],
+      "chi": 1,
+      "certified_core_width": 63,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 63,
+      "balanced_prefix_lengths": [
+        1,
+        64
+      ],
+      "chi": 1,
+      "certified_core_width": 64,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 64,
+      "balanced_prefix_lengths": [
+        1,
+        65
+      ],
+      "chi": 1,
+      "certified_core_width": 65,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 65,
+      "balanced_prefix_lengths": [
+        1,
+        66
+      ],
+      "chi": 1,
+      "certified_core_width": 66,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 66,
+      "balanced_prefix_lengths": [
+        1,
+        67
+      ],
+      "chi": 1,
+      "certified_core_width": 67,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 67,
+      "balanced_prefix_lengths": [
+        1,
+        68
+      ],
+      "chi": 1,
+      "certified_core_width": 68,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 68,
+      "balanced_prefix_lengths": [
+        1,
+        69
+      ],
+      "chi": 1,
+      "certified_core_width": 69,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 69,
+      "balanced_prefix_lengths": [
+        1,
+        70
+      ],
+      "chi": 1,
+      "certified_core_width": 70,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 70,
+      "balanced_prefix_lengths": [
+        1,
+        71
+      ],
+      "chi": 1,
+      "certified_core_width": 71,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 71,
+      "balanced_prefix_lengths": [
+        1,
+        72
+      ],
+      "chi": 1,
+      "certified_core_width": 72,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 72,
+      "balanced_prefix_lengths": [
+        1,
+        73
+      ],
+      "chi": 1,
+      "certified_core_width": 73,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 73,
+      "balanced_prefix_lengths": [
+        1,
+        74
+      ],
+      "chi": 1,
+      "certified_core_width": 74,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 74,
+      "balanced_prefix_lengths": [
+        1,
+        75
+      ],
+      "chi": 1,
+      "certified_core_width": 75,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 75,
+      "balanced_prefix_lengths": [
+        1,
+        76
+      ],
+      "chi": 1,
+      "certified_core_width": 76,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 76,
+      "balanced_prefix_lengths": [
+        1,
+        77
+      ],
+      "chi": 1,
+      "certified_core_width": 77,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 77,
+      "balanced_prefix_lengths": [
+        1,
+        78
+      ],
+      "chi": 1,
+      "certified_core_width": 78,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 78,
+      "balanced_prefix_lengths": [
+        1,
+        79
+      ],
+      "chi": 1,
+      "certified_core_width": 79,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 79,
+      "balanced_prefix_lengths": [
+        1,
+        80
+      ],
+      "chi": 1,
+      "certified_core_width": 80,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 80,
+      "balanced_prefix_lengths": [
+        1,
+        81
+      ],
+      "chi": 1,
+      "certified_core_width": 81,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 81,
+      "balanced_prefix_lengths": [
+        1,
+        82
+      ],
+      "chi": 1,
+      "certified_core_width": 82,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 82,
+      "balanced_prefix_lengths": [
+        1,
+        83
+      ],
+      "chi": 1,
+      "certified_core_width": 83,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 83,
+      "balanced_prefix_lengths": [
+        1,
+        84
+      ],
+      "chi": 1,
+      "certified_core_width": 84,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 84,
+      "balanced_prefix_lengths": [
+        1,
+        85
+      ],
+      "chi": 1,
+      "certified_core_width": 85,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 85,
+      "balanced_prefix_lengths": [
+        1,
+        86
+      ],
+      "chi": 1,
+      "certified_core_width": 86,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 86,
+      "balanced_prefix_lengths": [
+        1,
+        87
+      ],
+      "chi": 1,
+      "certified_core_width": 87,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 87,
+      "balanced_prefix_lengths": [
+        1,
+        88
+      ],
+      "chi": 1,
+      "certified_core_width": 88,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 88,
+      "balanced_prefix_lengths": [
+        1,
+        89
+      ],
+      "chi": 1,
+      "certified_core_width": 89,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 89,
+      "balanced_prefix_lengths": [
+        1,
+        90
+      ],
+      "chi": 1,
+      "certified_core_width": 90,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 90,
+      "balanced_prefix_lengths": [
+        1,
+        91
+      ],
+      "chi": 1,
+      "certified_core_width": 91,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 91,
+      "balanced_prefix_lengths": [
+        1,
+        92
+      ],
+      "chi": 1,
+      "certified_core_width": 92,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 92,
+      "balanced_prefix_lengths": [
+        1,
+        93
+      ],
+      "chi": 1,
+      "certified_core_width": 93,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 93,
+      "balanced_prefix_lengths": [
+        1,
+        94
+      ],
+      "chi": 1,
+      "certified_core_width": 94,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 94,
+      "balanced_prefix_lengths": [
+        1,
+        95
+      ],
+      "chi": 1,
+      "certified_core_width": 95,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 95,
+      "balanced_prefix_lengths": [
+        1,
+        96
+      ],
+      "chi": 1,
+      "certified_core_width": 96,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 96,
+      "balanced_prefix_lengths": [
+        1,
+        97
+      ],
+      "chi": 1,
+      "certified_core_width": 97,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 97,
+      "balanced_prefix_lengths": [
+        1,
+        98
+      ],
+      "chi": 1,
+      "certified_core_width": 98,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 98,
+      "balanced_prefix_lengths": [
+        1,
+        99
+      ],
+      "chi": 1,
+      "certified_core_width": 99,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 99,
+      "balanced_prefix_lengths": [
+        1,
+        100
+      ],
+      "chi": 1,
+      "certified_core_width": 100,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 100,
+      "balanced_prefix_lengths": [
+        1,
+        101
+      ],
+      "chi": 1,
+      "certified_core_width": 101,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 101,
+      "balanced_prefix_lengths": [
+        1,
+        102
+      ],
+      "chi": 1,
+      "certified_core_width": 102,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 102,
+      "balanced_prefix_lengths": [
+        1,
+        103
+      ],
+      "chi": 1,
+      "certified_core_width": 103,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 103,
+      "balanced_prefix_lengths": [
+        1,
+        104
+      ],
+      "chi": 1,
+      "certified_core_width": 104,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 104,
+      "balanced_prefix_lengths": [
+        1,
+        105
+      ],
+      "chi": 1,
+      "certified_core_width": 105,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 105,
+      "balanced_prefix_lengths": [
+        1,
+        106
+      ],
+      "chi": 1,
+      "certified_core_width": 106,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 106,
+      "balanced_prefix_lengths": [
+        1,
+        107
+      ],
+      "chi": 1,
+      "certified_core_width": 107,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 107,
+      "balanced_prefix_lengths": [
+        1,
+        108
+      ],
+      "chi": 1,
+      "certified_core_width": 108,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 108,
+      "balanced_prefix_lengths": [
+        1,
+        109
+      ],
+      "chi": 1,
+      "certified_core_width": 109,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 109,
+      "balanced_prefix_lengths": [
+        1,
+        110
+      ],
+      "chi": 1,
+      "certified_core_width": 110,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 110,
+      "balanced_prefix_lengths": [
+        1,
+        111
+      ],
+      "chi": 1,
+      "certified_core_width": 111,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 111,
+      "balanced_prefix_lengths": [
+        1,
+        112
+      ],
+      "chi": 1,
+      "certified_core_width": 112,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 112,
+      "balanced_prefix_lengths": [
+        1,
+        113
+      ],
+      "chi": 1,
+      "certified_core_width": 113,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 113,
+      "balanced_prefix_lengths": [
+        1,
+        114
+      ],
+      "chi": 1,
+      "certified_core_width": 114,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 114,
+      "balanced_prefix_lengths": [
+        1,
+        115
+      ],
+      "chi": 1,
+      "certified_core_width": 115,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 115,
+      "balanced_prefix_lengths": [
+        1,
+        116
+      ],
+      "chi": 1,
+      "certified_core_width": 116,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 116,
+      "balanced_prefix_lengths": [
+        1,
+        117
+      ],
+      "chi": 1,
+      "certified_core_width": 117,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 117,
+      "balanced_prefix_lengths": [
+        1,
+        118
+      ],
+      "chi": 1,
+      "certified_core_width": 118,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 118,
+      "balanced_prefix_lengths": [
+        1,
+        119
+      ],
+      "chi": 1,
+      "certified_core_width": 119,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 119,
+      "balanced_prefix_lengths": [
+        1,
+        120
+      ],
+      "chi": 1,
+      "certified_core_width": 120,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 120,
+      "balanced_prefix_lengths": [
+        1,
+        121
+      ],
+      "chi": 1,
+      "certified_core_width": 121,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 121,
+      "balanced_prefix_lengths": [
+        1,
+        122
+      ],
+      "chi": 1,
+      "certified_core_width": 122,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 122,
+      "balanced_prefix_lengths": [
+        1,
+        123
+      ],
+      "chi": 1,
+      "certified_core_width": 123,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 123,
+      "balanced_prefix_lengths": [
+        1,
+        124
+      ],
+      "chi": 1,
+      "certified_core_width": 124,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 124,
+      "balanced_prefix_lengths": [
+        1,
+        125
+      ],
+      "chi": 1,
+      "certified_core_width": 125,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 125,
+      "balanced_prefix_lengths": [
+        1,
+        126
+      ],
+      "chi": 1,
+      "certified_core_width": 126,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 126,
+      "balanced_prefix_lengths": [
+        1,
+        127
+      ],
+      "chi": 1,
+      "certified_core_width": 127,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 127,
+      "balanced_prefix_lengths": [
+        1,
+        128
+      ],
+      "chi": 1,
+      "certified_core_width": 128,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 128,
+      "balanced_prefix_lengths": [
+        1,
+        129
+      ],
+      "chi": 1,
+      "certified_core_width": 129,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 129,
+      "balanced_prefix_lengths": [
+        1,
+        130
+      ],
+      "chi": 1,
+      "certified_core_width": 130,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 130,
+      "balanced_prefix_lengths": [
+        1,
+        131
+      ],
+      "chi": 1,
+      "certified_core_width": 131,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 131,
+      "balanced_prefix_lengths": [
+        1,
+        132
+      ],
+      "chi": 1,
+      "certified_core_width": 132,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 132,
+      "balanced_prefix_lengths": [
+        1,
+        133
+      ],
+      "chi": 1,
+      "certified_core_width": 133,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 133,
+      "balanced_prefix_lengths": [
+        1,
+        134
+      ],
+      "chi": 1,
+      "certified_core_width": 134,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 134,
+      "balanced_prefix_lengths": [
+        1,
+        135
+      ],
+      "chi": 1,
+      "certified_core_width": 135,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 135,
+      "balanced_prefix_lengths": [
+        1,
+        136
+      ],
+      "chi": 1,
+      "certified_core_width": 136,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 136,
+      "balanced_prefix_lengths": [
+        1,
+        137
+      ],
+      "chi": 1,
+      "certified_core_width": 137,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 137,
+      "balanced_prefix_lengths": [
+        1,
+        138
+      ],
+      "chi": 1,
+      "certified_core_width": 138,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 138,
+      "balanced_prefix_lengths": [
+        1,
+        139
+      ],
+      "chi": 1,
+      "certified_core_width": 139,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 139,
+      "balanced_prefix_lengths": [
+        1,
+        140
+      ],
+      "chi": 1,
+      "certified_core_width": 140,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 140,
+      "balanced_prefix_lengths": [
+        1,
+        141
+      ],
+      "chi": 1,
+      "certified_core_width": 141,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 141,
+      "balanced_prefix_lengths": [
+        1,
+        142
+      ],
+      "chi": 1,
+      "certified_core_width": 142,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 142,
+      "balanced_prefix_lengths": [
+        1,
+        143
+      ],
+      "chi": 1,
+      "certified_core_width": 143,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 143,
+      "balanced_prefix_lengths": [
+        1,
+        144
+      ],
+      "chi": 1,
+      "certified_core_width": 144,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 144,
+      "balanced_prefix_lengths": [
+        1,
+        145
+      ],
+      "chi": 1,
+      "certified_core_width": 145,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 145,
+      "balanced_prefix_lengths": [
+        1,
+        146
+      ],
+      "chi": 1,
+      "certified_core_width": 146,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 146,
+      "balanced_prefix_lengths": [
+        1,
+        147
+      ],
+      "chi": 1,
+      "certified_core_width": 147,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 147,
+      "balanced_prefix_lengths": [
+        1,
+        148
+      ],
+      "chi": 1,
+      "certified_core_width": 148,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 148,
+      "balanced_prefix_lengths": [
+        1,
+        149
+      ],
+      "chi": 1,
+      "certified_core_width": 149,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 149,
+      "balanced_prefix_lengths": [
+        1,
+        150
+      ],
+      "chi": 1,
+      "certified_core_width": 150,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 150,
+      "balanced_prefix_lengths": [
+        1,
+        151
+      ],
+      "chi": 1,
+      "certified_core_width": 151,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 151,
+      "balanced_prefix_lengths": [
+        1,
+        152
+      ],
+      "chi": 1,
+      "certified_core_width": 152,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 152,
+      "balanced_prefix_lengths": [
+        1,
+        153
+      ],
+      "chi": 1,
+      "certified_core_width": 153,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 153,
+      "balanced_prefix_lengths": [
+        1,
+        154
+      ],
+      "chi": 1,
+      "certified_core_width": 154,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 154,
+      "balanced_prefix_lengths": [
+        1,
+        155
+      ],
+      "chi": 1,
+      "certified_core_width": 155,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 155,
+      "balanced_prefix_lengths": [
+        1,
+        156
+      ],
+      "chi": 1,
+      "certified_core_width": 156,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 156,
+      "balanced_prefix_lengths": [
+        1,
+        157
+      ],
+      "chi": 1,
+      "certified_core_width": 157,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 157,
+      "balanced_prefix_lengths": [
+        1,
+        158
+      ],
+      "chi": 1,
+      "certified_core_width": 158,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 158,
+      "balanced_prefix_lengths": [
+        1,
+        159
+      ],
+      "chi": 1,
+      "certified_core_width": 159,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 159,
+      "balanced_prefix_lengths": [
+        1,
+        160
+      ],
+      "chi": 1,
+      "certified_core_width": 160,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 160,
+      "balanced_prefix_lengths": [
+        1,
+        161
+      ],
+      "chi": 1,
+      "certified_core_width": 161,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 161,
+      "balanced_prefix_lengths": [
+        1,
+        162
+      ],
+      "chi": 1,
+      "certified_core_width": 162,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 162,
+      "balanced_prefix_lengths": [
+        1,
+        163
+      ],
+      "chi": 1,
+      "certified_core_width": 163,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 163,
+      "balanced_prefix_lengths": [
+        1,
+        164
+      ],
+      "chi": 1,
+      "certified_core_width": 164,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 164,
+      "balanced_prefix_lengths": [
+        1,
+        165
+      ],
+      "chi": 1,
+      "certified_core_width": 165,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 165,
+      "balanced_prefix_lengths": [
+        1,
+        166
+      ],
+      "chi": 1,
+      "certified_core_width": 166,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 166,
+      "balanced_prefix_lengths": [
+        1,
+        167
+      ],
+      "chi": 1,
+      "certified_core_width": 167,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 167,
+      "balanced_prefix_lengths": [
+        1,
+        168
+      ],
+      "chi": 1,
+      "certified_core_width": 168,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 168,
+      "balanced_prefix_lengths": [
+        1,
+        169
+      ],
+      "chi": 1,
+      "certified_core_width": 169,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 169,
+      "balanced_prefix_lengths": [
+        1,
+        170
+      ],
+      "chi": 1,
+      "certified_core_width": 170,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 170,
+      "balanced_prefix_lengths": [
+        1,
+        171
+      ],
+      "chi": 1,
+      "certified_core_width": 171,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 171,
+      "balanced_prefix_lengths": [
+        1,
+        172
+      ],
+      "chi": 1,
+      "certified_core_width": 172,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 172,
+      "balanced_prefix_lengths": [
+        1,
+        173
+      ],
+      "chi": 1,
+      "certified_core_width": 173,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 173,
+      "balanced_prefix_lengths": [
+        1,
+        174
+      ],
+      "chi": 1,
+      "certified_core_width": 174,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 174,
+      "balanced_prefix_lengths": [
+        1,
+        175
+      ],
+      "chi": 1,
+      "certified_core_width": 175,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 175,
+      "balanced_prefix_lengths": [
+        1,
+        176
+      ],
+      "chi": 1,
+      "certified_core_width": 176,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 176,
+      "balanced_prefix_lengths": [
+        1,
+        177
+      ],
+      "chi": 1,
+      "certified_core_width": 177,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 177,
+      "balanced_prefix_lengths": [
+        1,
+        178
+      ],
+      "chi": 1,
+      "certified_core_width": 178,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 178,
+      "balanced_prefix_lengths": [
+        1,
+        179
+      ],
+      "chi": 1,
+      "certified_core_width": 179,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 179,
+      "balanced_prefix_lengths": [
+        1,
+        180
+      ],
+      "chi": 1,
+      "certified_core_width": 180,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 180,
+      "balanced_prefix_lengths": [
+        1,
+        181
+      ],
+      "chi": 1,
+      "certified_core_width": 181,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 181,
+      "balanced_prefix_lengths": [
+        1,
+        182
+      ],
+      "chi": 1,
+      "certified_core_width": 182,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 182,
+      "balanced_prefix_lengths": [
+        1,
+        183
+      ],
+      "chi": 1,
+      "certified_core_width": 183,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 183,
+      "balanced_prefix_lengths": [
+        1,
+        184
+      ],
+      "chi": 1,
+      "certified_core_width": 184,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 184,
+      "balanced_prefix_lengths": [
+        1,
+        185
+      ],
+      "chi": 1,
+      "certified_core_width": 185,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 185,
+      "balanced_prefix_lengths": [
+        1,
+        186
+      ],
+      "chi": 1,
+      "certified_core_width": 186,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 186,
+      "balanced_prefix_lengths": [
+        1,
+        187
+      ],
+      "chi": 1,
+      "certified_core_width": 187,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 187,
+      "balanced_prefix_lengths": [
+        1,
+        188
+      ],
+      "chi": 1,
+      "certified_core_width": 188,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 188,
+      "balanced_prefix_lengths": [
+        1,
+        189
+      ],
+      "chi": 1,
+      "certified_core_width": 189,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 189,
+      "balanced_prefix_lengths": [
+        1,
+        190
+      ],
+      "chi": 1,
+      "certified_core_width": 190,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 190,
+      "balanced_prefix_lengths": [
+        1,
+        191
+      ],
+      "chi": 1,
+      "certified_core_width": 191,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 191,
+      "balanced_prefix_lengths": [
+        1,
+        192
+      ],
+      "chi": 1,
+      "certified_core_width": 192,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 192,
+      "balanced_prefix_lengths": [
+        1,
+        193
+      ],
+      "chi": 1,
+      "certified_core_width": 193,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 193,
+      "balanced_prefix_lengths": [
+        1,
+        194
+      ],
+      "chi": 1,
+      "certified_core_width": 194,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 194,
+      "balanced_prefix_lengths": [
+        1,
+        195
+      ],
+      "chi": 1,
+      "certified_core_width": 195,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 195,
+      "balanced_prefix_lengths": [
+        1,
+        196
+      ],
+      "chi": 1,
+      "certified_core_width": 196,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 196,
+      "balanced_prefix_lengths": [
+        1,
+        197
+      ],
+      "chi": 1,
+      "certified_core_width": 197,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 197,
+      "balanced_prefix_lengths": [
+        1,
+        198
+      ],
+      "chi": 1,
+      "certified_core_width": 198,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 198,
+      "balanced_prefix_lengths": [
+        1,
+        199
+      ],
+      "chi": 1,
+      "certified_core_width": 199,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 199,
+      "balanced_prefix_lengths": [
+        1,
+        200
+      ],
+      "chi": 1,
+      "certified_core_width": 200,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 200,
+      "balanced_prefix_lengths": [
+        1,
+        201
+      ],
+      "chi": 1,
+      "certified_core_width": 201,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 201,
+      "balanced_prefix_lengths": [
+        1,
+        202
+      ],
+      "chi": 1,
+      "certified_core_width": 202,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 202,
+      "balanced_prefix_lengths": [
+        1,
+        203
+      ],
+      "chi": 1,
+      "certified_core_width": 203,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 203,
+      "balanced_prefix_lengths": [
+        1,
+        204
+      ],
+      "chi": 1,
+      "certified_core_width": 204,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 204,
+      "balanced_prefix_lengths": [
+        1,
+        205
+      ],
+      "chi": 1,
+      "certified_core_width": 205,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 205,
+      "balanced_prefix_lengths": [
+        1,
+        206
+      ],
+      "chi": 1,
+      "certified_core_width": 206,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 206,
+      "balanced_prefix_lengths": [
+        1,
+        207
+      ],
+      "chi": 1,
+      "certified_core_width": 207,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 207,
+      "balanced_prefix_lengths": [
+        1,
+        208
+      ],
+      "chi": 1,
+      "certified_core_width": 208,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 208,
+      "balanced_prefix_lengths": [
+        1,
+        209
+      ],
+      "chi": 1,
+      "certified_core_width": 209,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 209,
+      "balanced_prefix_lengths": [
+        1,
+        210
+      ],
+      "chi": 1,
+      "certified_core_width": 210,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 210,
+      "balanced_prefix_lengths": [
+        1,
+        211
+      ],
+      "chi": 1,
+      "certified_core_width": 211,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 211,
+      "balanced_prefix_lengths": [
+        1,
+        212
+      ],
+      "chi": 1,
+      "certified_core_width": 212,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 212,
+      "balanced_prefix_lengths": [
+        1,
+        213
+      ],
+      "chi": 1,
+      "certified_core_width": 213,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 213,
+      "balanced_prefix_lengths": [
+        1,
+        214
+      ],
+      "chi": 1,
+      "certified_core_width": 214,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 214,
+      "balanced_prefix_lengths": [
+        1,
+        215
+      ],
+      "chi": 1,
+      "certified_core_width": 215,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 215,
+      "balanced_prefix_lengths": [
+        1,
+        216
+      ],
+      "chi": 1,
+      "certified_core_width": 216,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 216,
+      "balanced_prefix_lengths": [
+        1,
+        217
+      ],
+      "chi": 1,
+      "certified_core_width": 217,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 217,
+      "balanced_prefix_lengths": [
+        1,
+        218
+      ],
+      "chi": 1,
+      "certified_core_width": 218,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 218,
+      "balanced_prefix_lengths": [
+        1,
+        219
+      ],
+      "chi": 1,
+      "certified_core_width": 219,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 219,
+      "balanced_prefix_lengths": [
+        1,
+        220
+      ],
+      "chi": 1,
+      "certified_core_width": 220,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 220,
+      "balanced_prefix_lengths": [
+        1,
+        221
+      ],
+      "chi": 1,
+      "certified_core_width": 221,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 221,
+      "balanced_prefix_lengths": [
+        1,
+        222
+      ],
+      "chi": 1,
+      "certified_core_width": 222,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 222,
+      "balanced_prefix_lengths": [
+        1,
+        223
+      ],
+      "chi": 1,
+      "certified_core_width": 223,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 223,
+      "balanced_prefix_lengths": [
+        1,
+        224
+      ],
+      "chi": 1,
+      "certified_core_width": 224,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 224,
+      "balanced_prefix_lengths": [
+        1,
+        225
+      ],
+      "chi": 1,
+      "certified_core_width": 225,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 225,
+      "balanced_prefix_lengths": [
+        1,
+        226
+      ],
+      "chi": 1,
+      "certified_core_width": 226,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 226,
+      "balanced_prefix_lengths": [
+        1,
+        227
+      ],
+      "chi": 1,
+      "certified_core_width": 227,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 227,
+      "balanced_prefix_lengths": [
+        1,
+        228
+      ],
+      "chi": 1,
+      "certified_core_width": 228,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 228,
+      "balanced_prefix_lengths": [
+        1,
+        229
+      ],
+      "chi": 1,
+      "certified_core_width": 229,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 229,
+      "balanced_prefix_lengths": [
+        1,
+        230
+      ],
+      "chi": 1,
+      "certified_core_width": 230,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 230,
+      "balanced_prefix_lengths": [
+        1,
+        231
+      ],
+      "chi": 1,
+      "certified_core_width": 231,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 231,
+      "balanced_prefix_lengths": [
+        1,
+        232
+      ],
+      "chi": 1,
+      "certified_core_width": 232,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 232,
+      "balanced_prefix_lengths": [
+        1,
+        233
+      ],
+      "chi": 1,
+      "certified_core_width": 233,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 233,
+      "balanced_prefix_lengths": [
+        1,
+        234
+      ],
+      "chi": 1,
+      "certified_core_width": 234,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 234,
+      "balanced_prefix_lengths": [
+        1,
+        235
+      ],
+      "chi": 1,
+      "certified_core_width": 235,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 235,
+      "balanced_prefix_lengths": [
+        1,
+        236
+      ],
+      "chi": 1,
+      "certified_core_width": 236,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 236,
+      "balanced_prefix_lengths": [
+        1,
+        237
+      ],
+      "chi": 1,
+      "certified_core_width": 237,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 237,
+      "balanced_prefix_lengths": [
+        1,
+        238
+      ],
+      "chi": 1,
+      "certified_core_width": 238,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 238,
+      "balanced_prefix_lengths": [
+        1,
+        239
+      ],
+      "chi": 1,
+      "certified_core_width": 239,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 239,
+      "balanced_prefix_lengths": [
+        1,
+        240
+      ],
+      "chi": 1,
+      "certified_core_width": 240,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 240,
+      "balanced_prefix_lengths": [
+        1,
+        241
+      ],
+      "chi": 1,
+      "certified_core_width": 241,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 241,
+      "balanced_prefix_lengths": [
+        1,
+        242
+      ],
+      "chi": 1,
+      "certified_core_width": 242,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 242,
+      "balanced_prefix_lengths": [
+        1,
+        243
+      ],
+      "chi": 1,
+      "certified_core_width": 243,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 243,
+      "balanced_prefix_lengths": [
+        1,
+        244
+      ],
+      "chi": 1,
+      "certified_core_width": 244,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 244,
+      "balanced_prefix_lengths": [
+        1,
+        245
+      ],
+      "chi": 1,
+      "certified_core_width": 245,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 245,
+      "balanced_prefix_lengths": [
+        1,
+        246
+      ],
+      "chi": 1,
+      "certified_core_width": 246,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 246,
+      "balanced_prefix_lengths": [
+        1,
+        247
+      ],
+      "chi": 1,
+      "certified_core_width": 247,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 247,
+      "balanced_prefix_lengths": [
+        1,
+        248
+      ],
+      "chi": 1,
+      "certified_core_width": 248,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 248,
+      "balanced_prefix_lengths": [
+        1,
+        249
+      ],
+      "chi": 1,
+      "certified_core_width": 249,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 249,
+      "balanced_prefix_lengths": [
+        1,
+        250
+      ],
+      "chi": 1,
+      "certified_core_width": 250,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 250,
+      "balanced_prefix_lengths": [
+        1,
+        251
+      ],
+      "chi": 1,
+      "certified_core_width": 251,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 251,
+      "balanced_prefix_lengths": [
+        1,
+        252
+      ],
+      "chi": 1,
+      "certified_core_width": 252,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 252,
+      "balanced_prefix_lengths": [
+        1,
+        253
+      ],
+      "chi": 1,
+      "certified_core_width": 253,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 253,
+      "balanced_prefix_lengths": [
+        1,
+        254
+      ],
+      "chi": 1,
+      "certified_core_width": 254,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 254,
+      "balanced_prefix_lengths": [
+        1,
+        255
+      ],
+      "chi": 1,
+      "certified_core_width": 255,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 255,
+      "balanced_prefix_lengths": [
+        1,
+        256
+      ],
+      "chi": 1,
+      "certified_core_width": 256,
+      "certified_eventual_departures": 0
+    },
+    {
+      "root_width": 256,
+      "balanced_prefix_lengths": [
+        1,
+        257
+      ],
+      "chi": 1,
+      "certified_core_width": 257,
+      "certified_eventual_departures": 0
+    }
+  ],
+  "independent_core_classification_work": {
+    "stored_states": 2922,
+    "literal_sweeps": 2921,
+    "literal_gate_evaluations": 38870
+  },
+  "terminating_completion_comparisons": [
+    {
+      "width": 2,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 6,
+        "departures": [
+          3,
+          5,
+          6
+        ],
+        "departure_count": 3,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 6,
+          "local_gates": 8,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 4,
+        "departures": [
+          1,
+          3,
+          4
+        ],
+        "departure_count": 3,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 4,
+          "local_gates": 3,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 3,
+        "departures": [
+          2,
+          3
+        ],
+        "departure_count": 2,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 3,
+          "local_gates": 2,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 3,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 7,
+        "departures": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "departure_count": 4,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 7,
+          "local_gates": 15,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 5,
+        "departures": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "departure_count": 4,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 5,
+          "local_gates": 7,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 3,
+        "departures": [
+          1,
+          2,
+          3
+        ],
+        "departure_count": 3,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 3,
+          "local_gates": 3,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 4,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 14,
+        "departures": [
+          5,
+          11,
+          12,
+          13,
+          14
+        ],
+        "departure_count": 5,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 14,
+          "local_gates": 41,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 12,
+        "departures": [
+          3,
+          9,
+          10,
+          11,
+          12
+        ],
+        "departure_count": 5,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 12,
+          "local_gates": 30,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 9,
+        "departures": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "departure_count": 4,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 9,
+          "local_gates": 21,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 5,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 15,
+        "departures": [
+          6,
+          7,
+          12,
+          13,
+          14,
+          15
+        ],
+        "departure_count": 6,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 15,
+          "local_gates": 52,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 13,
+        "departures": [
+          4,
+          5,
+          10,
+          11,
+          12,
+          13
+        ],
+        "departure_count": 6,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 13,
+          "local_gates": 38,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 9,
+        "departures": [
+          1,
+          6,
+          7,
+          8,
+          9
+        ],
+        "departure_count": 5,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 9,
+          "local_gates": 22,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 6,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 16,
+        "departures": [
+          7,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16
+        ],
+        "departure_count": 7,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 16,
+          "local_gates": 68,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 14,
+        "departures": [
+          5,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "departure_count": 7,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 14,
+          "local_gates": 51,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 9,
+        "departures": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9
+        ],
+        "departure_count": 6,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 9,
+          "local_gates": 26,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 7,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 17,
+        "departures": [
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          17
+        ],
+        "departure_count": 8,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 17,
+          "local_gates": 83,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 15,
+        "departures": [
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15
+        ],
+        "departure_count": 8,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 15,
+          "local_gates": 63,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 9,
+        "departures": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9
+        ],
+        "departure_count": 7,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 9,
+          "local_gates": 27,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 32,
+        "departures": [
+          9,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "departure_count": 9,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 32,
+          "local_gates": 205,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 30,
+        "departures": [
+          7,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "departure_count": 9,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 30,
+          "local_gates": 182,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 8,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 133,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 9,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 33,
+        "departures": [
+          10,
+          11,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "departure_count": 10,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 33,
+          "local_gates": 224,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 31,
+        "departures": [
+          8,
+          9,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "departure_count": 10,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 31,
+          "local_gates": 198,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          1,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 9,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 134,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 10,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 34,
+        "departures": [
+          11,
+          13,
+          14,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "departure_count": 11,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 34,
+          "local_gates": 248,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 32,
+        "departures": [
+          9,
+          11,
+          12,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "departure_count": 11,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 32,
+          "local_gates": 219,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          2,
+          3,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 10,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 138,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 11,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 35,
+        "departures": [
+          12,
+          13,
+          14,
+          15,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "departure_count": 12,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 35,
+          "local_gates": 271,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 33,
+        "departures": [
+          10,
+          11,
+          12,
+          13,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "departure_count": 12,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 33,
+          "local_gates": 239,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          1,
+          2,
+          3,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 11,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 139,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 12,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 36,
+        "departures": [
+          13,
+          19,
+          20,
+          21,
+          22,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "departure_count": 13,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 36,
+          "local_gates": 319,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 34,
+        "departures": [
+          11,
+          17,
+          18,
+          19,
+          20,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "departure_count": 13,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 34,
+          "local_gates": 284,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 12,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 163,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 13,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 37,
+        "departures": [
+          14,
+          15,
+          20,
+          21,
+          22,
+          23,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "departure_count": 14,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 37,
+          "local_gates": 346,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 35,
+        "departures": [
+          12,
+          13,
+          18,
+          19,
+          20,
+          21,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "departure_count": 14,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 35,
+          "local_gates": 308,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          1,
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 13,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 164,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 14,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 38,
+        "departures": [
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "departure_count": 15,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 38,
+          "local_gates": 378,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 36,
+        "departures": [
+          13,
+          15,
+          16,
+          19,
+          20,
+          21,
+          22,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "departure_count": 15,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 36,
+          "local_gates": 337,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 14,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 168,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 15,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 39,
+        "departures": [
+          16,
+          17,
+          18,
+          19,
+          22,
+          23,
+          24,
+          25,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "departure_count": 16,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 39,
+          "local_gates": 409,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 37,
+        "departures": [
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "departure_count": 16,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 37,
+          "local_gates": 365,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 23,
+        "departures": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "departure_count": 15,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 23,
+          "local_gates": 169,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 468,
+        "departures": [
+          17,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468
+        ],
+        "departure_count": 17,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 468,
+          "local_gates": 6917,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 466,
+        "departures": [
+          15,
+          451,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466
+        ],
+        "departure_count": 17,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 466,
+          "local_gates": 6870,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 16,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6645,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 17,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 469,
+        "departures": [
+          18,
+          19,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469
+        ],
+        "departure_count": 18,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 469,
+          "local_gates": 6952,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 467,
+        "departures": [
+          16,
+          17,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467
+        ],
+        "departure_count": 18,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 467,
+          "local_gates": 6902,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 17,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6646,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 18,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 470,
+        "departures": [
+          19,
+          21,
+          22,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470
+        ],
+        "departure_count": 19,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 470,
+          "local_gates": 6992,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 468,
+        "departures": [
+          17,
+          19,
+          20,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468
+        ],
+        "departure_count": 19,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 468,
+          "local_gates": 6939,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          2,
+          3,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 18,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6650,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 19,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 471,
+        "departures": [
+          20,
+          21,
+          22,
+          23,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471
+        ],
+        "departure_count": 20,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 471,
+          "local_gates": 7031,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 469,
+        "departures": [
+          18,
+          19,
+          20,
+          21,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469
+        ],
+        "departure_count": 20,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 469,
+          "local_gates": 6975,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          2,
+          3,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 19,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6651,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 20,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 472,
+        "departures": [
+          21,
+          27,
+          28,
+          29,
+          30,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472
+        ],
+        "departure_count": 21,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 472,
+          "local_gates": 7095,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 470,
+        "departures": [
+          19,
+          25,
+          26,
+          27,
+          28,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470
+        ],
+        "departure_count": 21,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 470,
+          "local_gates": 7036,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          6,
+          7,
+          8,
+          9,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 20,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6675,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 21,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 473,
+        "departures": [
+          22,
+          23,
+          28,
+          29,
+          30,
+          31,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473
+        ],
+        "departure_count": 22,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 473,
+          "local_gates": 7138,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 471,
+        "departures": [
+          20,
+          21,
+          26,
+          27,
+          28,
+          29,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471
+        ],
+        "departure_count": 22,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 471,
+          "local_gates": 7076,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          6,
+          7,
+          8,
+          9,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 21,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6676,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 22,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 474,
+        "departures": [
+          23,
+          25,
+          26,
+          29,
+          30,
+          31,
+          32,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474
+        ],
+        "departure_count": 23,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 474,
+          "local_gates": 7186,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 472,
+        "departures": [
+          21,
+          23,
+          24,
+          27,
+          28,
+          29,
+          30,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472
+        ],
+        "departure_count": 23,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 472,
+          "local_gates": 7121,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 22,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6680,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 23,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 475,
+        "departures": [
+          24,
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          33,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475
+        ],
+        "departure_count": 24,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 475,
+          "local_gates": 7233,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 473,
+        "departures": [
+          22,
+          23,
+          24,
+          25,
+          28,
+          29,
+          30,
+          31,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473
+        ],
+        "departure_count": 24,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 473,
+          "local_gates": 7165,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 23,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6681,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 24,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 476,
+        "departures": [
+          25,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476
+        ],
+        "departure_count": 25,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 476,
+          "local_gates": 7401,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 474,
+        "departures": [
+          23,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474
+        ],
+        "departure_count": 25,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 474,
+          "local_gates": 7330,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 24,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6801,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 25,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 477,
+        "departures": [
+          26,
+          27,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477
+        ],
+        "departure_count": 26,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 477,
+          "local_gates": 7452,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 475,
+        "departures": [
+          24,
+          25,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475
+        ],
+        "departure_count": 26,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 475,
+          "local_gates": 7378,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 25,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6802,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 26,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 478,
+        "departures": [
+          27,
+          29,
+          30,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478
+        ],
+        "departure_count": 27,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 478,
+          "local_gates": 7508,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 476,
+        "departures": [
+          25,
+          27,
+          28,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476
+        ],
+        "departure_count": 27,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 476,
+          "local_gates": 7431,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          2,
+          3,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 26,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6806,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 27,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 479,
+        "departures": [
+          28,
+          29,
+          30,
+          31,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479
+        ],
+        "departure_count": 28,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 479,
+          "local_gates": 7563,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 477,
+        "departures": [
+          26,
+          27,
+          28,
+          29,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477
+        ],
+        "departure_count": 28,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 477,
+          "local_gates": 7483,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          2,
+          3,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 27,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6807,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 28,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 480,
+        "departures": [
+          29,
+          35,
+          36,
+          37,
+          38,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480
+        ],
+        "departure_count": 29,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 480,
+          "local_gates": 7643,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 478,
+        "departures": [
+          27,
+          33,
+          34,
+          35,
+          36,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          463,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478
+        ],
+        "departure_count": 29,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 478,
+          "local_gates": 7560,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 28,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6831,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 29,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 481,
+        "departures": [
+          30,
+          31,
+          36,
+          37,
+          38,
+          39,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481
+        ],
+        "departure_count": 30,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 481,
+          "local_gates": 7702,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 479,
+        "departures": [
+          28,
+          29,
+          34,
+          35,
+          36,
+          37,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          464,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479
+        ],
+        "departure_count": 30,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 479,
+          "local_gates": 7616,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 29,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6832,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 30,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 482,
+        "departures": [
+          31,
+          33,
+          34,
+          37,
+          38,
+          39,
+          40,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481,
+          482
+        ],
+        "departure_count": 31,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 482,
+          "local_gates": 7766,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 480,
+        "departures": [
+          29,
+          31,
+          32,
+          35,
+          36,
+          37,
+          38,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          465,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480
+        ],
+        "departure_count": 31,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 480,
+          "local_gates": 7677,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 30,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6836,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 31,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 483,
+        "departures": [
+          32,
+          33,
+          34,
+          35,
+          38,
+          39,
+          40,
+          41,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481,
+          482,
+          483
+        ],
+        "departure_count": 32,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 483,
+          "local_gates": 7829,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 481,
+        "departures": [
+          30,
+          31,
+          32,
+          33,
+          36,
+          37,
+          38,
+          39,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          466,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481
+        ],
+        "departure_count": 32,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 481,
+          "local_gates": 7737,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 451,
+        "departures": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "departure_count": 31,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 451,
+          "local_gates": 6837,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 32,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 2356,
+        "departures": [
+          33,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          1905,
+          1906,
+          1907,
+          1908,
+          1909,
+          1910,
+          1911,
+          1912,
+          2341,
+          2342,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356
+        ],
+        "departure_count": 33,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2356,
+          "local_gates": 54301,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 2354,
+        "departures": [
+          31,
+          467,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          1903,
+          1904,
+          1905,
+          1906,
+          1907,
+          1908,
+          1909,
+          1910,
+          2339,
+          2340,
+          2341,
+          2342,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354
+        ],
+        "departure_count": 33,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2354,
+          "local_gates": 54206,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 2323,
+        "departures": [
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          1872,
+          1873,
+          1874,
+          1875,
+          1876,
+          1877,
+          1878,
+          1879,
+          2308,
+          2309,
+          2310,
+          2311,
+          2312,
+          2313,
+          2314,
+          2315,
+          2316,
+          2317,
+          2318,
+          2319,
+          2320,
+          2321,
+          2322,
+          2323
+        ],
+        "departure_count": 32,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2323,
+          "local_gates": 53245,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 33,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 2357,
+        "departures": [
+          34,
+          35,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          1906,
+          1907,
+          1908,
+          1909,
+          1910,
+          1911,
+          1912,
+          1913,
+          2342,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356,
+          2357
+        ],
+        "departure_count": 34,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2357,
+          "local_gates": 54368,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 2355,
+        "departures": [
+          32,
+          33,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          1904,
+          1905,
+          1906,
+          1907,
+          1908,
+          1909,
+          1910,
+          1911,
+          2340,
+          2341,
+          2342,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355
+        ],
+        "departure_count": 34,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2355,
+          "local_gates": 54270,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 2323,
+        "departures": [
+          1,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          1872,
+          1873,
+          1874,
+          1875,
+          1876,
+          1877,
+          1878,
+          1879,
+          2308,
+          2309,
+          2310,
+          2311,
+          2312,
+          2313,
+          2314,
+          2315,
+          2316,
+          2317,
+          2318,
+          2319,
+          2320,
+          2321,
+          2322,
+          2323
+        ],
+        "departure_count": 33,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2323,
+          "local_gates": 53246,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 34,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 2358,
+        "departures": [
+          35,
+          37,
+          38,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          1907,
+          1908,
+          1909,
+          1910,
+          1911,
+          1912,
+          1913,
+          1914,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356,
+          2357,
+          2358
+        ],
+        "departure_count": 35,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2358,
+          "local_gates": 54440,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 2356,
+        "departures": [
+          33,
+          35,
+          36,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          1905,
+          1906,
+          1907,
+          1908,
+          1909,
+          1910,
+          1911,
+          1912,
+          2341,
+          2342,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356
+        ],
+        "departure_count": 35,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2356,
+          "local_gates": 54339,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 2323,
+        "departures": [
+          2,
+          3,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          1872,
+          1873,
+          1874,
+          1875,
+          1876,
+          1877,
+          1878,
+          1879,
+          2308,
+          2309,
+          2310,
+          2311,
+          2312,
+          2313,
+          2314,
+          2315,
+          2316,
+          2317,
+          2318,
+          2319,
+          2320,
+          2321,
+          2322,
+          2323
+        ],
+        "departure_count": 34,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2323,
+          "local_gates": 53250,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 35,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 2359,
+        "departures": [
+          36,
+          37,
+          38,
+          39,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          1908,
+          1909,
+          1910,
+          1911,
+          1912,
+          1913,
+          1914,
+          1915,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356,
+          2357,
+          2358,
+          2359
+        ],
+        "departure_count": 36,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2359,
+          "local_gates": 54511,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 2357,
+        "departures": [
+          34,
+          35,
+          36,
+          37,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          1906,
+          1907,
+          1908,
+          1909,
+          1910,
+          1911,
+          1912,
+          1913,
+          2342,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356,
+          2357
+        ],
+        "departure_count": 36,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2357,
+          "local_gates": 54407,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 2323,
+        "departures": [
+          1,
+          2,
+          3,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          1872,
+          1873,
+          1874,
+          1875,
+          1876,
+          1877,
+          1878,
+          1879,
+          2308,
+          2309,
+          2310,
+          2311,
+          2312,
+          2313,
+          2314,
+          2315,
+          2316,
+          2317,
+          2318,
+          2319,
+          2320,
+          2321,
+          2322,
+          2323
+        ],
+        "departure_count": 35,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2323,
+          "local_gates": 53251,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 36,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 2360,
+        "departures": [
+          37,
+          43,
+          44,
+          45,
+          46,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          1909,
+          1910,
+          1911,
+          1912,
+          1913,
+          1914,
+          1915,
+          1916,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356,
+          2357,
+          2358,
+          2359,
+          2360
+        ],
+        "departure_count": 37,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2360,
+          "local_gates": 54607,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 2358,
+        "departures": [
+          35,
+          41,
+          42,
+          43,
+          44,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          1907,
+          1908,
+          1909,
+          1910,
+          1911,
+          1912,
+          1913,
+          1914,
+          2343,
+          2344,
+          2345,
+          2346,
+          2347,
+          2348,
+          2349,
+          2350,
+          2351,
+          2352,
+          2353,
+          2354,
+          2355,
+          2356,
+          2357,
+          2358
+        ],
+        "departure_count": 37,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2358,
+          "local_gates": 54500,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 2323,
+        "departures": [
+          6,
+          7,
+          8,
+          9,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          1872,
+          1873,
+          1874,
+          1875,
+          1876,
+          1877,
+          1878,
+          1879,
+          2308,
+          2309,
+          2310,
+          2311,
+          2312,
+          2313,
+          2314,
+          2315,
+          2316,
+          2317,
+          2318,
+          2319,
+          2320,
+          2321,
+          2322,
+          2323
+        ],
+        "departure_count": 36,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2323,
+          "local_gates": 53275,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 50,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 2374,
+        "departures": [
+          51,
+          53,
+          54,
+          487,
+          488,
+          489,
+          490,
+          491,
+          492,
+          493,
+          494,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525,
+          526,
+          1923,
+          1924,
+          1925,
+          1926,
+          1927,
+          1928,
+          1929,
+          1930,
+          2359,
+          2360,
+          2361,
+          2362,
+          2363,
+          2364,
+          2365,
+          2366,
+          2367,
+          2368,
+          2369,
+          2370,
+          2371,
+          2372,
+          2373,
+          2374
+        ],
+        "departure_count": 51,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2374,
+          "local_gates": 63216,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 2372,
+        "departures": [
+          49,
+          51,
+          52,
+          485,
+          486,
+          487,
+          488,
+          489,
+          490,
+          491,
+          492,
+          501,
+          502,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          1921,
+          1922,
+          1923,
+          1924,
+          1925,
+          1926,
+          1927,
+          1928,
+          2357,
+          2358,
+          2359,
+          2360,
+          2361,
+          2362,
+          2363,
+          2364,
+          2365,
+          2366,
+          2367,
+          2368,
+          2369,
+          2370,
+          2371,
+          2372
+        ],
+        "departure_count": 51,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2372,
+          "local_gates": 63067,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 2323,
+        "departures": [
+          2,
+          3,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          1872,
+          1873,
+          1874,
+          1875,
+          1876,
+          1877,
+          1878,
+          1879,
+          2308,
+          2309,
+          2310,
+          2311,
+          2312,
+          2313,
+          2314,
+          2315,
+          2316,
+          2317,
+          2318,
+          2319,
+          2320,
+          2321,
+          2322,
+          2323
+        ],
+        "departure_count": 50,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 2323,
+          "local_gates": 60666,
+          "cycle_states_retained": 0
+        }
+      }
+    },
+    {
+      "width": 69,
+      "arrival_at_one": {
+        "status": "complete",
+        "elapsed_ticks": 439843,
+        "departures": [
+          70,
+          71,
+          76,
+          77,
+          78,
+          79,
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          512,
+          513,
+          366846,
+          366847,
+          366848,
+          366849,
+          366852,
+          366853,
+          366854,
+          366855,
+          366856,
+          366857,
+          366862,
+          366863,
+          366864,
+          366865,
+          437952,
+          437953,
+          437976,
+          437977,
+          437978,
+          437979,
+          437980,
+          437981,
+          437982,
+          437983,
+          437992,
+          437993,
+          437994,
+          437995,
+          437996,
+          437997,
+          437998,
+          437999,
+          439392,
+          439393,
+          439394,
+          439395,
+          439396,
+          439397,
+          439398,
+          439399,
+          439828,
+          439829,
+          439830,
+          439831,
+          439832,
+          439833,
+          439834,
+          439835,
+          439836,
+          439837,
+          439838,
+          439839,
+          439840,
+          439841,
+          439842,
+          439843
+        ],
+        "departure_count": 70,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 439843,
+          "local_gates": 23136892,
+          "cycle_states_retained": 0
+        }
+      },
+      "arrival_at_width": {
+        "status": "complete",
+        "elapsed_ticks": 439841,
+        "departures": [
+          68,
+          69,
+          74,
+          75,
+          76,
+          77,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          366844,
+          366845,
+          366846,
+          366847,
+          366850,
+          366851,
+          366852,
+          366853,
+          366854,
+          366855,
+          366860,
+          366861,
+          366862,
+          366863,
+          437950,
+          437951,
+          437974,
+          437975,
+          437976,
+          437977,
+          437978,
+          437979,
+          437980,
+          437981,
+          437990,
+          437991,
+          437992,
+          437993,
+          437994,
+          437995,
+          437996,
+          437997,
+          439390,
+          439391,
+          439392,
+          439393,
+          439394,
+          439395,
+          439396,
+          439397,
+          439826,
+          439827,
+          439828,
+          439829,
+          439830,
+          439831,
+          439832,
+          439833,
+          439834,
+          439835,
+          439836,
+          439837,
+          439838,
+          439839,
+          439840,
+          439841
+        ],
+        "departure_count": 70,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 439841,
+          "local_gates": 23136686,
+          "cycle_states_retained": 0
+        }
+      },
+      "unforced_ones": {
+        "status": "complete",
+        "elapsed_ticks": 439773,
+        "departures": [
+          1,
+          6,
+          7,
+          8,
+          9,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          366776,
+          366777,
+          366778,
+          366779,
+          366782,
+          366783,
+          366784,
+          366785,
+          366786,
+          366787,
+          366792,
+          366793,
+          366794,
+          366795,
+          437882,
+          437883,
+          437906,
+          437907,
+          437908,
+          437909,
+          437910,
+          437911,
+          437912,
+          437913,
+          437922,
+          437923,
+          437924,
+          437925,
+          437926,
+          437927,
+          437928,
+          437929,
+          439322,
+          439323,
+          439324,
+          439325,
+          439326,
+          439327,
+          439328,
+          439329,
+          439758,
+          439759,
+          439760,
+          439761,
+          439762,
+          439763,
+          439764,
+          439765,
+          439766,
+          439767,
+          439768,
+          439769,
+          439770,
+          439771,
+          439772,
+          439773
+        ],
+        "departure_count": 69,
+        "remaining_state": [],
+        "work": {
+          "sweep_ticks": 439773,
+          "local_gates": 23132062,
+          "cycle_states_retained": 0
+        }
+      }
+    }
+  ],
+  "supplied_width_69_parity_control": {
+    "status": "verified",
+    "period": 1125011,
+    "epsilon": 0,
+    "pulses": 1124943,
+    "terminal_one_states": 791548,
+    "width": 69,
+    "sweep_evaluations": 1125011,
+    "gate_evaluations": 76500748,
+    "elapsed_seconds": 2.8141351779922843
+  },
+  "work_totals": {
+    "queue_runs": 115,
+    "queue_sweep_ticks": 1385037,
+    "queue_local_gates": 70750682,
+    "cycle_states_retained_sum": 3,
+    "root_prefix_check_sweeps": 254,
+    "root_prefix_check_gates": 32639,
+    "balanced_prefix_scan_coordinates": 33147
+  },
+  "accounting_scope": "Queue ticks and local gates are counted separately from root-prefix checks, memoized core classification, and the parity control. Coordinate scan lengths are not a complete bit-operation or Python-overhead count.",
+  "source_sha256": {
+    "queue_arrival_audit.py": "571f255901c283f02d64908eda0f032fff4429cf9e1a5c901733b593a555f809",
+    "queue_arrival_obstruction.py": "5a67214dfa004867413fea86817f3c40be539bfa8ee51fd9e4a94040465da59f",
+    "eroding_prefix.py": "62397b30a39195d6c17b882dcf4582e90592a86c51e3961c79085cc13319cd8e",
+    "static_orbit_counts.py": "3aa93ae3b77018f93034c9d7e648a0882453f9f92ba5a40795a87217a3e821c9",
+    "scalar_counter.py": "5eb4b3b2704015b7571750c13d1965c655cb3ee44757b643f9926aba4674a8a8",
+    "snaperz.py": "8914fc5925d5c31f585b953feb86322809547484a9bce861c394d787788a628c",
+    "template_synthesis.py": "1a31122e197609bbb3c52adb1cba762bdf49680e7f055822418368f317926909",
+    "sixteen_section.py": "800c05985470f310b14a25714b5c0460d7c8868cfb8e68e1be97c0b6b44c6ccb"
+  },
+  "asymptotic_claim": "None from simulation; all-width statements use the proofs."
+}

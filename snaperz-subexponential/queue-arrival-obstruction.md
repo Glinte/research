@@ -154,3 +154,27 @@ The proofs here concern all incoming streams for a fixed initial queue.
 They do not exclude a network designed only for the particular stream
 that a canonical parent actually generates. Such a restriction needs a
 constructive characterization and cannot assume its hard clock labels.
+
+## 5. Reproducible checks and work accounting
+
+Run `python queue_arrival_audit.py`. The saved
+[audit](results/queue-arrival-obstruction.json) includes source digests
+and the following independent checks:
+
+- Whole-core certificates for root widths 3 through 256, checking the
+  actual first root sweep and balanced-prefix contacts. A separate
+  erasure classifier confirms the core through width 16, using 2921
+  literal sweeps and 38870 gates, retaining 2922 states.
+- Both terminating arrival experiments and the independent all-ones
+  erasure for widths 2 through 36, 50, and 69. All 37 comparisons satisfy
+  (2). Together with the small witnesses, the 115 queue runs use
+  1385037 ticks and 70750682 local gates. No work cap was reached except
+  the deliberately one-tick finite-horizon example.
+- An independent one-lap control at width 69 reproduces the supplied
+  `p=1125011`, `v=791548`, `epsilon=0`, `T=1124943`. It uses 1125011
+  sweeps and 76500748 gates; this work is separate from the queue runs.
+
+The large core certificates use the proved invariant and balanced-prefix
+characterization, not prolonged simulation without a departure. The
+all-width conclusions come from Sections 1--3. These finite runs supply
+implementation checks and no asymptotic acceleration claim.
