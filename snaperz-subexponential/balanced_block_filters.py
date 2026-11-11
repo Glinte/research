@@ -180,6 +180,8 @@ def verify_block_certificate(record):
         raise ValueError('no complete false-positive-family certificate')
     data = record['automaton']
     automaton = DeterministicAutomaton(tuple(data['zero']), tuple(data['one']), data['start'])
+    if record['binary_transitions_reversible'] != automaton.reversible or not record['closed_component']:
+        raise ValueError('incorrect transition or component claim')
     width = record['block_width']
     blocks = [tuple(b) for b in record['blocks']]
     if type(width) is not int or width < 4 or len(blocks) != len(set(blocks)):
@@ -227,6 +229,8 @@ def verify_block_certificate(record):
     prefix = record['prefix_blocks']
     if not prefix or prefix[0] != guard_index or prefix[1:] != record['entry_path']:
         raise ValueError('incorrect guard entry path')
+    if any(type(label) is not int or not 0 <= label < len(blocks) for label in prefix):
+        raise ValueError('invalid entry-path label')
     current = graph[start][guard_index]
     outside = set()
     for label in prefix[1:]:
@@ -290,6 +294,7 @@ def construct_false_positive(record, width, middle):
     assert len(physical) == width and physical[:len(guard)] == guard and is_ballot(physical, 0)
     assert automaton.read(physical) == automaton.read((1,)*width)
     return {'source': physical, 'middle_choices': middle, 'repair': repair,
+            'shortest_repair_blocks': len(path), 'all_one_padding_blocks': padding,
             'common_final_state': automaton.read(physical), 'width': width,
             'canonical_orbit_sweeps': 0}
 

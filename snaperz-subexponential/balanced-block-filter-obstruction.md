@@ -179,3 +179,67 @@ The result does not exclude symbolic counting and correction of a large
 survivor set, larger automata, position-dependent transitions, or singular
 models failing the graph condition. It supplies no general counting
 lower bound and no lower bound on p_n.
+
+## 6. A singular sector filter still has exponential survivors
+
+The known aligned/staggered sector indicator has a 22-state deterministic
+recognizer, obtained by determinizing its two partial deterministic
+components. Its full four-cell block graph fails the condition above:
+the four-cell guard goes to rejection, and arbitrary Catalan blocks can
+leave the accepting component. That failed certificate is inconclusive.
+
+There is nevertheless a different certificate. Use the shielded prefix
+
+    (1,3,0,2,0,0),
+
+whose six-state closed cycle has terminal cell zero throughout. Let B be
+the twelve aligned-sector Catalan states of width six. This alphabet
+contains the guard and O_6. The certified component has one vertex, the
+guard enters it immediately, and every block of B stays there. Thus
+g=1 and h=0. At every even n>=6, the sector filter accepts O_n and at
+least
+
+    12^(floor(n/6)-1)
+
+noncanonical states. This shows that singular transitions alone do not
+make survivor enumeration efficient, even for the existing global
+invariant that escapes the earlier local-score obstruction. Further
+filters might distinguish these states; no conclusion is asserted for
+an unrestricted refinement or an efficiently counted survivor set.
+
+## 7. Exact certificates and verification
+
+[balanced_block_filters.py](balanced_block_filters.py) implements the
+finite graph test, independent graph/guard verifier, exact integer count
+bound, and a literal constructor for any supplied middle-block choices.
+It checks a supplied foreign guard cycle explicitly; it never traverses
+the canonical cycle. Construction limits return a budget status and
+failed graph conditions return an inconclusive status.
+
+The [saved audit](results/balanced-block-filter-obstruction.json) records:
+
+* Every binary transition pair with one, two, or three states and initial
+  state zero: 746 models. Relabeling covers other initial states. All 41
+  reversible models and 685 singular models pass the four-cell condition.
+  Twenty singular three-state models remain inconclusive for this guard
+  and alphabet; they are not reported as successful classifiers.
+* All 576 pairs of four-state permutation transitions. Every model
+  passes, with at most twelve fixed blocks in this audit. The theorem's
+  uniform bound remains q^2; no sharper universal bound is inferred.
+* 4,352 literal model/state cases across fixed-width families, including
+  nontrivial phase periods, padding a short repair by whole all-one
+  cycles, a transient all-one trajectory, and a nonempty entry path.
+  These also include 432 sector-filter false positives.
+* Large lower bounds kept as symbolic integer powers. For a reversible
+  seven-state model at width 1,000,000, the universal construction forces
+  at least 2^1,902,096 false positives if O_n is accepted. No member of
+  that large family or canonical orbit is enumerated for this bound.
+
+```sh
+python balanced_block_filter_audit.py results/balanced-block-filter-obstruction.json
+python -m unittest test_balanced_block_filters test_fixed_width_reversible test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
+```
+
+All 53 focused tests pass. The growing-size and all-width conclusions
+follow from the protected-prefix and repair proofs; the finite audits
+check the implementation and keep inconclusive cases explicit.
