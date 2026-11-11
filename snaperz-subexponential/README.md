@@ -128,6 +128,21 @@ changes future transitions. More counter precision alone cannot help this
 architecture. Complete finite certificates, 2,858 literal counter
 collisions, and 115 related tests accompany the results.
 
+The [joint-promise collision theorem](joint-counter-collisions.md) now
+constructs 2^floor(n/16) indistinguishable survivors at every even n>=16
+inside c=chi=eta=0 and S_0. They share the canonical phase A^14 O_n's
+entire sector-DFA transition histogram, aligned-pair histogram even
+within pair-position parity classes, terminal bit, and root flag.
+Sound nonlinear readouts retain this exponential family; randomized
+cascades restricted to these data have the same acceptance probability
+on every member. Fixing o(n) cells in prefix and suffix windows still
+leaves 2^(n/16-o(n)) survivors. These are
+survivors, not uniformly certified false positives: at width 32, both
+block words 00 and 01 are canonical, while 10 and 11 are foreign.
+The proof, 1,008 literal member checks, and 126 related tests support
+the enumeration bound. Symbolic counting with an exact canonical
+correction and richer ordered features remain open.
+
 The [local-score obstruction](local-score-obstruction.md) narrows that
 search. Arbitrary sums of functions of k=o(n) augmented cells cannot
 meet either the invariant-score or fully approximate robust certificate,

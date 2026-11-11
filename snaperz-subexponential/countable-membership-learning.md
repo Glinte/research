@@ -49,6 +49,22 @@ and evaluate their additional information inside the known promise.
 The color chi rejects this particular family, so the theorem does not
 exclude models with that extra feature or the full filtered-domain task.
 
+The [joint-promise extension](joint-counter-collisions.md) now supplies
+2^floor(n/16) survivors with c=chi=eta=0 and S_0 at every even n>=16.
+They share a canonical state's entire sector-DFA histogram, aligned-pair
+histogram within pair-position parity classes, terminal bit, and root
+flag. A learned nonlinear readout or randomized cascade using only these
+data cannot distinguish the family. Canonical acceptance probability
+1-delta forces expected retention of at least (1-delta)2^floor(n/16),
+without any independence assumption. Exact prefix/suffix windows of
+total length o(n) preserve an exponential bound. This obstructs survivor
+enumeration, not symbolic correction or arbitrary compact membership.
+The family mixes canonical and foreign states in checked examples;
+at width 32 even the nonzero substitution word 01 is canonical. Use this
+family as a structural counterexample for proposed feature sets, while
+keeping unknown member labels unknown. Ordered state refinements and
+countable rules for the canonical intersection remain learning targets.
+
 The [local-score theorem](local-score-obstruction.md) rules out arbitrary
 additive sums of sublinear-scope augmented-cell features for this and the
 fully approximate robust certificate, even inside the erodible domain

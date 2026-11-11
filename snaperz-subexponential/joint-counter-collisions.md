@@ -22,8 +22,8 @@ exponentially many states even after erodibility, both known colors,
 and the sector test. Arbitrarily many additive transition counters,
 arbitrary statistics of these pair histograms, arbitrary weights or
 moduli, and arbitrary joint nonlinear readouts are included. The result
-concerns survivors, not an all-width count of
-foreign states. It obstructs enumerating the survivors, while leaving
+concerns survivors, not an all-width count of foreign states. It
+obstructs enumerating the survivors, while leaving
 symbolic aggregation and general exact canonical membership open.
 
 The construction also preserves arbitrary specified prefix and suffix
@@ -167,10 +167,11 @@ This closes the erodibility/color gap for the **survivor-enumeration**
 obstruction of this counter architecture. The previous
 [two-loop collision family](sector-counter-collisions.md) consisted of
 certified foreign states of color chi=1 and was removed by a known filter.
-The new construction survives every listed promise, but does not prove
-that all nonzero bit words are foreign. One cannot subtract the canonical
-contribution without further information about the canonical period or
-the family's intersection with that orbit.
+The new construction survives every listed promise. The stronger claim
+that all nonzero bit words are foreign is false: at width 32 the member
+X_01=B_0||B_1 is canonical, at phase 3339 from R_32. One cannot subtract
+the canonical contribution without further information about the
+canonical period or the family's intersection with that orbit.
 
 Exact and approximate score/clock exclusions require a certified foreign
 collision at the width in question. Finite orbit checks can supply those
@@ -182,3 +183,81 @@ the missing membership distinctions are supplied by the construction.
 Order-sensitive state refinements, counter feedback, extra invariant
 features, and symbolic aggregation with an exact correction remain open.
 No subexponential pulse-counting algorithm follows.
+
+## 6. Implementation and checks
+
+[joint_counter_collisions.py](joint_counter_collisions.py) constructs and
+decodes the binary family, checks the finite physical and counter
+certificates, and computes the common feature vector and symbolic family
+size. Its member verifier independently applies eleven inverse sweeps
+and checks that the result is a root composition. It does not classify
+nonzero bit words as foreign. Explicit state expansion and integer count
+materialization have separate resource caps.
+
+The [saved audit](results/joint-counter-collisions.json) checks all 1,008
+members at the 48 even widths from 16 through 110. Each member undergoes
+both a whole-parent forward replay and an independent inverse replay,
+costing 970,464 local gate operations in each direction. The canonical
+comparisons use 672 total sweeps from the all-one states, with no complete
+canonical orbit traversal. A further 35 member/window checks cover
+partial blocks, remainder tails, and overlapping windows.
+
+The two-block counter certificate also passes for the sector DFA combined
+with cell position modulo 2 or 4, using 44 or 88 states respectively.
+At modulus 8, the supplied blocks have different transition histograms
+and this sufficient certificate is inconclusive. This demonstrates a
+limit of the construction; it does not certify a useful invariant or
+membership filter for the richer model.
+
+At width 10^6 the symbolic family has 2^62500 members. Fixing the first
+and last 1,000 cells still leaves 2^62374. A width-10^50 control fixes
+10^20 cells at each end. These calculations construct neither a physical
+word nor an orbit.
+
+Separate complete-orbit checks classify the following small families.
+Phases are measured from R_n, with the root at phase zero. Foreign states
+are absent from the complete canonical orbit.
+
+| Width n | Period p_n | Bits and canonical phases | Foreign bits |
+| --- | ---: | --- | --- |
+| 16 | 466 | 0: 29 | 1 |
+| 18 | 468 | 0: 31 | 1 |
+| 20 | 470 | 0: 33 | 1 |
+| 24 | 942 | 0: 37 | 1 |
+| 32 | 6590 | 00: 45; 01: 3339 | 10, 11 |
+
+These controls cost 8,936 orbit sweeps and 249,832 local gate operations.
+They certify canonical/foreign feature collisions at the listed widths,
+so both score/clock certificates are excluded there for scores restricted
+to these features. They also supply the counterexample to treating every
+nonzero word as foreign. Neither conclusion extends to untested widths
+merely from this table.
+
+A second finite diagnostic joins ordinary sweep edges and equal-feature
+classes within c=chi=eta=0 and S_0 union S_1. The feature vector contains
+the complete sector-DFA histogram, final state, terminal bit, root marker,
+and aligned-pair histogram within each pair-position parity class.
+
+| Width | Promised states | Feature classes | Connected components |
+| --- | ---: | ---: | ---: |
+| 4 | 6 | 6 | 1 |
+| 6 | 14 | 14 | 1 |
+| 8 | 44 | 43 | 1 |
+| 10 | 150 | 142 | 1 |
+| 12 | 500 | 430 | 1 |
+
+An exactly invariant readout of these features must be constant along
+both kinds of edges, hence throughout the promise at these widths.
+The diagnostic enumerates 226,384 Catalan states and uses 1,574 cached
+erasure sweeps. This is finite evidence for a possible stronger collapse
+theorem, not a proof of connectivity at all widths.
+
+Reproduce the audit and its 126 related tests from this directory:
+
+```sh
+python joint_counter_collision_audit.py
+python -m unittest test_joint_counter_collisions test_sector_counter_collisions test_sector_counter_obstruction test_uniform_dfa_invariants test_root_family_transfer test_canonical_anchor_filters test_joint_sector_filters test_erodible_block_filters test_balanced_block_filters test_fixed_width_reversible test_invertible_score_obstruction test_uniform_spectral_obstruction test_invariant_score_counter test_local_score_obstruction
+```
+
+All 126 tests pass. The saved audit records hashes for its twelve source
+dependencies, including the independent inverse-sweep implementation.

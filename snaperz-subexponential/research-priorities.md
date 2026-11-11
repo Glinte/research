@@ -249,6 +249,32 @@ sector automaton cannot solve the membership problem. The audit checks
 2,858 explicit collisions and symbolic counts at widths 10^6 and 10^50;
 115 related tests pass. Symbolic counting and correction remain open.
 
+The [joint-promise construction](joint-counter-collisions.md) closes this
+gap for survivor enumeration. Eleven sweeps of two width-sixteen root
+compositions produce distinct blocks with equal sector-DFA transition
+histograms and aligned-pair histograms, including pair-position parity.
+Their boundaries stay inactive throughout the eleven sweeps, certifying
+erodibility of every substitution word. The all-zero word is A^14 O_n;
+all 2^floor(n/16) choices share c=chi=eta=0, S_0, the terminal bit, and
+the root flag. Fixed prefix/suffix windows totaling o(n) still leave an
+exponential family. Randomized filters restricted to these data retain
+at least (1-delta) times the family size in expectation when canonical
+acceptance is at least 1-delta; no independence assumption is used.
+
+This result does not give an all-width foreign count or score/clock
+exclusion on the joint promise. At width 32, the nonzero word 01 is
+canonical, whereas 10 and 11 are foreign. Determining the canonical
+intersection of the family is a concrete target for symbolic correction.
+For learned features, retain order beyond the present summaries: adding
+cell position modulo 2 or 4 to the sector DFA still preserves the
+collision, while modulo 8 distinguishes the supplied blocks. That last
+fact alone gives neither soundness nor an effective membership test.
+Another precise target is the graph joining sweep edges and equal-feature
+classes on the promise. It is connected at widths 4,6,8,10,12, forcing
+every invariant readout of these features to be constant there; an
+all-width connectivity theorem remains unproved. The saved audit checks
+1,008 constructed members and 35 window controls, with 126 related tests.
+
 The [local-score theorem](local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of

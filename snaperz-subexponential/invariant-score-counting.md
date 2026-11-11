@@ -158,6 +158,16 @@ fully approximate robust certificate via its exact threshold-membership
 conclusion. It does not exclude an extra chi feature, which distinguishes
 these witnesses, or arbitrary refinements of the base automaton.
 
+The [joint-promise extension](joint-counter-collisions.md) preserves the
+counter collision inside c=chi=eta=0 and S_0, also matching aligned-pair
+histograms within pair-position parity classes. Its all-width result is
+an exponential **survivor** bound, which alone does not exclude this
+score certificate. Complete orbit controls certify foreign collisions
+at widths 16,18,20,24,32, so scores using only these features fail there
+for every clock. An all-width foreign-collision theorem on this promise
+remains missing. In particular, the nonzero substitution word 01 is
+canonical at width 32; it cannot be used as a foreign witness.
+
 The [erodible-domain version](erodible-block-filter-obstruction.md) shows
 that adding erasure-core and known-color flags does not rescue a score
 read from a q=o(sqrt(n))-state reversible automaton at even widths.

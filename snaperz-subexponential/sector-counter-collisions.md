@@ -157,6 +157,15 @@ state that changes future transitions or records order between blocks,
 with soundness checked on the relevant promised domain. Increasing the
 precision or number of counters on the same base automaton cannot
 recover order already discarded by (3). The known color chi is a simple
-example of an additional feature that distinguishes this family; a
-counter-collision obstruction inside the full known filtered domain
-would require a different construction.
+example of an additional feature that distinguishes this family.
+
+The subsequent [joint-promise construction](joint-counter-collisions.md)
+uses different blocks to retain 2^floor(n/16) survivors inside
+c=chi=eta=0 and S_0 at every even n>=16. It also preserves full aligned-pair
+histograms within pair-position parity classes and arbitrary prefix/suffix
+windows at a stated cost in free blocks. This closes the filtered-domain
+gap for survivor enumeration, including randomized filters restricted to
+those features. Unlike the family proved foreign here, its members are
+not all foreign: at width 32 the word 01 is canonical. An all-width
+foreign count or score/clock exclusion on the joint promise still needs
+further information about that canonical intersection.

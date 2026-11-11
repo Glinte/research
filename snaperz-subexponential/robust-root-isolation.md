@@ -62,6 +62,17 @@ threshold membership implied by (2), regardless of the clock. The known
 prefix color chi rejects this family; extra color features and the full
 joint promise remain outside this collision argument.
 
+The [joint-promise extension](joint-counter-collisions.md) constructs an
+exponential family with matching counters and aligned-pair histograms
+inside c=chi=eta=0 and S_0. Its all-width survivor bound does not itself
+exclude (2): a canonical/foreign collision is still required. Complete
+orbit checks provide such collisions at widths 16,18,20,24,32, excluding
+(2) at those widths for scores restricted to the listed features and
+any clock. No all-width score exclusion follows from these finite checks.
+The family contains additional canonical states, including block word
+01 at width 32, so nonzero substitution words cannot simply be labeled
+foreign.
+
 ## 1. The certificate
 
 Let s be a real-valued score and h a real-valued potential on C_n. Put
