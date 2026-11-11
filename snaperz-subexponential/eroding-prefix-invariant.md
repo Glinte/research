@@ -134,8 +134,12 @@ For example H(R_33)=2355 whereas p_33=36536.
 
 The streaming samples give H(R_17)=467, H(R_33)=2355,
 H(R_65)=439837, H(R_66)=439838, H(R_96)=439868, and H(R_128)=439900.
-The apparent constant offsets on some width ranges remain finite
-observations. No dyadic-band formula or asymptotic growth law is assumed.
+The apparent dyadic-band formula and asymptotic growth remain unproved.
+The later [all-width plateau theorem](all-one-erasure-plateaus.md) does
+prove the uniform weaker identity H(O_n)=H(O_(32 floor(n/32))) for every
+n>=32. It uses exact trajectory coalescence after 475 erasure steps,
+with a finite certificate valid at arbitrary width. It does not compute
+the remaining values at multiples of 32.
 
 ## 5. A genuine new reduction, including on the return map
 

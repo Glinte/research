@@ -279,6 +279,19 @@ modulo sixteen, with an explicit repeated-block endpoint. The general
 counting objective remains open; a further reduction must handle the
 pile reversing direction after it starts to descend.
 
+The [all-one erasure detour](all-one-erasure-plateaus.md) proves that
+`H(O_n)=H(O_(32 floor(n/32)))` for every n>=32. After exactly 475
+erasure steps, every width in a block of 32 reaches the same explicit
+state `X B^(h-1)`, with |X|=24 and |B|=32. A finite unary cascade
+certificate proves the identity at all widths; its construction costs
+60,296 binary transitions and 64 stored configurations. The endpoint
+also gives an exact stopped-sweep transformation at canonical all-one
+entrances. Seven new tests and an independent audit of 645 endpoints
+pass. These infinite families of equal erasure times strengthen the
+old plateau observations, but neither the all-scale dyadic law nor
+the unknown canonical periods follow. The next obligation is a rule
+that constructs a later coalescence scale with controlled cost.
+
 The [native delay-line identity](native-delay-line.md) gives exact long
 transport inside the even sector. An arbitrarily long cap-five clock
 carries any binary pattern of two-unit deficits left by one positive

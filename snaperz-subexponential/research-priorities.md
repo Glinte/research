@@ -16,6 +16,32 @@ historical work with no demonstrated counting-time consequence.
 was declined and its draft deleted. Do not make external review the next
 research step unless the user changes this preference.
 
+## Completed detour: all-width erasure plateaus
+
+The [unary cascade certificate](all-one-erasure-plateaus.md) proves
+`H(O_n)=H(O_(32 floor(n/32)))` for every n>=32. It constructs the
+complete 475-step erasure endpoint as X followed by repetitions of a
+32-cell word B. All 32 initial widths in each block have merged by
+that time. The corresponding stopped-sweep endpoint adds a root pile
+of size 9 through 40. This is a genuine all-width transformation after
+the sixteen-cell pile reversal, on the erasure/stopped process.
+
+The fixed-time constructor uses the existing binary sweep as a verifier
+of an endpoint identity. Its 64-configuration unary walk costs 60,296
+binary transitions; no hidden canonical orbit labels are supplied.
+Seven new tests and 645 independently computed endpoints pass, with
+all construction and validation work retained separately.
+
+This settles a weaker, uniform version of the observed plateaus.
+The stronger claim that H(O_n) depends only on floor(log_2 n) remains
+unproved. The reduced state X B^(h-1) still has almost the original
+width, and its future erasure time is unknown. Keep the identity as a
+tool. A constructive next step must produce the next coalescence scale
+from the preceding description with controlled work, or accelerate a
+later return of the repeated-block state. Increasing cascade depth
+literally would pay for the elapsed time again. Ordinary period and
+physical pulse counting remain separate unsolved obligations.
+
 ## Completed detour: classify all bounded-three cycles
 
 The [bounded-three theorem](bounded-three-cycles.md) classifies every

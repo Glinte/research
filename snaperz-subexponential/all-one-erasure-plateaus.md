@@ -151,6 +151,14 @@ complete long-time erasure algorithm.
 The canonical connection is through the proved stopped-sweep embedding:
 the stopped absorption time from O_(n+1) equals H(O_n). Thus (2) also
 proves all-width plateaus for those genuine canonical stopped entrances.
+The endpoint version is explicit as well. With P the stopped sweep and
+R_k=(k,0^(k-1)), for h>=1 and 0<=r<32 it gives
+
+    P_(32h+r+1)^475 O_(32h+r+1)
+      = X || B^(h-1) || R_(r+9).                          (8)
+
+Indeed O_(n+1)=D_(n+1)(O_n), and the surviving erasure prefix in (1)
+has width 32h-8. The pile therefore has size n+1-(32h-8)=r+9.
 For ordinary roots, H(R_(n+1))=n+H(O_n), so their erasure times grow
 with slope one within each of these 32-cell blocks. Neither identity
 converts H into p_n or the physical pulse count.
@@ -160,3 +168,46 @@ a transformation that produces the next scale with controlled cost.
 The observed dyadic bands remain a conjectural stronger pattern. Merely
 constructing longer depth-t cascades would retain a cost proportional
 to the time parameter and is not the missing subexponential counter.
+
+## 5. Implementation and independent checks
+
+The [constructor](all_one_erasure.py) discovers a unary loop with an
+explicit letter cap, returns its complete emission record and loop
+configuration, and computes compressed endpoints at any width. A
+separate verifier replays those records using the existing cascade
+implementation. It rejects changed emissions, incorrect loop states,
+and incorrect loop indices. The plateau rule is exposed only when
+the finite sufficient conditions in Section 2 hold. In particular a
+periodic unary walk alone is not treated as a plateau certificate.
+
+The [saved audit](results/all-one-erasure-plateaus.json) contains full
+certificates at times 1,3,9,23,475. Their construction uses 61,204 binary
+transitions, 30,854 layer dispatches, and 94 stored configurations in
+total. The t=475 certificate alone uses 60,296 transitions, 30,400 layer
+dispatches and 64 configurations. Independent certificate replay is
+charged separately, with the explicit binary-transition upper bound
+from Section 4.
+
+Independent in-place occupancy gates check 645 endpoints at widths
+0--128 and those five times, using 53,518 nonempty erasure sweeps and
+3,379,926 gates. Empty-state identity steps are not counted as sweeps.
+Separate literal runs give H(D)=428 and H(X)=1848, and independently
+reproduce H(O_16)=451 and H(O_32)=2323. Consequently the entire intervals
+16--31 and 32--63 have erasure times 451 and 2323, respectively.
+The costs of those four additional runs are retained in the audit.
+
+For n=10^100+17, the constructor returns the exact 475-step endpoint
+using X, B, and a repetition count, without materialization. It has
+width n-25; exactly 25 coordinates have been erased. This example uses
+the already charged fixed-time certificate and makes no claim about
+the time to empty that enormous endpoint.
+
+Seven new tests cover general fixed-time endpoints, the missing terminal
+flush, the two uniform formulas, hitting-time controls, enormous widths,
+tampered certificates, and incomplete or invalid inputs. Together with
+the existing erasure and binary-transducer tests, all 18 tests pass.
+
+```sh
+python -m unittest test_all_one_erasure test_eroding_prefix test_binary_sweep_transducer
+python all_one_erasure_audit.py results/all-one-erasure-plateaus.json
+```

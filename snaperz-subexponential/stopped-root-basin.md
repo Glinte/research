@@ -188,6 +188,13 @@ width-33 and width-65 controls are built directly, and their stopped
 absorption times are respectively 2323 and 439773. These values are
 checks of (3), not a claimed recurrence or asymptotic growth law.
 
+The later [all-width plateau theorem](all-one-erasure-plateaus.md) proves
+that these absorption times are constant on every block of 32 prefix
+widths n>=32. It also gives the stopped endpoint after 475 sweeps as
+X||B^(h-1)||R_(r+9), for initial width 32h+r+1, h>=1 and 0<=r<32.
+Its finite unary certificate is charged explicitly; the time to absorb
+the resulting repeated-block state is not computed by that formula.
+
 This closes the idea that convergence or a constant stopped control
 alone makes the missing long-time calculation easy. It does not close
 every canonical-input method. A constructive continuation must either
