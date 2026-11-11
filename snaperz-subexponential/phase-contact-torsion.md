@@ -199,6 +199,13 @@ the contact differences equivalent to compatible signed CRT marginals.
 Those products are saturated. The specific identity is absent from the
 three native component words used here, so both conclusions coexist.
 
+The later [odd-cycle wave construction](odd-cycle-wave-contacts.md) gives
+unbounded torsion rank and order: selected cap-four wave phases realize
+(Z/2)^k for arbitrary k. These selections use graph parity and retain
+only part of each phase group; their components are still saturated.
+They have no native-sector promise, and their torsion exponent remains
+two. This is separate from the fixed native Z/3, Z/4 and Z/8 families here.
+
 The original counting objective remains open too. These families are
 explicit, noncanonical, short-period systems. Their integer structure
 is a mathematical detour and a precise warning about synchronized

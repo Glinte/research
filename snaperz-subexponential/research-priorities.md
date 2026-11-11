@@ -65,7 +65,60 @@ catalogues. The H<=K R barrier for literal kernels and explicit return
 iteration remains; no subexponential counter or new canonical period is
 proved. Mathematical detours remain welcome when this search stalls.
 
-## Completed detour: wave contacts are consistent signed marginals
+## Completed detour: odd-cycle selections have unbounded contact torsion
+
+The [odd-cycle wave theorem](odd-cycle-wave-contacts.md) gives occupancy-
+four silent products with contact torsion exactly (Z/2)^k for any k.
+Attach pairwise coprime axes a_i=2 modulo 3 to each odd graph cycle.
+For each edge use waves of period a_i a_j, retaining the phase for every
+residue pair that is either both zero or both positive. Its phase is
+p-1-r, where r solves the two residue congruences. Distinct graph cycles
+use globally coprime axes. No native even-sector promise is made.
+
+At any residue assignment, an odd cycle has an odd number of equal-color
+edges. The wave identity h(t)+h(t+1)+h(t+2)=1-delta(t) transfers this to
+an even sum of the selected head contacts. Conversely, every selected
+residue cell occurs alone by alternating colors on the remaining path.
+Singleton differences and a three-equal-edge assignment generate the
+entire even-sum lattice. The same three-time identity transfers these
+integer combinations to physical rows. Thus, with M_g heads in group g,
+
+    Z^N/L = Z^(N-1-sum M_g) (+) (Z/2)^k.
+
+Membership requires zero interior columns, equal endpoint coordinates
+and an even head sum in each group. Every head has exact order two in
+the quotient. At most fifteen physical rows, at directly constructed CRT
+times, witness twice that head; no product-period table or inverse-filter
+traversal is used. Metadata and sparse witnesses have polynomial bit
+complexity in the binary axis inputs. The sequence a_0=2,
+a_(j+1)=3 product_(i<=j) a_i-1 provides arbitrarily many admissible axes,
+so torsion order and rank are unbounded. The exponent stays two.
+
+The smallest audited triangle (2,5,11) has width 1,001, period 110, 57
+heads and contact rank 58. Thirty related tests pass. The audit checks
+two complete physical cycles, independent integer indices, 400 signed
+membership cases, 144 full small-head witnesses, every singleton cell
+of a five-cycle and a two-triangle product, and independent component
+cycles. All ten source hashes match. Four triangles give width 29,707,040,
+known period 44,290,795,173,348,130 and torsion (Z/2)^4. Metadata and four
+full reduced-coordinate witnesses cost 2,682,354 selected operations,
+including sixty formula contact rows; no physical state or product orbit
+is expanded. A binary huge-axis control constructs only metadata, a
+sparse certificate and coordinate queries.
+
+This settles the possibility left open by the complete-phase wave result:
+multiple partial phase groups can fail saturation already at cap four.
+The complete-phase theorem remains valid; projecting a saturated integer
+lattice need not preserve saturation. Every individual component still
+has a saturated rank-two lattice. These products are all nonerodible,
+so the general erodible conjecture and the canonical counting goal remain
+unachieved. Retain this as a completed structural detour. On the counting
+side, absorbing a zero buffer into a smaller completion still requires
+an exact first-contact clock; no cheap guard constructor was obtained.
+The next useful return transformation must construct that guard or avoid
+it, not assume it as an oracle.
+
+## Previous detour: wave contacts are consistent signed marginals
 
 The [wave-contact theorem](wave-contact-marginals.md) proves an all-width
 positive closure result beyond coprime synchronization. For every chosen
@@ -89,7 +142,9 @@ realizability. The rank is sum phi(d) over divisors d of at least one p_i,
 computed by merging inclusion-exclusion coefficients at equal gcds.
 The entire quotient is free abelian. Arbitrary phase selections at just
 one wave width also have saturated lattice of rank min(s+1,p), where s
-counts distinct selected phases. Multiple partial groups are not covered.
+counts distinct selected phases. That theorem does not cover multiple
+partial groups; the subsequent odd-cycle construction above proves
+explicit nonsaturated families of that type.
 
 The constructor uses no ordinary sweep or product-period table. Membership
 costs O(b sum p_i) integer operations on b explicit head arrays, plus gcds;

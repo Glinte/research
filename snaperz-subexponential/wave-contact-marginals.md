@@ -318,6 +318,14 @@ products remain saturated while the different native head profiles can
 create torsion. The general erodible contact conjecture remains open:
 these products retain silent prefixes and missing contact columns.
 
+The subsequent [odd-cycle selection theorem](odd-cycle-wave-contacts.md)
+settles a different question: selected phases from multiple groups can
+have torsion (Z/2)^k for arbitrary k, already at occupancy cap four.
+Its exact obstruction is an even head sum for each odd graph cycle.
+This does not contradict the complete-phase result here: projection to
+selected phase columns need not preserve saturation of an integer lattice.
+The new families remain nonerodible and have no native-sector promise.
+
 The canonical counting target remains the construction of compressed
 controller returns with feedback, exact time and terminal parity. The
 new gcd/marginal calculation requires the wave structure already proved;

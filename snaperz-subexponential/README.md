@@ -16,7 +16,19 @@ top-level reset query while retaining the ordinary child-profile cache.
 The finite work savings do not remove explicit controller-return
 iteration or establish a wall-time or subexponential guarantee.
 
-The latest [mathematical detour](wave-contact-marginals.md) proves that
+The latest [mathematical detour](odd-cycle-wave-contacts.md) constructs
+occupancy-four wave products with contact torsion exactly (Z/2)^k for
+arbitrary k. Select phases by equal zero/positive residues along odd
+graph cycles; graph-cut parity becomes the sole integer obstruction on
+each group of head coordinates. Exact membership is one parity check
+per group, and at most fifteen physical contact rows witness twice any
+head coordinate without traversing the product orbit. Thirty related
+tests and the independent audit pass. This proves unbounded torsion
+order and rank, with exponent two, despite saturated individual waves.
+These products are silent and nonerodible, with no native-sector promise;
+the erodible contact conjecture and canonical counting target remain open.
+
+The preceding [wave-marginal detour](wave-contact-marginals.md) proves that
 complete phase groups of the explicit cap-four waves have saturated
 contact lattices, even with arbitrary common factors among their periods.
 A three-time identity converts contact-row differences into compatible
