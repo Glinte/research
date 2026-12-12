@@ -78,6 +78,20 @@ class RegisterTests(unittest.TestCase):
                 y = inverse_sweep(y)
             self.assertEqual(decoded, x+(0,)+y)
 
+    def test_separator_at_each_gate(self):
+        for w in words((1, 2), 8):
+            left = (0,)+decode_zero_end(w)+(0,)
+            for k in (1, 2):
+                tail = (5, 0, 0, 3, 0)
+                x = left+tail
+                for letter in 'P'*k+'ZD':
+                    head = {'P': x[0]+1, 'Z': x[0], 'D': 0}[letter]
+                    x = sweep((head,)+x[1:])
+                    tail = sweep(tail)
+                    self.assertEqual(x[len(left)-1:], (0,)+tail)
+                new = (w+(k,))[1:]
+                self.assertEqual(x, (0,)+decode_zero_end(new)+(0,)+tail)
+
     def test_validation(self):
         with self.assertRaises(ValueError):
             batch((0,), (), 1)
