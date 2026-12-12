@@ -93,6 +93,25 @@ class EventClockTests(unittest.TestCase):
             self.compare(xs, 1, inverse, 121, True)
             self.compare(xs, 25, inverse, 125, True)
 
+    def test_reflection_across_limb_boundaries(self):
+        # The packed root is K-fixed. Its first tail visit is n-k steps away.
+        widths = [31, 32, 63, 64, 65, 84, 86, 126, 128, 168, 170, 172, 257, 342, 1024, 1025]
+        for k in (1, 25):
+            right = [(k,)+(1,)*(n-k)+(0,)*(k-1) for n in widths]
+            left = [contact_reflection_diagonal(x) for x in right]
+            for exe in (self.exe, self.portable):
+                for flags in ([], ["--parity"]):
+                    args = ["--tail", str(k), *flags]
+                    forward = search(exe, left, *args)
+                    reverse = search(exe, right, *args, "--inverse")
+                    for i, n in enumerate(widths):
+                        r = n-k
+                        for item, stop, end in [(forward[i], r, right[i]),
+                                                (reverse[i], r+1, left[i])]:
+                            self.assertEqual((item["status"], item["steps"], item["scanned"]),
+                                             ("hit", 2*r, stop))
+                            self.assertEqual(tuple(item["row"]), end)
+
     def test_width_fifty_gap_and_restart(self):
         x = (7, 1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 1, 0, 0, 0, 0,
              5, 1, 0, 0, 0, 0, 5, 1, 0, 0, 0, 2, 0, 0,

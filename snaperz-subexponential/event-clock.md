@@ -132,6 +132,15 @@ examines 146777 steps. In the forward direction from its endpoint
 it examines 146776. A visit can occur before any usable symmetry,
 so this result does not imply a bound on all gap sizes.
 
+The packed root gives a test at any width. Take 1 <= k <= n-2
+and r=n-k. The root is fixed by K. Its expanding pile first reaches
+the last k cells at time r, in the row
+`v=(k,1^r,0^(k-1))`. By reflection the preceding visit is Kv
+at time -r. Thus the gap is exactly 2r and its center is fixed by
+K. A forward scan from Kv takes r steps and an inverse scan from
+v takes r+1. The tests use this identity across limb boundaries
+through width 1025.
+
 ## Completing wall runs
 
 The [wall timings](wall-kernels.md) leave a first-event query at
