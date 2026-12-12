@@ -5,12 +5,16 @@ from frontier_six_register import PORTS, PRICE, REGISTER, orbit
 from snaperz import sweep
 
 
-def support(register, word):
-    """Relative sites occupied in a scan interval, including retimed phases."""
+def support(register, word, *, zeros=False):
+    """Relative sites occupied, or empty at least once, in a scan interval."""
     seen = set()
 
     def observe(row, offset=0):
-        seen.update(offset+j for j, v in enumerate(row) if v)
+        if zeros:
+            row = (0,)*offset + row
+            seen.update(j for j in range(8) if j >= len(row) or not row[j])
+        else:
+            seen.update(offset+j for j, v in enumerate(row) if v)
 
     z = register
     for i, count in enumerate(word[::2]):
@@ -34,8 +38,8 @@ def support(register, word):
     return frozenset(seen)
 
 
-def supports():
+def supports(*, zeros=False):
     """Reachable site sets for each safe instruction and input."""
-    return {(j, i, x): support(z, port.word(x))
+    return {(j, i, x): support(z, port.word(x), zeros=zeros)
             for j, port in enumerate(PORTS) for i, z in enumerate(REGISTER)
             for x in (0, 1) if port.safe(i % 2, i//2, x)}
