@@ -1,12 +1,14 @@
 # A superquadratic lower bound for erodible divider periods
 
 Let \(P(n)\) be the largest slot period of the [base-four
-divider](divider-order.md) on \(n\) digits. Then
+divider](divider-order.md) on \(n\) digits. For every \(n\ge1\),
 \[
-               P(n)\ \ge\ \left(\frac{7n+12}{96}\right)^{11/3}.
+  P(n)\ \ge\ \max\left\{
+    \left(\frac{7n+12}{96}\right)^{11/3},
+    \ 4\left(\frac{3n+4}{112}\right)^{9/2}\right\}.
 \]
-The construction also counts its own pulses in polynomial time
-in the bit length of the divider width.
+Thus \(P(n)=\Omega(n^{9/2})\). Both constructions count their own
+pulses in polynomial time in the bit length of the divider width.
 
 The [physical realization](frontier-divider.md) gives erodible
 native states at widths \(12(n+1)\), with occupancy at most six
@@ -15,7 +17,7 @@ times the slot periods. This lower bound concerns the maximum
 over divider states. It leaves open exponential growth there and
 the counting problem from the canonical packed start.
 
-## One lift
+## A 64-tick lift
 
 Take any \(n\)-digit state with primitive slot period \(p\) and
 an odd last-rank pulse count \(m\). The empty state is allowed,
@@ -89,7 +91,7 @@ ones with period a power of two, since each rank multiplies the
 previous period by a divisor of four. Its 64-step action has
 period 32, so its slot period must be \(64\cdot32\).
 
-## All lengths and arithmetic counting
+## All lengths for the first lift
 
 Starting empty, after \(k\) lifts the parameters are
 \[
@@ -104,10 +106,58 @@ bits for a fixed seed. The physical terminal count is \(6m_k\).
 Given arbitrary \(n\), choose \(n_k\le n<n_{k+1}\) and append
 any \(n-n_k\) digits. Projection onto the old prefix forces
 the resulting period to be a multiple of \(p_k\). Since
-\(7n+12<12\cdot8^{k+1}\), this proves the claimed bound.
+\(7n+12<12\cdot8^{k+1}\), this proves the first bound.
 The closed pulse formula applies to the explicitly constructed
 states before these arbitrary extensions.
 
+## A 256-tick lift
+
+The same proof works with any active cycle of power-of-two
+length whose states each return under idle drive.
+To get the second bound, use a **nonempty** odd-pulse seed.
+Expand each digit with fifteen preceding copies of 2. This
+applies the pairing four times. Then append
+
+    22223011001010200001
+
+The finite calculation now gives
+
+| Ticks per block | Active cycle length | Total on zeros | Total on ones |
+|---:|---:|---:|---:|
+| 256 | 1,024 | 61,525 | 61,486 |
+
+Use the same loop above with twenty digits and 256 ticks,
+stopping at the first return to the displayed state. All 1,024
+zero returns are exact. The two independent verifiers use
+literal simultaneous updates and packed pulse words.
+
+Since the odd count \(m\) generates the cyclic group of order
+1,024, the lift has
+\[
+        n'=16n+20,\qquad
+        p'=2^{18}p,\qquad
+        m'=61525p-39m.
+\]
+Here \(p\) must be even to keep \(m'\) odd, which holds for
+every nonempty prefix. After \(k\) lifts from a single digit,
+\[
+        n_k=\frac{7\cdot16^k-4}{3},\qquad
+        p_k=4\cdot2^{18k},\qquad
+        m_k=(-39)^k+246100\frac{2^{18k}-(-39)^k}{262183}.
+\]
+Use \(n_k\le n<n_{k+1}\) and \(3n+4<7\cdot16^{k+1}\) to
+obtain the second bound by projection as before.
+
+One can improve its constant by taking the first 31 digits of
+the [32-digit witness](divider-order.md) as seed. They have
+period \(2^{30}\) and odd count, by the final quadrupling.
+The same calculation gives, for \(n\ge31\),
+\[
+     P(n)\ge 2^{30}\left(\frac{3n+4}{16\cdot97}\right)^{9/2}.
+\]
+
 Run `python3 -m unittest test_divider_growth_clock` to check the
-table, the first lifts on short inputs and the two-lift state
-of length 108, period 4,194,304 and pulse count 1,222,405.
+tables, the short-input lifts and the two-lift state of length
+108, period 4,194,304 and pulse count 1,222,405. The first
+256-tick lift from a single digit also agrees with the direct
+divider at length 36, period 1,048,576 and pulse count 246,061.
