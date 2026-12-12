@@ -10,7 +10,7 @@ The [counter](peak_gap_observe.py) computes the period,
 and the two distances below. The binary-mass cost is polynomial
 in \(\log(m+2)\) for
 \[
- 2\le k\le14,\qquad 17\le k\le20.
+ 2\le k\le14,\qquad 17\le k\le21.
 \]
 Use `observed_wall(k, m)`. Zero full-gap mass denotes absence.
 A missing distance likewise denotes absence of the specified
@@ -94,7 +94,8 @@ bound the number of head blocks for all sufficiently large
 masses, hence also the number of visits to the kernel
 section. The remaining small masses form fixed finite sets.
 The same certificates settle absence of a full gap for
-the larger \(s=1\) cases. The width-two gate is a direct
+the larger \(s=1\) cases. Width 21 uses [its own affine trace](peak-gap-twentyone.md)
+for all masses from 451 onward. The width-two gate is a direct
 countdown with period \(m\), \(V_1=V_\beta=1\).
 
 At \(s=4\), use the [two thresholds and translated

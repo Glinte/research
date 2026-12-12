@@ -6,6 +6,7 @@ from peak_gap_kernel import EXPONENTS
 from peak_gap_observe import ObservedCounter, Wall, observe_step, observed_wall
 from peak_gap_portal import portal
 from peak_gap_portal_test import orbit
+from peak_gap_twentyone import has_portal, verify_large_branch
 
 
 def direct(k, m):
@@ -44,6 +45,16 @@ class ObserveTest(TestCase):
                 if x == root:
                     break
             self.assertEqual((p, r, h, top, one), (elapsed, returns, mark, t, u))
+
+    def test_width_twentyone(self):
+        verify_large_branch()
+        for m in range(21, 41):
+            self.assertEqual(observed_wall(21, m), direct(21, m))
+        for m in range(21, 451):
+            if has_portal(m):
+                h = 432//(m-8)
+                self.assertEqual(observed_wall(21, m),
+                                 Wall(m+920, 12*h+38, 2*h+1, m-20, 470, m+469))
 
     def test_huge(self):
         r = observed_wall(12, 10**18+7)

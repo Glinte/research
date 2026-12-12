@@ -109,17 +109,19 @@ class ObservedCounter(Counter):
 
 
 def observed_wall(width, mass):
-    """Readouts at widths 2..14 and 17..20, with mass >= width.
+    """Readouts at widths 2..14 and 17..21, with mass >= width.
 
     Times are nonnegative offsets from the indicated starting state
     to the portal Z. An absent portal gives None for both distances.
     """
     if (type(width) is not int or type(mass) is not int or mass < width
-            or width not in (*range(2, 15), 17, 18, 19, 20)):
-        raise ValueError("expected width 2..14 or 17..20 and mass >= width")
+            or width not in (*range(2, 15), *range(17, 22))):
+        raise ValueError("expected width 2..14 or 17..21 and mass >= width")
     beta = mass-width+1
     if width == 2:
         return Wall(mass, 1, 1, beta, 1, 0)
+    if width == 21 and mass >= 451:
+        return Wall(790*mass + 122370, 12, 3603, 0, None, None)
     k = max(r for r in EXPONENTS if r < width)
     s = width-k
     d, q = 2*k-1, EXPONENTS[k]
