@@ -8,6 +8,7 @@ from pathlib import Path
 from particle_arch import graphs
 from period26_code import Program
 from period26_inventory import Inventory, intervals, within
+from period26_series import DEN, Series
 
 
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
@@ -22,6 +23,33 @@ class InventoryTests(unittest.TestCase):
             cls.graph, = graphs(exe, [26])
         cls.inv = Inventory.build(cls.graph)
 
+    def test_series(self):
+        series = Series(self.graph)
+        terms = series.numerator
+        self.assertEqual(len(terms), 251)
+        self.assertEqual((max(i for i, j in terms), max(j for i, j in terms)), (91, 68))
+        self.assertEqual(min(j for _, j in terms), 0)
+        sizes = self.graph.counts(500)
+        for n in (0, 7, 9, 15, 41, 58, 89, 99, 100, 206, 259, 260, 387, 500):
+            k = sizes[n]//26
+            self.assertEqual(series.cycles(n), k)
+            for m in (1, 2, 13, 4096):
+                self.assertEqual(series.cycles(n, m), k % m)
+        for n, counts in enumerate(self.inv.maximum_counts(401), 1):
+            if n not in (9, 24, 47, 86, 135, 259, 350, 401):
+                continue
+            if not counts:
+                continue
+            for prime in [2, 3, 5]:
+                m = sorted(counts)[len(counts)//2]
+                self.assertEqual(series.at(n, m, prime, maximum=True), counts[m] % prime)
+                hitting = sum(v for i, v in counts.items() if m-7 <= i <= m+18)
+                self.assertEqual(series.at(n, m-7, prime), hitting % prime)
+        self.assertEqual(series.cycles(10**60, 10**9+7), 91711928)
+        self.assertEqual(series.at(10**60, 35*10**59, 5), 1)
+        with self.assertRaises(ValueError):
+            series.at(25, 30, 4)
+
     def test_loops(self):
         cycles = list(self.inv.loops())
         self.assertEqual(sorted((len(s), k) for s, k in cycles),
@@ -30,6 +58,10 @@ class InventoryTests(unittest.TestCase):
         disjoint = [(a, b) for s, a in cycles for t, b in cycles
                     if a < b and s.isdisjoint(t)]
         self.assertEqual(disjoint, [(77, 90)])
+        expected = {(0, 0): 1, (48, 4*48-77-90): 1}
+        for s, m in cycles:
+            expected[len(s), 4*len(s)-m] = -1
+        self.assertEqual(expected, DEN)
 
     def test_proper_divisors(self):
         # The only terminal profiles with more than one completion phase
