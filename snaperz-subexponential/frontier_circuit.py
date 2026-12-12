@@ -37,17 +37,17 @@ class Circuit:
     def sites(self):
         """Yield (port, A address, B address) for each nonlinear instruction."""
         for gate in self.gates:
-            k = 4*gate[-1]
+            k = 8*gate[-1]
             if len(gate) == 1:
                 yield RIGHT_XOR, 0, k
                 continue
-            i = 4*gate[0]+1
+            i = 8*gate[0]+1
             yield LEFT_XOR, 0, i
             if len(gate) == 2:
                 yield RIGHT_XOR, 1, k
             else:
-                j = 4*gate[1]+1
-                dummy = 4*self.wires
+                j = 8*gate[1]+1
+                dummy = j+3
                 yield LEFT_XOR, 1, j
                 yield LEFT_XOR, 0, dummy
                 yield RIGHT_XOR, 2, k
@@ -57,19 +57,19 @@ class Circuit:
 
     def compile(self):
         """Choose well-separated passes and fill the remaining tape by exchanges."""
-        stride = 4*self.wires+8
-        sites = tuple(self.sites())
-        length = stride*(len(sites)+1)
         ports = []
-        p = q = 0
-        for time, (port, u, v) in enumerate(sites, 1):
-            a, b = time*stride+u, time*stride+v
-            if not (p <= a < length-1 and q <= b < length-1):
+        p = q = time = previous = 0
+        for port, u, v in self.sites():
+            time += 4+max(0, previous-v)
+            previous = v
+            a, b = time+u, time+v
+            if not (p <= a and q <= b):
                 raise AssertionError("invalid site order")
             ports.extend([LEFT]*(a-p))
             ports.extend([RIGHT]*(b-q))
             ports.append(port)
             p, q = a+1-port.lane, b+port.lane
+        length = time+8*self.wires+8
         ports.extend([LEFT]*(length-1-p))
         ports.extend([RIGHT]*(length-1-q))
         return Program(self, length, tuple(ports))
@@ -111,8 +111,7 @@ class Program:
         check_bits(data, n)
         b = [0]*self.length
         for i, x in enumerate(data):
-            b[4*i], b[4*i+1] = 1, x
-        b[4*n] = 1
+            b[8*i], b[8*i+1], b[8*i+4] = 1, x, 1
         tail = iter(b[1:])
         tape = tuple(next(tail) if port.lane else 0 for port in self.ports)
         return 1, 1, tape

@@ -10,7 +10,9 @@ and an input v, there is an explicit ordinary Snaperz state with
 * primitive period K times the primitive period of v under F.
 
 The scale K depends only on the circuit. The [compiler](frontier_circuit.py)
-computes K and the initial section code in polynomial time.
+computes K and the initial section code in polynomial time. For fixed local circuits repeated along a
+one-dimensional array the width is O(n), including a bounded
+number of left-to-right or right-to-left layers.
 At the exact ordinary time K the new state is the encoding of F(v).
 In particular this is a simulation under indefinite iteration.
 The construction is within the silent balanced shell. The packed
@@ -116,34 +118,35 @@ each lane again follow its register position. Thus after L passes
 the position convention is restored.
 
 We can program a list of controlled exchanges with desired
-address pairs (u,v), where 0<=u<=2 and 0<=v<=4n+1. Put
+address pairs (u_i,v_i), where 0<=u_i<=2 and 0<=v_i<=8n-4.
+For h such exchanges, set r_0=v_0=0, then choose
 
-    s=4n+8,      L=s(h+1),
+    r_i = r_(i-1)+4+max(0,v_(i-1)-v_i),        1<=i<=h,
+    L = r_h+8n+8.
 
-where h is the number of these exchanges. For exchange i=1,...,h,
-choose the site with previous lane counts
+For exchange i choose the site with previous lane counts
 
-    p=is+u,       q=is+v.
+    p=r_i+u_i,       q=r_i+v_i.
 
 Both counts increase strictly, with sufficient room before the
 end. Fill all intervening and remaining positions by ordinary
-exchanges to give exactly L-1 of each lane. At pass is the site
-reads A_u,B_v as desired. Over L passes it sees each aligned
-pair (A_j,B_k) with j-k=u-v modulo L exactly once. The next
+exchanges to give exactly L-1 of each lane. At pass r_i the site
+reads A_(u_i),B_(v_i) as desired. Over L passes it sees each aligned
+pair (A_j,B_k) with j-k=u_i-v_i modulo L exactly once. The next
 section arranges that only the desired pair and at most one
 neighbor can have an effect.
 
 ## 3. Address layout and gate implementations
 
 Use A=(1,a,b,0,...) where a,b are temporary bits initially zero.
-At B positions 4i,4i+1,4i+2,4i+3 put
+At B positions starting at t_i=8i for i=0,...,n-1 put
 
-    (1,x_i,0,0)           for i=0,...,n-1.
+    (1,x_i,0,0,1,0,0,0).
 
-At 4n put a further one and keep all remaining positions zero.
-Write t_i=4i. Potentially active alignments for B group i
-have differences in [-4i-1,2-4i]. These intervals are disjoint
-from each other and disjoint modulo L. Thus each programmed
+All remaining positions are zero. Thus B consists of four-site
+groups, alternating data groups and dummy groups. Potentially
+active alignments for the group starting at t have differences in
+[-t-1,2-t]. These intervals are disjoint even modulo L. Thus each programmed
 difference selects just one B group. Within the group, the
 following table accounts for all possible effects. A row is
 used only under the indicated conditions.
@@ -152,17 +155,18 @@ used only under the indicated conditions.
 | --- | --- | --- |
 | A* at (0,t_i+1) | a XOR= x_i | |
 | A* at (1,t_i+1) | b XOR= a AND x_i, then a XOR= 1 | |
-| A* at (0,4n) | a XOR= 1 | |
+| A* at (0,t_i+4) | a XOR= 1 | |
 | B* at (0,t_i) | x_i XOR= 1 | a=b=0 |
 | B* at (1,t_i) | x_i XOR= a | b=0 |
 | B* at (2,t_i) | x_i XOR= b | |
 
-For example, difference -4i in the second row has two alignments.
-At its designated pass the register holds A_1,B_(4i+1), giving
+For example, difference -t_i in the second row has two alignments.
+At its designated pass the register holds A_1,B_(t_i+1), giving
 the intended update of b. One pass later the register holds
-A_0,B_(4i), flipping a. The third row is an unconditional
-correction at the dummy group. For the fourth and fifth rows
-the other possible alignment would update B_(4i+2), but the
+A_0,B_(t_i), flipping a. The third row is an unconditional
+correction at the dummy group immediately following data group i.
+For the fourth and fifth rows
+the other possible alignment would update B_(t_i+2), but the
 relevant A bit is zero by the stated condition. The remaining
 rows have just one active alignment. No action targets A_0.
 The possible extra alignments are within one pass of the chosen
@@ -184,7 +188,11 @@ The gate indices within each gate are distinct. These operations
 therefore leave their controls unchanged until the temporary bits
 have been cleared. This proves by induction on the list of gates
 that L passes simulate one application of F. We have h<=7g,
-so L=O(n(g+1)).
+so L=O(n(g+1)). More precisely, if V is the sum of all downward
+jumps in the B addresses v_i then L=8n+8+4h+V. A bounded number
+of layers of fixed gates on consecutive bits in spatial order have
+h=O(n) and V=O(n), including the wrap from one layer to the next.
+Such circuits therefore have linear sweep width.
 
 ## 4. Exact period
 

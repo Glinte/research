@@ -44,6 +44,11 @@ class CircuitTests(unittest.TestCase):
                 self.assertGreaterEqual(mass+1, length)
             self.assertEqual((length+1, mass+2), (program.width, program.width))
 
+    def test_local_width(self):
+        for n in (3, 10, 100):
+            circuit = Circuit(n, tuple((i, i+1, i+2) for i in range(n-2)))
+            self.assertLess(circuit.compile().length, 100*n)
+
     def test_validation(self):
         for n, gates in ((0, ()), (1, ((1,),)), (3, ((0, 0),)), (3, ((),))):
             with self.assertRaises(ValueError):
