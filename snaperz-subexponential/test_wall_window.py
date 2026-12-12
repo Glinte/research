@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from snaperz import sweep
+from wall_totals import RULES, Totals, lookup, table
 from wall_window import LONG, SHORT, Column, count, discover
 
 HERE = Path(__file__).parent
@@ -26,6 +27,28 @@ def literal(n, t):
             pushes[h] += balance < 0
         x = y
     return visits, tuple(map(Column._make, zip(x, pulls, mass, pushes, strict=True)))
+
+
+class AggregateTests(unittest.TestCase):
+    def test_increments(self):
+        self.assertEqual(len(table()), 98)
+        for t, delta in [(475, (0, 1805, 4481, 4380)), (246317, (0, 1823111, 4409516, 4409209))]:
+            k, d, _ = RULES[t]
+            sequence = [lookup(k+r, t).visits for r in range(d)]
+            self.assertEqual(sequence, sequence[32:]+sequence[:32])
+            self.assertNotEqual(sequence[0], sequence[16])
+            for r in range(d):
+                n = k+r+d*(2**4000+7)
+                diff = tuple(a-b for a, b in zip(lookup(n+d, t), lookup(n, t), strict=True))
+                self.assertEqual(diff, delta)
+
+    def test_short_table(self):
+        for n in range(32, 96):
+            visits, cols = literal(n, 475)
+            self.assertEqual(lookup(n, 475), Totals(visits, *map(sum, list(zip(*cols))[1:])))
+        for n, t in [(31, 475), (5375, 246317), (100, 476), (65.5, 475)]:
+            with self.assertRaises(ValueError):
+                lookup(n, t)
 
 
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
@@ -71,6 +94,7 @@ class WindowCountTests(unittest.TestCase):
         self.assertEqual(p.visits, 52073)
         self.assertEqual(p.totals(), (n, 28486109374999999903707, 68898687499999995064900,
                                       68893890624999995059993))
+        self.assertEqual(lookup(n, p.steps), Totals(p.visits, *p.totals()[1:]))
         self.assertEqual(p.column(10001), Column(3, 38017, 102550, 102547))
         block = p.columns[5376:5440]
         self.assertEqual(tuple(map(sum, zip(*block, strict=True))), (64, 1823111, 4409516, 4409209))
