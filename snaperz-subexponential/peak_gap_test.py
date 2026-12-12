@@ -1,0 +1,52 @@
+"""Run with python -m unittest peak_gap_test."""
+
+from unittest import TestCase
+
+from arithmetic_return_family import inverse_sweep
+from eroding_prefix import erase_step
+from facilitated_sweep import gaps
+from peak_gap import eroded_rows, peaks
+from snaperz import sweep
+
+
+class SharedGapTest(TestCase):
+    def test_thresholds(self):
+        width = 32
+        eroded = [(1,) * k for k in range(width + 1)]
+        ordinary = eroded.copy()
+        for t, (x, first) in enumerate(eroded_rows(width, 5000)):
+            self.assertEqual(x, eroded[width])
+            self.assertEqual(first, tuple(
+                next(k for k, row in enumerate(eroded) if len(row) >= i)
+                for i in range(1, len(x) + 1)))
+            for i, g in enumerate(gaps(x), 1):
+                if g >= 2:
+                    self.assertLessEqual(first[i-1], i + t - g + 1)
+            for k, row in enumerate(ordinary):
+                size = min(k - 1, len(eroded[k]))
+                if size > 0:
+                    self.assertEqual(gaps(row)[:size], gaps(x)[:size])
+            eroded = list(map(erase_step, eroded))
+            ordinary = list(map(sweep, ordinary))
+        self.assertFalse(eroded[width])
+
+    def test_triangle(self):
+        width = 80
+        infinite = [(1,) * (2 * width)]
+        for _ in range(width):
+            infinite.append(sweep(infinite[-1]))
+        u = ()
+        ramp = (width,) + (0,) * (width - 1)
+        for j in range(1, width + 1):
+            u = inverse_sweep(u + (1,))
+            ramp = inverse_sweep(ramp)
+            self.assertEqual(u, ramp[:j])
+            for i, g in enumerate(gaps(u), 1):
+                other = gaps(infinite[j + 1 - i])[i - 1]
+                self.assertEqual(max(1, g), max(1, other))
+
+    def test_records(self):
+        table = [(n, event.gap) for n, event in peaks(32, 5000)]
+        self.assertEqual(table, [(2, 1), (3, 2), (5, 4), (8, 5),
+                                 (16, 10), (32, 18)])
+        self.assertEqual(list(peaks(1, 0)), [])
