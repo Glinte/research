@@ -113,6 +113,10 @@ class Heads:
         side = (g+head) % 2
         return (g+side-head)//2+(self.unmatch(i)[1] if head else 0)
 
+    def skip(self, i, head, target=None, backward=False):
+        """Optional whole-period translation, keeping searched peaks below target."""
+        return None
+
     def match(self, label):
         """Find the temporal D closing this U."""
         if not label:
@@ -127,6 +131,9 @@ class Heads:
             p, head = self.advance(p, head)
             if self.peak(p, head) >= target:
                 break
+            step = self.skip(p, head, target)
+            if step is not None:
+                (p, head), _, _ = step
         return p+(head if self.height(p)+head == target else 2,)
 
     def unmatch(self, i):
@@ -141,6 +148,10 @@ class Heads:
         duration = 1+(k == 2)
         while self.peak(p, head) < target:
             duration += self.cost(p, head)
+            step = self.skip(p, head, target, backward=True)
+            if step is not None:
+                (p, head), elapsed, _ = step
+                duration += elapsed
             p, head = self.retreat(p, head)
         g = self.stays(p)
         side = (head+g) % 2
@@ -150,6 +161,9 @@ class Heads:
 
     def jump(self, i, head):
         """Advance one head, or skip a run of five-site translations."""
+        step = self.skip(i, head)
+        if step is not None:
+            return step
         if i and i[-1] >= 3:
             copies = (self.stays(i[:-1])+1-i[-1])//5
             if copies:
