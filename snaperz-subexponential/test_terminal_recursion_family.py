@@ -3,7 +3,8 @@ import unittest
 from arithmetic_return_family import CANONICAL_FAMILIES, Family
 from peak_gap_terminal import count as original
 from snaperz import sweep
-from terminal_recursion_family import Reservoir, count
+from terminal_recursion_family import LiftedReservoir, Reservoir, count
+from terminal_recursion_local import Local
 from terminal_recursion_translation import Suffixes
 
 
@@ -32,6 +33,8 @@ def literal(m, family):
 
 def orbit_power(x, ticks):
     """Ordinary power and post-step visits, using the whole small orbit."""
+    if not x:
+        return x, 0
     y = x
     states = []
     counts = [0]
@@ -76,10 +79,22 @@ class FamilyTests(unittest.TestCase):
 
     def test_binary_parameters(self):
         suffixes = Suffixes(9)
+        ordinary = Local(suffixes)
         for bits in (128, 1000):
             family = Family(2**bits+9, 3**bits+17)
             oracle = Reservoir(family, suffixes)
+            lifted = LiftedReservoir(family, ordinary)
             for m in range(2, 10):
+                expected = direct_big(m, family)
+                self.assertEqual(oracle.packed(m), expected)
+                self.assertEqual(lifted.packed(m), expected)
+
+    def test_lifted(self):
+        ordinary = Local(Suffixes(9))
+        for d, q in ((0, 0), (0, 130), (130, 0), (31, 435), (71, 110)):
+            family = Family(d, q)
+            oracle = LiftedReservoir(family, ordinary)
+            for m in range(1, 13):
                 self.assertEqual(oracle.packed(m), direct_big(m, family))
 
     def test_kernels(self):
@@ -93,6 +108,8 @@ class FamilyTests(unittest.TestCase):
         suffixes = Suffixes(3)
         with self.assertRaises(ValueError):
             Reservoir(None, suffixes)
+        with self.assertRaises(ValueError):
+            LiftedReservoir(Family(1, 1), suffixes)
         with self.assertRaises(ValueError):
             Reservoir(Family(1, 1), suffixes).packed(0)
         with self.assertRaises(ValueError):

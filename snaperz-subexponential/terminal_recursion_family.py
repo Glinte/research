@@ -1,6 +1,7 @@
 """A weighted Dyck seed for the arithmetic injection and tail-power families."""
 
 from arithmetic_return_family import CANONICAL_FAMILIES, Family
+from terminal_recursion_local import Lifts, Local
 from terminal_recursion_translation import Suffixes, Translated
 
 
@@ -39,6 +40,17 @@ class Reservoir(Translated):
         if m == 1:
             return self.family.constant+1, self.family.q+1
         return self.count(m+1)
+
+
+class LiftedReservoir(Lifts, Reservoir):
+    """Translate individual queries into an ordinary, unweighted suffix solver."""
+
+    def __init__(self, family, ordinary, cache_size=None):
+        if not isinstance(ordinary, Local):
+            raise ValueError("an ordinary local solver is required")
+        super().__init__(family, ordinary.suffixes, cache_size)
+        self.ordinary = ordinary
+        self.limit = ordinary.limit
 
 
 def count(n, removed=16, suffixes=None):
