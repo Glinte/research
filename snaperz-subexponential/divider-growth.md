@@ -6,7 +6,7 @@ lap of \(p\) slots, with \(m\) odd and \(16\mid p\). Also suppose
 all these pulses fall on the same parity of time. Their gaps are
 one modulo three by the divider rule, hence have the form
 \[
-                 4+6x_i,\qquad x_i\ge0,quad 0\le i<m.
+                 4+6x_i,\qquad x_i\ge0,\quad 0\le i<m.
 \]
 Take any starting pulse and list its following gap first. Use
 cyclic subscripts on \(x\).
@@ -95,6 +95,31 @@ modulo four. Indeed each positive value from one pass occurs
 twice. The parity of the count of odd values in one pass is
 \(\sum_i y_i-S_r\), which is odd since
 \(4M+6\sum_i y_i=4p\) gives \(\sum_i y_i=p/2\).
+
+## Changes of phase
+
+Let \(N\) count the odd entries of \(x\). This is exactly the
+number of changes between the two pulse phases modulo four,
+including the last gap back to the first pulse. If a lift
+succeeds, its new count satisfies
+\[
+                2\le N'\le 6N-2 .
+\]
+Indeed each odd input entry occurs in exactly three of the
+sums for positive entries of \(y\). Thus at most \(3N\) entries
+of \(y\) are odd. At least one of these belongs to the selected
+phase since \(S_r\) is odd. Over each pass of the second pair,
+all other entries contribute to at most one sum, so there are
+at most \(3N-1\) odd outputs per pass. The lower bound follows
+from the congruence modulo four above. The upper bound is sharp
+even on actual divider words. From the seed below, two choices
+of \((0,0)\) give successive counts \(2,2,10\).
+
+After \(k\) successful lifts there are at most
+\(6^k(N-2/5)+2/5\) changes in \(8^k p\) ticks. In any infinite
+growth path the density of changes per tick would therefore
+vanish exponentially. Counting changes alone does not determine
+the next profile, which uses the sizes of even gaps as well.
 
 ## Two constraints on the profile
 

@@ -78,8 +78,16 @@ class GrowthTests(unittest.TestCase):
                         z = extend(gaps, c, r)
                         self.assertEqual(period(z), 8*period(gaps))
                         self.assertEqual(len(z) % 2, 1)
-                        self.assertEqual(sum(a % 2 for a in z) % 4, 2)
+                        odd = sum(a % 2 for a in z)
+                        self.assertEqual(odd % 4, 2)
+                        self.assertLessEqual(odd, 6*sum(a % 2 for a in gaps)-2)
             self.assertEqual(options(gaps), check)
+
+    def test_change_bound_is_sharp(self):
+        first = extend(SEED_GAPS, 0, 0)
+        second = extend(first, 0, 0)
+        self.assertEqual([sum(a % 2 for a in x)
+                          for x in (SEED_GAPS, first, second)], [2, 2, 10])
 
     def test_dead_end(self):
         x = SEED_GAPS
