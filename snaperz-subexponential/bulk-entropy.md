@@ -9,7 +9,8 @@ at **every density rho>1**.
 Conversely, every spatially ergodic, jointly space/time stationary law
 with finite mean density **rho<1** has zero temporal entropy. This extends
 the [geometric renewal theorem](bulk-renewal.md) without an independence
-assumption. The critical density rho=1 remains open. Above one we prove
+assumption. The [critical shift construction](critical-shift.md) now gives
+positive temporal entropy also at rho=1. Above one we prove
 existence of particular mixing laws, not an entropy claim for the
 geometric product law.
 
@@ -195,7 +196,8 @@ below one.
 There is a precise distinction across density one: every jointly
 stationary spatially ergodic finite-mean law below it has zero temporal
 entropy, whereas every density above it admits both zero-entropy and
-mixing positive-entropy examples. No conclusion at equality is claimed.
+mixing positive-entropy examples. The [critical shift](critical-shift.md) supplies a
+positive-entropy example at equality.
 
 Canonical finite states have mass equal to width; their deficient-ring
 embedding has only one extra separator. The transport subsystem is
