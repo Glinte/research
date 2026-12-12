@@ -56,7 +56,7 @@ class Stacks:
         return k + (self.zeros(mass, k),)
 
     def _outside(self, mass, name):
-        """Reflected negative run, including both steps crossing the wall."""
+        """Reflected zero run, including both steps crossing the wall."""
         if not name:
             return (), 2
         i, u = name[:-1], name[-1]
