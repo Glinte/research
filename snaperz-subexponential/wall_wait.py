@@ -11,15 +11,24 @@ from wall_kernels import exceptional_prefix, runs
 BLOCK = 1 << 33
 
 
-def event(engine, x, limit, parity=False):
-    """Run one positive-time search, including the last tick of the interval."""
-    if type(limit) is not int or not 1 <= limit < (1 << 64):
-        raise ValueError("the block length must fit in a positive unsigned 64-bit integer")
-    command = [engine, "--cap", str(limit)]
+def search(engine, x, *, limit=None, parity=False):
+    """Run one search. Uncapped returns can use reflection."""
+    command = [engine]
+    if limit is not None:
+        if type(limit) is not int or not 1 <= limit < (1 << 64):
+            raise ValueError("the block length must fit in a positive unsigned 64-bit integer")
+        command.extend(["--cap", str(limit)])
     if parity:
         command.append("--parity")
     raw = subprocess.check_output(command, input=" ".join(map(str, x))+"\n", text=True)
-    result = json.loads(raw)
+    return json.loads(raw)
+
+
+def event(engine, x, limit, parity=False):
+    """Search the closed interval of ticks 1 through limit without reflection."""
+    if limit is None:
+        raise ValueError("a block length is required")
+    result = search(engine, x, limit=limit, parity=parity)
     return result["status"], result["steps"], tuple(result["row"])
 
 
@@ -58,41 +67,57 @@ def finish(engine, h, a, block=BLOCK, parity=False):
     return last_run(h, a, wait)
 
 
-def write_trace(path, engine, h, a, block=BLOCK, parity=False):
+def save_points(path, h, a, points):
     """One header and one [elapsed time, row] per line. Flush completed blocks."""
-    points = trace(engine, h, a, block, parity)
-    initial = next(points)
+    points = iter(points)
+    point = next(points)
     with Path(path).open("w") as f:
         print(json.dumps({"cut": h, "pile": a}), file=f)
-        print(json.dumps(initial, separators=(",", ":")), file=f, flush=True)
+        print(json.dumps(point, separators=(",", ":")), file=f, flush=True)
         for point in points:
             print(json.dumps(point, separators=(",", ":")), file=f, flush=True)
     return last_run(h, a, point[0])
 
 
-def check_trace(path, engine, jobs=1, parity=True):
-    """Recompute every interval from its supplied start and verify the full chain."""
+def write_trace(path, engine, h, a, block=BLOCK, parity=False):
+    return save_points(path, h, a, trace(engine, h, a, block, parity))
+
+
+def read_trace(path):
+    """Check the format, input row and time order without running the engine."""
     with Path(path).open() as f:
-        header = json.loads(next(f))
+        header = json.loads(f.readline())
         h, a = header["cut"], header["pile"]
         rows = [(t, tuple(x)) for t, x in map(json.loads, f)]
     if len(rows) < 2 or rows[0] != (0, exceptional_prefix(h, a)[1]):
         raise ValueError("missing or incorrect start of the search")
+    previous = -1
     for t, x in rows:
-        if (type(t) is not int or len(x) != h
+        if (type(t) is not int or t <= previous or len(x) != h
                 or any(type(v) is not int or v < 0 for v in x)):
             raise ValueError("malformed checkpoint")
+        previous = t
+    return h, a, rows
 
+
+def check_blocks(rows, engine, jobs=1, parity=True, *, final_hit=True):
+    """Check each block independently, optionally requiring a final visit."""
     def replay(i):
         t, x = rows[i-1]
         u, y = rows[i]
-        expected = "hit" if i == len(rows)-1 else "cap"
+        expected = "hit" if final_hit and i == len(rows)-1 else "cap"
         if event(engine, x, u-t, parity) != (expected, u-t, y):
             raise ValueError(f"checkpoint {i} does not match the first-hit scan")
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for _ in pool.map(replay, range(1, len(rows))):
             pass
+
+
+def check_trace(path, engine, jobs=1, parity=True):
+    """Recompute every interval from its supplied start and verify the full chain."""
+    h, a, rows = read_trace(path)
+    check_blocks(rows, engine, jobs, parity)
     return last_run(h, a, rows[-1][0])
 
 
