@@ -1,0 +1,234 @@
+# A finite graph synthesizes arbitrarily long gap clocks
+
+Use the [local clock identities](gap-clock.md) at n>=2 with
+N=n-1 gap positions. Write q for the coefficient ring size
+(as implemented, integers modulo q or a binary field). Consider
+**all finite-domain** register clocks with at most d live states
+per cut, including the flag for the all-zero prefix. There is
+no supplied upper bound on the gap letters.
+
+**Theorem.** A graph constructible in
+
+    exp(O(d log(d q)))                                      (1)
+
+bit operations decides existence of such a clock by a walk with
+N transitions. Any accepting final edge gives the correct defect P.
+In particular, the defect or a report of nonexistence can be obtained
+in (1) times poly(log n). Constructing a witness uses an additional
+polynomial factor in n. Larger noncanonical domains are allowed.
+The graph is independent of n, even though the transition tables of
+a witness at every position can be different.
+
+For enough small moduli and field elements this would compute the
+physical count in subexponential work if d=o(n/log n). **This width
+bound is open.** There is an obstruction from the largest canonical
+particle gap, described below. Already d=4 fails to obtain even the
+period residue modulo two at any n>=5.
+
+## 1. Sufficient information at a cut
+
+Consider the minimal classes for a given partial h as in the
+[exchange construction](gap-clock.md). A state reached by a
+nonzero prefix can never be the flag state 1. For a letter a>=2
+at an internal position, write
+
+    X_a(s)=(x,f),        Y_a(s)=(y,g)
+
+for the two destinations and offsets. These transitions reject
+together. For live transitions, the triples (x,y,f-g), taken
+over **all** s and a>=2 at this position, form the graph of a
+partial bijection between x's and y's with one weight per pair.
+
+Indeed let F' act on the rest of the input. The first gap a>=2
+is inert, so the suffix formula for X gives
+
+    R_x(z) + f = R_y(F' z) + g - u^|F' z|.                 (2)
+
+The root correction vanishes. The equality includes the domains.
+As F' is bijective, fixing either state determines the other up to
+translation, hence exactly by minimality and the nonzero flag.
+Evaluating on any live continuation then fixes f-g.
+
+Store the full X,Y tables for letters 0 and 1, plus these triples
+for all higher letters. This is the profile at a cut. In (3) of
+the local identities, an old letter a>=2 requires only
+
+    Y_b(x) and X_b(y) agree on destination and rejection,
+    offset(X_b(y)) = offset(Y_b(x)) + u^(-b) (f-g) if live. (3)
+
+So every adjacent identity depends only on the previous profile
+and current tables. There are at most (d q)^O(d) profiles.
+
+## 2. A finite alphabet is automatic
+
+Take a solution with the smallest possible finite domain among
+the allowed solutions. Minimize its states by residuals and split
+off the all-zero flag. At each position, view X_b(s) and Y_b(s)
+as distinct variables. Equations with the **preceding** position
+link variables whose live statuses must match. These links come
+from (3) and
+
+    X_0 Y_0 = Y_0 X_0,
+    X_1 Y_b = Y_0 X_(b+1),
+    Y_1 X_b = X_0 Y_(b+1).                                 (4)
+
+The first letter in each product is from the preceding position.
+An already rejected preceding edge forces the opposite variable
+dead if present. At the first position use X=Y instead.
+For b>=2 also join X_b(s) to Y_b(s). These extra links are
+valid by (2), and at the last position by the right boundary.
+
+Every live variable lies in a component touching b<=1.
+Otherwise reject the whole component. This preserves (3),(4).
+It preserves every identity with the **following** position too,
+since for a high letter both colors at that same source and
+letter were removed together. The boundary rules still hold.
+The root survives. At least one live Y edge was removed, and
+in a minimal presentation its source was reachable and its
+destination had a live suffix. Thus the new domain would be
+strictly smaller, a contradiction.
+
+Let m be the number of source states at this position. A live
+component reaching letter L>=2 has a path from letter one to L
+staying at letters >=2 after its first step. It visits all levels
+1,...,L by (4). Record one source state at each level, using
+successive first hits. If one repeats at levels b<c, the intervening
+path can be shifted up by c-b, and then shifted up again without
+limit. Indeed all links used on the path continue under positive
+translation by (3),(4), except possible color links at level one,
+which are unnecessary since we start at the last visit to one.
+At a high level either starting color is available by the extra
+links. The translated links still equate live statuses, regardless
+of their weights. This would give infinitely many live letters,
+impossible with reachable sources and finite domain. Hence
+
+    L <= m <= d.                                            (5)
+
+One can thus search with a uniform alphabet 0,...,d at every site.
+The argument also applies with supplied finite bounds, which only
+shrink when edges are removed. Check (4) also into letter d+1,
+where the new variables are dead. The proof uses finite support
+in an essential way.
+
+## 3. Generating a layer within the profile bound
+
+Given a previous profile, all numerical constraints (3),(4) on
+the new layer are links. On live edges each identifies two
+destinations and relates offsets by
+
+    f_j = u^e f_i + c.
+
+Interior exponents e are zero. At the last layer add the right
+boundary links as well, omitting the defect equation at source 1
+with output letter zero, which reads P. Force the two zero-letter
+edges at source 1 live with offset zero, using h(root)=0 and
+the zero-prefix normalization. The two letter-one edges there
+are live too. For Y this follows from the initial expansion
+0^(N-t)1^t. For X the reversed prefix scan on 0^(i-1)1 gives
+10^(i-1), a prefix of the inverse neighbor of the root.
+
+Propagate each numerical component from a single destination and
+offset, testing every consistency equation. An inconsistent live
+component must reject. At the last layer a component not forced
+live may be rejected in full, since the right boundary is already
+included. For an interior layer first try all possibilities on
+components meeting the low letters. There are at most 4m of them.
+Order the rest so that each has a previously treated neighbor
+across a high-letter color link. Such an order exists by Section 2.
+
+For a **fixed** new partial bijection with weights, the label at
+that neighbor forces the next label uniquely by (2). Therefore
+at every stage the number of consistent partial assignments is
+at most (d q)^O(d), counting all choices of low components and
+all partial bijections. The [code](gap_search.py) creates the
+bijection as needed and tests the forced matches as it goes.
+There are O(d²) variables, with at most 1+d q candidates for one
+component before testing the matches. This proves (1) for the
+whole graph, including edge construction.
+
+States are numbered at first use, with the first incoming offset
+normalized to zero by choosing the additive constant of the new
+residual. All states have live continuations in both colors by
+the suffix formula, and are reached in both colors since reversing
+the prefix gates permutes the prefixes. Two nonflag rows with
+identical destinations and identical offsets up to translation
+are unnecessary. Here translation means a common difference of
+u^a f_a over the live letters a. For X rows this test follows by
+composing with the suffix permutation, just as in (2). These
+prunings preserve at least one minimum-domain solution. They are
+not needed for the soundness of any accepted certificate.
+
+Start from the left boundary, move between profiles, and finish
+with the right boundary. Any two paths reaching the same profile
+have the same continuation conditions. Keeping one witness per
+profile is enough. For just existence and the readout, Boolean
+matrix powering tests lengths in binary and then one can inspect
+a reachable final edge. All accepting paths have the same readout
+by (1) of the clock theorem.
+
+## 4. A gap lower bound independent of the search
+
+In particular, at every position b on the root orbit the largest
+gap there is at most the number of states at the preceding cut
+of any finite-domain clock. A direct argument even covers
+**linear** models of the domain indicator, allowing arbitrary
+fields. Fix the position and let B(p) be the largest possible
+letter after prefix p anywhere in the invariant finite domain.
+
+For a prefix p of length i, write v=F_i^(-1)p, using i letters
+and the free end toggle. Put delta=|p|-|v| in {-1,0,1}. With
+an empty prefix use v=p and delta=0. When a>=2,
+
+    F^(-1)(p a z) = v (a+delta) F'^(-1)(z).
+
+The high gap is inert on the right, and when reversing the
+left edge supplies exactly the free end for p. This includes
+the case of an empty suffix. Thus if B(p)>=2,
+
+    B(v)=B(p)+delta.
+
+Indeed the right side is attained, and a larger letter would
+invert the same prefix operation at a still higher input letter.
+
+Now follow an inverse canonical path from a gap of size L down
+to one, which occurs before zero since each high step changes
+it by at most one. The maxima B follow the actual gap plus one
+constant offset. There are at least L different maxima along
+this path. Choose one row prefix per maximum, and a witnessing
+suffix starting at that maximum. The resulting L-by-L matrix
+of domain indicators is triangular with diagonal one. Its rank
+is L in every field. This bound requires no knowledge of the
+other accepted cycles. It does not impose any condition on
+values assigned outside a Catalan-only promise unless those
+values form a finite-support invariant.
+
+## 5. Calculation and scope
+
+The compiler uses field sizes q<=2n for (2) of the clock theorem
+and ordinary modular clocks at u=1 with moduli through 2n+1.
+The [CRT bound](residue-program.md) makes these sufficient if
+all searches succeed. A missing certificate produces no guessed
+count. With d=3 the four complete controls are
+
+| n | period | epsilon | pulses |
+| --- | ---: | ---: | ---: |
+| 1 | 1 | 0 | 1 |
+| 2 | 2 | 1 | 3 |
+| 3 | 5 | 0 | 3 |
+| 4 | 6 | 1 | 9 |
+
+For d=4, modulus two, u=1, enumerate the **sets** of reachable
+profiles after k internal positions, beginning at k=0. Their sizes
+through k=18 are
+
+    1, 1, 51, 42107, 3576, 1970, 1880,
+    1908, 1869, 1908, 1874, 1908, 1869,
+    1908, 1874, 1908, 1869, 1908, 1874.
+
+At k=19 the entire set equals that at k=7. A final step is
+possible only from the first three sets, giving n=k+2 equal
+to 2,3,4. Run `python gap_search.py` for this calculation or
+`python -m unittest test_gap_clock test_gap_search` for the
+smaller controls. These check the pruning and exchange equations
+also against full-lap programs through width sixteen. No large-n
+width upper bound follows from these controls.
