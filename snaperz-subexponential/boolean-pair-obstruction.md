@@ -19,7 +19,8 @@ The infinite family includes nonerodible states and is rejected by an
 erodibility filter. The finite erodible certificate does not establish
 failure at infinitely many erodible widths or preserve the exact M_n.
 Neither certificate is supported entirely on the canonical orbit.
-**Boolean occupations restricted to O_n remain unresolved.**
+The [width-28 follow-up](canonical-trade.md) gives a Boolean set
+entirely on the packed orbit with the exact terminal count.
 An additional promise of membership in the sixteen-zero suspension is
 also not refuted by these certificates: the erodible example has width
 fourteen, while the infinite family fails erodibility.

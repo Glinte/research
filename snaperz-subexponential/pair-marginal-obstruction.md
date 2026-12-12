@@ -45,8 +45,9 @@ occupation failure when restricted to the canonical orbit.
 **Follow-up:** the [Boolean arc-exchange theorem](boolean-pair-obstruction.md)
 separately rejects Boolean pair-balance counting on the full Catalan
 domain at infinitely many widths, and on the erodible domain at width
-fourteen. Those sets include noncanonical states. The stronger Boolean
-formulation restricted to O_n is still outside both results.
+fourteen. Those sets include noncanonical states. The [canonical-only construction](canonical-trade.md)
+separately refutes Boolean pair stationarity on O_28 itself,
+including the exact terminal count.
 
 ## 1. A stronger occupation-count relaxation
 
