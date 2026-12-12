@@ -35,6 +35,14 @@ class Birth:
     run: tuple
     deadline: int
 
+    @property
+    def guard(self):
+        """Number of source ticks when the older gap must stay blocked."""
+        u = self.run[1:]
+        if reduced_tail(u) != u:
+            return 0
+        return max(0, len(u)+2-self.run[0])
+
 
 def births(internal):
     """Predictions from the internal gaps just before one inverse sweep.

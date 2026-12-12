@@ -15,6 +15,10 @@ at time -1, or zero when there is none. Write b=i-j.
   at time T. If j>0 the first reopening of either j or i is at most T,
   allowing j to reopen at time 0. Unless j reopens by T, rank i reopens
   exactly at T.
+* In fact, agreement through only max(0,|u|+2-a) source ticks
+  suffices to force reopening of i exactly at T, even if j then
+  opens. A sufficiently large pile inside u removes the need to
+  monitor j at all.
 * The bound is sharp for every b>=2. In the
   [two even sectors](defect-front.md) every blocked internal rank is
   even and each complete blocked interval has odd duration.
@@ -130,7 +134,29 @@ most 2+k(k+1)/2. Thus it takes a scan of the binary input and O(k^3)
 coordinate operations on O(log(k+2))-bit values, with O(k) such
 working registers. No expansion of a large input pile is necessary.
 
-## 4. Parity
+## 4. How soon the older gap must reopen
+
+Let s=max(0,m+2-a), so 0<=s<=m<=b-2. Suppose j=0, or that its
+gap is blocked at times 0,...,s-1 while i remains blocked. Then i
+reopens exactly at T, even if j reopens at time s or later.
+
+Indeed if T<=s the independent calculation already applies through T.
+Otherwise, for s initial ticks the local run contracts with a zero
+to its left, gaining one at its head each tick. At time s it has at
+least m+2 units on its original first site. This is one more than
+the distance to the target, so the marker proof works from that time
+onward under arbitrary changes on the left. The time T agrees with
+the independent calculation in both cases. If some entry of u
+exceeds its distance to the target, (1) supplies the same protection
+from time zero by marking that entry instead.
+
+Consequently any longer lifetime requires j>0 and a first reopening
+of j by time m+1-a<=b-3. It also requires u_i<=m+1-i everywhere.
+In particular, at birth the gap z_j must already be at most m+2-a,
+since its right endpoint stays fixed while blocked and its left
+endpoint moves at most one place per tick.
+
+## 5. Parity
 
 In an even sector, every positive cell followed by zero is the second
 cell of a good pair, viewing an unpaired even head as preceded by a

@@ -30,10 +30,11 @@ class FrontierBirthTests(unittest.TestCase):
                     self.assertGreaterEqual(p.run[0], 2)
                     self.assertEqual(sum(p.run), i-j)
                     self.assertLessEqual(p.deadline, 2*(i-j)-3)
+                    self.assertLessEqual(p.guard, i-j-2)
                     w = y
                     for t in range(p.deadline+1):
                         z = gaps(w)
-                        if j and z[j-1] < 2:
+                        if j and t < p.guard and z[j-1] < 2:
                             break
                         self.assertEqual(z[i-1] >= 2, t < p.deadline)
                         w = inverse_sweep(w)
