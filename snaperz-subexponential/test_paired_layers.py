@@ -4,6 +4,7 @@ from controlled_peak import positions
 from defect_front import front
 from facilitated_sweep import layers, scheduled
 from paired_layers import lift, masks, paired_count, step
+from resume_layers import retime
 from snaperz import reference_count, states, sweep
 
 
@@ -16,7 +17,7 @@ def words(m, j=0, low=0):
                 yield (1 << i) | tail
 
 
-def retimed(x):
+def after_v(x):
     particles = []
     n = len(x)
     for i in range(n-2, -1, -2):
@@ -47,9 +48,13 @@ class PairedTests(unittest.TestCase):
     def test_entire_sectors(self):
         for m in range(1, 6):
             by_phase = [set(), set()]
+            u, v = layers(2*m)
             for x in states(2*m):
                 if front(x) is None:
-                    by_phase[(m-1+x[0]) % 2].add(retimed(x))
+                    z = retime(x)
+                    self.assertEqual(scheduled(z, v), after_v(x))
+                    self.assertEqual(retime(sweep(x)), scheduled(scheduled(z, u), v))
+                    by_phase[(m-1+x[0]) % 2].add(z)
             for phase in range(2):
                 self.assertEqual(by_phase[phase], {lift(w, phase) for w in words(m)})
 

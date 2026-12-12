@@ -76,13 +76,21 @@ Equivalently q is odd and that bit is set.
 
 These are exactly the [two even sectors](defect-front.md). In a
 sector state x let h=1-x_0 mod 2 be the starting parity of good
-pairs. The retiming from ordinary to alternating order takes both
-particles of group j from time m-1-j, since the first particle is
-fixed and the other offsets have that form. The starting parity of
-good pairs at that time is h+m-1-j mod 2. Write y for that ordinary
-state and c for the position of particle 2j+1 in y. The next group's
-first position in the retimed row comes from the preceding ordinary
-state I(y), with sentinel 2m for the last group.
+pairs. Let rho be the [retiming](resume-layers.md) for a round U
+then V, so rho A = V U rho in function composition order. The
+offsets for particles 2j+1 and 2j+2 are **m-j and m-1-j**, respectively,
+with the fixed first particle allowed any offset.
+
+It is convenient to characterize the image of V rho first. This
+samples **both** particles of group j at time m-1-j. Indeed
+V rho = U rho I. The first particle in each group is unchanged by
+U, and the second is unchanged by V. This shifted sampling would
+conjugate A to U V, with the opposite layer order.
+
+Write y for the ordinary state at time m-1-j. Its good pairs start at
+parity h+m-1-j mod 2. Let c be the position of particle 2j+1 in y.
+The next group's first position in V rho comes from the preceding
+ordinary state I(y), with sentinel 2m for the last group.
 
 At a site c that does not start a good pair, the cumulative number
 of particles through c is even. The two particles in group j coincide.
@@ -109,7 +117,14 @@ are unchanged in the inequality. The bounds therefore agree in both
 directions. The new list gives the numbers of ones before successive
 zeros of a 2-Dyck string. Its first cell is positive and its last
 cell zero as required. Retiming is injective and so is decoding,
-which proves equality of the two sets.
+which proves the image assertion for V rho.
+
+Finally V preserves each phase image. U alone changes a lifted
+word from phase L to phase 1-L with the same compressed positions.
+The full round V U also lands in phase 1-L by the round calculation
+above. Since V is involutive, it therefore permutes that phase
+image. Applying it once more proves the same image assertion for
+the actual round retiming rho.
 
 Run `python -m unittest test_paired_layers` for the complete decoded
 round and last-gap test on both phases through m=8, sector equality
