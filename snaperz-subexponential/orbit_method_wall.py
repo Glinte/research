@@ -39,6 +39,23 @@ def pair(i):
     return _unpack(sweep(retiming_word_fast(z)))
 
 
+def tail_digits(z):
+    """Normalize an arbitrary physical tail beyond the active site."""
+    return _unpack(retiming_word_fast(_address(z)))
+
+
+def physical_tail(t):
+    return retiming_word_fast(_pack(_address(t)))
+
+
+def internal(i):
+    """Positive-side action at cut one, including the leading slack."""
+    name = _address(i)
+    if len(name) < 2:
+        return name
+    return (name[1], name[0]) + pair(name[2:])
+
+
 @dataclass(frozen=True)
 class Crossing:
     target: tuple[int, ...]
@@ -46,14 +63,19 @@ class Crossing:
     visits: int
     runs: int
     gates: int
+    terminal: int
 
 
-def cross(i):
-    """From e_i to K e_(L i). Count post-sweep positive sites and entries."""
+def cross(i, tail=()):
+    """Use normalized tail digits. Count post-sweep positive sites and entries."""
     name = _address(i)
+    digits = _address(tail)
     k = len(name)+1
-    z = (0,)
-    visits = runs = gates = 0
+    rest = physical_tail(digits)
+    z = (0,) + sweep(rest)
+    visits = int(z[-1] > 0)
+    runs = int(bool(rest) and rest[-1] == 0 and z[-1] > 0)
+    gates = max(0, len(rest)-1)
 
     def inject(count):
         nonlocal z, visits, runs, gates
@@ -79,9 +101,17 @@ def cross(i):
         visits += z[-1] > 0
         runs += not positive and z[-1] > 0
     inject(k)
-    if z[-1] != 1 or min(z) == 0:
-        raise AssertionError("last entry must be fully positive")
-    return Crossing(tuple(a-1 for a in z[:-1]), mass(name)+k, visits, runs, gates)
+    if min(z[:k]) == 0:
+        raise AssertionError("the new entry must be positive through the cut")
+    target = tuple(a-1 for a in z[:k-1])
+    if digits:
+        # The new suffix is injection into (0,E(t')).
+        if z[k] or z[k-1] < 1:
+            raise AssertionError("expected an injection at the cut")
+        target += (z[k-1]-1,) + _unpack(z[k+1:])
+    elif z[-1] != 1:
+        raise AssertionError("terminal singleton expected")
+    return Crossing(target, mass(name)+k, visits, runs, gates, z[-1])
 
 
 def induced(m, i):
