@@ -97,6 +97,11 @@ j>=1, the answer is t=q-2+j. This probe uses only the one width-h
 state and the endpoint can be recovered in the same run. For example
 at h=24 and a=395 it gives t=4686 despite s=31.
 
+The [packed event counter](event-clock.md) completes these
+exceptional waits. At h=120 and a=392 a
+[reflection certificate](wall-reflection.md) gives j=371237019715
+and t=371237020149.
+
 ## Proof of clipping and the timings
 
 The [concatenation rule](erasure-profiles.md) writes the ordinary

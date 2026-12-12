@@ -157,7 +157,14 @@ by induction on the intervals and allow independent replay in
 any order. Storing checkpoints trades extra space for restart
 and parallel verification. Replay still covers the full time span.
 
-Run `python3 -m unittest test_event_clock test_layer_clock test_wall_kernels`.
+For pile 392 and cuts congruent to eight modulo sixteen, the
+[reflection method](wall-reflection.md) starts 13 sweeps earlier
+at a known visit. The [cut 120 trace](results/wall-wait-120.jsonl)
+can be checked by replaying the first 185618509851 sweeps from
+the exceptional input and verifying the reflection, or by
+checking all 371237019715 sweeps with the ordinary block checker.
+
+Run `python3 -m unittest test_event_clock test_layer_clock test_wall_kernels test_wall_reflection`.
 The checks cover both directions at every tail size on every Catalan
 row through width nine, limb boundaries, zero and exact caps, a
 293552-step inverse return at width 50, large exceptional waits,

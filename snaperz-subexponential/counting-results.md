@@ -48,6 +48,15 @@ different method. It can also certify a permanently empty tail.
     g++ -O3 -march=native -std=c++17 event_clock.cpp -o /tmp/snaperz-events
     printf '3 0 0\n1 2 1 0\n' | /tmp/snaperz-events
     python3 wall_wait.py /tmp/snaperz-events run 24 395
+    python3 wall_reflection.py /tmp/snaperz-events solve 56
+
+An idle layer can also complete a return from one tail visit
+to the next by reflection. The [cut 120 certificate](wall-reflection.md)
+uses this symmetry to count an exceptional wait of 371237019715
+sweeps for pile 392. Its balanced input lies on a separate erodible
+orbit with period 371237020808 and 58 terminal visits. The proof
+of disjointness from the packed root uses only the gap and the
+two fixed points of the reflection.
 
 ## Two recursive approaches to the packed problem
 
