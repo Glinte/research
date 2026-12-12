@@ -170,3 +170,63 @@ For the first one s=3, D=2, g=21, d=344 with 6 drops. For the
 second s=7, D=3, g=48, d=23500 with 22 drops. These costs can be
 large, and the computation has yet to resolve the remaining wait
 after the first overflow.
+
+## 5. Bands of lengths with a single offset
+
+Let a_g be the offset on the right of (6), indexing it by g
+so L=g+s+D+1. A universal 64-cell band law holds for these
+offsets. For some phase j in 0,...,63, a_(K+r) depends on r>=0
+only through floor((j+r)/64), where
+
+    K = 1 + 2*336991 + 10775540 = 11449523.
+
+Take y=E(B X)||O_(2*336991). By (2) its first 336991 forward steps
+are legal, since each step costs at most two and E(B X) starts
+with a legal step. The output during that interval is a bit
+stream which can be fed through any number of extra singletons.
+The [uniform queue window](queue-windows.md) for arbitrary drives
+therefore applies after 10775540 further singletons. This yields
+identical eroded states at the same time within each asserted band.
+The total legal step counts coincide. The drop counts differ by
+exactly the difference in initial lengths. Equations (4) and (6)
+give the claim. In particular these bands require no assumption on
+the period of the individual overfull word.
+
+For much smaller starting lengths, a [simultaneous calculation](overflow_window.cpp)
+uses one forward trajectory from the longest E(B X)||O_r. Track
+each shorter prefix by its remaining width j. Before the gate
+from site j-1 to j, read the isolated terminal carry. On zero,
+leave the marker. On one, decrement it. On a larger carry, record
+the first overflow and remove the marker. The queue proof of (2)
+ensures that a live marker always has the correct prefix, until
+and including this read. Ordered markers can merge on equality.
+An overflow of a later marker implies that every earlier marker
+also overflows or has already stopped. The same algorithm stops at
+a specified time cap. If h legal steps with k drops are known,
+C>=h+k gives a valid offset using W>=h+k-2 in (6). The output flag
+`exact` refers only to the overflow clock C.
+
+Run
+
+    g++ -O3 -std=c++17 overflow_window.cpp -o /tmp/snaperz-overflow
+    for i in 0 1 2; do /tmp/snaperz-overflow "$i" 200 50000000; done
+    python -m unittest test_overflow_window
+
+Here are stronger bounds. Each row asserts q(u||O_L)>=3L+offset
+for **all** L at least the displayed initial length by (5).
+Use the initial words E(B X) given in the code, independently
+reconstructed in the Python test.
+
+| u | First L | Legal steps | Remaining width | Offset |
+| --- | ---: | ---: | ---: | ---: |
+| 300 | 43 | 194018 | 22 | 194003 |
+| 300 | 107 | >=50000000 | 99 at cap | 49999908 |
+| 20300 | 45 | 23501 | 37 | 23480 |
+| 20300 | 109 | 864767 | 84 | 864699 |
+| 210 | 44 | 40423 | 26 | 40405 |
+| 210 | 108 | >=50000000 | 100 at cap | 49999908 |
+
+This computation shares work across initial lengths and extends
+each bound indefinitely. It still uses one sweep per legal step
+of the longest input. The offsets concern section targets, without
+a proof of membership on the canonical cycle.
