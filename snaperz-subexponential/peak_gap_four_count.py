@@ -28,6 +28,8 @@ def _series(first, second, n):
 class Counter(Four):
     """Accelerate repeated residue classes with exactly two large entries."""
 
+    zero = (0, 0, 0)
+
     def __init__(self, d, q):
         super().__init__(d, q)
         self.large = 17*self.n
@@ -82,7 +84,7 @@ class Counter(Four):
         loop = rows[index:]
         start, prefix = loop[0]
         first = _difference(total, prefix)
-        second = (0, 0, 0)
+        second = self.zero
         step = _difference(x, start)
         limit = None
         for y, _ in loop:
@@ -112,17 +114,20 @@ class Counter(Four):
             total = _add(total, cost)
         raise AssertionError("first failing guard did not reach a corner")
 
-    def count(self, mass):
-        """Count a reduced root lap at residual mass M."""
+    def totals(self, mass):
+        """Accumulate the weight vector over a reduced root lap."""
         self.reset()
         x = root = self.encode((mass, 0, 0, 0))
-        total = (0, 0, 0)
+        total = self.zero
         while True:
             x, cost = self.passage(x)
             total = _add(total, cost)
             if x == root:
-                break
-        period, returns, mass_sum = total
+                return total
+
+    def count(self, mass):
+        """Count a reduced root lap at residual mass M."""
+        period, returns, mass_sum = self.totals(mass)[:3]
         return Count(period, returns, mass_sum, mass_sum == mass-3,
                      self.core_calls, self.skipped_core, self.corners)
 
