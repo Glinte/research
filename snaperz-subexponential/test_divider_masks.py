@@ -12,6 +12,7 @@ from divider_masks import (
     mask_count,
     physical,
     rank,
+    site_counts,
     unrank,
     visits,
 )
@@ -92,6 +93,26 @@ class MaskTests(unittest.TestCase):
                 if t % 41 == 0:
                     self.assertEqual(total, visits(r, shift, start, t+1))
             self.assertEqual(total, visits(r, shift, start, stop))
+
+    def test_histograms(self):
+        rng = Random(10)
+        for _ in range(300):
+            r = rng.randrange(50)
+            b = rng.randrange(4)
+            i = rng.randrange(12*(r+1))
+            s = rng.randrange(-2000, 2000)
+            t = s+rng.randrange(1, 800)
+            hist = [0]*7
+            for v in range(s, t):
+                hist[constant_site(r, b, i, v)] += 1
+            self.assertEqual(tuple(hist), site_counts(r, b, i, s, t))
+        r = 2**65+237
+        s, t = -(1 << 209), 2**311+1234
+        for b in range(4):
+            h = site_counts(r, b, 12*r+11, s, t)
+            self.assertEqual(h[1], visits(r, constant_shift(r, b), s, t))
+            self.assertEqual(h[0]+h[1], t-s)
+            self.assertEqual(sum(site_counts(r, b, 5*r, s, t)), t-s)
 
     def test_binary_inputs(self):
         r = (1 << 511)+237

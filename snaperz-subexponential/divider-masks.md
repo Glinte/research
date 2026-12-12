@@ -174,3 +174,41 @@ Run `python -m unittest test_divider_masks test_frontier_divider`.
 The tests include every initial vector through six digits at base
 four, other radices, physical sweeps in both directions, interval
 counts, large signed jumps and a 512-bit digit count.
+
+## 6. Counting occupancies of any site
+
+For a constant vector, `site_counts` gives all seven counts at a
+specified site on a signed half-open interval, still in polynomial
+bit work in the **binary** input lengths. Here is the calculation
+for a replacement block j. In a whole slot put w=S_(j-1)-v.
+The slot's table needs just three values.
+
+* L_j(w) determines the digit by (2).
+* F_(j-1)(w-1) is the incoming bit.
+* The distance to the next match of F_(j-1) from w, modulo three,
+  is the auxiliary phase.
+
+Each has period dividing 4^h_j. Count the joint triples over complete
+periods and the remainder of an interval by a constant-size table
+per base-four digit. Process a prefix bound from least to most
+significant. Retain the comparison with the bound so far, replacing
+it whenever unequal digits are seen. For the first value record
+digit k=v_2(j) when reached, resetting it to zero on any higher
+failed mask requirement. For the second, propagate a subtraction
+borrow and test the required digits after subtraction.
+
+For the third retain the residue modulo three of the digits read,
+and the wait residue, initially zero. If a digit required by j-1
+fails, the least possible matching suffix through that digit has
+just zeros and threes, hence residue zero. Reset the wait residue
+to minus the current number's residue. Otherwise the wait residue
+stays unchanged. In effect only the highest failed requirement
+matters. This proves the update since four is one modulo three.
+
+Weight the 56 entries of each selected physical table by its
+multiplicity. At either end a partial slot uses one directly
+evaluated table. Indeed the times of a whole slot in increasing
+ordinary time start at -56v-34(j-1)-55, with offsets 55 down to
+zero. For the seed use its periodic table directly. The tests
+include 300 short intervals against individual site reads and
+a separate terminal count at a width exceeding 2^65.

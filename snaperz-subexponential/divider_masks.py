@@ -173,3 +173,66 @@ def constant_site(r, b, i, t):
     a = constant_digit(j, b, -slot)
     age = _wait(j-1, w) % 3
     return _block(_row(a, age), _match(j-1, w-1, 4))[0][offset][l]
+
+
+def _slot_patterns(j, bound):
+    """Signed counts of (L_j(w), age, active) on [0,bound)."""
+    from collections import Counter
+
+    k = (j & -j).bit_length()-1
+    h = j.bit_length()
+    laps, r = divmod(bound, 4**h)
+    # Compare w to r from low to high. In parallel subtract one from w.
+    q = {(0, 0, 0, True, True, False): 1}
+    for l in range(h):
+        p = Counter()
+        digit = (r >> (2*l)) & 3
+        must = ((j-1) >> l) & 1
+        for (lam, rem, age, borrow, active, less), count in q.items():
+            for d in range(4):
+                z = d if k == l else 0 if l > k and must and d != 3 else lam
+                m = (rem+d) % 3
+                a = -m % 3 if must and d != 3 else age
+                trigger = active and (not must or (d-borrow) % 4 == 3)
+                p[z, m, a, borrow and not d, trigger, d < digit if d != digit else less] += count
+        q = p
+    result = Counter()
+    for (lam, rem, age, borrow, active, less), count in q.items():
+        result[lam, age, active] += count*(laps+less)
+    return result
+
+
+def site_counts(r, b, i, start, stop):
+    """Histogram of occupancies 0..6 of any site on [start,stop), for a constant input."""
+    from frontier_divider import SEED, _block, _row
+
+    if stop < start:
+        raise ValueError("reversed interval")
+    j, l = _locate(r, i)
+    shift = constant_shift(max(0, j-1), b)
+    delay = SHIFT*max(0, j-1)
+    first, a = divmod(start+delay+SLOT-1, SLOT)
+    last, c = divmod(stop+delay+SLOT-1, SLOT)
+    out = [0]*7
+
+    def change(n, end, sign):
+        # At ordinary times SLOT*n-delay-offset the forward digit slot is n.
+        if not j:
+            for offset in range(SLOT):
+                out[_block(SEED, False)[0][offset][l]] += sign*(n+(offset >= SLOT-end))
+            return
+        d = 2 if b == 3 else b
+        for (lam, age, active), cnt in _slot_patterns(j, n+shift).items():
+            if cnt:
+                block = _block(_row((d-lam) % 4, age), active)[0]
+                for x in block:
+                    out[x[l]] += sign*cnt
+        z = constant_digit(j, b, n)
+        w = n+shift
+        block = _block(_row(z, _wait(j-1, w) % 3), _match(j-1, w-1, 4))[0]
+        for x in block[SLOT-end:]:
+            out[x[l]] += sign
+
+    change(last, c, 1)
+    change(first, a, -1)
+    return tuple(out)
