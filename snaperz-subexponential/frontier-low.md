@@ -122,10 +122,18 @@ suffix of X starting at m+4 is Z.
 
 The insertion rule now follows exactly as for
 [the color-one factors](frontier-islands.md#3-why-the-factors-remain-independent).
-Insert I^(m+2) C_j after core zero j. The earlier physical
-coordinates recover all preceding code entries by the auxiliary
-retiming, and the suffix at m+2 recovers Z. The factors advance
-by ordinary sweeps. Thus periods combine by least common multiple,
+Insert I^(m+2) C_j after core zero j. The factors advance
+by ordinary sweeps. To verify the code after insertion, note
+that the first m+4 entries agree with those of the core at all
+times. In particular at each two-zero section the initial head
+gives a, the entry at index three one tick later gives h, and
+the entry at index four two ticks later gives the third code
+letter. Thus the inserted word also satisfies the high third
+letter test at every section, justifying the shifted suffix
+identity on all intervals. The auxiliary retiming now reads off
+the same entries through x_m as for the core, and the suffix at
+time m+2 recovers Z. This verifies the entire initial code.
+Consequently periods combine by least common multiple,
 and the terminal count is supplied by the last factor. The cut
 before the first permanent zero has strictly positive surplus r
 throughout. The [contact criterion](periodic-contact-transfer.md)
