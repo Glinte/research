@@ -182,8 +182,8 @@ class Table:
                     visits = 0
         return tuple(cells), shared, slots, visits
 
-    def next(self, start):
-        """One first return from a Release, with all pre-sweep visits."""
+    def deposit(self, start):
+        """Stop when the next rank first joins, before the joined part."""
         y, z = start.left, start.right
         slots = EMPTY
         advances = visits = 0
@@ -202,6 +202,11 @@ class Table:
             if e:
                 break
         assert e > 0 and not e % 2
+        return y, z, e, advances, slots, visits
+
+    def next(self, start):
+        """One first return from a Release, with all pre-sweep visits."""
+        y, z, e, advances, slots, visits = self.deposit(start)
         joined = []
         while e:
             visits += z[-1]
