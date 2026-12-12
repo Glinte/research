@@ -7,8 +7,7 @@ from two_cut import contacts, right_step
 BASE = (0,)*15 + (1,)*35
 CONTROL = tuple(
     bit
-    for a, b in ((1, 4), (17, 2), (3, 3), (5, 3), (8, 2),
-                 (17, 2), (6, 7), (2, 6), (2, 2), (1, 12))
+    for a, b in ((15, 25), (5, 21), (5, 2), (19, 2), (5, 21), (5, 30))
     for bit in (0,)*a+(1,)*b
 )
 STATES = (
@@ -22,7 +21,8 @@ def predicted(s, pulse):
     pre = (0,)*(8-5*s)
     if not pulse:
         return pre + (1,)*35 + (0,)*(7+5*s)
-    return pre + (1,)*(35+10*s) + (0,)*15 + (1,)*35 + (0,)*(12-5*s)
+    extra = (1,)*(35+10*s) + (0,)*15
+    return pre + (1,)*35 + (0,)*15 + extra + (1,)*35 + (0,)*(12-5*s)
 
 
 def switch(s, pulse):

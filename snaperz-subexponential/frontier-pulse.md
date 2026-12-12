@@ -19,35 +19,40 @@ Add 14 particles and use the states
  s_0=(1,1,2,1,2,0,0,2,0,4,2,0,0,0,0),\qquad
  s_1=(1,1,2,1,2,0,0,3,1,2,2,0,0,0,0).
 \]
-Use the 50-bit block \(B=0^{15}1^{35}\) and the 105-bit block
+Use the 50-bit block \(B=0^{15}1^{35}\) and the 155-bit block
 \(C=\prod_i0^{a_i}1^{b_i}\), with ordered run pairs
 \[
- (1,4),(17,2),(3,3),(5,3),(8,2),
- (17,2),(6,7),(2,6),(2,2),(1,12).
+ (15,25),(5,21),(5,2),(19,2),(5,21),(5,30).
 \]
 The four transitions all visit every balanced cut. The
-[certificate](frontier_pulse.py) checks this table by 310
+[certificate](frontier_pulse.py) checks this table by 410
 literal active steps, starting from the displayed states.
 
 | Start | Input | End | Output |
 |---|---|---|---|
 | 0 | \(B\) | 0 | \(0^8 1^{35} 0^7\) |
 | 1 | \(B\) | 1 | \(0^3 1^{35} 0^{12}\) |
-| 0 | \(C\) | 1 | \(0^8 1^{35} 0^{15}1^{35}0^{12}\) |
-| 1 | \(C\) | 0 | \(0^3 1^{45} 0^{15}1^{35}0^7\) |
+| 0 | \(C\) | 1 | \(0^8 1^{35} 0^{15}1^{35}0^{15}1^{35}0^{12}\) |
+| 1 | \(C\) | 0 | \(0^3 1^{35} 0^{15}1^{45} 0^{15}1^{35}0^7\) |
 
 The zero runs across any two blocks add to 15. The one runs
 therefore have length 35 except for a single run of length 45
 on alternate occurrences of \(C\). This holds for arbitrary
 concatenations, including adjacent control blocks.
 
-In particular, for \(r\ge0\) let \(d=105+50r\). The driver
+In particular, for \(r\ge0\) let \(d=155+50r\). The driver
 \((CB^r)^\infty\) has primitive period \(d\) by the unique
-12-run of ones. The upper observation has primitive period
+30-run of ones. The upper observation has primitive period
 \(2d\) by the unique 45-run of ones on that lap. If an erodible
 lower state with this input has period \(p\), the example lifts
 it to an erodible state of period \(\operatorname{lcm}(p,2d)\).
-Existence of such a lower state is open here. The switch changes
+The [terminal window](terminal-window-counts.md) constraints are
+significant. For example, a different active switch using a
+105-bit control emits one 45-run per two controls but has an
+impossible input factor `1001`. Every 29-bit window of the
+displayed drivers is realizable individually at width 29, as
+checked in the tests. Simultaneous realization of all those
+windows on a lower orbit is open here. The switch changes
 the format of the signal, so this gives no recursive doubling law.
 
 ## A signal returning unchanged
