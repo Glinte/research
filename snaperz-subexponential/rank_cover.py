@@ -107,25 +107,42 @@ class Cover:
                 row.append(prior.then(other[len(row)-1]))
         return self.cache[x][level]
 
+    def _known(self, x, ticks, target):
+        """Maximal safe sequence of currently known covers in one trial."""
+        if x not in self.cache:
+            return None
+        level = 0
+        part = None
+        while (1 << level) <= ticks:
+            trial = self._power(x, level)
+            if trial is None or not trial.fits(ticks, target):
+                break
+            part = trial
+            level += 1
+        for k in range(level-2, -1, -1):
+            if part.ticks == ticks or finished(part.end, target):
+                break
+            trial = self._power(part.end, k)
+            if trial is not None and trial.fits(ticks-part.ticks, target):
+                part = part.then(trial)
+        return part
+
     def _request(self, x, ticks, target):
         self.work.requests += 1
         out = None
         while True:
             yield
-            part = None
-            if x in self.cache:
-                level = 0
-                while (1 << level) <= ticks:
-                    yield
-                    trial = self._power(x, level)
-                    if trial is None or not trial.fits(ticks, target):
-                        break
-                    part = trial
-                    level += 1
-            if part is None:
-                part = yield from self._cover(x, ticks, target)
-            else:
+            known = self._known(x, ticks, target)
+            if known is not None:
                 self.work.shortcuts += 1
+                out = known if out is None else out.then(known)
+                x = known.end
+                ticks -= known.ticks
+                if not ticks or finished(x, target):
+                    return out
+            # Nothing else can be replayed before the next missing or clipped
+            # cover. Enter it before yielding control to a competing trial.
+            part = yield from self._cover(x, ticks, target)
             out = part if out is None else out.then(part)
             x = part.end
             ticks -= part.ticks
