@@ -22,7 +22,7 @@ class MassTest(unittest.TestCase):
                 self.assertEqual(reflected(reflected(q)), q)
                 self.assertEqual(sum(reflected(q)), m)
                 p = passage(q)
-                for mass in (p.marker_time + 1, p.marker_time + 6):
+                for mass in (p.threshold, p.marker_time + 1, p.marker_time + 6):
                     x = complete(q, mass)
                     start = complete((1,) * len(q), mass)
                     for t in range(1, p.duration(mass) + 1):
@@ -58,7 +58,7 @@ class MassTest(unittest.TestCase):
     def test_guards(self):
         self.assertIsNone(find_lap(12, 9))
         with self.assertRaises(ValueError):
-            passage((1, 1)).duration(3)
+            passage((1, 1)).duration(2)
         with self.assertRaises(ValueError):
             complete((1, 3), 4)
         with self.assertRaises(ValueError):
@@ -71,6 +71,12 @@ class MassTest(unittest.TestCase):
             lap = find_lap(width, 14)
             self.assertEqual(lap.slope, len(lap.steps))
             self.assertEqual(lap.period(1000), sum(p.duration(1000) for p in lap.steps))
+
+    def test_diagonal(self):
+        for w, expected in ((2, 2), (3, 5), (4, 6), (5, 13), (9, 31), (17, 467)):
+            lap = find_lap(w, 1)
+            self.assertEqual(lap.threshold, w)
+            self.assertEqual(lap.period(w), expected)
 
 
 if __name__ == "__main__":

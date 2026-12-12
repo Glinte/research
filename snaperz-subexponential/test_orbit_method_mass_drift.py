@@ -18,16 +18,16 @@ class DriftTest(unittest.TestCase):
                                      (actual.marker_time, actual.wait))
 
     def test_against_independent_counter(self):
-        for width, masses in ((12, (12, 23, 24, 55, 56, 111, 112, 113, 2200, 10**40)),
-                              (20, (20, 452, 919, 920, 1351, 1352, 2000))):
+        for width, masses in ((12, (12, 23, 24, 55, 56, 97, 98, 111, 112, 113, 2200, 10**40)),
+                              (20, (20, 452, 489, 490, 919, 920, 923, 924, 1351, 1352, 2000))):
             for m in masses:
                 self.assertLessEqual(period_lower_bound(width, m), count(width, m).period)
 
     def test_quadratic(self):
-        for m in (1352, 10**300 + 17):
-            blocks = 1 + (m - 112)//74
+        for m in (924, 1352, 10**300 + 17):
+            blocks = 1 + (m - 98)//74
             self.assertGreater(period_lower_bound(12, m), m + 10 + blocks*(4*m + 78))
-            blocks = 1 + (m - 1352)//434
+            blocks = 1 + (m - 924)//434
             self.assertGreater(period_lower_bound(20, m), 4*m + 908 + blocks*(2*m + 474))
 
     def test_guards(self):

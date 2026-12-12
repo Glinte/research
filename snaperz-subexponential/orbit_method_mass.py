@@ -41,9 +41,13 @@ class Passage:
     marker_time: int
     wait: int
 
+    @property
+    def threshold(self):
+        return max(sum(self.source), sum(self.partner)) + 1
+
     def duration(self, mass):
-        if type(mass) is not int or mass <= self.marker_time:
-            raise ValueError("the passage requires mass above its stopped time")
+        if type(mass) is not int or mass < self.threshold:
+            raise ValueError("the source and partner must leave a positive terminal pile")
         return mass + len(self.source) - 1 + self.wait
 
     def at(self, mass, phase):
@@ -75,7 +79,7 @@ class ClosedLap:
 
     @property
     def threshold(self):
-        return 1 + max(p.marker_time for p in self.steps)
+        return max(p.threshold for p in self.steps)
 
     @property
     def slope(self):

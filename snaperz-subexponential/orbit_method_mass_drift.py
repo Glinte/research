@@ -78,6 +78,10 @@ class AffinePassage:
     wait: int
     skip_at: int
 
+    @property
+    def threshold(self):
+        return max(sum(self.source.base), sum(self.partner.base)) + 1
+
 
 def _ray(word):
     if any(c < 1 or r not in (0, 1) for c, r in word) or word[0] != ONE:
@@ -168,15 +172,15 @@ def period_lower_bound(width, mass):
     initial, steps = certify(width)
     total = 0
     for p in initial:
-        if mass <= p.marker_time:
+        if mass < p.threshold:
             return total + 1
         total += p.duration(mass)
     block = sum(mass + width - 2 + p.wait for p in steps)
-    threshold = max(p.marker_time for p in steps) + 1
+    threshold = max(p.threshold for p in steps)
     full = max(0, 1 + (mass - threshold) // data.delta)
     total += full * block
     for p in steps:
-        if mass <= p.marker_time + full * data.delta:
+        if mass < p.threshold + full * data.delta:
             break
         total += mass + width - 2 + p.wait
     return total + 1

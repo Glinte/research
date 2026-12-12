@@ -57,8 +57,10 @@ The head stays strictly above one until this final endpoint.
 
 ## Lifting a composition step
 
-Let $Q=LJ$. For each q and $M>s(q)$ the ordinary orbit contains the
-following passage with exact sweep counts.
+Let $Q=LJ$. For each q and $M>\max(m(q),m(Jq))$ the ordinary orbit
+contains the following passage with exact sweep counts. This mass
+condition is necessary for the two indicated positive completions
+to exist.
 
     Y_M(q)  -- s(q) -->  D Y_M(J q)  -- M-m(J q)+k-1 -->  Y_M(Q q).
 
@@ -76,9 +78,16 @@ prefix value r after its internal sweep has three cases.
   it injects into z and loses one unit. An empty tail costs nothing.
 
 Exactly $s(q)-m(q)$ steps have $r=0$, since every other step loses
-one unit of prefix mass. The initial $b=M-m(q)$ exceeds this total.
-Thus at every zero step b is at least two beforehand. After the first
-drop b remains at least two throughout.
+one unit of prefix mass. Before the first drop the tail is empty,
+so zero steps do not cost anything. Write c for their number before
+that drop. The other $u(q)-c$ preceding steps each **increase** b.
+At the drop itself b increases by one. Even subtracting all the
+remaining zero steps, the resulting lower bound is
+
+    M-m(q) + u(q)-c + 1 - (s(q)-m(q)-c) = M-m(Jq)+1.
+
+This is at least two. The marked pile therefore remains large enough
+to inject on every later zero step.
 
 At the first drop the tail is (0). Between drops $d_i,d_{i+1}$ it
 gets $d_{i+1}-d_i-1$ injections. At the next drop it becomes $(0,A z)$.
@@ -106,7 +115,8 @@ Starting at the packed root, $M-1$ sweeps yield $Y_M(1^k)$ by injection
 saturation. These two states have the same primitive period.
 
 Iterate Q starting at $q_0=1^k$. If it returns after exactly a steps,
-the lifted passages give a closed lap for all $M\ge1+\max_{i<a}s(q_i)$.
+the lifted passages give a closed lap for all $M\ge1+\max_{i<a}m(q_i)$,
+since $m(Jq_i)=m(q_{i+1})$.
 The exclusion above and the distinct composition endpoints prove that
 its primitive period is
 
@@ -129,20 +139,24 @@ with width-dependent constants.
 | w | slope | intercept | valid from M |
 |--:|--:|--:|--:|
 | 2 | 1 | 0 | 2 |
-| 3 | 1 | 2 | 4 |
+| 3 | 1 | 2 | 3 |
 | 4 | 1 | 2 | 4 |
-| 5 | 1 | 8 | 10 |
+| 5 | 1 | 8 | 5 |
 | 6 | 2 | 12 | 10 |
-| 7 | 2 | 14 | 10 |
+| 7 | 2 | 14 | 9 |
 | 8 | 2 | 14 | 10 |
-| 9 | 1 | 22 | 24 |
+| 9 | 1 | 22 | 9 |
 | 10 | 2 | 30 | 24 |
-| 11 | 4 | 62 | 24 |
-| 13 | 14 | 224 | 24 |
-| 14 | 5 | 140 | 62 |
-| 17 | 1 | 450 | 452 |
+| 11 | 4 | 62 | 23 |
+| 13 | 14 | 224 | 23 |
+| 14 | 5 | 140 | 42 |
+| 17 | 1 | 450 | 17 |
 | 18 | 2 | 466 | 452 |
-| 19 | 4 | 906 | 452 |
+| 19 | 4 | 906 | 451 |
+
+On the diagonal $M=w$ there is room only for $1^k$ on both ends.
+Thus this positive-completion argument alone applies exactly at the
+six widths one above the [kernel widths](unimodal-return-kernels.md).
 
 ## Certificates of escape
 
@@ -180,8 +194,8 @@ every ordinary gate in L. Hence the certificates cover all x.
 At width 12 each full four-step block adds 74 to x and costs $4M+78$.
 At width 20 the corresponding figures are 434 and $2M+474$. This gives
 
-    P_12(M) > M+10   + (1+floor((M-112)/74))   (4M+78),     M>=112
-    P_20(M) > 4M+908 + (1+floor((M-1352)/434)) (2M+474),    M>=1352.
+    P_12(M) > M+10   + (1+floor((M-98)/74))   (4M+78),     M>=98
+    P_20(M) > 4M+908 + (1+floor((M-924)/434)) (2M+474),    M>=924.
 
 Both bounds are uniform over residue classes. The independent
 [four-coordinate counter](peak-gap-four-count.md) computes the exact
