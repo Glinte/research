@@ -13,6 +13,8 @@ class CircuitTests(unittest.TestCase):
                          (3, ((2,), (1, 0), (0, 1, 2), (0,)))):
             circuit = Circuit(n, gates)
             program = circuit.compile()
+            self.assertEqual(program.width, circuit.clock().width)
+            self.assertEqual(program.counts(11), circuit.clock().counts(11))
             for data in product(range(2), repeat=n):
                 initial = state = program.configuration(data)
                 for i in range(program.length):

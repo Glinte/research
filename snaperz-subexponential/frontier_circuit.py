@@ -55,9 +55,8 @@ class Circuit:
                 yield LEFT_XOR, 0, dummy
             yield LEFT_XOR, 0, i
 
-    def compile(self):
+    def instructions(self):
         """Choose well-separated passes and fill the remaining tape by exchanges."""
-        ports = []
         p = q = time = previous = 0
         for port, u, v in self.sites():
             time += 4+max(0, previous-v)
@@ -65,29 +64,31 @@ class Circuit:
             a, b = time+u, time+v
             if not (p <= a and q <= b):
                 raise AssertionError("invalid site order")
-            ports.extend([LEFT]*(a-p))
-            ports.extend([RIGHT]*(b-q))
-            ports.append(port)
+            yield LEFT, a-p
+            yield RIGHT, b-q
+            yield port, 1
             p, q = a+1-port.lane, b+port.lane
         length = time+8*self.wires+8
-        ports.extend([LEFT]*(length-1-p))
-        ports.extend([RIGHT]*(length-1-q))
-        return Program(self, length, tuple(ports))
+        yield LEFT, length-1-p
+        yield RIGHT, length-1-q
+
+    def clock(self):
+        """Compute ordinary width and clock factors without expanding the tape."""
+        verify()
+        counts = {}
+        for port, count in self.instructions():
+            counts[port] = counts.get(port, 0)+count
+        scans = MARKER+sum(port.length*n for port, n in counts.items())
+        mass = sum(port.mass*n for port, n in counts.items())
+        return Clock(1+sum(counts.values())//2, scans, mass)
+
+    def compile(self):
+        ports = tuple(port for port, n in self.instructions() for _ in range(n))
+        return Program(self, len(ports)//2+1, ports)
 
 
-@dataclass(frozen=True)
-class Program:
-    circuit: Circuit
-    length: int
-    ports: tuple
-
-    @property
-    def scans(self):
-        return MARKER+sum(port.length for port in self.ports)
-
-    @property
-    def mass(self):
-        return sum(port.mass for port in self.ports)
+class Timing:
+    """Common clock formulas for the expanded and compressed programs."""
 
     @property
     def width(self):
@@ -104,6 +105,27 @@ class Program:
         return Count(circuit_period*self.period_factor, 0,
                      circuit_period*self.length*self.scans*(SPACING+1),
                      "reversible circuit")
+
+@dataclass(frozen=True)
+class Clock(Timing):
+    length: int
+    scans: int
+    mass: int
+
+
+@dataclass(frozen=True)
+class Program(Timing):
+    circuit: Circuit
+    length: int
+    ports: tuple
+
+    @property
+    def scans(self):
+        return MARKER+sum(port.length for port in self.ports)
+
+    @property
+    def mass(self):
+        return sum(port.mass for port in self.ports)
 
     def configuration(self, data):
         """Register (a,b) and tape bits at a circuit boundary."""

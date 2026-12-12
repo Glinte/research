@@ -71,12 +71,5 @@ class RotorTests(unittest.TestCase):
         measures = []
         for n in (3, 10, 30):
             c = machine.compile(n).circuit
-            # This evaluates the final stream length without materializing
-            # its very large explicit list of instruction references.
-            previous = 0
-            length = 8*c.wires+8
-            for port, u, v in c.sites():
-                length += 4+max(0, previous-v)
-                previous = v
-            measures.append(length/n)
+            measures.append(c.clock().width/n)
         self.assertLess(max(measures), 2*min(measures))
