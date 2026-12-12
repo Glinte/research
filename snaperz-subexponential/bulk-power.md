@@ -151,7 +151,8 @@ partitions generate the bulk sigma-algebra, so the full measure-preserving
 system has Kolmogorov--Sinai entropy zero for every q<1/2.
 
 This proof does not require bounded periods, finite expected periods,
-or the sparse condition a<1. The conclusion at q>=1/2 remains open here.
+or the sparse condition a<1. At q=1/2 the [record argument](critical-records.md)
+also proves zero entropy, without permanent separators.
 
 The [bulk entropy extension](bulk-entropy.md) proves zero temporal entropy
 below density one without independence, under joint stationarity and

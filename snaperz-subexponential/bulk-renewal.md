@@ -21,8 +21,10 @@ The [bulk entropy extension](bulk-entropy.md) removes independence from
 the pathwise decomposition and zero-entropy conclusion: joint stationarity,
 spatial ergodicity, and finite mean density below one suffice. It also
 constructs correlated mixing laws with positive temporal entropy at every
-density above one. Critical density and the entropy of the supercritical
-geometric product law remain open.
+density above one. At critical density the geometric product law has
+[zero entropy](critical-records.md), while a correlated
+[mixing law](height-three-shift.md) has positive entropy. The
+supercritical geometric case remains open.
 
 ## 1. Descending records give the partition
 

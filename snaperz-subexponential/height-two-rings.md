@@ -183,7 +183,9 @@ updates. Time stationarity removes that transient, proving the claim.
 This assumption is a bound on a height lift, not merely an occupancy
 bound or an average-density condition. The critical geometric product
 law has unbounded spatial height fluctuations and is not covered.
-The general entropy question at density one remains open.
+At density one the [geometric law](critical-records.md) has zero time
+entropy, while [mixing laws of height three](height-three-shift.md)
+can have positive time entropy.
 
 ## 6. Exact queries and proof scope
 

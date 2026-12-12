@@ -216,7 +216,8 @@ A [critical-density follow-up](height-two-rings.md#5-consequence-for-stationary-
 handles stationary laws admitting a height lift in {0,1,2}: thirty
 updates act as the identity almost surely, so their temporal entropy
 is zero. This is a bounded-height assumption, not just density one;
-the critical geometric product law remains outside the result.
+the [record argument](critical-records.md) proves zero time entropy
+for the critical geometric product law even with unbounded heights.
 
 ## 6. Verification
 
