@@ -11,49 +11,57 @@ class NativeLeaves:
     successor: tuple
 
     def growth(self):
-        size = len(self.runs)
-        # Lexical D_i is labelled ~i. Its paired U is labelled i-1 modulo size.
-        # Negative indices in following store D slots, nonnegative ones U slots.
-        heights = []
-        stack = []
-        following = [None]*(2*size)
-        for i, length in enumerate(self.runs):
-            stack.append((i-1) % size)
-            heights.append(len(stack))
-            letter = ~i
-            for _ in range(length):
-                nxt = stack.pop()
-                following[letter] = nxt
-                letter = nxt
-            following[letter] = ~self.successor[i]
+        h, f, m, d = paired_orders(self.runs, self.successor)
+        return Combs(self.runs, h, f, m, tuple(t//2 for t in d))
 
-        # In time order, match each U to the D completing its excursion.
-        seen = set()
-        match = [None]*size
-        half = [None]*size
-        for start in range(size):
-            if start in seen:
-                continue
-            peak = i = start
-            while i not in seen:
-                seen.add(i)
-                if heights[i] > heights[peak]:
-                    peak = i
-                i = self.successor[i]
-            letter = ~peak
-            t = 0
-            while True:
-                letter = following[letter]
-                t += 1
-                if letter >= 0:
-                    stack.append((letter, t))
-                else:
-                    u, first = stack.pop()
-                    match[u] = ~letter
-                    half[~letter] = (t-first+1)//2
-                if letter == ~peak:
-                    break
-        return Combs(self.runs, tuple(heights), tuple(following), tuple(match), tuple(half))
+
+def paired_orders(runs, successor, stays=None):
+    """Match the two Dyck orders with optional waits immediately after D."""
+    size = len(runs)
+    # Lexical D_i is labelled ~i. Its paired U is labelled i-1 modulo size.
+    # Negative indices in following store D slots, nonnegative ones U slots.
+    heights = []
+    stack = []
+    following = [None]*(2*size)
+    for i, length in enumerate(runs):
+        stack.append((i-1) % size)
+        heights.append(len(stack))
+        letter = ~i
+        for _ in range(length):
+            nxt = stack.pop()
+            following[letter] = nxt
+            letter = nxt
+        following[letter] = ~successor[i]
+
+    # In time order, match each U to the D completing its excursion.
+    seen = set()
+    match = [None]*size
+    duration = [None]*size
+    for start in range(size):
+        if start in seen:
+            continue
+        peak = i = start
+        while i not in seen:
+            seen.add(i)
+            if heights[i] > heights[peak]:
+                peak = i
+            i = successor[i]
+        letter = ~peak
+        t = 0
+        while True:
+            letter = following[letter]
+            t += 1
+            if letter >= 0:
+                stack.append((letter, t))
+            else:
+                u, first = stack.pop()
+                match[u] = ~letter
+                duration[~letter] = t-first+1
+                if stays is not None:
+                    t += stays[~letter]
+            if letter == ~peak:
+                break
+    return tuple(heights), tuple(following), tuple(match), tuple(duration)
 
 
 @dataclass(frozen=True)
