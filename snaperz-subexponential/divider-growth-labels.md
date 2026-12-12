@@ -15,6 +15,13 @@ The [implementation](divider_growth_labels.py) indexes these
 cycles, constructs representatives and recognizes any phase,
 using polynomial time in \(n\).
 
+**All widths.** At every \(n\ge260\) a slightly different
+construction below gives at least \(3^{n-O(\log n)}\) distinct
+cycles with one common period of order \(n^{9/2}\) and one
+common pulse count. The period and count can be computed in polynomial
+time in the bit length of \(n\). The indexing and recognition
+algorithms again use polynomial time in \(n\).
+
 ## Independent labels
 
 In the complete [paired expansion](divider-pairs.md) of \(r\)
@@ -41,6 +48,14 @@ tail now gives exactly the same period and pulse formulas as
 before. For one expanded orbit the 1,024 possible tail states
 at a boundary all belong to **one** cycle, since an expanded
 lap advances their index by the odd old count.
+
+The code does this shift on the smaller vector. Starting with
+motion \(t=0\) at the outermost pairing, assign phase
+\((t-\sum d_i)\bmod4\) there and replace \(t\) by
+\(\lfloor(t-\sum d_i)/4\rfloor\) for the next inner pairing.
+This assigns phases with \(E+256t=0\) for the final \(t\).
+Use these phases and construct the expansion from the smaller
+vector at slot \(t\).
 
 The expansions at widths \(r,2r,4r,8r\) have a total of
 \(15r-4\) independent labels. Since the new width is \(16r+20\),
@@ -74,6 +89,75 @@ Each stage takes \(O(r^2)\) small operations on a width proportional
 to \(r\), including the shift by the offset and linear-size ternary
 index arithmetic. Widths decrease geometrically under decoding.
 The table of permissible tail states is constant in \(n\).
+
+## Inserting packets without changing the clock
+
+After four complete expansions, the first fifteen positions
+act as relays in front of the first data digit. Their final pulse
+has just one hit in a period of 256 slots. To see this, stop
+each expansion just before the first data digit, obtaining
+prefixes of length \(1,3,7,15\). An unpaired last
+rank with allowed label \(0,1,2\) preserves the pulse count and
+quadruples the period. The first six positions are the complete
+expansion of the preceding three-position prefix. Thus the
+sixth pulse consists of four consecutive hits per 64 slots.
+
+At this point insert any \(d\) copies of the nine digits
+\(003100323\) immediately after the sixth digit, with a common
+time shift as in the [packet loop](cut-time-divider-loop.md).
+Each copy returns after 256 slots and emits precisely its
+incoming packet. All old digits therefore follow their old
+trajectories. The original period is a multiple of 256, so
+the inserted digits leave the period unchanged.
+
+For unique indexing we specify the shift at every phase.
+Let \(a\) be the time modulo 256 of the single hit at the
+original fifteenth rank. There is a unique \(d'\) in
+\([a,a+64)\) congruent modulo 64 to the starting time of the
+four-hit packet at rank six. Delay the loop by \(d'\) slots.
+After a step this delay decreases by one modulo 256, which
+is exactly the shifted loop's current state. Thus removing
+the extra copies and testing their digits against this rule
+recognizes the insertion at any phase. Projection recovers
+the original trajectory, so different choices of relay labels
+still give distinct cycles.
+
+## Hitting each length
+
+For \(n\ge260\), take \(k\ge1\) maximal with
+\(49\cdot16^k\le3n+4\). Put \(T=16^k\). Choose a seed width
+\(s\) among \(7,\ldots,15\) such that
+\[
+      n-sT-20(T-1)/15\equiv0\pmod9 .
+\]
+There is a unique choice because \(T\) is invertible modulo
+nine. Use the first \(s\) digits of a [maximal
+witness](divider-order.md) at width \(s+1\). These have period
+\(2^{s-1}\) and odd count, by the last quadrupling.
+
+Divide the displayed difference by nine to obtain \(D\).
+This integer is nonnegative by the choice of \(k\), and
+\(D<253T/9\) by maximality. Write
+\[
+               D=d_1 16^{k-1}+\cdots+d_k,
+ \quad 0\le d_1\le449,\qquad 0\le d_i\le15\quad(i>1).
+\]
+These are ordinary base-sixteen digits except that the first
+stores all remaining high bits. At stage \(i\) insert \(d_i\)
+loops. The new width from width \(r\) is \(16r+20+9d_i\),
+so the final width is exactly \(n\). The number of independent
+labels over all stages equals
+\[
+                  n-s-24k-9\sum_i d_i=n-O(\log n).
+\]
+All these choices have period \(2^{s-1+18k}=\Theta(n^{9/2})\).
+They also have the common pulse count from the original
+256-tick recurrence, starting with the chosen seed.
+
+The routines `padded_count` and `padded_cycles` give the
+parameters and family size. The latter returns a number with
+\(\Theta(n)\) bits if expanded in full. Use
+`padded_representative` and `padded_orbit` for indexing.
 
 Run `python3 -m unittest test_divider_growth_labels`. The tests
 compare full laps at width 36 and recognize inverse-time shifts at

@@ -1,7 +1,16 @@
 import unittest
 
 from divider_growth_clock import LONG_TAIL, long_count, long_lift
-from divider_growth_labels import cycles, orbit, representative
+from divider_growth_labels import (
+    cycles,
+    orbit,
+    padded_count,
+    padded_cycles,
+    padded_orbit,
+    padded_representative,
+    plan,
+    representative,
+)
 from divider_order import lap
 from frontier_divider import advance, retreat
 
@@ -43,6 +52,42 @@ class LabelsTests(unittest.TestCase):
             representative(1, cycles(1))
         with self.assertRaises(ValueError):
             orbit((4,))
+
+    def test_padding_plan(self):
+        for n in (*range(260, 10000), 10**50, 2**510+137):
+            s, padding = plan(n)
+            self.assertIn(s, range(7, 16))
+            self.assertIn(padding[0], range(450))
+            self.assertTrue(all(0 <= x < 16 for x in padding[1:]))
+            r = s
+            for x in padding:
+                r = 16*r+20+9*x
+            self.assertEqual(r, n)
+            _, p, m = padded_count(n)
+            self.assertEqual(p, 1 << (s-1+18*len(padding)))
+            self.assertEqual(m % 2, 1)
+
+    def test_padded_labels(self):
+        for n in (260, 261, 262, 263, 264, 265, 266, 267, 268, 4153, 4250):
+            index = padded_cycles(n)-1
+            z = padded_representative(n, index)
+            self.assertEqual(len(z), n)
+            self.assertEqual(padded_orbit(z), index)
+            self.assertEqual(padded_orbit(advance(z)), index)
+            self.assertEqual(padded_orbit(retreat(z)), index)
+
+    def test_loop_projection(self):
+        n = 261
+        _, (copies,) = plan(n)
+        self.assertGreater(copies, 0)
+        z = padded_representative(n, 37)
+        self.assertIsNone(padded_orbit(z[:6]+((z[6]+1) % 4,)+z[7:]))
+        small = z[:6]+z[6+9*copies:]
+        for _ in range(513):
+            z = retreat(z)
+            small = retreat(small)
+            self.assertEqual(z[:6]+z[6+9*copies:], small)
+        self.assertEqual(padded_orbit(z), 37)
 
 
 if __name__ == "__main__":
