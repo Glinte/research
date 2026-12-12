@@ -149,7 +149,7 @@ every staggered phase ends in zero.
 Here are two silent choices, written in decimal digits. The period
 column counts B ticks. The residue column is a condition on H.
 
-| w | k | Period | Residue | B(11 || w) |
+| w | k | Period | Residue | Replacement for 11 |
 | --- | ---: | ---: | --- | --- |
 | 113100 | 3 | 3 | 0 modulo 3 | 13001111 |
 | 310011113100 | 6 | 21 | 15 modulo 21 | 13020013001111 |
