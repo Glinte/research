@@ -101,6 +101,11 @@ interval lengths along a path between reflection-fixed ends.
   give a direct crossing in a restricted range. A separate
   [moving-cut recurrence](orbit-method-cut.md) assembles both
   forward and inverse jumps from smaller powers and first events.
+* In the [forward passage recursion](terminal-projection-passages.md)
+  every smaller passage starts at a projection of an actual packed
+  phase. With cut m, no passage of rank j with 3j < m+2 occurs.
+  The number of distinct projections near m and the number of
+  releases still need bounds.
 * Allowing every positive arriving pile gives a finite prefix
   set exactly at [cuts 1, 2, 3, 4, 7, 8 and 16](wall-kernels.md).
   Even with only one extra pair, [cut 27](wall-control.md)
@@ -142,6 +147,9 @@ at most
 
 Thus it would suffice to prove P_k=exp(o(n)) for some h=o(n).
 The existing bound controls only the work per truncated name.
+At [width 40 with h=7](terminal-recursion-bound.md#where-the-queries-occur),
+the packed loop touches 1384 projected names. The full recursion
+uses 825357, including 801108 shorter than the cut.
 For the weighted family of dimension M, the dependence on arbitrary
 binary exponents d,q is polynomial in log(2+d+q), with an
 exp(O(M)) factor.
@@ -161,7 +169,11 @@ bit operations, counting table construction. This is subexponential
 for w=o(n) and polynomial L, including the modification that
 omits every ceiling(sqrt(n))-th rank. Some such variants have
 [exponentially long laps](colex-split.md). The actual correction
-word has w=n-3 for n at least three.
+word has w=n-3 for n at least three. At n at least four,
+[one packed transition](colex-seams.md) requires every correction
+in increasing order as a subsequence, even when the schedule may
+depend on the current state. This leaves open computing only the
+period and visit count or handling many corrections in one operation.
 
 ## What other families establish
 
