@@ -48,6 +48,7 @@ class Counter:
         self.max_requests = max_requests
         self.events = {}
         self.powers = {}
+        self.quiet = {}
         self.work = Work()
 
     def first(self, x, limit=None):
@@ -74,7 +75,7 @@ class Counter:
         self.work.requests += 1
         if self.max_requests is not None and self.work.requests > self.max_requests:
             raise RuntimeError("request budget")
-        if not limit and limit is not None:
+        if limit == 0:
             return Span(x, 0)
         if watch and x in self.events:
             known = self.events[x]
@@ -82,8 +83,8 @@ class Counter:
             if limit is None or known is not None and known.ticks <= limit:
                 return known
             watch = False
-        key = (x, limit, watch)
-        if key in self.powers:
+        key = (x, limit)
+        if key in self.powers and (not watch or limit <= self.quiet.get(x, 0)):
             self.work.hits += 1
             return self.powers[key]
         answer = self._run(x, limit, watch)
@@ -91,6 +92,8 @@ class Counter:
             self.events[x] = answer
         else:
             self.powers[key] = answer
+            if watch:
+                self.quiet[x] = max(limit, self.quiet.get(x, 0))
         return answer
 
     def _run(self, x, limit, watch):
@@ -159,6 +162,15 @@ class Counter:
         t = 0
         while q and (limit is None or t < limit):
             h = None if limit is None else limit - t
+            # A known right contact bounds the work needed from the left.
+            # On the simultaneous tick the left event still acts first.
+            if watch:
+                bound = self.events.get(z)
+                if bound is not None:
+                    h = bound.ticks if h is None else min(h, bound.ticks)
+                elif len(z) == 1 or (z[0] >= len(z) and not any(z[1:])):
+                    bound = max(1, len(z)-1)
+                    h = bound if h is None else min(h, bound)
             left = self._request(q, h, True)
             # If no future event is possible, both sides stay independent.
             if left is None:
@@ -199,11 +211,16 @@ class Counter:
             raise ValueError("expected a positive width")
         root = (n,) + (0,) * (n - 1)
         p, x = max(1, n - 1), (1,) * n
+        checkpoints = [(0, root)]
         while x != root:
+            checkpoints.append((p, x))
             self.work.root_steps += 1
             j = max(i for i, a in enumerate(x) if a)
             jump = self._drive(x, j, None, False)
             p += jump.ticks
             x = jump.state
-        bit = 0 if p % 2 else self.power(root, p//2)[-1]
+        bit = 0
+        if p % 2 == 0:
+            time, state = next((t, y) for t, y in reversed(checkpoints) if 2*t <= p)
+            bit = self.power(state, p//2-time)[-1]
         return {"period": p, "epsilon": bit, "pulses": (1 + bit) * p - n + 1}
