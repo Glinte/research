@@ -1,6 +1,7 @@
 import unittest
 
 from arithmetic_return_family import inverse_sweep
+from bounded_four_wave import wave_state
 from snaperz import states
 from support_wave import background, horizon, pair, row, site
 
@@ -21,6 +22,7 @@ class WaveTest(unittest.TestCase):
                                                          for j in range(n)))
             for t in range(3*n-8):
                 x = row(n, t)
+                self.assertEqual(x, wave_state(n, -2-t))
                 self.assertEqual(inverse_sweep(x), row(n, t+1))
                 self.assertEqual(x[-2:], (int(t == 2*n-7), 0))
             self.assertEqual(inverse_sweep(row(n, -1)), row(n, 0))

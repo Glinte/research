@@ -1,5 +1,8 @@
 # Zero/nonzero histories recover the state and resist grammar compression
 
+The [sharp horizon](support-wave.md) improves the sufficient bound
+to 2n-6 for n>=6 and identifies the unique extremal pair for n>=7.
+
 **Observability theorem.** For n>=3, the supports of
 
     x, I x, ..., I^(2n-5) x,       I=A^-1,
