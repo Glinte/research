@@ -1,0 +1,86 @@
+import unittest
+from itertools import combinations, product
+from math import gcd
+
+from head_spectrum import digit_bound, pair_degree, witness
+from linear_orbit_obstruction import cyclic_rank_over_rationals, factor_integer
+from snaperz import sweep
+
+
+def heads(width):
+    root = (width,) + (0,) * (width - 1)
+    x = root
+    result = []
+    while True:
+        result.append(x[0])
+        x = sweep(x)
+        if x == root:
+            return tuple(result)
+
+
+def cover_cost(p):
+    """Independent set-cover DP over all divisors, including partial powers."""
+    components = [q ** k for q, k in factor_integer(p).items()]
+    demands = components + [a * b for a, b in combinations(components, 2)]
+    best = {0: 0}
+    for d in range(2, p + 1):
+        if p % d:
+            continue
+        cover = sum(1 << i for i, a in enumerate(demands) if d % a == 0)
+        cost = sum(gcd(i, d) == 1 for i in range(d))
+        for before, value in list(best.items()):
+            after = before | cover
+            best[after] = min(best.get(after, p + 1), value + cost)
+    return best[(1 << len(demands)) - 1]
+
+
+class HeadSpectrumTests(unittest.TestCase):
+    def test_degree(self):
+        for p in list(range(1, 2001)) + [4620, 13860, 30030]:
+            self.assertEqual(pair_degree(p), cover_cost(p), p)
+
+    def test_mixed(self):
+        for width in range(2, 16):
+            h = heads(width)
+            p = len(h)
+            for a, b in product(range(1, p), repeat=2):
+                t = witness(h, a, b)
+                self.assertLessEqual(t, width - 2)
+                self.assertNotEqual(h[t] + h[(t + a + b) % p],
+                                    h[(t + a) % p] + h[(t + b) % p])
+
+    def test_actual_orders(self):
+        for width in range(1, 31):
+            h = heads(width)
+            p = len(h)
+            data = cyclic_rank_over_rationals(h)
+            self.assertGreaterEqual(data['rank'], 1 + pair_degree(p))
+            orders = [r['order'] for r in data['orders'] if r['dimension']]
+            full = [q ** k for q, k in factor_integer(p).items()]
+            for a, b in product(full, repeat=2):
+                self.assertTrue(any(d % a == d % b == 0 for d in orders))
+            for base in [2, 3, 6, 10, 12, 16]:
+                power = base
+                while power < p:
+                    power *= base
+                # Number of distinct powers of the surviving frequencies.
+                exponents = {power * j * (p // d) % p for d in orders
+                             for j in range(d) if gcd(j, d) == 1}
+                self.assertGreaterEqual(len(exponents), digit_bound(p, base))
+
+    def test_examples(self):
+        self.assertEqual(pair_degree(2), 1)
+        self.assertEqual(pair_degree(60), 16)
+        self.assertEqual(pair_degree(4692), 504)
+        self.assertEqual(digit_bound(201661), 201661)
+        self.assertEqual(digit_bound(439822), 219911)
+        with self.assertRaises(ValueError):
+            pair_degree(0)
+        with self.assertRaises(ValueError):
+            digit_bound(10, 1)
+        with self.assertRaises(ValueError):
+            witness((3, 2, 1, 2, 1), 0, 2)
+
+
+if __name__ == '__main__':
+    unittest.main()
