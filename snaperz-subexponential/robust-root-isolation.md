@@ -310,6 +310,12 @@ below the new tolerance. It neither proves existence of a passing pair
 potential nor excludes one. A separate argument is needed for this
 robust interface, and the score representation must also be charged.
 
+The later [clock window](clock-window.md) supplies that argument
+at all widths 16q, 16q+1 and 16q+2 with q positive, using six
+signed relations. [The interval-cover method](clock-locality.md)
+excludes all sublinear interaction orders on the full domain at
+even widths, with the score unrestricted.
+
 ## 9. Implementation and verified separations
 
 [robust_root_isolation.py](robust_root_isolation.py) compiles all losses

@@ -42,7 +42,8 @@ In particular, the later [robust two-model certificate](robust-root-isolation.md
 has a separate score s and off-root clock loss J=sum_(x!=R)(hA-h-s)^2.
 For exact canonical s, the same trade only gives J>=4/5601, below its
 allowed J<9/8. No exclusion of that certificate follows from this bound;
-existence of a passing augmented-pair clock also remains unproved.
+the [six-relation follow-up](clock-window.md) excludes a passing
+augmented-pair clock on these widths even for an unrestricted score.
 
 ## 1. A fourteen-state integral certificate
 

@@ -5630,7 +5630,10 @@ labels: its minimum J over both parameter blocks is 95/17>9/8.
 
 The older augmented-pair obstruction does not transfer automatically:
 for an exact canonical score it gives J>=4/5601, below the new tolerance.
-This neither supplies a passing pair clock nor excludes one. The paid
+A later [six-relation calculation](clock-window.md) gives squared
+error over 195 on the canonical window, closing this gap.
+[The height argument](clock-locality.md) also excludes every
+sublinear order at even widths on the full domain. The paid
 width-four canonical-score control does show that positive clock error
 can suffice: unary clocks have minimum J=10/17, which certifies counts
 although no exact unary clock exists. Its root flux rounds to the wrong
@@ -6572,9 +6575,9 @@ They also do not refute the stronger erodible sixteen-zero suspension
 promise used by the membership-learning experiments.
 
 Do not scale the full-domain Boolean pair-balance optimization as an
-exact counter without a new compatibility condition. The strongest
-remaining version, Boolean weights supported entirely on O_n, is still
-open; the previous fractional proof cannot settle it. Supplying O_n
+exact counter without a new compatibility condition. Even Boolean
+weights supported entirely on the canonical orbit fail at
+[width 28](canonical-trade.md). Supplying O_n
 cheaply would already solve the static counting problem, so that promise
 alone is not a constructive algorithm. Prioritize an exact countable
 predicate or a specific higher-order constraint with controlled cost,

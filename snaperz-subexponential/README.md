@@ -2122,7 +2122,10 @@ label-free calculation excludes the complete known-color score family
 with unary clocks at width four. The next target is a uniformly cheap
 score feature family, with clock fitting performed exactly. No such
 family has been established. The older pair-potential loss floor does
-not automatically exclude this two-model certificate.
+not automatically exclude this two-model certificate. The later
+[canonical window](clock-window.md) excludes pair clocks at three
+residues modulo sixteen. [Independent heights](clock-locality.md)
+give a linear lower bound on clock interaction order at even widths.
 
 The preceding [amplified-potential construction](amplified-potential-counting.md)
 turns a supplied compact membership score into exact counts. A
@@ -2645,7 +2648,8 @@ to all q. Separately, 126 distinct erodible states pass the same balance
 checks and preserve the correct terminal parity at width fourteen,
 where p_14=198. The infinite family fails the erodibility filter; no
 infinite erodible family is established by the finite example.
-Boolean occupations restricted to the canonical orbit remain unresolved.
+At width 28 the [canonical-only trade](canonical-trade.md) keeps
+all 78 terminal visits and 5644 of the 7520 states of the true orbit.
 Exact higher-order compatibility and countable membership predicates are
 still constructive candidates; pair balance alone is not sufficient.
 
