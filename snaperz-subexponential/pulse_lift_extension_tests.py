@@ -91,6 +91,28 @@ class ExtensionTests(unittest.TestCase):
                 self.assertEqual(lap.period(other)-lap.period(ell),
                                  lap.slope*(other-ell))
 
+    def test_single_class(self):
+        for k in profiles():
+            section = ext.Section(k)
+            one = ext.single_class(k)
+            self.assertEqual(one, section.lap(one.residue or one.modulus))
+            for ell in range(1, one.modulus+1):
+                y = section.visit((0,)*(len(k)+1), ell)[0].endpoint
+                self.assertEqual(y[-1] == 0, ell % one.modulus == one.residue)
+
+    def test_unit_chain(self):
+        k, periods = ext.unit_chain(19)
+        for j, r in enumerate(k):
+            self.assertEqual(ext.single_class(k[:j]).period(r), periods[j+1])
+            self.assertEqual(direct_lap(k[:j+1])[0], periods[j+1])
+
+    def test_single_uniform(self):
+        for r, stop in ((1, 21), (2, 15), (3, 7), (4, 6), (5, 6)):
+            for m in range(1, stop):
+                one = ext.single_class((r,)*(m-1))
+                self.assertEqual(ext.homogeneous_single(m, r),
+                                 r % one.modulus == one.residue)
+
     def test_huge(self):
         section = ext.Section((1, 2, 3, 1))
         ell = 10**100+7

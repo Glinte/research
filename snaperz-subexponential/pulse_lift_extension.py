@@ -199,3 +199,43 @@ def count(n, paired=False):
             break
     p = r*t
     return dict(period=p, epsilon=v % 2, pulses=(1+v % 2)*p-n+1)
+
+
+def single_class(k):
+    """The unique class modulo the parent root period with a one-tie lap."""
+    root = x = (0,)*(len(k)+1)
+    bound = sum(k)
+    t = 0
+    before = last = -1
+    while True:
+        if x[-1] == bound:
+            before, last = last, t
+        t += 1
+        x = sweep(x, k)
+        if x == root:
+            break
+    assert last == t-1
+    wait = t-2-before
+    return Lap(t, (-bound-wait) % t, 1, bound+1+wait, wait+1)
+
+
+def unit_chain(m):
+    """Greedy sequence of one-tie thresholds and periods from one particle."""
+    if type(m) is not int or m <= 0:
+        raise ValueError("positive number of particles required")
+    k, periods = [], [1]
+    bound = wait = 0
+    for _ in range(m-1):
+        ell = 1+(-bound-wait-1) % periods[-1]
+        k.append(ell)
+        bound += ell
+        periods.append(bound+1+wait)
+        wait = 0 if wait else periods[-1]-1
+    return tuple(k), tuple(periods)
+
+
+def homogeneous_single(m, r):
+    """Does the uniform threshold r give a one-tie extension of m particles?"""
+    if any(type(a) is not int or a < 1 for a in (m, r)):
+        raise ValueError("positive particle count and threshold required")
+    return m == 1 or (r == 2 and m in (2, 4, 8))
