@@ -11,11 +11,11 @@ the ordinary sweep, all the following must hold.
     d <= 2m-2,
     p_m <= 2m-2+d <= 4m-4.
 
-For instance all m <= 33,334,390 are excluded. This follows for
-32 <= m < 64 and 64 <= m < 224 from the respective erasure bounds
-p_m >= m-1+2323 and p_m >= m-1+439773. Above that range use the
-[certified bound](clock-lift.md#5-two-larger-windows)
-p_m >= m+100003171 for m >= 224.
+In particular all m <= 66,668,719 are excluded. The
+[moving-rank certificates](carry-return-layers.md) give
+p_m-m >= 2322, 877222, 200006156 at m >= 32, 64, 224 respectively.
+For m >= 224 the displayed necessary inequality would therefore
+require 3m >= 200006160.
 
 This forbids an O_n-fixing conjugacy preserving the terminal
 observable in these cases. There are genuine coincidences if only
