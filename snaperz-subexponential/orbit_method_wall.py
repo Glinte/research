@@ -1,0 +1,92 @@
+"""Contract low-mass wall addresses without traversing the intervening runs."""
+
+from dataclasses import dataclass
+
+from arithmetic_return_family import inverse_sweep
+from binary_mass_retiming import retiming_word_fast
+from snaperz import sweep
+
+
+def _address(i):
+    name = tuple(i)
+    if any(type(a) is not int or a < 0 for a in name):
+        raise ValueError("expected nonnegative integer address digits")
+    return name
+
+
+def mass(i):
+    return 1 + len(i) + sum(i)
+
+
+def _pack(i):
+    z = ()
+    for a in reversed(i):
+        z = (a,) + inverse_sweep(z)
+    return z
+
+
+def _unpack(z):
+    digits = []
+    while z:
+        digits.append(z[0])
+        z = sweep(z[1:])
+    return tuple(digits)
+
+
+def pair(i):
+    """The mass-preserving matching L in excess coordinates."""
+    z = _pack(_address(i))
+    return _unpack(sweep(retiming_word_fast(z)))
+
+
+@dataclass(frozen=True)
+class Crossing:
+    target: tuple[int, ...]
+    duration: int
+    visits: int
+    runs: int
+    gates: int
+
+
+def cross(i):
+    """From e_i to K e_(L i). Count post-sweep positive sites and entries."""
+    name = _address(i)
+    k = len(name)+1
+    z = (0,)
+    visits = runs = gates = 0
+
+    def inject(count):
+        nonlocal z, visits, runs, gates
+        # After length(z) injections all sites are positive.
+        explicit = min(len(z), count)
+        for _ in range(explicit):
+            positive = z[-1] > 0
+            z = sweep((z[0] + 1,) + z[1:])
+            gates += len(z)-1
+            visits += z[-1] > 0
+            runs += not positive and z[-1] > 0
+        if count > explicit:
+            extra = count - explicit
+            z = z[:-1] + (z[-1]+extra,)
+            visits += extra
+
+    # The first drop from the run end leaves terminal zero.
+    for a in reversed(name):
+        inject(a)
+        positive = z[-1] > 0
+        z = (0,) + sweep(z)
+        gates += len(z)-2
+        visits += z[-1] > 0
+        runs += not positive and z[-1] > 0
+    inject(k)
+    if z[-1] != 1 or min(z) == 0:
+        raise AssertionError("last entry must be fully positive")
+    return Crossing(tuple(a-1 for a in z[:-1]), mass(name)+k, visits, runs, gates)
+
+
+def induced(m, i):
+    """First reflected entry among all names of mass at most floor((M+k-1)/2)."""
+    name = _address(i)
+    if type(m) is not int or 2*mass(name) >= m + len(name) + 1:
+        raise ValueError("address above the guaranteed first-return range")
+    return cross(name)
