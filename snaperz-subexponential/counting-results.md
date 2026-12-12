@@ -58,6 +58,26 @@ orbit with period 371237020808 and 58 terminal visits. The proof
 of disjointness from the packed root uses only the gap and the
 two fixed points of the reflection.
 
+## Counting the beginning of a packed trajectory
+
+The [first two pulls](wall-opening.md) occur at every cut by
+phase n+908 from the packed root, sharp at n=28, cut 16. Their
+histogram over all cuts takes O(log(n+1)) bit operations. At
+cut 120 these initial pulls can never supply pile 392.
+
+The [window counter](wall-window.md) counts visits and transfers
+over a specified number of sweeps from the all-ones phase n-1.
+For 246317 sweeps and n >= 5376, increasing n by 64 adds exactly
+1823111 active pulls. The visit count has period 32 in n. Both
+steps are minimal for their respective rules. The two fixed
+horizons have [lookup tables](results/wall-window.jsonl) with
+explicit construction costs. The general construction still
+depends on the sweep horizon.
+
+    python3 wall_totals.py lookup 1000000000000000000 246317
+    g++ -O3 -march=native -std=c++17 wall_window.cpp -o /tmp/snaperz-window
+    python3 wall_window.py /tmp/snaperz-window 512 475 --site 120
+
 ## Two recursive approaches to the packed problem
 
 **Fix a site and vary the mass.** At a pull of a positive pile
@@ -80,10 +100,6 @@ interval lengths along a path between reflection-fixed ends.
   give a direct crossing in a restricted range. A separate
   [moving-cut recurrence](orbit-method-cut.md) assembles both
   forward and inverse jumps from smaller powers and first events.
-* From the equal-mass packed root [the first two pulls](wall-opening.md)
-  occur at every cut by phase n+908, sharp at n=28, cut 16.
-  Their histogram over all cuts takes O(log(n+1)) bit operations.
-  At cut 120 these initial pulls can never supply pile 392.
 * Allowing every positive arriving pile gives a finite prefix
   set exactly at [cuts 1, 2, 3, 4, 7, 8 and 16](wall-kernels.md).
   Even with only one extra pair, [cut 27](wall-control.md)

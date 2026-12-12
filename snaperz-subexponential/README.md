@@ -16,6 +16,11 @@ This prints the ordinary period 439822, midpoint bit 0 and physical
 pulse count 439773. Use an optional second argument to cap the number
 of packed rows. A capped search reports whether it finished.
 
+For the beginning of a packed orbit, the [opening formulas](wall-opening.md)
+give the first two pulls at every cut. A [window counter](wall-window.md)
+also computes cumulative transfers and terminal visits, with direct
+lookup for 475 and 246317 sweeps from the all-ones row.
+
 ## Research notes
 
 The [height-wave certificate](height-four-wave-cycle.md) supplies an

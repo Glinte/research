@@ -116,6 +116,7 @@ Direct observation of the local gates checks both times and all
 other fields at every cut through n=145. Run
 `python3 -m unittest test_wall_opening test_wall_kernels`.
 
-This computation handles the beginning of the packed orbit.
+For longer initial intervals the [window counter](wall-window.md)
+counts all transfers and terminal visits by repeating whole columns.
 A bound for the full sequence of intervening pulls is still needed
 to turn the wall method into a subexponential period counter.
