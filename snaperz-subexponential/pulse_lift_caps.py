@@ -86,11 +86,13 @@ def certificate(cap):
             if end < 0:
                 end = len(data)
             if end-start == width:
+                assert end < len(data)
                 found[width] = start+1
             else:
                 assert end < len(data) and end-start < width
         data = next_record(data, cap)
         width += 1
+    assert seen[data] > 0
     return seen[data], width, found
 
 
