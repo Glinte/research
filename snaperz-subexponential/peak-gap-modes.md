@@ -1,7 +1,7 @@
 # Even and odd residual widths give different transfers
 
 Use the [one-small-coordinate theorem](peak-gap-wide.md)
-for \(F=LS\). Let \(s\ge4,\ d\ge2,\ q\ge s\), set \(N=d+q\)
+for \(F=LS\). Let \(s\ge4,\ d\ge1,\ q\ge0\), set \(N=d+q\)
 and \(r=s-2\). Write the shifted coordinates as
 \[
  (A,B_1,\ldots,B_r,E)=(a+N-1,b_1,\ldots,b_r,e+d+r).
@@ -30,13 +30,18 @@ are unchanged.
 The following rules use one-based middle indices. Unlisted
 entries in a displayed list stay in their indicated order.
 All cases outside this table rotate the tuple one step right.
-In particular a small label of value at least \(N\) rotates.
+For \(q<s\), some of the zero rules below affect symbols
+of value at least \(N\) as well.
 
 1. For \(B_j=0\), delete it from the list \(B\) and add
    one to its successor there, if present, giving \(V\).
-   The output is
+   Put \(\epsilon=[j=r]\). The output is
    \[
-    (E+[j=r],N-j,A-N+j-1,V).
+   \begin{cases}
+    (E+\epsilon,N-j,A-N+j-1,V)&j<q,\\
+    (E+\epsilon,0,A-1,V)&j=q,\\
+    (d+j-1,A,V,E-d-j+\epsilon)&j>q.
+   \end{cases}
    \]
 2. For \(B_1=1\) the output is
    \[
@@ -61,6 +66,8 @@ In particular a small label of value at least \(N\) rotates.
    \]
    At \(E=N-1\) output
    \((B_r+N,0,A-1,B_1,\ldots,B_{r-1})\).
+5. If \(q=0,\ A=d\), output
+   \((E,0,B_1+d,B_2,\ldots,B_r)\).
 
 ## Verification by creation
 
@@ -156,10 +163,12 @@ Thus after this first pull in the \(q\) power, applying
 \(L\) to the tail gives \(I^d(h,I D V)\). With \(h>0\)
 these inverse sweeps move \(d\) from last to first. With
 \(h=0\) they do the same on the suffix after the zero.
-This proves rules 1 and 4 by substituting the preceding
-reflection formulas. In rule 1 the first two entries
-before the power are \(j,e+r-j+[j=r]\). In rule 4 the
-first entry is \(e+s-1=t-d+1\), so \(h=N-1-t\).
+This proves rules 1 and 4 when the first pull occurs.
+In rule 1 the first two entries before the power are
+\(j,e+r-j+[j=r]\). For \(j>q\) no pull is needed and the
+positive-transport computation on both powers gives the
+last row of rule 1. In rule 4 the first entry is
+\(e+s-1=t-d+1\), so \(h=N-1-t\).
 
 If the first pull instead occurs in the \(d\) power on
 the tail, the entire tail operation is
@@ -191,11 +200,14 @@ after removing its first entry, the shifted reversal
 at \(j-1\). The second addition cancels the first
 subtraction, leaving the exchange and the two changes
 in rule 2. At \(j=r\) neither shift is present.
-All other cases use positive transport and ordinary
-reversal. If \(A\) is small one may write \(S=D P^{-q}\)
-to raise \(a\) to at least \(s-1\) before the reflection.
-The \(q\) inverse sweeps are possible since every other
-entry is large. This proves the claimed rotation as well.
+If \(A\) is small, write \(S=D P^{-q}\) and put
+\(h=a+q-1\). The inverse power raises \(a\) to \(h+1\)
+and removes \(q\) from \(e\). After one injection in the
+reflection, the remaining tail is \(J^h(0,P V)\) with
+\(V=(B_r,\ldots,B_2,B_1-r)\). As above its transform under
+\(L\) is \(I^d(h,I D V)\). This yields rotation if \(h>0\)
+and rule 5 if \(h=0\). All other cases use positive
+transport and ordinary reversal.
 
 ## Summing the symbol cycles
 
@@ -203,15 +215,27 @@ Use \(W=A+\sum B_i+E\). Whenever only symbols of value
 at least \(N\) occur, ordinary rotation suffices. Here are
 all the lower symbols, organized by routes in the table.
 
-* Start at \(B_1=0\). The next small value \(N-1\) advances
-  from \(B_1\) through \(E\) and returns to \(B_1=0\).
-  The large vector \((A,B_2,\ldots,B_r,E)\) becomes
+* Start at \(B_1=0\) with \(q\ge2\). The next small value
+  \(N-1\) advances from \(B_1\) through \(B_r\), then
+  through \(E=N-1\) or an inserted zero at \(j=q\)
+  before returning to \(B_1=0\). The large vector
+  \((A,B_2,\ldots,B_r,E)\) becomes
   \((E+N,A-N-1,B_2+1,B_3,\ldots,B_r)\).
   This shifted rotation closes after \(s-1\) such passes.
+  For \(q=1\), rule 1 alone gives a shifted rotation
+  on the same labels with zero net displacement. For
+  \(q=0\) use rules 1 and 5, which give
+  \((E-d-1,A+d,B_2+1,B_3,\ldots,B_r)\).
+  A remaining symbol \(A=t,\ N\le t<d+r,\ t\ge d+1\)
+  rotates until reaching \(B_r\). Inserting the zero at
+  \(j=t-d+1>q\) and applying rule 1 restore the initial
+  row exactly, in \(s\) total steps.
   For \(B_j=1\) with \(j\ge2\), delete the one. The
   remaining labels rotate with fixed shifts of zero sum,
   so \(s-1\) steps also suffice there.
-* From \(B_1=1\) the value \(d\) traverses the middle
+* From \(B_1=1\), if \(d=1\) rule 2 is another
+  shifted rotation with zero net displacement on the
+  remaining labels. For \(d\ge2\) the value \(d\) traverses the middle
   coordinates, giving a return in \(s-1\) steps. It
   transfers \(d+1\) from \(A\) to \(E\). Summing the
   first entries plus one gives duration \(W+s\).

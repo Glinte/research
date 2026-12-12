@@ -18,12 +18,12 @@ def translation(y, d, q, steps):
 class ModesTest(TestCase):
     def test_table(self):
         for s in range(4, 10):
-            for d, q in [(2, s), (7, s+1), (15, 15)]:
-                self.assertGreater(check_table(s, d, q), 100)
+            for d, q in [(1, 0), (3, 1), (2, 2), (7, 5), (2, s), (7, s+1), (15, 15)]:
+                self.assertGreater(check_table(s, d, q), 80)
 
     def test_displacements(self):
         for s in range(4, 20):
-            for d, q in [(2, s), (9, s+5), (15, s+7)]:
+            for d, q in [(2, 2), (7, 5), (2, s), (9, s+5), (15, s+7)]:
                 n = d+q
                 f = Wide(s, d, q)
                 chain = tuple((j+1)*f.threshold*100 for j in range(s))

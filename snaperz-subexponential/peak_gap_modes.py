@@ -1,4 +1,4 @@
-"""Outer symbol identities at any s >= 4, d >= 2, q >= s."""
+"""Outer symbol identities at any s >= 4, d >= 1, q >= 0."""
 
 from peak_gap_wide import Wide
 
@@ -6,18 +6,24 @@ from peak_gap_wide import Wide
 def mode_step(y, d, q):
     """One LS update in shifted coordinates with one small symbol."""
     s = len(y)
-    if s < 4 or d < 2 or q < s:
-        raise ValueError("expected s >= 4, d >= 2, q >= s")
+    if s < 4 or d < 1 or q < 0:
+        raise ValueError("expected s >= 4, d >= 1, q >= 0")
     r, n = s-2, d+q
     a, e = y[0], y[-1]
     j = y.index(min(y))
     t = y[j]
     b = y[1:-1]
+    if j == 0 and q == 0 and t == d:
+        return (e, 0, b[0]+d, *b[1:])
     if j in range(1, r+1) and t == 0:
         u = list(b)
         del u[j-1]
         if j < r:
             u[j-1] += 1
+        if j == q:
+            return (e+int(j == r), 0, a-1, *u)
+        if j > q:
+            return (d+j-1, a, *u, e-d-j+int(j == r))
         return (e+int(j == r), n-j, a-n+j-1, *u)
     if j == 1 and t == 1:
         return (e, d, a-d-1, b[1]+2, *b[2:])
