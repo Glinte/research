@@ -7,7 +7,7 @@ from pulse_lift_extension import sweep
 from pulse_lift_packets import (
     ascending_inverse, contact_coordinates, first_passage, layers, pop, record, reflect,
 )
-from pulse_lift_reverse import distance
+from pulse_lift_reverse import distance, retract
 
 
 def positions(x):
@@ -57,6 +57,30 @@ class PacketTests(unittest.TestCase):
                 u = sweep(w, k)
                 total = int(u[-1] == 0)+sum(q[u[-1]:])
                 self.assertEqual(total, 1+d-distance(u, k))
+
+    def test_drop_clock(self):
+        for m in range(2, 9):
+            k = (1,)*(m-1)
+            for x in snaperz.states(m):
+                w = positions(x)
+                p = w[-1]
+                if not p:
+                    continue
+                events, core = record(x[:p])
+                delay = x[p]-1
+                expected = []
+                for t, c in events:
+                    expected.append(t+delay)
+                    delay += c
+                seen = set()
+                observed = []
+                while w not in seen:
+                    seen.add(w)
+                    y = retract(w, k)
+                    if y[-1] < w[-1]:
+                        observed.append(len(seen))
+                    w = y
+                self.assertEqual((observed, w[-1]), (expected, core))
 
     def test_ramp(self):
         prev = 1
