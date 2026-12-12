@@ -6,7 +6,7 @@ from subprocess import check_call
 from tempfile import TemporaryDirectory
 import unittest
 
-from peak_gap_tower_graph import analyze, generate, reachable
+from peak_gap_tower_graph import analyze, generate, reachable, verify_eleven
 from snaperz import states, sweep
 from two_cut import contacts, join, right_step
 
@@ -88,6 +88,7 @@ class GraphTest(unittest.TestCase):
                     period = e.period(period)
                 x = self.replay([e.label() for e in report.width_path], period)
                 self.assertEqual(len(x), report.width)
+        verify_eleven(self.graph)
         self.assertEqual({e.label() for e in report.recurrent}, {R27, R180, *CHOICES})
 
     def test_loops(self):

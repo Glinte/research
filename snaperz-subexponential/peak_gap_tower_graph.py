@@ -124,12 +124,50 @@ def analyze(graph, k):
                   width, period, witness, path)
 
 
+def spectra(graph, bound, start="1"):
+    """Possible (driver, primitive period) pairs by added width."""
+    layers = [set() for _ in range(bound+1)]
+    layers[0].add((start, len(start)))
+    for n, layer in enumerate(layers):
+        for w, p in layer:
+            for e in graph.get(w, ()):
+                if n+e.k <= bound:
+                    layers[n+e.k].add((e.output, e.period(p)))
+    return layers
+
+
+def verify_eleven(graph):
+    """Finite recurrence certificate, including terminal words that stop."""
+    layers = [set()] + spectra(graph, 322)
+    for n in range(103, 114):
+        if layers[n] != layers[n+209]:
+            raise ValueError("the width recurrence failed")
+    hidden, peak = set(), set()
+    for n, layer in enumerate(layers[1:], 1):
+        if not layer or len({w for w, p in layer}) != len(layer):
+            raise ValueError("empty width or ambiguous period")
+        for w, p in layer:
+            if len(w) != p:
+                hidden.add(n)
+            if p == 9760:
+                peak.add(n)
+    if max(hidden) != 75 or peak != {94, 95}:
+        raise ValueError("unexpected exceptional widths")
+    h = "0"*7 + "1"*15 + "0"*7 + "1"*151
+    exits = spectra(graph, 28, h)
+    if {n % 19 for n, row in enumerate(exits) if row} != set(range(19)):
+        raise ValueError("missing exit residue")
+    return layers
+
+
 def main(program, bound=11):
     graph = generate(program, bound)
     print("K drivers edges continuing decorated loops width period")
     for k in range(1, bound+1):
         report = analyze(graph, k)
         print(*report.counts())
+    if bound == 11:
+        verify_eleven(graph)
     for e in report.recurrent:
         print("loop", len(e.w), len(e.output), e.label())
     print("peak", *(e.label() for e in report.period_path))
