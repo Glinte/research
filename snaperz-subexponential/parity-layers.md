@@ -37,7 +37,11 @@ other tests read P_j. Hence the simultaneous rule is the disjoint
 rank layer, and with fixed r it is an involution. This argument also
 works for arbitrary doubly infinite binary strings. Complementing the
 spins on alternating rows gives one autonomous rule, the toggle in
-01*0 followed by global complementation.
+01*0 followed by global complementation. The toggle alone is the
+reflected Patt function. Both patterns appear explicitly in
+[New classes of reversible cellular automata, Remark 1.10](https://arxiv.org/pdf/2411.00721).
+The full clock needs alternating patterns, so involutivity of one
+pattern does not determine the answer.
 
 The stopping formula now follows from the reflection proof for the
 rank layers and the identity W_j=P_j XOR P_(j-1). The last cell is
