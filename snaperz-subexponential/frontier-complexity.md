@@ -2,7 +2,7 @@
 
 Consider the ordinary sweep with a **specified starting state** of
 width N. Restrict it to Catalan states of mass N whose entire cycle
-has maximum occupancy at most ten and last occupancy always zero.
+has maximum occupancy at most eight and last occupancy always zero.
 
 **Theorem.** Testing whether the primitive period exceeds a supplied
 binary threshold is PSPACE-complete, even under these restrictions.

@@ -13,6 +13,8 @@ from snaperz import sweep
 class CounterTests(unittest.TestCase):
     def test_scanner(self):
         self.assertTrue(verify())
+        with self.assertRaises(AssertionError):
+            power((9,)+(0,)*8, 1)
         expected = ((1, 2, 0, 3), (2, 1, 0, 3), (2, 1, 0, 3), (1, 2, 0, 3))
         for c, row in enumerate(expected):
             self.assertEqual(tuple(run(c, x) for x in range(4)), tuple((c, y) for y in row))

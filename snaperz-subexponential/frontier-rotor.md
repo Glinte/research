@@ -4,7 +4,7 @@
 Assume its computation halts at the leftmost tape cell and leaves
 an output in designated tape bits. One can recover that output
 from a single ordinary Snaperz primitive period at width O(S).
-The constructed word is Catalan of mass its width, with cap ten
+The constructed word is Catalan of mass its width, with cap eight
 and terminal occupancy always zero. The initial word and the
 conversion parameters are computable in polynomial time in S.
 

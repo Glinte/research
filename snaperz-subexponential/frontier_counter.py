@@ -69,6 +69,7 @@ def power(y, steps):
     require(catalan(y) and len(y) <= 9)
     z = y
     for p in range(1, 501):
+        require(max(z) <= 8)
         z = sweep(z)
         if z == y:
             break

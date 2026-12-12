@@ -5,7 +5,7 @@ g gates drawn from NOT, controlled NOT and Toffoli. Given the circuit
 and an input v, there is an explicit ordinary Snaperz state with
 
 * width N=O(n(g+1)), mass N and every prefix at least its length,
-* maximum occupancy ten or less and terminal occupancy zero at
+* maximum occupancy eight or less and terminal occupancy zero at
   every sweep,
 * primitive period K times the primitive period of v under F.
 
@@ -213,7 +213,11 @@ where K here denotes the tail triangle. The same prefix and
 retiming arguments as for the counter apply, with each register
 shape of mass seven, intermediate shapes Catalan on masses
 six through eight, and injections on at most nine sites.
-This gives a silent Catalan cycle of occupancy at most ten and
+As in the counter, the incoming residual triangle is on the
+previous local orbit. Each power check verifies an occupancy
+bound of eight even for the nine-site orbits. Any shorter
+injection has total mass at most eight. This gives a silent
+Catalan cycle of occupancy at most eight and
 
     N = 215m+C+9 = O(n(g+1)).
 

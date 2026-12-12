@@ -7,7 +7,7 @@ Catalan state of mass equal to its width with
     primitive period   P = 43646433634 (r+1) 3^r,
     head-one returns   R = 214 · 67879368 (r+1) 3^r,
     terminal occupancy identically zero,
-    maximum occupancy at most ten throughout the cycle.
+    maximum occupancy at most eight throughout the cycle.
 
 In particular log P=Omega(n). The input has a
 [compressed construction](frontier_counter.py) and the exact
@@ -154,8 +154,9 @@ and corresponding zero-run length j perform the following.
    zeros again.
 
 For each power of A find the return by iterating at most 500
-ordinary sweeps and use the exponent modulo the return. Check
-the eight recorded letters equal those of W_c and check equality
+ordinary sweeps and use the exponent modulo the return.
+Check during the period search that no site takes a value above
+eight, even on a nine-site local orbit. Check the eight recorded letters equal those of W_c and check equality
 of the final shape with the table entry. These finite operations
 suffice because the last site of a Catalan block of its own mass
 is at most one. Appending zeros commutes with the ordinary sweep
@@ -206,13 +207,16 @@ and controller Z.
 For the occupancy bound apply the [site-by-site retiming](frontier-balanced.md#3-silence-and-a-uniform-occupancy-bound)
 also used for the [unary scanner](frontier-unary.md#3-balance-cap-and-period).
 At an active boundary the residual triangle is (e,I Z), with
-e=x_m<=2 and Z Catalan on its mass t<=8. If e is positive this is
-Catalan on e+t<=10 sites. Otherwise it consists of a leading zero
-and a Catalan block on t sites. During the inactive steps this
-triangle is on the orbit of J^a(0 || Z). For a positive this is
-Catalan on at most nine sites. For a zero the leading zero stays
-fixed. Thus all these triangles and all their ordinary shifts
-are supported in the first ten sites. Since d>10, they end in zero.
+e=x_m<=2 and Z Catalan on its mass t<=8. This triangle is exactly
+the y of the preceding scan in Section 3, since e is its output
+letter and Z is the sweep of the remaining entries. Thus the
+incoming triangle and all of its ordinary shifts are on one of
+the checked local orbits. During the inactive steps the triangle
+is on the orbit of J^a(0 || Z) for the current scan. For a positive
+this is Catalan on at most nine sites. For a zero the leading
+zero stays fixed and the rest has mass at most eight. All these
+triangles and shifts are supported in the first nine sites and
+have entries at most eight. Since d>9, they end in zero.
 
 For clarity, the retimed tests at and after the fixed zero use
 these residual shifts and, at active steps, words of the forms
@@ -220,8 +224,10 @@ these residual shifts and, at active steps, words of the forms
     (1,e+1,J^u(0 || Z))      for 0<=u<=a,
     (e+2,0,A J^a(0 || Z)).
 
-All entries are at most ten by the same bounds, and the final
-entry always vanishes. The first two physical sites never exceed
+For u<a the injection word has mass at most eight because the
+final injected mass is at most nine. For u=a its whole ordinary
+orbit has the checked bound of eight. Thus every entry is at
+most eight and the final entry always vanishes. The first two physical sites never exceed
 six and the remaining tests before the fixed zero never exceed
 five. This proves both the cap and silence for the entire cycle.
 
