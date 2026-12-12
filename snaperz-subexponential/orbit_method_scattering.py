@@ -117,3 +117,58 @@ def driven_packet(state, steps):
         if out:
             right.append(t)
     return tuple(right), columns
+
+
+def _composition(parts):
+    parts = tuple(parts)
+    if not parts or any(type(v) is not int or v < 1 for v in parts):
+        raise ValueError("expected a nonempty positive composition")
+    return parts
+
+
+def top_input(parts):
+    """Supply column zero and one column at every positive prefix sum."""
+    total = 0
+    addresses = [0]
+    for v in _composition(parts):
+        total += v
+        addresses.append(total)
+    return tuple(addresses)
+
+
+def _marker(remaining):
+    # The first column mass is a carrier, which starts a gap scan.
+    a = 0
+    if remaining[0][0] == 0:
+        a = remaining[0][1]
+        remaining = remaining[1:]
+    return row(a, tuple((j - 1, b) for j, b in remaining))
+
+
+def marker_bits(parts):
+    """One-based times when a stopped marker drops on a positive composition."""
+    remaining = tuple((j - 1, 1) for j in top_input(parts)[1:])
+    t = 0
+    pulses = []
+    while remaining:
+        out, remaining = _marker(remaining)
+        t += 1
+        if out:
+            pulses.append(t)
+    return tuple(pulses)
+
+
+def dual(parts):
+    """Stopped-time involution on positive compositions starting with one."""
+    parts = _composition(parts)
+    if parts[0] != 1:
+        raise ValueError("the dual requires a first part equal to one")
+    times = marker_bits(parts)
+    return (1,) + tuple(b - a for a, b in reversed(list(zip(times, times[1:]))))
+
+
+def absorbed(parts, m):
+    """Whether all top pulses after the first have left to the right."""
+    if type(m) is not int or m < 1:
+        raise ValueError("expected a positive horizontal run length")
+    return scatter(range(m), top_input(parts)).bottom == tuple(range(m, 2 * m))
