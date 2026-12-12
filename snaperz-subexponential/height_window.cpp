@@ -1,0 +1,217 @@
+// Compute the languages of columns with a prescribed gap between saturations.
+// The cost is in the gap, independently of the circumference. See height-window.md.
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <limits>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+using std::vector;
+
+namespace {
+using Index = uint32_t;
+constexpr Index none = std::numeric_limits<Index>::max();
+
+Index checked(uint64_t a) {
+    if (a >= none) throw std::overflow_error("too many vertices or edges");
+    return static_cast<Index>(a);
+}
+
+// A path reads the heights of the successive vertices. Rows are sorted sets.
+struct Graph {
+    vector<Index> h;
+    vector<Index> row{0};
+    vector<Index> to;
+
+    Index size() const { return checked(h.size()); }
+    void push(Index height) {
+        h.push_back(height);
+        row.push_back(checked(to.size()));
+    }
+    void finish(Index height) {
+        auto lo = to.begin() + row.back();
+        std::sort(lo, to.end());
+        to.erase(std::unique(lo, to.end()), to.end());
+        push(height);
+    }
+    Graph reverse() const {
+        Graph b;
+        b.h = h;
+        b.row.resize(h.size()+1);
+        for (Index v : to) ++b.row[v+1];
+        for (Index i = 0; i < size(); ++i) b.row[i+1] += b.row[i];
+        b.to.resize(to.size());
+        auto cursor = b.row;
+        for (Index i = 0; i < size(); ++i) {
+            for (Index j = row[i]; j < row[i+1]; ++j) {
+                b.to[cursor[to[j]]++] = i;
+            }
+        }
+        return b;
+    }
+
+    // Delete vertices that cannot have an infinite past, to a fixed point.
+    Graph sources() const {
+        vector<Index> deg(h.size());
+        for (Index v : to) ++deg[v];
+        vector<Index> q;
+        for (Index i = 0; i < size(); ++i) {
+            if (!deg[i]) q.push_back(i);
+        }
+        for (size_t t = 0; t < q.size(); ++t) {
+            Index i = q[t];
+            for (Index j = row[i]; j < row[i+1]; ++j) {
+                if (!--deg[to[j]]) q.push_back(to[j]);
+            }
+        }
+        Index n = 0;
+        for (auto &v : deg) v = v ? n++ : none;
+        Graph b;
+        b.h.reserve(n);
+        b.row.reserve(n+1);
+        for (Index i = 0; i < size(); ++i) if (deg[i] != none) {
+            for (Index j = row[i]; j < row[i+1]; ++j) b.to.push_back(deg[to[j]]);
+            b.push(h[i]);
+        }
+        return b;
+    }
+
+    bool same(Index i, Index v) const {
+        return h[i] == h[v] && row[i+1]-row[i] == row[v+1]-row[v] &&
+               std::equal(to.begin()+row[i], to.begin()+row[i+1], to.begin()+row[v]);
+    }
+    uint64_t hash(Index i) const {
+        uint64_t a = h[i]+1;
+        for (Index j = row[i]; j < row[i+1]; ++j) {
+            a = (a ^ (a >> 31))*UINT64_C(0x9e3779b97f4a7c15)+to[j];
+        }
+        a = (a ^ (a >> 31))*UINT64_C(0xbf58476d1ce4e5b9);
+        return a ^ (a >> 33);
+    }
+    // Merge equal heights with identical successor sets. Hash matches alone
+    // are insufficient here, so check the ordered neighbor lists literally.
+    Graph merge() && {
+        size_t m = 1;
+        while (m < h.size()*3/2+1) m *= 2;
+        vector<Index> slot(m, none), group(h.size()), first;
+        for (Index i = 0; i < size(); ++i) {
+            size_t j = hash(i) & (m-1);
+            while (slot[j] != none && !same(i, slot[j])) j = (j+1) & (m-1);
+            if (slot[j] == none) {
+                slot[j] = i;
+                group[i] = checked(first.size());
+                first.push_back(i);
+            } else {
+                group[i] = group[slot[j]];
+            }
+        }
+        if (first.size() == h.size()) return std::move(*this);
+        Graph b;
+        b.h.reserve(first.size());
+        b.row.reserve(first.size()+1);
+        b.to.reserve(to.size());
+        for (Index i : first) {
+            for (Index j = row[i]; j < row[i+1]; ++j) b.to.push_back(group[to[j]]);
+            b.finish(h[i]);
+        }
+        return b;
+    }
+};
+
+Graph reduce(Graph a, bool trim_both = true) {
+    a = a.sources();
+    if (trim_both) a = a.reverse().sources().reverse();
+    for (;;) {
+        Index n = a.size();
+        a = std::move(a).merge().reverse().merge().reverse();
+        if (n == a.size()) return a;
+    }
+}
+
+Graph lift(const Graph& a) {
+    // b_s is a vertex of a. Attach a candidate 0 <= c_s <= b_s+1.
+    vector<Index> off{0};
+    off.reserve(a.h.size()+1);
+    for (Index b : a.h) off.push_back(checked(uint64_t(off.back())+b+2));
+    Graph x;
+    x.h.reserve(off.back());
+    x.row.reserve(off.back()+1);
+    for (Index i = 0; i < a.size(); ++i) {
+        Index b = a.h[i];
+        for (Index c = 0; c <= b+1; ++c) {
+            for (Index j = a.row[i]; j < a.row[i+1]; ++j) {
+                Index v = a.to[j];
+                Index next = a.h[v] < b ? std::min(c, b) : b+1-(c == b+1);
+                x.to.push_back(off[v]+next);
+            }
+            x.push(c);
+        }
+    }
+    // Every vertex has at least one successor and this remains true after
+    // deleting sources and merging, so there is no need to trim sinks.
+    return reduce(std::move(x), false);
+}
+
+Graph saturated(const Graph& a) {
+    Graph x;
+    for (Index i = 0; i < a.size(); ++i) {
+        for (Index j = a.row[i]; j < a.row[i+1]; ++j) {
+            Index v = a.to[j];
+            if (!a.h[i] || a.h[i] == a.h[v]+1) x.to.push_back(v);
+        }
+        x.push(a.h[i]);
+    }
+    return reduce(std::move(x));
+}
+
+Graph back(const Graph& a, Index cap) {
+    // Attach predecessor heights in right-to-left traversal order.
+    Graph r = a.reverse(), x;
+    checked(uint64_t(r.size())*(cap+1));
+    for (Index i = 0; i < r.size(); ++i) {
+        Index z = r.h[i];
+        for (Index c = 0; c <= cap; ++c) {
+            for (Index j = r.row[i]; j < r.row[i+1]; ++j) {
+                Index v = r.to[j];
+                Index b = r.h[v] == z ? c+1 : z-(r.h[v] < z);
+                if (b <= cap) x.to.push_back(v*(cap+1)+b);
+            }
+            x.push(c);
+        }
+    }
+    return reduce(std::move(x)).reverse();
+}
+
+void run(int limit) {
+    Graph a{{1, 0, 2}, {0, 2, 3, 4}, {1, 2, 0, 0}};
+    for (int g = 1; g <= limit; ++g) {
+        Graph b = saturated(a);
+        Index n = b.size(), edges = checked(b.to.size());
+        for (int i = 2*g-3; i >= 0; --i) b = back(b, i+2);
+        std::printf("%d %u %u %u %u %u %u\n", g, a.size(), checked(a.to.size()),
+                    n, edges, b.size(), checked(b.to.size()));
+        for (Index i = 0; i < b.size(); ++i) {
+            std::printf("%u", b.h[i]);
+            for (Index j = b.row[i]; j < b.row[i+1]; ++j) std::printf(" %u", b.to[j]);
+            std::printf("\n");
+        }
+        std::fflush(stdout);
+        if (g < limit) {
+            a = lift(a);
+            a = lift(a);
+        }
+    }
+}
+} // namespace
+
+int main(int argc, char **argv) {
+    int limit = argc == 2 ? std::atoi(argv[1]) : 0;
+    if (limit < 1 || limit > 100) {
+        std::fprintf(stderr, "usage: height_window GAP_LIMIT_IN_PAIRS (1..100)\n");
+        return 2;
+    }
+    run(limit);
+}
