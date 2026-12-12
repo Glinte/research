@@ -39,6 +39,62 @@ site motions are identical up to the fixed offset \(h_p\). By
 the [stopped-clock inequality](peak-gap-stopped.md#3-two-nonnegative-clocks-and-their-exact-refinement)
 one has \(t\ge s\).
 
+## Forward margins
+
+The left margin is automatic at every later leaf. More precisely,
+write \(L(x)=B(x)-T(x)\) for the time that must already have
+elapsed in the old stay at the start of a lifted leaf. On **any**
+path of length \(a\) from a leaf \(x\) to a leaf \(y\) using
+ordinary or stopped steps in any order,
+\[
+                         L(y)\le L(x)+a.
+\]
+In particular \(s\ge B(x)\) implies \(t\ge B(y)\) above.
+
+To prove the inequality extend \(L\) to a function \(V\) on the
+entire stopped basin. At mass one put \(V=0\). At each higher
+mass use the [one-particle decomposition](peak-gap-tree.md).
+Write \(Jx\) for the tied extension and \(a(x)\) for a singleton
+append. Set \(V(Jx)=V(x)\), set \(V=L\) on leaves, and on
+every unary chain from a leaf put \(V=L\) of that leaf plus the
+number of stays so far. We prove simultaneously
+\[
+             V(Ax),\,V(Px)\ \le\ V(x)+1
+\]
+for ordinary and stopped sweep. This holds directly at masses
+one and two.
+
+Assume the inequalities at the lower mass. Write
+\(\lambda(x)=L(a(x))\) for each lower row. If its next move
+is a stay after \(t\) previous stays from \(y_i\), the append
+is child \(t+2\) and \(\lambda(x)=L(y_i)+t=V(x)\). If its
+next move is a right step to \(y_i\), put \(d=1\). If its
+next move is a left step, let \(y_i\) be the leaf reached by
+the matching right step and \(d=d_i\). Then the append is
+child zero or one respectively, so
+\[
+       \lambda(x)=\max(0,L(y_i)-d)
+                 =\max(0,V(A^d x)-d)\le V(x).
+\]
+These formulas follow by updating the maximum over prefix clocks
+when appending a digit. In particular \(\lambda\le V\), with
+equality at every stay.
+
+* From \(Jx\) the upper step reaches \(J(Px)\) or \(a(Px)\).
+  Both values are at most \(V(Px)\).
+* From \(a(x)\) over a lower right step the upper step reaches
+  \(a(Ax)\) or \(J(Ax)\), both with value at most
+  \(V(Ax)=L(y_i)\le\lambda(x)+1\). Over a lower stay it
+  reaches \(J(Ax)\), with value at most \(V(x)+1=\lambda(x)+1\).
+* From \(a(x)\) over a lower left step the upper path is a chain
+  of \(d-1\) stays and a left step to \(J(A^d x)\). The
+  intermediate values grow by one each time and the endpoint
+  has value \(L(y_i)\le\lambda(x)+d\).
+
+This proves the induction. In particular, even paths with
+arbitrarily many suppressed right moves have the same forward
+margin property.
+
 ## Ordinary and head successors
 
 For the ordinary leaf successor use \(a=1+g_x+s_x\).
@@ -57,38 +113,35 @@ of all intermediate suffix leaves fit.
 
 ## Match labels
 
-Suppose \(U_x\) has its slot at \((j,e)\) in the suffix
-and closes at \(D_y\). Recall that slots are counted from one
-after the stays. Put \(w=1\) if \(x\) is the last leaf and
-zero otherwise. The match in the larger system is
+Suppose \(U_x\) closes at \(D_y\) in the suffix. The match in
+the larger system is
 \[
  m([s,x])=[t,y],\qquad
  t=s+g_x+s_x+d_y+T(y)-T(x),
 \]
-provided the following three pairs are admissible,
-\[
-                    (s,x),\quad(s+w,j),\quad(t,y).
-\]
+provided \((s,x)\) is admissible and \(t\le g_p\).
 
-In fact the opening label \(U_{[s,x]}\) occurs at slot \(e\)
-of \([s+w,j]\). Use the [lexical
-rule](terminal-recursion-heads.md#slots-and-head-peaks)
-recursively. Before the anchor is reached all the needed parent
-stay counts agree by local lifting. A wrap occurs exactly when
-the suffix has all last children. Then the next slot is in the
-next child of \(p\), available because \(s+1\le g_p\).
-This proves the location formula.
+Indeed take \(g_x+s_x+1\) **stopped** steps from \(x\).
+These trim its trailing right edges and suppress the next right
+move, reaching the internal node immediately after \(U_x\) by
+the [lexical rule](terminal-recursion-growth.md#matchings).
+Then take \(d_y-1\) ordinary steps to \(y\). This mixed path
+gives precisely the stated anchor. It has nonnegative anchor
+increment by the stopped-clock inequality and the equation for
+a stopped step. When \(x\) is the last leaf, suppressing the
+right move uses the root loop, so \(t\ge s+1\).
 
-The internal row just after \(U_x\) has clock
-\(T(j)-g_j-e\). From the other side of the lexical pairing
-the same clock is \(T(x)-g_x-s_x-1+w\), trimming the final
-contracted right edges and deleting a zero edge. At the root
-the loop does not delete a bit, hence the correction \(w\).
-The interval from \(j\) to \(y\) lasts
-\(g_j+e-1+d_y\) sweeps. Substitution in the two-endpoint
-formula gives the claimed \(t\), in particular \(t\ge s+w\).
-The inverse match uses the same equation backwards, and the
-lifted excursion has duration \(d_y\).
+The forward margin result makes the endpoint admissible.
+The same mixed path can be taken in the larger system since the
+whole interval is inside the old stay. It reaches the corresponding
+internal node there. In detail the lifted run is \(s_x\), since
+an extra trailing one could occur only at the last suffix leaf
+with \(s=g_p\), ruled out by the root-loop increment. The
+remaining ordinary steps reach the first right move closing the
+opening at that internal node, by the fixed height offset. Thus
+the lifted duration is \(d_y\). The inverse match solves the
+same formula backwards, testing the earlier margin. The leaf
+containing the opening slot need never be lifted.
 
 ## Cost and checks
 
@@ -105,10 +158,10 @@ applies including the new validity and clock keys.
 For instance, on a fresh count of width 28 with a whole-period
 table through mass nine, the eleven cached head operations take
 161517 distinct keys without the individual translations. With
-them they take 36708 keys and there are 2674 additional suffix
+them they take 36658 keys and there are 2674 additional suffix
 summaries. These figures measure cache keys, which can still
 outnumber the period of 7520. They give no asymptotic guarantee.
 
 Run `python3 -m unittest test_terminal_recursion_local` for direct
-all-leaf and inverse checks through mass eleven plus packed
-statistics through width thirty.
+all-leaf and inverse checks and all-row potential checks through
+mass eleven plus packed statistics through width thirty.

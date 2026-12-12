@@ -1,13 +1,40 @@
 import unittest
 
+from mass_prefix import partial_sweep
+from peak_gap_code import row
+from peak_gap_release import last
 from peak_gap_terminal import count as original
+from snaperz import sweep
 from terminal_recursion_growth import tree
+from terminal_recursion_heads import Heads
 from terminal_recursion_local import Local
 from terminal_recursion_translation import Suffixes
 from test_terminal_recursion_translation import raw
 
 
 class LocalTests(unittest.TestCase):
+    def test_forward_margins(self):
+        labels, oracle, lower = [()], Heads(), {(1,): 0}
+        for m in range(2, 12):
+            potential = {}
+            for x, value in lower.items():
+                h = last(x)
+                tied = x[:h]+(x[h]+1,)+x[h+1:]+(0,)
+                potential[tied] = value
+            for z in labels:
+                y = row(raw(z, oracle), m)
+                clocks = [len(raw(z[:j], oracle)) for j in range(len(z)+1)]
+                for t in range(oracle.stays(z)+1):
+                    self.assertNotIn(y, potential)
+                    potential[y] = max(clocks)-clocks[-1]+t
+                    y = sweep(y)
+            for x, value in potential.items():
+                self.assertLessEqual(potential[sweep(x)], value+1)
+                self.assertLessEqual(potential[partial_sweep(x)], value+1)
+            labels = [z+(k,) for z in labels for k in range(oracle.stays(z)+2)]
+            self.assertEqual(len(potential), len(labels))
+            lower = potential
+
     def test_all_queries(self):
         full, labels = tree(2), [()]
         oracle = Local(Suffixes(6))

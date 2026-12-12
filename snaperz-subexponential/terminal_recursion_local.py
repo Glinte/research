@@ -56,9 +56,9 @@ class Local(Translated):
     def successor(self, i):
         for p, k, z, t in self._cuts(i):
             w = self.successor(z)
-            clock, margin = self.summary(w)
+            clock, _ = self.summary(w)
             j = k+self.run(z)+self.stays(z)+1+clock-t
-            if margin < j <= self.stays(p)+1:
+            if j <= self.stays(p)+1:
                 return p+(j,)+w
         return super().successor(i)
 
@@ -71,17 +71,12 @@ class Local(Translated):
                 return p+(j,)+w
         return super().previous(i)
 
-    def _opening_fits(self, z, k):
-        leaf, _ = self.locate(z)
-        wrap = self.run(z) == len(z)+1
-        return self.summary(leaf)[1] < k+wrap
-
     def match(self, i):
         for p, k, z, t in self._cuts(i):
             w = self.match(z)
-            clock, margin = self.summary(w)
+            clock, _ = self.summary(w)
             j = k+self.run(z)+self.stays(z)+self.unmatch(w)[1]+clock-t
-            if margin < j <= self.stays(p)+1 and self._opening_fits(z, k):
+            if j <= self.stays(p)+1:
                 return p+(j,)+w
         return super().match(i)
 
@@ -91,7 +86,7 @@ class Local(Translated):
                 w, cost = self.unmatch(z)
                 clock, margin = self.summary(w)
                 j = k-self.run(w)-self.stays(w)-cost+clock-t
-                if margin < j and self._opening_fits(w, j):
+                if margin < j:
                     return p+(j,)+w, cost
         return super().unmatch(i)
 
@@ -101,9 +96,9 @@ class Local(Translated):
             if initial >= k:
                 continue
             w, side = self.advance(z, head)
-            u, final = self.summary(w+(side,))
+            u, _ = self.summary(w+(side,))
             j = k+self.cost(z, head)+u-t
-            if final < j <= self.stays(p)+1:
+            if j <= self.stays(p)+1:
                 return p+(j,)+w, side
         return super().advance(i, head)
 
