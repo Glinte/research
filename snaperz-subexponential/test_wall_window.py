@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from snaperz import sweep
-from wall_totals import RULES, Totals, lookup, table
+from wall_totals import RULES, Totals, lookup, table, terminal_record
 from wall_window import LONG, SHORT, Column, count, discover
 
 HERE = Path(__file__).parent
@@ -49,6 +49,20 @@ class AggregateTests(unittest.TestCase):
         for n, t in [(31, 475), (5375, 246317), (100, 476), (65.5, 475)]:
             with self.assertRaises(ValueError):
                 lookup(n, t)
+
+    def test_terminal_words(self):
+        for n in (1, 2, 31, 32, 63, 64, 79, 125):
+            x = (1,)*n
+            visits = bytearray()
+            for _ in range(500):
+                x = sweep(x)
+                visits.append(x[-1])
+            for t in (0, 1, 475, 500):
+                self.assertEqual(terminal_record(n, t), visits[:t])
+        self.assertEqual(terminal_record(2**4000+7, 475), terminal_record(39, 475))
+        for n, t in [(1, -1), (0, 0), (12, 246318)]:
+            with self.assertRaises(ValueError):
+                terminal_record(n, t)
 
 
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")

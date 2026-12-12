@@ -68,7 +68,8 @@ cut 120 these initial pulls can never supply pile 392.
 The [window counter](wall-window.md) counts visits and transfers
 over a specified number of sweeps from the all-ones phase n-1.
 For 246317 sweeps and n >= 5376, increasing n by 64 adds exactly
-1823111 active pulls. The visit count has period 32 in n. Both
+1823111 active pulls. The entire sequence of terminal visits
+in that window has period 32 in n. Both
 steps are minimal for their respective rules. The two fixed
 horizons have [lookup tables](results/wall-window.jsonl) with
 explicit construction costs. The general construction still

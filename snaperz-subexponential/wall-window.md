@@ -135,6 +135,20 @@ the mismatch persists at arbitrarily large widths. Any additional
 eventual period would also give its greatest common divisor with
 32 as a period on the repeating block. This proves minimality.
 
+The whole sequence of terminal bits also has least eventual
+period 32 **as a function of width** at both horizons. The moving
+insertion proof gives equality at each tick for a shift of d.
+For the long horizon it remains to compare widths 5376+r and
+5408+r for each r from 0 through 31. The `records` checker below
+uses the [parity layers](parity-layers.md) from the packed root,
+skips the first n-1 sweeps and compares every bit in these pairs.
+It also checks the short horizon and the tabulated totals. The
+lower bound follows already from the visit counts.
+
+Use `wall_totals.terminal_record(n, t)` to return the bits at times
+1 through t as bytes, for 0 <= t <= 246317. The same width reduction
+works for any shorter prefix of the verified record.
+
 ## A fixed insertion for entire columns
 
 Write l=|G^T O_k|. Set
@@ -194,6 +208,7 @@ of width residues at both horizons, run
     python3 wall_totals.py build /tmp/win --jobs 4 > /tmp/window.jsonl
     cmp /tmp/window.jsonl results/wall-window.jsonl
     python3 wall_totals.py check /tmp/win --jobs 4
+    python3 wall_totals.py records --jobs 2
     python3 -m unittest test_wall_window test_erasure_window test_erasure_bulk
 
 Each reference line contains n, T, V, P, M, J in that order.
