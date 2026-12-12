@@ -8,11 +8,68 @@ from unittest import TestCase
 from arithmetic_return_family import inverse_sweep
 from eroding_prefix import erase_step
 from facilitated_sweep import gaps
-from peak_gap import eroded_rows, peaks
-from snaperz import sweep
+from peak_gap import eroded_rows, first_streak, forced_gaps, peaks
+from snaperz import states, sweep
 
 
 class SharedGapTest(TestCase):
+    def test_runs(self):
+        for n in range(1, 10):
+            for x in states(n):
+                for t, i, g in forced_gaps(gaps(x)[:-1]):
+                    y = x
+                    for _ in range(t):
+                        y = inverse_sweep(y)
+                    self.assertEqual(gaps(y)[i-1], g)
+
+    def test_balanced_gaps_and_streaks(self):
+        for n in range(2, 10):
+            for x in states(n):
+                for m in range(n):
+                    if sum(x[:m]) != m:
+                        continue
+                    i = m + x[m]
+                    g = gaps(x)[i-1]
+                    t = first_streak(x[:m])
+                    erased = x
+                    for _ in range(t):
+                        erased = erase_step(erased)
+                    self.assertEqual(gaps(erased)[i-1], g+t)
+                    if i == n:
+                        continue
+                    # The first pile after the cut has a right neighbour.
+                    y = x
+                    for _ in range(g-1):
+                        y = inverse_sweep(y)
+                    self.assertEqual(sum(y[:m+g-1]), m+g-1)
+                    self.assertLess(y[m+g-1], n-(m+g-1))
+                    self.assertGreaterEqual(first_streak(y[:m+g-1]), g-1)
+                    y = x
+                    for _ in range(t):
+                        y = sweep(y)
+                    self.assertEqual(gaps(y)[i-1], g+t)
+                    self.assertEqual(sum(y[:m-t]), m-t)
+
+    def test_streak_transfer(self):
+        horizon = 5000
+        bounds = dict(peaks(33, horizon))
+        record = 0
+        previous = previous_run = 0
+        for k in range(1, 33):
+            x = (1,) * k
+            longest = t = run = 0
+            while x:
+                y = erase_step(x)
+                run = run + 1 if len(y) < len(x) else 0
+                longest = max(longest, run)
+                x = y
+                t += 1
+            if k + 1 in bounds:
+                record = bounds[k + 1].gap
+            if t > previous and k > 1:
+                self.assertGreaterEqual(record, previous_run+1)
+            previous, previous_run = t, longest
+
     def test_thresholds(self):
         width = 32
         eroded = [(1,) * k for k in range(width + 1)]

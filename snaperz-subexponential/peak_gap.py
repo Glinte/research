@@ -14,6 +14,40 @@ class Peak:
     site: int
 
 
+def forced_gaps(z):
+    """Predict inverse-sweep gaps from runs of ones in internal gaps.
+
+    The input omits the sentinel. Yield (time, one-based rank, gap).
+    """
+    after = [0] * len(z)
+    for j in range(len(z) - 2, -1, -1):
+        if z[j+1] < 2:
+            after[j] = z[j+1] + after[j+1]
+    run = 0
+    for i, g in enumerate(z, 1):
+        if g == 1:
+            run += 1
+            continue
+        if run:
+            if g:
+                yield run, i, run + g
+            else:
+                ones = after[i-1]
+                yield run + ones, i + ones, run + 1
+        run = 0
+
+
+def first_streak(x):
+    """Number of consecutive erasure deletions starting on the next sweep."""
+    n = len(x)
+    for t in range(n):
+        y = sweep(x)
+        if not y[-1]:
+            return t
+        x = y[:-1]
+    return n
+
+
 def eroded_rows(width, horizon):
     """Yield G^t O_width and the least seed width exposing each rank.
 
