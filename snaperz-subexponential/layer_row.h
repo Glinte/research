@@ -35,7 +35,7 @@ struct Count {
         for (auto& d : z) {
             std::int64_t s = std::int64_t(scale*d) + carry;
             std::int64_t r = s % std::int64_t(base);
-            if (r < 0) r += base;
+            if (r < 0) r += std::int64_t(base);
             carry = (s-r) / std::int64_t(base);
             d = U(r);
         }

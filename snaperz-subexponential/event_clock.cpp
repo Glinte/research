@@ -36,7 +36,7 @@ static void sweep(Word& x) {
 // Positions in the retimed row. Read rank j (from zero) at delay (n-j)/2,
 // except for rank zero which stays at site zero.
 static Word retime(Word x) {
-    Width n=x.size();
+    Width n=Width(x.size());  // process() checks mass == width <= UINT32_MAX.
     Word pos(n);
     for (Width t=0; t<=n/2; ++t) {
         if (t) sweep(x);
@@ -50,7 +50,7 @@ static Word retime(Word x) {
 
 // Undo the delays by alternating inverse rank layers. Read before each round.
 static Word restore(Word pos) {
-    Width n=pos.size();
+    Width n=Width(pos.size());
     Word x(n);
     pos.push_back(n);
     for (Width t=0; t<=n/2; ++t) {
@@ -75,7 +75,7 @@ struct Event : Row<T> {
     Options opts;
 
     Event(const Word& x, std::size_t limbs, Options options)
-        : Row<T>(x.size(),limbs), n(x.size()), opts(options) {
+        : Row<T>(Width(x.size()),limbs), n(Width(x.size())), opts(options) {
         std::fill(a.begin(),a.end(),0);
         std::fill(b.begin(),b.end(),0);
         Word pos=retime(x);
@@ -102,16 +102,17 @@ struct Event : Row<T> {
             bool L=phase ^ opts.inverse;
             for (U s=0; s<=end-3; ++s) {
                 if (!this->site(s,true)) continue;
-                Width j=pos.size()/2;
-                pos.push_back(s-j);
+                // Mark coordinates may exceed 32 bits. Decoded sites are below n.
+                Width j=Width(pos.size()/2);
+                pos.push_back(Width(s-j));
                 bool split=(s%2!=L) && (s==end-3 || !this->site(s+1,true));
-                pos.push_back(s-j+split);
+                pos.push_back(Width(s-j+split));
             }
         } else {
             unsigned prev=0;
             for (U s=0; s<2*U(n); ++s) {
                 unsigned p=this->site(s,false);
-                if (p!=prev) pos.push_back(s-pos.size());
+                if (p!=prev) pos.push_back(Width(s-pos.size()));
                 prev=p;
             }
         }
