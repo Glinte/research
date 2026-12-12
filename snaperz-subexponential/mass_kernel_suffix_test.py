@@ -15,6 +15,7 @@ class SuffixTest(unittest.TestCase):
         proof = certify()
         self.assertEqual(len(proof.widths), 436)
         self.assertEqual(proof.widths[0], 1306)
+        self.assertEqual(proof.widths[-1], 28)
         self.assertEqual(proof.further_falls, {
             1: (0, 2), 2: (1,), 6: (3,), 16: (7,), 304: (1,), 436: (7,),
         })
