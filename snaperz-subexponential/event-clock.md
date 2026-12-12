@@ -19,7 +19,8 @@ The first two queries print
     {"status":"silent","steps":3,"method":"parity","row":[1,2,1,0]}
 
 * `hit` includes the tick of the first visit, even on a return to
-  the initial row or at the cap.
+  the initial row or at the cap. A `scanned` field reports the
+  shorter search length if a reflection completed the return.
 * `silent` reports the primitive period and the unchanged initial
   row. The tail is empty on the entire orbit.
 * `cap` certifies no visits at times 1 through the reported number
@@ -89,6 +90,47 @@ The scan costs O(n) bit operations per step, including the worst
 case of the comparison. The total is O(n² log(n+1) + nt) bit
 operations and O(n log(n+1)) working bits for t examined steps.
 Long waits still incur that linear dependence on t.
+
+## Reflecting a gap between visits
+
+When the initial row already visits the tail and no cap is given,
+an idle layer can certify the second half of the interval. Use
+[contact reflection](reflection-bridge.md) K. It reads particle j
+at ordinary time n-1-j, so it preserves the last position and
+every tail test. Write rho for the retiming above. Then
+
+    rho K = V rho.
+
+Indeed the retimed position of j in Kx comes from time
+n-1-j-floor((n-j)/2) in x since K reverses the sweep. If n-j
+is odd the original delay is unchanged, and V fixes this
+particle. Otherwise the delay is one less. Then U fixes the
+particle, and U rho A^(-1) = V rho gives the same answer.
+Particle zero is fixed throughout.
+
+Write B for the direction being scanned, either A or its inverse.
+Count completed ordinary steps s, including the step containing the
+idle layer. An idle layer in the table gives B^d x=Kx.
+
+| Direction | Layers | First layer idle | Second layer idle |
+|---|---|---:|---:|
+| Forward | U, V | d=2s-1 | d=2s |
+| Inverse | V, U | d=2s-2 | d=2s-1 |
+
+For V idle the row at time s or s-1 respectively is fixed by K.
+For U idle the rows at s-1 and s are exchanged by K. Applying
+reversal proves the table. On a paired row U always moves, and
+an unchanged swap layer detects precisely the idle V. The initial
+inverse center d=0 is ignored.
+
+If steps 1 through s are empty and d>s, then steps 1 through d-1
+are empty by the symmetry between i and d-i. At d the tail is
+occupied since it was occupied at zero. Return d and construct
+Kx directly. Capped calls always use the full scan up to a hit,
+period or cap. On the width-50 inverse gap of 293552, reflection
+examines 146777 steps. In the forward direction from its endpoint
+it examines 146776. A visit can occur before any usable symmetry,
+so this result does not imply a bound on all gap sizes.
 
 ## Completing wall runs
 

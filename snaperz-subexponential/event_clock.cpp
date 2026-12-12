@@ -33,17 +33,22 @@ static void sweep(Word& x) {
     }
 }
 
-// Positions in the retimed row. Read rank j (from zero) at delay (n-j)/2,
-// except for rank zero which stays at site zero.
-static Word retime(Word x) {
+// Read particle j (from zero) at delay (n-j)/2 for the packed row
+// or n-1-j for the contact reflection. Particle zero stays at zero.
+template<bool Reflect>
+static Word diagonal(Word x) {
     Width n=Width(x.size());  // process() checks mass == width <= UINT32_MAX.
     Word pos(n);
-    for (Width t=0; t<=n/2; ++t) {
+    Width last=Reflect ? n-1 : n/2;
+    for (Width t=0; t<=last; ++t) {
         if (t) sweep(x);
         Width j=0;
         for (Width i=0; i<n; ++i)
-            for (Width k=0; k<x[i]; ++k,++j)
-                if (j && (n-j)/2==t) pos[j]=i;
+            for (Width k=0; k<x[i]; ++k,++j) {
+                if constexpr (Reflect) {
+                    if (n-1-j==t) ++pos[i];  // Return ordinary occupancies.
+                } else if (j && (n-j)/2==t) pos[j]=i;
+            }
     }
     return pos;
 }
@@ -78,7 +83,7 @@ struct Event : Row<T> {
         : Row<T>(Width(x.size()),limbs), n(Width(x.size())), opts(options) {
         std::fill(a.begin(),a.end(),0);
         std::fill(b.begin(),b.end(),0);
-        Word pos=retime(x);
+        Word pos=diagonal<false>(x);
         auto set=[&](U i) {
             ((i&1) ? b : a)[i/(2*bits)] |= T(1)<<((i/2)%bits);
         };
@@ -142,27 +147,41 @@ struct Event : Row<T> {
         return false;
     }
 
-    enum Result { More, Hit, Silent };
+    enum Result { More, Hit, Silent, Reflected };
 
-    template<bool One, bool Terminal, bool First>
-    U batch(const Row<T>& start, U limit, Result& result) {
+    template<bool One, bool Terminal, bool First, bool Arc>
+    U batch(const Row<T>& start, U limit, bool beginning, Result& result, unsigned& debit) {
         U ticks=0;
         while (ticks<limit) {
+            bool idle1, idle2;
             if constexpr (Paired) {
-                if (phase) this->template step<true,true,One>();
-                else this->template step<true,false,One>();
+                // Only V can be idle. It is first in the inverse direction.
+                bool idle=phase ? !this->template step<true,true,One>()
+                                : !this->template step<true,false,One>();
+                idle1=opts.inverse && idle;
+                idle2=!opts.inverse && idle;
                 phase=!phase;
             } else {
-                this->template step<false,First,One>();
-                this->template step<false,!First,One>();
+                idle1=!this->template step<false,First,One>();
+                idle2=!this->template step<false,!First,One>();
             }
             ++ticks;
             if (hit<Terminal>()) {
                 result=Hit;
                 break;
             }
-            if (phase==start.phase && a[0]==start.a[0] && b[0]==start.b[0] &&
-                (One || (a==start.a && b==start.b))) {
+            if constexpr (Arc) {
+                if (idle1 || idle2) {
+                    // The reflection sends time zero to twice elapsed minus debit.
+                    // Ignore a center at time zero on an inverse search.
+                    debit=unsigned(idle1)+unsigned(opts.inverse);
+                    if (!beginning || ticks>debit) {
+                        result=Reflected;
+                        break;
+                    }
+                }
+            } else if (phase==start.phase && a[0]==start.a[0] && b[0]==start.b[0] &&
+                       (One || (a==start.a && b==start.b))) {
                 result=Silent;
                 break;
             }
@@ -170,26 +189,38 @@ struct Event : Row<T> {
         return ticks;
     }
 
-    template<bool One, bool Terminal>
-    void solve() {
+    template<bool One, bool Terminal, bool Arc>
+    void scan(const Word& initial) {
         Row<T> start=*this;
         Result result=More;
         Count total;
+        unsigned debit=0;
         U left=opts.cap;
         bool first=!(n%2) ^ opts.inverse;
+        bool beginning=true;
         while (result==More && (!opts.capped || left)) {
             U chunk=opts.capped ? std::min(left,Count::base) : Count::base;
-            U ticks=first ? batch<One,Terminal,true>(start,chunk,result)
-                          : batch<One,Terminal,false>(start,chunk,result);
+            U ticks=first ? batch<One,Terminal,true,Arc>(start,chunk,beginning,result,debit)
+                          : batch<One,Terminal,false,Arc>(start,chunk,beginning,result,debit);
+            beginning=false;
             total.add(ticks);
             if (opts.capped) left-=ticks;
         }
-        const char* status=result==Hit ? "hit" : result==Silent ? "silent" : "cap";
-        Word x=endpoint();
-        std::cout << "{\"status\":\"" << status << "\",\"steps\":" << total.read()
-                  << ",\"method\":\"" << (Paired ? "paired" : "parity") << "\",\"row\":[";
+        const char* status=result==More ? "cap" : result==Silent ? "silent" : "hit";
+        bool reflected=result==Reflected;
+        Word x=reflected ? diagonal<true>(initial) : endpoint();
+        std::cout << "{\"status\":\"" << status << "\",\"steps\":"
+                  << (reflected ? total.read(2,debit) : total.read());
+        if (reflected) std::cout << ",\"scanned\":" << total.read();
+        std::cout << ",\"method\":\"" << (Paired ? "paired" : "parity") << "\",\"row\":[";
         for (Width i=0; i<n; ++i) std::cout << (i ? "," : "") << x[i];
         std::cout << "]}\n";
+    }
+
+    template<bool One, bool Terminal>
+    void solve(const Word& initial) {
+        if (!opts.capped && hit<Terminal>()) scan<One,Terminal,true>(initial);
+        else scan<One,Terminal,false>(initial);
     }
 };
 
@@ -197,12 +228,12 @@ template<bool Paired, bool Terminal>
 static void search(const Word& x, Options opts) {
     U size=Paired ? 3*(x.size()/2)/2 : x.size()+1;
     if (size<=64)
-        return Event<U,Paired>(x,1,opts).template solve<true,Terminal>();
+        return Event<U,Paired>(x,1,opts).template solve<true,Terminal>(x);
 #if defined(__SIZEOF_INT128__) && !defined(LAYER_CLOCK_PORTABLE)
     if (size<=128)
-        return Event<__uint128_t,Paired>(x,1,opts).template solve<true,Terminal>();
+        return Event<__uint128_t,Paired>(x,1,opts).template solve<true,Terminal>(x);
 #endif
-    Event<U,Paired>(x,(size+63)/64,opts).template solve<false,Terminal>();
+    Event<U,Paired>(x,(size+63)/64,opts).template solve<false,Terminal>(x);
 }
 
 static bool process(const std::string& line, Options opts) {

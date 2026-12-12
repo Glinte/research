@@ -7,6 +7,7 @@ from pathlib import Path
 
 from arithmetic_return_family import inverse_sweep
 from defect_front import front
+from reflection_bridge import contact_reflection_diagonal
 from snaperz import states, sweep
 from wall_kernels import complete, exceptional_prefix
 from wall_wait import check_trace, event, finish, write_trace
@@ -59,6 +60,11 @@ class EventClockTests(unittest.TestCase):
                     self.assertEqual(row["method"], method)
                     self.assertEqual((row["status"], row["steps"], row["row"]),
                                      answer, (x, args, force))
+                    if "scanned" in row:
+                        self.assertIsNone(cap)
+                        self.assertTrue(any(x[-k:]))
+                        self.assertEqual(tuple(row["row"]), contact_reflection_diagonal(x))
+                        self.assertIn(2*row["scanned"]-row["steps"], (int(inverse), 1+inverse))
 
     def test_all_tails(self):
         for k in range(1, 10):
@@ -94,12 +100,30 @@ class EventClockTests(unittest.TestCase):
         for args in [[], ["--parity"]]:
             r, = search(self.exe, [x], *args, "--inverse", "--cap", "293552")
             self.assertEqual((r["status"], r["steps"]), ("hit", 293552))
+            fast, = search(self.exe, [x], *args, "--inverse")
+            self.assertEqual(fast.pop("scanned"), 146777)
+            self.assertEqual(fast, r)
             c, = search(self.exe, [x], *args, "--inverse", "--cap", "293551")
             self.assertEqual((c["status"], c["steps"]), ("cap", 293551))
             self.assertEqual(inverse_sweep(c["row"]), tuple(r["row"]))
             reverse, = search(self.exe, [r["row"]], *args)
             self.assertEqual(reverse["steps"], r["steps"])
+            self.assertEqual(reverse["scanned"], 146776)
             self.assertEqual(tuple(reverse["row"]), x)
+
+    def test_long_reflected_return(self):
+        _, y = exceptional_prefix(56, 392)
+        for _ in range(13):
+            y = inverse_sweep(y)
+        self.assertEqual(y[-1], 1)
+        for exe in (self.exe, self.portable):
+            for args in [[], ["--parity"]]:
+                r, = search(exe, [y], *args)
+                self.assertEqual((r["steps"], r["scanned"]), (2843240, 1421620))
+                self.assertEqual(tuple(r["row"]), contact_reflection_diagonal(y))
+                full, = search(exe, [y], *args, "--cap", "2843240")
+                self.assertEqual(full["row"], r["row"])
+                self.assertEqual(full["steps"], r["steps"])
 
     def test_exceptional_rows(self):
         names = [(24, 395, 4252), (56, 392, 2843227), (120, 395, 221033037)]
