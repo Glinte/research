@@ -54,20 +54,12 @@ def increment(x):
     return tuple(y)
 
 
-class Jumps:
-    """Straight-line grammar of all rank corrections with run leaves."""
+class Grammar:
+    """Constant runs and concatenations, with random access by position."""
 
-    def __init__(self, n):
-        if n < 1:
-            raise ValueError('positive width required')
-        self.n = n
-        self.sizes = [[ballot(j, t) if t > j else 0 for t in range(n+1)]
-                      for j in range(n+1)]
-        self.size = self.sizes[n-1][n]
+    def __init__(self):
         self.rules = [(0, 0, 0)]
         self._index = {}
-        self.layers = [0]+[self._layer(i) for i in range(1, n)]
-        del self._index
 
     def _add(self, rule):
         if rule not in self._index:
@@ -88,6 +80,33 @@ class Jumps:
                 else:
                     left = right
         return left
+
+    def _read(self, z, index):
+        while True:
+            _, left, right = self.rules[z]
+            if not left:
+                return right
+            size = self.rules[left][0]
+            if index < size:
+                z = left
+            else:
+                index -= size
+                z = right
+
+
+class Jumps(Grammar):
+    """Straight-line grammar of all rank corrections with run leaves."""
+
+    def __init__(self, n):
+        if n < 1:
+            raise ValueError('positive width required')
+        self.n = n
+        self.sizes = [[ballot(j, t) if t > j else 0 for t in range(n+1)]
+                      for j in range(n+1)]
+        self.size = self.sizes[n-1][n]
+        super().__init__()
+        self.layers = [0]+[self._layer(i) for i in range(1, n)]
+        del self._index
 
     def _layer(self, i):
         n = self.n
@@ -130,17 +149,7 @@ class Jumps:
         """Read a single signed displacement in the current layer."""
         if not (1 <= i < self.n and 0 <= index < self.size):
             raise ValueError('bad layer or position')
-        z = self.layers[i]
-        while True:
-            _, left, right = self.rules[z]
-            if not left:
-                return right
-            size = self.rules[left][0]
-            if index < size:
-                z = left
-            else:
-                index -= size
-                z = right
+        return self._read(self.layers[i], index)
 
     def successor(self, index):
         index = (index+1) % self.size
