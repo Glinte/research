@@ -125,3 +125,43 @@ internal gap of at least 18.
 Run \(\texttt{python -m unittest peak_gap_test}\) to check the
 threshold recurrence against individual erasures, visibility in
 ordinary trajectories and the triangular identity.
+
+## Larger witnesses by a packed sweep
+
+For a single \(n\), \(\texttt{peak_gap.cpp}\) computes \(B_n(T)\)
+and the first witness. For example,
+
+    g++ -std=c++17 -O3 peak_gap.cpp -o /tmp/peak_gap
+    /tmp/peak_gap 64 439773
+    /tmp/peak_gap 224 8717779
+
+give
+
+    64  22   54479 22  0
+    224 33 8717779 98 56
+
+The second event places particles 98 and 99 at sites 56 and 89
+in \(A^{8717779}O_n\) for **every** \(n\ge224\).
+
+Use the [erasing binary boundary](eroding-prefix-invariant.md)
+\(W(x)1^\infty\), where \(W(x)\) writes \(1^a0\) for each site
+of occupancy \(a\). As in the [Fredkin sweep](facilitated-sweep.md),
+on three consecutive bits swap the second and third if the first
+is one, emit the first bit and slide one step. The output is
+\(W(Gx)1^\infty\), so the first \(2n\) bits always suffice to store
+the state. Two pending bits and ten fresh bits index a table giving
+ten output bits and two new pending bits. Repack consecutive outputs
+at offset two for the next sweep. The extra complete block padding
+in the input and two implicit ones at the end of each sweep are
+valid since every output bit after position \(2n\) is one.
+
+The gap at rank \(i<n\) equals the number of zeros directly following
+the \(i\)-th one, including the case of the last real particle
+followed by the sentinel. Ones beyond the surviving word have zero
+such gaps. Once the record reaches 18, any improvement requires an
+aligned all-zero block of ten output bits since each run of 19
+consecutive bits contains a full block. Scan only those candidate
+rows from then on. This reduces the constant cost of the search,
+leaving the same worst-case dependence on time. The unit tests
+compare to individual erasures through width 69 at short horizons
+and reproduce both larger witnesses.

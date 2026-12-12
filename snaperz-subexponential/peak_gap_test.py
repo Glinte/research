@@ -1,5 +1,8 @@
 """Run with python -m unittest peak_gap_test."""
 
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
@@ -50,3 +53,39 @@ class SharedGapTest(TestCase):
         self.assertEqual(table, [(2, 1), (3, 2), (5, 4), (8, 5),
                                  (16, 10), (32, 18)])
         self.assertEqual(list(peaks(1, 0)), [])
+
+
+class PackedTest(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        temp = TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        cls.exe = Path(temp.name) / "peak_gap"
+        src = Path(__file__).with_name("peak_gap.cpp")
+        subprocess.run(["g++", "-std=c++17", "-O3", src, "-o", cls.exe],
+                       check=True)
+
+    def packed(self, n, horizon):
+        data = subprocess.check_output([self.exe, str(n), str(horizon)])
+        return tuple(map(int, data.split()))
+
+    def test_literal(self):
+        for n in range(1, 70):
+            x = (1,) * n
+            want = (n, 0, 0, 0, 0)
+            for t in range(521):
+                if not x:
+                    self.assertEqual(self.packed(n, 520), want)
+                    break
+                site = 0
+                for i, g in enumerate(gaps(x)[:n-1], 1):
+                    if g > want[1]:
+                        want = (n, g, t, i, site)
+                    site += g
+                if t in (0, 1, 2, 520):
+                    self.assertEqual(self.packed(n, t), want)
+                x = erase_step(x)
+
+    def test_large_records(self):
+        self.assertEqual(self.packed(64, 439773), (64, 22, 54479, 22, 0))
+        self.assertEqual(self.packed(224, 8717779), (224, 33, 8717779, 98, 56))
