@@ -126,12 +126,13 @@ class AliasTest(unittest.TestCase):
                     reached.update(orbit(x, 52*(1+side))[0])
 
     def test_width(self):
-        possible = {0}
-        for n in range(345):
-            if n in possible:
-                possible.update(n+k for k in (24, 46, 47, 99))
-        self.assertTrue(set(range(321, 345)) <= possible)
-        self.assertNotIn(320, possible)
+        for start, k in ((321, 99), (254, 52)):
+            possible = {0}
+            for n in range(start+24):
+                if n in possible:
+                    possible.update(n+j for j in (24, 46, 47, k))
+            self.assertTrue(set(range(start, start+24)) <= possible)
+            self.assertNotIn(start-1, possible)
 
 
 if __name__ == "__main__":
