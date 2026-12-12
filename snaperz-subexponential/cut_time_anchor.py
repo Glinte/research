@@ -281,6 +281,12 @@ def lift_cycles(mass, added, driver):
     for b in range(1, total + 1):
         for q, _ in _active_cycles(c, b, driver):
             partial[b, q * driver.length] += 1
+    return _extend_cycles(partial, total, deficit)
+
+
+def _extend_cycles(partial, total, deficit):
+    """Combine active cycles with a positive number of independent factors."""
+    out = Counter()
     ordinary = [Counter(_passive_cycles(w)) for w in range(total)]
     for left in range(deficit, 0, -1):
         following = Counter()
