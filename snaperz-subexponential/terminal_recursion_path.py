@@ -28,12 +28,14 @@ def boundary(v, s, table):
 
 def internal(v, s, color, table):
     """F_color at L_s(v), with the L_s removed from both ends."""
-    u = reverse(v, s)
     if color == 1:
-        w, t = table.hit(u, s, 2)
+        w, t = table.hit(reverse(v, s), s, 2)
         return Edge(w, color, 1+t, 1+t, 1)
     if color == 2:
-        w, t = boundary(u, s, table)
+        if hasattr(table, "bound"):
+            w, t = table.bound(v, s)
+        else:
+            w, t = boundary(reverse(v, s), s, table)
         return Edge(w, color, 1+t, 0, 1)
     raise ValueError("color must be 1 or 2")
 
