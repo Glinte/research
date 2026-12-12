@@ -1,4 +1,4 @@
-"""One more core reduction at every even residual width."""
+"""One more core reduction at every even residual width or d <= 3."""
 
 from math import lcm
 
@@ -13,11 +13,11 @@ class Three(Wide):
     """First return to two entries below T and one more below H."""
 
     def __init__(self, s, d, q):
-        if s % 2:
-            raise ValueError("the single-pair theorem requires even width")
+        if s % 2 and d > 3:
+            raise ValueError("need even residual width or d <= 3")
         super().__init__(s, d, q)
         self.high = (2*s*s+5)*self.threshold
-        self.modulus = lcm(d+1, 2*d+q+1)
+        self.modulus = lcm(d+1 if d >= 2 else 1, 2*d+q+1 if q >= 3 else 1)
         self.calls = self.skipped = 0
 
     def first(self, x):

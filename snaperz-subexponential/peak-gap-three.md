@@ -1,8 +1,9 @@
 # First returns with three bounded coordinates
 
 Take the shifted [kernel dynamics](peak-gap-wide.md)
-\(F=LS\) at **even** residual width \(s\ge4\), with
-\(d\ge1,\ q\ge0,\ N=d+q\). Keep the same threshold
+\(F=LS\) at residual width \(s\ge4\), with
+\(d\ge1,\ q\ge0,\ N=d+q\). Assume \(s\) is **even** or
+\(d\le3\). Keep the same threshold
 \(T=(s-1)^2+N+\max(N-1,d+s-2)+s+5\). Set
 \[
  H=(2s^2+5)T,\qquad
@@ -14,7 +15,11 @@ Use the nested sections
  C_3=C_2\cap\{\#(y_i<H)\ge3\}.
 \]
 
-**Theorem.** For fixed even \(s\), the first positive
+The factor \(d+1\) can be dropped from the least common
+multiple if \(d=1\), and \(N+d+1\) if \(q<3\), since the
+corresponding transfer routes are then absent.
+
+**Theorem.** For fixed \(s\) as above, the first positive
 return to \(C_3\) from a member of \(C_3\) is computable
 in polynomial work in \(N\) and \(\log(M+2)\), where
 \(M\) is the residual mass. It includes the number of
@@ -22,6 +27,8 @@ updates, ordinary duration, terminal counts, and sum of
 terminal masses at full gaps. From any point of
 \(C_2\setminus C_3\), the same algorithm finds the first
 arrival to \(C_3\) or the primitive closed lap missing it.
+At \(d=1,\ q\le2\) no residue data are required, so the
+work is polynomial in \(s\) and \(\log(M+2)\) jointly.
 
 At ordinary width \(k=K+s\) and mass \(m=K+M\) use any
 certified kernel \(K\). The root is in \(C_3\), and at
@@ -80,7 +87,10 @@ and is determined by the two small inputs.
 If no exit yet occurs, zero net displacement is impossible.
 It would put the point just reached from \(C_2\) on a
 closed orbit outside \(C_2\), contradicting invertibility.
-By even parity, the lap transfers an amount
+At even width the simultaneous transfer in the table has
+zero net shift. This also holds at odd width for \(d\le3\),
+since \(2\le t\le d-1\) then forces \(t=2,\ d=3\).
+Thus the lap transfers an amount
 \(\delta\in\{d+1,N+d+1\}\) between just two labels. Only
 the donor can subsequently make a new crossing below \(T\).
 If this is \(z\), the remaining length and exit phase are
@@ -123,6 +133,31 @@ unshifted terminal mass exactly when all middle entries
 vanish, decided by the mode. These facts give affine
 weights for the whole return.
 
+## Cyclic order
+
+In fact every permutation of the \(s-2\) large labels
+above is a rotation of their ordered list. An ordinary
+sweep does not interchange two large labels, since the
+only pull has a singleton left input. A reflection
+\(D(a,v)=J^a(0,Dv)\) reverses the order of large labels.
+Induct on the reversed suffix. If the head is large its
+residual is placed last after saturation. Otherwise all
+the tracked labels came from the suffix. The displacement
+bound leaves these labels above one at every comparison.
+
+Consequently \(F\) reverses the tracked labels twice,
+with the possible exception of the head of the second
+reflection's input word, which stays first. The resulting
+order is cyclic. During an exterior route apply this
+argument to all \(s-1\) nonsmall labels, through and
+including the exit step. The [single-pair transfers](peak-gap-modes.md)
+act between adjacent labels in this cyclic order. They
+transfer between \(A,E\) or between \(A,B_2\) with
+\(B_1\) small. Starting at a different phase preserves
+this adjacency. In the case where \(z\) replaces an old
+large donor, removing \(z\) at the start or the donor at
+the end gives the same cyclic order after this substitution.
+
 ## Iterating the modes
 
 While outside \(C_3\), the next mode is prescribed by the
@@ -140,12 +175,9 @@ stretch of single-update returns one may also make the
 triple test ignoring residues, by the direct case above.
 
 Within \(D\) steps either the passage ends or a mode has
-repeated. Its loop acts by a shifted permutation of the
-large labels. Repeating by the order of this permutation
-gives a translation. The order is at most
-\(g=(s-2)^{\sqrt{2(s-2)}}\), since there are at most
-\(\sqrt{2(s-2)}\) distinct cycle lengths and the order
-divides their product. Therefore \(O(Dg)\) steps suffice
+repeated. Its loop acts by a shifted rotation of the
+large labels. Repeating \(s-2\) times gives a translation.
+Therefore \(O(Ds)\) steps suffice
 to close the cycle, reach \(C_3\), or find a triple.
 A triple with \(v=0\) would already have caused a return
 to the starting row by invertibility.
@@ -171,7 +203,7 @@ loops before a source would be in \(C_3\). Sum their
 weights by arithmetic progressions from the two observed
 traversals. The resulting endpoint is either in \(C_3\)
 or reaches it in less than one more traversal.
-All numbers have polynomial bit length at fixed \(s\),
+All numbers have polynomial bit length jointly in the inputs,
 for example by the total number of compositions and the
 per-update weight bounds. The table searches, loop sums
 and [first \(C_2\) queries](peak-gap-wide.md) give the

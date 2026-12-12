@@ -57,7 +57,8 @@ class ThreeTest(TestCase):
         self.assertEqual(r, direct_toward(f, y, f.direct))
 
     def test_wall(self):
-        for kernel, width in [(1, 5), (1, 7), (2, 8), (3, 9), (4, 12), (8, 14), (16, 22)]:
+        for kernel, width in [(1, 5), (1, 6), (1, 7), (2, 7), (2, 8),
+                              (3, 9), (4, 12), (8, 14), (16, 22)]:
             for m in range(width, width+8):
                 r = three_wall(kernel, width, m)
                 if width != 22:
