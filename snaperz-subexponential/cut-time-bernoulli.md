@@ -11,8 +11,8 @@ is independent Bernoulli(q), independent also of the initial half
 w_i for i<=j. There is a version allowing the cut to move. For
 q<1/2 the doubly infinite sequence is a measurable encoding with
 measurable inverse, so Q is isomorphic to the Bernoulli shift.
-The argument below uses strict descending records, which need negative
-drift.
+The [critical argument](cut-time-critical.md) extends the isomorphism
+to q=1/2.
 
 Here the time map is in a frame translating one site per step.
 The statement about Q does not imply positive temporal entropy of
