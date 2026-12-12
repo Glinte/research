@@ -32,6 +32,10 @@ sum always decodes to the same answer.
   width. The witnesses have constant primitive period, even the
   same terminal and erasure-time histories at each fixed width.
 
+The [width adjustment](scanner-width.md) makes the first bound
+apply even in the stopped root basin, the closure of the packed
+root under ordinary and stopped sweeps together.
+
 The first lower bound concerns a collection of cycles that the
 canonical orbit never enters. The second needs more output than
 the period. Neither excludes a construction that only has to give

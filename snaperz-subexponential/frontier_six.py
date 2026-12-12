@@ -27,8 +27,10 @@ def sites(circuit):
                 yield RIGHT_XOR, 3, k
 
 
-def instructions(circuit):
+def instructions(circuit, extra_pairs=0):
     """Compressed runs of ports for the two interleaved streams."""
+    if type(extra_pairs) is not int or extra_pairs < 0:
+        raise ValueError("nonnegative number of extra instruction pairs required")
     p = q = time = previous = 0
     for port, u, v in sites(circuit):
         time += 6+max(0, previous-v)
@@ -39,7 +41,7 @@ def instructions(circuit):
         yield RIGHT, b-q
         yield port, 1
         p, q = a+1-port.lane, b+port.lane
-    length = time+20*circuit.wires+8
+    length = time+20*circuit.wires+8+extra_pairs
     yield LEFT, length-1-p
     yield RIGHT, length-1-q
 
@@ -67,13 +69,20 @@ class Clock:
                      "reversible circuit with cap six")
 
 
-def clock(circuit):
+def _marker(extra_holds):
+    if type(extra_holds) is not int or extra_holds < 0:
+        raise ValueError("nonnegative number of extra marker holds required")
+    # 105 is a common multiple of the four ordinary register periods.
+    return MARKER+105*extra_holds
+
+
+def clock(circuit, extra_pairs=0, extra_holds=0):
     """Arithmetic factors computed without materializing either stream."""
     verify()
     counts = {}
-    for port, count in instructions(circuit):
+    for port, count in instructions(circuit, extra_pairs):
         counts[port] = counts.get(port, 0)+count
-    scans = MARKER+sum(port.length*n for port, n in counts.items())
+    scans = _marker(extra_holds)+sum(port.length*n for port, n in counts.items())
     mass = sum(port.mass*n for port, n in counts.items())
     return Clock(1+sum(counts.values())//2, scans, mass)
 
@@ -82,6 +91,7 @@ def clock(circuit):
 class Program(Clock):
     circuit: Circuit
     ports: tuple
+    marker: int = MARKER
 
     def configuration(self, data):
         """Register and tape bits at a circuit boundary."""
@@ -119,17 +129,17 @@ class Program(Clock):
                 yield (2+letter,)+(1,)*SPACING, 1
                 if delay:
                     yield zero, delay
-        yield zero, MARKER-1
+        yield zero, self.marker-1
         yield (0, 0) + untriangle(pad(REGISTER[a+2*b])), 1
         residual = self.scans-1+self.mass+5
         yield (0,), residual-6
 
 
-def compile_six(circuit):
+def compile_six(circuit, extra_pairs=0, extra_holds=0):
     """Expand the instructions while keeping their letter words compressed."""
-    timing = clock(circuit)
-    ports = tuple(port for port, count in instructions(circuit) for _ in range(count))
-    return Program(timing.length, timing.scans, timing.mass, circuit, ports)
+    timing = clock(circuit, extra_pairs, extra_holds)
+    ports = tuple(port for port, count in instructions(circuit, extra_pairs) for _ in range(count))
+    return Program(timing.length, timing.scans, timing.mass, circuit, ports, _marker(extra_holds))
 
 
 def increment(bits):
