@@ -149,9 +149,12 @@ duration and number of terminal visits up to the next head are
 Indeed the run has \((g_i+t-b)/2+1\) leaves, each charged one
 plus its new \(s\) and \(g\). Only leaves of height \(r\)
 can give terminal visits, each contributing one plus its new
-\(g\). The packed cycle uses the last child of the last leaf
-\(i\), whose original code consists entirely of ones. Thus
-start on its head \(b=(g_i+1)\bmod2\) and sum to closure.
+\(g\). The last child of the last leaf \(i\) is reached by taking
+only right edges in the contracted tree. Every such edge is one
+inverse sweep followed by any inverse stays along that unary
+chain. Thus this child lies on the packed cycle, even when its
+original code ends with zero bits. Start on its head
+\(b=(g_i+1)\bmod2\) and sum to closure.
 
 For example, start at mass two with \(s=(1),g=(0),f=(0)\).
 The [implementation](terminal_recursion_growth.py) grows these arrays
