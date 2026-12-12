@@ -74,7 +74,7 @@ def trim(graph):
     return out
 
 
-def image(graph):
+def image(graph, *, finite=False):
     """Expand the finite transducer and project to its output labels."""
     result = defaultdict(set)
     todo = deque((u, x) for u in graph for x in STARTS)
@@ -93,10 +93,14 @@ def image(graph):
                     middle = (z, "A+")
                     result[u, x].add((letters[0], middle))
                     result[middle].update((("A", middle), ("A", z)))
+    if finite:
+        for v in seen:
+            result.setdefault(v, set())
+        return dict(result)
     return trim(result)
 
 
-def deterministic(graph):
+def deterministic(graph, *, finite=False):
     """Start anywhere, take epsilon closures and merge equivalent states."""
     def closure(vertices):
         reached = set(vertices)
@@ -136,15 +140,16 @@ def deterministic(graph):
             key = tuple((a, parts[v]) for a, v in row)
             new.append(ids.setdefault(key, len(ids)))
         if parts == new:
-            return trim({i: row for row, i in ids.items()})
+            out = {i: row for row, i in ids.items()}
+            return out if finite else trim(out)
         parts = new
 
 
-def graphs(count=8):
+def graphs(count=8, *, finite=False):
     graph = {0: {(a, 0) for a in LABEL}}
     yield graph
     for _ in range(count):
-        graph = deterministic(image(graph))
+        graph = deterministic(image(graph, finite=finite), finite=finite)
         yield graph
 
 
