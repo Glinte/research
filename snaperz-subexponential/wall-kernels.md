@@ -10,7 +10,8 @@ prefixes is finite **exactly** at
 In fact at every other cut the **third** pull alone gives infinitely
 many distinct prefixes. This remains true using actual packed laps
 at width h+1 with varying mass. Requiring the width to equal the mass
-is a different restriction.
+gives a [sharp uniform bound](wall-opening.md) on the first two
+pull phases relative to the all-ones row.
 
 The [algorithm](wall_kernels.py) gives a quantitative result. The
 number of pushes between the second and third pulls is always the

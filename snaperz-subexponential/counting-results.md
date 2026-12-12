@@ -80,6 +80,10 @@ interval lengths along a path between reflection-fixed ends.
   give a direct crossing in a restricted range. A separate
   [moving-cut recurrence](orbit-method-cut.md) assembles both
   forward and inverse jumps from smaller powers and first events.
+* From the equal-mass packed root [the first two pulls](wall-opening.md)
+  occur at every cut by phase n+908, sharp at n=28, cut 16.
+  Their histogram over all cuts takes O(log(n+1)) bit operations.
+  At cut 120 these initial pulls can never supply pile 392.
 * Allowing every positive arriving pile gives a finite prefix
   set exactly at [cuts 1, 2, 3, 4, 7, 8 and 16](wall-kernels.md).
   Even with only one extra pair, [cut 27](wall-control.md)

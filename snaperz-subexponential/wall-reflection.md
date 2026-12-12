@@ -8,6 +8,12 @@ erodible orbit with primitive period **371237020808** and exactly
 58 visits to the last site per lap. This orbit is disjoint from
 the packed root at width 120.
 
+The original wall has 512 particles on 121 sites. With equal
+mass and width, the [first two pulls](wall-opening.md) at cut
+120 have different timings. At width 512 the first incoming
+pile is only two, and the next pull is at phase 47 from the
+all-ones row.
+
 The period calculation below uses only a short approach to the
 query and one empty interval ending at a fixed point of contact
 reflection. The [checkpoint file](results/wall-wait-120.jsonl)
