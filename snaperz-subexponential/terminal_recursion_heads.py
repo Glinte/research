@@ -138,6 +138,8 @@ class Heads:
             step = self.skip(p, head, target)
             if step is not None:
                 (p, head), _, _ = step
+                if self.peak(p, head) >= target:
+                    break
         return p+(head if self.height(p)+head == target else 2,)
 
     def unmatch(self, i):
