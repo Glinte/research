@@ -131,6 +131,10 @@ class ThresholdTable:
         edge = self.arc(advance(x)[1])
         return Arc(retreat(edge.other), edge.half, edge.center)
 
+    def skip(self, x, via_motion, wall):
+        """Optional contraction. Return (next vertex, use I next, path data)."""
+        return None
+
     def walk(self, start, wall):
         """Start with J until the first H>=wall or the first fixed edge.
 
@@ -142,16 +146,26 @@ class ThresholdTable:
         weight = visits = 0
         via_motion = wall is None
         while True:
-            if not via_motion:
-                self.edges += 1
-                y = crossing(x)
-                if x == y:
-                    return Walk(start, weight, visits, crossing_center(x))
-                x = y
-            peak, y = advance(x)
-            if wall is not None and peak >= wall:
-                return Walk(x, weight, visits, None)
+            if via_motion:
+                peak, y = advance(x)
+                if wall is not None and peak >= wall:
+                    return Walk(x, weight, visits, None)
             self.edges += 1
+            jump = self.skip(x, via_motion, wall)
+            if jump is not None:
+                x, via_motion, data = jump
+                weight += data.weight
+                visits += data.visits
+                if data.center is not None:
+                    return Walk(start, weight, visits, data.center)
+                continue
+            if not via_motion:
+                z = crossing(x)
+                if x == z:
+                    return Walk(start, weight, visits, crossing_center(x))
+                x = z
+                via_motion = True
+                continue
             arc = self.arc(y)
             z = retreat(arc.other)
             width = 2+2*peak-position(x)-position(z)+2*arc.half
