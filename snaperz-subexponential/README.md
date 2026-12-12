@@ -3,6 +3,21 @@
 The objective is to compute the exact physical pulse count from the length in
 `exp(o(L))` time. No such algorithm has been established.
 
+Start with the [counting results and remaining bounds](counting-results.md).
+The [packed period counter](layer-clock.md) accepts a length, and the
+[event counter](event-clock.md) returns the time and endpoint of the
+next visit to a prescribed tail from any Catalan row. Both require
+only a C++17 compiler.
+
+    g++ -O3 -march=native -std=c++17 layer_clock.cpp -o /tmp/snaperz-layers
+    /tmp/snaperz-layers 50
+
+This prints the ordinary period 439822, midpoint bit 0 and physical
+pulse count 439773. Use an optional second argument to cap the number
+of packed rows. A capped search reports whether it finished.
+
+## Research notes
+
 The [height-wave certificate](height-four-wave-cycle.md) supplies an
 independent proof and full-phase implementation for an existing packet
 cycle. The [one-sweep identification](wave-packet-identification.md)

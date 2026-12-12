@@ -1,0 +1,153 @@
+# Exact Snaperz counting and the remaining bounds
+
+The input is one length n. Let A be the ordinary left-to-right
+sweep on n nonnegative occupancies of total mass n with at least j
+particles in every prefix of j sites. Start at the packed root
+`(n,0,...,0)`. Let p be its first positive return time. For even p,
+epsilon is one if the last site is occupied halfway around the lap
+and zero otherwise. For odd p it is zero. The physical pulse count is
+
+    T = (1 + epsilon) p - n + 1.
+
+For n at least two the parity of the number of positive last-site
+visits per lap is also epsilon. [The scalar reference](snaperz.py)
+implements the sweep and midpoint test. The answer has O(n) bits,
+since there are fewer than 4^n Catalan rows. **An exp(o(n)) general
+counter remains open.** All costs must include construction of
+subproblems, tables and any intermediate trajectory data.
+
+## Running the exact counters
+
+From this directory use
+
+    g++ -O3 -march=native -std=c++17 layer_clock.cpp -o /tmp/snaperz-layers
+    /tmp/snaperz-layers 50
+    /tmp/snaperz-layers 69
+    /tmp/snaperz-layers 224 1000000
+
+The first two results are
+
+| n | Packed rows examined | p | epsilon | T |
+|---:|---:|---:|---:|---:|
+| 50 | 219911 | 439822 | 0 | 439773 |
+| 69 | 1125011 | 1125011 | 0 | 1124943 |
+
+The third command reaches its cap and returns the last packed row.
+The [layer method](layer-clock.md) uses successive disjoint
+rank gates. The first idle layer certifies the period. At even
+width [pairing particles](paired-layers.md) packs two layers into
+one row. At odd width a [parity encoding](parity-layers.md)
+implements a layer by Boolean operations. Work is O(np) bit
+operations with O(n) working bits.
+
+For a first visit in either direction from an arbitrary state use
+the [event counter](event-clock.md). It returns an ordinary row
+at the hit or cap, so it can be restarted or composed with a
+different method. It can also certify a permanently empty tail.
+
+    g++ -O3 -march=native -std=c++17 event_clock.cpp -o /tmp/snaperz-events
+    printf '3 0 0\n1 2 1 0\n' | /tmp/snaperz-events
+    python3 wall_wait.py /tmp/snaperz-events run 24 395
+
+## Two recursive approaches to the packed problem
+
+**Fix a site and vary the mass.** At a pull of a positive pile
+through a cut the earlier cells have a [stopped code](peak-gap-code.md)
+ending in one. The gaps between its ones form an address. Each
+address has a minimum mass, a length at that mass and a partner
+under time reversal. These three data are independent of the
+incoming pile. The [wall recurrence](wall-stacks.md) builds the
+data one site at a time and counts a packed lap by summing
+interval lengths along a path between reflection-fixed ends.
+
+* [An integer register](wall-ports.md) contracts repeated short
+  moves by division. At width 34 the 3492 positive runs use 103
+  outer ports. The recursive searches are additional work.
+* [Even masses](wall-even.md) allow half-sized digits and need no
+  register on the diagonal, including inside the recursive queries.
+* [Every physical cut](wall-cut.md) gives a return composed of
+  a free run of the tail, a run of injections and a free run
+  of the whole suffix. [Low address masses](orbit-method-wall.md)
+  give a direct crossing in a restricted range. A separate
+  [moving-cut recurrence](orbit-method-cut.md) assembles both
+  forward and inverse jumps from smaller powers and first events.
+* Allowing every positive arriving pile gives a finite prefix
+  set exactly at [cuts 1, 2, 3, 4, 7, 8 and 16](wall-kernels.md).
+  Even with only one extra pair, [cut 27](wall-control.md)
+  reaches 35416 of 35430 minimum-mass targets starting with
+  the sixteen-site code. The other 14 lie on a single erodible
+  native orbit. Arbitrary choices at successive pulls can
+  overestimate what one real suffix supplies.
+
+For example these independent forms give the same diagonal count.
+
+    from wall_cut import Cut
+    from wall_even import Even
+    from wall_ports import Ports
+    n = 28
+    print(Ports().count(n), Even().count(n))
+    print(Cut().count(n, n, 16))
+
+**Grow a tree by adding particles.** The [two Dyck orders](terminal-recursion-dyck.md)
+match steps in the stopped tree and in ordinary time.
+There are [sparse queries](terminal-recursion-sparse.md) at even
+mass and an [all-mass construction](terminal-recursion-growth.md)
+with explicit durations for stationary steps. The
+[weighted seed](terminal-recursion-family.md) includes the
+sixteen-site reduction with exponents 31 and 435.
+[Translation of a suffix](terminal-recursion-translation.md)
+skips entire periods. [Local margins](terminal-recursion-local.md)
+also allow [maximal partial jumps](terminal-recursion-intervals.md)
+using ordered searches.
+
+The [work bound](terminal-recursion-bound.md) isolates a specific
+unresolved count. At ordinary width n let D=n-2 and choose a cut
+after k digits with h=D-k+1 at least three. In the specified
+memoized algorithm count the distinct queried names truncated
+to k digits, including shorter names, over **all** types of
+main recursive queries. Call this count P_k. The total work is
+at most
+
+    poly(n) P_k exp(O(h)).
+
+Thus it would suffice to prove P_k=exp(o(n)) for some h=o(n).
+The existing bound controls only the work per truncated name.
+For the weighted family of dimension M, the dependence on arbitrary
+binary exponents d,q is polynomial in log(2+d+q), with an
+exp(O(M)) factor.
+
+## Where a subexponential bound does hold
+
+The [colex sweep](colex-sweep.md) is a cyclic increment followed
+by ordered corrections. For a word of L corrections, let w be
+the longest consecutive run of ranks in its support, ignoring
+the first two identity corrections. The
+[separated carry algorithm](colex-carries.md) computes the period
+and number of terminal visits in
+
+    poly(n+L) binom(n+w,w)^2
+
+bit operations, counting table construction. This is subexponential
+for w=o(n) and polynomial L, including the modification that
+omits every ceiling(sqrt(n))-th rank. Some such variants have
+[exponentially long laps](colex-split.md). The actual correction
+word has w=n-3 for n at least three.
+
+## What other families establish
+
+The following results delimit several ways to extrapolate from
+simpler inputs. The hypotheses on the states matter in each case.
+
+| Result | Scope |
+|---|---|
+| [Fixed-width dichotomy](orbit-method-mass.md) | At fixed width and growing mass the packed period is eventually affine or its ratio to the mass diverges. Width 12 is the first example of the latter. |
+| [Support reconstruction](support-wave.md) | At n at least six, 2n-6 consecutive support masks suffice and are optimal on all Catalan states. For n at least seven, the unique pair causing the final ambiguity is silent. |
+| [Two-clock minimum](orbit-method-margin.md) | The minimum margin for positive erasure marginals is zero at widths 2 and 4 and one elsewhere. There are exponentially many unrestricted witnesses. |
+| [Base-four dividers](frontier-divider.md) | [Many labelled erodible cycles](divider-growth-labels.md) have periods of order n^(9/2). A separate [cubic family](divider-growth-access.md) has polynomial-time random access in binary width and time. |
+| [Silent computation](frontier-six.md) | Occupancy at most six allows iterated reversible circuits, even within the [stopped basin](scanner-basin.md) with a [bounded range of stopped clocks](scanner-clock.md). |
+| [Period spectrum](period-spectrum.md) | Exponentially many distinct primitive periods coexist at the same width. An [interval pairing bound](interval-spectrum.md) therefore excludes small simultaneous encodings by that method in every state order. |
+| [Local clocks](clock-locality.md) | On the whole even Catalan domain an exact additive phase potential needs terms involving at least (n-2)/4 augmented cells. [Canonical data alone](clock-window.md) already rule out pair clocks in three residue classes. |
+
+These are restrictions on particular methods or results about other
+cycles. None proves an exponential lower bound on counting the one
+packed orbit at each width.
