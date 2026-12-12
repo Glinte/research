@@ -113,6 +113,10 @@ class Heads:
         side = (g+head) % 2
         return (g+side-head)//2+(self.unmatch(i)[1] if head else 0)
 
+    def descent_delay(self, i, side):
+        """Extra time at the root of a weighted tree, zero for ordinary sweeps."""
+        return 0
+
     def skip(self, i, head, target=None, backward=False):
         """Optional whole-period translation, keeping searched peaks below target."""
         return None
@@ -157,6 +161,7 @@ class Heads:
         side = (head+g) % 2
         d = self.height(p)+2-target
         duration += target-self.height(p)+side*self.run(p)
+        duration += self.descent_delay(p, side)
         return self.slot(p+(g+side,), d), duration
 
     def jump(self, i, head):
