@@ -51,6 +51,63 @@ overflow, giving the first theorem. These bounds leave open how
 many projected names \(P_k\) are necessary at a cut
 \(k=D-o(D)\) for the ordinary packed problem.
 
+## Where the queries occur
+
+For the ordinary packed count with \(h=7\), the last column counts
+all distinct projected names. The preceding two columns count
+subsets of that column. The outer jumps are the calls made directly
+by the packed loop. Names reaching the cut have at least \(k\)
+digits before truncation and include the outer jumps.
+
+| Width | Cut \(k\) | Period | Outer jumps after projection | Names reaching the cut | \(P_k\) |
+|---:|---:|---:|---:|---:|---:|
+| 28 | 20 | 7520 | 816 | 3405 | 8660 |
+| 32 | 24 | 6590 | 701 | 2341 | 20434 |
+| 34 | 26 | 8920 | 551 | 4258 | 50861 |
+| 35 | 27 | 201661 | 7930 | 90179 | 795249 |
+| 40 | 32 | 21606 | 1384 | 24249 | 825357 |
+
+At width 40, exactly 801108 names are shorter than the cut.
+Even merging all the longer names into a single entry would leave
+these queries in the existing computation. A bound on the outer
+jumps alone would therefore need a separate argument controlling
+the recursion they trigger. These measurements give no asymptotic
+lower bound.
+
+To reproduce a row, give ordinary suffix calls their own solver
+so they never enter the main query count. Record each input
+before the cache lookup and count identical names only once
+across different operations.
+
+    from terminal_recursion_intervals import Arcs
+
+    def measure(n, h=7):
+        k = n-1-h
+        assert k >= 0
+        main = Arcs(h, h)
+        main.ordinary = Arcs(h, h)
+        names, jumps = set(), set()
+
+        def trace(method, operation):
+            def call(i, *args):
+                if operation in ("advance", "retreat", "jump"):
+                    i_key = i + (args[0],)
+                else:
+                    i_key = i
+                names.add(i_key[:k])
+                if operation == "jump":
+                    jumps.add(i_key[:k])
+                return method(i, *args)
+            return call
+
+        for op in ("run", "height", "stays", "locate", "slot", "successor",
+                   "previous", "match", "unmatch", "advance", "retreat", "jump"):
+            setattr(main, op, trace(getattr(main, op), op))
+        p, _ = main.count(n)
+        return n, k, p, len(jumps), sum(len(x) == k for x in names), len(names)
+
+    print(measure(40))
+
 ## Deep digits
 
 Put \(C=4^h\). All ordinary suffix periods, raw clocks,
