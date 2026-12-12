@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from orbit_method_scattering import marker_bits
+from snaperz import sweep
 
 
 class ClockTest(unittest.TestCase):
@@ -45,6 +46,53 @@ class ClockTest(unittest.TestCase):
                         first_one += q[0] == 1
                 self.assertEqual(self.count(k, limit - k),
                                  (first_one, len(times), min(times, default=-1)))
+
+    def test_last_queue(self):
+        def step(q):
+            y = sweep(q)
+            if not y or not y[-1]:
+                return y, "Z"
+            if y[-1] == 1:
+                return y[:-1], "D"
+            return y[:-1] + (y[-1]-1,), "P"
+
+        for k in range(1, 10):
+            for cuts in combinations(range(1, 10), k):
+                q = tuple(b - a for a, b in zip((0,) + cuts, cuts))
+                full, earlier = q, q[:-1]
+                time = marker_bits(q)[-1]
+                budget = time-sum(q)
+                queue = q[-1:]
+                idles = arrivals = out_idle = 0
+                merged = None
+                for t in range(1, time+1):
+                    earlier, event = step(earlier)
+                    full, output = step(full)
+                    if merged is not None:
+                        self.assertEqual(full, earlier)
+                        self.assertEqual(output, event)
+                        continue
+                    if event == "D":
+                        queue = (1,) + queue
+                        arrivals += 1
+                    elif event == "P":
+                        queue = (queue[0]+1,) + queue[1:]
+                    else:
+                        idles += 1
+                    queue, emitted = step(queue)
+                    out_idle += emitted == "Z"
+                    self.assertEqual(full, earlier + queue)
+                    self.assertEqual(output, emitted)
+                    charge = idles + (queue[0] if queue else 0) - q[-1]
+                    self.assertLessEqual(charge, budget)
+                    self.assertGreaterEqual(charge, arrivals)
+                    if not queue:
+                        merged = t
+                        self.assertEqual(charge, out_idle)
+                        self.assertLessEqual(t, 2*budget+1+sum(q)-k)
+                    if not earlier and queue:
+                        self.assertGreaterEqual(time, k-1+sum(q))
+                self.assertIsNotNone(merged)
 
     def test_witnesses(self):
         for k, d, count in [(15, 4, 7), (18, 4, 7), (19, 4, 1),

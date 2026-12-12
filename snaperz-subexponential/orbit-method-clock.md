@@ -52,6 +52,64 @@ $\binom{k+d-1}{d}$ leaves by stars and bars. There are at most k
 times as many nodes as leaves and each test uses $O(k(k+d))$
 coordinates. The counters have polynomial bit length.
 
+## A deadline on the last queue
+
+There is a stronger test that uses only the last site and the
+previous prefix's record. This works even if the earlier prefix
+contains zero cells, provided the two clocks are finite.
+
+At width j write $p_j=m_j-j$ for the excess in the first j sites,
+a for the last occupancy (positive), and $s_j$ for the clock.
+Feed the events of the prefix of width $j-1$ into the one-site
+queue $(a)$ by the three rules above, using idle inputs after that
+prefix has disappeared. Label events D for a drop, P for a unit
+transfer and Z for an idle step. Let $\tau$ be the first time this
+queue empties. From that instant onward, the two records agree.
+In particular $s_j=\max(\tau,s_{j-1})$.
+
+Let A, U, W count input D, P, Z on this queue, stopping by time
+$\tau$. Its head h, with value zero at empty, satisfies
+
+$$
+    h=a+A-W+R,
+$$
+
+where R is a nonnegative nondecreasing sum of restart heads.
+A D input sweeps a prepended singleton and adds one to the head.
+A P input leaves the head unchanged, including on a one-site queue
+where the final transfer cancels the increment. A Z input decrements
+the head by one, except that from head one it can start a new
+positive head whose whole size contributes to R.
+
+At $\tau$ the queue has output exactly $1+A$ drops by width
+conservation and $a-1+U$ transfers by mass conservation. It therefore
+output exactly $W-a=A+R$ idle steps. They are charged to the
+$s_j-m_j$ idle steps of the full record. If $s_j\le T$ then
+
+$$
+  A+R\le T-m_j, \qquad
+  \tau\le 2(T-m_j)+1+p_j.
+$$
+
+The first inequality holds throughout the queue computation, since
+both A and R are nondecreasing. To see the second, count the three
+kinds of outputs, bounding the transfer count by $p_j$.
+
+**Every strict rise $s_j>s_{j-1}$ satisfies $s_j\ge 2j-1+p_j$.**
+Indeed, all $j-1$ earlier drops must have entered before the queue
+empties, so $s_j-m_j\ge j-1$. This requires no alternating sector
+or balanced prefix. At fixed time limit T the possible prefix
+clocks are constant from $\lfloor (T+1)/2\rfloor$ onward for every
+successful word. In particular any witness of $J_t$ with
+$J_t>(t+1)/2$ receives its full clock from a shorter prefix.
+
+The implementation stores the event record of every live prefix
+and tries each new last site with this queue. It rejects immediately
+if $W+h-a>T-m_j$ or if the queue survives past the bound on $\tau$.
+For successful merges it copies any unused suffix of the previous
+record. At $k=39,d=10$ the search visits 30,602,941 nodes and
+finds exactly two witnesses, both clearing at 49.
+
 ## Extremal positive lengths
 
 Write $J_t$ for the largest width with a successful word at time

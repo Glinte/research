@@ -1,7 +1,7 @@
 // Count positive compositions of width k, first part one, disappearing by k+d.
 #include <algorithm>
-#include <cstdint>
 #include <charconv>
+#include <cstdint>
 #include <cstring>
 #include <iomanip>
 #include <iostream>
@@ -35,17 +35,31 @@ public:
 struct Search {
     int k, d;
     std::vector<int> q, work, example;
+    enum Event : unsigned char { idle, drop, transfer };
+    std::vector<std::vector<Event>> trace;
     Count nodes, hits, total;
     int least = -1;
 
-    Search(int k, int d) : k(k), d(d), q(k, 1), work(k) {}
+    Search(int k, int d)
+        : k(k), d(d), q(k, 1), work(k), trace(k+1, std::vector<Event>(k+d)) {}
 
-    int clock(int width) {
-        std::copy_n(q.begin(), width, work.begin());
-        int t = 0;
-        while (width && t + width <= k+d) {
-            ++t;
-            for (int j = 0; j + 1 < width; ++j) {
+    int clock(int width, int left, int previous) {
+        const int extra = d-left;
+        const int budget = k+d-width-extra;
+        const int limit = std::min(k+d, 2*budget+1+extra);
+        const auto &inputs = trace[width-1];
+        auto &outputs = trace[width];
+
+        // Only evolve the last queue. It gets at most width-1 prepends.
+        int first = k-1, end = k;
+        work[first] = q[width-1];
+        int t = 0, idles = 0;
+        while (first < end && t < limit) {
+            Event input = t < previous ? inputs[t] : idle;
+            if (input == drop) work[--first] = 1;
+            else if (input == transfer) ++work[first];
+            else ++idles;
+            for (int j = first; j + 1 < end; ++j) {
                 int a = work[j];
                 if (a == 1) {
                     work[j] += work[j+1];
@@ -55,16 +69,28 @@ struct Search {
                     ++work[j+1];
                 }
             }
-            int &last = work[width-1];
-            if (last == 1) --width;
-            else if (last > 1) --last;
+            int &last = work[end-1];
+            if (last == 1) {
+                --end;
+                outputs[t++] = drop;
+            } else if (last > 1) {
+                --last;
+                outputs[t++] = transfer;
+            } else {
+                outputs[t++] = idle;
+            }
+            // Arrivals plus accumulated head resets cannot decrease.
+            int head = first < end ? work[first] : 0;
+            if (idles+head-q[width-1] > budget) return -1;
         }
-        return width ? -1 : t;
+        if (first < end) return -1;
+        if (t < previous) std::copy(inputs.begin()+t, inputs.begin()+previous, outputs.begin()+t);
+        return std::max(t, previous);
     }
 
-    void visit(int width, int left) {
+    void visit(int width, int left, int previous) {
         nodes.add();
-        int time = clock(width);
+        int time = clock(width, left, previous);
         if (time < 0) return;
         if (width == k) {
             hits.add();
@@ -77,7 +103,7 @@ struct Search {
         }
         for (int extra = 0; extra <= left; ++extra) {
             q[width] = 1+extra;
-            visit(width+1, left-extra);
+            visit(width+1, left-extra, time);
         }
     }
 };
@@ -94,7 +120,7 @@ int main(int argc, char **argv) {
     if (!parse(argv[1], k) || !parse(argv[2], d)) return 2;
     if (k < 1 || d < 0 || k > 10000 || d > 10000-k) return 2;
     Search search(k,d);
-    search.visit(1,d);
+    search.visit(1,d,0);
     std::cout << k << ' ' << d << ' ' << search.nodes << ' '
               << search.hits << ' ' << search.total << ' ' << search.least;
     for (int a : search.example) std::cout << ' ' << a;
