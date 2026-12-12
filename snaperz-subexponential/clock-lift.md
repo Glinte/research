@@ -126,3 +126,40 @@ at 3, 7 and 15 are checked separately by the single-width method.
 Run `python -m unittest test_clock_lift`. This also compares endpoint
 gaps against independent full-cycle forward erasure for all erodible
 orbits through width nine and the root orbits through width 25.
+
+## 5. Two larger windows
+
+The [integer verifier](clock_lift_window.cpp) computes the same ages
+as origins. At a positive balanced cut ending in one it copies the
+origin immediately to its left. At a balanced cut ending in zero it
+keeps the previous entry. Values at noncontacts are never read until
+overwritten. The last positive origin encountered in a left-to-right
+scan is the least one by monotonicity.
+
+| b | h | Remaining width | First cut of age h | M | Pair gates |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 366775 | 56 | 56 | 366482 | 20176141 |
+| 224 | 100003000 | 172 | 128 | 100002998 | 17100792294 |
+
+Together these finite calculations prove the root belongs to the B
+cycle for **every n through 100002998**. They also give (3) and the
+section exclusion with M=100002998 for every n>=224. The eroder still
+needs at least 172 more sweeps at width 224, so by prefix coupling and
+the [canonical lower bound](erasure-front-counterexample.md),
+
+    H(O_n) >= 100003172,    p_n >= 100003171+n      (n>=224).
+
+These are lower bounds. The duration of the entire erasure, the
+remaining completion queries, and the general complexity question
+are not determined.
+
+Reproduce with
+
+    g++ -std=c++17 -O3 clock_lift_window.cpp -o /tmp/snaperz-clock
+    /tmp/snaperz-clock 64 366775
+    /tmp/snaperz-clock 224 100003000
+    python -m unittest test_clock_lift test_clock_lift_window
+
+The tests run the full width-64 checks and compare smaller controls
+against the Python constructor. The longer width-224 command is
+separate. It uses only one width-224 vector and one origin per cut.
