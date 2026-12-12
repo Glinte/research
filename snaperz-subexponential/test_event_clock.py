@@ -8,7 +8,8 @@ from pathlib import Path
 from arithmetic_return_family import inverse_sweep
 from defect_front import front
 from snaperz import states, sweep
-from wall_kernels import exceptional_prefix
+from wall_kernels import complete, exceptional_prefix
+from wall_wait import check_trace, event, finish, write_trace
 
 
 def search(exe, words, *args):
@@ -111,6 +112,39 @@ class EventClockTests(unittest.TestCase):
                 v, = search(self.portable, [x], "--parity", "--cap", str(wait))
                 self.assertEqual(v["row"], r["row"])
                 self.assertEqual(v["steps"], wait)
+
+    def test_wall_completion(self):
+        for h, a in [(1, 2), (7, 8), (17, 200), (18, 430), (20, 418),
+                     (24, 395), (24, 405), (32, 1408), (36, 419)]:
+            self.assertEqual(finish(self.exe, h, a, 300), complete(h, a))
+        with self.assertRaises(ValueError):
+            event(self.exe, (1,), 0)
+        with self.assertRaises(ValueError):
+            event(self.exe, (1,), 1 << 64)
+
+    def test_checkpoint_chain(self):
+        path = self.exe.parent/"wait.jsonl"
+        expected = complete(24, 395)
+        for block in (501, 1063, 4252, 6000):
+            self.assertEqual(write_trace(path, self.exe, 24, 395, block), expected)
+            self.assertEqual(check_trace(path, self.portable, jobs=3), expected)
+        write_trace(path, self.exe, 24, 395, 1063)
+        saved = list(map(json.loads, path.read_text().splitlines()))
+        for cut in (1, 2, 4):
+            path.write_text("".join(json.dumps(item)+"\n" for item in saved[:cut]))
+            with self.assertRaises(ValueError):
+                check_trace(path, self.exe)
+        for i in (1, 2, -1):
+            for change in (1, -1):
+                saved[i][0] += change
+                path.write_text("".join(json.dumps(item)+"\n" for item in saved))
+                with self.assertRaises(ValueError):
+                    check_trace(path, self.exe, jobs=2)
+                saved[i][0] -= change
+        saved[-1][1] = [1]*24
+        path.write_text("".join(json.dumps(item)+"\n" for item in saved))
+        with self.assertRaises(ValueError):
+            check_trace(path, self.exe)
 
     def test_invalid(self):
         for args, row in [([], "2"), ([], "0 2"), ([], "3 0"), ([], "-1 3"),

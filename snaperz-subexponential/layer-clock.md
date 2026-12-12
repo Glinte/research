@@ -1,6 +1,8 @@
 # A packed counter for the period, midpoint and pulse count
 
-Build the [standalone C++17 program](layer_clock.cpp) and choose a width.
+Build the [C++17 program](layer_clock.cpp) with [its header](layer_row.h)
+in the same directory and choose a width. The [event counter](event-clock.md)
+uses the same row operations for arbitrary starting states.
 
     g++ -O3 -march=native -std=c++17 layer_clock.cpp -o /tmp/snaperz-layers
     /tmp/snaperz-layers 50

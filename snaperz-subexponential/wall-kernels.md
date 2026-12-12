@@ -168,4 +168,6 @@ include the full classification, comparison to ordinary trajectories
 and wall addresses, and arithmetic on 4000-bit arguments. The
 function `runs` uses O(log(h+a+1)) bit operations, returning the
 offset u instead of running any exceptional wait. The function
-`complete` also evaluates that wait by literal sweeps.
+`complete` also evaluates that wait by literal sweeps. For larger
+cases [the event counter](event-clock.md#completing-wall-runs)
+provides packed evaluation, endpoint recovery and checkpoint replay.
