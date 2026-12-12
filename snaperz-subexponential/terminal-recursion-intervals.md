@@ -87,11 +87,16 @@ For example,
 This run uses 8717 distinct cached head-operation keys in
 the reservoir, 2516 in the ordinary solver and 486 suffix
 summaries. At physical width 35 the same settings on a fresh
-solver take 504933, 721411 and 80308 respectively, against
+solver take 504933, 721439 and 80524 respectively, against
 a period of 201661. Larger limits can also add substantial
 cost by exposing long ordinary cycles. Neither the speed of
 the jumps nor these finite examples bound the total number
 of sparse queries subexponentially.
+
+For weighted seeds with very large parameters, `Arcs(9, overflow=True)`
+also tries longer suffixes whenever the containing stay exceeds
+the Catalan number at that suffix mass. This option keeps the
+cycle limit for ordinary stays of smaller size.
 
 Run `python3 -m unittest test_terminal_recursion_intervals`
 for both directions at every ordinary head through mass eight,

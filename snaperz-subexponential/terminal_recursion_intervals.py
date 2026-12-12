@@ -1,6 +1,7 @@
 """Maximal admissible suffix intervals in both directions around a head cycle."""
 
 from bisect import bisect_left, bisect_right
+from math import comb
 
 from terminal_recursion_family import LiftedReservoir
 from terminal_recursion_local import Local
@@ -75,8 +76,17 @@ class Intervals:
 
     def skip(self, i, head, target=None, backward=False):
         o = self.ordinary
-        for p, k, z, _ in self._cuts(i, 1, o.cycle_limit):
-            if o.summary(z+(head,))[1] >= k:
+        first = 0 if o.overflow else max(0, len(i)+2-o.cycle_limit)
+        for t in range(first, len(i)):
+            m = len(i)-t+2
+            k = i[t]
+            if k < m:
+                continue
+            p, z = i[:t], i[t+1:]
+            if m > o.cycle_limit and self.stays(p) <= comb(2*m, m)//(m+1):
+                continue
+            info = o.summary(z+(head,))
+            if info is None or info[1] >= k:
                 continue
             cycle, index = o.cycle(z, head)
             h = self.height(p)
@@ -93,11 +103,12 @@ class Intervals:
 class Arcs(Intervals, Local):
     """Ordinary solver with arithmetic jumps over whole and partial periods."""
 
-    def __init__(self, cycle_limit, limit=None, cache_size=None):
+    def __init__(self, cycle_limit, limit=None, cache_size=None, *, overflow=False):
         if type(cycle_limit) is not int or cycle_limit < 3:
             raise ValueError("cycle limit at least three required")
         super().__init__(Suffixes(3), limit, cache_size)
         self.cycle_limit = cycle_limit
+        self.overflow = overflow
         self.cycles = {}
 
     def cycle(self, i, head):

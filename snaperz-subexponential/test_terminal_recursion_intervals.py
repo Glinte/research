@@ -73,6 +73,14 @@ class IntervalTests(unittest.TestCase):
             for m in range(1, 10):
                 self.assertEqual(oracle.packed(m), direct_big(m, family))
 
+    def test_large_stays_override_limits(self):
+        ordinary = Arcs(3, 3, overflow=True)
+        family = Family(2**1000+9, 3**1000+17)
+        oracle = IntervalReservoir(family, ordinary)
+        for m in range(1, 10):
+            self.assertEqual(oracle.packed(m), direct_big(m, family))
+        self.assertTrue(any(len(i)+3 > 3 for i, _ in ordinary.cycles))
+
     def test_validation(self):
         for limit in (2, 4.0):
             with self.assertRaises(ValueError):
