@@ -181,6 +181,11 @@
 - Code · [`carry_return_openings.py`](../../carry_return_openings.py)
 - Tests · [`carry_return_openings_test.py`](../../carry_return_openings_test.py)
 
+## [A unit-removal form of the whole weighted family](../../carry-return-removal.md)
+
+- Code · [`carry_return_removal.py`](../../carry_return_removal.py)
+- Tests · [`carry_return_removal_test.py`](../../carry_return_removal_test.py)
+
 ## [A rotation inside every value carry](../../carry-return-rotation.md)
 
 - Code · [`carry_return_rotation.py`](../../carry_return_rotation.py)

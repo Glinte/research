@@ -7,7 +7,7 @@ Run commands from the [project directory](../../README.md).
 
 | Topic | Notes | Start here |
 | --- | ---: | --- |
-| [Packed periods and recursive rank cuts](packed.md) | 40 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
+| [Packed periods and recursive rank cuts](packed.md) | 41 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
 | [Walls, transfers and first arrivals](wall.md) | 30 | [Growing packed periods by reversing stacks of terminal runs](../../wall-stacks.md) |
 | [Terminal queries, colex corrections and deletion codes](terminal.md) | 34 | [A uniform bound for the weighted recursion and its last several digits](../../terminal-recursion-bound.md) |
 | [Erasures, completions and growing clock bounds](erasures.md) | 27 | [A global invariant from an eroding Catalan prefix](../../eroding-prefix-invariant.md) |
