@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from fractions import Fraction
 
-from snaperz import sweep
+from arithmetic_return_family import inverse_sweep
+from snaperz import states, sweep
 
 
 def forward_lap(n):
@@ -30,6 +31,61 @@ def peak(word):
         if count*k > size*d:
             d, k = count, size
     return d, k
+
+
+def recover(word, first, last):
+    """Reconstruct right supports from occupancy and two endpoint bits."""
+    out = [first]
+    for t in range(1, len(word)-1):
+        x, y, z = word[t-1:t+2]
+        if y and (y, z) != (1, 1):
+            out.append(z >= 2)
+        else:
+            out.append(x >= 2 or out[-1])
+    if len(word) > 1:
+        out.append(last)
+    return tuple(out)
+
+
+def recover_even(word, last):
+    out = [last]
+    for t in range(len(word)-2, -1, -1):
+        x, y = word[t:t+2]
+        out.append((y >= 2 or (x, y) == (1, 1)) if x else out[-1])
+    return tuple(reversed(out))
+
+
+class Lift(unittest.TestCase):
+    def test_arbitrary_states(self):
+        for n in range(1, 9):
+            for x in states(n):
+                rows = (sweep(x), x, inverse_sweep(x))
+                for i in range(n):
+                    word = tuple(y[i] for y in rows)
+                    bits = tuple(i+1 < n and y[i+1] > 0 for y in rows)
+                    self.assertEqual(recover(word, bits[0], bits[-1]), bits)
+
+    def test_laps(self):
+        for n in range(2, 25):
+            rows = forward_lap(n)
+            for i in range(n):
+                word = tuple(y[i] for y in rows)
+                bits = tuple(i+1 < n and y[i+1] > 0 for y in rows)
+                self.assertEqual(recover(word, bits[0], bits[-1]), bits)
+                if n % 2 == 0:
+                    self.assertEqual(recover_even(word, bits[-1]), bits)
+
+    def test_four_distinct_lifts(self):
+        rows = forward_lap(27)
+        word = (1, 1, 0, 6, 0, 1, 1)
+        bits = set()
+        for t in (489, 954, 983, 4705):
+            block = rows[t-1:t-1+len(word)]
+            self.assertEqual(tuple(x[17] for x in block), word)
+            actual = tuple(x[18] > 0 for x in block)
+            self.assertEqual(recover(word, actual[0], actual[-1]), actual)
+            bits.add(actual)
+        self.assertEqual(bits, {(a, 0, 0, 0, 1, 1, b) for a in range(2) for b in range(2)})
 
 
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
@@ -85,8 +141,6 @@ class LocalHistory(unittest.TestCase):
             self.compare(12, forward_lap(12), cap)
 
     def test_width_above_byte_range(self):
-        from arithmetic_return_family import inverse_sweep
-
         n = 300
         x = (n,) + (0,) * (n-1)
         rows = []

@@ -1,0 +1,149 @@
+# Exact substring counts on the inverse lap
+
+The [local history counter](local-history.md) uses the complexity of
+individual occupancy words. The [measurement](local_history_measure.cpp)
+independently enumerates the nonroot rows and obtains the exact maxima
+for three alphabets at every site. It uses no cyclic substrings.
+
+    g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/local-history
+    /tmp/local-history 50
+    /tmp/local-history 69
+    /tmp/local-history 224 1000000 27
+
+The third command examines only site 27 in the first million nonroot
+rows, or the whole nonroot history if shorter. Omit the site for all
+sites. Sites start at zero. The first output line gives the number of
+nonroot rows L. A **lap** gives the period L+1. A **cap** gives lower
+bounds on the full-word maxima. The program accepts widths 1 through
+32768 and stores at most 2^31−2 rows per site with 32-bit indices.
+Use a cap that fits available memory for large widths.
+
+## What is measured
+
+Take the inverse physical sweep from the packed root until its first
+return. For each site i read three words at times 1 through p−1.
+
+* **Occupancy** X is the sequence of values at i.
+* **Support** S records whether each entry of X is positive.
+* **Pair** W augments each entry of X with the current support at
+  site i+1, using zero beyond the last site.
+
+For each word the program prints the numerator d and length k maximizing
+d/k, where d is the number of distinct length-k substrings. The last
+three lines give the winning site, d, k and ratio for each alphabet.
+Ties favor the earliest site, then the shortest length. At width 1 the
+empty words give 0/1 by convention. The counter's parameter D is the
+larger of 1 and the maximum occupancy ratio.
+
+Each entry below gives the winning site followed by d/k. In particular
+at width 69, D is 257778/28 at site 26. The head's occupancy maximum
+is only 502094/3289. At site 15 it is 502124/3259, jumping at site 16
+to 308109/95. The large internal values matter even when the head
+history has long repetitions.
+
+| n | Period | Occupancy | Pair | Support |
+|---:|---:|---:|---:|---:|
+| 28 | 7520 | 18 · 431/10 | 18 · 397/9 | 17 · 1236/48 |
+| 31 | 115318 | 22 · 27394/16 | 22 · 27936/16 | 23 · 30894/29 |
+| 35 | 201661 | 22 · 51110/17 | 22 · 52357/17 | 23 · 55664/30 |
+| 40 | 21606 | 25 · 5387/17 | 25 · 5146/16 | 28 · 6334/30 |
+| 50 | 439822 | 26 · 134441/28 | 26 · 135512/28 | 28 · 138838/42 |
+| 69 | 1125011 | 26 · 257778/28 | 26 · 259996/28 | 27 · 280481/45 |
+| 72 | 3778640 | 27 · 1416207/34 | 27 · 1426363/34 | 28 · 1504324/52 |
+| 74 | 9950336 | 27 · 3493181/37 | 27 · 3518709/37 | 29 · 3793600/57 |
+| 78 | 15711120 | 28 · 5836450/40 | 28 · 5872104/40 | 29 · 6134922/59 |
+
+These are finite measurements. The growth of D remains open.
+
+## How much information does the pair add?
+
+On any inverse trajectory let y be the occupancy of one site, b the
+support immediately to its right and a the support immediately to its
+left. Outside supports are zero. For a positive y, the next occupancy
+is 1+yb−a. This also holds at the last site, whose positive value
+can only be one.
+
+**Two endpoint bits suffice.** Given a length-k occupancy word and
+the first and last b, the following rule fills all interior positions
+in increasing time order. Write x,y,z for the occupancies one tick
+before, at and one tick after the current position. Let c be the
+preceding right support.
+
+    if y > 0 and (y,z) != (1,1)     b = [z >= 2]
+    otherwise                      b = [x >= 2] OR c
+
+The first line follows from the positive update. For the other line,
+if x=0 the right support persists through the tick since the gate
+across this boundary does nothing and the next gate preserves
+positivity on its left. If x>=2 then y<=1 forces c=0. The right
+neighbor receives x−1, making b positive. If x=1 and y=0 the same
+gate has c=0 and sends zero. The remaining case is x=y=z=1.
+The first transition needs both neighboring supports equal. When
+they are zero, the right remains zero. When they are positive, the
+left remains positive because its positive right neighbor lets it
+gain one before it can lose at most one. The second transition
+then forces the right support to stay positive as well.
+
+Thus every length-k occupancy factor has at most four pair factors
+above it. **Four can occur.** At width 27, site 17 and inverse times
+489, 954, 983 and 4705 the word (1,1,0,6,0,1,1) carries right bits
+(a,0,0,0,1,1,b) for all four choices of a and b.
+
+At even widths on the packed lap the final bit alone suffices.
+The [two even sectors](defect-front.md) ensure that every one has
+a positive neighbor, since it must belong to a pair of positive
+odd entries. Hence a transition from one to one forces both
+neighbors positive. Decode backwards, copying the next bit at
+each zero and reading the bit directly from the transition at
+each positive entry.
+
+Write d_X(k) and d_W(k) for the factor counts at one site.
+The projection gives d_X(k) <= d_W(k). In the other direction
+the **maximum pair ratio is at most 3D**, and at even widths 2D.
+For k>=3 each occurrence except the final possible one extends
+by one occupancy. That extension and the initial bit determine
+the first k pairs, by the interior rule and the given first bit.
+Consequently
+
+    d_W(k) <= 2 d_X(k+1) + 1 <= (2k+3) D <= 3 k D.
+
+At k=1 there are at most two choices. At k=2 the first bit
+determines the second if the first occupancy vanishes. Otherwise
+the first bit is known except on (1,1), which excludes a right
+support transition from zero to one. This leaves at most three
+choices for any two-letter occupancy factor.
+
+## Counting all lengths in one scan
+
+The program sorts all suffixes with a unique smallest sentinel by
+induced sorting (SA-IS). For each real suffix count the length of
+its longest common prefix with the preceding suffix in sorted
+order. The first real suffix has common length zero. Let H(j)
+count the suffixes with common length j.
+
+Each distinct length-k prefix of a suffix occurs on a consecutive
+interval of the sorted order. Its first suffix has common length
+less than k. Exactly k−1 real suffixes are shorter than k and
+also have common length less than k. For 1 <= k <= L this gives
+
+    d(k) = H(0) + ... + H(k−1) − (k−1).
+
+Kasai's scan accumulates H in text order. Removing the first letter
+of a suffix and its predecessor leaves an ordered pair sharing all
+but at most one of their common letters. The next comparison can
+therefore start at that reduced length, so all extensions together
+take linear time. The maximum uses integer cross products.
+
+The suffix calculations take O(n(L+n)) word operations over all
+sites. For linear working space O(n+L) the program regenerates the
+orbit for each batch of eight sites, costing O(n²(L+1)) operations
+overall. This measurement requires the literal trajectory.
+
+Run the [checks](test_local_history_measure.py) with
+
+    python3 -m unittest test_local_history_measure
+
+They compare all site maxima through width 20 with sets of substrings
+of reversed forward laps. The reconstruction tests use every Catalan
+state through width 8, complete packed histories through width 24
+and the four-way example above.
