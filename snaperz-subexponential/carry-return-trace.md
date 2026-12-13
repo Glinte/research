@@ -10,10 +10,11 @@ the ordinary sweep, all the following must hold.
     m = 0 mod 32,
     D = p_m - (2m-2) > 0,
     D <= d <= 2m-1-H_D,
-    p_m <= 3m-122492.
+    4D <= 3m-487310,
+    4p_m <= 11m-487318.
 
 Here H_D is the all-one erasure time at width D. In particular
-all m <= 100,064,323 are excluded, as are all record widths
+all m < 114,358,880 are excluded, as are all record widths
 and all m with H_m >= 2m. These are restrictions on trace
 agreement, with no assumption that the modified system is conjugate.
 
@@ -179,6 +180,82 @@ P<=3m-122492. Comparing with P>=m+200006156 forces
 m>=100064324. Finally H_m>=2m gives P>=3m-1, which is already
 impossible. In particular every remaining
 [record width](clock-lift-records.md) is excluded.
+
+## Comparing the two head histories
+
+The [last idle bound](carry-return-streak.md) now implies
+
+    h := H_m = P-m+1 = m+D-1.
+
+Indeed the period here is below 3m, so the eroder must finish on
+the packed return. For \(w\ge1\) write \(Y_w(t)=A^t O_w\).
+The heads of \(Y_d\) and \(Y_m\) agree up to, but excluding,
+\(H_{\min(d,m)}\) by the common eroding prefix. Recall that
+\(Y_d(a)\) has head one and positive run length \(g\ge D\).
+Its preceding peak of head g is at time
+
+    t = a-g+1 <= 2m-d-1.
+
+If \(d\ge m\), then \(a=P-d\le h-1\). The width-m trajectory
+also has this peak and counts down to one at a, so its initial
+positive run at a has length g. By the
+[head exchange](reflection-fixed-points.md) and reversal,
+\(Y_m(h-a)\) has head g. Thus
+
+    H_D <= H_g <= h-a = d-m+1.
+
+Adding the previous bound \(H_D\le 2m-d-1\) gives \(2H_D\le m\),
+so already \(2D\le m-489956\).
+
+Now let \(d<m\). If \(t<H_d\), the common head g at t would
+force both heads to be one at a. Yet the width-m head is d+1
+at a, exactly \(m-1-d\) ticks after packing. Consequently
+
+    H_d <= t <= 2m-d-1.
+
+If \(H_d=h\), then \(D\le m-d\), giving \(2D\le m\).
+Otherwise let k be the first strict rise beyond d. The
+[two-clock inequality](clock-lift-density.md) gives
+
+    H_m + H_d >= H_k + H_(k-1) >= 4(k-1) + 2R,
+
+where R sums the reset heads of the last singleton queue through
+\(H_{k-1}\), excluding the initial head after tick one. In the
+[64-cell window](clock-lift-growth.md) this surviving queue
+has head 16 at tick 246317 and has received 1339 arrivals.
+Its head is one initially, rises by one on each arrival and
+otherwise decreases by one plus the correction on a reset.
+Therefore \(R\ge16-1-2(1339)+246317=243654\).
+Using both bounds on the erasure times gives
+
+    4d + 487308 <= 3m + D - d - 2,
+    4D <= 3m-487310.
+
+The last line uses \(d\ge D\). The other cases imply it as well,
+since \(m>100064323\). Substituting \(P=2m-2+D\) and using
+\(P\ge m+200006156\) gives \(7m\ge800511942\). Rounding up to
+a multiple of 32 proves the stated threshold.
+
+There is a further restriction when \(3d>2m-243641\) and \(d<m\).
+In that case \(t=H_d\) exactly. If \(t>H_d\), the live suffix of
+width d at time \(t-1\) is the entire word and has head one just
+before the peak. From the 64-cell window to this phase, every
+remaining arrival raises the head by one and every idle lowers it
+by at most one. Since the window leaves a nonempty prefix and
+has at most 1339 arrivals, we get \(t\ge2d+243640\), contrary
+to \(t\le2m-d-1\).
+
+Finally the last idle bound now gives
+
+    r >= 3m + 243701 - P >= m/4 + 365531
+
+after rounding up, since m is a multiple of 32. The next strict
+erasure rise beyond m is at a width at most \(H_m+1\), using
+\(H_i\ge i\). Thus the [deletion run transfer](peak-gap-runs.md)
+forces an internal gap at least \(m/4+365532\) at **every** width
+at least \(7m/4\), since \(H_m+2\le7m/4\). In particular a
+sublinear internal gap bound would rule out all but finitely many
+trace-preserving omissions.
 
 Run `python3 -m unittest carry_return_trace_test`. Tests exercise
 the two finite certificates, direct reverse colex scans, scheduled
