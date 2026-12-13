@@ -8,14 +8,14 @@ in order and put d=n-m.
 the ordinary sweep, all the following must hold.
 
     m = 0 mod 32,
-    d <= 2m-2,
-    p_m <= 2m-2+d <= 4m-4.
+    D = p_m - (2m-2) > 0,
+    D <= d <= 2m-1-H_D,
+    p_m <= 3m-122492.
 
-In particular all m <= 66,668,719 are excluded. The
-[moving-rank certificates](carry-return-layers.md) give
-p_m-m >= 2322, 877222, 200006156 at m >= 32, 64, 224 respectively.
-For m >= 224 the displayed necessary inequality would therefore
-require 3m >= 200006160.
+Here H_D is the all-one erasure time at width D. In particular
+all m <= 100,064,323 are excluded, as are all record widths
+and all m with H_m >= 2m. These are restrictions on trace
+agreement, with no assumption that the modified system is conjugate.
 
 This forbids an O_n-fixing conjugacy preserving the terminal
 observable in these cases. There are genuine coincidences if only
@@ -119,7 +119,7 @@ of finite sets.
 
 Use e=2m-2 <= p_m in the scan above. The first hit must be at
 2d+e. Thus a cannot vanish and d <= e. Also P <= a+d <= e+d.
-This proves the two inequalities. For m=4,6,...,30, compute P
+This gives P <= 4m-4. For m=4,6,...,30, compute P
 directly and use the exact test at every d <= e when P <= 2e.
 No case agrees.
 
@@ -144,6 +144,41 @@ So compare the record of width d to that of width
 Every pair differs. The latest first difference is tick 856,
 attained for instance at d=56 with m=16 modulo 32. This proves
 the residue condition.
+
+## The cost of building the required positive run
+
+The [moving-rank certificates](carry-return-layers.md) give
+P-m >= 2322, 877222, 200006156 at m >= 32, 64, 224 respectively.
+Together with P <= 4m-4 these leave only m >= 66,668,720.
+The [growing erasure delay](clock-lift-growth.md) and
+[canonical bound](erasure-front-counterexample.md) then give
+
+    D = P-(2m-2) >= H_m-m+1 >= 244979.
+
+Thus d <= e < P and in the scan a=P-d. Since a<=e, d>=D.
+The required first hit has j=e-a+1=d+1-D. With g the initial
+positive run of A^a O_d, the drain bound j>=d+1-g gives g>=D.
+
+This state begins with one. The last reset leading to it gave
+a peak of head g at time a-g+1. Indeed a reset gives positive
+run one and every tick with head above one increases the run
+by exactly one and decrements the head. There was a reset at
+the first tick, so this peak is inside the scan.
+
+Such a peak cannot occur before H_g. Otherwise the surviving
+eroding prefix from O_g is nonempty, balanced and of width at
+most g. A head of g forces the entire prefix to be R_g. Its
+width never dropped, so the isolated width-g ordinary trajectory
+has reached its packed root before H_g, contrary to the canonical
+bound at g>=5. By monotonicity of H this proves
+
+    H_D <= H_g <= a-g+1 <= P-d-D+1 = 2m-1-d.
+
+Since d>=D and H_D>=D+244978, we get D<=m-122490 and hence
+P<=3m-122492. Comparing with P>=m+200006156 forces
+m>=100064324. Finally H_m>=2m gives P>=3m-1, which is already
+impossible. In particular every remaining
+[record width](clock-lift-records.md) is excluded.
 
 Run `python3 -m unittest carry_return_trace_test`. Tests exercise
 the two finite certificates, direct reverse colex scans, scheduled
