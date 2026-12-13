@@ -3,7 +3,7 @@
 from fractions import Fraction
 from math import gcd, lcm
 
-from local_history import Predictor, Work, inverse
+from local_history import Predictor, Work, discover
 from local_history_words import Words
 
 
@@ -173,42 +173,6 @@ class Residues:
             raise ValueError("positive width required")
         self.table = table = Table(n)
         self.work = work = Work()
-        root = x = (n,) + (0,)*(n-1)
-        while True:
-            first = inverse(x)
-            if first == root:
-                break
-            work.rounds += 1
-            trials = {key: h.propose() for key, h in table.histories.items()}
-            if all(trials.values()):
-                length = min(c.length for c in trials.values())
-                starts = {key: c.start for key, c in trials.items()}
-                good = table.agree(starts, length, first)
-                if good:
-                    x = table.at(starts, good-1)
-                    for key, h in table.histories.items():
-                        h.copy(starts[key], good)
-                    work.copied += good
-                    work.longest = max(work.longest, good)
-                    if good == length:
-                        continue
-                    first = inverse(x)
-                    if first == root:
-                        break
-                work.conflicts += 1
-            table.put(first)
-            work.literals += 1
-            x = first
-
         q = table.qs[0]
-        period = table.w.size[table.histories[0, q].data]+1
-        # The terminal is Boolean. Compute parity by evaluating its grammar.
-        parity = [0]
-        for j in range(1, len(table.w.size)):
-            if table.w.children[j]:
-                a, b = table.w.children[j]
-                parity.append(parity[a] ^ parity[b])
-            else:
-                parity.append(table.w.value[j] & 1)
-        epsilon = parity[table.histories[n-1, q].own]
-        return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
+        hs = table.histories
+        return discover(n, table, hs, hs[0, q], hs[n-1, q], work)

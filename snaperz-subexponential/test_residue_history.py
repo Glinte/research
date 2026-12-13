@@ -3,7 +3,8 @@
 from random import Random
 import unittest
 
-from residue_history import Residues, Table, inverse, letters, weights
+from local_history import inverse
+from residue_history import Residues, Table, letters, weights
 from snaperz import reference_count
 
 

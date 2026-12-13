@@ -101,7 +101,7 @@ class History(Predictor):
 def agree(histories, starts, length, first):
     """Maximal true prefix of the proposed copies, capped at length."""
     w = histories[0].words
-    if any(w.at(h.data, s) != c for h, s, c in zip(histories, starts, messages(first))):
+    if any(w.at(h.data, starts[i]) != c for i, (h, c) in enumerate(zip(histories, messages(first)))):
         return 0
     good = length
     for i, left in enumerate(histories[:-1]):
@@ -125,56 +125,72 @@ class Work:
     conflicts: int = 0
 
 
+def discover(n, table, histories, head, terminal, work):
+    """Run one predictor per synchronized stream and count the packed lap."""
+    root = x = (n,) + (0,)*(n-1)
+    while True:
+        first = inverse(x)
+        if first == root:
+            break
+        work.rounds += 1
+        trials = {key: h.propose() for key, h in histories.items()}
+        if all(trials.values()):
+            length = min(c.length for c in trials.values())
+            starts = {key: c.start for key, c in trials.items()}
+            good = table.agree(starts, length, first)
+            if good:
+                # Each accepted block excludes the root. Only a
+                # literal tick can end the lap.
+                x = table.at(starts, good-1)
+                for key, h in histories.items():
+                    h.copy(starts[key], good)
+                work.copied += good
+                work.longest = max(work.longest, good)
+                if good == length:
+                    continue
+                first = inverse(x)
+                if first == root:
+                    break
+            work.conflicts += 1
+        table.put(first)
+        work.literals += 1
+        x = first
+
+    w = head.words
+    period = w.size[head.data]+1
+    # The terminal is Boolean. Compute parity by evaluating its grammar.
+    parity = [0]
+    for j in range(1, len(w.size)):
+        if w.children[j]:
+            a, b = w.children[j]
+            parity.append(parity[a] ^ parity[b])
+        else:
+            parity.append(w.value[j] & 1)
+    epsilon = parity[terminal.own]
+    return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
+
+
 class Local:
     def __init__(self):
         self.words = Words()
         self.histories = []
         self.work = Work()
 
+    def put(self, row):
+        for h, code in zip(self.histories, messages(row)):
+            h.put(code)
+
+    def at(self, starts, index):
+        return tuple(self.words.at(h.data, starts[i]+index)//2
+                     for i, h in enumerate(self.histories))
+
+    def agree(self, starts, length, first):
+        return agree(self.histories, starts, length, first)
+
     def packed(self, n):
         if type(n) is not int or n < 1:
             raise ValueError("positive width required")
-        self.work = work = Work()
-        self.words = w = Words()
-        self.histories = histories = [History(w) for _ in range(n)]
-        root = x = (n,) + (0,)*(n-1)
-        while True:
-            first = inverse(x)
-            if first == root:
-                break
-            work.rounds += 1
-            trials = [h.propose() for h in histories]
-            if all(trials):
-                length = min(c.length for c in trials)
-                starts = [c.start for c in trials]
-                good = agree(histories, starts, length, first)
-                if good:
-                    # The histories contain no root. A verified copy cannot
-                    # hide a return because only the root has head n.
-                    x = tuple(w.at(h.data, s+good-1)//2 for h, s in zip(histories, starts))
-                    for h, s in zip(histories, starts):
-                        h.copy(s, good)
-                    work.copied += good
-                    work.longest = max(work.longest, good)
-                    if good == length:
-                        continue
-                    first = inverse(x)
-                    if first == root:
-                        break
-                work.conflicts += 1
-            for h, code in zip(histories, messages(first)):
-                h.put(code)
-            work.literals += 1
-            x = first
-
-        # Exclusive or on the last site's support grammar.
-        parity = [0]
-        for i in range(1, len(w.size)):
-            if w.children[i] is None:
-                parity.append(w.value[i] & 1)
-            else:
-                left, right = w.children[i]
-                parity.append(parity[left] ^ parity[right])
-        epsilon = parity[histories[-1].own]
-        period = w.size[histories[0].data] + 1
-        return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
+        self.work = Work()
+        self.words = Words()
+        self.histories = hs = [History(self.words) for _ in range(n)]
+        return discover(n, self, dict(enumerate(hs)), hs[0], hs[-1], self.work)
