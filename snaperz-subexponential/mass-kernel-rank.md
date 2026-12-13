@@ -220,3 +220,152 @@ holds with any fixed margin fraction strictly between zero and one
 half, capping the margin at floor(c/2) for small ranges. This
 explains why the growing **sublinear** margins in the
 rank criterion matter.
+
+## Counting only the exits on the right
+
+There is a different sufficient condition using one-sided bands.
+It separates the diversity across many isolated intervals from the
+cost of handling a **single** interval. Only at certain right
+exits do we need to pool rows across intervals.
+
+Number cuts by the count of ranks to their left. Choose a positive
+integer T. At a contact on cut h on tick v, let s be the previous
+contact there, using zero if needed. If v-1-s >= T, form the largest
+range ending at rank h in which every internal cut had a contact on
+ticks s+1 through v-1. Retain the normalized row of this range at
+v-1 if it has at least two particles. Let E(T) count **distinct**
+retained rows, pooling all h. Each long free interval yields at most
+one row. No condition is placed on the behavior past the right edge
+of this range.
+
+For the second statistic take an integer B>=1. In each maximal
+interval with both exterior cuts of a range of width w>B free,
+start at its initial phase and take successive greedy covers of the
+local cuts
+
+    B, B+1, ..., w-1.
+
+Stop when the next cover would exceed the interval. This includes
+the whole lap for the full range. Assign each complete link to the
+**rightmost** cut c in the band that received its first contact on
+the final tick of that link. Let d_c be the number of different
+normalized starting rows assigned to c in this one chain. Put
+
+    theta(B) = max log(1+d_c)/c,
+
+maximizing over cuts, ranges and individual maximal intervals. Use
+zero for an empty maximum. The cutoff on the left will pay for
+recursive steps that discard at least B particles.
+
+**Theorem.** With natural logarithms and
+lambda = theta(B) + 6 log(B+1)/B,
+
+    E(T) <= n^2 J,
+    J <= poly(n) (1+T) (1+E(T)) exp(O(B) + lambda n).
+
+Thus it suffices to find T and B with
+
+    log(1+T) = o(n),       log(1+E(T)) = o(n),
+    B -> infinity,         B = o(n),         theta(B) = o(1).
+
+The [merge counter](rank-merge.md) needs neither parameter. The
+condition on d_c allows more distinct links for large c. It also
+allows completely different chains in different isolated intervals.
+The fractional-margin obstruction above does not apply to this
+estimate. Here a wait at cut w-1 can account for almost the whole
+duration, yet its contribution to the recursion on suffixes
+discards w-1 particles.
+
+### Catalan restriction and inverse histories
+
+Every isolated range with all internal cuts covered has a Catalan
+normalized row from the initial phase onwards. Otherwise choose the
+first normalized particle i starting strictly past i-1. Its preceding
+i-1 particles form a Catalan row. Their isolated evolution stays at
+sites at most i-2, so cannot contact particle i. The independent
+evolution therefore persists across that cut, a contradiction. This
+also applies to every retained row for E(T).
+
+For any retained row extend the range under the union of contacts
+through v, including the contact at h. Its new exteriors are free
+from s+1 through v. The resulting range has its first complete cover
+at v since h was previously missing. Its normalized row there is in J.
+One inverse sweep on this larger range gives the retained row as a
+factor. This proves E(T) <= n^2 J.
+
+Among all occurrences of each retained row choose one with the most
+ticks v-1-s. All shorter histories align with the end of this one by
+invertibility of the isolated sweep. Include the whole packed lap as
+one further history, to deal with ranges ending at n.
+
+### Enlarging a witness
+
+Fix a range with a witness for J on ticks u+1 through t. Extend its
+right edge across any cuts that already had contact on these ticks.
+If the right edge is now n, stop. Otherwise let v be the first contact
+at the right edge after t. Such a contact exists by the packed root.
+
+* If v-t > T, stop.
+* Otherwise extend the time to v and absorb the new contact and all
+  further consecutive cuts already contacted since u. Repeat with
+  this later time.
+
+Let t' be the final time. Each advance absorbed at least one rank, so
+t' - t <= nT. Extend to the left as well, across all consecutive cuts
+contacted on ticks u+1 through t'. The enlarged range still has its
+first complete cover on the last tick. This follows from the original
+witness if there was no time advance, and from the last newly absorbed
+contact otherwise. Its exteriors are free over the whole interval.
+
+At the right edge h<n the previous contact s satisfies s<=u and
+v-1-s >= T. Our enlarged range is a **suffix** of the range retained
+at v-1. It has a first complete cover in the corresponding inverse
+history, since the latter includes all ticks u+1 through t'. For
+h=n use the packed history directly. Given the normalized enlarged
+endpoint at t', a choice of at most nT inverse steps and a contiguous
+factor recover the original row. It remains to count first cover
+endpoints on suffixes of each history.
+
+### Bounding suffixes of one history
+
+Let F(w) bound the number of distinct normalized first complete
+endpoints on all suffixes of one isolated interval of width w. Require
+the suffix's left exterior, if present, to stay free during its
+witness. The interval itself can be any subinterval of a maximal
+isolated interval. Take the maximum over such intervals. For w<=B,
+the Catalan restriction gives F(w) <= sum_{j=2}^B 4^j.
+
+For w>B use the chain of the containing maximal interval. Each link
+endpoint in the chosen interval accounts for at most n^2 suffix rows
+per distinct link start. Indeed if this endpoint falls on a tick of
+a witness, the normalized full row there and the chosen suffix
+determine its output immediately or at the next contact of some
+still missing internal cut. The row at the link endpoint is determined
+by its start. The remainder of the witness is isolated.
+
+Any remaining witness lies entirely before the final tick of one
+link or in the final incomplete segment. In a link assigned to c,
+that cut is free on all these earlier ticks. The suffix must therefore
+be wholly to its right, permitting recursion on width w-c. Repeated
+starts give the same entire link and need only one such recursion,
+even for partially used links. In the final segment take any still
+missing cut c>=B, costing at most one more recursion. These
+restrictions can be made in the full maximal interval, so extra
+boundary pieces cause no additional cost.
+
+Consequently, using the d_c of the chosen chain and writing c_* for
+the cut in the final segment when present,
+
+    F(w) <= n^2 sum_c d_c + sum_c d_c F(w-c) + F(w-c_*).
+
+For clarity, take a chain attaining the maximum on the left and omit
+the final term when its segment has no ticks. With
+delta = 6 log(B+1)/B,
+
+    sum_c d_c exp(-lambda c) + exp(-lambda c_*)
+      <= sum_{c>=B} exp(-delta c) + exp(-delta B)
+      <= (B+1)^(-6) (2 + 1/delta) < 1/2.
+
+Induction now gives F(w) <= (2 n^2 + 4^(B+1)) exp(lambda w).
+There are at most 1+E(T) histories and at most (1+nT)n^2 choices
+for the inverse steps and factor. This proves the theorem.
