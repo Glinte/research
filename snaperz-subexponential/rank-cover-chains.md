@@ -101,13 +101,16 @@ The later columns take new maxima over all eligible ranges.
 | 47 | 21589350 | 21480 | [16,34) | 9196 | 9140 | 7156 |
 | 49 | 94695837 | 84533 | [16,35) | 34113 | 34057 | 32073 |
 | 50 | 439822 | 918 | [16,42) | 204 | 62 | 2 |
+| 66 | 74828050 | 38205 | [16,42) | 9855 | 7023 | 5039 |
 | 69 | 1125011 | 1040 | [16,42) | 212 | 78 | 8 |
+| 70 | 72898596 | 18454 | [16,40) | 5251 | 5139 | 1171 |
+| 80 | 55206952 | 19875 | [16,42) | 4925 | 2144 | 93 |
 
 At full width there is just one chain, and the inputs on the first
 lap are distinct. Its contribution is exactly max(0,D-2r). At widths
 47 and 49 the chain lengths are 9204 and 34121. They account for the
-entire maxima at r=4,32,1024. This illustrates both problems with a
-bound relying on just one size. Smaller ranges can dominate the count,
-and discarding many initial and final points can still leave a long
-chain on the whole orbit. The table uses fixed b and r and supplies
-no asymptotic estimate.
+entire maxima at r=4,32,1024. At width 70 the full chain has only seven
+links. The first 66 particles give 1171 distinct rows at r=1024, even
+though their longest single chain has only 3066 links. Multiple
+intervals with the same free boundary can contribute different rows.
+The table uses fixed b and r and supplies no asymptotic estimate.
