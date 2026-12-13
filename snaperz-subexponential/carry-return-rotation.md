@@ -136,7 +136,8 @@ of each Z_j are those of W_(n−j+2) with j−2 extra ones appended,
 so again the outputs have no nonempty gaps after a failure.
 These n−1 ticks are unchanged by F_m, proving (3).
 
-Literal discovery only through width 2m+O(1) followed by the
+The [counter](carry_return_rotation.py) uses literal discovery
+only through width 2m+O(1). This first phase followed by the
 doubling rule costs poly(n) exp(O(m)) bit operations including
 construction. For m=o(n) this is subexponential even though the
 rotations may span the full width. The ordinary case m=n still
