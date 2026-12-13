@@ -10,6 +10,7 @@ Let Y be the maximum of one and d/k over all the individual words
 below for the first p-1 sweeps, where d is the number of different
 length-k substrings. Then the packed period, midpoint bit and pulse
 count are computable from n alone in **poly(n,Y) bit operations**.
+The [rank endpoint bound](rank-merge.md) implies this criterion.
 The growth of Y is open.
 
     from mass_kernel_events import EventHistories
@@ -30,9 +31,9 @@ the motion of particle i+1 on that tick.
 * J stays with gap zero, blocked by the following particle.
 
 An inactive cut leaves its particle stationary with gap at least two.
-At each active event write two letters
+At each active event at cut i write three letters
 
-    (p, motion, resume),      (q, motion, resume)
+    p,      (q, resume),      (motion, p=i-1, q=i+1, resume)
 
 in separate words at this cut. Here p and q are the nearest active
 cuts strictly to the left and right on the current tick. Use 0 and n
@@ -51,10 +52,11 @@ is an input to the verifier.
 To find the prefix lengths, use M events at cut 1. In increasing
 order of cuts h, route one count to each destination q<n per
 consumed right letter. When a cut is reached its count is final.
-Take just these prefixes and require agreement of the two words
-on their motion and resume fields. Reject invalid neighbors and
-check the specified first tick. Use all preceding and following
-letters below on the same cut's clock.
+Take just these prefixes and compare the adjacency bits to their
+projections from the two neighbor words. Require agreement of the
+two resume fields. Reject invalid neighbors and check the specified
+first tick. Use all preceding and following letters below on the
+same cut's clock.
 
 ## Reconstructing the active ticks
 
@@ -164,11 +166,17 @@ and the motion at h must be U. This opens a downward excursion of
 particle j from its previous site, with particle j+1 fixed. Cut h
 can now use only U or D on its active ticks. Its position must remain
 strictly below the initial site until it returns there by D on the
-resuming tick of j. Check this by tracking the depth on the right
+resuming tick of j. Check this by tracking the depth on the third
 word at h whenever q>j. An unfinished excursion can still be open
 at M. The depth is at most n. Inactive ticks of h do not change it.
 This accounts for all far gaps, including the exact gap two in the
 table. It also checks the rule that J needs a right blocker.
+
+The motion comparisons at adjacent h and j use only the third
+words. The test for a downward excursion there needs only the right
+adjacency bit. At nonadjacent pairs, the first two words suffice for
+all the routing tests. In particular no check needs the joint list
+of p and the motion.
 
 Induction from the packed input now verifies every motion. Sum
 the displacements on each active word for the final positions.
@@ -193,7 +201,7 @@ for each word where available. Inspect one tick literally. If it
 would be a return to the root, stop. Otherwise when all required
 letters are offered correctly, append the proposals to the known
 words and binary search the longest certified duration. Use the
-shorter offer at cut one as the time cap. The verifier always starts
+shortest offer at cut one as the time cap. The verifier always starts
 at the root and excludes every return. A certified duration has
 every shorter prefix certified, by the verifier theorem and the
 uniqueness of the actual histories.
@@ -214,6 +222,46 @@ position, so the bit is one precisely at position n-1. Odd periods
 use bit zero. This obtains the [physical count](counting-results.md)
 without summing lengths of any omitted waits. At n=1 the answer is
 one pulse.
+
+## Why rank decompositions suffice
+
+A [time and rank decomposition](rank-merge.md#a-converse-for-decompositions-in-time-and-rank)
+of size S gives concatenation grammars of size poly(n,S) for these
+words. The separation of the predecessor word from the motion is
+useful here.
+
+At each node describe the words for the internal cuts, using a null
+neighbor when none exists in that direction. Treat a null neighbor
+as nonadjacent. Also describe the **last active cut** at every tick,
+writing null when none is active. Single sweeps are explicit. A
+concatenation in time joins the respective words, and a restriction in
+time takes a substring of each. Only existence of these grammars
+matters, so one can take the correct slice indices from the history
+itself. The resume bit uses the input gap of each active tick.
+
+Consider a simultaneous split across a free cut c. The first active
+cut j on the right, if any, is the same at every tick. Indeed c is
+inactive throughout, so c+1 cannot change activity. If it is inactive
+the same holds at c+2, and so forth.
+
+* On the left replace a null successor by j when present.
+* On the right the entire p word at j is the left child's last-active
+  word, including its nulls. Every other predecessor is unchanged.
+* The third words are unchanged since no new neighbor across c can be
+  adjacent. The last-active word of the parent is that of the right
+  child if j exists and that of the left child otherwise.
+
+Thus a changing predecessor on the right need never be combined
+letter by letter with a changing right motion. At the top restore
+sentinels 0 and n, setting adjacency at the two ends. For sharing,
+keep versions for all possible rank offsets and constant replacements
+of null successors. These renamings compose within a polynomial
+number of possibilities. Balanced grammar joins and substring
+operations cost polynomially many new rules since log p=O(n).
+This proves the claim. A grammar of size g has at most g k distinct
+length-k substrings by charging each first occurrence to a leaf or
+the lowest join it straddles. The [merge bound](rank-merge.md)
+therefore gives Y <= poly(n,J).
 
 Run `python -m unittest mass_kernel_events_test` to compare with
 ordinary sweeps, change individual letters and check a prefix of

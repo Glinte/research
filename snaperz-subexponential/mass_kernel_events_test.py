@@ -1,9 +1,10 @@
 import random
 from collections import defaultdict
+from dataclasses import replace
 from unittest import TestCase
 
 from local_history_words import Words
-from mass_kernel_events import D, J, LEFT, RIGHT, U, EventCheck, EventHistories, events
+from mass_kernel_events import D, GATE, J, LEFT, RIGHT, U, EventCheck, EventHistories, events
 from rank_cover import step
 from snaperz import reference_count
 
@@ -57,21 +58,21 @@ class EventTests(TestCase):
             data = initial.copy()
             for k in keys:
                 s = streams[k].copy()
-                s[offset] = s[offset]._replace(**fields)
+                s[offset] = fields["neighbor"] if k[1] == LEFT else replace(s[offset], **fields)
                 data[k] = w.build(s)
             self.assertIsNone(check.prefix(n, data, len(rows)-1, exclude_return=False))
 
         for i in range(1, n):
-            both = ((i, LEFT), (i, RIGHT))
-            for offset, event in enumerate(streams[i, LEFT]):
+            both = ((i, RIGHT), (i, GATE))
+            for offset, event in enumerate(streams[i, GATE]):
                 mutate(both, offset, resume=not event.resume)
                 for motion in (D, U, J):
                     if motion != event.motion:
-                        mutate(both, offset, motion=motion)
-            for k, choices in zip(both, (range(1, i), range(i+1, n+1))):
+                        mutate(((i, GATE),), offset, motion=motion)
+            for k, choices in (((i, LEFT), range(1, i)), ((i, RIGHT), range(i+1, n+1))):
                 for offset, event in enumerate(streams[k]):
                     for j in choices:
-                        if j != event.neighbor:
+                        if j != (event if k[1] == LEFT else event.neighbor):
                             mutate((k,), offset, neighbor=j)
 
     def test_compressed(self):

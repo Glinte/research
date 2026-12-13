@@ -1,5 +1,6 @@
 """Verify active rank gates without listing or timing their skipped ticks."""
 
+from dataclasses import dataclass
 from functools import cache
 from typing import NamedTuple
 
@@ -11,29 +12,54 @@ from rank_history import D, F, J, U, sweep
 
 LEFT = 0
 RIGHT = 1
+GATE = 2
+TRACKS = (LEFT, RIGHT, GATE)
 
 
-class Event(NamedTuple):
+@dataclass(frozen=True)
+class Link:
     neighbor: int
+    resume: bool
+
+
+@dataclass(frozen=True)
+class Gate:
     motion: int
+    left: bool
+    right: bool
     resume: bool
 
 
 def events(row):
-    """Two separate letters per active cut. Cuts zero and n are sentinels."""
+    """Three separate letters per active cut. Cuts zero and n are sentinels."""
     after, visits = sweep(row)
     active = [0]+[i for (i, _), v in visits.items() if v.move != F]+[len(row)]
     output = {}
     for left, i, right in zip(active, active[1:], active[2:]):
         move = visits[i, row[i]].move
         resume = row[i]-row[i-1] > 1
-        output[i, LEFT] = Event(left, move, resume)
-        output[i, RIGHT] = Event(right, move, resume)
+        output[i, LEFT] = left
+        output[i, RIGHT] = Link(right, resume)
+        output[i, GATE] = Gate(move, left == i-1, right == i+1, resume)
     return after, output
 
 
-def common(e):
-    return e.motion, e.resume
+def local_left(e):
+    return e.left
+
+
+def local_right(e):
+    return e.right, e.resume
+
+
+@cache
+def adjacent_left(i):
+    return lambda p: p == i-1
+
+
+@cache
+def adjacent_right(i):
+    return lambda q: (q.neighbor == i+1, q.resume)
 
 
 def invalid_gap(e, following):
@@ -43,20 +69,11 @@ def invalid_gap(e, following):
 
 
 @cache
-def invalid_incoming(i):
-    def test(prev, e):
-        p, motion, resume = e
-        if not int(i > 1) <= p < i or motion not in (U, D, J):
-            return 1
-        if p < prev.neighbor-1:
-            return 1
-        if i == 1 or p < i-1:
-            if resume or (motion == U) != (prev.motion == D):
-                return 1
-        elif resume:
-            if motion != U:
-                return 1
-        elif prev.motion == D and motion == U:
+def invalid_predecessor(i):
+    minimum = 0 if i == 1 else 1
+
+    def test(prev, p):
+        if not minimum <= p < i or p < prev-1:
             return 1
         return None
 
@@ -64,29 +81,55 @@ def invalid_incoming(i):
 
 
 @cache
-def send(h, j):
-    def project(prev, e):
-        if e.neighbor != j:
-            return None
-        if j == h+1:
-            return e.motion, prev.neighbor > j
-        return F, prev.neighbor == h+1
+def invalid_successor(i, n):
+    def test(prev, q):
+        if not i < q.neighbor <= n:
+            return 1
+        if min(q.neighbor, prev.neighbor) > i+1 and q.neighbor != prev.neighbor:
+            return 1
+        return None
 
-    return project
+    return test
 
 
 @cache
-def receive(h, j):
-    def project(prev, e):
-        if e.neighbor != h:
-            return None
-        if j == h+1:
-            if e.resume or prev.motion == D:
-                return D, e.resume
-            return (U if e.motion == U else J), False
-        return F, prev.neighbor == h+1
+def invalid_gate(i):
+    def test(prev, e):
+        if e.motion not in (U, D, J):
+            return 1
+        if i == 1 or not e.left:
+            if e.resume or (e.motion == U) != (prev.motion == D):
+                return 1
+        elif e.resume:
+            if e.motion != U:
+                return 1
+        elif prev.motion == D and e.motion == U:
+            return 1
+        return None
 
-    return project
+    return test
+
+
+def send_near(prev, e):
+    return (e.motion, not prev.right) if e.right else None
+
+
+def receive_near(prev, e):
+    if not e.left:
+        return None
+    if e.resume or prev.motion == D:
+        return D, e.resume
+    return (U if e.motion == U else J), False
+
+
+@cache
+def send_far(h, j):
+    return lambda prev, q: prev.neighbor == h+1 if q.neighbor == j else None
+
+
+@cache
+def receive_far(h):
+    return lambda prev, p: prev == h+1 if p == h else None
 
 
 @cache
@@ -96,7 +139,7 @@ def gap_out(j):
 
 @cache
 def gap_in(h):
-    return lambda e, following: following.neighbor == h-1 if e.neighbor == h else None
+    return lambda p, following: following == h-1 if p == h else None
 
 
 @cache
@@ -139,18 +182,17 @@ class EventCheck:
             a, b = self.w.children[x]
             state = self.outgoing(n, h, a, state)
             return None if state is None else self.outgoing(n, h, b, state)
-        q, motion, _ = self.w.value[x]
-        prev, depth = state
-        if not h < q <= n or (h == n-1 and motion == J):
+        e = self.w.value[x]
+        if h == n-1 and e.motion == J:
             return None
-        if q == h+1:
-            if depth and (depth != 1 or motion != D):
+        if e.right:
+            if state and (state != 1 or e.motion != D):
                 return None
-            return q, 0
-        if motion == J or (depth and q != prev):
+            return 0
+        if e.motion == J:
             return None
-        depth -= motion
-        return (q, depth) if 0 < depth <= n else None
+        state -= e.motion
+        return state if 0 < state <= n else None
 
     def _displacement(self, x):
         """Total and minimum displacement over nonempty prefixes."""
@@ -173,7 +215,7 @@ class EventCheck:
             length = counts[i]
             if not 0 < length <= ticks:
                 return None
-            for side in (LEFT, RIGHT):
+            for side in TRACKS:
                 x = offers.get((i, side), 0)
                 if w.size[x] < length:
                     return None
@@ -193,24 +235,27 @@ class EventCheck:
         before, after = {}, {}
         active = True
         for i in range(1, n):
-            a, b = data[i, LEFT], data[i, RIGHT]
+            a, b, gate = (data[i, k] for k in TRACKS)
             motion = D if i == n-1 else J
-            if (w.at(a, 0) != Event(i-1, motion, False)
-                    or w.at(b, 0) != Event(i+1, motion, False)
-                    or not w.equal(image(a, common), image(b, common))):
+            if (w.at(a, 0) != i-1 or w.at(b, 0) != Link(i+1, False)
+                    or w.at(gate, 0) != Gate(motion, True, True, False)
+                    or not w.equal(image(a, adjacent_left(i)), image(gate, local_left))
+                    or not w.equal(image(b, adjacent_right(i)), image(gate, local_right))):
                 return None
-            tail = w.letter(Event(-1, F, not active))
-            for side, other in ((LEFT, i-1), (RIGHT, i+1)):
+            heads = i-1, Link(i+1, False), Gate(J, True, True, False)
+            tails = -1, Link(-1, not active), Gate(F, False, False, not active)
+            for side in TRACKS:
                 word = data[i, side]
-                head = w.letter(Event(other, J, False))
-                before[i, side] = w.join(head, word)
-                after[i, side] = w.join(word, tail)
-            if (image(before[i, LEFT], invalid_incoming(i), True)
-                    or image(after[i, LEFT], invalid_gap, True)
-                    or self.outgoing(n, i, b, (i+1, 0)) is None):
+                before[i, side] = w.join(w.letter(heads[side]), word)
+                after[i, side] = w.join(word, w.letter(tails[side]))
+            if (image(before[i, LEFT], invalid_predecessor(i), True)
+                    or image(before[i, RIGHT], invalid_successor(i, n), True)
+                    or image(before[i, GATE], invalid_gate(i), True)
+                    or image(after[i, GATE], invalid_gap, True)
+                    or self.outgoing(n, i, gate, 0) is None):
                 return None
             active = w.at(b, w.size[b]-1).neighbor == i+1
-            end, low = self.displacement(a)
+            end, low = self.displacement(gate)
             if exclude_return and i == n-1 and low <= 0:
                 return None
             row.append(end)
@@ -221,8 +266,12 @@ class EventCheck:
             if not w.equal(x, y):
                 return None
             for j in range(h+1, n):
-                x = image(before[h, RIGHT], send(h, j), True)
-                y = image(before[j, LEFT], receive(h, j), True)
+                if j == h+1:
+                    x = image(before[h, GATE], send_near, True)
+                    y = image(before[j, GATE], receive_near, True)
+                else:
+                    x = image(before[h, RIGHT], send_far(h, j), True)
+                    y = image(before[j, LEFT], receive_far(h), True)
                 if not w.equal(x, y):
                     return None
                 x = image(after[h, RIGHT], gap_out(j), True)
@@ -253,7 +302,7 @@ class EventHistories:
 
         # Cut one sees every sweep. Other offers can last for more ticks
         # than their lengths, or be empty during an entire proposed copy.
-        upper = min(trials[1, side].length for side in (LEFT, RIGHT))
+        upper = min(trials[1, side].length for side in TRACKS)
         lengths = {key: w.size[h.data] for key, h in table.items()}
         done = lengths[1, LEFT]
         used = dict.fromkeys(letters, 1)
@@ -313,6 +362,6 @@ class EventHistories:
         if period % 2 == 0:
             data = {key: h.data for key, h in self.histories.items()}
             half = self.verify.read(n, data, period//2)
-            last, _ = self.verify.displacement(half[n-1, LEFT])
+            last, _ = self.verify.displacement(half[n-1, GATE])
             epsilon = int(last == n-1)
         return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
