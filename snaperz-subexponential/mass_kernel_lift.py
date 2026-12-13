@@ -1,4 +1,4 @@
-"""Interior lifts of reduced even wall orbits, with an elapsed-time budget."""
+"""Interior lifts of reduced wall orbits, with an elapsed-time budget."""
 
 from bisect import bisect_right
 from dataclasses import dataclass
@@ -8,16 +8,23 @@ from wall_even import Even
 
 def present(table, m, x):
     """Check a name from its prefixes without entering a larger mass."""
+    unit = getattr(table, "unit", 1)
+    if m < unit:
+        return False
     for k, v in enumerate(x):
-        if not 0 <= v < table.label(x[:k]).length(m):
+        row = table.label(x[:k])
+        if unit == 2 and row.cost >= m:
             return False
-    return m >= 1
+        if not 0 <= v < row.length(m):
+            return False
+    return True
 
 
 def reserve(table, x):
     """A(x), the amount of room required above the initial low digit."""
     q, c, span = table.label(x)
-    return 1+len(x)+sum(x)+sum(q)-c+span
+    unit = getattr(table, "unit", 1)
+    return unit*(1+len(x))+sum(x)+sum(q)-c+span
 
 
 @dataclass(frozen=True)
@@ -39,7 +46,7 @@ class Segment:
 
 
 def transition(table, m, x, induced=False):
-    """One QW or QJ step. All durations use half units."""
+    """One QW or QJ step. Use the units of the supplied table."""
     y, d = (table.inside if induced else table.outside)(m, x)
     label = table.label(y)
     positive = label.length(m)
@@ -54,7 +61,8 @@ class Interior:
 
     def __init__(self, m, x, *, induced=False, table=None):
         self.table = table or Even()
-        if not present(self.table, m, x) or induced and not self.table.label(x).length(m):
+        old = induced and getattr(self.table, "unit", 1) == 1
+        if not present(self.table, m, x) or old and not self.table.label(x).length(m):
             raise ValueError("the reduced name must belong to the indicated domain")
         self.m = m
         self.induced = induced
@@ -78,7 +86,7 @@ class Interior:
         return self.lap.loops(copies).then(self.arcs[i])
 
     def lift(self, prefix, digit, *, reverse=False):
-        """Return half mass, source and the longest certified interior segment.
+        """Return mass in table units, source and the longest certified interior segment.
 
         In forward order the map is QW (or QJ). In reverse order it is
         WQ (or JQ), with positive durations charged at the output.
@@ -99,4 +107,4 @@ class Interior:
         start = prefix+(digit,)+x
         result = prefix+(v,)+end
         return (self.m+p.cost-1, start,
-                Segment(result, part.steps, part.ticks, part.positive, part.debit))
+                Segment(result, part.steps, part.ticks, part.positive))

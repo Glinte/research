@@ -1,18 +1,19 @@
-"""Count even packed laps with maximal lifted intervals in every wall search."""
+"""Count packed laps with maximal lifted intervals in every wall search."""
 
 from dataclasses import dataclass
 from functools import cache
 
 from mass_kernel_lift import Segment, present, reserve, transition
-from wall_even import Even, Label
+from mass_kernel_units import Units
+from wall_even import Label
 from wall_stacks import Count
 
 
-class Reduced(Even):
-    """Powers of QJ, clipped on first reaching a cost below the half mass."""
+class Reduced(Units):
+    """Powers of QJ or QW, clipped upon first reaching a lower cost."""
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, unit=1):
+        super().__init__(unit)
         self.power = cache(self._power)
 
     def _power(self, m, x, level):
@@ -52,16 +53,18 @@ class Work:
     steps_lifted: int = 0
 
 
-class LiftedEven(Even):
+class LiftedEven(Units):
     """Use a separate reduced table at half masses up to cap."""
+
+    unit = 1
 
     def __init__(self, cap):
         if type(cap) is not int or cap < 0:
-            raise ValueError("nonnegative half-mass cap required")
+            raise ValueError("nonnegative mass cap required")
         self.cap = cap
-        self.labels = {(): Label((), 1, 0)}
+        self.labels = {(): Label((), self.unit, 0)}
         self.inside = cache(self._request)
-        self.reduced = Reduced()
+        self.reduced = Reduced(self.unit)
         self.work = Work()
 
     def label(self, x):
@@ -81,7 +84,8 @@ class LiftedEven(Even):
     def lifts(self, m, x):
         """All admissible low digits of the fresh name x, in prefix order."""
         e = self.reduced
-        for k in range(max(0, len(x)-2*self.cap+2), len(x)):
+        limit = (3-self.unit)*(self.cap-1)
+        for k in range(max(0, len(x)-limit), len(x)):
             w, y = x[k], x[:k]
             label = self.label(y)
             if w >= label.span:
@@ -92,7 +96,7 @@ class LiftedEven(Even):
             tail = x[k+1:]
             if not present(e, j, tail) or w+reserve(e, tail) >= label.span:
                 continue
-            assert e.label(tail).cost == j and e.label(tail).span
+            assert e.label(tail).cost == j and (self.unit == 2 or e.label(tail).span)
             yield k, j
 
     def jump(self, m, x):
@@ -120,13 +124,13 @@ class LiftedEven(Even):
             self.work.direct += 1
             y, d = self.inside(m, x)
             if x == y:
-                return name, 1+2*elapsed+d
+                return name, self.unit+2*elapsed+d
             elapsed += d
             x, c, span = self.label(y)
             if c < m:
-                return y+(0,), 1+elapsed
+                return y+(0,), self.unit+elapsed
             if y == x:
-                return name, 1+2*elapsed+span
+                return name, self.unit+2*elapsed+span
             elapsed += span
             part = self.jump(m, x)
             if part is not None:
@@ -134,7 +138,7 @@ class LiftedEven(Even):
                 elapsed += part.ticks
                 last = self.label(x)
                 if last.cost < m:
-                    return last.mate+(0,), 1+elapsed-last.length(m)
+                    return last.mate+(0,), self.unit+elapsed-last.length(m)
 
     def count(self, n):
         if type(n) is not int or n < 2 or n % 2:
@@ -142,23 +146,43 @@ class LiftedEven(Even):
         if n == 2:
             return Count(2, 1, 1)
         m = n//2
-        origin = x = (0,)*(n-3)
-        visits = ticks = 0
+        return self._lap(m, n-3)
+
+    def _lap(self, m, size):
+        origin = x = (0,)*size
+        positive = ticks = steps = 0
         while True:
             # At the origin a positive-time step cannot have zero debit.
             self.work.outer += 1
             self.work.direct += 1
             one = transition(self, m, x, induced=True)
             x = one.end
-            visits += one.positive
+            positive += one.positive
+            steps += 1
             ticks += one.ticks
             if x == origin:
                 break
             part = self.jump(m, x)
             if part is not None:
                 x = part.end
-                visits += part.positive
+                positive += part.positive
+                steps += part.steps
                 ticks += part.ticks
                 if x == origin:
                     break
-        return Count(2*ticks, visits, visits)
+        if self.unit == 1:
+            return Count(2*ticks, positive, positive)
+        return Count(ticks, positive+steps, steps)
+
+
+class LiftedWall(LiftedEven):
+    """Use ordinary wall units, including odd widths, up to reduced mass cap."""
+
+    unit = 2
+
+    def count(self, n):
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
+        if n == 1:
+            return Count(1, 1, 0)
+        return self._lap(n, n-2)
