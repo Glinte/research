@@ -54,6 +54,11 @@
 - Tests · [`test_wall_window.py`](../../test_wall_window.py)
 - Data · [`wall-window.jsonl`](../../results/wall-window.jsonl)
 
+## [Exact cost parameter from pairs of marked pulls](../../mass-kernel-blocks.md)
+
+- Code · [`mass_kernel_blocks.py`](../../mass_kernel_blocks.py)
+- Tests · [`mass_kernel_blocks_test.py`](../../mass_kernel_blocks_test.py)
+
 ## [An even counter with maximal intervals at low digits](../../mass-kernel-counter.md)
 
 - Code · [`mass_kernel_counter.py`](../../mass_kernel_counter.py)

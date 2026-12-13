@@ -19,6 +19,11 @@
 
 ## [An exponential lap with short individual site histories](../../local-history-products.md)
 
+## [Counting from separately copied small remainders](../../local-history-residues.md)
+
+- Code · [`residue_history.py`](../../residue_history.py)
+- Tests · [`test_residue_history.py`](../../test_residue_history.py)
+
 ## [Short site histories with superpolynomially many rank joins](../../local-history-seams.md)
 
 - Code · [`local_history_seams.py`](../../local_history_seams.py)
