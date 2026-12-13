@@ -24,10 +24,13 @@ this to polynomial M on interacting examples at every sufficiently
 large width. Both counters work directly from these rows without
 using the construction parameters.
 
-At the packed start M equals the period. Sections 4 and 5 show that
-the first 18 sites, when present, and at least a logarithmic prefix
-have the full period. The compressed version still gives
-the [site criterion](local-history.md) there.
+At the packed start M equals the period. Sections 4 and 5 prove that
+the site periods form a divisibility chain and that at least a
+logarithmic prefix has the full period. [Aligning two erasing
+prefixes](carry-return-alignment.md) gives the full period at
+the first 28 sites when present, and at every site for n through 52.
+The compressed version still gives the [site criterion](local-history.md)
+there.
 
 ## 1. No increase in period from the right support
 

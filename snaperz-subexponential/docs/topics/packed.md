@@ -156,6 +156,11 @@
 - Audit · [`canonical69_shared_wait_audit.py`](../../canonical69_shared_wait_audit.py)
 - Data · [`canonical69-shared-wait.json`](../../results/canonical69-shared-wait.json)
 
+## [Aligning two candidate suffix repetitions](../../carry-return-alignment.md)
+
+- Code · [`carry_return_alignment.cpp`](../../carry_return_alignment.cpp), [`carry_return_alignment.py`](../../carry_return_alignment.py)
+- Tests · [`carry_return_alignment_test.py`](../../carry_return_alignment_test.py)
+
 ## [One possible midpoint per deletion gap](../../carry-return-centers.md)
 
 - Code · [`carry_return_centers.py`](../../carry_return_centers.py)

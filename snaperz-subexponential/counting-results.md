@@ -63,8 +63,9 @@ needs fewer than four times the largest individual period in literal
 sweeps. It solves a family of [interacting examples](local-history-spectrum.md)
 in polynomial time even though the joint period and the rank count J
 are both exponential. On the packed lap the site periods form a
-divisibility chain. Every site i with i<=17 or 4^i<=n has the full
-period, numbering from zero.
+divisibility chain. The [prefix alignment bound](carry-return-alignment.md)
+gives the full period at the first 28 sites when present, at every
+site for n through 52, and throughout a growing logarithmic prefix.
 
 ## Counting distinct subrows at marked pulls
 
