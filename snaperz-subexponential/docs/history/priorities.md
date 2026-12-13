@@ -1,4 +1,8 @@
-# Research priorities: counting and mathematical detours
+# Earlier research priorities
+
+> Historical record. For current conclusions and open problems, see
+> [the counting results](../../counting-results.md). Run examples from
+> [the project directory](../../README.md).
 
 **Current objective: the complete exact pulse count in exp(o(n)) time.**
 The user's active goal also permits a proof of impossibility for a broad
@@ -33,9 +37,9 @@ needs a growing canonical family, exact clocks and parity, and a bound
 on the construction and composition costs as width grows.
 
 **Wave detour, with an identification correction:** the
-[height-four certificate](height-four-wave-cycle.md) rederives an existing
+[height-four certificate](../../height-four-wave-cycle.md) rederives an existing
 two-packet cycle through eight uniform repeated-block identities. The
-[one-sweep bridge](wave-packet-identification.md) proves it is precisely
+[one-sweep bridge](../../wave-packet-identification.md) proves it is precisely
 A^-1 PacketState(3k,1,(1,0)); the period and return closure were already
 known. Do not count this as a new cycle family. For every k>=2, width
 N=3k+2, the source height word (322)^(k-1)32110 has primitive period
@@ -63,7 +67,7 @@ objective remains unachieved.
 
 **Completed test of an external orbit algorithm:** the exact sweep
 transducer suggested the bounded-automatic-action framework of Bartholdi's
-2026 preprint. The [orbit-relation theorem](orbit-relation-nonrational.md)
+2026 preprint. The [orbit-relation theorem](../../orbit-relation-nonrational.md)
 rules out a direct uniform application through finite-state coordinates.
 Two existing silent waves make orbit membership exactly a coprimality
 test. An explicit arithmetic witness defeats every common eventual
@@ -79,7 +83,7 @@ The inverse-ramp proposal examined along the way was already the universal
 word/transposed-stream construction in cap-cancellation, not a new map.
 
 **Completed positive tree detour:** the
-[one-guard comb theorem](last-guard-combs.md) describes 2^(n-3) distinct
+[one-guard comb theorem](../../last-guard-combs.md) describes 2^(n-3) distinct
 cycles of primitive period 2n-1 at every width n>=3. An arbitrary comb
 traversal proves their exact terminal histories and gives polynomial-time
 membership, phase and arbitrary-time queries for their union. This is
@@ -91,7 +95,7 @@ and 1,001-bit-time queries through width 1,000. Retain the uniform result;
 do not expand the Q cycle catalogue without a new canonical bridge.
 
 **Completed detour after that reassessment:** the
-[guard-band representation](guard-band-map.md) converts the existing
+[guard-band representation](../../guard-band-map.md) converts the existing
 guarded-whirling factorization into an exact weighted-boundary problem.
 Its new all-width leaf-slide theorem proves that ordinary rotation and
 only the final guard already connect all Catalan states. Explicitly
@@ -112,7 +116,7 @@ and a uniform proof that it lies on the canonical orbit. This is a
 positive reachability target, and the proof can be worthwhile even before
 its visit time is known. A concrete existing example, rather than a new
 discovery, is equation (9) of the
-[unimodal-kernel theorem](unimodal-return-kernels.md#6-the-complete-all-width-kernel-classification):
+[unimodal-kernel theorem](../../unimodal-return-kernels.md#6-the-complete-all-width-kernel-classification):
 for n=16h+1, h>=2, the orbit reaches
 
     (2,0,2,0,2,1,1,0)
@@ -149,7 +153,7 @@ research step unless the user changes this preference.
 
 ## Current bridge: simple critical-ring inputs contain canonical counting
 
-The [critical canonical embedding](critical-canonical-embedding.md)
+The [critical canonical embedding](../../critical-canonical-embedding.md)
 reuses the existing surplus-one buffers of periods four and eleven,
 with their coprime period and parity decoder. The new realization is
 in critical rings, with sources
@@ -178,7 +182,7 @@ After n-1 steps the inner block is R_n, with full-ring height at least n:
 the persistent-height-two theorem does not apply to an initial bound.
 
 Five new tests and all 32 related tests pass. The
-[audit](results/critical-canonical-embedding.json) checks 103755
+[audit](../../results/critical-canonical-embedding.json) checks 103755
 whole-domain identities through inner width nine, fifty complete
 critical-ring laps through canonical width 25, and exact contraction
 ramps on ring widths 100009 and 100010. All nine source hashes verify.
@@ -204,7 +208,7 @@ entropy. Do not expand the same catalogues without a new mechanism.
 
 ## Previous result: an exact critical-ring class with a sharp height threshold
 
-The [height-two theorem](height-two-rings.md) classifies all critical
+The [height-two theorem](../../height-two-rings.md) classifies all critical
 ring trajectories whose normalized parking height stays at most two.
 Their eventual primitive periods are exactly 1, 3 and 10. Nonconstant
 cycles are reached within five steps; the all-one fixed point within
@@ -228,7 +232,7 @@ as well. Its known exact powers still work, so this is not a hardness
 claim for height three.
 
 Six dedicated tests and all 43 related tests pass. The
-[audit](results/height-two-rings.json) compares 159570 initial height
+[audit](../../results/height-two-rings.json) compares 159570 initial height
 words through width twelve with independent inverse gates, checks
 14352 wave phases, and makes a 3322-bit-time query on a 100065-cell
 word. It charges 312219 reference sweeps / 13629759 gates separately
@@ -249,7 +253,7 @@ base case, not a reduction from arbitrary canonical states.
 
 ## Previous detour: subcritical zero entropy and mixing transport
 
-The [bulk entropy theorem](bulk-entropy.md) establishes two statements
+The [bulk entropy theorem](../../bulk-entropy.md) establishes two statements
 about the infinite-line inverse rule I:
 
 - Every jointly space/time stationary, spatially ergodic finite-mean law
@@ -277,7 +281,7 @@ expected period is infinite. Spatial ergodicity is needed if the only
 density assumption is an unconditional mean bound.
 
 Five dedicated tests and all 36 related tests pass. The
-[audit](results/bulk-entropy.json) checks 4266 independent inverse sweeps,
+[audit](../../results/bulk-entropy.json) checks 4266 independent inverse sweeps,
 6141 exact cylinder certificates, 843 density parameters and six affine
 local cones. All six source hashes verify.
 
@@ -287,7 +291,7 @@ either question. Their powers are exact translations, so positive entropy
 does not imply a counting lower bound. This is a proved mathematical
 detour, with no canonical pulse-count improvement yet.
 
-A separate [singleton-prefix theorem](wave-prefix-color.md) rules out
+A separate [singleton-prefix theorem](../../wave-prefix-color.md) rules out
 prepending one singleton to any phase of a cap-four wave as a route to
 the canonical orbit: eta is one throughout, while the canonical root
 has eta zero. The proof covers unsupported arrival phases as well.
@@ -295,7 +299,7 @@ Longer prefixes and other canonical bridges remain outside its scope.
 
 ## Previous detour: the bulk adding machine is universal
 
-The [universal odometer theorem](universal-odometer.md) resolves the
+The [universal odometer theorem](../../universal-odometer.md) resolves the
 prime-power question left in the bulk power result. The existing
 two-packet family has period 6k-9, hence exact period 3^a at
 k=(3^a+9)/6 for every a>=3. The existing cap-four waves supply the
@@ -321,7 +325,7 @@ it does not reduce a canonical return clock. Retain the compact witnesses
 as exact modular-clock examples, rather than treating the bulk result
 as a canonical counting algorithm.
 
-The [independent audit](results/universal-odometer.json) checks 265 complete
+The [independent audit](../../results/universal-odometer.json) checks 265 complete
 ordinary cycles, including every modulus through 256 and exact periods
 3^3 through 3^7. Its 73080 reference sweeps / 5045978 gates are charged
 separately from construction. Compact controls reach a 4585-bit modulus
@@ -336,7 +340,7 @@ chronological claims; consult their linked notes for the current status.
 
 ## Previous result: a complete branch-changing exchange base case
 
-The [four-cell exchange theorem](four-cell-exchange.md) gives exact
+The [four-cell exchange theorem](../../four-cell-exchange.md) gives exact
 membership, primitive periods, long powers, input-head sums, terminal-one
 observations and inversion of the exchange clock at binary mass and time.
 Its constructor needs at most nine E evaluations, or 81 local gates.
@@ -361,7 +365,7 @@ actually reach the proved base domain or generalize its arithmetic rule.
 Five dedicated tests pass, including exhaustive small mass shells and
 1001-bit coordinate controls.
 
-The [all-width exchange chamber](exchange-chamber.md) makes E a rotation
+The [all-width exchange chamber](../../exchange-chamber.md) makes E a rotation
 after subtracting (N-1,N-2,...,N-2,0). Its threshold is N^2-3N+3; its
 periods divide N and its period-d exchange clock is
 (d/N)(M+2N-3). It has a direct exact necklace census and shows that the
@@ -381,7 +385,7 @@ tests pass and all nine audit source hashes verify.
 
 ## Previous result: the contact/particle reflection bridge
 
-The [suffix-extension experiment](double-one-return.md) is also resolved
+The [suffix-extension experiment](../../double-one-return.md) is also resolved
 at its intended scope. Appending one cell changes the five-cell macro
 clock on valid Catalan states: (1,1,2,1,0,1) returns in 16 sweeps rather
 than 11, and (1,1,2,1,1,0) in 12 rather than 17. The broader (1,1,y)
@@ -392,7 +396,7 @@ terminal-count correction. Retain the exact adapter and the new bounded
 inverse-exchange implementation; do not relabel this as a new counting
 reduction. Eight dedicated tests verify its scope, including binary mass.
 
-The [reflection bridge](reflection-bridge.md) proves
+The [reflection bridge](../../reflection-bridge.md) proves
 D_n=A_n^(n-1)K_n on the entire Catalan domain. The proof combines the
 positive suffix triangle's idle-separator lemma with the prime-contact
 recursion and the particle forest identity. It does not assume that
@@ -427,7 +431,7 @@ their two reversors as independent symmetries.
 
 ## Constructive result: a polynomial binary-mass six-cell counter
 
-The [complete interval compiler](six-cell-interval-counter.md) is now
+The [complete interval compiler](../../six-cell-interval-counter.md) is now
 implemented and connected to the affine interval-orbit algorithm. Its
 bounded symbolic return program constructs every endpoint isometry,
 clock and terminal-count weight, and checks whole-interval source/image
@@ -450,7 +454,7 @@ mass is not a canonical subexponential bound and does not complete the goal.
 
 ## Fixed-width checkpoint: weighted subtraction passages with modular coordinates
 
-The [nine-cell controller](nine-prefix-four-controller.md) has 63 exact
+The [nine-cell controller](../../nine-prefix-four-controller.md) has 63 exact
 unbounded modes. Thirty-five lifted routes have zero drift, sixteen move
 along one coordinate pair and twelve move along two pairs simultaneously.
 Every lifted lap has at most twenty H returns. Taking the minimum of the
@@ -460,7 +464,7 @@ The audit checks 5103 ordinary passages and all binary modes. This alone
 does not accelerate canonical counting: canonical suffix mass is below
 the chosen core threshold.
 
-The substantive new ingredient is the [exact subtraction passage](nine-prefix-four-subtraction.md).
+The substantive new ingredient is the [exact subtraction passage](../../nine-prefix-four-subtraction.md).
 For X(u,v,b)=(4u+2,b,4v+1,6,13), u,v>=9,b>=35, its positive first core
 return ends in the section with last coordinates (2,14). Put
 
@@ -480,7 +484,7 @@ specified source and target charts, not global Snaperz invariants or a
 whole-orbit conjugacy. The audit has 432 ordinary first-return controls,
 7600 algebraic triple controls and five enormous binary cases.
 
-The [102-core-return branch](nine-prefix-four-source-return.md) is now
+The [102-core-return branch](../../nine-prefix-four-source-return.md) is now
 certified on an unbounded source domain, with update
 
     (u,v,b) -> (u,v-u-2,b+4u+8).
@@ -507,7 +511,7 @@ existing first-core queries already had polynomial binary-mass cost.
 
 ## Previous constructive step: complete eight-cell prefix periods
 
-The [all-width H adapter](prefix-four-return.md) is proved and implemented.
+The [all-width H adapter](../../prefix-four-return.md) is proved and implemented.
 On positive suffixes its map is G=E P^7 A^5, conjugate through E to the
 existing F_(7,5). The clock difference and exact terminal-one difference
 are endpoint corrections. This identifies the growing-width problem
@@ -515,10 +519,10 @@ precisely; it does not give a new way to iterate the retained family.
 The audit checks 2001 nonempty first returns, 1286 phase transports,
 canonical counts through width twenty and binary masses at width 41.
 
-The [eight-cell interval counter](eight-prefix-four-interval.md) now
+The [eight-cell interval counter](../../eight-prefix-four-interval.md) now
 completely counts H(a,b,c,d), for all nonnegative suffixes, in polynomial
 bit cost in binary mass M. Periods are O(M^3). The next step left by the
-earlier [controller theorem](eight-prefix-four-controller.md) is finished.
+earlier [controller theorem](../../eight-prefix-four-controller.md) is finished.
 
 The same 43 controller rules are certified with their three free source
 coordinates at least sixteen, shrinking the core to two coordinates
@@ -557,7 +561,7 @@ The growing-width canonical subexponential objective remains open.
 
 ## Constructive continuation: a complete four-one-prefix family
 
-The [four-one-prefix counter](seven-prefix-four.md) completely solves
+The [four-one-prefix counter](../../seven-prefix-four.md) completely solves
 the ordinary periods and observations from H(a,c,d)=(1,1,1,1,a,c,d) for
 arbitrary nonnegative parameters, with polynomial bit cost in binary
 mass. The proof uses an exact smaller induced system and a closed interior.
@@ -590,7 +594,7 @@ exponential canonical-period theorem follows from the fixed-width result.
 
 ## Constructive continuation: four more exact corner passages
 
-The [four new passages](seven-boundary-corner-transfers.md) are proved
+The [four new passages](../../seven-boundary-corner-transfers.md) are proved
 and integrated with three_lower=0, extra_transfers=True. Seven unbounded
 certificate cases check 41 final boxes and 192 pre-states. The passages
 sum four-, six- and nine-unit shifts with exact clocks and terminal
@@ -629,7 +633,7 @@ growing-width goal remain open.
 
 ## Constructive continuation: using the transfer at every C>=0
 
-The [three-unit extension](seven-boundary-three-extension.md) is now
+The [three-unit extension](../../seven-boundary-three-extension.md) is now
 integrated into the primitive, symbolic, numerical and corner engines.
 Use three_lower=0 in the corner counter; the old value twelve remains
 the default for comparison. The exact identity, first-return avoidance
@@ -651,7 +655,7 @@ growing-width objective remain open.
 
 ## Constructive continuation: closing certified corner excursions
 
-The [corner-continuation counter](seven-boundary-corners.md) now closes
+The [corner-continuation counter](../../seven-boundary-corners.md) now closes
 the previously stopped Q(5001,3,4992) orbit. Its primitive period is
 425027303144, with 212377550 terminal-one visits, 339662100 head-one
 returns and 13958 Q/Sigma visits. A complete corner-phase cycle needs
@@ -702,7 +706,7 @@ The exact verifier invocation is in the corner-continuation document.
 
 ## Constructive continuation: lowering the stopping threshold to eighteen
 
-The [threshold extension](seven-boundary-threshold.md) proves the same
+The [threshold extension](../../seven-boundary-threshold.md) proves the same
 period-or-first-corner algorithm whenever b>=1 and at least two Q
 parameters are >=18. All 64 bulk polynomial identities remain unchanged.
 The full prefix guards now have maximum 33. Complete face coverage uses
@@ -735,7 +739,7 @@ canonical goal remain unresolved.
 
 ## Constructive continuation: exact periods or first-corner passages
 
-The [weighted interval component counter](seven-boundary-interval.md) is
+The [weighted interval component counter](../../seven-boundary-interval.md) is
 now implemented. For every Q(b,a,c) with b>=1 and at least two parameters
 >=64, it computes the primitive period when the Q orbit avoids corners,
 or the exact first visit to a corner with two parameters below 64. Both
@@ -769,7 +773,7 @@ subexponential construction remain open.
 
 ## Constructive continuation: native weighted interval returns through the bulk
 
-The [first-Sigma interval compiler](seven-boundary-section.md) now combines
+The [first-Sigma interval compiler](../../seven-boundary-section.md) now combines
 the complete face rules with bulk exits. Fixed-mass charts use one
 coordinate modulo 120, supporting native moduli and all bulk drift
 divisors. All intermediate guards are affine restrictions; maximal drift
@@ -791,7 +795,7 @@ growing-width subexponential bound remain open.
 
 ## Constructive continuation: all three two-large-parameter faces
 
-The [complete face theorem](seven-boundary-faces.md) proves the positive
+The [complete face theorem](../../seven-boundary-faces.md) proves the positive
 first Q return whenever b>=1 and at least two of b,a,c are >=64. Three
 large parameters use the existing bulk table. Exactly two large parameters
 use 956 rules on 576 residue boxes, with 69684 symbolic pre-states.
@@ -800,7 +804,7 @@ use modulus four. All clocks have degree at most three. Five tests and
 956 ordinary first-return replays pass, with 956 additional binary controls
 and eighteen verified source hashes.
 
-The [extended thin transfer](seven-boundary-thin-transfer.md) lowers its
+The [extended thin transfer](../../seven-boundary-thin-transfer.md) lowers its
 middle guard from A>=8 to A>=2. Four new tests, 84 ordinary passages and
 all nineteen related tests pass; dependent audits have been refreshed.
 It resolves Q(12,0,c), but extending first-Q coverage to all one-large
@@ -816,7 +820,7 @@ closed.
 
 ## Constructive continuation: complete large-parameter boundary passages
 
-The [bulk passage theorem](seven-boundary-bulk.md) covers every
+The [bulk passage theorem](../../seven-boundary-bulk.md) covers every
 Q(b,a,c)=(1,1,b,1,a,c,1) with b,a,c>=64. Its 64 modulo-four first-return
 rules are proved on complete unbounded boxes: 4387 symbolic pre-states,
 at most 150 operations and six wide drifts per rule. Endpoint maps
@@ -848,7 +852,7 @@ does not supply a growing-width canonical bound.
 
 ## Constructive continuation: nested returns close the full a=3 source domain
 
-The [outer-transfer theorem and modulo-twelve compiler](seven-boundary-outer-return.md)
+The [outer-transfer theorem and modulo-twelve compiler](../../seven-boundary-outer-return.md)
 prove complete positive first Q returns from (1,1,b,1,3,c,1), b>=18,
 c>=19. There are 153 rules on 144 residue quadrants. The complete
 unbounded calculation has 25217 pre-states, maximum depth 1805 and at
@@ -868,7 +872,7 @@ not terminate them uniformly. The sixteen-return three-unit transfer is
 also now integrated. Sparse exact polynomials replace the old quadratic
 bivariate-only clock representation in the general proof constructor.
 
-Eight tests and a [306-return audit](results/seven-boundary-a3-rules.json)
+Eight tests and a [306-return audit](../../results/seven-boundary-a3-rules.json)
 pass. The ordinary audit exercises all 153 rules using 1871625 sweeps /
 11229750 gates. Binary numerical-jump controls reach 1004-bit parameters
 and 3010-bit elapsed time. All seventeen source hashes verify.
@@ -881,7 +885,7 @@ missing, as does any growing-width subexponential construction bound.
 
 ## Constructive continuation: uniform returns for three boundary resets
 
-The [unbounded reset compiler](seven-boundary-reset-rules.md) now covers
+The [unbounded reset compiler](../../seven-boundary-reset-rules.md) now covers
 every source (1,1,b,1,a,c,1) with b>=18, a=4,5,6, c>=19. Splitting
 b,c modulo four produces 49 complete native first-return rules, with
 affine endpoints and at most quadratic clock weights. The exact symbolic
@@ -899,7 +903,7 @@ small b; the old parameter q need not survive.
 All 49 rules are exercised by 768 independent ordinary first-return
 replays (838944 sweeps / 5033664 gates). Binary controls compare their
 polynomial weights with a separate numeric execution of proved drifts.
-The [saved audit](results/seven-boundary-reset-rules.json) records eleven
+The [saved audit](../../results/seven-boundary-reset-rules.json) records eleven
 source hashes; all twelve reset/boundary tests pass.
 
 This does not close the four remaining original channel residues: for
@@ -909,7 +913,7 @@ The next sources are the small-c target faces, small-b targets such as
 compiled source rules are a positive counting primitive, not yet an
 invariant interval graph or a complete seven-cell counter.
 
-The next uncovered paths have a [proved sixteen-return transfer](seven-boundary-three-transfer.md):
+The next uncovered paths have a [proved sixteen-return transfer](../../seven-boundary-three-transfer.md):
 (1,1,u,2,2,A,C) -> (1,1,u+3,2,2,A-3,C) for u>=7,A>=10,C>=12,
 with clock 2M+21 and fifteen terminal visits. It avoids Q throughout.
 One division sums all repetitions until A lies in {7,8,9}. Its unbounded
@@ -920,7 +924,7 @@ the new outer transfer needed for complete a=3 coverage.
 
 ## Constructive continuation: complete seven-cell cycles on one channel residue
 
-The [boundary-cycle theorem](seven-boundary-cycles.md) now closes the
+The [boundary-cycle theorem](../../seven-boundary-cycles.md) now closes the
 channel family Y=(1,2,0,2,4q,A,4) for every q>=5 and A>=20 divisible
 by five. With M=4q+A+9, its primitive period is
 (A/5+1)[q(M+12)+5] and terminal-one count q(A+5)+1. This is a full
@@ -937,7 +941,7 @@ the primitive ordinary period and disjointness of the two cycles.
 Eight unbounded certificates prove a transferable four-unit drift,
 the three reset/decrement bridges and W's first Q entrance. Seven tests
 include 207 positive boundary returns, 180 W entrances and 96 complete
-ordinary-cycle replays. The [independent audit](results/seven-boundary-cycles.json)
+ordinary-cycle replays. The [independent audit](../../results/seven-boundary-cycles.json)
 checks the complete boundary visit sets (560 states) and 32 first
 channel-to-boundary root times, using 292120 ordinary sweeps / 1752720
 gates. All thirteen source hashes verify, and all nineteen related tests
@@ -950,7 +954,7 @@ outgoing target families still need closure.
 
 ## Constructive continuation: polynomial weights and native channel compilation
 
-The [polynomial interval-orbit extension](polynomial-interval-orbits.md)
+The [polynomial interval-orbit extension](../../polynomial-interval-orbits.md)
 is proved and implemented. Power sums fold dense integer polynomials
 without increasing degree; shared residue cuts preserve the m+4s bound.
 Coefficient lengths and arithmetic work remain polynomial even when
@@ -959,7 +963,7 @@ shares the same pairing schedule and passes its regression tests.
 
 The original seven-cell channel compiles into five residue charts, five
 reflected pairings and at most ten quadratic-weight pieces. The
-[continuation theorem](seven-channel-followup.md) now covers every one
+[continuation theorem](../../seven-channel-followup.md) now covers every one
 of its endpoints Z=(1,1,B,4q,3,4,e), q>=5, B>=12, 2<=e<=6. One or two
 consecutive first S returns reach W=(1,1,B,4,3,4q,e), with total clock
 (q-1)(M+12) and terminal count 5(q-1). Four unbounded symbolic identities
@@ -975,7 +979,7 @@ from W and closes one residue class. Degree is no longer the missing
 primitive; the remaining work is return coverage and construction bounds
 as width grows.
 
-The [polynomial audit](results/polynomial-interval-orbits.json) also
+The [polynomial audit](../../results/polynomial-interval-orbits.json) also
 checks complete native six-cell return-gap moments. Independent ordinary
 replay gives (sum gaps, sum squares, sum cubes, terminal count, returns)
 =(3657,81269,2201613,315,299). A 1001-bit product family supplies an
@@ -985,7 +989,7 @@ record the audited implementation.
 
 ## Constructive continuation: a nested seven-cell channel
 
-The [seven-cell passage theorem](seven-cell-nested-channel.md) removes
+The [seven-cell passage theorem](../../seven-cell-nested-channel.md) removes
 two unbounded levels of repetition in one exact first-entrance calculation.
 For X(q,A,C)=(1,1,2,3,4q,A,C), q>=5, A>=14, C>=7, put
 j=floor((A-14)/5) and M=4q+A+C+7. The first entrance to head one with
@@ -1026,7 +1030,7 @@ silently treating these clocks as affine.
 
 ## Constructive continuation: affine interval-orbit sums
 
-The [affine-weight extension](affine-interval-orbits.md) is now proved and
+The [affine-weight extension](../../affine-interval-orbits.md) is now proved and
 implemented. Periodic weight transfers use arithmetic-progression sums;
 shared endpoint residues keep the live piece count within m+4s after s
 transfers. Coefficient bit lengths remain polynomial. The unchanged AHT
@@ -1043,7 +1047,7 @@ follows yet.
 
 ## Constructive continuation: one-parameter six-cell return section
 
-The [six-cell section](six-cell-arithmetic-section.md) replaces a growing
+The [six-cell section](../../six-cell-arithmetic-section.md) replaces a growing
 cycle catalogue with an exact induced map. After head-one normalization,
 let S contain tails with at least three coordinates <=5. A 741-box proof
 shows that every tail either belongs to one of two smaller systems,
@@ -1064,7 +1068,7 @@ clock and observation weights. The pointwise return and universal proof
 are implemented; the whole interval compiler and affine-weight orbit
 counter are not yet implemented or claimed as a fast complete solver.
 
-The [audit](results/six-cell-arithmetic-section.json) checks every period
+The [audit](../../results/six-cell-arithmetic-section.json) checks every period
 and terminal count on 53116 complete cycles (1947792 states, masses
 0..30), plus all 232841 nontrivial head-one first passages. Reference
 work is 1947792 sweeps and 9738960 gates. Large controls cover all 741
@@ -1082,7 +1086,7 @@ is still necessary for the canonical objective.
 
 ## Constructive detour: complete five-cell arithmetic dynamics
 
-The [five-cell classification](five-cell-dynamics.md) now closes the
+The [five-cell classification](../../five-cell-dynamics.md) now closes the
 whole arbitrary-mass domain. Its head-one map is E_4(id x A_3) at
 positive first tail coordinate, with an ordinary three-cell boundary.
 The other unbounded section cycles are an independent two-cycle/pair
@@ -1104,7 +1108,7 @@ claims. Another 77 controls reach 1004-bit mass and 5001-bit time; their
 independent local replay uses 9933 sweeps and 39732 gates. Constructors
 use at most six section returns. All 21 related tests and nine source
 hashes pass; full construction/query work is separately recorded in
-[the saved audit](results/five-cell-dynamics.json).
+[the saved audit](../../results/five-cell-dynamics.json).
 
 This is a positive classification beyond the former isolated family,
 and a useful solved base for induced maps. It does not remove the width
@@ -1114,7 +1118,7 @@ finite-width success. The canonical subexponential objective remains open.
 
 ## Previous result: closed boundary returns and quadratic clock inversion
 
-The [complete four-cell classification](four-cell-dynamics.md) handles
+The [complete four-cell classification](../../four-cell-dynamics.md) handles
 every nonnegative word of width at most four at binary mass and time.
 After leading zeroes and the head-one normalization, all section cycles
 have at most four states except one directly encoded two-cell cycle.
@@ -1126,7 +1130,7 @@ orbit. The full period census gives, for M>=4,
     K_4(M)=3 floor(M/2)+5
             +(binom(M-3,2)+2[3 divides M-5])/3.
 
-The [five-cell continuation](quadratic-five-cell.md) goes beyond that
+The [five-cell continuation](../../quadratic-five-cell.md) goes beyond that
 bounded section list. For P(a,b)=(1,1,a,1,b), a>=2,b>=0, the first
 return has the following exact endpoint and physical clock:
 
@@ -1176,7 +1180,7 @@ cases and tests for such a reduction.
 
 ## Previous result: a solved rotation chamber and full-shell cycle asymptotics
 
-The [rotation-chamber theorem](rotation-chamber.md) supplies a new exact
+The [rotation-chamber theorem](../../rotation-chamber.md) supplies a new exact
 power and membership regime, with no supplied component cycles. At width
 N=r+1, the head-one section (1,z) has first return clock z_0+1. On
 
@@ -1228,7 +1232,7 @@ the acceptance criterion for any proposed extension.
 
 ## Previous result: binary-mass retiming and exact mass-shell reflection counts
 
-The [creation-based retiming algorithm](binary-mass-retiming.md) removes
+The [creation-based retiming algorithm](../../binary-mass-retiming.md) removes
 the mass-proportional cost of the particle diagonal. The proved identity
 D(a,z)=J^a(0,Dz), combined with saturation after at most N-1 injections,
 gives a right-to-left constructor with exactly
@@ -1243,7 +1247,7 @@ diagonal reference. At width 69 total gate work drops from 34042570 to
 32800022, with unchanged family-step count and exact output. This is a
 measured evaluation saving, not an asymptotic canonical counting bound.
 
-The [mass-shell fixed-point theorem](mass-shell-reflections.md) extends
+The [mass-shell fixed-point theorem](../../mass-shell-reflections.md) extends
 the fixed-state constructors beyond Catalan/parked domains. For width N
 and mass M, a positive-head D-fixed state of head a reduces to an
 AD-fixed residual of width N-2 and mass M-2a+1. When a>N-1, subtract
@@ -1287,7 +1291,7 @@ rediscover them as substitutes for that missing interaction rule.
 
 ## Previous result: exact endpoint pairing on independent products
 
-The [product reflection theorem](reflection-products.md) gives a closed
+The [product reflection theorem](../../reflection-products.md) gives a closed
 endpoint-and-clock construction for certified independent blocks. If
 block i has period p_i, width m_i, and local D-phase c_i, its product
 phase evolves by u_i->u_i+1 and reflection acts by
@@ -1331,7 +1335,7 @@ case for future interaction rules. Mathematical detours remain welcome.
 
 ## New aggregate invariant: binary-width family cycle and clock parities
 
-The [family parity theorem](family-cycle-parity.md) extends the previously
+The [family parity theorem](../../family-cycle-parity.md) extends the previously
 proved ordinary sweep sign, rather than rediscovering it as a new result.
 For n>=2, write alpha,beta,gamma for the power-of-two indicators of
 n,n+1,n+2. Then the complete F_(d,q) cycle count satisfies
@@ -1360,7 +1364,7 @@ tests pass, and both saved audits' source hashes verify.
 
 ## Previous result: polynomial reflection coordinates and their interval obstruction
 
-The [full reflection-pair construction](reflection-order.md) now extends
+The [full reflection-pair construction](../../reflection-order.md) now extends
 the endpoint recursion to every Catalan state. Write
 X_(a,b)(z)=(a,J^(b-1)(0,z)), where a is the head and b the initial
 positive-run length. Then D swaps a,b and acts by AD on z. Its interior
@@ -1409,7 +1413,7 @@ continuing to tune coordinate orders or enlarge finite screens.
 
 ## Previous structure: recursive reflection endpoints and an exact cycle census
 
-The [fixed-point recursion](reflection-fixed-points.md) completes the
+The [fixed-point recursion](../../reflection-fixed-points.md) completes the
 endpoint-construction part of the previous proposal, but does not select
 the canonical endpoint or compute its clock. D exchanges head mass and
 initial positive-run length. On positive-head words L and J=A L commute,
@@ -1471,7 +1475,7 @@ clock, remains unresolved; the endpoint recursion alone does not supply it.
 
 ## Previous transformation: family reversal and exact half-lap counting
 
-The [family reversal theorem](family-reversal.md) supplies a parameter-
+The [family reversal theorem](../../family-reversal.md) supplies a parameter-
 dependent involution for the entire induced family. On a nonnegative
 word of width N and mass M, retiming reads rank m at inverse time m-1,
 using M-1 sweeps rather than N-1. Crossing times prove this is still an
@@ -1526,7 +1530,7 @@ identity; it does not convert the hard positive q=435 instance to it.
 
 ## Completed bulk detour: exact powers with a proved average-work bound
 
-The [bulk power theorem](bulk-power.md) supplies a positive algorithmic
+The [bulk power theorem](../../bulk-power.md) supplies a positive algorithmic
 consequence of the stationary renewal forest. Generate a typical cell's
 pointed component, then stop at the requested time T or at its first
 source return. A discovered lap is aggregated arithmetically, with only
@@ -1554,7 +1558,7 @@ groups with moduli L_k, the lcm of all cycle periods through width k.
 The L_k are unbounded, so the infinite state is almost surely aperiodic
 despite periodicity in every finite window. The group is independent of
 q in (0,1/2); its identification with all profinite integers is now
-proved by the [universal odometer theorem](universal-odometer.md).
+proved by the [universal odometer theorem](../../universal-odometer.md).
 
 Six dedicated tests pass; the combined suite has sixteen tests. The audit
 checks 121256 queries on all 17577 small pointed sources, 36 exact partial
@@ -1572,7 +1576,7 @@ the random bulk algorithm as a positive control, not a replacement goal.
 
 ## Previous transformation: crossing-time duality and particle reflection
 
-The [crossing theorem](crossing-duality.md) makes the monotone-clock
+The [crossing theorem](../../crossing-duality.md) makes the monotone-clock
 interpretation exact. For x_t=I^t x and prefix masses S_i, put
 Q_i(t)=t+1-S_i(x_t). Each Q_i only holds, increments, or jumps to its
 left neighbour. Its first-passage times T_i(k) have differences forming
@@ -1616,7 +1620,7 @@ the passage-time representation alone has now been fully accounted for.
 
 ## Completed detour: the canonical ramp forces exponential convex survivors
 
-The [ramp simplex theorem](canonical-ramp-simplex.md) gives an unconditional
+The [ramp simplex theorem](../../canonical-ramp-simplex.md) gives an unconditional
 2^floor(n/3) survivor bound for every convex region containing the canonical
 orbit. Its vertices are actual I^j R_n states for j<=floor(n/3), constructed
 in O(n^2) gates. They have triangular support with diagonal n-j. Backward
@@ -1651,7 +1655,7 @@ membership exclusions. Neither supplies the missing elapsed clock.
 
 ## Previous connection: an abelian parking potential with exact boundary drive
 
-The [parking-current theorem](ring-parking.md) is valid on every ring
+The [parking-current theorem](../../ring-parking.md) is valid on every ring
 mass shell M<=N. Park particles by retaining one per site and sending
 surplus clockwise. The stable output P and legal firing vector u are
 computed by one minimum-cut scan and one queue pass. The Snaperz ring
@@ -1697,7 +1701,7 @@ This is a counterexample to that formula only.
 
 ## Previous detour: exact labelled transport and orbit membership
 
-The [rigid-zero theorem](ring-transport.md) characterizes the entire
+The [rigid-zero theorem](../../ring-transport.md) characterizes the entire
 ring sector whose zero set translates left one cell per step. Zeros
 must have cyclic gaps at least three, and every positive site must
 have adjusted label x_i+[x_(i-1)=0]>=2. Failure has an exact witness
@@ -1730,7 +1734,7 @@ labels; merely cataloguing more transport examples cannot fill that gap.
 
 ## Previous reduction: spatial period and all-one basin powers
 
-The [spatial-period theorem](ring-spatial-basin.md) proves that primitive
+The [spatial-period theorem](../../ring-spatial-basin.md) proves that primitive
 spatial period can only stay unchanged or halve under one ring step,
 at every mass. The proof uses closed carrier cycles, whose lengths are
 one or two. Its odd part is invariant for arbitrary trajectories. Thus
@@ -1784,7 +1788,7 @@ endpoint, clock and visit parity preserved at a lower total cost.
 
 ## Previous construction: ring predecessors and binary-height exceptions
 
-The [ring theorem](ring-predecessors.md) puts the inverse flux rule on
+The [ring theorem](../../ring-predecessors.md) puts the inverse flux rule on
 periodic boundaries. Below density one it is a permutation of cyclic
 Catalan forests with invariant separators. With exactly one missing
 unit it is N disjoint copies of I_(N-1), preserving both the canonical
@@ -1843,7 +1847,7 @@ an exact embedding and tests, not that transformation.
 
 ## Previous detour: a stationary renewal forest below density one
 
-The [bulk renewal theorem](bulk-renewal.md) extends the existing permanent
+The [bulk renewal theorem](../../bulk-renewal.md) extends the existing permanent
 separator construction to unconditioned, translation-invariant geometric
 input. For q<1/2, descending records of the two-sided occupancy-minus-one
 walk give finite autonomous Catalan blocks. Every fixed finite window is
@@ -1876,7 +1880,7 @@ orbit membership or the long deficit-one clocks.
 
 ## Previous detour: classifying stationary product laws in the bulk
 
-The [infinite-line theorem](bulk-stationary-law.md) classifies every
+The [infinite-line theorem](../../bulk-stationary-law.md) classifies every
 invariant i.i.d. occupancy law. Positive zero probability forces a
 geometric law, already from one-cell marginal stationarity; positive-only
 configurations are pointwise fixed. Local fixed-mass bijections prove
@@ -1895,7 +1899,7 @@ one. Canonical counting and its long deficit-one waits remain unresolved.
 
 For any Catalan prefix u and m>=0,L>=3, set q=m+L and append
 D=(q-1,0^m,1,0^(L-2)). With B(u)=I(u||1) and
-delta=(terminal(u)+m) mod 2, the [defect-timer theorem](inverse-defect-timers.md)
+delta=(terminal(u)+m) mod 2, the [defect-timer theorem](../../inverse-defect-timers.md)
 gives I^(m+1)(u||D)=(I B^m(u)+delta e_last)||(L-delta,0^(L-1)).
 The empty-prefix/unit-vector convention is explicit. There is no earlier
 terminal visit. If delta=0, the first event is exactly q and its endpoint
@@ -1930,7 +1934,7 @@ progress. Retain the arbitrary-prefix endpoint identity as a proved tool.
 
 ## Previous construction: uniform labels after all minimum cases are removed
 
-The [exception sampler](exceptional-return-sampling.md) samples exactly
+The [exception sampler](../../exceptional-return-sampling.md) samples exactly
 uniformly from H_n, the targets whose inverse clock exceeds the proved
 minimum for their maximal trailing-one run. Every such target has at
 least three trailing ones. Proposing uniformly from that stratum and
@@ -1969,7 +1973,7 @@ or an aggregate computation with its construction cost bounded.
 
 ## Previous construction: exact random section labels in linear expected work
 
-The [section sampler](section-return-sampling.md) uses the cycle lemma
+The [section sampler](../../section-return-sampling.md) uses the cycle lemma
 to sample a uniform C_(n-1) prefix and append one. Its source is uniform
 on S_n. Summing positive return gaps over every section-meeting cycle
 gives K_n, the number of states on those cycles. Thus E[tau]=K_n/C_(n-1)
@@ -2014,7 +2018,7 @@ or an aggregate counter with its full construction cost bounded.
 
 ## Previous detour: a natural boundary for terminal correlations
 
-The [correlation theorem](terminal-correlation-boundary.md) proves that
+The [correlation theorem](../../terminal-correlation-boundary.md) proves that
 F_z(s)=sum_t E_z[B_0 B_t]s^t has the unit circle as a natural boundary
 for every 0<z<=1/4. Each finite cycle contributes nonnegative squared
 Fourier coefficients. Canonical root ramps force unbounded terminal
@@ -2055,7 +2059,7 @@ remains active, and that constructive issue remains the main target.
 
 ## Previous closed family: all three-periodic windows and unique extremizers
 
-The [three-periodic window theorem](terminal-three-windows.md) closes
+The [three-periodic window theorem](../../terminal-three-windows.md) closes
 the single-frontier lead at every horizon. For beta_c(t)=1-[t+c=0 mod 3]
 and k observations, put h=[k=c+1 mod 3]. The unique inverse-cone suffix
 has deficit h. Its polynomial is Q=z^k if h=0, or z^(k-1)(1-z) if h=1.
@@ -2106,7 +2110,7 @@ construction costs included. The global counting goal remains unmet.
 
 ## Previous theorem: Catalan Boltzmann terminal law and an incremental compiler
 
-The [Boltzmann-law theorem](terminal-boltzmann-law.md) proves the
+The [Boltzmann-law theorem](../../terminal-boltzmann-law.md) proves the
 polynomial cancellation at every horizon: after adding the silent empty
 state, N_w(z)=C(z)Q_w(z). The critical suffix walk is the limit of a
 positive-drift geometric walk conditioned to survive. Its last exits
@@ -2160,7 +2164,7 @@ ordinary canonical temporal jump remain open.
 
 ## Previous detour: finite inverse cones, Catalan counts, and a random walk
 
-The [terminal-window theorem](terminal-window-counts.md) counts every
+The [terminal-window theorem](../../terminal-window-counts.md) counts every
 fixed k-bit terminal word at all widths. An inverse sweep propagates
 information right by at most one cell, so the observation depends on
 the last k initial cells. Exactly C_(k+1) ballot suffixes cover every
@@ -2215,7 +2219,7 @@ catalogue remains open, as does any transfer to canonical counting.
 
 ## Previous construction: output-aware layers with full ordinary readout
 
-The [layer compiler](unary-layer-compiler.md) closes the emitted-word
+The [layer compiler](../../unary-layer-compiler.md) closes the emitted-word
 interface for repeated binary inputs. At each temporal layer it feeds
 the previous prefix and loop as shared binary grammars, discovers a
 cycle on at most four local states, and constructs the next prefix and
@@ -2260,7 +2264,7 @@ reason. The global canonical counting goal remains active and unmet.
 
 ## Previous structure: dyadic spatial periods and resolved first residuals
 
-The [cascade theorem](unary-dyadic-periods.md) proves that every repeated
+The [cascade theorem](../../unary-dyadic-periods.md) proves that every repeated
 binary input induces a unary configuration walk with period 2^k,
 0<=k<=t, at cascade depth t, from any initial configuration. Its
 preperiod is at most (3(t-k)+1)2^k-1; the number of distinct
@@ -2278,7 +2282,7 @@ summary can determine these repeated-input boundary responses without
 expanding the entire spatial loop or replaying every temporal layer.
 Do not claim a speedup from the 63 labels alone.
 
-The [residual continuation](terminal-three-residual.md) computes
+The [residual continuation](../../terminal-three-residual.md) computes
 H(X)=237197, H(Y)=2555, and first terminal time 227259 for X. X is
 noncanonical at width 36, whose canonical period is only 37586. Its
 32-cell balanced prefix has a foreign period-409369 cycle and first
@@ -2302,7 +2306,7 @@ active and unmet.
 
 ## Previous transformation: half-width erasure and a boundary prefix
 
-The [witness erasure theorem](terminal-three-erasure.md) proves
+The [witness erasure theorem](../../terminal-three-erasure.md) proves
 A_n^n(x_n)=(120)^floor(n/3)||1^(n mod 3) and an explicit half-width
 periodic endpoint for G^n(x_n). A finite payload projection triangle
 reduces the first n erasure steps to a two-coordinate walk. This is a
@@ -2335,7 +2339,7 @@ canonical counting goal remains active and unmet.
 
 ## Previous theorem: sharp finite terminal barrier and two compatible erodible lifts
 
-The [terminal-three theorem](terminal-three-barrier.md) is uniform over
+The [terminal-three theorem](../../terminal-three-barrier.md) is uniform over
 all widths and periods. A width-n trajectory cannot match a nonconstant
 three-periodic terminal pattern for n+2 observations. The forced contact
 derivative propagates a rotating nonconstant triple to the left boundary,
@@ -2369,7 +2373,7 @@ The active exact counting goal remains unmet.
 
 ## Previous detour: genuine modular contact relations on erodible cycles
 
-The [contact-torsion classification](period21-contact-torsion.md) supplies
+The [contact-torsion classification](../../period21-contact-torsion.md) supplies
 new modular relations, not only rational rank deficiency. At width 17,
 an erodible 21-cycle has integer contact index two and satisfies
 C_2+C_6+C_9+C_16=1 modulo two at every phase. Across all widths, exactly
@@ -2398,7 +2402,7 @@ goal remains active and unmet.
 
 ## Previous detour: complete period-21 normal form and synchronizing prefixes
 
-The [all-width classification](period21-normal-form.md) closes the existing
+The [all-width classification](../../period21-normal-form.md) closes the existing
 period-21 branch. Its complete 48,560-frontier graph has only 156 successful
 vertices, with a single unit 21-edge loop. Every nontrivial erodible state
 fixed by A^21 lies on one of 66 bounded exceptional cycles or has a unique
@@ -2430,7 +2434,7 @@ pumping remains excluded; the original goal remains active and unmet.
 
 ## Previous construction: full completion queries on supplied particle pumps
 
-The [particle-pump compiler](particle-pump-completion.md) closes the full
+The [particle-pump compiler](../../particle-pump-completion.md) closes the full
 completion interface on any certified word B W^k C, including a fixed
 right context. It computes the ordinary
 endpoint A^H(x)x, elapsed erasure clock H(x), and post-sweep terminal visits
@@ -2468,8 +2472,8 @@ verified boundary description. The original goal remains active and unmet.
 
 ## Previous result: ordinary erodible cycles can have unbounded width at period 21
 
-The [particle transfer](particle-contact-transfer.md) completes the previously
-capped period-21 problem. An explicit [family U V^k](period21-erodible-family.md)
+The [particle transfer](../../particle-contact-transfer.md) completes the previously
+capped period-21 problem. An explicit [family U V^k](../../period21-erodible-family.md)
 is erodible at width 14+21k and has ordinary primitive period exactly 21.
 Its finite certificate closes a 21-particle boundary loop with zero temporal
 phase shift. Thus both the general integer-contact conjecture and the weaker
@@ -2507,7 +2511,7 @@ their formerly open contact conjecture is superseded by this result.
 
 ## Previous detour: erodible snapshots can hide a silent projected cycle
 
-The [contact-lift result](contact-lift-obstruction.md) tests the proposed
+The [contact-lift result](../../contact-lift-obstruction.md) tests the proposed
 induction on the full/stopped mass projection. It fails even with strong
 snapshot promises. The five-step A,P,A,A,A loop on six cells consists
 entirely of ordinary erodible states, visits every prefix contact, and
@@ -2560,7 +2564,7 @@ goal. The original subexponential objective remains active and unachieved.
 
 ## Previous construction: coupled observers close; pause guard-policy tuning
 
-The [coupled reach construction](coupled-reach-profiles.md) carries the
+The [coupled reach construction](../../coupled-reach-profiles.md) carries the
 first-reaching observation through the existing floor, periodic-prefix
 and deferred-reset shortcuts. Unlike additive terminal counts, this
 existential observation needs no unique rightmost-tree owner. Collect
@@ -2614,7 +2618,7 @@ remains active and unachieved.
 
 ## Preceding construction: exact first-contact guards, but no counter speedup
 
-The [reach-profile construction](reach-guard-profiles.md) supplies the
+The [reach-profile construction](../../reach-guard-profiles.md) supplies the
 previously missing finite zero-buffer guard. For a width-n ordinary
 power, store the first time its rightmost occupied cell reaches each
 position. A compact envelope keeps the starting reach and only newly
@@ -2677,7 +2681,7 @@ enough. It extends the original completion/split engine and does not yet
 carry reach envelopes through the later floor, periodic-prefix and
 coupled-reset shortcuts. Thus the complete comparison does not isolate
 guard overhead from the loss of those accelerations. The subsequent
-[coupled observation](coupled-reach-profiles.md) above now closes that gap,
+[coupled observation](../../coupled-reach-profiles.md) above now closes that gap,
 including intervals when the entire right forest is empty. Its minimum
 ledger avoids tracking a unique rightmost tree, and the complete fair
 comparison still rejects the tested guard policy as a counter speedup.
@@ -2690,7 +2694,7 @@ original counting goal remains active and unachieved.
 
 ## Current performance baseline: full forest profiles under shared budgets
 
-The [complete-counter integration](coupled-profile-counter.md) closes the
+The [complete-counter integration](../../coupled-profile-counter.md) closes the
 endpoint-only gap on whole native positive-color shields. When the joint
 floor leaves a full-width leading factor, the whole word is terminal-zero
 and its only proper initial balanced prefixes have width one or two.
@@ -2739,7 +2743,7 @@ proved. Mathematical detours remain welcome when this search stalls.
 
 ## Completed detour: odd-cycle selections have unbounded contact torsion
 
-The [odd-cycle wave theorem](odd-cycle-wave-contacts.md) gives occupancy-
+The [odd-cycle wave theorem](../../odd-cycle-wave-contacts.md) gives occupancy-
 four silent products with contact torsion exactly (Z/2)^k for any k.
 Attach pairwise coprime axes a_i=2 modulo 3 to each odd graph cycle.
 For each edge use waves of period a_i a_j, retaining the phase for every
@@ -2792,7 +2796,7 @@ Its internal stopping cost is now the explicit unresolved part.
 
 ## Previous detour: wave contacts are consistent signed marginals
 
-The [wave-contact theorem](wave-contact-marginals.md) proves an all-width
+The [wave-contact theorem](../../wave-contact-marginals.md) proves an all-width
 positive closure result beyond coprime synchronization. For every chosen
 wave width w>=5, concatenate one copy at each of its p=3w-8 phases. Any
 collection of these complete groups has a saturated integer contact
@@ -2847,7 +2851,7 @@ parity retained. The original counting goal is active and unachieved.
 
 ## Previous counting result: defer forest powers until their next contact
 
-The [deferred forest construction](deferred-reset-coupling.md) batches
+The [deferred forest construction](../../deferred-reset-coupling.md) batches
 child computations across successive coupled returns. At global time t,
 each component stores (y,s), representing A^(t-s)y. A graft materializes
 only the first two trees; a pull materializes only the first. Other trees
@@ -2898,7 +2902,7 @@ as the user permits. The original counting goal remains unachieved.
 
 ## Previous result: coupled reset returns close on a Catalan forest
 
-The [reset-coupling construction](reset-coupling.md) provides the next
+The [reset-coupling construction](../../reset-coupling.md) provides the next
 exact transformation for actual hard powers. At a chosen cut, internally
 sweep the prefix. Terminal zero emits nothing, terminal at least two
 emits one unit, and terminal one requests the actual suffix head. Before
@@ -2963,7 +2967,7 @@ refinements. The original objective remains active and unachieved.
 
 ## Previous result: independent cuts leave linear native cores
 
-The [autonomous-cut theorem](autonomous-cut-obstruction.md) identifies
+The [autonomous-cut theorem](../../autonomous-cut-obstruction.md) identifies
 the exact limit of persistent contiguous factorization. A cut can be
 removed while preserving every intermediate ordinary power exactly when
 its signed mass flux is zero on every sweep. The union of active cut
@@ -3017,7 +3021,7 @@ is unachieved and remains active.
 
 ## Previous result: compile silent surplus prefixes on actual hard powers
 
-The [paid prefix compiler](periodic-prefix-profiles.md) follows the
+The [paid prefix compiler](../../periodic-prefix-profiles.md) follows the
 contact detour with an exact endpoint transformation. A k-cell prefix
 q of mass k+s is simulated until it leaks, reaches the explicit period
 cap, or returns with terminal zero at every phase. A certified silent
@@ -3063,7 +3067,7 @@ subexponential counting objective is still open.
 
 ## Completed detour: synchronized native products create integer torsion
 
-The [phase-product theorem](phase-contact-torsion.md) gives a structural
+The [phase-product theorem](../../phase-contact-torsion.md) gives a structural
 limitation on transferring integer contact properties through independent
 blocks. A native silent block of period 2q with only the first proper
 contact has rows e_w+[head=1]e_1. Concatenating its q even phase shifts
@@ -3100,7 +3104,7 @@ costly canonical computations. The subexponential objective stays open.
 
 ## Previous result: a new six-cell invariant, with no total-work improvement
 
-The [six-cell theorem](six-cell-floor.md) resolves the previous proposed
+The [six-cell theorem](../../six-cell-floor.md) resolves the previous proposed
 prefix-reachability test. A fixed graph of 114 normalized prefixes and
 171 edges, reconstructed independently with 1,405 scalar boundary
 updates, gives a new conserved bit rho in the native even sectors.
@@ -3139,7 +3143,7 @@ do not equate it with progress on the canonical complexity bound.
 
 ## Previous result: both native colors construct independent endpoint factors
 
-The [joint-color floor](color-floor-profiles.md) proves the sharp all-time
+The [joint-color floor](../../color-floor-profiles.md) proves the sharp all-time
 bound H_3>=kappa=2 chi+eta in the even sectors. The proof is a direct
 parity-and-color case analysis, independently checked by 197 finite
 prefix categories. For kappa>0, the first rightward occurrences of
@@ -3190,7 +3194,7 @@ limited benefit; this paragraph records the earlier test proposal.
 
 ## Previous result: a surplus cut reduces actual hard power computations
 
-The [surplus-profile transformation](surplus-profiles.md) goes beyond
+The [surplus-profile transformation](../../surplus-profiles.md) goes beyond
 balanced-prefix recursion. In a whole color-one block inside an even
 sector, H_2>=2 throughout the cycle. Height propagation then makes the
 first cut m>=2 with H_m=1 permanent, with a zero coordinate at that cut.
@@ -3240,7 +3244,7 @@ the current finite savings establish a subexponential recurrence.
 
 ## Previous result: permanent color-one cuts in the costly foreign powers
 
-The [query-cost audit](query-costs-and-barriers.md) attributes every
+The [query-cost audit](../../query-costs-and-barriers.md) attributes every
 baseline operation to its owning recursive query, subtracting direct
 children to avoid double counting. It reproduces every saved hard-code
 work counter. Powers longer than 100 sweeps consume 74--80% of literal
@@ -3284,7 +3288,7 @@ objective remains open.
 
 ## Previous result: exact analytic prefix powers, without a canonical speedup
 
-The [analytic-profile construction](analytic-profiles.md) recognizes all
+The [analytic-profile construction](../../analytic-profiles.md) recognizes all
 phases of the cap-four silent waves in linear coordinate work. For each
 of three backgrounds, a unit difference gives at most two returning
 phase candidates; an interval of valid splice positions handles the
@@ -3332,7 +3336,7 @@ open; this restricted nonerodible class does not redefine success.
 
 ## Preceding detour: contact products and a proved bounded-occupancy case
 
-The [contact-product theorem](contact-product-lattices.md) gives an exact
+The [contact-product theorem](../../contact-product-lattices.md) gives an exact
 integer generating set for independent periodic factors of periods p,q,
 with p+q-gcd(p,q) rows instead of lcm(p,q). CRT witnesses prove both
 inclusions. At coprime periods the row lattice is the fibre product over
@@ -3378,7 +3382,7 @@ The original counting goal remains unchanged and unfulfilled.
 
 ## Preceding result: exact recursive contact traces, without a cost improvement
 
-The [contact-trace construction](contact-traces.md) completes the proposed
+The [contact-trace construction](../../contact-traces.md) completes the proposed
 replacement of eager marker arrays. Shared temporal words support exact
 next-hit queries, time slicing, repetition and spatial products. Proper-
 prefix jumps construct ordinary contacts from a smaller erasing prefix
@@ -3421,7 +3425,7 @@ a useful mathematical result even without a pulse-counting speedup.
 
 ## Preceding result: faithful contact histories and all-phase erasure clocks
 
-The [contact observer](contact-observer.md) gives a positive observation
+The [contact observer](../../contact-observer.md) gives a positive observation
 theorem independent of the integer contact conjecture. An erasing prefix
 of length k loses a cell at the next sweep exactly when the ordinary
 output has a balanced prefix of length k-1. Its deletion code therefore
@@ -3459,7 +3463,7 @@ remains useful independently; it does not give a fast period counter.
 
 ## Preceding detour: contact lattices and the period-versus-width question
 
-The [contact-lattice theorem](contact-lattice.md) supplies a unimodular
+The [contact-lattice theorem](../../contact-lattice.md) supplies a unimodular
 minor on every erodible cycle containing a prime state. The largest
 proper balanced prefix can decrease by at most one per sweep. Between
 a terminal-one phase and a prime phase it must visit every length,
@@ -3498,7 +3502,7 @@ present that existing correspondence as a new counting construction.
 
 ## Preceding result: canonical loop-map sparsity and a short-tail readout
 
-The [canonical loop-marker theorem](canonical-loop-markers.md) settles
+The [canonical loop-marker theorem](../../canonical-loop-markers.md) settles
 the proposed realization detour in a useful direction. Any orbit containing
 a prime kills all proper erasing markers within one lap. On the canonical
 orbit the full marker is zero too, except possibly at the final n-1 phases.
@@ -3533,7 +3537,7 @@ theorem; neither has been established.
 
 ## Preceding result: recursive closure with erasure profiles
 
-The [erasure-profile construction](erasure-profiles.md) completes the
+The [erasure-profile construction](../../erasure-profiles.md) completes the
 proposed interface: smaller powers carry deletion histories for every
 initially balanced prefix. Those histories propagate through idle gaps
 and singleton arrivals, allowing the full erasure-code query itself to
@@ -3572,7 +3576,7 @@ submonoid generated by that period's marker map.
 
 ## Preceding lead: separate assembly from deletion-time discovery
 
-The [proper-prefix completion counter](prefix-completion-jumps.md) now
+The [proper-prefix completion counter](../../prefix-completion-jumps.md) now
 uses only smaller erasure-code and ordinary-power queries for each
 nonprime excursion. A surviving proper balanced prefix certifies that
 the interval cannot skip a prime state. This gives exact first-prime
@@ -3593,7 +3597,7 @@ above, including closure on nonerodible foreign suffixes. The measured
 recursive work confirms why strictly smaller widths alone are not a
 runtime bound.
 
-The [assembly theorem](completion-from-deletion-code.md) replaces a
+The [assembly theorem](../../completion-from-deletion-code.md) replaces a
 weighted completion's full ordinary power by n arrivals into a growing
 closed suffix and ordinary powers at widths below n. Its arrival times
 are the source's deletion code. Endpoint, clock, and terminal count are
@@ -3625,7 +3629,7 @@ another short outer query list does not resolve the remaining long waits.
 
 ## Completed residue step: paired erasure on the even sector
 
-The [paired-erasure theorem](paired-erasure-clocks.md) proves
+The [paired-erasure theorem](../../paired-erasure-clocks.md) proves
 d_(2i)=d_(2i-1)+1 and d_j=j+x_0 modulo two for every erodible even-sector
 source. In particular H(x)=x_0 modulo two, without trajectory evaluation.
 The phase-normalized two-step erasure map is K=A^2 followed by deletion
@@ -3662,7 +3666,7 @@ next milestone.
 
 ## Completed detour: completion rotation and prime-state anchors
 
-The [rotation theorem](completion-rotation.md) identifies completion
+The [rotation theorem](../../completion-rotation.md) identifies completion
 phases with a finite invariant set of a monotone degree-one circle map.
 Every completion cycle on one erodible ordinary orbit has the same
 coprime pair (q,w): q completion steps and w ordinary laps. If r such
@@ -3692,7 +3696,7 @@ finite winding census, remains the algorithmic target.
 
 ## Preceding lead: a synchronized completion cycle
 
-The [completion-cycle theorem](erasure-completion-counter.md) turns the
+The [completion-cycle theorem](../../erasure-completion-counter.md) turns the
 marginal readout into an actual weighted return map B(x)=A^H(x)x.
 Start at a=B(R_n), then follow B until a returns. A cyclic erasure marker
 must span the whole state at every root visit, synchronizing all initial
@@ -3724,7 +3728,7 @@ do not present the small number of expensive calls as a runtime bound.
 
 ## Preceding lead: concentrate the period on positive erasure delays
 
-The [marginal-clock theorem](erasure-marginal-clock.md) assigns
+The [marginal-clock theorem](../../erasure-marginal-clock.md) assigns
 omega(u||1)=H(u||1)-H(u)>=0 and zero weight off the terminal-one
 section. The local identity 1=H(x)-H(Ax)+omega(Ax) shows that its
 sum is the period of every erodible ordinary cycle. The known canonical
@@ -3762,7 +3766,7 @@ actual new successor or residual transformation.
 
 ## Completed detour: all-width erasure plateaus
 
-The [unary cascade certificate](all-one-erasure-plateaus.md) proves
+The [unary cascade certificate](../../all-one-erasure-plateaus.md) proves
 `H(O_n)=H(O_(32 floor(n/32)))` for every n>=32. It constructs the
 complete 475-step erasure endpoint as X followed by repetitions of a
 32-cell word B. All 32 initial widths in each block have merged by
@@ -3788,7 +3792,7 @@ physical pulse counting remain separate unsolved obligations.
 
 ## Follow-up: a moving boundary breaks the dyadic recursion
 
-The [front calculation](erasure-front-counterexample.md) proves that
+The [front calculation](../../erasure-front-counterexample.md) proves that
 224 is the first failure of the proposed dyadic plateau law:
 H(O_128)=H(O_223)=439773, but H(O_224)>=20000172. Widths 64--223
 have already erased at the first time; widths 224--319 have instead
@@ -3817,7 +3821,7 @@ survival bound alone is not the next milestone.
 
 ## Completed detour: classify all bounded-three cycles
 
-The [bounded-three theorem](bounded-three-cycles.md) classifies every
+The [bounded-three theorem](../../bounded-three-cycles.md) classifies every
 ordinary cycle whose occupancies remain at most three. Its primitive
 period is in {1,2,3,5,6,15}; its unique normal form consists of silent
 three-cycle blocks of arbitrary width followed by a tail of at most
@@ -3844,7 +3848,7 @@ milestone for the main algorithmic branch.
 
 ## Completed detour: cap-four waves and permutation orders
 
-The [cap-four wave theorem](bounded-four-waves.md) gives an explicit
+The [cap-four wave theorem](../../bounded-four-waves.md) gives an explicit
 silent cycle of every width n>=5 with primitive period 3n-8. Add one
 unit to the head of a primitive three-cycle block and append a zero.
 A phase boundary crosses that block to the right, then reflects as
@@ -3876,7 +3880,7 @@ packet or canonical-coverage problems.
 
 ## Constructive follow-up: one wave/suffix return
 
-The [wave/suffix theorem](wave-suffix-return.md) replaces one interacting
+The [wave/suffix theorem](../../wave-suffix-return.md) replaces one interacting
 interval by two smaller power queries. For a k-cell three-cycle
 background carrying one extra head unit and an arbitrary m-cell
 deficit-one suffix, compute A_m^(k-3) on that suffix. Its head a is
@@ -3911,7 +3915,7 @@ resolve its remaining guard cost.
 
 ## Closed packet family: complete periods with a small controller
 
-The [packet-return theorem](packet-return-counter.md) handles arbitrary
+The [packet-return theorem](../../packet-return-counter.md) handles arbitrary
 packet mass h when k>=h+2. The outgoing packet forms a train of h-1
 twos. On collision it absorbs the current suffix head a, then injects
 h-1 units into the suffix and returns as one packet of mass a+1.
@@ -3947,7 +3951,7 @@ from the solved foreign family do not finish the original goal.
 
 ## Canonical packet coverage: quiet-boundary transfer is limited
 
-The [coverage theorem and audit](canonical-packet-coverage.md) show that
+The [coverage theorem and audit](../../canonical-packet-coverage.md) show that
 at even canonical width every positive even coordinate after the head
 has a zero immediately before it. A packet section begins (h+2,2,0),
 so none can occur anywhere. If an arbitrary phase of a closed packet
@@ -3976,7 +3980,7 @@ either this all-even-width exclusion or the guard cost.
 
 ## Incoming wave absorption and complete even-sector exclusion
 
-The [incoming-wave calculation](wave-arrival-absorption.md) supplies
+The [incoming-wave calculation](../../wave-arrival-absorption.md) supplies
 an exact rule beyond an inactive boundary. A wave of period p=3n-8
 absorbs a prepended singleton precisely at phase zero or positive
 phases congruent to one modulo three. Its new width is n+1 and its
@@ -4016,7 +4020,7 @@ The general counting objective remains open.
 
 ## Completed native detour: cap-four even-sector periods
 
-The [cap-four sector theorem](sector-bounded-four.md) proves A^12 x=x
+The [cap-four sector theorem](../../sector-bounded-four.md) proves A^12 x=x
 for every even-sector state whose full ordinary orbit stays capped at
 four. The only primitive periods are 2, 4, 6 and 12, and all occur.
 A four-cell head calculation forces the first three coordinates; a
@@ -4038,7 +4042,7 @@ This detour is complete. No even canonical cycle at width above four
 is in the class, because its root has occupancy n. Keep the recognizer
 as a tool; a larger cap-four catalogue is unnecessary. Native periods
 thirty and sixty already occur at cap five. The
-[finite-witness follow-up](sector-cap-five-witnesses.md) adds period
+[finite-witness follow-up](../../sector-cap-five-witnesses.md) adds period
 eighteen and a silent product of period 180, disproving the tentative
 period-sixty bound suggested by scans through width twenty. These three
 interacting examples share the same six-periodic three-cell head. Its
@@ -4058,7 +4062,7 @@ nor these counterexamples solve the canonical counting objective.
 
 ## Dilation sections: exact coordinates, unresolved return clocks
 
-The [weighted dilation construction](dilation-sections.md) covers the
+The [weighted dilation construction](../../dilation-sections.md) covers the
 canonical root at every width, including odd and prime widths. With
 N-1=kr+s, use block widths (1,r,...,r,s), omitting a zero remainder.
 The resulting checkpoint section is exactly C_(k+1), with one additional
@@ -4092,7 +4096,7 @@ interaction or algebraic route. The main goal remains unachieved.
 
 ## Terminal-cap detour: a mass-independent recurrent domain
 
-The [maximum principle](terminal-cap-maximum.md) proves that on any
+The [maximum principle](../../terminal-cap-maximum.md) proves that on any
 ordinary periodic cycle, max_t x_i(t) <= max_t x_(i+1)(t)+1. It also
 holds under prescribed physical head flux of zero net sum and at most
 one per tick. A terminal cap b therefore bounds width-w recurrent
@@ -4128,7 +4132,7 @@ and a proof of the right-boundary condition. Another large phase table
 or silence-padding search is not that constructor.
 
 The separate conjecture that silent mass is at most floor(w^2/4) is now
-disproved by the [delay-cell theorem](delay-cell-families.md). An ordinary
+disproved by the [delay-cell theorem](../../delay-cell-families.md). An ordinary
 width-thirteen nine-cycle has mass 43 and remains terminal-zero.
 The earlier census through width nine is still correct. The unforced
 head must attain one, sharpening the proved silent upper bound to
@@ -4164,7 +4168,7 @@ not the main next action; the latter comparison was tested extensively.
 
 ## Nonlinear Perron-Frobenius connection: recurrent unit-increment maps
 
-The [new application](unit-increment-period-obstruction.md) separates
+The [new application](../../unit-increment-period-obstruction.md) separates
 two uses of the ARRIVAL unit-increment property. A least-fixed-point
 map on guesses need not reproduce source dynamics. A bounded autonomous
 recurrent simulator does, and classical nonlinear Perron-Frobenius theory
@@ -4199,7 +4203,7 @@ objective is still unachieved.
 ## Main algorithmic direction: exact reductions and algebraic cancellation
 
 The latest structural detour is the complete
-[erodible cap-four classification](capped-erodible-four.md). It starts
+[erodible cap-four classification](../../capped-erodible-four.md). It starts
 from the unresolved full cap-four wave domain but uses the erodible
 contact promise to obtain a finite theorem: exactly 28 nonempty cycles,
 715 states, maximum width twenty, and maximum primitive period 53.
@@ -4225,7 +4229,7 @@ Close this classification rather than enlarging its census. The full
 cap-four domain remains unclassified; the main algorithmic milestone
 below is unchanged.
 
-The [capped-window follow-up](capped-window-bounds.md) tests whether long
+The [capped-window follow-up](../../capped-window-bounds.md) tests whether long
 low-occupancy intervals could supply the missing jumps. The known I_16
 response gives sharp all-width bounds for every cap b<=16, attained on
 the width-seventeen canonical cycle. The initial expansion contributes
@@ -4249,7 +4253,7 @@ it assumes no exponential lower bound on p_n. Exact transformations
 through large-piston events and separately guarded internal blocks are
 outside the restriction and remain the constructive targets.
 
-The subsequent [quiet-boundary detour](quiet-boundary-locality.md) tests
+The subsequent [quiet-boundary detour](../../quiet-boundary-locality.md) tests
 whether arbitrarily padded pulse-driven memory can replace literal waits.
 A three-cell toggle and a five-cell three-cycle do retain their state
 through any idle padding. But a fixed background with zero head has a
@@ -4276,7 +4280,7 @@ need an actual composable boundary or a reduction of canonical return
 work. The goal is still an exact canonical counter, not a larger family
 of externally driven examples.
 
-The [oscillating-background follow-up](oscillator-chain-returns.md) now
+The [oscillating-background follow-up](../../oscillator-chain-returns.md) now
 supplies two exact local first returns on five-cell three-cycle chains:
 `0w -> 1w` with clock 23 and `10w -> 01w` with clock 297. Complete constant
 prefix trajectories certify permanently inactive outgoing gates during
@@ -4300,7 +4304,7 @@ catalogue or endpoint-only theorem misses the cost. These leading
 prefixes have chi=1 and cannot themselves be canonical. Any successful
 recursion also needs canonical coverage before becoming a main route.
 
-A [fixed-cut audit](oscillator-chain-returns.md#a-fixed-cut-attempt-inside-11w)
+A [fixed-cut audit](../../oscillator-chain-returns.md#a-fixed-cut-attempt-inside-11w)
 now tests the obvious implementation inside `11w`. At the 15-cell cut,
 `1100`, `11000`, and `110000` require respectively 10,108, 6,135, and
 23,853 nonzero boundary contacts in clocks 20,230, 13,313, and 55,429.
@@ -4311,7 +4315,7 @@ prefix cache. Keep the coupled reduction open, but require a transformation
 that spans several boundary interactions; do not merely enlarge this
 event catalogue.
 
-The [tree-contraction detour](gate-contraction-sign.md) gives an all-width
+The [tree-contraction detour](../../gate-contraction-sign.md) gives an all-width
 global invariant without a cycle search. Contracting a positive gate pair
 to its combined occupancy minus one is a bijection between its local
 cycles and lower Catalan states. The cycle over y has length y_i+1.
@@ -4328,7 +4332,7 @@ must not be mistaken for an evaluator of the canonical root resolvent.
 
 ## Completed payload detour and the surviving compressed-event question
 
-The [record-maxima theorem](payload-record-maxima.md) gives a complete
+The [record-maxima theorem](../../payload-record-maxima.md) gives a complete
 normal form for physical payload histories, including transients.
 Only the interval through the largest visited piston position can
 merge. All physical cycles above a supplied base cycle, their transient
@@ -4338,7 +4342,7 @@ large repetitions can be evaluated without replay. Five tests and
 independent functional graphs on 23,712 states verify the formulas.
 Constructing the base history is still a separate problem.
 
-The [sweep-surgery theorem](payload-sweep-surgery.md) proves
+The [sweep-surgery theorem](../../payload-sweep-surgery.md) proves
 P_n=D_n A_(n+1) with D_n idempotent. The changed arrows are explicitly
 labelled by C_(n-1). Their first-return map therefore gives an exact
 weighted section for A_N on C_(N-2), retaining R_N as the label R_(N-2).
@@ -4366,7 +4370,7 @@ or a demonstrated reduction inside an unconstructed long history before
 claiming algorithmic progress. The functional-graph and payload results
 remain worthwhile completed detours independently of that open problem.
 
-The [ordinary-extension follow-up](ordinary-payload-extensions.md)
+The [ordinary-extension follow-up](../../ordinary-payload-extensions.md)
 classifies every ordinary cycle compatible with deletion of its payload.
 A last-piston fall cannot be followed by a stay. This forces a unique
 active compatible lift exactly when the varying-height cycle has even
@@ -4392,7 +4396,7 @@ Do not treat these extensions as a canonical period amplifier, or their
 cycle-word criterion as a cheap membership test. A constructive counting
 continuation must transform computations that cross the changed arrows.
 
-The [canonical root extension](canonical-root-extension.md) now resolves
+The [canonical root extension](../../canonical-root-extension.md) now resolves
 the case with exactly one changed source. The run criterion is exact:
 a single positive terminal run always qualifies; otherwise the first
 and last runs must be odd and all internal runs even. The period becomes
@@ -4418,7 +4422,7 @@ infer canonical authenticity from the compressed run test. The next
 constructive target is a return with multiple changed sources and an
 equally explicit transformation of its clock and terminal history.
 
-The [unimodal return-kernel theorem](unimodal-return-kernels.md) now
+The [unimodal return-kernel theorem](../../unimodal-return-kernels.md) now
 provides an exact all-suffix construction: one terminal run of length L
 at width R+1 gives the normalized family F_(2R-1,L-1), with a proved
 first-return clock and full terminal sum, including a one-cell residual.
@@ -4460,7 +4464,7 @@ with the already known F_(31,435) root return at N+450. This provides
 no new reduction beyond sixteen cells. The subsequent long return
 computation remains unresolved.
 
-The [native delay-line detour](native-delay-line.md) supplies a concrete
+The [native delay-line detour](../../native-delay-line.md) supplies a concrete
 long transport rule in the even sector. A six-phase driver, arbitrary
 number of delay cells, and four-cell receiver form an exact cap-five
 clock. Binary two-unit deficits travel independently until the first
@@ -4482,7 +4486,7 @@ establish cap-five full-cycle periods. Further work needs a family closed
 under larger occupancies, or a transport identity on canonically admitted
 states; a larger bit-pattern or period catalogue would not supply either.
 
-The [first reflection theorem](native-reflection.md) makes a further
+The [first reflection theorem](../../native-reflection.md) makes a further
 constructive step for a single deficit. At k>=24 divisible by six, its
 head-arrival state transforms in exactly 6k sweeps into a new ten-cell
 head, k/6-1 new-clock blocks, and a ten-cell receiver. A front crosses
@@ -4513,7 +4517,7 @@ phases of the original input boundary.
 
 ## Algebraic detour: local charges and extension across mass
 
-The [local-density theorem](local-density-conservation.md) proves that a
+The [local-density theorem](../../local-density-conservation.md) proves that a
 uniform spatial sum of arbitrary nearest-neighbor densities, conserved
 by the one prescribed sweep on all Catalan states, is total mass times
 a constant. The pair density is mass plus a telescoping discrete gradient,
@@ -4550,7 +4554,7 @@ argument is now supplied by the following theorem, without larger cutoffs.
 
 ## Completed classification: all uniform finite-range additive laws
 
-The [all-range theorem](all-range-local-conservation.md) proves that every
+The [all-range theorem](../../all-range-local-conservation.md) proves that every
 uniform finite-range additive conservation law for the prescribed sweep,
 on all Catalan states at all widths, is a multiple of total mass. The
 density is arbitrary and nonlinear, and the coefficient group can be any
@@ -4584,7 +4588,7 @@ quantities remain possible; the canonical counting objective is unchanged.
 
 ## Completed extension: nonlinear autonomy and a sharp profile threshold
 
-The [autonomy theorem](local-autonomy.md) closes a larger learned-summary
+The [autonomy theorem](../../local-autonomy.md) closes a larger learned-summary
 interface. If one uniform additive finite-range summary Q admits an exact
 update Q(A_n x)=F_n(Q(x)) on every C_n, then Q is a multiple of mass.
 The maps F_n may be arbitrary nonlinear functions and may depend on n.
@@ -4635,7 +4639,7 @@ of constructing it. The desired outcome is a recursively controlled
 family reducing the full canonical problem, including odd widths. An
 isolated identity or a smaller outer iteration count is insufficient.
 
-The [even peak contraction](even-peak-contraction.md) is an explicit
+The [even peak contraction](../../even-peak-contraction.md) is an explicit
 input-dependent alternative to the failed straight-line natural-clock
 language. Delete the rightmost peak on the alternating even sector and
 merge only R_n with A_n R_n. A parity test selects a full sweep or a
@@ -4668,7 +4672,7 @@ states at widths 30, 31, and 35. Stop that enumeration direction rather
 than increasing its cap. Twenty-five tests and independent physical and
 matrix checks support the new transformation and the scoped cost claim.
 
-The [modular determinant audit](modular-determinant-readout.md) now
+The [modular determinant audit](../../modular-determinant-readout.md) now
 resolves the readout requirement and checks the cancellation's novelty.
 A two-phase root contraction produces exactly the same odd-cycle
 identity for every signed permutation, including ordinary Snaperz at
@@ -4696,7 +4700,7 @@ fibre, but one integer coordinate uses only O(log m) bits and remains
 admissible. No canonical-only fibre lower bound or impossibility for
 arithmetic controllers follows from that observation.
 
-The [controlled peak recursion](controlled-peak-recursion.md) now supplies
+The [controlled peak recursion](../../controlled-peak-recursion.md) now supplies
 that arithmetic one-step controller. The upper full/stopped choice
 vanishes after deleting the rightmost peak; the lower choice is stopped
 iff its fibre is at the top. An explicit integer update handles both
@@ -4715,7 +4719,7 @@ requires an actual long-block identity with a cost advantage on a hard
 canonical control. Without such an identity, switch construction rather
 than presenting more local structure as counting progress.
 
-The [quiet-suffix counter](quiet-suffix-excursions.md) tests a genuine
+The [quiet-suffix counter](../../quiet-suffix-excursions.md) tests a genuine
 long-block extension. It caches an active prefix's no-terminal excursion
 and advances a suffix of certified quiet cycles by modular arithmetic.
 The same prefix summary applies across different suffix orders; this
@@ -4738,7 +4742,7 @@ a separately derived nonliteral first-event formula or recursive
 constructor. Neither the small interface nor a long supplied cache
 label meets that requirement. No such constructor has been established.
 
-The [arbitrary-cut follow-up](inert-cut-clocks.md) tests a proposed
+The [arbitrary-cut follow-up](../../inert-cut-clocks.md) tests a proposed
 alternative clock: allow unbalanced factors and seek a rare
 first interaction by combining their periods arithmetically. This
 does not occur. Isolated suffix head positivity is invariant, so its
@@ -4757,7 +4761,7 @@ for all later changing cuts. Close independent phase-coincidence search;
 the next construction must include actual interactions or compute the
 one-factor first hit without traversing it.
 
-The [fixed-order retiming test](gate-history-retiming.md) now considers
+The [fixed-order retiming test](../../gate-history-retiming.md) now considers
 changing the sweep schedule and its state coordinates before choosing
 the independent cut. The earlier conjugacy can be written as layered
 inverse suffix sweeps. Its new prefix formula shows that gate i sees
@@ -4789,7 +4793,7 @@ would retain the original long computation. Six tests, 16,944 small
 state/order checks, 3,360 gate-history comparisons and an independently
 enumerated 2,040-order optimizer control support the saved audit.
 
-The [static inventory probe](spatial-inventory-bound.md) is a bounded
+The [static inventory probe](../../spatial-inventory-bound.md) is a bounded
 test of the alternative structural direction. The exact unordered
 positive-occupancy/zero-run inventory alphabet has exp(O(n^(2/3)))
 elements. If every inventory had exp(o(n)) arrangements on the canonical
@@ -4810,7 +4814,7 @@ and return to constructing a nonliteral interacting return reduction.
 Six tests, all Catalan states through width ten, and independently
 replayed complete canonical cycles support the saved finite audit.
 
-The [intermediate shield experiment](return-terminal-cocycle.md) is now
+The [intermediate shield experiment](../../return-terminal-cocycle.md) is now
 closed too. E can turn an erodible input into a shielded state, so the
 physical-domain cut obstruction did not itself exclude splitting inner
 ordinary powers. The bounded implementation tested that opportunity on
@@ -4834,7 +4838,7 @@ including those used to discover the transformation. A large quotient in
 the outer return clock, small-prefix memoization, or more observables
 without such a constructor does not meet the current objective.
 
-The [rational-readout obstruction](rational-readout-obstruction.md) also
+The [rational-readout obstruction](../../rational-readout-obstruction.md) also
 closes the proposed small rational linearization, even with an arbitrary
 rational decoder degree and a nonperiodic latent orbit. Exact recurring
 root visits force a primitive p_n-th root of unity into the multiplicative
@@ -4861,7 +4865,7 @@ transformation. A new constructive attempt must provide a nonlinear
 composition, implicit elimination, or nonliteral first-event rule with
 its construction cost, endpoint, clock, and terminal parity accounted for.
 
-The [constant stopped-run reduction](stopped-sweep-embedding.md) now
+The [constant stopped-run reduction](../../stopped-sweep-embedding.md) now
 prevents treating P^t on arbitrary Catalan inputs as an easier subproblem.
 Two explicit surplus buffers give product embeddings of A_n into both
 A_(n+7),P_(n+7) and A_(n+8),P_(n+8); all choices of outer control have
@@ -4883,7 +4887,7 @@ Do not enlarge the buffer catalogue or benchmark more literal stopped
 periods; a future constant-control shortcut must establish its additional
 entrance promise and exploit it constructively.
 
-The [root-tail reduction](stopped-root-basin.md) now identifies an explicit
+The [root-tail reduction](../../stopped-root-basin.md) now identifies an explicit
 convergent domain: D_N(u)=u||R_(N-|u|), with P_N D_N=D_N G for the ordinary
 erasure map G. Its root-basin promise is exactly erodibility of u.
 This includes every canonical terminal-one entrance, by append-one core
@@ -4906,7 +4910,7 @@ clocks nonliterally, supply an independently useful stronger promise, or
 change the construction. Neither this reduction nor the previous recurrent
 embedding proves a general asymptotic impossibility.
 
-The [monomial-model result](monomial-readout-obstruction.md) now covers
+The [monomial-model result](../../monomial-readout-obstruction.md) now covers
 nonlinear products, quotients, and fixed integer powers, with arbitrary
 nonzero real latent coordinates/constants and unrestricted rational
 readouts. A recurring period in a positive model must divide the torsion
@@ -4933,7 +4937,7 @@ or a finite-time interface with an actual nonliteral evaluator. Refining
 the torsion envelope or extending the control catalogue is not the next
 research task.
 
-The [delayed-settling result](algebraic-settling-obstruction.md) now
+The [delayed-settling result](../../algebraic-settling-obstruction.md) now
 tests uniform algebraic powering against the actual finite-time clock
 interface. A rational output of any finite-dimensional algebraic
 automorphism cannot become permanently constant after a nontrivial
@@ -4962,7 +4966,7 @@ without solving the original wait first, and must show how its iteration
 or aggregate evaluation avoids orbit-scale work. More algebraic-model
 restrictions alone do not supply that missing mechanism.
 
-The [polynomial-recurrence attempt](recurrence-clock-certificates.md)
+The [polynomial-recurrence attempt](../../recurrence-clock-certificates.md)
 now resolves a conditional alternative to uniform algebraic powering.
 If a permanent-step trace satisfies a supplied nonzero polynomial
 recurrence, its event time is either an unconstrained initial shift or
@@ -4991,7 +4995,7 @@ optimize the root isolator as the next counting step. The unresolved
 target remains a constructive long-return transformation or implicit
 elimination with an actual cost advantage.
 
-The [exchange-map embedding](exchange-sweep-embedding.md) tests another
+The [exchange-map embedding](../../exchange-sweep-embedding.md) tests another
 possible base operation for arithmetic elimination. E=F_(0,0), with
 prefixes (2,1,0) and (3,2,1,0,0,0), contains A^2 and A^3 respectively.
 Five constant prefix sweeps prove this for arbitrary Catalan suffixes.
@@ -5011,7 +5015,7 @@ Do not expand the fixed-prefix catalogue or benchmark larger literal
 exchange orbits. Further work needs a proved special entrance restriction
 or an actual nonliteral evaluator for the retained dynamics.
 
-The [powered-oracle limitation](powered-oracle-counting.md) adds a
+The [powered-oracle limitation](../../powered-oracle-counting.md) adds a
 separate requirement to any proposed fast-step primitive. A generic
 classical period finder needs exponentially many queries even with
 arbitrary binary-exponent powers and exact root-orbit membership. The
@@ -5032,7 +5036,7 @@ than assuming fast stepping completes the counter. Keep seeking a
 Snaperz-specific constructor; another refinement of the oracle exponent
 does not supply it.
 
-The [local-gate group theorem](gate-group-obstruction.md) closes a broader
+The [local-gate group theorem](../../gate-group-obstruction.md) closes a broader
 linearization contract without relying on canonical-period growth. At
 prime widths the independently applied actual gates generate the full
 alternating group or symmetric group on the Catalan states. A shared
@@ -5049,7 +5053,7 @@ must exploit its prescribed schedule, use nonlinear updates, or aggregate
 the return computation without maintaining this shared linear state.
 The canonical period and pulse-count problem remains open.
 
-The [two-sweep theorem](sweep-tail-group.md) now substantially weakens that
+The [two-sweep theorem](../../sweep-tail-group.md) now substantially weakens that
 linear-model contract: only the full sweep A and the tail sweep P are
 required as independent operators. Their joint group is primitive at
 every width and contains Alt(C_n) at every sufficiently large width.
@@ -5068,7 +5072,7 @@ constructor cost explicit. A tree coordinate change alone does not meet
 that target; an identity must reduce a hard canonical computation without
 traversing its long interior first.
 
-The [finite polynomial-group follow-up](finite-polynomial-group-obstruction.md)
+The [finite polynomial-group follow-up](../../finite-polynomial-group-obstruction.md)
 changes the model substantially: arbitrary polynomial updates are allowed,
 but the two ambient automorphisms must generate a finite group. Abboud's
 odd-prime theorem, applied to a Sylow 3-subgroup, then gives rational
@@ -5090,7 +5094,7 @@ Close the finite-group branch. Any use of the infinite lift for counting
 needs an actual aggregate or long-power mechanism, not another embedding
 or the fact that its circuit is small.
 
-The [global polynomial-power theorem](polynomial-power-obstruction.md)
+The [global polynomial-power theorem](../../polynomial-power-obstruction.md)
 closes the obvious next use of that lift. On an invariant plane its
 first data coordinate obeys u_(t+1)=u_(t-1)+(f-g)(u_t), with degrees
 deg f=n+1 and deg(f-g)=deg g=2n+1. Consequently the full ambient power
@@ -5112,7 +5116,7 @@ indicator's cyclic span. Implicit quotient calculations remain outside
 these bounds, but none is constructed here. Do not optimize the lift's
 literal evaluator or global iterate circuits as the next counting task.
 
-The [common-reversal theorem](common-reversal-obstruction.md) tests whether
+The [common-reversal theorem](../../common-reversal-obstruction.md) tests whether
 reversing the return problem transfers the successful negative-exponent
 padding reduction to the positive canonical family. For every n>=4,
 no bijection of C_n can reverse both A and P simultaneously. The same
@@ -5135,7 +5139,7 @@ such a reduction nor an accelerated canonical computation was obtained
 in this attempt. Do not search for a more elaborate common reversor or
 enlarge its finite verification range as the next research step.
 
-The [implicit matrix-core theorem](algebraic-matrix-core-obstruction.md)
+The [implicit matrix-core theorem](../../algebraic-matrix-core-obstruction.md)
 also closes the attempt to hide the shared A/P model in high-degree
 algebraic features of small matrices. For a regular action of a complex
 linear algebraic group contained in GL_d, a nonconstant equivariant map
@@ -5153,7 +5157,7 @@ representation-class obstruction or a larger small-domain audit the
 default continuation; the constructive target remains an actual return
 identity with accounted endpoint, elapsed time, and terminal parity.
 
-The subsequent [free-group test](free-word-period-obstruction.md) makes
+The subsequent [free-group test](../../free-word-period-obstruction.md) makes
 one canonical-only check outside that algebraic-action contract. A
 fixed automorphism acting on a finite orbit of word conjugacy classes
 must have that orbit's period dividing its homology action modulo three.
@@ -5171,7 +5175,7 @@ and independently replayed. Close fixed word automorphisms here; do not
 continue with tighter matrix-order bounds or a different fixed alphabet.
 Parameterized return transformations remain outside these results.
 
-The [endomorphism follow-up](word-endomorphism-periods.md) includes fixed
+The [endomorphism follow-up](../../word-endomorphism-periods.md) includes fixed
 noninvertible substitutions on actual words. For a word of period p,
 Fix(alpha^p) has rank at most the ambient free rank, and alpha restricts
 to an order-p automorphism. Its action on that subgroup's integral
@@ -5192,7 +5196,7 @@ width-42 computation. Close noninvertible fixed-word variants too;
 neither another alphabet optimization nor a larger supplied-period
 audit is a constructive continuation.
 
-The [fixed-hierarchy result](hierarchical-clock-models.md) closes the
+The [fixed-hierarchy result](../../hierarchical-clock-models.md) closes the
 proposal to support A and P by nonlinear updates of a common small-branch
 tree. Every prefix gives an invariant equivalence relation; primitivity
 forces the first informative level to distinguish all C_n states under
@@ -5218,7 +5222,7 @@ reshape the representation or specialize to the canonical schedule and
 construct a long return without reading its interior states. No such
 constructor was obtained in this attempt.
 
-The [split-return calculation](split-return-product.md) now tests a
+The [split-return calculation](../../split-return-product.md) now tests a
 nonlinear tree cancellation with its full clock. For K=A^-1 F, the first
 prime factor determines a product of two independent ordinary sweeps.
 Their periods combine by lcm, and the terminal observable is counted
@@ -5236,7 +5240,7 @@ increase its split-input benchmark or call its lcm formula a canonical
 counter. A useful next construction must account for the coupling
 between such product excursions, or use a different recursive family.
 
-The [coupling test](split-return-coupling.md) now resolves that immediate
+The [coupling test](../../split-return-coupling.md) now resolves that immediate
 follow-up. For every n>=2, F exchanges the disjoint head-one and
 second-zero sections, and its canonical orbit stays in their union.
 Its first prime factor changes at every step, whereas all powers of K
@@ -5256,7 +5260,7 @@ or growth theorem for p_n follows from this failed transfer.
 ## Previous direction: exact canonical membership with efficient set counts
 
 The primary constructive target is now a compact
-[invariant score and approximate clock](invariant-score-counting.md).
+[invariant score and approximate clock](../../invariant-score-counting.md).
 When I=sum(sA-s)^2=0, s(R)=1, and the off-root clock residual J<1,
 the second-moment sums overestimate the true counts by less than one.
 Flooring them gives the exact period and terminal-one count. There is
@@ -5269,7 +5273,7 @@ small score-parameter bound or general real-feasibility solver. Such a
 family is still unknown. Exact invariance is the additional requirement
 compared with the fully approximate route below.
 
-The [weighted-return score theorem](weighted-return-scores.md) now gives
+The [weighted-return score theorem](../../weighted-return-scores.md) now gives
 a precise section-based version of both certificates. Optimize
 sum_(y!=r) (H(Fy)-H(y)-t(y)s(y))^2/t(y), the exact contracted physical
 clock loss. Invariant scores with root value one and loss below one
@@ -5300,7 +5304,7 @@ and whose optimized losses meet one of the two certificates. The present
 results do not supply that family or justify extrapolating a finite fit.
 
 Uniform global feature discovery has a new
-[invertibility obstruction](uniform-invertible-score-obstruction.md).
+[invertibility obstruction](../../uniform-invertible-score-obstruction.md).
 A fixed pair of invertible letter matrices with any fixed polynomial
 readout, invariant on every Catalan state at all sufficiently large
 widths, is constant on each width. The positive-height context proof
@@ -5321,7 +5325,7 @@ covered. The 21-state sector model escapes by using singular letter
 matrices, with ranks 6 and 14. Thirty-five focused tests and complete
 finite-group readout certificates accompany the proof.
 
-The [fixed-width extension](fixed-width-reversible-obstruction.md) now
+The [fixed-width extension](../../fixed-width-reversible-obstruction.md) now
 transfers those constraints to a single large width. Width-residue
 forests and neutral root prefixes prove
 osc(s_n)^2 <= (m-1) I_n / 2^t, where t grows linearly with n for a fixed
@@ -5346,7 +5350,7 @@ the decoder at each width is insufficient for fixed reversible features.
 The new theorem supplies no positive canonical feature family. Its
 certificates are computed without canonical orbits; 45 focused tests pass.
 
-The [balanced-block construction](balanced-block-filter-obstruction.md)
+The [balanced-block construction](../../balanced-block-filter-obstruction.md)
 substantially strengthens the enumeration obstruction. A q-state
 reversible deterministic automaton accepting O_n retains at least
 C_L^(floor(n/L)-q^2) foreign states whenever L>=4 and floor(n/L)>=q^2.
@@ -5374,7 +5378,7 @@ default graph condition and remain inconclusive for that configuration.
 Fifty-three focused tests and reproducible literal families accompany
 the theorem. The general singular/growing-model problem remains open.
 
-The [root-composition extension](erodible-block-filter-obstruction.md)
+The [root-composition extension](../../erodible-block-filter-obstruction.md)
 now supplies exponentially many collisions even after erodibility and
 both known root colors are imposed. At even widths a six-cell guard
 (1,1,1,1,2,0) excludes both canonical sectors while remaining erodible.
@@ -5393,7 +5397,7 @@ those widths. These finite numbers do not prove an exponential gap.
 Neither the shielded guards nor the bad-sector root guard can simply
 be used under the full joint promise. Sixty-two focused tests pass.
 
-The [joint-sector survivor theorem](joint-sector-filter-obstruction.md)
+The [joint-sector survivor theorem](../../joint-sector-filter-obstruction.md)
 now resolves the enumeration part of that gap. The aligned-sector root
 compositions are exactly concatenations of U_j=(1,2j-1,0^(2j-2)). They
 give 2^(L/2-1) interchangeable width-L blocks, all erodible. After fixing
@@ -5413,7 +5417,7 @@ passing related tests. Further filter discovery should target models
 whose accepted sets can be counted and corrected symbolically; merely
 reducing an exponential candidate list is insufficient for this route.
 
-The [canonical-anchor criterion](canonical-anchor-filter-obstruction.md)
+The [canonical-anchor criterion](../../canonical-anchor-filter-obstruction.md)
 now supplies a polynomial compiler for that root-block language. It counts
 all transitions of an exponential alphabet by unique-composition dynamic
 programming and reconstructs repair witnesses without listing the blocks.
@@ -5433,7 +5437,7 @@ separates the canonical contribution. Merely computing the explicit
 root-composition subfamily's output histogram does not close that gap.
 Seventy-nine related tests pass, with 17,904 verified finite certificates.
 
-The [root-family transfer](root-family-transfer.md) gives an exact
+The [root-family transfer](../../root-family-transfer.md) gives an exact
 polynomial-size aggregation for arbitrary fixed DFA filters: q+q^3
 unary transfer states count all O_4-prefixed aligned-sector root
 compositions and their terminal-one subset. Strongly connected components
@@ -5458,7 +5462,7 @@ The transfer is useful for exact aggregate diagnostics and for rejecting
 enumeration strategies whose fixed filters have productive branching.
 Eighty-seven related tests pass; no subexponential pulse algorithm follows.
 
-The [uniform DFA invariant compiler](uniform-dfa-invariants.md) provides
+The [uniform DFA invariant compiler](../../uniform-dfa-invariants.md) provides
 an exact replacement for anchor-only soundness checks when the transition
 tables and decoder are fixed across widths. A nonempty-Dyck grammar
 computes the components on which every invariant readout must be
@@ -5489,7 +5493,7 @@ arbitrary rules sound only on the canonical cycle or extra promised
 domains; whole-domain invariance is a sufficient, stronger contract.
 
 The next counter experiment produced two all-width obstructions. The
-[integer certificate](sector-counter-obstruction.md) proves that every
+[integer certificate](../../sector-counter-obstruction.md) proves that every
 additive invariant transition statistic of the known sector DFA is
 constant on S_0 union S_1 at each even n>=8. The counter group and all
 weights may vary with n. Seventy-one physical source rows generate ten
@@ -5499,7 +5503,7 @@ constraints to the requested width, so no common coefficients across
 widths are assumed. A separate root marker does not repair the additive
 score for any clock at even n>=10.
 
-The stronger [counter-collision construction](sector-counter-collisions.md)
+The stronger [counter-collision construction](../../sector-counter-collisions.md)
 does not require the counters themselves to be conserved. Put P=(1,3),
 Q=(0,0). The canonical state A^2 O_n=(PQ)^m||(1,1)^r, n=4m+2r, has
 the same complete sector-DFA edge histogram as every Dyck reordering
@@ -5519,7 +5523,7 @@ sector automaton cannot solve the membership problem. The audit checks
 2,858 explicit collisions and symbolic counts at widths 10^6 and 10^50;
 115 related tests pass. Symbolic counting and correction remain open.
 
-The [joint-promise construction](joint-counter-collisions.md) closes this
+The [joint-promise construction](../../joint-counter-collisions.md) closes this
 gap for survivor enumeration. Eleven sweeps of two width-sixteen root
 compositions produce distinct blocks with equal sector-DFA transition
 histograms and aligned-pair histograms, including pair-position parity.
@@ -5547,7 +5551,7 @@ every invariant readout of these features to be constant there; an
 all-width connectivity theorem remains unproved. The saved audit checks
 1,008 constructed members and 35 window controls, with 126 related tests.
 
-The [section-prefix recognizer](section-prefix-recognizer.md) resolves
+The [section-prefix recognizer](../../section-prefix-recognizer.md) resolves
 the next distinction exactly. The known I_16 suspension and its distance
 to the next section visit depend only on seventeen occupancies. A fixed
 table recognizes membership and gives the clock with no physical sweeps;
@@ -5571,7 +5575,7 @@ separates the retained family. Merely adding I_16 counters to the existing
 model does not supply that distinction. The proof and audit cover 91,764
 section-tower states, 1,006 block words, and 145 related tests.
 
-The [local-score theorem](local-score-obstruction.md) excludes a broad
+The [local-score theorem](../../local-score-obstruction.md) excludes a broad
 candidate class for both routes. On an erodible Boolean cube of dimension
 r=n/2-2, the canonical indicator is a singleton. Arbitrary sums of
 functions of k augmented cells become degree-k polynomials. For the
@@ -5595,7 +5599,7 @@ Sixty focused tests pass. Use learning to propose global feature
 structures; coefficient fitting in a supplied linear span is exact.
 
 A complementary target is the
-[robust score-and-clock certificate](robust-root-isolation.md). For
+[robust score-and-clock certificate](../../robust-root-isolation.md). For
 
     B=sum s^2(s-1)^2,       I=sum (sA-s)^2,
     J=sum_(x!=R) (hA-h-s)^2,
@@ -5630,9 +5634,9 @@ labels: its minimum J over both parameter blocks is 95/17>9/8.
 
 The older augmented-pair obstruction does not transfer automatically:
 for an exact canonical score it gives J>=4/5601, below the new tolerance.
-A later [six-relation calculation](clock-window.md) gives squared
+A later [six-relation calculation](../../clock-window.md) gives squared
 error over 195 on the canonical window, closing this gap.
-[The height argument](clock-locality.md) also excludes every
+[The height argument](../../clock-locality.md) also excludes every
 sublinear order at even widths on the full domain. The paid
 width-four canonical-score control does show that positive clock error
 can suffice: unary clocks have minimum J=10/17, which certifies counts
@@ -5640,7 +5644,7 @@ although no exact unary clock exists. Its root flux rounds to the wrong
 period, so use the cubic score readout, not the fitted root flux.
 
 The preceding constructive target was a compact
-[potential with a certified membership gap](amplified-potential-counting.md).
+[potential with a certified membership gap](../../amplified-potential-counting.md).
 For loss E<=c/C_n with fixed c<1, a degree-O(n) polynomial sharpens
 the normalized score. The implemented symmetric-power transfer sums it
 using binom(5d+2+K,K) multiplicity states, so a supplied d=o(n) potential
@@ -5649,7 +5653,7 @@ This weakens the earlier required loss from order C_n^-3 to order C_n^-1,
 at the cost of a stronger model-dimension requirement. Construction of
 the model must still be uniform and charged.
 
-The [single-potential construction](potential-only-counting.md) supplies
+The [single-potential construction](../../potential-only-counting.md) supplies
 the exact starting point. For a static h,
 put P=1+h(R)-h(AR) and g=hA-h+P*1_[root]. The sole equation
 sum(gA-g)^2=0 forces g to be the exact canonical indicator and P to be
@@ -5689,7 +5693,7 @@ These exclusions concern the one-potential routes just described.
 General nonlinear real feasibility remains theoretical; a small
 floating-point loss is not a certificate.
 
-The preceding constructive route is [algebraic membership synthesis](algebraic-membership-synthesis.md).
+The preceding constructive route is [algebraic membership synthesis](../../algebraic-membership-synthesis.md).
 For a d-state real weighted automaton f, compile the exact Catalan sums
 B=sum f^2(f-1)^2, I=sum(f-fA)^2, and R=f(root)-1, together with
 cardinality S and terminal count V. Tensor moments and the four-state
@@ -5727,7 +5731,7 @@ a provably compact static architecture or a representation lower bound
 for a well-specified architecture, rather than enlarging a paid trie or
 confusing its static states with an autonomous A/EP quotient.
 
-The [infinite-family triple result](sparse-triple-obstruction.md) excludes
+The [infinite-family triple result](../../sparse-triple-obstruction.md) excludes
 exact canonical representations formed only from sound static triple tests
 of z_i=(x_i,prefix_mass_i). At every width 16q an explicit foreign state
 matches some canonical state at every triple of positions, including
@@ -5738,7 +5742,7 @@ explicit; the theorem is not an obstruction on the combined promise.
 The finite certificate uses a different quiet cycle and the longer
 435-step initial history; all 816 residue triples have explicit matches.
 
-The [combined-filter power theorem](filtered-power-rank.md) now closes
+The [combined-filter power theorem](../../filtered-power-rank.md) now closes
 a different promise gap: universal exact spatial sweep-power tables
 still require exponential aligned-binary rank after imposing erodibility,
 both root colors, and I_16 on input and output. The reverse-erasure seed
@@ -5751,7 +5755,7 @@ small exact power table. The constructive filter target remains a sound
 outer approximation with efficient counts or branching; the costs of
 constructing the filters and counting their intersection both matter.
 
-The [relaxed-filter trade-off](relaxed-power-filter-tradeoff.md) now
+The [relaxed-filter trade-off](../../relaxed-power-filter-tradeoff.md) now
 quantifies the false-positive escape for those power relations. A real
 linear interface of dimension D must retain at least 2^r/D witness
 outputs per input on average. Over any field the corresponding bound
@@ -5767,7 +5771,7 @@ size, and aggregation are separate obligations. The next constructive
 target remains canonical cardinality or symbolic aggregation, not another
 universal linear endpoint table with an enumerate-all fallback.
 
-The [erodible fixed-period transfer](erodible-short-cycles.md) now enforces
+The [erodible fixed-period transfer](../../erodible-short-cycles.md) now enforces
 the erasure promise without simulating erasure. A nonempty return to its
 initial temporal frontier at height zero is exactly a surviving shielded
 prefix. Excluding these returns gives exact fixed-period counts and core
@@ -5781,7 +5785,7 @@ an infinite erodible family; canonical feature compatibility and I_16
 membership would still need proofs. Do not assume H(x)<=period(x): even
 every phase of one erodible five-cycle violates that inequality.
 
-The [contact characterization](periodic-contact-transfer.md) now removes
+The [contact characterization](../../periodic-contact-transfer.md) now removes
 the unbounded-height issue for every supplied period t. A cycle is
 erodible exactly when every prefix surplus attains zero somewhere on
 that cycle. At a periodic cut this fixes its height from its flux word.
@@ -5800,7 +5804,7 @@ a physical period at least 467. Prescribing the first seventeen temporal
 columns of the canonical width-eighteen orbit gives a complete two-state
 boundary graph at period 468, with only width eighteen possible.
 
-The [explicit-profile lower bound](contact-profile-obstruction.md) now
+The [explicit-profile lower bound](../../contact-profile-obstruction.md) now
 excludes using the full forward contact graph as the canonical counter.
 At every period t its first row retains at least (L_t-1)/t time-rotation
 classes, where L_t is the Lucas number. Since p_n>=n, constructing that
@@ -5818,7 +5822,7 @@ cell prescribed prefix with four graph states and unique total width
 twenty. Repeating the eighteen-cell prefix history cannot yield wider
 erodible completions either. The reference history still costs a full lap.
 
-The [fixed spatial lookahead obstruction](fixed-lookahead-obstruction.md)
+The [fixed spatial lookahead obstruction](../../fixed-lookahead-obstruction.md)
 now applies to every fixed depth k, even when all retained columns are
 checked jointly over the whole time circle. Concatenating projected
 canonical loops gives exp(Omega_k(p_n)) profiles at t=p_n after finite-bank
@@ -5834,7 +5838,7 @@ it does not prove that a counter must query t=2p_n. The finite bank is
 effective for its own gcd, while the all-n proof only needs existence
 of a finite bank attaining the eventual gcd.
 
-The [symbolic suffix counter](symbolic-suffix-counting.md) now supplies a
+The [symbolic suffix counter](../../symbolic-suffix-counting.md) now supplies a
 general constructive escape for **supplied** boundary families. With w
 remaining physical cells, suffix configurations number C_(w+1). Boundary
 letters are deterministic partial injections. A concatenation/addition
@@ -5856,7 +5860,7 @@ cases agree with the earlier complete spatial graphs; independent full
 trajectories and the integer-growth control are also checked. All 37
 focused tests pass. The counter uses no motif-specific acceptance rule.
 
-The [stopped-prefix construction theorem](root-return-circuits.md) now
+The [stopped-prefix construction theorem](../../root-return-circuits.md) now
 closes the remaining period-readout gap. For k=n-w prefix cells, the
 prefix (n,0^(k-1)) identifies the full root by total mass. Stop on its
 first positive return and pad to H=C_n. A clock/parity matrix algebra
@@ -5886,7 +5890,7 @@ repair. The surviving target is a circuit constructed for the single
 horizon C_n, or a richer arithmetic construction, without flattening it
 into a small one-step automaton.
 
-The [support-annotated circuit theorem](annotated-circuit-obstruction.md)
+The [support-annotated circuit theorem](../../annotated-circuit-obstruction.md)
 now limits that single-horizon escape too. If the real terminals carry
 the k-cell prefix's exact zero/nonzero mask, a Boolean suffix-state product
 extracts the full canonical support word with at most g_cat C_(w+1)^2
@@ -5914,7 +5918,7 @@ an ordinary sweep trajectory. This is a format separation, not a fast
 Snaperz constructor. A useful coordinate route must prove efficient local
 gate compatibility and construction, rather than assuming cheap merging.
 
-The [compressed coordinate certificate theorem](coordinate-lap-certificates.md)
+The [compressed coordinate certificate theorem](../../coordinate-lap-certificates.md)
 now proves probabilistic local compatibility without merging the streams.
 For every gate, three branch bits and nine nonnegative slack words encode
 its exact rule by linear identities. Polynomial fingerprints over an
@@ -5944,7 +5948,7 @@ output, and no efficient pointwise-combination closure is assumed. Learned
 or arithmetic proposals can use the verifier and its exact rejection
 witnesses; raising reference-simulation limits cannot establish this bound.
 
-The [one-gate flow grammar theorem](flow-grammar-obstruction.md) now
+The [one-gate flow grammar theorem](../../flow-grammar-obstruction.md) now
 excludes a generic repair by compiling auxiliary SLPs from short
 coordinate and pre-gate SLPs. With a=2^r and b=a+1, two periodic pulse
 words give Catalan rows at width n=2r+4. All input, swept-output, and
@@ -5957,7 +5961,7 @@ duration below C_n without removing the lower bound. These rows fail
 temporal consistency; the result does not exclude a compiler restricted
 to actual canonical trajectories or early rejection before materialization.
 
-The [modular pulse engine](modular-pulse-filters.md) gives an exact escape
+The [modular pulse engine](../../modular-pulse-filters.md) gives an exact escape
 for supplied arithmetic expressions. It counts truth patterns of k
 single-residue congruences in 2^k polynomial work via generalized CRT and
 subset inversion, including noncoprime moduli. It can locate rare violations
@@ -5976,7 +5980,7 @@ pulse-only certificates pass. The 70-test related suite includes stream
 corruption, repeated laps, closure, shifts, and budget handling. Every
 canonical source constructor in this audit still enumerates a full lap.
 
-The [interval-clock obstruction](interval-clock-obstruction.md) gives the
+The [interval-clock obstruction](../../interval-clock-obstruction.md) gives the
 necessary bound p_n<=(q+1)L for q distinct time cuts and common modular
 period L. On any cut-free interval, identical clock residues give identical
 full states; its length cannot exceed its active common period. This yields
@@ -5990,10 +5994,10 @@ simulation subexponential already. In particular, moduli bounded by
 M=o(n) have log L=O(M), while interval-only programs need p_n-1 cuts.
 Do not pursue either small common clocks or purely interval-based fitting
 as a new asymptotic escape. This is separate from the earlier
-[single-floor theorem](modular-clock-obstruction.md), which excludes one
+[single-floor theorem](../../modular-clock-obstruction.md), which excludes one
 floor per coordinate per chart even with large moduli.
 
-The [sparse-pulse mass theorem](sparse-pulse-mass-obstruction.md) now
+The [sparse-pulse mass theorem](../../sparse-pulse-mass-obstruction.md) now
 closes the large-clock escape within the full single-residue interface.
 For q time cuts and at most k pulses per coordinate on each interval,
 log p_n <= log(q+1)+O(log n+sqrt(n k log(2+n/k))). The proof replaces
@@ -6031,7 +6035,7 @@ sum of return gaps. Require an actual canonical construction or a new
 scope-correct theorem; more generic checker infrastructure or larger
 reference-orbit fits are not the missing result.
 
-The [dense-clock history bound](dense-clock-obstruction.md) now narrows
+The [dense-clock history bound](../../dense-clock-obstruction.md) now narrows
 the first of those representation escapes. A chart whose full support
 mask is any function of interval tests on r shared rotation clocks has
 at most H-1+product_j max(1,2He_j) distinct canonical states, where
@@ -6080,7 +6084,7 @@ Neither an all-period acyclicity proof nor a successful pumpable erodible
 suspension family is established. The fixed-period machinery remains a
 structural test, not a method to obtain the unknown canonical history.
 
-The constructive priority is now the [sparse-scope graph theorem](sparse-scope-filters.md).
+The constructive priority is now the [sparse-scope graph theorem](../../sparse-scope-filters.md).
 Scopes may use raw cells or occupancy/prefix-mass pairs. Given tree bags
 covering all scopes and the physical path, their root-seeded least
 invariant domain and both counts cost poly(n,M,L) exp(O(k log(1+n/k))).
@@ -6100,7 +6104,7 @@ pair tests to all triples is now ruled out on the full domain.
 ML can suggest scope patterns; its full-lap labels remain diagnostic
 cost until an independent construction theorem replaces them.
 
-The [recombination method](scope-recombination.md) now gives certificates
+The [recombination method](../../scope-recombination.md) now gives certificates
 against every exact scope layout at a fixed width. Canonical states that
 agree outside two separated blocks, but whose splice is foreign, force
 a graph edge between those blocks. Contracting consecutive blocks and
@@ -6120,14 +6124,14 @@ those periods. Other capped cases are inconclusive. Those earlier checks
 are layout rejections; the recombination certificates above are the new
 lower bounds applying to every graph in the stated model.
 
-The newest [mass refinement](mass-bounded-filter-complexity.md) improves
+The newest [mass refinement](../../mass-bounded-filter-complexity.md) improves
 the sufficient static span to w=o(n), and the temporal tree target to
 b+h=o(n). Static synthesis costs poly(n) exp(O(w log(1+n/w))), with
 the analogous expression for k=min(n,b+h+1) on trees. Cone enumeration
 now visits only bounded-mass words; recursive context assembly rejects
 mass above n before expanding it. Both changes are verified.
 
-The [finite span audit](window-hull-spans.md) is stronger evidence against
+The [finite span audit](../../window-hull-spans.md) is stronger evidence against
 assuming local exactness from random negatives: minimum spans are 25 at
 n=27, 34 at n=40, 45 at n=50, and 65 at n=69. The minima at 27, 40,
 and 69 also hold inside
@@ -6138,7 +6142,7 @@ features with a proved countable interface. A random chain of individually
 sound local filters cannot reject their shared blind-spot witnesses.
 
 The user proposes faster canonical orbit membership tests. The new
-[static-count identity](canonical-membership-counting.md) makes this
+[static-count identity](../../canonical-membership-counting.md) makes this
 route sufficient without phase coordinates: if p is the canonical set
 size and M its number of terminal-one states, then epsilon=M mod 2 for
 n>=2. Root anchoring and terminal preservation of the proved reflection
@@ -6155,7 +6159,7 @@ suggest membership rules, but negatives should include erodible inputs
 inside the certified section suspension, not just easy color failures.
 
 The user's newest direction is to relax invariants into sound filters
-with false positives and chain them. The [weak-filter analysis](lax-filter-cascades.md)
+with false positives and chain them. The [weak-filter analysis](../../lax-filter-cascades.md)
 supports this: require restricted allowed feature values on the canonical
 orbit, not conservation of each value. On the sixteen-zero section,
 all-pair allowed-value constraints followed by one return isolate the
@@ -6184,7 +6188,7 @@ is established. A separate sufficient route is a provably
 subexponential-size sound superset: that alone bounds the literal root
 simulation, even with false positives left in the set.
 
-The [survival follow-up](temporal-filter-survival.md) gives an exact test
+The [survival follow-up](../../temporal-filter-survival.md) gives an exact test
 of the horizon hypothesis: the narrowest canonical window hull must
 contain no foreign cycle, and its longest finite escape time must fit
 the proposed horizon. At every width 16q, 34^q noncanonical states pass
@@ -6202,7 +6206,7 @@ width sixteen, (1,1,4,3) at the eleventh coordinate never occurs on the
 canonical orbit but does occur on the quiet false cycle. All its unary
 histories of length at most three do occur canonically.
 
-The [joint-history compiler](joint-history-constructor.md) is now
+The [joint-history compiler](../../joint-history-constructor.md) is now
 implemented and proved for the ordinary sweep. A column-wise diagram
 checks the constrained time layers and generates the extra image layer
 directly. Final carrier checks and backward coaccessibility ensure exact
@@ -6225,7 +6229,7 @@ E(a,z)=J^a(0,z) has a variable injection count up to the residual width;
 literal unrolling introduces linearly many time layers. A polynomial
 point evaluator is not a bound on symbolic interface size.
 
-The new [section-transition theorem](section-transition-rank.md) now
+The new [section-transition theorem](../../section-transition-rank.md) now
 excludes subexponential universal exact linear/read-once tables for E
 and F, in every order and binary tree of individual positional-binary
 bits. An identity E(R_(k+1)||y)=1^k||A(1||A^k y) embeds the existing
@@ -6247,7 +6251,7 @@ an implicit method outside the covered classes could supply it.
 The ordinary-sweep static-span theorem remains the other primary
 target; no period-growth assumption is needed for either route.
 
-The [hierarchical filter constructor](hierarchical-mass-filters.md)
+The [hierarchical filter constructor](../../hierarchical-mass-filters.md)
 now gives a second controlled representation class. Each node of an
 ordered interval tree records its child masses and b boundary cells.
 Mass, prefix deficit, and b+1 input boundary cells suffice for exact
@@ -6268,7 +6272,7 @@ nonerodible and fail the sixteen-zero suspension above width sixteen.
 Do not extend this result to the combined promise or to joint temporal
 features.
 
-The [temporal extension](temporal-tree-filters.md) now implements joint
+The [temporal extension](../../temporal-tree-filters.md) now implements joint
 boundary and mass histories. Initial cut cones determine all observed
 times, giving total construction and counting cost
 exp(O((b+h+1) log(n+1))). Context-conditioned counts glue unique input
@@ -6295,7 +6299,7 @@ equals the optimal static span. Seek a static s=o(n) theorem
 instead of treating joint window area as an independent missing bound.
 Neither cone compiler covers the induced exchange map.
 
-The [window-support constructor](window-support-constructor.md) now gives
+The [window-support constructor](../../window-support-constructor.md) now gives
 an asymptotic mechanism that includes construction. For consecutive-window
 tables of span w, exact symbolic image projection and monotone closure
 from the root take exp(O(w log n)) bit operations. The result is the least
@@ -6345,7 +6349,7 @@ The endpoint/run counters also drop their section-time/interval lists.
 The scalar width-50 run saves 219911 sweeps. These are verified finite
 savings; no subexponential membership constructor or counter is proved.
 
-The first [countable supervised pilot](countable-membership-learning.md)
+The first [countable supervised pilot](../../countable-membership-learning.md)
 has now been run. Integer occupancy/prefix-threshold trees support exact
 two-count aggregation in O(L n^3) additions and exact sweep-invariance
 checking in O(L^2 n^4), for L accepting leaves. Both constructions avoid
@@ -6367,7 +6371,7 @@ candidate, such as a proved recursive membership decomposition. Even a
 successful invariance check must be supplemented by root isolation and a
 cheap constructor; it may otherwise count a union of unrelated cycles.
 
-The [leaf-partition certificate](leaf-partition-obstruction.md) strengthens
+The [leaf-partition certificate](../../leaf-partition-obstruction.md) strengthens
 this stop condition. The frozen learned tree has 73 active leaves at every
 n>=65. Finite spanning witnesses at widths 65 and 66, extended by a
 two-one padding identity, connect all these regions. Hence every invariant
@@ -6384,7 +6388,7 @@ closure of this frozen partition. Refined/different partitions and new
 structural predicates remain open; the result does not exclude the
 whole threshold-tree language or provide a period growth lower bound.
 
-The [boundary-window theorem](boundary-window-obstruction.md) goes beyond
+The [boundary-window theorem](../../boundary-window-obstruction.md) goes beyond
 that particular model. For arbitrary exact functions of first k and last
 l cells separated by at least three hidden cells, invariance forces
 suffix independence at every prefix with surplus at most m-2, where m
@@ -6413,7 +6417,7 @@ from the outset. A faster point test alone still leaves the counting
 problem. The boundary theorem does not exclude full-state threshold
 trees, arithmetic predicates, or different countable embeddings.
 
-The [recursive-invariant theorem](recursive-invariant-obstruction.md)
+The [recursive-invariant theorem](../../recursive-invariant-obstruction.md)
 now makes a further restriction precise. The ordinary sweep A and the
 leading-one return F=E P are jointly transitive on C_m at every width.
 The induction lifts a lower A move by upper A^-1 F and a lower F move
@@ -6445,7 +6449,7 @@ orbit question. The previously failed parameter-family closures still
 apply; the new theorem supplies a structural reason that simply reusing
 ordinary orbit invariants cannot repair this step.
 
-The [shared-factor obstruction](joint-factor-obstruction.md) now excludes
+The [shared-factor obstruction](../../joint-factor-obstruction.md) now excludes
 one phase-sensitive implementation of that proposal: an explicit common
 autonomous table for A and E P. Joint transitivity makes all representation
 fibres equal. Retaining an exact root marker or the step weight x_0+1
@@ -6476,7 +6480,7 @@ Scheduled partial interfaces and aggregate clock identities remain outside
 the common-table theorem. Do not introduce another explicit shared quotient
 and assume that additional finite phase states will make it subexponential.
 
-The [potential correction theorem](potential-factor-obstruction.md)
+The [potential correction theorem](../../potential-factor-obstruction.md)
 now closes a weaker rooted-counter interface too. If the common factor
 preserves integer root-visit counts only up to an arbitrary state
 potential, the unit total on the canonical cycle forces winding one,
@@ -6497,7 +6501,7 @@ directly or use a scheduled/return-only interface, without assuming that
 a shared rooted integer counter can be compressed by a potential.
 
 The user's renewed orbit-average suggestion led to an exact
-[checkpoint clock defect](checkpoint-clock-averages.md), with
+[checkpoint clock defect](../../checkpoint-clock-averages.md), with
 5/2 <= mean(c) <= (n+7)/3 for the leading-one return on C_n. Every
 upper-equality cycle is a rotation of three parameters in {0,...,4};
 there are only 125 such states, at widths 5 through 17. This finite
@@ -6511,7 +6515,7 @@ defect sum by a fitted homomesy: the width-50 audit still pays for
 A useful new cocycle must supply a canonical aggregate without that
 traversal and retain enough information to determine the count.
 
-The [prefix-flow obstruction](prefix-flow-obstruction.md) rejects one
+The [prefix-flow obstruction](../../prefix-flow-obstruction.md) rejects one
 aggregate relaxation outside that deterministic-factor interface.
 Stationary edge counts between k-cell prefixes admit an erodible-witness
 root circulation of length n+p_(k+1)-(k+1). The physical lower bound
@@ -6532,7 +6536,7 @@ requires at least one vertex per canonical visit, or p_n/W vertices
 when each retained step represents at most W physical sweeps. Direct
 canonical-set counting and implicit arithmetic methods are not ruled out.
 
-The [pair-marginal theorem](pair-marginal-obstruction.md) extends the
+The [pair-marginal theorem](../../pair-marginal-obstruction.md) extends the
 failure to observations spread across the entire sequence. For every
 n=16q+r, q>=1 and r in {0,1,2}, an eight-state canonical cube supplies
 an integer occupation measure of mass p_n-36 that satisfies stationarity
@@ -6559,7 +6563,7 @@ higher-order compatibility with controlled construction and counting
 costs, or an exact Boolean set representation. Simultaneously imposing
 integrality and the bound mu<=1 remains outside that particular theorem.
 
-The [Boolean follow-up](boolean-pair-obstruction.md) now supplies genuine
+The [Boolean follow-up](../../boolean-pair-obstruction.md) now supplies genuine
 sets, not weighted measures. For every n=16q+r, r in {0,1,2}, disjoint
 orbit-segment exchanges give a root-containing set of size p_n-178 with
 all unary/pair marginals stationary. At n=16q the terminal-one count is
@@ -6577,7 +6581,7 @@ promise used by the membership-learning experiments.
 Do not scale the full-domain Boolean pair-balance optimization as an
 exact counter without a new compatibility condition. Even Boolean
 weights supported entirely on the canonical orbit fail at
-[width 28](canonical-trade.md). Supplying O_n
+[width 28](../../canonical-trade.md). Supplying O_n
 cheaply would already solve the static counting problem, so that promise
 alone is not a constructive algorithm. Prioritize an exact countable
 predicate or a specific higher-order constraint with controlled cost,
@@ -6591,14 +6595,14 @@ of the same parity identity. Its newer external algorithm was checked
 against the primary paper: the October 2026 ARRIVAL preprint gives
 `2^O(N^(1/3) log^(2/3) N)` time. A faithful O(n^2)-vertex construction
 would therefore suffice, without a treewidth hypothesis. See the
-[budget update](arrival-budget-update.md) for the model promises and
+[budget update](../../arrival-budget-update.md) for the model promises and
 transfer of the existing exact marked-edge counting reduction. The
 threshold implementation now guarantees sink reachability for every
 query vertex under its terminating-run promise.
 
 This changes the size budget, not the correctness requirements. The
 old Omega(n) bound per private variable-mass gadget no longer excludes
-a quadratic total by size alone. The [isolated mass upper bound](rotor-readout-obstruction.md)
+a quadratic total by size alone. The [isolated mass upper bound](../../rotor-readout-obstruction.md)
 now matches it: a clock modulo lcm(1,...,B), plus a static mass label,
 implements every positive pair mass through B with O(B) switches and
 an external arithmetic decoder. The reachable clock uses exactly the
@@ -6633,7 +6637,7 @@ amplified affine interface remain outside these bounds. Nine focused tests,
 an exhaustive 15,890-graph audit, and the isolated construction through
 B=256 accompany the proofs; 407 related tests pass.
 
-The [recurrent readout theorem](recurrent-rotor-counting.md) now separates
+The [recurrent readout theorem](../../recurrent-rotor-counting.md) now separates
 two construction targets. An indefinitely reusable canonical simulator,
 with internal root and terminal-one observables, has a polynomial exact
 readout: solve (2I-B^T)f=e_entry, form their mean rates rho and sigma, and
@@ -6664,7 +6668,7 @@ case p_3=5. Do not resume that interface by adding larger independent clocks.
 Joint nonlinear data/control charge, or data-dependent clock activations,
 remain outside the theorem.
 
-The [prefix-aware pair-charge extension](pair-charge-clock-obstruction.md)
+The [prefix-aware pair-charge extension](../../pair-charge-clock-obstruction.md)
 rules out a tempting nonlinear repair. Replace affine occupancies by a
 sum of arbitrary functions of one or two augmented cells (occupancy and
 prefix mass), with any distances and any abelian coefficient group.
@@ -6690,7 +6694,7 @@ Future ML validation must cross block interactions and other changes in
 the observed dynamics; holding out widths while staying inside this
 common prefix is insufficient. Six focused tests and 161 related tests pass.
 
-The bounded [tree-memory construction attempt](tree-charge-obstruction.md)
+The bounded [tree-memory construction attempt](../../tree-charge-obstruction.md)
 also fails. The same integral relation cancels arbitrary functions of
 each node's degree, prefix mass, parent and subtree endpoint jointly,
 and arbitrary functions of each Dyck position's bit, height and matching
@@ -6707,7 +6711,7 @@ next step. Reopening the rotor construction requires an explicit fixed
 update using joint data/control geometry or data-dependent activation;
 none is currently supplied. The general canonical simulator remains open.
 
-The [stateless streaming obstruction](streaming-rotor-obstruction.md) now
+The [stateless streaming obstruction](../../streaming-rotor-obstruction.md) now
 restricts data-dependent control implemented as reusable query modules.
 In a quiescent rotor network, two query words with the same aggregate
 input vector have identical total port traffic and final memory.
@@ -6748,7 +6752,7 @@ inserting a reusable read port, amplified affine-token gate, or orbit-sized
 transaction table. Increasing the old wiring search or implementing a full
 solver first would not supply the missing construction.
 
-The [queue theorem](queue-arrival-obstruction.md) excludes every fixed
+The [queue theorem](../../queue-arrival-obstruction.md) excludes every fixed
 halting abelian network with nonnegative additive input and monotone
 absorbing-count output, irrespective of its size. A fixed controller
 does not escape this interface. On canonical initial states, a single
@@ -6768,7 +6772,7 @@ scaling the failed conserved-score predictor.
 
 ## Previous: conditional clock rules with the full ordered state
 
-The [surplus-prefix experiment](inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
+The [surplus-prefix experiment](../../inverse-silence-counting.md#6-exact-extension-to-surplus-prefixes-and-deficient-suffixes)
 now computes the saved scalar waits using arbitrary nonnegative prefix
 masses, rather than only balanced Catalan cuts. A second exact case uses
 the fixed inverse boundary `(1,0)`: when the standalone suffix has leading
@@ -6798,7 +6802,7 @@ enumerating them. The original long clock is now independently computed
 by another exact mechanism, but its subexponential evaluation remains
 unresolved. Full-state conditional arithmetic remains open.
 
-The [steady-input reduction](forced-clock-latch.md) now gives a precise
+The [steady-input reduction](../../forced-clock-latch.md) now gives a precise
 test for another proposed simplification. Under unit right input before
 each inverse sweep, an appended positive cell has value
 `b+min(t,tau_0(u))`. Its eventual constant therefore contains the entire
@@ -6817,7 +6821,7 @@ not transport the closed period and midpoint to the driven system. The
 bounded homogeneous-timer probe likewise supplies no general affine
 clock rule or reason for a larger parameter sweep.
 
-The [invariant pilot](return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
+The [invariant pilot](../../return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
 has now executed the proposed multi-trajectory experiment. It fixes
 erodibility and both known colors, uses complete cycles, and penalizes
 full-cycle variation rather than adjacent-step disagreement. Three
@@ -6828,7 +6832,7 @@ objective is also far from solved, so this is not a capacity lower bound.
 Do not scale the same predictor without a concrete new rule language.
 
 The learned rule mostly uses terminal cells. A separate exact
-[suffix-factor theorem](suffix-factor-obstruction.md) rules out every
+[suffix-factor theorem](../../suffix-factor-obstruction.md) rules out every
 nonconstant autonomous factor of the last n-2 occupancies on all C_n,
 with arbitrary nonlinear encoding and update. Explicit same-output
 completions remove one observed coordinate at a time. The final n-1
@@ -6847,10 +6851,10 @@ but this experiment supplies no positive formula to promote into a
 counter. The asymptotically cheap evaluation of the 293552-step wait
 remains the immediate unresolved target.
 
-The [bit-layout and tensor-interface theorem](bit-layout-rank.md) now
+The [bit-layout and tensor-interface theorem](../../bit-layout-rank.md) now
 closes arbitrary input/output bit-order escapes for universal exact
 power/event tables in fixed-width positional binary. The earlier
-[paired-cell construction](layout-independent-rank.md) transports values
+[paired-cell construction](../../layout-independent-rank.md) transports values
 2 and 3; only one bit per data cell changes. Every order or binary tree
 of all individual bits therefore has a cut with an exponential identity
 minor over every field. Separating input from output, splitting bits of
@@ -6883,7 +6887,7 @@ digest-identified exhaustive marker-cut audit. Large matrix sizes are
 proved, not enumerated. No shortcut for the saved long scalar wait was
 obtained; its exact arithmetic computation remains the primary gap.
 
-The [learning specification](return-learning.md#next-target-invariants-that-support-conditional-arithmetic-coordinates)
+The [learning specification](../../return-learning.md#next-target-invariants-that-support-conditional-arithmetic-coordinates)
 puts the user's two suggestions together: learn candidate conserved
 information from several trajectories, then seek conditional arithmetic
 coordinates with a cheap jump law. Canonical-only invariant training is
@@ -6894,7 +6898,7 @@ a constructor. The bounded invariant fit above has now been executed;
 it found no positive transformed update. Retain exact endpoint/clock
 obligations for any next proposal on the saved expensive jobs.
 
-The [histogram theorem](histogram-obstruction.md) rules out a broad
+The [histogram theorem](../../histogram-obstruction.md) rules out a broad
 unordered embedding even on the canonical cycle: any exact autonomous
 factor depending only on the occupancy multiset has latent period at
 most two. The equal-histogram phases A R_n and A^-1 R_n also have scalar
@@ -6929,7 +6933,7 @@ histories, and implicit arithmetic composition remain open, with the
 same requirement to demonstrate savings on long clocks and construction
 cost. This turn found no positive rule bypassing the hard source wait.
 
-The [binary-time theorem](binary-time-obstruction.md) closes a different
+The [binary-time theorem](../../binary-time-obstruction.md) closes a different
 explicit-model route from unary-time transfer: reading only O(log t)
 digits does not guarantee a small model. Exact finite or linear return
 models need at least the odd part q of the canonical period in width.
@@ -6956,7 +6960,7 @@ an invariant must constrain clocks or enable such a transformation, and
 an embedding must make long-time composition cheaper to qualify. These
 are criteria for a new candidate, not a claim that one has been found.
 
-The [support-history theorem](support-history.md) makes the history
+The [support-history theorem](../../support-history.md) makes the history
 escape precise. For n>=3, 2n-4 consecutive zero/nonzero masks distinguish
 all Catalan states. A new exact interval decoder reconstructs the state
 in polynomial work, or supplies two compatible states when a shorter
@@ -6975,7 +6979,7 @@ compute its future clock. The driven positive-boundary normalization
 also agrees with I until the first terminal event, so literal
 normalization does not remove the long-wait bottleneck.
 
-The [scalar congruence theorem](scalar-clock-congruence.md) now gives a
+The [scalar congruence theorem](../../scalar-clock-congruence.md) now gives a
 direct erodible-domain obstruction for scalar clocks. At each n>=7,
 same-parity section inputs with chi=eta=0 have opposite clock parities.
 No integer-coefficient polynomial or circuit using only integer
@@ -6995,7 +6999,7 @@ conservation. The actual long canonical waits remain unsolved; candidate
 learning or symbolic rules need a richer arithmetic language and should
 be evaluated on those waits, not only on short root concatenations.
 
-The [support-factor theorem](support-factor-obstruction.md) excludes a
+The [support-factor theorem](../../support-factor-obstruction.md) excludes a
 broad nonlinear shortcut: an exact autonomous factor that sees only the
 current zero/nonzero mask must be constant on E_n for n>=3, and on the
 erodible joint-root-color domain for n>=5. Arbitrary support-only
@@ -7013,7 +7017,7 @@ should still target the expensive saved scalar fibres below, with work
 weighted by the clocks rather than the number of correctly predicted
 queries; a one-step latent model alone does not provide a long-time rule.
 
-The [whole-cell power theorem](physical-power-rank.md) closes the natural
+The [whole-cell power theorem](../../physical-power-rank.md) closes the natural
 physical-cell encoding escape for universal exact spatial linear power
 tables. The inverse sweep has a radius-one flux formula on the original
 occupancies. Separated holes move left while carrying 2/3 data entries
@@ -7023,7 +7027,7 @@ with both known colors zero. A dyadic-power bound is 2^(n/74-2).
 It does not prove erodibility of the witness family. Distinguish this
 full-domain physical result from the erodible binary result below.
 
-The [whole-cell first-event extension](physical-event-rank.md) similarly
+The [whole-cell first-event extension](../../physical-event-rank.md) similarly
 gives rank at least 2^floor((n-32)/49) for n>=81. Every input has the
 same supplied delay and, at sufficiently large widths, starts exactly
 in the sixteen-zero section. All output fibre clocks nevertheless equal
@@ -7033,7 +7037,7 @@ rules, nonlinear implicit updates, and a proved erodible-only restriction
 remain possible. The transport intervals are only linear in width;
 adding them as traversal leaves alone is subject to clock conservation.
 
-The [inverse block counter](inverse-silence-counting.md) now supplies a
+The [inverse block counter](../../inverse-silence-counting.md) now supplies a
 complete exact period-and-midpoint implementation using independent
 balanced suffix cycles and recursive prefix-event queries. Its exact
 ledger is `literal sweeps + reused cached clock = period + midpoint
@@ -7059,7 +7063,7 @@ lazy wait: 205 inverse steps to its preceding section plus the saved
 293347-step forward wait give the same 293552-step fibre. The remaining
 bottleneck has not disappeared under the change of interface.
 
-The [scalar clock follow-up](scalar-fibre-polynomial.md) proves that
+The [scalar clock follow-up](../../scalar-fibre-polynomial.md) proves that
 q>=2L-2 always, and the inverse-prefix condition is necessary and
 sufficient for equality. Use this exact test before learning the larger
 clocks. After L-1 inverse sweeps, the timer is a deficient root with
@@ -7077,7 +7081,7 @@ A separate erodible Boolean-cube scalar matrix has full rank at the
 four saved sizes 2,4,8,16, but no all-width scalar rank bound is proved.
 Further finite rank tables alone would not settle that question.
 
-The [erodible event-rank theorem](erodible-event-rank.md) now excludes
+The [erodible event-rank theorem](../../erodible-event-rank.md) now excludes
 uniform small exact matrix-product relations for first-event endpoints
 in aligned binary coordinates. For 5r+9<=k<=8r+16 and n>=4r+2k+9,
 rank is at least 2^r over every field, even when every cross input and
@@ -7100,7 +7104,7 @@ identity submatrix rules out small nondeterministic one-way recognizers
 of aligned input/output pairs, so ambiguous clock guessing does not
 restore a compact universal event relation either.
 
-The [endpoint-fibre clock reduction](event-fiber-counting.md) gives a new
+The [endpoint-fibre clock reduction](../../event-fiber-counting.md) gives a new
 counting target. For a terminal-one section state s with next endpoint y,
 the clock is exactly the number of states whose next positive endpoint
 is y. Endpoint fibres therefore recover the weights of the section
@@ -7140,14 +7144,14 @@ The new physical-cell rank theorem above has a broader Catalan domain;
 its erodible-only extension is unproved. The deterministic bounds do extend to
 whole-cell input/output because the two completion heads differ.
 
-The [deletion-code counter](deletion-code-counting.md) now supplies an
+The [deletion-code counter](../../deletion-code-counting.md) now supplies an
 exact driven-tail composition law and starts from C(U_n)=R^n without
 constructing the canonical orbit. A separation theorem skips whole small
 prefix cycles while subtracting the elapsed clock from later deletion
 times; it also supplies the terminal bits needed at the physical midpoint.
 The prefix catalogue can be polynomial by limiting its width to O(log n).
 
-The [lazy evaluation experiment](lazy-deletion-counting.md) is now
+The [lazy evaluation experiment](../../lazy-deletion-counting.md) is now
 implemented and audited. At width 50 it uses 114 stream nodes and 286
 stream event coordinates, in addition to its charged controls and cycle
 histories, but still takes 441312 auxiliary sweeps. Three first-deletion
@@ -7155,7 +7159,7 @@ waits consume 98.6% of those sweeps. Exact lookahead and caching ablations
 do not remove this work. Laziness improves storage in these controls;
 it does not provide the required long-time rule.
 
-The [actual-job audit](lazy-deletion-counting.md#5-canonical-origin-does-not-imply-a-canonical-auxiliary-cycle)
+The [actual-job audit](../../lazy-deletion-counting.md#5-canonical-origin-does-not-imply-a-canonical-auxiliary-cycle)
 also shows that canonical origin does not imply a same-width canonical
 cycle: the dominant width-42 and width-48 jobs have complete periods
 228794 and 540550, with maximum heads only 28 and 32. Their combined waits
@@ -7174,7 +7178,7 @@ small number of requested events, or a concise one-step circuit. A
 canonical width-eight insertion passes through a shielded nonerodible
 queue, so internal state cannot be reduced to finite erasure codes alone.
 
-The [first-deletion endpoint theorem](first-deletion-obstruction.md) now
+The [first-deletion endpoint theorem](../../first-deletion-obstruction.md) now
 extends the universal power-compilation barriers to one stopping event.
 An inert guard and timer place any A_m^k x inside an event endpoint at
 exactly time k, adding only 2k+4 cells. Universal deterministic endpoint
@@ -7188,7 +7192,7 @@ remove the exponential representation bounds.
 In particular, some guarded inputs have a shielded core, so do not apply
 this bound to the saved canonical-derived waits without a further proof.
 
-The [erodible event-selection theorem](erodible-event-obstruction.md) now
+The [erodible event-selection theorem](../../erodible-event-obstruction.md) now
 settles the unparameterized deterministic endpoint-table question inside
 c=chi=eta=0. At width n>=12 the state bound is 2^floor((n-10)/2), using
 two fixed erodible completions with first-deletion times one and two.
@@ -7206,7 +7210,7 @@ alone gives a known-clock erodible rank bound. The new two-root timer
 construction supplies that bound for spatial linear relations at longer
 clocks; it does not infer it from the deterministic selector argument.
 
-The [erodible spatial-rank theorem](erodible-power-rank.md) proves rank
+The [erodible spatial-rank theorem](../../erodible-power-rank.md) proves rank
 at least 2^r across an aligned binary cut for 5r+9<=k<=8r+16 and
 n>=4r+8+k, over every field, even
 when both inputs and outputs satisfy c=chi=eta=0. Appending a root block
@@ -7219,7 +7223,7 @@ linear power tables are now excluded on this domain too. Nonlinear
 implicit evaluation and further proved actual-job restrictions remain
 open; the result does not give a faster first-deletion clock or endpoint.
 
-The [combined-filter extension](filtered-power-rank.md) strengthens this
+The [combined-filter extension](../../filtered-power-rank.md) strengthens this
 power-table result to E intersect I_16, with both root colors, using a
 constant-size section seed and reverse-erasure coding. Its all-width
 bound is 2^floor((n-1385)/9) at a linear power, and its dyadic bound is
@@ -7235,7 +7239,7 @@ yields a genuinely stronger clock promise or a useful implicit update.
 The counting target remains a clock-and-endpoint rule on the actual
 auxiliary jobs, with their full state and parent/driver provenance.
 
-The [terminal-observation experiment](terminal-observation.md) also shows
+The [terminal-observation experiment](../../terminal-observation.md) also shows
 why erodibility alone is not a sufficient state summary. A conjectured
 injective terminal-history factor passes through width eleven but fails
 at twelve: two erodible cycles have identical infinite terminal words
@@ -7243,7 +7247,7 @@ and different first-deletion endpoints. A period-146 erodible cycle has
 terminal period 73. Even a 19-sweep erasure time need not bound the
 observation horizon: a saved pair agrees for 701 initial terminal bits.
 These are exact finite certificates, not asymptotic growth claims.
-The [root-restriction follow-up](root-terminal-observation.md) closes the
+The [root-restriction follow-up](../../root-terminal-observation.md) closes the
 joint-color escape at width fourteen: erodible period-40 cycles share
 their entire terminal history but have different deletion endpoints and
 erasure times. Aliases also occur inside the sixteen-zero invariant
@@ -7256,7 +7260,7 @@ period decoder is not refuted. Retain a proved sufficient state description
 on the actual jobs; the combined known invariant restrictions do not make
 terminal history sufficient on their larger domain.
 
-The [erodible head-observation certificates](head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
+The [erodible head-observation certificates](../../head-observation-obstruction.md#8-erodibility-does-not-restore-clock-period-or-midpoint-decoding)
 now close the corresponding head-only escape more strongly. At width 20,
 two erodible inputs exactly on the sixteen-zero section have identical
 infinite histories in their first sixteen cells and equal H=468, but
@@ -7275,7 +7279,7 @@ Look for a conserved quantity whose level sets aid counting, or coordinates
 in which long-time updates compose cheaply. Charge the constructor and
 coordinate conversion; an easier supplied representation is insufficient.
 
-The [eroding-prefix invariant](eroding-prefix-invariant.md) is now a
+The [eroding-prefix invariant](../../eroding-prefix-invariant.md) is now a
 genuine new global invariant. Sweep and delete a terminal one; the eventual
 surviving width is preserved by the original sweep, by a balanced-prefix
 coupling and finite-permutation argument. Every canonical phase erodes
@@ -7298,7 +7302,7 @@ erodible states inside chi=eta=0. Do not turn this invariant into another
 whole-domain enumeration counter. Seek a constructive symbolic rule,
 additional root-specific information, or a useful asymptotic bound.
 
-The [ordered-product theorem](ordered-product-invariants.md) now covers
+The [ordered-product theorem](../../ordered-product-invariants.md) now covers
 arbitrary groups, extending the preceding abelian result. A full conserved
 product on the prefix-sum graph or minimal root-color graph is constant
 for n>=5, even with noncommuting matrices of unbounded dimension. The
@@ -7307,7 +7311,7 @@ the proof does not infer group triviality from abelianization. Changing
 matrix dimension or commutativity cannot rescue exact full-product invariance.
 
 Spectral invariants remain viable outside the newly excluded uniform
-power-word language. The [all-dimension theorem](uniform-spectral-obstruction.md)
+power-word language. The [all-dimension theorem](../../uniform-spectral-obstruction.md)
 shows that for fixed invertible U,V over any field, every conserved
 polynomial class function of `U^(x_1)V ... U^(x_n)V` is constant at each
 width, provided invariance holds on all Catalan states at all widths.
@@ -7317,7 +7321,7 @@ then removes the full commutator subgroup. The finite-group version
 covers arbitrary class functions. Do not retry this all-input invariant
 language merely with larger fixed matrices or a spectral parameter.
 
-The [canonical-only follow-up](canonical-spectral-obstruction.md) closes
+The [canonical-only follow-up](../../canonical-spectral-obstruction.md) closes
 that escape for unitary/orthogonal trace and full-spectrum models. Fixed
 unitary factors preserving trace on the first root step at widths
 2,...,d^2 must commute, so their entire product loses all state information.
@@ -7338,7 +7342,7 @@ without changing the local-factor language or width dependence.
 General nonunitary canonical-only invariance, width-dependent factors,
 non-Hermitian singular factors, and more general M(a) remain outside
 these results. The earlier
-[matrix controls](spectral-matrix-embeddings.md) exclude even singular 2x2
+[matrix controls](../../spectral-matrix-embeddings.md) exclude even singular 2x2
 power-word factors, while an explicit position-dependent 12x12 construction
 encodes the known color in its characteristic polynomial. Spectrum
 preservation does not imply conjugacy, as an exact rank witness shows.
@@ -7349,7 +7353,7 @@ proof would exclude every cyclic invariant, a stronger statement than
 the power-word theorem. No such proof is established; the matrix theorem
 does not rely on extrapolating that graph observation.
 
-The [cubic discovery experiment](cubic-boolean-invariants.md) recovers a
+The [cubic discovery experiment](../../cubic-boolean-invariants.md) recovers a
 second four-cell invariant eta with a uniform category proof. A 24x24
 spectral product records both bits. Their common root level set is exactly
 K_n, the old three-coordinate tower union of size C_(n-2)+4 C_(n-3), so
@@ -7357,7 +7361,7 @@ this is a recovery control, not another reduction. Exact ranks at n=7--11
 exhaust all F_2 degree-at-most-three one-cell-indicator invariants and find
 only functions of those bits. No all-length exhaustion theorem is claimed.
 
-The [return-map audit](return-cubic-invariants.md) now applies this feature
+The [return-map audit](../../return-cubic-invariants.md) now applies this feature
 search to F_(31,435), after removing the known 16-cell template. At residual
 widths 10 and 11 only constant functions survive; at widths 8 and 9 the
 extra functions are two singleton fixed-point indicators. This is finite
@@ -7368,7 +7372,7 @@ Any candidate must justify its endpoint and clock, with construction and
 midpoint access charged. Do not enlarge the original-domain model merely
 to recover earlier stages of the existing tower hierarchy again.
 
-The [binary embedding theorem](binary-sweep-transducer.md) now gives an
+The [binary embedding theorem](../../binary-sweep-transducer.md) now gives an
 exact four-state sweep and a uniform obstruction to explicitly compiling
 its powers. Every deterministic subsequential transducer for A_n^k on
 all promised Catalan inputs needs at least 2^k states when n>=7k+2, even
@@ -7376,7 +7380,7 @@ with arbitrary emission delay and terminal outputs. The proof constructs
 2^k distinguishable equal-length prefixes with two common valid completions;
 it does not infer exponential growth from finite minimized-machine counts.
 
-The [erodible-domain extension](erodible-power-obstruction.md) now proves
+The [erodible-domain extension](../../erodible-power-obstruction.md) now proves
 at least 2^r states for 5r+9<=k<=8r+16 and n>=4r+10, with all inputs
 satisfying c=chi=eta=0. Taking the largest power of two k<=n gives a bound
 of at least 2^(n/10-3). This applies at an actual repeated-squaring stage.
@@ -7384,9 +7388,9 @@ The witnesses have polynomial constructors and two common erodible
 completions. Their encoded prefixes have linear erasure time, but no such
 bound is claimed for the completed inputs. The separate event-selection
 theorem above covers the unparameterized erodible first-event map.
-The [event-rank theorem](erodible-event-rank.md) now covers exact spatial
+The [event-rank theorem](../../erodible-event-rank.md) now covers exact spatial
 linear relations on known-clock erodible events. The
-[spatial fixed-power extension](erodible-power-rank.md) now uses a common
+[spatial fixed-power extension](../../erodible-power-rank.md) now uses a common
 root completion and proves an exponential identity-submatrix bound with
 every input and output still erodible.
 
@@ -7401,7 +7405,7 @@ tables. These theorems do not bound canonical periods or exclude
 aggregate-only counting. A constant-size one-step machine alone
 does not provide the long-time mechanism the objective requires.
 
-The [spatial-rank theorem](binary-power-rank.md) also blocks replacing that
+The [spatial-rank theorem](../../binary-power-rank.md) also blocks replacing that
 table with an exact low-dimensional linear transfer along the binary word.
 For n>=8k+2, a central-binomial identity submatrix lies entirely within
 valid Catalan input/output pairs. Every separated linear representation
@@ -7412,7 +7416,7 @@ become exponential during repeated squaring. Investigate nonlinear
 implicit composition or canonical/aggregate restrictions; scalar
 precision and signed linear combinations do not avoid this rank bound.
 
-The [ordered-sequence ML pilot](return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
+The [ordered-sequence ML pilot](../../return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
 is now executed. Three frozen GRU runs give 55.67% ensemble accuracy and
 0.5827 mean-width AUC at widths 81--88; the matched tree baseline gives
 55.78% and 0.5757. Exact subtree swaps change the return event in 16 of 91
@@ -7429,7 +7433,7 @@ used and cannot serve as untouched tests for an adapted model.
 
 ## Latest theorem: a new clock primitive or input-dependent control is necessary
 
-The [total-clock theorem](return-clock-lattice.md) excludes the entire
+The [total-clock theorem](../../return-clock-lattice.md) excludes the entire
 straight-line weighted A/P/E language for the next five- and
 seventeen-zero all-input returns. Summing a signed clock over C_m is a
 homomorphism, and every generated program has total in
@@ -7461,7 +7465,7 @@ The original subexponential counting goal remains open.
 
 ## Previous: exact linear latent counting has a rank obstruction
 
-The new [approximate-clock result](approximate-linear-counting.md) extends
+The new [approximate-clock result](../../approximate-linear-counting.md) extends
 the obstruction to models with accumulated absolute false weight B:
 d >= p_n |c|/(|c|+B), where c is the predicted root amplitude. Small
 pointwise test error is insufficient; charge its accumulated weight
@@ -7487,7 +7491,7 @@ and a rounded terminal count at p_n yields its parity. This remains a
 conditional interface; neither training error nor a supplied-period
 Fourier control establishes its constructor or uniform error guarantee.
 
-The [monotonicity theorem](monotone-rounded-clock-obstruction.md) qualifies
+The [monotonicity theorem](../../monotone-rounded-clock-obstruction.md) qualifies
 this target: a raw monotone linear cumulative predictor with error <=1/4
 needs dimension at least p_n/3; error <1/6 needs p_n. More generally,
 D(1+2 epsilon+2 V_minus)>=p_n(1-2 epsilon), so subexponential dimension,
@@ -7506,7 +7510,7 @@ a positive control, with exact rational cutoff checks through p=2048;
 it uses a supplied period and does not count repeated root returns.
 Any successor still needs a constructor from n and terminal parity.
 
-The [positive recurrent construction](positive-rounded-counter.md) now
+The [positive recurrent construction](../../positive-rounded-counter.md) now
 realizes that shrinking-margin escape beyond a first-hit CDF. With p
 supplied, a logarithmic number of geometric activation phases followed
 by positive rewards produces a raw monotone count starting at zero and
@@ -7527,7 +7531,7 @@ Every integer period sequence below 4^n has polynomial-size clocks of
 this form nonuniformly. Do not interpret a successful fit to supplied
 periods as evidence that those periods are easy to compute.
 
-The [linear-model theorem](linear-orbit-obstruction.md) works on the
+The [linear-model theorem](../../linear-orbit-obstruction.md) works on the
 canonical root cycle itself. A model z_(t+1)=M z_t with a linear root
 marker needs at least p_n features, over any field. With affine dynamics
 on d variables and a polynomial marker of degree D, it needs
@@ -7560,7 +7564,7 @@ latent model's training data. The main counting objective remains open.
 
 ## Previous: change the rule language before scaling program learning
 
-The [positive-word ceiling](boundary-depth-ceiling.md) proves that no
+The [positive-word ceiling](../../boundary-depth-ceiling.md) proves that no
 positive A/P/E word containing E admits more than three successive
 inductions under the current primitive rules. The bound allows arbitrary
 word length, arbitrary positive A/P powers, and optional leading-tail
@@ -7595,7 +7599,7 @@ coordinates remain open, and the main counting objective remains open.
 
 ## Previous: the root action can be tiny while its coordinates remain expensive
 
-The [canonical tower restriction](canonical-tower-restriction.md) proves
+The [canonical tower restriction](../../canonical-tower-restriction.md) proves
 that the preceding full-domain interval obstruction disappears on the
 root cycle. An explicit invariant union contains at most one selected
 outer column in every parent tower group. It follows that an ordering
@@ -7626,7 +7630,7 @@ subexponential objective remains open.
 
 ## Previous: no local tower ordering makes interval counting small
 
-The [tower interval theorem](tower-interval-obstruction.md) excludes a
+The [tower interval theorem](../../tower-interval-obstruction.md) excludes a
 whole class of possible interval-orbit representations. Group states into
 two levels of the exact sweep tower, allowing **arbitrary** base ordering
 and independent arbitrary phase permutations in every column at both
@@ -7657,7 +7661,7 @@ and does not close the main research goal.
 
 ## Previous: exact boundary induction exposes the next closure obligation
 
-The [boundary-word compiler](boundary-word-induction.md) now constructs
+The [boundary-word compiler](../../boundary-word-induction.md) now constructs
 dimension-reduced programs from uniform identities, preserving endpoints
 and signed clocks without supplied trajectory labels. Starting from the
 proved one-zero physical return, it derives the two-, three-, and
@@ -7695,7 +7699,7 @@ been obtained.
 
 ## Previous: short arithmetic words need a richer recursive construction
 
-The [exact program search](return-program-search.md) supplies a new
+The [exact program search](../../return-program-search.md) supplies a new
 unconditional grammar obstruction on the actual canonical orbit. At
 physical width 30, no program with at most one exchange (forward or
 inverse) and at most three arbitrary integer powers of ordinary/tail
@@ -7729,7 +7733,7 @@ exponential period bound, or subexponential counter.
 ## Previous: use learning to discover exact transformations
 
 The user proposed machine learning as a source of intuition. The first
-[controlled experiments](return-learning.md) are now complete. They use
+[controlled experiments](../../return-learning.md) are now complete. They use
 exact F_(31,435) return transitions, whole-width train/validation/test
 splits, and additional untouched widths 73--80. State summaries, fixed
 prefixes, relative positions, and ordered local motifs have not produced
@@ -7764,7 +7768,7 @@ the next learning experiment.
 
 ## Previous: prove canonical correlation bounds before building a compiler
 
-The [correlated-counting reduction](correlated-fibre-counting.md) closes a
+The [correlated-counting reduction](../../correlated-fibre-counting.md) closes a
 gap left by the compact product representation. For r control bits, a
 family of fixed physical completions at N=2r+2 realizes every word during
 r genuine sweeps. Supplying pairwise prohibitions on simultaneous holds
@@ -7789,9 +7793,9 @@ after reordering, so one poor elimination order proves no general hardness.
 No good order, special factor algebra, or temporal compression has yet
 been proved for the actual canonical counting constraints.
 
-The earlier [fibre-readout theorem](fibre-readout-obstruction.md) requires
+The earlier [fibre-readout theorem](../../fibre-readout-obstruction.md) requires
 linear hidden information for uniform prediction, even with the entire
-observed history. The [compatibility-rank theorem](fibre-compatibility-rank.md)
+observed history. The [compatibility-rank theorem](../../fibre-compatibility-rank.md)
 requires 2^r separated linear features, allowing arbitrary basis functions,
 scalar precision, and signed weights. Bounded-degree decoding obeys
 binomial(d+D,D)>=2^r. These unconditional representation bounds coexist
@@ -7829,7 +7833,7 @@ period bound. The original subexponential counting goal remains open.
 ## Previous: retain ECO history or use an implicit interface
 
 **New asymptotic obstruction:** the
-[mass-prefix/ECO quotient](mass-prefix-obstruction.md) has exactly the
+[mass-prefix/ECO quotient](../../mass-prefix-obstruction.md) has exactly the
 successors A_m and P_m (the latter stops before the last occupied cell).
 Each edge has an explicit larger Catalan completion. Nevertheless, allowing
 a new completion at every step reaches all 2^(m-2) positive compositions
@@ -7852,7 +7856,7 @@ construction. The original counting objective remains open.
 
 ## Previous: controllers must change the duration rule
 
-The [controller theorem](return-controller-bounds.md) sharpens the proposed
+The [controller theorem](../../return-controller-bounds.md) sharpens the proposed
 escape from the period-signature obstruction. For arbitrary permutations
 of C_m times K modes, all sharing duration head+c_R, consecutive periods
 P,Q force P=b*d and Q=s*(d+1)+z*d with b,s<=K and z<=K. This gives a sharp
@@ -7881,7 +7885,7 @@ the new finite bounds as completion of the subexponential counting goal.
 ## Previous: constant head period can retain the entire counting problem
 
 **New canonical restriction:** the
-[period-signature theorem](return-period-signatures.md) rules out more than
+[period-signature theorem](../../return-period-signatures.md) rules out more than
 another endpoint formula. Any permutation of C_m with step duration
 head+c_R, valid uniformly down to m=1, forces
 p_(R+2) in {p_(R+1)+1, 2*p_(R+1)+1}. Recorded counts reject every R=17--95
@@ -7897,7 +7901,7 @@ This is a finite exclusion, not a proof that all larger depths fail. It
 provides no new fast constructor. Do not turn a simulated variable-duration
 excursion into a claimed recursive algorithm without an evaluation bound.
 
-The [new observation obstruction](head-observation-obstruction.md) proves
+The [new observation obstruction](../../head-observation-obstruction.md) proves
 that a uniform summary based only on an observed prefix's full history
 cannot determine the full return period. The useful strengthening is
 inside the actual F_(31,435) family: two explicitly certified invariant
@@ -7947,7 +7951,7 @@ subexponential counting goal remains active.
 
 ## Previous: target residual construction, not template compression
 
-The [reset-word investigation](reset-word-construction.md) changes to
+The [reset-word investigation](../../reset-word-construction.md) changes to
 reset-event time and tests the apparent grammar compression there.
 It proves that constructing the physical reset-word grammar is equivalent,
 up to constant factors, to constructing the first-coordinate word of the
@@ -7998,7 +8002,7 @@ original goal remains active.
 
 ## Previous: exact optimization of additive reset-clock sums
 
-The [multi-clock attempt](reset-clock-sums.md) allows signed sums of
+The [multi-clock attempt](../../reset-clock-sums.md) allows signed sums of
 periodic reset impulses, hence sums of unit-numerator floor terms for
 the physical head. Averaging over period shifts proves that arbitrary
 clock moduli may be reduced to divisors of the true period without
@@ -8030,7 +8034,7 @@ a construction-cost bound. The original goal remains active.
 
 ## Previous: the first concrete modular-clock candidate is rejected
 
-The [single-floor chart test](modular-clock-obstruction.md) investigates a
+The [single-floor chart test](../../modular-clock-obstruction.md) investigates a
 specific arithmetic escape from the sparse-rational theorem: physical
 occupancies represented by modular affine clocks with optional scale,
 offset, and affine drift. Such a coordinate has the form
@@ -8059,7 +8063,7 @@ exponential canonical period growth remains unproved.
 
 ## Previous: exact temporal transfers cannot remain small
 
-The [temporal-transfer theorem](temporal-transfer-obstruction.md) closes
+The [temporal-transfer theorem](../../temporal-transfer-obstruction.md) closes
 another specific continuation: completing the compact two-column history
 relation as a small time-homogeneous linear transfer. If its output is zero
 at every positive nonreturn before p_L and nonzero at p_L, a unit-duration
@@ -8094,7 +8098,7 @@ duration transfers and all-field rank witnesses on small canonical laps.
 
 ## Previous: a bound for branch-changing sparse rational trajectory formulas
 
-The [new theorem](sparse-trajectory-obstruction.md) rules out compressing
+The [new theorem](../../sparse-trajectory-obstruction.md) rules out compressing
 an orbit into a small explicit collection of sparse rational formulas
 for its coordinates. For N distinct states of mass M, the total chart
 support charge C satisfies N<=(M+1)C. Large binary-encoded exponents,
@@ -8152,8 +8156,8 @@ head at most q+1. At q=435 an exact finite cone certificate sharpens this
 to head 2 for every n>=436. Thus the direct right-padding image cannot
 be invariant when it removes two or more coordinates. Here n is the
 reduced-family width, so physical length is n+16. See
-[the proof and scope](exploratory-leads.md#5-direct-positive-power-padding-is-obstructed)
-and [the reproducible audit](padding_obstruction_audit.py).
+[the proof and scope](../../exploratory-leads.md#5-direct-positive-power-padding-is-obstructed)
+and [the reproducible audit](../../padding_obstruction_audit.py).
 
 The next experiment should start from the exact identity
 
@@ -8202,7 +8206,7 @@ no new canonical period. No broader experimental search was run this round.
 ## Previous: exploratory leads and a modified family with real reduction
 
 The user requested experiments and play with leads. The
-[completed exploratory batch](exploratory-leads.md) finds the exact identity
+[completed exploratory batch](../../exploratory-leads.md) finds the exact identity
 F_(d,-r,m+r) iota_r = iota_r F_(d,0,m), with
 iota_r(a,z)=(a+r,z,0^r). It preserves the formal weights and reduces a
 modified mass-equals-width root problem to an arbitrarily smaller
@@ -8225,7 +8229,7 @@ further exploratory comparisons, not an asymptotic conclusion.
 
 ## Previous: arithmetic induction and its evaluation cost
 
-The [completed induction attempt](arithmetic-induction-closure.md) unifies
+The [completed induction attempt](../../arithmetic-induction-closure.md) unifies
 the canonical reductions in F_(d,q)=P_d A^q E, with E(a,z)=J^a(0,z).
 Finite arbitrary-suffix certificates prove the chain
 F_(3,1) -> F_(5,0) -> F_(15,15) -> F_(31,435), removing a total of
@@ -8254,7 +8258,7 @@ of reductions or midpoint reconstruction has been proved.
 
 ## Previous: deep arithmetic transfer attempt
 
-The [deep attempt](arithmetic-flux-attempt.md) now includes complete
+The [deep attempt](../../arithmetic-flux-attempt.md) now includes complete
 canonical period and midpoint checks at L=31,35,50. Exact nested summaries
 compose guards, weights, and root markers in O(L) arithmetic, but their
 constructor builds almost one leaf per Q return in all three cases.
@@ -8279,7 +8283,7 @@ goal remains open; 234 focused tests validate the components and limits.
 
 ## Previous: four parallel relaxations
 
-All four branches are [completed and compared](parallel-relaxations.md).
+All four branches are [completed and compared](../../parallel-relaxations.md).
 The exact temporal-flux transfer now counts all fixed-t cycles at every
 growing width in polynomial time; t=3 has a proved rational generating
 function. This supplies actual canonical state-space structure, but does
@@ -8309,7 +8313,7 @@ they are not evidence that such a construction is already available.
 
 ## Previous arithmetic attempt
 
-The [arithmetic return attempt](weighted-return-variants.md) now constructs
+The [arithmetic return attempt](../../weighted-return-variants.md) now constructs
 a phase-skipping operation: exact injection powers, guarded affine motifs,
 and symbolic certification on residue classes. A separate verifier proves
 a quadratic primitive-period formula and midpoint for every mass
@@ -8326,7 +8330,7 @@ representation-size bound applicable at M=width. Collecting more isolated
 fixed-width polynomials is insufficient. Nested induction is not yet
 implemented.
 
-The previous [direct space–time counting attempt](spacetime-counting.md) implements
+The previous [direct space–time counting attempt](../../spacetime-counting.md) implements
 both the period and physical midpoint bit, without an assumed counting
 oracle. Its 91 tests pass, but the representation provably needs
 Omega(p_n/n) distinct queries. Completed benchmarks use about 1.69–3.79
@@ -8351,8 +8355,8 @@ h+1 map to h+1 in one lap, a three-cell front decreases exactly when
 its cap is the root R_(h+3). More generally the decreasing b-cell caps
 in this sector have Catalan(b-2) explicit normal forms. This theorem
 holds at all periods. Both observed canonical three-cell states lie
-in the sector and have non-root caps. See [Round 56](round56.md) and
-[the proofs](boundary_ancestry.md).
+in the sector and have non-root caps. See [Round 56](../../round56.md) and
+[the proofs](../../boundary_ancestry.md).
 
 The missing invariant must now justify returns to the boundary. A
 sufficient theorem would put every future canonical three-cell boundary
@@ -8395,14 +8399,14 @@ contacts. Preserve canonical reachability and bulk phase in either
 approach, including possible period doubling. A coherent noncanonical
 period-8 example develops a front for 105 steps and then loses it, so
 coherence and power-of-two periods alone are insufficient. See
-[Round 55](round55.md) and [the proofs](contact_episodes.md).
+[Round 55](../../round55.md) and [the proofs](../../contact_episodes.md).
 
 Round 54's equal-size cancellation and stronger shrinking law remain
 proved. It independently reconstructs canonical data through width
 250,000 and recovers the 46-cell factor. Its adversarial erosion result
 concerns an enlarged relation that freely replaces the bulk. See
-[the cancellation theorem](cap_cancellation.md) and
-[the earlier obstruction's scope](cap_boundary.md). This user-authorized
+[the cancellation theorem](../../cap_cancellation.md) and
+[the earlier obstruction's scope](../../cap_boundary.md). This user-authorized
 structural branch has no demonstrated subexponential counting consequence.
 
 **Whirling follow-up, Round 53:** the original Round 14 audits already
@@ -8412,17 +8416,17 @@ ordinary-whirling encodings rejects every order/direction choice at n=3;
 all share the same five-state diagram. The precise guarded/lazy variant
 remains unidentified with a published model. Further internal
 work needs a new identity or representation, not another generic whirling
-or defect-density experiment. See [Round 53](round53.md).
+or defect-density experiment. See [Round 53](../../round53.md).
 
 **Reference packet; outreach declined.** The
-[review packet](review/README.md) isolates the exact Catalan permutation,
+[review packet](../../review/README.md) isolates the exact Catalan permutation,
 its counting target, and selected arguments. A definition-level comparison
 finds a specific difference from ordinary cumulative-coordinate whirling;
 it does not exclude other encodings. The materials remain available for
 internal research; the outreach draft has been deleted. No external review
 has occurred, and failed templates alone do not establish novelty or
 general hardness. The supplied long
-overview is [reconciled with later rounds](review/ledger-reconciliation.md),
+overview is [reconciled with later rounds](../../review/ledger-reconciliation.md),
 including the finite length-69 result and the remaining all-width gaps.
 
 **Completed token-position test, Round 52:** no transaction protocol was
@@ -8436,7 +8440,7 @@ independent Python replay checks all 60,546 survivors of the first four.
 Stop these templates. More controller memory, different registers, and
 other token-position interfaces remain open, but require a new explicit
 invariant before another search. No counting algorithm follows. See
-[Round 52](round52.md) for the proof, scope, and reproduction.
+[Round 52](../../round52.md) for the proof, scope, and reproduction.
 
 **Proposal leading to Round 52, Round 51:** let the token's position select the
 gate, using permanently wired paths between distinct internal control
@@ -8448,7 +8452,7 @@ length four has cycles of lengths 3, 5, and 6. Require either a canonical-only
 invariant or multiple persistent auxiliary encodings, then prove a concrete
 shared-register transaction before a larger search. A compositional fourth
 cell, initialization, stopping/counting, and a width bound are still required.
-See [Round 51](round51.md) for the exact scope and stop conditions.
+See [Round 51](../../round51.md) for the exact scope and stop conditions.
 
 **Completed shared-register test, Round 50:** no faithful encoding was
 obtained. Cyclic path registers implement increment/decrement at width
@@ -8460,7 +8464,7 @@ wirings and all 9^10 wirings for one specified persistent auxiliary-bit
 encoding that escapes the theorem. General small-treewidth encodings
 remain open. Stop these wiring templates; further work needs a concrete
 joint data/phase memory invariant or a different encoding, not a larger
-blind search or a full solver. See [Round 50](round50.md).
+blind search or a full solver. See [Round 50](../../round50.md).
 
 **Width-based proposal, Round 49:** target polynomial-size ARRIVAL encodings
 with small treewidth. Haslebacher's ICALP 2025 algorithm runs in
@@ -8471,9 +8475,9 @@ lcm periods at width at most three. The new missing component is a
 faithful neighboring-cell interface with a proved width bound. Test two
 overlapping gates with persistent shared storage and a construction that
 extends to further cells; a joint-orbit table does not qualify. No such
-encoding is known. See [Round 49](round49.md) for the source, counting
+encoding is known. See [Round 49](../../round49.md) for the source, counting
 lemma, novelty check, and conditions for further work.
-The later [cube-root budget update](arrival-budget-update.md) also admits
+The later [cube-root budget update](../../arrival-budget-update.md) also admits
 quadratic-size graphs without this additional width condition.
 
 **Completed component test, Round 48:** a positive pair gate at fixed mass
@@ -8487,13 +8491,13 @@ private O(log n)-switch variable-mass component route: n independent
 universal components would exceed the original size-only ARRIVAL budget.
 Round 49's treewidth-dependent solver and the later cube-root general
 solver permit larger graphs, without invalidating this size lower bound.
-The later [linear-size isolated construction](rotor-readout-obstruction.md)
+The later [linear-size isolated construction](../../rotor-readout-obstruction.md)
 matches this component bound, with a static mass label and an external
 decoder. It supplies no neighboring-cell interface. Its readout theorem
 also excludes reusable bit/branch ports at finite horizons without linear
 switch cost. Do not promote the component to a full reduction or start
-building a solver. See [Round 48](round48.md) for the lower bound and the
-[new budget](arrival-budget-update.md) for the surviving algorithmic target.
+building a solver. See [Round 48](../../round48.md) for the lower bound and the
+[new budget](../../arrival-budget-update.md) for the surviving algorithmic target.
 
 **Original applicability proposal, Round 47:** investigate a faithful,
 scheduled Snaperz encoding into O(n log n) ARRIVAL switches. That target
@@ -8506,7 +8510,7 @@ binary/complementary memory invariant, including scratch-state behavior.
 This specification falls outside Round 41's direct unary and fixed-count
 encodings, but that does not prove it implementable. Do not build a full
 ARRIVAL solver until a faithful encoding and acceptable size bound exist.
-See [Round 47](round47.md) for the proof, source, and stop conditions.
+See [Round 47](../../round47.md) for the proof, source, and stop conditions.
 Its original O(n log n) target is now relaxed to O(n^2) by the verified
 October 2026 solver; its exact counting reduction remains applicable.
 
@@ -8530,7 +8534,7 @@ dual finite evaluations cover 57-255, and an E_256 prefix certificate
 excludes every larger length by one differing coordinate. Any further
 extension must change the bridge pattern and bound its construction cost;
 the failed fixed counts must not be presented as an induction. See
-[Round 46](round46.md) for proofs, exact scope, and reproduction.
+[Round 46](../../round46.md) for proofs, exact scope, and reproduction.
 
 **Infinite-family audit, Round 45:** the 16-cell first-return identity gives
 467 M_r <= p_(16+r) <= (466+r) M_r, so explicit iteration of the reduced
@@ -8540,7 +8544,7 @@ fails at tail length 388, even after the 93-sweep shift. The general
 reflection bridge gives a return multiple 2a+b+2(n-1)-d, but no unbounded
 length sequence with cheaply constructed bridges is known. Proving the
 canonical branch is sufficient; exhaustive uniqueness over all phases is
-unnecessary for period computation. See [Round 45](round45.md).
+unnecessary for period computation. See [Round 45](../../round45.md).
 
 **Length-69 proof attempt, Round 44:** the user authorized deriving the
 phase-23 mechanism. The reflection side now has an all-tail factorization
@@ -8548,10 +8552,10 @@ proved by fixed-prefix boundary checks. Two exact finite evaluations select
 phase 23 and derive the primitive period by reflection plus short
 non-return witnesses. The 780- and 834-return computations are still explicit;
 their closed symbolic derivation and an infinite-family mechanism remain
-open. See [Round 44](round44.md). This result does not reopen generic
+open. See [Round 44](../../round44.md). This result does not reopen generic
 hierarchical compression without a closure theorem.
 
-The [shared-wait follow-up](canonical69-shared-wait.md) identifies the
+The [shared-wait follow-up](../../canonical69-shared-wait.md) identifies the
 mechanism behind the first `(14,39)^20`: an independent 27-cell cycle
 repeats until a 42-cell prefix wakes. The latter prefix is exactly 102
 sweeps after the saved width-50 auxiliary job, whose first-event clock
@@ -8570,7 +8574,7 @@ guard-index experiment. That run is complete. Indexing improves the existing
 grammar constructor by 2–3x where both modes finish, while complete indexed
 counting remains 88–241x slower than streaming scalar simulation on completed
 cases. Different-state reuse stays at 1–4 sweeps, with no observed growth in
-mean useful block length. See [Round 43](round43.md) for all successes and
+mean useful block length. See [Round 43](../../round43.md) for all successes and
 failures. Keep the implementation as a diagnostic and stop tuning this
 attempt. The lower bound permits a polynomial improvement in principle;
 this experiment supplies no evidence for one. A new proposal needs an
@@ -8583,7 +8587,7 @@ have different branch itineraries within 2n-3 sweeps. Consequently an
 ordinary grammar for a canonical return has Omega(p_n/n^2) rules. Even an
 infinite-family construction in this representation is subexponential only
 when direct simulation is already subexponential on that family. See
-[Round 42](round42.md), §§6–8. Do not promote cache tuning, binary repetition,
+[Round 42](../../round42.md), §§6–8. Do not promote cache tuning, binary repetition,
 or a different ordinary word compressor as an escape from this theorem.
 Stronger parameterized grammars would need new exact evaluation semantics;
 their name alone is not a surviving construction.
