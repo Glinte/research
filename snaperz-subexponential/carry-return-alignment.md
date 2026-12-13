@@ -19,6 +19,9 @@ sees the entire packed period. Indeed C_k=O(4^k/k^(3/2)), so the
 last inequality gives k >= log_4 n+(3/2) log_4 log_4 n−O(1).
 The middle one gives r >= 2 sqrt(k).
 
+**Finite refinement.** For all widths the full period is forced
+at every site i<=27. It is also forced at every site when n<=52.
+
 The proof uses an interval during which two erasing prefixes have
 equal length under reflection. On either side only a short list
 of arrivals into a growing suffix is possible. It does not bound
@@ -156,3 +159,52 @@ Run `python3 -m unittest carry_return_alignment_test` to check the
 common intervals, reflected suffixes and head restrictions over
 small reflected pairs. The tests allow arbitrary suffixes at the
 two initial balanced cuts and offsets from i to 3n−1.
+
+## 5. The first 28 sites
+
+Take i=27 and n>=53. The alignment applies since n>=2i−2.
+We have a>=26, k>=16 and r<=11. After j drops, keep the j
+cells w immediately to the right of the marked pile, through the
+original site i. That site is empty through time S_x since
+S_x<=i+k<2i. So are all later sites. As long as the marked
+pile pushes on each idle step there are just two rules
+
+    next drop     w -> 0 || A(w)
+    idle push     w -> A(w+e_0).
+
+Keep only outputs with last entry zero. The first step is a
+drop from the empty word. No sequence can stay forever at fixed
+j, as j pushes fill at least the first j entries. Enumerate
+recursively through j=10, recording the maximum total idle
+count U_j, and the maximum V_j allowing one further drop with
+site i still empty. The function `idle_limits(10)` gives
+
+    j      1  2  3  4  5  6   7   8   9  10
+    U_j    0  1  3  5  8  12  16  21  26  32
+    V_j    0  1  2  4  7  11  15  20  25  31.
+
+Indeed the first possible failure to push at any j<r would
+require an earlier idle count of a+j−1. But U_j<26+j−1
+through j=10. Thus both sides use actual pushes throughout.
+For r<=10 this gives c_x<=25, including zero when r=1.
+This contradicts (3). For r=11 we have k=16 and n>3k, so
+Section 3 gives c_x=32, contradicting V_10=31. Hence site 27
+has the full period. Divisibility gives the earlier sites too.
+
+For 3<=n<=52 the [literal verifier](carry_return_alignment.cpp)
+counts consecutive pairs of a maximal zero run followed by a
+maximal one run in the cyclic terminal word. Clip both lengths
+at 128 and count each pair of clipped lengths separately. The
+gcd of p and all the counts is one at each width. Indeed run
+
+    g++ -O3 -std=c++17 carry_return_alignment.cpp -o /tmp/align
+    /tmp/align
+
+The columns give width, ordinary period and gcd. The largest
+period scanned is 94695837 at width 49. The program fails if
+any scan exceeds 100000000 steps. The initial counter for the
+zero run is n−2 since the last positive terminal phase is at
+−(n−1) by the inverse ramp. Each repetition of a shorter
+primitive word would repeat every cyclic run pair, so the gcd
+certificate forces the full terminal period. Width one is
+constant and width two alternates.

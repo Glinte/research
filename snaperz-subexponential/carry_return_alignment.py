@@ -54,11 +54,39 @@ def max_width(i):
     return i-r
 
 
+def idle_limits(limit):
+    """Maximum idle counts while the original site remains empty.
+
+    Start on a pile large enough to keep sending on every idle tick.
+    Record both the unrestricted maximum at each number of drops and
+    the maximum allowing one more drop with the site still empty.
+    """
+    any_end = [0]*(limit+1)
+    can_drop = [0]*(limit+1)
+
+    def visit(w, idle):
+        j = len(w)
+        any_end[j] = max(any_end[j], idle)
+        z = (0,)+sweep(w)
+        if z[-1]:
+            return
+        can_drop[j] = max(can_drop[j], idle)
+        if j == limit:
+            return
+        while not z[-1]:
+            visit(z, idle)
+            z = sweep((z[0]+1,)+z[1:])
+            idle += 1
+
+    visit((), 0)
+    return any_end, can_drop
+
+
 def full_period(n, i):
     """Sufficient condition for period p at zero-based site i."""
     if not 0 <= i < n:
         raise ValueError("invalid site")
-    if i <= 17:
+    if n <= 52 or i <= 27:
         return True
     if n < 3*i:
         return False
