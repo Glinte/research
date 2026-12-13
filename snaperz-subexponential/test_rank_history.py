@@ -6,7 +6,7 @@ from math import lcm
 from random import Random
 
 import snaperz
-from rank_history import (D, F, FAR, J, NESTED, OUTER, RULE, U, RankHistories,
+from rank_history import (BLANK, D, F, FAR, J, NESTED, OUTER, RULE, U, VISIT, RankHistories,
                           Verify, Visit, Walks, Words, moduli, sweep)
 
 
@@ -91,14 +91,15 @@ def trace(n, steps, gaps="both"):
                 m = J
             r = min(FAR, p[i+1]-j) if i+1 < n else 0
             after = min(FAR, q[i+1]-q[i]) if i+1 < n else 0
-            if gaps in ("before", "arcs") or gaps == "close" and not (m == D and r == FAR):
+            if gaps in ("before", "arcs", "blanks") or gaps == "close" and not (m == D and r == FAR):
                 after = 0
             stack = records.setdefault((i, j), [])
             delay = 0
-            if gaps == "arcs":
+            if gaps in ("arcs", "blanks"):
                 # Track each open excursion through its first return.
                 for h in pending[i]:
-                    records[i, h, "arc"].append(m)
+                    letter = m if gaps == "arcs" else VISIT if j == h-1 else BLANK
+                    records[i, h, "arc"].append(letter)
                 pending[i].discard(q[i])
                 if m == U and r:
                     pending[i].add(j)
@@ -190,6 +191,30 @@ class VerifyTests(unittest.TestCase):
     def test_arcs(self):
         self.check_reduced("arcs")
 
+    def test_blanks(self):
+        self.check_reduced("blanks")
+
+    def test_blanks_from_clocks(self):
+        for n in range(2, 24):
+            steps = snaperz.reference_count(n)["period"]
+            _, clocks = trace(n, steps, "close")
+            _, words = trace(n, steps, "blanks")
+            expected = {key: value for key, value in words.items() if len(key) == 3}
+            actual = {}
+            for (i, j), stack in clocks.items():
+                contents = []
+                for c in stack:
+                    if c.right != FAR:
+                        continue
+                    contents.extend([BLANK]*(c.delay-1))
+                    contents.append(VISIT)
+                    if c.move == D:
+                        opener = NESTED if c.after else OUTER
+                        actual.setdefault((i, j+1, "arc"), []).extend([opener, *contents])
+                        contents = []
+                self.assertFalse(contents)
+            self.assertEqual(expected, actual)
+
     def check_reduced(self, mode):
         n, steps = 16, 286
         path, records = trace(n, steps, mode)
@@ -205,6 +230,8 @@ class VerifyTests(unittest.TestCase):
             a = stack[-1]
             if len(key) == 3:
                 changes = [NESTED if a == OUTER else OUTER, U if a == D else D]
+                if mode == "blanks":
+                    changes.append(VISIT if a == BLANK else BLANK)
                 short = self.w.build(stack[:-1])
                 self.assertIsNone(checker.prefix(n, {**offers, key: short}, steps))
             else:
@@ -302,6 +329,9 @@ class CountTests(unittest.TestCase):
 
     def test_arcs(self):
         self.check_reduced("arcs")
+
+    def test_blanks(self):
+        self.check_reduced("blanks")
 
     def check_reduced(self, mode):
         for n in (1, 5, 11, 14, 16):

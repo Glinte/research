@@ -43,6 +43,8 @@ separately for these visit words. The growth of Z is open.
 The [excursion variant](#five-symbol-excursions-without-elapsed-times)
 uses only constant alphabets, keeping the motion and starting gap on
 each visit and a separate word of five symbols at each position.
+The [four-symbol refinement](#four-symbols-and-a-comparison-with-the-elapsed-time-criterion)
+also follows from the original elapsed-time criterion.
 
 ## Reading the walks
 
@@ -416,6 +418,65 @@ and polynomial work bounds apply. Joint adjacent motion grammars
 still suffice since both positions can be tracked in n² states.
 The complexity of the separate excursion words on the packed lap
 remains open.
+
+## Four symbols and a comparison with the elapsed-time criterion
+
+Use `packed(n, gaps="blanks")`. Keep the same ordinary visits as in
+the excursion variant. On each A_j keep the O and N openers, record
+V on all motions from depth one and B on all deeper motions. The
+polynomial theorem still holds, now with just a constant number of
+states per grammar node in the excursion check.
+
+The letter after V identifies the motion of X at depth one. B means
+U, another V means F, and an opener means D. A terminal V takes the
+last motion of the required depth-one list. Require that a nonfinal
+opener is followed by V, and that B occurs only after V or B and
+cannot be followed by an opener. Require an initial opener whenever
+the word is nonempty.
+
+Compare the same first two projections as before. For the third
+compare the following words in order.
+
+* From A_j emit U on a depth-one U and B for each blank.
+* From A_(j−1) emit U on every N opener and B on every interior
+  letter of such an excursion.
+
+The number of B's in the second word gives precisely the number
+of blanks needed in A_j, completing the prefix length rule. The
+second word also specifies the entire run of blanks after each U,
+including a possibly unfinished final run. Thus given the openers,
+the depth-one motions and the preceding position's word, the new
+word is forced. The O wait check works unchanged. The scan needs
+only the opener type and whether it is at depth one, just after U,
+or among blanks.
+
+### Why the complexity bound is at least as strong
+
+The five-symbol words give these four-symbol words by tracking
+depth in at most n+1 states. There is also a grammar construction
+from the original numerical visits, even with just the closing bit.
+At position j−1 keep only far visits of X. End a group at each D.
+Each group is the depth-one motion list of one excursion in A_j.
+
+* Use O for a closing D ending at gap zero and N for one ending far.
+* Turn each visit into V. Before a visit carrying a positive elapsed
+  time h, insert h−1 copies of B. These are exactly the intervening
+  ticks below depth one.
+
+For the opener determined at the end of each group, scan backwards,
+remembering its type and placing it at the start of the group. A
+grammar can run this scan with a constant number of variants per
+rule. Powers of B use O(log(p+1)) rules each. There is at most one
+unfinished final group per position. Supply its opener separately
+if needed, including a possible opener with no visits yet, and append
+a possible final run of B's. These exceptions cost O(log(p+1)) rules.
+The [tests](test_rank_history.py) check the conversion on full laps
+through width 23.
+
+Consequently small numerical visit grammars or small five-symbol
+grammars imply small four-symbol grammars, with polynomial overhead
+in n and the source sizes. This implication concerns grammar sizes.
+It does not order the measured ratios at individual finite widths.
 
 ## Checks and measurements
 

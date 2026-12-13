@@ -394,7 +394,7 @@ class Timings:
         return self.w.join(a, summary.first), self.w.join(b, summary.second)
 
 
-OUTER, NESTED = 3, 4
+OUTER, NESTED, VISIT, BLANK = 3, 4, 5, 6
 
 
 def opening(c):
@@ -413,8 +413,8 @@ def wait_move(previous, current):
     return None
 
 
-def arc_letters(records):
-    """One visit per rank and one motion per open positive-gap excursion."""
+def arc_letters(records, blanks=False):
+    """One visit per rank and one letter per open positive-gap excursion."""
     positions = {i: j for i, j in records}
     out = {}
     for (i, j), c in records.items():
@@ -423,8 +423,18 @@ def arc_letters(records):
         if symbol is not None:
             out[i, j, "arc"] = symbol
         for h in range(j+1, positions.get(i+1, j)):
-            out[i, h, "arc"] = c.move
+            out[i, h, "arc"] = (VISIT if h == j+1 else BLANK) if blanks else c.move
     return out
+
+
+def blank_tick(c):
+    return c if c == BLANK else None
+
+
+def decode_visit(c, following):
+    if c == VISIT:
+        return U if following == BLANK else F if following == VISIT else D
+    return c if c in (OUTER, NESTED, BLANK) else J  # J always fails the scan
 
 
 class Arc(NamedTuple):
@@ -438,11 +448,35 @@ class Arc(NamedTuple):
 
 
 class Arcs:
-    """Verify one additional five-symbol word per rank and position."""
+    """Verify one additional fixed-alphabet word per rank and position."""
 
-    def __init__(self, words):
+    def __init__(self, words, blanks=False):
         self.w = words
+        self.blanks = blanks
         self.cache = {}
+
+    def blank_step(self, x, state):
+        # State magnitude is 1 at the first level, 2 just after U,
+        # 3 in a run of blanks. The sign still indicates the opener.
+        w, m = self.w, self.w.value[x]
+        if not state:
+            if m == OUTER:
+                return Arc(1, x, waits=w.letter(F))
+            if m == NESTED:
+                return Arc(-1, x, nested=w.letter(U))
+            return None
+        if m == BLANK:
+            if abs(state) == 1:
+                return None
+            d = 3
+        elif m in (U, D, F) and abs(state) != 2:
+            d = {U: 2, D: 0, F: 1}[m]
+        else:
+            return None
+        return Arc(d if state > 0 else -d, 0,
+                   x if m != BLANK else 0, x if m in (U, BLANK) else 0,
+                   w.letter(BLANK) if state < 0 else 0,
+                   w.letter(F if d else U) if state > 0 else 0)
 
     def scan(self, x, j, depth=0):
         if not x:
@@ -459,6 +493,8 @@ class Arcs:
                 right = self.scan(b, j, left.depth)
                 if right is not None:
                     result = Arc(right.depth, *(w.join(u, v) for u, v in zip(left[1:], right[1:])))
+        elif self.blanks:
+            result = self.blank_step(x, depth)
         else:
             m = w.value[x]
             if not depth and m in (OUTER, NESTED):
@@ -483,13 +519,21 @@ class Arcs:
                 first = image(data.get((i, j-1), 0), far_move)
                 key = i, j, "arc"
                 old, offer = data.get(key, 0), offers.get(key, 0)
-                k = w.size[start] + w.size[first] + w.size[nested] - w.size[old]
+                deeper = image(nested, blank_tick) if self.blanks else nested
+                k = w.size[start] + w.size[first] + w.size[deeper] - w.size[old]
                 if not 0 <= k <= w.size[offer]:
                     return None
                 if k:
                     counts[key] = k
                     data[key] = w.join(old, w.slice(offer, 0, k))
-                arc = self.scan(data.get(key, 0), j)
+                word = data.get(key, 0)
+                if self.blanks and word:
+                    # The last V, if terminal, is known from the
+                    # required list of first-level motions.
+                    last = w.at(first, w.size[first]-1) if first else D
+                    pad = BLANK if last == U else VISIT if last == F else OUTER
+                    word = image(w.join(word, w.letter(pad)), decode_visit, True)
+                arc = self.scan(word, j)
                 if (arc is None or not w.equal(start, arc.starts)
                         or not w.equal(first, arc.first) or not w.equal(nested, arc.deeper)):
                     return None
@@ -509,10 +553,10 @@ class Verify:
     """Check a prefix from the packed start. The step returning is excluded."""
 
     def __init__(self, words, divisors=(), gaps="both"):
-        if gaps not in ("both", "close", "before", "arcs"):
+        if gaps not in ("both", "close", "before", "arcs", "blanks"):
             raise ValueError("unknown gap encoding")
         self.gaps = gaps
-        self.arcs = Arcs(words) if gaps == "arcs" else None
+        self.arcs = Arcs(words, gaps == "blanks") if gaps in ("arcs", "blanks") else None
         if self.arcs:
             divisors = ()
         self.all_returns = gaps == "before"
@@ -526,7 +570,7 @@ class Verify:
 
     def encode(self, records):
         if self.arcs:
-            return arc_letters(records)
+            return arc_letters(records, self.arcs.blanks)
         if self.gaps == "close":
             records = {key: closing_bit(c) for key, c in records.items()}
         elif self.all_returns:
@@ -592,6 +636,7 @@ class Verify:
             "close": (illegal_reduced, invalid_reduced, receive_up_reduced),
             "before": (illegal_before, invalid_before, receive_up_before),
             "arcs": (illegal_before, invalid_arcs, receive_up_before),
+            "blanks": (illegal_before, invalid_arcs, receive_up_before),
         }[self.gaps]
         give, take, deferred = waits or {}, {}, {}
         n = len(ends)
