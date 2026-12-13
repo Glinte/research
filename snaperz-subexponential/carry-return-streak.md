@@ -94,3 +94,91 @@ Every dyadic period d occurs and its doubling level satisfies
 Also \(K_t\le5376+td\). For all sufficiently large n one can
 therefore take the largest power of two d at most
 \(\tfrac12\log_2 n\), giving the claimed asymptotic estimate.
+
+## What must happen just before a long final run
+
+**Theorem.** If \(n\ge5376\) and \(r\ge65\), then
+
+    r = 16 modulo 32.
+
+The deletion record must end with
+
+    0^2083 1^8 0^428 1^r.
+
+In particular any [trace-preserving single omission](carry-return-trace.md)
+at a rank m must have \(p_m=H_m+m-1\) and this ending at width m
+with \(r\ge366193\). Indeed m would be a multiple of 32 above 5376
+with \(p_m\le3m-122492\), so use \(b\le32\) in the first theorem.
+The numerical restriction does not exclude all such endings.
+
+### Reading a reversed deletion record on the ordinary trajectory
+
+Assume \(h=H_n\). Let \(Y_t=A^t O_n\), where \(O_n\) is the all-one
+word. After j steps of erasure let u be the remaining prefix and m
+its width. Set \(t=h-j-m\), the number of idle ticks still to come.
+The prefix of \(Y_t\) of width m is exactly
+
+    E_m u,       E_m = D A^m.
+
+Indeed u is a balanced prefix of \(Y_j\). By [reflection at a
+cut](peak-gap-reflect.md) its image under \(E_m\) is a prefix of
+\(D A^m Y_j=Y_t\), using \(D A^h O_n=O_n\).
+
+Now traverse erasure **backwards**. Begin at the empty prefix of
+\(Y_0\). Each step either appends a singleton to the prefix at the
+same time or advances the time by one, keeping its width.
+
+* A reversed deletion appends a singleton, by
+  \(E_{m+1} I(u\Vert 1)=(E_m u)\Vert1\). This follows by the same
+  reflection at the cut.
+* A reversed idle advances the prefix by one ordinary sweep. It
+  leaves a terminal zero in that prefix, since \(E_m I u=K_m u\)
+  and the [contact reflection](reflection-bridge.md) \(K_m\)
+  preserves the terminal bit. The word u ends in zero by the idle
+  assumption.
+
+The first r append operations occur at t=0. No other append is
+allowed there. Thereafter the following calculation retains every
+possible path. At time t, extend any current cut over any number
+of consecutive following ones. Keep a cut m into time t+1 only
+when the ordinary row at that time has zero at site m-1. This test
+is sufficient for the isolated prefix sweep to end in zero since
+a terminal one at the boundary can only stay positive. Thus every
+retained cut remains balanced. The calculation never needs two
+different histories at a single cut. Each extension ends in one,
+while every prefix just advanced to a new time ends in zero.
+Stripping trailing ones uniquely recovers the latter cut.
+
+### A calculation on 32 starting cuts
+
+Run through 2511 idle ticks, stopping before any appends at time
+2511. There are enough idle ticks by the 64-cell window, which has
+only \(1276+b\) deletions up to time 246317. The same window gave
+an idle tick after 246317, so \(n-r\ge1276\).
+
+The [calculation](carry_return_streak.py) at width 192 starts with
+all cuts 65 through 96 at time zero. Only one path remains at the
+end. Its starting cut was 80, its ending cut is 88 and all eight
+extensions were at time 428. Over all tested branches the largest
+displacement from the starting cut, even before testing the next
+ordinary sweep, was 34.
+
+To see why this covers all larger starting cuts, the same code checks
+that the deletion times of widths 64 and 96 up to 2511 are exactly
+436 through 443 in both cases. By [repeated tile insertion](erasure-bulk.md)
+the eroder of every width \(64+32k\) at each such time has the form
+\(U_t\Vert V_t^k\) with \(|U_t|\le64\), \(|V_t|=32\) and at most
+eight deletions. The ordinary row of width n thus starts with this
+word at \(k=\lfloor n/32\rfloor-2\). It covers at least n-39 cells.
+
+Translate r into the range 65 through 96 by subtracting a multiple
+of 32. The tested entries for both starting cuts lie in the repeated
+part and agree by this translation. Indeed the smallest tested site
+is at least 64 and, until any first discrepancy, testing a possible
+extension reads at most 34 sites beyond the starting cut. Both
+right margins suffice. This proves that the stated surviving path
+is forced, giving the residue and terminal record in reverse order.
+
+Run `python3 -m unittest carry_return_streak_test` to check the window's
+idle tick, the head bound and reversed paths on small packed laps,
+and the complete short calculation used for all larger cuts.

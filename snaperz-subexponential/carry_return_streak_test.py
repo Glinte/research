@@ -4,6 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
+from carry_return_streak import certificate, paths
 from snaperz import sweep
 
 
@@ -41,6 +42,38 @@ class StreakTests(unittest.TestCase):
         row, m = data['state'], data['left']
         self.assertEqual(sweep(row[:m])[-1], 0)
         self.assertEqual(sweep(row[m:])[-1], 0)
+
+    def test_packed_completion_paths(self):
+        hits = []
+        for n in range(5, 33):
+            ordinary = eroder = (1,)*n
+            code = []
+            while eroder:
+                ordinary = sweep(ordinary)
+                eroder = sweep(eroder)
+                code.append(eroder[-1])
+                if eroder[-1]:
+                    eroder = eroder[:-1]
+            if ordinary[0] != n:
+                continue
+            hits.append(n)
+            reverse = code[::-1]
+            r = reverse.index(0)
+            times = []
+            t = 0
+            for bit in reverse[r:]:
+                if bit:
+                    times.append(t)
+                else:
+                    t += 1
+                    active, _ = paths(n, [r], t)
+                    self.assertEqual(active[r+len(times)], (r, tuple(times)))
+        self.assertEqual(hits, [5, 6, 8, 9, 10, 12, 16, 17, 18, 20])
+
+    def test_bulk_certificate(self):
+        times = tuple(range(436, 444))
+        self.assertEqual(certificate(),
+                         (times, times, ({88: (80, (428,)*8)}, 34)))
 
 
 if __name__ == '__main__':
