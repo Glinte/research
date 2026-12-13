@@ -176,6 +176,11 @@
 - Code · [`carry_return_layers.cpp`](../../carry_return_layers.cpp)
 - Tests · [`carry_return_layers_test.py`](../../carry_return_layers_test.py)
 
+## [All opening labels survive a change of scan](../../carry-return-openings.md)
+
+- Code · [`carry_return_openings.py`](../../carry_return_openings.py)
+- Tests · [`carry_return_openings_test.py`](../../carry_return_openings_test.py)
+
 ## [A rotation inside every value carry](../../carry-return-rotation.md)
 
 - Code · [`carry_return_rotation.py`](../../carry_return_rotation.py)
@@ -190,6 +195,11 @@
 
 - Code · [`carry_return_trace.py`](../../carry_return_trace.py)
 - Tests · [`carry_return_trace_test.py`](../../carry_return_trace_test.py)
+
+## [An arithmetic return by removing the first pile](../../carry-return-turn.md)
+
+- Code · [`carry_return_turn.py`](../../carry_return_turn.py)
+- Tests · [`carry_return_turn_test.py`](../../carry_return_turn_test.py)
 
 ## [Colex carries by the larger of two values](../../carry-return-values.md)
 

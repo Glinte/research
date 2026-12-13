@@ -74,6 +74,11 @@
 - Code · [`mass_kernel_debit.py`](../../mass_kernel_debit.py)
 - Tests · [`mass_kernel_debit_test.py`](../../mass_kernel_debit_test.py)
 
+## [Checking only the active rank gates](../../mass-kernel-events.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`mass_kernel_events.py`](../../mass_kernel_events.py)
+- Tests · [`mass_kernel_events_test.py`](../../mass_kernel_events_test.py)
+
 ## [Weighted removals compose, and changing the two powers cannot restart them](../../mass-kernel-family.md)
 
 - Code · [`mass_kernel_family.py`](../../mass_kernel_family.py)
