@@ -21,35 +21,23 @@ class Copy(NamedTuple):
     length: int
 
 
-class History:
+class Predictor:
     """Keep earlier phrase ends. Search the nearby occurrences of this phrase."""
 
     def __init__(self, words):
         self.words = words
-        self.data = self.own = self.right = self.flow = 0
+        self.data = 0
         self.anchor = []
         self.base = 0
         self.stage = self.window = 0
 
     def put(self, code):
         w = self.words
-        x, r = divmod(code, 2)
-        s = int(x > 0)
         self.data = w.join(self.data, w.letter(code))
-        self.own = w.join(self.own, w.letter(s))
-        self.right = w.join(self.right, w.letter(r))
-        self.flow = w.join(self.flow, w.letter(x*(1-r)-s))
 
     def copy(self, start, length):
         w = self.words
-
-        def append(word):
-            return w.join(word, w.slice(word, start, start+length))
-
-        self.data = append(self.data)
-        self.own = append(self.own)
-        self.right = append(self.right)
-        self.flow = append(self.flow)
+        self.data = w.join(self.data, w.slice(self.data, start, start+length))
 
     def propose(self):
         """Return a median past source, or begin a phrase with a literal."""
@@ -80,6 +68,34 @@ class History:
         self.anchor.append(end-1)
         self.base, self.stage, self.window = end, 0, 0
         return None
+
+
+class History(Predictor):
+    """Add the three letter maps used by the simultaneous site counter."""
+
+    def __init__(self, words):
+        super().__init__(words)
+        self.own = self.right = self.flow = 0
+
+    def put(self, code):
+        w = self.words
+        x, r = divmod(code, 2)
+        s = int(x > 0)
+        super().put(code)
+        self.own = w.join(self.own, w.letter(s))
+        self.right = w.join(self.right, w.letter(r))
+        self.flow = w.join(self.flow, w.letter(x*(1-r)-s))
+
+    def copy(self, start, length):
+        w = self.words
+
+        def append(word):
+            return w.join(word, w.slice(word, start, start+length))
+
+        super().copy(start, length)
+        self.own = append(self.own)
+        self.right = append(self.right)
+        self.flow = append(self.flow)
 
 
 def agree(histories, starts, length, first):
