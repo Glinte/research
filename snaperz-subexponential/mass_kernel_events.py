@@ -4,6 +4,8 @@ from functools import cache
 from typing import NamedTuple
 
 from level_history import Check as Projections
+from local_history import Predictor, Work
+from local_history_words import Words
 from rank_history import D, F, J, U, sweep
 
 
@@ -228,3 +230,89 @@ class EventCheck:
                 if not w.equal(x, y):
                     return None
         return Prefix(tuple(row), {k: w.size[x] for k, x in data.items()})
+
+
+class EventHistories:
+    """Discover the active event lists with independent predictors on each side."""
+
+    def __init__(self):
+        self._reset()
+
+    def _reset(self):
+        self.words = Words()
+        self.verify = EventCheck(self.words)
+        self.histories = {}
+        self.work = Work()
+
+    def _propose(self, after, letters):
+        w, table = self.words, self.histories
+        trials = {key: copy for key, h in table.items() if (copy := h.propose())}
+        if any(key not in trials or w.at(table[key].data, trials[key].start) != e
+               for key, e in letters.items()):
+            return None
+
+        # Cut one sees every sweep. Other offers can last for more ticks
+        # than their lengths, or be empty during an entire proposed copy.
+        upper = min(trials[1, side].length for side in (LEFT, RIGHT))
+        lengths = {key: w.size[h.data] for key, h in table.items()}
+        done = lengths[1, LEFT]
+        used = dict.fromkeys(letters, 1)
+        lower = 1
+        if upper > 1:
+            data = {key: h.data for key, h in table.items()}
+            for key, c in trials.items():
+                x = data[key]
+                data[key] = w.join(x, w.slice(x, c.start, c.start+c.length))
+            while lower < upper:
+                mid = (lower+upper+1)//2
+                result = self.verify.prefix(len(after), data, done+mid)
+                if result is None:
+                    upper = mid-1
+                else:
+                    after = result.row
+                    used = {k: size-lengths[k] for k, size in result.counts.items()
+                            if size > lengths[k]}
+                    lower = mid
+        exhausted = False
+        for key, length in used.items():
+            trial = trials[key]
+            table[key].copy(trial.start, length)
+            exhausted |= length == trial.length
+        self.work.copied += lower
+        self.work.longest = max(self.work.longest, lower)
+        return after, exhausted
+
+    def packed(self, n):
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
+        self._reset()
+        row = (0,)*n
+        while True:
+            after, letters = events(row)
+            if not after[-1]:
+                break
+            self.work.rounds += 1
+            result = self._propose(after, letters)
+            if result is not None:
+                row, exhausted = result
+                if exhausted:
+                    continue
+                after, letters = events(row)
+                if not after[-1]:
+                    break
+                self.work.conflicts += 1
+            for key, e in letters.items():
+                if key not in self.histories:
+                    self.histories[key] = Predictor(self.words)
+                self.histories[key].put(e)
+            row = after
+            self.work.literals += 1
+
+        period = self.work.literals+self.work.copied+1
+        epsilon = 0
+        if period % 2 == 0:
+            data = {key: h.data for key, h in self.histories.items()}
+            half = self.verify.read(n, data, period//2)
+            last, _ = self.verify.displacement(half[n-1, LEFT])
+            epsilon = int(last == n-1)
+        return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)

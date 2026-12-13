@@ -6,6 +6,17 @@ ticks and their durations. Each event names the nearest active cut on
 the left and on the right, and the two names can even be stored in
 different words. The check uses projections of compressed words.
 
+Let Y be the maximum of one and d/k over all the individual words
+below for the first p-1 sweeps, where d is the number of different
+length-k substrings. Then the packed period, midpoint bit and pulse
+count are computable from n alone in **poly(n,Y) bit operations**.
+The growth of Y is open.
+
+    from mass_kernel_events import EventHistories
+    table = EventHistories()
+    print(table.packed(19))
+    print(table.work)
+
 ## The records
 
 Use the [ordinary rank sweep](rank-cover.md) from the packed root,
@@ -173,3 +184,37 @@ polynomially many states and can be evaluated once per grammar
 rule and input state. Sums and prefix minima compose. The
 [grammar operations](local_history_words.py) supply exact equality
 and slicing, proving the claimed cost.
+
+## Discovering the words
+
+Use the [online predictors](local-history.md#3-finding-the-sources-without-the-words-in-advance)
+separately on each word. After a known prefix, offer an earlier copy
+for each word where available. Inspect one tick literally. If it
+would be a return to the root, stop. Otherwise when all required
+letters are offered correctly, append the proposals to the known
+words and binary search the longest certified duration. Use the
+shorter offer at cut one as the time cap. The verifier always starts
+at the root and excludes every return. A certified duration has
+every shorter prefix certified, by the verifier theorem and the
+uniqueness of the actual histories.
+
+Commit as many letters on each word as the accepted extension uses.
+If no offer was exhausted, a further tick either returns to the
+root, needs a literal letter or contradicts a prediction. Take it
+literally unless returning. Thus each round can be charged to a
+new phrase, a doubling stage or a reduction by half of the source
+candidates in a search window. The [phrase estimate](local-history.md#4-bounding-the-number-of-phrases)
+gives O(Y log^2(p+1)) phrases per word. Since p<4^n this proves the
+stated polynomial bit bound including discovery.
+
+The period is the number of accepted ticks plus the last returning
+tick. For even p, route the known words through p/2 once more.
+The displacement of the last particle gives its exact midpoint
+position, so the bit is one precisely at position n-1. Odd periods
+use bit zero. This obtains the [physical count](counting-results.md)
+without summing lengths of any omitted waits. At n=1 the answer is
+one pulse.
+
+Run `python -m unittest mass_kernel_events_test` to compare with
+ordinary sweeps, change individual letters and check a prefix of
+2^70 concatenated copies of a whole lap.

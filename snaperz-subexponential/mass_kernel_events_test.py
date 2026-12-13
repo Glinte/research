@@ -3,8 +3,9 @@ from collections import defaultdict
 from unittest import TestCase
 
 from local_history_words import Words
-from mass_kernel_events import D, J, LEFT, RIGHT, U, EventCheck, events
+from mass_kernel_events import D, J, LEFT, RIGHT, U, EventCheck, EventHistories, events
 from rank_cover import step
+from snaperz import reference_count
 
 
 def lap(n):
@@ -23,6 +24,12 @@ def lap(n):
 
 
 class EventTests(TestCase):
+    def test_packed(self):
+        table = EventHistories()
+        for n in range(1, 14):
+            self.assertEqual(table.packed(n), reference_count(n))
+        self.assertGreater(table.work.longest, 1)
+
     def test_prefixes(self):
         rng = random.Random(127)
         for n in range(2, 18):
