@@ -79,6 +79,11 @@
 - Code · [`mass_kernel_suffix.py`](../../mass_kernel_suffix.py)
 - Tests · [`mass_kernel_suffix_test.py`](../../mass_kernel_suffix_test.py)
 
+## [Ordinary wall lifts and the support of the erasure clock](../../mass-kernel-units.md)
+
+- Code · [`mass_kernel_units.py`](../../mass_kernel_units.py)
+- Tests · [`mass_kernel_units_test.py`](../../mass_kernel_units_test.py)
+
 ## [Exact reflection counts and ranks at binary total mass](../../mass-shell-reflections.md)
 
 - Code · [`mass_shell_reflections.py`](../../mass_shell_reflections.py)
