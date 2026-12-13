@@ -56,8 +56,8 @@ def positive(z, x, spacing=SPACING):
     return trim(sweep(y[1:])), y[0], trace
 
 
-def execute(bit, word):
-    z = REGISTER[bit]
+def execute(bit, word, register=REGISTER, marker=MARKER):
+    z = register[bit]
     emitted = []
     for j, delay in enumerate(word[::2]):
         z = zeros(z, delay)
@@ -68,14 +68,14 @@ def execute(bit, word):
         z, e, trace = positive(z, x)
         emitted.append(e)
         check(len(trace) == PRICE+x-1)
-        if word == MARKER and bit == 0:
+        if word == marker and bit == 0:
             hits = {10+111*h+u for h in range(15) for u in range(48)}
             check(all(row[10] == int(t in hits) and not any(row[11:])
                       for t, row in enumerate(trace)))
             check(all(any(row[i] for row in trace) for i in range(11)))
         else:
             check(all(not any(row[10:]) for row in trace))
-    return REGISTER.index(z), tuple(emitted)
+    return register.index(z), tuple(emitted)
 
 
 def certificate():
