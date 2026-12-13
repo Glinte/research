@@ -7,10 +7,20 @@
 - Code · [`local_history.py`](../../local_history.py), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_local_history.py`](../../test_local_history.py), [`test_local_history_words.py`](../../test_local_history_words.py)
 
+## [Recovering a full lap from individual site periods](../../site-periods.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`site_periods.py`](../../site_periods.py)
+- Tests · [`test_site_periods.py`](../../test_site_periods.py)
+
 ## [Counting with independent clocks at every pile height](../../level-history.md)
 
 - Code · [`level_history.py`](../../level_history.py)
 - Tests · [`test_level_history.py`](../../test_level_history.py)
+
+## [Exponentially many rank endpoints with subexponential site histories](../../local-history-feedback.md)
+
+- Code · [`local_history_feedback.py`](../../local_history_feedback.py)
+- Tests · [`test_local_history_feedback.py`](../../test_local_history_feedback.py)
 
 ## [Exact substring counts on the inverse lap](../../local-history-measure.md)
 
@@ -28,6 +38,11 @@
 
 - Code · [`local_history_seams.py`](../../local_history_seams.py)
 - Tests · [`test_local_history_seams.py`](../../test_local_history_seams.py)
+
+## [Polynomial site periods and exponentially many rank endpoints](../../local-history-spectrum.md)
+
+- Code · [`local_history_spectrum.py`](../../local_history_spectrum.py)
+- Tests · [`test_local_history_spectrum.py`](../../test_local_history_spectrum.py)
 
 ## [Exact counting in polynomial work per distinct contact endpoint](../../rank-merge.md)
 

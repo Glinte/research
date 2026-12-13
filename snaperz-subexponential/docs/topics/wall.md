@@ -84,6 +84,11 @@
 - Code · [`mass_kernel_forward.py`](../../mass_kernel_forward.py)
 - Tests · [`mass_kernel_forward_test.py`](../../mass_kernel_forward_test.py)
 
+## [Subexponentially many direct pulls per marker arrival](../../mass-kernel-groups.md)
+
+- Code · [`mass_kernel_groups.py`](../../mass_kernel_groups.py)
+- Tests · [`mass_kernel_groups_test.py`](../../mass_kernel_groups_test.py)
+
 ## [An elapsed-time lift across arbitrarily many even wall levels](../../mass-kernel-lift.md)
 
 - Code · [`mass_kernel_lift.py`](../../mass_kernel_lift.py)

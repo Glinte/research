@@ -19,9 +19,10 @@ The joint period can be exponentially larger than M. The
 [interacting feedback registers](local-history-feedback.md) have
 M at most 2 to the power O(sqrt(n)) and both period and
 [rank endpoint count](rank-merge.md) at least exponential in n.
-The [silent products](local-history-products.md) have polynomial M
-and exponential period. Both counters work directly from these
-rows without using the construction parameters.
+The [nonlinear scanner family](local-history-spectrum.md) improves
+this to polynomial M on interacting examples at every sufficiently
+large width. Both counters work directly from these rows without
+using the construction parameters.
 
 At the packed start M equals the period. Section 4 explains why
 this persists near the head. The compressed version still gives

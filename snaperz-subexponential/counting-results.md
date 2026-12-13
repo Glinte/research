@@ -55,10 +55,13 @@ each q in a range of order sqrt(n). A signed sum of counts certifies
 agreement without combining the words. Here too separate small
 grammars suffice.
 
-Away from the packed start, [long product laps](local-history-products.md)
-have small individual histories on exponential periods. Even with
-[interacting blocks](local-history-seams.md), the rank count J can
-exceed every polynomial in n and D.
+Away from the packed start, the [site period algorithm](site-periods.md)
+needs fewer than four times the largest individual period in literal
+sweeps. It solves a family of [interacting examples](local-history-spectrum.md)
+in polynomial time even though the joint period and the rank count J
+are both exponential. On the packed lap the site periods form a
+divisibility chain and the first two sites have the full period at
+every width at least two.
 
 ## Counting distinct subrows at marked pulls
 

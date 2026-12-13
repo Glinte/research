@@ -2,7 +2,7 @@
 
 [Project and quick start](../README.md) · [Problem statement](../review/problem.md) · [Current results](../counting-results.md) · [All topics](topics/README.md)
 
-Two complementary approaches bound the work of finding a period from n.
+Several approaches bound the work of finding a period from n.
 
 The [local history counter](../local-history.md) needs only a bound on
 individual sites. Count the different length-k substrings of one site's
@@ -21,12 +21,18 @@ Call this count `J(n)`. The counter takes at most
 `poly(n) (1 + J(n))` bit operations, including construction. A growth
 bound on the full range alone leaves the smaller ranges open.
 
+The [marked pull counter](../mass-kernel-blocks.md) counts a different
+set of subrows with no restriction on the right exterior. Its recursion
+can stop a smaller computation as soon as the cost of using its result
+would exceed the available time.
+
 ## Where to start
 
 | Question | Read first | What to check |
 | --- | --- | --- |
 | How are pulses related to the ordinary period? | [Definition and small fingerprints](../review/problem.md) | Compare [the scalar sweep](../snaperz.py) with [measured pulses](../data/README.md). |
 | How can I count a particular length? | [Packed layers](../layer-clock.md) | The executable reports completion, period, midpoint bit and pulses. |
+| Can short site periods hide a long lap? | [Recovering the joint period](../site-periods.md) | [Interacting examples](../local-history-spectrum.md) exhibit exponential periods. At the packed start the head has the full period. |
 | Can we skip part of a lap? | [Free cuts and recursive counting](../rank-cover.md) | The cost includes constructing the recursive searches. [Repeated covers](../rank-release-images.md) and [one sequence per isolated interval](../rank-cover-chains.md) identify a remaining growth bound. |
 | What other recurrences are available? | [Wall stacks](../wall-stacks.md) and [terminal queries](../terminal-recursion-bound.md) | The count of distinct lower-level queries matters even when the outer loop is small. |
 | What has a subexponential proof? | [Separated carries](../colex-carries.md) | The hypothesis limits consecutive corrections. [The actual sweep](../colex-seams.md) still requires a long run. |
