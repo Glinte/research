@@ -1,0 +1,130 @@
+# Packed periods and recursive rank cuts
+
+[All topics](README.md) · [Guide](../README.md) · [Current results](../../counting-results.md)
+
+## [Exact counting in polynomial work per distinct contact endpoint](../../rank-merge.md)
+
+- Code · [`rank_merge.py`](../../rank_merge.py), [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
+- Tests · [`test_rank_merge.py`](../../test_rank_merge.py)
+
+## [Exact Snaperz counting and the remaining bounds](../../counting-results.md)
+
+- Code · [`scalar_counter.py`](../../scalar_counter.py), [`snaperz.py`](../../snaperz.py), [`wall_totals.py`](../../wall_totals.py), [`wall_wait.py`](../../wall_wait.py)
+- Tests · [`test_scalar_counter.py`](../../test_scalar_counter.py)
+- Data · [`pulse-table.csv`](../../data/pulse-table.csv), [`pulses-12gt.csv`](../../data/pulses-12gt.csv)
+
+## [A packed counter for the period, midpoint and pulse count](../../layer-clock.md)
+
+- Code · [`layer_clock.cpp`](../../layer_clock.cpp), [`layer_row.h`](../../layer_row.h)
+- Tests · [`test_layer_clock.py`](../../test_layer_clock.py)
+
+## [One round per row of controlled swaps at even width](../../paired-layers.md)
+
+- Code · [`paired_layers.py`](../../paired_layers.py)
+- Tests · [`test_paired_layers.py`](../../test_paired_layers.py)
+
+## [A four-site binary rule for every width](../../parity-layers.md)
+
+- Code · [`parity_layers.py`](../../parity_layers.py)
+- Tests · [`test_parity_layers.py`](../../test_parity_layers.py)
+
+## [Exact first visits and restart rows](../../event-clock.md)
+
+- Code · [`event_clock.cpp`](../../event_clock.cpp), [`layer_row.h`](../../layer_row.h), [`wall_wait.py`](../../wall_wait.py)
+- Tests · [`test_event_clock.py`](../../test_event_clock.py)
+- Data · [`wall-wait-120.jsonl`](../../results/wall-wait-120.jsonl)
+
+## [Recursive counting from contacts on the packed lap](../../rank-cover.md)
+
+- Code · [`rank_cover.py`](../../rank_cover.py)
+- Tests · [`test_rank_cover.py`](../../test_rank_cover.py)
+
+## [One sequence of jumps per isolated interval](../../rank-cover-chains.md)
+
+- Code · [`rank_cover_chains.cpp`](../../rank_cover_chains.cpp)
+- Tests · [`test_rank_cover_chains.py`](../../test_rank_cover_chains.py)
+
+## [Choose the longest free interval over many ranks](../../rank-release-adaptive.md)
+
+- Code · [`rank_release_adaptive.py`](../../rank_release_adaptive.py)
+- Tests · [`test_rank_release_adaptive.py`](../../test_rank_release_adaptive.py)
+
+## [Enumerating positive rise packets by two forward searches](../../rank-release-dual.md)
+
+- Code · [`rank_release_dual.py`](../../rank_release_dual.py)
+- Tests · [`test_rank_release_dual.py`](../../test_rank_release_dual.py)
+
+## [Repeated covers of one isolated particle range](../../rank-release-images.md)
+
+- Code · [`rank_release_images.py`](../../rank_release_images.py)
+- Tests · [`test_rank_release_images.py`](../../test_rank_release_images.py)
+
+## [Ordered contacts and coalescing markers](../../rank-release-order.md)
+
+- Code · [`rank_release_order.py`](../../rank_release_order.py)
+- Tests · [`test_rank_release_order.py`](../../test_rank_release_order.py)
+
+## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
+
+- Code · [`rank_contour.py`](../../rank_contour.py)
+- Tests · [`test_rank_contour.py`](../../test_rank_contour.py)
+
+## [The individual particle moves form a median graph](../../rank-geometry.md)
+
+- Code · [`rank_geometry.py`](../../rank_geometry.py)
+- Tests · [`test_rank_geometry.py`](../../test_rank_geometry.py)
+
+## [Two period-preserving orders generate the alternating or symmetric group](../../rank-group.md)
+
+- Code · [`rank_group.py`](../../rank_group.py)
+- Tests · [`test_rank_group.py`](../../test_rank_group.py)
+
+## [Ordered endpoints and the exact nesting depth](../../rank-queues.md)
+
+- Code · [`rank_queues.py`](../../rank_queues.py)
+- Tests · [`test_rank_queues.py`](../../test_rank_queues.py)
+
+## [The entire orbit partition from a sparse alternating matrix](../../rank-surface.md)
+
+- Code · [`rank_surface.py`](../../rank_surface.py)
+- Tests · [`test_rank_surface.py`](../../test_rank_surface.py)
+
+## [A Fredkin sweep and an idle-layer clock](../../facilitated-sweep.md)
+
+- Code · [`facilitated_sweep.py`](../../facilitated_sweep.py)
+- Tests · [`test_facilitated_sweep.py`](../../test_facilitated_sweep.py)
+
+## [Four parallel relaxations](../../parallel-relaxations.md)
+
+- Code · [`short_cycle_count.py`](../../short_cycle_count.py)
+- Audit · [`near_mass_audit.py`](../../near_mass_audit.py)
+- Data · [`boundary-input-audit.json`](../../results/boundary-input-audit.json), [`near-mass-near.jsonl`](../../results/near-mass-near.jsonl), [`short-cycle-counts.json`](../../results/short-cycle-counts.json)
+
+## [Certified canonical bounds and an abstraction obstruction](../../canonical-period-bounds.md)
+
+- Code · [`canonical_period_bounds.py`](../../canonical_period_bounds.py)
+- Tests · [`test_canonical_period_bounds.py`](../../test_canonical_period_bounds.py)
+- Audit · [`canonical_bounds_audit.py`](../../canonical_bounds_audit.py)
+- Data · [`canonical-period-bounds.jsonl`](../../results/canonical-period-bounds.jsonl)
+
+## [The width-69 repetition is controlled by a shared width-42 wait](../../canonical69-shared-wait.md)
+
+- Code · [`canonical69_shared_wait.py`](../../canonical69_shared_wait.py)
+- Tests · [`test_canonical69_shared_wait.py`](../../test_canonical69_shared_wait.py)
+- Audit · [`canonical69_shared_wait_audit.py`](../../canonical69_shared_wait_audit.py)
+- Data · [`canonical69-shared-wait.json`](../../results/canonical69-shared-wait.json)
+
+## [One possible midpoint per deletion gap](../../carry-return-centers.md)
+
+- Code · [`carry_return_centers.py`](../../carry_return_centers.py)
+- Tests · [`carry_return_centers_test.py`](../../carry_return_centers_test.py)
+
+## [Excluding return times by moving ranks in one eroding prefix](../../carry-return-layers.md)
+
+- Code · [`carry_return_layers.cpp`](../../carry_return_layers.cpp)
+- Tests · [`carry_return_layers_test.py`](../../carry_return_layers_test.py)
+
+## [Detecting a missing colex correction from terminal bits](../../carry-return-trace.md)
+
+- Code · [`carry_return_trace.py`](../../carry_return_trace.py)
+- Tests · [`carry_return_trace_test.py`](../../carry_return_trace_test.py)

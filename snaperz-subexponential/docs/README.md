@@ -1,6 +1,15 @@
 # Research guide
 
-[Project and quick start](../README.md) · [Problem statement](../review/problem.md) · [Current results](../counting-results.md)
+[Project and quick start](../README.md) · [Problem statement](../review/problem.md) · [Current results](../counting-results.md) · [All topics](topics/README.md)
+
+The [rank merge counter](../rank-merge.md) gives a concrete sufficient
+condition for subexponential work. For every interval in which a particle
+range stays isolated, find the first tick by which all its internal cuts
+have had a contact, if one exists. Record the positions then, shift the
+first position to zero and count each list once across all ranges.
+Call this count `J(n)`. The counter takes at most
+`poly(n) (1 + J(n))` bit operations, including construction. A growth
+bound on the full range alone leaves the smaller ranges open.
 
 ## Where to start
 
@@ -12,7 +21,15 @@
 | What other recurrences are available? | [Wall stacks](../wall-stacks.md) and [terminal queries](../terminal-recursion-bound.md) | The count of distinct lower-level queries matters even when the outer loop is small. |
 | What has a subexponential proof? | [Separated carries](../colex-carries.md) | The hypothesis limits consecutive corrections. [The actual sweep](../colex-seams.md) still requires a long run. |
 
-## Related proof series
+## Find an experiment
+
+The [topic catalog](topics/README.md) links individual proofs to related
+programs, tests, audit scripts and data. For a known file, search the
+catalog from the project directory.
+
+```sh
+rg -n 'rank_merge|rank-merge' docs/topics
+```
 
 - [Pulse lifts](notes/pulses/pulse-lift.md) connect the sweep to corner
   equations. [Increasing-rank jumps](notes/pulses/pulse-lift-jumps.md)
@@ -40,3 +57,21 @@
 Run commands in the [project directory](../README.md) unless a note specifies
 a different working directory. Many audit programs hash their inputs by
 relative path, including proofs and test sources.
+
+## Maintain the catalog
+
+New notes can live in the project directory or under `docs/notes/`.
+Use a unique filename. After staging or committing a result, run
+
+```sh
+python3 docs/catalog.py --check
+python3 docs/catalog.py --write
+```
+
+The [builder](catalog.py) reads Git-tracked files, reports missing local
+link targets and flags unassigned files or stale pages. It matches each
+program, test, audit and data file to a note by name or by references in
+the prose. Use [the topic list](topics.toml) to set the reading order
+or assign nonstandard file names. Review and commit changed pages under
+`docs/topics/` with the research. The builder leaves obsolete pages in
+place for review.

@@ -5,9 +5,12 @@ retraction take? We can compute the exact answer. A general algorithm
 taking `exp(o(n))` bit operations remains open.
 
 **Start with [the counting results and remaining bounds](counting-results.md).**
-The [research guide](docs/README.md) connects the proofs, experiments
-and saved evidence. The [problem statement](review/problem.md) defines
-the sweep and gives small examples.
+The [rank merge theorem](rank-merge.md) bounds all construction and search
+work by `poly(n) (1 + J(n))`. The open step for this method is to bound
+the number `J(n)` of distinct contact endpoints across all isolated
+particle ranges.
+
+[Problem and small examples](review/problem.md) · [Research guide](docs/README.md) · [Notes by topic](docs/topics/README.md)
 
 ## Run a counter
 

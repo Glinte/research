@@ -1,0 +1,134 @@
+# Walls, transfers and first arrivals
+
+[All topics](README.md) · [Guide](../README.md) · [Current results](../../counting-results.md)
+
+## [Growing packed periods by reversing stacks of terminal runs](../../wall-stacks.md)
+
+- Code · [`wall_stacks.py`](../../wall_stacks.py)
+- Tests · [`test_wall_stacks.py`](../../test_wall_stacks.py)
+
+## [One extra pair is insufficient at cut 27](../../wall-control.md)
+
+- Code · [`wall_control.py`](../../wall_control.py)
+- Tests · [`test_wall_control.py`](../../test_wall_control.py)
+
+## [The return at every physical cut has three consecutive parts](../../wall-cut.md)
+
+- Code · [`wall_cut.py`](../../wall_cut.py)
+- Tests · [`test_wall_cut.py`](../../test_wall_cut.py)
+
+## [The even wall recursion needs no register](../../wall-even.md)
+
+- Code · [`wall_even.py`](../../wall_even.py)
+- Tests · [`test_wall_even.py`](../../test_wall_even.py)
+
+## [Which active cuts admit finitely many prefixes?](../../wall-kernels.md)
+
+- Code · [`wall_kernels.py`](../../wall_kernels.py)
+- Tests · [`test_wall_kernels.py`](../../test_wall_kernels.py)
+
+## [The first two pulls at every cut of a packed orbit](../../wall-opening.md)
+
+- Code · [`wall_opening.py`](../../wall_opening.py)
+- Tests · [`test_wall_opening.py`](../../test_wall_opening.py)
+
+## [One integer register compresses the wall matching](../../wall-ports.md)
+
+- Code · [`wall_ports.py`](../../wall_ports.py)
+- Tests · [`test_wall_ports.py`](../../test_wall_ports.py)
+
+## [An exceptional wall wait with a reflection certificate](../../wall-reflection.md)
+
+- Code · [`wall_reflection.py`](../../wall_reflection.py), [`wall_wait.py`](../../wall_wait.py)
+- Tests · [`test_wall_reflection.py`](../../test_wall_reflection.py)
+- Data · [`wall-wait-120.jsonl`](../../results/wall-wait-120.jsonl)
+
+## [Pairing and first returns with a right wall](../../wall-returns.md)
+
+- Code · [`wall_returns.py`](../../wall_returns.py)
+- Tests · [`test_wall_returns.py`](../../test_wall_returns.py)
+
+## [Counting physical transfers in a fixed time window](../../wall-window.md)
+
+- Code · [`wall_totals.py`](../../wall_totals.py), [`wall_window.cpp`](../../wall_window.cpp), [`wall_window.py`](../../wall_window.py)
+- Tests · [`test_wall_window.py`](../../test_wall_window.py)
+- Data · [`wall-window.jsonl`](../../results/wall-window.jsonl)
+
+## [An even counter with maximal intervals at low digits](../../mass-kernel-counter.md)
+
+- Code · [`mass_kernel_counter.py`](../../mass_kernel_counter.py)
+- Tests · [`mass_kernel_counter_test.py`](../../mass_kernel_counter_test.py)
+
+## [The exact descending contact clock from the mass before a marker](../../mass-kernel-cover.md)
+
+- Code · [`mass_kernel_cover.py`](../../mass_kernel_cover.py)
+- Tests · [`mass_kernel_cover_test.py`](../../mass_kernel_cover_test.py)
+
+## [Weighted removals compose, and changing the two powers cannot restart them](../../mass-kernel-family.md)
+
+- Code · [`mass_kernel_family.py`](../../mass_kernel_family.py)
+- Tests · [`mass_kernel_family_test.py`](../../mass_kernel_family_test.py)
+
+## [An elapsed-time lift across arbitrarily many even wall levels](../../mass-kernel-lift.md)
+
+- Code · [`mass_kernel_lift.py`](../../mass_kernel_lift.py)
+- Tests · [`mass_kernel_lift_test.py`](../../mass_kernel_lift_test.py)
+
+## [First contact of a long all-one suffix under arbitrary left control](../../mass-kernel-suffix.md)
+
+- Code · [`mass_kernel_suffix.py`](../../mass_kernel_suffix.py)
+- Tests · [`mass_kernel_suffix_test.py`](../../mass_kernel_suffix_test.py)
+
+## [Exact reflection counts and ranks at binary total mass](../../mass-shell-reflections.md)
+
+- Code · [`mass_shell_reflections.py`](../../mass_shell_reflections.py)
+- Tests · [`test_mass_shell_reflections.py`](../../test_mass_shell_reflections.py)
+- Audit · [`binary_mass_reflection_audit.py`](../../binary_mass_reflection_audit.py)
+- Data · [`binary-mass-reflections.json`](../../results/binary-mass-reflections.json)
+
+## [An exponential obstruction to a memoryless ECO interface](../../mass-prefix-obstruction.md)
+
+- Code · [`mass_prefix.py`](../../mass_prefix.py)
+- Tests · [`test_mass_prefix.py`](../../test_mass_prefix.py)
+- Audit · [`mass_prefix_audit.py`](../../mass_prefix_audit.py)
+- Data · [`mass-prefix-obstruction.json`](../../results/mass-prefix-obstruction.json)
+
+## [Unbalanced product cuts do not turn the wait into a phase-coincidence query](../../inert-cut-clocks.md)
+
+- Code · [`inert_cut_clocks.py`](../../inert_cut_clocks.py)
+- Tests · [`test_inert_cut_clocks.py`](../../test_inert_cut_clocks.py)
+- Audit · [`inert_cut_audit.py`](../../inert_cut_audit.py)
+- Data · [`inert-cut-clocks.json`](../../results/inert-cut-clocks.json)
+
+## [A single first-deletion endpoint already resists universal compilation](../../first-deletion-obstruction.md)
+
+- Code · [`first_deletion_obstruction.py`](../../first_deletion_obstruction.py)
+- Tests · [`test_first_deletion_obstruction.py`](../../test_first_deletion_obstruction.py)
+- Data · [`first-deletion-obstruction.json`](../../results/first-deletion-obstruction.json)
+
+## [Exponentially many lattice points forced by the canonical inverse ramp](../../canonical-ramp-simplex.md)
+
+- Code · [`canonical_ramp_simplex.py`](../../canonical_ramp_simplex.py)
+- Tests · [`test_canonical_ramp_simplex.py`](../../test_canonical_ramp_simplex.py)
+- Audit · [`canonical_ramp_audit.py`](../../canonical_ramp_audit.py)
+- Data · [`canonical-ramp-simplex.json`](../../results/canonical-ramp-simplex.json)
+
+## [Near-canonical masses: experiments and a flat-loop obstruction](../../near-canonical-mass.md)
+
+- Tests · [`test_near_mass_audit.py`](../../test_near_mass_audit.py)
+- Audit · [`near_mass_audit.py`](../../near_mass_audit.py)
+- Data · [`near-mass-chambers.jsonl`](../../results/near-mass-chambers.jsonl), [`near-mass-near.jsonl`](../../results/near-mass-near.jsonl), [`near-mass-older.jsonl`](../../results/near-mass-older.jsonl), [`near-mass-thresholds.jsonl`](../../results/near-mass-thresholds.jsonl)
+
+## [Seventeen cells recognize the sixteen-zero suspension and its clock](../../section-prefix-recognizer.md)
+
+- Code · [`section_prefix_recognizer.py`](../../section_prefix_recognizer.py), [`sixteen_section.py`](../../sixteen_section.py)
+- Tests · [`test_balanced_block_filters.py`](../../test_balanced_block_filters.py), [`test_canonical_anchor_filters.py`](../../test_canonical_anchor_filters.py), [`test_canonical_membership.py`](../../test_canonical_membership.py), [`test_erodible_block_filters.py`](../../test_erodible_block_filters.py), [`test_fixed_width_reversible.py`](../../test_fixed_width_reversible.py), [`test_invariant_score_counter.py`](../../test_invariant_score_counter.py), [`test_invertible_score_obstruction.py`](../../test_invertible_score_obstruction.py), [`test_joint_sector_filters.py`](../../test_joint_sector_filters.py), [`test_section_prefix_recognizer.py`](../../test_section_prefix_recognizer.py)
+- Audit · [`section_prefix_audit.py`](../../section_prefix_audit.py)
+- Data · [`section-prefix-recognizer.json`](../../results/section-prefix-recognizer.json)
+
+## [Weighted dilation checkpoints: a small canonical section with an unpaid clock](../../dilation-sections.md)
+
+- Code · [`dilation_sections.py`](../../dilation_sections.py)
+- Tests · [`test_dilation_sections.py`](../../test_dilation_sections.py)
+- Audit · [`dilation_sections_audit.py`](../../dilation_sections_audit.py)
+- Data · [`dilation-sections.json`](../../results/dilation-sections.json)
