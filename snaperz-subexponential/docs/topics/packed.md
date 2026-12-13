@@ -176,6 +176,11 @@
 - Code · [`carry_return_layers.cpp`](../../carry_return_layers.cpp)
 - Tests · [`carry_return_layers_test.py`](../../carry_return_layers_test.py)
 
+## [A rotation inside every value carry](../../carry-return-rotation.md)
+
+- Code · [`carry_return_rotation.py`](../../carry_return_rotation.py)
+- Tests · [`carry_return_rotation_test.py`](../../carry_return_rotation_test.py)
+
 ## [A short packed return forces a long final deletion run](../../carry-return-streak.md)
 
 - Code · [`carry_return_streak.py`](../../carry_return_streak.py)
