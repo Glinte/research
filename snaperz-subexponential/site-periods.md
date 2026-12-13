@@ -1,0 +1,151 @@
+# Recovering a full lap from individual site periods
+
+The [algorithms](site_periods.py) take any nonempty Catalan row. They
+find its primitive period, the primitive period at each site, and the
+number of terminal visits in a full lap. They need no return marker
+and no decomposition into smaller systems.
+
+Let d_i be the primitive period of the occupancies at site i and
+M the largest d_i. Then
+
+* `periods` uses fewer than 4M inverse sweeps, O(nM) operations on
+  indices and small integers, and polynomial bit work for the final
+  arithmetic.
+* `compressed` works in deterministic poly(n,D) bit time, where D
+  uses the [individual substring ratios](local-history.md) over one
+  full lap. This includes constructing all necessary histories.
+
+The joint period can be exponentially larger than M. The
+[interacting feedback registers](local-history-feedback.md) have
+M at most 2 to the power O(sqrt(n)) and both period and
+[rank endpoint count](rank-merge.md) at least exponential in n.
+The [silent products](local-history-products.md) have polynomial M
+and exponential period. Both counters work directly from these
+rows without using the construction parameters.
+
+At the packed start M equals the period. Section 4 explains why
+this persists near the head. The compressed version still gives
+the [site criterion](local-history.md) there.
+
+## 1. No increase in period from the right support
+
+Write s_i for positive support. Observe pairs W_i=(x_i,s_(i+1))
+at every inverse tick. Take outside support zero. The primitive
+period of W_i is exactly d_i.
+
+Indeed, the [local decoder](local-history-measure.md) gives the
+right support from the two neighboring occupancies in time, the
+current one, and one carried bit. Its incoming bit is the preceding
+right support or the test that the preceding occupancy was at least
+two. If x_i ever reaches two or more this bit therefore resets, so
+a shift of d_i leaves the decoded sequence unchanged. Otherwise,
+any right zero stays zero forever, since a pile of at most one sends
+nothing to an empty neighbor. Periodicity makes the right support
+constant in this case.
+
+Consequently the two messages that i sends to i+1 and receives
+back, namely
+
+    f_i = x_i (1−s_(i+1)) − s_i,        s_(i+1),
+
+have periods dividing d_i. They are also determined by W_(i+1),
+since f_i is the change in x_(i+1) plus f_(i+1). Both periods thus
+divide gcd(d_i,d_(i+1)).
+
+## 2. A finite test for infinite periodicity
+
+For B=1,2,4,... generate the first 2B+1 pairs at each site, beginning
+one tick after the given state. Find the least positive shift
+agreeing throughout the overlap at each site. Stop when every shift
+is at most B.
+
+**Why this suffices.** Repeat the initial block of each successful
+shift independently forever. Two periodic streams of periods a,b
+agree everywhere if they agree for a+b letters. Indeed the first b
+positions of the second then agree with their translates by a,
+so a is also a period of that stream. Now the first a positions
+suffice.
+
+On each edge compare the two periodic versions of the messages in
+Section 1. Both agree through at least 2B observed letters, allowing
+for the one-letter lookahead. They therefore agree forever. The
+outside bits and zero flows also persist. The repeated streams
+satisfy all the inverse equations and start at the correct row.
+They are exactly the true trajectory. A shorter true period would
+have passed the overlap test. Hence the shifts are the d_i.
+
+It follows that the joint period is the lcm of the shifts. Multiply
+the number of terminal hits within one terminal period by the
+quotient of joint and terminal periods. If B>=M, all tests must
+succeed. At the first success 2B+1<4M, including M=1. The literal
+counter finds the shifts by the linear prefix function, subtracting
+the longest proper border length from the word length. Rebuilding
+this function on every doubling costs O(M) per site. The bound
+counts index operations on O(n)-bit indices since M<4^n.
+
+## 3. Searching compressed histories
+
+Use the [local copy algorithm](local-history.md) to extend all
+histories to each requested horizon. A repeated row is allowed.
+No copy is asked to detect a return. At most four copies of the
+full lap suffice through the last test. A full-lap word with
+substring ratio D repeated four times has ratio at most D+3,
+since at most 3(k−1) additional length-k substrings cross seams.
+Rotating or reversing the chosen lap costs at most one more in
+the ratio. Thus the same phrase and bit bounds apply. Truncating
+the last copy for a doubling test adds only O(n) extra rounds.
+
+For a pair word of length 2B+1 seek its length-(B+1) prefix at
+starts 1 through B using the [compressed search](local_history_words.py).
+Take the first such start d and test the entire overlap at shift d.
+If any shift e<=B works, the observed word is a prefix of the
+infinite repetition of its first e letters. Equality through B+1>=e
+letters at d forces that infinite repetition to have period d.
+Thus the first start suffices. With no start, or with a failed test,
+double the horizon. Counting terminal hits needs a sum on a
+substring of the support grammar. These steps preserve poly(n,D)
+bit work.
+
+## 4. A divisibility chain on packed laps
+
+At the packed start, in physical site order,
+
+    d_(n−1) divides ... divides d_1 divides d_0 = p.
+
+More precisely, for each i>0 the incoming flow f_(i−1), the mass
+on sites i through n−1, site i itself and that whole suffix have
+**equal primitive periods**.
+
+The flow is the difference of successive suffix masses. Conversely,
+if the flow has period d then that mass also has period d, because
+the net change over d ticks must be zero by boundedness. At time
+zero the suffix is empty, hence it is empty again at d. The same
+periodic incoming flow now drives the same suffix from the same
+state. This proves repetition of the entire suffix. Section 1 shows
+that the incoming flow has period dividing d_i, giving all equalities.
+The argument only needs that this suffix is empty at some phase.
+
+For n>=2 we also have d_1=p since the suffix mass determines the
+head. In general the p/d_i phases at multiples of d_i are distinct
+rows with all n particles in the first i cells, so
+
+    p / d_i <= binom(n+i−1,i−1).
+
+In particular for i=o(n) a subexponential upper bound on d_i
+would already imply the same for p. Discarding a short initial
+segment of sites does not bypass the period question. This concerns
+primitive periods, not the size of compressed descriptions.
+
+## Checks
+
+    from site_periods import periods, compressed
+    row = (1, 2, 1, 0) + (1, 2, 1, 1, 0) + (1, 2, 3, 1, 0, 0, 0)
+    print(periods(row))
+    assert compressed(row) == periods(row)
+
+The period is 231 and the largest individual period is 11.
+The [tests](test_site_periods.py) compare with direct forward
+cycles through width nine, the compressed construction through
+width seven, and all short binary overlap tests through B=5.
+
+    python3 -m unittest test_site_periods

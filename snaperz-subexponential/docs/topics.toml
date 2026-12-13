@@ -3,7 +3,7 @@
 [packed]
 title = "Packed periods and recursive rank cuts"
 notes = """
-local-history level-history* local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
+local-history site-periods level-history* local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
 rank-cover rank-cover-* rank-release-* rank-* facilitated-sweep parallel-relaxations
 canonical-period-bounds canonical69-shared-wait carry-return-*
 """

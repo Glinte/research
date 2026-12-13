@@ -4,7 +4,7 @@ from itertools import product
 import unittest
 
 from local_history_words import Words
-from site_periods import Periods, compressed, periods, short_shift
+from site_periods import Periods, compressed, periods, short_shift, shortest
 from snaperz import states, sweep
 
 
@@ -34,6 +34,30 @@ class SitePeriods(unittest.TestCase):
                 for _ in range(want.period):
                     seen.add(row)
                     row = sweep(row)
+
+    def test_empty_suffix(self):
+        for n in range(2, 9):
+            seen = set()
+            for row in states(n):
+                if row in seen:
+                    continue
+                out = periods(row)
+                rows = []
+                for _ in range(out.period):
+                    rows.append(row)
+                    seen.add(row)
+                    row = sweep(row)
+                for i in range(1, n):
+                    masses = [sum(x[i:]) for x in rows]
+                    if min(masses):
+                        continue
+                    flux = [v-masses[t-1] for t, v in enumerate(masses)]
+                    d = out.sites[i]
+                    self.assertEqual(shortest(masses*2), d)
+                    self.assertEqual(shortest(flux*2), d)
+                    self.assertTrue(all(d % q == 0 for q in out.sites[i:]))
+            packed = periods((n,)+(0,)*(n-1))
+            self.assertEqual(packed.sites[:2], (packed.period,)*2)
 
     def test_distinct_clocks(self):
         row = (1, 2, 1, 0, 1, 1)
