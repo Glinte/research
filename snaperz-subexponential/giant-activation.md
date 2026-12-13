@@ -282,9 +282,96 @@ Together with the same Catalan estimate, every site through
 sees the full packed period. This is a lower bound on how many sites
 see that period. It gives no upper bound on the period itself.
 
+## 8. Transferring both bounds to a silent interval
+
+Suppose a site stays empty through j(j+1)/2 inverse sweeps,
+starting empty. Its j immediate predecessors initially have total
+mass at most
+
+    S_j = silent_capacity(j)
+        <= 5(j+1)²/12 + 99(j+1)/2.                              (7)
+
+No condition on the mass farther left is needed. In particular
+this improves the leading constant in the
+[silent cycle capacity bound](terminal-cap-maximum.md) for arbitrary
+ordinary unforced cycles.
+
+Put k=j+1, numbering the j sites from 1 to k−1. Each initial mark
+dies within the interval. Indeed it can spend at most d ticks at
+distance d, including the move, and cannot arrive alive. Thus the
+triangular bound gives j(j+1)/2. The proof of (1) applies with
+w_i=x_i, allowing a further unpaid charge a at site 1 because
+its predecessor need not be large. This gives the right side of
+(1) minus k plus a.
+
+For (4) use the same induction with W_i equal to the **initial**
+mass from i+1 through k−1 and δ_i=d_i−x_i. This δ_i still bounds
+all the mark's gains by death. In the induction step W_i equals
+τ−Q plus the entire remaining mass strictly right of the mark,
+since the target has stayed empty. The remaining interval suffices
+to apply the shorter silence bound there. Indeed for r>=1 the wait
+bound gives
+
+    τ <= d_i(d_i+1)/2 − (r−1)r/2 <= j(j+1)/2 − (r−1)r/2.
+
+At r=0 there is no remaining mass to bound. The observation times
+needed for k>600 are all less than j(j+1)/2. This supplies every
+use of the interval hypothesis in Sections 4 through 6, proving (7).
+
+## 9. Distinct departure contexts on the packed lap
+
+Consider the [particle visit records](rank-history.md), with ranks
+numbered from one. Fix a rank i<n and take all its departures U from
+positions j with a far starting gap. Write h for the time until its
+return to j. Count a context once, recording the positions of just
+the first i particles at departure. The last of these positions
+already specifies j.
+
+* If i>S_j then h<=1+j(j+1)/2.
+* Across **all positions jointly**, the sum of h−1 over distinct
+  contexts is at most B_i=C_(i+1)−2C_i, using Catalan numbers.
+* On an even packed lap there are no such contexts at odd i. At
+  i=2m one can instead use B_i=2F_(m+1)−4F_m with
+  F_m=binom(3m,m)/(2m+1).
+
+Indeed particle i+1 remains at least two positions right of j
+until the return. The first i particles evolve by their autonomous
+ordinary sweep, which determines h. At the h−1 intermediate phases
+they all lie below j. Reading these phases backward and applying
+(7) proves the first assertion.
+
+At fixed j the h−1 intermediate rows for different contexts are
+disjoint and have no repetition, since the preceding visit to j is
+unique under the inverse permutation. A row with last particle at
+position l can be charged only at l<j<=i−1, at most i−1−l times.
+Extending that row by one particle allows any position from l to i,
+giving i+1−l extensions. Summing over the C_i rows counts C_(i+1)
+extensions exactly, proving the second bound.
+
+For the [even sectors](local-score-obstruction.md#1-a-cube-with-exactly-one-canonical-vertex)
+a positive site followed by zero ends a good pair, treating an even
+head as preceded by a virtual zero. Thus i is even, and the projected
+departure row and all its autonomous iterates are in the two sectors
+of width i. These have [2F_m rows](paired-erasure-clocks.md) altogether.
+For each such row add two particles at l, or choose any aligned pair
+end among l+2,l+4,... up to i+1 and put (0,2) or (1,1) on its
+empty pair. These extensions are in the two sectors at width i+2.
+There are at least i+1−l of them and deleting the last two particles
+recovers the unique original row. This gives the third bound.
+
+In particular at rank i at most B_i/(H−1) distinct departure contexts
+can have h>=H>1. Across all ranks the sum of the budgets is below
+C_n in general and 2F_(n/2) at even width. If d different positive
+elapsed values occur in the visit words, their costs h−1 are distinct
+positive integers. Thus d(d+1)/2 is bounded by the same budget.
+The numerical alphabet here can still be exponential. These estimates
+do not bound the number of interleavings of the visits.
+
 Run `python -m unittest test_giant_activation`. The tests trace every
 mark for all words of length through five on 0,...,4 and longer
 samples. Through k=8 the exact T_k are 1,3,6,9,13,18,23,29 and the
 equality maxima agree with an independent forward schedule search.
 The tests also check the label and gap identities on all five-site
 words over 0,...,3 and the chord comparison in rational arithmetic.
+They check (7) for short intervals and count distinct autonomous
+departure rows and their intermediate visits through packed width 23.

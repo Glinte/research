@@ -2,9 +2,10 @@
 
 from functools import cache
 from itertools import product
-from math import isqrt
+from math import comb, isqrt
 
 from arithmetic_return_family import inverse_sweep
+from snaperz import catalan_number
 
 
 def _crop(v):
@@ -77,3 +78,22 @@ def run_bound(k):
 def upper_bound(k):
     """Combine the run bound with (A) from the spacing of surviving marks."""
     return min(run_bound(k), (5*k*k+606*k)//12)
+
+
+def silent_capacity(j):
+    """Mass bound on j cells before a zero that lasts j(j+1)/2 ticks."""
+    _validate(j)
+    k = j+1
+    a = (isqrt(8*j+49)-7)//2
+    return min(k*j//2, run_bound(k)-k+a, (5*k*k+594*k)//12)
+
+
+def tower_budget(i, *, even=False):
+    """Total h-1 over distinct far departure rows of rank i, all positions."""
+    _validate(i)
+    if even:
+        if i % 2:
+            return 0
+        m = i//2
+        return 2*comb(3*m+3, m+1)//(2*m+3) - 4*comb(3*m, m)//(2*m+1)
+    return catalan_number(i+1) - 2*catalan_number(i)

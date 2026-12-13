@@ -6,7 +6,10 @@ import unittest
 
 from arithmetic_return_family import inverse_sweep
 from carry_return_alignment import idle_limits
-from giant_activation import delay, maxima, run_bound, upper_bound
+from giant_activation import (
+    delay, maxima, run_bound, silent_capacity, tower_budget, upper_bound,
+)
+from rank_history import FAR, U, sweep
 
 
 class GiantActivationTests(unittest.TestCase):
@@ -108,3 +111,47 @@ class GiantActivationTests(unittest.TestCase):
         lower = sum(a+b for a, b in pairwise(bounds))/40 - Fraction(1, 10)
         self.assertEqual(lower, Fraction(273, 10000))
         self.assertGreater(lower, (1-Fraction(4, 5)**3)/18)
+
+    def test_silence(self):
+        for j in range(1, 7):
+            for v in product(*(range(d+1) for d in range(j, 0, -1))):
+                for left in (0, 3):
+                    y = (left,) + v + (0,)
+                    for _ in range(j*(j+1)//2):
+                        y = inverse_sweep(y)
+                        if y[-1]:
+                            break
+                    else:
+                        self.assertLessEqual(sum(v), silent_capacity(j))
+
+    def test_packed_towers(self):
+        for n in range(2, 24):
+            root = x = (0,)*n
+            seen = set()
+            towers = set()
+            cost = [0]*(n+1)
+            while True:
+                y, visits = sweep(x)
+                for (rank, j), record in visits.items():
+                    if record.move != U or record.right != FAR:
+                        continue
+                    i = rank+1
+                    if x[:i] in seen:
+                        continue
+                    seen.add(x[:i])
+                    z = y[:i]
+                    self.assertEqual(z, sweep(x[:i])[0])
+                    h = 1
+                    while z[-1] < j:
+                        self.assertNotIn((j, z), towers)
+                        towers.add((j, z))
+                        h += 1
+                        z = sweep(z)[0]
+                    if i > silent_capacity(j):
+                        self.assertLessEqual(h, 1+j*(j+1)//2)
+                    cost[i] += h-1
+                x = y
+                if x == root:
+                    break
+            for i in range(1, n):
+                self.assertLessEqual(cost[i], tower_budget(i, even=n % 2 == 0))
