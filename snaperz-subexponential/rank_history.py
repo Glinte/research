@@ -150,7 +150,7 @@ def closing_bit(c):
 REDUCED_RULE = {closing_bit(Visit(*key))[:3] for key in RULE}
 
 
-def invalid(previous, current, reduced=False, all_returns=False):
+def invalid(previous, current, reduced=False, min_gap=FAR):
     m, r, after, delay = current
     if r not in (0, 1, FAR):
         return 1
@@ -171,7 +171,7 @@ def invalid(previous, current, reduced=False, all_returns=False):
         return None
     if previous.move == F and m not in (F, U):
         return 1
-    marked = previous.move == U and (previous.right > 0 if all_returns else previous.right == FAR)
+    marked = previous.move == U and previous.right >= min_gap
     if (marked and delay < 2) or (not marked and delay != 0):
         return 1
     return None
@@ -190,7 +190,11 @@ def illegal_reduced(c):
 
 
 def invalid_before(previous, current):
-    return invalid(previous, current, True, True)
+    return invalid(previous, current, True, 1)
+
+
+def invalid_arcs(previous, current):
+    return invalid(previous, current, True, FAR+1)
 
 
 def illegal_before(c):
@@ -390,6 +394,112 @@ class Timings:
         return self.w.join(a, summary.first), self.w.join(b, summary.second)
 
 
+OUTER, NESTED = 3, 4
+
+
+def opening(c):
+    if c.move == U and c.right:
+        return OUTER if c.right == 1 else NESTED
+    return None
+
+
+def far_move(c):
+    return c.move if c.right == FAR else None
+
+
+def wait_move(previous, current):
+    if current.move == F or previous.move == F and current.move == U:
+        return current.move
+    return None
+
+
+def arc_letters(records):
+    """One visit per rank and one motion per open positive-gap excursion."""
+    positions = {i: j for i, j in records}
+    out = {}
+    for (i, j), c in records.items():
+        out[i, j] = Visit(c.move, c.right, 0)
+        symbol = opening(c)
+        if symbol is not None:
+            out[i, j, "arc"] = symbol
+        for h in range(j+1, positions.get(i+1, j)):
+            out[i, h, "arc"] = c.move
+    return out
+
+
+class Arc(NamedTuple):
+    # Signed depth is positive on outer excursions, negative on nested ones.
+    depth: int = 0
+    starts: int = 0
+    first: int = 0
+    deeper: int = 0
+    nested: int = 0
+    waits: int = 0
+
+
+class Arcs:
+    """Verify one additional five-symbol word per rank and position."""
+
+    def __init__(self, words):
+        self.w = words
+        self.cache = {}
+
+    def scan(self, x, j, depth=0):
+        if not x:
+            return Arc(depth)
+        key = x, j, depth
+        if key in self.cache:
+            return self.cache[key]
+        w = self.w
+        result = None
+        if w.children[x]:
+            a, b = w.children[x]
+            left = self.scan(a, j, depth)
+            if left is not None:
+                right = self.scan(b, j, left.depth)
+                if right is not None:
+                    result = Arc(right.depth, *(w.join(u, v) for u, v in zip(left[1:], right[1:])))
+        else:
+            m = w.value[x]
+            if not depth and m in (OUTER, NESTED):
+                result = Arc(1 if m == OUTER else -1, x, waits=w.letter(F) if m == OUTER else 0)
+            elif depth and m in (U, D, F) and abs(depth)-m <= j:
+                d = abs(depth)-m
+                result = Arc(d if depth > 0 else -d, 0,
+                             x if abs(depth) == 1 else 0, x if abs(depth) > 1 else 0,
+                             x if depth < 0 else 0,
+                             w.letter(F if d else U) if depth > 0 else 0)
+        self.cache[key] = result
+        return result
+
+    def read(self, n, data, counts, offers, image):
+        """Route required lengths from lower positions to higher ones."""
+        w = self.w
+        waits = {}
+        for i in range(1, n-1):
+            nested = 0
+            for j in range(1, i+1):
+                start = image(data.get((i, j), 0), opening)
+                first = image(data.get((i, j-1), 0), far_move)
+                key = i, j, "arc"
+                old, offer = data.get(key, 0), offers.get(key, 0)
+                k = w.size[start] + w.size[first] + w.size[nested] - w.size[old]
+                if not 0 <= k <= w.size[offer]:
+                    return None
+                if k:
+                    counts[key] = k
+                    data[key] = w.join(old, w.slice(offer, 0, k))
+                arc = self.scan(data.get(key, 0), j)
+                if (arc is None or not w.equal(start, arc.starts)
+                        or not w.equal(first, arc.first) or not w.equal(nested, arc.deeper)):
+                    return None
+                waits[key] = arc.waits
+                nested = arc.nested
+            if nested:
+                return None
+        return waits
+
+
 class Prefix(NamedTuple):
     positions: tuple
     counts: dict
@@ -399,9 +509,12 @@ class Verify:
     """Check a prefix from the packed start. The step returning is excluded."""
 
     def __init__(self, words, divisors=(), gaps="both"):
-        if gaps not in ("both", "close", "before"):
+        if gaps not in ("both", "close", "before", "arcs"):
             raise ValueError("unknown gap encoding")
         self.gaps = gaps
+        self.arcs = Arcs(words) if gaps == "arcs" else None
+        if self.arcs:
+            divisors = ()
         self.all_returns = gaps == "before"
         self.mark = clock_before if self.all_returns else far
         self.w = words
@@ -412,6 +525,8 @@ class Verify:
         self.span = lcm(*divisors) if divisors else None
 
     def encode(self, records):
+        if self.arcs:
+            return arc_letters(records)
         if self.gaps == "close":
             records = {key: closing_bit(c) for key, c in records.items()}
         elif self.all_returns:
@@ -464,19 +579,21 @@ class Verify:
             return None
         if ticks and exclude_return and (not ends[-1] or w.size[data[n-1, 0]] != 1):
             return None
-        if not self.check(data, ends):
+        waits = self.arcs.read(n, data, counts, offers, self.maps.image) if self.arcs else {}
+        if waits is None or not self.check(data, ends, waits):
             return None
         return Prefix(tuple(ends), counts)
 
-    def check(self, data, ends):
+    def check(self, data, ends, waits=None):
         w, image = self.w, self.maps.image
         reduced = self.gaps != "both"
         rule, check, up = {
             "both": (illegal, invalid, receive_up),
             "close": (illegal_reduced, invalid_reduced, receive_up_reduced),
             "before": (illegal_before, invalid_before, receive_up_before),
+            "arcs": (illegal_before, invalid_arcs, receive_up_before),
         }[self.gaps]
-        give, take, deferred = {}, {}, {}
+        give, take, deferred = waits or {}, {}, {}
         n = len(ends)
         base = {key for key in data if len(key) == 2}
         for i, j in base | set(enumerate(ends)):
@@ -503,9 +620,12 @@ class Verify:
                 take[i-1, j-1, "near"] = image(pairs, near_in_reduced if reduced else near_in, True)
                 if reduced:
                     take[i-1, j, "arrival"] = image(pairs, arrival_in, True)
-                wait = self.timings.words(x, True)[0]
-                for q in self.residues or (0,):
-                    take[i-1, j-2, "wait", q] = image(wait, self.residues[q]) if q else wait
+                if self.arcs:
+                    take[i-1, j-1, "arc"] = image(pairs, wait_move, True)
+                else:
+                    wait = self.timings.words(x, True)[0]
+                    for q in self.residues or (0,):
+                        take[i-1, j-2, "wait", q] = image(wait, self.residues[q]) if q else wait
             if last:
                 continue
             if reduced:
@@ -523,6 +643,8 @@ class Verify:
             give[i, j, "down"] = image(x, send_down_reduced if reduced else send_down)
             take[i, j+1, "down"] = image(full, receive_down, True)
 
+            if self.arcs:
+                continue
             for q in self.residues or (0,):
                 timing = data.get((i, j, q), 0) if q else x
                 inner, outer = self.timings.words(timing, False)
@@ -572,6 +694,8 @@ class RankHistories:
         """Recover the time of a previous departure only when needed."""
         w = self.words
         after, records = sweep(row)
+        if self.verify.arcs:
+            return after, self.verify.encode(records)
         for key, visit in records.items():
             if key not in self.histories:
                 continue

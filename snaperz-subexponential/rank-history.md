@@ -40,6 +40,10 @@ be computed from n alone in deterministic poly(n,Z) bit operations.**
 Equivalently it would suffice to prove subexponential grammar size
 separately for these visit words. The growth of Z is open.
 
+The [excursion variant](#five-symbol-excursions-without-elapsed-times)
+uses only constant alphabets, keeping the motion and starting gap on
+each visit and a separate word of five symbols at each position.
+
 ## Reading the walks
 
 Given a proposed word at each position, walk from zero, consuming
@@ -337,6 +341,81 @@ positive starting gap or an elapsed field. Every D relevant to the
 timing sums survives this filter. Every marked return keeps its
 immediate predecessor, so the wait sublist can still be selected.
 As before each modulus uses its own word.
+
+## Five-symbol excursions without elapsed times
+
+Use `RankHistories().packed(n, gaps="arcs")`. The polynomial cost
+theorem holds for Z computed over the following individual words,
+all on constant alphabets.
+
+* Each ordinary visit of X records only its motion and the starting
+  right gap truncated at two.
+* If X has right neighbor Y, use an additional word A_j at each
+  position j>=1. On U from j with starting gap one append O, and
+  with starting gap far append N. At any tick with starting positions
+  x<j<y of X and Y, append X's motion U, D or F.
+
+An O or N starts an excursion below j. During its interior Y stays
+fixed until the return of X to j, when Y may move. Conversely x<j<y
+requires such an open excursion. When the gap first becomes far, X
+has just moved left from y−1, and every intervening j has since been
+crossed to the left without a return. Hence the last letter of a
+completed excursion is the D returning to j. A final excursion can
+stop anywhere, even immediately after its opener.
+
+### Reading the additional words in increasing position
+
+Check the ordinary records by the starting-gap rules above, dropping
+all timing obligations. In each A_j, outside an excursion require O
+or N and set the depth to one. At positive depth require a motion.
+U increases depth, F preserves it and D decreases it. Reject depth
+above j. Return to zero ends this excursion. Three lists partition
+the letters of A_j.
+
+1. The openers must match the positive-gap U's on X's word at j.
+2. The motions taken at depth one must match all far departures of X
+   at j−1 in order.
+3. The motions taken at depth at least two must match all motions
+   inside N excursions in A_(j−1), omitting their openers. Start
+   with A_0 empty.
+
+These are identities even for unfinished excursions. Indeed, at
+j−1 a visit group beginning on arrival by U and ending at D is
+entirely far exactly when that U had positive starting gap. This
+follows from the U return rules and the stay checks, including on
+the final incomplete group. The first visits before any such arrival
+are near or tied. This proves the second identity using the gap
+fields of X alone. While inside such a group, an excursion farther
+down begins precisely at a far U from j−1. This proves the third.
+
+Thus given the proposed principal walks and gaps, a direct reading
+of X's excursions would meet these identities. The identities also
+determine A_j uniquely by induction on j. Its next source list is
+forced by the current depth, initialized at zero. This argument
+does not yet use any timing agreement between X and Y. Add the
+three list lengths to obtain exactly the required prefix length
+at each position, then compare the three projections.
+
+### Verifying the waiting neighbor
+
+Within O excursions emit F for each letter including the opener,
+except emit U on the closing D. Compare with all F's of Y at j+1
+and each U there immediately after F. This gives successive waits
+of Y, separated by their closing U's. A possible final run of F's
+is compared in full. As in the original synchronization proof the
+ordinary gap-one comparison already matches the first steps of
+these waits in order. Their agreement now proves the same induction
+through whole waits, with no numerical duration fields.
+
+The scan at j has at most 2j+1 states, tracking depth and opener.
+For each grammar node and input state compute the output state and
+the projected words by concatenation. Extra prefix lengths are
+computed in increasing j. Each auxiliary word uses at most one
+letter per tick, with its own predictor. Thus the original search
+and polynomial work bounds apply. Joint adjacent motion grammars
+still suffice since both positions can be tracked in n² states.
+The complexity of the separate excursion words on the packed lap
+remains open.
 
 ## Checks and measurements
 

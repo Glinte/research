@@ -6,7 +6,8 @@ from math import lcm
 from random import Random
 
 import snaperz
-from rank_history import D, F, FAR, J, RULE, U, RankHistories, Verify, Visit, Walks, Words, moduli, sweep
+from rank_history import (D, F, FAR, J, NESTED, OUTER, RULE, U, RankHistories,
+                          Verify, Visit, Walks, Words, moduli, sweep)
 
 
 def direct(stacks, ticks, j=0):
@@ -80,6 +81,7 @@ def trace(n, steps, gaps="both"):
     row = (n,) + (0,)*(n-1)
     path = [particles(row)]
     last, records = {}, {}
+    pending = [set() for _ in row]
     for t in range(steps):
         row = snaperz.sweep(row)
         p, q = path[-1], particles(row)
@@ -89,11 +91,19 @@ def trace(n, steps, gaps="both"):
                 m = J
             r = min(FAR, p[i+1]-j) if i+1 < n else 0
             after = min(FAR, q[i+1]-q[i]) if i+1 < n else 0
-            if gaps == "before" or gaps == "close" and not (m == D and r == FAR):
+            if gaps in ("before", "arcs") or gaps == "close" and not (m == D and r == FAR):
                 after = 0
             stack = records.setdefault((i, j), [])
             delay = 0
-            if stack and stack[-1].move == U and stack[-1].right >= (1 if gaps == "before" else FAR):
+            if gaps == "arcs":
+                # Track each open excursion through its first return.
+                for h in pending[i]:
+                    records[i, h, "arc"].append(m)
+                pending[i].discard(q[i])
+                if m == U and r:
+                    pending[i].add(j)
+                    records.setdefault((i, j, "arc"), []).append(OUTER if r == 1 else NESTED)
+            elif stack and stack[-1].move == U and stack[-1].right >= (1 if gaps == "before" else FAR):
                 delay = t-last[i, j]
             last[i, j] = t
             stack.append(Visit(m, r, after, delay))
@@ -177,6 +187,9 @@ class VerifyTests(unittest.TestCase):
     def test_before_only(self):
         self.check_reduced("before")
 
+    def test_arcs(self):
+        self.check_reduced("arcs")
+
     def check_reduced(self, mode):
         n, steps = 16, 286
         path, records = trace(n, steps, mode)
@@ -190,10 +203,15 @@ class VerifyTests(unittest.TestCase):
         mutations = 0
         for key, stack in records.items():
             a = stack[-1]
-            changes = [a._replace(right=(a.right+1) % 3),
-                       a._replace(after=0 if a.after else FAR)]
-            if a.move in (F, J):
-                changes.append(a._replace(move=F if a.move == J else J))
+            if len(key) == 3:
+                changes = [NESTED if a == OUTER else OUTER, U if a == D else D]
+                short = self.w.build(stack[:-1])
+                self.assertIsNone(checker.prefix(n, {**offers, key: short}, steps))
+            else:
+                changes = [a._replace(right=(a.right+1) % 3),
+                           a._replace(after=0 if a.after else FAR)]
+                if a.move in (F, J):
+                    changes.append(a._replace(move=F if a.move == J else J))
             for b in changes:
                 bad = self.w.build([*stack[:-1], b])
                 self.assertIsNone(checker.prefix(n, {**offers, key: bad}, steps),
@@ -202,17 +220,23 @@ class VerifyTests(unittest.TestCase):
         self.assertGreater(mutations, 150)
 
     def test_long_grammar(self):
+        self.check_long("both")
+        self.check_long("arcs")
+
+    def check_long(self, mode):
         n = 8
         period = snaperz.reference_count(n)["period"]
-        path, records = trace(n, period)
+        path, records = trace(n, period, mode)
+        checker = Verify(self.w, gaps=mode)
         offers = {key: self.w.build(stack) for key, stack in records.items()}
-        for _ in range(72):
+        power = 41 if mode == "arcs" else 72
+        for _ in range(power):
             offers = {k: self.w.join(x, x) for k, x in offers.items()}
-        huge = period << 72
+        huge = period << power
         for skip in (0, 1, 7):
-            frame = self.verify.prefix(n, offers, huge-skip, False)
+            frame = checker.prefix(n, offers, huge-skip, False)
             self.assertEqual(frame.positions, path[-1-skip])
-        self.assertIsNone(self.verify.prefix(n, offers, huge))
+        self.assertIsNone(checker.prefix(n, offers, huge))
 
     def test_short_residue_clocks(self):
         self.check_residues("both")
@@ -275,6 +299,9 @@ class CountTests(unittest.TestCase):
 
     def test_before_only(self):
         self.check_reduced("before")
+
+    def test_arcs(self):
+        self.check_reduced("arcs")
 
     def check_reduced(self, mode):
         for n in (1, 5, 11, 14, 16):
