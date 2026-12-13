@@ -184,3 +184,39 @@ These diagnostic calculations can take much longer than the
 counters themselves. Run `python -m unittest mass_kernel_rank_test`
 to compare charges with J through width 18 and check sufficiency
 at every range and time through width 19.
+
+## A limitation of fixed central bands
+
+One might try to bound a single [cover chain](rank-cover-chains.md)
+at a time using a fixed fractional margin so every split loses a
+fixed fraction of the particles. Even if tested on **prefix ranges
+only**, this would already bound the packed period itself.
+
+For each c>=2 take the first c ranks during one maximal interval
+of free outputs at cut c, using the full lap for c=n. Set
+b=ceil(c/4). From the start, scan contacts strictly down from cut
+c-b to b and restart after each complete scan. Let S be the largest
+number of complete scans in any one such interval. Their input
+rows are distinct. At c<n the right head stays fixed and the
+isolated prefix must eventually reach one site before it. Repeating
+a state before that first contact would make the hit impossible.
+At c=n use primitivity.
+
+Writing L(c) for the longest such interval and L(1)=0,
+
+    L(c) <= c(S+1) (1+max_{b<=i<=c-b} L(i)).
+
+Indeed each complete scan or final attempt consists of at most c
+waits before a contact. Each wait uses only free outputs of its
+own cut, followed by at most one contact tick. With
+a=ceil(log_2(n(S+1))), iterate to prefix size at most a. There
+L(c)<=4^c by the distinct Catalan inputs. Thus
+
+    log p <= O(a log(1+n/a)).
+
+This uses O(1+log(n/a)) levels when a<n, and the Catalan bound
+otherwise. Hence S=exp(o(n)) if and only if p=exp(o(n)). The same
+holds with any fixed margin fraction strictly between zero and one
+half, capping the margin at floor(c/2) for small ranges. This
+explains why the growing **sublinear** margins in the
+rank criterion matter.
