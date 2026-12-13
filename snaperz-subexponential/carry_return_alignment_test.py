@@ -2,7 +2,7 @@
 
 import unittest
 
-from carry_return_alignment import align, full_period, idle_limits, max_width
+from carry_return_alignment import align, extension, full_period, idle_limits, max_width
 from crossing_duality import retiming_word as reflect
 from snaperz import states, sweep
 
@@ -68,8 +68,9 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(bound, [0, 0, 1, 3, 5, 8, 12, 16, 21, 26, 32])
         self.assertEqual(drop, [0, 0, 1, 2, 4, 7, 11, 15, 20, 25, 31])
         for j in range(1, 11):
-            self.assertLess(bound[j], 26+j-1)
-        self.assertTrue(full_period(53, 27))
+            self.assertLess(bound[j], 25+j-1)
+        self.assertEqual(extension(), (0, 53, 0))
+        self.assertTrue(full_period(53, 28))
         self.assertTrue(full_period(52, 51))
 
 

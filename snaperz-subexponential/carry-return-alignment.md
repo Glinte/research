@@ -20,7 +20,7 @@ last inequality gives k >= log_4 n+(3/2) log_4 log_4 n−O(1).
 The middle one gives r >= 2 sqrt(k).
 
 **Finite refinement.** For all widths the full period is forced
-at every site i<=27. It is also forced at every site when n<=52.
+at every site i<=28. It is also forced at every site when n<=52.
 
 The proof uses an interval during which two erasing prefixes have
 equal length under reflection. On either side only a short list
@@ -55,7 +55,7 @@ contradicting the shift.
 
 ## 2. A common width
 
-For now assume only n>=2i−2. Write k_s for the residual length
+For now assume only n>=2i−3. Write k_s for the residual length
 of the erasure G^s u, and l_t for that of G^t v, using zero after
 extinction. There are s,t between 0 and T with
 
@@ -65,8 +65,7 @@ Indeed increase s from 0 to T and take t=N−s−k_s. This t starts
 at T and decreases by zero or one at each tick. The difference
 l_t−k_s increases by zero or one, starts nonpositive and ends
 nonnegative since at the end t=i−k_s. Both erasures drop on their
-first tick by the observed empty site, so k<i. Also k>0, since
-otherwise N>=H(u)+H(v)>=2n+2 whereas N<=2n+1.
+first tick by the observed empty site, so k<i.
 
 Put r=i−k. Let S_x=r+c_x and S_y=r+c_y be the arrival times at
 width k, so c_x,c_y count the steps without deletion through
@@ -97,7 +96,9 @@ has no deletion. Interchange X,Y for the other endpoint.
 
 Each Z has head at least two and its second entry zero, so D Z
 has head one by the [positive-run formula](mass-shell-reflections.md).
-Thus d>=1. On the packed lap, an active pull through site 16
+Thus d>=1. In particular k>0, since otherwise
+N=H(u)+H(v)+d>=2n+3 whereas N<=2n+2.
+On the packed lap, an active pull through site 16
 begins sixteen consecutive pulls to the head by the
 [sixteen-cell kernel](peak-gap-prefix.md). Since the marked pile
 has already fallen r times and now waits, k>=16 for i>=16.
@@ -160,10 +161,10 @@ common intervals, reflected suffixes and head restrictions over
 small reflected pairs. The tests allow arbitrary suffixes at the
 two initial balanced cuts and offsets from i to 3n−1.
 
-## 5. The first 28 sites
+## 5. The first 29 sites
 
-Take i=27 and n>=53. The alignment applies since n>=2i−2.
-We have a>=26, k>=16 and r<=11. After j drops, keep the j
+Take i=28 and n>=53. The alignment applies since n>=2i−3.
+We have a>=25, k>=16 and r<=12. After j drops, keep the j
 cells w immediately to the right of the marked pile, through the
 original site i. That site is empty through time S_x since
 S_x<=i+k<2i. So are all later sites. As long as the marked
@@ -183,13 +184,51 @@ site i still empty. The function `idle_limits(10)` gives
     U_j    0  1  3  5  8  12  16  21  26  32
     V_j    0  1  2  4  7  11  15  20  25  31.
 
-Indeed the first possible failure to push at any j<r would
-require an earlier idle count of a+j−1. But U_j<26+j−1
-through j=10. Thus both sides use actual pushes throughout.
-For r<=10 this gives c_x<=25, including zero when r=1.
-This contradicts (3). For r=11 we have k=16 and n>3k, so
-Section 3 gives c_x=32, contradicting V_10=31. Hence site 27
-has the full period. Divisibility gives the earlier sites too.
+The first possible failure to push at any j<r would require
+an earlier idle count of a+j−1. But U_j<25+j−1 through j=10.
+For j=11 necessarily k=16, hence c_x<=32<25+11−1. Thus
+both sides use actual pushes throughout.
+
+* For r<=9 we have c_x<=20, including zero when r=1.
+  This contradicts (3).
+* For r=10 we have c_x<=25, so (3) requires n=53 and c_x=25.
+  As k=18, c_y<=25 also, and d>=20. There must be a push
+  right after S_x=35, since the head at arrival is at least ten.
+  No schedule with ten drops, 25 idles and one subsequent push
+  keeps site i empty.
+* For r=11 we have k=17 and n>3k. Section 3 gives c_x=34,
+  contradicting V_10=31.
+* For r=12 we have k=16 and n>3k. Now c_x=c_y=32, S_x=44,
+  d=n−49>=4. At least the next four ticks push while site i
+  stays empty, leaving 53 possible schedules through S_x.
+  None can come from the erasing prefix on a packed lap, as
+  shown next.
+
+Just after the twelfth drop, the remaining 16-cell prefix
+must be A^t O_16 for some 0<=t<=435. Indeed its eventual
+next drop starts sixteen consecutive drops by the kernel, so
+just before that drop it is the unique prefix erasing in
+sixteen steps. This prefix equals A^435 O_16 by the
+[kernel calculation](peak-gap-prefix.md). There cannot be
+more than 435 idle steps before reaching it, as that would
+require an idle step ending at O_16.
+
+From each of these possible residual prefixes undo the 44
+steps of the schedule. Undo a drop by appending one then
+applying the inverse sweep. Undo an idle by applying the
+inverse sweep only if the input ends in zero. Every schedule
+is rejected. It suffices to check 0<=t<=44. At t>=44, all
+44 backwards operations keep the first 16 cells isolated,
+since A^j O_16 ends in zero for 1<=j<=435. In particular
+the terminal-zero tests through these operations all give
+the same results as at t=44.
+
+The function `extension()` returns (0,53,0), the two schedule
+counts after the extra pushes and the final number of valid
+extensions. It uses the two rules for w and prunes a branch
+if the remaining idle count exceeds the sum of j−1 over
+remaining stages. Thus site 28 has the full period.
+Divisibility gives the earlier sites too.
 
 For 3<=n<=52 the [literal verifier](carry_return_alignment.cpp)
 counts consecutive pairs of a maximal zero run followed by a

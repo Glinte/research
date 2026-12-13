@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from math import comb, isqrt
 
+from arithmetic_return_family import inverse_sweep
 from snaperz import sweep
 
 
@@ -82,11 +83,68 @@ def idle_limits(limit):
     return any_end, can_drop
 
 
+def schedules(drops, idle, after):
+    """All drop/idle words ending on a drop and still empty after more pushes."""
+    def push(w):
+        return sweep((w[0]+1,)+w[1:])
+
+    def visit(w, left, code):
+        j = len(w)+1
+        z = (0,)+sweep(w)
+        if z[-1]:
+            return
+        code += "1"
+        if j == drops:
+            if left:
+                return
+            for _ in range(after):
+                z = push(z)
+                if z[-1]:
+                    return
+            yield code
+            return
+        # At most h-1 pushes at each h from j to drops-1.
+        if left > (drops-j)*(drops+j-3)//2:
+            return
+        while not z[-1] and left >= 0:
+            if j+1 < drops or not left:
+                yield from visit(z, left, code)
+            if not left:
+                break
+            z = push(z)
+            left -= 1
+            code += "0"
+
+    yield from visit((), idle, "")
+
+
+def undo(prefix, code):
+    """Reconstruct an eraser input or reject an impossible idle tick."""
+    for bit in reversed(code):
+        if bit == "1":
+            prefix += (1,)
+        elif prefix[-1]:
+            return None
+        prefix = inverse_sweep(prefix)
+    return prefix
+
+
+def extension():
+    """Two remaining cases for the uniform site-28 result."""
+    words = list(schedules(12, 32, 4))
+    prefix = (1,)*16
+    valid = 0
+    for _ in range(45):
+        valid += sum(undo(prefix, code) is not None for code in words)
+        prefix = sweep(prefix)
+    return len(list(schedules(10, 25, 1))), len(words), valid
+
+
 def full_period(n, i):
     """Sufficient condition for period p at zero-based site i."""
     if not 0 <= i < n:
         raise ValueError("invalid site")
-    if n <= 52 or i <= 27:
+    if n <= 52 or i <= 28:
         return True
     if n < 3*i:
         return False
