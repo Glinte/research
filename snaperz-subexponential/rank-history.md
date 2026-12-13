@@ -310,6 +310,34 @@ order. Thus the original exact response test is recovered using only
 projections of individual words. The timing check still has the bit at
 a far D for distinguishing a completed wait from an inner excursion.
 
+## Removing all ending gaps
+
+Use `packed(n, gaps="before")`. Keep just the starting gap and motion.
+Store the elapsed time on the next visit after a U with **any positive**
+starting gap, including one. This changes the timing words, so the
+two complexity parameters need not be ordered.
+
+On D starting far the arrival at the next higher position already
+knows the ending gap by the U return rule. The computation at j now
+emits a single duration list for all D's starting far. Compare it to
+all positive elapsed fields at j+1. A field there after a U from gap
+one completes a wait. Compare that sublist with Y's completed waits
+at j+2. The remaining fields are precisely the inner excursions. The
+extra fields occur on returns to gap zero and are omitted from the
+sums for computing durations at their own position.
+
+On a final arrival without departure, a marked duration may be missing
+at the end of the arrival list. Its value is the last computed duration
+at the lower position. Use it also in the wait test if the U had gap
+one. This checks every completed wait, so the timing induction still
+applies.
+
+With `modular=True`, for each modulus retain just the visits with a
+positive starting gap or an elapsed field. Every D relevant to the
+timing sums survives this filter. Every marked return keeps its
+immediate predecessor, so the wait sublist can still be selected.
+As before each modulus uses its own word.
+
 ## Checks and measurements
 
     from rank_history import RankHistories

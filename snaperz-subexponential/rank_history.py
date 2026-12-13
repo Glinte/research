@@ -150,7 +150,7 @@ def closing_bit(c):
 REDUCED_RULE = {closing_bit(Visit(*key))[:3] for key in RULE}
 
 
-def invalid(previous, current, reduced=False):
+def invalid(previous, current, reduced=False, all_returns=False):
     m, r, after, delay = current
     if r not in (0, 1, FAR):
         return 1
@@ -171,8 +171,8 @@ def invalid(previous, current, reduced=False):
         return None
     if previous.move == F and m not in (F, U):
         return 1
-    nested = previous.move == U and previous.right == FAR
-    if (nested and delay < 2) or (not nested and delay != 0):
+    marked = previous.move == U and (previous.right > 0 if all_returns else previous.right == FAR)
+    if (marked and delay < 2) or (not marked and delay != 0):
         return 1
     return None
 
@@ -187,6 +187,14 @@ def invalid_reduced(previous, current):
 
 def illegal_reduced(c):
     return 1 if c[:3] not in REDUCED_RULE else None
+
+
+def invalid_before(previous, current):
+    return invalid(previous, current, True, True)
+
+
+def illegal_before(c):
+    return 1 if c.after else illegal_reduced(c)
 
 
 def not_head(c):
@@ -214,6 +222,12 @@ def receive_up_reduced(previous, current):
     return receive_up(previous, current)
 
 
+def receive_up_before(previous, current):
+    if previous.move == U:
+        return (FAR if previous.right else 1, 0)
+    return None
+
+
 def send_down(c):
     return c.after if c.move == U else None
 
@@ -228,6 +242,10 @@ def receive_down(previous, current):
 
 def nested_time(c):
     return c.delay or None
+
+
+def outer_time(previous, current):
+    return current.delay if current.delay and previous.right == 1 else None
 
 
 def moduli(n):
@@ -253,6 +271,10 @@ def presence(c):
 
 def far(c):
     return c if c.right == FAR else None
+
+
+def clock_before(c):
+    return c if c.right or c.delay else None
 
 
 def tie_out(c):
@@ -312,8 +334,9 @@ class Groups(NamedTuple):
 class Timings:
     """Sum weights up to separators in a compressed word, in order."""
 
-    def __init__(self, words):
+    def __init__(self, words, all_returns=False):
         self.w = words
+        self.all_returns = all_returns
         self.cache = {}
 
     def group(self, weight, kind, waits):
@@ -354,8 +377,10 @@ class Timings:
             else:
                 kind = 0
                 if m == D:
-                    kind = 3 if r != FAR else (1 if after == FAR else 2)
-                result = Groups(delay + (m in (F, J)), kind)
+                    kind = 3 if r != FAR else (1 if self.all_returns or after == FAR else 2)
+                # The extra duration on a return to a near gap belongs
+                # to the lower position's clock, never this group.
+                result = Groups((delay if r == FAR else 0) + (m in (F, J)), kind)
         self.cache[key] = result
         return result
 
@@ -374,25 +399,29 @@ class Verify:
     """Check a prefix from the packed start. The step returning is excluded."""
 
     def __init__(self, words, divisors=(), gaps="both"):
-        if gaps not in ("both", "close"):
+        if gaps not in ("both", "close", "before"):
             raise ValueError("unknown gap encoding")
         self.gaps = gaps
+        self.all_returns = gaps == "before"
+        self.mark = clock_before if self.all_returns else far
         self.w = words
         self.walks = Walks(words)
         self.maps = Projections(words)
-        self.timings = Timings(words)
+        self.timings = Timings(words, self.all_returns)
         self.residues = {q: remainder(q) for q in divisors}
         self.span = lcm(*divisors) if divisors else None
 
     def encode(self, records):
         if self.gaps == "close":
             records = {key: closing_bit(c) for key, c in records.items()}
+        elif self.all_returns:
+            records = {key: c._replace(after=0) for key, c in records.items()}
         if not self.residues:
             return records
         out = {}
         for (i, j), c in records.items():
             out[i, j] = presence(c)
-            if c.right == FAR:
+            if self.mark(c) is not None:
                 for q, residue in self.residues.items():
                     out[i, j, q] = c._replace(delay=residue(c.delay)) if c.delay else c
         return out
@@ -417,7 +446,7 @@ class Verify:
                     part = w.slice(stacks[j], 0, k)
                     data[i, j] = w.join(past.get((i, j), 0), part)
                     if self.residues:
-                        marked = self.maps.image(part, far)
+                        marked = self.maps.image(part, self.mark)
                         length = w.size[marked]
                         if not length:
                             continue
@@ -442,8 +471,12 @@ class Verify:
     def check(self, data, ends):
         w, image = self.w, self.maps.image
         reduced = self.gaps != "both"
-        rule = illegal_reduced if reduced else illegal
-        give, take, deferred = {}, {}, set()
+        rule, check, up = {
+            "both": (illegal, invalid, receive_up),
+            "close": (illegal_reduced, invalid_reduced, receive_up_reduced),
+            "before": (illegal_before, invalid_before, receive_up_before),
+        }[self.gaps]
+        give, take, deferred = {}, {}, {}
         n = len(ends)
         base = {key for key in data if len(key) == 2}
         for i, j in base | set(enumerate(ends)):
@@ -462,7 +495,7 @@ class Verify:
             full = w.join(start, arrivals)
             if not j and arrivals and w.at(arrivals, 0).right:
                 return False
-            if image(full, invalid_reduced if reduced else invalid, True):
+            if image(full, check, True):
                 return False
 
             if i:
@@ -486,7 +519,7 @@ class Verify:
                 give[i, j, "tie"] = image(x, tie_out)
                 give[i, j, "near"] = image(x, near_out)
             give[i, j, "up"] = image(x, send_up)
-            take[i, j-1, "up"] = image(full, receive_up_reduced if reduced else receive_up, True)
+            take[i, j-1, "up"] = image(full, up, True)
             give[i, j, "down"] = image(x, send_down_reduced if reduced else send_down)
             take[i, j+1, "down"] = image(full, receive_down, True)
 
@@ -496,24 +529,32 @@ class Verify:
                 if q:
                     inner = image(inner, self.residues[q])
                     outer = image(outer, self.residues[q])
-                give[i, j, "wait", q] = outer
+                if self.all_returns:
+                    give[i, j-1, "wait", q] = image(timing, outer_time, True)
+                else:
+                    give[i, j, "wait", q] = outer
                 give[i, j, "duration", q] = inner
                 take[i, j-1, "duration", q] = image(timing, nested_time)
             if x and j == ends[i]:
                 prior = w.at(x, w.size[x]-1)
-                if prior.move == U and prior.right == FAR:
+                if prior.move == U and (prior.right == FAR or self.all_returns and prior.right):
                     # The final arrival does not yet have a departure
-                    # on which to store its completed nested duration.
+                    # on which to store its completed duration.
                     for q in self.residues or (0,):
-                        deferred.add((i, j-1, "duration", q))
+                        deferred[i, j-1, "duration", q] = prior.right
 
+        for key, gap in deferred.items():
+            a = give.get(key, 0)
+            if not a:
+                return False
+            k = w.size[a]-1
+            give[key] = w.slice(a, 0, k)
+            if gap == 1:
+                i, j, _, q = key
+                wait = i, j, "wait", q
+                give[wait] = w.join(give.get(wait, 0), w.slice(a, k, k+1))
         for key in give.keys() | take.keys():
-            a, b = give.get(key, 0), take.get(key, 0)
-            if key in deferred:
-                if not a:
-                    return False
-                a = w.slice(a, 0, w.size[a]-1)
-            if not w.equal(a, b):
+            if not w.equal(give.get(key, 0), take.get(key, 0)):
                 return False
         return True
 
@@ -536,7 +577,7 @@ class RankHistories:
                 continue
             x = self.histories[key].data
             prior = w.at(x, w.size[x]-1)
-            if prior.move == U and prior.right == FAR:
+            if prior.move == U and (prior.right == FAR or self.verify.all_returns and prior.right):
                 i, j = key
                 stacks = [self.histories[i, a].data if (i, a) in self.histories else 0
                           for a in range(i+1)]

@@ -89,11 +89,11 @@ def trace(n, steps, gaps="both"):
                 m = J
             r = min(FAR, p[i+1]-j) if i+1 < n else 0
             after = min(FAR, q[i+1]-q[i]) if i+1 < n else 0
-            if gaps == "close" and not (m == D and r == FAR):
+            if gaps == "before" or gaps == "close" and not (m == D and r == FAR):
                 after = 0
             stack = records.setdefault((i, j), [])
             delay = 0
-            if stack and stack[-1].move == U and stack[-1].right == FAR:
+            if stack and stack[-1].move == U and stack[-1].right >= (1 if gaps == "before" else FAR):
                 delay = t-last[i, j]
             last[i, j] = t
             stack.append(Visit(m, r, after, delay))
@@ -174,6 +174,9 @@ class VerifyTests(unittest.TestCase):
     def test_closing_bit(self):
         self.check_reduced("close")
 
+    def test_before_only(self):
+        self.check_reduced("before")
+
     def check_reduced(self, mode):
         n, steps = 16, 286
         path, records = trace(n, steps, mode)
@@ -212,9 +215,13 @@ class VerifyTests(unittest.TestCase):
         self.assertIsNone(self.verify.prefix(n, offers, huge))
 
     def test_short_residue_clocks(self):
+        self.check_residues("both")
+        self.check_residues("before")
+
+    def check_residues(self, gaps):
         n, steps = 16, 286
-        path, records = trace(n, steps)
-        checker = Verify(self.w, (5, 7, 11))
+        path, records = trace(n, steps, gaps)
+        checker = Verify(self.w, (5, 7, 11), gaps)
         offers = {}
         sample = None
         for key, stack in records.items():
@@ -237,7 +244,7 @@ class VerifyTests(unittest.TestCase):
         for wrong in (bad, w.slice(x, 0, w.size[x]-1)):
             self.assertIsNone(checker.prefix(n, {**offers, key: wrong}, steps))
         # A span too short to identify a duration uniquely is rejected.
-        self.assertIsNone(Verify(w, (5, 7)).prefix(n, offers, steps))
+        self.assertIsNone(Verify(w, (5, 7), gaps).prefix(n, offers, steps))
 
 
 class CountTests(unittest.TestCase):
@@ -265,6 +272,9 @@ class CountTests(unittest.TestCase):
 
     def test_closing_bit(self):
         self.check_reduced("close")
+
+    def test_before_only(self):
+        self.check_reduced("before")
 
     def check_reduced(self, mode):
         for n in (1, 5, 11, 14, 16):
