@@ -47,9 +47,31 @@ bound construction. Each site keeps the support of itself and its
 right neighbor at every tick. At height b it records four bits only
 when it has at least b particles. Separate small grammars for these
 words suffice even without the times of the higher records. The
-ordinary site bound implies this condition. The [long product
-laps](local-history-products.md) show that individual histories can
-stay small on exponential periods away from the packed start.
+ordinary site bound implies this condition.
+
+The [remainder counter](local-history-residues.md) instead copies
+the two support bits and the pile size modulo q, separately for
+each q in a range of order sqrt(n). A signed sum of counts certifies
+agreement without combining the words. Here too separate small
+grammars suffice.
+
+Away from the packed start, [long product laps](local-history-products.md)
+have small individual histories on exponential periods. Even with
+[interacting blocks](local-history-seams.md), the rank count J can
+exceed every polynomial in n and D.
+
+## Counting distinct subrows at marked pulls
+
+The [forward wall counter](mass-kernel-debit.md) uses local records
+at pulls from singleton piles. Two consecutive pulls at the same
+site each send a marker left. Which earlier sites let the markers
+meet before an outside interaction determines which shorter subrows
+the recursion can reuse. Let U count the distinct subrows passing
+the [precise marker test](mass-kernel-blocks.md).
+
+Construction takes **poly(n) (1+U)** bit work, including failed
+attempts to reuse a smaller problem. At n=35 the 136 outer moves
+hide 28874 distinct required subrows. Growth of U remains open.
 
 ## Counting distinct configurations of interacting particles
 
