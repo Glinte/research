@@ -1,10 +1,16 @@
 """Verify demand times, component births and prefixes of the rank merge counter."""
 
+from collections import Counter, defaultdict
+from pathlib import Path
 import random
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 from rank_cover import contacts, step
 from rank_merge import Merge, Run
+from rank_release_images import Lap, links
 from snaperz import reference_count
 
 
@@ -19,6 +25,22 @@ def literal(x, ticks):
 
 def normalize(x):
     return tuple(v - x[0] for v in x)
+
+
+def endpoints(n, cap=None):
+    """All possible starts for each range. Deduplicate events before their rows."""
+    lap = Lap(n)
+    masks = lap.masks[:cap]
+    rows = lap.rows + [lap.rows[0]]
+    counts = Counter()
+    distinct = defaultdict(set)
+    for w in range(2, n+1):
+        for i in range(n-w+1):
+            events = set(links(masks, i, i+w, 1)) - {-1}
+            counts[w] += len(events)
+            for t in events:
+                distinct[w].add(normalize(rows[t][i:i+w]))
+    return counts, distinct
 
 
 class Trace(Merge):
@@ -94,6 +116,18 @@ class MergeTests(unittest.TestCase):
                     self.assertEqual(p.site, p.birth.end[p.start])
                 total = t
 
+    def test_key_bound(self):
+        for n in range(2, 20):
+            m = Merge()
+            m.packed(n)
+            _, names = endpoints(n)
+            for key, history in m.frames.items():
+                self.assertIn(key, names[len(key)])
+                for frame in history[1:]:
+                    for part in frame.parts:
+                        if len(part.row) > 1:
+                            self.assertIn(part.row, names[len(part.row)])
+
     def test_arbitrary_windows(self):
         rng = random.Random(435)
         m = Merge()
@@ -114,3 +148,26 @@ class MergeTests(unittest.TestCase):
             m._merge(event)
         self.assertEqual(m._read(x, duration), Run(duration, (0, 1, 4, 5), 5, 1 << 4))
         self.assertNotIn(x, m.cache)
+
+
+@unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
+class EndpointScan(unittest.TestCase):
+    def test_last_contact_stack(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "measure"
+            source = Path(__file__).with_name("rank_merge_measure.cpp")
+            subprocess.run(["g++", "-std=c++17", "-O2", source, "-o", path], check=True)
+            for n in range(1, 21):
+                for cap in (None, 1, n+3, 32):
+                    cmd = [path, str(n)] + ([] if cap is None else [str(cap)])
+                    output = subprocess.check_output(cmd, text=True).splitlines()
+                    counts, names = endpoints(n, cap)
+                    total = sum(map(len, names.values()))
+                    period = len(Lap(n).rows)
+                    expected = f"cap {cap}" if cap and cap < period else f"lap {period}"
+                    self.assertEqual(output[0], f"{expected} distinct {total}")
+                    self.assertEqual(len(output), n+1)
+                    for w in range(2, n+1):
+                        solid = sum(all(b-a < 2 for a, b in zip(x, x[1:]))
+                                    for x in names[w])
+                        self.assertEqual(output[w], f"{w} {counts[w]} {len(names[w])} {solid}")
