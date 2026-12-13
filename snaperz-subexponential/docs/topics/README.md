@@ -7,7 +7,7 @@ Run commands from the [project directory](../../README.md).
 
 | Topic | Notes | Start here |
 | --- | ---: | --- |
-| [Packed periods and recursive rank cuts](packed.md) | 35 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
+| [Packed periods and recursive rank cuts](packed.md) | 37 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
 | [Walls, transfers and first arrivals](wall.md) | 29 | [Growing packed periods by reversing stacks of terminal runs](../../wall-stacks.md) |
 | [Terminal queries, colex corrections and deletion codes](terminal.md) | 34 | [A uniform bound for the weighted recursion and its last several digits](../../terminal-recursion-bound.md) |
 | [Erasures, completions and growing clock bounds](erasures.md) | 27 | [A global invariant from an eroding Catalan prefix](../../eroding-prefix-invariant.md) |
@@ -17,7 +17,7 @@ Run commands from the [project directory](../../README.md).
 | [Root restrictions, projections and reflections](roots.md) | 28 | [The canonical orbit escapes the full-domain tower obstruction](../../canonical-tower-restriction.md) |
 | [Return operators, clocks and learning experiments](returns.md) | 30 | [Arithmetic induction: a reusable family, with an unresolved cost](../../arithmetic-induction-closure.md) |
 | [Fixed widths and arithmetic counters](counters.md) | 33 | [Complete ordinary dynamics through width four at binary mass](../../four-cell-dynamics.md) |
-| [Frontiers and controlled dynamics](frontier.md) | 37 | [An exponential ordinary period from a ternary counter](../../frontier-counter.md) |
+| [Frontiers and controlled dynamics](frontier.md) | 38 | [An exponential ordinary period from a ternary counter](../../frontier-counter.md) |
 | [Dividers, transport and queues](dividers.md) | 33 | [A four-digit period lift on one parity of time](../../divider-growth.md) |
 | [Cycle families, spectra and intervals](cycles.md) | 30 | [Exponentially many distinct periods at the same width](../../period-spectrum.md) |
 | [Bulk motion, rings and waves](bulk.md) | 30 | [Zero entropy below density one, and mixing transport above it](../../bulk-entropy.md) |

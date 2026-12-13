@@ -51,7 +51,7 @@ obey the distance bounds since a second surviving mark cannot be passed.
 Read an equality trajectory backward, keeping the suffix through the
 target strictly after the mark. Starting with the empty word, undo an
 advance by w -> 0 || A(w), and undo a wait by w -> A(w+e_0).
-These are exactly the [silent drops and pushes](carry-return-alignment.md#5-the-first-28-sites).
+These are exactly the [silent drops and pushes](carry-return-alignment.md#5-the-first-29-sites).
 Conversely the leading entry after either operation distinguishes the
 two cases, so reversing any such silent schedule gives equality.
 Consequently their maximum push count U_k is exactly the maximum

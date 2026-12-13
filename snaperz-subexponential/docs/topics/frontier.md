@@ -154,6 +154,11 @@
 - Code · [`frontier_zero.py`](../../frontier_zero.py)
 - Tests · [`test_frontier_zero.py`](../../test_frontier_zero.py)
 
+## [First hits from a large pile](../../giant-activation.md)
+
+- Code · [`giant_activation.py`](../../giant_activation.py)
+- Tests · [`test_giant_activation.py`](../../test_giant_activation.py)
+
 ## [The universal cap-six scanner lies in the stopped root basin](../../scanner-basin.md)
 
 - Code · [`frontier_six_register.py`](../../frontier_six_register.py), [`scanner_basin.py`](../../scanner_basin.py)

@@ -17,6 +17,11 @@
 - Code · [`level_history.py`](../../level_history.py), [`level_history_split.py`](../../level_history_split.py)
 - Tests · [`test_level_history.py`](../../test_level_history.py)
 
+## [Counting from visits by one particle to one position](../../rank-history.md)
+
+- Code · [`rank_history.py`](../../rank_history.py)
+- Tests · [`test_rank_history.py`](../../test_rank_history.py)
+
 ## [Exponentially many rank endpoints with subexponential site histories](../../local-history-feedback.md)
 
 - Code · [`local_history_feedback.py`](../../local_history_feedback.py)
@@ -180,3 +185,8 @@
 
 - Code · [`carry_return_trace.py`](../../carry_return_trace.py)
 - Tests · [`carry_return_trace_test.py`](../../carry_return_trace_test.py)
+
+## [Colex carries by the larger of two values](../../carry-return-values.md)
+
+- Code · [`carry_return_values.py`](../../carry_return_values.py)
+- Tests · [`carry_return_values_test.py`](../../carry_return_values_test.py)
