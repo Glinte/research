@@ -217,6 +217,14 @@ class Check:
                                    image(prior, next_positive))):
                 return None
 
+        if not self.levels(n, first, full, before, after):
+            return None
+        return Frame(tuple(row), counts)
+
+    def levels(self, n, first, full, before, after):
+        """Check pile heights once the support clocks are aligned."""
+        w, image = self.w, self.image
+        for i in range(n):
             for b in range(1, n+1):
                 key = i, b
                 x = full.get(key, 0)
@@ -224,25 +232,27 @@ class Check:
                 # of the preceding site, exactly one physical tick earlier.
                 sent = image(before.get((i-1, b+1), 0), spills)
                 if not w.equal(sent, image(after.get(key, 0), received)):
-                    return None
+                    return False
                 if not x:
                     continue
                 y = full.get((i, b+1), 0)
                 if not w.equal(image(x, higher_flags), image(y, flags)):
-                    return None
+                    return False
                 if image(x, invalid_rise, True):
-                    return None
+                    return False
                 c = w.at(x, 0)
                 if key not in first and not birth(c) and high(c):
-                    return None
-        return Frame(tuple(row), counts)
+                    return False
+        return True
+
+    def horizon(self, size, offers):
+        return min(self.w.size[offers[i, 0]] for i in range(size))
 
 
 def agree(check, first, row, offers):
     """Longest valid duration when all first letters have been checked."""
-    w = check.w
     low = 1
-    high_bound = min(w.size[offers[i, 0]] for i in range(len(row)))
+    high_bound = check.horizon(len(row), offers)
     frame = Frame(row, dict.fromkeys(first, 1))
     while low < high_bound:
         mid = (low+high_bound+1)//2
@@ -257,6 +267,9 @@ def agree(check, first, row, offers):
 class Levels:
     """Discover the first packed return using unequal local clock rates."""
 
+    checker = Check
+    encode = staticmethod(records)
+
     def __init__(self):
         self.words = Words()
         self.histories = {}
@@ -268,14 +281,14 @@ class Levels:
         self.work = work = Work()
         self.words = w = Words()
         self.histories = histories = {}
-        check = Check(w)
+        check = self.checker(w)
         root = x = (n,) + (0,)*(n-1)
         while True:
             y = inverse(x)
             if y == root:
                 break
             work.rounds += 1
-            first = records(x, y)
+            first = self.encode(x, y)
             trials = {key: c for key, h in histories.items() if (c := h.propose())}
             if all(key in trials and w.at(histories[key].data, trials[key].start) == c
                    for key, c in first.items()):
@@ -297,7 +310,7 @@ class Levels:
                 y = inverse(x)
                 if y == root:
                     break
-                first = records(x, y)
+                first = self.encode(x, y)
                 work.conflicts += 1
             for key, code in first.items():
                 if key not in histories:
@@ -305,7 +318,7 @@ class Levels:
                 histories[key].put(code)
             work.literals += 1
             x = y
-        period = w.size[histories[0, 0].data]+1 if histories else 1
+        period = work.copied+work.literals+1
         last = histories.get((n-1, 1))
         epsilon = w.size[last.data] % 2 if last else 0
         return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
