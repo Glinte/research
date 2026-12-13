@@ -16,6 +16,51 @@ since there are fewer than 4^n Catalan rows. **An exp(o(n)) general
 counter remains open.** All costs must include construction of
 subproblems, tables and any intermediate trajectory data.
 
+## Counting distinct configurations of interacting particles
+
+The [rank merge counter](rank-merge.md) runs in
+**poly(n) (1+J(n))** bit operations from n alone. To define J, number
+particles in order. Neighboring particles make contact if the sweep
+leaves them at most one site apart. Watch an interval of adjacent
+particles while neither exterior boundary makes contact. At the first
+time every internal boundary has had a contact, record the particle
+positions relative to the first. J counts distinct recorded rows over
+all ranges and starting times in one packed lap.
+
+    from rank_merge import Merge
+    table = Merge()
+    print(table.packed(28))
+    print(len(table.frames), table.work)
+
+The algorithm discovers just the joins required by the packed orbit.
+Its charge includes the searches, partial results and binary powers.
+A [sufficient set of rows](rank-merge.md#what-would-suffice-to-prove-sparsity)
+of subexponential size would settle the counting problem by this route.
+Conversely any small description built by joining trajectories in
+time and across free cuts gives such a set. This leaves other
+approaches to the scalar period open.
+
+**The outstanding issue is the number of smaller configurations.**
+At n=69 only 85 of the 204806 recorded rows have full width. The
+22-particle ranges alone give 30401. The [literal measurements](rank-merge.md#measuring-j-independently)
+include J=5749345 at n=47, whose period is 21589350. No subexponential
+growth estimate for J follows from these data.
+
+Related reductions explain how much freedom there is in choosing
+which interactions to count.
+
+* [Longest free jumps](rank-release-adaptive.md) minimize the number
+  of outer jumps. The earlier [recursive cover](rank-cover.md) bound
+  also pays for work inside them.
+* [Repeated contacts](rank-release-images.md) and
+  [ordered rises](rank-release-order.md) restrict the required rows.
+  [One chain per isolated interval](rank-cover-chains.md) suffices to
+  test the resulting bounds. The choice of order leaves the asymptotic
+  criterion unchanged after adjusting its parameters.
+* [Two forward searches](rank-release-dual.md) enumerate the resulting
+  packets. At n=69 there are nine. The [stopped prefix](mass-kernel-cover.md)
+  gives a separate description of ordered contact times.
+
 ## Running the exact counters
 
 From this directory use
@@ -59,6 +104,12 @@ of disjointness from the packed root uses only the gap and the
 two fixed points of the reflection.
 
 ## Counting the beginning of a packed trajectory
+
+The [rank reflection verifier](carry-return-layers.md) shows that
+p is at least n+877222 for every n >= 64 and at least n+200006156
+for every n >= 224. A [center search](carry-return-centers.md) uses
+at most one candidate per constant-width erasure stage. Computing
+the terminal gaps for these stages can still be expensive.
 
 The [first two pulls](wall-opening.md) occur at every cut by
 phase n+908 from the packed root, sharp at n=28, cut 16. Their
