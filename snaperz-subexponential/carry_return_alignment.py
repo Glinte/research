@@ -1,0 +1,72 @@
+"""A common erasure width at two reflected phases of a sweep."""
+
+from dataclasses import dataclass
+from math import comb, isqrt
+
+from snaperz import sweep
+
+
+@dataclass(frozen=True)
+class Alignment:
+    width: int
+    left: int
+    right: int
+    wait: int
+
+
+def arrival_times(prefix, limit):
+    """First time at each erasure width encountered before or at limit."""
+    times = {len(prefix): 0}
+    for t in range(1, limit+1):
+        prefix = sweep(prefix)
+        if prefix[-1]:
+            prefix = prefix[:-1]
+            times[len(prefix)] = t
+            if not prefix:
+                break
+    return times
+
+
+def align(x, y, i, offset):
+    """Assume y=D A^offset x and equal balanced cuts i, offset >= i."""
+    if not 1 <= i <= min(len(x), len(y), offset):
+        raise ValueError("need a positive cut no larger than the offset")
+    if sum(x[:i]) != i or sum(y[:i]) != i:
+        raise ValueError("need balanced cuts")
+    left = arrival_times(x[:i], offset-i)
+    right = arrival_times(y[:i], offset-i)
+    for k in range(i, -1, -1):
+        if k not in left or k not in right:
+            break
+        d = offset-k-left[k]-right[k]
+        if d < 0:
+            break
+        answer = Alignment(k, left[k], right[k], d)
+    return answer
+
+
+def max_width(i):
+    """Largest k allowed by the separate bound on the number of pushes."""
+    if i < 1:
+        raise ValueError("need positive site index")
+    r = (isqrt(16*i-7)-1)//2
+    r += r*r+r+2 < 4*i
+    return i-r
+
+
+def full_period(n, i):
+    """Sufficient condition for period p at zero-based site i."""
+    if not 0 <= i < n:
+        raise ValueError("invalid site")
+    if i <= 17:
+        return True
+    if n < 3*i:
+        return False
+    k = max_width(i)
+    if k < 16:
+        return True
+    if k >= n.bit_length()+2:
+        # C_j >= 2 C_(j−1) for j>=2.
+        return False
+    # C_k−C_(k−1) counts terminal-zero rows.
+    return n > 3*k+1+comb(2*k, k)//(k+1)-comb(2*k-2, k-1)//k

@@ -1,0 +1,158 @@
+# Aligning two candidate suffix repetitions
+
+Use the ordinary packed lap of width n and period p. Number sites
+from zero and let d_i be the primitive period of site i. The
+[divisibility theorem](site-periods.md) says that d_i is also the
+period of the entire suffix from i.
+
+**Theorem.** Suppose 1 <= i < n, n >= 3i and d_i < p. Then for
+some integers k,r with k+r=i,
+
+    k >= 16,      4i <= r²+r+2,      n <= 3k+1+C_k−C_(k−1),       (1)
+
+where C_j is the j-th Catalan number. In particular every site
+through
+
+    log_4 n + 2 sqrt(log_4 n) + (3/2) log_4 log_4 n − O(1)
+
+sees the entire packed period. Indeed C_k=O(4^k/k^(3/2)), so the
+last inequality gives k >= log_4 n+(3/2) log_4 log_4 n−O(1).
+The middle one gives r >= 2 sqrt(k).
+
+The proof uses an interval during which two erasing prefixes have
+equal length under reflection. On either side only a short list
+of arrivals into a growing suffix is possible. It does not bound
+the number of distinct histories on that interval.
+
+## 1. Two starts
+
+Let x_j=A^j R_n where R_n is the packed root. Write D for
+[particle reflection](family-reversal.md). Then D x_j=x_(n−1−j).
+Suppose a shift e, not a multiple of p, preserves the suffix
+from i. Set
+
+    a=n−i,      T=n+i−1,      N=n+2i−1,
+    X=x_(−i+e)=u || R_a,       Y=x_(−i−e)=v || R_a.
+
+By the [inverse ramp](canonical-loop-markers.md), both suffixes
+start packed. The length-i prefixes u,v are balanced and erodible.
+On both trajectories site i is positive at time zero and empty
+at times 1 through 2i−1. At time T the suffix consists of a ones.
+Moreover Y=D A^N X.
+
+Both erasure times H(u),H(v) exceed n by the
+[two-observation test](site-periods.md#5-which-sites-must-see-the-whole-packed-period).
+To recall the argument, each deletion moves the growing suffix head
+one site left and increases its mass by one. Other steps decrease
+the mass by at most one. At completion time H the head therefore
+has at least n+i−H particles. If H<=n then T−H>=i−1 successive
+pushes reach time T with at least the first i cells positive.
+Together with the observed suffix this gives the all-one state,
+contradicting the shift.
+
+## 2. A common width
+
+For now assume only n>=2i−2. Write k_s for the residual length
+of the erasure G^s u, and l_t for that of G^t v, using zero after
+extinction. There are s,t between 0 and T with
+
+    k_s=l_t=k,       s+t+k=N.
+
+Indeed increase s from 0 to T and take t=N−s−k_s. This t starts
+at T and decreases by zero or one at each tick. The difference
+l_t−k_s increases by zero or one, starts nonpositive and ends
+nonnegative since at the end t=i−k_s. Both erasures drop on their
+first tick by the observed empty site, so k<i. Also k>0, since
+otherwise N>=H(u)+H(v)>=2n+2 whereas N<=2n+1.
+
+Put r=i−k. Let S_x=r+c_x and S_y=r+c_y be the arrival times at
+width k, so c_x,c_y count the steps without deletion through
+these arrivals. In the ordinary trajectories the attached
+[growing suffixes](completion-from-deletion-code.md) start at
+R_a and grow to width b=a+r=n−k. Call their states at arrival
+Z_x,Z_y. Each ordinary step without deletion sweeps the suffix.
+A deletion sends z to A(1 || z), increasing the head by one and
+leaving the next site empty.
+
+By the [reflection at a balanced cut](peak-gap-reflect.md),
+A^t Y=D A^k (A^s X) acts on the suffix by D. The two suffixes
+evolve independently of the prefix between their arrivals and
+s,t respectively. Consequently
+
+    D A^d Z_x = Z_y,       d=n+k−1−c_x−c_y.                       (2)
+
+Here d=(s−S_x)+(t−S_y). The full interval of equal widths runs
+from S_x through S_x+d in the X trajectory, and from S_y through
+S_y+d in the Y trajectory. To see the endpoint on the X side,
+hold the Y prefix at width k while decreasing t to S_y, increasing
+s in tandem. Reflection gives a balanced k-prefix in X at each
+step. On the Y side every input to one of these reverse steps
+ends its prefix in zero, by the absence of a deletion on the
+corresponding forward tick. Since the terminal bit of D A^k z
+is the terminal bit of A z, the corresponding forward X step
+has no deletion. Interchange X,Y for the other endpoint.
+
+Each Z has head at least two and its second entry zero, so D Z
+has head one by the [positive-run formula](mass-shell-reflections.md).
+Thus d>=1. On the packed lap, an active pull through site 16
+begins sixteen consecutive pulls to the head by the
+[sixteen-cell kernel](peak-gap-prefix.md). Since the marked pile
+has already fallen r times and now waits, k>=16 for i>=16.
+For i<16 the full period already follows from the
+[short prefix bound](site-periods.md).
+
+## 3. The clock on either side
+
+The head of Z_x is at least b−c_x. Since A^d Z_x=D Z_y has
+head one, d>=b−c_x−1. Equation (2) gives c_y<=2k, and likewise
+c_x<=2k. On the other hand
+
+    min(a,2k) <= c_x,c_y <= 2k.                              (3)
+
+Indeed if c_x<a then Z_x has head at least r+1. The next r
+steps lie in the waiting interval since d>=b−c_x−1>=r. They
+are consecutive pushes, so by time S_x+r=2r+c_x site i must
+be positive. Its observed zero interval forces c_x>=2k.
+
+If n>3k and every idle step through both arrivals pushes from the
+marked pile, then c_x=c_y=2k even when a<2k. To see this, write
+h_x=b−c_x,h_y=b−c_y for the two heads. Sweeping Z_x for h_x−1 steps
+first brings its head to one. Going backwards from D Z_y for
+h_y−1 steps increases its head by one at each step, since it
+starts with h_y positive cells. In one inverse sweep a positive
+prefix of length j>=2 retains at least j−1 positive entries and
+the head increases by one. Thus d=h_x−1 or d>h_x+h_y−2. But
+
+    h_x+h_y−2−d >= n−3k−1 >= 0.
+
+So d=h_x−1=h_y−1, which gives the claim by (2).
+
+## 4. Counting the first idle steps
+
+For n>=3i we only need (3). Here a>=2i, so c_x=2k, and every
+idle step before the r-th deletion pushes from the marked pile.
+After j deletions this pile sits at site i−j. At most j−1
+consecutive pushes are possible before the next deletion, since
+j pushes would make site i positive. All times through the r-th
+deletion are at most r+2k=i+k<2i. The first step was a deletion.
+Therefore
+
+    2k <= sum_(1<=j<r) (j−1) = (r−1)(r−2)/2.
+
+This gives the middle inequality in (1). The erasing prefix at
+width k waits d=n−3k−1 ticks, all with terminal zero after
+sweeping. Its ordinary states at those times are distinct since
+the prefix is erodible. There are C_k−C_(k−1) such terminal-zero
+states, proving the last inequality.
+
+The [implementation](carry_return_alignment.py) includes the
+sufficient test `full_period(n, i)`. One can use the largest k
+allowed by the middle inequality, since C_k−C_(k−1) increases
+with k. For large k the test first rejects the bound by
+C_k−C_(k−1)>=2^(k−2), so it needs only polynomial work in the
+bit length of n. The alignment routine itself uses literal sweeps.
+
+Run `python3 -m unittest carry_return_alignment_test` to check the
+common intervals, reflected suffixes and head restrictions over
+small reflected pairs. The tests allow arbitrary suffixes at the
+two initial balanced cuts and offsets from i to 3n−1.
