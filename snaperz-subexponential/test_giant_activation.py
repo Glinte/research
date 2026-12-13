@@ -1,11 +1,12 @@
-from itertools import product
+from fractions import Fraction
+from itertools import pairwise, product
 from math import isqrt
 from random import Random
 import unittest
 
 from arithmetic_return_family import inverse_sweep
 from carry_return_alignment import idle_limits
-from giant_activation import delay, maxima, upper_bound
+from giant_activation import delay, maxima, run_bound, upper_bound
 
 
 class GiantActivationTests(unittest.TestCase):
@@ -61,6 +62,49 @@ class GiantActivationTests(unittest.TestCase):
         for k in range(1, 10001):
             a = (isqrt(8*(k-1)+49)-7)//2
             charges += a
-            self.assertEqual(upper_bound(k), k*(k+1)//2-charges+a*(a+1)//2)
+            self.assertEqual(run_bound(k), k*(k+1)//2-charges+a*(a+1)//2)
+            self.assertLessEqual(upper_bound(k), run_bound(k))
+        self.assertEqual(upper_bound(10000), (5*10000**2 + 606*10000)//12)
         with self.assertRaises(ValueError):
             upper_bound(0)
+
+    def test_labels(self):
+        # Test all cuts of arbitrary intervals, even when the leftmost
+        # initial mark dies. Each row has an additional empty target.
+        for v in product(range(4), repeat=5):
+            x = v + (0,)
+            labels = list(range(len(x)))
+            marks = {i: i for i in labels if x[i]}
+            y = x
+            for t in range(1, 21):
+                old = marks
+                marks = {
+                    i: j + int(y[j+1] == 0) for i, j in old.items()
+                    if y[j+1] or y[j] > 1
+                }
+                labels = [a if y[j] else labels[j-1] for j, a in enumerate(labels)]
+                y = inverse_sweep(y)
+                occupied = [a for a, b in zip(labels, y) if b]
+                self.assertEqual(occupied, sorted(occupied))
+                for i in range(len(x)-1):
+                    loss = sum(x[i+1:])-sum(b for a, b in zip(labels, y) if a > i)
+                    self.assertTrue(0 <= loss <= t)
+                    if i in old:
+                        j = marks.get(i, old[i]+1)
+                        self.assertEqual(loss, t-(j-i))
+                        self.assertEqual(sum(y[j+1:]), sum(x[i+1:])-loss)
+                for a, b in pairwise(marks):
+                    i, j = marks[a], marks[b]
+                    gap = j-i-1 + sum(y[i+1:j])
+                    self.assertEqual(gap, b-a-1 + sum(x[a+1:b]) + x[b]-y[j])
+                if y[-1]:
+                    break
+
+    def test_integral(self):
+        bounds = [Fraction(v, 1000) for v in (800, 723, 641, 554, 456)]
+        for i, b in enumerate(bounds):
+            u = Fraction(i, 20)
+            self.assertLessEqual(b*b, Fraction(16, 25)-Fraction(6, 5)*(2*u-u*u))
+        lower = sum(a+b for a, b in pairwise(bounds))/40 - Fraction(1, 10)
+        self.assertEqual(lower, Fraction(273, 10000))
+        self.assertGreater(lower, (1-Fraction(4, 5)**3)/18)

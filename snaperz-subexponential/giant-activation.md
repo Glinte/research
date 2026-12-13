@@ -3,15 +3,18 @@
 Start the inverse sweep I with a pile larger than k at site zero,
 an arbitrary nonnegative word v on sites 1 through k−1, then zeros.
 Let F(v) be the time until site k first becomes positive, and T_k the
-maximum F(v). For k>=1,
+maximum F(v). For k>=1 the two bounds below hold simultaneously.
+
+    T_k <= 5 k²/12 + 101 k/2.                                    (A)
 
     a = floor((sqrt(8(k−1)+49)−7)/2)
     T_k <= k(k+1)/2 − ak + a(a+1)(a+14)/6
          = k²/2 − (2 sqrt(2)/3) k^(3/2) + O(k).                  (1)
 
-The improvement over the [triangular bound](frontier-birth.md#3-a-bound-by-the-number-of-cells-alone)
-comes from forced pauses inside consecutive groups of large piles.
-The [implementation](giant_activation.py) gives (1) and an exact
+Bound (A) counts the positions needed by many moving piles at once.
+The simpler (1) improves the [triangular bound](frontier-birth.md#3-a-bound-by-the-number-of-cells-alone)
+at smaller distances by counting forced pauses. The
+[implementation](giant_activation.py) gives both bounds and an exact
 factorial recurrence at small k.
 
 ## 1. Recurrence and silent schedules
@@ -132,21 +135,149 @@ argument leaves at most a(a+1)/2 unpaid, with a=a(k−1). Finally,
 
 Substituting in (2) gives (1).
 
-## 4. Packed consequence
+## 4. Mass lost by a suffix
+
+For (A) allow arbitrary piles to the left of site 1. Observe any
+interval of L ticks with target k empty until possibly the final
+output. Give every positive pile its initial site as label. At each
+tick an occupied site retaining positive mass keeps its label. An
+empty site becoming positive takes the label from its left. Thus a
+mark moving right can also leave a copy of its label behind. The
+labels remain ordered. Keep following the original marks as before.
+
+Write W_j for the initial mass of labels greater than j minus their
+final mass. Each tick loses exactly one from this group if the two
+groups of labels touch, and zero otherwise. Indeed a gate between
+positive sites sends one unit left under I. A move into an empty site
+keeps the mass in the same group. Thus 0<=W_j<=L.
+
+For 1<=i<k put d_i=k−i, and also put d_0=k. Write
+
+    D_j = binom(d_j,2) − W_j,
+    δ_i = D_(i−1) − D_i = d_i − (initial − final mass of label i).
+
+If mark i makes Q_i moves and receives G_i gains through the interval
+or its death, δ_i>=d_i−Q_i+G_i>=0. This holds since the final mass
+includes any surviving mark. An initially empty site has δ_i=d_i.
+The following claim implies (A) since at a large initial pile on site
+zero we have L=F(v)=W_0+Q_0 and Q_0<=k.
+
+**Claim.** Every such interval satisfies
+
+    D_0 >= k²/12 − 50k.                                         (4)
+
+Use induction on k, including the empty suffix at k=0 with deficit
+zero. The result is automatic through k=600. Suppose it fails. Then
+L>=W_0>5k²/12. Consider m=floor(k/5), and define
+
+    s_i = d_i/k,      e_i = min(δ_i,d_i)/k,
+    E_j = sum_(1<=i<=j) e_i/k,       E=E_m,        E*=3/100.
+
+Applying (4) to the shorter initial suffixes gives
+
+    E_j <= (1−s_j²)/12 − 50j/k²,      1<=j<=m.                    (5)
+
+In particular E<=E*.
+
+## 5. Space required by surviving marks
+
+Take 0<=u<=1/5 and t=floor(k²(u−u²/2)). For a mark i<=m, stop
+temporarily at time t or at its death, whichever comes first.
+Write τ for this time, Q for its move count so far, and r=d_i−Q.
+The labels greater than i are exactly the piles strictly to the
+right of the mark, counting its empty destination at death as its
+position. They have lost τ−Q units so far, one per wait. Their
+remaining loss is bounded by the induction hypothesis on the
+suffix at distance r at time τ. Hence
+
+    binom(d_i,2) − D_i = W_i <= t−Q + binom(r,2) − r²/12 + 50r.
+
+Since D_i<=D_0−k² E_i and (4) fails, this implies
+
+    5r²/12 >= d_i²/2 + k² E_i − k²/12 − t.
+
+The first two terms on the right decrease with i, by the clipping
+in e_i. Substitution of i=m yields
+
+    r/k >= R_E(u) = sqrt((6/5)(16/25 − 1/6 + 2E − 2u + u²)).
+
+In particular 0.36<R_0(1/5)<=R_E(u)<=4/5<=s_i. If e_i<R_E(u), the mark
+must survive through t, since death by then would imply δ_i>=r.
+
+Every surviving mark has Q>uk/s_i−2. Indeed at distance d the
+mark can wait at most d−1 times in a row since each wait shortens
+the positive run on its right by one. Thus
+
+    t < (Q+1)d_i − Q(Q+1)/2.
+
+If Q<=v−2 for v=uk/s_i, the right side is at most
+k²(u−u²/2)−d_i+3v/2−1<t, since v<=k/4.
+
+For two surviving marks, the length plus mass of the open gap
+between them increases from time zero to time t by Q−G for the
+right mark, using its moves and gains so far. Indeed the mass to
+the right of either mark decreases by t minus its moves. Subtract
+the two identities and remove the right mark's own mass. Adding
+the change of gap length gives the formula.
+
+Consequently each i with e_i<u/s_i−2/k needs an extra empty or
+occupied site between it and the preceding surviving mark, if
+there is one. It survives by u/s_i<=1/4, and Q>δ_i>=G makes the
+gap nonempty. Define
+
+    B_1(u) = #{1<=i<=m : e_i>=R_E(u)},
+    B_2(u) = #{1<=i<=m : e_i>=u/s_i−2/k}.
+
+At least m−B_1 marks and m−B_2−1 extra sites must fit between
+uk−1 and k(1−R_E(u)). Using m>=k/5−1 gives
+
+    k (R_E(u)+u−3/5) <= B_1(u)+B_2(u)+5.                       (6)
+
+## 6. Counting over all the observation times
+
+Integrate over 0<=u<=1/5. Each i contributes to the integral
+of B_2 at most min(1/5,s_i e_i)+2/k. Its contribution to B_1 is
+at most max(0,s_i e_i−1/5), since
+
+    s_i R_E(u) >= (4/5) R_0(u) >= 2/5−u
+
+by concavity and the two endpoints. Also
+
+    R_(E*)(u) − R_E(u) <= 3(E*−E)
+
+by subtracting squares and using R_(E*)(1/5)>0.45 and
+R_0(1/5)>0.36. Now (6) gives
+
+    integral (R_(E*)(u)+u−3/5) du
+      <= (3/5) E* + sum_(i=1)^m (s_i−3/5) e_i/k + 7/(5k).
+
+The weights s_i−3/5 decrease and are at least 1/5. By partial
+summation we can use the prefix bounds (5) in place of E_i.
+The corrections −50i/k² subtract at least 10m/k²>7/(5k).
+The main part (1−s_i²)/12 is the integral of (1−z)/6 from
+zero to i/k. Bounding the weights above by 1−z−3/5 on each
+corresponding interval and extending to 1/5 gives an upper bound
+
+    (3/5) E* + integral_0^(1/5) (1−z−3/5)(1−z)/6 dz
+      = (1−(4/5)^3)/18 < 0.02712.
+
+But R_(E*)(u)=sqrt(16/25−(6/5)(2u−u²)) is concave. At
+u=0,1/20,2/20,3/20,4/20 it is at least
+0.800,0.723,0.641,0.554,0.456 respectively, by squaring.
+Integrating the four chords gives at least 0.02730 for the
+left side. This contradiction proves (4) and hence (A).
+
+## 7. Packed consequence
 
 Use the [alignment theorem](carry-return-alignment.md) with its
 notation i=k+r and n>=3i. The r drops and 2k pushes form a silent
-schedule, giving r+2k<=T_r. Thus (1) forces
+schedule, giving r+2k<=T_r. Thus (A) forces
 
-    r >= 2 sqrt(k) + (4/3) k^(1/4) − O(1).
+    r >= sqrt(24k/5) − O(1).
 
-Indeed r>=2 sqrt(k) by the triangular bound. Substitution of
-r=2 sqrt(k)+u for 0<=u<=2 k^(1/4) gives the claim, and larger u
-already suffices. Together with the same Catalan estimate, every
-site through
+Together with the same Catalan estimate, every site through
 
-    log_4 n + 2 sqrt(log_4 n) + (4/3)(log_4 n)^(1/4)
-            + (3/2) log_4 log_4 n − O(1)
+    log_4 n + sqrt((24/5) log_4 n) + (3/2) log_4 log_4 n − O(1)
 
 sees the full packed period. This is a lower bound on how many sites
 see that period. It gives no upper bound on the period itself.
@@ -155,3 +286,5 @@ Run `python -m unittest test_giant_activation`. The tests trace every
 mark for all words of length through five on 0,...,4 and longer
 samples. Through k=8 the exact T_k are 1,3,6,9,13,18,23,29 and the
 equality maxima agree with an independent forward schedule search.
+The tests also check the label and gap identities on all five-site
+words over 0,...,3 and the chord comparison in rational arithmetic.

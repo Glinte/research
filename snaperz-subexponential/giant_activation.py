@@ -67,8 +67,13 @@ def maxima(k):
     time.cache_clear()
 
 
-def upper_bound(k):
-    """Closed upper bound for a giant k cells from an initially empty site."""
+def run_bound(k):
+    """Bound (1) from consecutive strong piles."""
     _validate(k)
     a = (isqrt(8*(k-1)+49)-7)//2
     return k*(k+1)//2 - a*k + a*(a+1)*(a+14)//6
+
+
+def upper_bound(k):
+    """Combine the run bound with (A) from the spacing of surviving marks."""
+    return min(run_bound(k), (5*k*k+606*k)//12)
