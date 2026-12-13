@@ -1,16 +1,27 @@
 """Validate the representation and interventions before interpreting ML scores."""
 
-from collections import Counter
 import unittest
+from collections import Counter
+from importlib.util import find_spec
 
-import numpy as np
-import torch
+HAS_LEARNING = all(find_spec(name) is not None for name in ("numpy", "sklearn", "torch"))
+if HAS_LEARNING:
+    import numpy as np
+    import torch
 
-from return_learning import section
-from return_sequence_learning import ReturnGRU, encode, from_section, sibling_swaps, tokens, valid_state
-from snaperz import states
+    from return_learning import section
+    from return_sequence_learning import (
+        ReturnGRU,
+        encode,
+        from_section,
+        sibling_swaps,
+        tokens,
+        valid_state,
+    )
+    from snaperz import states
 
 
+@unittest.skipUnless(HAS_LEARNING, "Optional NumPy, scikit-learn and PyTorch required")
 class SequenceLearningTests(unittest.TestCase):
     def test_tree_swaps_preserve_domain_and_degrees_exhaustively(self):
         checked = 0

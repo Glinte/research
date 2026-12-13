@@ -44,4 +44,12 @@ tests use Python 3.12 or newer and the locked `uv` environment.
 uv run --frozen pytest -q test_rank_cover.py
 ```
 
-Omit the filename for the full suite. Some tests build C++ programs.
+Omit the filename to run all discovered tests. Some build C++ programs.
+Two [learning experiments](docs/notes/returns/return-learning.md)
+require NumPy, scikit-learn and CPU PyTorch. The corresponding test
+modules report a skip if these optional packages are missing. Run them
+in the learning environment with
+
+```sh
+python -m unittest test_invariant_learning test_return_sequence_learning
+```

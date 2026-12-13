@@ -3,16 +3,27 @@
 import contextlib
 import io
 import unittest
+from importlib.util import find_spec
 
-import numpy as np
-from sklearn.tree import DecisionTreeClassifier
-import torch
+HAS_LEARNING = all(find_spec(name) is not None for name in ("numpy", "sklearn", "torch"))
+if HAS_LEARNING:
+    import numpy as np
+    import torch
+    from sklearn.tree import DecisionTreeClassifier
 
-from invariant_learning import (FEATURE_NAMES, InvariantGRU, dataset, encode,
-                                exact_rule_score, loss_for_width, rule_features,
-                                variance_components)
+    from invariant_learning import (
+        FEATURE_NAMES,
+        InvariantGRU,
+        dataset,
+        encode,
+        exact_rule_score,
+        loss_for_width,
+        rule_features,
+        variance_components,
+    )
 
 
+@unittest.skipUnless(HAS_LEARNING, "Optional NumPy, scikit-learn and PyTorch required")
 class InvariantLearningTests(unittest.TestCase):
     def test_variance_rejects_constants_and_slow_phase(self):
         self.assertIsNone(variance_components([7]*8, [4, 4])['within_fraction'])
@@ -78,10 +89,10 @@ class InvariantLearningTests(unittest.TestCase):
         self.assertEqual(threshold_components([0, 2, 1, 3], [2, 2])['cycle_interval_components'], 1)
         separated = threshold_components([0, 1, 2, 3], [2, 2])
         self.assertEqual(separated['separating_gaps'], [[1., 2.]])
-        from snaperz import sweep
-        from eroding_prefix import ErasureClassifier
-        from template_synthesis import prefix_color
         from cubic_boolean_invariants import second_color
+        from eroding_prefix import ErasureClassifier
+        from snaperz import sweep
+        from template_synthesis import prefix_color
         x = (2, 0, 2, 0, 2, 0)
         self.assertEqual(sweep(x), (1, 3, 0, 0, 1, 1))
         self.assertEqual(ErasureClassifier().classify(x)[0], 0)
