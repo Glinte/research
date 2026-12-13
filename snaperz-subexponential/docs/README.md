@@ -12,6 +12,10 @@ The cost is polynomial in n and this ratio D, including discovery of
 the histories. The [measurements](../local-history-measure.md) show
 why bounding the head alone leaves important cases out.
 
+The [particle visit counter](../rank-history.md) instead follows each
+particle separately at each position. Matching the lengths of waits
+and excursions checks that the visits agree in physical time.
+
 The [rank merge counter](../rank-merge.md) gives a sufficient
 condition for small D. For every interval in which a particle
 range stays isolated, find the first tick by which all its internal cuts

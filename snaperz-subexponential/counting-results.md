@@ -64,8 +64,24 @@ sweeps. It solves a family of [interacting examples](local-history-spectrum.md)
 in polynomial time even though the joint period and the rank count J
 are both exponential. On the packed lap the site periods form a
 divisibility chain. The [prefix alignment bound](carry-return-alignment.md)
-gives the full period at the first 28 sites when present, at every
-site for n through 52, and throughout a growing logarithmic prefix.
+gives the full period at the first 29 sites when present, at every
+site for n through 52, and throughout a [growing logarithmic prefix](giant-activation.md).
+
+## Counting visits by a particle to a position
+
+The [particle visit counter](rank-history.md) stores a separate
+word for each particle at each position. It checks long separations
+by matching one particle's wait to its neighbor's excursion, including
+the time spent on smaller excursions inside it. If Z is the largest
+substring ratio for these words, with a minimum of one, the cost is
+**poly(n,Z)** including discovery.
+
+    from rank_history import RankHistories
+    print(RankHistories().packed(21))
+
+At n=69 the largest ratio is 42178/13, about 3244, on visits by
+particle 32 to site 24. The rank merge bound below implies this
+criterion. Its relation to the site criterion on packed laps is open.
 
 ## Counting distinct subrows at marked pulls
 

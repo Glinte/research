@@ -28,7 +28,8 @@ At the packed start M equals the period. Sections 4 and 5 prove that
 the site periods form a divisibility chain and that at least a
 logarithmic prefix has the full period. [Aligning two erasing
 prefixes](carry-return-alignment.md) gives the full period at
-the first 28 sites when present, and at every site for n through 52.
+the first 29 sites when present, and at every site for n through 52.
+The [large pile bound](giant-activation.md) improves the growing prefix.
 The compressed version still gives the [site criterion](local-history.md)
 there.
 

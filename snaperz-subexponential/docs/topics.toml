@@ -3,7 +3,7 @@
 [packed]
 title = "Packed periods and recursive rank cuts"
 notes = """
-local-history site-periods level-history* local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
+local-history site-periods level-history* rank-history local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
 rank-cover rank-cover-* rank-release-* rank-* facilitated-sweep parallel-relaxations
 canonical-period-bounds canonical69-shared-wait carry-return-*
 """
@@ -84,7 +84,7 @@ unimodal-return-kernels nested-return-blocks
 [frontier]
 title = "Frontiers and controlled dynamics"
 notes = """
-frontier-counter frontier-* scanner-* defect-front ternary-*
+frontier-counter frontier-* giant-activation scanner-* defect-front ternary-*
 """
 
 [dividers]

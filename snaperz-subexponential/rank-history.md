@@ -1,0 +1,272 @@
+# Counting from visits by one particle to one position
+
+The [counter](rank_history.py) uses a separate word for every pair
+of a particle rank and a position. It never needs a grammar for the
+sequence interleaving those words. The new issue is how to check the
+timing of an interaction after the particles have been apart. A wait
+by the right particle is a single excursion by the left particle.
+We can check their lengths on separate compressed words.
+
+## Result
+
+Use the [particle sweep](facilitated-sweep.md) from the packed start.
+Number particles from one, positions from zero. Write x for the old
+position of a particle and a for the **new** position of its left
+neighbor. The four motions are
+
+* U to x−1 if x=a+1,
+* F staying at x if x>=a+2,
+* D to x+1 if x=a and the next particle is strictly farther right
+  or absent,
+* J staying at x if x=a and the next particle is at x.
+
+The first particle always uses F. For each rank i and position j,
+read the following records on **departures** from j, including stays,
+in the first p−1 sweeps. Thus the first sweep starts at the packed
+root and the sweep back to the root is omitted.
+
+1. The particle's motion.
+2. Its gap to the right immediately before and after the sweep,
+   each truncated at two. Use zero for both fields at the last rank.
+   Call two the far case.
+3. If the preceding departure at this same position was U with a
+   far starting gap, record the elapsed time since that departure.
+   Otherwise record zero.
+
+Let Z be the largest of one and all ratios d/k, where d is the number
+of distinct contiguous length-k substrings of one such word. There is
+no wrapping. **The ordinary period, midpoint bit and pulse count can
+be computed from n alone in deterministic poly(n,Z) bit operations.**
+Equivalently it would suffice to prove subexponential grammar size
+separately for these visit words. The growth of Z is open.
+
+## Reading the walks
+
+Given a proposed word at each position, walk from zero, consuming
+the next record at the current position. Only the motion matters
+here. The following test reads T steps in polynomial time in n,
+the grammar size and log(T+2). It also works starting at any position.
+
+Guess an endpoint b. Use the number k of departures at b as a
+variable. This specifies a prefix of that word. Proceed outwards
+from b in both directions. At a new position the last departure,
+if any, must point toward b. The required number of such departures
+is the number of opposite crossings at the previous position plus
+one if this edge separates the start from b. Choose the shortest
+prefix supplying that number, empty for zero. Reject a shortage or
+a step out of the allowed range.
+
+These prefixes are sufficient. Follow them until the current word
+is exhausted. The balance of arrivals and departures forces the
+stopping vertex to be b. The unused edges now balance everywhere.
+If any remain, the last unused departure at its vertex points
+toward b. Following such edges forces an unused departure at b, a
+contradiction. Thus exactly the selected prefixes are consumed.
+
+Every selected length is nondecreasing in k and the sum increases
+strictly. A shortage or boundary violation persists for larger k.
+Binary search for sum T at each possible b, using counts and selection
+in the compressed words. The same procedure with specified b,k gives
+the time of the next departure at b.
+
+## Checking the gap fields
+
+Read all n walks to the proposed horizon. Check the motion of the
+first particle and forbid J at the last. For a pair of adjacent
+particles call the left one X and the right one Y. Write r and s for
+the two gap fields in the record of X. The table gives the required
+motion of Y.
+
+| r | X | s | Y |
+|---|---|---|---|
+| 0 | U | 0 | U |
+| 0 | F or J | 0 or 1 | J or D respectively |
+| 1 | D | 0 or 1 | J or D respectively |
+| 1 | F | 0 | U |
+| 1 | U | far | F |
+| far | U or F | far | F |
+| far | D | far or 0 | F or U respectively |
+
+Forbid unlisted records. The table follows by comparing Y's old
+position with X's new one. The choice J or D at Y is checked on
+Y's own right edge, or by the last-rank condition. The last line
+requires an additional check of exactly when the gap stops being far.
+
+First make each X walk carry its own gap fields consistently. An
+initial visit at zero has gap zero. On a stay compare successive
+records at that position. At a move compare the output gap on the
+source word to the input gap on the destination word. Arrivals
+from each side are recognizable on the destination word alone.
+The first visit above zero comes from below. Every later visit
+returns from the side of the previous departure, or follows a stay.
+Thus each direction on each edge uses equality of two filtered
+words. Include a final arrival without departure at the endpoint,
+with the gap calculated from the proposed endpoints. Require the
+endpoints to be ordered.
+
+For U from j followed eventually by a return D into j, strengthen
+the comparison. Demand the following pair of gap fields on that D,
+according to the input gap on U.
+
+| Gap on U | Required start and end on the matching D |
+|---|---|
+| 0 | 1 to 0 or 1 |
+| 1 | far to 0 |
+| far | far to far |
+
+Use the first line also on a first arrival above zero. The test only
+needs the preceding departure on the destination word. For necessity,
+when the starting gap is zero, Y follows X left to j−1. While X stays
+below j, Y can never pass j. At the returning D it must be exactly
+at j. The same upper bound holds before X first reaches j.
+When the initial gap is positive, Y stays fixed throughout the
+interior of the excursion. At its end Y moves left if the initial
+gap was one and stays fixed otherwise.
+
+Conversely, an opening U with gap one makes the gap far until its
+matching D, or the end of the observation if earlier. Indeed every
+further U inside has a far input and its returning D keeps that gap
+far. Stays inside must be F. Consequently the table and return tests
+identify exactly the stretches in which Y must wait. This argument
+uses the one-dimensional walk, so it includes arbitrarily many
+nested excursions.
+
+## Comparing the two clocks of a wait
+
+At a starting pair of positions (j,j) or (j,j+1), the table gives
+the first motion of Y. Usually this event takes one tick. The
+exception is U with gap one. It opens a wait of Y at j+1, with
+motions F repeated h−1 times followed by U, where h is the duration
+of X's excursion from j back to j.
+
+On X's word at j, project the table's Y motions separately for
+each starting gap zero or one. On Y's corresponding word select
+its own motions when the **preceding** motion of Y indicates that
+starting gap. The preceding motion is known by the arrival rule.
+It gives gap zero for J or U, one for D, far for F, initially zero.
+Require F to be followed by F or U whenever there is a next tick.
+Compare the two projected words for every starting pair of positions.
+This matches the first steps of waits as well as ordinary steps.
+
+Compare completed wait durations in order, separately for every
+base j. On Y's side, count each run of F ending at U and add one.
+All these records are consecutive at j+1. On X's side use its word
+at j−1. At every D there starting far and ending with gap zero,
+compute
+
+    2 + number of stays + sum of stored elapsed times.
+
+The group runs from just after the preceding D at j−1 through this
+D inclusive. The two units count the opening U and the final D.
+Between them X stays at j−1 or makes excursions farther left.
+Each such inner excursion contributes once, on its return to j−1.
+The same calculation at a D that starts and ends far gives the
+duration of an inner excursion. Compare these durations with the
+positive elapsed-time fields at the next higher position, requiring
+those fields exactly after a departure U starting far. A final
+arrival without a departure needs no field. Induction from position
+zero proves all these sums correct. When the prefix ends during a
+wait there is no completed duration on either side for that wait.
+
+These comparisons synchronize X and Y. Induct from (0,0) through
+successive ordinary steps and whole waits. At a given starting pair
+both walks are at the same ordinal in that pair's two filtered
+words. For a wait the counts of completed durations at its base
+agree. Thus both complete it together or both run to the horizon
+inside it. In either case Y stays fixed up to the required return.
+All intervening gaps are genuinely far. This gives the next common
+time and pair of positions with the claimed gap, proving the
+induction. It works separately on every adjacent pair. The resulting
+motions satisfy the deterministic rank sweep, proving sufficiency.
+
+## Compressed evaluation and discovery
+
+The tests use projections of letters or consecutive pairs, and sums
+up to separators. For the latter, keep the total through the first
+separator, its type, the trailing unfinished sum and the emitted
+words for the other completed groups. A concatenation closes at
+most one new group across its seam. With no separator in one child,
+extend the corresponding sum. The integer fields and intermediate
+sums use O(n) bits for the candidate lengths here. Each operation
+uses polynomial work per grammar rule, including the [exact word
+comparisons](local-history.md#5-compressed-operations-and-total-work).
+
+Use one [online predictor](local-history.md#3-finding-the-sources-without-the-words-in-advance)
+per visit word. A proposal can be empty. Check the next step
+literally and, when all required records are offered, binary search
+for the longest correct prefix. The upper bound is the smallest
+sum of offered lengths over the positions of one particle. Read the
+proposed walks starting at the current positions and check their
+consumed prefixes appended to the histories from zero. Forbid a
+second visit of the last particle to zero, including the endpoint.
+This detects every packed return. For literal records the time of
+the preceding departure is recovered by the specified b,k procedure.
+
+Commit the accepted prefixes. Unless some offer was exhausted, a
+next step requires a missing letter or contradicts a prediction, so
+take it literally. Stop just before recording a return. Each round
+charges a phrase, a doubling stage or a failed prediction that
+halves the remaining choices in one search window. The [phrase
+bound](local-history.md#4-bounding-the-number-of-phrases) gives
+O(Z log²(p+1)) phrases per word. With O(n²) words and p<4^n this
+proves the polynomial bit bound including discovery. The terminal
+visit count is the number of last-particle departures at n−1 plus
+one if the final endpoint is there. Its parity gives epsilon at
+n>=2. Width one has period one and epsilon zero.
+
+Small grammars for the joint motions of each adjacent pair suffice.
+The two motions give the two gap tags using one preceding letter.
+Track position with n states and filter the visits to j. For every
+grammar rule keep the first and last visit times in that rule.
+Joining two nonempty lists determines the only new elapsed time at
+their seam. This uses polynomial grammar size. In particular a
+[rank decomposition](rank-merge.md#a-converse-for-decompositions-in-time-and-rank)
+of polynomial size in n and J suffices. Across a free split the
+right particle at the split uses F throughout. Its left neighbor's
+motion is the isolated motion. Time restrictions just take slices.
+The converse on packed laps is open.
+
+## Checks and measurements
+
+    from rank_history import RankHistories
+    table = RankHistories()
+    print(table.packed(21))
+    print(table.work)
+
+The period is 1874 and epsilon is one, giving 3728 pulses. This run
+uses 1028 rounds, 705 literal records per particle and 1168 copied
+steps. The longest copy is 35. The [tests](test_rank_history.py)
+compare to occupancy sweeps, corrupt visit records and check walks
+including 2^72 copies of an entire lap. The implementation is for
+testing the construction and has substantial overhead.
+
+The [literal measurement](local_history_measure.cpp) accepts a cap
+on the number of recorded sweeps and optionally a single one-based
+rank. It reports only nonempty words. Positions start at zero.
+The [comparison tests](test_local_history_measure.py) independently
+enumerate sets of substrings.
+
+    python3 -m unittest test_rank_history test_local_history_measure
+    g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/snaperz-words
+    /tmp/snaperz-words --ranks 69
+    /tmp/snaperz-words --ranks 224 1000000 32
+
+The maxima below are over complete nonreturning prefixes, without
+the cap. Compare with [occupancy](local-history-measure.md) and
+[height](level-history.md#checks-and-measurements) histories.
+
+| n | Winning rank | Position | d/k |
+|---:|---:|---:|---:|
+| 21 | 16 | 13 | 18/1 |
+| 28 | 22 | 18 | 207/9 |
+| 31 | 25 | 21 | 7657/9 |
+| 35 | 26 | 22 | 12003/9 |
+| 40 | 30 | 24 | 923/7 |
+| 50 | 30 | 23 | 25510/13 |
+| 69 | 32 | 24 | 42178/13 |
+| 72 | 34 | 25 | 227199/15 |
+| 74 | 34 | 25 | 568299/17 |
+| 78 | 34 | 25 | 875004/17 |
+
+These are finite examples. A smaller measured ratio leaves the
+asymptotic question unresolved.
