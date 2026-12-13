@@ -72,19 +72,8 @@ class Work:
     units: int = 0
 
 
-class Cover:
-    """Cache full covers and their binary powers. Clip earlier events exactly."""
-
-    def __init__(self, margin=2):
-        if type(margin) is not int or margin < 1:
-            raise ValueError("positive margin required")
-        self.margin = margin
-        self.cache = {}
-        self.work = Work()
-
-    def _single(self, x):
-        self.work.sweeps += 1
-        return Span(1, x, step(x), 0, -1, False, 1 << x[-1])
+class CoverPowers:
+    """Binary powers of the completed covers already present in self.cache."""
 
     def _power(self, x, level):
         """Combine already available covers. Never request a missing cover."""
@@ -126,6 +115,21 @@ class Cover:
             if trial is not None and trial.fits(ticks-part.ticks, target):
                 part = part.then(trial)
         return part
+
+
+class Cover(CoverPowers):
+    """Cache full covers and their binary powers. Clip earlier events exactly."""
+
+    def __init__(self, margin=2):
+        if type(margin) is not int or margin < 1:
+            raise ValueError("positive margin required")
+        self.margin = margin
+        self.cache = {}
+        self.work = Work()
+
+    def _single(self, x):
+        self.work.sweeps += 1
+        return Span(1, x, step(x), 0, -1, False, 1 << x[-1])
 
     def _request(self, x, ticks, target):
         self.work.requests += 1
