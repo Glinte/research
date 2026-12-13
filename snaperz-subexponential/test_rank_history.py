@@ -75,7 +75,7 @@ def particles(row):
     return tuple(j for j, b in enumerate(row) for _ in range(b))
 
 
-def trace(n, steps):
+def trace(n, steps, gaps="both"):
     """Derive all stored fields directly from consecutive occupancy rows."""
     row = (n,) + (0,)*(n-1)
     path = [particles(row)]
@@ -89,6 +89,8 @@ def trace(n, steps):
                 m = J
             r = min(FAR, p[i+1]-j) if i+1 < n else 0
             after = min(FAR, q[i+1]-q[i]) if i+1 < n else 0
+            if gaps == "close" and not (m == D and r == FAR):
+                after = 0
             stack = records.setdefault((i, j), [])
             delay = 0
             if stack and stack[-1].move == U and stack[-1].right == FAR:
@@ -169,6 +171,33 @@ class VerifyTests(unittest.TestCase):
                     break
         self.assertGreater(mutations, 5)
 
+    def test_closing_bit(self):
+        self.check_reduced("close")
+
+    def check_reduced(self, mode):
+        n, steps = 16, 286
+        path, records = trace(n, steps, mode)
+        checker = Verify(self.w, gaps=mode)
+        offers = {key: self.w.build(stack) for key, stack in records.items()}
+        for t in range(steps+1):
+            frame = checker.prefix(n, offers, t)
+            self.assertEqual(frame.positions, path[t])
+        # Cover the last letter at each position, including an
+        # unpaired departure or a stay with a final arrival.
+        mutations = 0
+        for key, stack in records.items():
+            a = stack[-1]
+            changes = [a._replace(right=(a.right+1) % 3),
+                       a._replace(after=0 if a.after else FAR)]
+            if a.move in (F, J):
+                changes.append(a._replace(move=F if a.move == J else J))
+            for b in changes:
+                bad = self.w.build([*stack[:-1], b])
+                self.assertIsNone(checker.prefix(n, {**offers, key: bad}, steps),
+                                  (mode, key, a, b))
+                mutations += 1
+        self.assertGreater(mutations, 150)
+
     def test_long_grammar(self):
         n = 8
         period = snaperz.reference_count(n)["period"]
@@ -231,6 +260,22 @@ class CountTests(unittest.TestCase):
         for n in (-1, 0, True, 2.5):
             with self.assertRaises(ValueError):
                 RankHistories().packed(n)
+        with self.assertRaises(ValueError):
+            RankHistories().packed(2, gaps="invalid")
+
+    def test_closing_bit(self):
+        self.check_reduced("close")
+
+    def check_reduced(self, mode):
+        for n in (1, 5, 11, 14, 16):
+            expected = snaperz.reference_count(n)
+            table = RankHistories()
+            self.assertEqual(table.packed(n, gaps=mode), expected)
+            _, truth = trace(n, expected["period"]-1, mode)
+            for key, entries in truth.items():
+                self.assertTrue(table.words.equal(table.histories[key].data,
+                                                   table.words.build(entries)))
+        self.assertEqual(table.packed(14, modular=True, gaps=mode), snaperz.reference_count(14))
 
     def test_modular(self):
         for n in range(1, 90):

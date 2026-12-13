@@ -142,12 +142,24 @@ def arriving_gap(previous):
     return {U: 1, D: 0, F: FAR, J: 0}[previous.move]
 
 
-def invalid(previous, current):
+def closing_bit(c):
+    """Keep an outgoing field only for D from a far gap."""
+    return c if c.move == D and c.right == FAR else c._replace(after=0)
+
+
+REDUCED_RULE = {closing_bit(Visit(*key))[:3] for key in RULE}
+
+
+def invalid(previous, current, reduced=False):
     m, r, after, delay = current
     if r not in (0, 1, FAR):
         return 1
-    if previous.move in (F, J) and previous.after != r:
-        return 1
+    if previous.move in (F, J):
+        if reduced:
+            if (previous.move, previous.right, r) not in RULE:
+                return 1
+        elif previous.after != r:
+            return 1
     if previous.move == U:
         # A first visit above zero is treated as an arrival after
         # an unmarked U. A nested departure must return still far.
@@ -169,6 +181,14 @@ def illegal(c):
     return 1 if c[:3] not in RULE else None
 
 
+def invalid_reduced(previous, current):
+    return invalid(previous, current, True)
+
+
+def illegal_reduced(c):
+    return 1 if c[:3] not in REDUCED_RULE else None
+
+
 def not_head(c):
     return 1 if c.move != F else None
 
@@ -187,8 +207,19 @@ def receive_up(previous, current):
     return None
 
 
+def receive_up_reduced(previous, current):
+    if previous.move == U and not previous.right:
+        # A near D has no output field. Compare its result separately.
+        return (1, 0)
+    return receive_up(previous, current)
+
+
 def send_down(c):
     return c.after if c.move == U else None
+
+
+def send_down_reduced(c):
+    return (FAR if c.right else 0) if c.move == U else None
 
 
 def receive_down(previous, current):
@@ -238,6 +269,34 @@ def tie_in(previous, current):
 
 def near_in(previous, current):
     return current.move if arriving_gap(previous) == 1 else None
+
+
+def tie_out_reduced(c, following):
+    if c.right == 0:
+        # U has a forced output and a stay ends at this same position.
+        return U if c.move == U else RULE[c.move, 0, following.right]
+    return None
+
+
+def near_out_reduced(c):
+    # J here represents the two possible responses J and D.
+    return {U: F, F: U, D: J}[c.move] if c.right == 1 else None
+
+
+def near_in_reduced(previous, current):
+    m = near_in(previous, current)
+    return J if m == D else m
+
+
+def arrival_out(previous, current):
+    if previous.move == U and not previous.right:
+        return D if current.right else J
+    return None
+
+
+def arrival_in(previous, current):
+    m = near_in(previous, current)
+    return m if m in (J, D) else None
 
 
 class Groups(NamedTuple):
@@ -314,7 +373,10 @@ class Prefix(NamedTuple):
 class Verify:
     """Check a prefix from the packed start. The step returning is excluded."""
 
-    def __init__(self, words, divisors=()):
+    def __init__(self, words, divisors=(), gaps="both"):
+        if gaps not in ("both", "close"):
+            raise ValueError("unknown gap encoding")
+        self.gaps = gaps
         self.w = words
         self.walks = Walks(words)
         self.maps = Projections(words)
@@ -323,6 +385,8 @@ class Verify:
         self.span = lcm(*divisors) if divisors else None
 
     def encode(self, records):
+        if self.gaps == "close":
+            records = {key: closing_bit(c) for key, c in records.items()}
         if not self.residues:
             return records
         out = {}
@@ -377,38 +441,53 @@ class Verify:
 
     def check(self, data, ends):
         w, image = self.w, self.maps.image
+        reduced = self.gaps != "both"
+        rule = illegal_reduced if reduced else illegal
         give, take, deferred = {}, {}, set()
         n = len(ends)
         base = {key for key in data if len(key) == 2}
         for i, j in base | set(enumerate(ends)):
             x = data.get((i, j), 0)
             last = i == n-1
-            if image(x, not_last if last else illegal) or (not i and image(x, not_head)):
+            if image(x, not_last if last else rule) or (not i and image(x, not_head)):
                 return False
             # At the root, rank i starts at zero with both gaps zero.
             # First arrival at any larger position is a move D.
-            start = Visit(U if j else J, 0, 0)
-            pairs = w.join(w.letter(start), x)
-            full = pairs
+            start = w.letter(Visit(U if j else J, 0, 0))
+            pairs = w.join(start, x)
+            arrivals = x
             if j == ends[i]:
                 final = 0 if last else min(2, ends[i+1]-j)
-                full = w.join(full, w.letter(Visit(END, final, 0)))
-            if image(full, invalid, True):
+                arrivals = w.join(x, w.letter(Visit(END, final, 0)))
+            full = w.join(start, arrivals)
+            if not j and arrivals and w.at(arrivals, 0).right:
+                return False
+            if image(full, invalid_reduced if reduced else invalid, True):
                 return False
 
             if i:
                 take[i-1, j, "tie"] = image(pairs, tie_in, True)
-                take[i-1, j-1, "near"] = image(pairs, near_in, True)
+                take[i-1, j-1, "near"] = image(pairs, near_in_reduced if reduced else near_in, True)
+                if reduced:
+                    take[i-1, j, "arrival"] = image(pairs, arrival_in, True)
                 wait = self.timings.words(x, True)[0]
                 for q in self.residues or (0,):
                     take[i-1, j-2, "wait", q] = image(wait, self.residues[q]) if q else wait
             if last:
                 continue
-            give[i, j, "tie"] = image(x, tie_out)
-            give[i, j, "near"] = image(x, near_out)
+            if reduced:
+                # The final departure can be an unmatched U. Its
+                # outgoing gap is fixed even without a next visit.
+                padded = arrivals if j == ends[i] else w.join(x, w.letter(Visit(END, 0, 0)))
+                give[i, j, "tie"] = image(padded, tie_out_reduced, True)
+                give[i, j, "near"] = image(x, near_out_reduced)
+                give[i, j, "arrival"] = image(full, arrival_out, True)
+            else:
+                give[i, j, "tie"] = image(x, tie_out)
+                give[i, j, "near"] = image(x, near_out)
             give[i, j, "up"] = image(x, send_up)
-            take[i, j-1, "up"] = image(full, receive_up, True)
-            give[i, j, "down"] = image(x, send_down)
+            take[i, j-1, "up"] = image(full, receive_up_reduced if reduced else receive_up, True)
+            give[i, j, "down"] = image(x, send_down_reduced if reduced else send_down)
             take[i, j+1, "down"] = image(full, receive_down, True)
 
             for q in self.residues or (0,):
@@ -498,11 +577,11 @@ class RankHistories:
         self.work.longest = max(self.work.longest, low)
         return frame.positions, exhausted
 
-    def packed(self, n, modular=False):
+    def packed(self, n, modular=False, gaps="both"):
         if type(n) is not int or n < 1:
             raise ValueError("positive width required")
         self.words = Words()
-        self.verify = Verify(self.words, moduli(n) if modular else ())
+        self.verify = Verify(self.words, moduli(n) if modular else (), gaps)
         self.histories = {}
         self.work = Work()
         row = (0,)*n

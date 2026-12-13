@@ -278,6 +278,38 @@ integers. The same induction through waits applies. Construction
 uses only polynomially many additional clocks, each with O(n)
 possible letters, and all its predicted lengths are checked.
 
+## Keeping one bit only at a far D
+
+The same polynomial cost theorem holds for `packed(n, gaps="close")`.
+Keep the motion, starting gap and elapsed time as before. Delete the
+ending gap except on D starting far, where a single bit distinguishes
+ending far from ending at zero. The test works also with separate
+remainder words. Each new word is a letterwise projection of its
+original, so its d/k cannot increase.
+
+For U the starting gap already determines the ending gap. For a stay
+the next visit at the same position supplies it, using the endpoint
+gap at the end of the observation. This leaves D starting with gap
+one, say from position j. At the arrival of X at j+1 its new gap is
+known there. A first arrival or a return after U with starting gap
+zero identifies precisely these D's by the return tests. Keep comparing
+their starting gaps across the edge.
+
+The response of Y at j+1 to this D must be J or D according as the new
+gap is zero or one. Check this by two ordinary word comparisons.
+
+* In the comparison for gap one at j, replace both responses J and D
+  by a common symbol. This aligns them with exactly the D's of X.
+* In Y's word at j+1 select just those J and D responses after arrival
+  by D. Compare them in order to the responses read from X's arrivals
+  at j+1 specified above. Include a final arrival without departure.
+
+The first comparison fixes the indices of every occurrence of the
+common symbol. The second restores their individual responses in that
+order. Thus the original exact response test is recovered using only
+projections of individual words. The timing check still has the bit at
+a far D for distinguishing a completed wait from an inner excursion.
+
 ## Checks and measurements
 
     from rank_history import RankHistories
