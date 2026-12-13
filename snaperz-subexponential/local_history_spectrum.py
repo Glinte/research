@@ -1,6 +1,7 @@
-"""Reversible counters with the active scanner joins of local_history_seams."""
+"""Reversible counters and erodible rows with short site periods."""
 
-from itertools import product, takewhile
+from functools import cache
+from itertools import accumulate, product, takewhile
 from math import isqrt, prod
 from typing import NamedTuple
 
@@ -8,6 +9,7 @@ from frontier_six import compile_six
 from local_history_feedback import MARKER, REGISTER
 from local_history_seams import PRICE, SPACING, check, execute, size
 from period_spectrum import counter, data
+from snaperz import sweep
 
 
 # For each port the left and right words surround the two data letters.
@@ -148,3 +150,65 @@ def for_width(n):
     if not count:
         raise ValueError("width too small")
     return build(bits, count, n-(2*count-1)*block)
+
+
+# The 19-site example at the beginning of its 73-tick boundary signal.
+HEAD = tuple(map(int, "300120211110"))
+TAIL = tuple(map(int, "2103010"))
+BRIDGES = {
+    51: (62, "205200201001012011210111201400040003100113040012000"),
+    71: (70, "20520020100101201121016100022000101140101060020010031100112101211410000"),
+}
+
+
+def _lap(x):
+    rows = []
+    for _ in range(438):
+        rows.append(x)
+        x = sweep(x)
+    check(x == rows[0] and len(set(rows)) == 438)
+    # Check every cut is nonnegative and touches zero.
+    heights = [tuple(accumulate(a-1 for a in row)) for row in rows]
+    check(all(min(c) == 0 for c in zip(*heights)))
+    check(all(sum(row) == len(row) and max(row) <= 8 for row in rows))
+    for i, word in enumerate(zip(*rows)):
+        d = 146 if i < 11 else 219 if i >= len(x)-7 else 73
+        check(word == word[:d]*(438//d))
+        check(all(word != word[:j]*(438//j) for j in range(1, d) if d % j == 0))
+    return tuple(rows)
+
+
+@cache
+def erodible_tables():
+    """Verify the base lap and the two segments between copies of its cut."""
+    base = _lap(HEAD + TAIL)
+    signal = (0, 2, 2, 2, 1) + (0,)*68
+    check(tuple(sum(x[:12])-12 for x in base) == signal*6)
+    tables = {}
+    for width, (shift, digits) in BRIDGES.items():
+        check(len(digits) == width)
+        lap = _lap(HEAD + tuple(map(int, digits)) + base[shift][-7:])
+        for t, row in enumerate(lap):
+            check(row[:12] == base[t][:12])
+            check(row[-7:] == base[(t+shift) % 438][-7:])
+        tables[width] = tuple(x[12:-7] for x in lap[:73])
+    return base, tables
+
+
+def erodible(blocks, phase=0):
+    """Concatenate any sequence of 51- and 71-site segments, at any tick."""
+    base, tables = erodible_tables()
+    row = list(base[phase % 438][:12])
+    for width in blocks:
+        row.extend(tables[width][phase % 73])
+        phase += BRIDGES[width][0]
+    row.extend(base[phase % 438][-7:])
+    return tuple(row)
+
+
+def erodible_width(n):
+    if type(n) is not int or n < 3519:
+        raise ValueError("uniform width construction starts at 3519")
+    b = (n-19)*pow(71, -1, 51) % 51
+    a = (n-19-71*b)//51
+    return erodible((51,)*a+(71,)*b)

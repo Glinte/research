@@ -3,8 +3,8 @@ from math import gcd, lcm, prod
 
 from frontier_six import compile_six, instructions
 from local_history_seams import PRICE, size
-from local_history_spectrum import (build, certificate, clock, for_width, port,
-                                    prime_powers, tape)
+from local_history_spectrum import (build, certificate, clock, erodible, erodible_tables,
+                                    erodible_width, for_width, port, prime_powers, tape)
 from period_spectrum import counter, data
 from snaperz import sweep
 
@@ -98,3 +98,18 @@ class ActiveSpectrum(unittest.TestCase):
         self.assertEqual(periods, [146]*11+[73]+[219]*7)
         self.assertEqual(sum(a[-1] for a in orbit), 16)
         self.assertEqual([sum(a[:12])-12 for a in orbit], ([0]*56+[2, 2, 2, 1]+[0]*13)*6)
+        self.assertEqual(orbit[55], erodible(()))
+
+    def test_erodible_tables(self):
+        base, tables = erodible_tables()
+        self.assertEqual(len(base), 438)
+        self.assertNotEqual(tables[51][0][:23], tables[71][0][:23])
+        for blocks in ((51,), (71,), (51, 71), (71, 51), (71, 51, 51, 71)):
+            x = erodible(blocks)
+            for t in range(1, 439):
+                x = sweep(x)
+                self.assertEqual(x, erodible(blocks, t))
+        for n in range(3519, 3519+51):
+            x = erodible_width(n)
+            self.assertEqual(len(x), n)
+            self.assertEqual(sum(x), n)
