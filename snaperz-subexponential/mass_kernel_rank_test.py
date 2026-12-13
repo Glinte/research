@@ -1,8 +1,8 @@
-from collections import Counter
+from collections import Counter, defaultdict
 from unittest import TestCase
 
 from mass_kernel_debit import DebitWall
-from mass_kernel_rank import charges, left_chains, right_exits, sample_rows
+from mass_kernel_rank import charges, left_chains, local_peaks, right_exits, sample_rows
 from rank_cover import step
 from rank_release_images import Lap
 from test_rank_merge import endpoints, normalize
@@ -53,6 +53,38 @@ def literal_chains(lap, b):
 
 
 class RankTest(TestCase):
+    def test_local_peaks(self):
+        for n in range(2, 20):
+            lap = Lap(n)
+            rows = lap.rows+[lap.rows[0]]
+            delays = (1, 4, 32)
+            peaks = local_peaks(lap, delays)
+            groups = {k: defaultdict(set) for k in (0, *delays)}
+            for a, b, _, t in witnesses(lap):
+                since = max((i+1 for i in range(t)
+                             if lap.masks[i] & (1 << a)), default=0)
+                groups[0][a, b, since].add(normalize(rows[t][a:b]))
+            for a in range(n-2):
+                for b in range(a+2, n):
+                    since = start = covered = 0
+                    band = (1 << b)-(1 << (a+1))
+                    for i, mask in enumerate(lap.masks):
+                        if mask & (1 << a):
+                            since = start = i+1
+                            covered = 0
+                        elif mask & (1 << b):
+                            if covered == band:
+                                for d in delays:
+                                    if i-start >= d:
+                                        groups[d][a, b, since].add(normalize(rows[i][a:b]))
+                            start, covered = i+1, 0
+                        else:
+                            covered |= mask & band
+            for k, (count, *arg) in peaks.items():
+                self.assertEqual(count, max(map(len, groups[k].values()), default=0))
+                if count:
+                    self.assertEqual(count, len(groups[k][tuple(arg)]))
+
     def test_left_chains(self):
         for n in range(2, 17):
             lap = Lap(n)

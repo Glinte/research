@@ -411,17 +411,128 @@ Iterate at most ceil(n/k) times and take
 k=ceil(sqrt(n log(n(1+D)))). This gives the claimed logarithmic
 bound after including the histories, shifts and factors as before.
 
+## Removing the pooling across intervals
+
+There is a criterion that never compares two different free episodes
+of a left boundary. Fix a range of ranks a+1 through b. Take a single
+maximal interval with cut a free, using the whole lap at a=0. The
+right cut b may close and reopen many times in this interval. Let P
+be the maximum number of distinct normalized J endpoints of the fixed
+range in the interval, maximizing over both choices. As usual the
+right exterior must be free throughout each individual J witness.
+
+**Theorem.** For n>=2,
+
+    P <= J,
+    log(1+J) <= O(sqrt(n log(n(1+P)))).
+
+The distinction from D is important. Both D and P fix the rank
+range and count within one interval. D stops at the first contact
+on either side, while P allows many interactions on the right.
+
+### Expanding a witness to the left
+
+Let f(w) be the largest number of distinct J endpoints, over **all**
+contained ranges and witnesses in any one isolated interval of at
+most w ranks. Use zero for w<=1. Take such an interval on ranks l+1
+through h, ending at phase U. Choose a witness on ranks a+1 through b
+and ticks s+1 through t. Define r to be the rightmost cut between
+l and a inclusive with no contact from s+1 through U. At least l
+works, including when l=0.
+
+For each possible r there is a fixed terminal interval of free ticks
+at r ending at U. It contains every assigned witness. All cuts from
+r+1 through b-1 must have contacted by U starting from s. Let u be
+the first time this is true. Then u>=t since one of the original
+internal cuts first contacted at t. Extend the right edge b to d
+across every consecutive cut already contacted since s through u,
+stopping at h if needed.
+
+The normalized row y on ranks r+1 through d at u is now a J endpoint.
+Its entire witness belongs to the fixed free interval at r. For each
+pair r,d there are at most P distinct y. Fix an integer k>=1.
+
+* If u=t the desired row is a factor of y.
+* Otherwise some cut c with r<c<=a received its first contact at u.
+  Put i=c-r. The isolated history ending at y has a Catalan input.
+  By the same first-hit argument as for D, u-s <= 4^i. For i<=k we
+  can recover the original row by at most 4^k inverse steps and a
+  factor.
+* For i>k choose one longest assigned history with this r,d,y,c.
+  The others align with it by invertibility. From its initial phase
+  until the tick before u the ranks c+1 through d are isolated.
+  Every assigned witness lies in this smaller interval, so costs
+  at most f(w-k) distinct rows in total.
+
+There are at most n^2 choices of r,d and at most n choices of the
+last cut per endpoint. Thus
+
+    f(w) <= n^2 P (n^2 (1+4^k) + n f(w-k)).
+
+Take k=ceil(sqrt(n log(n(1+P)))) and iterate at most ceil(n/k)
+times. This gives the bound on J=f(n). In this argument a new left
+edge is chosen inside a single earlier history. Consequently the
+recursion never pays for a union across different episodes at
+that edge.
+
+### Keeping only long right exits inside the same interval
+
+One can still discard short exits. Fix a,b and a single maximal
+interval L+1 through U with cut a free, as for P. Record the
+normalized row on ranks a+1 through b just before a contact at
+cut b on tick v<=U. Require b<n and some s>=L with
+
+* v-1-s >= T,
+* cut b free on s+1 through v-1,
+* all internal cuts contacted on these same ticks.
+
+Let R(T) be the maximum number of distinct records for one such
+choice. Then
+
+    D <= 1+P,      R(T) <= n P,
+    P <= n^2 D (1+R(T)) (1+nT).
+
+Indeed D uses J endpoints after the initial start. For R(T), extend
+to the right across all cuts contacted since s through v. This
+gives a J endpoint with the same left edge in the same interval,
+since cut b was missing. There are at most n possible new right
+edges. An inverse sweep gives the recorded prefix.
+
+For the last inequality, start with a witness counted by P. Absorb
+contacts to its right as in the earlier enlargement with delay T,
+stopping also if the next contact would exceed U. The left edge
+stays fixed. For each resulting right edge h there is either a record
+counted by R(T), or a single possible anchor given by the row on
+ranks a+1 through h at U. In either case one longest inverse history
+contains all assigned histories after alignment.
+
+In this history we need only first complete endpoints on the whole
+range a+1 through h. Each such witness contains a complete greedy
+link endpoint in the chain of the containing maximal isolated
+interval. Otherwise some cut would be missing. Given the row at
+that link endpoint, the desired endpoint is immediate or at the
+next contact of one of at most n-1 cuts. Thus there are at most n D
+possibilities. There are at most n choices of h and at most 1+nT
+choices for undoing the delay before taking the required prefix.
+This proves the inequality.
+
+In particular J is subexponential if and only if D and R(T) are
+subexponential for some T=exp(o(n)). Both tests now concern one
+interval at a time. Neither estimate has been proved on the
+packed family.
+
 ### Measurements
 
 The [literal scan](mass_kernel_rank.py) uses the complete lap. The
 threshold 436 skips free intervals of length at most 435, including
 the long free interval in the [sixteen-site kernel](wall-kernels.md).
 
-    from mass_kernel_rank import Lap, chain_maxima, right_exits
+    from mass_kernel_rank import Lap, chain_maxima, local_peaks, right_exits
     lap = Lap(35)
     print(chain_maxima(lap, 1)[0])
     print(chain_maxima(lap, 4))
     print([len(right_exits(lap, t)) for t in (1, 32, 436, 4096)])
+    print(local_peaks(lap, (1, 32, 436, 4096)))
 
 | n | D | theta(4) | E(1) | E(32) | E(436) | E(4096) |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -434,7 +545,23 @@ the long free interval in the [sixteen-site kernel](wall-kernels.md).
 | 34 | 45 | 0.439 | 103 | 11 | 5 | 2 |
 | 35 | 270 | 0.708 | 8254 | 529 | 98 | 9 |
 
+For comparison, these maxima fix a single interval at the left edge.
+The slice attaining P uses zero-based, half-open rank indices. The
+other columns can use different slices.
+
+| n | P | Slice | R(1) | R(32) | R(436) | R(4096) |
+|---:|---:|:---|---:|---:|---:|---:|
+| 25 | 57 | [0,16) | 10 | 2 | 2 | 0 |
+| 27 | 63 | [0,27) | 10 | 2 | 2 | 0 |
+| 28 | 114 | [0,28) | 10 | 1 | 0 | 0 |
+| 29 | 76 | [16,29) | 18 | 4 | 1 | 1 |
+| 30 | 57 | [0,16) | 10 | 1 | 1 | 0 |
+| 31 | 447 | [0,31) | 62 | 28 | 16 | 2 |
+| 34 | 57 | [0,16) | 10 | 3 | 2 | 1 |
+| 35 | 386 | [0,35) | 82 | 32 | 17 | 2 |
+
 The tests compare the chain statistics against direct first-contact
 times through n=16. Through n=19 they compare retained exits and their
 longest witnesses with explicit intervals, then check the shifted
-suffix and original factor of each first cover endpoint.
+suffix and original factor of each first cover endpoint. They also
+compare P and R(T) against separate scans per pair of cuts.

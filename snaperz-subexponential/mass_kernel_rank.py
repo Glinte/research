@@ -149,3 +149,62 @@ def chain_maxima(lap, margin):
         size = max(size, sum(counts.values()))
         theta = max(theta, max(log1p(d)/c for c, d in counts.items()))
     return size, theta
+
+
+def local_peaks(lap, delays=(1,)):
+    """Return P under key zero and R(T) under each positive key T.
+
+    The value is (count, left, right, start) for one maximizing rank slice
+    and the phase just before its left boundary's maximal free interval.
+    """
+    delays = tuple(delays)
+    if any(t < 1 for t in delays):
+        raise ValueError("the required free durations must be positive")
+    n = lap.n
+    latest = [0]*(n+1)
+    buckets = [{} for _ in range(n)]
+    best = dict.fromkeys((0, *delays), (0, None, None, None))
+
+    def add(key, row, left, right):
+        group = buckets[left].setdefault((key, right), set())
+        group.add(_relative(row, left, right))
+        if len(group) > best[key][0]:
+            best[key] = (len(group), left, right, latest[left])
+
+    for t, mask in enumerate(lap.masks, 1):
+        old = latest.copy()
+        for b in range(1, n):
+            if mask & (1 << b):
+                latest[b] = t
+                buckets[b].clear()
+        row = lap.rows[t % len(lap.rows)]
+        stack = []
+        for b in range(1, n+1):
+            # At a right exit use only contacts strictly before this tick.
+            if latest[b] == t:
+                level = old[b-1]
+                for a in range(b-2, -1, -1):
+                    if level <= old[b]:
+                        break
+                    if latest[a] < level:
+                        span = t-1-max(latest[a], old[b])
+                        for delay in delays:
+                            if span >= delay:
+                                add(delay, lap.rows[t-1], a, b)
+                    level = min(level, old[a])
+
+            # The increasing stack from rank_merge_measure.cpp enumerates
+            # exactly the J ranges ending at the current output tick.
+            left, prior = b-1, t
+            while stack and stack[-1][0] > latest[b]:
+                level, prev, left = stack.pop()
+                prior = min(prior, prev)
+                if prior < level:
+                    add(0, row, left, b)
+            if latest[b]:
+                prior = min(prior, old[b])
+                if stack and stack[-1][0] == latest[b]:
+                    level, prev, left = stack.pop()
+                    prior = min(prior, prev)
+                stack.append((latest[b], prior, left))
+    return best
