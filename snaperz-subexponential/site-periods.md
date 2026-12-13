@@ -24,8 +24,9 @@ this to polynomial M on interacting examples at every sufficiently
 large width. Both counters work directly from these rows without
 using the construction parameters.
 
-At the packed start M equals the period. Section 4 explains why
-this persists near the head. The compressed version still gives
+At the packed start M equals the period. Sections 4 and 5 show that
+the first 18 sites, when present, and at least a logarithmic prefix
+have the full period. The compressed version still gives
 the [site criterion](local-history.md) there.
 
 ## 1. No increase in period from the right support
@@ -136,6 +137,63 @@ In particular for i=o(n) a subexponential upper bound on d_i
 would already imply the same for p. Discarding a short initial
 segment of sites does not bypass the period question. This concerns
 primitive periods, not the size of compressed descriptions.
+
+## 5. Which sites must see the whole packed period?
+
+For every i<n we have d_i=p if **either** i<=17 **or** 4^i<=n.
+In fact, we can replace the second condition by a bound on the
+erasure time of certain prefixes along the packed orbit.
+
+Let x(t)=A^t R_n, take 0<i<n, and set a=n−i. At phase −i the
+suffix from i is the packed row R_a by the
+[inverse root formula](canonical-loop-markers.md). At phase n−1
+it is all ones. If d_i<p, Section 4 gives a different state
+
+    x(−i+d_i) = u || R_a
+
+with the same suffix observations. In particular u is balanced.
+Its [erasure time](eroding-prefix-invariant.md) H(u) is finite
+by prefix coupling and erodibility of the packed orbit.
+
+**Claim.** Any such alternative must have H(u)>n. In fact only
+the two indicated observations of the suffix are needed.
+
+Start a marker at i on the pile of size a. Until the prefix has
+emptied, its next position is the new length of the eroding
+prefix. Each deletion pulls the pile one site to the left, adding
+one particle. On every other tick the pile stays put and loses at
+most one particle. This is the ordinary sweep with a balanced
+prefix, whose final effective occupancy can only be zero or one.
+At time H=H(u) the head therefore has at least
+
+    a+i−(H−i) = n+i−H
+
+particles. There are L=n+i−1−H sweeps left to the second
+observation. If H<=n then L>=i−1. The head pushes on every one
+of these L sweeps. Each push passes through the positive run
+without emptying a cell and extends it by at least one if a
+zero remains. Thus the first i cells are positive at the second
+observation. All remaining cells are ones, so the entire row is
+all ones. By invertibility the two starting states were identical,
+proving the claim.
+
+An erasing trajectory cannot repeat a nonempty state. Thus H(u)
+is at most the sum of the Catalan numbers at widths 1 through i,
+which is less than 4^i since each term at width j is at most 4^j/2.
+This proves the growing prefix bound.
+
+For the fixed bound it suffices by divisibility to check i=17
+when n>=18. At −17 a suffix repetition places a pile of size
+n−17 at site 17. Site 17 must be empty at each of the next two
+times. The first sweep must therefore pull that pile, leaving
+n−16 at site 16. The second sweep must pull this new pile too,
+since otherwise it sends a unit into site 17. By the
+[sixteen-cell kernel](peak-gap-prefix.md), every positive pull
+from site 16 on the packed lap starts sixteen consecutive pulls
+to the head. They take all n particles to the head exactly at
+the shifted phase zero. This forces the shift to be a multiple
+of p. The same sixteen-cell argument at −16 works for n=17.
+For n<=16 the [small direct check](test_site_periods.py) applies.
 
 ## Checks
 

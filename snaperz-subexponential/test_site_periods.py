@@ -21,6 +21,33 @@ def reference(row):
 
 
 class SitePeriods(unittest.TestCase):
+    def test_packed_full_prefix(self):
+        for n in range(1, 23):
+            packed = periods((n,)+(0,)*(n-1))
+            self.assertEqual(packed.sites[:18], (packed.period,)*min(18, n))
+
+    def test_two_suffix_observations(self):
+        for i in range(1, 8):
+            for u in states(i):
+                eroder = u
+                for h in range(1, 2*i+4):
+                    eroder = sweep(eroder)
+                    if eroder[-1]:
+                        eroder = eroder[:-1]
+                    if not eroder:
+                        break
+                else:
+                    continue
+                for n in range(max(h, i+1), 2*i+4):
+                    row = u + (n-i,) + (0,)*(n-i-1)
+                    for _ in range(h):
+                        row = sweep(row)
+                    self.assertGreaterEqual(row[0], n+i-h)
+                    for _ in range(n+i-1-h):
+                        row = sweep(row)
+                    self.assertTrue(all(row[:i]))
+                    self.assertEqual(row[i:] == (1,)*(n-i), h == i)
+
     def test_all_cycles(self):
         for n in range(1, 10):
             seen = set()

@@ -60,8 +60,8 @@ needs fewer than four times the largest individual period in literal
 sweeps. It solves a family of [interacting examples](local-history-spectrum.md)
 in polynomial time even though the joint period and the rank count J
 are both exponential. On the packed lap the site periods form a
-divisibility chain and the first two sites have the full period at
-every width at least two.
+divisibility chain. Every site i with i<=17 or 4^i<=n has the full
+period, numbering from zero.
 
 ## Counting distinct subrows at marked pulls
 
@@ -73,7 +73,9 @@ the recursion can reuse. Let U count the distinct subrows passing
 the [precise marker test](mass-kernel-blocks.md).
 
 Construction takes **poly(n) (1+U)** bit work, including failed
-attempts to reuse a smaller problem. At n=35 the 136 outer moves
+attempts to reuse a smaller problem. The [outer traversal](mass-kernel-groups.md)
+costs at most a subexponential factor per erasure completion.
+At n=35 the 136 outer moves
 hide 28874 distinct required subrows. Growth of U remains open.
 
 ## Counting distinct configurations of interacting particles
