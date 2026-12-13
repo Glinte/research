@@ -233,6 +233,34 @@ class LocalHistory(unittest.TestCase):
             self.assertEqual(tuple(map(int, values)), winner)
             self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
+    def test_split_clocks(self):
+        for n in range(1, 21):
+            lap = forward_lap(n)
+            root = (n,)+(0,)*(n-1)
+            for cap in {0, 7, len(lap)}:
+                rows = lap[:cap]
+                cmd = [self.exe, "--split", str(n), str(cap)]
+                out = subprocess.check_output(cmd, text=True).splitlines()
+                expected = []
+                later = (lap+[root])[1:]
+                for i in range(n):
+                    inactive = [(x, y) for x, y in zip(rows, later) if not x[i]]
+                    left = tuple((bool(y[i]), bool(i and x[i-1]), bool(i and y[i-1]))
+                                 for x, y in inactive)
+                    right = tuple((bool(y[i]), bool(i+1 < n and x[i+1])) for x, y in inactive)
+                    expected.extend([(i, -1, *peak(left)), (i, 0, *peak(right))])
+                    for b in range(1, max((x[i] for x in rows), default=0)+1):
+                        word = tuple((x[i] > b, i+1 < n and x[i+1] > 0,
+                                      i > 0 and x[i-1] > 0, not rows[t-1][i] if t else i != 0)
+                                     for t, x in enumerate(rows) if x[i] >= b)
+                        expected.append((i, b, *peak(word)))
+                self.assertEqual([tuple(map(int, a.split())) for a in out[2:-1]], expected)
+                winner = max(expected, key=lambda a: Fraction(a[2], a[3]))
+                label, *values, ratio = out[-1].split()
+                self.assertEqual(label, "split")
+                self.assertEqual(tuple(map(int, values)), winner)
+                self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
+
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],
                      ["2x"], ["2", "2147483647"]):

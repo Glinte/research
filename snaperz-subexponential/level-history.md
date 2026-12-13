@@ -168,16 +168,106 @@ and O(log(p+1)) tests per round give the claimed bit bound. Conversely
 a grammar of size g for a word bounds its substring ratio by g,
 by counting occupied seams.
 
+## Splitting empty and occupied intervals
+
+The [split counter](level_history_split.py) drops every base word
+C(i,0). Keep the positive clocks unchanged and add two words at i
+read **only when site i is empty**. Use primes for the next tick.
+
+    left word       (s_i', s_(i−1), s_(i−1)')
+    right word      (s_i', s_(i+1))
+
+These are separate histories. In particular neither word specifies
+how many positive ticks intervene. Let E' be the maximum substring
+ratio, with floor one, over these and the positive words. Counting
+takes deterministic poly(n,E') bit work including construction.
+Small grammars for the original clocks suffice here too. Each new
+word is a projection on consecutive letters of one neighboring base
+word, including the final root for the one-tick lookahead. Going
+back would entail interleaving independently compressed runs.
+
+### Reading a proposed duration
+
+At each site use two lists, one for each current support bit. The
+positive list is C(i,1). Its next support bit is U or (not L).
+At zero read the two empty lists in parallel, checking agreement
+on their next support bits by word equality. Starting from the
+known first bit, successive reads therefore alternate between
+positive and empty runs of determined lengths.
+
+To find how many records occur in T ticks, binary search the number
+of complete runs ending **strictly before** tick T. For r runs,
+the starting list supplies ceil(r/2) ends, the other floor(r/2).
+Select those ends in the compressed words by descending the grammar
+with counts of end flags. Missing ends fail the test. Otherwise
+compare the sum of the two prefix lengths with T. Consume the
+remaining ticks from one list, rejecting shortages. This determines
+the final support as well. Use the high bits to read higher levels
+as before.
+
+### Checking the two lists
+
+Each list reports each neighbor at the present and next time. At
+zero these are just the two empty lists since the right support
+persists. At a positive site staying positive, the next record
+on its list is the next physical tick. If it empties, L=1 and U=0.
+The next left support is one because the left site has a positive
+right neighbor. The next right support is H. On any positive
+tick with U=0 check this last rule, including when the site stays
+positive. The final row determines the lookahead of the last
+empty records by one literal inverse step.
+
+First check continuity of each neighbor bit within a site. For
+each transition a to b compare the following two projections.
+
+* From list a before the final tick, select records going to b
+  and emit the next neighbor bit.
+* From list b after the first tick, select records coming from a
+  and emit the present neighbor bit.
+
+The preceding support just before a record equals the **next**
+support of the preceding record on that same list. Indeed either
+the records are consecutive ticks or the opposite list supplies
+all intervening ticks. The first record on a list first used
+after tick one comes from the opposite list. This also checks the
+birth tags. Since each comparison selects the same transitions
+in the same order, all the asserted next neighbor bits refer to
+the right ticks.
+
+Now for each edge i,i+1 and each current pair a,b compare two
+more projections through tick T−1. At i use list a when it sees b.
+At i+1 use list b when it sees a. Both emit the two predicted
+next support bits in physical site order. Require equality.
+The projections agree on their first event since the starting
+row is known. Inductively, if the present bits agree at both
+ends of every edge, both ends are reading the same occurrence
+number of a,b. They agree on the next bits as well. Check the
+two fixed outside supports separately.
+
+This proves synchronization without ever constructing a joint
+word. A positive site has the required update by its formula.
+An empty site must receive exactly the support predicted by
+its left neighbor, or zero when that neighbor is empty. The
+height and transfer checks above now apply unchanged. Hence the
+test accepts exactly the correct prefixes. It uses a fixed
+number of layers of projections, selections and comparisons per
+site. The head's level-one offer bounds the horizon since the
+head is always positive. The same online search and phrase
+charges prove the claim for E'.
+
 ## Checks and measurements
 
     from level_history import Levels
+    from level_history_split import SplitLevels
     counter = Levels()
     print(counter.packed(21))
     print(counter.work)
+    print(SplitLevels().packed(21))
 
     python3 -m unittest test_level_history test_local_history_measure
     g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/snaperz-level
     /tmp/snaperz-level --levels 69
+    /tmp/snaperz-level --split 69
 
 The [verifier tests](test_level_history.py) include every Catalan
 starting row through width seven, corruptions of individual bits,
@@ -210,3 +300,10 @@ column takes its own maximum over sites.
 
 The support pairs often have the largest ratio here. These finite
 observations give no asymptotic upper bound.
+
+With `--split` the two empty lists use indices −1 and 0. The
+level-one maximum above attains E' on each measured lap through
+n=72 in the table. At n=69 the two empty-list maxima are about
+4203 and 3744, both below the level-one value 6436.2. At n=21
+the split counter copied 1066 ticks over 1226 rounds. Both
+discovery methods and both verifiers share the same tests.

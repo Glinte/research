@@ -133,20 +133,12 @@ void inverse(List& x) {
     }
 }
 
-// Compact the column after every height. Each tick is read x+1 times,
-// counting the support pair and the x retained positive levels.
-void levels_at(List& column, int site, Peak& best, int& best_height) {
+// The split histories use two separate words at empty sites, and the
+// same positive levels. The final lookahead can be the packed root.
+void levels_at(List& column, int site, Peak& best, int& best_height,
+               bool split, int next) {
     List text;
-    for (int b = 0; !b || !column.empty(); ++b) {
-        text.clear();
-        int kept = 0;
-        for (int c : column) {
-            const int height = c >> 4;
-            const int flags = c & (b ? 14 : 2);
-            text.push_back(1 + flags + (height > b));
-            if (height > b) column[kept++] = c;
-        }
-        column.resize(kept);
+    auto record = [&](int b) {
         text.push_back(0);
         const Peak local = peak(text, site);
         std::cout << site << ' ' << b << ' ' << local.d << ' ' << local.k << '\n';
@@ -154,15 +146,40 @@ void levels_at(List& column, int site, Peak& best, int& best_height) {
             best = local;
             best_height = b;
         }
+        text.clear();
+    };
+    if (split) {
+        for (int b : {-1, 0}) {
+            for (std::size_t t = 0; t < column.size(); ++t) {
+                const int c = column[t];
+                if (c >> 4) continue;
+                const int d = t+1 < column.size() ? column[t+1] : next;
+                const int flags = b ? (c & 4) | ((d & 4) >> 1) : c & 2;
+                text.push_back(1 + flags + int(d >= 16));
+            }
+            record(b);
+        }
+    }
+    // Compact the column to positions retained at each new height.
+    for (int b = 0; !b || !column.empty(); ++b) {
+        int kept = 0;
+        for (int c : column) {
+            const int height = c >> 4;
+            const int flags = c & (b ? 14 : 2);
+            if (!split || b) text.push_back(1 + flags + (height > b));
+            if (height > b) column[kept++] = c;
+        }
+        column.resize(kept);
+        if (!split || b) record(b);
     }
 }
 
 // Process a fixed number of sites per lap to keep peak space linear in
 // the measured horizon, even when width and period are both large.
 template<bool levels>
-void measure(int width, int cap, int first, int stop) {
+void measure(int width, int cap, int first, int stop, bool split=false) {
     constexpr int batch = 8;
-    int best_height = 0;
+    int best_height = split ? -1 : 0;
     std::array<Peak, 3> best{{{first}, {first}, {first}}};
     for (int base = first; base < stop; base += batch) {
         const int size = std::min(batch, stop-base);
@@ -193,8 +210,11 @@ void measure(int width, int cap, int first, int stop) {
                           "site pair_d pair_k occupancy_d occupancy_k support_d support_k\n");
         }
         if constexpr (levels) {
-            for (int j = 0; j < size; ++j)
-                levels_at(columns[j], base+j, best[0], best_height);
+            for (int j = 0; j < size; ++j) {
+                const int i = base+j;
+                const int next = 16*x[i] + 4*(i && x[i-1]);
+                levels_at(columns[j], i, best[0], best_height, split, next);
+            }
             continue;
         }
         List text(length+1);
@@ -216,7 +236,7 @@ void measure(int width, int cap, int first, int stop) {
     std::cout << std::setprecision(12);
     if constexpr (levels) {
         const auto& p = best[0];
-        std::cout << "levels " << p.site << ' ' << best_height << ' '
+        std::cout << (split ? "split " : "levels ") << p.site << ' ' << best_height << ' '
                   << p.d << ' ' << p.k << ' ' << double(p.d)/p.k << '\n';
         return;
     }
@@ -240,13 +260,14 @@ int parse(std::string_view s) {
 
 int main(int argc, char** argv) {
     try {
-        const bool levels = argc > 1 && std::string_view(argv[1]) == "--levels";
+        const bool split = argc > 1 && std::string_view(argv[1]) == "--split";
+        const bool levels = split || (argc > 1 && std::string_view(argv[1]) == "--levels");
         if (levels) {
             --argc;
             ++argv;
         }
         if (argc < 2 || argc > 4)
-            throw std::invalid_argument("usage: measure [--levels] width [max-nonroot-rows [site]]");
+            throw std::invalid_argument("usage: measure [--levels | --split] width [max-nonroot-rows [site]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int cap = argc >= 3 ? parse(argv[2]) : limit;
@@ -254,7 +275,7 @@ int main(int argc, char** argv) {
         if (width < 1 || width > 32768 || first >= width || cap > limit)
             throw std::invalid_argument("width, site or row cap out of range");
         const int stop = argc == 4 ? first+1 : width;
-        if (levels) measure<true>(width, cap, first, stop);
+        if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
