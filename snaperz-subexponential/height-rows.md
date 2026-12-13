@@ -90,6 +90,10 @@ integer column. It agrees in period and multiplicity with the
 [singleton bit lifts](queue-cycles.md) by the two delayed inverses,
 which respect projection up to a shift.
 
+At odd levels, a pair of predecessor steps is a
+[cyclic particle sweep](height-particles.md). The same sweep with
+one extra site implements the ordinary even-width count.
+
 ## 3. Short right windows
 
 To evaluate b_s, stop at the first change from a_(s+r) to
