@@ -91,8 +91,9 @@ integer column. It agrees in period and multiplicity with the
 which respect projection up to a shift.
 
 At odd levels, a pair of predecessor steps is a
-[cyclic particle sweep](height-particles.md). The same sweep with
-one extra site implements the ordinary even-width count.
+[cyclic particle sweep](cyclic-fuss.md). The same sweep with
+[one extra site](height-particles.md#the-ordinary-boundary-in-the-height-sweep)
+implements the ordinary even-width count.
 
 ## 3. Short right windows
 

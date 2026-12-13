@@ -158,6 +158,10 @@ scan, so the second position still avoids the last site. Both
 scans are legitimate circular scans at this same cut. Thus two
 steps of I correspond to one G.
 
+The [threshold crossing formulas](height-particles.md) give the
+height at each cut in these contact coordinates and a direct
+inverse using clipped lifts at fixed circumference.
+
 ## 4. The binary box calculation
 
 Use S for a one-site left shift of physical cells or a one-index

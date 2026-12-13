@@ -1,30 +1,4 @@
-"""Odd height columns and the cyclic two-step position sweep."""
-
-from itertools import groupby
-
-
-def positions(row):
-    """Expand site occupancies into weakly increasing particle positions."""
-    return tuple(i for i, count in enumerate(row) for _ in range(count))
-
-
-def occupancy(n, particles):
-    """Fold a periodic list of particle positions into n sites."""
-    row = [0]*n
-    for p in particles:
-        row[p % n] += 1
-    return tuple(row)
-
-
-def height(row):
-    """The unique normalized odd column for a balanced occupancy row."""
-    a = [0]
-    for x in row:
-        a.append(a[-1]+2*x-1)
-    if a.pop() or not a or min(row) < 0:
-        raise ValueError('expected a balanced nonempty row')
-    low = min(a)
-    return tuple(x-low for x in a)
+"""Drifting height columns and level crossings for the contact conjugator."""
 
 
 def differences(a):
@@ -49,42 +23,40 @@ def via_heights(row):
     return tuple(x//2 for x in e[-2:]+e[:-2])
 
 
-def sweep(row):
-    """One cyclic F_2. The alternating rows have no starting gap."""
-    w = positions(row)
-    n = len(row)
-    if not w or n < 2*len(w):
-        raise ValueError('expected at least two sites per particle')
-    start = next((i for i, x in enumerate(w)
-                  if x + (0 if i else n) > w[i-1]+2), None)
-    if start is None:
-        raise ValueError('alternating row')
-    w = w[start:]+tuple(x+n for x in w[:start])
-    out = [w[0]]
-    for i in range(1, len(w)):
-        d = w[i]-w[i-1]
-        if d > 2:
-            out.append(w[i])
-        elif d == 2 or (i+1 < len(w) and w[i+1] == w[i]):
-            out.append(out[-1])
-        else:
-            out.append(w[i]+1)
-    return occupancy(n, out)
+def clip(h):
+    """One inverse update with one subtracted from every positive output."""
+    return tuple(max(0, b-1 if a == b+1 else a-1 if b == c+1 else b)
+                 for a, b, c in zip(h[-1:]+h[:-1], h, h[1:]+h[:1]))
 
 
-def inverses(row):
-    """All same-length preimages under the cyclic sweep."""
-    piles = [(x, sum(1 for _ in block)) for x, block in groupby(positions(row))]
-    n = len(row)
-    if not piles or n < 2*sum(row):
-        raise ValueError('expected at least two sites per particle')
-    following = piles[1:]+[(piles[0][0]+n, piles[0][1])]
-    for initial in (0, 1):
-        b = initial
-        w = []
-        for (x, count), (y, _) in zip(piles, following):
-            a = x-b
-            b = int(y <= a+2*count)
-            w.extend(min(a+2*i, y-b) for i in range(count))
-        if b == initial:
-            yield occupancy(n, w)
+def clip_lift(a):
+    """Advance a lift, shift left, and subtract one with floor zero."""
+    n = len(a)
+    k = a.index(0)
+    z = [0]*n
+    for i in range(k+1-n, k):
+        x = a[i]
+        if x:
+            z[i] = min(z[i-1], x-1) if a[i+1] < x else x-(z[i-1] == x)
+    return tuple(z)
+
+
+def _lifetimes(h, step):
+    if not h or min(h) != 0 or any(a > b+1 for a, b in zip(h, h[1:]+h[:1])):
+        raise ValueError('expected normalized heights with unit downward steps')
+    a = [0]*len(h)
+    while any(h):
+        for i, x in enumerate(h):
+            a[i] += x > 0
+        h = step(h)
+    return tuple(a)
+
+
+def crossings(h):
+    """Contact conjugator on heights, from lifetimes under clip."""
+    return _lifetimes(h, clip)
+
+
+def undo_crossings(a):
+    """Inverse conjugator, without constructing larger lifted periods."""
+    return _lifetimes(a, clip_lift)
