@@ -37,7 +37,7 @@ are generated on a canonical orbit, and gives no lower bound for
 computing the period from width alone. A literal simulation of one
 of the strings uses polynomial time.
 
-The [constructor](pulse_lift_horizon.py) produces each row witness
+The [constructor](../../../pulse_lift_horizon.py) produces each row witness
 in O(m²) arithmetic work, with no cycle search. A signed combination
 of columns gives a diagonal matrix on the witnesses. Its formal
 description has O(m) letters, although the full expansion can have
@@ -130,7 +130,7 @@ It is useful here to write positions as a list of site occupancies.
 A finite wall at site l makes F the decreasing order of forward
 site gates through that site. Its inverse C uses inverse gates in
 increasing order. This is the unit-threshold
-[particle rule](fuss-sweep.md) with precisely those sites available.
+[particle rule](../../../fuss-sweep.md) with precisely those sites available.
 
 Write a for the occupancies strictly before the last occupied site,
 and keep the remaining mass as a separate positive pile. Define rho(a)

@@ -105,7 +105,7 @@ clamped evolution for any starting prefix.
 
 The suffix need not pack simultaneously. No cheap upper bound
 on t is used. Even the clamped evolution can require ordinary
-prefix waits. The [witness code](pulse_lift_basins.py) is
+prefix waits. The [witness code](../../../pulse_lift_basins.py) is
 literal and can spend as much time as a full cycle search.
 
 ## 3. Two adjacent extension thresholds suffice
@@ -168,7 +168,7 @@ have gap at most one with ties to the right.
 group generated on L by R_1, R_2 and U contains Alt(L).
 
 The proof uses the elementary overlap arguments from the
-[rank group](rank-group.md). For completeness, 3-cycles on a
+[rank group](../../../rank-group.md). For completeness, 3-cycles on a
 connected family of triples generate the alternating group of
 its union. Starting from one triple, conjugating a new overlapping
 triple by the current alternating group gives any choice of its

@@ -12,6 +12,16 @@
 | What other recurrences are available? | [Wall stacks](../wall-stacks.md) and [terminal queries](../terminal-recursion-bound.md) | The count of distinct lower-level queries matters even when the outer loop is small. |
 | What has a subexponential proof? | [Separated carries](../colex-carries.md) | The hypothesis limits consecutive corrections. [The actual sweep](../colex-seams.md) still requires a long run. |
 
+## Related proof series
+
+- [Pulse lifts](notes/pulses/pulse-lift.md) connect the sweep to corner
+  equations. [Increasing-rank jumps](notes/pulses/pulse-lift-jumps.md)
+  reduce a lap to queries on fewer particles.
+- [Return programs](notes/returns/return-program-search.md) explore
+  shorter descriptions of a return map. The [clock invariant](notes/returns/return-clock-lattice.md)
+  rules out one family of weighted programs on all reduced inputs.
+  Its hypotheses matter for the single packed orbit.
+
 ## Evidence and history
 
 - [Review packet](../review/README.md) gives the finite system, selected

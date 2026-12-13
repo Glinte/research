@@ -21,7 +21,7 @@ These lifts admit three descriptions.
 1. Their images are nested. The step from rank i to i+1 uses only
    the times when gap i is zero or one.
 2. On reversal, the shortest times from the packed fibre are exactly
-   [site ages](pulse-lift-signals.md) with an additive correction.
+   [site ages](docs/notes/pulses/pulse-lift-signals.md) with an additive correction.
    This implies that the controlled distance weights for the
    decreasing sweep group the stopped weights of the increasing
    sweep over consecutive falls.
@@ -132,7 +132,7 @@ before the last particle. Finally the occupied cell at r may be
 dropped for free in W, proving (4).
 
 This identifies the decreasing-sweep sampling in
-[equation (4) of the signal theorem](pulse-lift-signals.md#2-the-exact-change-of-time).
+[equation (4) of the signal theorem](docs/notes/pulses/pulse-lift-signals.md#2-the-exact-change-of-time).
 On the packed lap with y_t=A^t R_n the emitted label is beta_n(t).
 It is emitted twice on a rise of the last site, once on a stay,
 and never on a fall. The differences beta_n(t)-beta_n(t-1) are

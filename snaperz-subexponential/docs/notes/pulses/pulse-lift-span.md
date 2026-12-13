@@ -152,7 +152,7 @@ the asserted exponential lower bound on N.
 
 ## 4. Finite checks
 
-The [verification code](pulse_lift_span.py) computes actual span
+The [verification code](../../../pulse_lift_span.py) computes actual span
 dimensions over the binary field by closing a basis under right
 products. It also constructs the duration codes by literal tie
 returns. Run `python -m unittest pulse_lift_span_tests` for direct

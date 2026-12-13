@@ -52,7 +52,7 @@ not a proof against every unbounded hierarchy. Conversely, passing the
 inequalities or matching a finite list of periods does not prove an
 endpoint identity, a first return, midpoint correctness, or fast evaluation.
 
-The [implementation](return_period_sieve.py) retains both possible periods
+The [implementation](../../../return_period_sieve.py) retains both possible periods
 when only the physical pulse count is known. In T=(1+epsilon)*p-n+1, the
 epsilon=1 alternative is allowed only when p is even. It never selects a
 midpoint bit to make the rejection work. The optional arithmetic-family
@@ -60,8 +60,8 @@ sieve pays explicitly for every small Catalan table it constructs.
 
 ## Finite audit and provenance
 
-The [audit](return_period_sieve_audit.py) and
-[raw results](results/return-period-signatures.json) separate three tasks:
+The [audit](../../../return_period_sieve_audit.py) and
+[raw results](../../../results/return-period-signatures.json) separate three tasks:
 
 1. Apply the broad inequalities to all available pulse measurements,
    preserving every allowed midpoint interpretation. Of 114 removed widths
@@ -74,7 +74,7 @@ The [audit](return_period_sieve_audit.py) and
    checks cost 2,264,989 literal sweeps, including midpoint replay, and
    give unconditional finite rejections at 30 of R=1,...,38. The remaining
    larger-width deductions are conditional on the supplied measurements;
-   their import provenance is in [data/README.md](data/README.md).
+   their import provenance is in [data/README.md](../../../data/README.md).
 3. For the eight survivors, test **all** nonnegative arithmetic parameters
    d,q satisfying the forced sum, without requiring d=2R-1. R=7 and R=15
    fail by residual dimension four. The remaining parameters are uniquely
@@ -104,7 +104,7 @@ producing E(a,z). Its head is positive after every injection. The next
 sweep resets the first pair and applies A to the remaining tail, giving
 D_1(P_1 E(a,z)) at time a+1. There is no earlier return to the zero-second
 section. The other rows already have the all-suffix certificates in
-[arithmetic-induction-closure.md](arithmetic-induction-closure.md).
+[arithmetic-induction-closure.md](../../../arithmetic-induction-closure.md).
 Finite period matching is not used as their proof.
 
 This also shows why arbitrary parameter fitting is not a new next step:

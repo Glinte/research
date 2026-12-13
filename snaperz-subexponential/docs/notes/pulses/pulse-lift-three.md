@@ -101,7 +101,7 @@ terminal visits exactly when r=h-1 modulo g, the criterion for
 z=k. At the packed class r=0, b=0 if g=1 and b=(g+1)/2
 otherwise. The terminal criterion becomes g dividing three.
 
-The [code](pulse_lift_oriented.py) evaluates every section clock
+The [code](../../../pulse_lift_oriented.py) evaluates every section clock
 and orbit formula. Run `python -m unittest pulse_lift_oriented_tests`
 for direct comparisons with corner histories at k<=9 and an
 arithmetic case k=10^120.

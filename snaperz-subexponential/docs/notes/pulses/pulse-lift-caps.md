@@ -1,6 +1,6 @@
 # Prefix returns with a depth cap and a complete list of their widths
 
-Use the [depth-limited sweep](depth-layers.md) A at any positive cap K.
+Use the [depth-limited sweep](../../../depth-layers.md) A at any positive cap K.
 For all-one words O_r, write L for the first positive terminal-one
 time. Call r a kernel at K if the capped erasure record is
 
@@ -33,8 +33,8 @@ At K=1 precisely r=2^a-2^b with integers a>b>=0 work, and L=2^b.
 Thus the only positive uniform cap admitting arbitrarily long
 single-run prefix kernels is one, where the dynamics are linear.
 
-This generalizes the [ordinary kernel](unimodal-return-kernels.md)
-and gives a second finite proof of its classification. The [code](pulse_lift_caps.py)
+This generalizes the [ordinary kernel](../../../unimodal-return-kernels.md)
+and gives a second finite proof of its classification. The [code](../../../pulse_lift_caps.py)
 also computes the exact suffix endpoint and terminal count. The
 capped section may still require many returns, and the original
 uncapped problem does not inherit the fixed-cap divisibilities.
@@ -122,7 +122,7 @@ Indeed the balanced-prefix law survives the cap. A zero boundary
 stays inactive. A one is exactly a one prepended to the next word
 before its capped sweep, with initial height zero just before the
 one. The cap therefore uses the same height as in the original
-calculation. This proves the [singleton queue rule](erasure-bulk.md)
+calculation. This proves the [singleton queue rule](../../../erasure-bulk.md)
 without requiring any statement about ring predecessors.
 
 Here is the complete certificate procedure.

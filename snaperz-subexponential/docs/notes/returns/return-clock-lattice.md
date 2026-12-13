@@ -39,7 +39,7 @@ the expanded word's size. This includes shared subprograms and nested
 binary exponentiation; no syntactic size assumption is used.
 
 For X=C_m, write N_m=|C_m| and H_m=sum_x head(x). The natural clocks in
-[boundary-word induction](boundary-word-induction.md) give
+[boundary-word induction](../../../boundary-word-induction.md) give
 
     T(A)=T(P)=N_m,       T(E)=H_m.
 
@@ -82,7 +82,7 @@ The section is in bijection with C_m, and first return is a permutation
 of it. At m=4 there are fourteen inputs and H_4=28, so every permitted
 straight-line program has total clock divisible by fourteen.
 
-The [literal checker](return_clock_lattice.py) starts from each D_R(x),
+The [literal checker](../../../return_clock_lattice.py) starts from each D_R(x),
 executes the original physical sweep, checks the section after every
 sweep, and normalizes the first endpoint. Independently, the certified
 F_(7,5) and F_(31,435) families compute the same returns. All endpoints
@@ -209,11 +209,11 @@ returns with certified seeds; verify the two complete disjoint tower
 witnesses; check the integer-polynomial extension and its rational escape;
 and ensure a capped calculation stays explicitly incomplete.
 
-The [audit](return_clock_audit.py) covers every removed width R=1,...,20
+The [audit](../../../return_clock_audit.py) covers every removed width R=1,...,20
 at reduced dimension four, plus the three smaller five-zero cases.
 It rejects R=5,6,9,...,15,17,...,20 by nonzero clock residue. The known
 1/2/3/4/8/16 seeds pass. R=7 also passes this necessary test; that is not
-a weighted-word certificate. The [saved records](results/return-clock-lattice.json)
+a weighted-word certificate. The [saved records](../../../results/return-clock-lattice.json)
 include every input, endpoint, duration, and work count: 149819 literal
 physical sweeps, 3057972 physical gates, 10680 normalization gates, and
 908624 gates in the independent arithmetic-family checks.

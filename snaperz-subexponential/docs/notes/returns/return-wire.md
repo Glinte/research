@@ -1,6 +1,6 @@
 # Prescribing the durations of consecutive section visits
 
-In the [arithmetic family](arithmetic-induction-closure.md) write
+In the [arithmetic family](../../../arithmetic-induction-closure.md) write
 
     F = P_d A^q E,         W(x) = d+q+x_0.
 
@@ -38,7 +38,7 @@ This includes the all-one case, by the inert extra zero at the end.
 The subtraction restores the old head. From a run of length one
 the inverse sweep sets the head to one, so subtraction gives zero.
 Replacing that zero by t now gives the inverse of E. This is also
-valid at width one. The [inverse routine](return_wire.py) computes
+valid at width one. The [inverse routine](../../../return_wire.py) computes
 F^(-1) by the tail inverse sweeps, the full inverse sweeps and this
 exchange inverse.
 
@@ -60,7 +60,7 @@ by h. Maintain the following assumptions on the current prefix.
   Each nonzero site carries its value as label, plus one if it
   follows a zero. All these labels are at least two.
 
-Use the [local inverse rule](ring-transport.md) at interior sites.
+Use the [local inverse rule](../../../ring-transport.md) at interior sites.
 A zero with positive neighbors acts by (u,0,v) to (0,u-1,v+1).
 The left-moving zeros stay at least four apart. Positive sites
 outside the triples with two positive neighbors stay unchanged.
@@ -86,7 +86,7 @@ zeros, and shows that the new head is exactly t as required by (1).
 
 ## Physical even sectors
 
-Set d=31, q=435, m=n-16. The [physical section](section-prefix-recognizer.md)
+Set d=31, q=435, m=n-16. The [physical section](../../../section-prefix-recognizer.md)
 uses the decoder
 
     D(x) = (16+x_0) || 0^16 || I^15(x[1:]).
@@ -100,7 +100,7 @@ preserve the three padding zeros when they are put back, since
 an isolated Catalan terminal is zero or one.
 
 Fifteen inverse sweeps therefore give an aligned word followed by
-these zeros, using the [even-sector exchange](defect-front.md).
+these zeros, using the [even-sector exchange](../../../defect-front.md).
 The physical word D(x) is staggered, with even head 20 and sixteen
 zeros. All earlier section states are on the same orbit and meet
 the same sector and color restrictions. For instance the 64

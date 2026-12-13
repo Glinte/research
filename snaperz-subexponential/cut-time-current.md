@@ -131,7 +131,7 @@ updated right neighbor. The next value of Z_i is Z_i, Z_(i+1),
 or Z_i-1 according as r=Z_i(t)-Z_(i-1)(t+2) is zero, one,
 or at least two. Every ordinary prefix mass falls by at most one
 per tick, so Z_(i-1)(t+2)>=Z_(i-1)(t+1)-1. This is exactly the
-[cumulative equation for G(1,2)](pulse-lift.md), acting on the
+[cumulative equation for G(1,2)](docs/notes/pulses/pulse-lift.md), acting on the
 associated particle positions. Successive encodings at the same
 bond one ring circuit apart consequently differ by G(1,2) raised
 to the ring length.

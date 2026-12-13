@@ -19,7 +19,7 @@ direction and O(n³) in reverse. For n>=2 the terminal bit of y
 is exactly the terminal bit of A^d(n-2,n-1) x.
 
 This includes arbitrary mixtures of [signed site profiles](cut-time.md), [particle profiles](facilitated-sweep.md) and
-the two-dimensional diagonal used in [delayed corner reflection](pulse-lift.md). Here the decision to change time with site can be
+the two-dimensional diagonal used in [delayed corner reflection](docs/notes/pulses/pulse-lift.md). Here the decision to change time with site can be
 different at every rank. There is a polynomial counting algorithm
 for partial observations, including many sample sets having no
 single time for one site or one rank. In particular adjacent times
@@ -59,7 +59,7 @@ say the updated previous particle is at i and the old next particle
 is beyond i. Subject to them the rank gate exchanges positions i
 and i+1, fixing positions above i+1. Thus the last test has the
 same effect using either time. This is the ordinary special case
-of the [delayed corner recurrence](pulse-lift.md) with a choice
+of the [delayed corner recurrence](docs/notes/pulses/pulse-lift.md) with a choice
 of time on the last input.
 
 To reconstruct the triangle at one common time, compute any

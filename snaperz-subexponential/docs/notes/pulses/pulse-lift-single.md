@@ -149,12 +149,12 @@ visit occurs then B=P-1, and if exactly two occur the first is
 B and the last P-1. Thus the criterion is precisely that the
 parent have one or two terminal visits.
 
-The [paired position theorem](wall-returns.md) identifies this
+The [paired position theorem](../../../wall-returns.md) identifies this
 number with the ordinary terminal count at width 2m. Duplication
 has zero terminal bit, and the split phase reaches the ordinary
 wall exactly at a paired terminal. The position retiming
-[shifts that trace](fuss-sweep.md) without changing the count.
-By the [complete ordinary classification](unimodal-return-kernels.md#7-consequences-for-canonical-histories-and-extension-recursion),
+[shifts that trace](../../../fuss-sweep.md) without changing the count.
+By the [complete ordinary classification](../../../unimodal-return-kernels.md#7-consequences-for-canonical-histories-and-extension-recursion),
 the even widths with one terminal visit are 2,4 and those with
 two visits are 8,16. This gives m=1,2,4,8 including the direct
 one-particle case.

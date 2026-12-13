@@ -14,11 +14,11 @@ the section to the native even sectors at even widths. It holds in
 physical coordinates or in any conjugate coordinates, since the
 ordering is free. The same bound with n replaced by m+16 and
 1784 by 3(d+q)+386 holds for the whole [arithmetic return
-family](arithmetic-induction-closure.md) on m-cell words.
+family](../../../arithmetic-induction-closure.md) on m-cell words.
 
 There are two other consequences on the ordinary sweep permutation.
 
-* On the [sixteen-cell suspension](section-prefix-recognizer.md),
+* On the [sixteen-cell suspension](../../../section-prefix-recognizer.md),
   even intersected with the native sectors, in any ordering, the
   sweep and the single bit [head>=4] together require exponentially
   many pieces. The same holds for [head=1] or [head>=17].
@@ -28,7 +28,7 @@ There are two other consequences on the ordinary sweep permutation.
   requirement at all. Each of the two scans alone has the original
   canonical period and terminal trace.
 
-Unlike the [tower-order theorem](tower-interval-obstruction.md)
+Unlike the [tower-order theorem](../../../tower-interval-obstruction.md)
 there are no ordering constraints. Here the extra premise is
 a clock, a readout or a second map. These bounds apply to explicit
 interval realizations of the indicated maps, including factorizations
@@ -82,7 +82,7 @@ at the decoded phase itself. At inverse times
 
 the head peaks at 16+t_j. Between S_(j-1) and S_j there is no
 other peak above sixteen, with S_0=0. Indeed in forward order
-the [prefix certificate](section-prefix-recognizer.md) has its
+the [prefix certificate](../../../section-prefix-recognizer.md) has its
 autonomous part of mass sixteen. In the first fifteen response
 rows the parameter has not yet reached the head. All these heads
 are at most sixteen. At response row fifteen the head is 16+t_j
@@ -109,7 +109,7 @@ or for the permutation is permitted.
 
 ## Removing the readout in a common order
 
-Let B=H_1 A H_1 be the [other scan](rank-group.md). For n>=3,
+Let B=H_1 A H_1 be the [other scan](../../../rank-group.md). For n>=3,
 
     A x = B x    iff    x_0>=4.                           (4)
 
@@ -130,6 +130,6 @@ rank gate separately. This obstruction uses two individually
 valid orders of the rank scan. A method committed to only one
 of the two need not implement the other.
 
-The [tests](test_return_wire.py) include a direct comparison
+The [tests](../../../test_return_wire.py) include a direct comparison
 of (4) with both rank scans through width nine, and the sampled
 inverse phases of a three-letter duration sequence.

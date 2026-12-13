@@ -170,7 +170,7 @@ $16+H(O_{16})=467$, also checked directly. Thus $H(x)=t+467$.
 At time t the ordinary state has prefix $R_{17}$ by
 [prefix coupling](eroding-prefix-invariant.md), so its orbit meets
 the sixteen-zero section. This realizes the smallest positive
-section length in the [section bound](pulse-lift-signals.md).
+section length in the [section bound](docs/notes/pulses/pulse-lift-signals.md).
 The suspension contains several cycles and the construction places
 no restriction on which is used.
 

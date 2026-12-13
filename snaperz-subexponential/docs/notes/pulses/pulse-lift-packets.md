@@ -22,7 +22,7 @@ This gives three related observations.
   covers the smaller waits in the counter. Even with this conversion
   the first packet can be a long wait.
 
-The [reference implementation](pulse_lift_packets.py) works by
+The [reference implementation](../../../pulse_lift_packets.py) works by
 literal sweeps, including all changes of coordinates.
 
 ## 1. A monotone statistic on arbitrary erasing prefixes
@@ -126,7 +126,7 @@ excess m-1-p. They differ there by appending individual singletons.
 
 ## 3. Balanced inputs and the usual erasure
 
-Use the [contact conjugator](reflection-bridge.md#3-induction-through-the-first-prime-component)
+Use the [contact conjugator](../../../reflection-bridge.md#3-induction-through-the-first-prime-component)
 U on Catalan words, with U the map called F in that section.
 If S is its tail triangle and D_0 the ordinary particle reversor,
 the established identities are
@@ -153,7 +153,7 @@ steps with one deletion.
 
 ## 4. Converting a general first hit to one packet
 
-Let K be the [ordinary contact reflection](reflection-bridge.md).
+Let K be the [ordinary contact reflection](../../../reflection-bridge.md).
 For 1<=b<m define
 
     R_b = S^(-1) A^(2b-2) K S.

@@ -25,7 +25,7 @@ length and powers. Signed words escape that bound. Iterated lifts give
 arbitrary depth without removing the original residual sweep problem,
 so depth must not be used alone as a learning reward.
 
-The subsequent [total-clock theorem](return-clock-lattice.md) goes
+The subsequent [total-clock theorem](docs/notes/returns/return-clock-lattice.md) goes
 beyond the primitive compiler: even arbitrary signed A/P/E words cannot
 represent the weighted five- or seventeen-zero return on all inputs.
 A new independently justified clock rule or input-dependent control is

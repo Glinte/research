@@ -13,7 +13,7 @@ strictly at threshold one. All additional power queries are on
 strictly smaller independent blocks. The last-rank visit count is
 included. No invocation of a g oracle is needed.
 
-This is a position-space counterpart of [old-cut jumps](clock-lift-dual.md).
+This is a position-space counterpart of [old-cut jumps](../../../clock-lift-dual.md).
 The two stopping rules can differ substantially. At physical width 50
 the present method has 43 jumps and the old-cut method has three.
 Neither the number of jumps nor the cost of the longest smaller queries
@@ -128,7 +128,7 @@ uses at most min(wait,2N) sweeps of the block.
 For uniform threshold one use m=n. For even n one may instead use
 threshold two and m=n/2, multiplying the period by two and retaining
 the terminal count. In fact even the jump counts agree. For duplicated
-and split rows D x and E x from [the wall identities](wall-returns.md),
+and split rows D x and E x from [the wall identities](../../../wall-returns.md),
 with the unrestricted right wall,
 
     g_1(D x)=2g_2(x),        g_1(E x)=1+2g_2(x).
@@ -142,7 +142,7 @@ at each corresponding jump.
 
 ## 4. Measured work
 
-The [counter](pulse_lift_jumps.py) charges all smaller sweeps.
+The [counter](../../../pulse_lift_jumps.py) charges all smaller sweeps.
 Its optional memo stores only exact first-hit queries keyed by
 initial prefix, thresholds and target. Each row below starts
 with an empty memo. The full, prefix and cached columns sum to

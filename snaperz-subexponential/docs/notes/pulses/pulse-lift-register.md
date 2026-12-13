@@ -25,7 +25,7 @@ autonomous A powers, plus simple operations on the input word. A
 double zero in the residual eventually gives a physical separator
 that works even between block boundaries.
 
-The [algorithm](pulse_lift_register.py) accepts an explicit word
+The [algorithm](../../../pulse_lift_register.py) accepts an explicit word
 of ones and twos with a binary repeat count. It charges the ordinary
 powers, which can still be expensive. The results address controlled
 segments. An entire canonical lap has no given partition into such

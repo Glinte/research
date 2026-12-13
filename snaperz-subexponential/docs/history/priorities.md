@@ -6821,7 +6821,7 @@ not transport the closed period and midpoint to the driven system. The
 bounded homogeneous-timer probe likewise supplies no general affine
 clock rule or reason for a larger parameter sweep.
 
-The [invariant pilot](../../return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
+The [invariant pilot](../notes/returns/return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
 has now executed the proposed multi-trajectory experiment. It fixes
 erodibility and both known colors, uses complete cycles, and penalizes
 full-cycle variation rather than adjacent-step disagreement. Three
@@ -6887,7 +6887,7 @@ digest-identified exhaustive marker-cut audit. Large matrix sizes are
 proved, not enumerated. No shortcut for the saved long scalar wait was
 obtained; its exact arithmetic computation remains the primary gap.
 
-The [learning specification](../../return-learning.md#next-target-invariants-that-support-conditional-arithmetic-coordinates)
+The [learning specification](../notes/returns/return-learning.md#next-target-invariants-that-support-conditional-arithmetic-coordinates)
 puts the user's two suggestions together: learn candidate conserved
 information from several trajectories, then seek conditional arithmetic
 coordinates with a cheap jump law. Canonical-only invariant training is
@@ -7361,7 +7361,7 @@ this is a recovery control, not another reduction. Exact ranks at n=7--11
 exhaust all F_2 degree-at-most-three one-cell-indicator invariants and find
 only functions of those bits. No all-length exhaustion theorem is claimed.
 
-The [return-map audit](../../return-cubic-invariants.md) now applies this feature
+The [return-map audit](../notes/returns/return-cubic-invariants.md) now applies this feature
 search to F_(31,435), after removing the known 16-cell template. At residual
 widths 10 and 11 only constant functions survive; at widths 8 and 9 the
 extra functions are two singleton fixed-point indicators. This is finite
@@ -7416,7 +7416,7 @@ become exponential during repeated squaring. Investigate nonlinear
 implicit composition or canonical/aggregate restrictions; scalar
 precision and signed linear combinations do not avoid this rank bound.
 
-The [ordered-sequence ML pilot](../../return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
+The [ordered-sequence ML pilot](../notes/returns/return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
 is now executed. Three frozen GRU runs give 55.67% ensemble accuracy and
 0.5827 mean-width AUC at widths 81--88; the matched tree baseline gives
 55.78% and 0.5757. Exact subtree swaps change the return event in 16 of 91
@@ -7433,7 +7433,7 @@ used and cannot serve as untouched tests for an adapted model.
 
 ## Latest theorem: a new clock primitive or input-dependent control is necessary
 
-The [total-clock theorem](../../return-clock-lattice.md) excludes the entire
+The [total-clock theorem](../notes/returns/return-clock-lattice.md) excludes the entire
 straight-line weighted A/P/E language for the next five- and
 seventeen-zero all-input returns. Summing a signed clock over C_m is a
 homomorphism, and every generated program has total in
@@ -7699,7 +7699,7 @@ been obtained.
 
 ## Previous: short arithmetic words need a richer recursive construction
 
-The [exact program search](../../return-program-search.md) supplies a new
+The [exact program search](../notes/returns/return-program-search.md) supplies a new
 unconditional grammar obstruction on the actual canonical orbit. At
 physical width 30, no program with at most one exchange (forward or
 inverse) and at most three arbitrary integer powers of ordinary/tail
@@ -7733,7 +7733,7 @@ exponential period bound, or subexponential counter.
 ## Previous: use learning to discover exact transformations
 
 The user proposed machine learning as a source of intuition. The first
-[controlled experiments](../../return-learning.md) are now complete. They use
+[controlled experiments](../notes/returns/return-learning.md) are now complete. They use
 exact F_(31,435) return transitions, whole-width train/validation/test
 splits, and additional untouched widths 73--80. State summaries, fixed
 prefixes, relative positions, and ordered local motifs have not produced
@@ -7856,7 +7856,7 @@ construction. The original counting objective remains open.
 
 ## Previous: controllers must change the duration rule
 
-The [controller theorem](../../return-controller-bounds.md) sharpens the proposed
+The [controller theorem](../notes/returns/return-controller-bounds.md) sharpens the proposed
 escape from the period-signature obstruction. For arbitrary permutations
 of C_m times K modes, all sharing duration head+c_R, consecutive periods
 P,Q force P=b*d and Q=s*(d+1)+z*d with b,s<=K and z<=K. This gives a sharp
@@ -7885,7 +7885,7 @@ the new finite bounds as completion of the subexponential counting goal.
 ## Previous: constant head period can retain the entire counting problem
 
 **New canonical restriction:** the
-[period-signature theorem](../../return-period-signatures.md) rules out more than
+[period-signature theorem](../notes/returns/return-period-signatures.md) rules out more than
 another endpoint formula. Any permutation of C_m with step duration
 head+c_R, valid uniformly down to m=1, forces
 p_(R+2) in {p_(R+1)+1, 2*p_(R+1)+1}. Recorded counts reject every R=17--95

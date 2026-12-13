@@ -1,6 +1,6 @@
 # Shortest controlled returns have the packed erasure clock
 
-Let F be the [position sweep](fuss-sweep.md) on n particles,
+Let F be the [position sweep](../../../fuss-sweep.md) on n particles,
 p its last position, R the all-zero position word, and
 
     H x = F_(p(x)) x,       L y = F_(p(y))^(-1) y.
@@ -30,7 +30,7 @@ unit steps in one backward trajectory at fixed width.
 
 The shortest controlled return can be strictly shorter than the
 physical blockless period. For example its length is 15 at n=7
-and the ordinary period is 28. The [implementation](pulse_lift_reverse.py)
+and the ordinary period is 28. The [implementation](../../../pulse_lift_reverse.py)
 uses literal inverse steps. Neither (1) nor the distance formulas
 give a subexponential period counter.
 
@@ -191,7 +191,7 @@ hit with nonnegative s at r>=m. By (4),
 
 Use subscripts 1 and 2 on L for the two uniform thresholds.
 Let D duplicate every rank and E_a split it with wall a as in
-[the wall identities](wall-returns.md). Inverting those identities
+[the wall identities](../../../wall-returns.md). Inverting those identities
 gives
 
     L_1 W_(2m) = D W,
@@ -216,7 +216,7 @@ The odd g_j equals the even g_(j+1) minus one. For the ordinary
 eroder the first n-1 sweeps from R_n give the all-one word
 with its last cell removed. The next step agrees with the result
 of erasing R_(n+1) for n+1 steps, since
-G(O_n)=G(O_(n-1)) for odd n by [pairing](paired-erasure-clocks.md).
+G(O_n)=G(O_(n-1)) for odd n by [pairing](../../../paired-erasure-clocks.md).
 Thus each odd d_(j+1) equals the even d_(j+2) minus one.
 This proves the remaining instances of (1). Finally d_n=g_(n-1)+1
 is the shortest time to W_n followed by F. At width one that

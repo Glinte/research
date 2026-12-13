@@ -1,6 +1,6 @@
 # Appending a particle by rotating level crossings
 
-Use the [position sweep](fuss-sweep.md) F with positive integer gap
+Use the [position sweep](../../../fuss-sweep.md) F with positive integer gap
 thresholds k_1,...,k_(m-1) allowed to vary. Set B=sum k_i and let
 p(x) be the last position. Append one more particle with threshold
 ell>=1 and take the section where the final two particles coincide.
@@ -10,7 +10,7 @@ The first-return permutation on the parent states x is
     R_ell = F D F^(ell-1) psi,
     psi(x)= F^(-a) F_a x,       a=p(x),                        (1)
 
-where F_a means the [right wall](wall-returns.md) at a. For
+where F_a means the [right wall](../../../wall-returns.md) at a. For
 h=1,...,B let Q_h induce F on p>=h by first positive return,
 fixing the complement. Then
 
@@ -27,7 +27,7 @@ terminal visits is periodic in ell. One need only use the lcm of
 the lengths of the parent cycles encountered on a particular
 section lap to certify the law throughout that residue class.
 
-The [implementation](pulse_lift_extension.py) includes the regular
+The [implementation](../../../pulse_lift_extension.py) includes the regular
 and paired Snaperz counts. It can handle e.g. a threshold of
 10^100+7 using the preceding particle cycles. No bound making
 those cycles subexponential in a growing physical width is known.
@@ -146,7 +146,7 @@ decreases the final position and equality would cause a tie.
 Conversely all such extensions avoid the section.
 
 Equation (4) proves (1). At ell=1 it recovers the [wall
-first-return formula](wall-returns.md). In fact D psi is the
+first-return formula](../../../wall-returns.md). In fact D psi is the
 disjoint product of positive F_a returns to p=a. The same calculation
 expresses each wall query by a level crossing on the full F cycle
 through F_a x.
@@ -209,5 +209,5 @@ For uniform threshold one use m=n-1 parent particles and ell=1.
 For even n use m=n/2-1 with threshold two and ell=2, doubling the
 resulting period and retaining the parity of terminal visits.
 Width-one and singleton paired cases are immediate. The change of
-coordinates and parity are proved in [the position rule](fuss-sweep.md).
+coordinates and parity are proved in [the position rule](../../../fuss-sweep.md).
 The full parent sets are still exponential for both choices.

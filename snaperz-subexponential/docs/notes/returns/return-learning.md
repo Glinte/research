@@ -6,7 +6,7 @@ learning target; it is not an impossibility result for machine learning.
 
 ## Exact data and question
 
-The [literal exporter](head_history_export.cpp) records every visit to the
+The [literal exporter](../../../head_history_export.cpp) records every visit to the
 certified 16-zero section, then applies the known suffix normalization.
 This removes the fixed template and gives actual canonical F_(31,435)
 states. We induce further on
@@ -38,7 +38,7 @@ depth and the best model; no test result is used for that choice. Features
 include prefixes of 4, 8, or 16 coordinates, contact positions, prefix
 masses, zero runs, degree counts, height statistics, moments, and residues.
 All are computed from the input alone. Models are decision trees and
-64-tree random forests; the [audit](return_learning_audit.py) fixes their
+64-tree random forests; the [audit](../../../return_learning_audit.py) fixes their
 parameters and records package versions, the dataset digest, and every
 width's score.
 
@@ -85,7 +85,7 @@ family evaluator, and replays the width-41 witness from the physical root.
 
 ## Diagnostic: prediction within versus across widths
 
-A separate, explicitly post hoc [diagnostic](return_learning_diagnostic.py)
+A separate, explicitly post hoc [diagnostic](../../../return_learning_diagnostic.py)
 uses all available coordinates and summaries, and predicts only whether
 the return takes one F step. An Extra Trees classifier gives:
 
@@ -103,7 +103,7 @@ widths not used to choose that representation.
 
 ## Follow-up: relative positions and ordered motifs
 
-The [follow-up](return_relative_learning.py) compares the absolute-coordinate
+The [follow-up](../../../return_relative_learning.py) compares the absolute-coordinate
 model with 137 relative-position features and a 473-feature extension
 including frequencies of ordered words of lengths two, three, and four.
 Symbols are grouped as 0, 1, 2, and at least 3 for those word counts. The
@@ -143,7 +143,7 @@ durations are 935 and 467. Thus even retaining the complete first factor
 does not close this return map. The earlier contact and autonomous-prefix
 results also do not supply a canonical counting decomposition.
 
-The [full follow-up results](results/return-relative-learning.json) include
+The [full follow-up results](../../../results/return-relative-learning.json) include
 all width scores, digests, parameters, and validation costs. Python checks
 32 fresh excursions independently against the arithmetic family evaluator
 (77 F steps and 2,174,357 local gates). Feature schemas and motif frequency
@@ -234,7 +234,7 @@ a Snaperz counting algorithm; that is the experiment's open question.
 
 ## Sequence pilot: ordered inputs did not yield a usable mechanism
 
-The frozen [pilot](return_sequence_learning.py) was committed as `9e712b5`
+The frozen [pilot](../../../return_sequence_learning.py) was committed as `9e712b5`
 before the new dataset was generated. It trains three bidirectional GRUs,
 each with 10,305 parameters and 12 epochs, on the same 30,601 complete-lap
 returns at widths 18--48. Validation at 49--56 selects epochs 5, 6, and 6.
@@ -260,7 +260,7 @@ The GRU seed test AUCs are 0.5821, 0.5833, and 0.5834. The ensemble's
 mean per-width accuracy is 55.65%, versus a per-width majority baseline
 of 52.79%. Its even/odd mean AUCs are 0.5838/0.5815. The slightly better
 ranking score than the tree model is not evidence of an algorithmic gain.
-The [post hoc ablation](return_sequence_ablation.py) indicates that the
+The [post hoc ablation](../../../return_sequence_ablation.py) indicates that the
 signal is not fully explained by head, mode, and first contact alone.
 It reuses the test data and is not another independent evaluation.
 
@@ -275,7 +275,7 @@ Thus this diagnostic finds no reliable account of the effects of those
 suffix changes. It does not show that all ordered models fail: selected
 GRU training accuracies are only about 58--59%, and the budget was limited.
 
-The [full result](results/return-sequence-learning.json) retains every epoch,
+The [full result](../../../results/return-sequence-learning.json) retains every epoch,
 seed, width, perturbation, source/data digest, clock ledger, and package
 version. Python independently verifies 32 new excursions, including their
 endpoints and durations. Eight focused tests check the original label
@@ -295,7 +295,7 @@ return rule or subexponential counter has been obtained here.
 **Invariant pilot executed below; no new invariant or jump law found.**
 Prioritize an embedding with cheap
 long-time composition; use invariant discovery to identify useful branches
-of that embedding. The recent [bit-layout obstruction](bit-layout-rank.md)
+of that embedding. The recent [bit-layout obstruction](../../../bit-layout-rank.md)
 rules out universal explicit operator tables in every ordinary bit order,
 but does not exclude an input-dependent arithmetic program. An embedding
 may need exponentially many distinct latent values while still describing
@@ -331,7 +331,7 @@ period. A concrete embedding target is
 where U_J admits a proved arithmetic jump or reduction. This is a search
 specification, not a claim that action-angle coordinates exist. In
 particular, do not impose one nonzero translation increment on all
-Catalan states: the [coprime-cycle lemma](modular-invariant-obstruction.md#2-coprime-cycles-at-every-length-at-least-four)
+Catalan states: the [coprime-cycle lemma](../../../modular-invariant-obstruction.md#2-coprime-cycles-at-every-length-at-least-four)
 already rules out that universal abelian model. Conditional or nonlinear
 updates are essential possibilities. A phase number obtained by enumerating
 the orbit, or a modulus supplied as the known period, does not meet the
@@ -355,7 +355,7 @@ that mechanism. These experiments and proof obligations do not use ETH.
 
 ## Invariant pilot: complete cycles reject the learned conserved score
 
-The [pilot](invariant_learning.py) and its protocol were frozen in commit
+The [pilot](../../../invariant_learning.py) and its protocol were frozen in commit
 `63f4068` before fitting. This changes the learning objective from return
 classification to conserved-quantity discovery. Every input is erodible
 with chi=eta=0. Width and known invariant classes therefore cannot supply
@@ -399,7 +399,7 @@ Thus substantial variation remains inside individual cycles. This is a
 negative result for the frozen fit, not an architectural or mathematical
 impossibility theorem. The loss, every checkpoint score, selected weights,
 dataset digest, and principal operation counts are saved in
-[the result](results/invariant-learning.json). The 900 optimizer steps
+[the result](../../../results/invariant-learning.json). The 900 optimizer steps
 process 2,038,500 training states and 4,273,200 checkpoint-validation
 states, with validation counted separately from backpropagation.
 
@@ -425,7 +425,7 @@ Both states are erodible and have both known root colors zero. The exact
 transition is a counterexample to conservation, independent of rounding
 in the neural weights. No learned clock is installed in the counter.
 
-The [post hoc diagnostic](results/invariant-learning-diagnostic.json)
+The [post hoc diagnostic](../../../results/invariant-learning-diagnostic.json)
 also checks all possible scalar thresholds on the saved finite neural
 evaluations. The intervals between each cycle's minimum and maximum
 overlap into one component at every width 6--13. Consequently no threshold
@@ -444,7 +444,7 @@ data for any follow-up.
 ### An exact consequence for suffix-based embeddings
 
 The terminal-cell diagnosis motivated a separate
-[suffix-factor theorem](suffix-factor-obstruction.md): on all C_n, every
+[suffix-factor theorem](../../../suffix-factor-obstruction.md): on all C_n, every
 exact autonomous factor determined by the final n-2 occupancies is
 constant, with arbitrary nonlinear encoder and update. Its proof uses
 explicit Catalan completion pairs and induction, not ML evidence. On
@@ -499,5 +499,5 @@ python -m unittest test_return_learning -v
 
 The data exporter explicitly enumerates orbits. No model supplies an exact
 successor, a midpoint decoder, or a subexponential counting algorithm. The
-[full results](results/return-learning.json) retain errors and failures,
+[full results](../../../results/return-learning.json) retain errors and failures,
 including the capped widths; no period-growth claim follows.

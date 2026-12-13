@@ -32,7 +32,7 @@ Let A be the ordinary sweep, P(a,z)=(a,A(z)), and
     E(a,z) = J^a(0,z),  J(x)=A(x+e0).
 
 All three are permutations of the Catalan domain, as established in the
-[arithmetic-family construction](arithmetic-induction-closure.md).
+[arithmetic-family construction](../../../arithmetic-induction-closure.md).
 The inverse E is obtained by applying A^-1 and subtracting e0 until the
 head first becomes zero. If the starting state is E(a,z), this takes
 exactly a inverse injections: every positive forward injection count has
@@ -73,7 +73,7 @@ Because A and P are permutations, a complete forward cycle contains all
 positive and negative powers. These operations therefore compute the
 entire endpoint set for each syntax, not a bounded sample of exponents.
 
-The [checker](return_program_search.py) constructs these finite sets.
+The [checker](../../../return_program_search.py) constructs these finite sets.
 None of the 98 endpoint sets contains the displayed width-30 target.
 For the forward orientation it constructs 316,864 A-orbit states and
 298,181 P-orbit states; for the inverse orientation, 238,667 and 298,175.
@@ -177,7 +177,7 @@ the individual width-30 witness remains valid.
 
 ## 5. Controls, validation, and next consequence
 
-The [audit](return_program_audit.py) rechecks universal certificates for
+The [audit](../../../return_program_audit.py) rechecks universal certificates for
 the known successive removals of 2, 3, 4, 8, and 16 coordinates. The
 test suite checks their direct programs on all Catalan inputs through
 residual dimension four. It also checks signed power evaluation,
@@ -194,7 +194,7 @@ and discover a rule for constructing and composing those programs from
 the input. A list of endpoint-specific programs does not meet the counting
 objective. No such recursive constructor or midpoint decoder is supplied.
 
-Reproduce the [recorded results](results/return-program-search.json):
+Reproduce the [recorded results](../../../results/return-program-search.json):
 
 ```sh
 python return_program_audit.py > results/return-program-search.json

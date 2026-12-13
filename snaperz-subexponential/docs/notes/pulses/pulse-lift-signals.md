@@ -2,7 +2,7 @@
 
 A single ordinary forward trajectory measures two clocks. For the
 first, use [controlled distance](pulse-lift-reverse.md) in the rank
-sweep. For the second, take [reverse erasure age](reverse-erasure.md)
+sweep. For the second, take [reverse erasure age](../../../reverse-erasure.md)
 in the ordinary site sweep. At every ordinary time, record just the
 head occupancy and the set of occupied sites.
 
@@ -16,7 +16,7 @@ head occupancy and the set of occupied sites.
   time of a sixteen-one prefix. Its positive increments are at least
   467, including those between terminal visits.
 
-The [algorithm](pulse_lift_signals.py) needs O(n) label storage to
+The [algorithm](../../../pulse_lift_signals.py) needs O(n) label storage to
 stream both clocks. Its input still spans a complete physical
 blockless period. The last bound is a constant-factor restriction on
 the number of increments.
@@ -51,7 +51,7 @@ The inverse boundary gate at a cut ending in zero is inert. Therefore
     beta_i(s) = beta_(i-1)(s)      if X_s[i-1]>0,    i>=2,
               = beta_i(s-1)        otherwise.                 (1)
 
-This extends the [balanced-cut rule](prefix-ages.md). Each site is
+This extends the [balanced-cut rule](../../../prefix-ages.md). Each site is
 periodically positive since X visits the all-one word. Hence all
 labels are finite. The head label is nondecreasing because the head
 loses at most one unit per step. In fact it is the next time at or
@@ -149,7 +149,7 @@ p(t)=n-1, and conversely. There (4) gives
     b(s+n-2) = beta_n(s) = s-w(X_s).
 
 Between such visits beta_n is constant by (1). For consecutive visits
-v<s use the [reflected lift identity](clock-lift-dual.md#3-which-part-of-the-positive-support-is-visited)
+v<s use the [reflected lift identity](../../../clock-lift-dual.md#3-which-part-of-the-positive-support-is-visited)
 with the contact reflection K. The erasure marginal at K X_s is
 
     1+H_G(A K X_s)-H_G(K X_s)
@@ -163,7 +163,7 @@ sum to P.
 
 ## 4. Every emitted label is a section time
 
-Assume n>=17. Use the [sixteen-cell suspension](section-prefix-recognizer.md)
+Assume n>=17. Use the [sixteen-cell suspension](../../../section-prefix-recognizer.md)
 on the canonical cycle and call an ordinary time with prefix O_16
 a section time. Consecutive sections are separated by 466+c steps,
 c>=1. Between them there are 436 autonomous rows beginning at O_16,

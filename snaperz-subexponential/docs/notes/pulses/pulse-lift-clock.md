@@ -20,7 +20,7 @@ At even width n=2m a smaller initial prefix
 
     Z = (0,1,2,...,m-1,2m)
 
-suffices with threshold two. The [code](pulse_lift_clock.py)
+suffices with threshold two. The [code](../../../pulse_lift_clock.py)
 computes the full deletion list for any Catalan state. It uses
 no precomputed period, though it still pays for the waiting steps.
 
@@ -144,7 +144,7 @@ stationary prefix cycle.
 
 Set n=2m. Let D duplicate each position. Let E_b replace position
 x_j by the pair x_j, x_j+[x_(j+1)>x_j], using b as the final
-right neighbor. By the [wall duplication identities](wall-returns.md),
+right neighbor. By the [wall duplication identities](../../../wall-returns.md),
 with b=p(v),
 
     H_1 D v = E_b v,           H_1^2 D v = D H_2 v.

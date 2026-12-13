@@ -2690,7 +2690,7 @@ largest saved wait takes 293548 driven steps to capture 293547. A cheap
 constructor for these constants remains open; the eventual straight-line
 form alone supplies no counting acceleration or closed-orbit conjugacy.
 
-The preceding [invariant-learning pilot](../../return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
+The preceding [invariant-learning pilot](../notes/returns/return-learning.md#invariant-pilot-complete-cycles-reject-the-learned-conserved-score)
 trains on complete erodible cycles with both known colors fixed. Its
 learned score still varies substantially within held-out cycles, and
 the extracted rule has exact counterexamples. No new conserved quantity
@@ -2988,7 +2988,7 @@ four-cell bit and a 24x24 joint spectral encoding. Their root level set is
 exactly the previously known three-coordinate tower restriction; it is
 not a new reduction. At widths 7--11 the entire tested cubic feature class
 contains only functions of these two bits. The
-[return-map cubic audit](../../return-cubic-invariants.md) now tests the
+[return-map cubic audit](../notes/returns/return-cubic-invariants.md) now tests the
 already-reduced F_(31,435) map directly. At residual widths 10 and 11 the
 entire tested class contains only constants; at widths 8 and 9 its extra
 functions merely identify two isolated fixed points. No new useful root
@@ -2999,7 +2999,7 @@ established the modular additive case using integer left inverses. Length
 4 has a genuine involution exception in both the abelian and group settings.
 None of these results is a general counting lower bound.
 
-The preceding [total-clock obstruction](../../return-clock-lattice.md) excludes
+The preceding [total-clock obstruction](../notes/returns/return-clock-lattice.md) excludes
 every straight-line A/P/E program with its natural signed clock for the
 five- and seventeen-zero all-input return maps. It allows inverses,
 arbitrary powers, shared composition circuits, and arbitrary coordinate
@@ -3097,7 +3097,7 @@ contain the original smaller counting problem. The next requirement is
 controlled program construction and midpoint access through the tower
 interior; short syntax alone does not establish an asymptotic speedup.
 
-The preceding [exact program search](../../return-program-search.md) rules out a
+The preceding [exact program search](../notes/returns/return-program-search.md) rules out a
 larger arithmetic normal form on the canonical orbit: at width 30, one
 forward or inverse exchange and three arbitrary integer sweep-power
 blocks cannot reach the next reduced return, in any order. A four-block
@@ -3107,7 +3107,7 @@ parameter choices in one four-block topology on 39 exact canonical
 transitions. The remaining target is a recursive program constructor with
 an independent physical clock, not a list of fitted endpoint shortcuts.
 
-The preceding [learning experiments](../../return-learning.md) test whether suffix
+The preceding [learning experiments](../notes/returns/return-learning.md) test whether suffix
 features reveal a simpler return rule after removing the known 16-cell
 template. Exact-duration models barely beat a single-step baseline on
 held-out widths. A binary return-event model reaches 57.52% accuracy on
@@ -3115,7 +3115,7 @@ fresh widths 73--80, against a 50.72% majority baseline; relative positions
 and ordered motif counts perform worse. All labels come from exact
 physical simulation, with unfinished returns excluded. No closed learned
 state description or counting algorithm follows. The
-[ordered-sequence follow-up](../../return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
+[ordered-sequence follow-up](../notes/returns/return-learning.md#sequence-pilot-ordered-inputs-did-not-yield-a-usable-mechanism)
 reaches 55.67% on 7,851 new observed excursions at widths 81--88, versus
 55.78% for a matched tree baseline. Exact subtree perturbations reveal no
 reliable explanation of changed return events. This bounded pilot supplies
@@ -3160,7 +3160,7 @@ exponential canonical periods or exclude implicit, history-sensitive
 methods; each local edge is realizable, while most combined histories are
 spurious for the canonical root.
 
-The preceding [controller bound](../../return-controller-bounds.md) allows arbitrary
+The preceding [controller bound](../notes/returns/return-controller-bounds.md) allows arbitrary
 successor permutations with K controller states. If all modes retain the
 same head-plus-constant duration, a prime decrease in consecutive physical
 periods forces K at least the larger period. At removed width 34 this is
@@ -3171,7 +3171,7 @@ and reduced head give durations 935 and 467. The next duration rule must
 use more suffix information for this section. No subexponential constructor
 or exponential canonical period bound follows.
 
-The preceding [canonical period-signature test](../../return-period-signatures.md)
+The preceding [canonical period-signature test](../notes/returns/return-period-signatures.md)
 constrains any uniform reduction to C_m with duration equal to the head
 plus a width-independent constant, even with an arbitrary successor map.
 Two adjacent canonical periods already reject every removed width 17--94

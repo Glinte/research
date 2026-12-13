@@ -5,11 +5,11 @@ from zero. There is a family G(k,s) of permutations on these words
 for 1<=s<=k+1, specified by a single delayed corner test. It gives
 
 * G(1,1) equal to the ordinary sweep A on particle positions.
-* G(k,k) conjugate by a site diagonal to the [position sweep](fuss-sweep.md)
+* G(k,k) conjugate by a site diagonal to the [position sweep](../../../fuss-sweep.md)
   F_k for every k. This preserves the packed root.
-* G(k,2) equal to the inverse of the [pulse step](pulse-extension.md)
+* G(k,2) equal to the inverse of the [pulse step](../../../pulse-extension.md)
   B_k after adding j to each position. This also covers k=1.
-* G(2l,l+1) conjugate to two layers of the [paired binary rule](paired-layers.md)
+* G(2l,l+1) conjugate to two layers of the [paired binary rule](../../../paired-layers.md)
   with the OR control extended to the preceding 2l bits.
 
 In general G(k,s) is conjugate to the **inverse** of G(k,k+2-s)
@@ -20,7 +20,7 @@ pulse step. Different offsets need not have the same period. For
 example m=4, k=4 gives packed periods 89, 36, 12, 36, 89 in order
 of increasing s.
 
-This is a spacetime identity. The [constructor](pulse_lift.py)
+This is a spacetime identity. The [constructor](../../../pulse_lift.py)
 evaluates every requested intermediate tick, so there is no
 subexponential canonical count from it alone.
 
@@ -141,7 +141,7 @@ Reflecting this history as in section 2 gives the G(k,2) path
     N(i,j,t) = U(i,j,m-1-t-j).
 
 At time t the corresponding strict positions are therefore exactly
-the [pulse coordinates](fuss-sweep.md#4-changing-the-times-sampled)
+the [pulse coordinates](../../../fuss-sweep.md#4-changing-the-times-sampled)
 of the F_k row at m-1-t. The pulse direction is reversed. This
 proves the identification with B_k inverse for all k.
 

@@ -95,7 +95,7 @@ The required size is max(b,Q-r*d,r*(d+1)-Q). The last two terms are one
 decreasing and one increasing affine function. Inspecting the two nearest
 feasible integers to 2Q/(2d+1) therefore finds the minimum for this b.
 
-The [implementation](return_controller.py) searches b up to a stated cap.
+The [implementation](../../../return_controller.py) searches b up to a stated cap.
 If it finds a solution of size K within that cap, every better solution
 also has b<=K, so the minimum is exact. Otherwise it reports only that
 no model exists within the cap. The reported cycle counts provide a
@@ -172,7 +172,7 @@ Eight tests compare the optimizer to exhaustive cycle-count choices for
 check 9,900 mode-dependent fits, and independently replay the canonical
 two-section counterexample.
 
-The [audit](return_controller_audit.py) records exact relaxed minima for
+The [audit](../../../return_controller_audit.py) records exact relaxed minima for
 all 38 removed widths R=1,...,38 using the previously replayed counts
 through physical width 40. It freshly replays widths 18,19,21,22,29,30,35,36
 to check every period and midpoint behind the displayed table. These
@@ -180,7 +180,7 @@ checks cost 282,699 physical sweeps, separately from the 1,875-sweep section
 counterexample. No larger supplied measurements are used in these bounds.
 The optimizer never materializes its potentially large controller; its
 integer-search work and the family/normalization work are recorded in
-[the raw results](results/return-controller-bounds.json).
+[the raw results](../../../results/return-controller-bounds.json).
 
 Run:
 
