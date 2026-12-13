@@ -55,6 +55,36 @@ def recover_even(word, last):
     return tuple(reversed(out))
 
 
+def pair_grammar(rules):
+    """Four topologically ordered variants per occupancy rule.
+
+    A leaf is a one-element tuple. An internal rule holds two child IDs.
+    Variant 4*i + 2*c + b takes incoming bit c and prescribed last bit b.
+    """
+    first, last, before, out = [], [], [], []
+    for rule in rules:
+        if len(rule) == 1:
+            y, = rule
+            first.append(y)
+            last.append(y)
+            before.append([0, 1])
+            out.extend([((y, b),) for b in (0, 1)] * 2)
+            continue
+        u, v = rule
+        first.append(first[u])
+        last.append(last[v])
+        y, z = last[u], first[v]
+        bits = []
+        for c in range(2):
+            left = int(z >= 2) if y and (y, z) != (1, 1) else before[u][c]
+            right = int(left or y >= 2)
+            bits.append(before[v][right])
+            for b in range(2):
+                out.append((4*u + 2*c + left, 4*v + 2*right + b))
+        before.append(bits)
+    return out
+
+
 class Lift(unittest.TestCase):
     def test_arbitrary_states(self):
         for n in range(1, 9):
@@ -86,6 +116,36 @@ class Lift(unittest.TestCase):
             self.assertEqual(recover(word, actual[0], actual[-1]), actual)
             bits.add(actual)
         self.assertEqual(bits, {(a, 0, 0, 0, 1, 1, b) for a in range(2) for b in range(2)})
+
+    def test_grammar(self):
+        for n in range(2, 20):
+            rows = forward_lap(n)
+            for i in range(n):
+                ids = {}
+
+                def build(word):
+                    if len(word) == 1:
+                        key = word
+                    else:
+                        m = len(word)//2
+                        key = (build(word[:m]), build(word[m:]))
+                    return ids.setdefault(key, len(ids))
+
+                root = build(tuple(x[i] for x in rows))
+                rules = pair_grammar(ids)
+                self.assertEqual(len(rules), 4*len(ids))
+
+                def expand(node):
+                    rule = rules[node]
+                    if len(rule) == 1:
+                        return rule
+                    u, v = rule
+                    self.assertLess(max(u, v), node)
+                    return expand(u) + expand(v)
+
+                pairs = tuple((x[i], i+1 < n and x[i+1] > 0) for x in rows)
+                target = 4*root + 2*pairs[0][1] + pairs[-1][1]
+                self.assertEqual(expand(target), pairs)
 
 
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")

@@ -113,6 +113,42 @@ the first bit is known except on (1,1), which excludes a right
 support transition from zero to one. This leaves at most three
 choices for any two-letter occupancy factor.
 
+## Converting an occupancy grammar directly
+
+The same decoder turns a binary concatenation grammar of g rules
+for one occupancy word into a grammar with **at most 4g rules**
+for its pair word, given the two endpoint support bits. It works
+on the grammar alone. It never expands the word.
+
+Before reading a letter y, maintain a bit c equal to the preceding
+support OR the test that the preceding occupancy was at least two.
+With next occupancy z, let
+
+    read(c,y,z) = [z >= 2]    if y > 0 and (y,z) != (1,1)
+                = c           otherwise.
+
+For each nonempty rule U keep its first and last occupancy and
+the bit P(U,c) just **before** its last letter for either incoming c.
+Also produce four rules U[c,b] indexed by the incoming bit and the
+prescribed support b on its last letter. The construction permits
+unused variants with arbitrary boundary data.
+
+For a leaf y, P(U,c)=c and U[c,b] emits (y,b). At a concatenation
+U=V T let y be the last letter of V and z the first of T. Compute
+
+    a = read(P(V,c),y,z)
+    h = a OR [y >= 2]
+    P(U,c) = P(T,h)
+    U[c,b] = V[c,a] T[h,b].
+
+The split is the only place where V needs a letter from T. These
+equations therefore implement the decoder by induction. At the root
+use the first observed right support as c and the last as b. For a
+nonfinal first letter the known first support either passes through
+unchanged or agrees with the forced transition. The final letter is
+prescribed even on a singleton word. Empty histories stay empty.
+Each rule takes constant work on grammar indices and site values.
+
 ## Counting all lengths in one scan
 
 The program sorts all suffixes with a unique smallest sentinel by
@@ -146,4 +182,5 @@ Run the [checks](test_local_history_measure.py) with
 They compare all site maxima through width 20 with sets of substrings
 of reversed forward laps. The reconstruction tests use every Catalan
 state through width 8, complete packed histories through width 24
-and the four-way example above.
+and the four-way example above. They also convert grammars with
+shared subwords at every site through width 19.
