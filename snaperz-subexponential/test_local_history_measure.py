@@ -261,8 +261,34 @@ class LocalHistory(unittest.TestCase):
                 self.assertEqual(tuple(map(int, values)), winner)
                 self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
+    def test_rank_visits(self):
+        from test_rank_history import trace
+
+        for n in range(1, 21):
+            length = len(forward_lap(n))
+            for cap, rank in ((0, None), (11, n), (length, None)):
+                steps = min(cap, length)
+                cmd = [self.exe, "--ranks", str(n), str(cap)]
+                if rank:
+                    cmd.append(str(rank))
+                out = subprocess.check_output(cmd, text=True).splitlines()
+                status = "lap" if steps == length else "cap"
+                self.assertEqual(out[:2], [f"{status} {steps}", "rank position d k"])
+                _, records = trace(n, steps)
+                expected = [(i+1, j, *peak(tuple(stack)))
+                            for (i, j), stack in sorted(records.items())
+                            if not rank or rank == i+1]
+                self.assertEqual([tuple(map(int, a.split())) for a in out[2:-1]], expected)
+                winner = max(expected, key=lambda a: Fraction(a[2], a[3]),
+                             default=(rank or 1, 0, 0, 1))
+                label, *values, ratio = out[-1].split()
+                self.assertEqual(label, "ranks")
+                self.assertEqual(tuple(map(int, values)), winner)
+                self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
+
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],
-                     ["2x"], ["2", "2147483647"]):
+                     ["2x"], ["2", "2147483647"], ["--ranks", "2", "1", "0"],
+                     ["--ranks", "2", "1", "3"]):
             status = subprocess.run([self.exe, *args], capture_output=True)
             self.assertNotEqual(status.returncode, 0)

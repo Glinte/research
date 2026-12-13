@@ -1,4 +1,4 @@
-// Literal factor complexity of the nonroot inverse lap. See local-history-measure.md.
+// Literal factor complexity on a packed lap. See local-history-measure.md and rank-history.md.
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <string_view>
 #include <type_traits>
+#include <unordered_map>
 #include <vector>
 
 namespace {
@@ -248,6 +249,78 @@ void measure(int width, int cap, int first, int stop, bool split=false) {
     }
 }
 
+// A rank column initially stores only motions and truncated gaps.
+// The unbounded time field is reconstructed on its visits to each site.
+enum Motion { D, U, F, J };
+
+void rank_at(const std::vector<unsigned char>& column, int rank, Peak& best, int& position) {
+    std::vector<List> stacks(rank);
+    List opened(rank, -1);
+    std::unordered_map<std::uint64_t, int> codes;
+    int j = 0;
+    for (int t = 0; t < int(column.size()); ++t) {
+        int c = column[t], motion = c/9;
+        int symbol = 1+c;
+        if (opened[j] >= 0) {
+            std::uint64_t key = 36ULL*(t-opened[j]) + c;
+            auto result = codes.emplace(key, 1+int(codes.size()));
+            symbol = 36 + result.first->second;
+        }
+        stacks[j].push_back(symbol);
+        opened[j] = motion == U && (c/3)%3 == 2 ? t : -1;
+        j += (motion == D) - (motion == U);
+    }
+    for (int k = 0; k < rank; ++k) {
+        if (stacks[k].empty()) continue;
+        stacks[k].push_back(0);
+        Peak local = peak(stacks[k], rank);
+        std::cout << rank << ' ' << k << ' ' << local.d << ' ' << local.k << '\n';
+        if (best < local) {
+            best = local;
+            position = k;
+        }
+    }
+}
+
+void ranks(int width, int cap, int first, int stop) {
+    constexpr int batch = 8;
+    Peak best{first+1};
+    int position = 0;
+    for (int base = first; base < stop; base += batch) {
+        const int size = std::min(batch, stop-base);
+        std::vector<std::vector<unsigned char>> columns(size);
+        List p(width), next(width), motion(width, F);
+        int length = 0;
+        for (;;) {
+            for (int i = 1; i < width; ++i) {
+                int gap = p[i]-next[i-1];
+                motion[i] = gap > 1 ? F : gap == 1 ? U :
+                            i+1 < width && p[i+1] == p[i] ? J : D;
+                next[i] = p[i] + (motion[i] == D) - (motion[i] == U);
+            }
+            if (!next.back() || length == cap) break;
+            for (int j = 0; j < size; ++j) {
+                int i = base+j, r = 0, after = 0;
+                if (i+1 < width) {
+                    r = std::min(2, p[i+1]-p[i]);
+                    after = std::min(2, next[i+1]-next[i]);
+                }
+                columns[j].push_back(9*motion[i]+3*r+after);
+            }
+            ++length;
+            p.swap(next);
+        }
+        if (base == first) {
+            std::cout << (!next.back() ? "lap " : "cap ") << length
+                      << "\nrank position d k\n";
+        }
+        for (int j = 0; j < size; ++j)
+            rank_at(columns[j], base+j+1, best, position);
+    }
+    std::cout << std::setprecision(12) << "ranks " << best.site << ' ' << position
+              << ' ' << best.d << ' ' << best.k << ' ' << double(best.d)/best.k << '\n';
+}
+
 int parse(std::string_view s) {
     int value;
     auto end = s.data()+s.size();
@@ -262,20 +335,22 @@ int main(int argc, char** argv) {
     try {
         const bool split = argc > 1 && std::string_view(argv[1]) == "--split";
         const bool levels = split || (argc > 1 && std::string_view(argv[1]) == "--levels");
-        if (levels) {
+        const bool particles = argc > 1 && std::string_view(argv[1]) == "--ranks";
+        if (levels || particles) {
             --argc;
             ++argv;
         }
         if (argc < 2 || argc > 4)
-            throw std::invalid_argument("usage: measure [--levels | --split] width [max-nonroot-rows [site]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --ranks] width [max-nonroot-rows [site-or-rank]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int cap = argc >= 3 ? parse(argv[2]) : limit;
-        const int first = argc == 4 ? parse(argv[3]) : 0;
-        if (width < 1 || width > 32768 || first >= width || cap > limit)
-            throw std::invalid_argument("width, site or row cap out of range");
+        const int first = argc == 4 ? parse(argv[3])-int(particles) : 0;
+        if (width < 1 || width > 32768 || first < 0 || first >= width || cap > limit)
+            throw std::invalid_argument("width, site, rank or row cap out of range");
         const int stop = argc == 4 ? first+1 : width;
-        if (levels) measure<true>(width, cap, first, stop, split);
+        if (particles) ranks(width, cap, first, stop);
+        else if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
