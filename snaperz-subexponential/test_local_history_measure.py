@@ -264,27 +264,41 @@ class LocalHistory(unittest.TestCase):
     def test_rank_visits(self):
         from test_rank_history import trace
 
-        for n in range(1, 21):
-            length = len(forward_lap(n))
-            for cap, rank in ((0, None), (11, n), (length, None)):
-                steps = min(cap, length)
-                cmd = [self.exe, "--ranks", str(n), str(cap)]
-                if rank:
-                    cmd.append(str(rank))
-                out = subprocess.check_output(cmd, text=True).splitlines()
-                status = "lap" if steps == length else "cap"
-                self.assertEqual(out[:2], [f"{status} {steps}", "rank position d k"])
-                _, records = trace(n, steps)
-                expected = [(i+1, j, *peak(tuple(stack)))
-                            for (i, j), stack in sorted(records.items())
-                            if not rank or rank == i+1]
-                self.assertEqual([tuple(map(int, a.split())) for a in out[2:-1]], expected)
-                winner = max(expected, key=lambda a: Fraction(a[2], a[3]),
-                             default=(rank or 1, 0, 0, 1))
-                label, *values, ratio = out[-1].split()
-                self.assertEqual(label, "ranks")
-                self.assertEqual(tuple(map(int, values)), winner)
-                self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
+        for mode in ("ranks", "close", "before", "arcs"):
+            for n in range(1, 21):
+                length = len(forward_lap(n))
+                for cap, rank in ((0, None), (11, n), (length, None)):
+                    steps = min(cap, length)
+                    cmd = [self.exe, "--"+mode, str(n), str(cap)]
+                    if rank:
+                        cmd.append(str(rank))
+                    out = subprocess.check_output(cmd, text=True).splitlines()
+                    status = "lap" if steps == length else "cap"
+                    header = "rank position d k"
+                    labels = [mode]
+                    if mode == "arcs":
+                        header = "rank position visit_d visit_k arc_d arc_k"
+                        labels = ["visits", "arcs"]
+                    self.assertEqual(out[:2], [f"{status} {steps}", header])
+                    _, records = trace(n, steps, "both" if mode == "ranks" else mode)
+                    expected = []
+                    for key, stack in sorted(records.items()):
+                        if len(key) != 2 or rank and rank != key[0]+1:
+                            continue
+                        i, j = key
+                        row = (i+1, j, *peak(tuple(stack)))
+                        if mode == "arcs":
+                            row += peak(tuple(records.get((i, j, "arc"), ())))
+                        expected.append(row)
+                    self.assertEqual([tuple(map(int, a.split())) for a in out[2:-len(labels)]], expected)
+                    for pos, name, line in zip((2, 4), labels, out[-len(labels):]):
+                        choices = [(a[0], a[1], a[pos], a[pos+1]) for a in expected if a[pos]]
+                        winner = max(choices, key=lambda a: Fraction(a[2], a[3]),
+                                     default=(rank or 1, 0, 0, 1))
+                        label, *values, ratio = line.split()
+                        self.assertEqual(label, name)
+                        self.assertEqual(tuple(map(int, values)), winner)
+                        self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],

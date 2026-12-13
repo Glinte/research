@@ -10,6 +10,7 @@
 #include <string_view>
 #include <type_traits>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -253,13 +254,43 @@ void measure(int width, int cap, int first, int stop, bool split=false) {
 // The unbounded time field is reconstructed on its visits to each site.
 enum Motion { D, U, F, J };
 
-void rank_at(const std::vector<unsigned char>& column, int rank, Peak& best, int& position) {
+enum class RankMode { both, close, before, arcs };
+
+struct RankPeak {
+    Peak best;
+    int position = 0;
+
+    void add(Peak p, int j) {
+        std::cout << ' ' << p.d << ' ' << p.k;
+        if (best < p) {
+            best = p;
+            position = j;
+        }
+    }
+
+    void print(std::string_view label) const {
+        std::cout << std::setprecision(12) << label << ' ' << best.site << ' ' << position
+                  << ' ' << best.d << ' ' << best.k << ' ' << double(best.d)/best.k << '\n';
+    }
+};
+
+void rank_at(const std::vector<unsigned char>& column, int rank, RankMode mode,
+             RankPeak& visits, RankPeak& arcs) {
     std::vector<List> stacks(rank);
+    // At most one interval opens per tick. Expand only one auxiliary
+    // word at a time even if a single spell spans many positions.
+    std::vector<std::vector<std::pair<int, int>>> intervals(rank);
     List opened(rank, -1);
     std::unordered_map<std::uint64_t, int> codes;
     int j = 0;
     for (int t = 0; t < int(column.size()); ++t) {
-        int c = column[t], motion = c/9;
+        int c = column[t], motion = c/9, gap = (c/3)%3;
+        if (mode == RankMode::arcs) {
+            if (motion == U && gap) intervals[j].emplace_back(t, int(column.size()));
+            if (motion == D && gap == 2) intervals[j+1].back().second = t+1;
+        }
+        if (mode != RankMode::both && !(mode == RankMode::close && motion == D && gap == 2))
+            c -= c%3;
         int symbol = 1+c;
         if (opened[j] >= 0) {
             std::uint64_t key = 36ULL*(t-opened[j]) + c;
@@ -267,25 +298,32 @@ void rank_at(const std::vector<unsigned char>& column, int rank, Peak& best, int
             symbol = 36 + result.first->second;
         }
         stacks[j].push_back(symbol);
-        opened[j] = motion == U && (c/3)%3 == 2 ? t : -1;
+        bool timed = mode != RankMode::arcs && gap >= (mode == RankMode::before ? 1 : 2);
+        opened[j] = motion == U && timed ? t : -1;
         j += (motion == D) - (motion == U);
     }
     for (int k = 0; k < rank; ++k) {
         if (stacks[k].empty()) continue;
         stacks[k].push_back(0);
-        Peak local = peak(stacks[k], rank);
-        std::cout << rank << ' ' << k << ' ' << local.d << ' ' << local.k << '\n';
-        if (best < local) {
-            best = local;
-            position = k;
+        std::cout << rank << ' ' << k;
+        visits.add(peak(stacks[k], rank), k);
+        if (mode == RankMode::arcs) {
+            List text;
+            for (auto [start, end] : intervals[k]) {
+                text.push_back(3 + (column[start]/3)%3);
+                for (int t = start+1; t < end; ++t)
+                    text.push_back(1 + column[t]/9);
+            }
+            text.push_back(0);
+            arcs.add(peak(text, rank), k);
         }
+        std::cout << '\n';
     }
 }
 
-void ranks(int width, int cap, int first, int stop) {
+void ranks(int width, int cap, int first, int stop, RankMode mode) {
     constexpr int batch = 8;
-    Peak best{first+1};
-    int position = 0;
+    RankPeak visits{{first+1}}, arcs{{first+1}};
     for (int base = first; base < stop; base += batch) {
         const int size = std::min(batch, stop-base);
         std::vector<std::vector<unsigned char>> columns(size);
@@ -312,13 +350,15 @@ void ranks(int width, int cap, int first, int stop) {
         }
         if (base == first) {
             std::cout << (!next.back() ? "lap " : "cap ") << length
-                      << "\nrank position d k\n";
+                      << (mode == RankMode::arcs ? "\nrank position visit_d visit_k arc_d arc_k\n"
+                                                 : "\nrank position d k\n");
         }
         for (int j = 0; j < size; ++j)
-            rank_at(columns[j], base+j+1, best, position);
+            rank_at(columns[j], base+j+1, mode, visits, arcs);
     }
-    std::cout << std::setprecision(12) << "ranks " << best.site << ' ' << position
-              << ' ' << best.d << ' ' << best.k << ' ' << double(best.d)/best.k << '\n';
+    visits.print(mode == RankMode::arcs ? "visits" : mode == RankMode::close ? "close" :
+                 mode == RankMode::before ? "before" : "ranks");
+    if (mode == RankMode::arcs) arcs.print("arcs");
 }
 
 int parse(std::string_view s) {
@@ -335,13 +375,16 @@ int main(int argc, char** argv) {
     try {
         const bool split = argc > 1 && std::string_view(argv[1]) == "--split";
         const bool levels = split || (argc > 1 && std::string_view(argv[1]) == "--levels");
-        const bool particles = argc > 1 && std::string_view(argv[1]) == "--ranks";
+        const std::string_view opt = argc > 1 ? argv[1] : "";
+        const RankMode mode = opt == "--arcs" ? RankMode::arcs : opt == "--close" ? RankMode::close :
+                              opt == "--before" ? RankMode::before : RankMode::both;
+        const bool particles = opt == "--ranks" || mode != RankMode::both;
         if (levels || particles) {
             --argc;
             ++argv;
         }
         if (argc < 2 || argc > 4)
-            throw std::invalid_argument("usage: measure [--levels | --split | --ranks] width [max-nonroot-rows [site-or-rank]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --ranks | --close | --before | --arcs] width [max-nonroot-rows [site-or-rank]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int cap = argc >= 3 ? parse(argv[2]) : limit;
@@ -349,7 +392,7 @@ int main(int argc, char** argv) {
         if (width < 1 || width > 32768 || first < 0 || first >= width || cap > limit)
             throw std::invalid_argument("width, site, rank or row cap out of range");
         const int stop = argc == 4 ? first+1 : width;
-        if (particles) ranks(width, cap, first, stop);
+        if (particles) ranks(width, cap, first, stop, mode);
         else if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);
     } catch (const std::exception& e) {

@@ -433,7 +433,8 @@ testing the construction and has substantial overhead.
 
 The [literal measurement](local_history_measure.cpp) accepts a cap
 on the number of recorded sweeps and optionally a single one-based
-rank. It reports only nonempty words. Positions start at zero.
+rank. It reports positions with nonempty ordinary words. Positions
+start at zero. An empty auxiliary word gets 0/1.
 The [comparison tests](test_local_history_measure.py) independently
 enumerate sets of substrings.
 
@@ -441,6 +442,9 @@ enumerate sets of substrings.
     g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/snaperz-words
     /tmp/snaperz-words --ranks 69
     /tmp/snaperz-words --ranks 224 1000000 32
+    /tmp/snaperz-words --close 69
+    /tmp/snaperz-words --before 69
+    /tmp/snaperz-words --arcs 69
 
 The maxima below are over complete nonreturning prefixes, without
 the cap. Compare with [occupancy](local-history-measure.md) and
@@ -458,6 +462,21 @@ the cap. Compare with [occupancy](local-history-measure.md) and
 | 72 | 34 | 25 | 227199/15 |
 | 74 | 34 | 25 | 568299/17 |
 | 78 | 34 | 25 | 875004/17 |
+
+For the variants each entry gives the maximizing (rank, position)
+and d/k. The last two columns are separate maxima in the same run
+of `--arcs`. Take the larger of those two ratios for its bound.
+
+| n | close | before | arcs visits | arcs excursions |
+|---:|---:|---:|---:|---:|
+| 21 | (16,13) 18/1 | (16,13) 18/1 | (10,8) 162/11 | (16,14) 332/17 |
+| 28 | (17,16) 561/26 | (20,17) 277/12 | (17,16) 561/26 | (16,14) 332/17 |
+| 31 | (25,21) 7846/10 | (25,21) 7222/9 | (26,22) 7535/10 | (30,27) 7045/19 |
+| 35 | (26,22) 12312/10 | (26,22) 12457/10 | (26,22) 12857/11 | (30,26) 9534/19 |
+| 40 | (30,24) 997/8 | (30,24) 924/7 | (30,24) 1080/10 | (38,33) 2529/19 |
+| 50 | (32,24) 24169/13 | (30,23) 26576/14 | (30,23) 27238/16 | (40,33) 40394/30 |
+| 69 | (32,24) 43310/14 | (32,24) 43834/14 | (18,16) 223016/79 | (36,28) 39768/26 |
+| 72 | (34,25) 229999/16 | (34,25) 235792/16 | (32,24) 250732/19 | (38,29) 204833/30 |
 
 These are finite examples. A smaller measured ratio leaves the
 asymptotic question unresolved.
