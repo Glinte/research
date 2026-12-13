@@ -64,6 +64,11 @@
 - Code · [`mass_kernel_cover.py`](../../mass_kernel_cover.py)
 - Tests · [`mass_kernel_cover_test.py`](../../mass_kernel_cover_test.py)
 
+## [Forward wall recursion with a debit limit](../../mass-kernel-debit.md)
+
+- Code · [`mass_kernel_debit.py`](../../mass_kernel_debit.py)
+- Tests · [`mass_kernel_debit_test.py`](../../mass_kernel_debit_test.py)
+
 ## [Weighted removals compose, and changing the two powers cannot restart them](../../mass-kernel-family.md)
 
 - Code · [`mass_kernel_family.py`](../../mass_kernel_family.py)

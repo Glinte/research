@@ -7,10 +7,22 @@
 - Code · [`local_history.py`](../../local_history.py), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_local_history.py`](../../test_local_history.py), [`test_local_history_words.py`](../../test_local_history_words.py)
 
+## [Counting with independent clocks at every pile height](../../level-history.md)
+
+- Code · [`level_history.py`](../../level_history.py)
+- Tests · [`test_level_history.py`](../../test_level_history.py)
+
 ## [Exact substring counts on the inverse lap](../../local-history-measure.md)
 
 - Code · [`local_history_measure.cpp`](../../local_history_measure.cpp)
 - Tests · [`test_local_history_measure.py`](../../test_local_history_measure.py)
+
+## [An exponential lap with short individual site histories](../../local-history-products.md)
+
+## [Short site histories with superpolynomially many rank joins](../../local-history-seams.md)
+
+- Code · [`local_history_seams.py`](../../local_history_seams.py)
+- Tests · [`test_local_history_seams.py`](../../test_local_history_seams.py)
 
 ## [Exact counting in polynomial work per distinct contact endpoint](../../rank-merge.md)
 
@@ -133,6 +145,11 @@
 
 - Code · [`carry_return_layers.cpp`](../../carry_return_layers.cpp)
 - Tests · [`carry_return_layers_test.py`](../../carry_return_layers_test.py)
+
+## [A short packed return forces a long final deletion run](../../carry-return-streak.md)
+
+- Code · [`carry_return_streak.py`](../../carry_return_streak.py)
+- Tests · [`carry_return_streak_test.py`](../../carry_return_streak_test.py)
 
 ## [Detecting a missing colex correction from terminal bits](../../carry-return-trace.md)
 
