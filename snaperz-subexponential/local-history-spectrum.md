@@ -229,5 +229,87 @@ every divisor of 438. At the cut after twelve sites the prefix
 surplus has period 73. Starting from the displayed row it is zero
 except at phases 56 through 59, where it is 2, 2, 2, 1 in order.
 The short boundary period allows different periods on its two
-sides. This example leaves the asymptotic separation on erodible
-rows open.
+sides.
+
+## 6. Complete erasure at every width from 3519 onward
+
+For each \(n\ge3519\) there are at least
+\(2^{\lfloor(n-3519)/122\rfloor}\) distinct erodible rows with
+primitive period 438, occupancy at most eight, 16 terminal visits
+and site periods in the following order.
+
+    146 on 11 sites,      73 on n−18 sites,      219 on 7 sites.
+
+Hence even the joint word of any \(n-17\) **consecutive** sites
+has period less than 438. The shortest interval seeing the full
+period has length \(n-16\), exactly long enough to touch both end
+groups. The period is fixed here. Whether an exponential period
+and polynomial site periods can coexist with complete erasure
+remains open.
+
+**Gluing rule.** At a proper cut let h(t) be the surplus of
+the preceding prefix. In a forward sweep the net mass transferred
+to the right is \(f(t)=h(t)-h(t+1)\). A nonconstant periodic h
+determines the support of the first site on the right. After a
+positive transfer it is positive, after a negative transfer it
+is zero, and after a zero transfer it retains its previous
+support. This follows directly at the crossing gate since the
+next gate preserves positivity of its left argument. Thus the
+sign of the preceding nonzero transfer determines the support.
+
+One can splice two periodic histories with identical nonconstant
+h at their cuts. The left fragment determines the pre-gate left
+value a. At \(a=0\) the gate is idle, and at \(a\ge2\) it sends
+one unit regardless of the right value. At \(a=1\) the gate takes
+the whole right pile. If the prescribed transfer is negative then
+that pile must be \(-f(t)\) on either history. If the transfer
+is zero, the support rule forces the right pile to be zero on
+both. Thus all gates in the splice give their prescribed outputs.
+Prefix surpluses on both sides are preserved since h agrees.
+In particular, when every prefix attains zero on the two laps
+the splice is [erodible](periodic-contact-transfer.md#1-the-erasure-core-is-visible-in-the-orbits-minimum-prefix-surpluses).
+
+**Finite data.** Use phase 55 of the width-19 example as the new
+origin. The initial fragments are
+
+    U = 300120211110,       V = 2103010.
+
+Let \(U(t),V(t)\) be the two parts of the lap from UV. The cut
+surplus h(t) is periodic with word \(0,2,2,2,1,0^{68}\). The
+[tables](local_history_spectrum.py) use two insertions, specified
+by their width, temporal shift and initial occupancy digits.
+
+    51  62  205200201001012011210111201400040003100113040012000
+    71  70  20520020100101201121016100022000101140101060020010031100112101211410000
+
+For each pair \((m,d)\), form a lap starting with \(U(0)\),
+the m digits and \(V(d)\). The finite check erodible_tables uses
+438 ordinary sweeps of the three rows of widths 19, 70 and 90.
+It checks closure, every site's primitive period, the cap and
+zero minimum at every prefix. At each t the longer lap starts
+with \(U(t)\) and ends with \(V(t+d)\). Therefore its two cuts
+have surpluses \(h(t)\) and \(h(t+d)\). The intervening m-site
+word \(B_m(t)\) has period 73.
+
+For any sequence of the two insertions start with \(U(t)\).
+With cumulative shift s initially zero, append each \(B_m(t+s)\)
+and add its d to s. End with \(V(t+s)\). The gluing rule proves
+this is an ordinary erodible lap. The site periods are exactly
+those stated since each site is just read at a fixed time shift.
+Their lcm is 438.
+
+To fit width n take the least nonnegative b with
+\(71b\equiv n-19\pmod{51}\), possible since 51 and 71 are
+coprime. Then \(n-19-71b\) is a multiple of 51 at least
+\(3500-71\cdot50=-50\), hence nonnegative. This supplies b
+insertions of width 71 and the remainder in widths 51.
+For the state count first reserve \(\lfloor(n-3519)/122\rfloor\)
+pairs of insertions, each 51 and 71 in either order. Fill the
+remaining width by the preceding rule. Two different choices of
+order have a first differing insertion. At the phase making its
+local time zero, their words differ at its 23rd site by the
+displayed digits. Determinism implies their initial states differ.
+
+The [tests](test_local_history_spectrum.py) also compare direct
+sweeps of mixed insertions with the shifted histories. The
+constructor erodible_width(n) gives one row for any such n.
