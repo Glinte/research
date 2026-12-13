@@ -5,7 +5,7 @@ from itertools import product
 from random import Random
 
 import snaperz
-from rank_history import D, F, FAR, J, RULE, U, Verify, Visit, Walks, Words, sweep
+from rank_history import D, F, FAR, J, RULE, U, RankHistories, Verify, Visit, Walks, Words, sweep
 
 
 def direct(stacks, ticks, j=0):
@@ -180,6 +180,28 @@ class VerifyTests(unittest.TestCase):
             frame = self.verify.prefix(n, offers, huge-skip, False)
             self.assertEqual(frame.positions, path[-1-skip])
         self.assertIsNone(self.verify.prefix(n, offers, huge))
+
+
+class CountTests(unittest.TestCase):
+    def test_discovery(self):
+        table = RankHistories()
+        for n in range(1, 17):
+            expected = snaperz.reference_count(n)
+            self.assertEqual(table.packed(n), expected)
+            t = expected["period"]-1
+            self.assertEqual(table.work.copied+table.work.literals, t)
+            _, truth = trace(n, t)
+            self.assertEqual(table.histories.keys(), truth.keys())
+            for key, entries in truth.items():
+                self.assertTrue(table.words.equal(table.histories[key].data,
+                                                   table.words.build(entries)))
+        self.assertGreater(table.work.longest, 1)
+        self.assertGreater(table.work.conflicts, 0)
+
+    def test_invalid(self):
+        for n in (-1, 0, True, 2.5):
+            with self.assertRaises(ValueError):
+                RankHistories().packed(n)
 
 
 if __name__ == "__main__":
