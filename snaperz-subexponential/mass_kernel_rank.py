@@ -1,6 +1,8 @@
 """Literal comparisons of marked site blocks and rank contact endpoints."""
 
 from bisect import bisect_left
+from collections import Counter
+from math import log1p
 
 from mass_kernel_blocks import blocks
 from peak_gap_code import decode
@@ -67,3 +69,83 @@ def sample_rows(n, table):
         yield prefix(digits)+(1,)
         p = prefix(paths[0].end.digits)
         yield p+(n-sum(p),)
+
+
+def _relative(row, left, right):
+    return tuple(i-row[left] for i in row[left:right])
+
+
+def right_exits(lap, delay):
+    """Map each E(delay) row to a longest witness (left, right, start, end).
+
+    The rank slice is half-open. The isolated history includes both endpoint
+    phases. Its final phase is immediately before the right cut closes.
+    """
+    if delay < 1:
+        raise ValueError("the required free duration must be positive")
+    latest = [0]*lap.n
+    found = {}
+    for end, mask in enumerate(lap.masks):
+        hits = mask
+        while hits:
+            bit = hits & -hits
+            hits -= bit
+            right = bit.bit_length()-1
+            start = latest[right]
+            if end-start < delay:
+                continue
+            left = right-1
+            while latest[left] > start:
+                left -= 1
+            if left+1 == right:
+                continue
+            key = _relative(lap.rows[end], left, right)
+            if key not in found or found[key][3]-found[key][2] < end-start:
+                found[key] = (left, right, start, end)
+        while mask:
+            bit = mask & -mask
+            mask -= bit
+            latest[bit.bit_length()-1] = end+1
+    return found
+
+
+def left_chains(lap, margin):
+    """Counts d_c by range and maximal free interval, skipping empty chains."""
+    if margin < 1:
+        raise ValueError("the left margin must be positive")
+    for right in range(margin+1, lap.n+1):
+        for left in range(right-margin):
+            exterior = (1 << left) | (1 << right)
+            band = (1 << right)-(1 << (left+margin))
+            seen = set()
+            counts = Counter()
+            missing = band
+            start = origin = 0
+            for t, mask in enumerate(lap.masks, 1):
+                if mask & exterior:
+                    if seen:
+                        yield left, right, start, t-1, counts
+                        counts = Counter()
+                        seen.clear()
+                    missing = band
+                    start = origin = t
+                elif missing & ~mask:
+                    missing &= ~mask
+                else:
+                    row = _relative(lap.rows[origin], left, right)
+                    if row not in seen:
+                        seen.add(row)
+                        counts[missing.bit_length()-1-left] += 1
+                    missing = band
+                    origin = t
+            if seen:
+                yield left, right, start, len(lap.masks), counts
+
+
+def chain_maxima(lap, margin):
+    """Return max sum d_c and theta, allowing different maximizing intervals."""
+    size, theta = 0, 0.0
+    for *_, counts in left_chains(lap, margin):
+        size = max(size, sum(counts.values()))
+        theta = max(theta, max(log1p(d)/c for c, d in counts.items()))
+    return size, theta

@@ -2,12 +2,125 @@ from collections import Counter
 from unittest import TestCase
 
 from mass_kernel_debit import DebitWall
-from mass_kernel_rank import charges, sample_rows
+from mass_kernel_rank import charges, left_chains, right_exits, sample_rows
 from rank_cover import step
+from rank_release_images import Lap
 from test_rank_merge import endpoints, normalize
 
 
+def witnesses(lap):
+    """One start per physical range and first cover endpoint."""
+    n = lap.n
+    latest = [0]*(n+1)
+    for t, mask in enumerate(lap.masks, 1):
+        prior = latest.copy()
+        for i in range(1, n):
+            if mask & (1 << i):
+                latest[i] = t
+        for l in range(n-1):
+            old = new = t
+            for h in range(l+2, n+1):
+                old = min(old, prior[h-1])
+                new = min(new, latest[h-1])
+                start = max(latest[l], latest[h], old)
+                if start < new:
+                    yield l, h, start, t
+
+
+def literal_chains(lap, b):
+    result = {}
+    for l in range(lap.n):
+        for h in range(l+b+1, lap.n+1):
+            exterior = (1 << l) | (1 << h)
+            ends = [i for i, mask in enumerate(lap.masks) if mask & exterior]
+            start = 0
+            for end in ends+[len(lap.masks)]:
+                pos = start
+                rows = {}
+                while pos < end:
+                    when, last = max(
+                        (next((i for i in range(pos, end)
+                               if lap.masks[i] & (1 << c)), end), c)
+                        for c in range(l+b, h))
+                    if when == end:
+                        break
+                    rows[normalize(lap.rows[pos][l:h])] = last-l
+                    pos = when+1
+                if rows:
+                    result[l, h, start, end] = Counter(rows.values())
+                start = end+1
+    return result
+
+
 class RankTest(TestCase):
+    def test_left_chains(self):
+        for n in range(2, 17):
+            lap = Lap(n)
+            for b in (1, 2, 4):
+                actual = {tuple(key): value for *key, value in left_chains(lap, b)}
+                self.assertEqual(actual, literal_chains(lap, b))
+
+    def test_right_exits(self):
+        for n in range(2, 20):
+            lap = Lap(n)
+            rows = lap.rows+[lap.rows[0]]
+            cases = list(witnesses(lap))
+            for delay in (1, 4, 32):
+                events = right_exits(lap, delay)
+                literal = {}
+                for right in range(2, n):
+                    start = 0
+                    for end, mask in enumerate(lap.masks):
+                        if not mask & (1 << right):
+                            continue
+                        if end-start >= delay:
+                            left = right-1
+                            while any(m & (1 << left) for m in lap.masks[start:end]):
+                                left -= 1
+                            if left+1 < right:
+                                key = normalize(rows[end][left:right])
+                                literal[key] = max(literal.get(key, 0), end-start)
+                        start = end+1
+                self.assertEqual(literal, {key: v-u for key, (_, _, u, v)
+                                           in events.items()})
+                for l, h, start, t in cases:
+                    mask = 0
+                    for m in lap.masks[start:t]:
+                        mask |= m
+                    a, b, u = l, h, t
+                    while b < n:
+                        if mask & (1 << b):
+                            b += 1
+                            continue
+                        end = next(i for i in range(u, len(lap.masks))
+                                   if lap.masks[i] & (1 << b))
+                        if end-u >= delay:
+                            break
+                        while u <= end:
+                            mask |= lap.masks[u]
+                            u += 1
+                    while mask & (1 << a):
+                        a -= 1
+                    self.assertLessEqual(u-t, n*delay)
+                    if b == n:
+                        right, shift = n, 0
+                    else:
+                        left = b-1
+                        prior = max((i+1 for i in range(start)
+                                     if lap.masks[i] & (1 << b)), default=0)
+                        while any(m & (1 << left) for m in lap.masks[prior:end]):
+                            left -= 1
+                        key = normalize(rows[end][left:b])
+                        self.assertTrue(all(v <= i for i, v in enumerate(key)))
+                        _, right, since, until = events[key]
+                        shift = until-end
+                        self.assertLessEqual(since, start+shift)
+                    offset = right-b
+                    self.assertEqual(normalize(rows[u][a:b]),
+                                     normalize(rows[u+shift][a+offset:right]))
+                    self.assertEqual(normalize(rows[t][l:h]),
+                                     normalize(rows[t+shift][l+offset:h+offset]))
+
     def test_charges(self):
         for n in range(2, 19):
             _, rows = endpoints(n)

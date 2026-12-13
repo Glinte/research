@@ -369,3 +369,72 @@ delta = 6 log(B+1)/B,
 Induction now gives F(w) <= (2 n^2 + 4^(B+1)) exp(lambda w).
 There are at most 1+E(T) histories and at most (1+nT)n^2 choices
 for the inverse steps and factor. This proves the theorem.
+
+### An equivalent condition with no choice of margin
+
+Take the same greedy chains at **B=1** and let D denote the maximum
+number of distinct complete link starts in any one maximal isolated
+interval. Then, for n>=2,
+
+    D <= 1+J,
+    log(1+J) <= log(1+T) + log(1+E(T))
+                + O(sqrt(n log(n(1+D)))).
+
+In particular J is subexponential if and only if D is subexponential
+and E(T) is subexponential for some T=exp(o(n)). This replaces a
+bound on the diversity of repeated covers **pooled across intervals**
+by a bound on each individual chain and one set of right exits.
+No subexponential estimate of these two statistics is proved here.
+
+For the first inequality all starts after the initial one belong to J.
+For the second, a complete link assigned to c has duration at most
+4^c. Indeed the full band guarantees a Catalan input, so the first c
+particles form an isolated Catalan prefix until the joining tick.
+If the link takes more than one tick, their last particle must first
+reach one site before the fixed right head on that tick. A repeated
+input before the hit would prevent the hit forever. The one-tick
+case satisfies the bound as well.
+
+Fix an integer k>=1. In the suffix recursion enumerate every phase
+of each link assigned to c<=k, at most 4^k phases per distinct
+start. Each remaining complete link discards at least k particles.
+The one incomplete segment need only discard a single particle.
+With f(w)=max_{j<=w} F(j), using zero for w<=0, we get
+
+    f(w) <= f(w-1) + n^2(1+D)4^k + D f(w-k).
+
+Summing removals of one particle gives
+
+    f(w) <= n^3(1+D)4^k + nD f(w-k).
+
+Iterate at most ceil(n/k) times and take
+k=ceil(sqrt(n log(n(1+D)))). This gives the claimed logarithmic
+bound after including the histories, shifts and factors as before.
+
+### Measurements
+
+The [literal scan](mass_kernel_rank.py) uses the complete lap. The
+threshold 436 skips free intervals of length at most 435, including
+the long free interval in the [sixteen-site kernel](wall-kernels.md).
+
+    from mass_kernel_rank import Lap, chain_maxima, right_exits
+    lap = Lap(35)
+    print(chain_maxima(lap, 1)[0])
+    print(chain_maxima(lap, 4))
+    print([len(right_exits(lap, t)) for t in (1, 32, 436, 4096)])
+
+| n | D | theta(4) | E(1) | E(32) | E(436) | E(4096) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 45 | 0.576 | 61 | 6 | 2 | 0 |
+| 27 | 49 | 0.486 | 114 | 8 | 2 | 0 |
+| 28 | 91 | 0.439 | 83 | 2 | 0 | 0 |
+| 29 | 55 | 0.708 | 433 | 21 | 2 | 1 |
+| 30 | 45 | 0.439 | 44 | 4 | 1 | 0 |
+| 31 | 295 | 0.708 | 3733 | 261 | 49 | 4 |
+| 34 | 45 | 0.439 | 103 | 11 | 5 | 2 |
+| 35 | 270 | 0.708 | 8254 | 529 | 98 | 9 |
+
+The tests compare the chain statistics against direct first-contact
+times through n=16. Through n=19 they compare retained exits and their
+longest witnesses with explicit intervals, then check the shifted
+suffix and original factor of each first cover endpoint.
