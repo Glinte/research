@@ -210,6 +210,29 @@ class LocalHistory(unittest.TestCase):
         for i in (0, 1, 23, n-1):
             self.compare(n, rows, 100, i)
 
+    def test_level_clocks(self):
+        for n in range(1, 21):
+            rows = forward_lap(n)
+            cmd = [self.exe, "--levels", str(n)]
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[0], f"lap {len(rows)}")
+            self.assertEqual(out[1], "site height d k")
+            expected = []
+            for i in range(n):
+                base = tuple((x[i] > 0, i+1 < n and x[i+1] > 0) for x in rows)
+                expected.append((i, 0, *peak(base)))
+                for b in range(1, max((x[i] for x in rows), default=0)+1):
+                    word = tuple((x[i] > b, i+1 < n and x[i+1] > 0,
+                                  i > 0 and x[i-1] > 0, not rows[t-1][i] if t else i != 0)
+                                 for t, x in enumerate(rows) if x[i] >= b)
+                    expected.append((i, b, *peak(word)))
+            self.assertEqual([tuple(map(int, a.split())) for a in out[2:-1]], expected)
+            winner = max(expected, key=lambda a: Fraction(a[2], a[3]))
+            label, *values, ratio = out[-1].split()
+            self.assertEqual(label, "levels")
+            self.assertEqual(tuple(map(int, values)), winner)
+            self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
+
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],
                      ["2x"], ["2", "2147483647"]):

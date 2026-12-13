@@ -8,6 +8,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string_view>
+#include <type_traits>
 #include <vector>
 
 namespace {
@@ -132,14 +133,41 @@ void inverse(List& x) {
     }
 }
 
+// Compact the column after every height. Each tick is read x+1 times,
+// counting the support pair and the x retained positive levels.
+void levels_at(List& column, int site, Peak& best, int& best_height) {
+    List text;
+    for (int b = 0; !b || !column.empty(); ++b) {
+        text.clear();
+        int kept = 0;
+        for (int c : column) {
+            const int height = c >> 4;
+            const int flags = c & (b ? 14 : 2);
+            text.push_back(1 + flags + (height > b));
+            if (height > b) column[kept++] = c;
+        }
+        column.resize(kept);
+        text.push_back(0);
+        const Peak local = peak(text, site);
+        std::cout << site << ' ' << b << ' ' << local.d << ' ' << local.k << '\n';
+        if (best < local) {
+            best = local;
+            best_height = b;
+        }
+    }
+}
+
 // Process a fixed number of sites per lap to keep peak space linear in
 // the measured horizon, even when width and period are both large.
+template<bool levels>
 void measure(int width, int cap, int first, int stop) {
     constexpr int batch = 8;
+    int best_height = 0;
     std::array<Peak, 3> best{{{first}, {first}, {first}}};
     for (int base = first; base < stop; base += batch) {
         const int size = std::min(batch, stop-base);
-        std::vector<std::vector<std::uint16_t>> columns(size);
+        using Symbol = std::conditional_t<levels, int, std::uint16_t>;
+        std::vector<std::vector<Symbol>> columns(size);
         List x(width);
         x[0] = width;
         inverse(x);
@@ -147,14 +175,27 @@ void measure(int width, int cap, int first, int stop) {
         while (x[0] != width && length < cap) {
             for (int j = 0; j < size; ++j) {
                 const int i = base+j;
-                columns[j].push_back(2*x[i] + (i+1 < width && x[i+1] > 0));
+                const bool right = i+1 < width && x[i+1] > 0;
+                if constexpr (levels) {
+                    const bool left = i && x[i-1];
+                    const bool birth = length ? !(columns[j].back() >> 4) : i != 0;
+                    columns[j].push_back(16*x[i] + 8*birth + 4*left + 2*right);
+                } else {
+                    columns[j].push_back(2*x[i] + right);
+                }
             }
             ++length;
             inverse(x);
         }
         if (base == first) {
             std::cout << (x[0] == width ? "lap " : "cap ") << length << '\n'
-                      << "site pair_d pair_k occupancy_d occupancy_k support_d support_k\n";
+                      << (levels ? "site height d k\n" :
+                          "site pair_d pair_k occupancy_d occupancy_k support_d support_k\n");
+        }
+        if constexpr (levels) {
+            for (int j = 0; j < size; ++j)
+                levels_at(columns[j], base+j, best[0], best_height);
+            continue;
         }
         List text(length+1);
         for (int j = 0; j < size; ++j) {
@@ -173,6 +214,12 @@ void measure(int width, int cap, int first, int stop) {
         }
     }
     std::cout << std::setprecision(12);
+    if constexpr (levels) {
+        const auto& p = best[0];
+        std::cout << "levels " << p.site << ' ' << best_height << ' '
+                  << p.d << ' ' << p.k << ' ' << double(p.d)/p.k << '\n';
+        return;
+    }
     const char* labels[] = {"pair", "occupancy", "support"};
     for (int k = 0; k < 3; ++k) {
         const auto& p = best[k];
@@ -193,15 +240,22 @@ int parse(std::string_view s) {
 
 int main(int argc, char** argv) {
     try {
+        const bool levels = argc > 1 && std::string_view(argv[1]) == "--levels";
+        if (levels) {
+            --argc;
+            ++argv;
+        }
         if (argc < 2 || argc > 4)
-            throw std::invalid_argument("usage: measure width [max-nonroot-rows [site]]");
+            throw std::invalid_argument("usage: measure [--levels] width [max-nonroot-rows [site]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int cap = argc >= 3 ? parse(argv[2]) : limit;
         const int first = argc == 4 ? parse(argv[3]) : 0;
         if (width < 1 || width > 32768 || first >= width || cap > limit)
             throw std::invalid_argument("width, site or row cap out of range");
-        measure(width, cap, first, argc == 4 ? first+1 : width);
+        const int stop = argc == 4 ? first+1 : width;
+        if (levels) measure<true>(width, cap, first, stop);
+        else measure<false>(width, cap, first, stop);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;
