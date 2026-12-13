@@ -47,7 +47,10 @@ bound construction. Each site keeps the support of itself and its
 right neighbor at every tick. At height b it records four bits only
 when it has at least b particles. Separate small grammars for these
 words suffice even without the times of the higher records. The
-ordinary site bound implies this condition.
+ordinary site bound implies this condition. The
+[split variant](level-history.md#splitting-empty-and-occupied-intervals)
+also separates empty ticks from occupied ticks at each site. At
+n=69 this reduces the largest measured ratio from about 7652 to 6436.
 
 The [remainder counter](local-history-residues.md) instead copies
 the two support bits and the pile size modulo q, separately for
@@ -75,8 +78,10 @@ the [precise marker test](mass-kernel-blocks.md).
 Construction takes **poly(n) (1+U)** bit work, including failed
 attempts to reuse a smaller problem. The [outer traversal](mass-kernel-groups.md)
 costs at most a subexponential factor per erasure completion.
-At n=35 the 136 outer moves
-hide 28874 distinct required subrows. Growth of U remains open.
+At n=35 the 136 outer moves hide 28874 distinct required subrows.
+The [comparison theorem](mass-kernel-rank.md) shows that U and
+the particle count J below are within a subexponential factor.
+Their growth remains open.
 
 ## Counting distinct configurations of interacting particles
 

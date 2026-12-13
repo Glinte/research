@@ -94,6 +94,11 @@
 - Code · [`mass_kernel_lift.py`](../../mass_kernel_lift.py)
 - Tests · [`mass_kernel_lift_test.py`](../../mass_kernel_lift_test.py)
 
+## [Comparing rank endpoints with marked site blocks](../../mass-kernel-rank.md)
+
+- Code · [`mass_kernel_rank.py`](../../mass_kernel_rank.py)
+- Tests · [`mass_kernel_rank_test.py`](../../mass_kernel_rank_test.py)
+
 ## [First contact of a long all-one suffix under arbitrary left control](../../mass-kernel-suffix.md)
 
 - Code · [`mass_kernel_suffix.py`](../../mass_kernel_suffix.py)
