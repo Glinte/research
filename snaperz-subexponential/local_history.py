@@ -125,22 +125,24 @@ class Work:
     conflicts: int = 0
 
 
-def discover(n, table, histories, head, terminal, work):
-    """Run one predictor per synchronized stream and count the packed lap."""
-    root = x = (n,) + (0,)*(n-1)
-    while True:
+def extend(initial, table, histories, work, ticks):
+    """Continue for a fixed duration, or stop before a packed return."""
+    x = initial
+    while ticks is None or ticks > 0:
         first = inverse(x)
-        if first == root:
+        if ticks is None and first == initial:
             break
         work.rounds += 1
         trials = {key: h.propose() for key, h in histories.items()}
         if all(trials.values()):
             length = min(c.length for c in trials.values())
+            if ticks is not None:
+                length = min(length, ticks)
             starts = {key: c.start for key, c in trials.items()}
             good = table.agree(starts, length, first)
             if good:
-                # Each accepted block excludes the root. Only a
-                # literal tick can end the lap.
+                if ticks is not None:
+                    ticks -= good
                 x = table.at(starts, good-1)
                 for key, h in histories.items():
                     h.copy(starts[key], good)
@@ -149,13 +151,22 @@ def discover(n, table, histories, head, terminal, work):
                 if good == length:
                     continue
                 first = inverse(x)
-                if first == root:
+                if ticks is None and first == initial:
                     break
             work.conflicts += 1
+        if ticks is not None:
+            ticks -= 1
         table.put(first)
         work.literals += 1
         x = first
+    return x
 
+
+def discover(n, table, histories, head, terminal, work):
+    """Run one predictor per synchronized stream and count the packed lap."""
+    # Accepted copies exclude the packed root. Only a literal tick can
+    # end the lap when extending without a fixed duration.
+    extend((n,) + (0,)*(n-1), table, histories, work, None)
     w = head.words
     period = w.size[head.data]+1
     # The terminal is Boolean. Compute parity by evaluating its grammar.
