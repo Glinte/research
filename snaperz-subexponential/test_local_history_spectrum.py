@@ -6,6 +6,7 @@ from local_history_seams import PRICE, size
 from local_history_spectrum import (build, certificate, clock, for_width, port,
                                     prime_powers, tape)
 from period_spectrum import counter, data
+from snaperz import sweep
 
 
 class ActiveSpectrum(unittest.TestCase):
@@ -75,3 +76,25 @@ class ActiveSpectrum(unittest.TestCase):
                 self.assertEqual(gcd(x, y), 1)
                 self.assertLessEqual(lcm(k*x, k*y), orbit.site_period_bound)
         self.assertEqual(for_width(2**64).min_endpoints.bit_length(), 13321)
+
+    def test_erodible_split(self):
+        x = (2, 0, 6, 1, 0, 0, 1, 2, 0, 0, 0, 0, 1, 1, 2, 0, 1, 1, 1)
+        self.assertEqual(sum(x), len(x))
+        self.assertTrue(all(sum(x[:i]) >= i for i in range(len(x))))
+        y = x
+        for _ in range(84):
+            self.assertTrue(y)
+            y = sweep(y)
+            if y[-1]:
+                y = y[:-1]
+        self.assertFalse(y)
+        orbit = [x]
+        for _ in range(437):
+            orbit.append(sweep(orbit[-1]))
+        self.assertEqual(sweep(orbit[-1]), x)
+        self.assertEqual(len(set(orbit)), 438)
+        divisors = [d for d in range(1, 439) if 438 % d == 0]
+        periods = [next(d for d in divisors if w == w[:d]*(438//d)) for w in zip(*orbit)]
+        self.assertEqual(periods, [146]*11+[73]+[219]*7)
+        self.assertEqual(sum(a[-1] for a in orbit), 16)
+        self.assertEqual([sum(a[:12])-12 for a in orbit], ([0]*56+[2, 2, 2, 1]+[0]*13)*6)

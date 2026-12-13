@@ -208,3 +208,26 @@ schedule, prime powers and exact integer costs.
 
     python3 -m unittest test_local_history_spectrum test_local_history_feedback \
         test_local_history_seams test_period_spectrum test_frontier_six
+
+## 5. A small example with complete erasure
+
+Even when every site is active, a full period need not appear at
+any one site. Consider the width-19 row
+
+    (2,0,6,1,0,0,1,2,0,0,0,0,1,1,2,0,1,1,1).
+
+It erases to empty in 84 steps of the
+[eroding prefix map](eroding-prefix-invariant.md). Its primitive
+ordinary period is 438, and its individual site periods, in order,
+are eleven copies of 146, one 73, and seven copies of 219. The
+terminal site is occupied 16 times. Thus even two consecutive
+sites together always have period strictly less than 438.
+
+The [literal check](test_local_history_spectrum.py) uses ordinary
+sweeps until the first return and tests each site period against
+every divisor of 438. At the cut after twelve sites the prefix
+surplus has period 73. Starting from the displayed row it is zero
+except at phases 56 through 59, where it is 2, 2, 2, 1 in order.
+The short boundary period allows different periods on its two
+sides. This example leaves the asymptotic separation on erodible
+rows open.
