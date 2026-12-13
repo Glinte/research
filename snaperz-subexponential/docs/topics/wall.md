@@ -69,6 +69,11 @@
 - Code · [`mass_kernel_family.py`](../../mass_kernel_family.py)
 - Tests · [`mass_kernel_family_test.py`](../../mass_kernel_family_test.py)
 
+## [Forward wall intervals from arbitrary free rank cuts](../../mass-kernel-forward.md)
+
+- Code · [`mass_kernel_forward.py`](../../mass_kernel_forward.py)
+- Tests · [`mass_kernel_forward_test.py`](../../mass_kernel_forward_test.py)
+
 ## [An elapsed-time lift across arbitrarily many even wall levels](../../mass-kernel-lift.md)
 
 - Code · [`mass_kernel_lift.py`](../../mass_kernel_lift.py)

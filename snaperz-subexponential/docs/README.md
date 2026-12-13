@@ -2,8 +2,18 @@
 
 [Project and quick start](../README.md) · [Problem statement](../review/problem.md) · [Current results](../counting-results.md) · [All topics](topics/README.md)
 
-The [rank merge counter](../rank-merge.md) gives a concrete sufficient
-condition for subexponential work. For every interval in which a particle
+Two complementary approaches bound the work of finding a period from n.
+
+The [local history counter](../local-history.md) needs only a bound on
+individual sites. Count the different length-k substrings of one site's
+occupancy history over a lap, excluding the root. Divide by k and take
+the largest ratio over all sites and lengths, with a minimum of one.
+The cost is polynomial in n and this ratio D, including discovery of
+the histories. The [measurements](../local-history-measure.md) show
+why bounding the head alone leaves important cases out.
+
+The [rank merge counter](../rank-merge.md) gives a sufficient
+condition for small D. For every interval in which a particle
 range stays isolated, find the first tick by which all its internal cuts
 have had a contact, if one exists. Record the positions then, shift the
 first position to zero and count each list once across all ranges.

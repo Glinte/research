@@ -5,10 +5,10 @@ retraction take? We can compute the exact answer. A general algorithm
 taking `exp(o(n))` bit operations remains open.
 
 **Start with [the counting results and remaining bounds](counting-results.md).**
-The [rank merge theorem](rank-merge.md) bounds all construction and search
-work by `poly(n) (1 + J(n))`. The open step for this method is to bound
-the number `J(n)` of distinct contact endpoints across all isolated
-particle ranges.
+The [local history counter](local-history.md) constructs each site's
+occupancy history separately. A subexponential bound on the size of
+these compressed histories would suffice. The [rank merge theorem](rank-merge.md)
+gives another sufficient condition in terms of particle contacts.
 
 [Problem and small examples](review/problem.md) · [Research guide](docs/README.md) · [Notes by topic](docs/topics/README.md)
 

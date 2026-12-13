@@ -7,9 +7,12 @@ does not build the joint support word. Correct certificates are always
 accepted when verification completes; an incorrect fixed certificate is
 accepted with probability at most 2^(-lambda). A resource cap is inconclusive.
 
-The unresolved construction problem includes **all auxiliary grammars**.
-Compressing a known explicit lap is only an implementation audit. Neither
-short certificates nor fast synthesis from n have been proved.
+The [later local history counter](local-history.md) solves a construction
+problem left open here. On a genuine packed lap it builds the individual
+histories from n in time polynomial in n and the size of separate
+occupancy grammars. It uses inverse sweeps to avoid requiring the
+auxiliary grammars of this verifier. A subexponential size bound on the
+occupancy grammars remains open.
 
 The later [flow grammar obstruction](flow-grammar-obstruction.md) makes
 this limitation concrete: short coordinate and pre-gate grammars can

@@ -79,6 +79,8 @@ plateau of ones. Later such runs are initialized by the preceding
 transitions. One further bit covers the final letter. This proves
 the claim, including the left and right boundaries with the fixed
 outside values. Hence the substring ratio on every W_i is at most 4D.
+The [measurement and decoding note](local-history-measure.md)
+improves this to 3D in general and 2D for even packed widths.
 
 ## 2. Checking differently aligned copies
 

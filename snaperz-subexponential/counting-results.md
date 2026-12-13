@@ -16,6 +16,32 @@ since there are fewer than 4^n Catalan rows. **An exp(o(n)) general
 counter remains open.** All costs must include construction of
 subproblems, tables and any intermediate trajectory data.
 
+## Counting distinct substrings at one site
+
+The [local history counter](local-history.md) takes **poly(n,D)**
+bit work from n alone. Write down one site's occupancies between
+the departure from the packed root and the first return, omitting
+both copies of the root. For each k divide the number of different
+length-k substrings by k. D is the maximum of one and all these
+ratios over all sites and lengths.
+
+    from local_history import Local
+    table = Local()
+    print(table.packed(21))
+    print(table.work)
+
+Each site predicts its own continuation by copying a past interval.
+The counter checks the predictions against each other using the inverse
+sweep. It discovers the copies and the first return deterministically.
+Thus **a subexponential size bound for separate concatenation grammars
+of each site's occupancies would settle the problem**. The algorithm
+needs neither the grammars nor the period as input.
+
+This growth bound remains open. In a [complete measurement](local-history-measure.md)
+at n=69 the head's maximum ratio is about 153. At site 26 it exceeds
+9206. The rank bound below implies the site bound, and the converse
+on packed laps is unknown.
+
 ## Counting distinct configurations of interacting particles
 
 The [rank merge counter](rank-merge.md) runs in

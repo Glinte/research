@@ -2,6 +2,16 @@
 
 [All topics](README.md) · [Guide](../README.md) · [Current results](../../counting-results.md)
 
+## [Constructing a lap from the complexity of individual site histories](../../local-history.md)
+
+- Code · [`local_history.py`](../../local_history.py), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_local_history.py`](../../test_local_history.py), [`test_local_history_words.py`](../../test_local_history_words.py)
+
+## [Exact substring counts on the inverse lap](../../local-history-measure.md)
+
+- Code · [`local_history_measure.cpp`](../../local_history_measure.cpp)
+- Tests · [`test_local_history_measure.py`](../../test_local_history_measure.py)
+
 ## [Exact counting in polynomial work per distinct contact endpoint](../../rank-merge.md)
 
 - Code · [`rank_merge.py`](../../rank_merge.py), [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
