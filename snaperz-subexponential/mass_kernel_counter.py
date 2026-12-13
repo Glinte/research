@@ -104,6 +104,9 @@ class LiftedEven(Units):
         pivot = next(self.lifts(m, x), None)
         if pivot is None:
             return None
+        return self._lift(x, pivot)
+
+    def _lift(self, x, pivot):
         k, j = pivot
         arc = self.reduced.through(j, x[k+1:], x[k])
         if not arc.steps:
