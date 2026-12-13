@@ -4,11 +4,11 @@ import unittest
 from itertools import product
 from random import Random
 
-from rank_history import D, F, J, U, Visit, Walks, Words
+import snaperz
+from rank_history import D, F, FAR, J, RULE, U, Verify, Visit, Walks, Words, sweep
 
 
-def direct(stacks, ticks):
-    j = 0
+def direct(stacks, ticks, j=0):
     counts = [0]*len(stacks)
     for _ in range(ticks):
         if counts[j] == len(stacks[j]):
@@ -27,15 +27,15 @@ class WalkTests(unittest.TestCase):
         self.words = Words()
         self.walks = Walks(self.words)
 
-    def check(self, stacks):
+    def check(self, stacks, origin=0):
         offers = [self.words.build(Visit(m, 0, 0) for m in stack) for stack in stacks]
         for t in range(sum(map(len, stacks))+2):
-            answer = direct(stacks, t)
-            self.assertEqual(self.walks.read(offers, t), answer, (stacks, t))
+            answer = direct(stacks, t, origin)
+            self.assertEqual(self.walks.read(offers, t, origin), answer, (stacks, t))
             if answer is None:
                 break
             j, counts = answer
-            self.assertEqual(self.walks.exits(offers, j, counts[j]), counts)
+            self.assertEqual(self.walks.exits(offers, j, counts[j], origin), counts)
 
     def test_short(self):
         for moves in product((U, D, F), repeat=6):
@@ -46,15 +46,15 @@ class WalkTests(unittest.TestCase):
         for _ in range(120):
             n = rng.randrange(2, 9)
             stacks = [[] for _ in range(n)]
-            j = 0
+            j = origin = rng.randrange(n)
             for _ in range(70):
                 m = rng.choice([F, J] + [U]*(j > 0) + [D]*(j < n-1))
                 stacks[j].append(m)
                 if m in (U, D):
                     j += m
-            self.check(stacks)
+            self.check(stacks, origin)
             stacks[rng.randrange(n)].clear()
-            self.check(stacks)
+            self.check(stacks, origin)
 
     def test_large(self):
         w = self.words
@@ -68,6 +68,118 @@ class WalkTests(unittest.TestCase):
         self.assertEqual(self.walks.read(offers, 7*laps),
                          (0, [2*laps, 2*laps, 3*laps]))
         self.assertIsNone(self.walks.read(offers, 7*laps+1))
+
+
+def particles(row):
+    return tuple(j for j, b in enumerate(row) for _ in range(b))
+
+
+def trace(n, steps):
+    """Derive all stored fields directly from consecutive occupancy rows."""
+    row = (n,) + (0,)*(n-1)
+    path = [particles(row)]
+    last, records = {}, {}
+    for t in range(steps):
+        row = snaperz.sweep(row)
+        p, q = path[-1], particles(row)
+        for i, j in enumerate(p):
+            m = q[i]-j
+            if not m and i and q[i-1] == j:
+                m = J
+            r = min(FAR, p[i+1]-j) if i+1 < n else 0
+            after = min(FAR, q[i+1]-q[i]) if i+1 < n else 0
+            stack = records.setdefault((i, j), [])
+            delay = 0
+            if stack and stack[-1].move == U and stack[-1].right == FAR:
+                delay = t-last[i, j]
+            last[i, j] = t
+            stack.append(Visit(m, r, after, delay))
+        path.append(q)
+    return path, records
+
+
+class VerifyTests(unittest.TestCase):
+    def setUp(self):
+        self.w = Words()
+        self.verify = Verify(self.w)
+
+    def test_sweep(self):
+        for n in range(1, 10):
+            for x in snaperz.states(n):
+                p = particles(x)
+                q, visits = sweep(p)
+                self.assertEqual(q, particles(snaperz.sweep(x)))
+                for i in range(n-1):
+                    self.assertEqual(RULE[visits[i, p[i]][:3]], visits[i+1, p[i+1]].move)
+
+    def test_prefix(self):
+        for n in range(2, 17):
+            period = snaperz.reference_count(n)["period"]
+            steps = min(90, period+2)
+            path, records = trace(n, steps)
+            offers = {key: self.w.build(stack) for key, stack in records.items()}
+            for t, target in enumerate(path):
+                frame = self.verify.prefix(n, offers, t)
+                if t >= period:
+                    self.assertIsNone(frame)
+                    frame = self.verify.prefix(n, offers, t, False)
+                self.assertEqual(frame.positions, target)
+                self.assertEqual(sum(frame.counts.values()), n*t)
+
+    def test_corrupted(self):
+        rng = Random(541)
+        changes = 0
+        for n, steps in ((5, 12), (8, 24), (11, 51), (16, 110)):
+            path, records = trace(n, steps)
+            offers = {key: self.w.build(stack) for key, stack in records.items()}
+            self.assertEqual(self.verify.prefix(n, offers, steps).positions, path[-1])
+            # A change in *any* consumed letter must be rejected even
+            # if it alters which stacks the walk would try next.
+            for _ in range(110):
+                key = rng.choice(list(records))
+                stack = records[key]
+                k = rng.randrange(len(stack))
+                a = stack[k]
+                b = Visit(*rng.choice(list(RULE)), a.delay)
+                if b == a:
+                    continue
+                changes += 1
+                bad = self.w.build([*stack[:k], b, *stack[k+1:]])
+                self.assertIsNone(self.verify.prefix(n, {**offers, key: bad}, steps),
+                                  (n, key, k, a, b))
+            for key, x in offers.items():
+                short = self.w.slice(x, 0, self.w.size[x]-1)
+                self.assertIsNone(self.verify.prefix(n, {**offers, key: short}, steps))
+        self.assertGreater(changes, 300)
+
+    def test_times(self):
+        n, steps = 16, 302
+        _, records = trace(n, steps)
+        offers = {key: self.w.build(stack) for key, stack in records.items()}
+        self.assertIsNotNone(self.verify.prefix(n, offers, steps))
+        mutations = 0
+        for key, stack in records.items():
+            for k, a in enumerate(stack):
+                if a.delay:
+                    wrong = a._replace(delay=a.delay+1)
+                    bad = self.w.build([*stack[:k], wrong, *stack[k+1:]])
+                    self.assertIsNone(self.verify.prefix(n, {**offers, key: bad}, steps))
+                    mutations += 1
+                    break
+        self.assertGreater(mutations, 5)
+
+    def test_long_grammar(self):
+        n = 8
+        period = snaperz.reference_count(n)["period"]
+        path, records = trace(n, period)
+        offers = {key: self.w.build(stack) for key, stack in records.items()}
+        for _ in range(72):
+            offers = {k: self.w.join(x, x) for k, x in offers.items()}
+        huge = period << 72
+        for skip in (0, 1, 7):
+            frame = self.verify.prefix(n, offers, huge-skip, False)
+            self.assertEqual(frame.positions, path[-1-skip])
+        self.assertIsNone(self.verify.prefix(n, offers, huge))
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 
 from typing import NamedTuple
 
+from level_history import Check as Projections
 from local_history_words import Words
 
 
@@ -14,6 +15,33 @@ class Visit(NamedTuple):
     right: int
     after: int
     delay: int = 0
+
+
+def sweep(positions):
+    """Forward rank update. Motion U goes one site left, D one right."""
+    row = list(positions)
+    moves = [F]
+    for i in range(1, len(row)):
+        gap = row[i]-row[i-1]
+        if gap >= 2:
+            m = F
+        elif gap == 1:
+            m = U
+        elif i+1 < len(row) and row[i+1] == row[i]:
+            m = J
+        else:
+            m = D
+        moves.append(m)
+        if m in (D, U):
+            row[i] += m
+    visits = {}
+    for i, j in enumerate(positions):
+        r = after = 0
+        if i+1 < len(row):
+            r = min(2, positions[i+1]-j)
+            after = min(2, row[i+1]-row[i])
+        visits[i, j] = Visit(moves[i], r, after)
+    return tuple(row), visits
 
 
 class Walks:
@@ -54,18 +82,20 @@ class Walks:
                 length += self.w.size[a]
         return length+1
 
-    def exits(self, stacks, end, used):
+    def exits(self, stacks, end, used, origin=0):
         """Counts for the prefix ending at end after used departures there."""
         w = self.w
         counts = [0]*len(stacks)
         counts[end] = used
-        # Every last exit points towards end. On the left of end there
-        # is one more rightward crossing than leftward crossing.
+        # Every last exit points towards end. Between origin and end
+        # there is one more crossing towards end than away from it.
         for side in (-1, 1):
             part = w.slice(stacks[end], 0, used)
             j = end+side
             while 0 <= j < len(stacks):
-                need = self.count(part, side) + (side < 0)
+                need = self.count(part, side) + (j >= origin if side < 0 else j <= origin)
+                if not need:
+                    break
                 k = self.select(stacks[j], -side, need)
                 if k is None:
                     return None
@@ -76,13 +106,14 @@ class Walks:
                 return None
         return counts
 
-    def read(self, stacks, ticks):
+    def read(self, stacks, ticks, origin=0):
         """Return the endpoint and counts, or None if the walk stops early."""
-        for end, x in enumerate(stacks):
+        for end in range(max(0, origin-ticks), min(len(stacks), origin+ticks+1)):
+            x = stacks[end]
             low, high = 0, min(ticks, self.w.size[x])
             while low <= high:
                 mid = (low+high)//2
-                counts = self.exits(stacks, end, mid)
+                counts = self.exits(stacks, end, mid, origin)
                 if counts is None or sum(counts) > ticks:
                     high = mid-1
                 elif sum(counts) == ticks:
@@ -90,3 +121,252 @@ class Walks:
                 else:
                     low = mid+1
         return None
+
+
+# The gap to the right, truncated at two, both before and after the
+# sweep. The table gives the motion of the *next* particle.
+RULE = {
+    (U, 0, 0): U, (U, 1, FAR): F, (U, FAR, FAR): F,
+    (D, 1, 0): J, (D, 1, 1): D, (D, FAR, FAR): F, (D, FAR, 0): U,
+    (J, 0, 0): J, (J, 0, 1): D,
+    (F, 0, 0): J, (F, 0, 1): D, (F, 1, 0): U, (F, FAR, FAR): F,
+}
+END = 3
+
+
+def arriving_gap(previous):
+    # A visit after a departure to the left returns by D. A visit
+    # after a departure to the right returns by U. Stays are immediate.
+    return {U: 1, D: 0, F: FAR, J: 0}[previous.move]
+
+
+def invalid(previous, current):
+    m, r, after, delay = current
+    if r not in (0, 1, FAR):
+        return 1
+    if previous.move in (F, J) and previous.after != r:
+        return 1
+    if previous.move == U:
+        # A first visit above zero is treated as an arrival after
+        # an unmarked U. A nested departure must return still far.
+        if r == FAR and previous.right != FAR:
+            return 1
+        if previous.right and r != (FAR if previous.right == FAR else 0):
+            return 1
+    if m == END:
+        return None
+    if previous.move == F and m not in (F, U):
+        return 1
+    nested = previous.move == U and previous.right == FAR
+    if (nested and delay < 2) or (not nested and delay != 0):
+        return 1
+    return None
+
+
+def illegal(c):
+    return 1 if c[:3] not in RULE else None
+
+
+def not_head(c):
+    return 1 if c.move != F else None
+
+
+def not_last(c):
+    return 1 if c.move not in (U, D, F) or c.right or c.after else None
+
+
+def send_up(c):
+    return (c.right, c.after) if c.move == D else None
+
+
+def receive_up(previous, current):
+    if previous.move == U:
+        return (FAR if previous.right else 1, current.right)
+    return None
+
+
+def send_down(c):
+    return c.after if c.move == U else None
+
+
+def receive_down(previous, current):
+    return current.right if previous.move == D else None
+
+
+def nested_time(c):
+    return c.delay or None
+
+
+def tie_out(c):
+    return RULE[c[:3]] if c.right == 0 else None
+
+
+def near_out(c):
+    return RULE[c[:3]] if c.right == 1 else None
+
+
+def tie_in(previous, current):
+    return current.move if arriving_gap(previous) == 0 else None
+
+
+def near_in(previous, current):
+    return current.move if arriving_gap(previous) == 1 else None
+
+
+class Groups(NamedTuple):
+    # A first group may continue a left sibling. Only later completed
+    # groups are emitted. Kind 0 means there has been no separator.
+    before: int
+    kind: int
+    tail: int = 0
+    first: int = 0
+    second: int = 0
+
+
+class Timings:
+    """Sum weights up to separators in a compressed word, in order."""
+
+    def __init__(self, words):
+        self.w = words
+        self.cache = {}
+
+    def group(self, weight, kind, waits):
+        if waits:
+            # A run of F ending at U includes that last step.
+            if kind == 1 and weight:
+                return self.w.letter(weight+1), 0
+        elif kind in (1, 2):
+            # A downward excursion includes its opening U and closing D.
+            duration = self.w.letter(weight+2)
+            return (duration, 0) if kind == 1 else (0, duration)
+        return 0, 0
+
+    def merge(self, a, b, waits):
+        if not a.kind:
+            return b._replace(before=a.before+b.before)
+        if not b.kind:
+            return a._replace(tail=a.tail+b.before)
+        left, right = self.group(a.tail+b.before, b.kind, waits)
+        join = self.w.join
+        return Groups(a.before, a.kind, b.tail,
+                      join(join(a.first, left), b.first),
+                      join(join(a.second, right), b.second))
+
+    def scan(self, x, waits):
+        if not x:
+            return Groups(0, 0)
+        key = x, waits
+        if key in self.cache:
+            return self.cache[key]
+        if self.w.children[x]:
+            a, b = self.w.children[x]
+            result = self.merge(self.scan(a, waits), self.scan(b, waits), waits)
+        else:
+            m, r, after, delay = self.w.value[x]
+            if waits:
+                result = Groups(int(m == F), {F: 0, U: 1}.get(m, 3))
+            else:
+                kind = 0
+                if m == D:
+                    kind = 3 if r != FAR else (1 if after == FAR else 2)
+                result = Groups(delay + (m in (F, J)), kind)
+        self.cache[key] = result
+        return result
+
+    def words(self, x, waits):
+        summary = self.scan(x, waits)
+        a, b = self.group(summary.before, summary.kind, waits)
+        return self.w.join(a, summary.first), self.w.join(b, summary.second)
+
+
+class Prefix(NamedTuple):
+    positions: tuple
+    counts: dict
+
+
+class Verify:
+    """Check a prefix from the packed start. The step returning is excluded."""
+
+    def __init__(self, words):
+        self.w = words
+        self.walks = Walks(words)
+        self.maps = Projections(words)
+        self.timings = Timings(words)
+
+    def prefix(self, n, offers, ticks, exclude_return=True, past=None, positions=None):
+        w = self.w
+        if past is None:
+            past, positions = {}, (0,)*n
+        counts, data, ends = {}, past.copy(), []
+        for i in range(n):
+            stacks = [offers.get((i, j), 0) for j in range(i+1)]
+            path = self.walks.read(stacks, ticks, positions[i])
+            if path is None:
+                return None
+            end, used = path
+            ends.append(end)
+            for j, k in enumerate(used):
+                if k:
+                    counts[i, j] = k
+                    data[i, j] = w.join(past.get((i, j), 0), w.slice(stacks[j], 0, k))
+        if any(x > y for x, y in zip(ends, ends[1:])):
+            return None
+        if ticks and exclude_return and (not ends[-1] or w.size[data[n-1, 0]] != 1):
+            return None
+        if not self.check(data, ends):
+            return None
+        return Prefix(tuple(ends), counts)
+
+    def check(self, data, ends):
+        w, image = self.w, self.maps.image
+        give, take, deferred = {}, {}, set()
+        n = len(ends)
+        for i, j in data.keys() | set(enumerate(ends)):
+            x = data.get((i, j), 0)
+            last = i == n-1
+            if image(x, not_last if last else illegal) or (not i and image(x, not_head)):
+                return False
+            # At the root, rank i starts at zero with both gaps zero.
+            # First arrival at any larger position is a move D.
+            start = Visit(U if j else J, 0, 0)
+            pairs = w.join(w.letter(start), x)
+            full = pairs
+            if j == ends[i]:
+                final = 0 if last else min(2, ends[i+1]-j)
+                full = w.join(full, w.letter(Visit(END, final, 0)))
+            if image(full, invalid, True):
+                return False
+
+            if i:
+                take[i-1, j, "tie"] = image(pairs, tie_in, True)
+                take[i-1, j-1, "near"] = image(pairs, near_in, True)
+                take[i-1, j-2, "wait"] = self.timings.words(x, True)[0]
+            if last:
+                continue
+            give[i, j, "tie"] = image(x, tie_out)
+            give[i, j, "near"] = image(x, near_out)
+            give[i, j, "up"] = image(x, send_up)
+            take[i, j-1, "up"] = image(full, receive_up, True)
+            give[i, j, "down"] = image(x, send_down)
+            take[i, j+1, "down"] = image(full, receive_down, True)
+
+            inner, outer = self.timings.words(x, False)
+            give[i, j, "wait"] = outer
+            give[i, j, "duration"] = inner
+            take[i, j-1, "duration"] = image(x, nested_time)
+            if x and j == ends[i]:
+                prior = w.at(x, w.size[x]-1)
+                if prior.move == U and prior.right == FAR:
+                    # The final arrival does not yet have a departure
+                    # on which to store its completed nested duration.
+                    deferred.add((i, j-1, "duration"))
+
+        for key in give.keys() | take.keys():
+            a, b = give.get(key, 0), take.get(key, 0)
+            if key in deferred:
+                if not a:
+                    return False
+                a = w.slice(a, 0, w.size[a]-1)
+            if not w.equal(a, b):
+                return False
+        return True
