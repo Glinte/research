@@ -17,10 +17,13 @@ through
 
 sees the entire packed period. Indeed C_k=O(4^k/k^(3/2)), so the
 last inequality gives k >= log_4 n+(3/2) log_4 log_4 n−O(1).
-The middle one gives r >= 2 sqrt(k).
+The middle one gives r >= 2 sqrt(k). A sharper
+[first-hit bound](giant-activation.md) for the same silent
+interval improves the coefficient 2 to sqrt(24/5).
 
 **Finite refinement.** For all widths the full period is forced
-at every site i<=28. It is also forced at every site when n<=52.
+at the first 29 sites (i<=28). It is also forced at every site
+when n<=52.
 
 The proof uses an interval during which two erasing prefixes have
 equal length under reflection. On either side only a short list
