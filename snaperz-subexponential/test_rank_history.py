@@ -2,10 +2,11 @@
 
 import unittest
 from itertools import product
+from math import lcm
 from random import Random
 
 import snaperz
-from rank_history import D, F, FAR, J, RULE, U, RankHistories, Verify, Visit, Walks, Words, sweep
+from rank_history import D, F, FAR, J, RULE, U, RankHistories, Verify, Visit, Walks, Words, moduli, sweep
 
 
 def direct(stacks, ticks, j=0):
@@ -181,6 +182,34 @@ class VerifyTests(unittest.TestCase):
             self.assertEqual(frame.positions, path[-1-skip])
         self.assertIsNone(self.verify.prefix(n, offers, huge))
 
+    def test_short_residue_clocks(self):
+        n, steps = 16, 286
+        path, records = trace(n, steps)
+        checker = Verify(self.w, (5, 7, 11))
+        offers = {}
+        sample = None
+        for key, stack in records.items():
+            for c in stack:
+                for k, x in checker.encode({key: c}).items():
+                    a = offers.get(k, 0)
+                    if len(k) == 3 and c.delay >= 11:
+                        sample = k, self.w.size[a], x
+                    offers[k] = self.w.join(a, self.w.letter(x))
+        self.assertIsNotNone(sample)
+        for t in (1, 12, 49, 85, 180, steps-2, steps-1, steps):
+            frame = checker.prefix(n, offers, t)
+            self.assertEqual(frame.positions, path[t])
+        key, index, visit = sample
+        changed = visit._replace(delay=11+(visit.delay+1) % 11)
+        x = offers[key]
+        w = self.w
+        bad = w.join(w.join(w.slice(x, 0, index), w.letter(changed)),
+                     w.slice(x, index+1, w.size[x]))
+        for wrong in (bad, w.slice(x, 0, w.size[x]-1)):
+            self.assertIsNone(checker.prefix(n, {**offers, key: wrong}, steps))
+        # A span too short to identify a duration uniquely is rejected.
+        self.assertIsNone(Verify(w, (5, 7)).prefix(n, offers, steps))
+
 
 class CountTests(unittest.TestCase):
     def test_discovery(self):
@@ -202,6 +231,17 @@ class CountTests(unittest.TestCase):
         for n in (-1, 0, True, 2.5):
             with self.assertRaises(ValueError):
                 RankHistories().packed(n)
+
+    def test_modular(self):
+        for n in range(1, 90):
+            divisors = moduli(n)
+            self.assertLessEqual(max(divisors), 4*n)
+            self.assertEqual(lcm(*divisors), lcm(*range(1, 4*n+1)))
+            self.assertGreater(lcm(*divisors), 2*4**n)
+        table = RankHistories()
+        for n in (1, 3, 10, 11, 14):
+            self.assertEqual(table.packed(n, modular=True), snaperz.reference_count(n))
+        self.assertGreater(table.work.copied, 0)
 
 
 if __name__ == "__main__":

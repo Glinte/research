@@ -1,5 +1,6 @@
 """Verify particle walks from independently timed visits to each position."""
 
+from math import lcm
 from typing import NamedTuple
 
 from level_history import Check as Projections
@@ -198,6 +199,31 @@ def nested_time(c):
     return c.delay or None
 
 
+def moduli(n):
+    """The maximal powers of each prime through 4n."""
+    powers = []
+    for p in range(2, 4*n+1):
+        if all(p % a for a in range(2, p)):
+            q = p
+            while q*p <= 4*n:
+                q *= p
+            powers.append(q)
+    return tuple(powers)
+
+
+def remainder(q):
+    # Keep zero for an absent field. The positive codes use [q,2q).
+    return lambda t: q + t % q
+
+
+def presence(c):
+    return c._replace(delay=2 if c.delay else 0)
+
+
+def far(c):
+    return c if c.right == FAR else None
+
+
 def tie_out(c):
     return RULE[c[:3]] if c.right == 0 else None
 
@@ -288,16 +314,31 @@ class Prefix(NamedTuple):
 class Verify:
     """Check a prefix from the packed start. The step returning is excluded."""
 
-    def __init__(self, words):
+    def __init__(self, words, divisors=()):
         self.w = words
         self.walks = Walks(words)
         self.maps = Projections(words)
         self.timings = Timings(words)
+        self.residues = {q: remainder(q) for q in divisors}
+        self.span = lcm(*divisors) if divisors else None
+
+    def encode(self, records):
+        if not self.residues:
+            return records
+        out = {}
+        for (i, j), c in records.items():
+            out[i, j] = presence(c)
+            if c.right == FAR:
+                for q, residue in self.residues.items():
+                    out[i, j, q] = c._replace(delay=residue(c.delay)) if c.delay else c
+        return out
 
     def prefix(self, n, offers, ticks, exclude_return=True, past=None, positions=None):
         w = self.w
         if past is None:
             past, positions = {}, (0,)*n
+        if self.span and w.size[past.get((0, 0), 0)] + ticks >= self.span:
+            return None
         counts, data, ends = {}, past.copy(), []
         for i in range(n):
             stacks = [offers.get((i, j), 0) for j in range(i+1)]
@@ -309,7 +350,23 @@ class Verify:
             for j, k in enumerate(used):
                 if k:
                     counts[i, j] = k
-                    data[i, j] = w.join(past.get((i, j), 0), w.slice(stacks[j], 0, k))
+                    part = w.slice(stacks[j], 0, k)
+                    data[i, j] = w.join(past.get((i, j), 0), part)
+                    if self.residues:
+                        marked = self.maps.image(part, far)
+                        length = w.size[marked]
+                        if not length:
+                            continue
+                        for q in self.residues:
+                            key = i, j, q
+                            text = offers.get(key, 0)
+                            if w.size[text] < length:
+                                return None
+                            y = w.slice(text, 0, length)
+                            if not w.equal(self.maps.image(y, presence), marked):
+                                return None
+                            counts[key] = length
+                            data[key] = w.join(past.get(key, 0), y)
         if any(x > y for x, y in zip(ends, ends[1:])):
             return None
         if ticks and exclude_return and (not ends[-1] or w.size[data[n-1, 0]] != 1):
@@ -322,7 +379,8 @@ class Verify:
         w, image = self.w, self.maps.image
         give, take, deferred = {}, {}, set()
         n = len(ends)
-        for i, j in data.keys() | set(enumerate(ends)):
+        base = {key for key in data if len(key) == 2}
+        for i, j in base | set(enumerate(ends)):
             x = data.get((i, j), 0)
             last = i == n-1
             if image(x, not_last if last else illegal) or (not i and image(x, not_head)):
@@ -341,7 +399,9 @@ class Verify:
             if i:
                 take[i-1, j, "tie"] = image(pairs, tie_in, True)
                 take[i-1, j-1, "near"] = image(pairs, near_in, True)
-                take[i-1, j-2, "wait"] = self.timings.words(x, True)[0]
+                wait = self.timings.words(x, True)[0]
+                for q in self.residues or (0,):
+                    take[i-1, j-2, "wait", q] = image(wait, self.residues[q]) if q else wait
             if last:
                 continue
             give[i, j, "tie"] = image(x, tie_out)
@@ -351,16 +411,22 @@ class Verify:
             give[i, j, "down"] = image(x, send_down)
             take[i, j+1, "down"] = image(full, receive_down, True)
 
-            inner, outer = self.timings.words(x, False)
-            give[i, j, "wait"] = outer
-            give[i, j, "duration"] = inner
-            take[i, j-1, "duration"] = image(x, nested_time)
+            for q in self.residues or (0,):
+                timing = data.get((i, j, q), 0) if q else x
+                inner, outer = self.timings.words(timing, False)
+                if q:
+                    inner = image(inner, self.residues[q])
+                    outer = image(outer, self.residues[q])
+                give[i, j, "wait", q] = outer
+                give[i, j, "duration", q] = inner
+                take[i, j-1, "duration", q] = image(timing, nested_time)
             if x and j == ends[i]:
                 prior = w.at(x, w.size[x]-1)
                 if prior.move == U and prior.right == FAR:
                     # The final arrival does not yet have a departure
                     # on which to store its completed nested duration.
-                    deferred.add((i, j-1, "duration"))
+                    for q in self.residues or (0,):
+                        deferred.add((i, j-1, "duration", q))
 
         for key in give.keys() | take.keys():
             a, b = give.get(key, 0), take.get(key, 0)
@@ -398,7 +464,7 @@ class RankHistories:
                 before = self.verify.walks.exits(stacks, j, w.size[x]-1)
                 delay = sum(w.size[y] for y in stacks) - sum(before)
                 records[key] = visit._replace(delay=delay)
-        return after, records
+        return after, self.verify.encode(records)
 
     def propose(self, row, after, first):
         w, histories = self.words, self.histories
@@ -411,8 +477,9 @@ class RankHistories:
         offers = {key: w.slice(past[key], c.start, c.start+c.length)
                   for key, c in trials.items()}
         capacity = [0]*n
-        for (i, _), c in trials.items():
-            capacity[i] += c.length
+        for key, c in trials.items():
+            if len(key) == 2:
+                capacity[key[0]] += c.length
         low, high = 1, min(capacity)
         frame = Prefix(after, dict.fromkeys(first, 1))
         while low < high:
@@ -431,11 +498,11 @@ class RankHistories:
         self.work.longest = max(self.work.longest, low)
         return frame.positions, exhausted
 
-    def packed(self, n):
+    def packed(self, n, modular=False):
         if type(n) is not int or n < 1:
             raise ValueError("positive width required")
         self.words = Words()
-        self.verify = Verify(self.words)
+        self.verify = Verify(self.words, moduli(n) if modular else ())
         self.histories = {}
         self.work = Work()
         row = (0,)*n

@@ -226,6 +226,58 @@ right particle at the split uses F throughout. Its left neighbor's
 motion is the isolated motion. Time restrictions just take slices.
 The converse on packed laps is open.
 
+## Separate remainders only during a wait
+
+The only potentially large letter field is the elapsed time. The
+option `RankHistories().packed(n, modular=True)` allows small
+grammars that never store it exactly. Form the following words
+at each rank and position.
+
+* Keep the ordinary visits with just a presence bit for the elapsed
+  time field.
+* For each prime up to 4n let q be its largest power at most 4n.
+  At visits with a far starting gap only, keep a separate copy of
+  the preceding record with the elapsed time modulo q when present.
+  Each q can use unrelated occurrences from the past.
+
+The same polynomial bound holds with Z calculated over these new
+words. The exact-time condition implies this one by filtering
+grammar rules. The two conditions need not give the same finite
+maxima.
+
+To see why the shorter words suffice, consider consecutive D's in
+one position word. Between them the particle arrives back from
+above by U, stays or makes excursions below, and finally leaves
+by the second D. This entire group from the arrival through the
+second D either starts every step far or starts none of them far.
+In fact, stays cannot cross the boundary. An excursion from this
+position that starts at gap zero or one ends there with gap at
+most one, and one that starts far returns far. The first visits
+before the first D start near or tied. Thus dropping all non-far
+visits preserves the full groups needed for both kinds of duration
+sum. In particular every positive elapsed field is retained.
+
+Read the ordinary visits, filter them to the far ones and require
+agreement with every remainder word after removing its numerical
+values. Run the same duration checks independently modulo each q.
+Induction from position zero gives the true residue for every
+completed excursion, including those nested inside an unfinished
+wait. At a final arrival without departure the omitted field is
+unused in every check. For a completed wait we now know that its
+two durations agree modulo the least common multiple of 1 through
+4n. Both durations are bounded by the horizon.
+
+This common multiple exceeds twice 4^n. Indeed it is divisible
+by the central binomial coefficient at 4n, since each prime power
+contributes at most one to that prime's exponent in the factorial
+quotient. The coefficient is at least 16^n/(4n+1), enough for
+n>=2, and the common multiple for n=1 is 12. The proposed horizon
+is at most twice the elapsed length since every offer copies a
+nonoverlapping past word. Hence the two durations are equal as
+integers. The same induction through waits applies. Construction
+uses only polynomially many additional clocks, each with O(n)
+possible letters, and all its predicted lengths are checked.
+
 ## Checks and measurements
 
     from rank_history import RankHistories
