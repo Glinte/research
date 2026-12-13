@@ -38,7 +38,7 @@
 
 - Code · [`interval_order.py`](../../interval_order.py)
 - Tests · [`test_interval_order.py`](../../test_interval_order.py)
-- Data · [`round40-interval-pieces.csv`](../../round40-interval-pieces.csv)
+- Data · [`round40-interval-pieces.csv`](../../results/round40-interval-pieces.csv)
 
 ## [Round 41: abelian event-count applicability audit](../../round41.md)
 

@@ -205,7 +205,7 @@ different generators with the correct root component.
 
 ## 7. Verification and reproducibility
 
-`round40-interval-pieces.csv` records exhaustive full-domain permutation
+[The interval table](results/round40-interval-pieces.csv) records exhaustive full-domain permutation
 screens through n=11. They do not traverse the canonical orbit to define
 the order or establish the lower bounds.
 
