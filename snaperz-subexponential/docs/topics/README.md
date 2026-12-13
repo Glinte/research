@@ -20,7 +20,7 @@ Run commands from the [project directory](../../README.md).
 | [Frontiers and controlled dynamics](frontier.md) | 38 | [An exponential ordinary period from a ternary counter](../../frontier-counter.md) |
 | [Dividers, transport and queues](dividers.md) | 33 | [A four-digit period lift on one parity of time](../../divider-growth.md) |
 | [Cycle families, spectra and intervals](cycles.md) | 30 | [Exponentially many distinct periods at the same width](../../period-spectrum.md) |
-| [Bulk motion, rings and waves](bulk.md) | 30 | [Zero entropy below density one, and mixing transport above it](../../bulk-entropy.md) |
+| [Bulk motion, rings and waves](bulk.md) | 31 | [Zero entropy below density one, and mixing transport above it](../../bulk-entropy.md) |
 | [Contact traces and spatial profiles](contacts.md) | 25 | [Balanced-prefix contact lattices](../../contact-lattice.md) |
 | [Membership tests, invariants and filters](invariants.md) | 29 | [Canonical membership can support counting without phase coordinates](../../canonical-membership-counting.md) |
 | [Algebraic and spectral approaches](algebra.md) | 25 | [Spectral matrix encodings: one obstruction and a positive control](../../spectral-matrix-embeddings.md) |

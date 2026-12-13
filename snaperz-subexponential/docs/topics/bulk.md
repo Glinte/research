@@ -119,6 +119,11 @@
 - Audit · [`height_four_wave_audit.py`](../../height_four_wave_audit.py)
 - Data · [`height-four-wave-cycle.json`](../../results/height-four-wave-cycle.json)
 
+## [Odd height columns are cyclic two-step particle sweeps](../../height-particles.md)
+
+- Code · [`height_particles.py`](../../height_particles.py)
+- Tests · [`test_height_particles.py`](../../test_height_particles.py)
+
 ## [A triangular local map for insertion of a singleton](../../height-queue.md)
 
 - Code · [`height_queue.py`](../../height_queue.py)
