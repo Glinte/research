@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from functools import lru_cache
+from math import comb
 
 from rank_release_images import Lap, depths, links
 
@@ -36,6 +38,27 @@ def count(best, r):
 
 
 class ChainBounds(unittest.TestCase):
+    def test_extraction_budget(self):
+        for n in (10, 25, 100):
+            for b in range(1, n//2 + 1):
+                for q in (3, 5, 33):
+                    @lru_cache(None)
+                    def budget(e, f):
+                        left = sum(budget(max(0, e-j), f) for j in range(b, e+b))
+                        right = sum(budget(e, max(0, f-j)) for j in range(b, f+b))
+                        return q * (2*n + left + right)
+
+                    for B in range(b, n//2 + 1):
+                        exact = budget(B-b, B-b)
+                        lists = [comb(B-1-(b-1)*u, u) for u in range((B-1)//b + 1)]
+                        paths = sum(left * right * comb(u+v, u) * q**(u+v)
+                                    for u, left in enumerate(lists)
+                                    for v, right in enumerate(lists))
+                        bound = sum((2*q)**k * comb(2*B, k)
+                                    for k in range(2*B//b + 1))
+                        self.assertEqual(exact, 2*n*q*paths)
+                        self.assertLessEqual(paths, bound)
+
     def test_sandwich(self):
         for n in range(2, 18):
             lap = Lap(n)

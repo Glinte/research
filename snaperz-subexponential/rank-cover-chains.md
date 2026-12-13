@@ -64,6 +64,115 @@ It suffices to prove G(b,r) = exp(o(n)) for some b tending to infinity
 with b=o(n) and log(r+1)=o(b). This remains open. The counting algorithm
 does not have to compute G or supply the chains.
 
+## The choice of order does not change this criterion
+
+**Theorem.** Suppose any of the three rules satisfies the sufficient
+condition above. Then all three satisfy it. In fact one may increase b
+to any B >= b with B=o(n) and log n=o(B), adjusting the required depth.
+This compares the existence of sparsity bounds. A particular choice of
+parameters can still make a large difference to the actual work.
+
+Here is the quantitative statement. Use rule X at margin b and rule Y
+at margin B, with 1 <= b <= B <= n/2. For r >= 1 there is an integer R
+with
+
+    log R = O(log n + (B/b) log((b+1)(r+1)))
+
+such that the all-origin counts satisfy
+
+    N_Y(B,R) <= binom(n+4B,4B)
+              + n B² R binom(n+2B,2B) N_X(b,r).
+
+Indeed, take B at least the ceiling of the square root of n if needed.
+The displayed bound gives log R=o(B) under the original hypotheses.
+Both binomials are exp(o(n)), and replacing N by G costs at most a
+polynomial factor by the first theorem.
+
+### Extracting a smaller range
+
+Take a Y origin t counted at depth R on a range of width w. R links
+lead into t with free exteriors. Use their successive time intervals
+as units, called blocks here. Each has at least one contact at every
+cut in the original B band. For w <= 4B the number of possible rows
+already fits in the first binomial by counting nonnegative gaps with
+sum at most n-1. Assume w > 4B.
+
+During the extraction trim a particles on the left and d on the right,
+always with a,d < B. Maintain isolation throughout a contiguous segment
+of blocks. Relative to the original B band, the current b band has
+
+    e = max(0,B-b-a),    f = max(0,B-b-d)
+
+extra cuts at the left and right ends. We claim that S(e,f) available
+blocks suffice to find an isolated subrange and a point counted by
+N_X(b,r) in this segment. Put q=2r+1 and define
+
+    S(e,f) = q (2n
+                + sum_{j=b}^{e+b-1} S(max(0,e-j),f)
+                + sum_{j=b}^{f+b-1} S(e,max(0,f-j))).
+
+Use an empty sum when there are no extra cuts. Set R=S(B-b,B-b).
+
+Schedule q successive attempts on the current range. Each attempts
+one descending scan of contacts. Visit the extra cuts on the right,
+the required part of the original band, then the extra cuts on the
+left. Give each required original cut one whole block, taking at most
+n blocks in total. Give an extra cut at distance j from its nearer
+end the entire segment specified by its summand, measured in blocks.
+Use disjoint consecutive segments in scan order. Leave n further
+blocks at the end of each attempt.
+
+* If an extra cut has no contact in its assigned segment, restrict
+  to that segment and discard j particles up to that cut. The new
+  exterior is free. The cut was outside the original B band, so the
+  total trim at this end remains less than B. The summand supplies
+  exactly the inductive budget. The number of extra cuts drops.
+* Otherwise each attempt contains a strictly ordered contact sequence.
+  Greedy contacts and descending contacts both finish by the end of
+  that sequence. [Descending rises](rank-release-order.md) finish
+  within a further n-1 ticks on this packed trajectory. This accounts
+  for the reserved blocks. By monotonicity of the first-cover map,
+  q complete X links from the beginning of the segment therefore fit.
+  The point after link r has r preceding and r+1 following links there.
+
+This proves the claim, including the case e=f=0.
+
+### The cost of the extraction
+
+Expand the recurrence for S. A path from (B-b,B-b) making u left
+discards has left sizes at least b with total at most B-1. Conversely
+any such ordered list works, since every nonfinal partial sum is at
+most B-b-1. There are binom(B-1-(b-1)u,u) lists, by subtracting b
+from each size. The right list obeys the same bound. There are
+binom(u+v,u) interleavings with v right discards. Hence
+
+    R <= 2n q sum_{k=0}^{floor(2B/b)} (2q)^k binom(2B,k).
+
+Here we used binom(B,u) for each side's list bound, at most 2^k
+interleavings, and summed over u+v=k. The binomial estimate
+binom(2B,k) <= (2 exp(1) B/k)^k gives the claimed log R.
+
+### Recovering the original row
+
+Let s be the extracted time strictly before t. The two trim sizes
+take at most B² choices. The normalized extracted row and at most
+2B discarded gaps, including the gaps across the new exteriors,
+recover the normalized original range at s. The gaps have total at
+most n-1 and therefore take at most binom(n+2B,2B) values for fixed
+trim sizes.
+
+To recover t from s, use the first original Y block whose endpoint
+is strictly later than s. In an ordered scan record the first cut of
+that block served strictly after s. In a greedy scan record a cut
+attaining the end of the block. The recorded cut uses its first event
+strictly after s. As in the first theorem, the row at that endpoint
+is determined by the row at s and this one cut. Record also how many
+of the R blocks remain after that endpoint. Complete those links by
+the deterministic Y rule. Isolation holds on the original range
+throughout, even outside the extracted segment. These final two
+choices cost at most nR. This is a count of possibilities, with
+no assumption that reconstructing a row takes polynomial time.
+
 ## Streaming measurement
 
 The [C++ scan](rank_cover_chains.cpp) measures descending rises on a
