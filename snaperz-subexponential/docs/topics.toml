@@ -1,0 +1,195 @@
+# Each topic lists note stems or globs in reading order. Place a specific
+# starting note first. A note can match several patterns in one topic.
+[packed]
+title = "Packed periods and recursive rank cuts"
+notes = """
+rank-merge counting-results layer-clock paired-layers parity-layers event-clock
+rank-cover rank-cover-* rank-release-* rank-* facilitated-sweep parallel-relaxations
+canonical-period-bounds canonical69-shared-wait carry-return-*
+"""
+
+[wall]
+title = "Walls, transfers and first arrivals"
+notes = """
+wall-stacks wall-* mass-kernel-* mass-shell-* mass-prefix-*
+inert-cut-clocks first-deletion-obstruction canonical-ramp-simplex
+near-canonical-mass section-prefix-recognizer dilation-sections
+"""
+
+[terminal]
+title = "Terminal queries, colex corrections and deletion codes"
+notes = """
+terminal-recursion-bound terminal-recursion terminal-recursion-*
+terminal-* colex-sweep colex-* completion-from-deletion-code
+deletion-code-counting lazy-deletion-counting double-one-return tail-clock
+"""
+
+[erasures]
+title = "Erasures, completions and growing clock bounds"
+notes = """
+eroding-prefix-invariant erasure-* reverse-erasure paired-erasure-clocks
+completion-rotation particle-pump-completion all-one-*
+clock-lift clock-lift-* prefix-completion-jumps erodible-short-cycles
+periodic-prefix-profiles capped-erodible-four
+"""
+
+[peaks]
+title = "Peak gaps and stopped sweeps"
+notes = """
+peak-gap peak-gap-* stopped-root-basin stopped-sweep-embedding
+even-peak-contraction controlled-peak-recursion
+"""
+
+[cuts]
+title = "Moving cuts and independent ranges"
+notes = """
+cut-time cut-time-* two-cut quiet-* local-autonomy autonomous-cut-obstruction
+"""
+
+[lifts]
+title = "Pulse lifts and orbit reductions"
+notes = """
+pulse-lift pulse-lift-* orbit-method-* orbit-lift-* ordinary-payload-extensions
+payload-* pulse-extension
+"""
+
+[roots]
+title = "Root restrictions, projections and reflections"
+notes = """
+canonical-tower-restriction canonical-root-* canonical-trade canonical-loop-*
+canonical-packet-* root-* family-* reflection-*
+binary-mass-retiming particle-contact-transfer
+native-* particle-arch arch-blocks all-range-local-conservation
+local-density-conservation median-closure common-reversal-obstruction
+"""
+
+[returns]
+title = "Return operators, clocks and learning experiments"
+notes = """
+arithmetic-induction-closure weighted-return-* return-* coupled-*
+deferred-reset-coupling split-return-* boundary-word-induction
+reset-* section-return-sampling exceptional-return-sampling
+crossing-duality exchange-* affine-interval-orbits polynomial-interval-orbits
+"""
+
+[counters]
+title = "Fixed widths and arithmetic counters"
+notes = """
+four-cell-* five-cell-* quadratic-five-cell six-cell-* seven-cell-*
+seven-channel-* seven-boundary-* seven-prefix-* eight-prefix-* nine-prefix-*
+prefix-four-return prefix-return-induction oscillator-chain-returns
+unimodal-return-kernels nested-return-blocks
+"""
+
+[frontier]
+title = "Frontiers and controlled dynamics"
+notes = """
+frontier-counter frontier-* scanner-* defect-front ternary-*
+"""
+
+[dividers]
+title = "Dividers, transport and queues"
+notes = """
+divider-growth divider-* prime-queue prime-slices queue-* through-queue
+arrival-budget-update delay-cell-* head-* support-* window-* overflow-clock
+prefix-ages boundary_ancestry boundary-depth-* boundary-input-* boundary-window-* contact_episodes
+"""
+
+[cycles]
+title = "Cycle families, spectra and intervals"
+notes = """
+period-spectrum period21-* period26-* period64-* periodic-contact-* periodic-tree short-cycle-*
+odd-* cyclic-* phase-contact-torsion slice-* sector-bounded-four
+sector-cap-five-witnesses interval-* sortable-sweep fuss-sweep
+last-guard-combs guard-band-map rotation-chamber orbit-relation-* signed-packets
+"""
+
+[bulk]
+title = "Bulk motion, rings and waves"
+notes = """
+bulk-entropy bulk-* critical-* ring-* wave-* height-* bounded-* stepped-waves packet-return-counter
+"""
+
+[contacts]
+title = "Contact traces and spatial profiles"
+notes = """
+contact-* analytic-profiles color-floor-profiles canonical-anchor-*
+cap_* capped-window-* coincidence histogram-obstruction
+checkpoint-clock-averages correlated-fibre-counting
+joint-history-constructor reach-guard-profiles surplus-profiles
+spatial-inventory-bound tilted-columns sparse-register cell-clock
+gate-history-retiming gate-contraction-sign
+"""
+
+[invariants]
+title = "Membership tests, invariants and filters"
+notes = """
+canonical-membership-counting algebraic-membership-synthesis
+countable-membership-learning invariant-score-counting robust-root-isolation
+cubic-boolean-invariants modular-* ordered-product-invariants
+hierarchical-mass-filters mass-bounded-filter-* sparse-scope-* temporal-*
+lax-filter-cascades relaxed-power-filter-* joint-counter-* joint-factor-* joint-sector-* sector-counter-*
+uniform-dfa-* recursive-invariant-* local-score-* residue-program scope-recombination
+"""
+
+[algebra]
+title = "Algebraic and spectral approaches"
+notes = """
+spectral-matrix-embeddings algebraic-matrix-* algebraic-settling-* canonical-spectral-*
+monomial-* rational-readout-* polynomial-power-* finite-polynomial-*
+unit-increment-* potential-* approximate-* amplified-*
+sweep-tail-group gate-group-* uniform-invertible-* uniform-spectral-* linear-orbit-*
+scalar-fibre-* fibre-* tree-charge-* pair-charge-* pair-marginal-*
+"""
+
+[representation]
+title = "Representations, rank bounds and obstructions"
+notes = """
+query-costs-and-barriers binary-power-* binary-sweep-* binary-time-*
+bit-layout-* layout-independent-*
+erodible-block-* erodible-event-* erodible-power-* physical-* filtered-* annotated-circuit-* suffix-factor-*
+sparse-*-obstruction balanced-block-* free-word-* word-endomorphism-*
+section-transition-* arithmetic-grammar-* flow-grammar-* streaming-rotor-*
+rotor-readout-* boolean-pair-* leaf-partition-* fixed-* universal-*
+tower-interval-obstruction prefix-flow-obstruction
+"""
+
+[clocks]
+title = "Time models, aggregation and certificates"
+notes = """
+event-fiber-counting event-count-proposal ramp-matrix spacetime-counting
+clock-locality clock-window dense-clock-* scalar-clock-* hierarchical-clock-*
+monotone-rounded-* powered-oracle-* positive-rounded-* recurrent-rotor-*
+recurrence-clock-* coordinate-lap-* depth-* resume-layers unary-*
+symbolic-suffix-* arithmetic-flux-* inverse-* forced-clock-* gap-*
+"""
+
+[ledger]
+title = "Original ledger and numbered experiments"
+notes = """
+notes round* exploratory-leads
+"""
+
+# Attach a nonstandard code family to a note. These source stems use
+# hyphens, with test prefixes and test or audit suffixes removed.
+[aliases]
+annotated-circuit-obstruction = "annotated-circuit"
+canonical-loop-markers = "canonical-loop-marker"
+canonical-ramp-simplex = "canonical-ramp"
+counting-results = "pulse-table pulses-12gt scalar-counter snaperz"
+erasure-profiles = "erasure-profile"
+joint-sector-filter-obstruction = "joint-sector-filter"
+payload-record-maxima = "payload-record"
+payload-sweep-surgery = "payload-surgery"
+finite-polynomial-group-obstruction = "polynomial-group-model"
+prefix-completion-jumps = "prefix-completion"
+pulse-lift-register = "pulse-lift-wait"
+return-terminal-cocycle = "return-terminal-clock"
+root-return-circuits = "root-return"
+seven-boundary-corner-transfers = "seven-boundary-numeric"
+seven-prefix-four = "seven-boundary-prefix-counter seven-prefix-four-interval"
+symbolic-suffix-counting = "symbolic-suffix"
+round38 = "invariant-obstruction template-synthesis"
+round42 = "execution-word"
+round43 = "guard-index"
+round46 = "transported-cut"
