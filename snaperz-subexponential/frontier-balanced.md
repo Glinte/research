@@ -134,7 +134,7 @@ v_(q-1) may be D even when c=1, explaining the extra unit of load
 in L. We have d>=L.
 
 To test a fixed physical coordinate j>=2 over a full lap, use the
-[observable shortening](frontier-boxes.md#3-moving-the-terminal-observable)
+[observable shortening](frontier-boxes.md#3-moving-the-terminal-observable-to-three-cells)
 with the predicate on the same site **counted from the right**
 throughout. Each peeling argument is unchanged while the tested site
 survives. Stop after p=min(j,i) leading sites have been removed.

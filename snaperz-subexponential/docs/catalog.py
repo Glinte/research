@@ -13,7 +13,7 @@ DOCS = Path(__file__).resolve().parent
 PROJECT = DOCS.parent
 PAGES = Path("docs/topics")
 # Match the repository's inline local links. Exclude expressions like [z](1+x).
-LINK = re.compile(r"\]\(([^\s)#]+(?:/|\.[a-z][a-z0-9]*))(?:#[^\s)]*)?\)")
+LINK = re.compile(r"\]\(([^\s)#]+(?:/|\.[a-z][a-z0-9]*))?(?:#([^\s)]+))?\)")
 MENTION = re.compile(
     r"(?<![\w.-])(?:[\w.-]+\.(?:py|cpp|h|csv|jsonl?|txt)"
     r"|test_\w+|\w+_(?:test|tests|audit))\b"
@@ -146,13 +146,38 @@ def render(topics, grouped, related, contents):
     return pages
 
 
+def headings(content):
+    """Local section identifiers for the ATX headings used in these notes."""
+    seen = set()
+    for title in re.findall(r"^#{1,6} +(.+)$", content, re.MULTILINE):
+        title = re.sub(r"\[(.*?)\]\(.*?\)", r"\1", title.strip())
+        slug = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+        name = slug
+        i = 1
+        while name in seen:
+            name = f"{slug}-{i}"
+            i += 1
+        seen.add(name)
+    return seen
+
+
 def broken_links(contents, root=PROJECT):
+    identifiers = {}
     for path, content in contents.items():
         for match in LINK.finditer(content):
-            target = match[1]
+            target, anchor = match.groups()
+            if not target:
+                target = path.name
+            if ":" in target:
+                continue
             resolved = Path(os.path.normpath(path.parent / target))
-            if ":" not in target and resolved not in contents and not (root / resolved).exists():
+            if resolved not in contents and not (root / resolved).exists():
                 yield f"Missing link in {path} to {target}"
+            elif anchor and resolved in contents:
+                if resolved not in identifiers:
+                    identifiers[resolved] = headings(contents[resolved])
+                if anchor not in identifiers[resolved]:
+                    yield f"Missing section in {path} linking to {target}#{anchor}"
 
 
 def main():

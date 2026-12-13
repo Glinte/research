@@ -56,7 +56,7 @@ and updates the code to (w_1,R(a,w[2:])). Positive passage in R
 keeps the first zero at i.
 
 We use the following pointwise refinement of the
-[observable shortening](frontier-boxes.md#3-moving-the-terminal-observable).
+[observable shortening](frontier-boxes.md#3-moving-the-terminal-observable-to-three-cells).
 For every 2<=p<=i and v=w[p:],
 
     (A^(p+s) X)[p:] = J^s(0 || K v),             0<=s<=a,

@@ -44,6 +44,12 @@ class CatalogTests(unittest.TestCase):
             errors = list(catalog.broken_links(contents, Path(tmp)))
         self.assertEqual(errors, [f"Missing link in {note} to ../../../path.py"])
 
+    def test_section_references(self):
+        contents = {Path("first.md"): "[valid](second.md#3-next-step-1) [old](second.md#3-next)",
+                    Path("second.md"): "## 3. Next step\n## 3. [Next step](#3-next-step)"}
+        self.assertEqual(list(catalog.broken_links(contents)),
+                         ["Missing section in first.md linking to second.md#3-next"])
+
     def test_refresh_and_check(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
