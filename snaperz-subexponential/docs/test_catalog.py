@@ -8,7 +8,10 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-import catalog
+if __package__:
+    from . import catalog
+else:
+    import catalog
 
 
 class CatalogTests(unittest.TestCase):
