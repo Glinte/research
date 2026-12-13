@@ -42,6 +42,15 @@ at n=69 the head's maximum ratio is about 153. At site 26 it exceeds
 9206. The rank bound below implies the site bound, and the converse
 on packed laps is unknown.
 
+The [height clock counter](level-history.md) gives another way to
+bound construction. Each site keeps the support of itself and its
+right neighbor at every tick. At height b it records four bits only
+when it has at least b particles. Separate small grammars for these
+words suffice even without the times of the higher records. The
+ordinary site bound implies this condition. The [long product
+laps](local-history-products.md) show that individual histories can
+stay small on exponential periods away from the packed start.
+
 ## Counting distinct configurations of interacting particles
 
 The [rank merge counter](rank-merge.md) runs in
