@@ -172,14 +172,14 @@ Use the first and third lists for U, the others for V.
 Each list is obtained by adding \(0,\ldots,B\) to its
 start. The spacing ensures distinct cuts, strips around
 h of width at most \(10u\), and cyclic distance at least
-u for every measured pair. Each pair is distributed with
+\(u-B\ge u/2\) for every measured pair. Each pair is distributed with
 point probabilities at most \(2/u^2\) after sorting.
 Since there are fewer than \(n^2\) intervals, the expected
 T is \(O(B^2(n/u)^2\mu)\). Choose a realization at most
 this large and apply (3), proving (1).
 
 In fact in the sum defining \(\mu\) one may replace every
-term of spatial length below u or above \(n-u\) by zero.
+term of spatial length below \(u/2\) or above \(n-u/2\) by zero.
 If a prescribed sublinear distance is to be ignored for
 fixed B, increase u in the choice following (2) to at
-least that distance. This does not affect the conclusion.
+least twice that distance. This does not affect the conclusion.
