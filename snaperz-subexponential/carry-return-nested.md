@@ -590,3 +590,90 @@ For R31 at n=69 the lower bound is 1963 references, even allowing
 arbitrary depth with path products ≤16. The gain from larger strides
 under these restrictions is modest. This leaves both growing path
 products and the asymptotic size of the best grammars open.
+
+### Requiring an earlier use
+
+There is a stronger lower bound which distinguishes the first use
+of each rule. Traverse a derivation tree left to right at concatenations.
+At an interleaving with path product d **including** this node, visit
+its children by increasing absolute residue modulo d in X. Each child
+occupies a different residue. Expand an internal rule the first time
+it is visited, and treat later visits as leaves. Each repeated leaf
+(x,s) has an earlier source (y,t) of equal length and word satisfying
+at least one of the following conditions.
+
+1. The source ends before x.
+2. There is a d>1 dividing gcd(s,t) such that y mod d < x mod d.
+
+Indeed the first visit and this leaf have a lowest common ancestor
+of one of the two kinds just considered. In the depth-one version
+the second option requires d=s=t. In the ordinary version only the
+first option is available and both strides are one. These conditions
+pass to any two corresponding subintervals of the common word.
+
+For each position i let h_i be the largest length of any target
+covering i with such an earlier source, or one if there is none. For
+a leaf of length b, h_i≥b at each of its b positions. Thus the number
+L of leaves in the pruned tree is at least the sum of 1/h_i. This
+also holds with any upper estimates for the h_i. If U(k) positions
+lack a qualifying length-k target, exactly U(k) of the h_i are below
+k by restriction. At measured lengths k_1<...<k_z, putting U(k_0)=0
+gives
+
+    L ≥ Σ_j (U(k_j)−U(k_(j−1)))/(k_j−1) + (p−U(k_z))/p.
+
+Each expanded internal rule contributes its child references only
+once. The tree has at least ceil((L−1)/(m−1)) internal nodes where
+m=max(q,2), or m=2 at depth zero. Adding L−1 gives a lower bound on
+the total number of child references.
+
+The scanner option `--prior` preceding the mode prints p, k, q and
+U(k) for the ordinary, depth-one and unrestricted-depth conditions.
+For example, the following lengths give the bounds below with q=16.
+
+    for k in 8 12 16 20 24 28 32 40 48 64 96 128 192 256 384 512
+    do
+        /tmp/progressions --prior R 69 31 "$k" 16
+    done
+
+| n | word | ordinary L | depth-one L | general L | ordinary refs | depth-one refs | general refs |
+|---|---|---|---|---|---|---|---|
+| 31 | R23 | 1905 | 863 | 856 | 3808 | 920 | 912 |
+| 35 | R25 | 3469 | 1904 | 1884 | 6936 | 2030 | 2009 |
+| 50 | R31 | 6286 | 3338 | 3304 | 12570 | 3560 | 3524 |
+| 69 | R31 | 11832 | 4257 | 4246 | 23662 | 4540 | 4528 |
+
+### Allowing different strides in adjacent blocks
+
+With `--blocks B` preceding the mode, split X into consecutive blocks
+of B letters, shortening the last. Within each block try all strides
+s≤q, visiting lanes by increasing absolute residues modulo s. Use
+greedy disjoint length-k targets as in the simultaneous construction.
+Any k consecutive letters of a previously selected lane are now also
+available, even when the earlier block used a different stride. We
+retain one global dictionary concatenating the lanes as processed,
+and require each source to lie within a lane. Thus the same balanced
+tree construction applies, with grammar size
+
+    O((p−V+V/k+ceil(p/B)+Σ_(blocks with s>1) s) log(2p)).
+
+Choose the stride maximizing (k−1) times the number of copies less s
+for a nontrivial interleaving, breaking ties towards smaller strides.
+Only windows in the chosen lanes enter the permanent dictionary. The
+scanner reports p, k, q, B, V, number of blocks using s>1, and the sum
+of their strides. This optimizes a local score, and the choices can
+affect which words are available later.
+
+For R31 at n=69 and k=64, testing B=1024 gave
+
+    /tmp/progressions --blocks 1024 R 69 31 64 16
+    1125011 64 16 1024 737920 27 54
+    /tmp/progressions --blocks 1024 R 69 31 64 1
+    1125011 64 1 1024 738560 0 0
+
+Allowing different strides lost ten copies in this run. At n=50
+and B=256 the same R31 test gained two copies (218496 versus 218368
+covered letters). Neither beat the unblocked stride-one construction
+above. The [scanner tests](test_carry_return_progression_measure.py)
+also exercise a constructed example with a strict gain from reading
+one block as two lanes whose source words were contiguous in another.
