@@ -71,6 +71,7 @@ class ChargeStripTests(TestCase):
                 self.assertEqual(min(word), i)
             rows = list(zip(*cuts, strict=True))
             boundary = cuts[0]
+            self.assertEqual(boundary[-1], WIDTH - 1)
             for t, row in enumerate(rows):
                 after = rows[(t + 1) % LENGTH]
                 flow = row[0] - after[0]
@@ -127,3 +128,11 @@ class ChargeStripTests(TestCase):
                 for (orientation, _, _), cuts in self.words.items() if not orientation
             }
             self.assertEqual(len(readings), 4)
+
+    def test_isolated_scalar_readings(self):
+        for (orientation, a, b), cuts in self.words.items():
+            if orientation:
+                continue
+            charges = [signals(cuts[i], cuts[i+1])[1] for i in range(3)]
+            self.assertEqual([[u[t] for u in charges] for t in (28, 60, 61)],
+                             [[-6 * (1-a), 0, 0], [0, 0, -4 * (1-b)], [0, -2 * b, 0]])
