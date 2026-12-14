@@ -204,3 +204,34 @@ The example with \(a=13\) shows that the forbidden list
 \(1,5,9\) cannot simply continue by adding four.
 
     python3 rank-column-even.py
+
+## Forced singleton hits in an eleven-tick gap
+
+One can keep the first preceding support as a label on each cut
+during the same search. Suppose an odd-index site is born with
+height zero and pile three after exactly eleven empty ticks.
+Start at the preceding drop. Its cut has heights
+\(2\,3^{11}\,0\) and supports \(1\,0^{11}\). The initial tick is
+a right tick, and the final height decrease is the incoming
+amount three. The first six steps give
+
+| Step | Distinct labelled cuts | Distinct first supports |
+| ---: | ---: | ---: |
+| 1 | 16 | 16 |
+| 2 | 42 | 8 |
+| 3 | 26 | 4 |
+| 4 | 20 | 2 |
+| 5 | 13 | 2 |
+| 6 | 18 | 1 |
+
+Thus the preceding site's support must be `110001010001`.
+In particular there are two singleton hits in the middle.
+The check does not assert that every surviving cut extends.
+
+This applies to the [94-tick strips](rank-column-left-check.py)
+at relative site −1, with the preceding drop on tick 46 or 66.
+For any full extension keeping the prescribed support and
+heights there, site −2 must therefore be positive on ticks
+51, 53, 71 and 73. The specific sparse choice in those strips
+leaves it empty there. Changing only sites farther left cannot
+repair that choice.

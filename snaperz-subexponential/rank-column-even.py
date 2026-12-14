@@ -96,6 +96,19 @@ def certificates():
             print(name, value, *sizes)
 
 
+def forced_gap():
+    """Track the first preceding support through six columns of extension."""
+    cut = pattern('2'+'3'*11+'0', '1'+'0'*11, 1)
+    frontier = {(cut, ())}
+    for _ in range(6):
+        assert all(any(c.height) for c, _ in frontier)
+        frontier = {(p, word or p.support) for c, word in frontier
+                    for p in predecessors(c)}
+        words = {word for _, word in frontier}
+        print('gap', len(frontier), len(words))
+    assert words == {tuple(map(int, '110001010001'))}
+
+
 def episode(rows, j, t):
     """Read (height, a, b, preceding gap, following gap) from a true birth."""
     assert not rows[t-1][j] and rows[t][j]
@@ -138,4 +151,5 @@ def witnesses():
 
 if __name__ == '__main__':
     certificates()
+    forced_gap()
     witnesses()
