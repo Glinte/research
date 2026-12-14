@@ -118,6 +118,24 @@ the prefix table needs 35705 labels, the best interval tree 8786,
 and optimizing both tree and order gives 8782. A subexponential
 bound on the label count remains open.
 
+There is a [rank version](phase-series.md) with a different
+criterion. Fill each prefix versus suffix matrix with zero for
+an absent state and the monomial z^t for a first visit at t.
+Fix the prefix mass. Let r be the greatest rank over GF(2)(z)
+and s the most terms surviving cancellation in a minor of size
+at most r+1, including minors of every time prefix. Learning
+the whole function and computing both counts costs **poly(n,r,s)**
+bit work. In particular r = o(n/log n) alone would suffice.
+The [implementation](phase_series.py) still learns every visit
+on small inputs. Neither growth estimate is established.
+
+The [union](carry-return-union.md) and [parity](carry-return-xor.md)
+learners instead combine paths that agree on their predicted
+time for any shared input. They avoid the determinant cost and
+pay for their own diagram sizes. A [stopping test](carry-return-halt.md)
+lets the parity learner leave predictions after the first certified
+hit unchecked.
+
 ## Counting visits by a particle to a position
 
 The [particle visit counter](rank-history.md) stores a separate

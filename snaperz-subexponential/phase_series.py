@@ -282,7 +282,7 @@ def terminal_parity(trial):
             matrix = tuple(tuple(value(p + q) for q in v) for p in words)
             selected = basis_at_one(matrix, oracle)
             basis = tuple(matrix[j] for j in selected)
-            order = oracle.orders(basis)[1]
+            order = oracle.order(basis, at_one=True)
             for k, j in enumerate(selected):
                 next_coeff[words[j]] = coeff[words[j][:-1]]
             for j, p in enumerate(words):
@@ -290,7 +290,7 @@ def terminal_parity(trial):
                     continue
                 for k, row in enumerate(selected):
                     replace = basis[:k] + (matrix[j],) + basis[k + 1:]
-                    if oracle.orders(replace)[1] == order:
+                    if oracle.order(replace, at_one=True) == order:
                         next_coeff[words[row]] ^= 1
         coeff = next_coeff
     return sum(a for p, a in coeff.items() if a and value(p + (1,)) is not None) % 2
