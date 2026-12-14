@@ -851,8 +851,8 @@
 
 ## [Keeping only the minimum on long collision diagonals](../../rank-mask-diagonals.md)
 
-- Code · [`rank_mask_diagonals.py`](../../rank_mask_diagonals.py)
-- Tests · [`test_rank_mask_diagonals.py`](../../test_rank_mask_diagonals.py)
+- Code · [`rank_mask_diagonals.cpp`](../../rank_mask_diagonals.cpp), [`rank_mask_diagonals.py`](../../rank_mask_diagonals.py)
+- Tests · [`test_rank_mask_diagonal_scores.py`](../../test_rank_mask_diagonal_scores.py), [`test_rank_mask_diagonals.py`](../../test_rank_mask_diagonals.py)
 
 ## [Only the paths that end inside a strip](../../rank-mask-endings.md)
 

@@ -349,3 +349,49 @@ tracing through width 19. They also check the
 ordinary supports agree on sites 34 through 37 for 197 ticks.
 The two radius-one minima in the other direction are 2 and 1,
 respectively, recovering the full difference of the currents.
+
+## Measurements at a prescribed pair of cuts
+
+The [scanner](rank_mask_diagonals.cpp) enumerates a packed lap
+and measures exact cyclic scores using the
+[suffix array](local_history_measure.h) on two copies of each
+word. Every cyclic factor of length at most one period occurs
+in these copies. Longer words have score at most one.
+The [cross-check](test_rank_mask_diagonal_scores.py) compares
+all outputs with explicit cyclic factors and path tracing at
+three choices of l through width 15.
+
+Take \(l=\lfloor2n/3\rfloor,\ i=l-\lfloor n/8\rfloor\) and
+\(w=\lfloor n/4\rfloor\). Write \(Z=Z_l^{5,w}\) for the
+[ending word](rank-mask-endings.md), and J for its number of
+nonzero letters. Scores below are rounded to one decimal place.
+
+| n | P | \(E(M_i)\) | \(E(M_l,M_i)\) | \(R_0(l)\) | \(R_5(l)\) | J | \(E(Z)\) | \(E(Z,M_i)\) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 27 | 5634 | 5.7 | 33.8 | 31.8 | 7.3 | 2 | 2.0 | 7.6 |
+| 31 | 115318 | 703.5 | 834.0 | 941.1 | 29.6 | 23 | 9.6 | 711.7 |
+| 37 | 386156 | 2942.9 | 7565.8 | 5660.4 | 646.6 | 1542 | 378.3 | 3489.8 |
+| 42 | 185444 | 1423.2 | 3557.1 | 1966.1 | 328.9 | 803 | 192.5 | 1763.6 |
+| 45 | 729889 | 10262.6 | 18593.5 | 8329.6 | 523.7 | 1346 | 303.1 | 10657.0 |
+| 50 | 439822 | 3340.4 | 5990.2 | 2205.8 | 170.6 | 544 | 104.7 | 3528.8 |
+
+Here the filtered diagonal score is smaller than the radius-zero
+score in all six samples. At width 45 the joint endpoint score
+is still above ten thousand, but the single comparison mask
+already accounts for a lower bound of 10262.6 after rounding.
+These are selected pairs at finite widths. Neither monotonicity
+in b nor an estimate on the required spatial averages follows.
+
+~~~sh
+g++ -std=c++17 -O3 rank_mask_diagonals.cpp -o /tmp/diagonals
+for n in 27 31 37 42 45 50; do
+    /tmp/diagonals "$n" "$((2*n/3))" "$((2*n/3-n/8))" "$((n/4))" 5
+done
+~~~
+
+The first row gives the period and zero count, then the
+numerator and maximizing length for the scores of \(M_i\),
+\((M_l,M_i)\) and \((M_l,N_l)\). Subsequent rows give radius,
+number of eligible transfers and number of nonzero codes, then
+the numerator and length for \(R_b(l)\), the ending word alone
+and that word paired with \(M_i\).
