@@ -33,11 +33,12 @@ class Front:
 
 
 def front(v):
+    """The copy bit and used digits of any turn, with the unused deficit."""
     link = v.turn.read()
     c = v.turn.code
     if isinstance(link, Link):
-        h = len(link.y)
-        return Front(v.lower, v.turn.a, c[1:len(c)-h], h)
+        used = len(c)-len(link.y)
+        return Front(v.lower, v.turn.a, c[1:used], len(link.y)-sum(link.y))
     return Front(v.lower, v.turn.a, c[1:], None)
 
 
