@@ -89,3 +89,68 @@ individual sweeps and reflections use rows of polynomial size.
 Run `python3 -m unittest mass_kernel_carrier_test` for direct
 G records through nine ticks, longer witness replays, and both
 integer tests.
+
+## Carrying a pile to the last site
+
+Take a prescribed suffix z of q cells and mass d. It can occur in
+a Catalan word if and only if each of its length-j suffixes has
+mass at most j. Put p=1+q−d, so (p) || z is Catalan. Seek a
+Catalan prefix u for which
+
+    x = u || (p) || z
+
+is erodible. Here is a sufficient condition for the
+[suffix question](terminal-motion-entropy.md#a-sufficient-condition-for-the-erodible-language)
+that has an exact test. Require that a pile pass through z in one
+direction under I, leaving a balanced prefix at each step.
+
+Write z=(a) || r. Its first cell decides the operation.
+
+* If a=0, **advance** and record 1. Then p≥2. The new triple is
+  B(u), p−1, I(r). Indeed the zero is inert on its right, then
+  the gate on its left produces 1,p−1.
+* If a>0, **stall** and record 0. Require u empty or ending
+  in zero. The triple becomes I(u), p+1, I(z)−e₀. The first
+  entry of I(z) is positive, so one unit moves into the pile.
+  If u ended in one, it would take a unit from the pile and
+  cease to be balanced at that cut.
+
+These are physical inverse gates. The remaining suffix still
+satisfies the suffix inequalities by the Catalan condition. To
+generate just the schedule one can take u empty separately at
+each step. An advance costs one cell, a stall one unit of suffix
+mass. Thus there are q advances and d stalls and the schedule
+ends with the empty suffix and p=1.
+
+The schedule lies in L_(q+d) exactly when the pass is possible,
+by the two updates of u. On success the constructor supplies a
+u of width at most d, ending the pass with an erodible prefix
+followed by a singleton. Ordinary sweeps and appending a singleton
+preserve [erodibility](eroding-prefix-invariant.md), so x is
+erodible too. For a balanced z of length q this gives a completion
+of width at most 2q+1.
+
+### A Dyck bijection and a limitation
+
+The schedules of all such suffixes are precisely the words with
+q ones and at least as many ones as zeros in every suffix. Necessity
+follows from p≥1 at every step. Reversing an advance on a current
+suffix w gives (0) || A(w), and reversing a stall gives A(w+e₀).
+This proves injectivity. Both classes have size Catalan(q+1).
+For z use the completion (p) || z. For a schedule reverse it,
+append one 1 and close with zeros to obtain a Dyck word with 1
+as up-step. Removing the last up-step and subsequent zeros inverts
+this construction.
+
+For balanced z the schedules are therefore reversed Dyck words
+of length 2q. At most O(2.9929^q) can pass the test by the
+language bound. The exact counts at widths one through eight are
+
+    1  2  5  13  34  88  226  572.
+
+Even the erodible row 2020 fails. Its schedule 01001011 contains
+10010, the unique forbidden word of length five. Thus the growth
+bound measures this particular way of reaching the last site.
+The [tests](mass_kernel_carrier_test.py) check every intermediate
+triple against ordinary inverse sweeps on all feasible passes
+through suffix length seven.

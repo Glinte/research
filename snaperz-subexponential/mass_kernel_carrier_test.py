@@ -1,8 +1,11 @@
 from itertools import product
 from unittest import TestCase
 
+from arithmetic_return_family import inverse_sweep
 from eroding_prefix import ErasureClassifier
-from mass_kernel_carrier import language, transfer, undo, witness
+from mass_kernel_carrier import (
+    complete, language, schedule, suffix, transfer, undo, witness,
+)
 from queue_cycles import step
 from snaperz import states
 
@@ -52,3 +55,38 @@ class CarrierTest(TestCase):
         ))
         self.assertLess(100**128*transfer(1, 1), 173**128)
         self.assertLess(transfer(173, 100), 240**128)
+
+    def test_schedule(self):
+        erasure = ErasureClassifier()
+        for n in range(8):
+            for row in states(n+1):
+                tail = row[1:]
+                word = schedule(tail)
+                self.assertEqual(word.count(0), sum(tail))
+                self.assertEqual(word.count(1), n)
+                self.assertEqual(suffix(word), tail)
+                x = complete(tail)
+                self.assertEqual(x is not None, word in language(len(word)))
+                if x is None:
+                    continue
+                self.assertLessEqual(len(x), len(row)+sum(tail))
+                self.assertEqual(erasure.classify(x)[0], 0)
+                u = x[:-len(row)]
+                for i in range(len(word)+1):
+                    v = undo(u, word[:i])
+                    z = suffix(word[i:])
+                    self.assertEqual(x, v+(1+len(z)-sum(z),)+z)
+                    x = inverse_sweep(x)
+
+    def test_single_pass_is_restrictive(self):
+        erasure = ErasureClassifier()
+        tail = (2, 0, 2, 0)
+        self.assertEqual(erasure.classify(tail)[0], 0)
+        self.assertIsNone(complete(tail))
+        accepted = [sum(schedule(x) in language(2*n) for x in states(n))
+                    for n in range(1, 9)]
+        self.assertEqual(accepted, [1, 2, 5, 13, 34, 88, 226, 572])
+        with self.assertRaises(ValueError):
+            schedule((1, 2))
+        with self.assertRaises(ValueError):
+            suffix((1, 0))

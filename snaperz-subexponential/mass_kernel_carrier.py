@@ -5,6 +5,7 @@ from functools import cache
 from arithmetic_return_family import inverse_sweep
 from queue_cycles import step
 from reverse_erasure import dual
+from snaperz import sweep
 
 
 WINDOW = 16
@@ -106,3 +107,46 @@ def transfer(zero, one, steps=128, width=WINDOW):
     for _ in range(steps):
         weights = [zero*weights[i]+one*weights[j] for i, j in graph]+[0]
     return max(weights)
+
+
+def schedule(tail):
+    """Zero for a stall, one for an advance, at the incoming pile."""
+    room = 0
+    for cell in reversed(tail):
+        if type(cell) is not int or not 0 <= cell <= room+1:
+            raise ValueError("tail must be a suffix of a Catalan row")
+        room += 1-cell
+    moves = []
+    while tail:
+        if tail[0]:
+            moves.append(0)
+            row = inverse_sweep(tail)
+            tail = (row[0]-1,)+row[1:]
+        else:
+            moves.append(1)
+            tail = inverse_sweep(tail[1:])
+    return tuple(moves)
+
+
+def suffix(word):
+    """Decode a schedule whose every suffix has at least as many ones as zeros."""
+    room = 0
+    tail = ()
+    for bit in reversed(word):
+        if bit == 1:
+            room += 1
+            tail = (0,)+sweep(tail)
+        elif bit == 0 and room:
+            room -= 1
+            tail = sweep((tail[0]+1,)+tail[1:])
+        else:
+            raise ValueError("invalid pile schedule")
+    return tail
+
+
+def complete(tail):
+    """An erodible row with this suffix, or None if the single pass fails."""
+    u = witness(schedule(tail))
+    if u is not None:
+        return u+(1+len(tail)-sum(tail),)+tuple(tail)
+    return None
