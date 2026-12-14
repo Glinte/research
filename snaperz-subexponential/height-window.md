@@ -25,7 +25,9 @@ It distinguishes lifts that must close on their given circumference.
 [Section 9](#9-what-exponential-growth-would-force-on-these-rings)
 shows that exponential growth requires one fixed time of first
 period loss for primitive widths divisible by arbitrarily large
-powers of two.
+powers of two. [Section 10](#10-a-dyadic-test-for-the-packed-period)
+relates a version at pure powers of two to the ordinary packed
+period.
 
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
@@ -1089,3 +1091,95 @@ E D_0≥2|A| under this conditioning. On the other event of
 positive probability, (9) gives E D_0≥1/c+5/2. If c=0 that
 event has probability zero. The unconditional mean is at least
 the smaller bound, and is at most 1/λ, proving (8).
+
+## 10. A dyadic test for the packed period
+
+Use the base-two growth rate of the Section 8 counts on pure
+powers of two,
+
+    b_g = lim_(k→∞) 2^(−k) log(1+P_g(2^k)).
+
+It is the maximum component rate in the exact test of Section 9
+after additionally requiring a power of two for the component
+period d. Indeed at large k only kept components with d dividing
+2^k contribute, and all kept components with d a power of two
+contribute at their full rate by the path argument. The
+[checker](mass_kernel_exchange.py) applies this filter with
+`preserving(x, swap, dyadic=True)`.
+
+**Theorem.** Let p_n be the ordinary packed period and H_n the
+all-one erasure time. If either of the following liminfs L is
+finite,
+
+    liminf (H_n−n)/log n,       liminf (p_n−2n)/log n,
+
+then for some integer 32≤g≤L−1,
+
+    b_g ≥ 2/(4L−9).
+
+Thus proving b_g=0 for every fixed g would make both excesses
+grow faster than log n. The same condition would bound the
+periods of **individual** singleton branches subexponentially
+in depth. Section 9 uses arbitrary multiples of powers of two
+to address the number of cycles as well. This result gives a
+test for lower bounds on the packed period. A counting algorithm
+for it would still be needed.
+
+### Reading a pair of successive doublings
+
+Suppose a positive saturated level s with primitive period d
+doubles, and the next doubling is at s+2g. The latter saturation
+has primitive period 2d, even if intervening saturations split.
+The [binary box correspondence](cyclic-fuss.md#4-the-binary-box-calculation)
+gives a primitive binary row on d boxes. The flow sends it
+after 2g ticks to the binary row at level s, of primitive
+period d/2 with an odd number of ones per primitive period.
+This follows from the odd count of zeros causing the doubling.
+By Section 8 the source is counted in P_g(d/2).
+
+Both d and d/2 are powers of two. At any fixed g and large
+enough d the paired word of the first marker is therefore on
+a kept component for b_g. In particular b_g=0 rules out that
+gap at every sufficiently large period. Since periods double at
+each new doubling, applying this to all gaps through any fixed
+cutoff proves the assertion for individual branches.
+
+### Which gaps a small excess would require
+
+It suffices to treat the first liminf because p_n≥n−1+H_n
+for n≥5, and the conclusion weakens as L increases. Take widths
+tending to infinity attaining the first liminf. In the
+[synchronization estimate](clock-lift-growth.md#all-widths)
+put B=H_n−n−244978 and d_T=64·2^J. There,
+
+    n−5376 < d_T (2B+J+7),              J≤(B+20)/34.
+
+Hence L≥34 and J≥log n−O(log log n). Let s be the last
+doubling level through the visible depth T. The surviving
+queue used there has head two at s. It has had at most B idle
+ticks and at least 2(J−1) in reset sum since depth 246317.
+The head formula gives
+
+    s+1 ≤ 2B−2J+O(1).
+
+Consequently through depth s+1 there are at least J markers,
+with liminf marker density at least 1/(2L−2). Use the
+[stationary law from these actual doublings](height-rows.md#5-a-stationary-law-forced-by-exponential-growth).
+Its mean ordinary gap satisfies E D_0≤2L−2.
+
+For any fixed g only boundedly many initial doublings can
+have period too small for the component test above. These
+disappear when choosing a uniform marker. Membership of the
+paired sequence in the finite graph passes to the limit, since
+arbitrarily long windows on paths give a doubly infinite path
+by finiteness. Thus almost surely on D_0=2g the paired entropy
+obeys 2h(D)≤b_g.
+
+Finally take 0<r<2/(4L−9). Under conditioning on 2h(D)≤r,
+if this has positive probability, (9) gives mean gap at
+least 1/r+5/2>2L−2. So 2h(D)>r has positive probability
+and its conditional mean gap is at most 2L−2. On this event
+some 2g≤2L−2 occurs with positive probability, giving b_g>r.
+The gap theorem gives g≥32. Taking the maximum over the
+finitely many possible g and then increasing r proves the
+bound.

@@ -2,7 +2,7 @@ from collections import Counter
 from itertools import product
 from unittest import TestCase
 
-from height_rows import lifts, saturated
+from height_rows import branch, lifts, saturated
 from height_window import Graph, graphs
 from mass_kernel_exchange import (
     exact_strip, exchanged_words, halving_count, opposed, path_bound, preserving,
@@ -73,5 +73,26 @@ class ExchangeTest(TestCase):
         period_two = Graph((0, 1, 0, 1), ((2, 3), (2, 3), (0, 1), (0, 1)))
         self.assertFalse(preserving(period_two, (3, 2, 1, 0)).label)
         self.assertEqual(preserving(period_two, (1, 0, 3, 2)), period_two)
+        self.assertEqual(preserving(period_two, (1, 0, 3, 2), dyadic=True), period_two)
+        period_three = Graph((0, 1)*3, ((2, 3),)*2+((4, 5),)*2+((0, 1),)*2)
+        swap = (1, 0, 3, 2, 5, 4)
+        self.assertEqual(preserving(period_three, swap), period_three)
+        self.assertFalse(preserving(period_three, swap, dyadic=True).label)
         for info, x in graphs():
             self.assertFalse(preserving(*opposed(x.determinize())).label, info[0])
+
+    def test_consecutive_doublings(self):
+        x = list(branch(650))
+        turns = [j for j in range(1, len(x)-1) if len(x[j+1]) > len(x[j])]
+        self.assertGreaterEqual(len(turns), 4)
+        for i, j in zip(turns, turns[1:]):
+            d = len(x[i])
+            self.assertEqual(len(x[j]), 2*d)
+            e = tuple(int(a == 0) for a in x[j][::2])
+            z = tuple((1-u, u) for u in e)
+            for _ in range(j-i):
+                self.assertEqual(_period(z), d)
+                z = flow(z)
+            f = tuple(int(a == 0) for a in x[i][::2])
+            self.assertEqual(z, tuple((1-u, u) for u in f+f))
+            self.assertEqual(sum(f) % 2, 1)

@@ -34,8 +34,8 @@ def opposed(x, margin=7):
     return graph, tuple(pairs[j, i] for i, j in pairs)
 
 
-def preserving(x, swap):
-    """Keep only components where exchange preserves the cyclic classes."""
+def preserving(x, swap, *, dyadic=False):
+    """Keep components preserving cyclic classes, optionally with power-of-two period."""
     comp = _components(x.edges)
     depth = {}
     keep = set()
@@ -53,7 +53,7 @@ def preserving(x, swap):
                     todo.append(k)
                 else:
                     period = gcd(period, depth[j]+1-depth[k])
-        if depth[swap[i]] % period == 0:
+        if depth[swap[i]] % period == 0 and (not dyadic or period & (period-1) == 0):
             keep.add(root)
     ids = {i: j for j, i in enumerate(i for i, c in enumerate(comp) if c in keep)}
     return _restrict(x, ids, comp)
