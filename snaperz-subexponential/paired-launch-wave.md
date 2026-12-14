@@ -190,3 +190,14 @@ The probability is at most
 \(3^{-dK/2}(2/3)^{dK}=\lambda^{-dK/2}\).
 This concerns one fixed prescription under the comparison law.
 It does not bound its frequency on a packed lap.
+
+## A simultaneous example
+
+At m=25 use H=0, K=2 and d=r=1, giving k=4. Starting at the
+packed root and applying 47,767 rows, the two prescriptions occur
+in that single phase. Level one starts at site 24 with mark index
+8, and level two starts at site 46 with mark index 16, numbering
+from zero. The [checks](test_paired_launch_wave.py) verify the
+exterior joining times directly. They also test the front against
+all k-bit extensions through k=8 and the nested splits with
+separated exteriors for several parameter choices.
