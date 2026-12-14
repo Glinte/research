@@ -1,9 +1,10 @@
 import unittest
 from itertools import product
 
-from carry_return_counter import circular, gate, inverse
+from carry_return_counter import advance, circular, count, counters, decode, gate, inverse
 from cyclic_fuss import parents
-from fuss_sweep import inverse as reference_inverse, words
+from fuss_sweep import count as reference_count
+from fuss_sweep import sweep, inverse as reference_inverse, words
 
 
 def sites(y, k, shift=0):
@@ -40,6 +41,24 @@ class TestCounter(unittest.TestCase):
                         circular(row+row, k),
                         [sites(x, k, 1) for x in parents(v+v, k)],
                     )
+
+    def test_section(self):
+        for k, m in product(range(1, 5), range(1, 6)):
+            L = k*(m-1)
+            for y in words(m, k):
+                c = counters(y, k)
+                masses = tuple(a//k for a in c)
+                self.assertEqual(decode(masses, k), y)
+                self.assertEqual(advance(c, k), counters(inverse(y, k), k))
+                u = y
+                for _ in range(L-1):
+                    u = sweep(u, k)
+                self.assertEqual(bool(masses[-1]), u[-1] == L)
+
+    def test_count(self):
+        for n in range(1, 29):
+            for paired in (False, True):
+                self.assertEqual(count(n, paired), reference_count(n))
 
 
 if __name__ == "__main__":
