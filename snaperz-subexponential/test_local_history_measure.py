@@ -440,6 +440,56 @@ class LocalHistory(unittest.TestCase):
 
         self.compare_profiles(trace, "stars")
 
+    def test_movements(self):
+        from test_carry_return_profiles import label
+        from test_carry_return_stills import trace
+
+        for n in range(1, 16):
+            for step in (0, 1, 3):
+                samples = range(0, n, step) if step else ()
+                path, records = trace(n, samples)
+                length = len(path)-2
+                for cap, rank in ((0, None), (11, n//2+1), (length, None)):
+                    steps = min(cap, length)
+                    cmd = [self.exe, "--stills", str(n), str(step), str(cap)]
+                    if rank:
+                        cmd.append(str(rank))
+                    out = subprocess.check_output(cmd, text=True).splitlines()
+                    status = "lap" if length == steps else "cap"
+                    self.assertEqual(out[:2], [f"{status} {steps}",
+                                               "rank nodes position d k levels position d k"])
+                    total = 0
+                    maxima = [Fraction(0), Fraction(0)]
+                    for line, i in zip(out[2:-3], [rank-1] if rank else range(n), strict=True):
+                        counts = {}
+                        run = 0
+                        for t, p in enumerate(path[:steps]):
+                            if path[t+1][i] == p[i]:
+                                run += int(i > 0 and p[i] == path[t+1][i-1])
+                                continue
+                            v = label(p, i, samples)
+                            for q in range(run+1):
+                                counts[v, q] = counts.get((v, q), 0)+1
+                            run = 0
+                        j, *fields = map(int, line.split())
+                        self.assertEqual(j, i+1)
+                        total += len(counts)
+                        for h in (0, 1):
+                            results = [(i-v[0], *peak(tuple(records[i, v, q][:k])))
+                                       for (v, q), k in counts.items() if bool(q) == h]
+                            size, position, d, k = fields[4*h:4*h+4]
+                            self.assertEqual(size, len(results))
+                            self.assertIn((position, d, k), results or [(-1, 0, 1)])
+                            best = max((Fraction(a, b) for _, a, b in results), default=0)
+                            self.assertEqual(Fraction(d, k), best)
+                            maxima[h] = max(maxima[h], best)
+                    self.assertEqual(out[-3], f"words {total}")
+                    for name, best, line in zip(("stills", "thresholds"), maxima, out[-2:]):
+                        mode, _, _, d, k, ratio = line.split()
+                        self.assertEqual(mode, name)
+                        self.assertEqual(Fraction(int(d), int(k)), best)
+                        self.assertAlmostEqual(float(ratio), float(best))
+
     def compare_profiles(self, trace, mode):
         from test_carry_return_profiles import label
 

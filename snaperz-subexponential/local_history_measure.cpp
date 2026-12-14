@@ -372,6 +372,7 @@ struct ProfileColumn {
         int position, opened = -1;
         List word;
         int previous = -1;
+        std::vector<List> levels{};
     };
     int width;
     std::vector<Node> nodes;
@@ -380,6 +381,8 @@ struct ProfileColumn {
     std::map<int, StarPart> block;
     std::map<List, int> active_codes;
     std::size_t current = 0;
+    int run = 0, prior = J;
+    bool run_first = false, explicit_run = false;
 
     ProfileColumn(int n, int i, int samples) : width(n), nodes{{0, i, -1, {}}} {
         for (int j = 0; j < i; ++j) rise(samples);
@@ -422,6 +425,11 @@ struct ProfileColumn {
             else if (motion[i] == D) current = v.parent;
             block.clear();
         }
+        add_step(i, motion, r, sampled, limit, drop);
+    }
+
+    void add_step(int i, const List& motion, int r, const List& sampled,
+                  const List& limit, const List& drop) {
         int j = i+1;
         if (j == width || motion[j] == F) return;
         // A U starts at the center. A J or D starts at a child, whose
@@ -433,38 +441,103 @@ struct ProfileColumn {
         block[vertex].add(kind, target);
     }
 
-    std::size_t report(int rank, RankPeak& all) const {
-        RankPeak top{{rank}, -1};
-        std::size_t count = 0;
+    // Both kinds of stay are now pending until the next movement.
+    // In groups without F, replace the entire neighbor J run by its
+    // difference from this run. Preserve its order on a child.
+    void moving(int i, int t, int branch, const List& motion, const List& recent,
+                int r, int after, const List& sampled, const List& limit, const List& drop) {
+        if (i == 0) return;
+        auto& v = nodes[current];
+        bool first = i > 1 && (motion[i-1] == D || motion[i-1] == U ||
+                               v.previous < 0 || v.previous < recent[i-1]);
+        if (motion[i] == J) {
+            if (!run++) run_first = first;
+            explicit_run |= i > 1 && motion[i-1] == F;
+        } else if (motion[i] != F) {
+            if (run) first = run_first;
+            explicit_run |= i > 1 && motion[i-1] == F;
+            int tag = explicit_run ? run : -std::min(run, 2);
+            int left = tag < 0 ? (prior == D)-(motion[i] == D) : 2;
+            int delay = v.opened < 0 ? 0 : recent[i]+1-v.opened;
+            int idle = t-recent[i]-1-run;
+            int child = -1, shift = 2;
+            List key{motion[i], r, after, delay, branch, idle, int(first), tag};
+            for (auto& [u, part] : block) {
+                if (!idle && part.counts.count(-2)) {
+                    child = u;
+                    shift = part.counts.at(-2)-run;
+                    part.counts.erase(-2);
+                    part.counts[-4+shift] = 1;
+                    if (part.first == -2) part.first = -4+shift;
+                    if (part.last == -2) part.last = -4+shift;
+                }
+                part.append(u, key);
+            }
+            v.word.push_back(active_codes.emplace(std::move(key), int(active_codes.size())).first->second);
+            for (int q = 1; q <= run; ++q) {
+                if (q > int(v.levels.size())) v.levels.emplace_back();
+                List code{tag, left, child, shift, int(q < run)};
+                int z = active_codes.emplace(std::move(code), int(active_codes.size())).first->second;
+                v.levels[q-1].push_back(z);
+            }
+            v.previous = t;
+            v.opened = (motion[i] == U && r == 2) ? t : -1;
+            prior = motion[i];
+            if (motion[i] == U) rise(branch);
+            else current = v.parent;
+            block.clear();
+            run = 0;
+            explicit_run = false;
+        }
+        add_step(i, motion, r, sampled, limit, drop);
+    }
+
+    std::size_t report(int rank, RankPeak& all, RankPeak* higher = nullptr) const {
+        RankPeak top{{rank}, -1}, aux{{rank}, -1};
+        std::size_t count = 0, levels = 0;
         List dense(symbols.size()+active_codes.size()), text;
-        for (const auto& v : nodes) {
-            if (v.word.empty()) continue;
-            ++count;
+        auto measure_word = [&](const List& word, int position, RankPeak& best) {
             // Keep the suffix-array alphabet local even at small nodes.
             int alphabet = 0;
             text.clear();
-            for (int c : v.word) {
+            for (int c : word) {
                 if (!dense[c]) dense[c] = ++alphabet;
                 text.push_back(dense[c]);
             }
-            for (int c : v.word) dense[c] = 0;
+            for (int c : word) dense[c] = 0;
             text.push_back(0);
             auto result = peak(text, rank);
-            if (top.best < result) top = {result, v.position};
+            if (best.best < result) best = {result, position};
+        };
+        for (const auto& v : nodes) {
+            if (v.word.empty()) continue;
+            ++count;
+            measure_word(v.word, v.position, top);
+            for (const auto& level : v.levels) {
+                ++levels;
+                measure_word(level, v.position, aux);
+            }
         }
         std::cout << rank << ' ' << count << ' ' << top.position << ' '
-                  << top.best.d << ' ' << top.best.k << '\n';
+                  << top.best.d << ' ' << top.best.k;
+        if (higher) {
+            std::cout << ' ' << levels << ' ' << aux.position << ' '
+                      << aux.best.d << ' ' << aux.best.k;
+            if (higher->best < aux.best) *higher = aux;
+        }
+        std::cout << '\n';
         if (all.best < top.best) all = top;
-        return count;
+        return count+levels;
     }
 };
 
-void profiles(int width, int step, int cap, int first, int stop, bool stars) {
+void profiles(int width, int step, int cap, int first, int stop, std::string_view mode) {
+    const bool stills = mode == "--stills", stars = stills || mode == "--stars";
     constexpr int batch = 4;
     List sampled(width+1);
     for (int i = 0; i < width; ++i)
         sampled[i+1] = sampled[i] + (step && i%step == 0);
-    RankPeak all{{first+1}, -1};
+    RankPeak all{{first+1}, -1}, higher{{first+1}, -1};
     std::uint64_t count = 0;
     for (int base = first; base < stop; base += batch) {
         const int end = std::min(stop, base+batch);
@@ -489,7 +562,10 @@ void profiles(int width, int step, int cap, int first, int stop, bool stars) {
                 int branch = sampled[limit[i]] - sampled[i+1];
                 int r = i+1 < width ? std::min(2, p[i+1]-p[i]) : 0;
                 int after = i+1 < width ? std::min(2, next[i+1]-next[i]) : 0;
-                if (stars)
+                if (stills)
+                    data[i-base].moving(i, length, branch, motion, recent, r, after,
+                                        sampled, limit, drop);
+                else if (stars)
                     data[i-base].active(i, length, branch, motion, recent, r, after,
                                         sampled, limit, drop);
                 else
@@ -497,17 +573,19 @@ void profiles(int width, int step, int cap, int first, int stop, bool stars) {
             }
             if (stars)
                 for (int i = std::max(0, base-1); i < end; ++i)
-                    if (motion[i] != F) recent[i] = length;
+                    if (motion[i] != F && !(stills && motion[i] == J)) recent[i] = length;
             ++length;
             p.swap(next);
         }
         if (base == first)
             std::cout << (!next.back() ? "lap " : "cap ") << length
-                      << "\nrank nodes position d k\n";
-        for (int i = base; i < end; ++i) count += data[i-base].report(i+1, all);
+                      << "\nrank nodes position d k" << (stills ? " levels position d k" : "") << '\n';
+        for (int i = base; i < end; ++i)
+            count += data[i-base].report(i+1, all, stills ? &higher : nullptr);
     }
-    std::cout << "nodes " << count << '\n';
-    all.print(stars ? "stars" : "profiles");
+    std::cout << (stills ? "words " : "nodes ") << count << '\n';
+    all.print(mode.substr(2));
+    if (stills) higher.print("thresholds");
 }
 
 void ranks(int width, int cap, int first, int stop, RankMode mode) {
@@ -992,8 +1070,7 @@ int main(int argc, char** argv) {
         const RankMode mode = opt == "--blanks" ? RankMode::blanks :
                               opt == "--arcs" ? RankMode::arcs : opt == "--close" ? RankMode::close :
                               opt == "--before" ? RankMode::before : RankMode::both;
-        const bool stars = opt == "--stars";
-        const bool sampled = stars || opt == "--profiles";
+        const bool sampled = opt == "--stills" || opt == "--stars" || opt == "--profiles";
         const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
@@ -1003,7 +1080,7 @@ int main(int argc, char** argv) {
             ++argv;
         }
         if (sampled && (argc < 3 || argc > 5))
-            throw std::invalid_argument("usage: measure [--profiles | --stars] width sample-step [max-nonroot-rows [rank]]");
+            throw std::invalid_argument("usage: measure [--profiles | --stars | --stills] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
             throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
@@ -1021,7 +1098,7 @@ int main(int argc, char** argv) {
         else if (opt == "--routes") routes(width, cap, first+1, stop+1);
         else if (active) gates(width, cap, first+1, stop+1, opt != "--gates", opt == "--branches");
         else if (binary) paths(width, cap, first, stop);
-        else if (sampled) profiles(width, step, cap, first, stop, stars);
+        else if (sampled) profiles(width, step, cap, first, stop, opt);
         else if (particles) ranks(width, cap, first, stop, mode);
         else if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);
