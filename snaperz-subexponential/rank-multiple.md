@@ -257,5 +257,12 @@ The gap test remains as claimed.
 
 The [independent decoder](rank-multiple-check.py) evaluates
 the three sets of inputs separately on short packed laps,
-including records crossing the root.
+including records crossing the root. All even widths
+through 36 agree with the scalar orbit. At width 36 there
+were 45,463 records, including 34,180 consecutive pairs
+of flags. In 10,327 records the first episode was ordinary.
+It contributed an extra Q slot 1,114 times and was absent
+from C the other 9,213 times.
+
+    python3 rank-multiple-check.py
 
