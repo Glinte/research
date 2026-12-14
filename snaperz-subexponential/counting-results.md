@@ -130,6 +130,12 @@ of two- and three-tick runs at the following record. It requires
 two product checks only at runs of length at least four. Scale
 two and modulus two suffice at every site in the same census.
 
+On [four compressed cut profiles](support-strip.md) the central
+transfer test is coNP-complete even with correct neighboring site
+equations, bounded runs and both edge reflections. The construction
+leaves the outer boundaries open. It gives no hardness result for
+the packed period.
+
     from support_unmarked import Unmarked
     print(Unmarked().packed(15))
 
@@ -425,6 +431,36 @@ time needed to reach the first particle. A separate [duration
 bound](rank-prefix-duration.md) controls p itself using first
 components and the multiplicity of repeated prefixes at the end
 of long gaps. Both approaches still require growth bounds.
+
+The [excursion bound](rank-prefix-excursions.md) removes nested
+and repeated prefix histories before counting disjoint intervals
+in which every internal cut meets. At n=69 the 346573 active gaps
+reduce to 3383 maximal histories, including the full lap.
+At cuts 2, 4, 8 and 16 the [kernel calculation](rank-prefix-kernel.md)
+bounds repeated closures inside a larger gap by counting returns
+below the peak of a smaller cycle.
+
+**It now suffices to bound the number of prefix rows in any one
+gap.** A gap is a maximal stretch with no contact at one cut.
+Start the prefix immediately to its right. Include the whole lap
+as the case starting at particle one. If A is the largest of
+these separate endpoint counts, [gap descent](rank-gap-descent.md)
+gives
+
+    A <= J <= exp(O(sqrt(n log(n A)))).
+
+At n=66 the whole lap contributes 877842 prefix rows. Among 314779
+other gaps lasting at least 128 ticks, the largest individual count
+is 7844. No asymptotic estimate follows from these numbers.
+
+An equivalent [single word](rank-gap-word.md) keeps the widest
+qualifying prefix row at each tick, using the isolated cycle for
+the earlier history. One widest letter and its offset recover an
+entire factor of given length. Thus the factor ratio equals the
+alphabet size. A [head observation test](rank-gap-visibility.md)
+allows a different clock for every gap and every scale, and
+charges ambiguity only where matching heads can hide different
+first components.
 
 The [simultaneous maxima argument](mass-kernel-rank.md#a-uniform-upper-bound-for-first-cover-endpoints)
 proves an unconditional upper bound

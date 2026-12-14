@@ -161,6 +161,11 @@
 - Code · [`repeat_scale.h`](../../repeat_scale.h), [`support_pairs.py`](../../support_pairs.py), [`support_repeat.cpp`](../../support_repeat.cpp)
 - Tests · [`test_support_repeat.py`](../../test_support_repeat.py)
 
+## [A hard local check with both reflected edges](../../support-strip.md)
+
+- Code · [`support_strip.py`](../../support_strip.py)
+- Tests · [`test_support_strip.py`](../../test_support_strip.py)
+
 ## [The exact support horizon and its unique long ambiguity](../../support-wave.md)
 
 - Code · [`support_wave.py`](../../support_wave.py)

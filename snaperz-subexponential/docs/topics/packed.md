@@ -295,6 +295,21 @@
 - Code · [`rank_follower_reset.py`](../../rank_follower_reset.py)
 - Tests · [`rank_follower_reset_tests.py`](../../rank_follower_reset_tests.py)
 
+## [One gap at a time suffices for rank counting](../../rank-gap-descent.md)
+
+- Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
+- Tests · [`rank_gap_descent_tests.py`](../../rank_gap_descent_tests.py)
+
+## [How much of one gap is visible from its head?](../../rank-gap-visibility.md)
+
+- Code · [`rank_gap_visibility.cpp`](../../rank_gap_visibility.cpp)
+- Tests · [`rank_gap_visibility_tests.py`](../../rank_gap_visibility_tests.py)
+
+## [One letter replays the surrounding prefix marks](../../rank-gap-word.md)
+
+- Code · [`rank_gap_word.py`](../../rank_gap_word.py)
+- Tests · [`rank_gap_word_tests.py`](../../rank_gap_word_tests.py)
+
 ## [The individual particle moves form a median graph](../../rank-geometry.md)
 
 - Code · [`rank_geometry.py`](../../rank_geometry.py)
@@ -309,6 +324,16 @@
 
 - Code · [`rank_prefix_duration.cpp`](../../rank_prefix_duration.cpp)
 - Tests · [`rank_prefix_duration_tests.py`](../../rank_prefix_duration_tests.py)
+
+## [Disjoint excursions of autonomous prefixes](../../rank-prefix-excursions.md)
+
+- Code · [`rank_prefix_excursions.py`](../../rank_prefix_excursions.py), [`sixteen_section.py`](../../sixteen_section.py)
+- Tests · [`rank_prefix_excursions_tests.py`](../../rank_prefix_excursions_tests.py)
+
+## [Repeated prefixes at a kernel cut](../../rank-prefix-kernel.md)
+
+- Code · [`rank_prefix_kernel.py`](../../rank_prefix_kernel.py)
+- Tests · [`rank_prefix_kernel_tests.py`](../../rank_prefix_kernel_tests.py)
 
 ## [Reaching other contact endpoints from the first component](../../rank-prefix-reach.md)
 
