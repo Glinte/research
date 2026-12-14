@@ -170,3 +170,47 @@ This is a way to control an entire family of prediction errors
 using the surrounding component. A growth bound on the head,
 the unselected long profiles and the remaining exceptions is
 still open.
+
+
+## All width-69 short errors at radius 4096
+
+Take \(b=1\) and \(R=4096\). The [original scanner](rank_factor_transfer.cpp)
+counts 10,505 short exceptions, all at site 51. It also finds 77
+long sources, four long exemptions at site 42 and a largest pooled
+ratio \(4344/108\) at site 35. Keep the four long exemptions and
+select a single 12-state cycle. This brings the short exception
+count down to **zero** over the full range of sites.
+
+Indeed site 48 has exactly two long sources
+
+\[
+      [1884,73107), \qquad [1051884,1123107).
+\]
+
+Their entry rows on sites 48 through 55 are
+\((2,0,2,1,3,0,0,0)\) and its eighth inverse iterate.
+This width-eight cycle has period 12 and terminal zero throughout.
+Use it on both sources. Their preceding contexts differ and their
+following contexts differ, so the two predictions at site 48
+require no exceptions. No other selected rows are needed.
+
+Within each source \(W_{50}\) has period six and the site-51
+profile on successive fully contained length-three sources
+alternates between 001 and 100. No long source at 49 or 50
+interrupts transmission.
+A single short key at site 51, the key at time 5985, has 10,505
+covered occurrences of **each** profile. This accounts for the
+entire old cost. All uncovered occurrences at 51 now admit
+consistent predictions, including those near the ends of the
+two selected intervals.
+
+The [focused check](rank-transfer-components.py) verifies the
+cycle, coverage and exact count at 51 from the packed root.
+It compares the repeated key literally for the lower bound.
+For the upper bound it groups keys by hash, which can only
+increase the required number of exceptions. The original scan
+checks the other sites. Both use a literal lap.
+
+    python3 rank-transfer-components.py
+    g++ -O3 -std=c++17 rank_factor_transfer.cpp -o /tmp/transfer
+    /tmp/transfer 69 4096 1200000
