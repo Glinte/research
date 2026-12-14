@@ -876,10 +876,17 @@
 - Code · [`rank_mask_errors.py`](../../rank_mask_errors.py)
 - Tests · [`test_rank_mask_errors.py`](../../test_rank_mask_errors.py)
 
+## [A common period at both ends of a packed lap](../../rank-mask-exterior.md)
+
+- Code · [`rank_mask_exterior.cpp`](../../rank_mask_exterior.cpp)
+- Tests · [`test_rank_mask_exterior.py`](../../test_rank_mask_exterior.py)
+
 ## [How many rows can share a strip of collision masks?](../../rank-mask-fibers.md)
 
 - Code · [`rank_mask_fibers.py`](../../rank_mask_fibers.py)
 - Tests · [`test_rank_mask_fibers.py`](../../test_rank_mask_fibers.py)
+
+## [A head repetition test on one number per section](../../rank-mask-head.md)
 
 ## [Filling a missing collision mask from ordinary readings](../../rank-mask-interpolation.md)
 
@@ -941,6 +948,8 @@
 ## [Sparse differences encode all larger radii](../../rank-mask-survival.md)
 
 - Tests · [`test_rank_mask_survival.py`](../../test_rank_mask_survival.py)
+
+## [A common elapsed time at both boundaries](../../rank-mask-synchrony.md)
 
 ## [An exponential tail for pile lifetimes and mask decoding](../../rank-mask-transport.md)
 

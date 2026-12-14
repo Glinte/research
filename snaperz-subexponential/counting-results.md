@@ -78,6 +78,34 @@ The 49-tick example illustrates the copying step. The proof
 that just two collision bits suffice to bound its cost also
 uses the reflection symmetry of the packed lap.
 
+### Sampling widely spaced edges
+
+A [head repetition test](rank-mask-head.md) uses one number
+per return to the section where the head is followed by
+sixteen zeros. Record the head minus sixteen at each visit.
+Let J be the largest number of consecutive copies of a block
+in that list, ending the list at the packed return.
+
+Sample edges at multiples of \(\lceil\sqrt n\rceil\).
+At each sampled edge read its collision bits between successive
+visits as one letter, keeping the whole string including its
+length. Score each edge separately by the usual distinct
+k-word count divided by k, now in section time. If the
+maximum score and J are both subexponential, counting takes
+subexponential time. A [second version](rank-mask-head.md#two-binary-comparisons-per-sampled-edge)
+uses just two binary XORs per sample and one shared XOR,
+all on ordinary ticks.
+
+The reason is that two copies of a head history in a short
+window can overlap at many different shifts only if the
+head repeats many times. Its maximum repetition count is
+exactly the larger of four and a version of J allowing one
+final rise to continue. At width 63 the [section scan](rank-mask-head.md#a-smaller-exact-scan)
+gives twelve on a lap of 209,109,131 ticks. Both growth
+estimates are open.
+
+### Other ways to bound the local histories
+
 The [lag test](rank-mask-lags.md) separates the individual
 mask scores from the extra cost of reading two masks together.
 At each lag record how long two prefixes can agree while
@@ -228,6 +256,17 @@ endings. The [scanner](rank-mask-powers.md#exact-measurements)
 tests the one-direction condition and
 [simultaneous failures](rank-mask-powers.md#scanning-simultaneous-failures)
 without the ending requirement.
+
+The two boundaries of a strip must also admit
+[the same elapsed time](rank-mask-synchrony.md) for all
+the shifts between the aligned windows. Either the two
+lists of shifts in zero indices are exactly proportional
+or the product of their local periods has a stronger bound.
+On the ordinary clock the same growth hypotheses force a
+[common period at both ends](rank-mask-exterior.md) of
+the full row. An entire linear number of piles at each end
+must repeat together exponentially many times. The proof
+can also use comparisons against just eight chosen edges.
 
 Two examples show why the extra requirements matter. An
 [open seven-site strip](rank-mask-device.md) can have
