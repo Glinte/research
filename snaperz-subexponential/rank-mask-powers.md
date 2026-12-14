@@ -521,3 +521,60 @@ endings for widths w smaller than the distance to the right
 boundary. All its incoming paths continue through the rigid
 sites with unchanged positive amounts. These examples separate
 the two issues and leave the joint growth problem open.
+
+## Scanning simultaneous failures
+
+The [scanner](rank_mask_powers.cpp) also has a
+\(\texttt{--paired}\) option. It uses just one ordinary mask,
+reading from the packed root. Form
+\[
+  Y(q)=X(-q),\qquad C_2(q)=(C_*(q),C_*(-q)).
+\]
+Find the largest s, taking at least one, such that some
+**nonwrapping** interval with least \(C_2\) period p contains
+s disjoint subintervals with the following property. On each
+of them, both X and Y fail every period \(ep,\ 1\le e\le s\).
+Call the result \(V_2(l)\).
+
+This too suffices in (4). Both fields of \(C_2\) are
+projections of W at \(b\ge1\) by the exchange of its two
+lists. The containing intervals constructed from nonwrapping
+marked slots lie in one lap. As before a smaller least period
+of the projection divides the original period, preserving all
+the failures. Conversely any occurrence in this test has
+length at least \(s(sp+1)\), since a subinterval must fail
+period sp. Therefore \(V_2\le V_*\) by projection and the
+same divisibility argument.
+
+Enumerate maximal p-periodic intervals as in the cyclic scan,
+clipping the searches to one lap. For fixed s and p the first
+subinterval can always start at the beginning of the available
+word, since extending it preserves each failure. For each of
+the two words and each tested shift, find the first unequal
+pair by a common prefix query. End the subinterval immediately
+after the latest of the second positions. No earlier end can
+work, and this one leaves the longest possible suffix. Repeat
+greedily s times. Binary search s up to the square root of the
+length divided by p. This uses \(O(N\log^3(2N))\) work and
+linear space by the previous run count, since each trial on
+length L uses \(O(s^2)=O(L/p)\) queries. The
+[direct check](test_rank_mask_power_scan.py) packs subintervals
+by dynamic programming instead.
+
+| Width | Mean \(\log_2 V_2\) | Max \(V_2\) | Max \(V_2\) among cuts \(l\ge17\) |
+|---:|---:|---:|---:|
+| 21 | 1.025 | 12 | 1 |
+| 27 | 1.867 | 24 | 7 |
+| 31 | 3.623 | 109 | 19 |
+| 37 | 4.185 | 191 | 28 |
+| 42 | 3.219 | 111 | 17 |
+| 45 | 4.388 | 279 | 30 |
+| 50 | 3.290 | 191 | 17 |
+
+The split at 17 follows the [sixteen-site section](rank-charge-head.md).
+At width 50 the score at cut 46 falls from 108 in the
+one-direction test with \(C_*\) to 1 with \(C_2\) and simultaneous
+failures. But the maximum over cuts is still 191, attained
+at both 2 and 3. Neither the finite reduction nor the location
+of these maxima supplies an asymptotic bound. Run
+\(\texttt{/tmp/powers --paired 50}\) for the complete cut list.

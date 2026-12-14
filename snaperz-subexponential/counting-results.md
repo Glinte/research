@@ -225,7 +225,9 @@ keep breaking the pattern. In the stronger version the same
 must happen in [both directions at once](rank-mask-powers.md#simultaneous-breaks-and-the-open-examples)
 in exponentially many disjoint intervals, with nearby path
 endings. The [scanner](rank-mask-powers.md#exact-measurements)
-tests the simpler one-direction condition.
+tests the one-direction condition and
+[simultaneous failures](rank-mask-powers.md#scanning-simultaneous-failures)
+without the ending requirement.
 
 Two examples show why the extra requirements matter. An
 [open seven-site strip](rank-mask-device.md) can have
