@@ -338,10 +338,14 @@ currents, a contradiction. So in this case at most
 Over the Q slots and all \(1\le e\le s\), discard at most
 \((n+1)Q^2s(s+1)/2\) windows with any such mark. This still
 leaves more than s windows after the previous deletions.
-Use the enlarged subintervals just described for both tests
-and select slots spaced by at least six. There is still a
-margin of L ordinary ticks inside I and at least \(2L\)
-between chosen subintervals. The same zero gap bound gives
+Ignore slot \(Q-1\), whose enlarged interval could reach the
+right endpoint of I. In each remaining window there are at
+least \(G-1\ge 6s\) marked slots left. Greedily taking the
+leftmost available slot and skipping the next five indices
+gives s slots spaced by at least six. Use the enlarged
+subintervals just described for both tests. They have a
+margin of at least L ordinary ticks inside I and at least
+\(2L\) between them. The same zero gap bound gives
 the stated margins in indices. This proves the strengthening
 and (4).
 
