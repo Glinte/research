@@ -207,3 +207,63 @@ of all positions. This literal tool uses b≤64. Run
 `python3 -m unittest test_carry_return_patterns test_carry_return_pattern_measure`
 for the discovery counter, perturbed histories, a long compressed lap,
 literal scanner comparisons and the exhaustive short binary ratio check.
+
+## Two parity bits per gate
+
+There is a second binary criterion using no pattern indicators at all.
+For each tick write U and V for the **prefix parities** of the input
+and output tape respectively. The prefix includes its indexed bit. Use
+V_{−1}=0, V_0=1 and V_{L−1}=n mod 2. At every gate i from 0 to L−3
+one extra bit R_i suffices. Impose just the congruence
+
+    2 V_(i+1) + 2 U_(i+1) + V_i − V_(i−1) − U_(i+2) + R_i = 0 mod 4.    (1)
+
+**Claim.** Given U, (1) determines all V and R uniquely. V is the
+true successor and R_i = V_(i−1) xor V_i xor U_(i+2).
+
+Indeed the control bit is C=V_(i−1) xor V_i. The parity of the
+following two bits at that gate is P=V_i xor U_(i+2), since the
+preceding gates act entirely within the prefix through i+2. The
+swap changes prefix parity through i+1 exactly when C and P are both
+one, and no other gate can change this particular parity. Thus
+
+    V_(i+1) = U_(i+1) xor (C and P).
+
+For bits a,b,c the expression (a xor b) and (b xor c) is b xor
+maj(a,b,c). Twice the majority equals a+b+c−(a xor b xor c) over the
+integers. Apply this with a=V_(i−1), b=V_i, c=U_(i+2), and multiply
+the update by two modulo four. This gives (1). Conversely for each
+successive i the unknown pair (V_(i+1),R_i) enters as twice the
+first bit plus the second, so it is uniquely determined.
+
+The [parity counter](carry_return_parity.py) keeps independent words
+V_j for 1≤j≤L−2 and R_i for 0≤i≤L−3. Let Z' be the largest substring
+ratio of these 2(L−2) words over one lap. Deterministic bit work is
+poly(n,Z'). Use the same binary discovery routine as above. Check
+the first proposed frame literally and for each later frame substitute
+the preceding V for U. The [modular sum verifier](carry-return-linear.md#arbitrary-integer-modulus-without-factoring)
+finds the first violation of (1) using at most six independent words
+per congruence. By uniqueness this is the first wrong frame even for
+errors only in R. For termination, intersect half-prefix matches for
+all stored V words. Unstored all-zero words impose no condition. The
+first frame now represents the **successor** of the packed input.
+Equality of its prefix parities gives equality of the whole successor
+tape, and invertibility gives the same return test. At even p read
+the penultimate tape bit as V_(L−2) xor V_(L−3) at index p/2−1.
+
+Run `/tmp/patterns --parity n` to obtain n, period, and triples
+(d,k,position) maximizing d/k separately for V and R. An optional
+last argument changes the period cap. [Tests](test_carry_return_parity.py)
+compare the update to the ordinary sweep on all Catalan rows through
+width eight and exercise the binary verifier and packed counter.
+
+| n | V maximum | position | R maximum | position |
+|---|---|---|---|---|
+| 31 | 29120/23 | 48 | 32578/20 | 47 |
+| 35 | 56588/24 | 49 | 62431/21 | 48 |
+| 50 | 140939/32 | 57 | 143066/26 | 57 |
+| 69 | 274092/33 | 58 | 281080/27 | 58 |
+
+These are fewer separate histories than at b=3 above. The peak ratio
+is higher in each case. The modular argument establishes an exact
+alternative criterion, with no asymptotic improvement proved here.
