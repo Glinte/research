@@ -29,6 +29,7 @@ Use a cap that fits available memory for large widths.
     /tmp/local-history --flux 35
     /tmp/local-history --first-hits 35
     /tmp/local-history --tokens 43
+    /tmp/local-history --prediction 43
 
 These modes include the root at tick zero and omit its first return.
 The first line reports the period p. The optional cap still counts
@@ -238,6 +239,39 @@ immediately. A 1 becomes 2 precisely if it starts a run of
 length at least two. The collision bits immediately before
 and after the substring suffice for this test. Each bound
 holds before maximizing over sites and lengths.
+
+### Separating the wait list
+
+The `--prediction` mode measures the
+[prediction score F](rank-flux-erasure.md) and its
+[two separate readings](rank-flux-erasure-split.md) at
+both parities. Use \(P=[a>0]\). For F use the first-hit
+letter \(1+P+2Q+4W\), for M use \(1+P+2Q\).
+In J use one letter \((a,Q)\) per occupied episode,
+skipping all positive waits with Q zero. Keep ordinary
+episodes even when silent. Measure J in retained episodes,
+F and M in ticks, without wrapping. Each cell below gives
+the largest ratio over sites, before rounding.
+
+| Width | F site | F | M site | M | J site | J |
+|---:|---:|---:|---:|---:|---:|---:|
+| 21 | 10 | 358/17 | 10 | 374/18 | 11 | 71/6 |
+| 26 | 10 | 361/17 | 10 | 377/18 | 11 | 71/6 |
+| 29 | 22 | 2494/19 | 22 | 2462/19 | 24 | 358/6 |
+| 31 | 23 | 28469/24 | 23 | 28249/24 | 23 | 5180/11 |
+| 35 | 23 | 53239/26 | 23 | 54673/27 | 23 | 8774/12 |
+| 36 | 25 | 3821/27 | 25 | 3794/27 | 26 | 665/9 |
+| 42 | 26 | 68795/35 | 26 | 69320/36 | 26 | 9761/10 |
+| 43 | 25 | 1101062/34 | 25 | 1122372/35 | 25 | 143536/13 |
+| 50 | 27 | 136703/40 | 27 | 135027/40 | 28 | 17229/10 |
+
+M projects from F and can never exceed it. Here the
+increase from M to F is below 2.2% in every row. J is
+smaller than M in each sample. Neither comparison gives
+a growth bound. At even widths bounding M reduces to
+bounding the plain collision score by the parity test
+on the full runs. At either parity we still need the
+[window checks](rank-product-windows.md) when using F.
 
 ## What is measured
 

@@ -126,21 +126,31 @@ def flux_words(rows, i):
     return tuple(marked), gaps
 
 
-def token_words(rows, i):
+def token_words(rows, i, prediction=False):
     p = len(rows)
     starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
     stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
     plain = bytearray(int(bool(x[i-1] and x[i])) for x in rows)
     right = [i+1 < len(x) and bool(x[i+1]) for x in rows]
     d, e = plain.copy(), plain.copy()
+    waits = []
     for start, stop in zip(starts, stops, strict=True):
         hit = plain.index(1, start, stop)
         u, sent = right[start], right[stop % p]
         visible = any(right[t] or rows[t][i] > 1 for t in range(start, stop))
         multiple = visible and right[start:stop].count(False) > 1
         # Use the discharge identities independently of the C++ length tests.
-        d[hit] += u + 2*multiple
-        e[hit] += u + 2*(multiple or u) + 4*(multiple or sent)
+        if prediction:
+            a = hit-start
+            d[hit] += (a > 0) + 2*(multiple or u)
+            e[hit] = d[hit] + 4*(multiple or sent)
+            if not a or visible:
+                waits.append((a, stop-hit > 1 if not a else True))
+        else:
+            d[hit] += u + 2*multiple
+            e[hit] += u + 2*(multiple or u) + 4*(multiple or sent)
+    if prediction:
+        return bytes(e), bytes(d), tuple(waits)
     return bytes(plain), bytes(d), bytes(e)
 
 
@@ -508,6 +518,9 @@ class LocalHistory(unittest.TestCase):
 
     def test_tokens(self):
         self.check_first_hits("--tokens", "ADE", token_words)
+
+    def test_prediction(self):
+        self.check_first_hits("--prediction", "FMJ", lambda rows, i: token_words(rows, i, True))
 
     def check_first_hits(self, mode, names, words):
         for n in (2, 8, 13, 14, 15, 17, 19, 21):
