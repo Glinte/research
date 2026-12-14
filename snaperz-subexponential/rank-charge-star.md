@@ -88,3 +88,48 @@ periodic clock.
   tree edges. Expose one child at a time, keeping the
   full \(3k\)-block of every exposed vertex. If many
   trees are used their bounds must be summed.
+
+## A sharp fraction of binary linear observations
+
+Let X be a periodic word in \(\mathbb F_2^s\), \(s\ge1\).
+For a uniform vector r including zero take
+\(H_r=E(r\cdot X)\). If more than three quarters of the r
+satisfy \(H_r\le Q\), then for an absolute constant C
+\[
+                            E(X)\le (C Q)^{C s}.                \tag{3}
+\]
+In particular
+\[
+             \log_2(2E(X))
+                 \le O(s)\,\mathbb E_r\log_2(2H_r).            \tag{4}
+\]
+Apply (3) at eight times the mean on the log scale.
+
+Indeed let G be the set of good r. Fix r in G. The set
+\(G\cap(r+G)\) has more than \(2^{s-1}\) elements, so it
+spans the entire space. Fix any basis from that intersection.
+For each basis vector a, the three forms indexed by r, a
+and \(r+a\) are all good. The joint score of the first
+two is \(O(Q^3)\) by the
+[first disagreement bound](rank-block-breaks.md#counting-first-disagreements).
+Any change affects at least two of the three bits and any
+two recover the third. Repeated forms or a zero cause no
+problem, since in those cases the joint score is at most Q.
+
+Apply (1) with all forms from G as vertices, keeping at
+a center r only its chosen basis, omitting r itself if
+present in that basis. Those readings including the center
+determine X pointwise. Summing over at most \(2^s\) centers
+bounds the score by \(3\cdot2^s Q\,O(Q^3)^s\), as claimed.
+The basis is allowed to depend on the center. There is no
+need for all pairwise sums within a single basis to be good.
+
+The strict fraction is necessary for arbitrary words even
+at \(s=2\). Use two binary pulse trains with one pulse per
+period of lengths m and \(m+1\). Each has score at most two,
+as a factor shorter than its period has at most one pulse.
+Three of the four forms therefore have score at most two.
+The joint word has \(m(m+1)\) different length-\((m+1)\)
+factors, since the two pulse positions determine both
+starting residues and the periods are coprime. Its score
+is at least m.
