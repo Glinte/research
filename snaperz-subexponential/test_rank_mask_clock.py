@@ -1,6 +1,7 @@
 """Check the packed counter on single collision bits in both directions."""
 
 import unittest
+from itertools import product
 
 from idle_history import Tail
 from local_history_words import Words
@@ -29,6 +30,20 @@ def lap(n):
 
 
 class ClockTests(unittest.TestCase):
+    def test_all_short_proposals(self):
+        for n, ticks in ((2, 2), (3, 3), (4, 2)):
+            _, streams, _ = lap(n)
+            w = Words()
+            verify = Verify(w, n)
+            keys = [key for key in streams if key[0]]
+            target = tuple(w.build(streams[key][:ticks]) for key in keys)
+            data = {(0, k): verify.zeros(ticks) for k in range(2)}
+            words = [w.build(bits) for bits in product((0, 1), repeat=ticks)]
+            for candidate in product(words, repeat=len(keys)):
+                data.update(zip(keys, candidate))
+                self.assertEqual(verify.prefix(data, ticks) is not None,
+                                 candidate == target, (n, ticks, candidate))
+
     def test_prefixes(self):
         for n in range(1, 13):
             rows, streams, parity = lap(n)
