@@ -37,7 +37,31 @@ row can repeat many times. Two exact algorithms exploit this.
   when groups finish joining. If the same arrangement recurs
   shifted along the row, the same computation applies again.
 
-The second picture can help prove a bound for the first. Inside
+For a concrete example, run [Local](local_history.py) at width
+21, numbering sites from zero and taking the packed start as
+tick zero in inverse time. At tick 870 it proposes 61 ticks
+of motion assembled from two earlier stretches.
+
+| Sites | Earlier ticks used | New ticks verified |
+|---|---|---|
+| 0 through 15 | 403 through 451 | 870 through 918 |
+| 16 through 20 | 550 through 598 | 870 through 918 |
+
+These are 49 ticks. The next proposed tick fails at the join.
+At time 452 the left block sees an empty site 16. At time 599
+the right block has two particles there. The counter computes
+tick 919 directly and finds one particle there. It goes on to
+reuse 1,315 ticks in total before the first return at 1,874.
+The [comparisons](local-history.md) operate on compressed
+strings, so a long match can be checked in one operation on
+those strings. At this small width direct simulation is faster.
+
+The [two-bit bound](#two-collision-bits-per-site-suffice-at-every-width)
+below uses a variant that predicts occupancy and checks transfers
+with the help of reflection. The key question is how often the
+counter needs genuinely new pieces as the width grows.
+
+Particle groups can help bound the cost of copying. Inside
 a long gap a site reads from just one group. Repeated group
 histories can therefore explain many stretches of the site's
 history at once. The [finite recursion](rank-gap-finite.md) and
