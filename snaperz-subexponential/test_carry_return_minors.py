@@ -1,0 +1,74 @@
+import unittest
+from itertools import permutations
+from math import gcd, inf
+from random import Random
+
+from carry_return_minors import MatchingMinors, assignment, components, odd, primitive
+from phase_minors import order_one
+from test_phase_minors import expansion
+
+
+class MatchingTests(unittest.TestCase):
+    def test_orders(self):
+        random = Random(5555)
+        oracle = MatchingMinors()
+        for n in range(7):
+            for _ in range(60):
+                a = tuple(tuple(random.choice((None, None, *range(7))) for _ in range(n))
+                          for _ in range(n))
+                f = expansion(a)
+                want = min(f, default=inf), order_one(f)
+                self.assertEqual(oracle.order(a, True), want[1])
+                self.assertEqual(oracle.orders(a), want)
+                self.assertEqual(oracle.order(a), want[0])
+
+    def test_assignment(self):
+        random = Random(1733)
+        for n in range(1, 7):
+            for _ in range(35):
+                a = tuple(tuple(random.choice((None, None, *range(-4, 4))) for _ in range(n))
+                          for _ in range(n))
+                weights = []
+                for p in permutations(range(n)):
+                    edges = [a[i][j] for i, j in enumerate(p)]
+                    if None not in edges:
+                        weights.append(sum(edges))
+                found = assignment(a)
+                if not weights:
+                    self.assertIsNone(found)
+                    continue
+                best, reduced = found
+                self.assertEqual(min(weights), best)
+                self.assertEqual(weights.count(best) % 2, odd(reduced, False))
+                self.assertTrue(all(reduced[i][i] == 0 for i in range(n)))
+                self.assertTrue(all(x >= 0 for row in reduced for x in row if x is not None))
+                scales = []
+                for part in components(reduced):
+                    g, block = primitive(part)
+                    if any(x for row in block for x in row):
+                        scales.append(g)
+                self.assertEqual(gcd(*scales), gcd(*(x-best for x in weights)))
+
+    def test_components(self):
+        k = 3 << 270
+        n = 20
+        a = tuple(tuple((i+2*j if i <= j else 5*k+i+2*j) if i//2 <= j//2 else None
+                        for j in range(n)) for i in range(n))
+        oracle = MatchingMinors()
+        self.assertEqual(oracle.orders(a), (3*sum(range(n)), n//2*(k & -k)))
+        self.assertEqual(oracle.work["component"], 2)
+        self.assertEqual(oracle.work["eliminations"], 0)
+
+    def test_bordered(self):
+        oracle = MatchingMinors()
+        p = ((0, 1), (2, 4))
+        self.assertEqual(oracle.residual((None, 5), p, (None, 8)), 10)
+        self.assertEqual(oracle.residual((None, 5), p, (None, 8), 10), 11)
+        self.assertEqual(oracle.residual((0, 1), p, (7, 9), 7), inf)
+        self.assertEqual(oracle.residual((), (), (), 5), 5)
+        with self.assertRaises(ValueError):
+            oracle.residual((1,), ((None,),), (2,))
+
+
+if __name__ == "__main__":
+    unittest.main()
