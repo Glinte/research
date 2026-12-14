@@ -3,7 +3,7 @@
 import unittest
 from itertools import product
 
-from rank_gap_density import find, observe, scan
+from rank_gap_density import find, observe, scan, section_distance
 from rank_gap_root import Event, graph
 from rank_gap_word import marks
 from rank_release_images import Lap
@@ -45,9 +45,26 @@ class DensityTests(unittest.TestCase):
     def test_agreement_and_distance_at_every_frame(self):
         samples = [((0, 0, 1), (0, 1, 1)), ((0, 1, 1), (0, 0, 1))]
         self.assertTrue(find(samples, 3, 3, difference=2)[0])
+        self.assertFalse(find(samples, 3, 3, staggered=True)[0])
         for changed in ((0, 1, 1), (1, 1, 1)):
             samples[1] = (samples[1][0], changed)
             self.assertFalse(find(samples, 3, 3)[0])
+
+    def test_sections(self):
+        lap = Lap(9)
+        sections = [s for s in product(range(3), repeat=5)
+                    if all(i-j in (0, 1) for i, j in zip(s, s[1:]))]
+
+        def words(history):
+            for times in sections:
+                row = [history[t][i] for i, t in enumerate(times)]
+                yield tuple(min(2, y-x) for x, y in zip(row, row[1:]))
+
+        for i in range(len(lap.rows)-3):
+            pair = [tuple(x[-5:] for x in lap.rows[t:t+3]) for t in (i, i+1)]
+            expected = min(sum(p != q for p, q in zip(x, y))
+                           for x, y in product(*map(words, pair)))
+            self.assertEqual(section_distance(*pair, 2), expected)
 
     def test_packed(self):
         vertices, _ = graph(31)

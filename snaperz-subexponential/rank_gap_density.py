@@ -39,6 +39,20 @@ def observe(event, ticks, mode="end"):
     return tuple(result)
 
 
+def section_distance(left, right, threshold):
+    """Minimum clipped gap distance, sampling the two histories independently."""
+    m = len(left)
+    cost = [[0]*m for _ in range(m)]
+    for j in range(1, len(left[0])):
+        # Current times u,v have predecessor times u or u+1, v or v+1.
+        cost = [[min(cost[s][t]+(min(threshold, left[u][j]-left[s][j-1]) !=
+                                  min(threshold, right[v][j]-right[t][j-1]))
+                     for s in range(u, min(m, u+2))
+                     for t in range(v, min(m, v+2)))
+                 for v in range(m)] for u in range(m)]
+    return min(map(min, cost))
+
+
 def separated(left, right, threshold, difference):
     """At every frame enough internal gaps differ after clipping."""
     def clipped(row):
@@ -48,7 +62,8 @@ def separated(left, right, threshold, difference):
                for x, y in zip(left, right))
 
 
-def find(samples, cut, block, *, border=1, threshold=2, difference=1, copies=1):
+def find(samples, cut, block, *, border=1, threshold=2, difference=1, copies=1,
+         staggered=False):
     """Largest number of disjoint blocks supporting a binary product.
 
     Each entry of samples is a nonempty history from one productive event
@@ -89,9 +104,12 @@ def find(samples, cut, block, *, border=1, threshold=2, difference=1, copies=1):
                 viable = [x for x, mask in table.items()
                           if all((g & mask).bit_count() >= copies for g in groups)]
                 for pair in combinations(viable, 2):
-                    if separated(*pair, threshold, difference):
-                        split = tuple(g & table[x] for g in groups for x in pair)
-                        extend(chosen+(Choice(j, pair),), split, j+block)
+                    if not separated(*pair, threshold, difference):
+                        continue
+                    if staggered and section_distance(*pair, threshold) < difference:
+                        continue
+                    split = tuple(g & table[x] for g in groups for x in pair)
+                    extend(chosen+(Choice(j, pair),), split, j+block)
 
     extend((), ((1 << len(samples))-1,), 0)
     return best, tuple(tuple(i for i in range(len(samples)) if mask >> i & 1)
@@ -121,6 +139,7 @@ if __name__ == "__main__":
     parser.add_argument("block", type=int)
     parser.add_argument("ticks", type=int)
     parser.add_argument("--mode", default="end", choices=("start", "middle", "end"))
+    parser.add_argument("--staggered", action="store_true")
     for name, default in (("border", 1), ("threshold", 2), ("difference", 1), ("copies", 1)):
         parser.add_argument("--"+name, type=int, default=default)
     args = vars(parser.parse_args())
