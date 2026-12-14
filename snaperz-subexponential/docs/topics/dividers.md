@@ -128,7 +128,7 @@
 
 ## [Reading pile transfers from reflected supports](../../support-mirror.md)
 
-- Code · [`local_history_words.py`](../../local_history_words.py), [`support_mirror.py`](../../support_mirror.py)
+- Code · [`local_history_words.py`](../../local_history_words.py), [`support_mirror.py`](../../support_mirror.py), [`support_pairs.py`](../../support_pairs.py)
 - Tests · [`test_support_mirror.py`](../../test_support_mirror.py)
 
 ## [The exact support horizon and its unique long ambiguity](../../support-wave.md)
