@@ -112,6 +112,16 @@
 - Code · [`head_spectrum.py`](../../head_spectrum.py)
 - Tests · [`test_head_spectrum.py`](../../test_head_spectrum.py)
 
+## [How many bits does a site history need?](../../support-alphabet.md)
+
+- Code · [`support_alphabet.py`](../../support_alphabet.py), [`support_language.py`](../../support_language.py), [`support_pairs.py`](../../support_pairs.py)
+- Tests · [`test_support_alphabet.py`](../../test_support_alphabet.py), [`test_support_language.py`](../../test_support_language.py)
+
+## [A constant support record requiring a cut every three records](../../support-constant.md)
+
+- Code · [`support_constant.py`](../../support_constant.py)
+- Tests · [`support_constant_tests.py`](../../support_constant_tests.py)
+
 ## [No nonconstant autonomous model of occupancy support](../../support-factor-obstruction.md)
 
 - Code · [`support_factor_obstruction.py`](../../support_factor_obstruction.py)

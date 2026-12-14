@@ -49,6 +49,16 @@ and the current site occupied, plus the factor ratio inside long
 intervals. Charging every long interval separately would already
 require a bound on the period itself.
 
+An [isolated cycle](rank-transfer-components.md) can explain
+many errors at once. At width 69 and radius 4096 a single
+12-state cycle covers all 10,505 short errors. Four long
+exceptions remain. The [recursive bound](rank-transfer-descent.md)
+follows only the target site inside each smaller cycle. This
+gives \(2^{O(\sqrt{n\log n})}\) times a polynomial in two
+remaining quantities, the pooled factor ratio of head histories
+and the number of exceptions to prediction from nearby sites.
+Both growth bounds remain open.
+
 The [height clock counter](level-history.md) gives another way to
 bound construction. Each site keeps the support of itself and its
 right neighbor at every tick. At height b it records four bits only
@@ -82,6 +92,16 @@ records and at most one boundary bit must determine both transfer
 marks by a fixed rule per phase. Runs lasting at most three ticks
 always have a common backward rule. All 51 measured widths had
 K at most two. The growth of both D and K remains open.
+
+The [binary encodings](support-alphabet.md) preserve factor
+ratios up to constant factors. At even widths one bit per site
+and tick covers the full support observation. At all widths
+one bit per tick suffices for adjacent supports from length 43
+onwards, with a separate list of transfer marks. A
+[five-state decoder](support-constant.md#five-states) recovers
+the marks on repetitions of one empty and four occupied ticks.
+With five occupied ticks a nonpacked example needs p/18 pieces
+under the original repetition rules.
 
 The [pattern counter](carry-return-patterns.md) uses one binary
 indicator per observed pattern and position in the Fredkin sweep.
@@ -231,6 +251,15 @@ suffices on certain [chains of two-tick peaks](rank-follower-chain.md)
 even with varying heights. The general cost still includes the
 factor ratio at the chosen rank and the errors and long intervals
 needed for both directions.
+
+For [mixed bottom durations](rank-follower-mixed.md), cut a
+chain of two-tick peaks at each straight valley with at least
+three bottom visits and peak heights differing by at least two.
+With q cuts at most \(1+\lfloor q/2\rfloor\) bits suffice.
+The [matching rule](rank-follower-bridge.md) can link valleys
+across intervening low motion. After a straight valley ending
+below its starting height, [smaller packed orbits](rank-follower-reset.md)
+of at most half the width predict an initial part of a stay.
 
 The [position counter](rank-separation.md) eliminates the peak bit
 histories. It costs **poly(n,W,L)**, with W the largest substring

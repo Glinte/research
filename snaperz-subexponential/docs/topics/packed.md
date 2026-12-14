@@ -278,9 +278,22 @@
 - Code · [`rank_follower.py`](../../rank_follower.py), [`rank_follower_census.py`](../../rank_follower_census.py)
 - Tests · [`rank_follower_tests.py`](../../rank_follower_tests.py)
 
+## [Two straight valleys separated by arbitrary motion](../../rank-follower-bridge.md)
+
+- Tests · [`rank_follower_bridge_tests.py`](../../rank_follower_bridge_tests.py)
+
 ## [One split bit on a chain of peaks at different heights](../../rank-follower-chain.md)
 
 - Tests · [`rank_follower_chain_tests.py`](../../rank_follower_chain_tests.py)
+
+## [How many split bits do mixed bottom durations require?](../../rank-follower-mixed.md)
+
+- Tests · [`rank_follower_mixed_tests.py`](../../rank_follower_mixed_tests.py)
+
+## [A descent fixes a suffix of the row and its next splits](../../rank-follower-reset.md)
+
+- Code · [`rank_follower_reset.py`](../../rank_follower_reset.py)
+- Tests · [`rank_follower_reset_tests.py`](../../rank_follower_reset_tests.py)
 
 ## [The individual particle moves form a median graph](../../rank-geometry.md)
 
@@ -301,6 +314,12 @@
 
 - Code · [`rank_surface.py`](../../rank_surface.py)
 - Tests · [`test_rank_surface.py`](../../test_rank_surface.py)
+
+## [Carrying an isolated component past prediction errors](../../rank-transfer-components.md)
+
+- Code · [`rank-transfer-components.py`](../../rank-transfer-components.py)
+
+## [Descending to individual sites of isolated cycles](../../rank-transfer-descent.md)
 
 ## [Repetition from ordered site updates on either side of a moving wall](../../rank-wall.md)
 
