@@ -3,7 +3,7 @@
 from collections import Counter
 import unittest
 
-from rank_gap_exposure import Predictor, codes, suffix
+from rank_gap_exposure import Predictor, codes, peak, suffix
 from rank_gap_root import graph
 from rank_release_images import Lap
 
@@ -48,6 +48,10 @@ class ExposureTests(unittest.TestCase):
             children, _ = graph(n)
             for x in children:
                 self.check_model(n, children, Predictor(children, x))
+
+    def test_peak(self):
+        self.assertIsNone(peak(2))
+        self.assertEqual(peak(19), (14, 8, 16, 14, 13, 1/14, 1))
 
     def test_threshold(self):
         # Distinct parents with a common height must have a common left row.

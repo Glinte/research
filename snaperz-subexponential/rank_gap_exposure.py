@@ -104,12 +104,33 @@ def codes(n, misses):
     return (1 << misses)*comb(n, misses)*comb(n+misses-1, misses)
 
 
+def peak(n):
+    """Measure all paths to one vertex attaining the hidden-piece maximum."""
+    from rank_gap_tapes import scanned
+
+    layout, groups = scanned(n)
+    if not groups:
+        return None
+    h, v = max((sum(1 for _ in part.rows(layout.span[x])), x)
+               for x, pieces in groups.items() for part in pieces)
+    model = Predictor(layout.children, v)
+    total, errors, worst = model.statistics()
+    return h, v.cut, len(v.row), total, len(model.starts), errors/total, worst
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("width", nargs="+", type=int)
+    parser.add_argument("--peak", action="store_true")
     args = parser.parse_args()
-    print("n period M starts misses mean worst")
+    print("n H cut width paths starts mean worst" if args.peak else
+          "n period M starts misses mean worst")
     for n in args.width:
+        if args.peak:
+            data = peak(n)
+            if data:
+                print(n, *data[:-2], f"{data[-2]:.4f}", data[-1], flush=True)
+            continue
         children, _ = graph(n)
         model = Predictor(children)
         p, total, worst = model.statistics()
