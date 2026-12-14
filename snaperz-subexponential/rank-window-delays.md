@@ -21,9 +21,14 @@ Use the visible list at one nonhead site, the notation
 and two equations of the [window test](rank-product-windows.md#two-equations-and-two-schedules).
 On this list put
 \[
-  U=(H,a),\qquad V=(u,T,I),\qquad
+  U=(H,a,G),\qquad V=(u,T,I,s,J_{\rm int}),\qquad
   D=\sum_{i<s}(1+\gamma_i),\qquad C=q_s I.
 \]
+Here G names the list of silent episodes in the gap,
+each with its length and offset from the gap start.
+The field \(J_{\rm int}\) names the list of interior
+collision lengths \((\gamma_2,\ldots,\gamma_{s-1})\),
+empty when there are fewer than three discharges.
 Use these D and C **also when studying gaps**. Write S
 and R for the schedules with m and \(m^*\) respectively.
 Let P be the total particle count strictly to the left
@@ -94,7 +99,17 @@ These are polynomial in n and F by the
 Keep the full U and V in those scans. They are available
 together with the indicated fields. In particular the
 right reading in reverse time sees both support bits,
-with their roles exchanged.
+with their roles exchanged. It also sees the interior
+transfers in reverse order. These equal the corresponding
+interior collision lengths, since after each nonfinal
+discharge the pile resets to one. The two left readings
+know all silent episodes by the
+[recovered tick history](rank-flux-erasure.md#reinsert-the-silent-episodes),
+since reflection preserves their lengths and reverses
+their placements in the gap. Name complete lists at the
+lowest grammar join where they become complete, with one
+correction at the cut. Equal lists use the same name.
+This only concerns size on genuine histories.
 
 Choose one difficult occurrence of each different
 length-k target \((X,Y)\). Put \(h=100(n+g)\).
@@ -269,6 +284,12 @@ empty site. At a visible episode the sole transfer is
 independent of a, and the multiple case agrees by (2).
 Matching P makes the exchanged rows have the correct
 total and prefix inequalities.
+
+Even with a nonzero e, the s and \(J_{\rm int}\) fields
+pin down all interior discharges. At a multiple the
+only variable in D once V is fixed is \(\gamma_1\).
+Moreover any actual correction changing C requires
+\(I=T=1\) at that position, since C is zero otherwise.
 
 In particular suppose F is subexponential but the
 least budget with \(R_L\le L\) is at least \(2^{cn}\)

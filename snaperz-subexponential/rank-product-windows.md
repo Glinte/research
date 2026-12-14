@@ -268,3 +268,80 @@ length r exhibits a schedule repeating with period r over
 at least \((2L+1)r+1\) positions. These conclusions
 require no period in the opposite schedule at that very
 location.
+
+## Measurements and checks
+
+The [census program](rank_product_alignment_census.cpp)
+measures the alignment condition on the **whole** visible
+list for each of the two equations with the schedules
+above. It uses the [same component calculation](rank-product-alignment-census.md#exact-algorithm)
+as for the earlier schedule with right support. Its
+parameter is the least scale at a specified modulus,
+maximized over sites. This stronger condition on the
+whole list is sufficient on every subinterval.
+
+On widths 1 through 43, 50 and 69, **both gap tests**
+had scale one without an index. The exceptions to scale
+one for the amount test were as follows.
+
+| Duration used | Scale two | Scale three |
+|---|---|---|
+| m | 35, 37, 38, 39, 40, 41, 42 | 43, 50, 69 |
+| \(m^*\) | 35, 36, 37, 38, 39, 41, 42 | 43, 50, 69 |
+
+Thus the choice of direction helps in opposite ways at
+36 and 40. Appending the index modulo four removes all
+these exceptions except 42, where both schedules need
+scale two. Modulo eight works there at scale one.
+
+We also checked both schedules with modulus eight on
+44, 45, 46, 48, 52, 54, 56, 58, 60, 62, 72 and 74.
+At 47 and 51 we checked only the forward duration with
+modulus eight. All these gap checks have scale one.
+At widths 54 and 74 the amount check needs scale two
+in both directions. These are all the exceptions at
+modulus eight. The forward test there gives
+
+| Width | Site | Conflicting indices | Merging edge length | Scale at modulus 5 | Scale at modulus 16 |
+|---:|---:|---:|---:|---:|---:|
+| 54 | 34 | 246786 and 246714 | 24 | 3 | 1 |
+| 74 | 57 | 936097 and 936121 | 24 | 3 | 1 |
+
+A multiple of a passing modulus can only remove edges.
+Thus at all **59 widths**, covering 458,984,974 visible
+episodes, the forward duration with modulus 16 suffices
+at scale one for both checks. This implies \(R_{16}=1\)
+on this sample. The earlier [schedule with right support](rank-product-alignment-census.md)
+had no exceptions at modulus four. Neither measurement
+settles an asymptotic growth rate.
+
+To reproduce the comparisons, run these commands from
+the project directory. The two largest laps require
+substantial memory for the literal columns and suffix
+arrays. The compressed counter does not use this census.
+
+    g++ -O3 -std=c++17 rank_product_alignment_census.cpp -o /tmp/windows
+    for mode in gaps amounts reflected-gaps reflected-amounts; do
+        /tmp/windows --$mode $(seq 1 43) 50 69
+        /tmp/windows --$mode --modulus 4 35 36 37 38 39 40 41 42 43 50 69
+        /tmp/windows --$mode --modulus 8 42 44 45 46 48 52 54 56 58 60 62 72 74
+    done
+    /tmp/windows --gaps --modulus 8 47 51
+    /tmp/windows --amounts --modulus 8 47 51
+    /tmp/windows --amounts --modulus 5 54 74
+    /tmp/windows --amounts --modulus 16 54 74
+
+The [scanner tests](test_rank_product_windows.py) include
+an overlapping source, a match exactly at the earlier
+split, unrelated summands, switching schedules and a
+compressed example of length \(2^{36}\). The
+[counter tests](test_rank_window_visible.py) force both
+new checks on every prefix at five widths, verify the
+two durations independently at width 15 and compare
+4,096 compressed laps with the scalar endpoint. The
+[census tests](test_rank_product_alignment_census.py)
+compare the four new modes against exhaustive shift
+graphs and check opposite witnesses at widths 36 and 40.
+
+    uv run --frozen pytest -q test_rank_product_windows.py test_rank_window_visible.py test_rank_product_alignment_census.py
+    python3 -c 'from rank_window_visible import WindowVisible; print(WindowVisible().packed(21))'
