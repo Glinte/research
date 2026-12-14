@@ -934,10 +934,12 @@ with literal lifts. Run
 
 ## 9. What exponential growth would force on these rings
 
-**Theorem.** Suppose λ>0 as defined in Section 6. There exists
-one g≥53 such that
+**Theorem.** Suppose λ>0 as defined in Section 6. Put
+u(d)=ceil(log₂(d+4))−2. There exists one 53≤g≤1/(2λ)
+such that
 
-    lim_(n→∞) log(1+P_g(n!)) / n! ≥ 2λ/(2−5λ) > 0.           (7)
+    lim_(n→∞) log(1+P_g(n!)) / n! ≥ 2/(2/λ−1−u(2g))
+                                  ≥ 2λ/(2−6λ) > 0.           (7)
 
 In particular there are primitive binary sources of widths 2m
 with arbitrarily large powers of two dividing m, all losing period
@@ -959,7 +961,7 @@ For any finite set A of at least two integers put c equal to
 the largest c_g over positive differences of members of A.
 Then
 
-    λ ≤ max(1/(2|A|), 2c/(2+5c)).                             (8)
+    λ ≤ max(1/(2|A|), c/(1+3c)).                             (8)
 
 This would suffice for subexponential growth if one could take
 |A| arbitrarily large and c arbitrarily small at the same time.
@@ -1045,9 +1047,9 @@ origin and recentering at the next marker. Let D be their gap
 sequence, in ordinary levels. Write h(D) for the phase entropy
 per ordinary phase of the binary marker column at fixed gaps.
 It is the same at all the markers almost surely. By
-[Section 13 of the height rows](height-rows.md#13-recovering-older-phases-through-several-markers),
+[Section 14 of the height rows](height-rows.md#14-overtaking-zeros),
 
-    E(1/h(D)) ≤ 2 E D_0 − 5,          E D_0 ≤ 1/λ.            (9)
+    E(1/h(D)) ≤ 2 E D_0 − 1 − E u(D_0),    E D_0 ≤ 1/λ.     (9)
 
 The first inequality also holds under conditioning on any
 positive-probability event of D invariant under recentering.
@@ -1103,9 +1105,15 @@ using this graph.
 
 ### Spacing and entropy
 
-By (9) some positive-probability set has
-2h(D)≥2λ/(2−5λ). Choosing any occurring value D_0=2g on
-such a set gives (7). The lower bound g≥53 is Section 6.
+Condition on the minimum gap min_j D_j=2g. This is invariant
+under recentering. At least one value with positive probability
+has conditional mean gap at most 1/λ by (9). For this value
+53≤g≤1/(2λ), using Section 6 for the lower bound. On this
+event 2h(D)≤a_g since the minimum occurs somewhere. So
+
+    2/a_g ≤ E(1/h(D) | min_j D_j=2g) ≤ 2/λ−1−u(2g).
+
+Since u(106)=5, this proves (7).
 
 For (8) condition first on 2h(D)>c whenever this event has
 positive probability. The sets M_j+2A at the successive marker
@@ -1117,7 +1125,7 @@ even sites gives
 
 Taking conditional expectations and letting k grow shows
 E D_0≥2|A| under this conditioning. On the other event of
-positive probability, (9) gives E D_0≥1/c+5/2. If c=0 that
+positive probability, (9) gives E D_0≥1/c+3. If c=0 that
 event has probability zero. The unconditional mean is at least
 the smaller bound, and is at most 1/λ, proving (8).
 
@@ -1144,7 +1152,7 @@ finite,
 
 then for some integer 53≤g≤L−1,
 
-    b_g ≥ 2/(4L−9).
+    b_g ≥ 2/(4L−5−u(2g)) ≥ 2/(4L−10).
 
 Thus proving b_g=0 for every fixed g would make both excesses
 grow faster than log n. The same condition would bound the
@@ -1204,14 +1212,11 @@ arbitrarily long windows on paths give a doubly infinite path
 by finiteness. Thus almost surely on D_0=2g the paired entropy
 obeys 2h(D)≤b_g.
 
-Finally take 0<r<2/(4L−9). Under conditioning on 2h(D)≤r,
-if this has positive probability, (9) gives mean gap at
-least 1/r+5/2>2L−2. So 2h(D)>r has positive probability
-and its conditional mean gap is at most 2L−2. On this event
-some 2g≤2L−2 occurs with positive probability, giving b_g>r.
-The gap theorem gives g≥53. Taking the maximum over the
-finitely many possible g and then increasing r proves the
-bound.
+As in Section 9 choose a minimum gap 2g of positive probability
+for which the conditional mean gap is at most 2L−2. This gives
+53≤g≤L−1. By recentering, 2h(D)≤b_g on this event. Applying
+the first inequality in (9) conditionally gives
+2/b_g≤4L−5−u(2g), as required.
 
 ## 11. One vertical list is one box history
 
@@ -1425,8 +1430,10 @@ of a rate follows exactly as for B_g in Section 10, using the
 subset graph.
 
 In particular (7) holds for the primitive Q_g count at some
-fixed g≥53. The quantitative packed-period implication in
-Section 10 also holds with the dyadic rate of Q_g. Equivalently,
+53≤g≤1/(2λ). The quantitative packed-period implication in
+Section 10 also holds with the dyadic rate of Q_g. Indeed
+replacing g by a smaller index can only decrease the required
+rate in either bound, and rates below index 53 vanish. Equivalently,
 for subexponential growth of all cyclic singleton words it
 suffices that the minimum first lift duration in (14) tend
 to infinity as the power of two dividing m tends to infinity.
