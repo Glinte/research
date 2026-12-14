@@ -1,0 +1,70 @@
+"""Test independent-stride histories against explicit interleavings."""
+
+from random import Random
+import unittest
+
+from carry_return_strides import Sample, Stripe
+from local_history_words import Progression, Words
+from test_carry_return_linear import repeat
+
+
+def stripe(w, data, stride):
+    return Stripe(tuple(w.build(data[i::stride]) for i in range(stride)), len(data))
+
+
+def negative(x):
+    return -x
+
+
+class StrideTests(unittest.TestCase):
+    def test_long_phase(self):
+        w = Words()
+        h = 7*5*(1 << 22)
+        lanes = tuple(repeat(w, w.build((i+7*j) % 5 for j in range(5)), 1 << 23)
+                      for i in range(7))
+        text = Stripe(lanes, 2*h)
+        self.assertEqual(text.matches(w), Progression(5, h, 5))
+
+    def test_matches(self):
+        rng = Random(21)
+        for h in range(1, 50):
+            for m in (1, 2, 5, 6, 12, 19, 51):
+                pattern = [rng.randrange(2) for _ in range(rng.randrange(1, h+2))]
+                data = (pattern * (2*h))[:2*h]
+                w = Words()
+                hits = stripe(w, data, m).matches(w)
+                found = [] if hits is None else list(range(hits.first, hits.last+1, hits.step))
+                expected = [s for s in range(1, h+1) if data[s:s+h] == data[:h]]
+                self.assertEqual(found, expected)
+
+    def test_common(self):
+        rng = Random(515)
+        w = Words()
+        sample = Sample(w)
+        data = [rng.randrange(5) for _ in range(73)]
+        for old in range(1, 12):
+            text = stripe(w, data, old)
+            for new in range(1, 13):
+                for i in range(new):
+                    pattern = data[i::new]
+                    end = rng.randrange(1, len(pattern)+1)
+                    if end < len(pattern):
+                        pattern[end] += 1
+                    self.assertEqual(sample.common(w.build(pattern), text, i, new), end)
+
+    def test_first_errors(self):
+        rng = Random(22)
+        for _ in range(45):
+            w = Words()
+            sample = Sample(w)
+            n = rng.randrange(1, 201)
+            end = rng.randrange(1, n+1)
+            a, b = [[rng.randrange(5) for _ in range(n)] for _ in range(2)]
+            c = [0]+[a[i]+b[i-1] for i in range(1, n)]
+            if end < n:
+                c[end] += 2
+            offers = [stripe(w, data, rng.randrange(1, 8)) for data in (a, b, c)]
+            law = [(0, 0, None), (1, -1, None), (2, 0, negative)]
+            self.assertEqual(sample.sum(offers, law, n), end)
+            self.assertEqual(sample.sum(offers, law, n, modulus=2), n)
+            self.assertEqual(sample.sum(offers, law, n, modulus=4), end)
