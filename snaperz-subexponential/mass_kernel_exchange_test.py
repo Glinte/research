@@ -5,9 +5,11 @@ from unittest import TestCase
 from height_rows import branch, lifts, saturated
 from height_window import Graph, graphs
 from mass_kernel_exchange import (
-    exact_strip, exchanged_words, halving_count, opposed, path_bound, preserving,
+    departures, exact_strip, exchanged_words, halving_count, height_profiles,
+    heights, opposed, path_bound, preserving,
 )
 from orbit_lift_flow import flow
+from orbit_lift_returns import return_graph
 
 
 def _admitted(word, g, fixed):
@@ -23,6 +25,21 @@ def _period(x):
 
 
 class ExchangeTest(TestCase):
+    def test_vertex_duality(self):
+        for g in range(1, 10):
+            x = height_profiles(g)
+            temporal = return_graph(g)
+            w = tuple(departures(a) for a in x.label)
+            self.assertEqual(len(w), len(temporal))
+            self.assertEqual(tuple(heights(v) for v in w), x.label)
+            edges = {v: {w[j] for j in row} for v, row in zip(w, x.reverse().edges)}
+            self.assertEqual(edges, {v: {u for u, f in row}
+                                     for v, row in temporal.items()})
+            for a, v in zip(x.label, w):
+                self.assertEqual(a[-1]//2, int(v[-1] < 2*g-1))
+                for k in range(1, g):
+                    self.assertEqual(a[2*k-1] <= 1, v[k] >= 2*k)
+
     def test_exact_and_repeated_lifts(self):
         for info, y in graphs():
             g = info[0]

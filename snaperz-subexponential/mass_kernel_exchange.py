@@ -6,23 +6,69 @@ from height_window import Graph, _components, graphs
 from mass_kernel_saturation import Readings, _cyclic, _restrict
 
 
-def exact_strip(g):
+def height_profiles(g):
     """Unmerged paired-word graph that retains every intermediate height."""
     if type(g) is not int or g < 1:
         raise ValueError("use a positive half-gap")
-    x = Graph(((0, 0), (1, 1), (2, 2)), ((1,), (0, 2), (1,)))
+    x = Graph(((0,), (1,), (2,)), ((1,), (0, 2), (1,)))
     for _ in range(2*g-2):
-        states = ((i, c) for i, (_, b) in enumerate(x.label) for c in range(b+2))
+        states = ((i, c) for i, a in enumerate(x.label) for c in range(a[0]+2))
         ids = {p: j for j, p in enumerate(states)}
         edges = []
         for i, c in ids:
-            b = x.label[i][1]
-            edges.append(tuple(ids[j, min(c, b) if x.label[j][1] < b else b+1-(c == b+1)]
+            b = x.label[i][0]
+            edges.append(tuple(ids[j, min(c, b) if x.label[j][0] < b else b+1-(c == b+1)]
                                for j in x.edges[i]))
-        x = _cyclic(Graph(tuple((x.label[i][0], c) for i, c in ids), tuple(edges)))
-    edges = tuple(tuple(j for j in row if b == 0 or x.label[j][1] == b-1)
-                  for (_, b), row in zip(x.label, x.edges))
-    return _cyclic(Graph(tuple(a for a, _ in x.label), edges)).bits()
+        x = _cyclic(Graph(tuple((c,)+x.label[i] for i, c in ids), tuple(edges)))
+    edges = tuple(tuple(j for j in row if not a[0] or x.label[j][0] == a[0]-1)
+                  for a, row in zip(x.label, x.edges))
+    x = _cyclic(Graph(x.label, edges))
+    even = tuple(a for a in x.label if a[-1] != 1)
+    bits = Graph(tuple(a[-1] for a in x.label), x.edges).bits()
+    return Graph(even, bits.edges)
+
+
+def exact_strip(g):
+    """Keep the original paired bit at each vertex of the full height strip."""
+    x = height_profiles(g)
+    return Graph(tuple(a[-1]//2 for a in x.label), x.edges)
+
+
+def _update(a, b, c):
+    return b if a == b+1 else a if b == c+1 else b+1
+
+
+def departures(a):
+    """Time profile of the box at one even strip vertex, on a promised input."""
+    n = len(a)+1
+    b = [1-t%2 for t in range(n+1)]
+    for q in range(1, n//2+1):
+        for i, v in enumerate(a):
+            if v > q:
+                b[i+q] = q+1
+        a = [_update(x, y, z) for x, y, z in zip(a, a[1:], a[2:])]
+    return tuple(t for t in range(n) for _ in range((b[t+1]-b[t]+1)//2))
+
+
+def heights(w):
+    """Recover a full height-strip vertex from just one valid departure list."""
+    n = 2*len(w)
+    b = [1]*(n+1)
+    for t in w:
+        b[t+1] += 2
+    for t in range(n):
+        b[t+1] += b[t]-2
+    right = [max(u, v)-1 for u, v in zip(b, b[1:])]
+    a = [int(v > 0) for v in right[:-1]]
+    for q in range(1, n):
+        for t in range(n-q):
+            if b[t+q] > q:
+                a[t] = q+1
+        left = [0]
+        for t in range(n):
+            left.append(_update(left[-1], b[t], right[t]))
+        right, b = b, left
+    return tuple(a)
 
 
 def opposed(x, margin=7):

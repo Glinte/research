@@ -1183,3 +1183,129 @@ some 2g≤2L−2 occurs with positive probability, giving b_g>r.
 The gap theorem gives g≥32. Taking the maximum over the
 finitely many possible g and then increasing r proves the
 bound.
+
+## 11. One vertical list is one box history
+
+The unmerged graph G* of Section 8 is isomorphic to the
+**reverse** of the [binary return graph](orbit-lift-returns.md)
+before excluding earlier visits. Retain the height lists at the
+vertices of G*. Both conversions read one vertex at a time,
+without the circumference or neighboring vertices. Each uses
+O(g²) operations on O(log(g+1))-bit numbers. The correspondence
+also gives the binary visit tests at every earlier layer.
+
+Put N=2g. Write h_t for the physical heights after t flow ticks,
+in the shifted frame. The raw update is
+
+    h_(t+1)(r) = J(h_t(r), h_t(r+1), h_t(r+2)),
+    J(x,y,z) = y if x=y+1, else x if y=z+1, else y+1.
+
+Here J is the local height rule, distinct from the graph involution.
+Take an even site s=2j and the box at s−1,s. Write X_t for the
+contact heights of h_t. The data to be converted are
+
+    a_t = X_t(s) for 0≤t≤N−2,               the G* vertex,
+    w   = times of the g units sent by box j, with multiplicity.
+
+The [current identity](orbit-lift-flow.md#5-the-critical-binary-return)
+gives an equivalent form of w,
+
+    b_t = h_t(s−1) = 1−t+2 #{i : w_i<t},       0≤t≤N.        (10)
+
+Thus b_0=b_N=1 and b_t alternates parity.
+
+### The boundary of the two graph descriptions
+
+On either graph keep only edges on closed walks. A binary
+source reaching a nonzero binary row at N supplies one closed
+walk on each graph, by the construction of Section 8 and
+(10). For G* read y at the bottom without the requirement of
+complementary halves. If y is nonconstant the terminal row
+is nonzero as required. The constant y=1 is impossible since
+downward steps preserve minimum zero.
+
+One boundary case needs the raw heights. If y is all zero then
+X_(N−2) alternates 0,1. The source at that time is the constant
+binary word of ones. It reaches the all-one physical exit at
+N−1. Use height zero then and height one everywhere at N.
+This keeps the update and (10) valid. Conversely this is the only
+possible exit among the balanced walks of the temporal graph.
+An initial zero binary word sends a unit at every tick and is
+unbalanced. Otherwise an exit must be from the constant binary
+word of ones at some even tick 2k. Up to then each box sent k
+units by (10), then none on the exit tick and one per tick
+thereafter. The total is g only when k=g−1. This accounts also
+for g=1. In all cases the earlier contact heights obey the
+strip equations through N−2.
+
+### Computing w from a
+
+We have
+
+    b_t ≤ 1 + min(t,N−t).
+
+Indeed the initial maximum is one and each tick increases the
+maximum by at most one. Also J(x,y,z)≥x−1 since y≥x−1, and
+b_N=1. For 1≤q≤min(t,N−t), the
+[threshold identity](height-particles.md) gives
+
+    b_t > q   iff   X_(t−q)(s+q−1) > q.                      (11)
+
+Here the q ticks of physical evolution shift the comparison
+site by q. The right side needs only a_(t−q) through a_(t+q−2).
+Indeed successively replace a list by J applied to each triple
+of consecutive entries. This advances one phase of the triangular
+rule. At iteration q−1 the entry at index t−q is exactly the
+one in (11). The inequalities and the parity of b_t specify it
+uniquely. Recover w by (10). In particular
+
+    w_(g−1) < N−1    iff    a_(N−2) = 2,
+    w_k ≥ 2k         iff    a_(2k−1) ≤ 1,      1≤k<g.          (12)
+
+These are (11) at q=1 with t=N−1 and t=2k respectively.
+The first reads the paired bit. The second detects that exactly
+k units have departed before tick 2k.
+
+### Computing a from w
+
+Use (10). The adjacent physical height is known as well,
+
+    h_t(s) = max(b_t,b_(t+1))−1,          0≤t<N.
+
+Indeed the second branch of J would make b_t flat, impossible
+by parity. The other two give the displayed identity. This
+determines the zero test for a_t. For all remaining thresholds
+use a_t≤N−t by the upward strip bound, and
+
+    a_t > q   iff   h_(t+q)(s−q) > q,      1≤q<N−t.           (13)
+
+This is the same threshold identity in the opposite direction.
+To get farther left, knowing the histories at s−q+1 and s−q+2,
+start the history at s−q at zero and apply J chronologically.
+At q=1 keep the known b instead. All the tests (13) are exact
+even though some initial heights were guessed.
+
+For the proof, at offset q the computed and actual heights
+are either equal or both at most q. This holds initially by
+the shallow starting row. The computed histories are exactly
+those obtained by setting all initial heights strictly left of
+s−1 to zero. The update only uses sites on or to the right,
+so histories at s−1 and s remain unchanged. This initialization
+preserves the unit drop bound and J preserves it thereafter.
+In a step J(x,y,z) at this offset,
+if the middle values are both below q the outputs are at most
+q. Otherwise y is common and at least q by induction. The
+test z=y−1 then agrees since differing z values are at most
+q−2. If x differs, both values are at most q and cannot
+equal y+1. Hence the outputs agree or are again at most q.
+Induction proves the claim.
+
+Every retained edge occurs on a closed walk, so the two
+single-vertex conversions give inverse maps on the graphs.
+The temporal graph reads from a box into its left neighbor,
+whereas the strip is read to the right. This proves the claimed
+edge reversal. The [functions](mass_kernel_exchange.py)
+`departures` and `heights` implement the conversions. The
+[tests](mass_kernel_exchange_test.py) check every vertex,
+edge and intermediate test on the independently constructed
+graphs through g=9.
