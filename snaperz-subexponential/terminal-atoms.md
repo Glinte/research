@@ -181,3 +181,89 @@ This test yields an exact [growth constant for the entire atom
 alphabet](terminal-atom-growth.md). The packed component visits
 only a subset. Counting its distinct atoms does not yet count
 their multiplicities or the order in which they occur.
+
+## Measuring the packed alphabet
+
+Call an atom **located** if we also record the length of the
+removed X. At fixed n this determines the mass of R too. Count
+consecutive pairs of located atoms in cyclic FN order, including
+the last-to-first step. The peak is the greatest multiplicity
+of any one directed atom, pooling all locations.
+
+| n | Vertices | Full width | Atoms | Located | Pairs | Peak |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 44 | 20 | 30 | 31 | 43 | 8 |
+| 21 | 699 | 8 | 15 | 15 | 23 | 191 |
+| 24 | 64 | 4 | 7 | 7 | 10 | 28 |
+| 28 | 1152 | 10 | 43 | 43 | 69 | 442 |
+| 30 | 692 | 8 | 26 | 26 | 38 | 494 |
+| 31 | 24900 | 46 | 1297 | 1438 | 2541 | 3650 |
+| 34 | 3492 | 2 | 7 | 7 | 10 | 3286 |
+| 35 | 51406 | 10 | 1404 | 1664 | 2833 | 15032 |
+| 40 | 2199 | 10 | 278 | 311 | 499 | 154 |
+| 47 | 5224268 | 34 | 48492 | 61959 | 158424 | 1880792 |
+| 50 | 111644 | 2 | 990 | 1130 | 2418 | 71656 |
+| 69 | 168414 | 2 | 1187 | 1447 | 2938 | 29200 |
+
+At widths 34, 50 and 69 the only full-width directed moves are
+the two orientations at the packed N edge. Where the pair count
+exceeds the located count, some located atom has multiple possible
+successors **on the packed lap itself**. Also the atom in its own
+width need not be a packed vertex there. For example width 28
+has 33 distinct smaller atoms. Only three of them belong to
+their respective packed components.
+
+The [measurement](terminal_atom_measure.cpp) scans an inverse
+ordinary lap from the packed root, keeping the latest time each
+site was positive. Use the [section](terminal-section.md) with
+the vertex names reflected by F. A mark associated to v now
+has row pre(v) followed by ℓ ones. For a nonempty code it is
+
+    z || (a+2,0) || K(c[1:]) || 0 || 1^ℓ,
+
+and the empty code gives z || 20 || 1^ℓ. This follows from
+the definitions of K and pre. To test a candidate, remove the
+terminal bit if it is one, locate the last prime, check for a
+zero after its head, and check a+1 ticks of forward silence at
+the end of z. The latest positive times give that test at once
+since the cut is balanced.
+
+With this naming the **forward** mark after v is u=FNv. The
+tick distance is t(Nv)=λ(v)−f(u) by (2) of the
+[extension rule](terminal-lifts.md#the-two-extensions-of-an-edge).
+Thus the previously seen mark in inverse order supplies the
+deadline λ(v). The same latest times through site |z| find the
+last missed site. The full row can be used in place of z in this
+test. At a balanced candidate the hit times agree up to the
+first hit. If a later, unbalanced site misses in the full row,
+the rightmost such miss through |z| must still be balanced.
+Indeed the sites between it and |z| activate by their earlier
+deadlines. A prefix deficit in that intervening word gives a zero after a balanced prefix or
+a leading zero, which stays zero even with arbitrary data on
+the right. In the initial scan back to the root, no required
+past history is missing. To have positive mass after a tested
+site in inverse time starting from the root, that site must
+already have been positive.
+
+An N edge is external exactly when the terminal bit changes
+somewhere between these two marks, checking both endpoints.
+This follows from the intervals of ones in the section proof.
+Otherwise the largest length of the prefix before the last prime
+between the marks is |P|. In inverse order each release increases
+the prefix by one, and after the attachment the prefix can only
+decrease until the next mark. The maximum is reached at the
+failure, and is the same at the two ends of N. This yields
+k=|P|−|z|. Only k entries of U applied to the displayed K word
+are needed. The retained code determines the remaining zero
+padding by its surplus. The program stores exact words as keys.
+
+    g++ -O3 -std=c++17 terminal_atom_measure.cpp -o /tmp/atom-measure
+    /tmp/atom-measure 69 1125011 --detail
+    /tmp/atom-measure 47 21589350
+    python3 -m unittest test_terminal_atom_measure
+
+The [checks](test_terminal_atom_measure.py) compare the histogram
+and all aggregate counts against the two matching formulas at
+every width from 2 through 30. This is a measurement by literal
+traversal. All the counts above include both orientations when
+the N edge is a nonloop.
