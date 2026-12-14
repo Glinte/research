@@ -16,8 +16,8 @@ The **same** h is used at every tick. There is no time field.
 \]
 simultaneously for all \(k\ge1\),
 \[
-                  N_X(k)\le(k+18H)E(Y),\qquad
-                  E(X)\le 19H E(Y).                           \tag{2}
+                  N_X(k)\le(k+9H)E(Y),\qquad
+                  E(X)\le 10H E(Y).                           \tag{2}
 \]
 For example take \(H=8\lceil\log_2(2P)\rceil\). The failure
 probability is then at most \(1/(16P^2)\). No factor depending
@@ -70,19 +70,44 @@ its word, and consecutive intervals overlap in at least \(2H\)
 letters. Their periodic extensions agree on each side. Both
 words are short-periodic, possibly with different periods.
 
-Consequently the number of length-k words **without** a short
-period is at most \((k+6H)E(Y)\). It remains to count those
-with a short period. If X has global period at most H then
-(2) is immediate. Otherwise take \(k\ge3H\) and a short-periodic
-k-word with period p. From one occurrence move the start
-forward by p while its first \(2H\) letters keep matching the
-original prefix. This must eventually fail, as unending success
-would give X global period p. At the final matching start,
-the length-\(3H\) word has **no** short period. Such a period
-would extend the same \(2H\) letters uniquely, forcing another
-match at displacement p. This exit word identifies the original
-k-word by its first \(2H\) letters, so the short-periodic words
-cost at most \(9H E(Y)\) more.
+If X has global period at most H then (2) is immediate.
+Otherwise **each** k-word occurs at the start of a word of
+length \(k+3H\) without a short period. Indeed take any such
+extension. If it has period \(p\le H\), move the start forward
+by p while its first \(k+2H\) letters keep matching the original
+prefix. This must eventually fail, as unending success would
+give X global period p. At the final matching start, the
+length-\((k+3H)\) word has no short period. Such a period
+would extend the same \(k+2H\) letters uniquely, forcing
+another match at displacement p.
 
-This proves \(N_X(k)\le(k+15H)E(Y)\) for \(k\ge3H\).
-For \(k<3H\) use \(N_X(k)\le N_X(3H)\). This yields (2).
+Choose one such extension per k-word. Their readings with
+\(6H\) letters of left margin are pairwise distinct, proving (2).
+
+## Loss in terms of alphabet size
+
+Keep the very same window length with
+\(H\ge8\lceil\log_2(2P)\rceil\). Write A for the size of the
+alphabet of X, and choose a length k attaining \(E(X)\).
+With \(K=N_X(k)\), we have with probability at least
+\(1-1/(16K^2)\)
+\[
+               E(X)\le (145+72\log_2 A)\,E(Y).                 \tag{3}
+\]
+Indeed put \(b=8\lceil\log_2(2K)\rceil\le H\).
+If X has period at most b, use \(K\le b\). Otherwise select
+the K extensions above at scale b, of length \(k+3b\).
+For each pair there is a mismatch with at least b distinct
+windows on one side at offsets \(3b,\ldots,6b\) back from
+that mismatch. If every mismatch failed this test, the
+local periods argument would give both extensions a period
+at most b. The windows still have length \(9H\), so they
+contain all the required letters.
+
+Fix just one such mismatch per pair before choosing h. The
+failure probability is at most \(K^2 2^{-b/2}\), and otherwise
+\(K\le(k+9b)E(Y)\). Now use \(K\le A^k\). The order of the
+alphabet loss is necessary. A cycle of A different letters
+has score A, while any binary reading on this cycle has
+score \(O(A/\log_2 A)\) for \(A\ge2\) by the bound
+\(N_Y(k)\le\min(2^k,A)\).
