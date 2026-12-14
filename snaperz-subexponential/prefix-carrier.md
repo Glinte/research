@@ -118,6 +118,89 @@ places the starting row on a Catalan lap, by sweeping forward
 from \(L_z\Vert1\). Its prefix \(U_b\Vert1\) is balanced, so
 z itself is Catalan.
 
-Run `python3 -m unittest test_prefix_carrier` to also compare
-(1) against individual inverse sweeps at three base widths
-and three pile sizes for all words of three ternary choices.
+## Exact transport in the interior
+
+A second family has at least \(2^k\) distinct suffixes z of width
+\(m=24k\) for which, for **every** further row Y,
+\[
+        I^{2m}(U_b\Vert a\Vert z\Vert Y)
+             = L_z\Vert a\Vert I^{2m}Y.                         \tag{2}
+\]
+Each z is [shielded](erasure-profiles.md#3-nonerodible-prefixes-give-a-different-exact-split)
+under isolated sweeps and has period dividing 432. Thus if
+\(9\mid k\) and Y is another such suffix, Y is unchanged.
+
+Use the following four schedules, doubling characters as above.
+The last column is the isolated period of their right decoding.
+
+| Name | Schedule | Record used | Period |
+|---|---|---|---:|
+| S | 00011011 | \(A_1\) | 8 |
+| X | 0000011011001111 | \(A_0\) | 144 |
+| Y' | 0000001111001111 | \(A_0\) | 108 |
+| Z | 0000110010011111 | \(A_1\) | 144 |
+
+By the same paired check, S takes \(A_1\) to \(A_0\), while
+X, Y' and Z preserve the two-record condition. S from \(A_0\)
+also has free zeros but may leave the condition. To encode a bit,
+if needed first use S to reach \(A_0\). Then choose X or Y'.
+Each bit costs 16 or 24 cells. After k bits fill the remaining
+space by 16-cell blocks X or Z according to the current record,
+then S if eight cells remain. This is `shielded_transfer`.
+The schedule still determines each bit by the first differing
+choice.
+
+Let \(D_R\) be right decoding, and w the doubled schedule of
+one of these blocks. The verifier checks two facts by direct
+sweeps. First \(D_R(w)\) stays terminal-zero over the listed
+period. Second \(D_R(v)\) ends in zero for every nonempty
+suffix v of w. Thus for any such v and any schedule t,
+\[
+       D_R(vt)=D_R(v)\Vert A^{|v|}D_R(t).
+\]
+Indeed in building v backwards every partial decoding has zero
+final site, so the boundary gate into the remaining word is
+idle. An initial one simply prepends zero after a sweep.
+Consequently z is a concatenation of independently shifted
+shielded blocks. Their periods divide 432. Every nonempty
+suffix of the entire schedule also decodes to a word ending
+in zero, using the same identity for a partial first block.
+During the inverse transfer this last zero keeps the gate
+into Y inert until all \(2m\) steps are finished, proving (2).
+
+### Keeping the output record for a further transfer
+
+The version `repeating_transfer` uses only X, Y' and Z.
+**At most eight successive inputs can be** \(A_1\). Thus among
+nine 16-cell blocks at least one choice is available. Use the
+first \(A_0\) input to encode a bit by X or Y', choosing X at
+any further \(A_0\) in the group. Every output retains the
+two-record condition. In particular three bits give 432 cells
+that can precede another such block, return the latter to the
+same phase and present a valid prefix for the next transfer.
+
+Here is the finite elimination proving the eight-input assertion.
+During a consecutive \(A_1\) stretch every transition uses Z.
+Start with the singleton set of 18-bit prefixes \(\{A_1\}\).
+At each stage extend the current prefixes by 16 bits respecting
+pairing, keeping just those whose Z outputs are also current
+prefixes. Then repeatedly discard any new prefix with no possible
+successor in the new set. Successors are computed by extending
+another 16 bits and applying Z. These are the nonrepeated sizes
+in `burst_chain()`.
+
+| Bits | Sizes after extension and pruning |
+|---:|---|
+| 34 | 32, 11, 3, 1 |
+| 50 | 8, 1 |
+| 66 | 2, 0 |
+
+Each extension or strict pruning adds one required future input
+of type \(A_1\), since a true trajectory must pass the test at
+its current and next position. A stretch of nine inputs would
+therefore survive all eight operations, contradicting the empty
+final set.
+
+Run `python3 -m unittest test_prefix_carrier` for the finite
+checks and comparisons of both identities with inverse sweeps,
+including an extra tail of unrelated mass.
