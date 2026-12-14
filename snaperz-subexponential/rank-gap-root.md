@@ -92,6 +92,32 @@ integers. The local rule gives a way to expand a supplied list
 of **all** full-width types by descending in width. Both finding
 the list and paying for long inverse sweeps need further work.
 
+## A linear representation of all edge sets
+
+The sets of incoming neighbors form a **laminar family**. Two
+of these sets are disjoint or one contains the other. Indeed,
+if they share a child, both parents use the same cut b and
+their preceding b-gaps share a projected b-particle row. Each
+gap is a whole excursion of the autonomous b-particle orbit
+below the fixed right position minus one. The two excursions
+are therefore [nested on that orbit](rank-prefix-excursions.md#why-entire-lists-can-be-erased).
+The smaller excursion's entire child list survives in the larger.
+The preceding contact of each indicated cut is still available
+there, including a contact at the row just before the smaller
+excursion. Pruning to reachable vertices preserves inclusion.
+
+Consequently one may represent the edges with \(O(M)\) pointers.
+Identify equal nonempty sets, adjoin all singleton sets of child
+vertices, and store the forest of inclusions. Every internal set
+has at least two immediate descendants. Each parent vertex points
+to its incoming set or to the empty set. To evaluate the recurrence
+in descending width, add each known parent count to its indicated
+set. At each new width distribute accumulated values down its
+inclusion trees by addition, obtaining N at their singleton leaves.
+Sets at different child widths are disjoint, so every tree is
+processed once. This gives linear arithmetic work on the compressed
+graph if supplied, with the same construction question as before.
+
 ## When many paths force many simultaneous waits
 
 For each output t and each cut a let \(\tau_a(t)\) be its first

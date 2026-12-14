@@ -45,9 +45,15 @@ class RootTests(unittest.TestCase):
             all_nodes, sinks, depths, alphabet = direct(lap)
             self.assertEqual(len(set(sinks)), len(sinks))
             self.assertLessEqual(len(all_nodes), (n-1)**2 * alphabet)
+            families = defaultdict(list)
             for parent, kids in all_nodes.items():
                 self.assertEqual(len(set(kids)), len(kids))
                 self.assertEqual(tuple(local_children(parent)), kids)
+                current = set(kids)
+                for other in families[parent.cut]:
+                    self.assertTrue(current.isdisjoint(other) or
+                                    current <= other or other <= current)
+                families[parent.cut].append(current)
             children, hits = graph(n)
 
             @lru_cache(maxsize=None)
