@@ -124,6 +124,32 @@ def decode_gaps(r, b, h, gaps):
     return z, a
 
 
+def sparse_marks(left_mark, right, visible, actual, b, h, u):
+    """Keep A marks only between consecutive selected episodes."""
+    sparse = bytearray(len(left_mark))
+    for i, (g, s, _) in enumerate(actual):
+        if g < s and b[i-1] % 2 == 0:
+            sparse[s] = left_mark[s]
+    chosen = [i for i, (g, s, _) in enumerate(actual) if g < s]
+    kept = [i for i, (g, s, _) in enumerate(visible) if g < s]
+    for (p, inner, q), (i, seen, j) in zip(
+        between(chosen, len(b)), between(kept, len(visible)), strict=True
+    ):
+        # Two readings of the same additional digit in the addition.
+        flag = right[visible[i].hit - 1] and not seen
+        assert sparse[actual[q].hit] == flag
+        carry = bool(inner and h[inner[-1]] > 1)
+        assert u[q] == flag + carry == right[visible[j].start]
+        assert (u[q] - flag) == carry
+        # Match the nonunit lengths to their ordinary episode ordinals.
+        if inner:
+            assert b[p] % 2 == b[q] % 2 == 0
+            assert [v.end - v.hit for v in (visible[t] for t in seen)] == [
+                b[t] for t in inner if b[t] > 1
+            ]
+    return sum(sparse)
+
+
 def reconstruct(period, anchor, z, a, b, h, u):
     """Return S and A everywhere and (U, next U) outside the P episodes."""
     support = bytearray(period)
@@ -155,7 +181,7 @@ def check(n):
     previous = bytes(period)
     selected = b"\1" * period
     fresh = set()
-    count = positive = marked = flagged = gaps = 0
+    count = positive = marked = flagged = gaps = sparse = 0
     for j in range(1, n):
         neighbor = bytes(j + 1 < n and row[j + 1] > 0 for row in rows)
         right = bytes(x and y for x, y in zip(support, neighbor))
@@ -177,6 +203,7 @@ def check(n):
         assert visible == [v for v in actual if v.end - v.start > 1]
         totals = list(right_gaps(visible, period))
         z, a = decode_gaps(r, b, h, totals)
+        sparse += sparse_marks(left_mark, right, visible, actual, b, h, u)
         assert a == [s - g for g, s, _ in actual]
         assert b == [e - s for _, s, e in actual]
         assert u == [neighbor[g] for g, _, _ in actual]
@@ -207,13 +234,13 @@ def check(n):
         )
         previous, left, support = right_mark, right, neighbor
     assert not any(previous) and not any(left)
-    return n, period, count, positive, marked, flagged, gaps
+    return n, period, count, positive, marked, flagged, gaps, sparse
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("widths", nargs="*", type=int)
-    print("n period episodes P A_marks fresh_P_births gaps_w_ge_2")
+    print("n period episodes P A_marks fresh_P_births gaps_w_ge_2 sparse_A_marks")
     for width in parser.parse_args().widths or range(2, 37, 2):
         if width < 2 or width % 2:
             parser.error("expected positive even widths")
