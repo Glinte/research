@@ -305,6 +305,10 @@ rank 18, position 16, one rank beyond the corresponding maxima of
 the version keeping all F visits. The smaller Z comes with more words.
 These ratios alone give no speed ordering of the counters.
 
+The [movement counter](carry-return-stills.md) also skips J ticks.
+It compares threshold words for the lengths of tie runs and uses
+per-child counts for the runs inside idle groups.
+
 The [tests](test_carry_return_stars.py) compare prefixes at three
 sampling choices against ordinary sweeps, perturb each record at
 widths two through five, check explicit timing and flow errors, and
