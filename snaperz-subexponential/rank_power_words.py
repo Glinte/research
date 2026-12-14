@@ -1,8 +1,7 @@
 """Extract nested repetitions from compressed substrings without supplied periods."""
 
 from functools import cache
-from itertools import product
-from math import gcd
+from math import gcd, prod
 from typing import NamedTuple
 
 from local_history_words import Progression
@@ -171,11 +170,16 @@ def parse(w, word, depth, width):
 
 def check_terms(terms, allowed):
     """Decide any fixed-arity pointwise predicate on parsed words."""
-    for choice in product(*terms):
-        letters, locations = zip(*choice, strict=True)
-        if not allowed(*letters) and common_tick(locations):
-            return False
-    return True
+    def visit(letters, locations):
+        i = len(letters)
+        if i == len(terms):
+            return allowed(*letters) or not common_tick(locations)
+        if i >= 2 and not common_tick(locations):
+            return True
+        return all(visit((*letters, letter), (*locations, group))
+                   for letter, group in terms[i])
+
+    return visit((), ())
 
 
 class PowerRelation(Relation):
@@ -190,11 +194,17 @@ class PowerRelation(Relation):
         answer = super().arithmetic(*words)
         if answer is not None:
             return answer
+        for i in (0, self.w.size[words[0]] - 1):
+            if not self.allowed(*(self.w.at(x, i) for x in words)):
+                return False
         expansions = []
         for word in words:
             terms = parse(self.w, word, self.depth, self.scale)
             if terms is None:
                 return None
             expansions.append(terms)
+        if self.w.size[words[0]] <= min(4096, prod(map(len, expansions))):
+            return all(self.allowed(*(self.w.at(x, i) for x in words))
+                       for i in range(self.w.size[words[0]]))
         self.parsed += 1
         return check_terms(expansions, self.allowed)

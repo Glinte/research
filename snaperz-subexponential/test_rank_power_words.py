@@ -92,6 +92,8 @@ class PowerTests(TestCase):
         scan = PowerRelation(w, 3, allowed)
         self.assertTrue(scan.certify(x, y))
         self.assertEqual((scan.parsed, scan.splits), (1, 0))
+        n = w.size[y]
+        self.assertFalse(scan.certify(x, w.join(w.letter(1), w.slice(y, 1, n))))
         # Move the second signal one whole m-block plus one tick.
         # Only the last one of the first pulse now overlaps.
         k = 2**15 + 1
