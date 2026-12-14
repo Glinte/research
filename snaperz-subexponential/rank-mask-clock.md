@@ -182,6 +182,109 @@ amounts. The [two-cut test](rank-disjoint-offset.md) keeps
 them together at the price of bounding individual mass
 histories.
 
+## How many zeros compete with the true match?
+
+Here we restrict to genuine packed data. Count the candidate
+zeros in \([t,t+n-j]\) strictly before and strictly after
+b, calling the two counts \(\ell,r\). Since ranks are
+consecutive, the least modulus that singles out b on this
+window is \(1+\max(\ell,r)\). A modulus of \(n-2\) suffices
+uniformly for \(n\ge6\). In fact the required modulus is at
+most
+\[
+        n-\log_4 n-\tfrac32\log_4\log n+O(1).
+\]
+This bound concerns the search for b. The counter keeps its
+larger even modulus for the parity computation and to make
+the proof on arbitrary proposals independent of this estimate.
+
+### Runs without collisions
+
+On a zero of \(M_j\) the capped prefix
+\[
+        u_i=\min(x_i,j+1-i),\quad 0\le i\le j
+\]
+determines its own next value. At a positive site the
+[inverse update](local-history.md#1-enough-local-information)
+is \(1-S_{i-1}+x_i S_{i+1}\) with \(S_{-1}=0\). At an empty
+site it is \(\max(0,x_{i-1}-1)\), and the cap on its left
+is one higher. The only missing neighbor is to the right
+of j. If j is occupied its left neighbor is empty, so the
+cap of one stays filled regardless. A capped state cannot
+repeat within a zero run. It would then avoid collisions
+forever, whereas the all-one row occurs on every packed lap.
+There are at most \((j+2)!\) capped states and some have a
+collision. This also bounds runs crossing the root.
+
+At \(j=1\) every two consecutive ticks have a collision
+since an empty site one receives from a head of size at
+least two. At \(j=2\) every five ticks have one. If site
+two is occupied and site one empty, the head fills one
+on the next tick while two stays occupied. While two is
+empty, the first two piles have total at least three, and
+site one reaches at least two within two steps. Indeed
+an initial singleton there drops and leaves a head of at
+least three. The next step fills two. These bounds apply
+to the reversal N as well. A window of length \(n-j+1\)
+therefore has at most \(n-2\) zeros when \(n\ge6\), using
+length alone for \(j\ge3\).
+
+### Candidates before the match
+
+Put \(d=n-\ell\), so \(P_j(t)\le d\). The interval
+\([t,b)\) in N contains \(d-P_j(t)\) ones. Trace M backwards
+from t until all \(\ell\) corresponding noncollisions have
+been read. Every reflected emission visited lies in that
+interval. At a visited noncollision let p be its prefix
+mass and c the number of collisions traversed on the way
+back. Undoing a collision reduces the mass by one. Undoing
+a noncollision increases it by the number of emitted ones.
+Consequently \(p+c\le d\).
+
+For fixed c the noncollisions are in a single zero run.
+In inverse time site j can change support only once in the
+run, from empty to occupied, and this strictly decreases
+the prefix mass. So at fixed p the extra bit for site j
+is fixed. Pad the j-site prefix by zeros to length p,
+giving a Catalan row. Thus there are at most \(C_p\)
+possible capped states, where \(C_p\) is the Catalan number.
+By nonrepetition,
+\[
+   n-d\le\sum_{p=j}^d(d-p+1)C_p
+       \le 4 C_d=O(4^d/d^{3/2}).
+\]
+The second bound uses \(C_{p+1}\ge2C_p\) for \(p\ge1\).
+This gives \(d\ge\log_4 n+\tfrac32\log_4\log n-O(1)\),
+immediately if \(d\ge n/2\), otherwise by taking logarithms
+twice in succession.
+
+### Candidates after the match
+
+Now put \(d=n-r\), so \(j\le d\) and \(P_j(t)\ge n-d\).
+At ordinary time b the prefix still contains at least
+\(P_j(t)\) particles. Indeed by [particle retiming](support-mirror.md#what-one-edge-sees)
+particle \(P_j(t)\) has the same position there as at
+inverse time t. In ordinary time a prefix loses one unit
+when the destination row has a collision and never loses
+mass otherwise. There are at most d ones of N in
+\((b,t+n-j]\), so the prefix mass stays at least \(n-2d\).
+
+If \(n-2d\le j(j+1)/2\), then \(d=\Omega(\sqrt n)\).
+Otherwise read each zero run in this interval in inverse
+order. Site j is first empty, then occupied with site
+\(j-1\) empty, allowing either part to be absent. An empty
+site with h predecessors of total mass above \(h(h+1)/2\)
+must fill within \(h(h+1)/2\) steps. Some predecessor at
+distance a has more than a particles and its
+[moving pile](giant-activation.md#8-transferring-both-bounds-to-a-silent-interval)
+reaches the site by that deadline. Apply this first to
+site j and then to site \(j-1\), whose predecessors in the
+second part have the whole prefix mass. For \(j=1\) the
+second part is impossible. A run thus lasts at most
+\(j(j+1)/2+(j-1)j/2=j^2\) ticks. It follows that
+\(n-d\le(d+1)j^2\), giving \(d=\Omega(n^{1/3})\).
+Together the two estimates prove the modulus bound.
+
 ## Checks
 
 The [independent checker](rank-mask-clock.py) verifies (1)
@@ -193,7 +296,9 @@ uses the larger even q to also handle false proposals and
 the parity calculation.
 
 The [tests](test_rank_mask_clock.py) check every prefix
-through width 12, every one-bit perturbation on both clocks
+through width 12, all 8,208 proposals at the three
+(width, length) pairs (2, 2), (3, 3) and (4, 2),
+every one-bit perturbation on both clocks
 at width eight, a prefix of \(2^{40}\) laps and discovery
 from n alone. The following discovery runs also agree with
 direct simulation. The scale actually reached is one in all
