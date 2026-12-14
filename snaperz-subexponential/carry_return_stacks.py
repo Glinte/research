@@ -23,7 +23,7 @@ CLEAR = (EMPTY, EMPTY)
 def depth(size):
     if size < 1:
         raise ValueError("the state alphabet must be nonempty")
-    return (size - 1).bit_length()
+    return max(1, (size - 1).bit_length())
 
 
 def side(v, level):
@@ -172,3 +172,125 @@ class Routes:
                         if exits:
                             wanted[v, k] = exits
         return Selection(wanted, last)
+
+
+class Inconsistent(Exception):
+    """The selected prefix is not a correctly annotated path."""
+
+
+def require(condition):
+    if not condition:
+        raise Inconsistent
+
+
+def group_pairs(w, word, project):
+    """Group emissions from consecutive pairs by key without expanding the path."""
+    memo = {}
+
+    def image(node):
+        if not w.children[node]:
+            return {}
+        if node not in memo:
+            a, b = w.children[node]
+            result = image(a).copy()
+            for key, letter in project(w.at(a, w.size[a] - 1), w.at(b, 0)):
+                result[key] = w.join(result.get(key, 0), w.letter(letter))
+            for key, suffix in image(b).items():
+                result[key] = w.join(result.get(key, 0), suffix)
+            memo[node] = result
+        return memo[node]
+
+    return image(word)
+
+
+def compare(w, groups):
+    """Keys ending in 0 and 1 designate the two sides of an equality."""
+    for key, word in groups.items():
+        opposite = key[:-1] + (1 - key[-1],)
+        require(opposite in groups and (key[-1] or w.equal(word, groups[opposite])))
+
+
+class End(NamedTuple):
+    delayed: tuple
+
+
+class Transcript(NamedTuple):
+    # Each leaf word has one extra End letter, supplying final exit names.
+    rows: dict
+    selection: Selection
+    recorder: Recorder
+
+
+def check_stack(v, first, size, now, following):
+    """One leaf's contributions to the crossing and internal-edge tests."""
+    final = isinstance(following, End)
+    initial = now.delayed[0] == -1
+    for j in range(len(now.previous)):
+        k = j + 1
+        a, b = now.previous[j], following.delayed[j]
+        require(a == -1 or (0 <= a < size and a >> k == v >> k))
+        require(b == -1 or (0 <= b < size and b >> k == v >> k))
+        require((a == -1) == (initial and first[k, v >> k] == v))
+        if b >= 0:
+            yield ("exit", v, k, 0), b
+
+        # In a leaf the child predecessor/successor is implicit.
+        u = now.previous[j - 1] if j else (-1 if initial else v)
+        z = following.delayed[j - 1] if j else (-1 if final else v)
+        before = now.crossings[j]
+        after = mark(mark(before, a, v, k), v, b, k)
+        enters = a >= 0 and side(a, k) != side(v, k)
+        leaves = b >= 0 and side(b, k) != side(v, k)
+        require(enters or a == u)
+        require(leaves or b == z)
+        if u < 0:
+            require(before == CLEAR)
+        else:
+            yield ("edge", k, u, v, 1), (enters, before)
+        if z >= 0:
+            yield ("edge", k, v, z, 0), (leaves, after)
+        if enters:
+            yield ("cross", k, a, v, 1), before[side(a, k)]
+        if leaves:
+            yield ("cross", k, v, b, 0), before[side(v, k)]
+
+
+def verify(w, size, first, streams, length):
+    """Read T visits and check all annotations. Raise Inconsistent on failure.
+
+    The first labels of nodes already seen are supplied by the online
+    recorder. A used node without a known first label is rejected.
+    """
+    recorder = Recorder(size)
+    selected = Routes(w, size, first, streams).select(length)
+    rows, groups = {}, {}
+    for key, need in selected.lengths.items():
+        v, k = key
+        require(v < size and need <= w.size[streams.get(key, 0)])
+        if k:
+            groups["exit", v, k, 1] = w.slice(streams[key], 0, need)
+            recorder.exits[key] = w.at(streams[key], need - 1)
+
+    for node, v in selected.last.items():
+        k, block = node
+        if k:
+            start = first.get(node, -1)
+            require((0, start) in selected.last and start >> k == block)
+            recorder.first[node] = start
+            recorder.last[node] = v
+            end = w.at(streams[v, 0], selected.lengths[v, 0] - 1)
+            recorder.pairs[node] = mark(end.crossings[k - 1], end.previous[k - 1], v, k)
+
+    for (v, k), need in selected.lengths.items():
+        if k:
+            continue
+        word = w.slice(streams[v, 0], 0, need)
+        require(w.at(word, 0).delayed == (-1,) * recorder.height)
+        pending = tuple(-1 if recorder.last[j, v >> j] == v else recorder.exits[v, j]
+                        for j in range(1, recorder.height + 1))
+        rows[v] = w.join(word, w.letter(End(pending)))
+        channels = group_pairs(w, rows[v],
+                               lambda r, f: check_stack(v, first, size, r, f))
+        groups.update(channels)
+    compare(w, groups)
+    return Transcript(rows, selected, recorder)

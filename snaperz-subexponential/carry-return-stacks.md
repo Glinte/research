@@ -81,3 +81,82 @@ exits without making the result dependent on them.
 The [reader](carry_return_stacks.py) and [tests](test_carry_return_stacks.py)
 check prefix selection, including with all later exits removed, and
 a periodic example of more than 2^79 events.
+
+## 3. Checking the order without interleaving lists
+
+For a path on arbitrary labels, the first label and lists of exits
+determine a walk, but simply matching each kind of edge in order does
+not verify claimed **incoming** labels. For instance, an arrival at v
+from u can be falsely attributed to another predecessor w. Here the
+internal nodes let us check all such claims within the selection
+bound. The caller supplies the known first labels where needed.
+Payloads are still unrestricted.
+
+Select the prefix lengths from Section 2 and reject any shortage.
+On a visit to v write a,b for the preceding and following labels in S,
+using null at the endpoints. Get a directly from the annotation. Get
+b from the delayed field of the next record at this same v. For the
+last record take the remaining exit, or null if v ends the path in S.
+Check that these b values, omitting only the final null at the last
+label, are exactly the selected exit prefix. Check the initial null
+delays. Thus b uses only consecutive records plus one final adjustment.
+
+Work up the tree. A leaf has just one possible ordering. Let S have
+children A and B whose ordered paths are already verified, including
+the neighbor labels along each path. Check that the preceding label in
+S is null just at the first event of the given initial label. Require
+all labels to lie in the stated domains. Consider one child A.
+
+1. For successive visits in A, with labels u,v, either b at u and
+   a at v are v,u respectively, or both are in B. Call the latter
+   a break. At the ends of A the exterior labels must be null or
+   in B. These tests are made by filtering by ordered edge (u,v)
+   in A, comparing the lists of break bits on the two ends of the
+   edge. Each such edge has a known position in both lists by the
+   child induction.
+2. On A's path, start with both crossing markers null. At a visit
+   to u, update one marker to (a,u) if a is in B and the other to
+   (u,b) if b is in B. Require the result to be the markers just
+   before the next A visit, using the same ordered child edges.
+   An outgoing crossing has completed before the next A visit. A
+   crossing back to A, if needed, completes at that next visit, so
+   is excluded from its prior markers.
+3. On the A side, for each fixed pair (u,v) from A to B, project
+   the occurrences of u whose b is v onto the prior A-to-B marker.
+   On the B side take the occurrences of v whose a is u, projecting
+   onto the prior A-to-B marker there. Require equality. Do the
+   same for B-to-A.
+
+For the third test, the two ordered lists of crossings in one
+direction have **the same sequence of pairs**. Indeed for each pair
+the sequence of its predecessors agrees. This determines the last
+pair by subtracting the predecessor multiplicities from the pair
+multiplicities, unless both lists are empty. Read backwards from
+there, using the next unused predecessor at the back of the current
+pair's list. This determines both sequences identically.
+
+To see sufficiency, break both child paths into runs at their
+respective breaks. Each run has an incoming crossing except the
+unique initial run and an outgoing crossing except the unique final
+run. The two directions have matching numbers of departures and
+arrivals. Consequently the runs alternate from the initial run
+through the final one, exhausting both lists. The ordered pair tests
+give exactly the required edges between runs. Empty children are
+allowed. This proves the claimed predecessor and successor labels
+throughout S, as well as both prior markers. By induction the
+verified path has the prescribed visit lists in the right order.
+It is the path selected by Section 2 because its controlled exits
+make exactly the stated switches.
+
+Every test uses projections on consecutive letters, with a final
+auxiliary letter if needed. Project a grammar by combining the child
+images with the output at their seam. The implementation groups the
+images by channel, for example by the ordered crossing pair.
+There are polynomially many channels and each projection takes
+polynomial grammar work. Equality uses the [compressed string
+operations](local-history.md). The last records and final exits
+also determine the online recorder's state for continuation.
+
+The tests cover altered predecessor, exit, delayed and crossing
+records, continuation at every prefix and more than 190000 events
+given by repeated blocks.
