@@ -206,6 +206,11 @@
 - Code · [`carry_return_rotation.py`](../../carry_return_rotation.py)
 - Tests · [`carry_return_rotation_test.py`](../../carry_return_rotation_test.py)
 
+## [Reading a trajectory split by arbitrary local states](../../carry-return-stacks.md)
+
+- Code · [`carry_return_counter_stacks.py`](../../carry_return_counter_stacks.py), [`carry_return_stacks.py`](../../carry_return_stacks.py)
+- Tests · [`test_carry_return_counter_stacks.py`](../../test_carry_return_counter_stacks.py), [`test_carry_return_stacks.py`](../../test_carry_return_stacks.py)
+
 ## [A short packed return forces a long final deletion run](../../carry-return-streak.md)
 
 - Code · [`carry_return_streak.py`](../../carry_return_streak.py)
