@@ -112,6 +112,51 @@ counting the leftover suffix directly gives the same
 order of bound at all lengths. Convert to grammars, delete
 the zeros and use the positive wait criterion.
 
+## Discarding impossible combinations
+
+The theorem still holds after restricting both shifts as
+follows. When testing a change in K, shift the sender data
+alone against the unshifted receiver data. For a change
+in B shift the receiver alone. In both tests require that
+the new length-k word of f differs from the original and
+apply these checks to the resulting combination throughout
+the matching window, including the margins.
+
+Write P and b for the sender's wait bit and hit length,
+and \(\gamma\) for the length of the receiver's **last**
+hit run in the group. These are available in the respective
+readings. With \(m=D-Z\) require
+\[
+        Z>K,\qquad m\ge b,\qquad P=[m>b],
+                   \qquad \gamma\ge b-1.
+\]
+When P is one and the next position is in the window,
+also require
+\[
+             [\gamma\ge b]=v_{\rm next}[K_{\rm next}=0].
+\]
+
+Indeed m is the true sender duration. Its last \(b-1\)
+ticks before the drop have a positive right neighbor.
+For a positive initial wait, a sole discharge transfers
+positively and \(\gamma=m-1\ge b\). With multiple
+discharges the penultimate discharge resets the pile
+to one. The final transfer is positive exactly when at
+least one of the \(\gamma\) ticks precedes the b hits,
+giving a gain since that reset. A positive final transfer
+persists until the next sender episode, which must then
+have Q one and v one. Conversely with no intervening
+episode, a positive v requires that transfer.
+
+Use the larger letters in the same grammar groups as
+before. Two occurrences sharing x and differing in f
+now certify a receiver shift **passing all the checks**.
+The shifted combination throughout the matching window
+is exactly the one at the other occurrence. The same
+holds for a shared y and a sender shift. Thus the
+\(2k\) charge per group still works with the restricted
+test. The shifts need only pass separately.
+
 ## Checks
 
 The [literal checker](rank-wait-sender.py) compares D on
@@ -135,5 +180,13 @@ groups give 291,571 positive retained waits, of which
 No difficult occurrence remains at \(L=4\) in widths
 2 through 36. The largest k with a difficult occurrence
 at \(L=0\) in that range is 256.
+
+After restricting the shifts, no difficult occurrence
+remains at **\(L=1\)** in this range. At \(L=0\)
+the only surviving widths are 23, 35 and 36, with
+55, 4 and 8 occurrences respectively.
+The checker first screens for both changes using exact
+names of dyadic factors, then tries individual shifts
+on the surviving windows.
 
     python3 rank-wait-sender.py
