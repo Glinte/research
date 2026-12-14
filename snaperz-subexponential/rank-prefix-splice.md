@@ -240,6 +240,61 @@ number of delays needs linearly many sites and particles on
 sites and M particles by \(\binom{M+w}{w}\). If \(w=o(n)\)
 or \(M=o(n)\) its logarithm is \(o(n)\).
 
+## When the two neighboring sites already limit the delays
+
+The right trajectory after a splice can have a different
+internal state for every delay. Only a few bits of that state
+are needed on some stretches. In a stretch as above let
+
+* R count the positions in J with \(m^*=m+P-Q=2\),
+* E count the positions there with \(a>1\) and
+  \((a,b)\ne(3,1)\).
+
+Then, allowing **arbitrary empty lengths**,
+\[
+                          t\le 3\,2^R 6^E.                       \tag{4}
+\]
+There is no multiplier for the period of the key. If all
+the initial absences a are at most one, \(t\le2\) even
+without counting R. Consequently a family with exponentially
+many legal delays needs at least linearly many positions of
+the two indicated kinds in total.
+
+For (4), fix the original left data. In every splice we know
+a and h of every record in J, since it is the left prefix
+that supplies the birth. During an empty tick put d equal
+to the right pile and v to the support one site farther
+right. Use exterior zeros. Retain the three-state observation
+\[
+                        ([d>0],[d=1,\ v=0]).
+\]
+It persists between consecutive empty ticks. Indeed zero
+stays zero and a positive d changes to \(1+dv\). When v
+is zero the site beyond receives \(d-1\) from positive d.
+This proves persistence even though v by itself can change.
+
+Use the [five-state calculation](support-constant.md#five-states)
+on the **last** empty tick before birth and the first one
+after the run. Its one-run table uses no earlier empty ticks.
+Outside the E positions it gives \(\chi\) from our three
+states and the left data. To compute the next three-state
+observation the omitted v matters only in two rows of the
+table. For \(a=0\) the resulting right pile is \(h-1\).
+For \(a=1\) with the right site initially occupied it is h.
+Only a result of one can make v matter, requiring
+\(a+h=2\) in either case. Hence one additional bit on each
+R position suffices. At E positions simply supply \(\chi\)
+and the next three-state observation. This gives (4), since
+all the shifted \(\chi\) words on J are distinct.
+
+If \(a\le1\) throughout, the
+[backwards rule](support-repeat.md#a-backwards-rule-independent-of-the-period)
+needs just one final right bit. Its two possible inputs give
+the bound of two. Another case allowing large R is all
+\(z=1\) and \(E=0\). Then the full five-state observation
+passes to the next record without crossing any other empty
+tick, giving \(t\le5\).
+
 ## A simpler sufficient test and measurements
 
 Let L be the least positive integer with the following
@@ -282,7 +337,9 @@ The [direct check](rank-prefix-splice.py) compares (1) with
 actual sweeps on all 2,261,692 ordered pairs of records having
 equal keys at the same site through packed width 25. It finds
 2,728 rejections and 14,288 accepted pairs with different a.
-It also verifies the reflected annotations on 35,098 records.
+It also verifies the reflected annotations on 35,098 records,
+the one-run decoder on 31,158 of these and persistence of the
+three-state observation across 100,513 empty steps.
 The scanner compares with a direct definition of L through
 width 25. These checks use the full lap for measurement.
 

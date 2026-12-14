@@ -5,6 +5,7 @@ from itertools import product
 from typing import NamedTuple
 
 from snaperz import sweep
+from support_constant import decode, state
 
 
 class Record(NamedTuple):
@@ -77,6 +78,7 @@ def verify(n, totals):
             assert x.a+x.h == y.key[1] == m+p-q
             if x.chi:
                 assert x.a == m-1-x.last_gap+x.last_amount
+            check_states(rows, j, x, totals)
             totals["records"] += 1
             groups[x.key].append(x)
         for group in groups.values():
@@ -86,6 +88,29 @@ def verify(n, totals):
                 totals["pairs"] += 1
                 totals["reject"] += int(not allowed)
                 totals["different_a_accepted"] += int(allowed and x.a != y.a)
+
+
+def check_states(rows, j, x, totals):
+    def observe(tick):
+        row = rows[tick]+(0, 0)
+        return state(row[j+1], row[j+2])
+
+    def reduce_state(s):
+        return s[0], s[2]
+
+    z, m, _, _ = x.key
+    before = observe(x.start+z-1)
+    for t in range(x.start, x.start+z-1):
+        assert reduce_state(observe(t)) == reduce_state(before)
+        totals["empty_steps"] += 1
+    if x.a <= 1 or (x.a, m) == (3, 4):
+        predicted, after = decode(before, x.a, x.h)
+        assert predicted == x.chi
+        assert after == observe(x.start+z+m)
+        totals["short"] += 1
+        if x.a+x.h != 2 and not before[2]:
+            other, result = decode((before[0], not before[1], False), x.a, x.h)
+            assert (other, reduce_state(result)) == (predicted, reduce_state(after))
 
 
 if __name__ == "__main__":
