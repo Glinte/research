@@ -71,6 +71,15 @@
 - Audit · [`ring_spatial_basin_audit.py`](../../ring_spatial_basin_audit.py)
 - Data · [`ring-spatial-basin.json`](../../results/ring-spatial-basin.json)
 
+## [Counting rings from their occupied sites](../../ring-support.md)
+
+- Code · [`ring_support.py`](../../ring_support.py)
+- Tests · [`test_ring_support.py`](../../test_ring_support.py)
+
+## [Logarithmic support horizons for random rows](../../ring-support-typical.md)
+
+- Tests · [`test_ring_support_typical.py`](../../test_ring_support_typical.py)
+
 ## [Rigid zero motion: a labelled exclusion sector of the ring rule](../../ring-transport.md)
 
 - Code · [`ring_transport.py`](../../ring_transport.py)

@@ -59,6 +59,11 @@
 - Code · [`mass_kernel_blocks.py`](../../mass_kernel_blocks.py)
 - Tests · [`mass_kernel_blocks_test.py`](../../mass_kernel_blocks_test.py)
 
+## [Finite deletion records and transport of a pile](../../mass-kernel-carrier.md)
+
+- Code · [`mass_kernel_carrier.py`](../../mass_kernel_carrier.py)
+- Tests · [`mass_kernel_carrier_test.py`](../../mass_kernel_carrier_test.py)
+
 ## [An even counter with maximal intervals at low digits](../../mass-kernel-counter.md)
 
 - Code · [`mass_kernel_counter.py`](../../mass_kernel_counter.py)

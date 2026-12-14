@@ -36,7 +36,7 @@ periodic-prefix-profiles capped-erodible-four
 [peaks]
 title = "Peak gaps and stopped sweeps"
 notes = """
-peak-gap peak-gap-* stopped-root-basin stopped-sweep-embedding
+peak-gap peak-gap-* activation-martingale stopped-root-basin stopped-sweep-embedding
 even-peak-contraction controlled-peak-recursion
 """
 

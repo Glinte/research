@@ -166,6 +166,11 @@
 - Audit · [`canonical69_shared_wait_audit.py`](../../canonical69_shared_wait_audit.py)
 - Data · [`canonical69-shared-wait.json`](../../results/canonical69-shared-wait.json)
 
+## [Isolated site activations give exactly the rank endpoints](../../carry-return-activation.md)
+
+- Code · [`carry_return_activation.py`](../../carry_return_activation.py)
+- Tests · [`test_carry_return_activation.py`](../../test_carry_return_activation.py)
+
 ## [Aligning two candidate suffix repetitions](../../carry-return-alignment.md)
 
 - Code · [`carry_return_alignment.cpp`](../../carry_return_alignment.cpp), [`carry_return_alignment.py`](../../carry_return_alignment.py)

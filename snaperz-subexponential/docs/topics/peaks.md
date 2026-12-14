@@ -206,6 +206,10 @@
 
 - Code · [`peak_gap_window.cpp`](../../peak_gap_window.cpp)
 
+## [A martingale at the first unoccupied site](../../activation-martingale.md)
+
+- Tests · [`test_activation_martingale.py`](../../test_activation_martingale.py)
+
 ## [Convergent stopped sweeps retain the erasure clocks](../../stopped-root-basin.md)
 
 - Code · [`stopped_embedding.py`](../../stopped_embedding.py), [`stopped_root_tail.py`](../../stopped_root_tail.py)
