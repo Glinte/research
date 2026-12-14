@@ -173,3 +173,16 @@ largest factor count **divided by its length**, over all lengths.
 Equation (1) leaves an exponential bound even for linear lengths
 and its saving weakens with the time allowance. The growth needed
 for subexponential counting remains open.
+
+## Checks
+
+The [encoder and decoder](rank_trace_capacity.py) use a zero
+tag, a padded component row or signed unary currents. The
+[tests](test_rank_trace_capacity.py) check all Catalan starts
+through width nine at three chunk sizes for component isolation,
+full coverage, sector inheritance, current reconstruction and
+the aggregate length bound. They replay exterior movies through
+width eight, including truncated final chunks and hidden intervals
+touching either end.
+
+    python3 -m unittest test_rank_trace_capacity
