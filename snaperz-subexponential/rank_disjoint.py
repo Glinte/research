@@ -1,20 +1,85 @@
-"""Check two compressed bit streams, remembering only hard first occurrences."""
+"""Check compressed streams, remembering only hard first occurrences."""
 
 from functools import cache
 from itertools import chain
 
+from local_history_words import Progression
 from rank_progressions import difference_runs, terms
 
 
-class Disjoint:
-    """Return True only for certified disjoint supports. None exhausts a budget."""
+class Scan:
+    """Return True only for a certified pointwise relation. None exhausts a budget."""
 
     def __init__(self, words, scale):
         if type(scale) is not int or scale < 1:
             raise ValueError("positive integral scale required")
-        self.w = w = words
+        self.w = words
         self.scale = scale
         self.splits = self.copies = self.direct = 0
+
+    def _earlier(self, words, pieces, ends, k):
+        """Find an earlier joint occurrence crossing some verified leaf end."""
+        w = self.w
+        for end in reversed(ends):
+            lo = max(0, end-k+1)
+            hits = Progression(lo, end-1)
+            for x, a in zip(words, pieces):
+                match = w.near(a, x, lo, end-1)
+                if match is None or (hits := hits.intersect(match)) is None:
+                    break
+            else:
+                return True
+        return False
+
+    def certify(self, *words):
+        """A split costs one unit at its scale, with a fresh budget per call."""
+        w = self.w
+        n = w.size[words[0]]
+        if any(n != w.size[x] for x in words):
+            return False
+        if not n:
+            return True
+        # The whole interval can be easy even if its length isn't dyadic.
+        answer = self.arithmetic(*words)
+        if answer is not None:
+            self.direct += 1
+            return answer
+        ends = []
+        charged = {}
+        stack = [(0, 1 << (n-1).bit_length())]
+        while stack:
+            t, k = stack.pop()
+            if t >= n:
+                continue
+            if t+k <= n:
+                pieces = tuple(w.slice(x, t, t+k) for x in words)
+                answer = self.arithmetic(*pieces)
+                if answer is False:
+                    return False
+                if answer:
+                    self.direct += 1
+                    ends.append(t+k)
+                    continue
+                if self._earlier(words, pieces, ends, k):
+                    self.copies += 1
+                    ends.append(t+k)
+                    continue
+                charged[k] = charged.get(k, 0)+1
+                if charged[k] > 1+2*self.scale:
+                    return None
+                self.splits += 1
+            # At length one the direct test always decides.
+            stack.append((t+k//2, k//2))
+            stack.append((t, k//2))
+        return True
+
+
+class Disjoint(Scan):
+    """Certify disjoint supports on a pair of compressed bit streams."""
+
+    def __init__(self, words, scale):
+        super().__init__(words, scale)
+        w = words
 
         @cache
         def positions(node, modulus, phase):
@@ -53,57 +118,3 @@ class Disjoint:
             else:
                 return True
         return None
-
-    def _earlier(self, x, y, a, b, ends, k):
-        """Find an earlier joint occurrence crossing some verified leaf end."""
-        w = self.w
-        for end in reversed(ends):
-            lo = max(0, end-k+1)
-            left = w.near(a, x, lo, end-1)
-            if left:
-                right = w.near(b, y, lo, end-1)
-                if right and left.intersect(right) is not None:
-                    return True
-        return False
-
-    def certify(self, x, y):
-        """A split costs one unit at its scale, with a fresh budget per call."""
-        w = self.w
-        n = w.size[x]
-        if n != w.size[y]:
-            return False
-        if not n:
-            return True
-        # The whole interval can be easy even if its length isn't dyadic.
-        answer = self.arithmetic(x, y)
-        if answer is not None:
-            self.direct += 1
-            return answer
-        ends = []
-        charged = {}
-        stack = [(0, 1 << (n-1).bit_length())]
-        while stack:
-            t, k = stack.pop()
-            if t >= n:
-                continue
-            if t+k <= n:
-                a, b = w.slice(x, t, t+k), w.slice(y, t, t+k)
-                answer = self.arithmetic(a, b)
-                if answer is False:
-                    return False
-                if answer:
-                    self.direct += 1
-                    ends.append(t+k)
-                    continue
-                if self._earlier(x, y, a, b, ends, k):
-                    self.copies += 1
-                    ends.append(t+k)
-                    continue
-                charged[k] = charged.get(k, 0)+1
-                if charged[k] > 1+2*self.scale:
-                    return None
-                self.splits += 1
-            # At length one the direct test always decides.
-            stack.append((t+k//2, k//2))
-            stack.append((t, k//2))
-        return True

@@ -119,3 +119,30 @@ It passes by combining arithmetic and copying at that same
 scale. A change at the end is detected.
 
     python3 -m unittest test_rank_disjoint
+
+## Arbitrary local constraints on a fixed number of words
+
+The [finite alphabet scanner](rank_relation.py) checks whether
+the tuple of current letters belongs to a given relation at
+every position. Take a fixed number r of input grammars and
+assume the relation is decidable in polynomial time on one
+tuple. Use the same complexity theorem with this definition of
+easy. Accept lengths through 64 for a literal check. Otherwise
+choose **one** modulus \(q\le L\) for the interval. Within
+each residue and each word, allow one default letter. For each
+other letter require that its occurrences in this residue
+have at most L constant runs of consecutive differences.
+
+This is hereditary. Represent the default by the whole
+residue minus the sum of the other indicators. All indicators
+are now short signed sums of finite progression indicators,
+using the [gap summaries](rank-product-progressions.md#exact-arithmetic-for-an-interval).
+For every forbidden tuple expand the product of its indicators.
+Intersect the r progressions of each term and sum the signed
+sizes. The total is precisely the number of forbidden positions,
+so cancellation cannot hide an error. Enumeration costs
+polynomial work because r is fixed and only grammar terminals
+need be considered. [Tests](test_rank_relation.py) exercise
+cancellation, random four-input relations and the copy test.
+
+    python3 -m unittest test_rank_relation
