@@ -469,3 +469,61 @@ histories is at most \(4^{2ad}\le2^{8cn}\le L^\theta\)
 by one last restriction on c. It is a common period Q,
 so the exceptional fractions proved for pairs also hold
 on this same clock. This proves the simultaneous statement.
+
+## Almost every phase must participate
+
+Under the hypotheses of (5), the preceding simultaneous
+test can be anchored at **all but an exponentially small
+fraction of the outputs of the stretch**, after adjusting
+the constants. In particular even a restriction applying
+on only a polynomial fraction of the lap could be enough
+to disprove exponential p under the assumption on M.
+
+For a fixed d one can partition all but fewer than
+\(T^{1-\theta/9}\) output times into families. Within
+a family each time lies at the **same offset** i in a
+different copy of one x as above. Every time has at least
+\(\lfloor T^{1-\theta}\rfloor\) other outputs of its
+own copy in each direction. All alternatives occur with
+equal multiplicity at least \(2^{cn}\) within the family.
+The separation test on staggered sections holds at offset
+i as well as at the origins. Thus the guaranteed differences
+in the projected strips are present at the chosen times
+themselves. The negligible exceptional sets may be combined
+over all d in (5), since there are at most n such d.
+
+**Proof.** Take any subset of at least \(T^{1-\theta/9}\)
+outputs. Set \(L_0=\lceil T^{1-\theta/3}\rceil\).
+Partition the stretch into at most \((2n+1)M\) whole
+vertices as for (2). Discard those shorter than \(L_0\),
+losing at most \((2n+1)M L_0\) outputs. For each remaining
+time take the first vertex x on its ascending path with
+\(l_x\ge L_0\). The copy fits in the stretch. For one x
+all copies are disjoint, so there are at most \(T/L_0\)
+copies. Discard times too close to either end of the
+selected copy. This costs at most
+\[
+                        2 M T^{1-\theta} T/L_0
+\]
+times altogether. Both losses are \(o(T^{1-\theta/9})\).
+
+Fix a whole enclosing vertex u. Fix also x, the preceding
+vertex y and **the entire path from the leaf to y**.
+The total price is at most \((2n+1)M^3 L_0\) choices.
+Consequently one class has at least
+\(T^{2\theta/9-o(1)}\) times. Each corresponds to a
+different path from x to u. Since the leaf-to-x path
+is fixed, the offset i in the repeated prefix is fixed.
+
+Use exactly these paths in the bin and shattering argument.
+For the separation graph require the distance test also
+at i. This costs at most F more failed choices in the
+independence estimate, since that estimate applies at
+any one fixed shift. Choose \(\gamma,c\) small enough
+that \(H\le T^{1-\theta}/2\). All schedules tested at i
+are therefore inside the corresponding copy. Take an
+equal number of representatives of each pattern to obtain
+one family inside the chosen subset. Remove its times
+and apply the argument again until fewer than
+\(T^{1-\theta/9}\) times are left. Copy intervals from
+different families need not be disjoint.
