@@ -225,3 +225,69 @@ q=1,2 and L=80 for q=4. Other runs used all tested lengths.
 These finite bounds concern one history each. They do not establish
 a growth rate for the maximum over the circuit, or a time saving on
 these widths.
+
+## A faster lower bound by following lane zero
+
+Choose one tested length k_d per product d≤q, with k_1≤|X| and
+
+    k_d ≥ m(k_(dm)−1)+1     whenever 2≤m and dm≤q.
+
+For each start x of a length-k_1 factor let U(x,d) be the k_d
+letters at x,x+d,... . At d=1 this word is in the family. If it
+splits at m, its lane zero has U(x,dm) as a prefix, which therefore
+belongs to the higher family. Continuing gives at least one d at
+which U(x,d) belongs to its family and is exceptional.
+
+Let f_d(x) count starts of length-k_1 factors with the same U(x,d).
+Weight x by w(x)=1/max_d f_d(x). At a given d the weight of all
+starts of one word U(x,d) is at most one. Charging each start to
+its exceptional word proves
+
+    Z_q(X) ≥ Σ_x w(x) / Σ_d k_d.                               (2)
+
+The same formula lower bounds grammar size g even with arbitrary
+lengths, by the all-length seam bound above. This is a separate
+necessary condition for a grammar with path product at most q.
+
+Given k_1, process increasing d, choosing the largest tested length
+allowed by all smaller divisors. Discard k_1 if this fails at any d.
+In the grammar version simply take k_d=ceil(k_1/d). For either
+version the [scanner](carry_return_exceptional.h) rounds each weight
+down to a multiple of 2^−24. For each d concatenate the d lanes,
+build a suffix array and compute adjacent longest common prefix
+lengths. Group consecutive suffixes by equality through the first k_d
+positions. Count only the original starts under consideration, each
+of which has the full k_d letters within its own lane, even without
+separators. For a fixed schedule the scans take O(q|X|) operations
+in addition to the O(q² log |X|) schedule calculation, with O(|X|+q)
+storage. Several schedules can share the same arrays.
+
+Run the [progression tool](carry_return_progression_measure.cpp) with
+`--exceptional`. Output is |X|, q, k_1, g or Z for the version,
+number of starts with all multiplicities one, and numerator and
+denominator of (2) with rounded weights. The [tests](test_carry_return_progression_measure.py)
+compare with direct factor multiplicities.
+
+    g++ -std=c++17 -O3 carry_return_progression_measure.cpp -o /tmp/progressions
+    /tmp/progressions --exceptional R 69 31 40,56,80,112,160,224,320,448 8
+    /tmp/progressions --exceptional R 69 31 1280,1792,2560,3584,5120,7168 64
+
+Here are integer lower bounds on Z_q for individual tie histories.
+Use the first length list above at q=2,4,8 and add 640,896,1280
+at q=16. At q=32 use half each length in the second list. At q=64
+use the second list directly. Take the largest bound at each q
+and round it down.
+
+| n | word | q=2 | q=4 | q=8 | q=16 | q=32 | q=64 |
+|---|---|---|---|---|---|---|---|
+| 31 | R23 | 685 | 271 | 122 | 49 | 19 | 8 |
+| 35 | R25 | 1253 | 478 | 199 | 76 | 27 | 11 |
+| 50 | R31 | 2146 | 884 | 393 | 145 | 49 | 22 |
+| 69 | R31 | 4125 | 1680 | 727 | 256 | 85 | 37 |
+
+A decrease in the lower bound does not establish a corresponding
+decrease of the true minimum. For example, at width 69 with q=64
+the grammar version gives at least 65 rules, far weaker than the
+bounds at q=16 from [first-use positions](carry-return-nested.md#requiring-a-common-outer-stride).
+The advantage here is a direct test of the substring criterion at
+larger stride caps.
