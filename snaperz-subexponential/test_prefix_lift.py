@@ -191,6 +191,8 @@ class PrefixLiftTest(unittest.TestCase):
             self.assertEqual(word, word[::-1])
             runs = [len(t) for t in word.split('0') if t]
             self.assertEqual(len(runs), fours)
+            self.assertEqual(fours == 1, n in (4, 6, 10, 18))
+            self.assertEqual(fours == 1, sum(y[-1] for y in lower) <= 2)
             odds = [k for k, count in Counter(runs).items() if count % 2]
             self.assertLessEqual(len(odds), 1)
             if odds:

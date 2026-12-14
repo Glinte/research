@@ -362,6 +362,19 @@ twice. If \(r_n\) is even there is no D loop. If \(r_n\) is
 odd the only J loop is at a and its half-length is even.
 These cases give (5).
 
+The case of a single run is completely classified. Since
+\(Ja=a\) and \(La=Pa\), the packed cycle has one label
+exactly when \(Da=L^2a=a\). The length of the lower L cycle
+of a is the number of terminal visits at width \(n-2\), since
+its section consists exactly of the phases ending in 20.
+Thus \(r_n=1\) exactly when this lower count is one or two.
+The [kernel classification](unimodal-return-kernels.md#7-consequences-for-canonical-histories-and-extension-recursion)
+gives precisely
+
+\[
+                        n\in\{4,6,10,18\}.
+\]
+
 ### A smaller period when two packed sections overlap oddly
 
 Write \(\mathcal O_i\) for the packed lap at width i. Set
