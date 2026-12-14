@@ -226,3 +226,246 @@ the asymptotic assertions unchanged. Even for
 is at most \(c n+O(c d+n/d)\) bits. A long repeated pair
 on one and the same short isolated cycle would not suffice
 for this version.
+
+## Simultaneous choices on many narrow strips
+
+Suppose \(\log M=o(n)\) and take a stretch of
+\(T\ge2^{\epsilon n}\) consecutive outputs of the packed
+lap. Fix \(0<\theta<1\). There exist constants
+\(c,\gamma,\rho>0\) and integers K and D depending only
+on \(\epsilon,\theta\) with the following property.
+For all sufficiently large n use **any** integer d with
+\[
+             D\log_2(2+M/n)\le d\le c n .                     \tag{5}
+\]
+One repeated vertex x inside the stretch has span
+\(L=l_x\ge T^{1-\theta}\). On copies of x in the stretch
+there are at least \(c n/d\) disjoint intervals of ranks
+strictly beyond \(w(x)\), called strips, such that
+
+* Each strip has between \(\rho d\) and d particles. Both
+  exterior cuts stay free on the entire copy. The first
+  position and the position just beyond the strip on the
+  right, when present, are constant across all chosen
+  copies and all L times.
+* Each strip has two prescribed histories of L outputs in
+  the **original site coordinates**. Every combination
+  occurs on at least \(2^{cn}\) disjoint copies of x.
+  The prefix through \(w(x)\) is identical on all copies,
+  with L distinct prefix rows. Other ranks may vary.
+* Each of the prescribed histories has period at most
+  \(4^d\). There is **one period** \(Q\le L^\theta\)
+  for all of them. At each strip the two alternatives
+  differ at every aligned output. They cannot even be
+  shifts of one another by at most \(2^{\gamma d}\)
+  outputs along the isolated orbit.
+* On these L outputs one can substitute any combination
+  into any chosen copy, giving a legal finite trajectory.
+  This last statement concerns the local rules. The
+  occurrence statement above uses actual packed histories.
+
+For comparison the [earlier products](rank-gap-products.md)
+use consecutive groups and additive offsets. Here there
+can be intervening ranks and the offsets need not be
+additive across the selected choices. This lets the number
+of simultaneous choices grow as \(n/d\), including at
+scales comparable with \(\log(2+M/n)\).
+
+Any additional coloring of the starts by \(2^{o(n)}\)
+colors can be held fixed on all chosen copies. For
+instance if \(M=n^{1+o(1)}\), we may take
+\(d=o(\log n)\) tending to infinity satisfying (5).
+Then all starts can agree modulo **every** integer
+through \(4^d\) at once, by using their residues modulo
+the product. The logarithm of this product is
+\(O(d4^d)=o(n)\).
+
+In particular, under the M assumption,
+\(J\ge2^{\epsilon n}\) implies that these choices occur
+with \(L\ge J^{1-\theta}\) and with an additional
+autonomous piece farther to the right whose rows are
+distinct on the entire enclosing stretch. Indeed in the
+proof of (4) use \(r=1\), the first
+\(\lfloor A/(2n^2)\rfloor\) leaves of v, and apply the
+present assertion to that stretch with parameters
+\(\epsilon/2,\theta/2\). Its length is at least
+\(J^{1-o(1)}\) by (3). All selected paths are inside v.
+Their variable strips lie to the left of the cut of v
+because the stretch is a proper part of v.
+
+### One independent path choice per occupied bin
+
+From here logarithms are binary. As in (2), take one
+vertex u wholly inside the stretch with
+\(l_u\ge T/((2n+1)M)\). On each path from a leaf to u
+mark the first x with \(l_x\ge T^{1-\theta}\).
+The preceding vertex y has fewer than \(T^{1-\theta}\)
+leaves. Fixing x and y, there are at most that many
+initial paths through the marked edge. Hence some x
+has at least
+\[
+                T^\theta / ((2n+1)M^3)
+\]
+paths to u. These give disjoint copies in this one
+occurrence of u. Fix the additional color if needed.
+
+The cost of specifying the first and last vertex in each
+bin above and including x is \(\log R_d\). For any
+\(\delta>0\), increasing D makes this at most
+\(\delta n\) throughout (5). Indeed
+\[
+ \log R_d\le (4n/d)(\log d+\log(2+M/n)).
+\]
+Fix a largest class of records. Exponentially many
+paths remain, say \(2^{\sigma n}\) or more for a fixed
+\(\sigma>0\). Within each visited bin with different
+endpoints \(x_i,z_i\) take the rank strip
+\[
+                         (w(x_i), w(z_i)] .
+\]
+There are at most \(b\le2n/d\) strips. Their exteriors
+are free over the whole x copy by nesting. The positions
+in each strip are those of an isolated orbit of period
+at most \(4^d\) by the strip bound. We choose c small
+enough that \(4^d\le L\).
+
+The tuple of strip rows on the first output of the
+copy distinguishes all the paths. Take the first bin
+in increasing width where two paths differ. The x
+offset relative to the bottom \(x_i\) of this bin
+is the same, since the paths have agreed so far.
+Inside \(z_i\) the two paths give different copies of
+\(x_i\). Their rows through \(w(z_i)\) at that offset
+are different, while those through \(w(x_i)\) coincide.
+Thus they differ on this strip itself. This argument
+does not require exclusive dependence on the path
+through that bin. An earlier choice can shift the
+phase observed on a later strip.
+
+### Freezing the ends
+
+Fix the first position and the position just beyond each
+strip, using n as a right boundary at the end of the row.
+On each path these positions are constant throughout
+the copy by the free cuts. There are at most \(2b\)
+positions in one ordered list. Their cost
+\(\log\binom{n+2b}{2b}\) is at most \(\sigma n/8\)
+for D sufficiently large.
+
+Discard strips whose fixed boundary span exceeds \(C d\),
+and those with fewer than \(\lambda d\) particles. Here
+C is a large constant and \(\lambda>0\) is small.
+The total of these boundary spans before discarding is
+at most n, so the discarded ranks number at most
+\(n/C+2\lambda n\). Freeze their ordered list of positions
+at the first output for another cost at most
+\(\sigma n/8\), by the same binomial estimate.
+
+We have obtained at least \(2^{\sigma n/2}\) different
+tuples on the surviving coordinates. An alphabet at one
+coordinate is a set of isolated histories with a fixed
+first position in an interval of span at most \(C d\).
+They are determined by their first rows, so there are
+at most \(2^{(C+1)d}\) letters. Every history extends
+periodically over all integer times in that same site
+interval. The first and right boundary positions also
+justify the substitution rule. The left neighbor sees
+the same first position, the isolated last particle
+is never blocked by the right boundary, and that
+boundary sees a predecessor at least two positions
+below it on every output. Thus none of the updates
+outside a replaced strip changes.
+
+### Distinguishing the two alternatives despite small timing errors
+
+We can require a stronger separation. For a history of m
+ranks at one coordinate use offsets \(t_1,\ldots,t_m\)
+for sampling the positions. Allow
+\[
+     0\le t_j\le H=\lceil2^{\gamma d}\rceil,\qquad
+     t_j-t_{j+1}\in\{0,1\},\qquad t_1-t_m\le\eta d
+\]
+for a sufficiently small fixed \(\eta>0\). Compare the
+resulting internal rank gaps clipped at K. At each
+selected strip the two alternatives have distance at
+least \(\rho d\) in these gaps for **every** choice of
+the two schedules independently. This includes taking
+constant but different offsets, proving the phase claim.
+In addition the same separation holds after shifting
+both origins by t, except for at most a \(2^{-\gamma d}\)
+fraction of t modulo the common period. The exceptional
+times are allowed to depend on the strip.
+
+To prove this, use the graph on letters of a coordinate
+joining two that satisfy both separation conditions.
+For the frequency test use any common multiple of the
+two periods. We show that for any \(\delta>0\) the
+independence number is at most \(2^{\delta d}\) by
+choosing the constants. Fix one letter. At a given
+shift t count possible letters failing the distance test.
+There are at most
+\[
+             (H+1)\sum_{j\le\eta d}\binom{d}{j}
+\]
+schedules for each letter. A section has ordered positions
+by the [rank sweep inequalities](rank-gap-peaks.md#undoing-a-staggered-section),
+of span at most \(C d\). Before clipping, the two ordered
+gap lists can differ at no more than
+\((\rho+2C/K)d=\mu d\) places. This gives at most
+\[
+              \sum_{j\le\mu d}\binom{d}{j}\binom{Cd+j}{j}
+\]
+possible new gap words per pair of schedules. The fixed
+first position and the new gap word give all the sampled
+positions. Undo isolated gates in decreasing time then
+decreasing rank, as in the section proof. The first
+rank is fixed and there is no blocker beyond the last
+rank. Thus this recovers the row at t, determining the
+whole history by invertibility.
+
+Let F be the product of the gap estimate and the two
+schedule estimates. There are at most F failures on the
+initial comparison. Average the same bound over t
+modulo a common multiple of **all** the finite alphabet's
+periods. At most \(2^{\gamma d}F\) letters fail the
+frequency test against the fixed one. An independent
+set containing the fixed letter has size at most
+\((1+2^{\gamma d})F\). By the binomial bounds its log
+divided by d is at most
+\[
+  3\gamma+O\big(\eta\log(2/\eta)
+    +\mu\log((C+2)/\mu)+\log(d+1)/d\big).
+\]
+Choose \(\gamma,\eta,\rho\) small, \(\rho\le\lambda\),
+then K and D large, to obtain the asserted estimate.
+
+### Keeping all combinations
+
+Use \(a=\lceil c n/d\rceil\), decreasing c so that
+\(a\le2cn/d\). Delete tuples having a projection on
+some a coordinates with fewer than \(2^{cn}\) preimages
+in this family. One may also delete for any smaller
+coordinate count. At most
+\[
+                         2^{b+(C+1)da+cn}
+\]
+tuples are lost. By increasing D and decreasing c,
+at least \(2^{\sigma n/3}\) remain.
+
+Now use the [graph shattering bound](rank-gap-density.md#extracting-independent-choices).
+If j is the largest number of coordinates admitting
+one edge each with all choices realized, then
+\[
+             \sigma n/3\le b+\delta db+2(C+1)dj.
+\]
+Choose \(\delta<\sigma/32\) and D sufficiently large.
+This gives \(j\ge a\) for c sufficiently small. Take
+a of these coordinates. Every pattern has a surviving
+representative, hence at least \(2^{cn}\) occurrences
+before deletion.
+
+Finally the product of periods of all \(2a\) projected
+histories is at most \(4^{2ad}\le2^{8cn}\le L^\theta\)
+by one last restriction on c. It is a common period Q,
+so the exceptional fractions proved for pairs also hold
+on this same clock. This proves the simultaneous statement.
