@@ -177,7 +177,21 @@ def leading(row, at_one):
     return order, next(iter(row.values()))
 
 
-def lift(matrix, at_one=False, *, work=None, limit=None, history=True):
+def cancel_column(row, pivot, bit, limit):
+    """Replace row by the cross product eliminating one column completely."""
+    out = {}
+    for source, scale in ((row, pivot), (pivot, row)):
+        # The eliminated column contributes the same product twice.
+        tail = {d: mask & ~bit for d, mask in source.items() if mask & ~bit}
+        for d, mask in scale.items():
+            if mask & bit:
+                out = add_shift(out, tail, d)
+                if limit is not None and len(out) > limit:
+                    return None
+    return out
+
+
+def lift(matrix, at_one=False, *, work=None, limit=None, history=True, cross=False):
     """Reduce leading column masks. Return None if a supplied budget is exceeded."""
     n = len(matrix)
     rows = []
@@ -198,6 +212,7 @@ def lift(matrix, at_one=False, *, work=None, limit=None, history=True):
 
     pivots = {}
     past = [{} for _ in range(n)]
+    revisits = [set() for _ in range(n)]
     while todo:
         if total > degree:
             return inf
@@ -212,23 +227,38 @@ def lift(matrix, at_one=False, *, work=None, limit=None, history=True):
         # and a unit multiplier. A strictly positive shift therefore
         # cancels the leading bit while preserving the determinant order.
         b, pivot = pivots[col]
-        if history:
+        if cross and col in revisits[i]:
+            # Multiplication by the pivot entry increases the order of
+            # the determinant by b. Deduct that contribution and clear
+            # old snapshots, which need no longer differ by units.
+            row = cancel_column(rows[i], pivot, 1 << (-col-1), limit)
+            if row is None:
+                return None
+            total -= b
+            past[i].clear()
+            revisits[i].clear()
+            if work is not None:
+                work["cross_steps"] += 1
+        else:
             old = past[i].get(col)
-            if old is not None and old[0] < h:
-                b, pivot = old
-                if work is not None:
-                    work["history_steps"] += 1
-            past[i][col] = h, rows[i]
-        shift = h-b
-        if at_one:
-            # Multiply by (1+z)^shift using only set bits in shift.
-            while shift:
-                d = shift & -shift
-                pivot = add_shift(pivot, pivot, d)
-                shift -= d
-                if limit is not None and len(pivot) > limit:
-                    return None
-        row = add_shift(rows[i], pivot, shift)
+            if old is not None:
+                revisits[i].add(col)
+                if history and old[0] < h:
+                    b, pivot = old
+                    if work is not None:
+                        work["history_steps"] += 1
+            if history or cross:
+                past[i][col] = h, rows[i]
+            shift = h-b
+            if at_one:
+                # Multiply by (1+z)^shift using only set bits in shift.
+                while shift:
+                    d = shift & -shift
+                    pivot = add_shift(pivot, pivot, d)
+                    shift -= d
+                    if limit is not None and len(pivot) > limit:
+                        return None
+            row = add_shift(rows[i], pivot, shift)
         if work is not None:
             work["row_steps"] += 1
             work["row_support"] = max(work["row_support"], len(row), len(pivot))
@@ -310,9 +340,10 @@ class MatchingMinors(Minors):
         else:
             cap = 8*len(block)**2 if self.lift_limit is None else self.lift_limit
             if cap:
-                for history in (True, False):
+                for history, cross in ((True, True), (True, False), (False, False)):
                     for matrix in (block, tuple(zip(*block))):
-                        value = lift(matrix, at_one, work=self.work, limit=cap, history=history)
+                        value = lift(matrix, at_one, work=self.work, limit=cap,
+                                     history=history, cross=cross)
                         if value is not None:
                             self.work["lifted"] += 1
                             self.solved[block, at_one] = value

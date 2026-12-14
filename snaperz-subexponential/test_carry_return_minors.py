@@ -1,4 +1,5 @@
 import unittest
+from collections import Counter
 from itertools import permutations
 from math import gcd, inf
 from random import Random
@@ -6,6 +7,21 @@ from random import Random
 from carry_return_minors import MatchingMinors, assignment, components, lift, odd, primitive
 from phase_minors import order_one
 from test_phase_minors import expansion
+
+
+def fibonacci_block(k):
+    n = k+4
+    rows = [[None]*n for _ in range(n)]
+    rows[0] = [0]*n
+    rows[0][2] = rows[0][-1] = None
+    rows[1] = [0]*n
+    for j in range(k):
+        rows[j+2][j+2] = 0
+        rows[j+2][1] = 1 << j
+    rows[k+2][k+2] = rows[k+2][0] = 0
+    rows[k+3][k+3] = 0
+    rows[k+3][0] = 1 << k
+    return tuple(tuple(r) for r in rows)
 
 
 class MatchingTests(unittest.TestCase):
@@ -31,6 +47,8 @@ class MatchingTests(unittest.TestCase):
                 f = expansion(a)
                 self.assertEqual(lift(a), min(f, default=inf))
                 self.assertEqual(lift(a, True), order_one(f))
+                self.assertEqual(lift(a, cross=True), min(f, default=inf))
+                self.assertEqual(lift(a, True, cross=True), order_one(f))
 
     def test_long_gap(self):
         a = 1 << 450
@@ -47,6 +65,22 @@ class MatchingTests(unittest.TestCase):
         for matrix, at_one in ((a, False), (b, True)):
             self.assertIsNone(lift(matrix, at_one, limit=16, history=False))
             self.assertEqual(lift(matrix, at_one, limit=16), gap)
+
+    def test_fibonacci(self):
+        for k in range(3, 10):
+            matrix = fibonacci_block(k)
+            self.assertEqual(assignment(matrix), (0, matrix))
+            self.assertEqual(list(components(matrix)), [matrix])
+            self.assertEqual(primitive(matrix), (1, matrix))
+            work = Counter()
+            self.assertEqual(lift(matrix, work=work), 1 << k)
+            self.assertEqual(work["history_steps"], (1 << (k-1))-1)
+        k = 70
+        work = Counter()
+        matrix = fibonacci_block(k)
+        self.assertEqual(lift(matrix, work=work, limit=256, cross=True), 1 << k)
+        self.assertEqual(work["cross_steps"], 1)
+        self.assertEqual(MatchingMinors().order(matrix), 1 << k)
 
     def test_phase_count(self):
         from phase_series import packed
