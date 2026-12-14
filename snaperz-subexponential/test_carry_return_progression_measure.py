@@ -1,5 +1,6 @@
 """Check arithmetic-progression reuse against literal pairs of occurrences."""
 
+from collections import Counter
 from fractions import Fraction
 from math import ceil, gcd
 from pathlib import Path
@@ -143,6 +144,40 @@ def lower_bounds(word, tests, q):
     return [n, q, len(tests), ordinary, solve(0), solve(1)]
 
 
+def exceptional(word, roots, q):
+    sizes = {a*(1 << k) for k in range(len(word).bit_length()) for a in (5, 7)}
+    result = []
+    scale = 1 << 24
+    for root in roots:
+        if root > len(word):
+            continue
+        for mode in ('g', 'Z'):
+            if mode == 'Z' and root not in sizes:
+                continue
+            lengths = {1: root}
+            for d in range(2, q+1):
+                k = max(n for n in range(1, root+1) if (n-1)*d < root)
+                if mode == 'Z':
+                    candidates = [m for m in sizes if all((m-1)*(d//b) < v
+                                  for b, v in lengths.items() if not d%b)]
+                    if not candidates:
+                        break
+                    k = max(candidates)
+                lengths[d] = k
+            if len(lengths) != q:
+                continue
+            starts = range(len(word)-root+1)
+            freq = []
+            for d, k in lengths.items():
+                samples = [word[x:x+k*d:d] for x in starts]
+                count = Counter(samples)
+                freq.append([count[u] for u in samples])
+            maximum = [max(row) for row in zip(*freq)]
+            fields = len(word), q, root, mode, maximum.count(1), sum(scale//a for a in maximum)
+            result.append(' '.join(map(str, (*fields, scale*sum(lengths.values())))))
+    return result
+
+
 @unittest.skipUnless(shutil.which('g++'), 'C++17 compiler required')
 class Tests(unittest.TestCase):
     @classmethod
@@ -211,6 +246,17 @@ class Tests(unittest.TestCase):
             args = ['--lower', '--word', word, ','.join(map(str, tests)), str(q)]
             out = subprocess.check_output([self.binary, *args], text=True)
             self.assertEqual(list(map(int, out.split())), lower_bounds(word, tests, q), args)
+
+    def test_exceptional(self):
+        rng = random.Random(3175)
+        roots = [1, 2, 5, 7, 10, 14, 17, 20, 28, 40, 56, 80, 120]
+        patterns = ['0', '01'*31, '00317'*33]
+        patterns.extend(''.join(str(rng.randrange(3)) for _ in range(122)) for _ in range(4))
+        for word in patterns:
+            for q in (1, 2, 4, 7, 16, 64):
+                args = ['--exceptional', '--word', word, ','.join(map(str, roots)), str(q)]
+                out = subprocess.check_output([self.binary, *args], text=True)
+                self.assertEqual(out.splitlines(), exceptional(word, roots, q))
 
     def test_invalid(self):
         for args in ('A 4 3 2 3', 'R 4 2 2 3', 'P 4 6 2 3', 'V 4 7 2 3',

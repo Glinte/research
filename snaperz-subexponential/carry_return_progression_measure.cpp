@@ -10,6 +10,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include "carry_return_exceptional.h"
+
 namespace {
 using U64 = std::uint64_t;
 using List = std::vector<int>;
@@ -414,8 +416,9 @@ int main(int argc, char** argv) {
     try {
         bool prior = argc >= 2 && std::string_view(argv[1]) == "--prior";
         bool lower = argc >= 2 && std::string_view(argv[1]) == "--lower";
+        bool exceptional = argc >= 2 && std::string_view(argv[1]) == "--exceptional";
         int width = 0;
-        if (prior || lower) { --argc; ++argv; }
+        if (prior || lower || exceptional) { --argc; ++argv; }
         else if (argc >= 3 && std::string_view(argv[1]) == "--blocks") {
             width = number(argv[2], 1, std::numeric_limits<int>::max());
             argc -= 2;
@@ -437,8 +440,20 @@ int main(int argc, char** argv) {
             int cap = argc == 7 ? number(argv[6], 1, max_size) : 2000000;
             text = history(argv[1], n, i, cap);
             arg = 4;
-        } else throw std::invalid_argument("usage: progressions [--prior | --lower | --blocks width] A/R/V/P n i k q [cap] | --word digits k q");
+        } else throw std::invalid_argument("usage: progressions [--prior | --lower | --exceptional | --blocks width] A/R/V/P n i k q [cap] | --word digits k q");
         int q = number(argv[arg+1], 1, lower ? 16 : 64);
+        if (exceptional) {
+            List roots;
+            std::string_view lengths(argv[arg]);
+            for (;;) {
+                auto end = lengths.find(',');
+                roots.push_back(number(lengths.substr(0, end), 1, max_size));
+                if (end == lengths.npos) break;
+                lengths.remove_prefix(end+1);
+            }
+            snaperz::exceptional::report(text, q, roots);
+            return 0;
+        }
         if (lower) {
             Weights(text, q, argv[arg]).report();
             return 0;
