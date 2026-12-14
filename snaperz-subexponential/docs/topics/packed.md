@@ -201,6 +201,11 @@
 - Code · [`carry_return_openings.py`](../../carry_return_openings.py)
 - Tests · [`carry_return_openings_test.py`](../../carry_return_openings_test.py)
 
+## [Particle visits separated by sampled suffix minima](../../carry-return-profiles.md)
+
+- Code · [`carry_return_profiles.py`](../../carry_return_profiles.py)
+- Tests · [`test_carry_return_profiles.py`](../../test_carry_return_profiles.py)
+
 ## [A unit-removal form of the whole weighted family](../../carry-return-removal.md)
 
 - Code · [`carry_return_removal.py`](../../carry_return_removal.py)
