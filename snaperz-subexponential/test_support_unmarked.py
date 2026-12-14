@@ -89,3 +89,17 @@ class UnmarkedTests(unittest.TestCase):
         counter.verifier = SmallTrial
         self.assertEqual(counter.packed(15), reference_count(15))
         self.assertEqual(counter.verify.scale, 4)
+
+    def test_record_phases(self):
+        w = Words()
+        v = UnmarkedVerify(w, 7)
+        a = w.build([((1, 5), x) for x in (2, 4, 2, 2, 2, 2)])
+        for _ in range(30):
+            a = w.join(a, a)
+        self.assertEqual(v.tag(a, 1), a)
+        for q in (2, 3, 5, 13):
+            tagged = v.tag(a, q)
+            self.assertEqual(w.size[tagged], w.size[a])
+            for j in (0, 7, w.size[a]//3, w.size[a]-1):
+                key, value = w.at(a, j)
+                self.assertEqual(w.at(tagged, j), ((key, j % q), value))

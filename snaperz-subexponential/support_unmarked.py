@@ -58,6 +58,21 @@ def _records(w):
     return records
 
 
+def _phases(w):
+    @cache
+    def tag(word, modulus, phase=0):
+        if not word or modulus == 1:
+            return word
+        if not w.children[word]:
+            key, value = w.value[word]
+            return w.letter(((key, phase), value))
+        a, b = w.children[word]
+        return w.join(tag(a, modulus, phase),
+                      tag(b, modulus, (phase+w.size[a]) % modulus))
+
+    return tag
+
+
 class UnmarkedVerify(PairVerify):
     marked_runs = False
 
@@ -65,6 +80,7 @@ class UnmarkedVerify(PairVerify):
         super().__init__(words, n)
         self.product = Product(words)
         self.records = _records(words)
+        self.tag = _phases(words)
         self.scale = 1
 
     def refine(self):
@@ -77,7 +93,9 @@ class UnmarkedVerify(PairVerify):
             return
         a = self.records(left, True)
         b = self.records(right, False)
-        _check(self.product.certify(a, b, (final, multi), self.scale))
+        _check(any(self.product.certify(self.tag(a, q), self.tag(b, q),
+                                        (final, multi), self.scale)
+                   for q in range(1, self.scale+1)))
 
 
 class Unmarked(Idle):
