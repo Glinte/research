@@ -16,6 +16,103 @@ The proof also connects the latter test to the
 [ordered cover estimates](rank-cover-chains.md) via the comparison
 for J.
 
+## A uniform upper bound for first cover endpoints
+
+Write J_w for the number of distinct normalized endpoints of width w.
+For packed input of width n and 2<=w<=n, set
+
+    alpha = sqrt(27/4)    if n is even,
+            4             otherwise.
+
+Then
+
+    J_w = O(alpha^w / w³),
+    J(n) = O(alpha^n / n³).
+
+This saves a factor of order w^(3/2) over counting all possible
+Catalan rows, or all possible even-sector factors in the even case.
+It still gives an exponential bound. The proof works even if we pool
+endpoints from **all** isolated intervals on all ordinary orbits,
+using alpha=4, or only orbits in the [alternating sectors](defect-front.md)
+for the smaller base.
+
+### Two simultaneous maxima
+
+Fix a witness with outputs at times u+1 through t. Number its particles
+from one through w. Put M_i equal to the largest site of particle i
+among these outputs. Then
+
+    M_i <= M_(i-1)+1    for 2<=i<=w.
+
+Indeed at any active tick of cut i-1 its output gap is at most one.
+At every other tick particle i stays put. Even if its maximum occurs
+before its first active tick, it can move at most one site left on
+that tick, and a left move ends at gap zero. Every cut is active at
+least once. Thus at **any output attaining M_i**, the suffix starting
+at particle i is Catalan after translation. The whole row is Catalan
+relative to the first particle at every output, since that particle
+is fixed throughout the isolation interval.
+
+Choose a cut c making its first contact on tick t. If t>u+1, the
+position q of particle c+1 is fixed on u+1 through t-1. Particle c
+stays at most at q-2 on these outputs, so at t it first reaches q-1
+and particle c+1 moves left to meet it. Hence particle c+1 attains
+its maximum at **every earlier output**, and c attains its maximum
+at t. For a one-tick witness all particles attain their maxima at t.
+
+Choose a rank a near the middle of the larger side, explicitly
+
+    a = floor((c+1)/2)          if 2c >= w,
+        c+1+floor((w-c)/2)      otherwise.
+
+Take an output at time s attaining M_a. Put b=c+1 for s<t, and b=c
+for s=t. With i=min(a,b) and j=max(a,b), the three overlapping pieces
+
+    [1,i],     [i,j],     [j,w]
+
+are all Catalan after translation, even for i=j. They determine the
+normalized row at s by aligning the shared particles. If s<t, advance
+this row to the first positive contact at c to obtain the desired
+endpoint. Otherwise it already is the endpoint. Isolation through t
+justifies this replay. For counting possibilities it costs only the
+choice of c and one bit indicating whether to replay.
+
+### Counting the three pieces
+
+A Catalan piece on k particles has at most C_k=O(4^k/k^(3/2))
+possibilities. For a piece from an even-sector orbit one may replace
+4 here by sqrt(27/4), even if the piece cuts a pair at either end.
+
+To see this, use occupancies, dropping trailing zeros. Extend the
+piece into an aligned sector with at most four extra particles.
+The [good pairs](defect-front.md) are (0, even) and (odd, odd).
+When the initial occupied site starts a pair, make it odd by adding
+at most one. When it ends a pair, prepend a singleton and make the
+site odd as well. If the final occupied site starts a pair, make it
+odd and append a singleton. If it ends one, adjust its parity to
+agree with the type required by its partner. A single occupied site
+can simply be made odd and followed by a singleton. These extensions
+preserve the prefix mass inequalities. Pad to the new mass with zeros.
+Only a bounded number of ways to crop back are possible. The aligned
+sector at width 2m has [size](paired-layers.md#which-ordinary-states-does-this-cover)
+binom(3m,m)/(2m+1), proving the estimate.
+
+The three widths sum to w+2. The two on the larger side are at least
+w/4, and the remaining one is at least min(c,w-c). Multiplying their
+counts and summing over the last cut costs at most
+
+    O(alpha^w / w³) sum_(1<=c<w) min(c,w-c)^(-3/2).
+
+The sum is bounded absolutely. A geometric sum over widths gives
+the second assertion.
+
+The [test](mass_kernel_rank_test.py) reconstructs endpoints from these
+three pieces for every last cut on every Catalan input through width
+eight, and on packed isolated witnesses through width seventeen. It
+also checks extensions of every Catalan factor of every even-sector
+row through width ten. The [helper](mass_kernel_rank.py) uses the
+literal witness to choose the pieces.
+
 ## Charging each site block to a rank endpoint
 
 Take an occurrence of a block counted by U. It begins at phase s,

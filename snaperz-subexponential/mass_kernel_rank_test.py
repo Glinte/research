@@ -1,10 +1,14 @@
 from collections import Counter, defaultdict
+from functools import cache
+from itertools import product
 from unittest import TestCase
 
 from mass_kernel_debit import DebitWall
-from mass_kernel_rank import charges, left_chains, local_peaks, right_exits, sample_rows
+from defect_front import front
+from mass_kernel_rank import anchor_parts, charges, left_chains, local_peaks, right_exits, sample_rows
 from rank_cover import step
 from rank_release_images import Lap
+from snaperz import states
 from test_rank_merge import endpoints, normalize
 
 
@@ -52,7 +56,82 @@ def literal_chains(lap, b):
     return result
 
 
+@cache
+def sector_extension(x):
+    """Try the sixteen boundary choices for an aligned even-sector word."""
+    for left, first, last, right in product((0, 1), repeat=4):
+        size = len(x)+left+first+last+right
+        if size % 2:
+            continue
+        y = [0]*size
+        for i in x:
+            y[i+left] += 1
+        y[0] += left
+        y[left] += first
+        y[left+x[-1]] += last
+        if right:
+            y[left+x[-1]+1] = 1
+        if y[0] % 2 and front(tuple(y)) is None:
+            return tuple(y)
+
+
 class RankTest(TestCase):
+    def check_anchors(self, outputs):
+        w = len(outputs[0])
+        for c in range(1, w):
+            if any(row[c]-row[c-1] < 2 for row in outputs[:-1]):
+                continue
+            self.assertLessEqual(outputs[-1][c]-outputs[-1][c-1], 1)
+            replay, parts = anchor_parts(outputs, c)
+            self.assertTrue(all(x <= i for v in parts for i, x in enumerate(v)))
+            self.assertGreaterEqual(sorted(map(len, parts))[1]*4, w)
+            x = parts[0]
+            for v in parts[1:]:
+                x += tuple(x[-1]+z for z in v[1:])
+            if replay:
+                for _ in outputs:
+                    x = step(x)
+                    if x[c]-x[c-1] < 2:
+                        break
+                else:
+                    self.fail("last cut never activated")
+            self.assertEqual(x, normalize(outputs[-1]))
+
+    def test_packed_anchors(self):
+        for n in range(2, 18):
+            lap = Lap(n)
+            rows = lap.rows+[lap.rows[0]]
+            for a, b, start, end in witnesses(lap):
+                self.check_anchors([x[a:b] for x in rows[start+1:end+1]])
+
+    def test_arbitrary_anchors(self):
+        for n in range(2, 9):
+            for word in states(n):
+                start = tuple(i for i, count in enumerate(word) for _ in range(count))
+                x, outputs = start, []
+                missing = set(range(1, n))
+                while True:
+                    x = step(x)
+                    outputs.append(x)
+                    missing = {i for i in missing if x[i]-x[i-1] >= 2}
+                    if not missing:
+                        self.check_anchors(outputs)
+                        break
+                    if x == start:
+                        break
+
+    def test_sector_extensions(self):
+        for n in range(2, 11, 2):
+            for row in states(n):
+                if front(row) is not None:
+                    continue
+                particles = tuple(i for i, size in enumerate(row) for _ in range(size))
+                for l in range(n):
+                    for r in range(l+1, n+1):
+                        x = normalize(particles[l:r])
+                        if all(y <= i for i, y in enumerate(x)):
+                            self.assertTrue(sector_extension(x))
+
     def test_local_peaks(self):
         for n in range(2, 20):
             lap = Lap(n)

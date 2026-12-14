@@ -75,6 +75,23 @@ def _relative(row, left, right):
     return tuple(i-row[left] for i in row[left:right])
 
 
+def anchor_parts(outputs, cut):
+    """Three Catalan factors encoding a first cover endpoint.
+
+    The nonempty list of position rows uses the same range throughout.
+    Cut is the number of ranks to the left of any last contact. The
+    returned bit indicates whether the encoded row needs replay to it.
+    """
+    w = len(outputs[0])
+    a = (cut+1)//2 if 2*cut >= w else cut+1+(w-cut)//2
+    t = max(range(len(outputs)), key=lambda k: outputs[k][a-1])
+    replay = t+1 < len(outputs)
+    b = cut+int(replay)
+    i, j = sorted((a, b))
+    x = outputs[t]
+    return replay, (_relative(x, 0, i), _relative(x, i-1, j), _relative(x, j-1, w))
+
+
 def right_exits(lap, delay):
     """Map each E(delay) row to a longest witness (left, right, start, end).
 
