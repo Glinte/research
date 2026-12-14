@@ -377,4 +377,3 @@ class Visible(Positive):
     @staticmethod
     def horizon(words, data, time, base):
         return min(words.size[node] for (_, k), node in data.items() if not k)
-

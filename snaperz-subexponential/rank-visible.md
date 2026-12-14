@@ -98,6 +98,57 @@ also gives the new marks, since that X tape supplies the
 ordinary transfers. Thus \(E_v\) is polynomial in n and
 the sole-discharge marked ratio \(E_s\).
 
+### Deleting marks using only A
+
+Let \(R_i\) be the number of zeros just before the i-th
+A run. At an eligible mark let i denote the **preceding
+ordinary** episode. The mark on the next run equals
+\([h_i>1]\). The following two rules allow us to delete
+the mark whenever either rule applies.
+
+1. If \(R_i=1\), use \([b_{i-1}>1]\). The birth of i
+   comes from a nonfinal discharge at the site on the left,
+   since that sender is still present at the birth. Its
+   preceding collision length is \(b_{i-1}\), all gains
+   since a left hit would have persisted and ended the
+   sender's episode. Hence two or more hits force a positive
+   amount above one. A sole hit cannot be the whole prefix
+   of this sender's episode before its first discharge.
+   The sender starts and discharges on right ticks, so that
+   length would be even. Thus the sole hit follows a reset
+   to one and gives amount one. A head sender has no
+   eligible marks since all episodes at site one are
+   ordinary.
+2. Follow the consecutive selected episodes after i up to
+   the next ordinary one. If every selected run k in this
+   block satisfies
+   \[
+                   R_k\le 2+2[b_{k-1}=1],
+   \]
+   use the test that the next ordinary b exceeds one.
+   Indeed \(R_k=z_k+a_k\) where \(z_k\) is the preceding
+   empty length. Both terms are positive odd integers. If
+   \(b_{k-1}=1\), then \(z_k\ge3\). On that singleton the
+   left neighbor has pile one immediately after sending
+   into it. By the following tick it has at most two and
+   could not supply a selected birth through a unit gap.
+   Hence the stated inequality always forces \(a_k=1\).
+   Across such an episode U immediately after the drop
+   equals U at birth. A first gain ensures a positive
+   transfer at the drop, while a first discharge resets
+   the pile to one. The final A hits preserve that pile
+   until the drop. The bit thus travels unchanged across
+   the block.
+
+Testing these rules and restoring the marks uses finite
+scans of A in both directions. The missing bits can be
+restored together, since neither rule uses another mark.
+Thus the reduced and original marked ratios bound each
+other polynomially in n. In particular every remaining
+mark concerns an ordinary birth preceded by at least three
+empty ticks and a subsequent selected block with at least
+one longer zero run than the second rule permits.
+
 ## Recovering the history of the site
 
 Call a grammar small if its size is polynomial in n and
@@ -388,6 +439,14 @@ uses polynomial bit work even for false offers. The same
 phrase bound applied to the four true tapes bounds the
 remaining rounds, proving the theorem.
 
+The [independent decoder](rank-visible-check.py) checks the
+gap readings, both deletion rules, the reconstructed tick
+words and the reflected amounts on all even widths through
+36. At width 36 there are 159,952 episodes and 221,882
+visible discharges. Just 659 of the original 2,309 marks
+survive the two deletion rules. The executable measurement
+below uses the original marks.
+
 The [tests](test_rank_visible.py) check every prefix through
 width 14, corruptions at width eight, both fallbacks and
 a compressed prefix spanning nearly \(2^{35}\) laps. At
@@ -410,6 +469,7 @@ taking at least one.
 | 42 | 68829/35 | 9703/16 | 8943/7 |
 | 50 | 136939/40 | 17949/17 | 15998/7 |
 
+    python3 rank-visible-check.py
     python3 -m unittest test_rank_visible
     python3 -c 'from rank_visible import Visible; c = Visible(); print(c.packed(22), c.work)'
     g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/local-history
