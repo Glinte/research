@@ -4,6 +4,7 @@ This takes a literal lap. The counting theorem in rank-fringes.md uses
 factor bounds and does not construct any of the prediction tables here.
 """
 
+from array import array
 from collections import defaultdict
 from typing import NamedTuple
 
@@ -55,8 +56,20 @@ def decode(n, top, data):
     return paths
 
 
+def plateaus(y):
+    """Include nonpeaks, since a window can see just one end."""
+    s = 0
+    for t in range(1, len(y)):
+        if y[t] != y[s]:
+            if t > s+1:
+                yield s, t
+            s = t
+    if len(y) > s+1:
+        yield s, len(y)
+
+
 def contexts(y, z, radius):
-    """Each peak's interior times and their two exact context identifiers."""
+    """Each plateau's interior times and their two exact context identifiers."""
     if radius < 1:
         raise ValueError("positive radius required")
     # Start with the padded word at an endpoint. Grow only one letter
@@ -64,23 +77,24 @@ def contexts(y, z, radius):
     starts = {}
     trie = {}
     width = max(max(y), max(z))+1
-    letters = [0]*radius+[1+a*width+b for a, b in zip(y, z)]+[0]*radius
+    letters = array("Q", [0])*radius
+    letters.extend(1+a*width+b for a, b in zip(y, z))
+    letters.extend([0]*(radius+1))
 
     def side(origin, end, step):
-        context = tuple(letters[origin:origin+2*radius+1])
+        context = letters[origin:origin+2*radius+1].tobytes()
         handle = -1-starts.setdefault((step, context), len(starts))
         for t in range(origin+step, end, step):
             outside = t+2*radius if step == 1 else t
             handle = trie.setdefault((handle, letters[outside]), len(trie))
             yield t, handle
 
-    for s, e in peaks(y):
-        if e > s+1:
-            yield s, e, [*side(s, e, 1), *side(e, s, -1)]
+    for s, e in plateaus(y):
+        yield s, e, [*side(s, e, 1), *side(e, s, -1)]
 
 
 def exceptions(x, y, z, radius):
-    """At most twice the minimum number of peaks to omit at this rank."""
+    """At most twice the minimum number of plateaus to omit at this rank."""
     live = defaultdict(list)
     removed = set()
     for s, _, records in contexts(y, z, radius):

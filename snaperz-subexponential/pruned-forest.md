@@ -132,8 +132,19 @@ Projecting the pair gives the same upper bound for X. Iterate
 the inequality, increasing k by only \(2B\) per rank pair.
 This bounds every adjacent position word's
 factor ratio by a polynomial in the stated parameters. The odd
-rank and its even partner use only one tick of lookback. Adjacent
-motion words use two consecutive positions of the pair. The
+rank and its even partner use only one tick of lookback.
+
+To tag motions, even ranks have only J stays. For Y in the
+pair X,Y use its output gap to X to tell F from J. For Y in
+the pair Y,Z tag a whole peak's stays F for an insertion, J
+otherwise. On windows wholly inside one plateau this costs one
+bit. On the other windows the short decision is visible within
+the same margin B and long peaks default to J. Charge at most
+\(2k\) windows meeting a boundary per exceptional peak. A
+nonpeak defaults to J and the first particle always stays F.
+Thus each adjacent motion pair also has polynomial factor ratio.
+The [two-ended argument](rank-fringes.md) extends this step
+and the counting bound to odd widths. The
 [rank history counter](rank-history.md#compressed-evaluation-and-discovery)
 therefore applies, using the
 [factor ratio to grammar bound](local-history.md).
