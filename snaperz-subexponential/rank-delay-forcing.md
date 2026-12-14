@@ -129,3 +129,172 @@ polynomial factors in n and the [offset test with margins](rank-offsets.md#requi
 give the second case. The length bound follows from the
 number of different offsets. This is a necessary condition
 for exponential B. A general growth estimate remains open.
+
+## Independent assignments at prescribed times
+
+The injectivity on every interior tick allows **any fixed
+number of sampling times chosen in advance**. In the first
+case we can use both signs and both strict sides at every
+chosen time. Thus the four states associated to a single
+delay have independent choices on large disjoint sets of
+sites, even if a long strip around the join and the outer
+ends is held fixed through exponentially many ticks.
+
+More precisely, take either exponential family just obtained.
+Call its parameter a, meaning s or d as appropriate. For
+each of a fixed number r of observations choose **one map
+from either applicable claim**, including its t. These
+choices may depend on n. Let \(u_i(a)\) be the actual
+sample date and \(V_i(a)\) the specified side of its row.
+Take any integer \(b\ge 1\) satisfying
+\[
+                       b\log_2(2nE)=o(n).
+\]
+There is a constant \(c>0\), independent of b, and
+\(T=\lfloor 2^{cn/b}\rfloor\) with the following properties.
+
+* At each observation prescribe up to b intervals of sites
+  totaling at most cn sites. One can retain parameters with
+  the **entire motion** on those intervals fixed through
+  \([u_i(a),u_i(a)+T)\), separately for each observation.
+  Windows belonging to different retained parameters are
+  disjoint, even across observation indices.
+* Within observation i, compare **any tick** of one retained
+  parameter's window with **any tick** of another retained
+  parameter's window. The rows differ on at least cn sites
+  of the specified side, even when comparing unequal offsets.
+* On observation i there is a set of at least cn sites in
+  its indicated side, with two distinct pile sizes specified
+  per site. The selected sets are pairwise disjoint in
+  space. **Every assignment at every observation together**
+  occurs for at least \(2^{cn}\) different retained parameters
+  on the actual packed lap. In particular this uses one
+  common delay or offset per realization, even for many
+  different choices of t.
+
+The proof works also if one chooses an arbitrary family of
+exponentially many legal delays satisfying the difficult
+binary test, provided E is subexponential.
+
+### Keeping complete strips fixed
+
+Suppose initially there are at least \(2^{\eta n}\) parameters.
+Each observation's dates are distinct as its parameter
+varies. For x or z this follows from the middle-word period
+tests on the opposite pattern, and for shifts it is immediate.
+Select disjoint windows greedily, losing a factor at most
+\(1+2r^2 T\), since each conflicting date lies within T
+of one of the r selected dates.
+
+The injectivity also holds separately at every fixed offset
+through these windows. Indeed \(T=o(k)\) for small enough c.
+In the shift tests the proof still applies if we extend
+the allowed t interval on the right by \(k/16\). In the
+reflection test \(t\le 5k/16\) works by the same emission
+bound. For a fixed row the number of possible side rows
+differing on fewer than cn sites is at most
+\[
+               \sum_{j\le cn}\binom nj\binom{n+j}j .
+\]
+Choose differing positions and then their new occupancies
+of total mass at most n. Thus enforcing the claimed distance
+greedily costs at most one plus \(r T^2\) times this bound
+in family size, by considering all offset pairs and using
+injectivity at the second offset. Its logarithm is
+\(O_r(cn\log(2/c)+1)\).
+
+At any fixed cut there are at most
+\[
+                     \operatorname{poly}(n)(T E)^2
+\]
+possible mass histories of length \(T+1\). Indeed the
+[two-clock decoder](rank-mask-clock.md#a-bounded-clock-comparison)
+needs length at most \(T+n+1\) on each mask, two initial
+ranks modulo a number \(O(n)\) and constant additional bits.
+A reversal or cyclic continuation costs at most length
+many extra factors. The estimate uses E even when G is
+exponential.
+
+For each prescribed strip of sites \([l,h)\) freeze the
+two endpoint mass histories \(P_l,P_h\). Also freeze the
+initial piles on all prescribed strips. They determine
+every interior pile on the entire window. Internal fluxes
+are given by the pile update and both exterior fluxes by
+the mass differences. For each observation the initial
+rows cost at most \(\binom{n+\lfloor cn\rfloor}{n}\)
+possibilities. The logarithm of the cost for all histories
+at both ends of all strips is \(O(rb\log(2nE)+r cn)\).
+With c sufficiently small, a largest class after these
+choices retains \(2^{\eta n/2}\) parameters.
+
+### Making the assignments simultaneous
+
+Here are details of the extension of the
+[two-sample argument](rank-spread-visit.md#keeping-choices-independent).
+Regard each side as an n-vector by padding with zeros.
+Freeze the quotients of all entries by a large constant K.
+The cost is at most \(\binom{n+\lfloor n/K\rfloor}n^r\),
+so we retain \(2^{\eta n/3}\) parameters. Each vector of
+remainders is still injective separately. It is enough to
+find the choices for these remainders.
+
+Induct on r for any family of at least \(2^{\alpha n}\)
+parameters and r such injective maps to words over K letters,
+using at most n positions. By the
+[shattering count](rank-spread-tail.md#comparing-the-midpoint-suffixes),
+any \(2^{\alpha n/2}\) first vectors admit two independent
+letters at each of \(m=\lfloor\delta n\rfloor\) sites,
+for sufficiently small fixed \(\delta>0\). Before applying
+this, discard every parameter belonging to a fiber of
+size below \(2^{\alpha n/2}\) on **any** m positions of
+the first vector. At most
+\[
+                 \binom nm K^m\,2^{\alpha n/2}
+\]
+are lost. Thus every assignment obtained on those sites
+has the asserted multiplicity in the original family. This
+proves the base case.
+
+For each assignment take its original fiber. Freeze the
+remaining r−1 vectors on those m sites, separately in each
+fiber. This loses at most \(K^{(r-1)m}\), so decreasing
+\(\delta\) leaves \(2^{\alpha n/3}\) parameters. Apply the
+induction hypothesis outside the m sites, where the r−1
+maps are still injective. Reduce the sizes of the resulting
+sets to \(l=\lfloor\gamma n\rfloor\) for sufficiently small
+positive \(\gamma\). Their prescriptions have at most
+\[
+                     \bigg(\binom nl K^{2l}\bigg)^{r-1}
+                       \le 2^{m/2}
+\]
+possibilities. At least \(2^{m/2}\) first assignments now
+share a single prescription. Shatter these binary assignments
+again to retain a positive fraction of the m sites. The
+common prescription supplies every combination on the
+remaining r−1 vectors with exponential multiplicity for
+each surviving first assignment. This proves the induction.
+Finally reduce c to accommodate the resulting constants.
+
+### Independent strips of sublinear width
+
+For example, take any allowed \(b\to\infty\) and partition
+the n sites as evenly as possible into b strips. Freeze
+the first site of each strip and its incident masses at
+each observation. In each observation at least
+\(\Omega(b)\) strips have \(\Omega(n/b)\) selected sites
+apiece, by the total number of selected sites. Thus each
+offers \(2^{\Omega(n/b)}\) choices on its selected sites.
+These assignments are simultaneous over all such strips
+and all observations on the packed trajectory.
+
+Moreover at **one** observation, take a complete realized
+strip history for each of its choices. Replace strips in
+any combination over all T ticks. This gives a valid
+finite Catalan trajectory. Every joining flux agrees since
+the first site of the strip on the right is fixed and the
+mass at the joining cut has the same history on every
+donor. Prefix inequalities within each strip follow from
+its donor since the mass to its left is fixed. The resulting
+rows need not be packed phases. The assignments of the
+selected pile sizes are the part guaranteed to occur
+together on the packed lap.
