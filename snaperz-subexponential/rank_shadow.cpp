@@ -1,0 +1,121 @@
+// Finite certificate for agreement through the penultimate rank.
+// Compile with g++ -std=c++17 -O3 rank_shadow.cpp -o /tmp/snaperz-shadow
+#include <algorithm>
+#include <cstdlib>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+using Row = std::vector<int>;
+constexpr int horizon = 5117;
+
+void check(bool ok) {
+    if (!ok) throw std::runtime_error("shadow certificate failed");
+}
+
+// Occupancies for the common-prefix certificates.
+int erase_one(Row& x) {
+    for (int i = 1; i < int(x.size()); ++i) {
+        if (x[i-1] == 1) {
+            x[i-1] += x[i];
+            x[i] = 0;
+        } else if (x[i-1] > 1) {
+            --x[i-1];
+            ++x[i];
+        }
+    }
+    if (x.empty() || !x.back()) return 0;
+    check(x.back() == 1);
+    x.pop_back();
+    return 1;
+}
+
+// Ordinary one-based ranks, stored at indices 0 through n-1.
+void advance(Row& row) {
+    for (int i = 1; i < int(row.size()); ++i) {
+        if (row[i] == row[i-1]+1) --row[i];
+        else if (row[i] == row[i-1] &&
+                 (i+1 == int(row.size()) || row[i+1] > row[i])) ++row[i];
+    }
+}
+
+struct Sample {
+    int first, changed, longest;
+};
+
+Sample measure(int m, int k, int steps) {
+    Row x(m), y(m+k);
+    std::iota(x.begin(), x.end(), 0);
+    std::iota(y.begin(), y.end(), 0);
+    int changed = 0, longest = 0, streak = 0;
+    for (int t = 1; t <= steps; ++t) {
+        advance(x);
+        advance(y);
+        // Until failure only the last retained rank can first differ.
+        if (x[m-2] != y[m-2]) return {t, changed, longest};
+        if (x.back() != y[m-1]) {
+            ++changed;
+            longest = std::max(longest, ++streak);
+        } else streak = 0;
+    }
+    return {steps+1, changed, longest};
+}
+
+bool exceptional(int m, int k) {
+    return (m == 50 && (k == 4 || k == 6 || k == 7 || k == 12 || k >= 14))
+        || (m == 66 && k == 12)
+        || (m >= 114 && m%32 == 18 && k == 6);
+}
+
+void certificate() {
+    Row a(128, 1), b(160, 1), c(224, 1);
+    for (int t = 1; t <= horizon; ++t) {
+        check(erase_one(a) == erase_one(b));
+        erase_one(c);
+    }
+    check(a.size() == 96 && b.size() == 128 && c.size() == 192);
+
+    std::vector<Row> table(162, Row(222));
+    int count = 0;
+    for (int m = 3; m <= 161; ++m) {
+        for (int k = 1; m+k <= 224; ++k) {
+            const int v = measure(m, k, horizon).first;
+            table[m][k] = v;
+            ++count;
+            check((v > horizon) == exceptional(m, k));
+            if (k >= 38) check(v == table[m][38]);
+            if (m >= 131) check(v == table[m-32][k]);
+        }
+    }
+    check(table[82][6] == horizon);
+    check(table[18][37] != table[18][38]);
+    check(table[98][12] != table[130][12]);
+
+    Row large(64, 1);
+    for (int t = 1; t <= 366649; ++t) erase_one(large);
+    check(large.size() == 56);
+    check(measure(50, 4, 73079).first == 73079);
+    for (int k : {6, 7}) check(measure(50, k, 73065).first == 73065);
+    for (int k : {12, 14}) check(measure(50, k, 366649).first == 366649);
+    check(measure(66, 12, 366883).first == 366883);
+    check(measure(114, 6, 101933).first == 101933);
+    const auto sample = measure(50, 19, 366649);
+    check(sample.first == 366649 && sample.changed == 11989 && sample.longest == 1);
+    std::cout << "verified " << count << " short comparisons and all long cases outside"
+              << " k=6, m=146+32j\n";
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    if (argc == 1) certificate();
+    else if (argc == 4) {
+        const int m = std::stoi(argv[1]), k = std::stoi(argv[2]), t = std::stoi(argv[3]);
+        if (m < 3 || k < 1 || t < 0 || t >= 2147483647 || m > 2147483647-k)
+            throw std::invalid_argument("use m >= 3, k >= 1 and a nonnegative horizon");
+        const auto result = measure(m, k, t);
+        std::cout << result.first << ' ' << result.changed << ' ' << result.longest << '\n';
+    } else throw std::invalid_argument("usage: rank_shadow [m k horizon]");
+}
