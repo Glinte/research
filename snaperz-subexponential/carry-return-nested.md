@@ -368,3 +368,106 @@ three under both packed criteria. They also parse multiple factors
 against a frozen source, append the results in reverse order, check
 the recursive invariant by literal searches and then parse a factor
 crossing the old and new portions.
+
+## Uniform dependence on depth
+
+There is a quantitative version for D growing with width. With g≥1
+bounding separate grammar sizes and D≥1 bounding interleaving depths,
+the bit work can be bounded by
+
+    (2+n g)^{O(D²)}.                                          (1)
+
+In particular, **D² log(2+n g)=o(n)** would suffice for the desired
+subexponential counter. This includes logarithmic depth at polynomial
+grammar size. It remains a conditional result. If usable depths are
+unknown, interleave the computations for D from 1 to 2n+1 with
+polynomial overhead. To see the cutoff, remove one-lane interleavings
+and represent interleavings with no more letters than lanes by
+ordinary concatenations of their nonempty single letters. Other
+interleavings reduce the maximum length encountered on descending
+into one lane to at most half rounded up. Since p≤4ⁿ, depth 2n+1
+suffices without increasing the order of the grammar size.
+
+### Size of the learned words
+
+Write X=2+ng. A sufficient common budget B is X^{O(1)}, with the
+constant **independent of D**. Indeed each recursive fresh task
+needed by the sufficiency proof is a contiguous factor of the
+expansion of some original rule, possibly after descending several
+lanes. A partial endpoint interleaving only rotates and trims its
+lanes. Thus each fresh call has O(g) outer decomposition pieces, all
+strides are bounded by g, and its bottom factors have substring
+ratios O(g). The largest of the bounds on required phrases, stride
+squares and ordinary bottom charges therefore works simultaneously
+at all levels. This argument bounds the *required* budgets. A
+failed attempt on a different stride does not need such a favorable
+input since it already stops at a budget limit.
+
+At this budget, count calls with multiplicity. There are X^{O(1)}
+direct subcalls of a parser, by the scale and attempt counts. The
+whole tree of calls, including all histories, has X^{O(D)} members.
+The same bound holds for all anchors before accounting for median
+searches. Deposits may be sent up through several enclosing parsers,
+with at most D+1 copies of their lists along one path. Dictionary
+lengths have O(n+log B) bits. A copy search's charge count is
+polynomial in the number of its anchors and the bit lengths. The
+global rounds and the number of requests, including unused proposals
+on later residues, are consequently X^{O(D)}.
+
+The stored grammar uses strides at most M=floor(√B), omitting any
+optional fixed-stride overrides. Within a single concatenation tree
+balanced joins and slices cost polynomial in n+log B. Slicing can
+reach at most two partial interleaved terminals besides the full
+subtrees retained. It makes at most 2M immediate lane slices, each at
+one lower depth. Thus any one new materialized slice adds X^{O(D)}
+rules. Multiplying by the preceding round and parser bounds gives
+S=X^{O(D)} stored rules. The operand graphs for a single verification
+have the same bound, since length-preserving letter maps need only
+one variant of each reachable node. This also covers the proposal
+blocks. The sampled grammars of recursive searches **must not be
+charged as a fresh polynomial expansion in the current size at every
+level**. The following construction avoids that problem.
+
+### Views for all the recursive searches
+
+[UniformWords and ViewTable](carry_return_nested_words.py) represent a
+requested operand by a view (x,a,s,l) of the original rule x, using
+positions a,a+s,...,a+(l−1)s. Its children are the parts on either
+side of an original concatenation seam, passing directly through the
+rule if only one child participates. At an original interleaving of
+stride m, if m divides s follow a single lane, dividing s by m and
+replacing a by floor(a/m). Otherwise stop with an opaque terminal of
+residual stride m/gcd(m,s). Taking a sample at that stride will then
+follow just one original lane. A singleton is represented directly
+by its letter.
+
+For one such view with initial step at most Q there are O(S Q²+S)
+reachable outer nodes. Indeed a complete sampled occurrence in an
+original rule is keyed just by that rule, a step at most Q, and a
+residue smaller than its step. Restricting to either child preserves
+completeness except at an already clipped endpoint. Going into a
+single lane likewise preserves completeness. In taking a slice of a
+complete sampled word only the two endpoint paths can have partial
+nodes, with at most S original rules along each path. The table uses
+these views also for the recursively generated operands. Sampling an
+existing view by another step q composes the indices in its original
+rule, multiplying its present step by q. No intermediate grammar
+needs to become a new original grammar.
+
+Along any branch of a short-window search or sum check on r operands,
+there are at most rD terminal reductions. Each takes samples at
+stride at most M, and at least one operand enters a lower lane.
+Restrictions to children or to intervals never increase the step.
+Thus one may take Q=M^{rD} throughout. Between such reductions the
+crossing-table or dyadic arguments cost polynomial in S,Q,n, also
+bounding the number of recursive calls made at this level. Here r
+is at most six. Raising that polynomial bound to O(D) levels gives
+X^{O(D²)}, since both S and Q are X^{O(D)}. Multiplying by all the
+rounds and commands above proves (1). All bit indices have polynomial
+length in n,D,log X. The usual explicit work stacks can replace
+recursion for large instances.
+
+The packed learner uses this view table. The [operation tests](test_carry_return_nested_words.py)
+check the ordinary and view-based implementations against the same
+literal references, including compositions of arithmetic slices four
+levels deep without growing the stored input grammar.
