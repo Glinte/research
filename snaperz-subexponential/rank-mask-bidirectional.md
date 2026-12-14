@@ -196,3 +196,16 @@ is \(O(\delta\log(2/\delta)+\eta)\). Send both constants
 to zero and apply the [site counter](local-history.md).
 The result includes the packed period, midpoint indicator
 and pulse count at both parities.
+
+## Checks
+
+The [tests](test_rank_mask_bidirectional.py) give the decoder
+access only to the central vertex and its neighbors inside the
+stated margins. They reconstruct every internal strip with
+\(l\ge3\) for each of the eight centers through width 13,
+including the conversion of reversed answers by threshold
+tests. They also restart the backward calculation across
+the seam and at the [two long gaps](rank-gain.md#threshold-and-checks)
+on the width-29 lap.
+
+    python3 -m pytest -q test_rank_mask_bidirectional.py
