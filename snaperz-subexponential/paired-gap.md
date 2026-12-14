@@ -153,3 +153,97 @@ repeated grammar. Both counters also gave period 468 and
 451 physical pulses at width 18.
 
     python3 -m unittest test_paired_gap
+
+## The cuts where every contact blocks
+
+Write \(G_i=B_{i+1}-F_i\). At \(G_i=1\) the two marks
+touch, yet deleting the right mark would make no difference
+to the left mark's turn. The three even
+[unimodal return kernels](unimodal-return-kernels.md) of size
+at least four explain all cuts at which this event is uniformly
+absent.
+
+**Theorem, computer assisted.** Fix \(i\ge1\) and
+\(r=2i+2\). The following are equivalent.
+
+1. \(G_i\) vanishes on the packed lap at every even width
+   \(n\ge r+2\).
+2. It vanishes on the packed lap at width \(r+2\).
+3. \(r\in\{4,8,16\}\).
+
+Thus at these three cuts \(F_i=B_{i+1}\) is already a
+single-gap observation. For every other r, at width \(r+2\)
+the first occurrence is given by the following table.
+Time t here counts ordinary sweeps from the all-one phase.
+The corresponding paired time counting from packed is \(t+r\).
+
+| Cut r, excluding 4, 8, 16 | t |
+|:---|---:|
+| 2 modulo 4 | 4 |
+| 12 modulo 16 | 18 |
+| 4 modulo 16 | 438 |
+| 24 | 472 |
+| 32 | 1909 |
+| 64 | 367181 |
+| 8 modulo 32, at least 40 | 457 |
+| 16 modulo 32, at least 48 | 455 |
+| 24 modulo 32, at least 56 | 1381 |
+| 0 modulo 32, at least 96 | 4867 |
+
+**Particle test.** Put \(s=n-1+t\) and let P denote ordinary
+one-based ranks from packed. At paired time
+\(q=s-(m-1-i)\) let \(z=P_r(s)\). Then
+\[
+ G_i(q)=1\quad\Longleftrightarrow\quad
+ z=P_{r+1}(s),\quad z\equiv t\pmod2,\quad z-P_{r-2}(s+1)\ge2.
+\]
+Indeed \(z=H_i(q)-i-B_{i+1}(q)\) by the
+[paired retiming](paired-history.md#the-binary-walks).
+Since \(H_i(q)\) has parity \(s+i\), the displayed parity is
+equivalent to \(B_{i+1}=1\). At this contact the right mark
+has site \(H_i(q)\), giving the tie to particle \(r+1\).
+Also \(B_i=0\), so \(P_{r-2}(s+1)=H_{i-1}(q)-i+1\).
+The difference in the test is therefore \(2g_i-2\).
+At a contact we always have \(z\le r-2\), since mark i
+has site at most \(3i\) and \(H_i\le3i+1\).
+
+**Kernel cuts.** For \(r=4,8,16\) use the
+[section at the head](unimodal-return-kernels.md#3-a-canonical-first-return-with-the-full-endpoint-and-clock).
+Each excursion begins with at least \(r+1\) particles
+at zero and r zeros following the head. During the initial
+pipeline and injections, each occupied site from 1 through
+\(r-1\) is a singleton. A tie of ranks r and \(r+1\) among
+the first r sites is possible only at zero. During independent prefix
+motion the two ranks are separated. On collapse they travel
+in the same descending pile starting at \(r-1\). The first
+pile site is too high for a contact by the preceding bound.
+
+At each further positive site \(z\le r-2\), exactly z
+particles precede the pile. This holds initially at \(r-1\)
+and each descent adds one singleton to the pile. Thus at
+the next tick exactly \(z-1\le r-3\) particles precede it.
+In particular \(P_{r-2}(s+1)\ge z-1\), excluding the final
+inequality of the test. The packed root belongs to this
+section, proving the claim on the whole lap.
+
+**All other cuts.** The [checker](paired-gap-check.py)
+tests the table for every even r through 162. At width
+\(r+2\) the two marks in the test are the last two marks.
+A nonblocking contact says the last occupied site has the
+rounding parity and the last four sites through it read
+0011. The checker verifies this directly on the paired
+tape. It separately compares the particle test to the
+rounded walks on all packed laps of even width through 26.
+
+Use the [eroder certificate](rank-shadow.md#why-the-finite-comparison-suffices)
+for widths 128 and 160 through 4868 steps. For \(r\ge132\),
+ranks \(r-2,r,r+1\) lie wholly after the common eroding
+prefix of initial length 128. Increasing both the cut and
+the width by 32 therefore translates all three positions
+by 32 on this horizon. The particle test is unchanged for
+every \(0\le t\le4867\), including its lookahead. Reduce
+r to the interval from 132 through 162. Its listed time
+is at most 4867 and depends only on the residue modulo 32,
+which completes the classification.
+
+    python3 paired-gap-check.py
