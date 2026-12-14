@@ -246,13 +246,50 @@ class LocalHistory(unittest.TestCase):
                     else:
                         h = c = 0
                 expected.append((i, *(z for word in words for z in peak(tuple(word)))))
-            self.assertEqual([tuple(map(int, a.split())) for a in out[2:-6]], expected)
-            for j, name, line in zip(range(1, 13, 2), "VTEFKB", out[-6:]):
-                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
-                label, i, d, k, ratio = line.split()
-                self.assertEqual(label, name)
-                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
-                self.assertAlmostEqual(float(ratio), row[j]/row[j+1], places=7)
+            self.check_six(out, expected, "VTEFKB")
+
+    def check_six(self, out, expected, names):
+        self.assertEqual([tuple(map(int, a.split())) for a in out[2:-6]], expected)
+        for j, name, line in zip(range(1, 13, 2), names, out[-6:]):
+            row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+            label, i, d, k, ratio = line.split()
+            self.assertEqual(label, name)
+            self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+            self.assertAlmostEqual(float(ratio), row[j]/row[j+1], places=7)
+
+    def test_gaps(self):
+        for n in list(range(1, 21))+[24]:
+            rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--gaps", str(n)]
+            sites = range(n)
+            status = "lap"
+            if n == 24:
+                cmd.extend(["57", "8"])
+                rows, sites, status = rows[:58], [8], "cap"
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[0], f"{status} {len(rows)}")
+            words = [[[] for _ in range(6)] for i in range(n)]
+            for t, x in enumerate(rows):
+                occupied = [i for i in range(n) if x[i]] + [n+1]
+                y = inverse_sweep(x)
+                for i, k in zip(occupied, occupied[1:]):
+                    if k == i+1:
+                        continue
+                    left = i > 0 and x[i-1] > 0
+                    give = x[i] > 1
+                    move = max(j for j in range(min(n, k)) if y[j])-i
+                    before, gains = t, 0
+                    while before and i+1 < n and rows[before-1][i] and rows[before-1][i+1]:
+                        before -= 1
+                        gains += i == 0 or not rows[before][i-1]
+                    d, _, r, a, h, _ = words[i]
+                    d.append((x[i], left, k, gains, t-before))
+                    words[k if k < n else 0][1 if k < n else 5].append(move)
+                    r.append((left, give, k))
+                    a.append((left, give))
+                    h.append((move, k))
+            expected = [(i, *(z for word in words[i] for z in peak(tuple(word)))) for i in sites]
+            self.check_six(out, expected, "DCRAHW")
 
     def test_level_clocks(self):
         for n in range(1, 21):

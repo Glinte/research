@@ -1,5 +1,6 @@
 // Literal factor complexity on a packed lap. See local-history-measure.md,
-// idle-history.md, rank-history.md, path-history.md and mass-kernel-positions.md.
+// idle-history.md, carry-return-gaps.md, rank-history.md, path-history.md
+// and mass-kernel-positions.md.
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -553,10 +554,10 @@ std::uint64_t triple(int a, int b, int c) {
 
 // These words include the initial root. As in other modes the cap counts
 // additional nonroot rows. Report the actual number of input ticks here.
-void idle(int n, int cap, int first, int stop) {
+void idle(int n, int cap, int first, int stop, bool gaps) {
     constexpr int batch = 6;
     constexpr int fields = 6;
-    const char* names[] = {"V", "T", "E", "F", "K", "B"};
+    const char* names = gaps ? "DCRAHW" : "VTEFKB";
     std::array<Peak, fields> best;
     best.fill(Peak{first});
     for (int base = first; base < stop; base += batch) {
@@ -568,21 +569,42 @@ void idle(int n, int cap, int first, int stop) {
         int ticks = 0;
         do {
             if (ticks == std::numeric_limits<int>::max()-1)
-                throw std::invalid_argument("idle lap too long for suffix array");
-            y = x;
-            inverse(y);
+                throw std::invalid_argument("lap too long for suffix array");
+            if (!gaps) {
+                y = x;
+                inverse(y);
+            }
             for (int j = 0; j < size; ++j) {
                 const int i = base+j;
                 const bool l = i && x[i-1], s = x[i], u = i+1 < n && x[i+1];
                 auto& w = data[j];
-                if (!l || !s || !u) {
+                if (gaps) {
+                    if (s && !u) {
+                        int k = i+2;
+                        while (k < n && !x[k]) ++k;
+                        if (k >= n) k = n+1;
+                        // Each of x-1, c, h and k-i-2 fits in 15 bits.
+                        const auto d = (triple(x[i]-1, c[j], h[j]) << 16) | ((k-i-2) << 1) | l;
+                        w[0].push_back(codes[j].try_emplace(d, int(codes[j].size())+1).first->second);
+                        const bool give = x[i] > 1;
+                        w[2].push_back(1+4*k+2*give+l);
+                        w[3].push_back(1+2*give+l);
+                        w[4].push_back(2+3*k+(give ? 1 : -int(l)));
+                    }
+                    // Store the permanent color in a separate column at site 0.
+                    if (!i || (!l && s)) {
+                        int q = !i ? n-1 : i-2;
+                        while (!x[q]) --q;
+                        w[i ? 1 : 5].push_back(2+(x[q] > 1 ? 1 : -int(q && x[q-1])));
+                    }
+                } else if (!l || !s || !u) {
                     const int gap = s && !u && h[j];
                     const int give = x[i] > 1 && !u;
                     const int core = 4*s+2*(y[i] > 0)+u;
                     w[0].push_back(1+4*core+2*gap+give);
                     if (!s || !u) w[2].push_back(1+4*s+2*u+give);
                 }
-                if (s && !u) {
+                if (!gaps && s && !u) {
                     const auto t = triple(l, c[j], h[j]-c[j]);
                     w[1].push_back(codes[j].try_emplace(t, int(codes[j].size())+1).first->second);
                     w[3].push_back(1+2*c[j]+l);
@@ -592,12 +614,14 @@ void idle(int n, int cap, int first, int stop) {
                 c[j] = s && u ? c[j]+!l : 0;
                 h[j] = s && u ? h[j]+1 : 0;
             }
-            x.swap(y);
+            if (gaps) inverse(x);
+            else x.swap(y);
             ++ticks;
         } while (x[0] != n && ticks <= cap);
         if (base == first) {
             std::cout << (x[0] == n ? "lap " : "cap ") << ticks << "\nsite";
-            for (auto name : names) std::cout << " " << name << "_d " << name << "_k";
+            for (int k = 0; k < fields; ++k)
+                std::cout << " " << names[k] << "_d " << names[k] << "_k";
             std::cout << '\n';
         }
         for (int j = 0; j < size; ++j) {
@@ -764,7 +788,7 @@ int main(int argc, char** argv) {
         const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active";
-        const bool hidden = opt == "--idle";
+        const bool hidden = opt == "--idle" || opt == "--gaps";
         if (levels || particles || binary || active || hidden) {
             --argc;
             ++argv;
@@ -772,7 +796,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
@@ -784,7 +808,7 @@ int main(int argc, char** argv) {
         if (first < 0 || first >= indices)
             throw std::invalid_argument("site, rank or index out of range");
         const int stop = argc == 4+sampled ? first+1 : indices;
-        if (hidden) idle(width, cap, first, stop);
+        if (hidden) idle(width, cap, first, stop, opt == "--gaps");
         else if (active) gates(width, cap, first+1, stop+1, opt == "--active");
         else if (binary) paths(width, cap, first, stop);
         else if (sampled) profiles(width, step, cap, first, stop, stars);
