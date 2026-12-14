@@ -178,3 +178,60 @@ class MotionPolynomialTest(TestCase):
                 self.assertEqual(hits, min(length, period))
                 if length >= period:
                     self.assertEqual(positive % 2, reference_count(n)["epsilon"])
+
+
+class RingLogTest(TestCase):
+    def test_ring_last_sites(self):
+        from itertools import combinations
+        from mass_kernel_launch import launches
+        from peak_gap_moments import ring_activation
+
+        limit = 8
+        counts = Counter()
+        marked = Counter()
+        single = Counter()
+        for n in range(1, limit+1):
+            for m in range(1, n+2):
+                for cuts in combinations(range(n+m-1), m-1):
+                    edges = (-1, *cuts, n+m-1)
+                    x = tuple(j-i-1 for i, j in zip(edges, edges[1:]))
+                    event = ring_activation(x)
+                    if event is None:
+                        continue
+                    self.assertLessEqual(m, n)
+                    h, last = event
+                    if h == 0:
+                        self.assertTrue(all(x))
+                        continue
+                    key = (n, m, h)
+                    counts[key] += 1
+                    if m-1 in last:
+                        marked[key] += 1
+                        if len(last) == 1:
+                            single[key] += 1
+
+        predicted = Counter()
+        for n, table in enumerate(tables(limit), 1):
+            for x, info in table.items():
+                for q, h in launches(x, info):
+                    predicted[n, q, h] += 1
+        self.assertEqual(marked, predicted)
+
+        # A nonempty ordered list of pieces contributes m/k labelled
+        # ring rows when there are k sites activated on the final tick.
+        lists = Counter()
+        rings = Counter()
+        power = single
+        k = 1
+        while power:
+            longer = Counter()
+            for (n, m, h), count in power.items():
+                lists[n, m, h] += count
+                rings[n, m, h] += Fraction(m*count, k)
+                for (a, b, j), size in single.items():
+                    if n+a <= limit and j == h:
+                        longer[n+a, m+b, h] += count*size
+            power = longer
+            k += 1
+        self.assertEqual(lists, marked)
+        self.assertEqual(rings, counts)

@@ -150,3 +150,23 @@ def critical_prefixes(width):
         capped += survive
         stopped += Fraction(sum((count << d)*(d*d - 4*d + 6)
                                 for d, count in chart.census().items()), 4*scale)
+
+
+def ring_activation(state):
+    """Time when all ring sites have been occupied and the final new sites.
+
+    Return None if a site is permanently zero. Finite check by direct orbit.
+    """
+    from ring_dynamics import occupancy, ring_inverse
+
+    state = occupancy(state)
+    seen = set()
+    missing = set(range(len(state)))
+    while state not in seen:
+        new = {i for i in missing if state[i]}
+        missing.difference_update(new)
+        if not missing:
+            return len(seen), frozenset(new)
+        seen.add(state)
+        state = ring_inverse(state)
+    return None

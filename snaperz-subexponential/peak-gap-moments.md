@@ -698,3 +698,94 @@ count toward min(T,m). On N<=m² all records have c<=m².
 The remaining probability contributes at most m Pr(N>m²)=O(1)
 to the capped expectation by (7). This proves (14). In particular
 Pr(T>=m)=O(log(m+1)/m), which gives the fractional moments.
+
+## Reading launches on a ring
+
+There is a positive bivariate interpretation for the logarithm above.
+Put n particles on a ring of m labelled sites, with occupancies w_i.
+Use the [inverse ring rule](ring-predecessors.md)
+
+    f_i = w_i [w_(i+1)=0] - [w_i>0],
+    w'_i = w_i + f_(i-1) - f_i.
+
+Write H for the first time by which **every** site has been positive
+at least once, counting time zero. Set H=infinity if there is a
+permanent zero. Call the sites first positive at H the last sites
+when H is finite. For h>=1 put
+
+    C_h(n,m) = # ring words with H=h,
+    B_h(n,m) = # such words in which m-1 is a last site.
+
+Then the number of launches (x,q) of mass n, wait h and q=m
+is **exactly B_h(n,m)**. In particular with L_h from (8) of
+[the launch decomposition](mass-kernel-launch.md#a-polynomial-reciprocal-at-every-horizon),
+
+    [t^n z^(n-m)] log(1+L_h(t,z)) = C_h(n,m)/m,                (15)
+    [t^n z^(n-m)] L_h(t,z)        = B_h(n,m).
+
+Both vanish for m>n. The ratio between the second and first
+counts, when defined, is the mean number of last sites. The
+second count already includes ties. These identities count
+labelled words, so they also apply when some words repeat a
+shorter one.
+
+### Proof
+
+Mark mass by x and site count by y. Write
+
+    F_h = A_h(xy,1/y)/(xy),
+    Q_h = sum_(F(w)<=h) x^n y^(n-D_h(w)),
+
+using ordinary **finite** basin rows w of mass n for the latter.
+Here F(w) is the cover time, and D_h(w) counts trailing sites
+missed throughout the interval. Use the same one-particle append
+identity as in (2) of the launch calculation, with maximum over
+0 through h. The appended position must be between the current
+last site and one plus that maximum, inclusively. Before the
+first contact a separated new head stays fixed and the lower
+row evolves independently. Once the new head meets the lower
+row it can influence later lower positions, but it cannot alter
+the first contact at any earlier cut, which depends only on the
+particles through that cut's right head. Thus
+
+    F_h = (1-y-y Q_h)/(1-x-y).                                  (16)
+
+Now y+y Q_h counts exactly the [inverse stopping words](mass-kernel-launch.md#the-finite-stopping-words)
+through h, including a final separator, a site never positive
+during 0 through h. The singleton zero gives y. Each positive-mass
+word has n+1-D_h sites, giving y Q_h.
+
+For m>0 the coefficient of x^n y^m in -log(1-x-y) is
+binom(n+m-1,n)/m, counting all labelled ring words divided by m.
+Similarly -log(1-y-y Q_h) counts the ones having a separator,
+divided by m. Indeed cut just after each separator. These sites
+have zero outgoing flux at every tick before h, so the pieces are
+exact stopping words, and conversely any circular concatenation
+works. For k separators the coefficient in the kth power counts
+words with a separator at m-1. By rotation this is k/m of the
+labelled count. Division by k supplies the logarithm. Taking
+the difference and then subtracting the horizon h-1 result proves
+(15) by F_h/F_(h-1)=1+L_h(xy,1/y).
+
+For the marked identity, keep just the stopping words through h-1
+whose final zero turns positive at h. Call their series R_h(x,y).
+The final zero turns positive exactly when its left neighbor has
+at least two particles at h-1. A singleton zero cannot turn positive
+when preceded by another separator. Thus the same cutting argument
+at the k last sites gives
+
+    log(1+L_h(xy,1/y)) = -log(1-R_h(x,y)),
+    L_h(xy,1/y) = R_h(x,y) + R_h(x,y)^2 + ... .                 (17)
+
+There is no m=0 term on either side. An ordered nonempty list of
+these words is exactly a ring word with m-1 marked last. This
+proves the second identity. Each piece has size at most its mass
+because the final activation requires advancing one site beyond
+the previous maximum in an isolated Catalan row. Equivalently
+m<=n follows from the launch identity and nonnegativity.
+
+The [direct check](peak_gap_moments_test.py) enumerates rings of
+mass n through eight on 1 through n+1 sites and follows the
+[ring dynamics](peak_gap_moments.py) to activation or repetition.
+It compares marked words against launches by wait, mass and
+site count, and verifies (17) from the uniquely last words.
