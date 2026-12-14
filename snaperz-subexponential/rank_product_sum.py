@@ -25,19 +25,15 @@ def _zero(terms):
     return norm == 0
 
 
-def _residual(target, start, k, row, basis, origins):
-    """Apply the dependent-row identity to the proposed progression sum."""
+def _shifts(start, row, basis, origins):
+    """Signed weights and source starts in a dependent-row identity."""
     rows, columns = basis
     det = _minor(rows, columns, False)
     degree = max(det)
 
     def shifted(u, poly, sign):
         for exponent, coefficient in poly.items():
-            shift = degree-u-exponent
-            for value, p in target:
-                part = p.shift(shift).clip(0, k-1)
-                if part is not None:
-                    yield sign*coefficient*value, part
+            yield sign*coefficient, u+exponent-degree
 
     yield from shifted(start, det, 1)
     for j, u in enumerate(origins):
@@ -57,6 +53,25 @@ def equal_sum(w, streams, target):
     target = tuple(target)
     if not target:
         return first_nonzero(w, streams) == length
+
+    def at(u):
+        return sum(x for x, p in target if p.clip(u, u) is not None)
+
+    def residual(k, shifts):
+        return _zero((c*value, part) for c, u in shifts for value, p in target
+                     if (part := p.shift(-u).clip(0, k-1)) is not None)
+
+    return equal_target(w, streams, at, residual)
+
+
+def equal_target(w, streams, at, residual):
+    """Compare equal-length grammar streams' sum with an implicit target.
+
+    at(u) reads one target letter. residual(k, shifts) tests whether the
+    weighted sum of k-letter target slices given by (weight, start) is zero.
+    """
+    r = len(streams)
+    length = w.size[streams[0]]
     bases, origins = {}, {}
     pending = [(0, 1 << length.bit_length())]
     while pending:
@@ -64,8 +79,7 @@ def equal_sum(w, streams, target):
         if u >= length:
             continue
         if k == 1:
-            expected = sum(x for x, p in target if p.clip(u, u) is not None)
-            if expected != sum(w.at(word, u) for word in streams):
+            if at(u) != sum(w.at(word, u) for word in streams):
                 return False
             continue
         if u >= k and u+2*k <= length:
@@ -73,7 +87,7 @@ def equal_sum(w, streams, target):
             templates, row = zip(*(_template(w, x, u, k, width) for x in streams))
             key = k, (u//k) % 2, templates
             if not _field_update(bases, key, row, False):
-                if not _zero(_residual(target, u, k, row, bases[key], origins[key])):
+                if not residual(k, _shifts(u, row, bases[key], origins[key])):
                     return False
                 continue
             origins.setdefault(key, []).append(u)
