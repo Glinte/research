@@ -2,7 +2,7 @@
 
 The [wall recurrence](wall-stacks.md) has an interior version.
 A sufficiently long inactive interval between two addresses lets the
-entire right address to follow its own smaller wall problem.
+entire right address follow its own smaller wall problem.
 The [program](wall_interior.py) uses at most one smaller lap,
 even when the interval contains many copies of it. For positive
 digits on the right, one division and one rotation suffice.
@@ -381,6 +381,9 @@ minimization, S and B. The [tests](test_wall_interior.py)
 compare all columns against direct wall addresses through
 width 22 and at 26, 30 and 34. These measurements do not
 give a uniform bound on either number.
+
+The [mass forest counter](wall-schedule.md) gives a constructive
+bound using B and the complexity of the omitted zero-delay lists.
 
 ## Positive digits give a rotation
 
