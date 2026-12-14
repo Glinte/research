@@ -158,13 +158,17 @@ class Minors:
         self.cache[matrix] = result
         return result
 
+    def order(self, matrix, at_one=False):
+        """Single-place interface for backends that can certify one order cheaply."""
+        return self.orders(matrix)[at_one]
+
     def residual(self, row, matrix, column, entry=None, at_one=False):
         """Order of entry + row inv(matrix) column, for an invertible matrix."""
         if not matrix or not any(x is not None for x in row) or not any(
                 y is not None for y in column):
             return inf if entry is None else (0 if at_one else entry)
-        denominator = self.orders(matrix)[at_one]
+        denominator = self.order(matrix, at_one)
         if denominator == inf:
             raise ValueError("singular pivot matrix")
         bordered = tuple(r + (y,) for r, y in zip(matrix, column))
-        return self.orders(bordered + (row + (entry,),))[at_one] - denominator
+        return self.order(bordered + (row + (entry,),), at_one) - denominator
