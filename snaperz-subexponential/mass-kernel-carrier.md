@@ -228,9 +228,10 @@ through suffix length seven.
 
 ## The last reset between saturations
 
-There is a different restriction on the paired drives from one
-positive saturation of a [singleton branch](height-window.md) to a
-later saturation. Here digits are in forward order. A digit 0 means
+The [reset-free case](clock-lift-growth.md) extends to the last stage
+of every paired drive from one positive saturation of a
+[singleton branch](height-window.md) to a later saturation.
+Here digits are in forward order. A digit 0 means
 two idle ticks and 1 means two arrivals. Write
 
     P_m = (2) || O_(2m−2) || (0),      R_j = (j) || 0^(j−1).
