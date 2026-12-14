@@ -186,3 +186,161 @@ and taking the smaller bound gives
 These exclusions concern which gaps can contain a midpoint.
 The terminal gap beginning at date 3618 could still extend
 far beyond the rank gaps used here.
+
+## Detecting 788 visits by counting completions
+
+Write \(X_m(u)=A_m^u R_m\), now in **packed** time u, and let
+\[
+ f_m(u)=u+H(X_m(u)), \qquad h_m=f_m(0).
+\]
+Here H is the erasure time under G, which sweeps and deletes
+a final singleton if present. The [completion map](erasure-completion-counter.md)
+sends \(X_m(u)\) to \(X_m(f_m(u))\). Denote its cycle length
+on the packed lap by \(q_m\). Write \(V_m\) for the number
+of terminal visits per ordinary lap.
+
+**Theorem, computer assisted.** For \(m=146,178\),
+\[
+ \begin{aligned}
+ V_m=788
+     &\iff q_m=2,\\
+ V_m=788 \text{ and }p_m\equiv 2m\pmod{14}
+     &\iff q_m=q_{m+6}=2.
+ \end{aligned}
+\]
+In these tests one can equivalently count the positive
+[erasure marginals](erasure-marginal-clock.md) at the indicated
+widths. The proof also gives a shared weight at every
+\(m=114+32j,\ j\ge0\). The two clocks can still be expensive
+to evaluate.
+
+### A common jump across six extra particles
+
+The function f is nondecreasing. Its jumps
+\(\omega_m(u)=f_m(u)-f_m(u-1)\) occur only at terminal visits.
+Put
+\[
+ n=m+6,\quad S=m-1+3618,\quad U=n-1+3502.
+\]
+For the entire family,
+\[
+        \omega_n(U)=\omega_m(S), \qquad
+        f_n(U)= f_m(S)+6.
+\]
+Indeed a marker starting at full width at a specified date
+follows the length of the eroding prefix. Its first arrival
+at zero occurs at f of that date. A marker of length a loses
+one on a step exactly when the output at site \(a-1\) is
+positive. The marker from the packed root has length one
+less than full width at all-one date zero.
+
+At m the marker from \(S-1\) coalesces with the root marker
+by all-one date 3659, when both have length \(m-26\).
+At n the marker from \(U-1\) coalesces by all-one date 3563,
+also at length \(m-26\). There are no larger terminal visits
+on dates 3503 through 3618. Check \(m=114,146\) directly.
+For \(m\ge146\) the [eroder certificate](rank-shadow.md#why-the-finite-comparison-suffices)
+at 128 and 160 transfers all checks upon increasing both
+widths by 32. The later marker stays at least as large as
+the root marker, which itself contains the retained eroder
+from the initial 128 sites by prefix coupling. Thus any
+marker beyond that retained prefix sees the same outputs
+in the shifted suffix. One at the prefix boundary follows
+the common erasure bits.
+
+Consequently \(f_m(S-1)=h_m\) and \(f_n(U-1)=h_n\).
+The [32-cell plateau](all-one-erasure-plateaus.md) and
+\(h_m=m-1+H(O_{m-1})\) give \(h_n=h_m+6\).
+At \(S+6\) the larger row is \(X_m(S)\Vert(5,1,0,0,0,0)\).
+The right word erases in 13 sweeps while the left word is
+terminal-free after the split for at least 1499 sweeps.
+Thus erasing the concatenation takes exactly the same time
+as erasing \(X_m(S)\). This proves both formulas.
+
+At \(m=146,178,210\), the common all-one date of \(h_m,h_n\)
+is 439773. At m no further terminal visit occurs after 3618
+through date 439792. Every phase of the 14-step suffix cycle
+erases within 19 sweeps. Hence
+\[
+       f_n(h_n)= f_n(U)=f_m(S)+6=f_m(h_m)+6.
+\]
+For each of these six widths j the root belongs to the
+[completion cycle](clock-lift.md#5-two-larger-windows),
+and \(p_j>h_j\). Therefore \(q_j=2\) exactly when
+\(f_j(h_j)=p_j\). In that event the only positive jumps
+are the indicated one at S or U and the distinguished jump
+at \(p_j-j+1\). Indeed \(f_j(p_j-j)=p_j\) by minimum
+erasure, and the next jump has weight \(h_j\). Conversely
+two positive jumps imply two completions by the
+[support bound](mass-kernel-groups.md).
+
+### How the first additional visit loses the initial age
+
+On the trajectory from \(O_m\), retain the earliest positive
+balanced cut whose [reverse erasure age](prefix-ages.md)
+equals the elapsed all-one time. This cut moves right when
+its prefix sweeps to a terminal one, absorbing exactly the
+first prime of the remaining suffix. When only the full
+cut retains that age, the next terminal hit destroys it.
+
+At 146 the earliest cut reaches full width at date 368556
+before the next terminal visit. At 178 there is a reduction
+to width **102**. At date 366846 the earliest cut is 102,
+and the row is \(z\Vert w\Vert v\) with the following
+properties. The second row gives a similar reduction at 210.
+
+| m | Date | Width of z | Width and mass of w | Period of w | Width and mass of v | Period of v |
+|---:|---:|---:|:---:|---:|:---:|---:|
+| 178 | 366846 | 102 | 30, 34 | 10292 | 46, 42 | 2100 |
+| 210 | 367172 | 116 | 52, 52 | 103152 | 42, 42 | 2100 |
+
+Both w and v avoid their last site throughout their cycles.
+Until the first positive terminal time L on z, the three
+parts are independent. In particular a power on the entire
+suffix needs only reductions modulo the two periods. At 178
+the suffix period is 5403300 and at 210 it is 2578800.
+The [checker](terminal-growth-ages.py) confirms both z waits
+exceed three billion sweeps in its optional long run.
+
+At 178 every odd phase of \(w\Vert v\) is prime, meaning
+there is no nonempty proper balanced prefix. To check this
+without their joint cycle, each odd phase of w has strictly
+positive surplus on every nonempty prefix. Each odd phase
+of v has strictly positive surplus on proper prefixes after
+adding the four units from w. By even-sector parity L is
+even, so at \(L-1\) the suffix is prime. The next step
+advances the earliest cut directly from 102 to 178, with
+terminal zero by prime absorption. This argument does not
+give the same conclusion at 210. Already after one sweep
+there the suffix has a first prime of length eight.
+
+### Proof of the equivalences
+
+For \(m=146,178\) let w here denote the reverse erasure age
+of the full row. [Reverse erasure](reverse-erasure.md)
+and packed reflection give
+\[
+        f_m(p_m-1-u)=p_m-1-u+m+w(X_m(u)).
+\]
+Indeed the erasure reflection \(D_m A_m^m\) sends packed
+time u to \(-1-u\). At S the age is \(S-m+1\) by the
+earliest cut calculation, so \(f_m(p_m-1-S)=p_m\).
+
+Exactly 394 visits occur through S. Thus \(V_m=788\)
+means there are no visits strictly between S and its
+partner \(p_m-S\). In that case \(f_m(S)=p_m\), giving
+two completions. Conversely suppose \(f_m(S)=p_m\)
+and there is an intervening visit u. At the first such
+visit the full cut has lost the initial age, as proved
+above. This contradicts the displayed formula, since
+monotonicity gives \(f_m(p_m-1-u)=p_m\) and hence
+\(w(X_m(u))=u-m+1\).
+
+Finally when \(q_m=2\), the common jump gives
+\(f_n(h_n)=p_m+6\). Thus \(q_n=2\) exactly when
+\(p_n=p_m+6\). With \(V_m=788\) this is precisely
+the congruence in the [six-particle formula](rank-shadow-gap.md#the-six-particle-formula),
+since the alternative bound is strictly larger.
+
+    python3 terminal-growth-ages.py
+    python3 terminal-growth-ages.py --long /tmp/events
