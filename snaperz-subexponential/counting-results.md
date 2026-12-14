@@ -77,17 +77,38 @@ new patterns the counter has to learn. The checks themselves
 use the local update rules, so a wrong prediction cannot
 change the answer.
 
-One sufficient route to subexponential time is to bound
+The simplest target for a proof is now **one number B**.
+At each edge write 1 when both ends are occupied and 0
+otherwise. On the first 1 of each run, a [small label](rank-flux-blocks.md)
+can record what happened before the hit and how the
+site sent particles onward. Let
+\[
+ B(n)=\max_{\text{edges }e,\ k\ge1}
+ \frac{\#\{\text{distinct length-}k\text{ stretches on edge }e\}}{k},
+\]
+with a minimum of one and no wrapping around the return.
+Dividing by k allows for the k possible positions of a
+join in a stretch. For example, a history consisting of
+two constant runs has at most \(k+1\) different stretches
+of length k, however long those runs are.
+
+The counter takes \(\operatorname{poly}(n,B(n))\) bit
+operations. **B is a way to analyze the counter.** It
+starts with n alone and never needs to simulate the lap
+first to discover B. A proof that \(B(n)=\exp(o(n))\)
+would suffice even if the period itself is exponential.
+We have [measurements](local-history-measure.md#first-hit-labels)
+and no such general bound yet.
+
+Another sufficient route trades some labels for
 [two quantities](local-history-measure.md#marked-masks-and-retained-gaps-at-every-width).
 On each edge count distinct stretches of k collision bits
 with a few events marked, then divide by k. Do the same on
 a shorter list of gaps. Its two bits record whether a particle
 waited silently and whether an earlier transfer would have
 made that impossible. Maximize each score over edges and k.
-The total work is polynomial in n and these two maxima,
-including finding and verifying the copies. Showing both
-maxima grow as \(\exp(o(n))\) would finish this route even
-if the period itself grows exponentially.
+The total work is also polynomial in n and these two maxima,
+including finding and verifying the copies.
 
 ### Other ways to bound the cost
 
@@ -363,6 +384,21 @@ to prove a bound. On [eleven open sites](rank-gap-strip.md)
 the gap scanners can require exponential scale even with
 bounded individual ratios.
 
+We can [move the wait mark](rank-flux-waits.md) to the
+first hit even when the particle waited thousands of ticks.
+To get the single score B above, mark whether the right
+neighbor was present at the start of each occupied run that
+discharges multiple times. This tells us which gaps
+carry transfers. A [block reconstruction](rank-flux-blocks.md)
+allows us to omit a different label on long collision runs.
+[Short gaps and known transfers](rank-flux-sole.md) remove
+more labels. On [open strips](rank-flux-separation.md) B
+can be exponentially smaller than the neighboring pair
+score or exponentially larger than both separate scores.
+At even widths [two sites to the right](rank-gap-return.md)
+sometimes determine the gap outcome, with a specific
+limit to that rule on the packed lap at width 60.
+
 With the original marking, the last-discharge check
 can now charge [only difficult factors of one pair](rank-product-sum.md#application-to-visible-episodes).
 On each visible run read the multiple-discharge bit with
@@ -419,6 +455,15 @@ of collisions with its left neighbor in that run. If only
 the first return, its length is subexponential. In fact,
 seven consecutive unmarked sites force a short period on
 the local mass history away from the interval ends.
+
+In fact there must be [one contiguous interval of sites](rank-clock-return.md)
+with no seven successive unmarked sites. Its width is
+linear in n on exponentially long stretches. Even on
+every stretch of \(12(n+2)\) rows before the first
+return, that width must be at least
+\((1-o(1))\log n/\log\log n\). This constrains where
+complicated motion can occur. It still allows many
+different local collision histories.
 
 Even one simple incoming mass history imposes a
 [two-sided restriction](rank-clock-waves.md). If a nearby

@@ -40,7 +40,9 @@ For each successive pair of lines, the following strips
 have **bounded** parameters on the later line and a score
 \(\Omega(2^k)\) on the earlier one. Here k indexes the
 construction. The number of sites is fixed at eleven and
-the tick count is \(\Theta(4^k)\). These statements concern
+the tick count is \(\Theta(4^k)\). Count nonwrapping factors
+from the initial piece boundary on the local strip clock.
+These statements concern
 scores on local histories. They give no time lower bound
 for the counter.
 

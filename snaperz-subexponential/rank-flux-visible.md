@@ -5,6 +5,10 @@ to odd widths. A unit pile can now wait a long time with
 both neighbors empty. It sends nothing, so all those ticks
 belong to a **single gap** for the purpose of verification.
 
+For a bound on this same counter using only individual
+edges, see the [first-hit block theorem](rank-flux-blocks.md).
+The two bounds are [different on open strips](rank-flux-separation.md).
+
 Use inverse time from the packed root, with the return
 excluded. At a site \(1\le j<n\) write
 \(L,S,U\) for the left, central and right occupancy bits,

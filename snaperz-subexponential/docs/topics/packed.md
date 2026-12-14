@@ -312,6 +312,10 @@
 
 - Code · [`rank-clock-quiet.py`](../../rank-clock-quiet.py)
 
+## [A single interval needs a long chain of charged sites](../../rank-clock-return.md)
+
+- Code · [`rank-clock-return.py`](../../rank-clock-return.py)
+
 ## [Disagreements moving outward on both collision clocks](../../rank-clock-waves.md)
 
 - Code · [`rank-clock-waves.py`](../../rank-clock-waves.py)
@@ -361,9 +365,25 @@
 - Code · [`rank_factor_transfer.cpp`](../../rank_factor_transfer.cpp)
 - Tests · [`rank_factor_transfer_tests.py`](../../rank_factor_transfer_tests.py)
 
+## [One marked edge per site suffices at every width](../../rank-flux-blocks.md)
+
+- Code · [`rank-flux-blocks.py`](../../rank-flux-blocks.py)
+
+## [Three separations between sufficient bounds](../../rank-flux-separation.md)
+
+- Code · [`rank-flux-separation.py`](../../rank-flux-separation.py)
+
+## [Erasing sole-discharge labels on longer collision runs](../../rank-flux-sole.md)
+
+- Code · [`rank-flux-sole.py`](../../rank-flux-sole.py)
+
 ## [Visible episodes at every width](../../rank-flux-visible.md)
 
 - Code · [`rank-flux-check.py`](../../rank-flux-check.py)
+
+## [Putting the silent wait mark on the first collision](../../rank-flux-waits.md)
+
+- Code · [`rank-flux-waits.py`](../../rank-flux-waits.py)
 
 ## [Bounding histories from a cut in either direction](../../rank-follower.md)
 
@@ -519,6 +539,10 @@
 
 - Code · [`rank_gap_renew.py`](../../rank_gap_renew.py)
 - Tests · [`rank_gap_renew_tests.py`](../../rank_gap_renew_tests.py)
+
+## [Two empty successors and the retained gap test](../../rank-gap-return.md)
+
+- Code · [`rank-gap-return.py`](../../rank-gap-return.py)
 
 ## [The packed period is a path count on the root alphabet](../../rank-gap-root.md)
 

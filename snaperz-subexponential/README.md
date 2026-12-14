@@ -14,12 +14,15 @@ to verify. At even widths, [marking certain collisions](rank-positive.md)
 on each edge also suffices. One marking can be replaced by a
 [check on one-tick piles](rank-singletons.md).
 
-The [all-width visible counter](rank-flux-visible.md) compares
-occupied runs in the two directions of time. Its cost is polynomial
-in the width and [two measured quantities](local-history-measure.md#marked-masks-and-retained-gaps-at-every-width).
-One counts patterns on individual marked edges. The other counts
-patterns in gaps between runs that both discharge multiple times.
-[Open strips](rank-gap-strip.md) show how these costs can differ.
+For the [all-width visible counter](rank-flux-visible.md) it
+now suffices to study [one marked collision history per edge](rank-flux-blocks.md).
+Count the different length-k patterns in each history and divide
+by k. The work from n alone is polynomial in n and the largest
+such [score B](local-history-measure.md#first-hit-labels).
+The main question is how fast B can grow on the packed lap.
+A [second bound](rank-flux-waits.md) uses fewer kinds of labels
+and checks gaps between runs separately.
+[Open strips](rank-flux-separation.md) show how these costs can differ.
 The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
 
