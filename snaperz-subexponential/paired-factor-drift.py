@@ -7,10 +7,25 @@ from level_history import Check
 from paired_gap import Gaps, Verify, broken, frame, initial, phase_error
 
 
-def boxes(w, word, r):
+def label_zeros(w, sequence, r, modulus):
+    """Keep the incoming residue of the number of earlier zero gaps."""
+    @lru_cache(None)
+    def visit(x, bit):
+        if not w.children[x]:
+            c = w.value[x]
+            return w.letter(c+(bit,)), (bit + int(c[r].now == 0)) % modulus
+        a, b = w.children[x]
+        left, middle = visit(a, bit)
+        right, after = visit(b, middle)
+        return w.join(left, right), after
+
+    return visit(sequence, 0)[0]
+
+
+def boxes(w, word, r, modulus=1):
     """Emit radius-r contexts of individual gap records, with end padding."""
     if not r:
-        return Check(w).image(word, lambda g: (g,))
+        return label_zeros(w, Check(w).image(word, lambda g: (g,)), r, modulus)
     x = w.join(w.join(w.build([-2]*r), word), w.build([-3]*r))
 
     @lru_cache(None)
@@ -24,7 +39,7 @@ def boxes(w, word, r):
         middle = w.build(seam[k:k+2*r+1] for k in range(len(seam)-2*r))
         return w.join(w.join(windows(a), middle), windows(b))
 
-    return windows(x)
+    return label_zeros(w, windows(x), r, modulus)
 
 
 class Mixed(Exception):
@@ -143,7 +158,7 @@ class Drift(Verify):
             if first_nonzero(w, [errors]) != ticks-1:
                 raise Mixed
         r = self.budget-1
-        fit(w, [boxes(w, x, r) for x in gaps], r)
+        fit(w, [boxes(w, x, r, self.budget) for x in gaps], r)
         # A spurious nonblocking contact would force overflow within delay.
         start = max(1, ticks-self.delay)
         state = self.after(offers, start-1)

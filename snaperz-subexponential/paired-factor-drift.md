@@ -17,9 +17,11 @@ without that contact mark i would reverse.
 
 Partition the lap into at most K intervals for each interior
 mark, with different cuts allowed. Use radius-L contexts of
-single records. Within one interval keep times for which the
-whole context lies there. At each such time join the context of
-gap i on the left to the context of gap \(i+1\) on the right,
+single records. Add one optional coordinate to each side, the
+number of earlier zeros of that gap modulo Q, for a power of
+two Q. Use \(Q=1\) to omit this coordinate. Within one interval
+keep times for which the whole context lies there. At each such
+time join the context of gap i on the left to the context of gap \(i+1\) on the right,
 marking the edge when \(G_i=1\).
 
 **Test.** Can we select some vertices so each marked edge has
@@ -48,8 +50,8 @@ the gap words, using distinct length-k substrings divided by k
 without wrapping. If the test holds, the
 [counter](paired-factor-drift.py) finds the period, midpoint bit
 and physical pulse count in deterministic
-\(\operatorname{poly}(n,D,K,1+L)\) bit work from n alone.
-Subexponential bounds on D, K and L remain open.
+\(\operatorname{poly}(n,D,K,Q,1+L)\) bit work from n alone.
+Subexponential bounds on D, K, Q and L remain open.
 
 ## Why a wrong selection can pass locally
 
@@ -166,6 +168,14 @@ test by projecting down to smaller ones. As before the preceding
 and next gap and finite-state free sign preserve the polynomial
 grammar bound.
 
+For a doubling budget M take radius \(M-1\) and modulus M.
+Attach the residue to each context by making up to M copies of
+each context grammar rule, indexed by its incoming residue. Once
+\(M\ge Q\), reduction modulo Q recovers the coarser counter,
+up to the unknown initial residue. Starting from zero at a
+block boundary is harmless. It just permutes the labels at the
+kept centers inside any one true interval, separately on each side.
+
 Start with separate unknowns for the left bits d and the
 **complements** of the right bits e, using constants for
 unsupported selections. Assign each unforced equivalence class
@@ -188,7 +198,7 @@ obeying the test it finds a solution.
 On inconclusive blocks, including failures of the record overlap
 checks, use the same [adaptive bisection and doubling
 budget](paired-verify-colors.md#bisection-and-the-radius-budget).
-A true inconclusive block at radius at least L contains a
+For \(M\ge\max(Q,L+1)\), a true inconclusive block contains a
 partition cut or a lap seam. At each depth at most one visited
 false block contains the first error. This gives the claimed cost
 by the previous proof. A successful fit always gives the correct
@@ -199,6 +209,8 @@ contexts used or the candidate length.
 
     python3 paired-factor-drift.py
     python3 paired-factor-census.py 16 26 28 34 36 38 40 42
+    python3 paired-factor-census.py --modulus 4 $(seq 6 2 48)
+    python3 paired-factor-census.py --cap 500000 --mark 14 --modulus 512 50
 
 The counter agrees with scalar counts through width 18, tests
 independent changes to the gap source offsets, and detects the
@@ -209,18 +221,30 @@ at radius n. It reuses the [earlier gap scan](paired-verify-census.py).
 For any mark a valid interval stays valid under restriction, so a
 greedy longest-first partition minimizes the interval count.
 
-| n | Period | Record radius for one piece | Pieces at radius n |
-|---:|---:|---:|---:|
-| 16 | 466 | 5 | 1 |
-| 26 | 4692 | 5 | 1 |
-| 28 | 7520 | 9 | 1 |
-| 34 | 8920 | 7 | 1 |
-| 36 | 37586 | 214 | 3 |
-| 38 | 15964 | 11 | 1 |
-| 40 | 21606 | 16 | 1 |
-| 42 | 185444 | 216 | 7 |
+The two radius columns use one interval. The middle column for
+piece counts sets \(Q=1\) and radius n.
 
-For example at width 34 the earlier condition requires radius
-14 on raw gaps. Even allowing one extra gap on either side
-and the free sign on each record, the new test uses short
-contexts. The large radii at widths 36 and 42 persist.
+| n | Period | Radius at Q = 1 | Pieces at n | Radius at Q = 4 |
+|---:|---:|---:|---:|---:|
+| 16 | 466 | 5 | 1 | 5 |
+| 26 | 4692 | 5 | 1 | 5 |
+| 28 | 7520 | 9 | 1 | 9 |
+| 34 | 8920 | 7 | 1 | 6 |
+| 36 | 37586 | 214 | 3 | 19 |
+| 38 | 15964 | 11 | 1 | 11 |
+| 40 | 21606 | 16 | 1 | 16 |
+| 42 | 185444 | 216 | 7 | 38 |
+
+At width 34 the earlier condition requires radius 14 on raw gaps.
+The new test needs seven records with \(Q=1\). These records
+include the next and preceding gaps and the free sign.
+For widths 36 and 42 two bits of zero-count residue remove
+the need for the long windows at mark 9.
+
+With Q equal to four, radius n works in a single piece for every
+even width tested from six through 48. Width 50 is an exception.
+At mark 14 on that lap of 439822 frames, radius 50 needs three
+pieces for every power of two Q from one through 256. At 512 the
+same mark needs just one. This is a measurement of one mark.
+It leaves open the best simultaneous choice of radius, modulus
+and piece counts at larger widths.
