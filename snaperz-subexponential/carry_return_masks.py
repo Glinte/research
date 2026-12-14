@@ -180,15 +180,9 @@ class Verify:
                 return j
         return span
 
-    def site(self, n, i, take, visits, both, unique):
+    def clocks(self, n, i, take, actions, g, unique):
         w, image = self.w, self.maps.image
         local = self.local[n]
-        length = sum(w.size[x] for x in visits.values())
-        actions = take((i, DROP), length)
-        require(not image(actions, invalid_action))
-        gains = take((i, GAIN), length)
-        _, g = local.gain(gains, (int(i > 0), i == 0))
-        self.same(g[0], image(actions, left))
         seq = w.join(w.letter((int(i > 0), 0)), actions)
         send, receive, total = [], [], []
         for j in range(2):
@@ -207,11 +201,21 @@ class Verify:
             if j == 0:
                 require(not image(k, check_span(n-i)))
             elif not i and unique:
-                require((w.size[roots] == 1) if n > 1 else length == 1)
+                require((w.size[roots] == 1) if n > 1 else w.size[actions] == 1)
             send.append(sent)
             receive.append(received)
             total.append(local.duration(k))
+        return tuple(send), tuple(receive), total
 
+    def site(self, n, i, take, visits, both, unique):
+        w, image = self.w, self.maps.image
+        length = sum(w.size[x] for x in visits.values())
+        actions = take((i, DROP), length)
+        require(not image(actions, invalid_action))
+        gains = take((i, GAIN), length)
+        _, g = self.local[n].gain(gains, (int(i > 0), i == 0))
+        self.same(g[0], image(actions, left))
+        send, receive, total = self.clocks(n, i, take, actions, g, unique)
         span = both-total[0]
         require(0 <= span < n-i)
         if span:
@@ -228,8 +232,7 @@ class Verify:
         require(not remaining)
 
         empty_left = w.size[g[1]]-w.size[image(actions, closes)]+c
-        return Site(actions, gains, masks, total[1]-both, c, span,
-                    tuple(send), tuple(receive)), empty_left
+        return Site(actions, gains, masks, total[1]-both, c, span, send, receive), empty_left
 
     def compare_masks(self, n, i, x, y, after):
         # Append an abstract upward step for an unfinished empty Y block.
@@ -242,23 +245,26 @@ class Verify:
                       else image(y.masks[k], down))
             self.same(image(tags, up), w.join(w.letter(int(k == n+1)), wanted))
 
-    def adjacent(self, n, i, x, y, prev, tail, after, walk):
-        w, image = self.w, self.maps.image
+    def transfers(self, x, y, tail):
+        w = self.w
         # The final B may lack its next discharge. Its wait is the pending span.
         last_b = x.actions and w.at(x.actions, w.size[x.actions]-1)[1]
         outgoing = x.send[0]
         if last_b:
             outgoing = w.join(outgoing, w.letter(x.span))
         duration, first = y.receive
-        finish = None
         if tail.x:
             require(last_b)
-            finish = Run(0, tail.gains, tail.idle, 0)
             duration = w.join(duration, w.letter(tail.idle))
             if tail.fresh:
                 first = w.join(first, w.letter(tail.x-tail.gains))
         self.same(outgoing, duration)
         self.same(x.send[1], first)
+
+    def adjacent(self, n, i, x, y, prev, tail, after, walk):
+        w, image = self.w, self.maps.image
+        self.transfers(x, y, tail)
+        finish = Run(0, tail.gains, tail.idle, 0) if tail.x else None
         runs = self.groups.word(image(y.gains, piece), finish)
         self.same(image(x.actions, wakes), image(runs, wakes_empty(not prev.x)))
         lives = self.groups.word(image(walk, lifetime))
