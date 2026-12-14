@@ -100,3 +100,9 @@ class SeriesTest(unittest.TestCase):
         for first, second in product([a, b], repeat=2):
             if first != second:
                 self.assertFalse(series([first, second]).terms)
+
+    def test_shortest_realizations(self):
+        pair = [marked((2, 0, 2, 0)), marked((2, 0, 3, 0, 0))]
+        self.assertEqual(series(pair, 9).terms, {(9, 1): 3})
+        atoms = [marked(())]*7+[marked((), (3, 1, 1, 0, 0))]
+        self.assertEqual(series(atoms, 12).terms, {(12, 1): 3})
