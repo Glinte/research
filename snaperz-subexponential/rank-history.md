@@ -478,6 +478,139 @@ grammars imply small four-symbol grammars, with polynomial overhead
 in n and the source sizes. This implication concerns grammar sizes.
 It does not order the measured ratios at individual finite widths.
 
+## Comparing path vertices and rank visits
+
+Let P be the maximum substring ratio of the [three-bit path
+words](path-history.md), omitting all vertices at height n. Let Z
+use the four-symbol variant above. Then
+
+    Z <= poly(n,P).
+
+Indeed a constant number of finite-state passes per vertex gives all
+the individual rank words. In reverse there is a literal merge with
+a short-factor bound. Every path word satisfies
+
+    d(k) = O((Z k)^3),      hence P = O(Z p^(2/3)).
+
+The last estimate takes the minimum with p before dividing by k.
+It still permits exponential growth.
+
+### Reading a vertex
+
+Fix X of rank j<n and its successor Y. Write their positions as X
+and Y too. A visit to vertex (j+x,j) occurs exactly when X<=x<=Y.
+In its tile (g,d,c), c indicates Y=x and the old bit at j+x indicates
+X=x. That old bit is the preceding d on this word, initially [x=0],
+by the [arrival rule](path-history.md#how-to-read-an-arrival).
+
+At X=x read U if d is zero. Otherwise read F if g is zero, J if
+g=c=1 and D in the remaining case. Indeed a left move has already
+placed X one bit earlier. If X has stayed on its original bit so far,
+g says whether the preceding particle is now at x, and c says whether
+X can move right. The starting gap is zero for c=1. For c=0 use
+the following rules.
+
+* On U or F the gap is one exactly when the next X=x visit is tied.
+  At gap one Y moves to x on the return or the stay. A far gap
+  remains far. For a missing next visit use the test Y<=x+1 at the
+  endpoint, since Y stays fixed until a return.
+* On D the gap is one at a first visit. Later it is far exactly
+  when the preceding visit of X at x was D or started far. In fact
+  a return from above arrives by U with gap zero or far, so D then
+  requires far. In all other cases the previous visit preserves
+  far status until this one.
+
+An opener of A_x occurs at the corresponding positive-gap U.
+Its remaining letters occur exactly at X<x<Y. At these visits V
+means the preceding g was one. Indeed that preceding visit was one
+tick earlier, including when it was the opener. The finalized bit
+at j+x−1 then says whether X is now at x−1.
+
+For the last rank n use vertex (n−1+x,n−1) at c=1. Its transmitted
+pair (e,f) is the next tile's (g,d) with zero right bit, giving the
+same motion rule. Width one has no records. Each lookahead above
+needs only a backwards finite-state pass. Running each pass on
+grammar rules with a variant per entering state costs linear grammar
+size per word. The phrase bound and the bound of k factors per rule
+then prove the inequality for Z.
+
+### Merging three lists
+
+Use the ordinary words of X and Y at x, and A_x for X. Each tile
+has one of three types.
+
+1. At X=x its bits are [motion is not F], [motion is not U],
+   [gap zero]. After U use type 2 for a positive gap, consuming the
+   opener of A_x, and type 3 for gap zero. Otherwise the next visit
+   is type 1, including a return from X>x.
+2. At X<x<Y take the next interior letter of A_x. Here c=0 and
+   (g,d) is (0,1) on the closing V. Otherwise d=0 and g says whether
+   the next letter is V. At the end of A_x use the endpoint to tell
+   whether X<x<Y still holds, and if so whether X=x−1. A close leads
+   to type 1 and other letters continue type 2.
+3. At X<x=Y take Y's departure after arrival by D or after F. This
+   is a projection of Y's ordinary word by the arrival rule. The
+   bits are [Y takes U], [Y takes J or D], 1. J or D means X has
+   reached x, so the next visit is type 1. Otherwise it is type 3,
+   including a return from Y<x.
+
+Start at type 1 for x=0 and type 3 otherwise. Each rule describes
+the next visit if present. For type 2 the bits follow by locating X
+after its motion. For type 3 the new X is at x−1 on U of Y, at x
+on J or D, and lower on F.
+
+For a length-k factor specify the first type and a length-(k+1)
+window from each of the three source words. Start each at the first
+corresponding visit, padding at the end if needed. The Y window
+includes the preceding motion, or its initial marker. Every Y visit
+at x is a vertex visit, so this window also pays for skipped tied
+events. Each A_x opener accounts for its own type 1 tile, and an
+initial type 2 can start inside an excursion. A constant number of
+endpoint bits suffices. Thus each source needs O(Z k) choices and
+the rules determine the factor, proving the cubic bound.
+
+### A local limitation of the merge
+
+The cubic factor bound is sharp if we only enforce individual
+sweeps on the two particles and allow fresh exterior positions at
+each tick. This is a local example. The exterior changes keep it
+from proving any lower bound on a genuine packed trajectory.
+
+Use ranks 6 and 7 in width eight at vertex (9,6), so x=3. Start
+each block at (X,Y)=(3,4). For bits a,b,c prescribe X's motions
+
+    U (UD)^b D J D (UD)^a U U J (UDJ)^c D.
+
+Set the first four positions to zero. Set the fifth to 0,1,3 for
+X−[motion U] equal to 1,2,3 respectively. Set the eighth to five,
+except use four on the D just after the first J if a=0. All rows
+are Catalan. The [eight direct checks](test_rank_path_transfer.py)
+give the prescribed motions, the same final pair (3,4) and the
+following output lists. Subscripts on motions are starting gaps.
+
+    X at 3       U_1 J_0 D_1 (D_2)^a U_0
+    A_3          O V (B V)^b
+    Y at 3       D_2 U_2 (F_2 U_2)^c D_2
+    tiles        100 (000 100)^b 010 111 (110)^(1+a) 101 (001 101)^c 011.
+
+Choose a,b,c to be one at multiples of q,q+1,2q+1 respectively,
+zero elsewhere, for q>=2. Use the product of those three coprime
+periods as the number of blocks. Each source word has just one
+exceptional block per period, so its d(k) is O(k) uniformly in q.
+Indeed factors avoiding that block come from the constant repeated
+pattern, and only O(k) starting residues can encounter it.
+
+Take k=11(2q+1). Every full factor starting at a block boundary
+contains 2q+1 complete blocks, readable by their 011 terminators.
+Their marks give all three residues of the starting block, hence
+its index. This gives Ω(q³) distinct factors and a ratio Ω(q²).
+The three individual source grammars have size O(log q) by doubling.
+
+If b stays zero and we use q(2q+1) blocks, the same argument gives
+Ω(q²) factors. Now **all** the ordinary and four-symbol words at
+both ranks have d(k)=O(k). The same eight checks show that at b=0
+each such word depends on at most one of a and c.
+
 ## Checks and measurements
 
     from rank_history import RankHistories
@@ -499,7 +632,7 @@ start at zero. An empty auxiliary word gets 0/1.
 The [comparison tests](test_local_history_measure.py) independently
 enumerate sets of substrings.
 
-    python3 -m unittest test_rank_history test_local_history_measure
+    python3 -m unittest test_rank_history test_local_history_measure test_rank_path_transfer
     g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/snaperz-words
     /tmp/snaperz-words --ranks 69
     /tmp/snaperz-words --ranks 224 1000000 32
