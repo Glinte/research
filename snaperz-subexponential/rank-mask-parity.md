@@ -34,7 +34,7 @@ parity scores on the packed laps remains open.
 \]
 at three distinct nonnegative delays \(h_0<h_1<h_2\). Put
 \(q=\gcd(h_1-h_0,h_2-h_0)\). This bounds the score of the
-pair at j by \(2^{2q}\operatorname{poly}(1+h_2,Q)\), where Q
+pair at j by \(2^q\operatorname{poly}(1+h_2,Q)\), where Q
 now measures just those three words. The same holds for
 \(M_j,N_{j+1}\) and their three parities, giving the
 [opposite direction test](rank-clock-opposite.md) when used
@@ -59,7 +59,7 @@ score of any row of W. Then the **joint** score satisfies
 Let G be the gcd of the square determinants after discarding
 all powers of z, and \(s=\deg G\). We also have
 \[
-                 E(X)\le 2^{bs}\operatorname{poly}_b(1+D,E).
+                 E(X)\le 2^s\operatorname{poly}_b(1+D,E).
                                                                \tag{2}
 \]
 The determinants need only be nonzero before reducing shifts
@@ -121,23 +121,37 @@ lengths. Summing the increments proves (1).
 
 ### Charging only the common recurrence
 
-For each I divide \(\det(A_I)\) by its initial power \(z^u\),
-obtaining \(G_I\). The identity
+Triangularize A by invertible polynomial row operations. Start
+at the first column and work down the diagonal. To replace two
+nonzero entries u and v below the previous pivots by their gcd
+g and zero, multiply their rows by
 \[
-              G_I X=z^{-u}\operatorname{adj}(A_I) W_I
+               \begin{pmatrix} c&d\\ v/g&u/g\end{pmatrix},
+                     \qquad cu+dv=g .
 \]
-gives each such filtered input from a radius-D window of W.
-By polynomial Euclidean division write \(G=\sum_I c_I G_I\)
-with \(\deg c_I=O_b(D)\). Indeed combine two polynomials at
-a time, using coefficients of degree at most D at each step
-by reducing one coefficient modulo the other polynomial divided
-by their gcd. There are only constantly many steps.
+The determinant is one. Euclidean division allows c and d
+of degrees at most the larger input degree, by reducing c
+modulo \(v/g\). Also allow row swaps. The number of operations
+is bounded in terms of b, and each at most doubles the largest
+degree in the augmented matrix \([A\mid I]\). We obtain
+\([T\mid R]\) with degrees bounded by \(m=O_b(D)\), where
+\(TX=RW\) and T has an upper triangular top square with
+nonzero diagonal and zero rows below.
 
-Thus GX on k ticks follows from W with margins \(O_b(D)\).
-Since G has constant term one, supply the preceding s letters
-of each raw input to recover X on those k ticks in order.
-The total number of possibilities is at most
-\(2^{bs}(k+O_b(D))E(W)\), proving (2).
+The gcd of maximal minors is invariant. Each new minor expands
+as a polynomial combination of old ones by multilinearity and
+the inverse operations give the converse. Hence the product of
+the diagonal entries after removing initial powers of z equals
+G. Write \(s_j\) for the corresponding normalized degrees, so
+\(\sum_j s_j=s\).
+
+Solve from the last coordinate to the first, numbering from
+zero. To recover \(X_j\) on \([-jm,k+jm)\), supply its preceding
+\(s_j\) bits. If the diagonal entry starts at power u, evaluation
+at \(t+u\) recovers \(X_j(t)\) from these earlier bits and the
+already known higher coordinates and W within distance m of t.
+Thus W on \([-bm,k+bm)\) and s seed bits suffice. This gives
+at most \(2^s(k+2bm)E(W)\) possibilities, proving (2).
 
 ## Choosing the delays
 
@@ -157,7 +171,7 @@ five delays have normalized determinants
 \]
 Their gcd is \((1+z)^4\). Every triple has at least one pair
 at even distance, so all determinants contain this factor.
-Thus (2) costs just **twelve initial bits** beyond its
+Thus (2) costs just **four initial bits** beyond its
 polynomial factor. More generally any five distinct delays
 between zero and \(o(n)\) work, since then even D is \(o(n)\).
 
@@ -167,3 +181,13 @@ mass and one initial strip row. It bounds every neighboring
 pair in the strip by
 \(2(n+1)(n+2)\binom{n+w}{w} E(X)\). Applying this on the cover
 proves the counting statement.
+
+## Checks
+
+The [tests](test_rank_mask_parity.py) triangularize the filters
+and reconstruct finite windows from measured letters and exactly
+s initial bits. They cover every strip through width 13 with
+cyclic margins, synthetic inputs with irregular delays, and
+first differences where exactly b rows change.
+
+    python3 -m pytest -q test_rank_mask_parity.py
