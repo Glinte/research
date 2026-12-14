@@ -170,6 +170,50 @@ at most
 samples. The other costs in the offset proof are unchanged,
 proving (1).
 
+## Discarding the most common amount for each diagonal shape
+
+There is a stronger choice of U. At a positive minimum H
+write the entire list in the defining minimum as
+\[
+        (H+\pi_{-b},\ldots,H+\pi_b),\qquad \min_j\pi_j=0.
+\]
+Choose **any** permutation \(f_\pi\) of \(\{0,\ldots,n-1\}\)
+for each shape. Use
+\[
+           U(q)=
+           \begin{cases}
+             0 & H=0,\\
+             f_\pi(H-1) & H>0.
+           \end{cases}
+\]
+All conclusions above hold for this choice. Indeed, at each
+of the two required mismatches the common supports force
+the same additive difference on **every** transfer along
+the compared segments. By the
+[path identity](rank-mask-diagonals.md#the-path-in-the-other-time-direction)
+these are exactly the diagonal entries, so the two shapes
+agree. Applying the same permutation preserves the mismatch.
+One can also use just the nested minima
+\((H_{l,c}(q)-H_{l,b}(q))_{0\le c<b}\) as the shape, since
+they are functions of \(\pi\).
+
+In particular send the most frequent positive minimum of
+each shape to zero. This removes every occurrence of a shape
+with only one amount, regardless of how irregularly such
+occurrences are placed. Of the occurrences with several
+amounts, only deviations from that prediction need to be
+tested. This uses ordinary mask data alone. The choices can
+depend on the whole lap and vary with l and b. Make them
+before averaging over r.
+
+If J deviations remain, every \(D_r\le1+2J\). The two binary
+words together have at most \(2J\) nonzero positions per lap,
+so at most \(2Jk\) starts of length-k factors can see one
+for \(k\) up to the period. Longer factors give score at
+most one. In particular exponentially many deviations are
+necessary at each of the cuts forced by (1), even under the
+best shape-dependent choice of the discarded amount.
+
 ## A short list independent of the lap
 
 Use \(k=128s\) independent uniform forms. For fixed nonzero v,w
