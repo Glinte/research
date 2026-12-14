@@ -677,3 +677,85 @@ covered letters). Neither beat the unblocked stride-one construction
 above. The [scanner tests](test_carry_return_progression_measure.py)
 also exercise a constructed example with a strict gain from reading
 one block as two lanes whose source words were contiguous in another.
+
+### Requiring a common outer stride
+
+A position-by-position count can mix incompatible choices. In the
+pruned tree above, stop at each *expanded* outermost interleaving.
+The part above these blocks is an ordinary binary concatenation tree.
+Each of its leaves is either an entire block of outer stride r>1 or
+an ordinary leaf with stride one. Block letters must all use strides
+divisible by r. Omit empty lanes and unary operations first, since
+this never increases any path product or the reference count.
+
+For each i, use separate upper estimates for h_i as follows.
+
+* At r=1 use the ordinary first-use condition.
+* At r>1 require target stride s divisible by r. If the source does
+  not end before x, require a witness d to the modular test divisible
+  by r as well. Indeed the common ancestor is then an interleaving
+  inside this outer block or its root. With depth one we must have
+  s=r and a modular witness requires d=s=t.
+
+For each case use the smaller of p and k−1 for the first measured k
+lacking a target. If every test succeeds use p. Write w(i,r) for
+the reciprocal of this estimate rounded **down** to a multiple of
+2^−20. For an interval [a,b) write W_r(a,b) for the corresponding
+weight sum. In any actual block of stride r the number of pruned
+leaves is at least
+
+    C = max(r, W_r(a,b)).
+
+All strict descendants have arity at most m_r=max(2,floor(q/r)),
+or m_r=2 at depth one. The r child trees with at least C total leaves
+therefore have at least (C−r)/(m_r−1) internal nodes among them.
+The block has at least C+(C−r)/(m_r−1) internal references, including
+the r references at the interleaving itself.
+
+Minimize the following costs over partitions of [0,p), then subtract
+two. Each ordinary letter costs 2w(i,1). A block [a,b) of stride
+r>1 costs
+
+    2 + C + (C−r)/(m_r−1).
+
+This is a lower bound on grammar references. The binary tree above
+the blocks uses twice its number of leaves less two references.
+Each ordinary leaf contributes at most two to the letter costs,
+and each block has its corresponding two in its cost.
+
+The minimization takes O(pq) operations once weights are available.
+Let F[b] be the minimum cost of a partition up to b, before subtracting
+two. It is nondecreasing by shortening or deleting the last interval.
+For each r, consider all last intervals [a,b). For W_r(a,b)<r the
+earliest such a minimizes F[a] plus the constant cost. All other
+starts a form an initial segment, growing as b grows. In this segment
+the expression to minimize is
+
+    F[a] − m_r W_r(0,a)/(m_r−1)
+
+plus terms independent of a. A moving pointer and running minimum
+suffice for each r. This also allows intervals shorter than r, a
+relaxation which preserves the lower bound. At q≤16 the denominators
+m_r−1 divide 420, so the recurrence uses exact scaled integers.
+
+The scanner option `--lower` takes an increasing comma-separated
+list of lengths in place of k. Output is p, q, number of lengths,
+and three reference lower bounds. The ordinary bound rounds up its
+leaf estimate before conversion to references. The other two use
+the partition recurrence. The [reference test](test_carry_return_progression_measure.py)
+uses explicit pairs and tries every final cut. Using the same sixteen
+lengths as above gives the following results.
+
+    /tmp/progressions --lower R 69 31 8,12,16,20,24,28,32,40,48,64,96,128,192,256,384,512 16
+
+| n | word | ordinary | depth one | unrestricted depth |
+|---|---|---|---|---|
+| 31 | R23 | 3808 | 1948 | 1326 |
+| 35 | R25 | 6936 | 3497 | 2675 |
+| 50 | R31 | 12570 | 6699 | 5040 |
+| 69 | R31 | 23660 | 9871 | 6157 |
+
+The width-69 ordinary bound loses two references to fixed-point
+rounding compared to the rational calculation above. The stronger
+restrictions on the interleaved blocks increase their lower bounds
+at all four widths. The bounds still concern a finite stride cap.
