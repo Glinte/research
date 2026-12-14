@@ -27,6 +27,11 @@ band. At any polynomial T and \(m=\Omega(n)\) both save
 \(\exp(\Omega(n^{1-o(1)}))\) over the ambient exponential.
 This still leaves open subexponential counting over a packed lap.
 
+Using the [net current estimate](rank-current-window.md)
+in place of a global surplus bound improves the exponent
+to [linear in the hidden width](rank-trace-width.md) at
+fixed \(T/m\), even if \(m=o(n)\).
+
 The idea is to use the stopped prefix twice. One moving cut
 allows forward replay to its left. A second allows backward
 replay to its right using only the times of pulls and pushes.

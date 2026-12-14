@@ -134,3 +134,10 @@ cost at most \((m/8)\log\alpha\) for large m. This proves
 (1) together with the exceptional count. Reversing the
 movies exchanges time directions because the sweep permutes
 the class.
+
+The [marker tests](test_rank_trace_width.py) replay both sides
+of each initially positive site through seven ticks on every
+Catalan start of width at most nine with at least two sites.
+They check the push accounting and the saved mass bound for
+pairs of separated markers. The [scan tests](test_rank_ordered_capacity.py)
+compare the marker clock with literal descending contacts.

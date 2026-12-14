@@ -159,6 +159,12 @@ the omitted interval. The bound still allows exponential growth.
 Using [two moving cuts](rank-trace-prefix.md) extends the
 saving to a factor of \(\exp(n^{1-o(1)})\) for any polynomial
 time horizon with the same linear hidden interval.
+The [local version](rank-trace-width.md) saves
+\(\exp(\Omega(m))\) for any m consecutive hidden sites and
+\(O(m)\) ticks. It uses a [bound on net transport](rank-current-window.md)
+at one cut. Moving u units of mass across that cut within
+\(O(u)\) ticks costs a factor of \(\exp(\Omega(u))\) in
+the number of possible starts, regardless of the total width.
 
 At even widths the [entropy tradeoff](paired-critical.md)
 gives a stronger statement about typical starts if the packed

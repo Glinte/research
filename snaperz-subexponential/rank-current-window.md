@@ -216,3 +216,11 @@ for sufficiently large C, since \(\log Q=O(L)\). Below that
 threshold use the whole class bound. Enlarging the logarithmic
 power in B now gives (1). Inverse time follows by exchanging
 the two ends of the window.
+
+The [tests](test_rank_current_window.py) check all Catalan
+starts through width nine at every cut over ten ticks, including
+the diagonal inequalities, the reflected rises, sector swapping
+and the forced pulls at all admissible marker distances. They
+also exercise a trapped marker with a push and examples in both
+paired phases. The [exterior history bound](rank-trace-width.md)
+uses (1) to control the push count inside a hidden interval.
