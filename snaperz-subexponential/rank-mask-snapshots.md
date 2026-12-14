@@ -37,8 +37,10 @@ alone. In particular with any fixed B it is enough to get
 a sublinear mean log score of binary observations. The
 condition allows all intervals of length below any fixed
 sublinear cutoff to be omitted. It also works when B grows,
-with \(O(B^3)\) probes available per interval. None of the
-scores or samples is an input to the counter. Establishing
+with \(O(B^3)\) probes available per interval. For the mean
+test one can use only \(384s\) probes per interval by applying
+the [short-list bound](rank-charge-star.md#exactly-which-lists-of-binary-probes-work)
+in (3) below. The counter needs no scores or samples as input. Establishing
 (2) on packed laps is open.
 
 For example, one can take the sixteen-zero visits and split

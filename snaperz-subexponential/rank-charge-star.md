@@ -133,3 +133,63 @@ The joint word has \(m(m+1)\) different length-\((m+1)\)
 factors, since the two pulse positions determine both
 starting residues and the periods are coprime. Its score
 is at least m.
+
+## Exactly which lists of binary probes work?
+
+For a finite nonempty list R of binary linear forms on s-bit
+letters, the exact condition for a bound in terms of just
+the **individual** probe scores and s is
+\[
+  \text{for all nonzero }u,v,\quad
+          \text{some }r\in R\text{ has }r\cdot u=r\cdot v=1.   \tag{5}
+\]
+Indeed (5) is equivalent to saying that for every nonzero
+u the rows detecting u span the whole dual space. Choose
+a basis \(B_u\) of those rows and put \(H_r=E(r\cdot X)\).
+Then
+\[
+ E(X)\le 1+\sum_{u\ne0}\ \prod_{r\in B_u}36 H_r^2.            \tag{6}
+\]
+
+To prove it, count children of branching length-k factors
+of X, including the empty factor. For each child compare
+a witness with one for a sibling. Let u be the difference
+of their two next letters. Every row of \(B_u\) gives a
+branching binary k-prefix, with at most \(18H_r^2\) choices
+by the [special factor bound](rank-block-breaks.md#how-many-words-can-branch-at-a-given-length).
+There are at most twice as many choices with the next
+bit included. Those extended factors determine the entire
+child by the basis property. Bound the increment in the
+factor count by the resulting number of children and sum
+from length zero. This proves (6).
+
+For necessity, if distinct nonzero u,v escape (5), take
+the two coprime pulse trains above and multiply them by u
+and v respectively before adding over the field. Each probe
+reads at most one train, and the vector still determines both.
+If an invisible nonzero u is available instead, multiply u
+by the periodic concatenation of all binary words of length
+m. Its score is at least \(2^m/m\), while all probes are
+constant.
+
+If every pair in (5) has a fraction at least \(\delta>0\)
+of simultaneous hits, discard rows whose \(\log_2(2H_r)\)
+is more than \(2/\delta\) times the mean. At least one hit
+for each pair remains, so (6) proves
+\[
+               \log_2(2E(X))
+                  =O\left((s/\delta)\mathbb E_{r\in R}
+                                   \log_2(2H_r)\right).
+\]
+In particular the [list of only \(128s\) forms](rank-mask-lag-probes.md#a-short-list-independent-of-the-lap)
+suffices for (4).
+
+The factor s in (4) cannot in general be removed. Read all
+s-bit integers in order cyclically, so the vector score is
+\(2^s\) already at length one. Every binary linear projection
+has score at most eight. For \(1\le k\le 2^s\) take the
+smallest power of two \(h\ge k\). All aligned h-blocks of
+the projection agree up to complementation since only the
+high bits of the integer vary from one block to another.
+Thus specifying an offset and two complement choices covers
+all k-factors in at most \(4h\le 8k\) ways.
