@@ -1,0 +1,140 @@
+"""Cross-check visible episode tapes independently from ordinary packed sweeps."""
+
+import unittest
+from itertools import pairwise
+
+from local_history_words import Words
+from rank_visible import Site, Verify, Visible, step
+from snaperz import reference_count, sweep
+from test_support_product import repeat
+
+
+def lap(n):
+    root = (n,)+(0,)*(n-1)
+    rows = [root]
+    while (row := sweep(rows[-1])) != root:
+        rows.append(row)
+    rows = [root, *rows[:0:-1], root]
+    tails = [tuple(Site(x) for x in root)]
+    tapes = {(j, k): [] for j in range(n) for k in range(4)}
+    counts, parity = [dict.fromkeys(tapes, 0)], [0]
+    for t, (x, y) in enumerate(pairwise(rows)):
+        states = [Site(y[0])]
+        tapes[0, 0].append((1, 1, 0, 0))
+        for j in range(1, n):
+            s, nxt = int(x[j] > 0), int(y[j] > 0)
+            tapes[j, 0].append((s, nxt, int(s and x[j-1] > 0), int(not s and y[j] > 1)))
+            if not s and nxt:
+                tapes[j, 1].append(y[j])
+            start = t
+            while rows[start][j]:
+                start -= 1
+            episode = rows[start+1:t+1]
+            h = rows[start+1][j]
+            absence = sum(v[j-1] == 0 for v in episode)
+            discharges = [v for v in episode if j+1 == n or not v[j+1]]
+            if s:
+                visible = int(len(episode) > 1 or nxt or h > 1)
+                if visible and (j+1 == n or not x[j+1]):
+                    tapes[j, 2].append((x[j]-1, int(len(discharges) == 1), 1-nxt))
+                if not nxt:
+                    tapes[j, 3].append((absence, h, visible))
+            states.append(Site(y[j], h, len(episode), absence, int(bool(discharges)))
+                          if nxt else Site(0))
+        tails.append(tuple(states))
+        parity.append(parity[-1] ^ x[-1])
+        counts.append({k: len(v) for k, v in tapes.items()})
+    return tails, tapes, counts, parity
+
+
+def setup(n, tapes):
+    w = Words()
+    verify = Verify(w, n)
+    while verify.scale < 16:
+        verify.refine()
+    return w, verify, {k: w.build(v) for k, v in tapes.items()}
+
+
+def variations(k, value):
+    if k == 1:
+        yield value+1 if value == 1 else value-1
+        return
+    for i, current in enumerate(value):
+        if k == 0 or (k == 2 and i) or (k == 3 and i == 2):
+            new = 1-current
+        else:
+            new = current+1
+        yield (*value[:i], new, *value[i+1:])
+
+
+class VisibleTests(unittest.TestCase):
+    def test_prefixes(self):
+        for n in range(2, 15, 2):
+            tails, tapes, counts, parity = lap(n)
+            w, verify, data = setup(n, tapes)
+            for t, state in enumerate(tails):
+                if t:
+                    emitted = {k: tape[counts[t][k]-1] for k, tape in tapes.items()
+                               if counts[t][k] > counts[t-1][k]}
+                    self.assertEqual(step(tails[t-1]), (state, emitted), (n, t))
+                exact = {k: w.slice(v, 0, counts[t][k]) for k, v in data.items()}
+                for offer in (exact, data):
+                    frame = verify.prefix(offer, t)
+                    self.assertIsNotNone(frame, (n, t))
+                    self.assertEqual(frame.tails, state)
+                    self.assertEqual(frame.counts, counts[t])
+                    self.assertEqual(frame.parity, parity[t])
+            self.assertIsNone(verify.prefix(data, len(tails)))
+
+    def test_corruption(self):
+        tails, tapes, counts, _ = lap(8)
+        w, verify, data = setup(8, tapes)
+        for key, tape in tapes.items():
+            for i, record in enumerate(tape):
+                consumed = next(t for t, c in enumerate(counts) if c[key] > i)
+                for changed in variations(key[1], record):
+                    altered = tape.copy()
+                    altered[i] = changed
+                    bad = {**data, key: w.build(altered)}
+                    for t in (consumed, len(tails)-1):
+                        self.assertIsNone(verify.prefix(bad, t), (key, i, t, changed))
+                short = {**data, key: w.slice(data[key], 0, i)}
+                self.assertIsNone(verify.prefix(short, consumed), (key, i))
+
+    def test_compressed_repetitions(self):
+        tails, tapes, counts, parity = lap(8)
+        p, copies = len(tails)-1, 1 << 35
+        w, verify, words = setup(8, tapes)
+        while verify.scale < p:
+            verify.refine()
+        data = {k: repeat(w, word, copies) for k, word in words.items()}
+        ticks = copies*p-3
+        self.assertIsNone(verify.prefix(data, ticks))
+        frame = verify.prefix(data, ticks, unique=False)
+        self.assertEqual(frame.tails, tails[-4])
+        self.assertEqual(frame.parity, parity[-1] ^ parity[-4])
+        for key in data:
+            end = (copies-1)*counts[-1][key]+counts[-4][key]
+            self.assertEqual(frame.counts[key], end)
+        for key in ((3, 0), (3, 1), (3, 2), (3, 3)):
+            end, node = frame.counts[key], data[key]
+            changed = next(variations(key[1], w.at(node, end-1)))
+            altered = w.join(w.slice(node, 0, end-1), w.letter(changed))
+            self.assertIsNone(verify.prefix({**data, key: altered}, ticks, unique=False), key)
+
+    def test_discovery(self):
+        for n in range(2, 15, 2):
+            counter = Visible()
+            self.assertEqual(counter.packed(n), reference_count(n))
+            _, tapes, _, _ = lap(n)
+            w = counter.words
+            for key, tape in tapes.items():
+                self.assertTrue(w.equal(counter.histories[key].data, w.build(tape)), (n, key))
+        self.assertGreater(counter.work.copied, 0)
+
+    def test_width(self):
+        for n in (1, 3, 5, 13):
+            with self.assertRaises(ValueError):
+                Visible().packed(n)
+            with self.assertRaises(ValueError):
+                Verify(Words(), n)
