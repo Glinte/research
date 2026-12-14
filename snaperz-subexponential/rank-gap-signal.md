@@ -64,6 +64,29 @@ converse follows from (1) by taking arbitrarily small \(\delta\)
 and using the A and P criterion. All growth questions here remain
 open.
 
+## Even widths need just the two masks
+
+At even width the factor ratio of W is at most \(8D+1\).
+In the [alternating sectors](support-alphabet.md#two-ticks-at-even-width)
+call \(j+t\) even a right tick and odd a left tick. Then
+\[
+ S(t)=
+ \begin{cases}
+ (SU)(t) &\text{on left ticks},\\
+ (LS)(t)\lor(SU)(t+1)&\text{on right ticks}.
+ \end{cases}
+\]
+Indeed a positive left member has a positive right neighbor.
+A zero right member stays zero on the next tick, a positive odd
+right member has a positive left neighbor and a positive even
+one stays positive on the next tick. The unpaired even head and
+empty terminal obey the same rules. Thus a length-\((k+1)\)
+mask factor, one parity bit and one final U bit suffice for k
+letters of W. At zeros of S fill U backwards by persistence.
+There is at most one start lacking the extra tick, giving the
+claimed bound. Along even widths D alone therefore characterizes
+the desired support bound.
+
 ## Two marks on a palindrome
 
 Number the units \(0,\ldots,m-1\), using cyclic subscripts for this

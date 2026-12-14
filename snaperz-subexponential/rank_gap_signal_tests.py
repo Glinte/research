@@ -38,6 +38,15 @@ def decode(units, s, last_u):
 
 
 class SignalTests(unittest.TestCase):
+    def test_even_masks(self):
+        for n in range(2, 25, 2):
+            rows = list(reversed([set(row) for row in packed(n)]))
+            for j in range(n):
+                masks = [(j-1 in r and j in r, j in r and j+1 in r) for r in rows]
+                for t, (left, right) in enumerate(masks):
+                    s = right if (t+j) % 2 else left or masks[(t+1) % len(rows)][1]
+                    self.assertEqual(s, j in rows[t])
+
     def test_packed(self):
         for n in range(1, 25):
             rows = list(reversed([set(row) for row in packed(n)]))
