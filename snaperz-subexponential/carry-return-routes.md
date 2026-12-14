@@ -191,3 +191,116 @@ They give no asymptotic comparison.
 Optional arguments after width limit the sweep count and select
 one cut. The [test](test_local_history_measure.py) independently
 checks all local maxima with literal substring sets.
+
+## Separating arrivals from departures at a fixed position
+
+For the [position version](mass-kernel-positions.md) there is a
+different split. It retains route names, with **no joint word of
+input and output routes** and no joint word of a motion with its
+parent's motion. The two sides can both be checked with ordered
+projections. The new [position counter](carry_return_branches.py)
+has the same polynomial theorem, with the substring ratios taken
+over the following words.
+
+Keep the position version's conventions. An active cut \(i\)
+has particle \(i+1\) moving from \(z\) to \(s\). The edge index
+is \(r=\min(z,s)\), also the output position of particle \(i\).
+A route to the right records a destination cut and target site.
+A far route, skipping \(i+1\), also records a base \(b\)
+equal to the position of particle \(i+2\) minus one. Here
+"direct" at a site or edge refers to the predecessor being
+\(i-1\), while a direct **route** has destination \(i+1\).
+
+* At \(i,z\) each active departure contributes to four separate
+  words. They record (motion, output route), (motion, input route),
+  (motion, direct) and (input destination and target, resumption).
+  The last word omits the base.
+* At \(i,r\) each active event records two bits (motion is
+  \(U\), direct). Keep the original source word independently.
+* At the same \(i,r\) with \(i>1\), only on direct events, keep
+  (parent motion, resumption). The parent is particle \(i\).
+
+These are all separate projections of the original position words,
+including the source word. For the edge projection, directness
+for \(i>1\) means a parent motion other than \(F\), and at
+\(i=1\) it is always true. Thus the original position criterion
+implies this one.
+
+### Checking a site
+
+Use the output-route words for the line walk, endpoint, edge counts
+and routed counts. Check agreement of the three motion copies. The
+direction of arrival at \(z\) is the reverse of the previous
+departure there, with the original conventions on first visits.
+On the (motion, direct) word at \(i>1\), resumption means a direct
+event arriving by \(D\) and departing by \(U\). Compare these
+bits and the input destinations and targets separately with the
+fourth word. This suffices for the incoming gate table. As before,
+a final arrival without departure has the input route and inactivity
+given by the endpoint. Match output routes to the input routes
+at the corresponding arrivals in each direction.
+
+For the within-event route test require legal direct outputs and
+require a far output to have motion other than \(J\) and
+\(s<b\le i\). Thus a new skip has exactly motion \(U\)
+and output base \(z\). A closing skip has exactly motion \(D\)
+and input base \(z+1\). Indeed the particle must stay below the
+base throughout and close on first reaching it. Compare the
+following projections at **all** departures, with a special blank
+outside the indicated cases.
+
+* Input side emits its far route unless closing.
+* Output side emits its far route unless opening.
+
+This forces persistence including every carried field, while an
+opening or closing cannot coexist with an unchanged far route.
+The tests supply the full skip rule. The projected list of new
+skips to compare to the next cut now uses only output routes.
+The other end of that comparison uses only the fourth word.
+In the source-word checks the first marker of a far link uses
+the opening rule, and the last marker on arrival uses the closing
+rule or the final endpoint. Following-gap tests need only the
+fourth word at arrivals, with the initial visit omitted.
+
+### Checking the edges without interleaving parent and child
+
+An edge record is upper when its motion is \(U\). Such records
+come from \(z=r+1\). Lower records come from \(z=r\). As in
+the original edge test the first record is lower, and each
+\(D\) is immediately followed on this edge by a \(U\), except
+at the end if the final position exceeds \(r\). Hence forbid
+consecutive upper records and infer \(D\) at a lower record
+exactly when followed by an upper one. Use an upper sentinel
+if the final position exceeds \(r\), lower otherwise.
+Compare these motions and the direct bits with the corresponding
+two site projections, and directness with the source word.
+
+For direct events at \(i>1\), compare the supplied parent
+motions to the preceding cut's arrivals at \(r\) with direct
+input routes. Among these arrivals by \(D\) the resumption bits
+must be the closing indicators. They are read from the preceding
+cut's **input** route word at \(r-1\). A departure by \(D\)
+there arrives with a direct route exactly when starting direct
+or closing at base \(r\).
+
+The parent label determines upper status. It is upper exactly
+for parent motion \(U\) or a resumption, by the adjacent gate
+table. Check those bits against the edge's direct subsequence.
+Now compare the parent labels separately for upper and lower
+direct events with the required labels from the two site words.
+Thus both **order within each side** and the **order of the
+sides** agree. Nondirect events already have parent motion \(F\).
+This recovers the full edge checks and the position verifier's
+chronology proof. The same independent discovery method applies
+because the needed length of the extra edge word is the count
+of direct events on that edge.
+
+    from carry_return_branches import Branches
+    print(Branches().packed(13))
+
+    python3 -m unittest test_carry_return_branches
+
+The [tests](test_carry_return_branches.py) cover individual field
+corruptions, prefixes and a compressed repetition. Smaller observed
+ratios do not guarantee practical speed. For example, on width 13
+the online loop copied just one of 128 nonreturn ticks.
