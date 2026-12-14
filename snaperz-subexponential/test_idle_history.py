@@ -1,6 +1,6 @@
 import unittest
 
-from idle_history import Event, Idle, Tail, Timing, Verify, Words, reflected_timing, step
+from idle_history import Idle, Tail, Verify, Words, reflected_cargo, step
 from snaperz import reference_count, sweep
 
 
@@ -24,7 +24,7 @@ class IdleTests(unittest.TestCase):
         for n in range(1, 21):
             _, tapes, _, _ = trace(n, reference_count(n)['period'])
             for i in range(n):
-                self.assertEqual(reflected_timing(tapes[i, 0], i, n), tapes[i, 1])
+                self.assertEqual(reflected_cargo(tapes[i, 1], i, n), tapes[i, 2])
 
     def test_prefixes(self):
         for n in range(2, 13):
@@ -56,27 +56,28 @@ class IdleTests(unittest.TestCase):
                     changed = list(orig)
                     changed[j] = old ^ 1
                     text = values.copy()
-                    text[i] = (Timing if key[1] else Event)(*changed)
+                    text[i] = type(orig)(*changed)
                     self.assertIsNone(verify.prefix({**data, key: w.build(text)}, horizon),
                                       (key, i, j))
-        # Change only the distribution of hidden time between two drops.
-        n = 12
-        _, letters, _, _ = trace(n, 60)
+
+    def test_redistribution(self):
+        # Preserve every bit and both totals, disturbing one edge comparison.
+        n = 8
+        horizon = reference_count(n)['period']
+        _, letters, _, _ = trace(n, horizon)
+        w = Words()
         data = {k: w.build(v) for k, v in letters.items()}
         verify = Verify(w, n)
-        for key, values in letters.items():
-            if not key[1]:
-                continue
-            times = [i for i, z in enumerate(values) if z.left and z.duration > 1]
-            if len(times) >= 2:
-                for i, delta in zip(times[:2], (1, -1)):
-                    z = values[i]
-                    values[i] = z._replace(duration=z.duration+delta)
-                bad = {**data, key: w.build(values)}
-                self.assertIsNone(verify.prefix(bad, 60, unique=False))
-                break
-        else:
-            self.fail('expected at least two drops')
+        for key, field, indices in [((1, 1), 'duration', (1, 3)),
+                                    ((1, 2), 'base', (2, 4))]:
+            values = letters[key].copy()
+            for i, delta in zip(indices, (1, -1)):
+                z = values[i]
+                self.assertEqual(z[0:2], (1, 0))
+                self.assertGreater(getattr(z, field), 2)
+                values[i] = z._replace(**{field: getattr(z, field)+delta})
+            bad = {**data, key: w.build(values)}
+            self.assertIsNone(verify.prefix(bad, horizon, unique=False))
 
     def test_huge_prefix(self):
         n = 7

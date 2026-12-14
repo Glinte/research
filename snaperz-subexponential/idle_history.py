@@ -1,7 +1,7 @@
 """Count using separate lists of inverse events and discharge timings.
 
 A site is omitted when both neighbors and the site itself are positive.
-The two tapes do not have a common time index. See idle-history.md.
+The tapes do not have a common time index. See idle-history.md.
 """
 
 from functools import cache
@@ -12,10 +12,11 @@ from local_history_words import Words
 
 
 class Event(NamedTuple):
-    x: int
-    y: int
+    occupied: int
+    next_occupied: int
     right: int
     gap: int
+    give: int
 
 
 class Timing(NamedTuple):
@@ -24,10 +25,17 @@ class Timing(NamedTuple):
     duration: int
 
 
+class Cargo(NamedTuple):
+    fresh: int
+    gains: int
+    base: int
+
+
 class Tail(NamedTuple):
     x: int
     gains: int = 0
     idle: int = 0
+    fresh: int = 0
 
 
 def step(tails):
@@ -36,17 +44,21 @@ def step(tails):
     row = tuple(t.x for t in tails)
     out = inverse(row)
     next_tails, records = [], {}
-    for i, (x, gains, idle) in enumerate(tails):
+    for i, (x, gains, idle, fresh) in enumerate(tails):
         left = int(i > 0 and row[i-1] > 0)
         right = int(i+1 < n and row[i+1] > 0)
         if left and x and right:
-            next_tails.append(Tail(x, gains, idle+1))
+            next_tails.append(Tail(x, gains, idle+1, fresh))
             continue
         gap = int(bool(x and not right and gains+idle))
-        records[i, 0] = Event(x, out[i], right, gap)
+        records[i, 0] = Event(int(x > 0), int(out[i] > 0), right, gap,
+                              int(x > 1 and not right))
         if x and not right:
             records[i, 1] = Timing(left, gains, idle+1)
-        next_tails.append(Tail(out[i], gains+1 if x and right else 0))
+            records[i, 2] = Cargo(fresh, gains, x-gains)
+        if not x or not right:
+            fresh = int(not x and out[i] > 0)
+        next_tails.append(Tail(out[i], gains+1 if x and right else 0, 0, fresh))
     return tuple(next_tails), records
 
 
@@ -63,11 +75,12 @@ class _Site(NamedTuple):
     x: int
     gains: int
     drop: int
-    roots: int = 0
+    fresh: int
     parity: int = 0
     sent: int = 0
     received: int = 0
     need: int = 0
+    payload: int = 0
 
 
 class _Clock(NamedTuple):
@@ -77,6 +90,13 @@ class _Clock(NamedTuple):
     delays: int = 0
 
 
+class _Cargo(NamedTuple):
+    labels: int = 0
+    received: int = 0
+    sent: int = 0
+    roots: int = 0
+
+
 class Frame(NamedTuple):
     tails: tuple
     counts: dict
@@ -84,7 +104,7 @@ class Frame(NamedTuple):
 
 
 class Verify:
-    """Compare the event times across each edge without merging the two tapes."""
+    """Compare the event times across each edge without merging the tapes."""
 
     def __init__(self, words, n):
         self.w = w = words
@@ -97,7 +117,7 @@ class Verify:
             if w.children[a]:
                 return sum(count(b) for b in w.children[a])
             e = w.value[a]
-            return int(e.x > 0 and not e.right)
+            return int(e.occupied and not e.right)
 
         @cache
         def extra(b):
@@ -108,40 +128,40 @@ class Verify:
             return max(0, w.value[b][2]-1)
 
         @cache
-        def site(i, a, old, gains, drop):
+        def site(i, a, old, gains, drop, fresh):
             if not a:
-                return _Site(old, gains, drop)
+                return _Site(old, gains, drop, fresh)
             if w.children[a]:
                 l, r = w.children[a]
-                p = site(i, l, old, gains, drop)
-                q = site(i, r, p.x, p.gains, p.drop)
-                return _Site(q.x, q.gains, q.drop, p.roots+q.roots, p.parity ^ q.parity,
+                p = site(i, l, old, gains, drop, fresh)
+                q = site(i, r, p.x, p.gains, p.drop, p.fresh)
+                return _Site(q.x, q.gains, q.drop, q.fresh, p.parity ^ q.parity,
                              w.join(p.sent, q.sent), w.join(p.received, q.received),
-                             w.join(p.need, q.need))
-            x, y, right, gap = w.value[a]
-            _check(x == old and 0 <= y <= n and right in (0, 1) and gap in (0, 1))
-            _check(i+1 < n or (not right and max(x, y) <= 1))
+                             w.join(p.need, q.need), w.join(p.payload, q.payload))
+            x, y, right, gap, give = w.value[a]
+            _check(x == old and all(bit in (0, 1) for bit in (y, right, gap, give)))
+            _check(i+1 < n or not (right or give))
             _check(i or (x and y))
-            sent = received = need = 0
+            sent = received = need = payload = 0
             if x and right:
                 # The only retained such triple is 011.
-                _check(not gap and y == x+1 and gains < n)
+                _check(not (gap or give) and y and gains < n)
                 gains += 1
             else:
-                sent = w.letter((right, max(x-1, 0), gap))
+                sent = w.letter((right, give, gap))
                 if x:
-                    _check(y in (0, 1))
                     need = w.letter((1-y, gains, gap))
+                    payload = w.letter((fresh, gains, give))
                 else:
-                    _check(not gap and not gains)
+                    _check(not (gap or gains or give))
                 gains = 0
+                fresh = int(not x and y)
             if not x:
-                # The amount received cannot tell zero and one apart on the left.
                 received = w.letter((0, y, drop))
             elif y:
                 received = w.letter((1, 0, 0))
-            return _Site(y, gains, int(bool(x and not y)), int(x == n), x & 1,
-                         sent, received, need)
+            return _Site(y, gains, int(bool(x and not y)), fresh, x,
+                         sent, received, need, payload)
 
         @cache
         def clock(b):
@@ -157,15 +177,33 @@ class Verify:
             return _Clock(d-1, w.letter((l, c, int(h > 0))),
                           w.letter(h) if h else 0, w.letter(d) if l else 0)
 
-        self.count, self.extra, self.site, self.clock = count, extra, site, clock
+        @cache
+        def cargo(b, initial):
+            if not b:
+                return _Cargo()
+            if w.children[b]:
+                left, right = w.children[b]
+                p, q = cargo(left, initial), cargo(right, False)
+                return _Cargo(w.join(p.labels, q.labels), w.join(p.received, q.received),
+                              w.join(p.sent, q.sent), p.roots+q.roots)
+            fresh, c, base = w.value[b]
+            amount = c+base
+            _check(fresh in (0, 1) and 1 <= base <= amount <= n)
+            _check(fresh or base == (n if initial else 1))
+            return _Cargo(w.letter((fresh, c, int(amount > 1))),
+                          w.letter(base) if fresh else 0,
+                          w.letter(amount-1) if amount > 1 else 0, int(amount == n))
 
-    def select(self, a, b, ticks):
-        """Longest prefix fitting the horizon and the available discharge tape."""
+        self.count, self.extra, self.site = count, extra, site
+        self.clock, self.cargo = clock, cargo
+
+    def select(self, a, b, h, ticks):
+        """Longest prefix fitting the horizon and both discharge tapes."""
         w = self.w
 
         def fits(k):
             r = self.count(w.slice(a, 0, k))
-            return r <= w.size[b] and k+self.extra(w.slice(b, 0, r)) <= ticks
+            return r <= min(w.size[b], w.size[h]) and k+self.extra(w.slice(b, 0, r)) <= ticks
 
         lo, hi = 0, min(w.size[a], ticks)
         while lo < hi:
@@ -175,7 +213,8 @@ class Verify:
             else:
                 hi = mid-1
         events = w.slice(a, 0, lo)
-        return events, w.slice(b, 0, self.count(events))
+        n = self.count(events)
+        return events, w.slice(b, 0, n), w.slice(h, 0, n)
 
     def prefix(self, data, ticks, *, unique=True):
         """Return the consumed lengths and the endpoint, or None on a failure."""
@@ -185,42 +224,51 @@ class Verify:
         counts, tails = {}, []
         try:
             for i in range(n):
-                a, b = self.select(data.get((i, 0), 0), data.get((i, 1), 0), ticks)
-                counts[i, 0], counts[i, 1] = w.size[a], w.size[b]
-                initial = n if i == 0 else 0
-                local = self.site(i, a, initial, 0, 0)
+                a, b, h = self.select(data.get((i, 0), 0), data.get((i, 1), 0),
+                                      data.get((i, 2), 0), ticks)
+                counts[i, 0], counts[i, 1], counts[i, 2] = w.size[a], w.size[b], w.size[h]
+                local = self.site(i, a, int(i == 0), 0, 0, 0)
+                amounts = self.cargo(h, i == 0)
+                _check(w.equal(local.payload, amounts.labels))
                 timing = self.clock(b)
                 idle = ticks-w.size[a]-timing.extra
                 _check(w.equal(local.need, timing.labels))
                 _check(not idle or (0 < i < n-1 and local.x and idle < n))
                 if not i and unique:
-                    _check(local.roots == int(ticks > 0))
+                    _check(amounts.roots == int(ticks > 0))
                 if i+1 == n:
                     _check(not timing.extra)
+                base = n if not i and not ticks else 1
                 if i:
                     _check(w.equal(sent, local.received))
+                    if local.fresh:
+                        _check(passed)
+                        base = w.at(passed, w.size[passed]-1)
+                        passed = w.slice(passed, 0, w.size[passed]-1)
+                    _check(w.equal(passed, amounts.received))
                     # A final 110 has no successor in this prefix yet.
                     delays = timing.delays
                     if local.drop:
                         _check(delays)
                         delays = w.slice(delays, 0, w.size[delays]-1)
                     _check(w.equal(gaps, delays))
-                tails.append(Tail(local.x, local.gains, idle))
-                sent, gaps = local.sent, timing.gaps
+                value = base+local.gains if local.x else 0
+                tails.append(Tail(value, local.gains, idle, local.fresh))
+                sent, gaps, passed = local.sent, timing.gaps, amounts.sent
             return Frame(tuple(tails), counts, local.parity)
         except _Wrong:
             return None
 
 
 class Idle:
-    """Discover the two histories at each site from the packed input alone."""
+    """Discover the histories at each site from the packed input alone."""
 
     def packed(self, n):
         if type(n) is not int or n < 1:
             raise ValueError('positive n required')
         w = self.words = Words()
         verify = self.verify = Verify(w, n)
-        hist = self.histories = {(i, j): Predictor(w) for i in range(n) for j in (0, 1)}
+        hist = self.histories = {(i, j): Predictor(w) for i in range(n) for j in (0, 1, 2)}
         work = self.work = Work()
         tails = (Tail(n),)+(Tail(0),)*(n-1)
         time = parity = 0
@@ -283,26 +331,9 @@ class Idle:
         return dict(period=time, epsilon=epsilon, pulses=(1+epsilon)*time-n+1)
 
 
-def reflected_timing(events, site, width):
-    """Finite control for timing words of a known complete packed lap.
-
-    This comparison helper uses literal lists. The counter need not know
-    a complete lap or locate the reflected source during discovery.
-    """
-    clocks = []
-    gains = 0
-    previous_positive = False
-    for x, y, right, gap in events:
-        if x and right:
-            gains += 1
-            continue
-        if x:
-            clocks.append(Timing(int(not previous_positive), gains, x-gains))
-        previous_positive = bool(x)
-        gains = 0
+def reflected_cargo(timings, site, width):
+    """The amount records from reversing a complete packed timing tape."""
+    values = [Cargo(*t) for t in reversed(timings)]
     if not site:
-        # The root is itself a 10 on the first edge. Its observed past
-        # is empty even though its cyclic past includes the final ramp.
-        assert clocks and clocks[0].duration == width
-        return [Timing(0, 0, 1)] + clocks[:0:-1]
-    return clocks[::-1]
+        values = [Cargo(0, 0, width)] + values[:-1]
+    return values

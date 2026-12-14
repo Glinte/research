@@ -3,38 +3,33 @@
 In the inverse packed trajectory of width n write L,S,U for the
 support bits left of, at and right of a site. Missing neighbors
 are empty. Use times 0 through p−1, starting at the packed root.
-Keep **one event word at each site**, omitting every 111 tick.
-For a retained tick record the following data.
+At each site use two separate words, with different clocks.
 
-* The current and next occupancies x,y at the site.
-* The bit U.
-* At a discharge, meaning SU=10, a bit saying whether the preceding
-  tick had SU=11. Use zero outside discharges and at time zero.
+* The **event word** V omits every 111 tick. Record S, the next S
+  and U. At a discharge, meaning SU=10, record two further bits.
+  The gap bit says whether the preceding tick had SU=11, using
+  zero at time zero. The transfer bit says whether a positive
+  amount goes to the right, equivalently whether the next U is 1.
+  Use zero for both extra bits outside discharges.
+* The **timing word** T at discharges only records L and two
+  run lengths defined below. Neither word records the pile sizes.
 
 Write D for the largest number of distinct length-k substrings
 divided by k, maximized over these separate words and all positive
 k, with a minimum of one. The [counter](idle_history.py) computes
 the ordinary period, terminal parity and pulse count in **poly(n,D)
 bit work from n alone**. It discovers all the words and verifies
-their alignment. Only the event words above enter the growth
-hypothesis. A second word used for the calculation is controlled by
-a reflection argument.
+their alignment. Only V and T enter the growth hypothesis. A third
+word used for the calculation is controlled by reflection.
 
-A subexponential bound on the [occupancy grammars](local-history.md)
-implies one on these event grammars. Indeed the full histories
-(x,U) then have small grammars by the bounded right-support ambiguity.
-The next x gives y, and at a positive site
-
-    y = 1-L+x U.
-
-Thus the code uses just neighboring letters of the full history
-and deletion. For the last y use the known root. The converse and
-the growth bound on packed laps are open.
+This gives a sufficient criterion for a subexponential algorithm.
+The growth of D on packed laps is open. The proof also gives
+two ways to imply the criterion from earlier history words.
 
 ## A clock at discharges only
 
 An inverse tick at an empty pile receives max(0,a−1) from the
-pile a on the left. At a positive pile use the equation above.
+pile a on the left. At a positive pile x the new size is 1−L+x U.
 Consequently 111 leaves the central pile unchanged. Both left
 and center stay occupied, so the first retained tick after a run
 of 111 must be 110. A pair stays occupied for k ticks starting now
@@ -57,7 +52,7 @@ Duration d belongs to the discharge, covering all its immediately
 preceding omitted ticks as well as that tick itself. Every other
 retained letter costs one. The 011 gains are explicit event letters.
 
-## Reflection determines the whole timing word
+## Reflection supplies the transfer amounts
 
 Consider a complete packed lap, first cyclically. At edge i let
 q be the preceding edge event before a discharge t. Then v=X_i(q+1)
@@ -94,20 +89,51 @@ initial discharge use (0,0,1), as no past is observed. No other
 run being measured crosses time zero. This also covers the last
 site with its permanently empty right exterior.
 
-Equation (1) is a finite scan on a site's event word, followed
-by reversal. Count the consecutive 011 letters and retain the
-previous edge event's own support. This takes O(n) states.
-For each grammar rule and each possible starting state compute
-the ending state and the emitted subword. Reversing the grammar
-just reverses each concatenation. Hence small event grammars give
-small timing grammars, even though a predictor working forward
-cannot yet see the reflected source. The counter learns the two
-words separately.
+Call a discharge **fresh** if the center was empty at q.
+Form a third word C with the triples
 
-## Verifying the two tapes without interleaving them
+    (fresh, c, base),     base = X_i(t)−c.
+
+For the initial discharge at the head use (0,0,n).
+For a fresh discharge the base is the positive amount received
+just before this run. Every other base is one except at that
+initial head discharge. Equation (1) says that C is precisely T
+reversed, with just the stated head exception. Thus it has a
+small grammar whenever T does. Learn C separately since the
+predictor cannot yet see the reflected source.
+
+### Comparing the growth criteria
+
+Binary concatenation grammars of subexponential size are equivalent
+to subexponential substring ratios for lengths at most exponential
+in n, by the [phrase bound](local-history.md). Both of the following
+hypotheses imply such grammars for V and T.
+
+* Small grammars of the full [support histories](support-mirror.md)
+  (S,U,LS). Include the known root, read adjacent letters to get
+  both extra bits, and count c and d on the fly. Runs are bounded
+  by n, so a scan with polynomially many states suffices. Apply
+  each grammar rule from each possible incoming state, returning
+  an output grammar node and the outgoing state.
+* Small grammars of **valued events**. Keep the same ticks as V,
+  recording the current and next sizes x,y at the site, U and
+  the gap bit. These give V directly. They also give C by counting
+  consecutive 011 letters and retaining the previous edge event's
+  support. Reverse the resulting grammar to obtain T, adjusting
+  the first head discharge. Such valued events in turn have small
+  grammars under the [occupancy criterion](local-history.md).
+  Indeed (x,U) then has a small grammar by bounded right-support
+  ambiguity, y comes from the next x and the update at positive
+  sites gives L.
+
+The converse implications are open. In particular a timing
+letter and the surrounding events have different indices. No
+bound on a grammar of their interleaving is needed.
+
+## Verifying the tapes without interleaving them
 
 Propose a horizon H. At each site select the longest event prefix
-whose number r of discharges fits the timing tape and for which
+whose number r of discharges fits both T and C and for which
 
     number of events + sum_(first r timings) (d−1) <= H.
 
@@ -116,27 +142,35 @@ remaining ticks at this site as 111. This convention handles a
 prefix ending inside a wait. For a selected event prefix check the
 following.
 
-1. Require the initial x, continuity of y to the next x, and local
-   bounds. At a retained positive site with U=1 require y=x+1,
-   hence L=0. At a discharge require y in {0,1}, so L=1−y.
-   Keep the head positive, the last site binary and its U zero.
-   No wait is allowed at either exterior. A trailing wait requires
-   positive final occupancy. Exclude a second head-n input to count
-   a single lap.
-2. On discharges in the event word form triples of L, the preceding
-   011 count and the supplied gap bit. Compare with (L,c,[gamma>0])
-   on the timing word. Require 1<=d, c>=0, c+d<=n and d=1 when
-   L=0. Thus the conceptual expansion inserts d−1 copies of 111
-   only before 110, with occupancy preserved through them.
+1. Require the initial S, continuity of the next S to the following
+   event, and binary fields. At a retained positive site with U=1
+   require that the center stays occupied and assign L=0. At a
+   discharge set L to one minus the next S. Keep the head positive
+   and the last U and last outgoing transfer zero. No wait is
+   allowed at either exterior. A trailing wait requires positive
+   final support.
+2. On discharges in V form triples of L, the preceding 011 count
+   and the supplied gap bit. Compare with (L,c,[gamma>0]) from T.
+   Require 1<=d, c>=0, c+d<=n and d=1 when L=0. Thus the conceptual
+   expansion inserts d−1 copies of 111 only before 110.
 3. At site i, retain only the edge events SU different from 11.
-   Send the triples (U,max(x−1,0),gap bit) to site i+1. Compare
+   Send the triples (U,transfer bit,gap bit) to site i+1. Compare
    with the following filtered word at that neighbor. On an empty
-   site record (0,y,[preceding retained letter was 110]). On a
-   positive site with L=0 record (1,0,0). Skip all other letters.
-4. On the timing tape at i retain all positive gamma values. Compare
-   them with the d values at site i+1 with L=1. Drop the last such d
-   if its 110 is the last event of the entire prefix at site i+1,
+   site record (0,next S,[preceding retained letter was 110]). On
+   a positive site with L=0 record (1,0,0). Skip all other letters.
+4. On T at i retain all positive gamma values. Compare them with
+   the d values at site i+1 with L=1. Drop the last such d if its
+   110 is the last event of the entire prefix at site i+1,
    with no following tick.
+5. On discharges in V compare the fresh flag, 011 count and transfer
+   bit with (fresh,c,[base+c>1]) from C. Require positive base,
+   0<=c<=n−base, and the prescribed base for every nonfresh
+   discharge. Require that the head has base+c=n only on its
+   initial discharge to count one lap.
+6. Send the strictly positive values of base+c−1 from C at i.
+   Compare them with the bases at fresh discharges at i+1.
+   If a fresh run at i+1 remains unfinished, reserve the last
+   incoming value for it before doing the comparison.
 
 To prove alignment, read the third test on the two conceptual
 expansions. On the left each edge event with a nonzero preceding
@@ -150,19 +184,30 @@ test compares their lengths, in order. The common horizon then
 forces agreement of any trailing wait on the edge.
 
 At matched events the right support is correct. If the neighbor
-is empty the test checks exactly its incoming amount, including
-the case that both zero and one on the left would send nothing.
-When it is positive its left support is fixed by whether the
-pair is 01 or 11. Thus all supports and all local updates hold
-at the same physical times. Induction from the packed root proves
-the entire prefix correct. The reverse implication follows from
-the local rules. The endpoint stores each last y (or initial x),
-the unfinished 011 count and the trailing hidden length.
+is empty, the transfer bit checks exactly whether it becomes
+positive. When it is positive its left support is fixed by whether
+the pair is 01 or 11. Thus the matched times also match every
+positive transfer to a unique birth. Births and their fresh
+discharges are in the same order, with at most one birth still
+pending. Hence the sixth check gives the actual amount at every
+birth, provided the sizes at its sources are correct.
+
+Induct on time from the packed root. Between edge events at a
+positive site each 011 adds one and each 111 leaves the size
+unchanged. Thus at a discharge the size is the correct base plus
+c, and the transfers out are correct. A discharge resets the site
+to 1−L and at an empty site the incoming amount gives the whole
+new size. This proves correctness of the prefix. The reverse
+implication follows from the same rules. To recover the endpoint,
+retain the last support, unfinished gain count, length of the
+trailing hidden run and pending birth flag. A positive final pile
+has size one plus the unfinished gains, using the reserved base
+instead of one for a pending birth and n at the initial head.
 
 ## Discovery
 
 Use the [online predictors](local-history.md) independently for all
-event and timing tapes. Search by time for the longest accepted
+event, timing and transfer tapes. Search by time for the longest accepted
 prefix of the proposals appended to the histories. The head offers
 an upper bound since it emits on every tick. With fixed proposals,
 a shorter test consumes exactly the corresponding earlier records
@@ -177,7 +222,7 @@ the individual phrase searches between literal letters. At most
 n ticks suffice, unless the return comes first. Indeed at the next
 unverified tick each site either emits immediately or has its
 next event within n ticks. If every such event and any associated
-timing were correctly offered, the next tick would have passed too.
+timing and transfer record were correctly offered, the next tick would have passed too.
 This also covers the case of predicting an early discharge during
 an actual wait. All corrections are therefore charged to the same
 phrase, doubling and median-search bounds as in the synchronized
@@ -187,7 +232,8 @@ The checks use counts, bounded-state scans, sums, filtered words and
 [exact compressed equality](local_history_words.py). The last site
 never waits, so the parity of its positive events gives the physical
 readout. The [tests](test_idle_history.py) exercise truncated tapes,
-corruptions, a shift of hidden time between two drops, reflection
+corruptions, shifts of hidden time or transferred mass that preserve
+all the support bits and both totals, reflection
 through n=20, and a compressed prefix over 2^70 laps.
 
     from idle_history import Idle
@@ -196,5 +242,5 @@ through n=20, and a compressed prefix over 2^70 laps.
     print(c.work)
 
 At n=19 the counter obtains period 936 and pulse count 918,
-copying 445 ticks with longest jump 39. This is a construction
-check, not a practical speedup over the direct sweep.
+copying 428 ticks with longest jump 21. The direct sweep is
+still faster at this width.
