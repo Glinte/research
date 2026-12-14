@@ -7,6 +7,15 @@ only the reverse steps that do not extend the marked prefix.
 from snaperz import sweep
 
 
+def period_plus_run(n):
+    """Lower bound for the packed period plus its final deletion run."""
+    if type(n) is not int or n < 5376:
+        raise ValueError("an integer width at least 5376 is required")
+    m = n-5376
+    bonus = m.bit_length()-5 if m >= 1 << 14 else 0
+    return 3*n+243765-2*(n % 64)+bonus
+
+
 def paths(n, origins, ticks):
     """Return all possible extensions before the given number of idle ticks.
 

@@ -11,9 +11,11 @@ take r to be the length of the final run of consecutive deletions.
 
     p_n + r >= 3n + 243765 - 2b >= 3n + 243639.
 
-Moreover,
+Moreover, for m=n−5376>0,
 
-    p_n + r >= 3n + log_2 log_2 n - O(1).
+    p_n + r > 3n + 243750 − 2b + log₂ m.
+
+One may replace 243750 by 243760 for m≥16384.
 
 Thus a period below 3n requires the packed return to coincide with
 erasure, and a long consecutive run of deletions at the end. If
@@ -54,46 +56,109 @@ can check directly on the two parts of the
 between them are inactive on that sweep. Using t=t_0 and a>=1 in
 (1) proves the numerical estimate.
 
-## Using arbitrarily late spatial doublings
+## Using one whole spatial period as a queue
 
-Use the [growing delay argument](clock-lift-growth.md). Let t be a
-doubling level after \(t_0\), so the spatial period \(d_t=64\cdot2^J\)
-doubles on tick t+1. Define
+Use the [growing delay argument](clock-lift-growth.md). Write d_t
+for the deletion record's spatial period at depth t and put
 
     K_t = 5376 + sum_(t_0 <= u < t) d_u.
 
-Take n>=K_t+1. The eroder of width n is still nonempty. Choose the
-first index i>n whose singleton queue Q is nonempty at t and set
-m=i-1. The cited argument gives the following facts.
+For n>5376 take T to be the largest odd depth with K_T≤n−1.
+Through T the eroder is nonempty and the deletion records from
+width n onward are cyclic, at every depth from t_0 through T.
+Measure the largest excess of idles over deletions since t_0 by
 
-* The queues between n and m are empty at t, so the two eroders
-  have the same residual word. In particular \(D_n(t)\le D_m(t)\).
-* Q receives the deletion bits of width m and survives through t.
-  At \(t_0\) its head was 16 and \(D_m(t_0)=1339\).
-* At t the head of Q is two. The sum R of its reset heads since
-  \(t_0\) is at least \(2\lfloor J/2\rfloor\), by equation (5) there
-  at the (J+1)-st doubling after the window.
+    S(t) = t−t_0 − 2(D_n(t)−D_n(t_0)),
+    M = max_(t_0≤t≤T) S(t).
 
-Tick t is odd and the last two inputs to Q agree. They cannot both
-be arrivals since these raise its positive head twice. Thus the
-width-m bit at t is zero. So is the width-n bit. Through a singleton
-queue empty at t an input one could only have passed unchanged,
-since a nonempty queue receiving one cannot empty on that tick.
+Then
 
-Consequently \(s\ge t\), and (1) at t-1 gives
+    p_n + r ≥ 3n + 243764 − 2b + M.                          (2)
 
-    h + r >= 2n + t - 2D_n(t) >= 2n + t - 2D_m(t).
+Indeed take a maximizing t. The last idle s comes no earlier
+than t_0+1, and S decreases strictly after s through H_n if s<H_n.
+Thus one can take t≤s. For t<s apply (1). For t=s apply it at t−1
+and use a≥1 to cover the one-unit difference in S.
 
-The head identity for Q is
+Let d_T=64 * 2^J. Follow the d_T singleton queues immediately
+after width n, concatenating them together at every depth.
+By the [queue composition rule](queue-cycles.md) this is a single
+queue driven by the deletion record of width n. Its output agrees
+with that input since n and n+d_T have matching records. Thus it
+has width d_T throughout. At t_0 its contents are copies of V,
+starting at the beginning of a copy, since there is just one
+nonempty queue per 64 labels there. Its head starts at 16. The
+drive after t_0 is paired. At any pair boundary t let h(t) be the
+head and R(t) the sum of its reset heads since t_0. The
+[head rule](clock-lift-records.md) gives
 
-    2 = 16 + 2(D_m(t)-1339) - (t-t_0) + R.
+    S(t) = 16 − h(t) + R(t).
 
-We obtain \(p_n+r\ge3n+243652+2\lfloor J/2\rfloor\).
-Every dyadic period d occurs and its doubling level satisfies
-\(t<(27/4)^{d/2}\) by the [bulk theorem](erasure-bulk.md).
-Also \(K_t\le5376+td\). For all sufficiently large n one can
-therefore take the largest power of two d at most
-\(\tfrac12\log_2 n\), giving the claimed asymptotic estimate.
+At each doubling level the whole queue consists of shallow primes
+and its head is two. The [charge per doubling](clock-lift-growth.md#the-charge-at-doublings)
+gives at least two in reset sum between consecutive such levels.
+This applies to a whole period or several copies as it uses
+only the first prime and the bound on initial arrival runs.
+If J≥1, at the last such level we obtain
+
+    M ≥ 14+2(J−1) = 12+2J.
+
+### Keeping the final reset separate
+
+Partition the depths t_0 through T into the J+1 successive ranges
+of odd depths of constant period d=64 * 2^j. Write u_j for the
+elapsed ticks from the first to the last odd depth of range j.
+Each transition to a larger period uses a pair of ticks outside
+these ranges. Include one more such pair after T for the failed
+test K_(T+2)>n−1. Since each pair outside a range contributes at
+most 3d to the period sum,
+
+    m ≤ sum_(j=0)^J d (u_j+3).                                (3)
+
+Within range j use just the first d singleton queues after n.
+They also have equal input and output and constant width d
+through the range. They form a nonempty prefix of the longer queue,
+so the head and all reset times agree.
+
+If the range contains a reset pair, cut immediately before its
+last such pair. Write v for the elapsed time to this cut and
+R_j for the reset sum within the range through the cut. In
+particular R_j omits that final reset. Put C=max(M,14). The head
+at the cut is two. Before the range there were j doublings, so the
+earlier reset sum was at least 2(j−1). Consequently
+
+    R_j ≤ C−12−2j.
+
+When there is no reset in the range, put v=R_j=0. The same
+inequality holds since C≥12+2J.
+
+Over the first v ticks the [finite capacity bound](clock-lift-records.md#how-many-arrivals-can-one-queue-accept)
+bounds the number of individual arrivals by
+
+    2^(R_j/2) (2d+4) − R_j − d − 4.
+
+The starting head is at most d and the duration at most that
+head plus twice the arrivals plus R_j. Thus
+v ≤ (4d+8) 2^(R_j/2) − d. After the omitted reset, or on the
+entire range if there was none, there are at most 2d ticks.
+Indeed a stage starting at head h without further resets grows
+its first prime by one cell per arrival, leaving at most d−h
+arrivals. Its duration is at most h+2(d−h). Including the
+omitted pair gives
+
+    u_j+3 ≤ (4d+8) 2^(R_j/2) + d + 5 ≤ 8d * 2^(R_j/2).
+
+Insert this in (3) and sum over the ranges.
+
+    m ≤ sum_(j=0)^J 8 * 2^(12+2j) * 2^(C/2−6−j)
+      < 2^(10+C/2+J) ≤ 2^(4+C).
+
+If M<14, no reset has occurred, since the head just before a
+reset would be two. Also J=0, and the same stage argument gives
+u_0≤128. Hence m≤64 * 131<16384 in this case. Thus M>log₂ m−14
+always, and M>log₂ m−4 for m≥16384. Equation (2) proves the
+claimed logarithmic correction. The [integer bound](carry_return_streak.py)
+uses only the width, without locating a maximizing phase.
 
 ## What must happen just before a long final run
 
