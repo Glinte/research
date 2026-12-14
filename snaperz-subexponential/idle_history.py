@@ -263,12 +263,20 @@ class Verify:
 class Idle:
     """Discover the histories at each site from the packed input alone."""
 
+    tapes = 3
+    verifier = Verify
+    advance = staticmethod(step)
+
+    @staticmethod
+    def horizon(words, data, time, base):
+        return words.size[data[0, 0]]
+
     def packed(self, n):
         if type(n) is not int or n < 1:
             raise ValueError('positive n required')
         w = self.words = Words()
-        verify = self.verify = Verify(w, n)
-        hist = self.histories = {(i, j): Predictor(w) for i in range(n) for j in (0, 1, 2)}
+        verify = self.verify = self.verifier(w, n)
+        hist = self.histories = {(i, j): Predictor(w) for i in range(n) for j in range(self.tapes)}
         work = self.work = Work()
         tails = (Tail(n),)+(Tail(0),)*(n-1)
         time = parity = 0
@@ -282,9 +290,9 @@ class Idle:
                 text = data[key]
                 data[key] = w.join(text, w.slice(text, c.start, c.start+c.length))
 
-            # Every tick contributes a head event. A proposal at another
-            # site may end before a long final wait, including inside it.
-            lo, hi, best = time, w.size[data[0, 0]], None
+            # The head tape bounds elapsed time. Individual proposals
+            # can end before a final wait or inside it.
+            lo, hi, best = time, self.horizon(w, data, time, base), None
             while lo < hi:
                 mid = (lo+hi+1)//2
                 frame = verify.prefix(data, mid)
@@ -309,7 +317,7 @@ class Idle:
             # A spurious early event can disagree with an actual wait.
             # Within n ticks the real event exposes an incorrect letter.
             for _ in range(n):
-                after, records = step(tails)
+                after, records = self.advance(tails)
                 charged = False
                 for key, symbol in records.items():
                     h = hist[key]

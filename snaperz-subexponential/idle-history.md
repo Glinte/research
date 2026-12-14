@@ -244,3 +244,157 @@ through n=20, and a compressed prefix over 2^70 laps.
 At n=19 the counter obtains period 936 and pulse count 918,
 copying 428 ticks with longest jump 21. The direct sweep is
 still faster at this width.
+
+## Hiding every 11 pair
+
+One can erase **all** SU=11 ticks, including the 011 gains.
+The [edge counter](idle_edges.py) has the same polynomial bound
+using the maximum substring ratio of the following four words
+per site. Read each line as a separate list.
+
+| Word | When to record | Letter |
+| --- | --- | --- |
+| E | SU different from 11 | S, U, transfer bit |
+| F | discharge | L, c |
+| K | discharge with gamma positive | L, gamma |
+| B | discharge with L=1 | gamma |
+
+The V,T criterion above implies this one. Delete 011 from V to
+get E with its extra fields, count gains on V to get F, and
+filter T to get K and B. The converse is open.
+
+### Why the counter can use two more projections
+
+For convenience keep next S and the gap bit on E. Next S is the
+next E letter's S, using the root at the end. Right support just
+after an event equals its U or its transfer bit. At the next E
+letter this is U or the gap bit, since an intervening 11 run
+ends in 10. Thus both extra fields are available from adjacent
+letters. No initial right support is positive.
+
+In place of B the counter predicts M, which pairs c with gamma
+where L=1. These discharges are the last ticks of positive
+episodes. The word of d on them is precisely the list of positive
+gamma values from the preceding edge, with a possible final d
+appended if the last tick is 110. This is the fourth check above.
+On this common list of indices
+
+    c + d = gamma + 1.
+
+The three separate words on the two sides have small grammars
+from F, the preceding K, and B respectively. By the
+[additive history theorem](additive-history.md), M has a
+polynomial-size grammar too. This argument only concerns the
+true words. A predicted M is checked independently.
+
+Use two more lists, with the following common notation. In each
+row write a K-type letter (flag,amount) at each positive amount
+and an M-type letter (c,amount) at each set flag.
+
+| Direction | Flag | Amount | Positive bit | Incoming value at a flag |
+| --- | --- | --- | --- | --- |
+| Time | L | gamma | gap | d |
+| Mass | fresh | size minus one | transfer | base |
+
+The time lists are K and M. By (1) the mass lists reverse these
+two lists. At the head prepend (0,n−1) to the reversed K for
+n>1, since the initial discharge has no observed past. Hence the
+extra lists need no further growth hypothesis.
+
+### Checking the lists
+
+For a trial horizon H choose the longest E prefix whose required
+records are available on the other five lists and for which
+
+    length of E + sum of the time K amounts <= H.
+
+The record counts are available from E. Read L at each discharge
+as one minus the next S. A fresh discharge is one immediately
+preceded on E by an empty site. Binary search works as before.
+Any remaining time at this site is an unfinished 11 run.
+
+Check continuity of S and the right support rule used to enrich E.
+Require both supports positive before an unfinished run. Use the
+initial, exterior and head conditions above, including the special
+first head discharge. Check the L list of F against E. Fresh
+flags on F are then known too. Except at the head every first
+discharge is fresh, and later fresh flags equal the preceding L.
+
+In either direction the amount at an unflagged position is c,
+with the initial head mass exception. A flagged position has
+amount at least c and incoming value amount+1−c. Check the bounds
+and compare the following filtered words.
+
+1. Compare flags on the positive bits of E with the flags on K.
+2. On set flags compare c from F with c from M and the positive
+   bits from E with positivity of the M amounts.
+3. On unset flags compare the positive bits from E with positivity
+   of the known amounts from F.
+4. Among positive amounts compare the flagged and unflagged
+   sublists of K respectively with the positive amounts from M
+   and the positive unflagged amounts computed on F.
+
+These tests assign the two amounts and the gains consistently at
+every discharge, without forming a joint list. Use the incoming
+values from M and outgoing values from K in the time and mass
+comparisons above, with the same treatment of the final drop and
+pending birth. The first return is detected by counting head
+mass amounts n−1 for n>1. Handle n=1 directly.
+
+### Aligning the missing gains
+
+It remains to justify the event comparison at an edge i.
+Split it into two projections.
+
+* At i send (transfer bit, gap bit) on each event with U=0.
+  At i+1 compare with (next S, preceding discharge dropped the
+  center on the **immediately preceding tick**) on each S=0.
+  For this second bit inspect just the previous E letter. A drop
+  cannot be followed by hidden ticks.
+* At i send a one on every 01 and a zero on every discharge
+  with gap bit set. At i+1 use F, sending c ones at each discharge
+  and then one more symbol 1−L. Omit the final zero if the last
+  tick is a drop. Append enough ones to match the length sent
+  by i. Their number must be between zero and the trailing
+  11 length at i+1. Compare the resulting words.
+
+The appended ones determine the pending 011 gain count. At the
+head all trailing ticks are gains. This also gives the endpoint
+sizes and the two unfinished counts used in a literal step.
+
+To prove sufficiency, consider the hypothetical expansions into
+physical ticks as above. At the left site each interval with
+U positive starts just after a transfer. It consists of a run of
+01 and then a run of 11. The latter is nonempty for a completed
+interval. The first test knows both its start and its end among
+the U=0 ticks, since the end is just before a set gap bit. The
+right support rule on E is needed here. Without it a 01 could
+move across a 00 with no change to the second projection.
+
+At the right site each positive episode likewise starts just
+after a birth. There are c gains and one tick with L=0 for
+each discharge except the final one, which has its c gains
+followed by d ticks with L=1. Thus the second test separates
+the 01 counts at exactly the ends of the completed intervals,
+including intervals with zero 01s. An episode ending on the last
+input tick has no observed empty successor and uses the trailing
+part of this test. The first test pairs births with transfers,
+the second fixes the initial 01 lengths and the time comparison
+fixes all completed 11 lengths. The common horizon fixes any
+last 11 length. This proves the full alignment required above.
+The mass comparison and induction from the packed root now apply.
+
+All the tests use bounded scans, counts and equality of grammar
+words. Every E letter costs at most n ticks with its hidden run.
+An offer of m further head events bounds any extension by
+n(m+1)−1 ticks, even when it ends inside a last hidden run.
+The same first-error argument therefore applies with at most
+n literal steps per correction. The terminal E word erases no
+ticks, so counting its discharges modulo two gives the parity.
+
+    from idle_edges import Edges
+    print(Edges().packed(13))
+
+The [tests](test_idle_edges.py) include both reflected lists,
+single-field corruptions, a 01 misplaced across a transfer and
+a compressed prefix containing over 2^70 laps.
