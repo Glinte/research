@@ -7,7 +7,7 @@ import unittest
 from carry_return_activation import positions
 from rank_cover import contacts, step
 from rank_gap_band_tests import witnesses
-from rank_gap_peaks import recover, sample, uneven_recover, uneven_sample
+from rank_gap_peaks import minimum_cost, recover, sample, uneven_recover, uneven_sample
 from rank_gap_word import previous
 from rank_release_images import Lap
 from rank_window_tests import relative
@@ -21,14 +21,22 @@ class PeakTests(unittest.TestCase):
                 rows = [positions(state)]
                 for _ in range(3):
                     rows.append(step(rows[-1]))
+                expected = [float("inf"), float("inf")]
                 for times in product(range(4), repeat=n):
                     data, seams = uneven_sample(rows, times)
                     self.assertEqual(uneven_recover(times, data, seams), rows[0])
                     for drift in (0, 1):
                         cost = sum(abs(s - t - drift) for s, t in zip(times, times[1:]))
+                        changes = sum(a != b for a, b in zip(data, data[1:]))
+                        expected[drift] = min(expected[drift], cost + changes)
                         self.assertLessEqual(sum(map(len, seams)), cost)
                         self.assertLessEqual(sum(abs(a - b) for a, b in zip(data, data[1:])),
                                              n + 2 * cost)
+                for drift in (0, 1):
+                    cost, times = minimum_cost(rows, drift)
+                    data, seams = uneven_sample(rows, times)
+                    self.assertEqual(cost, expected[drift])
+                    self.assertEqual(uneven_recover(times, data, seams), rows[0])
 
     def test_sections(self):
         improved = forced = 0

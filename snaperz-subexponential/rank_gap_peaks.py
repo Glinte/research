@@ -94,3 +94,35 @@ def uneven_recover(times, data, seams):
             elif gap == 0 and x[i] < right:
                 x[i] += 1
     return tuple(x)
+
+
+def minimum_cost(rows, drift=0):
+    """Minimize the sum of time deviations and site changes in linear work."""
+    if drift not in (0, 1):
+        raise ValueError("use zero or one drift")
+    size = len(rows)
+    costs = [0] * size
+    parents = []
+    for r in range(1, len(rows[0])):
+        updated = [(float("inf"), -1)] * size
+        for direction in (1, -1):
+            best = (float("inf"), -1)
+            by_site = {}
+            u = 0 if direction == 1 else size - 1
+            for t in range(size)[::direction]:
+                goal = t + drift
+                while 0 <= u < size and direction * (u - goal) <= 0:
+                    value = costs[u] - direction * u, u
+                    site = rows[u][r - 1]
+                    by_site[site] = min(by_site.get(site, value), value)
+                    best = min(best, value)
+                    u += direction
+                extra = best[0] + 1, best[1]
+                score, parent = min(extra, by_site.get(rows[t][r], extra))
+                updated[t] = min(updated[t], (score + direction * goal, parent))
+        costs, link = zip(*updated)
+        parents.append(link)
+    times = [min(range(size), key=costs.__getitem__)]
+    for link in reversed(parents):
+        times.append(link[times[-1]])
+    return costs[times[0]], tuple(reversed(times))

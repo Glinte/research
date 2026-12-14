@@ -202,6 +202,27 @@ so the initial row is unique. The [checks](rank_gap_peaks_tests.py)
 include all assignments of four possible sample times on each
 Catalan start through width five.
 
+The [implementation](rank_gap_peaks.py) also minimizes the
+sum of these two costs for a constant baseline e in
+\(O(w(T+1))\) table operations. Given costs C at the current
+rank, the next rank at offset u minimizes
+\[
+ C(s)+|s-(u+e)|+[P_{c+i}(t+s)\ne P_{c+i+1}(t+u)]
+\]
+over the preceding offset s. On \(s\le u+e\) keep the running
+minimum of \(C(s)-s\), both overall and per occupied site.
+Use the overall minimum plus one or the matching site's
+minimum, whichever is smaller. On \(s\ge u+e\) sweep backwards
+with \(C(s)+s\). Store the minimizing offsets for backtracking.
+The tests compare these minima to exhaustive search.
+
+For example, on particles 37 through 66 and outputs 675236
+through 681108 of the width-69 [maximizing rectangle](rank-gap-bands.md#reproducing-the-maxima),
+the least simultaneous span is 13. The minimum sum of the
+two costs over that whole interval is five for both constant
+baselines. This example does not estimate the cost on every
+shorter window.
+
 ## Applying this only to the last short witness
 
 For the [merge bound](rank-gap-bands.md#accounting-for-all-short-witnesses-together)
