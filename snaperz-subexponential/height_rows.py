@@ -95,6 +95,27 @@ def window(a, start, length):
     return tuple(a[(start+j) % len(a)] for j in range(length))
 
 
+def zero_step(a, cuts):
+    """Transport zero cuts of the previous column through its lift a.
+
+    Cuts are integer phases, without reduction modulo a period. Each drive
+    bit is attached to a cut. The next cut carries the output of the queue
+    between them.
+    """
+    cuts = tuple(cuts)
+    moves = tuple(a[s % len(a)] for s in cuts)
+    if any(v not in (0, 1) for v in moves):
+        raise ValueError("the supplied cuts must be zeros of the lower column")
+    return tuple(s+v for s, v in zip(cuts, moves)), tuple(1-v for v in moves)
+
+
+def contact_interval(a, left, right):
+    """Contact conjugate of the queue between two zeros of a column."""
+    if left > right or a[left % len(a)] or a[right % len(a)]:
+        raise ValueError("ordered zeros required")
+    return tuple(1+a[(s+1) % len(a)]-a[s % len(a)] for s in range(left, right))
+
+
 def strip(a):
     """Pair compression in the orientation with zero at even phases of column one."""
     if len(a) < 4 or len(a) % 2:

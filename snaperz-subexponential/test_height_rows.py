@@ -1,22 +1,55 @@
 import unittest
 from itertools import product
 
+from cut_reflection import contact_conjugator
 from height_queue import triangular
 from height_rows import (
     back,
     branch,
     cone,
+    contact_interval,
     lifts,
     local,
     saturated,
     state,
     strip,
     window,
+    zero_step,
 )
-from queue_cycles import cycles
+from queue_cycles import cycles, step
+from snaperz import states
 
 
 class HeightRowsTests(unittest.TestCase):
+    def test_zero_transport(self):
+        for n in range(1, 9):
+            for q in states(n):
+                b = [0]
+                for v in contact_conjugator(q):
+                    b.append(b[-1]+v-1)
+                self.assertEqual(b.pop(), 0)
+                for a in lifts(tuple(b)):
+                    for left in (0, n):
+                        (l, r), (x, y) = zero_step(a, (left, left+n))
+                        out, new = step(q, x)
+                        self.assertEqual(out, y)
+                        self.assertEqual(contact_interval(a, l, r), contact_conjugator(new))
+
+    def test_zero_paths(self):
+        for choices in range(2):
+            columns = list(branch(650, choices))
+            d = len(columns[-1])
+            cuts = tuple(range(d+1))
+            queues = [(1,)]*d
+            for a in columns[1:]:
+                cuts, bits = zero_step(a, cuts)
+                self.assertEqual(cuts[-1]-cuts[0], d)
+                for j, q in enumerate(queues):
+                    out, queues[j] = step(q, bits[j])
+                    self.assertEqual(out, bits[j+1])
+                    z = contact_interval(a, cuts[j], cuts[j+1])
+                    self.assertEqual(z, contact_conjugator(queues[j]))
+
     def test_extensions(self):
         for d in range(1, 7):
             for a in product(range(4), repeat=d):

@@ -205,3 +205,88 @@ Run `python -m unittest test_height_queue`. Tests include the
 two delayed inverses through width nine and through ten input bits,
 (4) on all six-bit drives at eight initial widths, and the sharp
 pair through width 38.
+
+## 5. Queue boundaries as paths of zeros
+
+The [height columns](height-rows.md) give the entire queue at any
+level, including its position on the cycle. This also applies to a
+pair of adjacent columns without assuming a finite period.
+
+Write b_s for a column and a_s for its lift one level higher, where
+s is the phase. At each zero s of b set
+
+    p(s) = s+a_s,             d(s) = 1−a_s.                     (7)
+
+Then a_s is a bit and p(s) is a zero of a. The map p preserves
+weak order. Given zeros l≤r of b, define a queue q by
+
+    C(q) = (1+b_(j+1)−b_j : l≤j<r),                            (8)
+
+where C is the [contact conjugator](reflection-bridge.md), extended
+to the empty word. This defines q uniquely since the right side is
+Catalan and C is bijective. Feeding d(l) into q produces d(r)
+and the queue given by (8) on a between p(l) and p(r).
+
+**Proof.** By the column rule, a_s≤b_s+1, and if a_s=b_s+1 then
+a_(s+1)=b_s. This proves the zero claim. Put
+
+    x_j=1+a_(j+1)−a_j,    y_j=1+b_(j+1)−b_j,    u_j=1+b_j−a_j.
+
+The ordinary two-cell forward gate sends
+
+    (x_j,u_(j+1))  to  (u_j,y_j).
+
+Indeed x_j=0 forces u_j=0, x_j=1 forces b to drop and hence
+y_j=0, and x_j>1 gives a_(j+1)=b_j+1 so u_j=x_j−1.
+Mass conservation supplies the remaining output.
+
+Let q' be the claimed new queue. Scan from right to left starting
+with u_r=d(r), finishing with u_l=d(l). If d(l)=0, the first
+cell x_l=0 can be omitted from both the input and the output of
+this scan since the zero gate is inert. If d(r)=0, the last
+cell of C(q') is precisely x_r=0, the starting carry. Thus with
+D the forward gates in decreasing order, for l<r we get
+
+    D(C(q') || 1^d(r)) = 1^d(l) || C(q).
+
+Now C intertwines the ordinary inverse I with D and commutes with
+concatenation at balanced cuts. Applying its inverse gives
+
+    A(1^d(l) || q) = q' || 1^d(r).
+
+For d(r)=0 the new queue is either empty or ends in zero since C
+preserves the final prime width. This is exactly the queue update.
+The l=r case just copies the drive through the empty queue.
+
+### Following the original labels
+
+On a finite singleton branch start with p_0(s)=s at the all-zero
+height column. Apply (7) successively, writing p_i(s) for the phase
+at level i and d_i(s) for the drive there. The interval initially
+between s and s+1 contains a singleton. At depth i the queue at
+that label has length
+
+    p_i(s+1)−p_i(s),     p_i(s) = s+i−sum_(j=1)^i d_j(s).
+
+These are also the bits read by R. At a cut already brought to the
+right boundary, the next reversed height v is zero or one and the
+terminal bit is 1−v. Popping a singleton moves one level inward.
+For v=1 the word ends in zero, so applying B gives I of the word
+followed by a singleton, by the inert boundary gate. Passing to
+that I word therefore moves one level inward and one phase forward.
+This proves the claim by induction using the local update of
+Section 1.
+
+Distinct surviving labels correspond to distinct cuts. Once two
+cuts agree they agree at every later level. In particular any
+cluster of coincident cuts at depth i contains at most i+1 original
+labels since 0≤p_i(s)−s≤i. At a doubling the new drive on a fixed
+original label is fair over each earlier phase. Indeed adding the
+lower period translates the incoming cut by that same period and
+complements the new column. The same proof allows starting at any
+lower zero chosen from the earlier trajectories.
+
+The [implementation](height_rows.py) transports unreduced integer
+cuts and gives (8). Run `python3 -m unittest test_height_rows`.
+The [tests](test_height_rows.py) compare queue words through width
+eight and follow all labels on two branches through level 650.
