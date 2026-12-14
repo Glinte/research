@@ -5,9 +5,17 @@ retraction take? We can compute the exact answer. A general algorithm
 taking `exp(o(n))` bit operations remains open.
 
 **Start with [the counting results and remaining bounds](counting-results.md).**
-One way to finish the time bound is to study a
+One way to finish the time bound is to divide the row into
+[m nearly equal blocks](rank-block-paths.md). For each block,
+track its total number of particles at each tick. Count
+different stretches of length k in that history, divide by k
+and take the maximum over k. It suffices to show that for
+every fixed m these m separate scores grow subexponentially
+with n. The proof carries the bound from block to block,
+starting at the empty prefix. The algorithm works from n alone.
+
+Another option is to study a
 [random interval of neighboring sites](rank-block-mass.md).
-Record just its total number of particles on each tick.
 It suffices to show that for every positive constant c,
 the fraction of intervals whose pattern score exceeds
 exp(c n) tends to zero. This works at every width, and

@@ -307,6 +307,15 @@
 
 - Tests · [`test_rank_block_anchor.py`](../../test_rank_block_anchor.py)
 
+## [One ordinary total and one boundary suffice](../../rank-block-breaks.md)
+
+- Tests · [`test_rank_block_breaks.py`](../../test_rank_block_breaks.py)
+
+## [An additive bound from the cycles of an extension graph](../../rank-block-cycles.md)
+
+- Code · [`rank_block_cycles.py`](../../rank_block_cycles.py)
+- Tests · [`test_rank_block_cycles.py`](../../test_rank_block_cycles.py)
+
 ## [Hard intervals at one length and the same starts](../../rank-block-frequency.md)
 
 ## [Reading both boundaries from three time delays](../../rank-block-grid.md)
@@ -321,6 +330,14 @@
 
 - Code · [`rank_block_mass.cpp`](../../rank_block_mass.cpp)
 - Tests · [`test_rank_block_mass.py`](../../test_rank_block_mass.py)
+
+## [Two adjacent blocks read in opposite directions](../../rank-block-mixed.md)
+
+- Tests · [`test_rank_block_mixed.py`](../../test_rank_block_mixed.py)
+
+## [Counting from a chain of ordinary block totals](../../rank-block-paths.md)
+
+- Tests · [`test_rank_block_paths.py`](../../test_rank_block_paths.py)
 
 ## [Replaying one interval from its mass and its reflection](../../rank-block-reflection.md)
 
@@ -338,6 +355,10 @@
 - Tests · [`test_rank_block_shifts.py`](../../test_rank_block_shifts.py)
 
 ## [Distinct middle words force independent rows](../../rank-block-span.md)
+
+## [A block with a simple total and a complicated reflected pair](../../rank-block-strip.md)
+
+- Tests · [`test_rank_block_strip.py`](../../test_rank_block_strip.py)
 
 ## [Two collision clocks for a strip with an arbitrary starting row](../../rank-clip-clock.md)
 
@@ -759,6 +780,15 @@
 
 - Code · [`rank_native_height.py`](../../rank_native_height.py)
 - Tests · [`test_rank_native_height.py`](../../test_rank_native_height.py)
+
+## [Choosing release cuts independently in each short window](../../rank-native-interleave.md)
+
+- Tests · [`test_rank_native_interleave.py`](../../test_rank_native_interleave.py)
+
+## [Short mass histories from counts of releases](../../rank-native-mixed.md)
+
+- Code · [`rank_native_mixed.py`](../../rank_native_mixed.py)
+- Tests · [`test_rank_native_mixed.py`](../../test_rank_native_mixed.py)
 
 ## [A fixed left boundary forces period twelve at low height](../../rank-native-wall.md)
 

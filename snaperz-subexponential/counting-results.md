@@ -78,6 +78,40 @@ The 49-tick example illustrates the copying step. The proof
 that just two collision bits suffice to bound its cost also
 uses the reflection symmetry of the packed lap.
 
+### A route through a partition of the row
+
+Divide the row into m nearly equal blocks. For each block
+record its total particle count at each tick. Count distinct
+stretches of length k and divide by k, then maximize over k.
+It suffices to show that **for each fixed m**, the m
+individual scores grow subexponentially with n. We can
+even restrict m to powers of two.
+
+The [first disagreement bound](rank-block-breaks.md)
+starts with a known complexity bound for the mass before
+a block. The ordinary block total lets us carry that bound
+to the next cut. The proof counts histories that have
+more than one continuation. It uses reflection to show that
+when two histories first disagree, a second reading must
+show the disagreement within n ticks.
+
+Start at the empty prefix and repeat this step m times.
+Only after reaching a chosen block do we pay for its
+possible starting piles. Their cost in bits is
+\(O(n\log(2m)/m)\) for fixed m and large n. Taking m
+arbitrarily large makes this contribution arbitrarily small
+relative to n. The [path bound](rank-block-paths.md)
+gives the details and allows a different delay at each cut.
+For partitions with many blocks an
+[additive bound](rank-block-cycles.md) counts the extra
+cost of carrying a branch more than once.
+
+This leaves the growth of the ordinary scores open. A
+[six-site example with open boundaries](rank-block-strip.md)
+shows why the starting boundary matters. A four-site block
+there has a simple total throughout the cycle, even though
+its first pile has exponentially many patterns.
+
 ### A route through typical groups of sites
 
 Take an interval of neighboring sites and write down just its
@@ -134,6 +168,10 @@ each long replay. The remaining question is whether the
 largest score of a block total read jointly with its
 reflection grows subexponentially for some such partition.
 The site counter needs only n as input.
+When using [two neighboring blocks](rank-block-mixed.md)
+we can also read one total in each time direction and
+recover both blocks given a short history at their shared cut
+and their starting piles.
 
 ### What the current counter has to prove
 
@@ -1586,6 +1624,14 @@ charges large piles only when they release mass. On the
 first three cuts it suffices to count transfers of exactly
 two particles, or three for the even-width test. The outgoing
 cut still pays for the size of large transfers.
+
+For histories of length \(2n+1\), one can instead count
+[large releases and long collision runs](rank-native-mixed.md)
+in windows of comparable length. The
+[interleaving argument](rank-native-interleave.md) lets us
+use different cuts in each window and count only releases.
+These estimates still require a bound on how frequently the
+events occur, and longer histories need a separate argument.
 
 There is a [test for repeated prefixes](rank-gap-products.md#the-cost-of-the-merge-counter-from-just-a-pair)
 that restricts the remaining cost to pairs of vertices.
