@@ -7,13 +7,35 @@ DEPTH = 336_991
 OVERFLOW = WINDOW + 2*DEPTH
 
 
-def pressure(n):
-    """First horizon and a zero-count lower bound for P^n of any input."""
+def _extra(n):
     if type(n) is not int or n < WINDOW:
         raise ValueError(f"an integer width >= {WINDOW} is required")
     r = n-WINDOW
-    extra = max(0, (((r+1)**35).bit_length()-1)//4 - 139)
-    return DEPTH+r//64, 141506+extra
+    low, high = -1, 34*(r+1).bit_length()
+    while high-low > 1:
+        mid = (low+high)//2
+        j = (mid+14)//34
+        if r < (2*mid+j+7) << (j+6):
+            high = mid
+        else:
+            low = mid
+    return high
+
+
+def pressure(n):
+    """Linear horizon and a zero-count lower bound for P^n of any input."""
+    extra = _extra(n)
+    return DEPTH+(n-WINDOW)//64, 141506+extra
+
+
+def short_pressure(n):
+    """A sublinear horizon certifying the same mandatory zeros."""
+    extra = _extra(n)
+    if not extra:
+        return DEPTH, 141506
+    last = extra-1
+    d = 64 << ((last+14)//34)
+    return DEPTH+max(0, 2*last+d-194629), 141506+extra
 
 
 def overflow_pressure(n):

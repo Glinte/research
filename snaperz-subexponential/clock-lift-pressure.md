@@ -1,16 +1,30 @@
 # Mandatory zero bits under arbitrary queue drives
 
 Let P be [singleton insertion](queue-cycles.md) on binary streams.
-Set K=10775540 and L=336991. For n>=K put m=n-K+1 and
+Set K=10775540 and L=336991. For n>=K put m=n−K+1. Define
 
-    T(n) = L + floor((m-1)/64),
-    Z(n) = max(141506, 141367 + floor((35/4) log_2 m)).
+    j(c) = floor((c+14)/34),      d(c) = 64 * 2^(j(c)),
+    W(c) = d(c) (2c+j(c)+7).
 
-**Theorem.** For every binary stream a, the first T(n) bits of
+Take B to be the least integer c≥0 with m≤W(c). Use the bounds
+
+    Z(n) = 141506+B,
+    T(n) = L + floor((m−1)/64),
+    S(n) = L                                      if B=0,
+           L + max(0, 2c+d(c)−194629), c=B−1      otherwise.
+
+**Theorem.** For every binary stream a, the first S(n) bits of
 P^n(a) include at least Z(n) zeros. This uses only those first
-T(n) bits of a. Equivalently, the queue O_n on any drive must
-miss at least Z(n) departures by then. Here T(n)<n/16 so the
-queue remains nonempty throughout.
+S(n) bits of a. Equivalently, the queue O_n on any drive must
+miss at least Z(n) departures by then. Here
+
+    S(n) ≤ T(n) < n/16,      S(n) = O(n/log n),
+    Z(n) = 34 log₂ n − 34 log₂ log₂ n + O(1).
+
+The original linear horizon T(n) remains convenient for overflow
+below. The earlier bound Z(n) ≥ 141367 + floor((35/4) log₂ m)
+also follows, since W(B)<2^(16+B/17) by the same estimate as
+in the [all-one calculation](clock-lift-growth.md).
 
 Thus for every Catalan word v, including empty,
 
@@ -85,46 +99,72 @@ at each of the first 63 transitions, proving the last column.
 
 ## Continuing the bound
 
-Follow the cycle branch of the given stream from t_0 on, writing
-d_s for its period at depth s. The transient of the s-bit stream
-under P is at most
+Let z count zeros in the first H bits of P^n(a) at any H≥L.
+Write b=z−141506, which is nonnegative by the table. We prove
+the following alternative.
 
-    K_s = K + sum_(t_0<=j<s) d_j
+    m ≤ W(b)     or     H−L ≤ 2b+d(b)−194630.                  (4)
 
-by the [lift rule](queue-cycles.md). Take the largest odd t with
-K_t<=n, and set u=t-t_0 and d=d_t=64 * 2^J. Then
+Follow the eventual cycle branch of the given stream a at each
+depth. Write k_t for the actual number of applications of P to
+reach this cycle at depth t, and d_t for its period. In the
+window of the selected branch, write z_0 for the entry in the
+last column of the table. Take t maximal with t_0≤t≤H and
+k_t≤n. In particular k_(t_0)≤K.
 
-    64u < m <= sum_(t_0<=s<t+2) d_s <= 2d(u+2).
+Index the singleton queues by insertion number. Let i>n be the
+first index with a nonempty queue at t. Such an index occurs
+within d_t steps since the total width over the cycle is d_t.
+Write w for the input to queue i. Every queue from n+1 through
+i−1 ends empty, so each output through t has one more one than
+its input. Hence the number of zeros in w through t is at most z.
+The distinguished queue i survives throughout. At t_0 it holds
+the window tile V of head h_0. Its input from then on is paired,
+apart from a possible final unmatched digit.
 
-Thus t<=T(n). Index the singleton queues by insertion number.
-Let i>n be the first index with a nonempty queue at t. Such an
-index exists within d steps because n is in the periodic part.
-This queue stays nonempty through t. Every output from insertion
-n+1 through i-1 at horizon t has at least as many ones as its
-input, since each corresponding queue has emptied. It suffices
-to lower bound zeros in the input of queue i.
+Let I count the zeros of w from t_0+1 through t. Then
+I≤b−(z_0−141506). Write d=d_t=64 * 2^J. If J≥1, the first
+doubling level after the window has head two at this queue, and
+so requires at least h_0−2 idle inputs. Between each two such
+levels there are at least 34 idles by the
+[reset and pairing bound](clock-lift-growth.md#the-charge-at-doublings).
+Thus
 
-Throughout depths t_0 through t the index i lies in the cyclic
-part. Its input consists of pairs from t_0+1 through t by
-[pairing on every branch](clock-lift-doublings.md). Its head
-starts at h_0>=6 and ends at most d. Write I for the number
-of idle inputs in these u ticks and R for their reset sum.
-The [head rule](clock-lift-records.md) gives u+2<=2I+d.
-At the j-th doubling level the head is two and the accumulated
-reset sum is at least j-2 by the
-[reset-free interval argument](clock-lift-growth.md).
-There are at least 34(J-1) ticks before the last such level
-if J>=1. Therefore
+    b ≥ (z_0−141506) + h_0−2 + 34(J−1) ≥ 34J−14.
 
-    2I >= 34(J-1) + (6-2) + (J-2) = 35J-32,
+The last inequality uses all three lines of the table. This gives
+J≤j(b), also true at J=0.
 
-also true at J=0. As in the all-one calculation,
-d<=128 * 2^(2I/35) and 2I<=35 * 2^(2I/35), so m<2^(16+4I/35).
-Adding the at least 141506 initial zeros proves the theorem.
-Apply it to the deletion drive of v to obtain (1).
+If t<H, apply the [prefix synchronization argument](clock-lift-growth.md#synchronization-from-a-surviving-queue),
+starting at insertion K with the first t_0 bits already matched.
+After matching t_0+r bits, the head at phase w is at least h_0+r−2I.
+Use at most 2I single increments, then double the matched excess
+r−2I+h_0−2 until reaching the horizon. At r=t−t_0 that excess
+is at most d−2. Thus k_t≤K+d(2I+log₂ d). The next depth takes
+at most one additional lap, giving
+
+    n < k_(t+1) ≤ K + d (2I+log₂ d+1) ≤ K+W(b).
+
+This proves the first alternative of (4). If t=H instead, use
+h_0+H−t_0−2I≤d. The three values of
+
+    (L−t_0) + h_0 + 2(z_0−141506)
+
+are all at least 194630. This gives the second alternative.
+
+For H=S(n) and B>0, the choice c=B−1 makes both alternatives
+impossible if b≤c. When B=0 the table suffices. For c<64 the
+shorter horizon is just L. For c≥64 we have d(c)≥256 and
+
+    (m−1)/64 ≥ W(c)/64 ≥ 2c+d(c),
+
+so S(n)≤T(n) as claimed. The asymptotic estimates follow from
+W(c) being of order (c+1) 2^(c/34), together with
+W(B−1)<m≤W(B) when B>0. Applying the theorem to the deletion
+drive of v proves (1).
 
 Run `python clock_lift_pressure.py` for the cyclic bit counts and
 `python -m unittest test_clock_lift_pressure` for the three saved
-tiles, phase-count formula and integer bounds. The stated bounds
-use fixed powers on O(log n)-bit integers after the fixed finite
-certificates.
+tiles, phase-count formula, integer thresholds and both horizons.
+The [integer routines](clock_lift_pressure.py) invert W by binary
+search on O(log n)-bit integers.
