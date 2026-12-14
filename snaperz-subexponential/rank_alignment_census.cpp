@@ -142,11 +142,53 @@ Result measure(const vector<int>& word, const vector<int>& marks) {
     return {};
 }
 
+// On each period-d interval trim c*d letters from both ends and ask if
+// at least one mask has period q*d there for some q <= c.
+Result repeat_scale(const vector<int>& word, const vector<int>& marks) {
+    const int n = word.size();
+    if (n < 4 || std::find(marks.begin(), marks.end(), 1) == marks.end() ||
+                 std::find(marks.begin(), marks.end(), 2) == marks.end()) return {};
+    vector<int> left(n), right(n);
+    for (int i = 0; i < n; ++i) {
+        left[i] = marks[i] == 1;
+        right[i] = marks[i] == 2;
+    }
+    Blocks blocks(word), a(left), b(right);
+    Result worst;
+    for (int level = 0; (1<<level) <= (n-1)/3; ++level) {
+        for (int d = 1<<level; d < (2<<level) && d <= (n-1)/3; ++d) {
+            for (int seam = 0; seam <= n-2*d;) {
+                if (!blocks.same(seam, d, level)) {
+                    seam += d;
+                    continue;
+                }
+                int start = blocks.left(seam, d);
+                int end = blocks.right(seam+d, d)+d;
+                while (3LL*worst.scale*d < end-start) {
+                    int lo = start+worst.scale*d, hi = end-worst.scale*d;
+                    bool ok = false;
+                    for (int q = 1; q <= worst.scale; ++q) {
+                        int p = q*d;
+                        if (a.right(lo, p) >= hi-p || b.right(lo, p) >= hi-p) {
+                            ok = true;
+                            break;
+                        }
+                    }
+                    if (ok) break;
+                    worst = {worst.scale+1, start+1, end, d};
+                }
+                seam = ((end-d)/d+1)*d;
+            }
+        }
+    }
+    return worst;
+}
+
 void print(const Result& r) {
     std::cout << r.scale << ' ' << r.a << ' ' << r.b << ' ' << r.shift << std::endl;
 }
 
-void packed(int n) {
+void packed(int n, bool repeats) {
     if (n < 1 || n > 255) throw std::invalid_argument("width outside 1..255");
     vector<vector<uint8_t>> sites(n, vector<uint8_t>(1,0));
     vector<int> x(n,0);
@@ -177,7 +219,7 @@ void packed(int n) {
             }
             if (marks[t-1] == 3) throw std::logic_error("overlapping marks");
         }
-        Result r = measure(word, marks);
+        Result r = repeats ? repeat_scale(word, marks) : measure(word, marks);
         if (r.scale > worst.scale) {
             worst = r;
             rank = j+2;
@@ -188,7 +230,9 @@ void packed(int n) {
 }
 
 int main(int argc, char** argv) {
-    if (argc == 2 && std::string(argv[1]) == "--words") {
+    bool repeats = argc > 1 && std::string(argv[1]) == "--repeats";
+    int first = repeats ? 2 : 1;
+    if (argc == first+1 && std::string(argv[first]) == "--words") {
         std::string word, flags;
         while (std::cin >> word >> flags) {
             if (flags.size() != word.size() || flags.find_first_not_of(".AB") != std::string::npos)
@@ -196,9 +240,9 @@ int main(int argc, char** argv) {
             vector<int> symbols, marks;
             for (unsigned char c : word) symbols.push_back(c);
             for (char c : flags) marks.push_back(c == 'A' ? 1 : c == 'B' ? 2 : 0);
-            print(measure(symbols, marks));
+            print(repeats ? repeat_scale(symbols, marks) : measure(symbols, marks));
         }
     } else {
-        for (int i = 1; i < argc; ++i) packed(std::stoi(argv[i]));
+        for (int i = first; i < argc; ++i) packed(std::stoi(argv[i]), repeats);
     }
 }
