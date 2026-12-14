@@ -1,6 +1,6 @@
 # Positive wait lengths alone suffice alongside the collision masks
 
-For each receiving site of the inverse packed lap take two
+For each nonhead site of the inverse packed lap take two
 separate words.
 
 * M is the incoming collision mask A. Mark the first hit
@@ -156,6 +156,7 @@ at the exact end of the record.
     python3 rank_wait_positive.py
     uv run --frozen pytest -q test_rank_wait_positive.py
 
-See the [score measurements](local-history-measure.md#separating-the-wait-list)
-and the [sender test](rank-wait-sender.md) for a further
-sufficient condition on pairs of adjacent marked masks.
+See the [score measurements](local-history-measure.md#separating-the-wait-list).
+The [sender test](rank-wait-sender.md) and
+[gap code test](rank-wait-context.md) give two further
+sufficient conditions on pairs of adjacent marked masks.

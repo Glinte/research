@@ -168,8 +168,10 @@ The three-pair lemma gives the triple. It determines J
 on the record, since its first Q is s unless the record
 is a singleton, in which case Q is one. Expand by slices
 as before. This argument also shows that the unmarked
-positive wait list and U are equivalent given M. It
-leaves open whether the bit s can always be dropped.
+positive wait list and U are equivalent given M.
+The [positive wait theorem](rank-wait-positive.md)
+now removes s by decoding a prefix code on the next
+edge.
 
 ## Checks
 

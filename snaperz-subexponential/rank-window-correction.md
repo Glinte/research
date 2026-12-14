@@ -199,7 +199,7 @@ On the reference core of radius \(16hk\), S and R have
 least periods \(q_S,q_R\le2k\). The nonzero differences
 in each of the four lists \(d,d',r,s\), in absolute
 value, are periods of S, R, U, V respectively, for the
-whole group. Use [the locking estimate](rank-window-delays.md#locking-the-two-schedules)
+whole group. Use [the locking estimate](rank-window-delays.md#locking-the-two-schedules-together)
 on this larger core. In particular if V has any period
 at most \(2k\) there, and v is its least period, then
 \[

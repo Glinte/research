@@ -678,6 +678,8 @@
 
 - Code · [`rank-positive-strip.py`](../../rank-positive-strip.py)
 
+## [Synchronizing two compressed words by a variable-length prefix code](../../rank-prefix-code.md)
+
 ## [A bound on the period from the first component alone and repeated prefixes](../../rank-prefix-duration.md)
 
 - Code · [`rank_prefix_duration.cpp`](../../rank_prefix_duration.cpp)
@@ -842,6 +844,11 @@
 
 - Code · [`rank-spread-visit.py`](../../rank-spread-visit.py)
 
+## [Repeated whole excursions and their spacing on a chosen set of outputs](../../rank-strip-density.md)
+
+- Code · [`rank_strip_density.py`](../../rank_strip_density.py)
+- Tests · [`test_rank_strip_density.py`](../../test_rank_strip_density.py)
+
 ## [Distinguishing isolated strips by their unlabelled collisions](../../rank-strip-entropy.md)
 
 - Code · [`rank_strip_entropy.py`](../../rank_strip_entropy.py)
@@ -893,6 +900,22 @@
 
 ## [Three simultaneous shifts forced by the visible mark](../../rank-visible-triangle.md)
 
+## [A local test for dispensing with the wait list](../../rank-wait-context.md)
+
+- Code · [`rank_wait_context.py`](../../rank_wait_context.py)
+- Tests · [`test_rank_wait_context.py`](../../test_rank_wait_context.py)
+
+## [Positive wait lengths alone suffice alongside the collision masks](../../rank-wait-positive.md)
+
+- Code · [`rank_wait_positive.py`](../../rank_wait_positive.py)
+- Tests · [`test_rank_wait_positive.py`](../../test_rank_wait_positive.py)
+
+## [Only conflicts inside long repetitions can obstruct prediction](../../rank-wait-powers.md)
+
+## [Locating the positive waits on the sender's list](../../rank-wait-sender.md)
+
+- Code · [`rank-wait-sender.py`](../../rank-wait-sender.py)
+
 ## [One numerical wait list on the longer visible episodes](../../rank-wait-subsequence.md)
 
 - Code · [`rank-wait-subsequence.py`](../../rank-wait-subsequence.py)
@@ -916,6 +939,10 @@
 
 - Code · [`rank_window_arcs.py`](../../rank_window_arcs.py)
 - Tests · [`rank_window_arcs_tests.py`](../../rank_window_arcs_tests.py)
+
+## [Absorbing the shift of the last amount](../../rank-window-correction.md)
+
+- Code · [`rank_window_visible.py`](../../rank_window_visible.py)
 
 ## [The two clocks must admit the same delays](../../rank-window-delays.md)
 

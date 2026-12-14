@@ -182,12 +182,11 @@ least L with \(R_L\le L\) subexponential would suffice.
   each collision run with two bits. Did the receiver wait
   before the first hit? Was its episode visible and longer
   than one tick? At even widths both bits follow from the
-  run length. Separately keep a [numerical wait list](rank-wait-subsequence.md)
-  on just the longer visible episodes. Bounding both
+  run length. Separately keep just the [positive waits
+  on visible episodes](rank-wait-positive.md), with one
+  integer per wait. Bounding both
   [pattern scores](local-history-measure.md#separating-the-wait-list)
-  suffices for F. Even keeping only the positive entries
-  with [one extra bit each](rank-wait-subsequence.md#only-one-optional-zero-per-positive-wait)
-  works.
+  suffices for F.
 * **Verification.** At [59 sampled widths](rank-product-windows.md#measurements-and-checks),
   including all widths through 48, both checks passed with
   \(R_{16}=1\). On some stretches the hidden discharge
@@ -198,7 +197,36 @@ least L with \(R_L\le L\) subexponential would suffice.
   grows exponentially, then [many different shifts](rank-window-delays.md)
   must preserve both schedules and the number of particles
   to the left on the same stretch. The final transfer amount
-  can still shift separately. Neither growth bound is proved.
+  can still shift separately. A [further argument](rank-window-correction.md)
+  removes that shift by charging only changes in waits on
+  multiple discharges within a repeated schedule. Neither
+  growth bound is proved.
+
+### Can prediction use the collision masks alone?
+
+There are now two ways to dispense with the wait list
+under additional conditions. Neither requires guessing
+the waits. The first uses [the spacing between successive
+ends of long episodes](rank-wait-sender.md). Two adjacent
+edges observe the same spacing. If the waits introduce
+exponential complexity while the masks stay small, one
+stretch must allow [many different shifts](rank-wait-sender.md#counting-shifts-on-one-stretch)
+of the two readings, even after imposing the particle
+transfer rules.
+
+The second uses [the masks in both directions](rank-wait-context.md).
+The two readings agree on much of the episode structure.
+For each block, the outgoing edge supplies a list of
+gaps and durations, with one optional entry. The issue
+is whether the list boundaries can be recovered while
+keeping the histories compressed. A [prefix code argument](rank-prefix-code.md)
+shows that it suffices to recognize the optional entry
+from a short neighborhood. Looking one step to either
+side on each list resolved all 568 ambiguous patterns at
+[44 widths](rank-wait-context.md#measurements), including
+every width from 2 through 43. The asymptotic question
+can be restricted further to [two long repetitions of
+the same pattern](rank-wait-powers.md).
 
 ### Separating the gap check
 
@@ -1389,6 +1417,14 @@ on a periodic strip of \(m\ge2\) particles. Under the
 short observations on the left of a free cut recover
 the exponential growth rate of the two-mask score from
 first occurrences on its right.
+
+The [spacing theorem](rank-strip-density.md) also
+requires frequent returns through the same complete
+excursion on many nested intervals. This applies when
+counting only new occurrences at a site. At width 29
+there are [twelve copies](rank-strip-density.md#finite-checks)
+inside the same parent with a different motion of the
+last thirteen particles on each copy.
 
 Across different erodible starts, a [chain of twelve-particle
 groups](rank-gap-branch.md) allows independent choices of phase

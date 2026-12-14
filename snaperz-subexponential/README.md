@@ -34,7 +34,13 @@ parts of a copy use different checks. It needs a bound on
 [the patterns used for prediction](rank-flux-erasure.md)
 and on the [checks that remain difficult](rank-window-delays.md).
 For prediction it suffices to study a marked collision mask
-and a [short list of waits](rank-wait-subsequence.md) separately.
+and the [positive visible wait lengths](rank-wait-positive.md)
+separately. A [local test](rank-wait-context.md) can dispense
+with even that list. A radius of one passed at all 44
+widths sampled. The [prefix code proof](rank-prefix-code.md)
+shows why the missing boundaries can be recovered cheaply.
+At even widths the collision masks need no marks in this test.
+
 The simpler schedules in this counter passed both checks at
 [all 59 sampled widths](rank-product-windows.md#measurements-and-checks)
 with the index modulo 16. The growth rates remain open.

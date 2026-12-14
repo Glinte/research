@@ -8,6 +8,8 @@ prediction score F by M. It compares patterns in the
 two time directions with the list of gaps and durations
 visible on the next edge. **No wait lengths enter the
 test.** The condition applies to both parities.
+The [power criterion](rank-wait-powers.md) further
+restricts attention to conflicts inside long repetitions.
 
 ## Two lists seen from different edges
 

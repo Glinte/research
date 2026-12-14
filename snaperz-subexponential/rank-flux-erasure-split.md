@@ -9,7 +9,8 @@ contain the lengths of any silent waits.
 The [subsequence theorem](rank-wait-subsequence.md)
 further reduces this list to unmarked waits on Q
 episodes, or one bit for each positive retained wait
-alongside its length.
+alongside its length. The [prefix code proof](rank-wait-positive.md)
+removes the last bit too.
 
 ## Two inputs
 
@@ -215,6 +216,11 @@ original inputs. There is no chain of polynomial
 bounds through successive sites.
 
 ## What is left if the wait list contains only a
+
+The [positive wait theorem](rank-wait-positive.md)
+now settles this case without a shift hypothesis.
+The following argument also gives a quantitative
+criterion for the direct pairing.
 
 Write \(D_0\) for the same score using the retained a
 word with **no** bit on ordinary episodes. As before the

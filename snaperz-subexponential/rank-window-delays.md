@@ -14,6 +14,9 @@ physical halves. The last amount may move by a further
 shift. This shift must preserve both clocks, right
 support at both ends and the discharge flag. If there are
 few correction shifts we get many actual legal exchanges.
+The [correction theorem](rank-window-correction.md)
+trades all remaining shifts of this kind for a local
+score on repeated schedules.
 
 ## Test on a single stretch
 
