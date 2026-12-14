@@ -460,6 +460,7 @@ g++ -O3 -std=c++17 prefix_lift_audit.cpp -o /tmp/prefix-lift-audit
 
 At width 94 both suffix counts are even. The pulse formula
 therefore gives **2723606257**, 1010 above the supplied
-[data](data/pulses-12gt.csv). The independent
+[worksheet value](data/pulse-table.csv#L95). The
+[corrected extract](data/pulses-12gt.csv#L95) uses this count. The independent
 [layer clock](layer_clock.cpp) also returns half-period
 1361803175 and terminal bit zero.

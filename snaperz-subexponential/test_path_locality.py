@@ -79,6 +79,6 @@ class PathLocalityTest(TestCase):
             self.assertEqual(scheduled(z, layers(n)[phase]), z)
             self.assertEqual(e, phase * (z[-1] == 1))
             self.assertEqual(d, len(nonempty(z, phase)))
-            self.assertEqual((1+e)*p-n+1-given[n], 1010 if n == 94 else 0)
+            self.assertEqual((1+e)*p-n+1, given[n])
             if n <= 24:
                 self.assertEqual(endpoint(n), (z, phase))

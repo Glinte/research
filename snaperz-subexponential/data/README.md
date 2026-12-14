@@ -16,9 +16,9 @@ SHA-256 of the saved full export:
 every length 1–96, then even lengths 98–136. This matches the coverage described
 in the rounds 1–34 ledger.
 
-**Length 94 has a known discrepancy.** Both CSVs preserve the supplied
-12 gt count. See the [independent recount](#length-94-recount) below
-before using this row to check a counter.
+**Length 94 is the only corrected row in the extract.** It uses
+2,723,606,257 pulses from the [independent recount](#length-94-recount).
+The full worksheet export preserves the supplied value.
 
 The `pulses` field is the physical count T_L. The column heading's drive period
 is a physical timing parameter; it is different from the canonical Catalan
@@ -35,8 +35,8 @@ and were not independently recomputed during this import. No floating-point
 conversion was used.
 
 A later layer-clock audit checked all lengths 1–69 and the even
-lengths 70–98. Of the 84 entries checked, 83 agree. Length 94 is
-the only discrepancy in that range.
+lengths 70–98. All 84 counts agree with the corrected extract.
+Length 94 was the only discrepancy with the supplied values.
 
 The CSV export represents one worksheet and does not preserve spreadsheet
 formulas, cell formatting, comments, or other worksheets.
@@ -45,8 +45,8 @@ formulas, cell formatting, comments, or other worksheets.
 
 | 12 gt pulses at length 94 | Count |
 |---|---:|
-| [Worksheet export, cell B95](pulse-table.csv#L95) and [extract](pulses-12gt.csv#L95) | 2,723,605,247 |
-| Recomputed from the physical sweep and the packed orbit | 2,723,606,257 |
+| [Worksheet export, cell B95](pulse-table.csv#L95) | 2,723,605,247 |
+| [Corrected extract](pulses-12gt.csv#L95), verified by the physical sweep and packed orbit | 2,723,606,257 |
 | Recomputed minus supplied | +1,010 |
 
 The [direct physical sweep](../payload_record_audit.cpp) starts
@@ -88,5 +88,4 @@ It relies on the saved checkpoint for the initial part of the lap.
 (cd .. && python3 -m unittest test_payload_records.PayloadRecordTests.test_recount_94)
 ```
 
-The two source files agree on the supplied value. The cause of the
-difference from the packed model is unknown.
+The cause of the original discrepancy is unknown.
