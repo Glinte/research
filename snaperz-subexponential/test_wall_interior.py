@@ -1,5 +1,9 @@
+import shutil
+import subprocess
+import tempfile
 import unittest
 from itertools import combinations_with_replacement, product
+from pathlib import Path
 
 from peak_gap_code import decode, encode
 from prefix_carrier import right_code
@@ -16,7 +20,65 @@ def physical_end(mass, address):
     return x+(mass-sum(x),)
 
 
+def branching(numbers):
+    a, b = sorted([*numbers, -1, -1], reverse=True)[:2]
+    return max(a, b+1)
+
+
+def schedule_stats(n):
+    """Reference using only positive queries on explicit wall addresses."""
+    wall = Stacks()
+    start = i = (0,)*(n-2)
+    layer = {}
+    while True:
+        if delay(wall, n, i):
+            layer[n, i] = (1, 0, 0, 0)
+        i = wall.turn(wall.outside(n, i)[0])
+        if i == start:
+            break
+    states = width = len(layer)
+    classes = min_width = 1
+    edges = 0
+    for _ in range(n-2):
+        parents = {}
+        for (m, x), info in layer.items():
+            first = True
+            for r, w in delay_terms(wall, m, x):
+                if delay(wall, r, w):
+                    parents.setdefault((r, w), []).append((m, info, first))
+                    first = False
+                    edges += 1
+        layer = {}
+        ids = {}
+        for key, out in parents.items():
+            signature = frozenset((m, info[1]) for m, info, _ in out)
+            layer[key] = (sum(info[0] for _, info, _ in out),
+                          ids.setdefault(signature, len(ids)),
+                          branching(info[2] for _, info, _ in out),
+                          branching(info[3] for _, info, first in out if first))
+        states += len(layer)
+        width = max(width, len(layer))
+        classes += len(ids)
+        min_width = max(min_width, len(ids))
+    return (n, sum(m*info[0] for (m, _), info in layer.items()),
+            sum(info[0] for info in layer.values()), states, edges, classes,
+            width, min_width, branching(info[2] for info in layer.values()),
+            branching(info[3] for info in layer.values()))
+
+
 class InteriorTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
+    def test_schedule_measure(self):
+        source = Path(__file__).with_name("wall_schedule_measure.cpp")
+        with tempfile.TemporaryDirectory() as folder:
+            program = Path(folder)/"schedules"
+            subprocess.run(["g++", "-std=c++17", "-O2", source, "-o", program],
+                           check=True)
+            widths = [*range(2, 23), 26, 30, 34]
+            output = subprocess.check_output([program, *map(str, widths)], text=True)
+            rows = [tuple(map(int, line.split())) for line in output.splitlines()]
+            self.assertEqual(rows, [schedule_stats(n) for n in widths])
+
     def test_lower_pulls_and_countdowns(self):
         wall = Stacks()
         tail = (2, 0, 3, 0)
