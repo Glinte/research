@@ -129,3 +129,60 @@ The checks compare all even widths through 18 against the scalar
 reference, reject the incorrect width-16 proposal at its last
 frame, vary the copy offsets independently, and test 503,316,480
 compressed frames with and without a single final error.
+
+## Comparison with predicting a parity word
+
+As an arithmetic example let \(h\ge2\) and use \(2h(h+1)\)
+blocks numbered from zero. On block j take
+\[
+\begin{aligned}
+ x&=(3,2,1,a,1,1,1,1,1,2),\quad a=2-[h\mid j],\\
+ y&=(3,2,1,0,1,1,1,b,1,2),\quad b=1-[h+1\mid j].
+\end{aligned}
+\]
+Each individual factor ratio is at most 11. Up to the length
+of one period, a factor either misses the exceptional symbol
+or fixes its offset. Above that length the period bounds the
+number of factors. Radius five reveals the phase of each block
+by the location of 3, so at each phase at least one of
+\([x=1]\) and \([y=0]\) is constant. The condition holds with
+one interval.
+
+Both the product and the exclusive or of the two bits reveal
+the two clocks in slots 3 and 7. A factor of length \(10(h+1)\)
+at a block start in the first half reveals its block index
+modulo h and \(h+1\). Thus both new words have factor ratio at
+least \(h/10\). This example concerns the verification criterion
+on abstract words. It makes no claim that these words occur on
+a packed lap.
+
+## Literal census
+
+The [scanner](paired-verify-census.py) measures the least L for
+one interval and the least K at \(L=n\). Each is the maximum
+over interior marks. It prints the table columns followed by
+the one-interval radii at successive marks.
+
+    python3 paired-verify-census.py 16 26 28 34 36 38 40 42
+
+| Width | Period | L at K = 1 | K at L = n |
+|---:|---:|---:|---:|
+| 16 | 466 | 8 | 1 |
+| 26 | 4692 | 8 | 1 |
+| 28 | 7520 | 12 | 1 |
+| 34 | 8920 | 14 | 1 |
+| 36 | 37586 | 215 | 3 |
+| 38 | 15964 | 14 | 1 |
+| 40 | 21606 | 18 | 1 |
+| 42 | 185444 | 217 | 7 |
+
+Compute context names by doubling with an overlapping last
+step. Scan the right endpoint of an interval, linking centers
+with the same left or right name. Only centers whose whole
+context now fits contribute. On the first component varying
+on both sides, split just before the newly added endpoint.
+This is optimal because a subinterval only deletes edges,
+so taking a longer valid first interval can never increase
+the number needed for the suffix. Increasing L also preserves
+validity by projection. Hence binary search gives the least
+one-interval radius.
