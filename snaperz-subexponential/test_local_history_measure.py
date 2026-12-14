@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from fractions import Fraction
+from itertools import pairwise
 
 from arithmetic_return_family import inverse_sweep
 from snaperz import states, sweep
@@ -167,7 +168,7 @@ class Lift(unittest.TestCase):
             for i in range(n):
                 ids = {}
 
-                def build(word):
+                def build(word, ids=ids):
                     if len(word) == 1:
                         key = word
                     else:
@@ -179,7 +180,7 @@ class Lift(unittest.TestCase):
                 rules = pair_grammar(ids)
                 self.assertEqual(len(rules), 4*len(ids))
 
-                def expand(node):
+                def expand(node, rules=rules):
                     rule = rules[node]
                     if len(rule) == 1:
                         return rule
@@ -397,7 +398,7 @@ class LocalHistory(unittest.TestCase):
             for t, x in enumerate(rows):
                 occupied = [i for i in range(n) if x[i]] + [n+1]
                 y = inverse_sweep(x)
-                for i, k in zip(occupied, occupied[1:]):
+                for i, k in pairwise(occupied):
                     if k == i+1:
                         continue
                     left = i > 0 and x[i-1] > 0
