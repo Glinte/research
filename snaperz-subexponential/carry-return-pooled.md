@@ -6,22 +6,23 @@ reference, and include the letters. Let D bound the number of
 interleavings on a derivation path, and q bound the product of their
 strides. Omit unary operations and interleavings of single letters.
 
-**Theorem.** The [pooled learner](carry_return_pooled.py) at depth D
-counts the packed period, epsilon and the physical pulse count in
-deterministic bit work
+**Theorem.** If g=exp(o(n)) and q=exp(o(n)), the [pooled learner](carry_return_pooled.py)
+computes the packed period, epsilon and the physical pulse count in
+exp(o(n)) deterministic bit work from n alone. In particular there
+is **no additional depth assumption** and no advice about the
+grammars or their sizes. The two growth bounds remain unproved for
+the packed histories.
 
-    poly(n,g,q) (n+1)^O(D).                                     (1)
+More precisely, put K=2n+2 and let J=O(log(2+ngq)) with a suitable
+absolute constant. A bit work bound is
 
-The degree of the polynomial is independent of D. The learner needs
-neither g nor q, nor the grammars. With unknown D one may interleave
-the computations for depths 0 through 2n+1 at polynomial overhead,
-as in the [depth bound](carry-return-nested.md#uniform-dependence-on-depth).
-Thus separate grammars with
+    poly(n,g,q) binomial(K+2J, 2J)^O(1).                         (1)
 
-    log(2+g) + log(2+q) + D log(n+1) = o(n)
-
-suffice for subexponential counting. This growth condition remains
-unproved for the packed histories.
+With a specified valid depth bound D, J can also be capped by D.
+The polynomial degree and the exponent of the binomial coefficient
+are independent of D. The proof uses two kinds of sharing. Earlier
+fragments can be used across recursive calls, and all calls at a
+given depth can charge first visits to a common set of grammar rules.
 
 ## Parser
 
@@ -34,15 +35,23 @@ The horizons stop before more than four laps of any history are needed.
 
 Let B be the common guess for the top phrase budget and path product.
 Start at four and double on exhaustion. A parser reached through
-strides of product t can use m≥2 with tm≤B if depth remains. Each
-direct child in a fresh stride-m attempt is allowed **H m** phrases,
-where
+strides of product t can use m≥2 with tm≤B. Thus at most floor(log₂ B)
+stride choices occur on any path. An optional specified depth bound
+can further restrict them. At depth zero the only available mode
+is the ordinary [anchored copy](local_history.py).
 
-    H = 128(n+1).
+Each fresh child uses the following **local limit** instead of B.
+When about to start a new phrase, let L be the number of letters
+already read by this child. Group the previous phrase starts x by
 
-There is no other limit on the amount it can read before its parent
-ends that attempt. At depth zero the only available mode is the
-ordinary [anchored copy](local_history.py).
+* which of x+1 and L−x is smaller, breaking ties towards x+1, and
+* the largest power of two k at most min(x+1,L−x).
+
+Each group corresponds to a contiguous band in [0,L). If any band
+contains four or more starts, refuse the new phrase. Recompute the
+bands at each test. A long phrase can change which earlier starts
+share a band. At L=0 there are no starts so the first phrase is
+always allowed. The top parser still uses just the budget B.
 
 The parser retains the [nested phrase procedure](carry-return-nested.md).
 Each phrase starts with one literal. At each scale the goal is to
@@ -136,21 +145,39 @@ tasks, whose contents can be located in the original grammar. The
 algorithm makes no such selections. Later we count **all** attempts,
 including those at unhelpful strides.
 
-Balance the original binary concatenations as AVL trees, treating
-interleavings as terminals at each level, and join four copies of
-the original root. This costs G=O(g(n+1)) rules. Each original
-binary rule uses one balanced join of height O(n+1). The maximum
-height within a concatenation tree is at most 4n+5 since all lengths
-are at most 4·4ⁿ. No interleaving or path product needs to increase.
+Join four copies of the original grammar root, giving G=O(g) rules.
+No balancing is needed in this argument. Each rule has length at
+most 4·4ⁿ. No interleaving or path product needs to increase.
 
-### Selecting tasks and counting pieces
+### Selecting tasks
 
 Start with the actual portion read by one top parser, possibly ending
 at exhaustion or at the last horizon. This is a fragment of the
 four-copy root. Every selected task below will be a fresh call
-reading a contiguous fragment of an original rule. Label a task by
-the sequence of strides used to reach it, together with the index
-of the lane chosen at each step. The top has empty label.
+reading a contiguous fragment of an original rule. Within each
+such task except the top, we will only count phrase starts inside
+one overloaded band.
+
+Suppose a counted phrase and the next letter lie entirely within
+an interleaving of true stride m. Since the phrase closed, the
+fresh attempt at m in the failed scale must have exhausted at least
+one child. This stride is allowed because all selected ancestors
+also used true strides. Select **one** exhausted child, with the
+band causing its refusal. Its contents are a contiguous fragment of
+one true lane. Which lane it is depends on the starting offset of the
+attempt. An exhausted child receives no more letters before this
+attempt closes. This is the only selection of a lower task made
+by that phrase. The decomposition below specifies when to apply
+this selection.
+
+Label each selected task by the sequence of strides used to reach
+it together with the actual child index in each attempt. The top
+has empty label. There are at most q³ labels. Indeed the number of
+ordered sequences of factors ≥2 with product at most q is at most
+q² including the empty sequence. For q≥2 use induction with
+1+Σ_(m=2)^q floor(q/m)² ≤ 1+3q²/4, bounding the sum of reciprocal
+squares from m=3 by the telescoping sum of 1/(m(m−1)). The child
+indices have at most q choices per sequence.
 
 For a fixed label, earlier selected task words are present as whole
 substrings of the earlier data for later selected tasks. At the first
@@ -162,77 +189,108 @@ rest of that common label make the earlier word available through
 the later task's frozen prefix. Here it matters that all selected
 calls are fresh and inherit their earlier data.
 
-Decompose each selected fragment by its outer binary concatenations.
-First take the maximal complete subtrees plus up to two clipped
-terminal pieces at the endpoints. This gives at most 8n+12 pieces
-by the height bound. Within a label, visit the tasks in the order
-above and their pieces from left to right. At the first visit to a
-complete rule expand it if binary, otherwise retain its terminal or
-letter. Treat each later complete visit as a copy of that entire
-rule in the permitted earlier data or earlier in this task. There
-are at most G binary expansions per label. In particular, if T_i is
-the number of selected tasks at depth i, then their total number of
-pieces is at most
+### Covering an overloaded band
 
-    (8n+12) T_i + G q³.
+First note that any one fragment of a rule has a decomposition
+into O(G) pieces of the following kinds.
 
-Indeed the number of ordered sequences of factors ≥2 with product
-at most q, including the empty sequence, is at most q². For q≥2
-use induction with 1+Σ_(m=2)^q floor(q/m)² ≤ 1+3q²/4, bounding
-the sum of reciprocal squares from m=3 by the telescoping sum
-of 1/(m(m−1)). The lane choices for a sequence number at most q.
+1. A copy before the piece in the same fragment.
+2. A letter, or a full or clipped interleaving.
 
-### Charging a failed phrase
+Descend through the outer binary concatenations to cover the
+fragment by complete subtrees and at most two clipped terminals.
+The two endpoint paths have length at most G. Process the resulting
+list from left to right, expanding each complete binary rule only
+on its first visit. A subsequent visit has the earlier copy, and
+there were at most G expansions.
 
-Count all started phrases P_i in the selected tasks at depth i.
-Charge the last phrase of each task directly. A nonfinal phrase
-whose letters together with the next letter cross a piece boundary
-is charged to that boundary, at most once. If this whole extension
-lies in a copy piece, its source ends before the phrase starts, so
-the earlier-extension property excludes failure. It cannot fit in
-a single letter either.
+Use this decomposition directly on the top task. For the other
+selected tasks we need to use it only a bounded number of times
+per label. Write [a,b) for the chosen band. Its length is at most
+k, and both endpoints have at least k−1 letters of margin inside
+the task on their respective sides. Since at least four starts fit,
+k≥4. Enlarge [a,b) by h=k/2 at each end. In the original grammar
+descend binary concatenations until this enlarged window lies
+inside an interleaved terminal, or crosses a binary seam.
 
-The only remaining case is a phrase closing inside a genuine
-interleaving, possibly a clipped terminal. Let its true stride be m.
-The fresh attempt at this m in the failed scale must have exhausted
-the budget of at least one of its children. The stride is allowed
-since the selected ancestors also used true strides. Select the m
-child tasks of this single attempt, including any empty ones. Their
-contents are contiguous fragments of true lanes, in a possibly
-rotated order because the attempt need not start with the piece.
-At least one child started H m phrases. This completes the inductive
-definition of the selected tasks. Since selections for distinct
-phrases are disjoint, we have
+In the first case the band itself is a single interleaved piece.
+In the second case group the task by its label, k, the binary rule
+and the two bins of the band endpoints relative to the seam inside
+that rule. Take bins of width h. There are constantly many bins
+since the enlarged window has length at most 2k and contains the
+seam. If any earlier task belongs to the group, the entire current
+band lies in the earlier **enlarged** window in the common rule,
+since each endpoint moves by less than h. Thus the whole band
+is one copy available in the earlier data.
 
-    P_i ≤ 16(n+1) T_i + G q³ + T_(i+1)/2,
-    P_i ≥ H T_i                           for i≥1.
+Only the first task in a group still needs the O(G) decomposition.
+There are O((n+1)G q³) groups. This counts arbitrary fragment offsets
+without charging the height of the grammar once per task.
 
-At the last depth there are no selected children. For i≥1 the term
-16(n+1) T_i is at most P_i/8. Moving it to the left and using the
-second inequality at the next depth bounds P_i by 2G q³ plus
-P_(i+1)/H. With T_0=1 we get P_0=O(G q³+n+1). The same proof
-applies if a parser runs out of budget before the horizon. Thus
-some B polynomial in n,g,q suffices simultaneously for all histories.
+### Charging the failures
+
+At depth i≥1 let T_i be the number of selected tasks and P_i the
+number of starts in their chosen bands. Count all starts P_0 at
+the top. At most one counted phrase per band can have its extension
+by the next letter reach past the band, including a final unfinished
+phrase. Otherwise if its extension crosses a piece boundary charge
+that boundary, at most once per boundary. An extension wholly within
+a copy piece is impossible by the earlier-extension property, since
+its source ends before the phrase starts. It also cannot fit within
+one letter. In a true interleaved piece apply the selection above.
+
+By the group count, for some A=O((n+1)G² q³) the result is
+
+    4 T_i ≤ P_i ≤ 2 T_i + A + T_(i+1)       for i≥1,
+            P_0 ≤ O(G) + T_1.
+
+There are no selections below the last allowed depth. Starting
+there and using 2 T_i ≤ A + T_(i+1) gives T_i≤A at each depth.
+Consequently O((n+1)G² q³) top phrases suffice. This proof includes
+prefixes stopped on exhaustion. Thus some B polynomial in n,g,q
+suffices simultaneously for all histories.
 
 ## Counting all attempts
 
-Now allow the guessed product B throughout. Fix a stride sequence
-m_1,...,m_j of product t≤B. There are at most B top phrases. Per
-parent phrase and specified stride m, O(n+1) scale attempts of
-either kind each initiate m child parsers. Each starts at most H m
-phrases, also bounding the reuse-only calls. Consequently the total
-number of parser calls and phrase starts along this sequence is
+Now allow the guessed product B throughout. We first bound how many
+times a child parser can try extensions at a given scale s, from a
+phrase length 2^s towards 2^(s+1). If the task length is at most
+2^u, with s≤u, there are O(1+u−s) phrases reaching this scale.
 
-    B (O((n+1) H))^j t².
+Indeed consider the check just before starting the **last** phrase.
+If there were no phrases there is nothing to show. The previous
+starts then have at most three in each band. Among previous phrases
+of length at least 2^s, at most one start can be within distance
+less than 2^s of the left endpoint by disjointness. None are that
+near the right endpoint, because they end before the last phrase
+starts. All other such starts lie in O(1+u−s) bands. Add one for the
+last phrase itself. This also covers a task stopped on refusal or
+mid-phrase. A reuse-only call has just one phrase. At the top, which
+has no band limit, simply multiply the bound by B.
 
-The bound includes unprocessed siblings. There are at most B² stride
-sequences by the same ordered-product estimate. All attempts, anchors
-and deposits therefore fit within poly(n,B) (n+1)^O(D). Each private
-copy of a dictionary has only the anchors of earlier deposits, and
-only newly added packages are passed up the tree. Each package can
-occur once in the new additions of each ancestor and once in its
-working data. Even copying the earlier dictionaries in full on every
-call has polynomial cost in the displayed bound.
+Fix a stride sequence m_1,...,m_j of product t≤B. A phrase tries
+at most two attempts per scale and specified stride m, each
+initiating m child parsers. At scale s the extension has length at
+most 2^s, so this is also a bound on each child's task length.
+The scales along successive attempts are nonincreasing. Including
+unprocessed siblings, the number of calls along this sequence is
+therefore at most
+
+    B C^j t Σ_(K=s_0≥s_1≥...≥s_j≥0) ∏_(i=1)^j (1+s_(i−1)−s_i)
+        = B C^j t binomial(K+2j, 2j)
+
+for a constant C. Each factor in the product counts ways to split
+the corresponding nonnegative difference in two parts. Including
+the remaining s_j gives 2j+1 nonnegative parts summing to K.
+
+There are at most B² stride sequences, and C^j is polynomial in B.
+Thus if J bounds the permitted depth, all starts, calls, attempts,
+anchors and deposits fit within poly(n,B) binomial(K+2J, 2J)^O(1).
+Each private copy of a dictionary has only the anchors of earlier
+deposits, and only newly added packages are passed up the tree.
+Each package can occur once in the new additions of each ancestor
+and once in its working data. Even copying the earlier dictionaries
+in full on every call has polynomial cost in the displayed bound.
 
 Apply the [ordinary median charges](local-history.md) to each direct
 search. Its number of charges is polynomial in the number of available
@@ -253,7 +311,8 @@ calls, each at most m calls with remaining bound divided by its
 stride m. The resulting tree has at most B² leaves by induction
 since m≥2. Balanced joins and slices outside the terminals need
 polynomial work in the bit lengths. The grammar size, including
-temporary operands, is therefore bounded by poly(n,B) (n+1)^O(D).
+temporary operands, is therefore at most
+poly(n,B) binomial(K+2J, 2J)^O(1).
 
 Finally apply the [uniform operation bound](carry-return-nested.md#a-uniform-operation-bound-by-path-product)
 for short searches and sums with a bounded number of operands.
@@ -262,27 +321,19 @@ and the bit lengths, independently of the nesting depth. Substituting
 the sufficient B above, including the smaller restarted guesses,
 proves (1).
 
-## Combining with sampling
-
-One may first apply the [common sampling transformation](carry-return-nested.md#reducing-depth-by-a-common-sampling-stride)
-in the proof. With a cutoff h≥1 it gives depth at most
-1+log q/log(h+1), size polynomial in g and M, and path products at
-most M q, where log M≤h log q. Thus a sufficient condition is
-
-    log(2+g) + (1+h+log(n+1)/log(h+1)) log(2+q) = o(n).
-
-For example take h of order √log(n+1). This works for g=exp(o(n))
-and log q=o(n log log n / log n), regardless of the initial depth.
-The transformation need not be known or applied by the learner.
+With B polynomial in n,g,q, we can take J=O(log(2+ngq)). Under
+the two growth assumptions J=o(n). For positive J the logarithm of
+the binomial factor is O(J log(2+n/J))=o(n). This proves the claimed
+subexponential criterion.
 
 ## Checks
 
     python3 -m unittest test_carry_return_pooled
-    python3 -c 'from carry_return_pooled import Pooled; print(Pooled(depth=2).packed(11))'
+    python3 -c 'from carry_return_pooled import Pooled; print(Pooled().packed(11))'
 
 The [tests](test_carry_return_pooled.py) exercise both circuits,
 check dictionary pieces against literal earlier substrings and lanes,
 merge private packages in reverse order, and force copies across
-multiple insertion cuts. The small-width checks verify exact answers.
-The large phrase allowance can still produce nearly literal simulation
-on such inputs.
+multiple insertion cuts. They also test the band limit, automatic
+depth choice and budget restarts. These small-width checks verify
+exact answers. Near-literal simulation can still occur on such inputs.
