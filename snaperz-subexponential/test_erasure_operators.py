@@ -6,7 +6,7 @@ import unittest
 
 from erasure_polynomials import levels
 from queue_cycles import drive
-from snaperz import states
+from snaperz import states, sweep
 from test_erasure_traffic import run
 
 
@@ -16,6 +16,20 @@ def erasers(h):
             y, w = run(x, (0,)*h)
             if not y:
                 yield x, w
+
+
+def power(terms, j, limit):
+    """Apply B^j on finite words, retaining coefficients through limit."""
+    for _ in range(j):
+        updated = Counter()
+        for (m, word), c in terms.items():
+            if c:
+                updated[m, (0,)+word] += c
+                if m < limit:
+                    updated[m+1, (1,)+word] += c
+                    updated[m+1, (0,)+drive((1,), word)] -= c
+        terms = updated
+    return terms
 
 
 class ErasureOperatorsTest(unittest.TestCase):
@@ -45,3 +59,29 @@ class ErasureOperatorsTest(unittest.TestCase):
                 bound.append(d[n]+sum(d[k]*bound[n-k] for k in range(1, n+1)))
             for n, b in enumerate(bound):
                 self.assertLessEqual(sum(abs(q[n]) for q in layer.values()), b)
+
+    def test_suffix_of_ones(self):
+        for j in range(1, 10):
+            tail = (1,)*j
+            terms = power({(0, tail): 1}, j, j)
+            self.assertEqual(Counter({(n, w): c for (n, w), c in terms.items()
+                                      if w[-j:] == tail}),
+                             Counter((len(x), w+tail) for x, w in erasers(j)))
+
+    def test_covered_conjugation(self):
+        limit = 5
+        for j in range(1, 6):
+            pairs = []
+            for n in range(limit+1):
+                for x in states(n):
+                    seen = set()
+                    y = x
+                    for _ in range(j):
+                        y = sweep(y)
+                        seen.update(i for i, a in enumerate(y) if a)
+                    if len(seen) == n:
+                        pairs.append((x, y))
+            for tail in product(range(2), repeat=3):
+                source = Counter((len(y), drive(y, tail)) for _, y in pairs)
+                target = Counter((len(x), drive(x, (0,)*j+tail)) for x, _ in pairs)
+                self.assertEqual(power(source, j, limit), target)

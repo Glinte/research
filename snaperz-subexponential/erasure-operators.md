@@ -129,6 +129,114 @@ activation converges up to \(b_h\), by the
 [positive quotient argument](erasure-law.md#why-the-first-failure-must-occur-at-a-zero-record).
 This proves (1).
 
+## Separating two thresholds
+
+The same operator distinguishes activation growth from unrestricted
+erodible growth. For real \(z\ge0\), let \(E(z)=\lim_j D_j(z)\)
+and use the operator norm on absolutely summable signed sums of
+streams. Then
+
+\[
+\begin{aligned}
+   \sup_j\|B^j\|<\infty
+       &\quad\Longleftrightarrow\quad E(z)<\infty,\\
+   \lim_{j\to\infty}\|B^j\|^{1/j}=1
+       &\quad\Longleftrightarrow\quad z\le1/\beta.             \tag{4}
+\end{aligned}
+\]
+
+Thus a gap between the two exponential growth rates would produce
+an open interval of z with unbounded powers growing subexponentially.
+These equivalences do not exclude that possibility.
+
+### Reading complete erasures with a suffix of ones
+
+Apply \(B^j\) to \(1^j\) and retain only outputs ending in \(1^j\).
+The result is exactly \(T_j\) on this input. All operations here
+read just finite prefixes, with each application of B increasing
+the length by one.
+
+Indeed consider any term of \(U_s\) in (3). Its source
+\(y\Vert1\) has width \(m\le s\). Before processing the suffix
+of ones, its output has \(m-|r|\) ones and the residual r is
+nonempty. During the suffix, each prepended singleton adds one
+to the head on sweeping, leaving zero in the next cell.
+The head is never deleted. Thus the suffix emits at most
+\(|r|-1\) ones. Each remaining B adds at most one by conservation,
+giving at most \(m-1+j-s<j\) ones in total. This proves the
+claim. By mass conservation the selected and remaining outputs
+then give
+
+\[
+                        \|B^j\|\ge 2D_j(z)-1.                  \tag{5}
+\]
+
+For \(z>1/\beta\), summing
+[the escape estimate (4)](erasure-traffic.md#a-negative-deletion-polynomial-forces-escape)
+over \(0\le m\le j\) shows that \(D_j(z)\) grows at least
+exponentially in j. At every z the bound also implies the
+necessity of finite E for bounded powers.
+
+### Two conjugation identities
+
+Let \(Q_x\) process a bit stream through the driven queue starting
+in row x. Thus \(Q_{x\Vert y}=Q_y Q_x\).
+For a set of rows use a script letter for the sum of their
+operators weighted by \(z^{|x|}\). Write \(\mathcal C,\mathcal E\)
+for all Catalan and all erodible rows, including empty. Formally
+
+\[
+             B\mathcal C=\mathcal C L_0,\qquad
+             B\mathcal E=\mathcal E L_0.                       \tag{6}
+\]
+
+For either family in the left side, \(L_0 Q_{x\Vert1}\) cancels
+against \(L_0 P Q_x\) with the singleton's weight z.
+The remaining zero terms and all one terms give precisely the
+right side by taking the inverse sweep, since both families are
+closed under the sweep and appending or removing a final one.
+
+Let \(\mathcal F_j^+\) sum over rows covered by forward outputs
+1 through j and \(\mathcal F_j^-\) over rows covered by inverse
+times zero through \(j-1\). Let \(\mathcal S_j^\pm\) use the
+corresponding rows with the terminal site missed, including empty.
+The [rightmost miss split](erasure-law.md#a-positive-quotient-for-every-record)
+gives \(\mathcal C=\mathcal F_j^\pm\mathcal S_j^\pm\).
+Furthermore \(\mathcal S_j^+ L_0^j=L_0^j\mathcal S_j^-\), since
+feeding j zeros produces no deletions and the j ordinary sweeps
+give the bijection between the silent sets. Substitute into
+\(B^j\mathcal C=\mathcal C L_0^j\) and cancel the silent factor,
+whose constant term is the identity. This gives
+
+\[
+             B^j=\mathcal F_j^+ L_0^j(\mathcal F_j^-)^{-1}.
+\]
+
+By the [sorted block factorization](peak-gap-moments.md#a-sorted-factorization-of-every-erodible-row)
+\(\mathcal F_j^-\) is a product of geometric series in the operators
+of blocks of each height less than j. The inverse takes the
+factors in reverse order, replacing each series by the identity
+minus its block operator. Hence coefficientwise its norm is
+dominated by the original scalar series, using the identity plus
+the block operator at each height. The same proof works with
+unbounded heights for \(\mathcal E\), since only finitely many
+heights occur at any fixed width. Therefore
+
+\[
+                  B^j\preceq V_{j-1}^2,\qquad
+                  B^j\preceq E^2.                             \tag{7}
+\]
+
+The second bound uses (6). It proves bounded powers when E
+converges. For \(0\le z<1/\beta\) the first gives subexponential
+growth by [interpolation](erasure-traffic.md#likelihoods-from-the-empty-row).
+At \(z=1/\beta\) evaluate (7) at any \(0<r<z\) and multiply the
+bound by \((z/r)^j\), using degree at most j. Let r increase to z
+after taking j-th roots. The norm is always at least one, proving
+(4).
+
 Run `python3 -m unittest test_erasure_operators` for direct
 checks of (2) through eight ticks with every four-bit tail
-and of (3) on prefix probabilities through ten ticks.
+and of (3) on prefix probabilities through ten ticks. The tests
+also check the suffix of ones through nine ticks and the covered
+conjugation through width and horizon five.
