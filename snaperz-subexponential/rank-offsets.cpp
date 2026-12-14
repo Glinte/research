@@ -28,7 +28,8 @@ struct Marks {
     // All marked starts for name a form one linked list headed by head[a].
     List name, head, next, size, parent;
 
-    Marks(const Windows& w, const Windows& core, int m) : name(w.id.size(),-1), head(w.count,-1),
+    Marks(const Windows& w, const Windows& core, int m, const List& drops = {})
+            : name(w.id.size(),-1), head(w.count,-1),
             next(w.id.size(),-1), size(w.count), parent(w.count,-2) {
         const int pad = int(core.id.size()-w.id.size())/2;
         List last(core.count,-1);
@@ -42,6 +43,7 @@ struct Marks {
             last[a] = i;
         }
         for (int i = 0; i < int(name.size()); ++i) {
+            if (!drops.empty() && drops[i+7*(m/4)+1] == drops[i+m/4]) name[i] = -1;
             const int a = name[i];
             if (a < 0) continue;
             next[i] = head[a];
@@ -92,10 +94,20 @@ void scan(const Marks& left, const Marks& right, int m, int j, bool swap, Result
     }
 }
 
-void offsets(const std::string& x, const std::string& y, int j, bool padded, Result& best) {
+enum Mode { plain, margins, visible };
+
+void offsets(const std::string& x, const std::string& y, int j, Mode mode, Result& best) {
     if (x.size() != y.size() || x.size() >= std::numeric_limits<int>::max()/2)
         throw std::invalid_argument("invalid word lengths");
     int n = int(x.size());
+    bool padded = mode != plain;
+    List drops;
+    if (mode == visible) {
+        drops.push_back(0);
+        for (int t = 0; t < n; ++t)
+            drops.push_back(drops.back() + (t && t+1 < n && y[t-1] == '1'
+                                            && y[t] == '0' && y[t+1] == '0'));
+    }
     Windows a, b;
     for (int i = 0; i < n; ++i) {
         a.id.push_back(x[i]-'0');
@@ -109,24 +121,27 @@ void offsets(const std::string& x, const std::string& y, int j, bool padded, Res
         a.extend(len/2);
         b.extend(len/2);
         if (2*(m/32)+1 <= best.peak) continue;
-        Marks p(a,padded ? ac : a,m), q(b,padded ? bc : b,m);
+        Marks p(a,padded ? ac : a,m), q(b,padded ? bc : b,m,drops);
         scan(p,q,m,j,false,best);
         scan(q,p,m,j,true,best);
     }
 }
 
 // Independent literal enumeration for small words.
-int literal(const std::string& x, const std::string& y, bool padded) {
+int literal(const std::string& x, const std::string& y, Mode mode) {
     int n = int(x.size()), best = 1;
     for (int m = 32; m <= n; m *= 2) {
         auto groups = [&](const std::string& z) {
             std::map<std::string,List> all;
             for (int i = 0; i+m <= n; ++i) all[z.substr(i,m)].push_back(i);
             std::map<std::string,List> groups;
-            int pad = padded ? m/2 : 0;
+            int pad = mode == plain ? 0 : m/2;
             for (auto& [word,v] : all) {
                 for (int i : v) {
                     if (i < pad || i+m+pad > n) continue;
+                    if (mode == visible && &z == &y &&
+                            z.find("100",i-pad+m/4-1) > std::size_t(i-pad+7*(m/4)-1))
+                        continue;
                     bool ok = true;
                     for (int h : v)
                         if (i != h && std::abs(i-h) <= m/8) ok = false;
@@ -157,10 +172,10 @@ void self_check() {
                 a += t%p ? '0' : '1';
                 b += (t+3)%q ? '0' : '1';
             }
-            for (bool padded : {false,true}) {
+            for (Mode mode : {plain,margins,visible}) {
                 Result r;
-                offsets(a,b,1,padded,r);
-                if (r.peak != literal(a,b,padded)) throw std::logic_error("pulse trains");
+                offsets(a,b,1,mode,r);
+                if (r.peak != literal(a,b,mode)) throw std::logic_error("pulse trains");
             }
         }
     }
@@ -168,11 +183,16 @@ void self_check() {
 } // namespace
 
 int main(int argc, char** argv) {
-    bool check = false, padded = true;
+    bool check = false;
+    Mode mode = margins;
     std::cout << "width period H site m x y offsets\n";
     for (int i = 1; i < argc; ++i) {
         if (std::string(argv[i]) == "--plain") {
-            padded = false;
+            mode = plain;
+            continue;
+        }
+        if (std::string(argv[i]) == "--drops") {
+            mode = visible;
             continue;
         }
         if (std::string(argv[i]) == "--check") {
@@ -189,8 +209,8 @@ int main(int argc, char** argv) {
                 y[t] = char('0'+((ticks[t].mask >> j)&1));
             if (j > 1) {
                 int old = best.peak;
-                offsets(x,y,j-1,padded,best);
-                if (check && best.peak != std::max(old,literal(x,y,padded)))
+                offsets(x,y,j-1,mode,best);
+                if (check && best.peak != std::max(old,literal(x,y,mode)))
                     throw std::logic_error("incorrect offset count");
             }
             x.swap(y);
