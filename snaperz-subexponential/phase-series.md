@@ -344,3 +344,29 @@ and 42450 probe words, including zeros. In particular these
 small tests give no empirical advantage over literal traversal.
 The theorem controls discovery in terms of **true** matrix
 statistics. It does not bound those statistics subexponentially.
+
+### Rank bounds from a literal lap
+
+The [measurement](phase_measure.cpp) counts distinct earliest
+endings within a mass block. Choose one row per such ending and
+divide each by its least power of z. The chosen columns now
+give an identity matrix at zero, proving independence. Apply the
+same test to the transpose. The upper bound is the smaller number
+of nonzero rows and columns. Maximize the bounds separately over
+all cuts and masses.
+
+    g++ -O3 -march=native -std=c++17 phase_measure.cpp -o /tmp/snaperz-phase
+    /tmp/snaperz-phase 69 2000000 --rank
+
+| n | period | lower bound for r | upper bound | lower bound at (cut, mass) |
+|---:|---:|---:|---:|:---|
+| 12 | 34 | 8 | 9 | (5,6) |
+| 13 | 129 | 14 | 16 | (7,8) |
+| 16 | 466 | 20 | 24 | (9,10) |
+| 31 | 115318 | 5146 | 6674 | (20,21) |
+| 35 | 201661 | 13679 | 17692 | (21,23) |
+| 50 | 439822 | 38785 | 50675 | (24,28) |
+| 69 | 1125011 | 97192 | 126547 | (30,36) |
+
+Even allowing unrestricted cancellation, these splits already
+force many independent rows. The figures are finite tests.

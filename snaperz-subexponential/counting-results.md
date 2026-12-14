@@ -127,7 +127,9 @@ at most r+1, including minors of every time prefix. Learning
 the whole function and computing both counts costs **poly(n,r,s)**
 bit work. In particular r = o(n/log n) alone would suffice.
 The [implementation](phase_series.py) still learns every visit
-on small inputs. Neither growth estimate is established.
+on small inputs. At [width 69](phase-series.md#rank-bounds-from-a-literal-lap)
+the rank is between 97192 and 126547. Neither growth estimate
+is established.
 
 The [union](carry-return-union.md) and [parity](carry-return-xor.md)
 learners instead combine paths that agree on their predicted

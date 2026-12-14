@@ -49,6 +49,24 @@ class MeasureTests(unittest.TestCase):
         self.assertNotEqual(capped.returncode, 0)
         self.assertIn("cap reached", capped.stderr)
 
+    def test_leading_rank(self):
+        for n in range(2, 14):
+            data = retimed(n, (0,) * (n - 1))
+            lower = upper = 1
+            for i in range(1, n):
+                by_mass = {}
+                for x in sorted(data, key=data.get):
+                    u, v = x[:i], x[i:]
+                    rows, cols = by_mass.setdefault(sum(u), ({}, {}))
+                    rows.setdefault(u, v)
+                    cols.setdefault(v, u)
+                for rows, cols in by_mass.values():
+                    lower = max(lower, len(set(rows.values())), len(set(cols.values())))
+                    upper = max(upper, min(len(rows), len(cols)))
+            out = subprocess.check_output([self.binary, str(n), str(len(data)), "--rank"],
+                                          text=True)
+            self.assertEqual(list(map(int, out.split()[::2][:4])), [n, len(data), lower, upper])
+
 
 if __name__ == "__main__":
     unittest.main()

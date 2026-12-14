@@ -191,6 +191,46 @@ struct Analysis {
         }
     }
 
+    // Independent leading coordinates on either side give a lower bound
+    // for the largest monomial rank in a single mass block.
+    void rank_bounds() const {
+        int lower = 1, upper = 1, cut = 0, mass = 0;
+        for (int i = 1; i < n; ++i) {
+            Word left(p), right(p);
+            List rows(n+1), cols(n+1), first_col(n+1), first_row(n+1);
+            for (int t = 0; t < p; ++t) {
+                int a = prefix[i][t], b = suffix[i][t], m = data.mass[i][t];
+                if (!(left[a] & 1)) {
+                    left[a] |= 1;
+                    ++rows[m];
+                    if (!(right[b] & 2)) {
+                        right[b] |= 2;
+                        ++first_col[m];
+                    }
+                }
+                if (!(right[b] & 1)) {
+                    right[b] |= 1;
+                    ++cols[m];
+                    if (!(left[a] & 2)) {
+                        left[a] |= 2;
+                        ++first_row[m];
+                    }
+                }
+            }
+            for (int m = i; m <= n; ++m) {
+                int d = std::max(first_col[m], first_row[m]);
+                if (d > lower) {
+                    lower = d;
+                    cut = i;
+                    mass = m;
+                }
+                upper = std::max(upper, std::min(rows[m], cols[m]));
+            }
+        }
+        std::cout << n << " period " << p << " lower " << lower << " upper " << upper
+                  << " cut " << cut << " mass " << mass << "\n";
+    }
+
     int phase(int t, int d) const { return t >= p-d ? t-(p-d) : t+d; }
     Key key(int i, int j, int d) const { return pair_key(i*(n+1)+j, d); }
 
@@ -263,10 +303,15 @@ int number(std::string_view s, int maximum) {
 }
 
 int main(int argc, char** argv) try {
-    if (argc < 3 || argc > 4 || (argc == 4 && std::string_view(argv[3]) != "--orders"))
-        throw std::invalid_argument("usage: phase_measure width lap_cap [--orders]");
+    bool rank = argc == 4 && std::string_view(argv[3]) == "--rank";
+    if (argc < 3 || argc > 4 || (argc == 4 && !rank && std::string_view(argv[3]) != "--orders"))
+        throw std::invalid_argument("usage: phase_measure width lap_cap [--orders|--rank]");
     Lap data(number(argv[1], 255), number(argv[2], std::numeric_limits<int>::max()-1));
     Analysis a(data);
+    if (rank) {
+        a.rank_bounds();
+        return 0;
+    }
     a.build(argc == 4);
     int left = 1, right = 1;
     for (int i = 1; i < a.n; ++i) {
