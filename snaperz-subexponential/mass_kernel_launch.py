@@ -155,3 +155,34 @@ def free_probability(denominator, b=Fraction(1, 2)):
     t = b*(1-b)
     return sum(t**j*sum(c/b**k for k, c in term.items())
                for j, term in enumerate(denominator))
+
+
+def records(info):
+    """Weak record highs among strictly positive first contact times."""
+    high = 1
+    for i, t in enumerate(info.first, 1):
+        if t >= high:
+            yield i, t
+            high = t
+
+
+def wait_path(x, atlas):
+    """Read the unique sequence of appends generating x in the launch walk.
+
+    atlas is the list of tables through len(x). For each draw yield the
+    appended block, horizon, horizon degree, and following geometric draw.
+    A final None stands for all draws that terminate the walk.
+    """
+    path = [(0, 0), *records(atlas[len(x)-1][x]), (len(x), None)]
+    for (i, start), (j, wait) in zip(path, path[1:]):
+        v = tuple(a-x[i] for a in x[i:j])
+        h = max(0, start-1)
+        row = v
+        top = row[-1]
+        for _ in range(h):
+            row = step(row)
+            top = max(top, row[-1])
+        degree = len(v)-1-top
+        prefix = atlas[j-1][x[:j]]
+        draw = None if wait is None else x[j]-prefix.before-1
+        yield v, h, degree, draw

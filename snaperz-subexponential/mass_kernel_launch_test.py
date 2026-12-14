@@ -5,7 +5,7 @@ from unittest import TestCase
 
 from mass_kernel_launch import (
     census, covers, exceptions, free_probability, join, launches, nodes, orbit,
-    reciprocal, slack, split, tables,
+    reciprocal, records, slack, split, tables, wait_path,
 )
 from peak_gap_stopped import settle
 from rank_cover import step
@@ -160,3 +160,30 @@ class LaunchTest(TestCase):
                 self.assertEqual(fresh, cuts)
                 all_launch.append(cuts)
                 forced_launch.append(forced)
+
+    def test_wait_path_weights(self):
+        atlas = list(tables(10))
+        for n, table in enumerate(atlas, 1):
+            for x, info in table.items():
+                sequence = list(records(info))
+                self.assertEqual(sequence, [(i, h) for i, d, h in nodes(x, info)
+                                            if d == i-x[i]
+                                            and all(t <= h for t in info.first[:i-1])])
+                charge = prefix = 0
+                path = list(wait_path(x, atlas))
+                self.assertEqual(len(path), len(sequence)+1)
+                for j, (v, h, degree, draw) in enumerate(path):
+                    self.assertLessEqual(atlas[len(v)-1][v].end, h)
+                    prefix += len(v)
+                    lower = atlas[prefix-1][x[:prefix]]
+                    available = prefix-1-lower.before
+                    charge += 2*len(v)-degree
+                    self.assertEqual(charge, 2*prefix-available)
+                    if draw is not None:
+                        self.assertGreater(draw, 0)
+                        self.assertEqual(prefix, sequence[j][0])
+                        self.assertEqual(available-draw, prefix-x[prefix])
+                        charge += draw
+                    else:
+                        charge += available-(prefix-1-lower.top)
+                self.assertEqual(charge, 2*n-(n-1-info.top))

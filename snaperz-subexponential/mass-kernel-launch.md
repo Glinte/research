@@ -23,6 +23,12 @@ number of launches with both large slack and long wait in the
 recursive decomposition. Both thresholds can be arbitrary fixed
 integers. The proof uses a random walk on launch slack.
 
+There is also an exact [critical random walk](#a-critical-block-from-successive-launches)
+for the width distribution. The width and the number of record
+highs of first contact times have the same finite positive moments
+of order at least one. An exponential tail for those records would
+save a stretched exponential factor in the count of basin rows.
+
 ## Rightmost last cut
 
 Use ordinary particle positions x with ranks starting at one and
@@ -444,6 +450,157 @@ that very tick. Its slack adds the term r-2-m. Conversely these
 two conditions ensure every necessary contact and the new
 maximum. This proves the identity.
 
+## A critical block from successive launches
+
+Take the geometric gaps above with b=1/2. For h>=0 let N_h be
+the first cut still free through time h. Let N be their increasing
+limit, the first permanently free cut. For a finite basin row y
+of width n put
+
+    D_h(y) = n-1-max_(0<=j<=h) b(A^j y),
+    K(y)   = n-1-M(y).
+
+Here b(y) again denotes the terminal position. The row up to
+cut N_h has law
+
+    pi_h(y) = 4^(-n) 2^D_h(y)    if F(y)<=h,
+              0                  otherwise.
+
+Indeed the first n-1 gaps must specify y and the next gap
+must keep that cut free by exceeding the terminal advance by
+at least two. The same calculation gives the limiting law
+pi(y)=4^(-n) 2^D(y). This is a probability law by (3), so N
+is finite almost surely. By (9) and (10)
+
+    E N_h = 1/p_h,       E N = 4 P(2),
+
+including the possibility of infinite mean.
+
+At every finite h the mean of D_h under pi_h is two. The
+sum of the first N_h gaps has mean E N_h, by independence
+of the next gap from the decision to continue. Conditional on y,
+that sum is n+1-D_h(y) plus a fresh geometric excess of mean
+one, proving the claim.
+
+### The exact walk
+
+The following process samples pi. Take an initial row y of law
+pi_0. At each step draw an independent positive integer L with
+Pr(L=l)=2^(-l), and set d=K(y)-L.
+
+* If d<D(y), stop and output y.
+* Otherwise (y,n-d) is a launch. Let h be its wait. Draw v
+  independently from pi_(h-1), append it translated by n-d,
+  and continue from this larger row.
+
+Indeed the probability of reaching y is exactly 4^(-n) 2^K(y).
+For F=0 this is the initial law. Every other y has one parent
+by (1). From a parent x and launch of slack d the geometric draw
+costs a probability factor 2^(d-K(x)). The appended block has
+weight 4^(-r) 2^D_(h-1)(v), and K(y)=d+D_(h-1)(v) even at
+short waits. Multiplication proves the assertion. Stopping at
+y then costs a factor 2^(D(y)-K(y)), giving exactly pi.
+These probabilities sum to one, proving termination.
+
+In particular the next candidate slack, before testing whether
+to stop, is d+D_(h-1)(v)-L with conditional mean d. This gives
+an exact finite-wait version of the walk used in (5), with an
+additional stopping test at the actual degree of the new row.
+
+### Record counts and width moments
+
+Write T for the number of successful launches. In the output
+row count cut i when its first contact time is positive and
+at least all earlier cuts' first times. T counts **exactly**
+these weak record highs. Indeed they are the successive splits
+when proceeding only into the left part in (1), read backwards.
+For each fixed launch its probability of being used is
+4^(-c) 2^d by the reach and draw factors above. Consequently
+
+    E T = sum_(h>=1) L_h(1/4,2),
+    E N / 4 = product_(h>=1) (1+L_h(1/4,2)).                 (11)
+
+The second identity follows from (8). Each L_h here is at most
+one, since E_h and V_h in the simultaneous meeting formula
+each sum half the pi_(h-1) weight on some event. Thus
+
+    log(E N / 4) <= E T <= log(E N / 4) / log 2.
+
+**Theorem.** For every real p>=1, E T^p is finite exactly when
+E N^p is finite. More quantitatively, if for some s>=1
+
+    (E T^p)^(1/p) = O(p^s)
+
+as p tends to infinity, then
+
+    (E N^p)^(1/p) = O(p^(s+1)),
+    S_n <= 4^n exp(-Omega(n^(1/(s+1)))).
+
+The case s=1 includes an exponential tail for T. No such tail
+bound for T is established here.
+
+**Proof.** Always T<N. For the other direction the first moment
+is handled by (11), so suppose p>1 and E T^p is finite.
+Write X_0 for the initial width and X_j for the width added on
+successful launch j. Then N is the sum of these T+1 terms.
+Immediately before each draw it is known that the draw will
+occur, and its conditional law is one of the N_h laws.
+These are stochastically dominated by N, by using the same
+initial gaps for all horizons.
+
+Let eta_H be the expected number of launches with wait greater
+than H. It tends to zero since E T is finite. The other draws,
+including X_0, are dominated by N_H, which has an exponential
+tail for every fixed H.
+
+Put Z=min(N,R) with a finite cap R. Telescope the pth powers of
+the capped partial sums. If a is the previous capped sum and
+u=min(X_j,R), the increase is bounded by
+
+    (a+u)^p - a^p <= C_p (u^p + u a^(p-1)).
+
+Take expectations conditionally before each draw, using a<=Z
+after doing so. This gives
+
+    E Z^p <= C_p ( E(T+1) E N_H^p + eta_H E Z^p
+                     + E N E[(T+1) Z^(p-1)] ).
+
+Choose H with C_p eta_H < 1/2. Hölder's inequality bounds the
+last mixed expectation by ||T+1||_p (E Z^p)^((p-1)/p).
+This bounds E Z^p independently of R, proving the claim.
+
+For the quantitative assertion use integer p>=2, fix H with
+eta_H<=1/4, and use the exact binomial expansion before
+estimating each term. Write m_j=E N^j. Taking the cap to
+infinity gives
+
+    (3/4) m_p <= C^p p!
+       + sum_(j=1..p-1) binom(p,j) m_j E[(T+1) N^(p-j)].
+
+The first term uses the exponential tail of N_H. We prove
+m_p<=A^p (p!)^g for a sufficiently large A, with g=s+1.
+Suppose p is the first failing order. After division by m_p,
+the j=1 term is at most
+
+    p m_1 ||T+1||_p / m_p^(1/p) = O(1/A).
+
+For j>=2 put k=p-j. The mixed expectation is at most
+
+    ||T+1||_(k+1) m_(k+1)^(k/(k+1))
+      <= O((k+1)^s) A^k (k!)^g,
+
+by Hölder and the earlier orders, using (k+1)^k/k!<=exp(k+1).
+Thus the sum of these terms divided by m_p is at most
+
+    O(1) sum_(j=2..p-1) ((p-j+1) / binom(p,j))^s = O(1/p).
+
+For this estimate separate j=2,p-2,p-1 and use binom(p,3)
+as a lower bound at the other indices. Taking A large handles
+all small p and makes the right side strictly below 3/4 for
+any remaining first failure. This proves the moment bound.
+Apply Markov's inequality at p a small constant times n^(1/g)
+and use S_n/4^n <= Pr(N>=n) for the asserted counting bound.
+
 ## Checks
 
 The [implementation](mass_kernel_launch.py) constructs the basin
@@ -455,7 +612,8 @@ transfer bound (6) on suffixes through width ten for K through eight.
 The reciprocal tests compare (9) with finite gap enumeration through
 h=4 at three geometric parameters and check higher coefficients
 through width ten. The simultaneous meeting factorization is checked
-through width nine.
+through width nine. The tests reconstruct the successive blocks,
+record times and exact path probabilities through width ten.
 
 | n | S_n | W_n |
 |---:|---:|---:|
