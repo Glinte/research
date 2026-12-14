@@ -35,3 +35,15 @@ def period_bound(m, width):
         t += 2
         if word & root == root:
             return t
+
+
+def erasure_bound(m, width):
+    """Same bound at a proper cut, with work independent of the left padding."""
+    from pulse_lift_clock import root_erasure
+
+    if m < 1 or not m <= width <= 3*m:
+        raise ValueError("require m >= 1 and m <= width <= 3m")
+    k = (width-m+1)//2
+    if not k:
+        return 2
+    return 2*(m-k)+root_erasure(2*k).times[-1]
