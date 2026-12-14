@@ -93,7 +93,22 @@ def reach(edges, period):
             value -= bit
 
 
-def certificate(cap=5, period=180, trim=107):
+def prefix_pairs(graphs, transfers, depth):
+    """Propagate p-step endpoint pairs from an unrestricted right boundary."""
+    pairs = None
+    for _ in range(depth):
+        prior = [set() for _ in graphs]
+        for i, j, choices in transfers:
+            prior[i].update((a, b) for u, v, a, b in choices
+                            if pairs is None or (u, v) in pairs[j])
+        pairs = prior
+    assert pairs is not None
+    return (sum(map(len, pairs)),
+            sum(g[u][0][2] != g[v][0][2]
+                for g, relation in zip(graphs, pairs, strict=True) for u, v in relation))
+
+
+def certificate(cap=5, period=180, trim=107, *, open_depth=None):
     graphs = [first(cap)]
     transfers = []
     terminals = []
@@ -122,6 +137,9 @@ def certificate(cap=5, period=180, trim=107):
         assert visits <= 1 and length <= trim
         terminals.append({pair for part in closed
                           for pair in reach(internal(part, final), period)})
+
+    if open_depth is not None:
+        return prefix_pairs(graphs, transfers, open_depth)
 
     # Propagate possible endpoint pairs from terminal graphs back to the head.
     before = sum(map(len, terminals))

@@ -146,6 +146,39 @@ checks that the b fields agree on every pair in these sets.
 Thus the whole row repeats. Invertibility propagates the
 period and cap to the entire orbit.
 
+## A prefix with unrestricted sites on the right
+
+The same calculation gives a local conclusion when only a
+prefix respects the cap. Number sites from zero. At a target
+site j assume the cap holds from the head through the indicated
+site inclusive, throughout a time interval. Trim the given
+number of rows at **each** end of the interval. Within what
+remains, the pile at j agrees at every pair of times the
+specified lag apart.
+
+| Cap | Last site required | Rows trimmed per end | Lag |
+|---:|---:|---:|---:|
+| 4 | \(j+3\) | \(9(j+3)\) | 12 |
+| 5 | \(j+12\) | \(107(j+10)\) | 180 |
+
+Use the extension graphs above with no closure at the right
+end. Take \(d=3\) extensions beyond j at cap four and \(d=10\)
+at cap five. In the latter case the two remaining sites supply
+the lookahead for the exceptional graph of size 449.
+The \(j+d\) extensions from the head cost at most \(s(j+d)\)
+rows per end, exactly as in the cyclic component argument.
+
+Start with all pairs allowed in each graph at the right end.
+Apply the displayed implication backwards d times, using a fresh
+empty set at each step and retaining only pairs obtained in that
+step. This includes every possible pair at distance p at site j
+because any actual path in the trimmed interval supplied all d
+extensions. Across the graphs the calculation retains 126 pairs
+at cap four and 2,356 at cap five. In both cases the two pile
+values agree on every retained pair. This needs no assumption
+on the piles beyond the listed prefix and gives no claim of
+periodicity there.
+
 ## Reproduction
 
 The [program](rank_native_cap.py) uses bit sets to compute

@@ -14,6 +14,10 @@ class NativeCap(TestCase):
         self.assertEqual(certificate(4, 12, 9), (12, 44, [], 1948, 62, 126))
         self.assertEqual(certificate(), (41, 1257, [(449, 20628, 51)], 369809, 926, 2356))
 
+    def test_open_prefix(self):
+        self.assertEqual(certificate(4, 12, 9, open_depth=3), (126, 0))
+        self.assertEqual(certificate(open_depth=10), (2356, 0))
+
     def test_update(self):
         for a, b, c in product(range(6), repeat=3):
             self.assertEqual(inverse_center(a, b, c), inverse((a, b, c))[1])
