@@ -190,6 +190,21 @@
 - Code · [`facilitated_sweep.py`](../../facilitated_sweep.py)
 - Tests · [`test_facilitated_sweep.py`](../../test_facilitated_sweep.py)
 
+## [Unit-speed walkers and the choices at their peaks](../../gap-walks.md)
+
+- Code · [`gap_walks.py`](../../gap_walks.py)
+- Tests · [`test_gap_walks.py`](../../test_gap_walks.py)
+
+## [Random access from peak choices without numerical clocks](../../gap-peaks.md)
+
+- Code · [`gap_peaks.py`](../../gap_peaks.py)
+- Tests · [`test_gap_peaks.py`](../../test_gap_peaks.py)
+
+## [An all-width transfer on prefix increments](../../gap-transfer.md)
+
+- Code · [`gap_transfer.py`](../../gap_transfer.py), [`gap_transfer_bound.py`](../../gap_transfer_bound.py)
+- Tests · [`test_gap_transfer.py`](../../test_gap_transfer.py)
+
 ## [Subset chains and the trees traced by individual gates](../../subset-promotion.md)
 
 - Code · [`subset_promotion.py`](../../subset_promotion.py)
@@ -310,6 +325,11 @@
 - Code · [`carry_return_parity.py`](../../carry_return_parity.py), [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp), [`carry_return_patterns.py`](../../carry_return_patterns.py), [`carry_return_sparse.h`](../../carry_return_sparse.h), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_carry_return_parity.py`](../../test_carry_return_parity.py), [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py), [`test_carry_return_patterns.py`](../../test_carry_return_patterns.py)
 
+## [Recovering transfer markers from peak choices](../../carry-return-peak-marks.md)
+
+- Code · [`carry_return_peak_marks.py`](../../carry_return_peak_marks.py), [`support_pairs.py`](../../support_pairs.py)
+- Tests · [`test_carry_return_peak_marks.py`](../../test_carry_return_peak_marks.py)
+
 ## [Sharing earlier fragments across recursive stride attempts](../../carry-return-pooled.md)
 
 - Code · [`carry_return_pooled.py`](../../carry_return_pooled.py)
@@ -319,6 +339,11 @@
 
 - Code · [`carry_return_profiles.py`](../../carry_return_profiles.py)
 - Tests · [`test_carry_return_profiles.py`](../../test_carry_return_profiles.py)
+
+## [Discovering local choices of Fredkin windows](../../carry-return-relay.md)
+
+- Code · [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp), [`carry_return_relay.py`](../../carry_return_relay.py)
+- Tests · [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py), [`test_carry_return_relay.py`](../../test_carry_return_relay.py)
 
 ## [A unit-removal form of the whole weighted family](../../carry-return-removal.md)
 
@@ -339,6 +364,11 @@
 
 - Code · [`carry_return_branches.py`](../../carry_return_branches.py), [`carry_return_routes.py`](../../carry_return_routes.py)
 - Tests · [`test_carry_return_branches.py`](../../test_carry_return_branches.py), [`test_carry_return_routes.py`](../../test_carry_return_routes.py)
+
+## [Finding groups of wires that determine each other](../../carry-return-sensors.md)
+
+- Code · [`carry_return_sensor_count.py`](../../carry_return_sensor_count.py), [`carry_return_sensors.py`](../../carry_return_sensors.py)
+- Tests · [`test_carry_return_sensor_count.py`](../../test_carry_return_sensor_count.py), [`test_carry_return_sensors.py`](../../test_carry_return_sensors.py)
 
 ## [Reading a trajectory split by arbitrary local states](../../carry-return-stacks.md)
 

@@ -145,8 +145,8 @@
 
 ## [Local reconstruction of earlier phases on the height cycles](../../height-rows.md)
 
-- Code · [`carry_return_resets.py`](../../carry_return_resets.py), [`height_rows.py`](../../height_rows.py), [`mass_kernel_markers.py`](../../mass_kernel_markers.py)
-- Tests · [`carry_return_resets_test.py`](../../carry_return_resets_test.py), [`mass_kernel_markers_test.py`](../../mass_kernel_markers_test.py), [`test_height_rows.py`](../../test_height_rows.py)
+- Code · [`carry_return_resets.py`](../../carry_return_resets.py), [`height_rows.py`](../../height_rows.py), [`mass_kernel_markers.py`](../../mass_kernel_markers.py), [`mass_kernel_release.py`](../../mass_kernel_release.py)
+- Tests · [`carry_return_resets_test.py`](../../carry_return_resets_test.py), [`mass_kernel_markers_test.py`](../../mass_kernel_markers_test.py), [`mass_kernel_release_test.py`](../../mass_kernel_release_test.py), [`test_height_rows.py`](../../test_height_rows.py)
 
 ## [Sharp initial deletion runs from shallow words](../../height-runs.md)
 

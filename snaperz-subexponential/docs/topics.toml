@@ -4,14 +4,14 @@
 title = "Packed periods and recursive rank cuts"
 notes = """
 local-history idle-history additive-history time-tensor phase-rows phase-series site-periods level-history* path-history path-potential path-locality rank-history local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
-rank-cover rank-cover-* rank-release-* rank-* facilitated-sweep subset-* necklace-rotations parallel-relaxations
+rank-cover rank-cover-* rank-release-* rank-* facilitated-sweep gap-walks gap-peaks gap-transfer subset-* necklace-rotations parallel-relaxations
 canonical-period-bounds canonical69-shared-wait carry-return-*
 """
 
 [wall]
 title = "Walls, transfers and first arrivals"
 notes = """
-wall-stacks wall-* prefix-vertical prefix-thresholds prefix-lift prefix-stacks
+wall-stacks wall-schedule empty-forest wall-* prefix-vertical prefix-thresholds prefix-lift prefix-stacks
 prefix-descent prefix-blocks prefix-allowance prefix-carrier
 mass-kernel-* mass-shell-* mass-prefix-*
 inert-cut-clocks first-deletion-obstruction canonical-ramp-simplex
@@ -163,7 +163,7 @@ event-fiber-counting event-count-proposal ramp-matrix spacetime-counting
 clock-locality clock-window dense-clock-* scalar-clock-* hierarchical-clock-*
 monotone-rounded-* powered-oracle-* positive-rounded-* recurrent-rotor-*
 recurrence-clock-* coordinate-lap-* depth-* resume-layers unary-*
-symbolic-suffix-* arithmetic-flux-* inverse-* forced-clock-* gap-*
+symbolic-suffix-* arithmetic-flux-* inverse-* forced-clock-* gap-clock gap-search
 """
 
 [ledger]

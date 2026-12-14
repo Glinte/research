@@ -7,6 +7,15 @@
 - Code · [`wall_stacks.py`](../../wall_stacks.py)
 - Tests · [`test_wall_stacks.py`](../../test_wall_stacks.py)
 
+## [A mass-labelled forest determines every packed site history](../../wall-schedule.md)
+
+- Code · [`wall_schedule.py`](../../wall_schedule.py), [`wall_schedule_measure.cpp`](../../wall_schedule_measure.cpp)
+
+## [The shape of empty runs determines the packed lap](../../empty-forest.md)
+
+- Code · [`empty_forest.py`](../../empty_forest.py), [`wall_schedule_measure.cpp`](../../wall_schedule_measure.cpp)
+- Tests · [`test_empty_forest.py`](../../test_empty_forest.py)
+
 ## [One extra pair is insufficient at cut 27](../../wall-control.md)
 
 - Code · [`wall_control.py`](../../wall_control.py)
