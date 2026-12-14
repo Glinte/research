@@ -4,7 +4,7 @@ import argparse
 from collections import defaultdict
 from typing import NamedTuple
 
-from rank_cover import contacts
+from rank_cover import contacts, step
 from rank_gap_forest import Forest, normalize
 from rank_gap_root import Event
 from rank_gap_word import previous
@@ -81,6 +81,22 @@ def packing(table):
         if seen.isdisjoint(history):
             yield v
             seen.update(history)
+
+
+def cycles(table):
+    """Partition a packing by isolated orbit. Traverses each such orbit once."""
+    pending = {table[v][-1]: v for v in packing(table)}
+    while pending:
+        start, vertex = pending.popitem()
+        group = [vertex]
+        row = step(start)
+        period = 1
+        while row != start:
+            if row in pending:
+                group.append(pending.pop(row))
+            row = step(row)
+            period += 1
+        yield period, tuple(group)
 
 
 def report(forest, d):

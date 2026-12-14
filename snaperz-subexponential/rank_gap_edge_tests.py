@@ -4,7 +4,7 @@ import unittest
 from math import comb
 
 from rank_cover import contacts, step
-from rank_gap_edge import groups, packing, project, split
+from rank_gap_edge import cycles, groups, packing, project, split
 from rank_gap_forest import Forest, normalize
 from rank_release_images import Lap
 
@@ -16,6 +16,13 @@ def rebuild(left, middle, right):
 
 
 class EdgeTests(unittest.TestCase):
+    def test_isolated_cycles(self):
+        f = Forest(19)
+        members, = (g for label, g in groups(f, 4) if label == (0, 16, 4, 3, 2))
+        table, = split(f, members, 4)[1].values()
+        self.assertEqual(sorted((p, len(g)) for p, g in cycles(table)),
+                         [(30, 2), (42, 1), (44, 1), (56, 2), (106, 1)])
+
     def test_projection(self):
         cases = set()
         for n in range(4, 21):
