@@ -34,6 +34,7 @@ def slow_profiles(tree):
     """Try every weight threshold on the full set of profiles."""
     best = Counter()
     common = Counter()
+    near = 0
     for threshold in set(tree.weights.values())-{0}:
         part = SimpleNamespace()
         part.n, part.first = tree.n, tree.first
@@ -48,7 +49,10 @@ def slow_profiles(tree):
                 tops = sum(profiles.labels[v] == p[0][0] and p in profiles.at[v]
                            for v in part.span)
                 common[depth] = max(common[depth], min(tops, threshold))
-    return best, common
+                top, bottom = p[0][0], p[-1][0]
+                if depth == 1 and top.right-bottom.cut+top.scale-bottom.scale <= (bottom.scale-1)//2:
+                    near = max(near, min(tops, threshold))
+    return best, common, near
 
 
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
@@ -70,6 +74,29 @@ class PhraseTests(unittest.TestCase):
             rows = Lap(n).rows[1:]
             words = list(map(bytes, zip(*map(mirror, rows))))
             self.assertEqual(self.phrases(n), literal(words), n)
+
+    def test_aligned_rectangles(self):
+        for n in range(2, 16):
+            lap = Lap(n)
+            for j, ends in enumerate(self.phrases(n)):
+                tree = Pruned(lap, j, ends)
+                # Full enumeration, ordered by finish, grouping by the
+                # preceding exterior hit instead of the next one.
+                groups = {}
+                best = (0, 0, 0)
+                for k, end in enumerate(ends):
+                    for i in range(k+1):
+                        start = ends[i-1] if i else 0
+                        a, b = component(lap.rows[start+1:end+1], j)
+                        since = max((t for c in (a, b) for t in lap.hits[c] if t <= start),
+                                    default=0)
+                        key = a, b, since
+                        limit, count = groups.get(key, (0, 0))
+                        if start >= limit:
+                            groups[key] = end, count+1
+                            best = max(best, (count+1, a, b))
+                self.assertEqual(tree.rectangles(lap, ends), best)
+                self.assertLessEqual(tree.degree(), n*n*(3*best[0]+2))
 
     def test_first_marks(self):
         forks = 0
@@ -100,9 +127,9 @@ class PhraseTests(unittest.TestCase):
                     else:
                         self.assertIsNone(parent)
                     start = end
-                single, common = tree.scores()
-                self.assertEqual((single, common), slow_profiles(tree))
-                forks += len(single)
+                scores = tree.scores()
+                self.assertEqual(scores, slow_profiles(tree))
+                forks += len(scores[0])
         self.assertGreater(forks, 0)
 
 

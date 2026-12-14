@@ -195,6 +195,112 @@ at that cut are disjoint. Add just this many exceptional tops to
 K. In particular one can test the two sides of the lap midpoint
 separately.
 
+## A single rectangle and two cuts near its right edge
+
+There is a version that uses no degree calculation, and for
+which even the terminal cut must be near the right edge.
+
+**One rectangle.** Take any rank interval inside the packed
+lap and a time interval with both exterior cuts free. At one
+site j, count disjoint subintervals of outputs where
+
+* the component of j uses exactly that rank interval,
+* the site word there is nonconstant and fresh in the pooled
+  order, and
+* the lengths all lie in one dyadic bin.
+
+Take F to be the maximum, at least one. No phrase parsing is
+needed for this test. Then
+\[
+                        E\le 2n^3 F,\qquad F\le Z.             \tag{4}
+\]
+The second inequality follows by the earliest finish rule. For
+the first, group the children of one vertex by absolute range.
+A real parent's cut is just outside any such range, so there
+are at most \(n-1\) choices. At the artificial root there is
+one. For each range, all witnesses lie in one free rectangle
+from their earliest start through the output just before the
+parent, using the full lap at the root.
+
+Group further by the marked cut, reserving one extra choice
+for direct phrase leaves, and by the dyadic duration. There
+are at most n cut choices and \(2n\) duration choices.
+Phrase leaves are disjoint by construction. Real witnesses
+within a group are disjoint by the common cut. Each contains
+a fresh phrase at j from that very range of ranks or a
+subcomponent, so the entire witness word at j is fresh.
+All its ranks are joined on the witness. This proves (4).
+
+**Two nearby cuts.** In \(P_1\), require the top label to
+have right endpoint b and time scale s, and the terminal
+label to have cut c and time scale t, satisfying
+\[
+                         2(b-c+s-t)<t.                         \tag{5}
+\]
+Call the restricted maximum P, again taking at least one.
+Here c is to the left of the top cut. In units of ranks the
+distance all the way from b to the **second cut** has replaced
+the smaller drop in width.
+
+For a proof use d from (2) with \(h=2\). Keep vertices with
+weight at least \(\max(4^d,1+P)\) and delete exceptional tops
+as in (3), this time just for the restricted one-split profiles.
+If three levels occurred in a bin, their left endpoints would
+be equal. Every second-level mark would split to the left of
+its cut c. Thus the third-level right endpoint is at most c.
+Writing u for the third-level scale gives
+\[
+                 b-c+s-t < d,\qquad t\ge u\ge 2d.
+\]
+The first two levels, stopping on the second, would realize a
+deleted profile. Thus the bound of two levels per bin still
+holds. In particular, with \(r'=\sqrt{n\log_2(2nF)}\), we have
+\[
+   \log_2 Z\le 2\log_2(1+P)+O\big(r'\log(2+n/r')\big).
+\]
+
+Hence **F and P are together subexponential exactly when the
+one-site support bound is**. F tests the number of new words
+inside one group and P tests repeated branching between two
+nearby cuts, retaining the phrase weights. For instance the
+width 39 example below fails (5) since \(b-c=22\) and \(t=8\).
+
+**Whole phrases suffice.** Let A count the same disjoint
+subintervals as F, but drop the dyadic length restriction and
+require each subinterval to be a union of consecutive finished
+phrases at j. Then
+\[
+                 F\le 3A+2,\qquad A\le 2n F,\qquad A\le Z.
+\]
+For the first inequality group disjoint subintervals in triples
+in time order. Each contains a phrase end by (1). From just after
+a phrase end in the first through a phrase end in the third is
+a union of whole phrases. It includes the middle subinterval,
+hence all the required contacts. No exterior can meet on it.
+Different triples remain disjoint. Conversely any such union
+is fresh since it contains a fresh phrase. Grouping by length
+gives the second inequality. Thus one may use A and P as the
+two tests.
+
+To compute A scan the phrases backward. For every cut track the
+next phrase containing a contact there, using a common sentinel
+at the end. For a fixed starting phrase take a rank visiting j
+and grow its component through the first phrase. Each time the
+component changes, record the earliest possible last phrase
+for this range. To grow further jump to the earlier of the two
+next exterior contacts, merging all cuts already seen on the
+enlarged block. At most n ranges arise per start.
+
+Group the candidates by rank range and next exterior contact
+index. This last index distinguishes the maximal free intervals
+at phrase boundaries. Starting from the right, take a candidate
+if its earliest possible finish precedes the previously chosen
+start. This greedy choice maximizes the number of disjoint
+blocks by choosing the latest possible start each time. The
+[tests](rank_gap_phrases_tests.py) also enumerate all pairs of
+phrase boundaries, grouping by the previous exterior contact
+and choosing the earliest finish, through width 15.
+
 ## Exact scans
 
 The [suffix scanner](rank_gap_novel.cpp) concatenates the site
@@ -276,3 +382,26 @@ At this width the [unpruned forest](rank-gap-forest.md) has
 969867 real vertices. Pruning to one site can substantially
 reduce the measured count even when the visible split has
 large weight.
+
+For the version with two nearby cuts, P is one throughout the
+same scan, including the default for an empty test. Here A is
+the largest number of disjoint blocks of complete phrases in one
+rectangle. The corresponding range is given as \((a,b]\).
+
+| n | A | a | b | Site |
+|---:|---:|---:|---:|---:|
+| 19 | 25 | 0 | 16 | 11 |
+| 25 | 25 | 0 | 16 | 11 |
+| 31 | 235 | 0 | 31 | 23 |
+| 35 | 199 | 0 | 35 | 23 |
+| 37 | 151 | 0 | 37 | 26 |
+| 39 | 619 | 0 | 39 | 25 |
+| 41 | 117 | 0 | 41 | 32 |
+| 42 | 344 | 0 | 42 | 20 |
+| 50 | 168 | 0 | 40 | 23 |
+| 69 | 168 | 0 | 40 | 23 |
+
+In particular the high counts here need not grow with the
+length of the lap. The equality at widths 50 and 69 concerns
+the optimum and its listed coordinates. It does not show
+that the underlying words are equal.

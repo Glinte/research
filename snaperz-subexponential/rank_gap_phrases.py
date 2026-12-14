@@ -65,6 +65,7 @@ class Pruned:
         self.children = {None: []}
         self.direct = Counter()
         self.parents = []
+        self.ranks = []
         start = 0
 
         def ascend(a, b, end):
@@ -95,6 +96,7 @@ class Pruned:
                     break
             else:
                 raise ValueError("phrase has no occupied tick")
+            self.ranks.append(rank)
             v = ascend(*lap.component(start, end, rank), end)
             self.parents.append(v)
             self.direct[v] += 1
@@ -115,6 +117,36 @@ class Pruned:
 
     def degree(self):
         return max(self.direct[v]+len(self.children[v]) for v in self.order)
+
+    def rectangles(self, lap, ends):
+        """Largest number of disjoint complete phrase blocks in one free rectangle."""
+        m = len(ends)
+        nxt = [m]*(lap.n+1)
+        groups = {}
+        best = (0, 0, 0)
+        for i in reversed(range(m)):
+            start = ends[i-1] if i else 0
+            for cut in range(1, lap.n):
+                times = lap.hits[cut]
+                if times[bisect_right(times, ends[i])-1] > start:
+                    nxt[cut] = i
+            a = self.ranks[i]
+            b, k = a+1, i
+            while k < m:
+                while nxt[a] <= k:
+                    a -= 1
+                while nxt[b] <= k:
+                    b += 1
+                exterior = min(nxt[a], nxt[b])
+                key = a, b, exterior
+                limit, count = groups.get(key, (m, 0))
+                # k is the earliest possible last phrase from this start.
+                # From right to left, accept the latest disjoint start.
+                if k < limit:
+                    groups[key] = i, count+1
+                    best = max(best, (count+1, a, b))
+                k = exterior
+        return best
 
     def splits(self):
         """Yield each binary profile once per actual top with its best score."""
@@ -141,6 +173,7 @@ class Pruned:
     def scores(self):
         single = Counter()
         common = Counter()
+        near = 0
         groups = defaultdict(list)
         for v, p, score in self.splits():
             groups[p].append(score)
@@ -149,11 +182,16 @@ class Pruned:
             single[depth] = max(single[depth], max(values))
             repeated = max(min(i, x) for i, x in enumerate(sorted(values, reverse=True), 1))
             common[depth] = max(common[depth], repeated)
-        return single, common
+            top, bottom = p[0][0], p[-1][0]
+            if depth == 1 and 2*(top.right-bottom.cut+top.scale-bottom.scale) < bottom.scale:
+                near = max(near, repeated)
+        return single, common, near
 
 
 def census(lap, sites):
     z = degree = leaves = marks = retained = 0
+    near = 1
+    rectangle = (0, 0, 0, 0)
     local = Counter()
     repeated = Counter()
     for j, ends in sites:
@@ -163,11 +201,13 @@ def census(lap, sites):
         leaves = max(leaves, max(tree.direct.values(), default=0))
         marks = max(marks, max(map(len, tree.children.values())))
         retained = max(retained, len(tree.first))
-        single, common = tree.scores()
+        single, common, p = tree.scores()
+        near = max(near, p)
+        rectangle = max(rectangle, (*tree.rectangles(lap, ends), j))
         local |= single
         repeated |= common
     return (z, degree, leaves, marks, retained, max(1, local[1]), max(1, local[2]),
-            max(1, repeated[1]), max(1, repeated[2]))
+            max(1, repeated[1]), max(1, repeated[2]), near, *rectangle)
 
 
 if __name__ == "__main__":
@@ -175,7 +215,7 @@ if __name__ == "__main__":
     parser.add_argument("input", nargs="?", type=argparse.FileType("r"),
                         default=sys.stdin, help="output of rank_gap_novel --phrases")
     args = parser.parse_args()
-    print("n p Z E direct real max_retained V_1 V_2 P_1 P_2")
+    print("n p Z E direct real max_retained V_1 V_2 P_1 P_2 P aligned a b site")
     records = (list(map(int, line.split())) for line in args.input)
     for n, rows in groupby(records, key=lambda r: r[0]):
         sites = {j: ends for _, j, *ends in rows}
