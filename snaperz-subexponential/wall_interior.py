@@ -23,25 +23,90 @@ def delay(wall, mass, x):
     return d+wall.zeros(mass, z)+length(z)-length(x)
 
 
+def children(wall, mass, name):
+    """Lower pulls in order as (offset, through mass, narrower address)."""
+    x, u = name[:-1], name[-1]
+    if u:
+        if mass-u >= wall.birth(x)[0]:
+            yield u+1, mass-u, x
+        return
+    offset = 1
+    while True:
+        yield offset, mass, x
+        y, d = wall.outside(mass, x)
+        offset += d
+        b, g = wall.birth(y)
+        if b < mass:
+            if not g:
+                yield offset+mass-b, b, wall.turn(y)
+            return
+        offset += g
+        x = wall.turn(y)
+
+
 def delay_terms(wall, mass, name):
     """Generate the shorter (mass, address) terms for a nonempty address.
 
     All summands are nonnegative. For the empty address use the mass itself.
     """
-    x, u = name[:-1], name[-1]
-    if u:
-        if mass-u >= wall.birth(x)[0]:
-            yield mass-u, x
+    for _, r, x in children(wall, mass, name):
+        yield r, x
+
+
+def head_blocks(wall, mass, name):
+    """Chronological countdown lengths during this run's shifted interval."""
+    if not name:
+        yield mass
         return
-    while True:
-        yield mass, x
-        y, _ = wall.outside(mass, x)
-        b, g = wall.birth(y)
-        if b < mass:
-            if not g:
-                yield b, wall.turn(y)
-            return
-        x = wall.turn(y)
+    for r, x in delay_terms(wall, mass, name):
+        yield from head_blocks(wall, r, x)
+
+
+def parent(wall, r, x, mass):
+    """Lift a child to a prescribed mass. Return (offset, address) or None."""
+    u = mass-r
+    if u < 0 or r < wall.birth(x)[0]:
+        raise ValueError("the through masses are unavailable")
+    if u and wall.zeros(r, x):
+        return u+1, x+(u,)
+
+    # Undo the W chain in the zero-digit rule. The extra child at r < mass
+    # already lies on an old address, so first take one backwards step.
+    current = x
+    offset = 1
+    while u or wall.birth(current)[0] == mass:
+        before, d = wall.outside(mass, wall.turn(current))
+        offset += d+wall.zeros(mass, current)
+        current = before
+        if current == x and r == mass:
+            return None
+        u = 0
+    return offset, current+(0,)
+
+
+def schedules(wall, mass, name):
+    """Through masses from head to wall for each descendant head pull."""
+    if not name:
+        yield (mass,)
+        return
+    for r, x in delay_terms(wall, mass, name):
+        for prefix in schedules(wall, r, x):
+            yield prefix+(mass,)
+
+
+def locate(wall, schedule):
+    """Return (physical offset, last address), or None for a missing lift."""
+    if not schedule or schedule[0] < 2:
+        raise ValueError("a schedule must begin at mass at least two")
+    offset = 0
+    name = ()
+    for r, mass in zip(schedule, schedule[1:]):
+        lift = parent(wall, r, name, mass)
+        if lift is None:
+            return None
+        t, name = lift
+        offset += t
+    return offset, name
 
 
 def turn(wall, x, v, w):

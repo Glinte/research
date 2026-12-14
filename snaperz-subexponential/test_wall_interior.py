@@ -1,10 +1,12 @@
 import unittest
-from itertools import product
+from itertools import combinations_with_replacement, product
 
 from peak_gap_code import decode, encode
+from prefix_carrier import right_code
 from snaperz import sweep
-from wall_interior import (Count, delay, delay_terms, jump, length,
-                           positive_jump, scattering, turn)
+from wall_interior import (Count, children, delay, delay_terms, head_blocks,
+                           jump, length, locate, parent, positive_jump,
+                           scattering, schedules, turn)
 from wall_stacks import Stacks
 
 
@@ -15,6 +17,84 @@ def physical_end(mass, address):
 
 
 class InteriorTest(unittest.TestCase):
+    def test_lower_pulls_and_countdowns(self):
+        wall = Stacks()
+        tail = (2, 0, 3, 0)
+        for n in range(1, 5):
+            for name in product(range(3), repeat=n):
+                birth, _ = wall.birth(name)
+                for mass in (birth, birth+2):
+                    start = physical_end(mass, name)+tail
+                    z = start
+                    pending = iter(children(wall, mass, name))
+                    shifted = length(name)
+                    for t in range(1, 100000):
+                        z = sweep(z)
+                        if z[n+1] and sweep(z[:n+1])[-1] == 1:
+                            break
+                        if z[n] and sweep(z[:n])[-1] == 1:
+                            offset, r, x = next(pending)
+                            self.assertEqual(t, offset)
+                            self.assertEqual(parent(wall, r, x, mass), (t, name))
+                            self.assertEqual(z[:n+1], physical_end(r, x))
+                            self.assertEqual(shifted, t+length(x))
+                            shifted += delay(wall, r, x)
+                            u = mass-r
+                            suffix = tail
+                            for _ in range(t-u-1):
+                                suffix = sweep(suffix)
+                            self.assertEqual(right_code(z[n+1:]),
+                                             (0,)*u+(1,)+right_code(suffix))
+                    else:
+                        self.fail("no upper return in the test window")
+                    self.assertIsNone(next(pending, None))
+                    self.assertEqual(shifted, length(name)+delay(wall, mass, name))
+                    z = start
+                    for _ in range(length(name)):
+                        z = sweep(z)
+                    for size in head_blocks(wall, mass, name):
+                        for head in range(size, 0, -1):
+                            self.assertEqual(z[0], head)
+                            z = sweep(z)
+
+    def test_packed_schedules(self):
+        wall = Stacks()
+        for n in range(2, 10):
+            root = (n,)+(0,)*(n-1)
+            actual = set()
+            x = root
+            while True:
+                if x[0] == 1 and x[1]:
+                    actual.add(x)
+                x = sweep(x)
+                if x == root:
+                    break
+            first = (0,)*(n-2)
+            names = set()
+            i = first
+            while i not in names:
+                names.add(i)
+                i = wall.turn(wall.outside(n, i)[0])
+            expected = [s for i in names for s in schedules(wall, n, i)]
+            self.assertEqual(len(expected), len(set(expected)))
+            found = set()
+            seen = set()
+            for prefix in combinations_with_replacement(range(2, n+1), n-2):
+                schedule = prefix+(n,)
+                result = locate(wall, schedule)
+                if result is None or result[1] not in names:
+                    continue
+                offset, i = result
+                found.add(schedule)
+                x = physical_end(n, i)
+                for _ in range(offset):
+                    x = sweep(x)
+                self.assertEqual(x[:2], (1, schedule[0]-1))
+                seen.add(x)
+            self.assertEqual(found, set(expected))
+            self.assertEqual(len(found), len(seen))
+            self.assertEqual(actual, seen)
+
     def test_delays(self):
         wall = Stacks()
         for n in range(6):
