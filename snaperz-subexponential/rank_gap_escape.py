@@ -11,11 +11,17 @@ from rank_window_arcs import packed
 from site_periods import shortest
 
 
-def clip(first, length):
-    """Shortest prefix carrying a period block of each finite occupancy word."""
+def mirror(row):
+    """Support-mirror letters S, U, LS packed into three bits."""
+    bits = tuple(int(x > 0) for x in piles(row))+(0,)
+    return tuple(s+2*bits[i+1]+4*s*bits[i-1] for i, s in enumerate(bits[:-1]))
+
+
+def clip(first, length, observe=piles):
+    """Shortest prefix carrying a period block of each finite observation."""
     if length <= 0:
         raise ValueError("positive length required")
-    rows = [piles(x) for x in Piece(0, first).rows(length)]
+    rows = [observe(x) for x in Piece(0, first).rows(length)]
     if len(rows) < length:
         rows += rows[:length-len(rows)]
     return max(map(shortest, zip(*rows)))
@@ -52,6 +58,8 @@ class Orbit(NamedTuple):
     period: int
     peak: int
     longest: int
+    mirror: int
+    support: int
 
 
 @lru_cache(maxsize=16384)
@@ -61,11 +69,15 @@ def complete(row, length):
     if step(rows[-1]) != row:
         return None
     periods = [shortest(column*2) for column in zip(*map(piles, rows))]
-    return Orbit(len(rows), max(x[-1] for x in rows), max(periods))
+    columns = list(zip(*map(mirror, rows)))
+    observed = [shortest(column*2) for column in columns]
+    binary = [shortest(tuple(x & 1 for x in column)*2) for column in columns]
+    return Orbit(len(rows), max(x[-1] for x in rows), max(periods),
+                 max(observed), max(binary))
 
 
 def census(n, minimum=8):
-    count = silent = split = 0
+    count = silent = split = short_mirror = short_binary = 0
     peak = 0
     example = None
     for gap in gaps(n, minimum):
@@ -73,12 +85,14 @@ def census(n, minimum=8):
         if orbit:
             count += 1
             split += orbit.period > orbit.longest
+            short_mirror += orbit.period > orbit.mirror
+            short_binary += orbit.period > orbit.support
             if orbit.peak < len(gap.row)-1:
                 silent += 1
                 if orbit.period > peak:
                     peak = orbit.period
                     example = gap
-    return count, silent, split, peak, example
+    return count, silent, split, peak, example, short_mirror, short_binary
 
 
 if __name__ == "__main__":
@@ -86,6 +100,6 @@ if __name__ == "__main__":
     parser.add_argument("width", nargs="+", type=int)
     parser.add_argument("--minimum", type=int, default=8)
     args = parser.parse_args()
-    print("n complete silent split largest_silent example")
+    print("n complete silent split largest_silent example short_mirror short_binary")
     for n in args.width:
         print(n, *census(n, args.minimum), flush=True)
