@@ -206,8 +206,12 @@ class NestedWords(Words):
             part = Progression(0, limit)
             for i in range(min(length, m)):
                 needle = self.sample(pattern, i, m)
-                haystack = self.extract(text, a+i, m, self.size[needle]+limit)
-                part = part.intersect(self.near(needle, haystack, 0, limit))
+                # Keep the whole text lane. Arbitrary clipped endpoints
+                # would create extra states in the crossing table.
+                shift, lane = divmod(a+i, m)
+                haystack = self.sample(text, lane, m)
+                hits = self.near(needle, haystack, shift, shift+limit)
+                part = part.intersect(hits.shift(-shift) if hits else None)
                 if part is None:
                     break
             if part:

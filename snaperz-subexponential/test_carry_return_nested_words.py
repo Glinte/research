@@ -182,6 +182,19 @@ class NestedTests(unittest.TestCase):
 class UniformTests(NestedTests):
     table = UniformWords
 
+    def test_complete_match_views(self):
+        rng = Random(107)
+        for _ in range(10):
+            w = self.table()
+            data = [rng.randrange(4) for _ in range(250)]
+            text = w.interleave(build(w, rng, data[i::3], 3) for i in range(3))
+            pat = data[83:182]
+            pattern = w.interleave(build(w, rng, pat[i::5], 2) for i in range(5))
+            self.assertEqual(w.near(pattern, text, 63, 135), Progression(83, 83))
+            for x, start, step, size in w.table.views:
+                self.assertLess(start, step)
+                self.assertEqual(size, len(range(start, w.size[x], step)))
+
     def test_composed_views(self):
         rng = Random(21367)
         w = self.table()
