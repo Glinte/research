@@ -84,3 +84,45 @@ whole strings to binary words with only polynomial loss for
 polynomial B. It leaves the growth question open. The
 [two-edge counter](rank-local-pairs.md) never draws a random
 rule or simulates a lap to build the readings.
+
+## A test on shorter windows
+
+One can work well below the scale of \(2n+1\) samples even
+when the sample period could be exponential. Keep the same
+strip records and now take any integer H. For each strip let
+Q bound its binary score on a fraction **greater** than
+\(2^{2-H/4}\) of the rules with the stated independence.
+Suppose
+\[
+                        6000H^2 Q^3 < 2^{H/8}.                  \tag{2}
+\]
+By the [branching argument](rank-charge-hash.md#a-bound-at-every-window-size)
+there is a qualifying rule for which the left side bounds
+\(\min\{E(X),2^{H/8}\}\). Hence \(E(X)\le6000H^2 Q^3\)
+and we can replace \(10H Q\) in (1) by that quantity.
+The scales and score thresholds may be chosen separately
+for each strip if the final bound is maximized over them.
+
+For instance take \(H=\lceil\sqrt n\rceil\) and
+\(Q=2^{H/25}\). Then (2) holds for all sufficiently large n.
+At the sixteen-zero visits with \(g=\lceil\sqrt n\rceil\),
+the indicated fraction of low binary scores on each strip
+would give a deterministic count in
+\(2^{O(\sqrt n\log n)}\) bit work. The rates follow from
+\(\log_2\binom{n+g}g=O(\sqrt n\log n)\) and the polynomial
+dependence of the counter on \(n,D_{\rm pair}\).
+This is a fixed quantitative target, still unproved.
+
+More generally for a chosen sequence of strip records the
+following are equivalent.
+
+* \(\max_X \log_2(2E(X))=o(n)\).
+* For some \(H=H(n)\to\infty\) with \(H=o(n)\), every strip
+  has score at most \(2^{H/25}\) on more than \(2^{2-H/4}\)
+  of its binary rules.
+
+The reverse implication is (2). For the forward one, take H
+to be the ceiling of the geometric mean of n and the maximum
+log score. The log score is then \(o(H)\) uniformly, so
+\(E(Y)\le9H E(X)\) gives the desired bound for **all** rules.
+The unknown scale is used only in the analysis.
