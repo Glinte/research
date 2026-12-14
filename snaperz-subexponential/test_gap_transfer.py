@@ -3,6 +3,7 @@ import unittest
 from itertools import product
 
 from gap_transfer import blocks, gap_graph, lifts
+from gap_transfer_bound import verify
 from particle_contact_transfer import particle_graph
 from periodic_contact_transfer import ContactGraph
 
@@ -33,6 +34,31 @@ def direct_lifts(word):
 
 
 class GapTransferTest(unittest.TestCase):
+    def test_bound(self):
+        self.assertTrue(verify())
+        graph = gap_graph(21)
+        for word in graph.frontiers[2:]:
+            _, runs = blocks(word)
+            for j, (h, a, b, k) in enumerate(runs):
+                r, i = 0, j
+                while runs[i][1] == 0 and r < 5:
+                    i = (i-1) % len(runs)
+                    if runs[i][3] > 1:
+                        r += 1
+                        break
+                    r += runs[i][2]+1
+                next_h, next_a, _, _ = runs[(j+1) % len(runs)]
+                if r:
+                    if k > 1:
+                        self.assertNotIn(r, (2, 4))
+                    elif next_a:
+                        self.assertLessEqual(next_h, b)
+                        self.assertNotIn(r+next_h, (2, 4))
+                    else:
+                        self.assertEqual(next_h, b)
+                elif k == 1 and not next_a:
+                    self.assertGreaterEqual(next_h, b)
+
     def test_right_supports(self):
         for p in range(2, 11):
             for word in gap_graph(p, False).frontiers[2:]:

@@ -1,5 +1,9 @@
 # A four-letter particle transfer for erodible fixed-period states
 
+The [prefix increment transfer](gap-transfer.md) lowers the construction
+bound to poly(p) times 2.58^p using cyclic runs and restrictions on
+their neighbors.
+
 **Theorem.** For a supplied temporal period p>=1, all erodible Catalan
 states fixed by A^p have an exact spatial transfer with at most
 
