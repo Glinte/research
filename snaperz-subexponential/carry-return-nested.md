@@ -472,6 +472,76 @@ check the ordinary and view-based implementations against the same
 literal references, including compositions of arithmetic slices four
 levels deep without growing the stored input grammar.
 
+## Reducing depth by a common sampling stride
+
+A **polynomial bound on path products** suffices to remove the
+depth penalty from the subexponential criterion. In detail, suppose
+each history in one of the circuits has a grammar of size at most
+g=exp(o(n)). Let P range over products of interleaving strides along
+root-to-letter paths. If every P is at most q=n^O(1), the packed
+counter takes exp(o(n)) deterministic bit work. The grammars, bounds
+and products need not be given to the counter. This is a sufficient
+condition on the true histories, with no bound of this kind yet
+established for them.
+
+For the proof use any integer M≥1. Replace X by a single interleaving
+of the M words X[a::M], using the sampling operation above. If M≥|X|
+just take a literal word. Each sampled lane needs only variants
+(rule,d,b) with 1≤d≤M, 0≤b<d, meaning the complete residue class b of
+this rule at stride d. For a concatenation the second child shifts b
+by the first length modulo d. At an interleaving of m lanes write
+
+    c = m/gcd(m,d),     e = d/gcd(m,d).
+
+The output uses a cycle of c lanes. For lane i of the cycle the
+original lane and starting index are the remainder and quotient of
+(b+id) divided by m. The quotient is less than e because b+id<cd.
+Advancing by c samples advances the original lane by e positions.
+The original interleaving length condition ensures that this visits
+the **entire** indicated residue class in that lane. Reassemble by
+an interleaving of stride c, omitting it if c=1 and using only
+ordinary letters for a shorter output of at most c positions.
+The result has size polynomial in g and M by summing the O(M²)
+variants per rule, counting the original arities towards g.
+
+After a path prefix of product P the current step is M/gcd(M,P).
+This follows inductively from the update d→e. The product of
+interleaving strides retained below the new outer split along this
+prefix therefore divides
+
+    P/gcd(M,P).
+
+Indeed without omitting trivial outputs the retained product is
+exactly this ratio, by multiplying c=m e/d at each step. Let D_M
+bound the number of steps with c>1 on any path. It is at most
+the largest number of prime factors with multiplicity of the displayed
+ratio. Applying (1) at depth 1+D_M gives a sufficient criterion
+
+    (1+D_M)² log(2+n g M) = o(n).                              (2)
+
+M may be chosen separately per history with common upper bounds for
+M and D_M. This is a grammar transformation used to bound the work
+of the learner. The learner can use its existing budget and depth
+search without knowing how to transform the unknown histories.
+
+For the polynomial path product claim, take h=floor(√n) and let M
+be the product over primes l≤h of the largest power of l at most q.
+One has log M≤h log q. Every retained nonunit stride now has all
+prime factors greater than h, so D_M≤log q/log(h+1). For polynomial
+q this is bounded and log M=o(n), proving the claim by (2).
+More generally any h≥1 gives the criterion
+
+    (1+log q/log(h+1))² (log(2+n g) + h log q) = o(n).
+
+The [word operations](carry_return_nested_words.py) include
+`small_prime_stride(q,h)` and `flatten(x,M)`. The first uses the lcm
+of the largest powers of all integers from 2 through min(q,h).
+The primes already contribute every required factor, and composite
+bases add none. The [tests](test_carry_return_nested_words.py) check
+random literal words, complete cancellation of nine levels of binary
+interleaving, and partial cancellation on a mixed-stride grammar with
+more than two billion letters.
+
 ## Which arithmetic progressions can share a rule?
 
 Bound the product of interleaving strides on each derivation path by q.
