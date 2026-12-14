@@ -261,6 +261,33 @@ suffice for subexponential counting under the individual
 mass hypothesis \(G=2^{o(n)}\). The proof uses the freedom
 to choose the stretch after grouping the small shifts.
 
+### A difficult query on every edge
+
+The [binary mass test](rank-disjoint-offset.md#what-to-count)
+allows a stronger requirement. Suppose its difficult-word
+ratio F at a given budget is exponential and G remains
+subexponential. A single query at one site and scale k
+then gives the same cubes and grids with every edge and
+vertex **difficult on the same interval**. Use that test's
+centered coordinates. The common interval of legal splices
+is now \([-6k,6k)\), sample t in \([-2k,2k]\), and require
+difficulty on \([-k,2k)\). Every joint reading of the
+annotated words on the common interval has a witness on
+the packed lap.
+
+Indeed the [restriction to small shifts](rank-disjoint-offset.md#additional-restrictions-in-the-mass-test)
+with \(M=2n\) gives exponentially many choices at most
+\(k/n\), so the total per vertex is at most k. Apply the
+same sampling proof using injectivity for the binary test.
+At vertex H the query for an outgoing edge with shift s
+is \((X(t+a_H),Y(t+a_H+s))\). This pair is difficult on
+\([-a_H,2k-a_H)\), since the individual shift is difficult
+on \([0,2k)\). The stated interval contains that one and
+difficulty persists on extension. The argument includes
+s zero for the vertex itself. All readings just restrict
+and translate the individual witnesses on \([-8k,8k)\).
+The proof uses only heredity of the direct arithmetic test.
+
 ## Independent assignments at prescribed times
 
 The injectivity on every interior tick allows **any fixed
