@@ -7,6 +7,16 @@
 - Code · [`local_history.py`](../../local_history.py), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_local_history.py`](../../test_local_history.py), [`test_local_history_words.py`](../../test_local_history_words.py)
 
+## [Removing ticks with three occupied sites](../../idle-history.md)
+
+- Code · [`idle_edges.py`](../../idle_edges.py), [`idle_history.py`](../../idle_history.py), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_idle_edges.py`](../../test_idle_edges.py), [`test_idle_history.py`](../../test_idle_history.py)
+
+## [Adding three compressed histories](../../additive-history.md)
+
+- Code · [`additive_history.py`](../../additive_history.py), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_additive_history.py`](../../test_additive_history.py)
+
 ## [Learning a lap by linear combinations on the time digits](../../time-tensor.md)
 
 - Code · [`time_tensor.py`](../../time_tensor.py), [`time_tensor_measure.cpp`](../../time_tensor_measure.cpp)
@@ -195,6 +205,11 @@
 
 - Code · [`carry_return_erosion.py`](../../carry_return_erosion.py)
 - Tests · [`carry_return_erosion_test.py`](../../carry_return_erosion_test.py)
+
+## [Discharges and moving gaps](../../carry-return-gaps.md)
+
+- Code · [`carry_return_gaps.py`](../../carry_return_gaps.py), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_carry_return_gaps.py`](../../test_carry_return_gaps.py)
 
 ## [Excluding return times by moving ranks in one eroding prefix](../../carry-return-layers.md)
 
