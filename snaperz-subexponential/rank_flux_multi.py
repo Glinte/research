@@ -78,6 +78,11 @@ def contexts(w, keys, radius):
     return visit(keys, (), ())
 
 
+def schedule_contexts(w, visible, long, radius, budget):
+    """Keep both neighborhoods, skipping singleton slots only on the long list."""
+    return _pair(w, contexts(w, visible, radius), contexts(w, long, radius), budget)
+
+
 def _fixed(w, node, value):
     """Return one value per context, with None for a varying value."""
     result = {}
@@ -161,7 +166,10 @@ class MultiVerify(FluxVerify):
         raw = _pair(w, spans, initial, self.scale)
         if raw is None:
             return None
-        keys = _schedule(w, raw)
+        long = _schedule(w, raw)
+        visible = _pair(w, raw, right.sends, self.scale)
+        if visible is None:
+            return None
         elapsed = self.totals(right.elapsed)[0]
         amounts = _pair(w, self.image(right.last, _multiple), elapsed, self.scale)
         if amounts is None:
@@ -169,11 +177,11 @@ class MultiVerify(FluxVerify):
         final = self.image(q.last, _masked_last)
         radius = 0
         while radius <= self.scale:
-            result = conditional(
-                w, contexts(w, keys, radius), absent, amounts, final, self.scale
-            )
-            if result is not None:
-                return result
+            keys = schedule_contexts(w, visible, long, radius, self.scale)
+            if keys is not None:
+                result = conditional(w, keys, absent, amounts, final, self.scale)
+                if result is not None:
+                    return result
             radius = max(1, 2 * radius)
         return None
 

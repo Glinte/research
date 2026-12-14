@@ -1,11 +1,20 @@
 """Verify the common-schedule fallback independently of the earlier scanners."""
 
 import unittest
+from pathlib import Path
 from random import Random
+from runpy import run_path
 from unittest.mock import patch
 
 from local_history_words import Words
-from rank_flux_multi import MultiVerify, MultiVisible, _schedule, conditional, contexts
+from rank_flux_multi import (
+    MultiVerify,
+    MultiVisible,
+    _schedule,
+    conditional,
+    contexts,
+    schedule_contexts,
+)
 from rank_visible import FluxVerify
 from snaperz import reference_count
 from test_rank_visible import lap, setup
@@ -13,6 +22,22 @@ from test_support_product import repeat
 
 
 class MultiTests(unittest.TestCase):
+    def test_packed_contexts(self):
+        counts = run_path(str(Path(__file__).with_name("rank-flux-multi.py")))
+        cols = [bytes(c) for c in zip(*counts["reference"]["lap"](29), strict=True)]
+        events = list(counts["events"](*cols[19:22]))
+        w = Words()
+        raw = w.build(((m, z), u) for (m, z, u, _), *_ in events)
+        long = _schedule(w, raw)
+        self.assertTrue(w.equal(long, w.build(e.long for e in events)))
+        visible = w.build(e.visible for e in events)
+        for r, expected in ((0, (9, 6)), (1, (0, 0))):
+            keys = schedule_contexts(w, visible, long, r, 4096)
+            actual = counts["unresolved"](
+                events, [w.at(keys, i) for i in range(len(events))]
+            )
+            self.assertEqual(actual, expected)
+
     def test_schedule(self):
         random = Random(1977)
         w = Words()
