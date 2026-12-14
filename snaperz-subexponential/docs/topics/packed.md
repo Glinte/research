@@ -9,7 +9,7 @@
 
 ## [Learning a lap by linear combinations on the time digits](../../time-tensor.md)
 
-- Code · [`time_tensor.py`](../../time_tensor.py)
+- Code · [`time_tensor.py`](../../time_tensor.py), [`time_tensor_measure.cpp`](../../time_tensor_measure.cpp)
 - Tests · [`test_time_tensor.py`](../../test_time_tensor.py)
 
 ## [Recovering a full lap from individual site periods](../../site-periods.md)

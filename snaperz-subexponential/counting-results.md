@@ -67,6 +67,26 @@ divisibility chain. The [prefix alignment bound](carry-return-alignment.md)
 gives the full period at the first 29 sites when present, at every
 site for n through 52, and throughout a [growing logarithmic prefix](giant-activation.md).
 
+## Learning linear combinations of time histories
+
+The [binary rank counter](time-tensor.md#the-packed-counter) groups
+the digits of elapsed time by any supplied binary tree. A split
+puts the digits on one side on the rows of a matrix and the rest
+on the columns. Fill it with one shifted occupancy bit over a
+single inverse lap, padding later times by zero. Let r be the
+largest binary rank across these splits and bits. The counter
+learns the histories in **poly(n,r)** bit work, including the
+search for the first incorrect prediction at each step.
+
+    from time_tensor import packed
+    print(packed(10, binary=True))
+
+There are synthetic words containing every k-bit substring where
+the rank is only k. The packed data are less encouraging. At
+[widths 31, 35, 50 and 69](time-tensor.md#the-best-possible-layout-on-four-packed-inputs)
+even the best common digit tree has the worst-case rank for its
+word length. These are finite calculations.
+
 ## Counting visits by a particle to a position
 
 The [particle visit counter](rank-history.md) stores a separate
