@@ -25,6 +25,10 @@ episodes gives the same test, up to the ends.
   local update, the parity rules, packed rank reflection on
   all twelve cuts, support emission at both open ends, and
   discharge-list reflection at all eleven sites.
+  There are legal strips with **bounded** \(E_I,E_v\) and
+  bounded individual prediction ratios for which both
+  [gap scanner](rank-disjoint.md) scales grow exponentially
+  in the size of the separate grammars.
 * Even on arbitrary inputs one can supply the four predictions
   at every site and all flagged masks from the separate
   grammars, with polynomial cost. The two sides pass the
@@ -168,5 +172,89 @@ Inserting the fixed zero pairs costs constant work per
 grammar rule. A common index certifies failure in polynomial
 time by descending the input grammars. This proves
 coNP-completeness for the gap test on these proposals.
+
+## Legal inputs with exponentially large scanner scale
+
+Take \(L=2^k\), \(R=2L\), \(p=L^4+1\) and \(q=p+2\).
+In block i, for \(0\le i<pq\), take the following sequence
+of piece types.
+\[
+        \left((1,0)^R(0,1)^R\right)^R
+        \quad ([p\mid i],0)\quad (0,[q\mid i]).
+\]
+There are \(B=2R^2+2\) pieces per block. Append the reversal
+of this whole sequence of pieces. This makes palindromes,
+and no piece has two ones. The full gap word has length
+\(N=4Bpq\), since each piece contributes its variable pair
+and then a zero pair. The two versions tested in the
+verifier add one leading zero pair or remove the last zero
+pair, respectively.
+
+**Separate sizes.** Each control has an expression with
+a constant number of concatenations and powers. In the first
+half one block with a final marker is followed by \(p-1\)
+ordinary blocks, or \(q-1\) for the other control, before
+repeating. The same holds in reverse order. Thus each
+expression gives an \(O(k)\)-rule binary grammar by
+doubling and has bounded factor ratio. Indeed a length-s
+factor descending to a concatenation seam has at most s
+possible offsets there. At a power it either crosses a
+seam of copies longer than s, again giving at most s
+possibilities, or depends just on phase in a copy of
+length at most s.
+
+Each individual flagged mask, visible-marked mask, cut
+surplus and prediction tape has these bounds too. The
+center uses the separate substitutions above. Elsewhere
+the whole column needed for each tape depends on one
+control, with just the left hit needed in place of the
+left support at site one. Every piece has a drop on each
+column, so episode observations use bounded context.
+A fixed finite scan preserves a constant bound on the
+number of concatenations and powers. On a power the
+entering states of consecutive copies cycle after a
+bounded prefix, giving a bounded prefix, repeated block
+and bounded suffix of outputs. Cyclic cuts and any
+one-step lookahead also cost a bounded number of operations.
+
+**Many difficult factors.** Take the first dyadic length
+\(s\ge 2Bq\). In the first half, start at the beginning
+of any block through \(pq-2q\) inclusive. The s-word fits
+since \(s<4Bq\). Its first q blocks determine the starting
+residues modulo p and q from the final two markers. As
+p and q are coprime, the words are distinct.
+
+Every such word fails the [arithmetic test](rank-disjoint.md#a-check-on-one-interval)
+at scale L. For any proposed modulus \(d\le L\), take the
+residue containing the first variable pair. Within this
+residue the variable positions occur every
+\(d/\gcd(d,2)\) pieces. Each constant run of R pieces in
+the repeated part of a block therefore contributes at
+least two ones to its active input. For that input the
+constant spacing within each run is interrupted by a
+longer gap across the other input's run. Each list has
+more than L ones and more than L runs of consecutive
+differences. This argument works with either end convention.
+Thus the number of difficult s-words satisfies
+\[
+            f_L(s)/s\ \ge\ (pq-2q+1)/s
+                     \ >\ (p-2)/(4B)=\Omega(L^2).
+\]
+This proves the exponential growth of the joint factor
+ratio and of the least sufficient scale.
+
+Even the [implemented scanner](rank_disjoint.py) must
+exhaust its split budget on these words for all sufficiently
+large k at every scale up to L. Indeed the first occurrence
+of any such difficult word must cross an end of a completed
+leaf in a successful scan. An easy leaf cannot contain it
+by heredity, and a copied leaf would give an earlier
+occurrence. Each end accounts for fewer than s starts.
+But the per-level budget, including the possible split
+at the padded end, permits only \(O(L\log N)=O(kL)\)
+leaves. The checker also runs both variants on the
+compressed examples for \(k=2,3\), where both already
+exhaust the budget. This lower bound concerns this
+specific scanner on open-strip words.
 
     python3 rank-gap-strip.py

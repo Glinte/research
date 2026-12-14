@@ -5,6 +5,7 @@ from pathlib import Path
 from runpy import run_path
 
 from local_history_words import Words
+from rank_disjoint import Disjoint
 from rank_visible import Verify, _Left, _Right, _links
 
 base = run_path(str(Path(__file__).with_name("rank-positive-strip.py")))
@@ -82,6 +83,7 @@ def check_legal(pieces):
         prefix = base["discharges"](pieces[0, 0][r])[:count]
         for data in pieces.values():
             records = base["discharges"](data[r])
+            assert any(after for _, after, _, _, _ in records)
             reflected = [(b, a, g, q, p) for a, b, g, p, q in reversed(records)]
             assert prefix == records[:count] and reflected == records[count:] + prefix
     for key, other in product(LEGAL, repeat=2):
@@ -192,9 +194,54 @@ def check_proposal(pieces, keys):
         assert following.pile[j]-expected == int(t in conflicts)
 
 
+def check_scale(k):
+    """Build the two legal palindromes separately, inserting a zero after each bit."""
+    w = Words()
+    limit = 2**k
+    r = 2*limit
+    p, q = limit**4+1, limit**4+3
+
+    def repeat(word, count):
+        x = 0
+        while count:
+            if count % 2:
+                x = w.join(x, word)
+            word = w.join(word, word)
+            count //= 2
+        return x
+
+    def plane(bit, period):
+        def segment(reverse):
+            payload = ([1-bit]*r + [bit]*r)*r
+
+            def block(mark):
+                letters = payload + [mark*(1-bit), mark*bit]
+                if reverse:
+                    letters.reverse()
+                return w.build(v for letter in letters for v in (letter, 0))
+
+            run = repeat(block(0), period-1)
+            cycle = w.join(run, block(1)) if reverse else w.join(block(1), run)
+            return repeat(cycle, p*q//period)
+
+        return w.join(segment(False), segment(True))
+
+    x, y = plane(0, p), plane(1, q)
+    n = w.size[x]
+    assert n == w.size[y] == 4*p*q*(2*r*r+2)
+    for filtered in (False, True):
+        scan = Disjoint(w, limit)
+        words = [w.slice(z, 0, n-1) if filtered else w.join(w.letter(0), z)
+                 for z in (x, y)]
+        assert scan.certify(*words) is None
+        print("gap entries", w.size[words[0]], "scale", limit, "splits", scan.splits)
+
+
 if __name__ == "__main__":
     pieces = {key: strip(*key) for key in LEGAL}
     check_legal(pieces)
     for keys in product(product(range(2), repeat=2), repeat=2):
         check_proposal(pieces, keys)
     print("9 legal joins and reflections, 16 proposals on both gap tests passed")
+    for k in (2, 3):
+        check_scale(k)
