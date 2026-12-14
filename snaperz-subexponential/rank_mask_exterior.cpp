@@ -1,5 +1,6 @@
 // g++ -O3 -std=c++17 rank_mask_exterior.cpp -o /tmp/exterior
-// /tmp/exterior n m -> n m lap exponent start length period
+// /tmp/exterior [--prefix] n m -> n m lap exponent start length period
+// Read the first and last m piles jointly, or just the first m with --prefix.
 // Times run forward in inverse ticks, beginning at the packed root.
 // The witness is [start,start+length), with no wrap at the end of the lap.
 #include <charconv>
@@ -21,23 +22,23 @@ constexpr int max_length = std::numeric_limits<int>::max()-3;
 // Each symbol is the exact tuple, including pile sizes. A hash collision
 // cannot merge tuples. Release the dictionary before indexing the lap.
 template<class Cell>
-static int exterior(int n, int m, List& word) {
+static int exterior(int n, int m, bool prefix, List& word) {
     std::vector<Cell> row(n);
     row[0] = static_cast<Cell>(n);
     int lap = 0;
     // At most one missing site implies that the total mass recovers the
     // full row. In this case and for empty observations only count ticks.
-    const bool record = m > 0 && m < n/2;
+    const bool record = m > 0 && m < (prefix ? n-1 : n/2);
     std::unordered_map<std::string, int> names;
     const size_t bytes = record ? sizeof(Cell)*m : 0;
-    std::string key(2*bytes, '\0');
+    std::string key(prefix ? bytes : 2*bytes, '\0');
     do {
         if (lap >= max_length)
             throw std::length_error("lap too long for suffix array");
         ++lap;
         if (record) {
             std::memcpy(key.data(), row.data(), bytes);
-            std::memcpy(key.data()+bytes, row.data()+n-m, bytes);
+            if (!prefix) std::memcpy(key.data()+bytes, row.data()+n-m, bytes);
             word.push_back(names.try_emplace(key, int(names.size())+1).first->second);
         }
         for (int j = n-2; j >= 0; --j) {
@@ -164,15 +165,18 @@ static int integer(std::string_view x) {
 }
 
 int main(int argc, char** argv) {
-    int n = argc == 3 ? integer(argv[1]) : -1;
-    int m = argc == 3 ? integer(argv[2]) : -1;
+    bool prefix = argc > 1 && std::string_view(argv[1]) == "--prefix";
+    int first = prefix ? 2 : 1;
+    int n = argc == first+2 ? integer(argv[first]) : -1;
+    int m = argc == first+2 ? integer(argv[first+1]) : -1;
     if (n < 1 || m < 0 || m > n) {
-        std::cerr << "usage: rank-mask-exterior n m   (n >= 1, 0 <= m <= n)\n";
+        std::cerr << "usage: rank-mask-exterior [--prefix] n m   (n >= 1, 0 <= m <= n)\n";
         return 2;
     }
     try {
         List word;
-        int lap = n <= 255 ? exterior<unsigned char>(n, m, word) : exterior<int>(n, m, word);
+        int lap = n <= 255 ? exterior<unsigned char>(n, m, prefix, word)
+                           : exterior<int>(n, m, prefix, word);
         Witness best;
         if (!m) best = {lap, 0, lap, 1};
         else if (!word.empty()) best = measure(word);

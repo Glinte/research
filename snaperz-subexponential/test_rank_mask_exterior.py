@@ -1,4 +1,4 @@
-"""Check joint exterior powers against all lags on small packed laps."""
+"""Check joint exterior and prefix powers against all lags on small packed laps."""
 
 import shutil
 import subprocess
@@ -20,8 +20,9 @@ def scanner(tmp_path_factory):
     return exe
 
 
-def scan(exe, n, m):
-    line = subprocess.check_output([exe, str(n), str(m)], text=True)
+def scan(exe, n, m, *, prefix=False):
+    mode = ["--prefix"] if prefix else []
+    line = subprocess.check_output([exe, *mode, str(n), str(m)], text=True)
     width, extent, ticks, exponent, start, length, period = map(int, line.split())
     assert (width, extent) == (n, m)
     assert 0 <= start < start+length <= ticks
@@ -47,18 +48,20 @@ def brute(word):
     return score, -neg_start, length, -neg_period
 
 
-def test_all_small_laps(scanner):
+@pytest.mark.parametrize("prefix", [False, True])
+def test_all_small_laps(scanner, prefix):
     for n in range(1, 21):
         rows = lap(n)
         for m in range(n+1):
-            word = [row[:m]+row[n-m:] for row in rows]
-            assert scan(scanner, n, m) == (len(rows), brute(word)), (n, m)
+            word = [row[:m] if prefix else row[:m]+row[n-m:] for row in rows]
+            assert scan(scanner, n, m, prefix=prefix) == (len(rows), brute(word)), (n, m)
 
 
 def test_common_period_on_actual_sizes(scanner):
     rows = lap(16)
     front = [x[0] for x in rows]
     back = [x[-1] for x in rows]
+    assert scan(scanner, 16, 1, prefix=True) == (466, (4, 1, 128, 32))
     assert brute(front)[0] == 4
     assert brute(back)[0] == 435
     assert brute([(bool(x[0]), bool(x[-1])) for x in rows])[0] == 435
@@ -80,7 +83,10 @@ def test_long_witness(scanner):
     assert seen[0] != seen[p] and seen[-1] != seen[-1-p]
 
 
-@pytest.mark.parametrize("args", [[], ["3"], ["0", "0"], ["3", "4"], ["3", "-1"], ["3", "1a"]])
+@pytest.mark.parametrize("args", [
+    [], ["3"], ["0", "0"], ["3", "4"], ["3", "-1"], ["3", "1a"],
+    ["--prefix", "3"], ["--prefix", "3", "4"], ["--other", "3", "1"],
+])
 def test_bad_arguments(scanner, args):
     proc = subprocess.run([scanner, *args], capture_output=True, text=True, check=False)
     assert proc.returncode == 2 and "usage:" in proc.stderr
