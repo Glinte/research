@@ -1737,3 +1737,66 @@ of length at most S_K. This proves the claimed bound on A/N.
 A long block of length r contributes r−K≥r/(K+1) starts of
 K consecutive ranks without a fixed zero, proving the second
 numerical claim too.
+
+## 16. Starting the strip at the saturation
+
+The `--down` mode of the [graph constructor](height_window.cpp)
+computes the same periodic word test as Section 2. Number the
+levels z=2,...,2g starting at C(y). The first improvement is
+the bound
+
+    height ≤ 1 + floor(z/2).
+
+Indeed C(y) has maximum at most two and every even z has the
+[alternating parity](height-rows.md#4-pairing-in-the-phase-coordinate)
+of an odd level in the original tree. At such a z, whenever
+the height attains its upper bound it must drop at the next
+phase by parity. On a drop the next lift cannot exceed the
+current height. At any smaller value even an increment by
+one meets the same bound. The following lift then increases
+the bound by at most one. This argument also applies on
+bi-infinite paths with the required parity.
+
+At z=2g start with every saturated column satisfying these
+conditions. Connect zero to every odd height through g+1,
+and each positive height to the preceding integer. Take
+2g−2 predecessor steps down the strip, imposing the height
+bound at each level.
+
+To save space use one mask at each current vertex i. Along
+an edge from height a to a different height b insert
+b−[a<b] into the mask at i. Along a flat edge from i to j
+insert at i the values in the mask of j increased by one.
+Propagate to a fixed point, ignoring values exceeding the
+new level's bound. Every actual predecessor value occurs
+in these masks. A string of flat steps must end because
+its length is bounded by the initial predecessor height.
+The first nonflat step determines one mask entry, and the
+propagation then supplies all the rest. Expand only these
+vertices in the ordinary descent of Section 2. Keep the same
+edge requirements, source and sink removals and merges.
+
+There is a second filter. Build the unrestricted upward
+graphs in Section 2 just through z=46 or 2g−2, whichever
+is smaller. Save the length-12 strings of vertex heights
+in each such graph at even z. During descent, on reaching
+such a level, delete every edge that cannot start a reading
+of one of the saved strings. The filter cannot lose a lift
+of C(y), since the upward graphs contain every such path.
+This only uses a local necessary test, and the downward
+edges still enforce the complete strip. At z=2 the filter
+in particular forces the pattern of bits doubled in height
+and separated by 1. For g=1 the starting saturation already
+has this form. Thus the closed walks at the end read precisely
+the required words, still allowing repetition as in Section 2.
+
+The output uses the same format as Section 4. In this mode
+the three pairs of counts are for the initial saturation,
+the maxima of vertex and edge counts over the descending
+graphs just before window filtering including the initial
+one, and the final reduced graph. The [test](test_height_window.py)
+compares both constructors by checking equality of all finite
+path languages within strongly connected components through
+g=18. For this, start with both sets of vertices of each label
+and follow pairs of subsets on the same successive bits.
+Neither set can empty without the other emptying as well.

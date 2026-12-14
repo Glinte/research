@@ -7,6 +7,7 @@ from pathlib import Path
 
 from height_rows import branch, lifts, saturated
 from height_window import complementary, cycles, graphs
+from mass_kernel_saturation import _cyclic
 
 
 class Tests(unittest.TestCase):
@@ -56,3 +57,26 @@ class Tests(unittest.TestCase):
             subprocess.run(["g++", "-std=c++17", "-O2", str(src), "-o", str(exe)], check=True)
             data = subprocess.check_output([exe, "14"])
             self.assertTrue((src.parent/"results"/"height-window.txt").read_bytes().startswith(data))
+            down = Path(tmp)/"down.txt"
+            down.write_bytes(subprocess.check_output([exe, "--down", "1", "18"]))
+            tables = list(graphs(down))
+            self.assertEqual(len(tables), 18)
+            for (info, x), (old, y) in zip(tables, self.tables):
+                self.assertEqual(info[0], old[0])
+                self.check_equal_paths(x, y)
+
+    def check_equal_paths(self, x, y):
+        # Inside components every finite word extends to a periodic word.
+        pair = tuple(map(_cyclic, (x, y)))
+        queue = [tuple(frozenset(i for i, t in enumerate(g.label) if t == b)
+                       for g in pair) for b in (0, 1)]
+        seen = set()
+        for state in queue:
+            if state in seen:
+                continue
+            seen.add(state)
+            self.assertEqual(bool(state[0]), bool(state[1]))
+            for b in (0, 1):
+                queue.append(tuple(frozenset(j for i in v for j in g.edges[i]
+                                             if g.label[j] == b)
+                                   for g, v in zip(pair, state)))
