@@ -485,7 +485,11 @@ from one particle per site, widths 50 and 69 agree on the first
 particle 50. For widths m and m+k, the first disagreement on
 the first m minus one comes by step 366883 whenever m is at
 least three and k is positive and different from six. The
-exceptional family with six extra particles remains open.
+exceptional family with six extra particles remains open. At
+widths 146 and 152 the first 145 particles agree through
+three billion sweeps. The [return bound](rank-shadow.md#return-times-without-parity-restrictions)
+then gives a period of at least 3000000150 for width 152.
+
 The cost bound for restarting after failures also pays for
 distinct tail configurations. Proving that bound subexponential
 would already give a subexponential bound on J.
