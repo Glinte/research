@@ -126,8 +126,8 @@
 
 ## [A triangular local map for insertion of a singleton](../../height-queue.md)
 
-- Code · [`height_queue.py`](../../height_queue.py)
-- Tests · [`test_height_queue.py`](../../test_height_queue.py)
+- Code · [`carry_return_survival.py`](../../carry_return_survival.py), [`height_queue.py`](../../height_queue.py)
+- Tests · [`carry_return_survival_test.py`](../../carry_return_survival_test.py), [`test_height_queue.py`](../../test_height_queue.py)
 
 ## [Local reconstruction of earlier phases on the height cycles](../../height-rows.md)
 
