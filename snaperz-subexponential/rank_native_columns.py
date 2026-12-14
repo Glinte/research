@@ -50,7 +50,7 @@ def extend(graph, remember=False):
     return labels, edges, parts
 
 
-def project(part, labels, edges):
+def projection(part, labels, edges):
     """Merge vertices only with identical labels and successor classes."""
     inside = set(part)
     rows = {u: [v for v in edges[u] if v in inside] for u in part}
@@ -67,7 +67,11 @@ def project(part, labels, edges):
         row = labels[u], tuple(sorted({new[v] for v in rows[u]}))
         assert result[new[u]] in (None, row) and row[1]
         result[new[u]] = row
-    return tuple(result)
+    return tuple(result), new
+
+
+def project(part, labels, edges):
+    return projection(part, labels, edges)[0]
 
 
 def verifies(graph, lag):
