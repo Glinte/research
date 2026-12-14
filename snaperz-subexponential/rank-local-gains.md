@@ -172,3 +172,31 @@ The two histories on the previous column must therefore
 differ by one tick in **where that last hit occurs**. Aligning
 that distance at the remaining gain starts without extra
 information is open.
+
+## Checks
+
+The [checker](rank-local-gains.cpp) uses the [original
+scanner](rank-ambiguity.cpp) on P and Z. It checks both readings
+of J on gains, the transfer formula without gains, (1), recovery
+of T, and finally every recovered transfer against the literal
+trajectory. The optional direct window comparison tests the
+ambiguity marks.
+
+    g++ -std=c++17 -Wall -Wextra -pedantic -O3 rank-local-gains.cpp -o /tmp/gains
+    /tmp/gains --all --check $(seq 2 29)
+    /tmp/gains --all $(seq 30 48) 50 51
+
+Even **without** the period-two filter, only three checked
+widths have any ambiguity. Each has peak one, at k equal to
+one only. Here are the first witnesses, with zero-based sites
+and centers.
+
+| Width | Period | Site | Center |
+|---:|---:|---:|---:|
+| 43 | 2232314 | 25 | 87371 |
+| 47 | 21589350 | 25 | 16135 |
+| 51 | 22472283 | 22 | 789749 |
+
+Thus H with the filter is zero at every checked width. A window
+of length two always has period two. This finite check leaves
+the general growth of H open.

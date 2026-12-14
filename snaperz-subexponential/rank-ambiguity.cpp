@@ -162,6 +162,7 @@ void measure(const Runs& w, int site, Score& score, bool check, bool filter) {
     }
 }
 
+#ifndef RANK_AMBIGUITY_LIBRARY
 int main(int argc, char** argv) {
     bool check = false, filter = true;
     std::cout << "width period peak site k start last_k\n";
@@ -183,3 +184,4 @@ int main(int argc, char** argv) {
                   << ' ' << s.scale << ' ' << s.first << ' ' << s.largest << std::endl;
     }
 }
+#endif
