@@ -849,6 +849,9 @@
 
 ## [Requiring a change in amount and last site at the same tick](../../rank-mask-conflicts.md)
 
+- Code · [`rank_mask_conflicts.py`](../../rank_mask_conflicts.py)
+- Tests · [`test_rank_mask_conflicts.py`](../../test_rank_mask_conflicts.py)
+
 ## [Keeping only the minimum on long collision diagonals](../../rank-mask-diagonals.md)
 
 - Code · [`rank_mask_diagonals.cpp`](../../rank_mask_diagonals.cpp), [`rank_mask_diagonals.py`](../../rank_mask_diagonals.py)

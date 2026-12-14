@@ -205,6 +205,11 @@ Each also assumes small average log score of ordinary mask pairs.
   two windows have some entry differing in **both** amount and
   last site at the same tick. Of the 52 differing amounts at
   width 49, only [26 also differ in last site](rank-mask-centered.md#where-the-incoming-paths-stop).
+  A [predictor with memory](rank-mask-conflicts.md#allowing-a-predictor-with-memory)
+  can choose which field to predict afresh on each entry.
+  The resulting test charges its number of states, observation
+  radius and total errors. It requires no prediction table as
+  input to the counter.
 
 ### Further ordinary comparisons
 
