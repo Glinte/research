@@ -67,12 +67,20 @@ At even widths there is a shorter target. At each site record
 two bits per tick, one for each neighboring edge. Each bit says
 whether **both ends** of that edge are occupied. A bound on the
 variety of substrings in these [two-bit histories](rank-gap-signal.md)
-alone would suffice. At [all widths](rank-gap-odd.md) it suffices
-to add the separate occupied-or-empty history of the site. One
-can also use a length and a flag per occupied run. With a suitable
-choice of length it is at most three whenever the run contains
-a gain. The two-bit history and the extra record can each reuse
-different stretches of the past.
+alone would suffice. At [all widths](rank-gain.md) three
+consecutive collision bits taken together suffice. Even the
+third bit is only needed at certain starts after long gaps.
+The [transfer rule](rank-gain.md#resolving-marks-with-transfers-in-the-preceding-column)
+reduces these to 53 corrections over 38050 starts at width 29.
+There is no bound yet on the growth of the correction count.
+
+One can also keep the two bits and add a [separate record per
+occupied run](rank-isolated.md). Write minus one if the right
+neighbor was present at the start. If it stays absent throughout,
+record how long a singleton waited without either neighbor.
+Otherwise write zero. Two reflections recover the [marked
+lengths](rank-gap-odd.md) that suffice for the counter. Each
+record can reuse different stretches of the past.
 
 At odd widths, if the two-bit histories are simple but the first
 score is exponential, a single repeating pattern
@@ -384,6 +392,22 @@ proved for either parameter. At even widths the [binary walk
 description](paired-history.md) gives another way to bound W
 through prediction from a single mark.
 
+On each walk the [peak records](paired-arch.md) cut time into
+climbs and descents. Keep two separate lists, one of tagged
+climbs and one of spacings between valleys. Reflection gives
+the descents and a three-term sum aligns them to the climbs.
+Changes in valley height can replace elapsed times. With three
+possible labels at each peak this controls the full counting
+cost, including the distinction between blocked and free stays.
+
+The [rounded gap counter](paired-gap.md) instead keeps the
+distances between marks in separate histories. It also needs
+either one parity at most interior marks or two binary records
+of contacts that omit which side touched. Only marks 1, 3 and
+7 have the property that every contact on the right blocks a
+straight move at every larger even width. For these the parity
+record can be dropped. A gap-only bound remains open.
+
 The [paired counter](paired-signal.md) works directly on the
 binary tape at even widths. It copies each site's bits independently
 and checks them with two extra signals at each bond. At width 26
@@ -510,10 +534,10 @@ An early return can only have period \(p_m+k\) or \(2p_m+k\).
 At even widths with even k it can be tested using just the
 smaller last particle's walk to the midpoint, if available.
 
-At widths 146 and 152 the first 145 particles agree through
-three billion sweeps. From sweep 3618 the [last six particles](rank-shadow-gap.md)
+At widths 146 and 152 the first 145 particles agree for over
+3.64 billion sweeps. From sweep 3618 the [last six particles](rank-shadow-gap.md)
 repeat a 14-step cycle independently of the smaller system
-until its next terminal visit. This gives \(p_{152}\ge3000003920\).
+until its next terminal visit.
 More generally, suppose a match starts at a smaller terminal
 visit and we know both initial segments through the match.
 The smaller period and visit count tell us whether the gap to
@@ -525,6 +549,17 @@ returns remains open.
 The cost bound for restarting after failures also pays for
 distinct tail configurations. Proving that bound subexponential
 would already give a subexponential bound on J.
+
+One can [test for the midpoint at any rank cut](terminal-growth.md)
+by waiting for the smaller left side to reach a specified set
+of final sites. The right side evolves independently in the
+meantime. Discovering its independent cycles takes polynomial
+work in n and the smallest possible largest block period.
+At width 178 one suffix with period 5403300 takes 604 discovery
+sweeps. The number of queries and the work of reaching the
+thresholds on the left still need bounds. On the width-146
+lap a suffix of period 174 excludes a midpoint and gives
+\(p_{146}\ge7280178112\) and \(p_{152}\ge7280178126\).
 
 The [forest of first occurrences](rank-gap-forest.md) gives
 a test on one packed lap for J itself. Mark the cut that makes

@@ -61,6 +61,10 @@
 - Code · [`terminal_recursion_translation.py`](../../terminal_recursion_translation.py)
 - Tests · [`test_terminal_recursion_translation.py`](../../test_terminal_recursion_translation.py)
 
+## [Midpoints at an arbitrary pair of ranks](../../terminal-growth.md)
+
+- Code · [`terminal-growth-ages.py`](../../terminal-growth-ages.py), [`terminal-growth-check.py`](../../terminal-growth-check.py), [`terminal-growth-verify.py`](../../terminal-growth-verify.py), [`terminal-growth.py`](../../terminal-growth.py)
+
 ## [A passage counter without a width margin](../../terminal-aligned.md)
 
 - Code · [`terminal_aligned.py`](../../terminal_aligned.py)

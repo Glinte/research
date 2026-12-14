@@ -239,3 +239,9 @@ phase pair through width 21, both endpoints of the gap,
 the suffix calculation including a length above \(2^{60}\),
 the finite classification, and the two exact gaps at 114
 and 242. The long cap is a separate run.
+
+A [further split inside width 146](terminal-growth.md#long-independent-intervals-in-the-six-particle-family)
+excludes a midpoint through a later threshold visit. It raises
+the bounds to \(p_{146}\ge7280178112\) and \(p_{152}\ge7280178126\).
+At widths 146 and 178 the condition \(V_m=788\) is [equivalent
+to a two-step completion cycle](terminal-growth.md#detecting-788-visits-by-counting-completions).

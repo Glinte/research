@@ -120,6 +120,16 @@
 - Code · [`paired_history.cpp`](../../paired_history.cpp)
 - Tests · [`test_paired_history.py`](../../test_paired_history.py)
 
+## [Counting even laps from two lists per walk](../../paired-arch.md)
+
+- Code · [`paired_arch.py`](../../paired_arch.py)
+- Tests · [`test_paired_arch.py`](../../test_paired_arch.py)
+
+## [Counting even laps from rounded gaps](../../paired-gap.md)
+
+- Code · [`paired-gap-check.py`](../../paired-gap-check.py), [`paired_gap.py`](../../paired_gap.py)
+- Tests · [`test_paired_gap.py`](../../test_paired_gap.py)
+
 ## [Counting even laps with separate target and control histories](../../paired-signal.md)
 
 - Code · [`paired_signal.py`](../../paired_signal.py)
@@ -299,6 +309,10 @@
 
 - Code · [`rank_follower_reset.py`](../../rank_follower_reset.py)
 - Tests · [`rank_follower_reset_tests.py`](../../rank_follower_reset_tests.py)
+
+## [Reading a site's missing support from collisions on its left](../../rank-gain.md)
+
+- Code · [`rank-gain-check.py`](../../rank-gain-check.py)
 
 ## [Paying once per band of particle counts](../../rank-gap-bands.md)
 
@@ -482,6 +496,10 @@
 
 - Code · [`rank_group.py`](../../rank_group.py)
 - Tests · [`test_rank_group.py`](../../test_rank_group.py)
+
+## [Separating the isolated waits from the transfers](../../rank-isolated.md)
+
+- Code · [`rank-isolated-check.py`](../../rank-isolated-check.py)
 
 ## [A bound on the period from the first component alone and repeated prefixes](../../rank-prefix-duration.md)
 
