@@ -23,8 +23,8 @@ def check_packed(n):
     rows = records["lap"](n)
     totals = Counter()
     for j in range(1, n):
-        def state(t):
-            return observation(rows[t], j)
+        def state(t, site=j):
+            return observation(rows[t], site)
 
         previous = 0
         events = records["visible"](rows, j)

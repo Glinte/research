@@ -558,7 +558,7 @@ so gives \(P_i,S_i\) as required.
 ### Keeping one set of cuts in time
 
 Slide W one row at a time through I. The two periodic
-extensions of the readings of a uncovered cut from
+extensions of the readings of an uncovered cut from
 successive cores agree everywhere. Indeed if their periods
 are a and b, they agree on at least \(a+b\) rows. The
 first extension therefore agrees with its shift by b
