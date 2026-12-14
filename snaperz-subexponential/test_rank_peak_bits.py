@@ -4,14 +4,15 @@ from level_history import Frame
 from local_history_words import Words
 from pruned_forest import peaks, positions
 from rank_peak_bits import PeakBits, Verify, advance, root
+from rank_peak_census import census, outcomes
 from snaperz import reference_count
 
 
-def trace(n):
+def trace(n, radius=0):
     events = []
     row = root(n)
     while True:
-        row, event = advance(row)
+        row, event = advance(row, radius)
         if not event:
             return events
         events.append(event)
@@ -51,7 +52,7 @@ class PeakBitTests(unittest.TestCase):
                         hidden = x[s+1] < x[s]
                         split = max(z[s:e-1]) > y[s]
                         self.assertTrue(hidden or not split)
-                        predicted[e-1][j, y[s], e-s-1] = int(hidden and not split)
+                        predicted[e-1][j, y[s], e-s-1, ()] = int(hidden and not split)
             for want, event in zip(predicted, events):
                 self.assertEqual(want, {k: v for k, v in event.items() if isinstance(k, tuple)})
 
@@ -83,3 +84,19 @@ class PeakBitTests(unittest.TestCase):
         for n in (0, 1, 3, 4.0):
             with self.assertRaises(ValueError):
                 PeakBits().packed(n)
+
+    def test_contexts(self):
+        n = 16
+        paths = positions(n)
+        for radius in (0, 8, n, 4*n):
+            events = trace(n, radius)
+            for i in range(2, n, 2):
+                for s, e, kind in outcomes(paths, i):
+                    past = tuple(paths[i+1][max(0, s-radius):s])
+                    self.assertEqual(events[e-1][i//2-1, paths[i+1][s], e-s-1, past],
+                                     int(kind == 'hidden'))
+            c = PeakBits()
+            self.assertEqual(c.packed(n, radius), reference_count(n))
+            self.assertEqual(len(c.histories)-n//2, census(paths, radius)[3])
+        self.assertEqual(census(paths, 0)[-2:], (1, 8))
+        self.assertEqual(census(paths, 8)[-2:], (0, 0))

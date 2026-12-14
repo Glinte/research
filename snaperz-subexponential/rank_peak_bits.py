@@ -11,12 +11,17 @@ class Run(NamedTuple):
     site: int
     stays: int = 0
     entered_up: bool = False
+    past: tuple = ()
     marked: bool = False
 
-    def update(self, site, mark, n):
+    def update(self, site, mark, n, radius):
         if site != self.site:
-            return Run(site, 0, site > self.site)
-        return Run(site, min(n, self.stays+1), self.entered_up, self.marked or mark)
+            past = ()
+            if radius:
+                past = (self.past+(self.site,)*min(radius, self.stays+1))[-radius:]
+            return Run(site, 0, site > self.site, past)
+        return self._replace(stays=min(max(n, radius), self.stays+1),
+                             marked=self.marked or mark)
 
 
 class Strip(NamedTuple):
@@ -37,10 +42,10 @@ def root(n):
 
 def peak(old, new, n):
     if old.entered_up and new.site < old.site and 0 < old.stays < n:
-        return old.site, old.stays
+        return old.site, old.stays, old.past
 
 
-def advance(row):
+def advance(row, radius=0):
     """Stop at a packed return. Each overlap has two copies of an odd rank."""
     positions = tuple(v for a in row for v in (a.left.site, a.center))
     after, _ = sweep(positions)
@@ -50,10 +55,10 @@ def advance(row):
     out, records = [], {}
     for j, a in enumerate(row):
         i = 2*j+1
-        left = a.left.update(after[i-1], a.center > a.left.site, n)
+        left = a.left.update(after[i-1], a.center > a.left.site, n, radius)
         right = None
         if a.right is not None:
-            right = a.right.update(after[i+1], after[i] == a.right.site, n)
+            right = a.right.update(after[i+1], after[i] == a.right.site, n, radius)
             key = peak(a.right, right, n)
             if key is not None:
                 records[j, *key] = int(not (a.right.marked or row[j+1].left.marked))
@@ -95,6 +100,7 @@ class Verify(Check):
     def __init__(self, words):
         super().__init__(words)
         self.filters = {}
+        self.keys = {}
 
     def horizon(self, size, offers):
         return min(self.w.size[offers[j]] for j in range(size))
@@ -104,6 +110,20 @@ class Verify(Check):
         if tag not in self.filters:
             self.filters[tag] = selected(*tag)
         return self.image(word, self.filters[tag])
+
+    def peaks(self, word, n):
+        """Only contexts actually present in a proposed strip need clocks."""
+        tag = word, n
+        if tag not in self.keys:
+            if self.w.children[word]:
+                a, b = self.w.children[word]
+                found = self.peaks(a, n) | self.peaks(b, n)
+            else:
+                rec = self.w.value[word]
+                key = peak(rec.old.right, rec.new.right, n)
+                found = set() if key is None else {key}
+            self.keys[tag] = found
+        return self.keys[tag]
 
     def prefix(self, first, offers, ticks):
         w = self.w
@@ -129,32 +149,33 @@ class Verify(Check):
             # before this offer, because the records carry the two flags.
             if row[j].right.marked and row[j+1].left.marked:
                 return None
-            for site in range(1, 2*j+3):
-                for stays in range(1, n):
-                    key = (site, stays)
-                    a = self.projection(x, 'right', n, key)
-                    count = w.size[a]
-                    if not count:
-                        continue
-                    b = self.projection(z, 'left', n, key)
-                    clock = (j, *key)
-                    c = offers.get(clock, 0)
-                    if w.size[c] < count:
-                        return None
-                    c = w.slice(c, 0, count)
-                    if first_nonzero(w, (a, b, c)) != count:
-                        return None
-                    counts[clock] = count
+            for key in self.peaks(x, n):
+                a = self.projection(x, 'right', n, key)
+                count = w.size[a]
+                b = self.projection(z, 'left', n, key)
+                clock = (j, *key)
+                c = offers.get(clock, 0)
+                if w.size[c] < count:
+                    return None
+                c = w.slice(c, 0, count)
+                if first_nonzero(w, (a, b, c)) != count:
+                    return None
+                counts[clock] = count
         return Frame(tuple(row), counts)
 
 
 class PeakBits(Clocks):
     checker = Verify
-    step = staticmethod(advance)
 
-    def packed(self, n):
+    def step(self, row):
+        return advance(row, self.radius)
+
+    def packed(self, n, radius=0):
         if type(n) is not int or n < 2 or n % 2:
             raise ValueError("positive even width required")
+        if type(radius) is not int or radius < 0:
+            raise ValueError("nonnegative integer radius required")
+        self.radius = radius
         p = self.discover(root(n))
         last = self.histories[n//2-1].data
         epsilon = int(self.words.at(last, p//2-1).new.center == n-1)
