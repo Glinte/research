@@ -1,0 +1,154 @@
+// Measure hidden right-support profiles on isolated head intervals.
+// See rank-factor-transfer.md. This takes at least the whole literal lap.
+#include <algorithm>
+#include <charconv>
+#include <iostream>
+#include <map>
+#include <stdexcept>
+#include <string_view>
+#include <tuple>
+#include <vector>
+
+#include "local_history_measure.h"
+
+namespace {
+using snaperz::complexity::List;
+using snaperz::complexity::Peak;
+using snaperz::complexity::peak;
+using snaperz::complexity::suffix_array;
+
+int number(std::string_view input) {
+    int value;
+    auto end = input.data()+input.size();
+    auto r = std::from_chars(input.data(), end, value);
+    if (r.ec != std::errc{} || r.ptr != end || value < 0)
+        throw std::invalid_argument("expected nonnegative integer");
+    return value;
+}
+
+// Use exactly the R neighboring letters on either side of a short interval.
+// Equal length-R prefixes are consecutive in suffix order.
+List names(List word, int radius) {
+    const int p = int(word.size());
+    radius = std::min(p, radius);
+    if (!radius) return List(p);
+    for (int i = 0; i < radius-1; ++i) word.push_back(word[i]);
+    word.push_back(0);
+    const int n = int(word.size());
+    List sa = suffix_array(word, 1+*std::max_element(word.begin(), word.end()));
+    List rank(n), cut(n);
+    for (int r = 0; r < n; ++r) rank[sa[r]] = r;
+    int common = 0;
+    for (int i = 0; i < n-1; ++i) {
+        const int j = sa[rank[i]-1];
+        while (word[i+common] == word[j+common]) ++common;
+        cut[rank[i]] = common < radius;
+        if (common) --common;
+    }
+    List id(p);
+    int group = 0;
+    for (int r = 0; r < n; ++r) {
+        group += cut[r];
+        if (sa[r] < p) id[sa[r]] = group;
+    }
+    return id;
+}
+
+using Column = std::vector<unsigned char>;
+
+struct Count {
+    int intervals = 0, hidden = 0;
+    int long_count = 0, long_ticks = 0, errors = 0;
+    Peak ratio{0};
+};
+
+Count measure(const Column& left, const Column& here, const Column& right,
+              int site, int radius) {
+    const int p = int(here.size());
+    List word(p);
+    for (int t = 0; t < p; ++t) word[t] = 1+2*left[t]+int(here[t]>0);
+    const List id = names(std::move(word), radius);
+    using Key = std::tuple<int, int, int>;
+    std::map<Key, std::map<Column, int>> groups;
+    Count result;
+    List pooled;
+    // The packed input at zero cannot be in a 01 interval.
+    for (int t = 0; t < p; ) {
+        if (left[t] || !here[t]) {
+            ++t;
+            continue;
+        }
+        const int a = t;
+        while (t < p && !left[t] && here[t]) ++t;
+        ++result.intervals;
+        result.hidden += t-a;
+        if (t-a > radius) {
+            ++result.long_count;
+            result.long_ticks += t-a;
+            for (int b = a; b < t; ++b) pooled.push_back(1+!right[b]);
+            pooled.push_back(3);
+        } else {
+            Column marks;
+            for (int b = a; b < t; ++b) marks.push_back(!right[b]);
+            ++groups[{t-a, id[(a+p-radius%p)%p], id[t%p]}][marks];
+        }
+    }
+    for (const auto& entry : groups) {
+        int most = 0;
+        for (const auto& [marks, count] : entry.second) {
+            most = std::max(most, count);
+            result.errors += count;
+        }
+        result.errors -= most;
+    }
+    pooled.push_back(0);
+    result.ratio = peak(pooled, site);
+    return result;
+}
+
+void run(int n, int radius, int cap) {
+    if (n < 1 || n > 255 || cap < 1 || cap > 3000000)
+        throw std::invalid_argument("expected width 1..255 and lap cap 1..3000000");
+    std::vector<Column> columns(n);
+    List x(n);
+    x[0] = n;
+    int p = 0;
+    do {
+        if (p == cap) throw std::runtime_error("cap reached before a full lap");
+        for (int i = 0; i < n; ++i) columns[i].push_back(x[i]);
+        for (int i = n-2; i >= 0; --i) {
+            if (!x[i]) continue;
+            if (x[i+1]) {
+                ++x[i];
+                --x[i+1];
+            } else {
+                x[i+1] = x[i]-1;
+                x[i] = 1;
+            }
+        }
+        ++p;
+    } while (x[0] != n);
+    List head;
+    for (int t = 0; t < p; ++t)
+        head.push_back(1+2*columns[0][t]+(n>1 && columns[1][t]));
+    head.push_back(0);
+    const Peak root = peak(head, 0);
+    std::cout << "head " << p << ' ' << root.d << ' ' << root.k << '\n';
+    for (int i = 1; i < n-1; ++i) {
+        Count r = measure(columns[i-1], columns[i], columns[i+1], i, radius);
+        std::cout << i << ' ' << r.intervals << ' ' << r.hidden << ' '
+                  << r.long_count << ' ' << r.long_ticks << ' ' << r.errors << ' '
+                  << r.ratio.d << ' ' << r.ratio.k << '\n';
+    }
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        if (argc != 4) throw std::invalid_argument("usage: transfer width radius cap");
+        run(number(argv[1]), number(argv[2]), number(argv[3]));
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
+    }
+}
