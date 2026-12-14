@@ -409,12 +409,16 @@ class Verify:
 class Discharges:
     """Discover the histories from the initial row with no zero-run clocks."""
 
+    verifier = Verify
+    initial = staticmethod(start)
+    advance = staticmethod(step)
+
     def __init__(self):
         self.reset()
 
     def reset(self):
         self.words = Words()
-        self.verify = Verify(self.words)
+        self.verify = self.verifier(self.words)
         self.work = Work()
         self.histories = {}
 
@@ -454,9 +458,9 @@ class Discharges:
         if type(n) is not int or n < 1:
             raise ValueError("positive width required")
         self.reset()
-        tails = start(n)
+        tails = self.initial(n)
         while True:
-            after, records = step(tails)
+            after, records = self.advance(tails)
             self.work.rounds += 1
             result = self.propose(tails, after, records)
             if result is not None:
@@ -465,7 +469,7 @@ class Discharges:
                     break
                 if exhausted:
                     continue
-                after, records = step(tails)
+                after, records = self.advance(tails)
                 self.work.conflicts += 1
             for key, c in records.items():
                 if key not in self.histories:
