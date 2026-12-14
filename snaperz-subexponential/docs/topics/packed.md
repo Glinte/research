@@ -1030,15 +1030,55 @@
 
 - Code · [`rank-schedule-period-chains.py`](../../rank-schedule-period-chains.py)
 
+## [A physical suffix forces identical sections in a binary family](../../rank-section-binary.md)
+
+- Code · [`rank_section_binary.py`](../../rank_section_binary.py)
+- Tests · [`test_rank_section_binary.py`](../../test_rank_section_binary.py)
+
 ## [An unconditional bound for the section mask and its first extensions](../../rank-section-capacity.md)
 
 - Code · [`rank_section_capacity.py`](../../rank_section_capacity.py)
 - Tests · [`test_rank_section_capacity.py`](../../test_rank_section_capacity.py)
 
+## [Physical branching at delay thirteen for gaps of four and six](../../rank-section-carry.md)
+
+- Code · [`rank_section_carry.py`](../../rank_section_carry.py)
+
+## [How many section bits are forced by the packed opening?](../../rank-section-connector.md)
+
+- Code · [`rank_section_connector.cpp`](../../rank_section_connector.cpp)
+
+## [Mass cost of a moving hole sequence](../../rank-section-current.md)
+
+- Code · [`rank_section_current.py`](../../rank_section_current.py)
+
+## [Variable first and last gaps in the binary delay test](../../rank-section-endpoints.md)
+
+- Code · [`rank_section_endpoints.py`](../../rank_section_endpoints.py)
+
+## [A second support test for gaps of three and four](../../rank-section-endpoints-physical.md)
+
+- Code · [`rank_section_endpoints_physical.py`](../../rank_section_endpoints_physical.py)
+
+## [How far can a repeating gap count lift the period?](../../rank-section-lift.md)
+
+- Code · [`rank_section_lift.py`](../../rank_section_lift.py)
+- Tests · [`test_rank_section_lift.py`](../../test_rank_section_lift.py)
+
+## [Verifying compressed section lengths with arbitrary endpoint gaps](../../rank-section-linear.md)
+
+- Code · [`rank_section_linear.py`](../../rank_section_linear.py)
+- Tests · [`test_rank_section_linear.py`](../../test_rank_section_linear.py)
+
 ## [Returning an open prefix through all ones](../../rank-section-root.md)
 
 - Code · [`rank_section_root.py`](../../rank_section_root.py)
 - Tests · [`rank_section_root_tests.py`](../../rank_section_root_tests.py)
+
+## [Repeated endpoint pairs give a linear period bound](../../rank-section-tape.md)
+
+- Code · [`rank_section_tape.py`](../../rank_section_tape.py)
+- Tests · [`test_rank_section_tape.py`](../../test_rank_section_tape.py)
 
 ## [How long do the first m minus one particles agree?](../../rank-shadow.md)
 
@@ -1200,6 +1240,23 @@
 ## [Descend only on observed intervals of the packed orbit](../../rank-transfer-windows.md)
 
 - Tests · [`rank_transfer_windows_tests.py`](../../rank_transfer_windows_tests.py)
+
+## [Linear error through a chain of triple readings at even widths](../../rank-triple-chain.md)
+
+- Tests · [`test_rank_triple_chain.py`](../../test_rank_triple_chain.py)
+
+## [Triple readings can hide a required diagonal](../../rank-triple-gate-obstruction.md)
+
+- Tests · [`test_rank_triple_gate_obstruction.py`](../../test_rank_triple_gate_obstruction.py)
+
+## [A diagonal rule at both parities](../../rank-triple-gates.md)
+
+- Code · [`rank_triple_gates.py`](../../rank_triple_gates.py)
+- Tests · [`test_rank_triple_gates.py`](../../test_rank_triple_gates.py)
+
+## [Passing ordinary triples across an arbitrarily wide even strip](../../rank-triple-min-plus.md)
+
+- Tests · [`test_rank_triple_min_plus.py`](../../test_rank_triple_min_plus.py)
 
 ## [Four cuts for triple occupancy, two at even width](../../rank-triple-predict.md)
 

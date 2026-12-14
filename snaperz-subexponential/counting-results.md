@@ -129,6 +129,19 @@ the physical boundary mass given initial values. Two suffice
 at even widths. A single ordinary triple at the other end
 then completes the strip.
 
+For arbitrarily wide even strips, errors in the entering
+changes [do not grow](rank-triple-chain.md) in total absolute
+value when the intervening triples agree and time parities
+match. A [shortest path calculation](rank-triple-min-plus.md)
+also bounds the factor score after adjoining the exit changes.
+With fixed inputs, [prefix minima](rank-triple-gates.md) give
+at most \(n(b-a)\) exceptional ticks for cuts a through b. Outside
+that common set all rows give the same exit changes. At odd
+widths the same calculation can use an extra bit for an
+isolated occupied pair. A [width-25 example](rank-triple-gate-obstruction.md)
+needs opposite choices of a path edge despite five identical
+rows of triple readings.
+
 ### A route through charges at births
 
 When an empty site receives h particles, count the b ticks
@@ -247,6 +260,45 @@ if given a free input bit at its right edge. [The same obstruction](rank-triple-
 holds for the triples and survives every choice of erasures
 at the pair 16,17. This supplies no such lower bound on
 an actual packed lap.
+
+A [125-site example](rank-section-connector.md) respects the
+first 935 compulsory section masks. At large even widths its
+first site-17 disagreement at tick 439,354 is as early as the
+native pair rules permit for 64 through 125 retained sites.
+
+### What the physical suffix forces on binary section gaps
+
+On certain stretches of 468-tick sections the vacancies at
+site 17 have two possible spacings after a fixed adjustment
+at the join. Following their discharges to the right costs
+[a known amount of mass](rank-section-current.md). With only
+one discharge per occupied run, this gives a delay s of at
+most \(n-17\) in gap entries. When both endpoint gaps are
+short, [every sufficiently long stretch](rank-section-binary.md)
+has identical sections.
+
+With [free endpoints](rank-section-endpoints.md), even the
+same delay can permit exponentially many choices. For gaps
+of three and four the [next support test](rank-section-endpoints-physical.md)
+still forces a period of at most linear length on long
+physical stretches. For gaps of four and six,
+[different Catalan starts](rank-section-carry.md) can encode
+arbitrary choices at delay thirteen using width proportional
+to the duration.
+
+Two conditional algorithms work directly on compressed lists
+of section data. Both decide whether the given block can
+repeat under the delay equation and find the exact period
+in copies of the block.
+
+| Supplied data per section | Bound on the additional period |
+|---|---|
+| [Number of gaps](rank-section-linear.md) | [\(\exp(O(\sqrt{s\log(2s)}))\)](rank-section-lift.md) |
+| [First and last gap](rank-section-tape.md) | At most s |
+
+These periods describe gap words. We still need to control
+the supplied data and the sections outside these families
+on the packed lap.
 
 ### A route through a partition of the row
 

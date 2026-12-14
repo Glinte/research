@@ -1,7 +1,7 @@
 # A physical suffix forces identical sections in a binary family
 
 Consider a consecutive list of the length-468 sections in the
-[open obstruction](rank-triple-section.md#A-compulsory-bit-at-the-first-differing-gap).
+[open obstruction](rank-triple-section.md#a-compulsory-bit-at-the-first-differing-gap).
 At each visit the head is 18 followed by sixteen zeros.
 Use the [section gap list](rank-section-capacity.md#a-list-of-hole-gaps)
 from \(-2\) through the holes of B to 436. Impose these conditions.
