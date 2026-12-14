@@ -175,6 +175,14 @@ At n=69 the largest ratio is 42178/13, about 3244, on visits by
 particle 32 to site 24. The rank merge bound below implies this
 criterion. Its relation to the site criterion on packed laps is open.
 
+The [split excursion counter](rank-factor.md) keeps the depth of
+an excursion separate from the type of its opening step. The new
+ratio is bounded by the previous four-symbol ratio and by
+\(O(n\log(p+1)D)\) for the single-site ratio D. It also inherits
+the bound from rank visits with starting gaps and elapsed times.
+
+    RankHistories().packed(21, gaps="split")
+
 The [excursion bound](rank-fringes.md) starts from the motion
 of the last particle. While a particle waits, its left neighbor
 can make a hidden excursion. At either parity the cost is
@@ -212,6 +220,29 @@ L was one or two at all 51 measured widths. No general bound is
 proved for either parameter. At even widths the [binary walk
 description](paired-history.md) gives another way to bound W
 through prediction from a single mark.
+
+A different condition suffices on each repeated stretch of the
+shared particle. The [joint history theorem](rank-factor-runs.md)
+needs just one of the two marks or their common absence to repeat
+on each piece. Its [one-piece version](rank-repeat.md) costs
+**poly(n,W,H)**. On a period-d interval trim Hd ticks at each
+end and require either mark to have period qd for some q at most H.
+The same 51 widths give H at most two. A reversible sweep argument
+shows that sublinearly many variable ranks on a suitable section
+of each long repetition would suffice for subexponential H.
+
+The [forbidden shift counter](rank-shifts.md) instead computes
+which offsets of two compressed words would place both marks at
+the same time. It can handle a [native prefix](rank-alignment-orbits.md)
+where L grows linearly with an exponential period. Even an erodible
+orbit outside the packed case needs L equal to five at width 30.
+The [valley identity](rank-periodic-valleys.md) forces one mark
+to propagate through certain oscillations. On the [period-six
+pattern](rank-periodic-six.md), six followers force unsplit peaks
+in a mixed chain to occur at spacings three or five. Including
+the [whole prefix](rank-periodic-left.md) bounds the blocked
+peak period by 24 at heights through 18 when at least 299
+complete blocks remain after dropping the first peak.
 
 The [sampled version](carry-return-stars.md) records extra information
 about particles on the right, separating visits to the same position.

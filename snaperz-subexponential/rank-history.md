@@ -427,6 +427,11 @@ V on all motions from depth one and B on all deeper motions. The
 polynomial theorem still holds, now with just a constant number of
 states per grammar node in the excursion check.
 
+The [split variant](rank-factor.md) uses `packed(n, gaps="split")`
+to keep opener types and depths on separate clocks. Its ratio
+cannot exceed this four-symbol ratio and is also bounded using
+the occupancy histories of individual sites.
+
 The letter after V identifies the motion of X at depth one. B means
 U, another V means F, and an opener means D. A terminal V takes the
 last motion of the required depth-one list. Require that a nonfinal

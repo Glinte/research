@@ -63,6 +63,10 @@
 - Code · [`rank_history.py`](../../rank_history.py)
 - Tests · [`test_rank_history.py`](../../test_rank_history.py), [`test_rank_path_transfer.py`](../../test_rank_path_transfer.py)
 
+## [Reading rank excursions from single sites](../../rank-factor.md)
+
+- Tests · [`test_rank_factor.py`](../../test_rank_factor.py), [`test_rank_path_transfer.py`](../../test_rank_path_transfer.py)
+
 ## [Exponentially many rank endpoints with subexponential site histories](../../local-history-feedback.md)
 
 - Code · [`local_history_feedback.py`](../../local_history_feedback.py)
@@ -229,6 +233,35 @@
 
 - Code · [`rank_alignment_census.cpp`](../../rank_alignment_census.cpp)
 - Tests · [`test_rank_alignment_census.py`](../../test_rank_alignment_census.py)
+
+## [A six-step rank word forcing separation on the scale of a full lap](../../rank-alignment-orbits.md)
+
+- Tests · [`test_rank_alignment_orbits.py`](../../test_rank_alignment_orbits.py)
+
+## [Computing the forbidden shifts of two masks](../../rank-shifts.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_shifts.py`](../../rank_shifts.py)
+- Tests · [`test_rank_shifts.py`](../../test_rank_shifts.py)
+
+## [A joint history from one locally periodic mask](../../rank-factor-runs.md)
+
+## [Repetition on one side of a particle](../../rank-repeat.md)
+
+- Code · [`rank_repeat.py`](../../rank_repeat.py)
+- Tests · [`test_rank_repeat.py`](../../test_rank_repeat.py)
+
+## [A split survives a straight descent and ascent](../../rank-periodic-valleys.md)
+
+- Tests · [`rank_periodic_valleys_tests.py`](../../rank_periodic_valleys_tests.py)
+
+## [The split language on a period-six stretch](../../rank-periodic-six.md)
+
+- Tests · [`rank_periodic_six_tests.py`](../../rank_periodic_six_tests.py)
+
+## [The true head restricts the blocked peaks of a six-step run](../../rank-periodic-left.md)
+
+- Code · [`rank_periodic_left.cpp`](../../rank_periodic_left.cpp)
+- Tests · [`rank_periodic_left_tests.py`](../../rank_periodic_left_tests.py)
 
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 
