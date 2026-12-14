@@ -150,3 +150,44 @@ More generally, on any one repeated template of unit gaps with
 \(m\le4\) and period d, the same argument gives at most \(5dgk\)
 factors, by choosing the starting phase for m. The d factor
 prevents an immediate uniform bound for long templates.
+
+## Longer gaps and changes of the discharge bit
+
+On any stretch with m equal to three or four, allowing the two
+lengths to alternate and **arbitrary zero gaps**, split at changes
+of \(\chi\). At most \(2+2R\) pieces suffice. Here R counts
+records before the last on which
+\[
+                           b-h\ge m-2.
+\]
+The left side is the change in total mass strictly before i from
+the beginning of this record to the beginning of the next, by the
+[prefix increments](gap-transfer.md#a-single-cyclic-word-per-cut).
+In particular for constant m four a rise of at least two is
+necessary at each change from zero to one. If every record has
+\(h\ge b-1\), two pieces suffice. If \(h\le b\) throughout,
+at most \(n+2\) suffice because the mass can rise by at most n
+in total.
+
+To prove this, consider a record with \(\chi=0\), even allowing
+arbitrary m on this record. The right support is \(1^{m-1}0\),
+so the pile sent by the final discharge is
+\[
+                        d=h+a-1=m-1-(b-h).
+\]
+If \(d\ge2\), the right neighbor starts the zero gap positive
+and the third bit of Q is false. Both facts persist throughout
+the gap. Indeed a positive right pile of size y with next support
+one becomes \(y+1\). With next support zero it becomes one, and
+its neighbor receives \(y-1\), positive unless the third bit
+was already true. Thus at the final empty tick we still have
+\(u=1\) and the third bit false. The five-state table forces
+\(\chi=0\) on any next run of length at most four. The table
+uses only the last empty tick for that one run.
+
+Every change from zero to one therefore has \(d\le1\). There
+are at most R such changes and at most one more change in the
+opposite direction. Each resulting piece satisfies the first
+decoder row even without phase information. This bounds the
+effect of a monotone prefix mass on longer-gap repetitions,
+leaving the number of large rises in general open.

@@ -41,11 +41,17 @@ class ConstantSupportTests(unittest.TestCase):
             for i in range(1, n):
                 t = 0
                 actual = []
+                previous = None
                 for (z, m), b, many, u, w, right in records(rows, i):
                     t += z
                     a = m-b
                     h = rows[t][i]
                     actual.append((a, h))
+                    if m <= 4 and many and previous is not None:
+                        old_m, old_b, old_h, old_many = previous
+                        if not old_many:
+                            self.assertGreaterEqual(old_b-old_h, old_m-2)
+                    previous = m, b, h, many
                     if z == 1 and (a <= 1 or (a == 3 and b == 1)):
                         current = state(*rows[t-1][i+1:i+3])
                         after = state(*rows[(t+m) % len(rows)][i+1:i+3])
