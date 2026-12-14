@@ -1,6 +1,7 @@
 // Literal binary indicator maxima for one packed lap. See carry-return-patterns.md.
 #include <charconv>
 #include <iostream>
+#include <string>
 #include <string_view>
 #include <unordered_map>
 #include <utility>
@@ -82,6 +83,85 @@ struct Maximum {
     }
 };
 
+struct ColoredStacks {
+    struct Node {
+        int parent, height;
+        int child[2] = {-1, -1};
+        char color;
+    };
+
+    std::string_view palette;
+    std::vector<Node> nodes{{-1, 0, {-1, -1}, '-'}};
+
+    explicit ColoredStacks(std::string_view palette) : palette(palette) {
+        if (palette.empty() || palette.find_first_not_of("01") != std::string_view::npos)
+            throw std::invalid_argument("use binary colors, starting at the rightmost zero");
+    }
+
+    int prepend(int id, int length, int bit) {
+        if (bit) return nodes[id].parent;
+        int height = nodes[id].height;
+        int zeros = (height+length)/2;
+        char color = palette[zeros%palette.size()];
+        int next = nodes[id].child[color-'0'];
+        if (next < 0) {
+            if (nodes.size() >= std::numeric_limits<int>::max())
+                throw std::length_error("too many stack nodes");
+            next = int(nodes.size());
+            nodes[id].child[color-'0'] = next;
+            nodes.push_back({id, height+1, {-1, -1}, color});
+        }
+        return next;
+    }
+
+    void print(int id) const {
+        if (!id) {
+            std::cout << '-';
+            return;
+        }
+        std::string label;
+        for (; id; id = nodes[id].parent) label.push_back(nodes[id].color);
+        std::reverse(label.begin(), label.end());
+        std::cout << label;
+    }
+};
+
+// Read windows from the right. The first bit is already final. Recover
+// the second by conservation of the count through these two positions.
+void report_colors(const Lap& lap, int n, int b, std::string_view palette) {
+    ColoredStacks stacks(palette);
+    List ids(lap.p), right(lap.p);
+    Column codes(lap.p), raw(lap.p);
+    for (int j = 2*n-1; j >= 2*n-b+2; --j)
+        for (int t = 0; t < lap.p; ++t) {
+            raw[t] = (raw[t] << 1) | lap.at(j, t);
+            right[t] += lap.at(j, t);
+        }
+    Maximum maximum;
+    const Key mask = (Key(1) << (b-2))-1;
+    for (int j = 2*n-b; j >= 0; --j) {
+        for (int t = 0; t < lap.p; ++t) {
+            int u = (t+1)%lap.p;
+            Key second = right[u]+lap.at(j+1, u)-right[t];
+            codes[t] = (Key(ids[t]) << b) | (raw[t] << 2) | (second << 1) | lap.at(j, u);
+        }
+        maximum.measure(codes, j);
+        if (!j) break;
+        for (int t = 0; t < lap.p; ++t) {
+            ids[t] = stacks.prepend(ids[t], 2*n-j-b, lap.at(j+b-1, t));
+            raw[t] = ((raw[t] << 1) & mask) | lap.at(j+1, t);
+            right[t] += lap.at(j+1, t);
+        }
+    }
+    const auto& best = maximum.best;
+    std::cout << n << ' ' << b << ' ' << lap.p << ' ' << maximum.size << ' '
+              << best.d << ' ' << best.k << ' ' << best.site << ' ';
+    for (int i = 0; i < b; ++i) std::cout << ((maximum.winner >> i) & 1);
+    std::cout << ' ';
+    stacks.print(int(maximum.winner >> b));
+    std::cout << ' ' << maximum.occurrences << '\n';
+}
+
 void report(const Lap& lap, int n, int b, int position) {
     Column codes(lap.p);
     for (int i = 0; i < b; ++i)
@@ -157,6 +237,13 @@ void report_ties(const Lap& lap, int n) {
 
 int main(int argc, char** argv) {
     try {
+        if ((argc == 5 || argc == 6) && std::string_view(argv[1]) == "--colors") {
+            int n = number(argv[2], 2, std::numeric_limits<int>::max()/2);
+            int b = number(argv[3], 3, std::min(32, 2*n));
+            int cap = argc == 6 ? number(argv[5], 1, std::numeric_limits<int>::max()-2) : 2000000;
+            report_colors(Lap(n, cap), n, b, argv[4]);
+            return 0;
+        }
         if ((argc == 3 || argc == 4) && (std::string_view(argv[1]) == "--parity"
                                       || std::string_view(argv[1]) == "--ties")) {
             int n = number(argv[2], 2, std::numeric_limits<int>::max()/2);
@@ -166,7 +253,7 @@ int main(int argc, char** argv) {
             return 0;
         }
         if (argc < 3 || argc > 5)
-            throw std::invalid_argument("usage: patterns n b [cap [position]] | --parity/--ties n [cap]");
+            throw std::invalid_argument("usage: patterns n b [cap [position]] | --parity/--ties n [cap] | --colors n b palette [cap]");
         int n = number(argv[1], 2, std::numeric_limits<int>::max()/2);
         int b = number(argv[2], 3, std::min(64, 2*n));
         int cap = argc >= 4 ? number(argv[3], 1, std::numeric_limits<int>::max()-2) : 2000000;

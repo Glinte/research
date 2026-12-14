@@ -1,11 +1,13 @@
 """Check the sparse indicator maximum against literal binary factor sets."""
 
+from fractions import Fraction
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
 
+from carry_return_colors import sweep as colored_sweep
 from snaperz import reference_count
 from test_carry_return_parity import trace as parity_trace
 from test_carry_return_patterns import trace
@@ -56,7 +58,8 @@ class Tests(unittest.TestCase):
             self.assertEqual(out, expected(16, b, 10))
 
     def test_boundaries(self):
-        for args in ('8 2', '8 17', '8 5 29', '8 5 30 12', '33 65'):
+        for args in ('8 2', '8 17', '8 5 29', '8 5 30 12', '33 65',
+                     '--colors 5 3 2', '--colors 5 4 01 1', '--colors 19 33 0'):
             proc = subprocess.run([self.binary, *args.split()], capture_output=True)
             self.assertNotEqual(proc.returncode, 0)
         out = subprocess.check_output([self.binary, '32', '64', '6590'], text=True)
@@ -78,6 +81,34 @@ class Tests(unittest.TestCase):
                 answer.extend((d, k, winner))
             out = subprocess.check_output([self.binary, '--parity', str(n)], text=True)
             self.assertEqual(list(map(int, out.split())), answer)
+
+    def test_colors(self):
+        for n in range(2, 11):
+            ticks = reference_count(n)['period']
+            for b in sorted({3, n+1, 2*n}):
+                for palette in ('0', '01', '1010'):
+                    def color(z, stack):
+                        return int(palette[z % len(palette)])
+
+                    tape = (1,)*n+(0,)*n
+                    frames = []
+                    for _ in range(ticks):
+                        frame, tape = colored_sweep(tape, b, color)
+                        frames.append(frame)
+                    keys = set.union(*frames)
+                    best = max(Fraction(*peak(tuple(k in f for f in frames))) for k in keys)
+                    output = subprocess.check_output(
+                        [self.binary, '--colors', str(n), str(b), palette], text=True)
+                    width, size, p, count, d, k, j, word, label, ones = output.split()
+                    self.assertEqual(list(map(int, (width, size, p, count))),
+                                     [n, b, ticks, len(keys)])
+                    winner = (int(j), tuple(map(int, word)),
+                              () if label == '-' else tuple(map(int, label)))
+                    self.assertIn(winner, keys)
+                    data = tuple(winner in frame for frame in frames)
+                    self.assertEqual(sum(data), int(ones))
+                    self.assertEqual(peak(data), (int(d), int(k)))
+                    self.assertEqual(Fraction(int(d), int(k)), best)
 
     def test_ties(self):
         for n in range(2, 17):
