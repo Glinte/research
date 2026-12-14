@@ -144,7 +144,7 @@ def verify(table=None, descent=DESCENT, back=RETURN):
     for index, part in enumerate((descent, back)):
         for c in part:
             i = len(x)-1
-            r = w.birth(x)[0]
+            birth = r = w.birth(x)[0]
             if c == 'Q':
                 x = w.turn(x)
             elif c == 'D':
@@ -161,6 +161,13 @@ def verify(table=None, descent=DESCENT, back=RETURN):
                 raise ValueError("unknown step")
             peak = max(peak, r-1-i)
             extra = max(extra, r-1-3*i)
+            # The tighter allocation in prefix-allowance.md leaves two
+            # units over the birth mass and one over the matching mass.
+            # The return is used only if a full block still follows it.
+            j = i + index*BLOCK
+            budget = 1+j+2+(j+1)//2
+            if birth+2 > budget or r+1 > budget:
+                raise ValueError("outside the alternating mass allocation")
         if not index:
             if extra or len(x) != 1:
                 raise ValueError("descent did not fit the bottom allocation")
