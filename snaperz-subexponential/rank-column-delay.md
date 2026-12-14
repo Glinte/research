@@ -217,3 +217,30 @@ Thus \(z_i=1,\ a_i=R_i-1,\ \ell_i=b_i+R_i-1\).
 Except at the last index \(R_{\bar i}=R_i\), and (1) gives
 the claim. In particular a pair of stretches read in opposite
 directions cannot place these short runs independently.
+
+For example, consider \(R+1\) copies of \(1^{12}00\) followed
+by \(110\) in the **same** mask. Keep the last R long runs
+and the final short one. The third inequality is automatic.
+If \(5R>4(n-j)\), some long run at most
+\(1+\lfloor4(n-j)/5\rfloor\) places before the short one
+must have a reversed partner of length two. This deduction
+uses the rest of the packed mask but needs no pile values.
+
+## Checks
+
+The [cycle check](rank-column-delay.py) uses the ordinary
+sweep in reverse order. From every eligible start it tries
+the longest possible stretch, allowing a full cycle plus n
+extra runs when there is no interruption. It picks the delay
+from the initial support bits along the diagonal. The packed
+test extracts the incoming mask separately.
+
+| Sample | Rows | Comparisons in (1) | Both true with positive delay | Largest delay |
+|---|---:|---:|---:|---:|
+| All 826 cycles through width 10 | 23,713 | 12,410 | 3,803 | 3 |
+| Packed laps through width 30 | 46,830 | 204,638 | 116,439 | 4 |
+
+The latter sample also checks 202,477 comparisons of the
+reflected marks \(P\).
+
+    python3 rank-column-delay.py
