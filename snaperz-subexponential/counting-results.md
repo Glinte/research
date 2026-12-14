@@ -86,6 +86,27 @@ smaller exponential base than the ambient row count for every
 fixed C. Two boundary currents describe the interaction with
 the omitted interval. The bound still allows exponential growth.
 
+At even widths the [entropy tradeoff](paired-critical.md)
+gives a stronger statement about typical starts if the packed
+period approaches the full sector rate. In that case the
+history of any interval of \(o(n)\) ranks through \(O(n)\)
+ticks has Shannon entropy \(o(n)\) under a uniform packed
+phase. This leaves open how many rare histories occur.
+
+There is a [stopping test](rank-mask-transport.md) for reading
+the current at an edge from a finite past of ordinary masks.
+If the test needs more than T ticks, a positive pile must
+have survived at least \(T-2\) steps. For a given site the
+number of Catalan rows requiring more history is at most
+\(C\alpha^n e^{-cT}\), with \(\alpha=4\) in general and
+\(\alpha=\sqrt{27/4}\) on the even sectors. The packed lap
+can be a small fraction of these sectors.
+When all masks are observed for \(T+3\) ticks at even width,
+the [multiplicity bound](rank-mask-fibers.md) limits the
+number of compatible phases to twice the Fibonacci number
+of index \(\max(1,n-\lceil T/2\rceil)\). Exponential ambiguity
+requires linearly many paths surviving together.
+
 We can also study [separate binary readings](rank-mask-parity.md).
 For one site take the XOR of its two edge bits at three
 different relative delays, for example zero, one and two.
@@ -122,6 +143,9 @@ Each disagreement away from the boundary forces another
 nearby one, and their projections bound the number of
 possible common histories. This gives a sufficient test
 without having to decode every missing bit in isolation.
+On general paired rows that second disagreement can be
+[the only additional one](rank-mask-localized.md) for
+linearly many ticks in both directions around the event.
 
 For comparison, directly filling two missing masks at even
 width leaves [one bit at certain births](rank-mask-two-holes.md).
@@ -288,6 +312,17 @@ different starting rows both rates are nearly attained.
 On the packed lap at width 43 the [positive difference](rank-charge-spectrum.md#comparing-positive-birth-differences)
 with site one has 4,281 distinct 86-tick words at site
 sixteen and 1,942,978 at site seventeen.
+
+The [cross-width filter](rank-section-filters.md) replaces
+matches to earlier section openings and removes forced margins.
+A subexponential bound on the resulting factor scores is
+equivalent to one on the unfiltered packed section scores.
+The dictionaries use only smaller packed widths.
+Alternatively count [new cycles](rank-section-cycles.md)
+in the graph of possible left and right neighbors of each
+section word. The total over all lengths and widths through
+n is polynomial in n and the largest section score, and
+bounds that score up to an additive n.
 For any sublinear prefix, two consecutive section rows with a
 sublinear number of piles retained determine the intervening
 prefix history.

@@ -119,6 +119,10 @@
 - Code · [`paired_layers.py`](../../paired_layers.py)
 - Tests · [`test_paired_layers.py`](../../test_paired_layers.py)
 
+## [A tradeoff between orbit size and local history entropy](../../paired-critical.md)
+
+- Tests · [`test_paired_critical.py`](../../test_paired_critical.py)
+
 ## [Binary walks and changing the direction of prediction](../../paired-history.md)
 
 - Code · [`paired_history.cpp`](../../paired_history.cpp)
@@ -829,9 +833,18 @@
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
 - Tests · [`test_rank_mask_clock.py`](../../test_rank_mask_clock.py), [`test_rank_relation.py`](../../test_rank_relation.py)
 
+## [How many rows can share a strip of collision masks?](../../rank-mask-fibers.md)
+
+- Code · [`rank_mask_fibers.py`](../../rank_mask_fibers.py)
+- Tests · [`test_rank_mask_fibers.py`](../../test_rank_mask_fibers.py)
+
 ## [Filling a missing collision mask from ordinary readings](../../rank-mask-interpolation.md)
 
 - Tests · [`test_rank_mask_interpolation.py`](../../test_rank_mask_interpolation.py)
+
+## [A mask disagreement confined to two edges for linear time](../../rank-mask-localized.md)
+
+- Tests · [`test_rank_mask_localized.py`](../../test_rank_mask_localized.py)
 
 ## [Two shifted drops supply the marks on one collision mask](../../rank-mask-marks.md)
 
@@ -849,6 +862,11 @@
 
 - Code · [`rank_mask_relay.py`](../../rank_mask_relay.py)
 - Tests · [`test_rank_mask_relay.py`](../../test_rank_mask_relay.py)
+
+## [An exponential tail for pile lifetimes and mask decoding](../../rank-mask-transport.md)
+
+- Code · [`rank_mask_transport.py`](../../rank_mask_transport.py)
+- Tests · [`test_rank_mask_transport.py`](../../test_rank_mask_transport.py)
 
 ## [Two missing masks at even width](../../rank-mask-two-holes.md)
 
@@ -1078,6 +1096,11 @@
 
 - Code · [`rank_section_current.py`](../../rank_section_current.py)
 
+## [Fresh two-sided cycles across packed widths](../../rank-section-cycles.md)
+
+- Code · [`rank_section_cycles.py`](../../rank_section_cycles.py)
+- Tests · [`rank_section_cycles_tests.py`](../../rank_section_cycles_tests.py)
+
 ## [Spacing of the two opposite double discharges](../../rank-section-double.md)
 
 - Code · [`rank_section_double.py`](../../rank_section_double.py)
@@ -1089,6 +1112,11 @@
 ## [A second support test for gaps of three and four](../../rank-section-endpoints-physical.md)
 
 - Code · [`rank_section_endpoints_physical.py`](../../rank_section_endpoints_physical.py)
+
+## [Filtering the packed section word across widths](../../rank-section-filters.md)
+
+- Code · [`rank_section_filters.py`](../../rank_section_filters.py)
+- Tests · [`rank_section_filters_tests.py`](../../rank_section_filters_tests.py)
 
 ## [How far can a repeating gap count lift the period?](../../rank-section-lift.md)
 
