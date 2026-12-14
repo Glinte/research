@@ -410,6 +410,17 @@
 
 - Tests · [`test_rank_block_shifts.py`](../../test_rank_block_shifts.py)
 
+## [Simple visit gaps can hide all the interval readings beyond site 16](../../rank-block-snapshot-gaps.md)
+
+- Tests · [`test_rank_block_snapshot_gaps.py`](../../test_rank_block_snapshot_gaps.py)
+
+## [Average the interval scores at each cut before taking a local maximum](../../rank-block-snapshot-rows.md)
+
+## [Counting from interval masses at sparse times](../../rank-block-snapshots.md)
+
+- Code · [`rank_block_snapshots.cpp`](../../rank_block_snapshots.cpp), [`rank_block_snapshots.py`](../../rank_block_snapshots.py)
+- Tests · [`test_rank_block_snapshot_scan.py`](../../test_rank_block_snapshot_scan.py), [`test_rank_block_snapshots.py`](../../test_rank_block_snapshots.py)
+
 ## [Distinct middle words force independent rows](../../rank-block-span.md)
 
 ## [A block with a simple total and a complicated reflected pair](../../rank-block-strip.md)
@@ -422,6 +433,10 @@
 
 - Code · [`rank_charge_decode.py`](../../rank_charge_decode.py)
 - Tests · [`test_rank_charge_differences.py`](../../test_rank_charge_differences.py)
+
+## [One stationary binary reading of short windows](../../rank-charge-hash.md)
+
+- Tests · [`test_rank_charge_hash.py`](../../test_rank_charge_hash.py)
 
 ## [Exact charge counts at the first sixteen sites](../../rank-charge-head.md)
 
@@ -447,6 +462,8 @@
 
 - Code · [`rank-charge-spectrum.cpp`](../../rank-charge-spectrum.cpp)
 - Tests · [`test_rank_charge_spectrum.py`](../../test_rank_charge_spectrum.py)
+
+## [Combining pair observations with cost per neighbor](../../rank-charge-star.md)
 
 ## [Two independent charge patterns can reach the same seven masks](../../rank-charge-strip.md)
 
@@ -886,7 +903,18 @@
 - Code · [`rank_mask_fibers.py`](../../rank_mask_fibers.py)
 - Tests · [`test_rank_mask_fibers.py`](../../test_rank_mask_fibers.py)
 
+## [One bit per sampled strip and time](../../rank-mask-hash.md)
+
 ## [A head repetition test on one number per section](../../rank-mask-head.md)
+
+## [Closed cycles with one long sixteen-zero return](../../rank-mask-head-cycle.md)
+
+- Code · [`rank_mask_head_cycle.py`](../../rank_mask_head_cycle.py)
+- Tests · [`test_rank_mask_head_cycle.py`](../../test_rank_mask_head_cycle.py)
+
+## [Intersections of through paths in the two time directions](../../rank-mask-incidence.md)
+
+- Tests · [`test_rank_mask_incidence.py`](../../test_rank_mask_incidence.py)
 
 ## [Filling a missing collision mask from ordinary readings](../../rank-mask-interpolation.md)
 
@@ -944,6 +972,11 @@
 
 - Code · [`rank_mask_relay.py`](../../rank_mask_relay.py)
 - Tests · [`test_rank_mask_relay.py`](../../test_rank_mask_relay.py)
+
+## [One-bit tests on clipped snapshots](../../rank-mask-snapshots.md)
+
+- Code · [`rank_mask_snapshots.py`](../../rank_mask_snapshots.py)
+- Tests · [`test_rank_mask_snapshots.py`](../../test_rank_mask_snapshots.py)
 
 ## [Sparse differences encode all larger radii](../../rank-mask-survival.md)
 
