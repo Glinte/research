@@ -149,3 +149,110 @@ laps through width 20 and reads the obstructing episodes in all
 three pieces.
 
     python3 rank-gap-return.py
+
+## An autonomous excursion at the mass of the gap
+
+Let the two visible episodes flanking a retained gap have final
+collision length \(b_-\) on the first and birth pile \(h_+\) on
+the second. Number the first drop zero and the next birth \(Z+1\).
+Write p for the mass through j on ticks 1 through \(Z+1\),
+constant by the [gap rule](rank-visible-splice.md#the-exact-exchange).
+Then
+\[
+                  p\ge j+\max(b_-,h_+),\qquad p\text{ even}.
+\]
+At the next birth the mass strictly before j is \(p-h_+\).
+At the first birth it was \(p-b_-\). Both are even by the
+[sector parity at selected births](rank-column-even.md#notation-and-results).
+
+At tick zero keep the first p particles and pad to width p. This
+keeps the first j sites, sets site j to one and empties all sites
+farther right. It is a Catalan row in the same alternating sector.
+Run ordinary isolated **inverse time** at this width, without inputs.
+
+* Site \(i=j+1\) is positive at tick \(-1\), empty for exactly
+  \(Z+2\) ticks and positive again at \(Z+2\), with arrival
+  pile \(h_+-1\) and height \(p-j-h_+\).
+* The first j sites and the support of j are exact through
+  \(Z+1\). The interior visits of j in this excursion, excluding
+  zero and \(Z+1\), are precisely the hidden singletons.
+
+For the backward step to \(-1\) apply the ordinary forward sweep.
+The carry reaching the gate between \(j-1\) and j is at least
+two. Indeed on the actual row both sites were positive at
+\(-1\) since \(b_-\ge2\), ruling out carries zero and one.
+The isolated row has the same carry, so the one at j becomes two,
+then sends one to i. This one stays at i for the rest of that
+sweep. In inverse time the truncated j drops at zero and the
+left side agrees. During the gap j is empty or a silent singleton.
+It agrees with the isolated trajectory, since every singleton
+sees an empty right neighbor. Thus the next birth also agrees.
+One more isolated step gives the claimed arrival at i.
+
+Consecutive such excursions with intermediate \(h=b=2\) splice
+into **one** isolated width-p trajectory. From birth the isolated
+suffix at j alternates \((2,0),(1,1)\) with trailing zeros, then
+drains in two hits as above. The left side still sees exactly the
+same support, and at the drop the isolated row is precisely the
+next truncation. This gives a true Catalan realization of the
+[adjusted prefix](rank-prefix-input.md) in this case. For
+\(p=j+2\) it also gives the terminal word of that realization.
+It has ones exactly at offsets \(1,3,\ldots,a\) from each such
+birth between excursions. The narrower trajectory need not be
+on the packed cycle.
+
+### Two contacts and small gaps
+
+Suppose \(h_+=b_-=p-j\). For \(Z\le11\), the only possibilities
+are
+
+| Z | Hidden visits relative to the first drop |
+|---:|:---|
+| 3, 7, 11 | None |
+| 9 | 4 and 6 |
+
+Apply the [height-zero gap rules](rank-column-gaps.md#what-the-preceding-site-can-do)
+at i, with odd arriving pile and \(k=Z+2\) empty ticks. Lengths
+3 and 7 for k are impossible. There is no interior visit through
+k nine, and k eleven forces both visits. For k thirteen the only
+candidate offsets here are 4, 6, 8. A visit at 8 requires 6.
+[Reflection](rank-visible-splice.md#reflection) reverses the gap
+and gives the same contact hypothesis at the other end, so 4
+also requires 6. With a visit at 6, omitting 8 would leave five
+empty ticks ending at j with even pile and height zero, impossible.
+Likewise 4 is required.
+
+To exclude all three visits, name the piles immediately before
+j in order Y, W, V. Take missing sites empty. On ticks 3 through
+8 the Y values are
+\[
+                         2,1,2,1,2,1.
+\]
+Each two supplied a singleton and reset to one. Thus W vanishes
+on 3 through 7, by parity at the twos and the required gains at
+the intermediate ones. Since \(Y(2)=0\) by the left tick rule,
+\(W(2)=3\). Hence \(V(2)>0\) to drop W, and \(V(3)=1\)
+by persistence and \(W(4)=0\).
+
+The three empty ticks at j after the last visit end with
+\(h_+\) at height zero. Their
+[full descent](rank-column-gaps.md#a-descent-all-the-way-to-a-unit-gap)
+gives \(W(8)=h_+\). Hence \(V(7)=h_++1\), at height zero
+by subtracting these piles from p. But V vanishes at 4 and
+6 by the left tick rule. A visit at 5 could only be a singleton
+since \(W(6)=0\). Its own sender would reset to one and be
+at most two by tick 6, too small. Thus V has three empty ticks
+ending with odd pile at height zero, again impossible.
+
+### The short transition bound has a real branching point
+
+On the width-60 packed lap at site 28 take the drops at inverse
+ticks 10958 and 166760. Both have \(p=30, Z=27\), and both
+flanking episodes have \((a,b,h)=(5,2,2)\) with multiple
+discharges. In both examples the gap state before the first
+episode is one. Yet the first example gives \((H,T)=(0,1)\)
+and the second gives \((1,0)\) with visits at 8, 14 and 20.
+Thus even both contacts together and the incoming state cannot
+extend the deterministic transition from a three to a five.
+The checker replays these two examples and verifies the isolated
+excursions on every retained gap through width 20.

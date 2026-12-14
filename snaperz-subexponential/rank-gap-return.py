@@ -1,8 +1,12 @@
 """Direct checks for rank-gap-return.md."""
 
 from collections import Counter
+from itertools import pairwise
 from pathlib import Path
 from runpy import run_path
+
+from arithmetic_return_family import inverse_sweep
+from snaperz import sweep
 
 here = Path(__file__).parent
 records = run_path(str(here / "rank-visible-splice.py"))
@@ -23,7 +27,11 @@ def check_packed(n):
             return observation(rows[t], j)
 
         previous = 0
-        for e in records["visible"](rows, j):
+        events = records["visible"](rows, j)
+        for left, right in pairwise(events):
+            if min(left.discharges, right.discharges) > 1:
+                check_excursion(rows, j, left, right)
+        for e in events:
             g, d, a, b, h, s = e
             before, after = state(g), state(d+1)
             assert all(state(t) == before for t in range(previous, g))
@@ -55,11 +63,62 @@ def check_packed(n):
             assert (h == 2 and before == 0) == (b == 2 and after == 0)
             if h == b == 2 and before == 0:
                 for t in range(a+1):
-                    assert (tuple(rows[g+t][j:j+3]) + (0, 0))[:3] == ((2, 0, 0), (1, 1, 0))[t%2]
+                    piles = (tuple(rows[g+t][j:j+3]) + (0, 0))[:3]
+                    assert piles == ((2, 0, 0), (1, 1, 0))[t%2]
                 totals["two empty"] += 1
             if h == b == 2 and before == after == 1:
                 assert s%2 == 1 and s >= 3 and a >= 5
     return totals
+
+
+def check_excursion(rows, j, left, right):
+    d, g = left.drop, right.birth
+    z = g-d-1
+    p = sum(rows[d+1][:j])
+    assert p%2 == 0 and p-j >= max(left.b, right.h)
+    w = tuple(rows[d][:j]) + (1,) + (0,)*(p-j-1)
+    assert sum(w) == p and sweep(w)[j+1]
+    visits = []
+    for t in range(d, g+1):
+        assert tuple(rows[t][:j]) == w[:j] and bool(rows[t][j]) == bool(w[j])
+        assert not any(w[j+1:])
+        if d < t < g and w[j]:
+            visits.append(t-d)
+        if t < g:
+            w = inverse_sweep(w)
+    assert inverse_sweep(w)[j+1] == right.h-1
+    if left.b == right.h == p-j and z <= 11:
+        assert visits == {3: [], 7: [], 9: [4, 6], 11: []}[z]
+    if right.h == right.b == 2:
+        for t in range(g, right.drop+1):
+            assert w[:j] == tuple(rows[t][:j])
+            pair = (1, 0) if t == right.drop else ((2, 0), (1, 1))[(t-g)%2]
+            assert w[j:j+2] == pair
+            w = inverse_sweep(w)
+    return p, z, visits, int(rows[d][j] > 1)
+
+
+def check_branching():
+    n, j = 60, 28
+    row = (n,)+(0,)*(n-1)
+    windows = {10958: ([], 1), 166760: ([8, 14, 20], 0)}
+    for t in range(max(windows)+36):
+        if t+7 in windows:
+            part = [bytes(row)]
+        elif any(-6 <= t-d <= 35 for d in windows):
+            part.append(bytes(row))
+        if t-35 in windows:
+            assert observation(part[0], j) == 1
+            events = []
+            for g in (1, 35):
+                assert part[g][j] == 2 and not part[g-1][j]
+                assert all(x[j] for x in part[g:g+7]) and not part[g+7][j]
+                assert [bool(x[j-1]) for x in part[g:g+7]] == [False]*5+[True]*2
+                count = sum(not x[j+1] for x in part[g:g+7])
+                assert count >= 2
+                events.append(records["Episode"](g, g+6, 5, 2, 2, count))
+            assert check_excursion(part, j, *events) == (30, 27, *windows[t-35])
+        row = inverse_sweep(row)
 
 
 def check_strips():
@@ -82,6 +141,7 @@ def check_strips():
 
 if __name__ == "__main__":
     check_strips()
+    check_branching()
     totals = sum((check_packed(n) for n in range(2, 21, 2)), Counter())
     assert all(totals[key] for key in [(0, 0), (1, 2), (2, 1), "two empty"])
     print(totals)
