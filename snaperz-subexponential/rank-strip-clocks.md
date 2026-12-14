@@ -321,3 +321,28 @@ above those roots enter (4). The corresponding exclusions
 for every exponential marked set would imply subexponential
 factor ratio and hence subexponential counting under the same
 M assumption. These exclusions remain open.
+
+## Finite checks
+
+The [period audit](rank_strip_clocks.py) measures a buffer by
+literal isolated iteration and assigns the reduced prime powers
+to edges. The [checks](test_rank_strip_clocks.py) verify (1)
+and the assignment on all Catalan rows through width eight,
+including disconnected rows. They also replay two packed
+examples using all the indicated free outputs and checking
+both flanking contacts.
+
+| Width | Cuts a, b | Z start | Z length | Excursion starts | Duration | Buffer period |
+|---:|:---|---:|---:|:---|---:|---:|
+| 34 | 16, 30 | 2372 | 1878 | 2376, 2846, 3314, 3784 | 435 | 2 |
+| 33 | 12, 22 | 25781 | 428 | 25957, 26027 | 17 | 453 |
+
+Use \(u=n\) in both rows. At width 34 the final four ranks
+agree throughout the four excursions. At width 33 the starts
+agree modulo two but differ modulo 453. The collision on
+sites 22 and 23 distinguishes them on the second output.
+The isolated period here exceeds the whole length of Z.
+These examples check the two effects of timing. They do
+not illustrate the asymptotic size or length guarantees.
+
+    uv run --locked pytest -q test_rank_strip_clocks.py
