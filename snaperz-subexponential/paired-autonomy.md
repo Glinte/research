@@ -168,3 +168,9 @@ is still an additive periodic local summary of range at most
 particular, sampling every sublinear number of rounds cannot
 restore a nonconstant autonomous summary when r and d are also
 sublinear.
+
+Run `python3 -m unittest test_paired_autonomy` to check the endpoint
+identities at \((r,d)=(2,1),(3,2),(4,1)\) and the last bond at
+\(d=1,3\). The tests place both diagonals on legal tapes at the
+stated size bound, run actual paired rows, and compare the integer
+coefficients of the table entries for both phases and every residue.
