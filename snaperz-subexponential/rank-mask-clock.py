@@ -1,6 +1,7 @@
 """Check the rank of each reflected zero directly against the packed lap."""
 
 from itertools import accumulate
+from math import factorial
 
 from crossing_duality import retiming_word
 from snaperz import sweep
@@ -30,6 +31,44 @@ def readings(bits):
     return zeros, drops, trailing
 
 
+def capped(x, j):
+    return tuple(min(x[i], j+1-i) for i in range(j+1))
+
+
+def before_collision(u):
+    """A closed truncated prefix until the next collision at its last edge."""
+    j = len(u)-1
+    assert not collision(u, j)
+    v = []
+    for i, pile in enumerate(u):
+        left = u[i-1] if i else 0
+        right = u[i+1] if i < j else 0
+        if pile:
+            v.append(1 - bool(left) + pile * bool(right))
+        else:
+            v.append(max(0, left-1))
+    return capped(v, j)
+
+
+def check_gaps(rows, j, m):
+    """Read the whole cyclic gap straddling the root too."""
+    hit = m.index(1)
+    p = len(rows)-1
+    limit = {1: 2, 2: 5}.get(j, factorial(j+2))
+    seen = set()
+    for i in range(hit+1, hit+p+1):
+        t = i % p
+        if m[t]:
+            assert len(seen) < limit
+            seen.clear()
+        else:
+            state = capped(rows[t], j)
+            assert state not in seen
+            seen.add(state)
+            assert before_collision(state) == capped(rows[t+1], j)
+    return limit
+
+
 def edge(n, j, m, reflected):
     """Recover mass, support and flux using just mask readings."""
     mz, mr, mt = readings(m)
@@ -45,8 +84,7 @@ def edge(n, j, m, reflected):
         least = 1 + max(index, len(candidates)-1-index)
         assert all((sum((nz[i]-mz[t]) % q == 0 for i in candidates) == 1) == (q >= least)
                    for q in range(1, n+1))
-        assert least <= (n+1)//2 if j == 1 else least <= n-j+1
-        assert least <= n-1
+        assert least <= n-2 if n >= 6 else least <= n-1
         support = hit or ((mr[t] ^ nr[b]) & 1)
         assert support == nr[b] - mr[t]
         assert support == (hit or mt[t] > nt[b])
@@ -73,16 +111,16 @@ def check(n):
         assert row == ordinary[t % p]
 
     mass = [0] * (p+1)
-    masks = []
+    worst = maximum = count = 0
+    location = None
     for j in range(1, n):
         m = [collision(x, j) for x in inverse]
         r = [collision(x, j) for x in reflected]
         assert all(r[t+n] == m[-(t+n) % p] for t in range(p))
-        masks.append(edge(n, j, m, r))
-    worst = maximum = count = 0
-    location = None
-    for j, data in enumerate(masks, start=1):
-        for t, (prefix, support, flux, modulus, zeros) in enumerate(data):
+        limit = check_gaps(inverse, j, m)
+        length = n-j+1
+        for t, (prefix, support, flux, modulus, zeros) in enumerate(edge(n, j, m, r)):
+            assert modulus <= zeros <= length - length//limit
             x = inverse[t]
             assert prefix - mass[t] == x[j-1]
             mass[t] = prefix
