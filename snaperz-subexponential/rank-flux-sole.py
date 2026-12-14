@@ -157,6 +157,24 @@ def plain_c(mask, u, c):
     return anchors(left, back, q, raw)
 
 
+def bare_summaries(mask, offsets, bits, labels, actual):
+    # Counts use only the order of the first-hit labels, including 4s.
+    n = len(labels)
+    ids = [i for i, x in enumerate(labels) if not x.wait]
+    counts = [(i-ids[k-1]-1) % n for k, i in enumerate(ids)]
+    rev = [i for i, x in enumerate(reversed(labels)) if not x.wait]
+    after = [(i-rev[k-1]-1) % n for k, i in enumerate(rev)][::-1]
+    assert counts == after[-1:]+after[:-1]
+    left, back = incoming(mask)
+    u = [bit if r.multiple else r.anchor for bit, r in zip(bits, left, strict=True)]
+    for k, i in enumerate(ids):
+        gap = (actual[i][0]-actual[ids[k-1]][1]) % len(mask)
+        assert left[k].gap-offsets[k] == gap
+        assert back[k-1].gap-offsets[k-1] == gap
+        assert offsets[k] == offsets[-1-k]
+        assert u[(k+1) % len(ids)] == u[-1-k]
+
+
 def check(n):
     rows = flux["layers"]["reference"]["lap"](n)
     cols = [bytes(v) for v in zip(*rows, strict=True)]+[bytes(len(rows))]
@@ -186,7 +204,10 @@ def check(n):
                     expected.append(l.count(0, g, end) if x.selected else 0)
                     bits.append(bit if x.multiple else None)
             assert restore(bare, c, stats if not erase else Counter()) == expected
-            assert plain_c(bare, bits, c) == expected
+            offsets = plain_c(bare, bits, c)
+            assert offsets == expected
+            if erase:
+                bare_summaries(bare, offsets, bits, labels, actual)
         c = a
     return [n, *(stats[f] for f in FIELDS)]
 
