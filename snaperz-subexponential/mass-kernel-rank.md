@@ -26,15 +26,16 @@ For packed input of width n and 2<=w<=n, set
 
 Then
 
-    J_w = O(alpha^w / w³),
-    J(n) = O(alpha^n / n³).
+    J_w <= alpha^w exp(-Omega(log² w)),
+    J(n) <= alpha^n exp(-Omega(log² n)).
 
-This saves a factor of order w^(3/2) over counting all possible
-Catalan rows, or all possible even-sector factors in the even case.
-It still gives an exponential bound. The proof works even if we pool
+This saves more than every fixed power of the width over counting
+all Catalan rows, or all possible even-sector factors in the even
+case. It still gives an exponential bound. The proof works even if we pool
 endpoints from **all** isolated intervals on all ordinary orbits,
 using alpha=4, or only orbits in the [alternating sectors](defect-front.md)
-for the smaller base.
+for the smaller base. We first prove the simpler bound
+J_w=O(alpha^w / w³), then strengthen it by a reversible pebble argument.
 
 ### Two simultaneous maxima
 
@@ -103,8 +104,7 @@ counts and summing over the last cut costs at most
 
     O(alpha^w / w³) sum_(1<=c<w) min(c,w-c)^(-3/2).
 
-The sum is bounded absolutely. A geometric sum over widths gives
-the second assertion.
+The sum is bounded absolutely.
 
 The [test](mass_kernel_rank_test.py) reconstructs endpoints from these
 three pieces for every last cut on every Catalan input through width
@@ -112,6 +112,108 @@ eight, and on packed isolated witnesses through width seventeen. It
 also checks extensions of every Catalan factor of every even-sector
 row through width ten. The [helper](mass_kernel_rank.py) uses the
 literal witness to choose the pieces.
+
+### A line of reversible pebbles
+
+Translate the witness to M_1=0. The differences M_i-M_(i-1) are
+zeros or ones. On any run of ones put a pebble at rank i precisely
+when its position equals M_i. Process each sweep in increasing rank
+order, retaining the intermediate pebble configurations. Each toggle
+at i requires a pebble at i-1. Indeed entering the maximum is a right
+move from M_i-1 and leaving it is a left move to M_i-1. In both cases
+the preceding rank has already updated to M_i-1=M_(i-1). This rule
+also holds when reading the individual toggles in reverse.
+
+Every pebble seen at an intermediate stage gives an actual maximum
+on the output of that sweep, at its own rank or one rank earlier.
+Only a pebble that still has to toggle off needs the earlier rank.
+
+Here is the combinatorial fact we need. Consider m=8^k consecutive
+vertices, initially empty, with any sequence of legal toggles that
+visits the last vertex. Allow the leftmost vertex to toggle freely.
+At some instant k+1 pebbles are present in nested intervals of
+lengths m, m/8, ..., 1. More precisely, at each length h>1 we
+select one pebble in the current interval. All the remaining
+selections lie in one specified eighth of it, at distance greater
+than h/8 from the selected pebble. There are just two choices of
+the next eighth.
+
+For h=1 this follows by the visit. Otherwise number the eighths
+from one. Write A for eighths 3 and 4, B for the right half.
+Stop at the first visit to the last vertex and consider the last
+transition from empty B to nonempty B up to that stop. It puts a
+pebble at the first vertex of B with a pebble at the last vertex
+of A. From this transition through the stop B stays nonempty.
+
+* If A stays nonempty too, recurse on eighth 8, initially empty
+  at this transition. At the resulting instant use a pebble in A.
+* Otherwise traverse backwards from the first subsequent empty A
+  to this transition. Eighth 3 starts empty and its last vertex
+  must be visited, since all of A starts empty in this direction
+  and its last vertex becomes occupied. Recurse on eighth 3.
+  At the resulting instant use a pebble in B.
+
+Restriction to an eighth is legal with free toggles at its first
+vertex. This proves the fact, including the distance bounds.
+
+### Counting at many simultaneous maxima
+
+Let d=w-1-M_w count the missing increments. For d>=log² w the
+endpoint itself has occupied span at most w-log² w. Ordinary
+occupancy words of mass w supported on the first s sites number
+at most 2^(w+s), by evaluating their generating series at 1/2.
+In the even case use the extension above with O(1) extra sites
+and particles. One pair has mass series
+
+    1/(1-z²) + z²/(1-z²)² = 1/(1-z²)².
+
+At z=1/sqrt(3) this gives a bound O((sqrt(3))^w (3/2)^s).
+Both estimates give the claimed saving.
+
+Otherwise there is a run of ones of length at least
+(w-1-d)/(d+1). Take the largest k with (2k+1)8^k fitting in
+this run, so k=Theta(log w). Divide that many ranks into
+2k+1 consecutive blocks of length m=8^k. If each block
+initially contains a pebble, take one from every other block.
+Otherwise take an initially empty block. Every rank attains
+its maximum, so the reversible pebble argument applies in it.
+
+In the latter case let h_j=8^(k-j), 0<=j<=k, be the successive
+lengths. The k+1 pebbles yield distinct actual maxima in one
+output. Shifting a selection back one rank if needed leaves
+distances at least h_j/8 between selection j and all later
+selections. In spatial order the k gaps between selected ranks
+include one of length at least h_j/8 for each 0<=j<k. Indeed
+each outer selection lies entirely to one side of the remaining
+interval. Even after the possible shifts, it adds just one gap
+to the list for the inner selections.
+
+Use the k+1 maxima to split the row into k+2 overlapping Catalan
+pieces, whose lengths sum to w+k+1. A maximum certifies the
+entire suffix after translation, so all these pieces satisfy
+the earlier counting bounds. For the k interior pieces the
+denominators contribute at least
+
+    product_(j<k) (h_j/8)^(3/2).
+
+Choosing the initial interval and the last cut costs a polynomial
+factor. As before a single bit suffices to tell whether to replay
+from this output. Choosing the recursive eighths and the possible
+shifts costs exp(O(k)), and the positions themselves cost at most
+product_(j<=k) h_j. Combining gives
+
+    alpha^w poly(w) product_(j<k) h_j^(-1/2)
+        = alpha^w exp(-Omega(log² w)).
+
+In the initially occupied case there are at most m^(k+1) position
+choices and each interior length is at least m. This gives
+the same bound. Summing over widths proves the assertion for J(n),
+using the exponential saving from alpha^w alone for w<=n/2.
+
+The [extractor](mass_kernel_rank.py) follows individual toggles
+and reports the resulting maxima on one output. The tests include
+both directions of the recursion on lines through length 512 and
+the rank sweeps of the packed ramp through width 321.
 
 ## Charging each site block to a rank endpoint
 

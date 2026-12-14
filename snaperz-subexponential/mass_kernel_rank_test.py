@@ -5,7 +5,10 @@ from unittest import TestCase
 
 from mass_kernel_debit import DebitWall
 from defect_front import front
-from mass_kernel_rank import anchor_parts, charges, left_chains, local_peaks, right_exits, sample_rows
+from mass_kernel_rank import (
+    anchor_parts, charges, empty_visit, left_chains, local_peaks, peak_anchors,
+    right_exits, sample_rows,
+)
 from rank_cover import step
 from rank_release_images import Lap
 from snaperz import states
@@ -76,8 +79,49 @@ def sector_extension(x):
 
 
 class RankTest(TestCase):
+    def test_pebble_traversal(self):
+        def place(i, size):
+            if size == 1:
+                return [i]
+            d = size//2
+            left = place(i, d)
+            return left+place(i+d, d)+left[::-1]
+
+        for k in range(1, 4):
+            m = 8**k
+            first = place(0, m//2)
+            for moves in (place(0, m), first+[m//2]+first[::-1]+list(range(m//2+1, m))):
+                path = [0]
+                for i in moves:
+                    self.assertTrue(i == 0 or path[-1] & (1 << (i-1)))
+                    path.append(path[-1] ^ (1 << i))
+                t, indices = empty_visit(path, 0, m)
+                self.assertEqual(len(indices), k+1)
+                for j, i in enumerate(indices):
+                    self.assertTrue(path[t] & (1 << i))
+                    for other in indices[j+1:]:
+                        self.assertGreater(abs(other-i), m//8**(j+1))
+
+    def test_ramp_peaks(self):
+        for k in range(1, 3):
+            m = 8**k
+            n = 1+(2*k+1)*m
+            ramp = [tuple(min(i, max(0, i+t+1-n)) for i in range(n)) for t in range(n)]
+            self.assertTrue(all(step(x) == y for x, y in zip(ramp, ramp[1:])))
+            for rows in (ramp, ramp[-1:]):
+                t, indices = peak_anchors(rows)
+                self.assertEqual(len(indices), k+1)
+                for j, i in enumerate(indices):
+                    self.assertEqual(rows[t][i], i)
+                    for other in indices[j+1:]:
+                        self.assertGreaterEqual(abs(other-i), m//8**(j+1))
+
     def check_anchors(self, outputs):
         w = len(outputs[0])
+        t, ribbon = peak_anchors(outputs)
+        for i in ribbon:
+            self.assertEqual(outputs[t][i], max(x[i] for x in outputs))
+            self.assertTrue(all(outputs[t][j]-outputs[t][i] <= j-i for j in range(i, w)))
         for c in range(1, w):
             if any(row[c]-row[c-1] < 2 for row in outputs[:-1]):
                 continue

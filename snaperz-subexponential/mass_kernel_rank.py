@@ -92,6 +92,82 @@ def anchor_parts(outputs, cut):
     return replay, (_relative(x, 0, i), _relative(x, i-1, j), _relative(x, j-1, w))
 
 
+def _mask(left, size):
+    return ((1 << size)-1) << left
+
+
+def _first(mask):
+    return (mask & -mask).bit_length()-1
+
+
+def empty_visit(path, left, size):
+    """Extract simultaneous pebbles from a line initially empty.
+
+    The line starts at zero-based index left and size is a power of eight.
+    Input masks include a visit to its rightmost vertex. Return the path
+    index and the pebbles, from the largest scale to the smallest.
+    """
+    assert not path[0] & _mask(left, size)
+    last = 1 << (left+size-1)
+    end = next(t for t, mask in enumerate(path) if mask & last)
+    if size == 1:
+        return end, (left,)
+    d = size//8
+    a = _mask(left+2*d, 2*d)
+    b = _mask(left+4*d, 4*d)
+    start = 1+max(t for t in range(end) if not path[t] & b)
+    assert path[start] & a
+    for stop in range(start+1, end+1):
+        if not path[stop] & a:
+            dt, rest = empty_visit(path[stop:start-1:-1], left+2*d, d)
+            t = stop-dt
+            return t, (_first(path[t] & b),)+rest
+    dt, rest = empty_visit(path[start:end+1], left+7*d, d)
+    t = start+dt
+    return t, (_first(path[t] & a),)+rest
+
+
+def peak_anchors(outputs):
+    """Return one output index and simultaneous maxima at geometric scales."""
+    maxima = tuple(map(max, zip(*outputs)))
+    size = start = run = 0
+    for i in range(1, len(maxima)):
+        run = run+1 if maxima[i] == 1+maxima[i-1] else 0
+        if run > size:
+            size, start = run, i+1-run
+    if not size:
+        return 0, (0,)
+    k, m = 0, 1
+    while 8*m*(2*k+3) <= size:
+        k, m = k+1, 8*m
+    blocks = range(start, start+(2*k+1)*m, m)
+    ranks = range(blocks.start, blocks.stop)
+
+    def peaks(row):
+        return sum(1 << i for i in ranks if row[i] == maxima[i])
+
+    initial = peaks(outputs[0])
+    for left in blocks:
+        if not initial & _mask(left, m):
+            break
+    else:
+        return 0, tuple(_first(initial & _mask(i, m)) for i in blocks[::2])
+
+    path = [initial]
+    ticks = [0]
+    for t, row in enumerate(outputs[1:], 1):
+        changed = peaks(row) ^ path[-1]
+        while changed:
+            bit = changed & -changed
+            changed -= bit
+            assert bit == 1 << ranks.start or path[-1] & (bit >> 1)
+            path.append(path[-1] ^ bit)
+            ticks.append(t)
+    index, pebbles = empty_visit(path, left, m)
+    t = ticks[index]
+    return t, tuple(i-int(outputs[t][i] < maxima[i]) for i in pebbles)
+
+
 def right_exits(lap, delay):
     """Map each E(delay) row to a longest witness (left, right, start, end).
 
