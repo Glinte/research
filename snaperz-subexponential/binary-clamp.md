@@ -114,7 +114,59 @@ leaves the trimmed word \(1^{n-t-1}(10)^t\) at this time. That is
 the second line of the wave for extension \(s+2\), giving the bound
 by the common-prefix comparison.
 
+## Which edges are added?
+
+For \(n\le B\le 2n-1\), project every ordinary \(A_n\) edge onto
+the first B bits at both ends. This identifies all completions of a
+prefix. For **odd** B the resulting graph gives exactly the
+mass-constrained paths. For **even** \(B=2d\) add the ordinary
+\(A_d\) edges on balanced B-bit words. Then the graph is again
+exact. Both sets of edges are projections of permutations, so each
+weak component is strongly connected.
+
+Indeed the vertices are exactly the prefixes with nonnegative height
+throughout and at most n marks. Append the missing ones and then
+zeros for a completion. From any vertex of positive height every
+allowed input admits such a completion after the input, hence the
+corresponding edge is present in the projection. At height zero the
+input one still admits a completion. The last possibility is input
+zero at height zero. This requires even B and gives exactly the
+closed shorter sweep, since appending a zero to a complete Dyck word
+leaves the ordinary Dyck action unchanged. This also proves closure
+of the stated vertex set. The packed prefix has a unique completion.
+
+## The penultimate cut is a choice between two widths
+
+Take \(B=2n-2\), with \(n\ge2\). Every vertex now has a unique
+completion, ending in 00 or 10. Identify it with its n-cell row.
+The extra edges take
+\((y,1)\) to \((A_{n-1}y,1)\). Equivalently, one can suppress the
+last gate when it would change \((1,1)\) into \((2,0)\).
+
+On the smaller rows define \(K(y)\) by the **first** positive
+ordinary return from \((y,1)\) to a row \((K(y),1)\). Give this
+edge its elapsed time as weight. Allow also unit-weight edges
+\(y\to A_{n-1}y\). With \(U_0\) empty and
+\(U_{j+1}=A_{j+1}^{-1}(U_j,1)\), the directed distance in this
+two-choice graph gives
+
+\[
+ C_{2n-2}=2(n-1)+\operatorname{dist}(O_{n-1},U_{n-1}).
+\]
+
+Keeping only K gives the same formula for \(p_n\).
+In fact the first visit to the section is \(O_n\) at time \(n-1\).
+The last visit before the packed row must be \((U_{n-1},1)\)
+exactly \(n-1\) steps earlier. To see this, the ordinary j-th
+predecessor of \(R_n\) for \(0\le j\le n-1\) is the concatenation
+\(U_j\Vert R_{n-j}\). For \(j>0\) the sweep inside \(U_j\) ends
+with a singleton that pulls the entire packed head to its right.
+The earlier predecessors with \(j<n-1\) all end with a zero, so
+no added edge can enter them. Between the two forced segments,
+successive visits to the section give precisely the two edge types.
+
 These bounds do not control the cost of the last extension. At
-\(n=15\) ordinary erasure takes 37 sweeps while the period is 225.
-[Tests](test_binary_clamp.py) check the comparison against adaptive
-supplies and both sets of bounds on small closed runs.
+\(n=15\) ordinary erasure takes 37 sweeps, the two-choice return
+takes 99, and the period is 225. Computing K can still require
+long excursions. [Tests](test_binary_clamp.py) check the common
+prefix, return bounds and projected edge sets.
