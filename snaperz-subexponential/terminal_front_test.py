@@ -118,3 +118,16 @@ def test_stretched_clock():
         assert d.span == SPAN+3*d.extra
         assert (d.span-SPAN) % 111 == 0
         assert d.first+d.span+d.gap(1 << b) == d.first+(d.application << b)
+
+
+def test_color_zero_prefix():
+    from snaperz import sweep
+
+    first = (1, 1, 1, 2, 1, 0)
+    block = first
+    tail = (2, 1, 0)
+    for digits in ("203010", "140010", "500010", "410010", "311010", "211200", "111210"):
+        block, tail = sweep(block), sweep(tail)
+        assert block == tuple(map(int, digits))
+        assert sweep(block+tail) == sweep(block)+sweep(tail)
+    assert block == first

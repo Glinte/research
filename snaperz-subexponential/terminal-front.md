@@ -22,7 +22,7 @@ There is also a family with **polynomial-time jumps from the input
 row alone**. One width n = Θ(b) supports 2^b different L, up to
 2^Θ(n). This family uses the unstretched spacing.
 
-These are results on the subroutine. All the displayed inputs are
+These are results on the subroutine. The direct scanner inputs are
 **excluded from the packed orbit** by the
 [three-cell color](query-costs-and-barriers.md#1-a-permanent-cut-from-the-three-cell-invariant).
 The initial scanner section has two positive code entries and
@@ -30,6 +30,9 @@ therefore color one. Ordinary evolution preserves it and adjoining
 the singleton leaves the first three sites unchanged. The packed
 start has color zero. The reductions give no unconditional
 exponential lower bound.
+
+The color test by itself is insufficient. A variant below has
+color zero and exactly one permanently free rank cut on the left.
 
 [Compiler](terminal_front.py) · [Tests](terminal_front_test.py)
 
@@ -155,6 +158,20 @@ From Z rewind f ordinary sweeps to the start of that application,
 bits. Each is distinguished by its pair of tape letters 1+x, 2−x.
 The B stream contains the marked circuit's data and hence Y. This
 recovers even polynomial-length outputs with one endpoint query.
+
+For a color-zero version prepend the six cells (1,1,1,2,1,0) to x
+and add six to k and q. Directly its following six ordinary rows are
+
+    203010, 140010, 500010, 410010, 311010, 211200,
+
+then it returns. Its final zero separates it permanently, and
+the other five sites are all visited each period. Thus the
+threshold depth and L are unchanged, and deleting the first six
+sites of the new endpoint recovers Z. The only internal cut
+that misses an entire 2T window in the open gap is the cut at six.
+This proves the same two hardness statements with that single
+exception to the meeting condition. The permanently free cut
+itself rules out this variant on a packed lap.
 
 ## A whole interval of lengths without replay
 
