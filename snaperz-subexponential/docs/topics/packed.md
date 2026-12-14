@@ -215,6 +215,14 @@
 - Code · [`rank_cover_chains.cpp`](../../rank_cover_chains.cpp)
 - Tests · [`test_rank_cover_chains.py`](../../test_rank_cover_chains.py)
 
+## [A sharper coefficient for the rank cover bound](../../rank-cover-pruning.md)
+
+- Tests · [`test_rank_cover_pruning.py`](../../test_rank_cover_pruning.py)
+
+## [How long a large family of first covers must take](../../rank-cover-window.md)
+
+- Tests · [`test_rank_cover_window.py`](../../test_rank_cover_window.py)
+
 ## [Choose the longest free interval over many ranks](../../rank-release-adaptive.md)
 
 - Code · [`rank_release_adaptive.py`](../../rank_release_adaptive.py)
@@ -544,6 +552,10 @@
 
 - Code · [`rank-column-left-check.py`](../../rank-column-left-check.py)
 
+## [A uniform bound on completion images and exact erasure times](../../rank-completion-pruning.md)
+
+- Tests · [`test_rank_completion_pruning.py`](../../test_rank_completion_pruning.py)
+
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 
 - Code · [`rank_contour.py`](../../rank_contour.py)
@@ -564,6 +576,14 @@
 
 - Code · [`rank-duration-charges.py`](../../rank-duration-charges.py)
 - Tests · [`test_rank_duration_charges.py`](../../test_rank_duration_charges.py)
+
+## [Grouping erasure waits at comparable scales](../../rank-erasure-scales.md)
+
+- Tests · [`test_rank_erasure_scales.py`](../../test_rank_erasure_scales.py)
+
+## [Summing gains from gaps of different sizes](../../rank-erasure-weights.md)
+
+- Tests · [`test_rank_erasure_weights.py`](../../test_rank_erasure_weights.py)
 
 ## [Propagating factor bounds from the head](../../rank-factor-transfer.md)
 
@@ -911,6 +931,10 @@
 
 - Code · [`rank_mask_head_cycle.py`](../../rank_mask_head_cycle.py)
 - Tests · [`test_rank_mask_head_cycle.py`](../../test_rank_mask_head_cycle.py)
+
+## [A mass bound for consecutive large section heads](../../rank-mask-head-wedge.md)
+
+- Tests · [`test_rank_mask_head_wedge.py`](../../test_rank_mask_head_wedge.py)
 
 ## [Intersections of through paths in the two time directions](../../rank-mask-incidence.md)
 
@@ -1410,6 +1434,8 @@
 
 - Code · [`rank_trace_capacity.py`](../../rank_trace_capacity.py)
 - Tests · [`test_rank_trace_capacity.py`](../../test_rank_trace_capacity.py)
+
+## [Bounding exterior histories by two moving cuts](../../rank-trace-prefix.md)
 
 ## [Carrying an isolated component past prediction errors](../../rank-transfer-components.md)
 
