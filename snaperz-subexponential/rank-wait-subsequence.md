@@ -134,6 +134,43 @@ triples this way gives J and proves the theorem. Neither
 the number of sites nor the length of a record is a
 recursion depth in this argument.
 
+## Only one optional zero per positive wait
+
+There is an equivalent criterion on a still shorter list.
+Cut the reduced list into the same records ending at
+positive waits. Let \(s_j\) be one if the record begins
+with a zero wait having Q one, and zero otherwise. In
+particular a record consisting of a positive wait alone
+has s zero. Replace V by the score of the list
+\((s_j,w_j)\), **one letter per positive retained wait**.
+Equivalently write one zero just before w if s is one.
+These encodings interconvert by a scan with one letter
+of context. This list is obtained from V by deleting
+all other zeros.
+
+**Proof.** From F we have J and can scan it for these
+letters. In the other direction, the proof recovering U
+used only the positive w list. In its addition on record
+sums retain more than the length r. Retain the complete
+Q pattern of each record **except for the first bit**
+as a shared name. Forward M gives it directly. Reflected
+M gives the W bits on the reduced list. For two consecutive
+ordinary episodes the second Q equals the first W.
+Indeed both are the right support between these episodes,
+using persistence through deleted silent waits. The final
+positive episode always has Q one. This proves that the
+shared name is available from both readings.
+
+Write H for r together with this name. The addition on
+record sums and integration give \((H,w)\). Forward M
+gives \((H,s)\), and the new list gives \((s,w)\).
+The three-pair lemma gives the triple. It determines J
+on the record, since its first Q is s unless the record
+is a singleton, in which case Q is one. Expand by slices
+as before. This argument also shows that the unmarked
+positive wait list and U are equivalent given M. It
+leaves open whether the bit s can always be dropped.
+
 ## Checks
 
 The [literal reconstruction](rank-wait-subsequence.py)
@@ -142,9 +179,13 @@ derives the gaps from first hits, integrates changes
 on positive waits and checks the recovered J against
 all occupied intervals. It passes widths 2 through 36.
 At width 35 the 812,061 reduced episodes include 517,268
-selected episodes and 291,571 positive waits. The longest
-record covers 8,924 reduced episodes. Five sites have
-no positive retained waits.
+selected episodes and 291,571 positive waits. Of the
+positive waits, 18,013 have s one. Thus the last test
+uses 309,584 numerical entries if the bits are encoded
+as zeros. The longest record covers 8,924 reduced episodes.
+Five sites have no positive retained waits. The checker
+also verifies the reflected interior Q bits and the
+expansion from the optional zeros.
 
     python3 rank-wait-subsequence.py
 

@@ -130,6 +130,29 @@ def recover(r, selected, long_waits):
     return reconstructed[tail:]+reconstructed[:tail]
 
 
+def one_bit(kept, waits, stats):
+    """Rebuild the reduced list with one optional zero per positive wait."""
+    q = [x.long for x in kept]
+    if not any(waits):
+        return list(zip(waits, q, strict=True))
+    records = blocks(q, waits)
+    reflected = blocks(q[::-1], waits)
+    positive = filter(bool, waits)
+    out = []
+    for front, back, w in zip(records, reflected, positive, strict=True):
+        size = len(front)
+        optional = size > 1 and front[0]
+        stats["optional"] += optional
+        assert len(back) == size
+        if size > 1:
+            assert front[1:-1] == back[:-2]
+            out.append((0, optional))
+            out.extend((0, bit) for bit in back[:-2])
+        out.append((w, True))
+    tail = len(kept)-1-max(i for i, a in enumerate(waits) if a)
+    return out[tail:]+out[:tail]
+
+
 def decode(mask, c, long_waits, stats):
     kept, r, g, bk = pairs(mask)
     waits = recover(r, [h.positive for h in kept], long_waits)
@@ -171,11 +194,13 @@ def check(n):
             long_waits = [a for a, q in expected if q]
             actual = decode(incoming, mask, long_waits, stats)
             assert actual == expected
+            kept = [h for h in hits(incoming) if not h.positive or h.long]
+            assert one_bit(kept, [a for a, _ in actual], stats) == expected
         previous = mask, truth
     return n, len(columns[0]), *(stats[key] for key in FIELDS)
 
 
-FIELDS = ["kept", "long", "positive", "longest", "empty"]
+FIELDS = ["kept", "long", "positive", "longest", "empty", "optional"]
 
 
 if __name__ == "__main__":
