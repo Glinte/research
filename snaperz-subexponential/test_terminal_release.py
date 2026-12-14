@@ -9,7 +9,9 @@ from mass_kernel_carrier import language
 from prime_slices import unpack
 from reverse_erasure import reverse_step
 from snaperz import reference_count, states
-from terminal_release import birth, frame, gap, packed, record, release, source, unframe
+from terminal_release import (
+    birth, frame, full_source, gap, packed, record, release, source, unframe,
+)
 
 
 def literal(x):
@@ -116,10 +118,26 @@ class ReleaseTest(unittest.TestCase):
         for n in range(1, 22):
             self.assertEqual(packed(n), reference_count(n))
 
+    def test_exponential_family(self):
+        for paired in (False, True):
+            for m in range(1, 17):
+                inner = set()
+                n = (1+int(paired))*m + 2
+                size = 1 << ((m-1)//2)
+                for i in range(size):
+                    x = full_source(m, i, paired=paired)
+                    if paired:
+                        self.assertEqual(sector(x), 0)
+                    r = birth(x[:-2])
+                    self.assertEqual((len(x), r.left, r.ticks), (n, (1,), n))
+                    inner.add(r.inner)
+                self.assertEqual(len(inner), size)
+
     def test_errors(self):
         for f, args in ((birth, ((2,),)), (release, ((), ())),
                         (gap, ((2, 0),)), (packed, (0,)),
                         (frame, ((1,),)), (unframe, (1, 0, ())),
-                        (record, ((0,),))):
+                        (record, ((0,),)), (full_source, (0, 0)),
+                        (full_source, (5, 4))):
             with self.assertRaises(ValueError):
                 f(*args)

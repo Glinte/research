@@ -146,3 +146,31 @@ def source(v, paired=False):
         bits = tuple(b for a in bits for b in (a, a))
     u = dual(undo(suffix, bits[::-1]))
     return u + (1, 1)
+
+
+def full_source(m, index, paired=False):
+    """Distinct inner words of width m, or 2m with pairs, at minimum source width.
+
+    The index is a subset of 1 through floor((m-1)/2), little-endian.
+    """
+    if type(m) is not int or m < 1:
+        raise ValueError("positive number of units required")
+    size = (m-1)//2
+    if type(index) is not int or not 0 <= index < 1 << size:
+        raise ValueError("subset index out of range")
+    step = 2 if paired else 1
+    u = ()
+    prev = 0
+    for i in range(1, size+1):
+        if not (index >> (i-1)) & 1:
+            continue
+        y = u
+        for _ in range(step):
+            y = sweep(y)
+        amount = 2*(i-prev) - (y[-1] if y else 0)
+        u += (1,) * (step*amount)
+        for _ in range(step):
+            u = sweep(u)
+            assert not u[-1]
+        prev = i
+    return u + (1,) * (step*m - len(u) + 2)
