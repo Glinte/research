@@ -1,8 +1,9 @@
 """Cyclic classes of complementary lifts and counting the first period loss."""
 
+from itertools import chain
 from math import gcd, isqrt
 
-from height_window import Graph, _components, graphs
+from height_window import Graph, _components, extra_graphs, graphs
 from mass_kernel_saturation import Readings, _cyclic, _restrict
 
 
@@ -218,7 +219,7 @@ def halving_count(g, m, *, primitive=False, first=False, modulus=None):
 
 
 if __name__ == '__main__':
-    for info, g in graphs():
+    for info, g in chain(graphs(), extra_graphs()):
         x, swap = opposed(g.determinize())
         y = preserving(x, swap)
         print(info[0], len(x.label), len(y.label), path_bound(y, 12))

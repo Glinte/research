@@ -2,8 +2,9 @@
 
 from collections import defaultdict
 from fractions import Fraction
+from itertools import chain
 
-from height_window import Graph, _components, graphs
+from height_window import Graph, _components, extra_graphs, graphs
 
 
 def _restrict(x, ids, comp):
@@ -141,12 +142,12 @@ def vote(z):
     return int(parity > 2)
 
 
-def local_signs():
+def local_signs(*, extra=False):
     """Check that the signs in the two-window argument are periodic on opposed paths."""
     counts = {}
-    for info, x in graphs():
+    for info, x in chain(graphs(), extra_graphs() if extra else ()):
         g = info[0]
-        y = opposite_windows(x)
+        y = opposite_windows(x, 15 if g <= 31 else 18)
         if not y.label:
             continue
         counts[g] = len(y.label)
@@ -157,8 +158,10 @@ def local_signs():
                 z = tuple((w >> j) & 1 for j in reversed(range(6)))
                 if vote(z[:4]) != vote(z[2:]):
                     raise ValueError("the vote fails to repeat")
-        elif any((w >> 12) != (w & 1) for row in y.words(13) for w in row):
-            raise ValueError(f"nonperiodic letters at {g}")
+        else:
+            p = 8 if g == 32 else 12
+            if any((w >> p) != (w & 1) for row in y.words(p+1) for w in row):
+                raise ValueError(f"nonperiodic letters at {g}")
     return counts
 
 

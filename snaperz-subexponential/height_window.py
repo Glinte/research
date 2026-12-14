@@ -73,12 +73,12 @@ class Graph:
         return False
 
 
-def graphs(path=None):
+def graphs(path=None, *, first=1):
     """Read the reduced bottom graphs emitted by height_window.cpp."""
     if path is None:
         path = Path(__file__).with_name('results') / 'height-window.txt'
     with open(path) as f:
-        for i, line in enumerate(f, 1):
+        for i, line in enumerate(f, first):
             info = tuple(map(int, line.split()))
             if len(info) != 7 or info[0] != i:
                 raise ValueError("unexpected graph header")
@@ -89,6 +89,12 @@ def graphs(path=None):
                            for a, row in zip(g.label, g.edges) for t in row)):
                 raise ValueError("unexpected bottom graph")
             yield info, g.bits()
+
+
+def extra_graphs():
+    """Read the larger durations constructed by descending from saturation."""
+    path = Path(__file__).with_name('results') / 'height-window-extra.txt'
+    yield from graphs(path, first=32)
 
 
 def _components(edges):
@@ -180,6 +186,7 @@ def cycles(g):
 
 if __name__ == '__main__':
     import sys
-    for info, g in graphs(sys.argv[1] if len(sys.argv) > 1 else None):
+    source = sys.argv[1] if len(sys.argv) > 1 else None
+    for info, g in (extra_graphs() if source == "--down" else graphs(source)):
         paired = complementary(g)
         print(*info, len(paired.label), cycles(paired))

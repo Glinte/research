@@ -5,8 +5,9 @@ import unittest
 from itertools import product
 from pathlib import Path
 
+from cyclic_fuss import binary_return
 from height_rows import branch, lifts, saturated
-from height_window import complementary, cycles, graphs
+from height_window import complementary, cycles, extra_graphs, graphs
 from mass_kernel_saturation import _cyclic
 
 
@@ -14,6 +15,7 @@ class Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tables = list(graphs())
+        cls.extra = list(extra_graphs())
 
     def test_complementary(self):
         self.assertEqual(len(self.tables), 31)
@@ -25,12 +27,24 @@ class Tests(unittest.TestCase):
                 hit[g] = c
         self.assertEqual(hit, {2: ('01',), 5: ('0011',), 7: ('01',), 25: ('000111',)})
 
+    def test_extra(self):
+        self.assertEqual([info[0] for info, _ in self.extra], list(range(32, 53)))
+        for (g, *_), graph in self.extra:
+            c = cycles(complementary(graph))
+            self.assertEqual(c, cycles(complementary(graph, 6)))
+            self.assertEqual(c, ('00001111',) if g == 32 else (), g)
+        word = tuple(map(int, "00001111"))
+        for s in ("01000100", "10111011", "10111011"):
+            word, duration = binary_return(word, 2)
+            self.assertEqual((word, duration), (tuple(map(int, s)), 7))
+
     def test_periodic_words(self):
         for m in range(1, 9):
             for word in product((0, 1), repeat=m):
                 first = tuple(a for x in word for a in (2*x, 1))
                 level = set() if all(word) else {first}
-                for (g, *_), graph in self.tables:
+                tables = self.tables+self.extra if m <= 5 else self.tables
+                for (g, *_), graph in tables:
                     self.assertEqual(any(map(saturated, level)), graph.supports(word), (g, word))
                     level = {c for a in level for b in lifts(a) for c in lifts(b)}
 

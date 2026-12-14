@@ -7,14 +7,14 @@ its predecessor integer. These are precisely the levels where the next
 lift splits or doubles.
 
 **Computer-assisted theorem.** After a doubling of old period d>=8,
-the next **saturated** column on any branch is at least 64 levels
+the next **saturated** column on any branch is at least 106 levels
 later. In particular successive doublings are separated by at least
-64 levels from then on. This strengthens the [34-level bound](clock-lift-doublings.md)
+106 levels from then on. This strengthens the [34-level bound](clock-lift-doublings.md)
 and delays even the first opportunity for a split.
 
 [Section 6](#6-using-the-same-gap-bound-for-all-branches-together)
 bounds the **total** number of cyclic words on all branches by
-2^(t/64+o(t)). [Section 7](#7-a-finite-bound-by-comparing-two-windows)
+2^(t/106+o(t)). [Section 7](#7-a-finite-bound-by-comparing-two-windows)
 makes the error O(t/log t). Both use the exchange test of
 Section 3. [Section 5](#5-counting-every-cyclic-word)
 gives the earlier O(2^(t/45)) bound by finite gap exclusions.
@@ -37,13 +37,13 @@ all complementary words by their unique first lift duration.
 second count using the number of lifts that have a long interval
 with no rank staying zero.
 
-There is an extra case at 50 outside the dyadic tree. For a finite
+There are extra cases at distances 50 and 64 outside this tree. For a finite
 cyclic binary word y with complementary halves, form the column
 
     C(y)_(2i) = 2 y_i,        C(y)_(2i+1) = 1.
 
 Consider arbitrary successive lifts, allowing the period to increase.
-For 1<=g<=31, there is a saturated column after exactly 2g-2 lifts from
+For 1<=g<=52, there is a saturated column after exactly 2g-2 lifts from
 C(y) precisely in the following cases, up to rotation and repetition
 consistent with complementary halves.
 
@@ -53,6 +53,7 @@ consistent with complementary halves.
 | 5 | 0011 |
 | 7 | 01 |
 | 25 | 000111 |
+| 32 | 00001111 |
 
 The algorithm also recognizes the complete binary language at each
 given gap, before imposing complementarity. No circumference cutoff
@@ -71,15 +72,27 @@ lift of b is C(y) up to rotation by two. Indeed the height 1 at
 phase 2i+1 becomes 2 y_i on the flat step of b and then returns to
 1 for either next bit. Consequently a saturation at s+2g gives the
 test in the theorem. The odd gaps are already excluded by pairing.
-Only the first three rows of the table have dyadic primitive periods,
-all smaller than eight. The row at g=7 revisits saturation after
-the one at g=2.
+The first three rows have primitive periods below eight. The row
+at g=7 revisits saturation after the one at g=2. The fourth row
+has period six, excluded by dyadicity.
+
+The fifth row has primitive period eight but cannot occur in
+the singleton tree. In the [rank representation](cyclic-fuss.md#4-the-binary-box-calculation)
+C(y) is the height column of the binary profile y at threshold
+two. Indeed its mass at site 2j−1 is 2y_j and at 2j is 2−2y_j.
+Every profile in this tree must descend by the forward rank
+sweep to the all-zero root up to phase and repetition. Successive
+positive binary returns of this y give
+
+    00001111 → 01000100 → 10111011 → 10111011,
+
+each taking seven sweeps. Thus the root is never reached.
 
 For example, the first doublings are at levels 0,1,5,15.
 Counting from 15 the [bulk period](erasure-bulk.md) at horizon t>=16
 therefore satisfies
 
-    d_t <= 16 * 2^floor((t-16)/64).
+    d_t <= 16 * 2^floor((t-16)/106).
 
 This is a per-branch assertion and does not require identifying which
 split choices the all-one orbit takes.
@@ -199,11 +212,12 @@ Run
     python3 height_window.py
     python3 -m unittest test_height_window
 
-The [tests](test_height_window.py) also compare every saved language
+The [tests](test_height_window.py) compare every language through g=31
 on all binary words of lengths up to eight with direct lifts, rerun
 the product calculation with a shorter filter, and verify the first
-14 regenerated graphs. The proof uses the full finite construction,
-not an extrapolation from small circumferences.
+14 regenerated graphs. The [longer strips](#16-starting-the-strip-at-the-saturation)
+through g=52 use a second construction. Both proofs use the
+full finite graphs and hold at all circumferences.
 
 ## 5. Counting every cyclic word
 
@@ -381,10 +395,10 @@ Let N_t count all cyclic words as in Section 5.
 
 **Theorem.** In base two,
 
-    λ = limsup_(t→∞) (log N_t)/t ≤ 1/64.
+    λ = limsup_(t→∞) (log N_t)/t ≤ 1/106.
 
 Thus for every ε>0 one can construct the complete singleton
-cycle tree through depth t in O_ε(2^((1/64+ε)t)) bit work,
+cycle tree through depth t in O_ε(2^((1/106+ε)t)) bit work,
 including explicit words if desired. This follows by the same
 level costs as in Section 5, allowing polynomial factors in t.
 The result leaves open whether λ=0.
@@ -476,7 +490,7 @@ all intrinsic markers and all saturations belong to P.
 
 Suppose with positive probability there is an intrinsic marker
 at zero and another saturation 2h levels above its underlying
-saturation, with 1≤h≤31. The parity rule excludes odd distances
+saturation, with 1≤h≤52. The parity rule excludes odd distances
 even for additional saturations in the limit. A saturated column
 has a rise out of zero, giving a flat step of its predecessor,
 which is impossible on the levels of alternating phase parity.
@@ -512,8 +526,8 @@ on the stated event, extended by zero off the event, would then
 have zero phase entropy. It would belong to P, contradicting
 its conditional fairness. This rules out the short gap.
 
-Thus intrinsic markers are spaced at least 64 levels apart.
-Stationarity gives λ≤q≤1/64. Finally condition on an intrinsic
+Thus intrinsic markers are spaced at least 106 levels apart.
+Stationarity gives λ≤q≤1/106. Finally condition on an intrinsic
 marker at the origin. Recentering at the next such marker
 preserves this law by counting each marker once. The mean gap
 is at most 1/q, since the consecutive intervals are disjoint.
@@ -525,19 +539,19 @@ with P. This proves the claimed stationary construction.
 
 The same graph calculation gives
 
-    log N_t ≤ t/64 + O(t/log t).
+    log N_t ≤ t/106 + O(t/log t).
 
 There is a stronger statement for any phase-stationary distribution
 on cyclic T states through level t, including a uniform choice from
 any collection of cycles. Consider the choices i≥2 just above
 saturated levels, as in Section 6. Call a choice **short** if at
 least one of the two bit values admits another saturation at
-distance at most 62 from the old saturation, allowing any further
+distance at most 104 from the old saturation, allowing any further
 lifts. This is decided by L_i, the trajectories strictly below i.
 Include possible continuations past level t in the test. The sum
 of conditional entropies of all short choices is O(t/log t).
 
-All other choices are spaced at least 64 levels apart by the
+All other choices are spaced at least 106 levels apart by the
 parity rule. Each costs at most one bit. This proves the displayed
 bound by the chain rule, since the first positive level also costs
 at most one bit.
@@ -549,7 +563,7 @@ heights above one. At a choice this is the paired binary word
 of Section 1 up to translation, whichever way phase parity was
 oriented. The other child gives its complement.
 
-Fix a half-gap g from 1 to 31. Use the binary graph G at the
+Fix a half-gap g from 1 to 52. Use the binary graph G at the
 bottom of the strip in Section 3, before the subset construction.
 At position j test whether the window [j−k,j+k] is the label
 sequence on a path in G, and do the same for its complement.
@@ -569,7 +583,7 @@ From the record define a symbol as follows.
   coordinates exchanged, write 0 or 1 according to their order
   in a fixed ordering. Otherwise write w_j.
 
-Complementation interchanges 0 and 1 and fixes ?. Collect the 31
+Complementation interchanges 0 and 1 and fixes ?. Collect the 52
 symbols as a vector Z_i^k(j). At a short choice some g admits one
 of the two whole words on G. For this g the symbol always
 distinguishes the children. Thus the sum we wish to bound is at
@@ -587,7 +601,8 @@ differs from Z_i^k(p). Uniformly in i and t,
 
     sum_(k dyadic) δ_(i,k) = O(1).                            (3)
 
-First work with one g. At a fixed center the tests can only
+The term k=1 costs at most one. For k≥2 work with one g.
+At a fixed center the tests can only
 change from success to failure as the radius increases, and
 each prefix set can only shrink. Hence the number of changes
 of the record is at most 2+2|G|, with |G| the vertex count.
@@ -609,7 +624,8 @@ ranks starting at one. Use rank zero when at least one test
 fails. On good comparisons the rank cannot decrease.
 Equal ranks imply equal symbols. In particular inside a component
 fixed by exchange the path is periodic in labels with period
-dividing 12 by Section 3. The length-eight filter there preserves
+dividing 24 by Section 3, hence dividing p for k≥2. The
+length-eight filter there preserves
 every edge internal to such a component, as each lies on a cycle.
 
 By stationarity the two ranks at radius k have the same mean.
@@ -703,7 +719,7 @@ For dyadic k≥32 the bound can use a single ternary symbol at
 each level and windows one quarter as long. Let R_t be the number
 of powers of two in [max(32,log(t+1)),t]. When R_t>0 we obtain
 
-    log N_t ≤ 2 + t/64 + 153 t/R_t.
+    log N_t ≤ 2 + t/106 + 165 t/R_t.
 
 The constant illustrates the dependence on the finite test.
 For practical sizes the exponential bounds of Section 5 are
@@ -711,9 +727,10 @@ stronger.
 
 Take the product of G with itself on opposite bits, **before**
 the subset construction. Require each vertex to admit a path
-of length 15 into it and a path of length 15 out of it. Any
-opposed reading thus survives except possibly for its first
-and last 15 vertices. The [finite check](mass_kernel_saturation.py)
+of length l into it and a path of length l out of it, with
+l=15 through g=31 and l=18 thereafter. Any opposed reading
+thus survives except possibly for its first and last l
+vertices. The [finite check](mass_kernel_saturation.py)
 finds these nonempty graphs.
 
 | g | Vertices left | Local symbol | Period |
@@ -723,20 +740,21 @@ finds these nonempty graphs.
 | 7 | 10 | Vote | 2 |
 | 25 | 6 | Current bit | 12 |
 | 31 | 12 | Current bit | 12 |
+| 32 | 8 | Current bit | 8 |
 
 Here a period need not be minimal. For g=7 compare the four
 bits starting at the current position with 0101 and 1010.
 Vote for the first bit of the strictly nearer word in Hamming
-distance. The check verifies the period on all 13-letter
-paths for the current bit. For the vote it verifies on every
+distance. The check verifies each period p on all
+(p+1)-letter paths for the current bit. For the vote it verifies on every
 six-letter path that the two votes starting at positions zero
 and two exist and agree. All remaining vertices have at least
 one outgoing edge. Reproduce this with
 
-    python3 -c 'from mass_kernel_saturation import local_signs; print(local_signs())'
+    python3 -c 'from mass_kernel_saturation import local_signs; print(local_signs(extra=True))'
     python3 -m unittest mass_kernel_saturation_test
 
-Choose a uniformly random ordering of the 31 half-gaps,
+Choose a uniformly random ordering of the 52 half-gaps,
 independently of the array and shared over all observations.
 For each fixed ordering, replace the vector in (2) by the
 symbol for the first g in that order where at least one test
@@ -755,8 +773,8 @@ Thus the selected g is the same at both, with the same passing
 orientations. This includes simultaneous empty sets. In case
 both orientations pass, the whole path between the centers
 and three further positions fits inside the surviving part of
-the larger window. Since p is divisible by 12, the table gives
-equal symbols.
+the larger window, since 18+3≤k. Since p is divisible by 24,
+the table gives equal symbols.
 
 At a fixed center split the powers k into two lists of common
 ratio four. Along either list the set of eligible g decreases.
@@ -766,11 +784,11 @@ leave last. If g has rank r counting from the **end**, whenever
 it is still eligible it has probability at most 1/r of being
 selected. It can lose passing orientations at most twice. Thus
 the sum of bad probabilities at that center over one list is
-at most twice the harmonic number H_31. This argument fixes
+at most twice the harmonic number H_52. This argument fixes
 the whole array and averages over the random ordering.
 Stationarity gives the same bound in expectation at the moving
 second center. Hence the sum in (3) averaged over orderings
-is at most 8 H_31.
+is at most 8 H_52.
 
 Now the adjacent windows have length 6k. This suffices since
 the latest inspected index is at most 2k+2(k−1)+1=4k−1.
@@ -778,7 +796,7 @@ The telescoping bound becomes 26. Averaging (5) over orderings
 and summing as before bounds R_t times the short-choice
 entropy by
 
-    t (4 + 2·26 + 3·8 H_31) < 153 t.
+    t (4 + 2·26 + 3·8 H_52) < 165 t.
 
 This gives the explicit bound after adding back the remaining
 choices and the first positive level.
@@ -914,7 +932,7 @@ with literal lifts. Run
 ## 9. What exponential growth would force on these rings
 
 **Theorem.** Suppose λ>0 as defined in Section 6. There exists
-one g≥32 such that
+one g≥53 such that
 
     lim_(n→∞) log(1+P_g(n!)) / n! ≥ 2λ/(2−5λ) > 0.           (7)
 
@@ -943,7 +961,7 @@ Then
 This would suffice for subexponential growth if one could take
 |A| arbitrarily large and c arbitrarily small at the same time.
 For example one could use A={0,r,...,(k−1)r}, allowing r to vary
-with k. Taking A={0,...,31} recovers λ≤1/64.
+with k. Taking A={0,...,52} recovers λ≤1/106.
 
 ### Measuring only components where the cyclic classes match
 
@@ -1012,7 +1030,7 @@ The [implementation](mass_kernel_exchange.py) finds cyclic
 classes by assigning path lengths from one vertex and taking
 the gcd of the discrepancies along edges. It also gives upper
 bounds from the maximum count of paths of a given length from
-a single vertex. For the W_g graphs through g=31 there are
+a single vertex. For the W_g graphs through g=52 there are
 no kept components. Run
 
     python3 mass_kernel_exchange.py
@@ -1084,7 +1102,7 @@ using this graph.
 
 By (9) some positive-probability set has
 2h(D)≥2λ/(2−5λ). Choosing any occurring value D_0=2g on
-such a set gives (7). The lower bound g≥32 is Section 6.
+such a set gives (7). The lower bound g≥53 is Section 6.
 
 For (8) condition first on 2h(D)>c whenever this event has
 positive probability. The sets M_j+2A at the successive marker
@@ -1121,7 +1139,7 @@ finite,
 
     liminf (H_n−n)/log n,       liminf (p_n−2n)/log n,
 
-then for some integer 32≤g≤L−1,
+then for some integer 53≤g≤L−1,
 
     b_g ≥ 2/(4L−9).
 
@@ -1188,7 +1206,7 @@ if this has positive probability, (9) gives mean gap at
 least 1/r+5/2>2L−2. So 2h(D)>r has positive probability
 and its conditional mean gap is at most 2L−2. On this event
 some 2g≤2L−2 occurs with positive probability, giving b_g>r.
-The gap theorem gives g≥32. Taking the maximum over the
+The gap theorem gives g≥53. Taking the maximum over the
 finitely many possible g and then increasing r proves the
 bound.
 
@@ -1404,7 +1422,7 @@ of a rate follows exactly as for B_g in Section 10, using the
 subset graph.
 
 In particular (7) holds for the primitive Q_g count at some
-fixed g≥32. The quantitative packed-period implication in
+fixed g≥53. The quantitative packed-period implication in
 Section 10 also holds with the dyadic rate of Q_g. Equivalently,
 for subexponential growth of all cyclic singleton words it
 suffices that the minimum first lift duration in (14) tend
@@ -1800,3 +1818,22 @@ path languages within strongly connected components through
 g=18. For this, start with both sets of vertices of each label
 and follow pairs of subsets on the same successive bits.
 Neither set can empty without the other emptying as well.
+
+The [additional graphs](results/height-window-extra.txt)
+give the remaining cases of the table in Section 1. At g=52
+the largest intermediate graph counted has 1,453,074 vertices
+and 1,929,017 edges, and the final one has 575 vertices. The
+only nonempty exchange graph for 32≤g≤52 is the 8-cycle at
+g=32. To regenerate and verify these results use
+
+    g++ -O3 -std=c++17 height_window.cpp -o /tmp/height-window
+    /tmp/height-window --down 32 52 > /tmp/height-window-extra.txt
+    cmp /tmp/height-window-extra.txt results/height-window-extra.txt
+    python3 height_window.py --down
+    python3 -m unittest test_height_window mass_kernel_saturation_test mass_kernel_exchange_test
+
+The tests repeat the exchange calculation with a length-six
+filter in place of length eight. They also compare all these
+graphs with direct lifts for words through length five, check
+the binary returns at g=32, and verify the local signs of
+Section 7 and the cyclic classes of Section 9.

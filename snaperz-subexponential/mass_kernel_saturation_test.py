@@ -51,6 +51,7 @@ class SaturationTest(TestCase):
     def test_opposite_windows(self):
         counts = local_signs()
         self.assertEqual(counts, {2: 2, 5: 4, 7: 10, 25: 6, 31: 12})
+        self.assertEqual(local_signs(extra=True), {**counts, 32: 8})
         for g, x in self.tables.items():
             y = opposite_windows(x, 7)
             rev = y.reverse()
@@ -74,6 +75,8 @@ class SaturationTest(TestCase):
     def test_entropy_constant(self):
         harmonic = sum(Fraction(1, g) for g in range(1, 32))
         self.assertLess(4+52+3*8*harmonic, 153)
+        harmonic += sum(Fraction(1, g) for g in range(32, 53))
+        self.assertLess(4+52+3*8*harmonic, 165)
 
     def test_repeated_shift(self):
         for g, j, expected in [(7, 21, False), (15, 30, True), (17, 17, True)]:

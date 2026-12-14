@@ -1,9 +1,9 @@
 from collections import Counter
-from itertools import product
+from itertools import chain, product
 from unittest import TestCase
 
 from height_rows import branch, lifts, saturated
-from height_window import Graph, graphs
+from height_window import Graph, extra_graphs, graphs
 from mass_kernel_exchange import (
     _count, _first_terms,
     departures, exact_strip, exchanged_words, halving_count, height_profiles,
@@ -102,7 +102,7 @@ class ExchangeTest(TestCase):
         swap = (1, 0, 3, 2, 5, 4)
         self.assertEqual(preserving(period_three, swap), period_three)
         self.assertFalse(preserving(period_three, swap, dyadic=True).label)
-        for info, x in graphs():
+        for info, x in chain(graphs(), extra_graphs()):
             self.assertFalse(preserving(*opposed(x.determinize())).label, info[0])
 
     def test_consecutive_doublings(self):
