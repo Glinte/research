@@ -12,13 +12,13 @@ At each strict rise H_n>H_(n-1) the stronger estimate is
 An improved estimate uses the synchronization of a surviving queue.
 For n>5376 set
 
-    B = H_n−n−244978,     j(B) = floor((B+20)/34).
+    B = H_n−n−244978,     j(B) = floor((B+40)/54).
 
 Then
 
     m < 64 * 2^(j(B)) * (2B+j(B)+7).                         (3)
 
-In particular H_n ≥ n + 34 log₂ n − 34 log₂ log₂ n − O(1).
+In particular H_n ≥ n + 54 log₂ n − 54 log₂ log₂ n − O(1).
 At every strict rise one also has
 
     H_n > 2n + 243628 + 2 log₂ n + log₂ m.                    (4)
@@ -125,7 +125,7 @@ are P_l=(2)||O_(2l-2)||(0). The cuts defining the queue are
 balanced, so it too consists of such primes.
 
 At consecutive doubling levels in this range the
-[gap theorem](height-window.md) gives at least 64 intervening ticks,
+[gap theorem](height-window.md) gives at least 106 intervening ticks,
 counting the tick of the first doubling. The queue survives the
 whole interval. By the [last reset constraint](mass-kernel-carrier.md#the-last-reset-between-saturations)
 there is at least one reset. Indeed without one the arrivals would
@@ -135,13 +135,13 @@ periodic repetition. Its initial run has
 [length at most twelve](height-runs.md).
 
 Consequently each complete interval costs at least two in reset sum.
-It costs at least (64+2)/2 idle ticks by the equal endpoint heads,
-and this idle count is even by pairing, hence at least 34. Before
+It costs at least (106+2)/2=54 idle ticks by the equal endpoint
+heads. Before
 the first doubling Q has gone from head 16 to head two and has used
 at least 14 idle ticks. Thus through the j-th doubling level after
 the window, for j≥1,
 
-    R ≥ 2(j−1),       I ≥ 14+34(j−1).                         (8)
+    R ≥ 2(j−1),       I ≥ 14+54(j−1).                         (8)
 
 ## All widths
 
@@ -174,8 +174,8 @@ on T−t_0 gives n≤1323+d+I. In either case
 
     m < d (2I+log₂ d+1),
 
-proving (3). If B<34 log₂ m, taking logarithms in (3) gives
-log₂ m ≤ B/34 + log₂ log₂ m + O(1). The asymptotic bound follows
+proving (3). If B<54 log₂ m, taking logarithms in (3) gives
+log₂ m ≤ B/54 + log₂ log₂ m + O(1). The asymptotic bound follows
 in both cases.
 
 For comparison the old estimate (1) follows directly. We have

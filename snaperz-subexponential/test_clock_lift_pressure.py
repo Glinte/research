@@ -53,7 +53,7 @@ class ClockLiftPressureTests(unittest.TestCase):
 
     def test_exact_thresholds(self):
         for c in range(600):
-            j = (c+14)//34
+            j = (c+34)//54
             d = 64 << j
             n = WINDOW+d*(2*c+j+7)
             self.assertEqual(short_pressure(n-1)[1], 141506+c)

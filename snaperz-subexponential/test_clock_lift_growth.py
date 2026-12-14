@@ -18,10 +18,10 @@ class ClockLiftGrowthTests(unittest.TestCase):
                 self.assertGreaterEqual(h, n+244978)
                 self.assertGreater(1 << (4*(h-n-244838)), (n-5376)**35)
                 idle = h-n-244978
-                j = (idle+20)//34
+                j = (idle+40)//54
                 self.assertLess(n-5376, (64 << j)*(2*idle+j+7))
                 if idle >= 2:
-                    old_j = (idle-2+20)//34
+                    old_j = (idle-2+40)//54
                     self.assertGreaterEqual(n-5376, (64 << old_j)*(2*idle+old_j+3))
             if r >= 6:
                 n = 5376+m

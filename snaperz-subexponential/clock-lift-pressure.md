@@ -3,7 +3,7 @@
 Let P be [singleton insertion](queue-cycles.md) on binary streams.
 Set K=10775540 and L=336991. For n>=K put m=n−K+1. Define
 
-    j(c) = floor((c+14)/34),      d(c) = 64 * 2^(j(c)),
+    j(c) = floor((c+34)/54),      d(c) = 64 * 2^(j(c)),
     W(c) = d(c) (2c+j(c)+7).
 
 Take B to be the least integer c≥0 with m≤W(c). Use the bounds
@@ -19,7 +19,7 @@ S(n) bits of a. Equivalently, the queue O_n on any drive must
 miss at least Z(n) departures by then. Here
 
     S(n) ≤ T(n) < n/16,      S(n) = O(n/log n),
-    Z(n) = 34 log₂ n − 34 log₂ log₂ n + O(1).
+    Z(n) = 54 log₂ n − 54 log₂ log₂ n + O(1).
 
 The original linear horizon T(n) remains convenient for overflow
 below. The earlier bound Z(n) ≥ 141367 + floor((35/4) log₂ m)
@@ -126,11 +126,11 @@ Let I count the zeros of w from t_0+1 through t. Then
 I≤b−(z_0−141506). Write d=d_t=64 * 2^J. If J≥1, the first
 doubling level after the window has head two at this queue, and
 so requires at least h_0−2 idle inputs. Between each two such
-levels there are at least 34 idles by the
+levels there are at least 54 idles by the
 [reset and pairing bound](clock-lift-growth.md#the-charge-at-doublings).
 Thus
 
-    b ≥ (z_0−141506) + h_0−2 + 34(J−1) ≥ 34J−14.
+    b ≥ (z_0−141506) + h_0−2 + 54(J−1) ≥ 54J−34.
 
 The last inequality uses all three lines of the table. This gives
 J≤j(b), also true at J=0.
@@ -153,13 +153,13 @@ h_0+H−t_0−2I≤d. The three values of
 are all at least 194630. This gives the second alternative.
 
 For H=S(n) and B>0, the choice c=B−1 makes both alternatives
-impossible if b≤c. When B=0 the table suffices. For c<64 the
-shorter horizon is just L. For c≥64 we have d(c)≥256 and
+impossible if b≤c. When B=0 the table suffices. For c<74 the
+shorter horizon is just L. For c≥74 we have d(c)≥256 and
 
     (m−1)/64 ≥ W(c)/64 ≥ 2c+d(c),
 
 so S(n)≤T(n) as claimed. The asymptotic estimates follow from
-W(c) being of order (c+1) 2^(c/34), together with
+W(c) being of order (c+1) 2^(c/54), together with
 W(B−1)<m≤W(B) when B>0. Applying the theorem to the deletion
 drive of v proves (1).
 

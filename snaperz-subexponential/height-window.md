@@ -1178,9 +1178,9 @@ tending to infinity attaining the first liminf. In the
 [synchronization estimate](clock-lift-growth.md#all-widths)
 put B=H_n−n−244978 and d_T=64·2^J. There,
 
-    n−5376 < d_T (2B+J+7),              J≤(B+20)/34.
+    n−5376 < d_T (2B+J+7),              J≤(B+40)/54.
 
-Hence L≥34 and J≥log n−O(log log n). Let s be the last
+Hence L≥54 and J≥log n−O(log log n). Let s be the last
 doubling level through the visible depth T. The surviving
 queue used there has head two at s. It has had at most B idle
 ticks and at least 2(J−1) in reset sum since depth 246317.

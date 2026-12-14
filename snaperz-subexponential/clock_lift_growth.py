@@ -32,14 +32,14 @@ def synchronization_steps(tile, drive):
 
 
 def _width_limit(idle):
-    j = (idle+20)//34
+    j = (idle+40)//54
     return (2*idle+j+7) << (j+6)
 
 
 def uniform_growth(n):
     """Invert the width bound from the window and an idle-sensitive transient."""
     m = _excess(n)
-    low, high = -1, 34*m.bit_length()
+    low, high = -1, 54*m.bit_length()
     while high-low > 1:
         mid = (low+high)//2
         if m < _width_limit(mid):

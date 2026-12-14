@@ -11,10 +11,10 @@ def _extra(n):
     if type(n) is not int or n < WINDOW:
         raise ValueError(f"an integer width >= {WINDOW} is required")
     r = n-WINDOW
-    low, high = -1, 34*(r+1).bit_length()
+    low, high = -1, 54*(r+1).bit_length()
     while high-low > 1:
         mid = (low+high)//2
-        j = (mid+14)//34
+        j = (mid+34)//54
         if r < (2*mid+j+7) << (j+6):
             high = mid
         else:
@@ -34,7 +34,7 @@ def short_pressure(n):
     if not extra:
         return DEPTH, 141506
     last = extra-1
-    d = 64 << ((last+14)//34)
+    d = 64 << ((last+34)//54)
     return DEPTH+max(0, 2*last+d-194629), 141506+extra
 
 
