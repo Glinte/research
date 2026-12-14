@@ -19,6 +19,10 @@ makes the error O(t/log t). Both use the exchange test of
 Section 3. [Section 5](#5-counting-every-cyclic-word)
 gives the earlier O(2^(t/45)) bound by finite gap exclusions.
 
+[Section 8](#8-counting-the-first-period-loss-on-a-binary-ring)
+counts exactly when a binary ring first loses spatial period.
+It distinguishes lifts that must close on their given circumference.
+
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
 
@@ -764,3 +768,131 @@ entropy by
 
 This gives the explicit bound after adding back the remaining
 choices and the first positive level.
+
+## 8. Counting the first period loss on a binary ring
+
+Use the [critical flow](orbit-lift-flow.md) on 2m boxes. Start at
+the binary row with box j equal to (1−e_j,e_j), where e is a
+labelled bit word. A tick applies the physical inverse rule and
+shifts one site to the left. Let
+
+* P_g(m) count primitive e whose first decrease of spatial period
+  occurs at tick 2g,
+* B_g(m) count all e with binary output at tick 2g consisting of
+  two equal m-bit halves, each of **odd weight**.
+
+Earlier binary visits are allowed. The
+[counter](mass_kernel_exchange.py) computes B_g(m) modulo M in
+
+    exp(O(g)) poly(log(m+1), log(M+1))
+
+bit work. Both counts are available exactly in exp(O(g)) poly(m)
+bit work, hence subexponentially in width for g=o(m). For m a
+power of two, P_g(m)=B_g(m), including in the modular algorithm.
+
+### Why the odd halves detect a first loss
+
+Every step preserves spatial period except possibly on arriving
+at a binary word f. At a nonbinary output the inverse is unique.
+At a binary output the inverse bit flips exactly at the ones of
+f. On one lap of its primitive period d, even weight gives two
+solutions of period d. Odd weight gives two of period 2d that
+are exchanged on going around once. This follows from the
+[one-bit inverse](orbit-lift-flow.md#1-one-queue-and-a-one-bit-inverse).
+Thus a loss always halves the period. From a nonconstant binary
+source the first loss, if any, occurs at an even tick by the
+binary return theorem there. A constant box row cannot occur
+before the first loss.
+
+For a word counted in B_g(m), the final primitive d divides m,
+its block has odd weight and m/d is odd. The incoming period
+is 2d. Every earlier period is a power of two times 2d and
+divides 2m, hence equals 2d. Conversely repeating a primitive
+source counted in P_g(d) an odd number m/d of times gives one
+such word. Consequently
+
+    B_g(m) = sum_(d divides m with m/d odd) P_g(d).           (6)
+
+The primitive count follows by Möbius inversion on odd divisors.
+
+### Requiring a lift on the given circumference
+
+For a binary source shift the physical origin so the two sites
+of box j are at 2j−1 and 2j. Its physical pair is
+(1−e_j,1+e_j). When e is nonzero this gives a concatenation of
+shallow primes, with cuts at positions 2j for e_j=1. The
+[contact conjugator](cyclic-fuss.md#4-the-binary-box-calculation)
+turns these into packed piles. Equivalently the contact heights
+are saturated with zeros at precisely those cuts. Conversely
+any saturated height word with this alternating parity gives
+one such binary row.
+
+By the [circular conjugacy](cyclic-fuss.md#3-contact-conjugacy-on-a-circle),
+each tick applies H to the contact heights. All rows here avoid
+the all-one physical exit because the terminal f is nonzero.
+At the last tick the height column just before the terminal
+saturation is binary. Write its entries at 2j−1,2j as y_j.
+The lift rule gives
+
+    f_j = y_j XOR y_(j+1).
+
+Thus the condition on f in B_g(m) is equivalent to complementary
+halves of y. One tick earlier the column is C(y), with value
+2y_j at 2j and 1 at 2j+1. Therefore B_g(m) counts exactly the
+height strips of Section 2 from C(y) to saturation at distance
+2g−2, with y having complementary halves of length m and **every
+column on 4m phases**. Indeed descending from the saturation
+fixes every intermediate column. This counts different upper
+saturations separately even if they give the same y.
+
+### A trace for the count
+
+Use the upward construction of Section 2 with no vertex merges.
+Retain the bottom labels instead of reconstructing them on a
+downward pass. Edges between distinct strongly connected
+components can be removed after each step, since all walks being
+counted are closed. After enforcing the top saturation, erase
+odd phases and halve bottom heights to read y. Call the result
+G*. Each vertex before erasure records the entire column of
+heights across the strip at one phase. At an even phase there
+is at most one possible next vertex. At an odd phase there is
+at most one for each prescribed bottom bit of the next phase.
+These claims hold initially and persist by the deterministic
+lift rule on edges. Thus erased vertices are uniquely recoverable,
+and in G* outgoing edges have distinct destination bits.
+
+Form the product of G* with itself on opposite bits, let A be its
+adjacency matrix and J the permutation exchanging coordinates.
+Then
+
+    B_g(m) = tr(A^m J).
+
+Indeed pair each closed walk with its translation by m. Conversely
+a path of length m to the exchanged vertex determines the second
+half by exchanging the two tracks. The spatial origin is labelled,
+so no rotation quotient is taken. One can filter by length-eight
+pasts and futures as in Section 3. For example y=01 at g=7
+admits the repetitions of Section 1 but gives no walk closing on
+the four specified phases.
+
+The number of unmerged vertices is at most exponential in g.
+The initial height is at most two and each of the 2g−2 increments
+is at most one. Replacing each increment by one minus itself
+gives nonnegative integers of total at most 2g, so this follows
+by counting weak compositions. The product graph has the same
+exponential bound. Binary matrix powering gives the claimed costs
+since row sums of A are at most two. Exact powering uses O(m+1)
+bits per entry. Trial division suffices for (6) within the
+polynomial-in-m bound.
+
+For example, the following call counts primitive labelled words.
+
+    from mass_kernel_exchange import halving_count
+    assert halving_count(5, 2, primitive=True) == 4
+
+The [tests](mass_kernel_exchange_test.py) check direct flow
+through fourteen ticks on every binary source of even box width
+through ten, and separately compare both versions of the strip
+with literal lifts. Run
+
+    python3 -m unittest mass_kernel_exchange_test
