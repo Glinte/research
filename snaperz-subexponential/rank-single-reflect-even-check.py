@@ -1,8 +1,8 @@
 """Checks of the separate first and last discharge verifier at even widths."""
 
+import unittest
 from pathlib import Path
 from runpy import run_path
-import unittest
 
 from idle_history import Event
 from local_history_words import Words

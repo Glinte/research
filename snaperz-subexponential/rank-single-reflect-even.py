@@ -5,7 +5,7 @@ from typing import NamedTuple
 
 from additive_history import match
 from idle_edges import Edges, EdgesVerify
-from idle_history import Frame, Tail, _Wrong, _check, step
+from idle_history import Frame, Tail, _check, _Wrong, step
 
 
 class Progress(NamedTuple):
@@ -160,6 +160,7 @@ class SplitVerify(EdgesVerify):
         if type(ticks) is not int or ticks < 0:
             raise ValueError('bad prefix length')
         counts, tails = {}, []
+        low = high = delays = passed = 0
 
         def same(a, b):
             _check(w.equal(a, b))
