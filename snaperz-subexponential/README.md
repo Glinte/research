@@ -10,7 +10,9 @@ stretches independently at each site. At every width it suffices to
 bound how well each site's [two collision bits](rank-local-pairs.md)
 compress over time. A [second counter](rank-mask-clock.md) predicts
 each edge separately and pays for the combinations that are hard
-to verify. The [rank merge theorem](rank-merge.md)
+to verify. At even widths, [marking certain collisions](rank-positive.md)
+on each edge also suffices. One marking can be replaced by a
+[check on one-tick piles](rank-singletons.md). The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
 
 [Problem and small examples](review/problem.md) · [Research guide](docs/README.md) · [Notes by topic](docs/topics/README.md)

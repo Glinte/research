@@ -173,6 +173,15 @@ give \(D_{\rm pair}\) below 7934 on a lap of 1,125,011 ticks. At
 width 43 it exceeds 37,000. These measurements leave the growth
 rate open.
 
+It also suffices to read the two edges in [opposite
+directions](rank-clock-opposite.md). Pair the left bit at t
+with the right bit at \(-t\) around the packed root. The
+resulting ratio V bounds the four readings of both edges
+in both directions up to a polynomial in n and V. The key
+is that the first left collision, shifted by a known mass,
+lands **inside** the corresponding reflected occupied run.
+Its distance from the end gives the arrival amount.
+
 ### Can we bound each edge independently?
 
 Let E be the same ratio for one edge at a time. Two simple
@@ -200,6 +209,55 @@ in the tree above. [Both cases](rank-offset-forest.md) force
 exponentially many disjoint trees of logarithmic height with
 matching motion of the omitted particles. Neither case has
 been ruled out on packed laps.
+
+### At even widths a few marked collisions suffice
+
+The [positive counter](rank-positive.md) uses each edge
+separately. Select occupied runs that start with an empty
+left neighbor. On the first collision with that neighbor
+mark the following records where applicable.
+
+* Mark the right edge if the site discharges only once.
+* Mark the left edge if the preceding run was also selected
+  and the right neighbor was occupied at the new run's start.
+
+Each mark lands on a one. Measure the two markings on
+separate copies of an edge. With \(D_+\) the largest ratio
+on these records, work is polynomial in n and \(D_+\).
+Reflection recovers the omitted marks on runs with multiple
+discharges. An [eleven-site construction](rank-positive-strip.md)
+has simple marked histories and exponentially complicated
+adjacent pairs. Its left boundary prevents extension to a
+packed lap.
+
+The [singleton counter](rank-singletons.md) can omit the
+left marking if one more check is cheap. After each selected
+run, look for a group of one-tick piles that send nothing.
+Such a group cannot occur if the right neighbor stays
+occupied across the gap. This gives one pair of binary
+lists per site. Both read the same backwards and forwards
+apart from their final letters. Only windows resisting the
+[arithmetic overlap test](rank-disjoint.md) enter the extra
+cost.
+
+Here are [complete-lap measurements](local-history-measure.md#collision-masks-and-episode-lists-on-a-complete-lap)
+rounded to the nearest integer. E uses a single unmarked
+edge. \(E_s\) keeps only the right marking. The final column
+counts **all** windows of the two gap bits, giving an upper
+bound before the arithmetic test. Dashes mark results limited
+to even widths.
+
+| Width | E | \(D_{\rm pair}\) | V | \(D_+\) | \(E_s\) | Gap pair |
+|---:|---:|---:|---:|---:|---:|---:|
+| 21 | 20 | 24 | 44 | — | — | — |
+| 31 | 1096 | 1352 | 2022 | — | — | — |
+| 36 | 138 | 166 | 264 | 143 | 140 | 32 |
+| 39 | 9621 | 12076 | 19388 | — | — | — |
+| 42 | 1900 | 2361 | 3749 | 2019 | 1961 | 323 |
+| 50 | 3340 | 4150 | 7410 | 3559 | 3442 | 549 |
+
+These are sufficient conditions. The growth rates on the
+packed laps remain open.
 
 ### How widely would the difficulty have to spread?
 
@@ -269,6 +327,13 @@ Three readings determine the fourth up to polynomially many
 choices, so two relative offsets suffice for this bound.
 Both growth questions remain open.
 
+A bound on E will require information from across the
+row. Leaving even the last one percent of sites open
+allows [exponentially complicated histories](rank-clock-head.md)
+at the first edge, despite exact updates in both directions
+on the entire observed prefix and exact particle reflection
+there. The example uses an unconstrained suffix.
+
 At width 21 this counter copied 1,094 of 1,874 ticks. Its
 longest copy was 153 ticks. It recovered the same 3,728 pulses
 as the scalar reference.
@@ -329,6 +394,16 @@ The two cut readings at each delay must occur together on
 the lap and [defeat the same arithmetic test](rank-disjoint-offset.md).
 The spliced full row need only be legal. It need not occur
 on the packed lap.
+
+In fact these delays must contain a [cube of legal
+splices](rank-delay-forcing.md#a-difficult-query-on-every-edge)
+of dimension proportional to n. Choose a subset of the
+delays and add them to obtain a date on the packed lap.
+Changing any one choice must give a legal splice. Each
+resulting pair of cut readings occurs on the lap and
+resists the same test on the same interval. Ruling out
+such cubes would suffice under the subexponential mass
+history hypothesis.
 
 ## Counting distinct substrings at one site
 

@@ -294,6 +294,14 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [Large collision ratios on an open prefix](../../rank-clock-head.md)
+
+- Code · [`rank-clock-head.py`](../../rank-clock-head.py)
+
+## [Two collision masks facing opposite directions](../../rank-clock-opposite.md)
+
+- Code · [`rank-clock-opposite.py`](../../rank-clock-opposite.py)
+
 ## [A bounded delay from a small pile to a short occupied run](../../rank-column-delay.md)
 
 - Code · [`rank-column-delay.py`](../../rank-column-delay.py)
@@ -322,6 +330,10 @@
 
 - Code · [`rank_contour.py`](../../rank_contour.py)
 - Tests · [`test_rank_contour.py`](../../test_rank_contour.py)
+
+## [Distinct rows at both signs of a legal delay](../../rank-delay-forcing.md)
+
+- Code · [`rank-delay-forcing.py`](../../rank-delay-forcing.py)
 
 ## [Paying only for new substrings that resist an arithmetic check](../../rank-disjoint.md)
 
@@ -572,6 +584,15 @@
 
 - Code · [`rank-offsets.cpp`](../../rank-offsets.cpp)
 
+## [Counting with marks only on collisions at even width](../../rank-positive.md)
+
+- Code · [`rank-positive-check.py`](../../rank-positive-check.py), [`rank_positive.py`](../../rank_positive.py)
+- Tests · [`test_rank_positive.py`](../../test_rank_positive.py)
+
+## [Moving singletons separate marked masks from pairs](../../rank-positive-strip.md)
+
+- Code · [`rank-positive-strip.py`](../../rank-positive-strip.py)
+
 ## [A bound on the period from the first component alone and repeated prefixes](../../rank-prefix-duration.md)
 
 - Code · [`rank_prefix_duration.cpp`](../../rank_prefix_duration.cpp)
@@ -655,6 +676,11 @@
 ## [A local obstruction to aligning the two episode words](../../rank-single-reflect-obstruction.md)
 
 - Code · [`rank-single-reflect-obstruction.py`](../../rank-single-reflect-obstruction.py)
+
+## [One disjointness test per site on the list of selected drops](../../rank-singletons.md)
+
+- Code · [`rank_singletons.py`](../../rank_singletons.py)
+- Tests · [`test_rank_singletons.py`](../../test_rank_singletons.py)
 
 ## [How far can isolation alone bound an individual profile?](../../rank-source-grafting.md)
 
