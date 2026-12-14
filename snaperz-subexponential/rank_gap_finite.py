@@ -4,6 +4,7 @@ import argparse
 from typing import NamedTuple
 
 from rank_cover import contacts
+from rank_gap_root import Event
 from rank_gap_tapes import Layout, Piece, scanned
 
 
@@ -19,18 +20,25 @@ def finite(first, length):
     The returned layout expands to this shortened word. Repeat it up to
     length to recover the input. All cuts must meet within the input.
     """
+    return _scan(first, length, pooled=False)[:3]
+
+
+def _scan(first, length, *, pooled):
     n = len(first)
     if (length < 1 or n < 2 or first[0] != 0
             or any(not first[i-1] <= first[i] <= i for i in range(1, n))):
         raise ValueError("need a Catalan start of width at least two and positive length")
     pending = [[] for _ in range(n+1)]
     last = [0]*(n+1)
-    rows = []
+    rows = list(Piece(0, first).rows(length))
+    if pooled and len(rows) < length:
+        rows += rows[:length-len(rows)]
     masks = []
     rules = {}
     prefixes = set()
-    for t, row in enumerate(Piece(0, first).rows(length), 1):
-        rows.append(row)
+    ages = {}
+    latest = [0]*(n+1)
+    for t, row in enumerate(rows, 1):
         mask = contacts(row)
         masks.append(mask)
         before = last.copy()
@@ -53,6 +61,10 @@ def finite(first, length):
             group = tuple(pending[a])
             if rules.setdefault(v, group) != group:
                 raise AssertionError("children depend on occurrence")
+            latest[b] = t if a == 1 else latest[a]
+            event = Event(a, v.row)
+            if ages.setdefault(event, t-latest[b]) != t-latest[b]:
+                raise AssertionError("leaf age depends on clipping")
             pending[a] = []
             pending[b].append(v)
     if min(last[1:n]) == 0:
@@ -65,13 +77,20 @@ def finite(first, length):
 
     layout = Layout(rules, tuple(pending[n]))
     pieces = {}
+    boundary = n
+    tails = set()
     for v, s in layout.start.items():
         if v.cut == 1:
             continue
-        seen = 0
-        for mask in masks[s-1:s-1+layout.span[v]]:
-            seen |= mask
         left, b = v.cut, len(v.row)
+        length = layout.span[v]
+        if pooled and v.kind == "final":
+            # Final vertices occur in decreasing rank order among sinks.
+            b, boundary = boundary, left
+            length = len(rows)-s+1
+        seen = 0
+        for mask in masks[s-1:s-1+length]:
+            seen |= mask
         assert not seen & (1 << left | 1 << b)
         row = rows[s-1]
         group = []
@@ -80,8 +99,11 @@ def finite(first, length):
                 q = row[left]
                 group.append(Piece(q, tuple(x-q for x in row[left:right])))
                 left = right
-        pieces[v] = tuple(group)
-    return layout, pieces, prefixes
+        if pooled and v.kind == "final":
+            tails.update((p.row, length) for p in group if len(p.row) > 1)
+        else:
+            pieces[v] = tuple(group)
+    return layout, pieces, prefixes, ages, tails
 
 
 def descendants(layout, pieces):
@@ -107,11 +129,50 @@ def levels(layout, pieces):
         frontier = below
 
 
+def pool(layout, pieces):
+    """Pool true marks over normalized histories, largest width first.
+
+    Start at the ordinary packed root. The root needs no terminal grouping.
+    """
+    n = len(layout.sinks[0].row)
+    marks = [{} for _ in range(n+1)]
+    inputs = [set() for _ in range(n+1)]
+
+    def remember(v, size, group):
+        y = Event(v.cut, v.row)
+        table = marks[len(v.row)]
+        if y not in table or size > table[y][0]:
+            table[y] = size, group
+
+    for v, size in layout.span.items():
+        remember(v, size, pieces.get(v, ()))
+    for width in range(n, 1, -1):
+        for row, cap in inputs[width]:
+            child, blocks, _, _, tails = _scan(row, cap, pooled=True)
+            for v, size in child.span.items():
+                if v.kind != "final":
+                    remember(v, size, blocks.get(v, ()))
+            for x, length in tails:
+                inputs[len(x)].add((x, length))
+        for length, group in marks[width].values():
+            for item in group:
+                if len(item.row) > 1:
+                    inputs[len(item.row)].add((item.row, length))
+    return {v for table in marks for v in table}, sum(map(len, inputs))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("width", nargs="+", type=int)
+    parser.add_argument("--pool", action="store_true")
     args = parser.parse_args()
-    print("n depth inputs max_width max_rows max_events max_prefixes")
+    print("n M Y inputs" if args.pool else
+          "n depth inputs max_width max_rows max_events max_prefixes")
     for n in args.width:
-        for depth, stats in enumerate(levels(*scanned(n)), 1):
-            print(n, depth, *stats, flush=True)
+        root, groups = scanned(n)
+        if args.pool:
+            alphabet, count = pool(root, groups)
+            print(n, len(root.span), len(alphabet), count, flush=True)
+        else:
+            for depth, stats in enumerate(levels(root, groups), 1):
+                print(n, depth, *stats, flush=True)
