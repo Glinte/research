@@ -86,7 +86,7 @@ def check_legal(pieces):
             assert any(after for _, after, _, _, _ in records)
             reflected = [(b, a, g, q, p) for a, b, g, p, q in reversed(records)]
             assert prefix == records[:count] and reflected == records[count:] + prefix
-    for key, other in product(LEGAL, repeat=2):
+    for key, other in product(pieces, repeat=2):
         a, b = pieces[key], pieces[other]
         base["check_reflection"](a, b)
         previous = None
