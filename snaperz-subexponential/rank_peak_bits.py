@@ -1,0 +1,161 @@
+"""An even-width counter with one auxiliary bit on short completed peaks."""
+
+from typing import NamedTuple
+
+from carry_return_linear import first_nonzero
+from level_history import Check, Clocks, Frame
+from rank_history import sweep
+
+
+class Run(NamedTuple):
+    site: int
+    stays: int = 0
+    entered_up: bool = False
+    marked: bool = False
+
+    def update(self, site, mark, n):
+        if site != self.site:
+            return Run(site, 0, site > self.site)
+        return Run(site, min(n, self.stays+1), self.entered_up, self.marked or mark)
+
+
+class Strip(NamedTuple):
+    left: Run
+    center: int
+    right: Run | None
+
+
+class Record(NamedTuple):
+    old: Strip
+    new: Strip
+
+
+def root(n):
+    return tuple(Strip(Run(0), 0, Run(0) if i+2 < n else None)
+                 for i in range(0, n, 2))
+
+
+def peak(old, new, n):
+    if old.entered_up and new.site < old.site and 0 < old.stays < n:
+        return old.site, old.stays
+
+
+def advance(row):
+    """Stop at a packed return. Each overlap has two copies of an odd rank."""
+    positions = tuple(v for a in row for v in (a.left.site, a.center))
+    after, _ = sweep(positions)
+    n = len(after)
+    if not after[-1]:
+        return root(n), {}
+    out, records = [], {}
+    for j, a in enumerate(row):
+        i = 2*j+1
+        left = a.left.update(after[i-1], a.center > a.left.site, n)
+        right = None
+        if a.right is not None:
+            right = a.right.update(after[i+1], after[i] == a.right.site, n)
+            key = peak(a.right, right, n)
+            if key is not None:
+                records[j, *key] = int(not (a.right.marked or row[j+1].left.marked))
+        b = Strip(left, after[i], right)
+        out.append(b)
+        records[j] = Record(a, b)
+    return tuple(out), records
+
+
+def discontinuity(a, b):
+    if a.new != b.old:
+        return 1
+
+
+def left_run(rec):
+    return rec.new.left[:-1]
+
+
+def right_run(rec):
+    return rec.new.right[:-1]
+
+
+def selected(side, n, key):
+    def project(rec):
+        if side == 'right':
+            x, y = rec.old.right, rec.new.right
+            if peak(x, y, n) == key:
+                return int(x.marked)
+        else:
+            x, y = rec.old.left, rec.new.left
+            if peak(x, y, n) == key:
+                return int(x.marked)-1
+    return project
+
+
+class Verify(Check):
+    """Offers consist of earlier genuine letters, possibly in the wrong order."""
+
+    def __init__(self, words):
+        super().__init__(words)
+        self.filters = {}
+
+    def horizon(self, size, offers):
+        return min(self.w.size[offers[j]] for j in range(size))
+
+    def projection(self, word, side, n, key):
+        tag = side, n, key
+        if tag not in self.filters:
+            self.filters[tag] = selected(*tag)
+        return self.image(word, self.filters[tag])
+
+    def prefix(self, first, offers, ticks):
+        w = self.w
+        size = sum(type(key) is int for key in first)
+        n = 2*size
+        row, counts, words = [], {}, []
+        for j in range(size):
+            word = offers.get(j, 0)
+            if w.size[word] < ticks or w.at(word, 0) != first[j]:
+                return None
+            x = w.slice(word, 0, ticks)
+            if self.image(x, discontinuity, True):
+                return None
+            words.append(x)
+            row.append(w.at(x, ticks-1).new)
+            counts[j] = ticks
+
+        for j in range(size-1):
+            x, z = words[j:j+2]
+            if not w.equal(self.image(x, right_run), self.image(z, left_run)):
+                return None
+            # The last run may still be open. It includes the prefix
+            # before this offer, because the records carry the two flags.
+            if row[j].right.marked and row[j+1].left.marked:
+                return None
+            for site in range(1, 2*j+3):
+                for stays in range(1, n):
+                    key = (site, stays)
+                    a = self.projection(x, 'right', n, key)
+                    count = w.size[a]
+                    if not count:
+                        continue
+                    b = self.projection(z, 'left', n, key)
+                    clock = (j, *key)
+                    c = offers.get(clock, 0)
+                    if w.size[c] < count:
+                        return None
+                    c = w.slice(c, 0, count)
+                    if first_nonzero(w, (a, b, c)) != count:
+                        return None
+                    counts[clock] = count
+        return Frame(tuple(row), counts)
+
+
+class PeakBits(Clocks):
+    checker = Verify
+    step = staticmethod(advance)
+
+    def packed(self, n):
+        if type(n) is not int or n < 2 or n % 2:
+            raise ValueError("positive even width required")
+        p = self.discover(root(n))
+        last = self.histories[n//2-1].data
+        epsilon = int(self.words.at(last, p//2-1).new.center == n-1)
+        return dict(period=p, epsilon=epsilon, pulses=(1+epsilon)*p-n+1)
