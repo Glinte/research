@@ -144,3 +144,94 @@ group in this case too.
 This proves the upper bound at dyadic k. Extend shorter factors
 to the next power of two, charging at most that many starts for
 the right boundary. This changes only the absolute constant.
+
+## Requiring agreement around the patterns
+
+There is a stronger test. At a marked length-m word require
+that the \(m/2\) symbols **on each side** are present. Count
+offsets only for copies agreeing throughout those larger words.
+Keep the isolation test on the central m symbols alone. Call the
+maximum \(H_*\), dropping \(m=1\) and again taking at least one.
+Then
+\[
+             H_*\le H,\qquad D=O(E_X E_Y H_*).
+\]
+In particular a pattern consisting of many zeros and a final one
+now has to recur with the same continuation.
+
+For the proof use windows of \(130k\) in the cover argument,
+with at most \(131E_X+1\) saved starts in X, and analogously
+in Y. There is agreement on the fixed template intervals
+\([-64k,64k)\), so the first case at \(m=64k\) has all the
+required margins.
+
+In the periodic case use the same two nested intervals as
+before, with one refinement. If the second inspection causes
+a swap but the smaller period is **greater** than \(4k\), both
+words on \([-16k,16k)\) have least period greater than
+\(4k\). The original first word retains its period there by
+the rotation argument. Use the test directly at \(m=32k\)
+with its margins. This again leaves at most \(H_*\) shifts.
+
+In every remaining case we have \(m\le r\). This is immediate
+for \(r=16k\), and follows from \(p\le4k\) for \(r=8k\).
+The selected V has its margins in the second template. In
+the first template
+\[
+                        |d|+i+m/2 < r
+\]
+since \(|d|<k\le r/8\) and \(i\le m/32\). Thus the margins
+around U also lie inside the periodic region. They are fixed
+throughout each residue bin, so the phase count still works
+with \(H_*\). The small scales \(m<32\) have only offset zero.
+
+## Measuring the offsets
+
+The [scanner](rank-offsets.cpp) names dyadic words by exact
+pairs of half-word names. Marked starts are computed by looking
+for equal names within the exclusion distance on either side.
+With margins, group the surviving starts by their full length-2m
+word. The scanner can skip a pair of groups if **each** group
+has the following property. Shifting every start left by one
+lands in one common marked group of the same word sequence.
+The two new groups realize all the old offsets. The minimum
+start strictly decreases, so some maximizing pair is inspected.
+
+The columns x and y identify representatives of the two words
+by the starts of their outer windows. Those representatives
+can be far apart. The final columns give the actual offsets
+over all qualifying copies. A maximum of one needs no witness.
+The scan uses explicit laps, only for measuring this criterion.
+
+    g++ -O3 -std=c++17 -Wall -Wextra -pedantic rank-offsets.cpp -o /tmp/offsets
+    /tmp/offsets --check $(seq 2 21)
+    /tmp/offsets --plain --check $(seq 2 21)
+    /tmp/offsets $(seq 22 42)
+    /tmp/offsets --plain $(seq 22 42)
+
+The check compares the running maximum against literal
+enumeration after each site. It also compares both versions
+on pairs of periodic pulse trains, including unequal periods.
+
+| Width | Period | H | \(H_*\) |
+|---:|---:|---:|---:|
+| 19 | 936 | 2 | 1 |
+| 26 | 4692 | 3 | 1 |
+| 31 | 115318 | 6 | 1 |
+| 35 | 201661 | 7 | 2 |
+| 36 | 37586 | 3 | 1 |
+| 37 | 386156 | 9 | 2 |
+| 39 | 705972 | 11 | 2 |
+| 41 | 382552 | 9 | 2 |
+| 42 | 185444 | 6 | 1 |
+
+Through width 42 the only widths with \(H_*>1\) are 35,
+37, 39 and 41. At width 31 the maximizing unpadded words at
+site 28 both consist of 511 zeros and a final one. The six
+offsets are \(-1,0,2,6,9,15\). Requiring both margins removes
+this example. At width 35, site 32, a surviving example has
+m equal to 32. The 64-tick left pattern has a single hit at
+index 33. The right pattern has hits at every odd index from
+37 through 63. Its two starts at 37687 and 38640 align with
+left starts at 37688 and 38640. This witnesses offsets
+\(-1,0\). The observed small maximum gives no general bound.
