@@ -1,0 +1,234 @@
+# A burst of charges on a sublinear time scale
+
+Take the packed lap at width n in inverse time. At each
+birth mark the receiving site if its initial pile h differs
+from its final number of left collisions. A chain of width b
+in a window consists of b consecutive receiving sites such
+that every seven successive sites among them include one
+marked by a birth in the transitions of the window.
+
+The [whole-window result](rank-clock-return.md#the-linear-time-scale)
+forces growing chains in every sufficiently long linear
+window. We can force the charges to occur **much closer
+together in time** inside such a window.
+
+**Theorem.** Let \(K=K(n)\to\infty\) with \(K\le n\). In
+every interval of \(40n\) consecutive packed rows with no
+repeated phase, some K consecutive rows contain a chain
+of width at least
+\[
+                   (1-o(1))\frac{\log K}{\log\log K}.
+\]
+In particular one can take \(K=\lceil n^\alpha\rceil\)
+for any fixed \(0<\alpha<1\). That gives coefficient
+\(\alpha-o(1)\) on the \(\log n/\log\log n\) scale.
+More locally, **every** sufficiently large K-row window
+without a repeated phase either has such a chain or includes
+a row with at least \(\lfloor K/12floor\) consecutive
+occupied sites. We also obtain a different way of forcing
+chains from a single pile.
+
+Number the sites \(0,\ldots,n-1\). Fix \(b\ge7\), set
+\(m=b^2,\ A=16m,\ W=2A+1\). At any time t, a pile
+\(x_i(t)>3b\) forces a chain of width b **strictly to
+the right of i in a W-row window**, somewhere between
+times \(t-A\lceil(n-i)/m\rceil\) and
+\(t+A\lceil(n-i)/m\rceil\). For \(b=o(\sqrt n)\) this
+localizes a burst to sublinear time. This conclusion
+allows wrapping and repeated phases.
+
+## The local period needs only a collision bound
+
+Use the [seven-cut argument](rank-clock-quiet.md) on any
+seven consecutive unmarked sites. Write \(P_i\) for the
+mass strictly before i, \(S_i=[x_i>0]\) and
+\(F_i=P_i-P_i'\), with prime denoting the next inverse
+tick. A left collision at i means \(F_i=-1\).
+
+Suppose every uninterrupted run of collisions on these
+seven cuts, intersected with the observed ticks, has length
+at most B. On an interval of at least \(12(B+2)\) rows
+trim \(4(B+2)\) rows at each end. At some cut in the seven,
+\(P_i,S_i\) have a common period \(p\le B+2\) on the rest,
+with one of the following shapes.
+
+* The mass is constant and \(p=1\).
+* Up to rotation the flux repeats a positive pulse of size
+  \(p-2\), a zero and \(p-2\) copies of \(-1\), with \(p\ge3\).
+
+This uses just the initial source in the
+[list of six differences](rank-clock-quiet.md#the-list-of-six-differences).
+For clarity, the following are all the time bounds needed to
+replace n in that argument.
+
+* A collision portion on a single occupied run is a suffix
+  and takes at most B observed ticks. This handles the
+  monotone and constant cases.
+* In the case of two positive differences with a successor,
+  an episode at j has at most one observed tick before its
+  collisions, since the preceding site's empty ticks are
+  isolated. Thus the end portions take at most \(B+1\)
+  ticks each. In the incompatible case a zero at \(j-1\)
+  after the first row can only lie in the final \(B+2\)
+  ticks. Otherwise the forced episode at j would complete.
+  In the periodic case every complete episode has length
+  \(d+1\) and at least d collisions there, so \(d\le B\).
+* In the alternating case the forced ordinary births at
+  \(i+2,i+4\) and the selected birth at \(i+3\) begin
+  their final collision runs by tick \(t+3\). All three
+  episodes must complete within \(B+5\) ticks of the
+  putative drop. The same contradiction excludes that
+  drop away from the end. Isolated empty ticks and the
+  collision cap then give a constant mass in the core.
+
+Support follows from the constant adjusted mass as in the
+original proof. No bound on a pile before the observed
+interval is needed.
+
+## Two consequences of a source on the right
+
+Use cuts \(0,n\) with constant masses and supports as in
+the [strip theorem](rank-clock-return.md#observation-cuts).
+Let \(\ell_i(t)\) count consecutive collisions beginning
+at t on cut i. Write \(\ell_0=\ell_n=0\). For \(i<r\),
+\[
+                         \ell_i(t)\le r-i+\ell_r(t).         \tag{1}
+\]
+Indeed two consecutive collisions at i require its right
+neighbor present at the first one, since otherwise i would
+drop. Thus a run at i forces a run at \(i+1\) at the same
+time, losing at most its final tick.
+
+Suppose r is a source with period q. Put \(u=0\) for
+\(q=1\), and \(u=q-2\) otherwise. Its collisions have
+length at most u. Use (1) on intervals with at least
+\(r-i+u+1\) observed transitions remaining. If
+\(d=r-i\le b\) and \(q\le2b+2\), then
+\[
+                  \ell_i(t)\le3b,\qquad x_i(t)\le3b        \tag{2}
+\]
+with \(4m\) later source ticks available. For the second
+inequality, follow any pile larger than d along its
+[characteristic](rank-clock-return.md#a-large-pile-must-reach-the-right-cut).
+A stay with the next site occupied requires a collision
+on that next cut, so there are at most \(u+d-1\) consecutive
+stays by (1). Each move into an empty site costs one unit
+and a stay cannot decrease the pile. Within \(d(u+d)\le3m\)
+ticks the pile must send at least \(x_i(t)-d\) at r. The
+largest positive flux there is at most u. This proves (2),
+including the impossibility of such a crossing for a
+constant source.
+
+Now suppose i is itself a source, of period p. On a
+common interval of at least \(2p+4m+2\) ticks, still with
+\(d\le b,\ q\le2b+2\), one necessarily has
+\[
+                             p\le2b+2.                     \tag{3}
+\]
+Otherwise take the first two pulses at i. Both must reach
+r by the same stay and move argument, as each injects
+\(p-2>d\). If a pulse at s reaches r on tick v, then
+\[
+                        v-s=d+P_r(v)-P_i(s).
+\]
+This follows from the unit increase of the characteristic
+coordinate (site plus mass through that site) on each step.
+The right source must be nonconstant. The two masses
+on the right are fixed at positive pulses
+of the respective sources, so the two crossings are p
+ticks apart. Hence \(q\mid p\). Since each crossing sends
+at least \(p-2-d\), one also has \(q\ge p-d>p/2\),
+contradicting the bound on q.
+
+## Work left from the exterior in chunks
+
+Take an interval I and a starting site a. Suppose there
+is no chain of width b among the receiving sites strictly
+after a in **any W consecutive rows** of I. For
+\(J=\lceil(n-a)/m\rceil\), we claim
+\[
+           x_i(t),\ell_i(t)\le3b \quad(a\le i<n)
+            \quad\text{after trimming } JA
+            \text{ rows from both ends of I}.              \tag{4}
+\]
+We can take \(a=0\). The single-pile assertion follows by
+taking a to be the site of that pile.
+
+Begin with just cut n, whose collision count vanishes.
+Add at most m sites on the left per step, trimming A
+rows at each end. Suppose c is the first previously
+bounded cut. Fix a time t on the newly trimmed interval.
+On the W rows centered at t, every old cut has collision
+length at most \(3b\) at every start. Every newly added
+cut has collision length at most \(B=m+3b\) by (1)
+with \(r=c\). This estimate uses no bound on the new
+piles.
+
+Select one source from each unmarked seven strictly to
+the right of the new starting site in these W rows, and
+append n. Every b consecutive sites in this range contain
+such a seven, so successive sources are at distance at
+most b, and the first is within b of the new starting site.
+They all apply on the central \(2\cdot10m+1\) rows since
+\(4(B+2)\le6m\). They initially have periods at most
+\(B+2\). Starting at n and moving left, (3) bounds
+**every** such period by \(2b+2\) on this same core.
+There is ample room since \(2(B+2)+4m+2<20m\). Each
+new site can now use (2) with the next strictly later
+source in space. This proves (4).
+
+The chunk width matters. Processing just one site at a
+time with the same window would lose a factor \(b^2\)
+in the outer time bound. The coarse collision estimate
+across a whole chunk keeps \(JA\le16(n-a+m)\).
+
+## Forcing the burst
+
+Here is a finite form of the first theorem. Set
+\[
+  D=(2b+2)^2(3b+1)^b,\qquad K_b=W+4D.
+\]
+First take just K rows without a repeated phase, with
+\(K\ge K_b\). Assume no chain of width b. If the longest
+observed collision run has length \(B\le K/12-2\), use
+the local source lemma and trim \(4(B+2)\) rows at each
+end. The core has at least \(K/3\) rows. Include the two
+exteriors. There is a source every b sites, and (3)
+bounds all their periods by \(2b+2\), since
+\(2(B+2)+4m+2\le K/3-1\). Discard the last \(4m+2\)
+core rows so that (2) bounds all piles by \(3b\).
+
+Between any two successive sources the strip row and time
+modulo the least common multiple of the boundary periods
+admit at most D possibilities. The remaining core has
+more than D rows since \(D>32m\). This contradicts the
+[strip injection](rank-clock-return.md#why-independent-repetitions-suffice).
+Indeed every strip would have a repeated key, possibly at
+different dates. Repeating each strip at its own recurrence
+distance would give a legal continuation of the whole
+packed motion, as the boundary readings are already
+periodic. The head would have a period smaller than K,
+yet takes the value n just once per packed lap.
+
+Thus in the absence of the chain we must have
+\(B>K/12-2\). A run of B collisions beginning at i
+forces the \(B+1\) sites from \(i-1\) through
+\(i+B-1\) to be occupied on its first tick by (1).
+
+Now let \(K\ge K_b\) and
+\(L\ge 2A\lceil n/m\rceil+K\). Then every L rows without
+a repeated phase contain a K-row window with a chain
+of width b.
+
+Suppose otherwise. Use (4) with \(a=0\) and call the
+trimmed interval J. Take any K-row window inside J. Its
+longest collision run has length at most \(3b\), so the
+first argument applies and gives the contradiction.
+
+Finally \(\log K_b=b\log b+O(b)\). For \(K\to\infty\)
+take the largest b with \(K_b\le K\). Then
+\(b=(1-o(1))\log K/\log\log K\) and \(b^2=o(n)\) for
+\(K\le n\), giving the stated \(40n\) bound. This forces
+a burst but places no upper bound on the number of
+different patterns that a long succession of bursts
+can produce.
