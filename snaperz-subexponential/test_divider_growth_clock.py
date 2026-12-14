@@ -2,9 +2,13 @@ import unittest
 from itertools import product
 
 from divider_growth_clock import (
+    ALTERNATING_TAIL,
     LONG_TAIL,
     TAIL,
     Parameters,
+    alternating_certificate,
+    alternating_count,
+    alternating_lift,
     certificate,
     count,
     iterate,
@@ -59,6 +63,48 @@ class ClockTests(unittest.TestCase):
             self.assertEqual(m % 2, 1)
         with self.assertRaises(ValueError):
             long_count(1, Parameters(0, 1, 1))
+
+    def test_alternating_table(self):
+        rows = alternating_certificate()
+        self.assertEqual(len(rows), 8192)
+        starts, mids, idle, active = zip(*rows)
+        self.assertEqual(starts[0], ALTERNATING_TAIL)
+        self.assertEqual(sum(idle), 2094980)
+        self.assertEqual(sum(active), 2094701)
+        ends = starts[1:]+starts[:1]
+        self.assertEqual(sum(x != y for x, y in zip(mids, ends)), 178)
+        self.assertEqual(set(starts), set(mids))
+
+        # Keep one bit per starting state and apply literal simultaneous
+        # decrements to all rows in parallel. No prefix sums in time.
+        def planes(states):
+            return [(sum((d & 1) << j for j, d in enumerate(column)),
+                     sum((d >> 1) << j for j, d in enumerate(column)))
+                    for column in zip(*states)]
+
+        z = planes(starts)
+        for bit, expected, counts in ((1, mids, active), (0, ends, idle)):
+            pulses = 0
+            for _ in range(1024):
+                inputs = [bit*((1 << len(rows))-1)] + [l & h for l, h in z]
+                pulses += inputs[-1].bit_count()
+                z = [(l ^ b, h ^ (b & ~l)) for (l, h), b in zip(z, inputs)]
+            self.assertEqual(z, planes(expected))
+            self.assertEqual(pulses, sum(counts))
+        with self.assertRaises(ValueError):
+            alternating_certificate((3, 0, 0), 4)
+
+    def test_alternating_iteration(self):
+        self.assertEqual(parameters(alternating_lift((2,))), alternating_count(1))
+        for k in range(100):
+            n, p, m = alternating_count(k)
+            self.assertEqual(alternating_count(k+1),
+                             (32*n+26, 2**23*p, 2094980*p-279*m))
+            self.assertEqual(m % 2, 1)
+        with self.assertRaises(ValueError):
+            alternating_count(2, (0, 1, 1))
+        with self.assertRaises(ValueError):
+            alternating_count(-1)
 
     def test_short_sources(self):
         self.assertEqual(iterate(1), TAIL)

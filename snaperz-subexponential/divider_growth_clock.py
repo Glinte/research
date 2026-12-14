@@ -82,6 +82,59 @@ def long_count(k, source=(1, 4, 1)):
     return Parameters(a*n+20*((a-1)//15), b*p, c*m+61525*((b-c)//262183)*p)
 
 
+# Alternating active and idle blocks visit the full orbit of this tail.
+ALTERNATING_TAIL = tuple(map(int, "30310022200002000001000000"))
+
+
+def alternating_certificate(tail=ALTERNATING_TAIL, ticks=1024):
+    """Check that the alternating orbit is closed under both block maps.
+
+    Each row contains (start, state after ones, idle count, active count).
+    The idle count starts at the state *after* the ones. Its successor is
+    the start of the next row.
+    """
+    from divider_order import _output, _planes
+
+    def block(state, bit):
+        word = bit*((1 << ticks)-1)
+        end = []
+        for digit in state:
+            end.append((digit-word.bit_count()) % 4)
+            word = _output(digit, *_planes(ticks, word))
+        return tuple(end), word.bit_count()
+
+    seen = set()
+    rows = []
+    x = tail
+    while x not in seen:
+        seen.add(x)
+        y, active = block(x, 1)
+        z, idle = block(y, 0)
+        rows.append((x, y, idle, active))
+        x = z
+    if x != tail or seen != {row[1] for row in rows}:
+        raise ValueError("the alternating orbit is not closed under each input")
+    return rows
+
+
+def alternating_lift(digits):
+    """Expand a nonempty odd-pulse seed and add the 1024-tick tail."""
+    return tuple(x for a in digits for x in (2,)*31+(a,))+ALTERNATING_TAIL
+
+
+def alternating_count(k, source=(1, 4, 1)):
+    """Count k lifts with the alternating clock without expanding a word."""
+    n, p, m = source
+    if type(k) is not int or k < 0:
+        raise ValueError("nonnegative number of lifts required")
+    if n < 1 or p % 2 or not m % 2:
+        raise ValueError("nonempty source with even period and odd count required")
+    a = 1 << (5*k)
+    b = 1 << (23*k)
+    c = (-279)**k
+    return Parameters(a*n+26*((a-1)//31), b*p, c*m+2094980*((b-c)//(2**23+279))*p)
+
+
 if __name__ == "__main__":
     for tail, ticks, counter in ((TAIL, 64, count), (LONG_TAIL, 256, long_count)):
         table = certificate(tail, ticks)

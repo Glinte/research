@@ -5,10 +5,15 @@ divider](divider-order.md) on \(n\) digits. For every \(n\ge1\),
 \[
   P(n)\ \ge\ \max\left\{
     \left(\frac{7n+12}{96}\right)^{11/3},
-    \ 4\left(\frac{3n+4}{112}\right)^{9/2}\right\}.
+    \ 4\left(\frac{3n+4}{112}\right)^{9/2},
+    \ 4\left(\frac{31n+26}{1824}\right)^{23/5}\right\}.
 \]
-Thus \(P(n)=\Omega(n^{9/2})\). Both constructions count their own
-pulses in polynomial time in the bit length of the divider width.
+Thus **\(P(n)=\Omega(n^{23/5})\)**. All three constructions count
+their own pulses in polynomial time in the bit length of the divider
+width. The [last one](#an-alternating-clock) uses an idle block
+that moves some states. Its proof works for arbitrary block pairs
+having a common invariant set on which their product is a single
+cycle.
 
 The [physical realization](frontier-divider.md) gives erodible
 native states at widths \(12(n+1)\), with occupancy at most six
@@ -161,3 +166,103 @@ tables, the short-input lifts and the two-lift state of length
 108, period 4,194,304 and pulse count 1,222,405. The first
 256-tick lift from a single digit also agrees with the direct
 divider at length 36, period 1,048,576 and pulse count 246,061.
+
+## An alternating clock
+
+Write \(A\) and \(B\) for driving a tail with 1,024 ones and
+1,024 zeros respectively. Use this 26-digit state
+
+    30310022200002000001000000
+
+and iterate \(D=B\circ A\) from it. The finite certificate consists
+of the following facts.
+
+* The first return takes 8,192 iterations. Write \(X\) for the set
+  of states before the return.
+* The intermediate states \(A(x)\) for \(x\in X\) also form \(X\).
+  In particular both \(A\) and \(B\) permute \(X\).
+* Over this orbit the ones blocks emit 2,094,701 pulses and the
+  zeros blocks emit 2,094,980. There are 178 intermediate states
+  moved by the zeros block.
+
+To check the certificate, repeat the literal simultaneous rule above
+on each of the two blocks. Compare the sets of starting and
+intermediate states. The function
+`alternating_certificate` in [the counter](divider_growth_clock.py)
+does this by prefix sums within a block. An [independent test](test_divider_growth_clock.py)
+updates the two bits of each digit tick by tick for all 8,192
+states at once. The test also computes the full divider period and
+pulse count of the first lift from one digit, obtaining 33,554,432
+and 8,379,641 at length 58.
+
+### Why alternating blocks suffice
+
+**Lemma.** Let two block actions \(A,B\) on a base-four divider
+preserve a common finite set \(X\). If \(B\circ A\) is a single
+cycle on \(X\), so is every word with an odd number of each letter.
+
+Order the digits from left to right and within each digit put the
+low bit first. For either block, each bit is toggled by a function
+of the earlier bits only. Indeed the total decrement of a digit
+depends on the preceding digits, and the borrow into its high bit
+can additionally use its own low bit. Hence the actions induce
+permutations at each prefix of this bit order.
+
+Project \(X\) onto the first \(j\) bits. The projection of
+\(B\circ A\) is a single cycle, so its prefixes have equally many
+lifts to \(j+1\) bits, either one or two. Induct on \(j\) that
+the word in the lemma is transitive, starting with the empty
+prefix. One lift is immediate. With two lifts, apply the word once
+per projected state. At each fixed letter position the inputs run
+once through every projected state. Thus the parity of the toggles
+of the next bit equals the sum of the two single-letter toggle
+sums, since both letters occur oddly often. This is the parity for
+the same number of iterations of \(B\circ A\), which is one since
+it joins both lifts. The word also joins both lifts, proving the
+induction. In particular \(|X|\) is a power of two.
+
+### Iteration
+
+Given a nonempty prefix with even period \(p\) and odd count \(m\),
+replace each digit by 31 copies of 2 followed by that digit, then
+append the displayed tail. Five [pairings](divider-pairs.md) give
+a prefix of primitive period \(1024p\) and a drive of \(m\) active
+and \(p-m\) idle blocks. Both numbers are odd. By the lemma, the
+tail needs exactly 8,192 prefix laps. At each old tick the starting
+states of the block run through \(X\) once. Summing its counts gives
+\[
+  n'=32n+26,\qquad
+  p'=2^{23}p,\qquad
+  m'=2094980(p-m)+2094701m=2094980p-279m .
+\]
+This preserves the required parities. From a single digit the
+parameters after \(k\) lifts are
+\[
+ n_k=(57\cdot32^k-26)/31,\qquad p_k=4\cdot 2^{23k},\qquad
+ m_k=(-279)^k+8379920\frac{2^{23k}-(-279)^k}{2^{23}+279}.
+\]
+Choose \(n_k\le n<n_{k+1}\) and extend arbitrarily. Projection
+forces the period to be a multiple of \(p_k\) and
+\(31n+26 < 57\cdot32^{k+1}\), proving the last lower bound.
+
+### Finding a tail
+
+The search can keep one table in alternating order per prefix.
+At state \(x_j\), write \(A(x_j)=x_{p(j)}\). Store the two output
+words and their weights \(u_j,v_j\), starting *both* at \(x_j\).
+On appending a digit its decrement in the alternating step is
+\(u_j+v_{p(j)}\). Let \(g=\gcd(4,\sum_j(u_j+v_j))\). Repeat the
+table \(4/g\) times, carrying this digit through those decrements.
+These are exactly the new alternating states. Check for each of
+them that the result under the active block, which subtracts \(u_j\)
+and moves the prefix to \(x_{p(j)}\), belongs to the new table.
+This is the entire closure test since the alternating step is
+already a permutation there. If closure fails, every longer tail
+with that prefix fails by projection. Initial digits \(0,\ldots,g-1\)
+represent all the distinct lifts of this alternating orbit.
+
+The output words of the next digit follow by the [packed pulse
+calculation](divider-order.md#2-a-packed-pulse-computation).
+One successful search started at the prefix 3031002 and allowed
+27 digits. The finite certificate above suffices independently of
+the search. No maximality of the example is claimed.
