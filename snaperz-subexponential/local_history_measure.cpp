@@ -801,11 +801,13 @@ struct FluxTrace {
     }
 };
 
-// Compare W,B,P, the A,D,E of rank-flux-tokens.md, or the F and two
-// separate readings of rank-flux-erasure-split.md.
+// Compare W,B,P, the A,D,E of rank-flux-tokens.md, or the prediction
+// readings of rank-flux-erasure-split.md and rank-wait-subsequence.md.
 // The initial zero gap includes the tail of the lap.
-void first_hit_words(const Incident& word, List& waits, List& blocks, List& propagated,
-                     std::string_view mode) {
+void first_hit_words(const Incident& word, std::array<List, 6>& words, std::string_view mode) {
+    auto& waits = words[0];
+    auto& blocks = words[1];
+    auto& propagated = words[2];
     const bool prediction = mode == "--prediction";
     std::unordered_map<int, int> symbols;
     const int size = int(word.size());
@@ -852,6 +854,8 @@ void first_hit_words(const Incident& word, List& waits, List& blocks, List& prop
                 if (!a || q) {
                     int key = a ? a : -int(q);
                     propagated.push_back(symbols.try_emplace(key, int(symbols.size())+1).first->second);
+                    words[3].push_back(a+1);
+                    if (q) words[4].push_back(a+1);
                 }
                 last = t;
                 continue;
@@ -981,7 +985,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     RankPeak top{{first}, -1};
     const std::string_view names = opposite ? "V" : positive ? "AC" : visible ? "EGD" :
                                    multiple ? "EIFV" : flux ? "ED" : tokens ? "ADE" :
-                                   prediction ? "FMJ" : first_hits ? "WBP" : singletons ? "RrB" :
+                                   prediction ? "FMJUV" : first_hits ? "WBP" : singletons ? "RrB" :
                                    collisions ? "DE" : gaps ? "DCRAHW" : "VTEFKB";
     Peak marked{first};
     std::array<Peak, fields> best;
@@ -1112,7 +1116,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
             }
             if (positive || visible || multiple) mark_episodes(incident[j], positive, multiple);
             if (first_hits)
-                first_hit_words(incident[j], data[j][0], data[j][1], data[j][2], mode);
+                first_hit_words(incident[j], data[j], mode);
             if (singletons) {
                 // The return root can expose a final drop, never a new birth.
                 auto& w = data[j];

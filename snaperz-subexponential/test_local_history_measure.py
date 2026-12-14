@@ -150,7 +150,9 @@ def token_words(rows, i, prediction=False):
             d[hit] += u + 2*multiple
             e[hit] += u + 2*(multiple or u) + 4*(multiple or sent)
     if prediction:
-        return bytes(e), bytes(d), tuple(waits)
+        reduced = tuple(a for a, _ in waits)
+        selected = tuple(a for a, q in waits if q)
+        return bytes(e), bytes(d), tuple(waits), reduced, selected
     return bytes(plain), bytes(d), bytes(e)
 
 
@@ -520,7 +522,7 @@ class LocalHistory(unittest.TestCase):
         self.check_first_hits("--tokens", "ADE", token_words)
 
     def test_prediction(self):
-        self.check_first_hits("--prediction", "FMJ", lambda rows, i: token_words(rows, i, True))
+        self.check_first_hits("--prediction", "FMJUV", lambda rows, i: token_words(rows, i, True))
 
     def check_first_hits(self, mode, names, words):
         for n in (2, 8, 13, 14, 15, 17, 19, 21):
@@ -531,10 +533,10 @@ class LocalHistory(unittest.TestCase):
             self.assertEqual(out[:2], [f"lap {len(rows)}", header])
             expected = []
             for i in range(1, n):
-                a, b, c = words(rows, i)
-                expected.append((i, *peak(a), *peak(b), *peak(c)))
-            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-3]], expected)
-            for j, name, line in zip((1, 3, 5), names, out[-3:], strict=True):
+                expected.append((i, *(v for word in words(rows, i) for v in peak(word))))
+            count = len(names)
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-count]], expected)
+            for j, name, line in zip(range(1, 2*count, 2), names, out[-count:], strict=True):
                 row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
                 label, i, d, k, ratio = line.split()
                 self.assertEqual(label, name)

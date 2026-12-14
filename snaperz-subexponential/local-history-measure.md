@@ -273,6 +273,29 @@ bounding the plain collision score by the parity test
 on the full runs. At either parity we still need the
 [window checks](rank-product-windows.md) when using F.
 
+The last two columns of the program give the scores
+of two unmarked numerical lists. U uses all a values
+from J. V keeps only those with Q one. Both retain
+zeros on their respective lists. The [subsequence
+theorem](rank-wait-subsequence.md) shows that M and V
+suffice for prediction.
+
+| Width | U site | U | V site | V |
+|---:|---:|---:|---:|---:|
+| 21 | 12 | 35/4 | 11 | 44/6 |
+| 26 | 22 | 104/10 | 22 | 81/9 |
+| 29 | 24 | 348/7 | 24 | 314/7 |
+| 31 | 23 | 5328/14 | 22 | 4809/13 |
+| 35 | 24 | 7492/13 | 23 | 7167/13 |
+| 36 | 26 | 658/10 | 26 | 477/8 |
+| 42 | 26 | 10645/14 | 25 | 7250/10 |
+| 43 | 25 | 144142/17 | 25 | 120822/15 |
+| 50 | 28 | 18317/14 | 28 | 12636/10 |
+
+U is a projection of J. V deletes entries, so it
+measures lengths on a different list. Its smaller
+score here is an observation.
+
 ## What is measured
 
 Take the inverse physical sweep from the packed root until its first

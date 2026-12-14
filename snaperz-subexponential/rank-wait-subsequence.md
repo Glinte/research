@@ -120,9 +120,10 @@ gives \((B,K,w)\) jointly.
 The entries of K plus one are sums of consecutive entries
 of B plus one. The latter are strictly positive. Each
 partial sum on K therefore singles out exactly one endpoint
-on B. These endpoints are all the Q positions. For example,
-if \(B=(2,1,4,3)\) and \(K=(4,8)\), the partial sums
-on B are \(3,5,10,14\), and those on K are \(5,14\).
+on B. These endpoints are all the Q positions. At width
+25, site 22, reduced episodes 101 through 104 (zero-based)
+have \(B=(3,1,1,2)\) and \(K=(5,4)\). The partial sums
+on B are \(4,6,8,11\), and those on K are \(6,11\).
 The second and fourth entries have Q one.
 
 For each triple take a slice of the reduced Q grammar
