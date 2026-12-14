@@ -138,19 +138,20 @@ by at most one rank, and \(2j+1+21-j\le43\).
 
 For every sufficiently large even width retain the same 44
 particles. Start the right side with K packed particles and
-fill the remaining even width by any ordered concatenation of
-the occupancy blocks
-\[
-                         (2,0),\qquad (2,1,1,0).
-\]
-Each block is Catalan and sector compatible. All its sites are
-active at time zero except the last, which becomes positive on
-tick one even at a junction. The packed part stays separate
-through tick \(K-2\). At \(K-1\) its terminal site becomes
-positive. Thus all right sites are visited within K outputs.
-Their joint rows are distinct over that interval by the increasing
-last position of the first K particles. This proves the splicing
-conditions. Even just choosing between two short blocks and one
-long block for each four available sites gives exponentially many
-starting rows. The packed exclusion above concerns width 92 only.
+fill the remaining even width with a [period-64 code](period64-code.md)
+at phase one. Its head is even at that phase and the preceding
+cell is zero. Choose the ending to give a base width of 48 or 50
+matching the required residue modulo four. With at most ten
+copies of the letter a of width 32, match the residue modulo 44
+as well, since \(\gcd(32,44)=4\). Fill the remaining width by
+binary letters of width 44. There are exponentially many distinct
+choices by injectivity of the code.
+
+The packed part stays separate through tick \(K-2\), giving
+the code more than its full 64 outputs to visit every site.
+At \(K-1\) the packed part's terminal site becomes positive.
+Thus all right sites are visited within K outputs. Their joint
+rows are distinct over that interval by the increasing last
+position of the first K particles. This proves the splicing
+conditions. The packed exclusion above concerns width 92 only.
 The bottom span remains seven throughout this larger family.
