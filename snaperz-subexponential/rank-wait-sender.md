@@ -1,0 +1,139 @@
+# Locating the positive waits on the sender's list
+
+The [positive wait criterion](rank-wait-positive.md)
+bounds the prediction score F by a polynomial in the width n,
+the marked mask score M and the positive wait score \(U_+\).
+We give a sufficient condition for bounding \(U_+\) using only
+**repetitions of elapsed times** visible on adjacent masks.
+It also bounds the number of different wait lengths outright.
+
+## Two readings of an elapsed time
+
+Use the inverse packed lap. At each nonhead site M marks
+the first hit in a run of incoming collisions with two bits.
+P means the initial wait a before the hit is positive. Q
+means that the occupied episode is visible and lasts more
+than one tick. At even widths [parity](rank-single-even.md#what-c-alone-gives)
+supplies both marks.
+
+Take a receiving site numbered at least two, numbering the
+head zero. Site one has no positive waits. Use one position
+per Q episode at its immediate left neighbor, the sender.
+The gaps below are cyclic. Write
+
+* D for the elapsed time between the ends of the previous
+  and current sender Q episodes,
+* K for the time from the previous Q end to the end of the
+  episode immediately preceding the current Q, zero when
+  those two ends coincide,
+* Z for the number of ticks strictly between the previous Q
+  end and the current Q birth.
+
+In particular \(Z-K>0\) is the sender's actual empty stretch
+before this birth. Here K includes **all** intervening
+episodes, even silent ones.
+
+The sender's M gives \((D,K)\), since the ends are the
+ends of the hit runs. Independently, the receiver's M
+gives one group of runs per sender Q by joining across
+single zeros. From the [group rule](rank-flux-erasure.md#keep-the-visible-episodes-first)
+the distance between consecutive group ends is D. If the
+first run of the group has v as its P bit then the number
+of zeros immediately before it is \(Z+2-v\).
+All later runs in the group have P zero. Put Y equal to
+v times the Q bit on this first run, and \(B=YZ\).
+The receiver thus gives \((D,B)\), with \(Y=[B>0]\).
+
+**Identity.** Write one integer per group
+\[
+            f(K,B)=B-[B>0]K .
+\]
+Deleting the zeros gives the list scored by \(U_+\) at
+this receiver. Indeed when v is one the receiver was
+born from the immediately preceding sender drop and waited
+through exactly \(Z-K\) ticks until the sender's birth.
+Its positive wait is retained exactly when Y is one.
+
+Both readings therefore have grammars of size
+\(g=\operatorname{poly}(n,M)\) by the
+[factor bounds](local-history.md#4-bounding-the-number-of-phrases)
+and [grammar scans](rank-multiple.md#three-readings).
+Naming the stretches between Q marks uses at most one
+new complete stretch per join. In particular there are at
+most \(g^2\) distinct positive retained wait lengths at this
+site, even when individual lengths are very large.
+
+## A sufficient condition on repeating windows of D
+
+Fix an integer \(L\ge0\). At each dyadic k take an occurrence
+starting at i of k successive sender Q positions. Use
+nonwrapping windows in one fixed rotation of the list.
+A shift d is allowed if \(0<|d|<k\) and the D windows on
+\([i-Lk,i+k+Lk)\) and its translate by d both fit and agree.
+Call i difficult when
+
+* some allowed shift changes the length-k K word, and
+* some allowed shift changes the length-k B word.
+
+The two shifts may coincide. Let \(B_L\) be the maximum
+of one and the number of different length-k words of f
+with a difficult occurrence divided by k, over these k
+and sender sites.
+
+**Theorem.** \(F\le\operatorname{poly}(n,M,L,B_L)\).
+In particular, excluding all difficult occurrences with
+subexponential L suffices to reduce the prediction question
+to M alone. Neither this exclusion nor the general growth
+of M is proved here.
+
+**Proof.** Apply the [shift argument](rank-flux-erasure-split.md#what-is-left-if-the-wait-list-contains-only-a)
+to the readings \((D,K)\) and \((D,B)\). In detail,
+set aside the \(O((1+L)k)\) occurrences within \((1+L)k\)
+of a boundary. In each grammar descend to the lowest
+rule containing the k positions with this much margin.
+Group by the two rules and the two bins of k consecutive
+offsets containing the respective central starts. There
+are \(O(g^2(1+L)^2)\) groups because the enlarged interval
+crosses the join in each rule.
+
+In each group take x and y to be the exact offsets within
+the bins on the K and B readings respectively. If the same
+x occurs with a different f word then the corresponding
+change of y is an allowed shift changing B. The larger
+margin ensures the translated interval fits, and D agrees
+because x is unchanged. Likewise if the same y occurs
+with a different f word there is an allowed shift changing
+K. Consequently at every remaining easy occurrence either
+x or y alone fixes f in this group. That costs at most
+\(2k\) different words per group. Difficult occurrences
+contribute at most \(k B_L\) further words in total.
+Extending to the next dyadic length when possible and
+counting the leftover suffix directly gives the same
+order of bound at all lengths. Convert to grammars, delete
+the zeros and use the positive wait criterion.
+
+## Checks
+
+The [literal checker](rank-wait-sender.py) compares D on
+the two masks and recovers the retained positive waits
+using f. It counts **all difficult occurrences** summed
+over sender sites and dyadic k, including repeated f words.
+The tests pass through width 36. At width 35 the 517,268
+groups give 291,571 positive retained waits, of which
+129,530 use nonzero K.
+
+| Width | L = 0 | L = 1 | L = 2 | L = 4 |
+|---:|---:|---:|---:|---:|
+| 30 | 1,291 | 30 | 8 | 0 |
+| 31 | 5,790 | 0 | 0 | 0 |
+| 32 | 1,046 | 48 | 16 | 0 |
+| 33 | 2,380 | 28 | 8 | 0 |
+| 34 | 936 | 28 | 8 | 0 |
+| 35 | 10,757 | 28 | 8 | 0 |
+| 36 | 2,884 | 52 | 16 | 0 |
+
+No difficult occurrence remains at \(L=4\) in widths
+2 through 36. The largest k with a difficult occurrence
+at \(L=0\) in that range is 256.
+
+    python3 rank-wait-sender.py
