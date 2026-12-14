@@ -118,9 +118,12 @@ def retained(attempts, priced):
         yield attempts[i]
 
 
-def first_side(start, end, root, reverse):
+def first_side(start, end, root, reverse, scanner=None):
     """Minimize the source price on a support mismatch or two odd unequal prices."""
-    if reverse:
+    # The ordinary inverse reads backwards. Custom scanners read both
+    # directions left to right, with the same one-symbol output delay.
+    backward = reverse and scanner is None
+    if backward:
         start, end = end, start
     active = frozenset([start])
     initial = Partial(0, (), active, active, 1 if reverse else -1)
@@ -130,12 +133,16 @@ def first_side(start, end, root, reverse):
         next_layer = {}
         for (u, v, carrier, different), attempts in current.items():
             for entry in retained(attempts, v is not None):
-                for a, options in arcs(u, reverse).items():
-                    c, b = gate(carrier, a, reverse)
-                    mismatch = a != root[-1-i] if reverse else i > 0 and b != root[i-1]
-                    source = emit(entry.sources, a, reverse)
-                    target = emit(entry.targets, b, reverse)
-                    moves = {v: 0} if v is None or b is None else arcs(v, reverse).get(b, {})
+                for a, options in arcs(u, backward).items():
+                    if scanner is None:
+                        c, b = gate(carrier, a, reverse)
+                    else:
+                        c, b = scanner.update(i, carrier, a, reverse)
+                    mismatch = (a != root[-1-i if backward else i] if reverse
+                                else i > 0 and b != root[i-1])
+                    source = emit(entry.sources, a, backward)
+                    target = emit(entry.targets, b, backward)
+                    moves = {v: 0} if v is None or b is None else arcs(v, backward).get(b, {})
                     for w, d in moves.items():
                         for z, e in options.items():
                             key = z, w, c, different or mismatch
@@ -146,6 +153,8 @@ def first_side(start, end, root, reverse):
 
     best = None
     for (_, v, carrier, different), attempts in current.items():
+        if scanner is not None:
+            carrier = scanner.flush(carrier)
         if not different and (reverse or carrier == root[-1]):
             continue
         for entry in attempts:
@@ -154,22 +163,25 @@ def first_side(start, end, root, reverse):
             cost = entry.cost+int(not reverse)
             if best is not None and best.phase <= cost:
                 continue
-            seen = end in emit(entry.targets, carrier, reverse)
+            seen = end in emit(entry.targets, carrier, backward)
             if v is None:
                 if seen:
                     continue
             else:
-                d = arcs(v, reverse).get(carrier, {}).get(end)
+                d = arcs(v, backward).get(carrier, {}).get(end)
                 if not seen or d is None or entry.difference+d == 0:
                     continue
-            y = entry.word[::-1] if reverse else sweep(entry.word)
+            if reverse:
+                y = entry.word[::-1] if backward else entry.word
+            else:
+                y = sweep(entry.word) if scanner is None else scanner.forward(entry.word)
             best = Error(cost, y, reverse)
     return best
 
 
-def discrepancy(start, end, root):
-    missing = first_side(start, end, root, False)
-    excess = first_side(start, end, root, True)
+def discrepancy(start, end, root, scanner=None):
+    missing = first_side(start, end, root, False, scanner)
+    excess = first_side(start, end, root, True, scanner)
     if missing is None or excess is not None and excess.phase <= missing.phase:
         return excess
     return missing
@@ -217,6 +229,20 @@ def cancel(t, x, phase):
     return False
 
 
+def repair(t, error):
+    """Correct one earliest discrepancy, returning a prefix only on a split."""
+    x = error.word
+    predicted = path(t.start, t.end, x)
+    if error.excess and cancel(t, x, error.phase):
+        return None
+    if not error.excess and (predicted is None or predicted[0] == error.phase):
+        return t.insert(x, error.phase)
+    for i, v in enumerate(predicted[1][1:-1], 1):
+        if v.prefix != x[:i]:
+            return x[:i]
+    raise AssertionError("an all-canonical prediction must be genuine")
+
+
 def run(t, root):
     t.insert(root, 0)
     while True:
@@ -227,19 +253,9 @@ def run(t, root):
         error = discrepancy(t.start, t.end, root)
         if error is None:
             return None
-        x = error.word
-        predicted = path(t.start, t.end, x)
-        if error.excess and cancel(t, x, error.phase):
-            continue
-        if not error.excess and (predicted is None or predicted[0] == error.phase):
-            split = t.insert(x, error.phase)
-            if split is not None:
-                return split
-            continue
-        for i, v in enumerate(predicted[1][1:-1], 1):
-            if v.prefix != x[:i]:
-                return x[:i]
-        raise AssertionError("an all-canonical prediction must be genuine")
+        split = repair(t, error)
+        if split is not None:
+            return split
 
 
 def packed(n, tag=default_tag):
