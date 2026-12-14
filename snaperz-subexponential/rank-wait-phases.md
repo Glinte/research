@@ -283,7 +283,9 @@ a constant shift \(e_i=q(\eta_i)\) of Q slots.
 In particular \(|e_i|\le8T\).
 
 For Q slot l let G and \(G'\) be the sums of R and
-\(R'\) from just after the previous Q through this Q.
+\(R'\) from just after the previous Q through this Q,
+in each case **adding one for every intervening
+non-Q episode**.
 The R sums are read on X. Write \(G'_i\) for the other
 sums in member i, also in X coordinates. Since the Q
 cuts are preserved,
@@ -364,7 +366,7 @@ bits give exactly the same cut preservation.
 In detail, if episode j has W and l is the next such
 episode in chronological order, then
 \[
-        \sum_{v=j}^{l-1}R_{v+1}
+        (l-j-1)+\sum_{v=j}^{l-1}R_{v+1}
          =D^*_j-h_l-(m^*_j-m^*_l).
 \]
 This follows by subtracting
@@ -382,3 +384,73 @@ This loses at most a polynomial factor in g. What
 remains is a family counted by \(N_L\). The charge
 per member, the template count and the boundary cost
 prove the theorem.
+
+## A test using only one marked mask
+
+For a fixed site, dyadic \(k\ge2\) and integer \(r\ge1\),
+group the block centers by the H word on \([-rk,rk)\).
+Count distinct s words on \([-k,k)\) in each group and
+separately count distinct t words there. Take the
+**smaller** of these counts. One may ignore a group
+when every block in its central \([-k,k)\) has common
+gap sum exactly \(2l+1\) for l positive episodes.
+Let \(B_r\) maximize the count over groups, k and sites,
+with minimum one. This uses only the individual site's
+M reading and its reversal.
+
+**Corollary.** \(F\le\operatorname{poly}(n,M,r,B_r)\).
+
+Take \(L=r\) in the theorem. For every family used in
+the proof the centers at both shifts \(-z\) and \(+z\)
+have the very same H word on \([-rk,rk)\), with enough
+margin for either sign. Thus (1) costs at most \(B_r\)
+unless the group was ignored.
+
+For the exception, the common sum in a block is the
+sum of all \(e+a\) on the l positive episodes plus
+the empty gap before the next ordinary episode.
+Each positive episode uses at least two in this sum,
+and the last gap at least one. Equality forces all
+these e and a values to be one. If every block in
+the central interval attains equality, H alone now
+fixes the target on the central \([-3u,3u]\) blocks
+used for selection. Indeed the only other gaps in E
+are the internal ordinary gaps given by H and the
+first ordinary gap supplied by the preceding equality.
+The selection therefore costs at most one member
+in that case. This proves the corollary.
+
+The same argument permits \(r\le 9L\) in the comparison.
+In particular the column at nine also suffices for
+the proof with \(L=1\).
+
+## Checks
+
+The [literal checker](rank-wait-phases.py) reconstructs
+both gap lists from one marked mask and the two outgoing
+readings separately from the next mask. It checks (2)
+and its reverse on the full Q and W lists including
+intervening episodes. On sites with both kinds it also
+checks H, the integrated waits against true pile intervals,
+and both computations of every E. It measures \(B_r\)
+with exact factor names formed by doubling. Here are all
+widths with \(B_1>1\) among widths 2 through 40 and 42,
+covering 528,532 blocks in total across those runs.
+
+| Width | Blocks | \(B_1\) | \(B_2\) | \(B_4\) | \(B_9\) |
+|---:|---:|---:|---:|---:|---:|
+| 28 | 1,341 | 3 | 3 | 1 | 1 |
+| 29 | 2,889 | 2 | 1 | 1 | 1 |
+| 31 | 28,403 | 8 | 2 | 1 | 1 |
+| 33 | 11,219 | 6 | 2 | 1 | 1 |
+| 35 | 54,345 | 12 | 3 | 1 | 1 |
+| 36 | 11,522 | 2 | 2 | 1 | 1 |
+| 37 | 111,949 | 15 | 7 | 2 | 1 |
+| 39 | 217,253 | 22 | 9 | 2 | 1 |
+| 42 | 66,688 | 28 | 12 | 5 | 3 |
+
+The counts can include windows whose shifts fail the
+other checks of the theorem.
+
+    python3 rank-wait-phases.py
+    python3 rank-wait-phases.py 37 38 39 40 42
