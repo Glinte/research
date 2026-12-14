@@ -27,12 +27,21 @@
 - Audit · [`erasure_front_audit.py`](../../erasure_front_audit.py)
 - Data · [`erasure-front-counterexample.json`](../../results/erasure-front-counterexample.json)
 
+## [The atom growth constant is a threshold for a random deletion record](../../erasure-law.md)
+
+- Tests · [`test_erasure_law.py`](../../test_erasure_law.py)
+
 ## [A nonnegative period clock supported on erasure delays](../../erasure-marginal-clock.md)
 
 - Code · [`erasure_marginal_clock.py`](../../erasure_marginal_clock.py)
 - Tests · [`test_all_one_erasure.py`](../../test_all_one_erasure.py), [`test_balanced_prefix_erasures.py`](../../test_balanced_prefix_erasures.py), [`test_erasure_marginal_clock.py`](../../test_erasure_marginal_clock.py), [`test_eroding_prefix.py`](../../test_eroding_prefix.py)
 - Audit · [`erasure_marginal_audit.py`](../../erasure_marginal_audit.py)
 - Data · [`deletion-job-scope.json`](../../results/deletion-job-scope.json), [`erasure-marginal-clock.json`](../../results/erasure-marginal-clock.json)
+
+## [Deletion records by singleton insertion](../../erasure-polynomials.md)
+
+- Code · [`erasure_polynomials.py`](../../erasure_polynomials.py)
+- Tests · [`test_erasure_polynomials.py`](../../test_erasure_polynomials.py)
 
 ## [Ordinary powers with balanced-prefix erasure profiles](../../erasure-profiles.md)
 

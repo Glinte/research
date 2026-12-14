@@ -173,7 +173,7 @@
 
 - Code · [`height_window.cpp`](../../height_window.cpp), [`height_window.py`](../../height_window.py), [`mass_kernel_exchange.py`](../../mass_kernel_exchange.py), [`mass_kernel_saturation.py`](../../mass_kernel_saturation.py), [`mass_kernel_seams.cpp`](../../mass_kernel_seams.cpp), [`mass_kernel_seams.py`](../../mass_kernel_seams.py)
 - Tests · [`mass_kernel_exchange_test.py`](../../mass_kernel_exchange_test.py), [`mass_kernel_saturation_test.py`](../../mass_kernel_saturation_test.py), [`mass_kernel_seams_test.py`](../../mass_kernel_seams_test.py), [`test_height_window.py`](../../test_height_window.py)
-- Data · [`height-window.txt`](../../results/height-window.txt)
+- Data · [`height-window-extra.txt`](../../results/height-window-extra.txt), [`height-window.txt`](../../results/height-window.txt)
 
 ## [Occupancy-four waves and large periods with exact long jumps](../../bounded-four-waves.md)
 

@@ -56,7 +56,7 @@ z−z²−z³, whereas deletion 111 has polynomial z³.
 ## Counting by pairs
 
 The same recursion applies at even widths in the
-[staggered sector](paired-erasure-clocks.md#a-closed-paired-erasure-map).
+[staggered sector](paired-erasure-clocks.md#2-a-closed-paired-erasure-map).
 Use one power of z per **pair** and divide by the total series
 of this sector, including empty. K=A² acts as a permutation. A
 paired deletion removes 20 precisely when K sends the row to a

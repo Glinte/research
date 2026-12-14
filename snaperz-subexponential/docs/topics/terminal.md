@@ -61,6 +61,11 @@
 - Code · [`terminal_recursion_translation.py`](../../terminal_recursion_translation.py)
 - Tests · [`test_terminal_recursion_translation.py`](../../test_terminal_recursion_translation.py)
 
+## [A passage counter without a width margin](../../terminal-aligned.md)
+
+- Code · [`terminal_aligned.py`](../../terminal_aligned.py)
+- Tests · [`test_terminal_aligned.py`](../../test_terminal_aligned.py)
+
 ## [The exact growth constant for the terminal atoms](../../terminal-atom-growth.md)
 
 - Code · [`terminal_atom_growth.py`](../../terminal_atom_growth.py)
@@ -96,6 +101,13 @@
 - Tests · [`test_terminal_correlation.py`](../../test_terminal_correlation.py)
 - Audit · [`terminal_correlation_audit.py`](../../terminal_correlation_audit.py)
 - Data · [`terminal-correlation-boundary.json`](../../results/terminal-correlation-boundary.json)
+
+## [A stretched exponential tail at the critical gap law](../../terminal-critical-tail.md)
+
+## [Counting a prescribed motion of the last cut](../../terminal-cut-series.md)
+
+- Code · [`terminal_cut_series.py`](../../terminal_cut_series.py)
+- Tests · [`test_terminal_cut_series.py`](../../test_terminal_cut_series.py)
 
 ## [When the right tail can be folded into one cell](../../terminal-fold.md)
 
@@ -133,6 +145,11 @@
 - Tests · [`test_terminal_atom_measure.py`](../../test_terminal_atom_measure.py), [`test_terminal_profile.py`](../../test_terminal_profile.py)
 
 ## [Packed projections forced by a strict passage](../../terminal-projection-passages.md)
+
+## [The rank interval of a passage of atoms](../../terminal-rank-transfer.md)
+
+- Code · [`terminal_rank_transfer.py`](../../terminal_rank_transfer.py)
+- Tests · [`test_terminal_rank_transfer.py`](../../test_terminal_rank_transfer.py)
 
 ## [The first decrease of the last prime](../../terminal-release.md)
 

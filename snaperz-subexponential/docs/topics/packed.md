@@ -264,6 +264,11 @@
 - Code · [`carry_return_openings.py`](../../carry_return_openings.py)
 - Tests · [`carry_return_openings_test.py`](../../carry_return_openings_test.py)
 
+## [Counting a packed lap with separate binary pattern indicators](../../carry-return-patterns.md)
+
+- Code · [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp), [`carry_return_patterns.py`](../../carry_return_patterns.py), [`carry_return_sparse.h`](../../carry_return_sparse.h), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py), [`test_carry_return_patterns.py`](../../test_carry_return_patterns.py)
+
 ## [Particle visits separated by sampled suffix minima](../../carry-return-profiles.md)
 
 - Code · [`carry_return_profiles.py`](../../carry_return_profiles.py)

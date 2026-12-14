@@ -20,7 +20,9 @@ the histories. The [measurements](../local-history-measure.md) show
 why bounding the head alone leaves important cases out.
 The [support reflection](../support-mirror.md) and
 [binary projections](../carry-return-gaps.md#constant-alphabet-including-the-gain-clocks)
-give sufficient conditions on simpler words at each edge.
+give sufficient conditions on simpler words at each edge. The
+[pattern counter](../carry-return-patterns.md) keeps a separate
+binary word for each observed pattern in each window.
 
 The [particle visit counter](../rank-history.md) instead follows each
 particle separately at each position. Matching the lengths of waits
@@ -58,7 +60,13 @@ smallest realizations. The [last prime cut](../terminal-profile.md)
 determines both used codes at each move. The [table counter](../terminal-table.md)
 reuses whole passages of moves and bounds its work by counting
 shortened starts on one lap. [Silent sites](../terminal-barrier.md)
-give a stronger shortening rule.
+give a stronger shortening rule. The [aligned counter](../terminal-aligned.md)
+can use every available removal, even when a test ends early.
+
+The [deletion polynomials](../erasure-polynomials.md) count
+short observations over **all** starting rows. They also give
+an [exact growth threshold](../erasure-law.md) for the full atom
+alphabet and [counts for prescribed cut motion](../terminal-cut-series.md).
 
 ## Where to start
 

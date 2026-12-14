@@ -68,6 +68,12 @@ useful [addition theorem](additive-history.md) lets three separately
 compressed integer words satisfying A+B=C be combined and checked
 in polynomial time. Independent words need not combine cheaply.
 
+The [pattern counter](carry-return-patterns.md) uses one binary
+indicator per observed pattern and position in the Fredkin sweep.
+Its work is polynomial in n, the number of such pairs and the
+largest individual substring ratio. All three are charged.
+Longer patterns can reduce the ratio and increase the pair count.
+
 Away from the packed start, the [site period algorithm](site-periods.md)
 needs fewer than four times the largest individual period in literal
 sweeps. It solves a family of [interacting examples](local-history-spectrum.md)
@@ -256,6 +262,8 @@ With independent initial occupancies of law P(X=j) = 2^(-1-j) on
 the integer line, the entropy of b sites through h inverse sweeps
 is O(b + exp(O(sqrt(log(h+2))))) bits. This average over initial
 rows gives no bound on the complexity of the specific packed lap.
+The [critical gap law](terminal-critical-tail.md) bounds the
+probability of a long string of active cuts over a finite horizon.
 
 ## Counting on one path with short moves
 
@@ -285,6 +293,12 @@ after [two independent removals](terminal-lifts.md). At width 69, the
 Only two need the full width. Knowing an atom and the sizes of both
 removed parts does not determine the next atom. Over all starting
 rows the [atom alphabet grows exponentially](terminal-atom-growth.md).
+Its exact rate β exceeds 2.5125. One can [characterize 1/β](erasure-law.md)
+as the largest possible leading deletion probability under a
+stationary law with a specified conditional distribution.
+The [deletion recurrence](erasure-polynomials.md) computes the
+diagonal activation counts through width n in O(1.47^n poly(n))
+work for fixed allowance.
 
 A [given word of atoms](terminal-word.md) has independent tests for
 the two exteriors. Their [generating function](terminal-word-series.md)
@@ -292,6 +306,9 @@ counts all realizations at every width, including cases with several
 smallest realizations. The [last prime cut](terminal-profile.md)
 records all the used code digits at both ends of each move. Even on
 erodible examples it can hide part of the atom on the left.
+[Counts for T prescribed displacements](terminal-cut-series.md)
+take exponential work in T and polynomial work in the bit
+length of the displacements.
 
 For a [whole passage](terminal-passage.md), two integers specify the
 tests that allow reuse at larger widths. The [table counter](terminal-table.md)
@@ -302,7 +319,12 @@ Run each range by itself to the first mark at or beyond L. A subexponential
 bound on the number of different shortened starts, uniform over the range
 and long L, would suffice. The [silent site test](terminal-barrier.md)
 allows more shortening, cutting the table from 327,786 to 166,947
-entries at width 69. The required growth bound remains open.
+entries at width 69. The [aligned counter](terminal-aligned.md)
+uses every possible removal and needs polynomial work in n,
+the length cutoff and the number of distinct shortened starts.
+[First contacts of ranks](terminal-rank-transfer.md) describe
+both removals and relate the bound to the rank merge count.
+The required growth bound remains open.
 
 ## Running the exact counters
 
