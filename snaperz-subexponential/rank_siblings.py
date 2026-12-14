@@ -89,6 +89,10 @@ def child_time(c):
     return None if c == D else c
 
 
+def split_child(prev, c):
+    return 1 if prev == D and c == BLANK else None
+
+
 def close(c):
     return 1 if c == D else None
 
@@ -145,7 +149,8 @@ class Siblings(Arcs):
                 extra = w.size[image(skeleton, close)]
                 children = take((i, j-1, "siblings"), w.size[nested]+extra)
                 if (children is None or not w.equal(image(children, moves), skeleton)
-                        or not w.equal(image(children, child_time), nested)):
+                        or not w.equal(image(children, child_time), nested)
+                        or image(children, split_child, True)):
                     return None
 
                 partial = w.size[start]-w.size[image(first, close)]

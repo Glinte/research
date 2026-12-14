@@ -2,6 +2,7 @@
 
 from rank_history import (
     BLANK,
+    FAR,
     NESTED,
     OUTER,
     VISIT,
@@ -9,6 +10,7 @@ from rank_history import (
     RankHistories,
     U,
     Verify,
+    Visit,
     Words,
     sweep,
 )
@@ -118,3 +120,30 @@ def test_long_compressed_prefix():
         frame = verify.prefix(n, offers, (period << 41)-skip, False)
         assert frame and frame.positions == path[-1-skip]
     assert verify.prefix(n, offers, period << 41) is None
+
+
+def test_sibling_boundary_cannot_bisect_child():
+    from level_history import Check
+    from rank_siblings import Siblings
+
+    w = Words()
+    verify = Siblings(w, blanks=True)
+    # Both parents have one two-tick child. Moving one blank across
+    # the separator changes the claimed durations from 4,4 to 3,5,
+    # while preserving both projections, all moves and the total.
+    data = {
+        (3, 0): w.build([Visit(D, FAR, 0)]*2),
+        (3, 1): w.build(Visit(m, FAR, 0) for m in (U, D, U, D)),
+        (3, 2): w.build(Visit(U, 1, 0) for _ in range(2)),
+    }
+
+    def try_tapes(children, times):
+        offers = {
+            (3, 1, "duration"): w.build([NESTED, VISIT]*2),
+            (3, 1, "siblings"): w.build(children),
+            (3, 2, "duration"): w.build(times),
+        }
+        return verify.read(5, data.copy(), {}, offers, Check(w).image)
+
+    assert try_tapes([U, BLANK, D]*2, [OUTER, VISIT, VISIT, VISIT]*2)
+    assert try_tapes([U, D, BLANK, U, BLANK, D], [OUTER, VISIT, VISIT, OUTER]+[VISIT]*4) is None
