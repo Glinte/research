@@ -1,5 +1,9 @@
 # A mass-labelled forest determines every packed site history
 
+The [empty run formulation](empty-forest.md) removes the masses.
+An ordered forest suffices to decode the lap, and the compressed
+counting theorem needs just one bit per node.
+
 The [through-mass schedules](wall-interior.md#indexing-the-physical-head-pulls)
 give a tree of pulls rooted at each active pull of the last site.
 Include **all** the children, even those with no head descendant.

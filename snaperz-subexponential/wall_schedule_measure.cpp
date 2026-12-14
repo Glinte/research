@@ -141,8 +141,9 @@ void census(int n) {
               << ' ' << full.number << ' ' << tree.number << std::endl;
 }
 
-// Each exact vector key is mass followed by (tree ID, repetition count)
-// pairs in reverse chronological order. Odd IDs have a head descendant.
+// Each exact key starts with mass, an after-child flag plus one, or a
+// constant one. The (tree ID, repetition count) pairs follow in reverse
+// chronological order. Odd IDs have a head descendant.
 using Key = std::vector<Count>;
 
 // Width 47 already has six million different trees. Pack each key using
@@ -215,9 +216,12 @@ public:
 
 struct ForestLayer {
     Key pending{0};
+    int last_mass = 0;
     bool positive = false;
     TreeTable types;
-    void add(Count id) {
+    void add(Count id, int mass) {
+        // The first event seen in reverse is the last in the child list.
+        if (pending.size() == 1) last_mass = mass;
         positive |= (id%2 == 1);
         if (pending.size() >= 3 && pending[pending.size()-2] == id) {
             ++pending.back();
@@ -228,13 +232,15 @@ struct ForestLayer {
     }
 };
 
-void forest(int n) {
+void forest(int n, std::string_view mode) {
     std::vector<ForestLayer> layer(n);
     Count positive = 0, other = 0, runs = 0, zero_runs = 0, all = 0;
     Count root = 0, root_mass = 0;
     Count period = scan(n, [&](int h, int mass) {
         auto& current = layer[h];
-        current.pending[0] = mass;
+        if (mode == "--forest") current.pending[0] = mass;
+        else current.pending[0] = 1+(mode == "--shape" && current.pending.size() > 1
+                                     && current.last_mass < mass);
         bool live = h == 1 || current.positive;
         auto [id, fresh] = current.types.intern(current.pending, live);
         if (fresh) {
@@ -249,7 +255,7 @@ void forest(int n) {
         current.pending.resize(1);
         current.positive = false;
         if (h < n-1) {
-            layer[h+1].add(id);
+            layer[h+1].add(id, mass);
         } else {
             if (root != id) {
                 root = id;
@@ -270,7 +276,8 @@ void forest(int n) {
 
 int main(int argc, char** argv) {
     try {
-        bool trees = argc > 1 && std::string_view(argv[1]) == "--forest";
+        std::string_view mode = argc > 1 ? argv[1] : "";
+        bool trees = mode == "--forest" || mode == "--shape" || mode == "--bare";
         int first = trees ? 2 : 1;
         if (argc <= first) throw std::invalid_argument("supply one or more widths");
         for (int j = first; j < argc; ++j) {
@@ -281,7 +288,7 @@ int main(int argc, char** argv) {
             if (error != std::errc{} || ptr != end)
                 throw std::invalid_argument("invalid width");
             if (n < 2) throw std::invalid_argument("width must be at least two");
-            if (trees) forest(n);
+            if (trees) forest(n, mode);
             else census(n);
         }
     } catch (const std::exception& e) {

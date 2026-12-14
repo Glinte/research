@@ -67,13 +67,22 @@ def schedule_stats(n):
             branching(info[3] for info in layer.values()))
 
 
-def forest_stats(n):
+def forest_stats(n, mode="--forest"):
     wall = Schedule()
     trees, roots = wall.forest(n)
+    if mode != "--forest":
+        shapes, ids = {}, []
+        for h, m, children in trees:
+            flag = bool(children) and trees[children[-1]].mass < m
+            key = (h, flag if mode == "--shape" else False,
+                   tuple(ids[j] for j in children))
+            ids.append(shapes.setdefault(key, len(shapes)))
+        roots = tuple(ids[j] for j in roots)
+        trees = list(shapes)
     positive = []
     for h, _, word in trees:
         positive.append(h == 1 or any(positive[j] for j in word))
-    lists = [roots]+[x.children for x in trees]
+    lists = [roots]+[x[2] for x in trees]
     runs = [i for word in lists for i, _ in groupby(word)]
     return (n, wall.count(n).period, sum(positive), len(trees)-sum(positive),
             sum(map(len, lists)), len(runs), sum(not positive[i] for i in runs))
@@ -114,10 +123,11 @@ class InteriorTest(unittest.TestCase):
             output = subprocess.check_output([program, *map(str, widths)], text=True)
             rows = [tuple(map(int, line.split())) for line in output.splitlines()]
             self.assertEqual(rows, [schedule_stats(n) for n in widths])
-            output = subprocess.check_output([program, "--forest", *map(str, widths)],
-                                             text=True)
-            rows = [tuple(map(int, line.split())) for line in output.splitlines()]
-            self.assertEqual(rows, [forest_stats(n) for n in widths])
+            for mode in ("--forest", "--shape", "--bare"):
+                output = subprocess.check_output([program, mode, *map(str, widths)],
+                                                 text=True)
+                rows = [tuple(map(int, line.split())) for line in output.splitlines()]
+                self.assertEqual(rows, [forest_stats(n, mode) for n in widths])
 
     def test_lower_pulls_and_countdowns(self):
         wall = Stacks()
