@@ -112,6 +112,17 @@ number of compatible phases to twice the Fibonacci number
 of index \(\max(1,n-\lceil T/2\rceil)\). Exponential ambiguity
 requires linearly many paths surviving together.
 
+There is a [deterministic error bound](rank-mask-errors.md)
+when the decoder starts with zero excess. After T updates
+all missed particles are paid for by surplus mass in disjoint
+intervals of length at least \(1+\lceil T/2\rceil\).
+On the infinite line this gives almost sure recovery of all
+currents from the masks for a stationary law whose spatial
+density is at most one almost surely. For an even packed lap
+near the full sector rate, any growing number of full mask
+rows already contains all but \(o(n)\) bits of the phase
+entropy. This conclusion concerns all sites taken together.
+
 We can also study [separate binary readings](rank-mask-parity.md).
 For one site take the XOR of its two edge bits at three
 different relative delays, for example zero, one and two.

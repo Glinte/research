@@ -842,6 +842,11 @@
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
 - Tests · [`test_rank_mask_clock.py`](../../test_rank_mask_clock.py), [`test_rank_relation.py`](../../test_rank_relation.py)
 
+## [The spatial cost of unresolved current](../../rank-mask-errors.md)
+
+- Code · [`rank_mask_errors.py`](../../rank_mask_errors.py)
+- Tests · [`test_rank_mask_errors.py`](../../test_rank_mask_errors.py)
+
 ## [How many rows can share a strip of collision masks?](../../rank-mask-fibers.md)
 
 - Code · [`rank_mask_fibers.py`](../../rank_mask_fibers.py)
