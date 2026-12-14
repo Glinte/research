@@ -544,12 +544,61 @@ class LocalHistory(unittest.TestCase):
                         self.assertEqual(tuple(map(int, values)), winner)
                         self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
+    def test_routes(self):
+        from collections import defaultdict
+
+        from carry_return_routes import FROM, LEFT, RIGHT, TO, routed_events
+        from mass_kernel_events import events
+
+        names = ("left", "right", "gate", "in", "out", "near", "forward", "back")
+        for n in range(2, 14):
+            lap = len(forward_lap(n))
+            for cap, cut in ((0, None), (6, n-1), (lap, None)):
+                cmd = [self.exe, "--routes", str(n), str(cap)]
+                if cut:
+                    cmd.append(str(cut))
+                lines = subprocess.check_output(cmd, text=True).splitlines()
+                status = "lap" if cap >= lap else "cap"
+                header = "cut"+"".join(f" {k}_threshold {k}_d {k}_k" for k in names)
+                self.assertEqual(lines[:2], [f"{status} {min(cap, lap)}", header])
+                row = (0,)*n
+                records = defaultdict(list)
+                for _ in range(min(cap, lap)):
+                    after, old = events(row)
+                    row, new = routed_events(row)
+                    self.assertEqual(row, after)
+                    for (i, t), e in old.items():
+                        records[i, t, 0].append(e)
+                    for (i, t, *z), e in new.items():
+                        if t in (LEFT, RIGHT):
+                            records[i, 3+t, 0].append(e)
+                        elif t == TO and z[0] == i+1:
+                            records[i, 5, 0].append(e)
+                        else:
+                            records[i, 6+(t == FROM), z[0]].append(e)
+                expected = []
+                choose = lambda v: Fraction(v[-2], v[-1])
+                for i in ([cut] if cut else range(1, n)):
+                    scores = []
+                    for t in range(8):
+                        choices = [(z, *peak(tuple(w))) for (j, label, z), w in sorted(records.items())
+                                   if i == j and t == label]
+                        scores.extend(max(choices, key=choose, default=(0, 0, 1)))
+                    expected.append((i, *scores))
+                self.assertEqual([tuple(map(int, a.split())) for a in lines[2:-8]], expected)
+                for t, line in enumerate(lines[-8:]):
+                    label, *values, ratio = line.split()
+                    best = max(((a[0], *a[1+3*t:4+3*t]) for a in expected), key=choose)
+                    self.assertEqual(label, names[t])
+                    self.assertEqual(tuple(map(int, values)), best)
+                    self.assertAlmostEqual(float(ratio), float(choose(best)), places=7)
+
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],
                      ["--profiles", "2"], ["--profiles", "2", "-1"],
                      ["2x"], ["2", "2147483647"], ["--ranks", "2", "1", "0"],
                      ["--ranks", "2", "1", "3"], ["--paths", "2", "1", "5"],
                      ["--paths", "2", "1", "0"], ["--gates", "1"],
-                     ["--gates", "5", "1", "0"], ["--active", "5", "3", "5"]):
+                     ["--routes", "1"], ["--gates", "5", "1", "0"], ["--active", "5", "3", "5"]):
             status = subprocess.run([self.exe, *args], capture_output=True)
             self.assertNotEqual(status.returncode, 0)

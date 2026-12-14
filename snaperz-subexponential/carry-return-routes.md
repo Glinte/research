@@ -162,3 +162,32 @@ projects letters of that word, so the checks have polynomial cost.
 The [tests](test_carry_return_routes.py) include individual field
 changes, incomplete final intervals and a compressed prefix with
 more than \(2^{35}\) sweeps.
+
+## Literal substring ratios
+
+The [measurement](local_history_measure.cpp) also computes the
+three original active-cut maxima. Each row uses the same complete
+packed lap, excluding its final sweep. Values are rounded to the
+nearest integer.
+
+| n | Old predecessor | Old successor | Old gate | Motion with left | Motion with right | Near | Forward | Backward |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 31 | 704 | 1229 | 1915 | 1840 | 1712 | 1182 | 562 | 387 |
+| 35 | 1240 | 2165 | 3485 | 3348 | 3147 | 2091 | 853 | 655 |
+| 50 | 3576 | 3576 | 6098 | 6008 | 5817 | 3576 | 1556 | 1556 |
+| 69 | 6293 | 6293 | 11559 | 11388 | 11048 | 6293 | 2575 | 2575 |
+
+At width 69, both farther-neighbor maxima are \(84965/33\).
+They occur at \((h,j)=(33,35)\) forward and \((1,35)\)
+backward. Splitting the original motion record reduces the overall
+maximum only a little, to \(284706/25\) at cut 33. These finite
+values still exceed the [position histories](carry-return-stars.md).
+They give no asymptotic comparison.
+
+    g++ -O3 -march=native -std=c++17 local_history_measure.cpp -o /tmp/measure
+    for n in 31 35 50 69; do /tmp/measure --routes "$n" | tail -8; done
+    python3 -m unittest test_local_history_measure.LocalHistory.test_routes
+
+Optional arguments after width limit the sweep count and select
+one cut. The [test](test_local_history_measure.py) independently
+checks all local maxima with literal substring sets.

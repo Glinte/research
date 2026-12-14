@@ -1,6 +1,6 @@
 // Literal factor complexity on a packed lap. See local-history-measure.md,
-// idle-history.md, carry-return-gaps.md, rank-history.md, path-history.md
-// and mass-kernel-positions.md.
+// idle-history.md, carry-return-gaps.md, rank-history.md, path-history.md,
+// mass-kernel-positions.md and carry-return-routes.md.
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -738,6 +738,105 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     }
 }
 
+// Carry the threshold of each route instead of storing the neighbor name.
+// Both the old and new histories are measured on the same active events.
+void routes(int width, int cap, int first, int stop) {
+    constexpr int batch = 4;
+    struct Event {
+        std::uint16_t left, right;
+        unsigned char motion;
+        bool resume;
+    };
+    const char* names[] = {"left", "right", "gate", "in", "out", "near", "forward", "back"};
+    std::array<RankPeak, 8> best;
+    best.fill(RankPeak{{first}});
+    for (int base = first; base < stop; base += batch) {
+        const int size = std::min(batch, stop-base);
+        std::array<std::vector<Event>, batch> records;
+        List p(width), next(width), motion(width, F), active(width+1);
+        int ticks = 0;
+        for (;;) {
+            rank_sweep(p, next, motion);
+            if (!next.back() || ticks == cap) break;
+            int count = 1;
+            for (int i = 1; i < width; ++i)
+                if (motion[i] != F) active[count++] = i;
+            active[count] = width;
+            for (int k = 1; k < count; ++k) {
+                int i = active[k], b = i-base;
+                if (b < 0 || b >= size) continue;
+                records[b].push_back({std::uint16_t(active[k-1]), std::uint16_t(active[k+1]),
+                                      (unsigned char)motion[i], p[i]-p[i-1] > 1});
+            }
+            ++ticks;
+            p.swap(next);
+        }
+        if (base == first) {
+            std::cout << (!next.back() ? "lap " : "cap ") << ticks << "\ncut";
+            for (auto label : names)
+                std::cout << ' ' << label << "_threshold " << label << "_d " << label << "_k";
+            std::cout << '\n';
+        }
+        for (int b = 0; b < size; ++b) {
+            int i = base+b;
+            std::array<RankPeak, 8> row;
+            row.fill(RankPeak{{i}});
+            List text;
+            auto record = [&](int t, int endpoint) {
+                if (!text.empty()) {
+                    text.push_back(0);
+                    Peak x = peak(text, i);
+                    if (row[t].best < x) row[t] = RankPeak{x, endpoint};
+                    text.clear();
+                }
+            };
+            for (int t = 0; t < 6; ++t) {
+                for (auto e : records[b]) {
+                    bool l = e.left == i-1, r = e.right == i+1;
+                    int flags = 4*e.motion + 2*l + e.resume;
+                    int code[] = {e.left, 2*e.right+e.resume, 2*flags+r,
+                                  2*e.motion+l, 2*e.motion+r, 2*r+e.resume};
+                    text.push_back(1+code[t]);
+                }
+                record(t, 0);
+            }
+            List out, in;
+            int left = i-1, right = i+1;
+            for (auto e : records[b]) {
+                if (e.right > i+1) out.push_back(3*e.right + (right == i+1 ? 2 : e.resume));
+                if (e.left < i-1) in.push_back(2*e.left + (left == i-1));
+                left = e.left;
+                right = e.right;
+            }
+            for (int j = i+2; j < width && !out.empty(); ++j) {
+                int kept = 0;
+                for (int a : out) {
+                    text.push_back(1+2*(a%3)+(a/3 == j));
+                    if (a/3 > j) out[kept++] = a;
+                }
+                out.resize(kept);
+                record(6, j);
+            }
+            for (int h = 1; h <= i-2 && !in.empty(); ++h) {
+                int kept = 0;
+                for (int a : in) {
+                    text.push_back(1+2*std::min(2, a/2-h)+(a%2));
+                    if (a/2 > h) in[kept++] = a;
+                }
+                in.resize(kept);
+                record(7, h);
+            }
+            std::cout << i;
+            for (int t = 0; t < 8; ++t) {
+                std::cout << ' ' << row[t].position;
+                best[t].add(row[t].best, row[t].position);
+            }
+            std::cout << '\n';
+        }
+    }
+    for (int t = 0; t < 8; ++t) best[t].print(names[t]);
+}
+
 void gates(int width, int cap, int first, int stop, bool positions) {
     constexpr int batch = 4;
     std::array<RankPeak, 3> best{{{{first}}, {{first}}, {{first}}}};
@@ -882,7 +981,7 @@ int main(int argc, char** argv) {
         const bool sampled = stars || opt == "--profiles";
         const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
-        const bool active = opt == "--gates" || opt == "--active";
+        const bool active = opt == "--gates" || opt == "--active" || opt == "--routes";
         const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" || opt == "--digits";
         if (levels || particles || binary || active || hidden) {
             --argc;
@@ -891,7 +990,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
@@ -904,6 +1003,7 @@ int main(int argc, char** argv) {
             throw std::invalid_argument("site, rank or index out of range");
         const int stop = argc == 4+sampled ? first+1 : indices;
         if (hidden) idle(width, cap, first, stop, opt);
+        else if (opt == "--routes") routes(width, cap, first+1, stop+1);
         else if (active) gates(width, cap, first+1, stop+1, opt == "--active");
         else if (binary) paths(width, cap, first, stop);
         else if (sampled) profiles(width, step, cap, first, stop, stars);
