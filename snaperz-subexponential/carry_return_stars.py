@@ -63,7 +63,7 @@ def combine(first, second):
     return Part(first.kind, first.first, second.last, tuple(sorted(counts.items())))
 
 
-def star(block, start, kind, end, length):
+def star(block, start, kind, end, length, holds=(HOLD,)):
     """Certify one segment by flow and the direction of the last exits."""
     nodes = dict(block)
     if start not in nodes or nodes[start].kind != kind or len(nodes) != len(block):
@@ -80,9 +80,9 @@ def star(block, start, kind, end, length):
         if part.first not in counts or part.last not in counts:
             return False
         for target, k in part.counts:
-            if k <= 0 or (target < 0 if v == CENTER else target not in (CENTER, HOLD)):
+            if k <= 0 or (target < 0 if v == CENTER else target != CENTER and target not in holds):
                 return False
-            u = v if target == HOLD else target
+            u = v if target in holds else target
             flow[v] -= k
             flow[u] += k
         if v != end and part.last != (end if v == CENTER else CENTER):
@@ -326,18 +326,22 @@ class Verify:
             return None
         return Prefix(positions, added)
 
-    def residual(self, data, nodes):
+    def residual(self, data, nodes, pending=None, parts=(center_part, child_part)):
         """Match complete groups. Only the last one per pair can remain."""
         w, image = self.w, self.maps.image
         give, take = {}, {}
-        for (i, v), x in data.items():
+        pending = pending or {}
+        for i, v in data.keys() | pending.keys():
+            x = data.get((i, v), 0)
             if i+1 < len(nodes):
                 for u in vertices(v, i+1 in self.samples):
                     give[i, v, u] = image(x, at_vertex(u))
             if i > 1:
                 text = w.join(w.letter(initial(i, v)), x)
-                center = self.chunks.read(image(text, center_part, True))
-                child = self.chunks.read(image(text, child_part, True))
+                if (i, v) in pending:
+                    text = w.join(text, w.letter(pending[i, v]))
+                center = self.chunks.read(image(text, parts[0], True))
+                child = self.chunks.read(image(text, parts[1], True))
                 if center is None or child is None:
                     return None
                 sampled = i in self.samples
@@ -355,22 +359,29 @@ class Verify:
         return [tuple(sorted(parts)) for parts in rest]
 
     def check(self, data, positions, nodes, tails):
-        w, image = self.w, self.maps.image
         rest = self.residual(data, nodes)
         if rest is None:
             return False
+        endings = {}
+        for i in range(1, len(nodes)):
+            last = i+1 == len(nodes)
+            right = () if last else nodes[i+1]
+            gap = 0 if last else min(2, positions[i+1]-positions[i])
+            end = with_branch(Visit(END, gap, 0), right, i+1 in self.samples)
+            endings[i] = Event(*end, tails[i], False, rest[i])
+        return self.check_edges(data, nodes, endings, invalid_pair, receive_down)
+
+    def check_edges(self, data, nodes, endings, invalid, down):
+        """Check motion laws, directed edge lists and excursion durations."""
+        w, image = self.w, self.maps.image
         give, take, deferred = {}, {}, set()
         for i, v in data.keys() | set(enumerate(nodes[1:], 1)):
             x = data.get((i, v), 0)
             sampled, last = i+1 in self.samples, i+1 == len(nodes)
             text = w.join(w.letter(initial(i, v)), x)
             if nodes[i] == v:
-                right = () if last else nodes[i+1]
-                gap = 0 if last else min(2, positions[i+1]-positions[i])
-                end = with_branch(Visit(END, gap, 0), right, sampled)
-                final = Event(*end, tails[i], False, rest[i])
-                text = w.join(text, w.letter(final))
-            if image(text, invalid_pair(i, v, sampled, last), True):
+                text = w.join(text, w.letter(endings[i]))
+            if image(text, invalid(i, v, sampled, last), True):
                 return False
             if i > 1:
                 take[i-1, left_node(v, i in self.samples), "wait"] = image(x, wait_length)
@@ -378,7 +389,7 @@ class Verify:
                 continue
             b = v.count(v[0])-1
             base = parent(v)
-            take[i, base, b, "up"] = image(text, receive_down, True)
+            take[i, base, b, "up"] = image(text, down, True)
             give[i, base, b, "down"] = image(x, send_up)
             for edge in branches(v):
                 give[i, v, edge, "up"] = image(x, filter_branch(outgoing, edge))
@@ -408,9 +419,11 @@ class Verify:
 class ActiveProfiles:
     """Discover the active records, retaining no explicit edge or route words."""
 
+    verifier = Verify
+
     def __init__(self):
         self.words = Words()
-        self.verify = Verify(self.words, ())
+        self.verify = self.verifier(self.words, ())
         self.histories = {}
         self.work = Work()
 
@@ -450,6 +463,9 @@ class ActiveProfiles:
             events[i, v] = Event(*c._replace(delay=delay), idle, first, blocks[i])
         return after, events
 
+    def horizon(self, trials):
+        return sum(c.length for (i, _), c in trials.items() if i == 1)
+
     def propose(self, row, after, first):
         w, histories = self.words, self.histories
         trials = {key: c for key, h in histories.items() if (c := h.propose())}
@@ -460,7 +476,7 @@ class ActiveProfiles:
         offers = {key: w.slice(past[key], c.start, c.start+c.length)
                   for key, c in trials.items()}
         low = 1
-        high = sum(c.length for (i, _), c in trials.items() if i == 1)
+        high = self.horizon(trials)
         frame = Prefix(after, dict.fromkeys(first, 1))
         while low < high:
             mid = (low+high+1)//2
@@ -483,7 +499,7 @@ class ActiveProfiles:
         if type(n) is not int or n < 1:
             raise ValueError("positive width required")
         self.words = Words()
-        self.verify = Verify(self.words, samples)
+        self.verify = self.verifier(self.words, samples)
         if any(type(s) is not int or s < 0 or s >= n for s in self.verify.samples):
             raise ValueError("samples must be zero-based ranks")
         self.histories = {}
