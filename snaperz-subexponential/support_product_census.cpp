@@ -1,0 +1,185 @@
+// Literal least scales for two varying marks. See support-product-census.md.
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include "repeat_scale.h"
+
+namespace {
+using std::vector;
+using snaperz::repetition::Result;
+using Column = vector<uint8_t>;
+
+struct Edge {
+    int from, to, next;
+};
+
+int find(vector<int>& parents, int i) {
+    while (i != parents[i]) {
+        parents[i] = parents[parents[i]];
+        i = parents[i];
+    }
+    return i;
+}
+
+// Return two connected indices differing in both coordinates, numbered from one.
+Result measure(const vector<int>& clock, const vector<int>& a, const vector<int>& b) {
+    const int n = clock.size();
+    if (n < 4) return {};
+    int kinds = *std::max_element(clock.begin(), clock.end()) + 1;
+    vector<int> first(kinds, -1), varies(kinds);
+    for (int i = 0; i < n; ++i) {
+        int c = clock[i];
+        if (first[c] == -1) first[c] = i;
+        if (a[i] != a[first[c]]) varies[c] |= 1;
+        if (b[i] != b[first[c]]) varies[c] |= 2;
+    }
+    if (std::find(varies.begin(), varies.end(), 3) == varies.end()) return {};
+
+    vector<Edge> edges;
+    vector<int> head(n, -1), pending(n+1);
+    int end = 1;
+    // Keep the first shift for each starting point within a dyadic band.
+    snaperz::repetition::cubes(clock, [&](const auto&, int lo, int hi, int d) {
+        if (d >= end) {
+            while (d >= end) end *= 2;
+            pending[n] = n;
+            for (int i = n; i-- > 0;)
+                pending[i] = varies[clock[i]] == 3 ? i : pending[i+1];
+        }
+        // clock[t] == clock[t+d] on [lo, hi-d).
+        for (int i = find(pending, lo+d); i < hi-2*d; i = pending[i]) {
+            int scale = std::min(i-lo, hi-d-1-i)/d;
+            edges.push_back({i, i+d, head[scale]});
+            head[scale] = int(edges.size()) - 1;
+            pending[i] = find(pending, i+1);
+        }
+    });
+
+    vector<int> parent(n), size(n, 1), da(n, -1), db(n, -1);
+    std::iota(parent.begin(), parent.end(), 0);
+    for (int s = n; --s > 0;) {
+        for (int j = head[s]; j >= 0; j = edges[j].next) {
+            auto [u, v, next] = edges[j];
+            int x = find(parent, u), y = find(parent, v);
+            if (x == y) continue;
+            if (size[x] < size[y]) std::swap(x, y);
+            parent[y] = x;
+            size[x] += size[y];
+            // Each stored index differs from the component root in that mark.
+            if (da[x] < 0) da[x] = a[x] != a[y] ? y : da[y];
+            if (db[x] < 0) db[x] = b[x] != b[y] ? y : db[y];
+            if (da[x] >= 0 && db[x] >= 0) {
+                int p = da[x], q = db[x];
+                if (b[p] != b[x]) q = x;
+                else if (a[q] != a[x]) p = x;
+                return {s+1, 1+std::min(p,q), 1+std::max(p,q), v-u};
+            }
+        }
+    }
+    return {};
+}
+
+Result scan(const Column& left, const Column& center, const Column& right) {
+    vector<int> clock, a, b;
+    std::map<std::pair<int, int>, int> ids;
+    const int p = center.size();
+    for (int t = 0; t < p;) {
+        int start = t;
+        while (t < p && !center[t]) ++t;
+        if (t == p) break;
+        int wake = t, overlap = 0, discharges = 0;
+        while (t < p && center[t]) {
+            overlap += left[t];
+            discharges += !right[t];
+            ++t;
+        }
+        auto key = std::make_pair(wake-start, t-wake);
+        clock.push_back(ids.emplace(key, ids.size()).first->second);
+        a.push_back(overlap);
+        b.push_back(discharges > 1);
+    }
+    return measure(clock, a, b);
+}
+
+void print(const Result& r) {
+    std::cout << r.scale << ' ' << r.a << ' ' << r.b << ' ' << r.shift << '\n';
+}
+
+void packed(int n, bool sites) {
+    if (n < 1 || n > 255) throw std::invalid_argument("width outside 1..255");
+    vector<Column> columns(n+1);
+    vector<int> x(n);
+    x[0] = n;
+    do {
+        if (columns.front().size() == 3000000)
+            throw std::runtime_error("measurement cap exceeded");
+        for (int i = 0; i < n; ++i) columns[i].push_back(x[i] > 0);
+        for (int i = n-2; i >= 0; --i) {
+            if (!x[i]) continue;
+            if (x[i+1]) {
+                ++x[i];
+                --x[i+1];
+            } else {
+                x[i+1] = x[i]-1;
+                x[i] = 1;
+            }
+        }
+    } while (x[0] != n);
+
+    const int p = columns.front().size();
+    columns.back().resize(p);
+    Result worst;
+    int site = 0;
+    for (int i = 1; i < n; ++i) {
+        auto r = scan(columns[i-1], columns[i], columns[i+1]);
+        if (sites) {
+            std::cout << n << ' ' << p << ' ' << i << ' ';
+            print(r);
+        }
+        if (r.scale > worst.scale) {
+            worst = r;
+            site = i;
+        }
+    }
+    if (!sites) {
+        std::cout << n << ' ' << p << ' ' << site << ' ';
+        print(worst);
+    }
+    std::cout.flush();
+}
+
+void words() {
+    std::string c, a, b;
+    while (std::cin >> c >> a >> b) {
+        if (c.size() != a.size() || c.size() != b.size() || c.size() > 3000000)
+            throw std::invalid_argument("expected three equal lengths up to 3000000");
+        auto bytes = [](const std::string& s) {
+            vector<int> ids;
+            for (unsigned char ch : s) ids.push_back(ch);
+            return ids;
+        };
+        print(measure(bytes(c), bytes(a), bytes(b)));
+    }
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        bool sites = argc > 1 && std::string(argv[1]) == "--sites";
+        if (argc == 2 && std::string(argv[1]) == "--words") {
+            words();
+        } else {
+            if (argc <= 1+sites)
+                throw std::invalid_argument("usage: support_product_census [--sites] WIDTH...");
+            for (int i = 1+sites; i < argc; ++i) packed(std::stoi(argv[i]), sites);
+        }
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
+    }
+}
