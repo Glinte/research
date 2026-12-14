@@ -4,7 +4,7 @@ from itertools import accumulate
 from math import factorial
 
 from crossing_duality import retiming_word
-from snaperz import sweep
+from snaperz import catalan_number, sweep
 
 
 def lap(n):
@@ -69,6 +69,67 @@ def check_gaps(rows, j, m):
     return limit
 
 
+def check_left(inverse, j, m, t, b, earlier, catalan):
+    """Trace earlier noncollisions back to the first matched reflected zero."""
+    n = len(inverse[0])
+    d = n-earlier
+    c = used = 0
+    seen = set()
+    supports = {}
+    for u in range(t-1, -1, -1):
+        if used == earlier:
+            break
+        if m[u]:
+            c += 1
+            continue
+        row = inverse[u]
+        prefix = row[:j]
+        mass = sum(prefix)
+        assert t <= u+n-mass < b
+        assert j <= mass <= d-c
+        assert (c, prefix) not in seen
+        seen.add((c, prefix))
+        assert supports.setdefault((c, mass), bool(row[j])) == bool(row[j])
+        used += 1
+    assert used == earlier
+    assert earlier <= sum((d-h+1)*catalan[h] for h in range(j, d+1))
+
+
+def check_right(reflected, j, r, t, b):
+    """Check mass control and the two triangular bounds in reverse order."""
+    n = len(reflected[0])
+    end = t+n-j
+    later = r[b+1:end+1].count(0)
+    d = n-later
+    high = j*(j+1)//2
+    assert sum(reflected[b][:j]) >= t+n-b
+    assert sum(r[b+1:end+1]) <= d
+    if n-2*d > high:
+        assert later <= (d+1)*j*j
+
+    # Also test the local high-mass condition, which can hold even when
+    # the single lower bound n-2*d on the entire window is too small.
+    checked = 0
+    empty = active = 0
+    for u in range(end, b, -1):
+        row = reflected[u]
+        mass = sum(row[:j])
+        assert mass >= n-2*d
+        if r[u] or mass <= high:
+            empty = active = 0
+        else:
+            if not (empty or active):
+                checked += 1
+            if row[j]:
+                active += 1
+                assert not row[j-1] and active <= j*(j-1)//2
+            else:
+                empty += 1
+                assert active == 0 and empty <= high
+            assert active+empty <= j*j
+    return int(n-2*d > high), checked
+
+
 def edge(n, j, m, reflected):
     """Recover mass, support and flux using just mask readings."""
     mz, mr, mt = readings(m)
@@ -96,7 +157,7 @@ def edge(n, j, m, reflected):
             while b+flux < stop and reflected[b+flux+1]:
                 flux += 1
             assert not reflected[(b+flux+1) % (len(m)-1)]
-        yield t+n-b, support, flux, least, len(candidates)
+        yield t+n-b, support, flux, least, len(candidates), index
 
 
 def check(n):
@@ -111,7 +172,8 @@ def check(n):
         assert row == ordinary[t % p]
 
     mass = [0] * (p+1)
-    worst = maximum = count = 0
+    catalan = [catalan_number(i) for i in range(n+1)]
+    worst = maximum = count = global_hits = local_hits = 0
     location = None
     for j in range(1, n):
         m = [collision(x, j) for x in inverse]
@@ -119,28 +181,37 @@ def check(n):
         assert all(r[t+n] == m[-(t+n) % p] for t in range(p))
         limit = check_gaps(inverse, j, m)
         length = n-j+1
-        for t, (prefix, support, flux, modulus, zeros) in enumerate(edge(n, j, m, r)):
+        for t, reading in enumerate(edge(n, j, m, r)):
+            prefix, support, flux, modulus, zeros, earlier = reading
             assert modulus <= zeros <= length - length//limit
             x = inverse[t]
             assert prefix - mass[t] == x[j-1]
             mass[t] = prefix
             assert prefix == sum(x[:j]) and support == bool(x[j])
             assert flux == prefix - sum(inverse[(t+1) % p][:j])
+            b = t+n-prefix
+            check_left(inverse, j, m, t, b, earlier, catalan)
+            high, local = check_right(reflected, j, r, t, b)
             if t < p:
                 count += 1
+                global_hits += high
+                local_hits += local
                 maximum = max(maximum, zeros)
                 if modulus > worst:
                     worst = modulus
                     location = j, t
     assert all(n - u == x[-1] for u, x in zip(mass, inverse, strict=True))
-    return p, count, worst, maximum, location
+    return p, count, worst, maximum, location, global_hits, local_hits
 
 
 if __name__ == "__main__":
-    total = 0
-    print("width period edge_ticks least_modulus max_candidates first_worst_edge_time")
+    total = whole = parts = 0
+    print("width period edge_ticks least_modulus max_candidates first_worst_edge_time "
+          "high_windows high_subruns")
     for width in range(1, 26):
         result = check(width)
         total += result[1]
+        whole += result[-2]
+        parts += result[-1]
         print(width, *result)
-    print("Total edge ticks", total)
+    print("Total edge ticks", total, "high windows", whole, "high subruns", parts)
