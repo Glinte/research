@@ -18,29 +18,29 @@ def partition(items, flags):
         yield items[first:last+1] if first < last else items[first:]+items[:last+1]
 
 
-def forward(block):
+def forward(block, selected):
     # The input is (R, b) on A, beginning at the preceding flag.
     first, *current = block
     lengths = [x[1] for x in block]
-    kept = [i for i, (_, b) in enumerate(current, 1) if b > 1]
-    guaranteed = [i for i in kept if i > 1 or lengths[i] % 2 == 0]
+    kept = [i for i, (_, b) in enumerate(current, 1) if b > 1 or selected[i]]
+    guaranteed = [i for i in kept if i > 1 or selected[i]]
     elapsed = list(accumulate((r+b for r, b in current), initial=0))
     times = [elapsed[v]-elapsed[u] for u, v in pairwise([0]+kept)]
     layer1 = sum(r for r, _ in current)+lengths[-1]-first[1]
     prefix = list(accumulate((r for r, _ in current), initial=0))
     layer2 = [
-        lengths[i]-lengths[-1]-prefix[-1]+prefix[i] if i != 1 or lengths[1] % 2 == 0 else lengths[i]
+        lengths[i]-lengths[-1]-prefix[-1]+prefix[i] if i != 1 or selected[1] else lengths[i]
         for i in reversed(kept)
     ]
     layer3 = [r+b-lengths[i] for i, (r, b) in enumerate(current)]
     return (len(current), guaranteed, times), layer1, layer2, layer3
 
 
-def reflected(block):
+def reflected(block, selected):
     # The input is (J, h) on the reversed A reading.
     before = block[:-1]
     guaranteed = [i for i in range(1, len(block)) if (
-        i == len(before) or block[i][1] % 2 == 0 or (i > 1 and block[i-1][1] > 1)
+        i == len(before) or selected[i] or (i > 1 and (selected[i-1] or block[i-1][1] > 1))
     )]
     prefix = list(accumulate((j for j, _ in before), initial=0))
     layer2 = [prefix[-1]-prefix[i] for i in reversed(guaranteed)]
@@ -55,9 +55,11 @@ def right(block):
     ]
 
 
-def decode(a, b, c, initial, stats):
-    (count, guaranteed, times), x, xx, xxx = forward(a)
-    key, y, yy, yyy = reflected(b)
+def decode(a, b, c, initial, stats, selection=None):
+    if selection is None:
+        selection = ([v % 2 == 0 for _, v in a], [v % 2 == 0 for _, v in b])
+    (count, guaranteed, times), x, xx, xxx = forward(a, selection[0])
+    key, y, yy, yyy = reflected(b, selection[1])
     distances, z, zz = right(c)
     assert x+y+z == 0 and key == (count, guaranteed) and distances == times
     end = initial-z
