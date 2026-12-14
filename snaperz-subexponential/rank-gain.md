@@ -315,3 +315,67 @@ through 29. The counts below sum over sites.
 | 21 | 64 | 64 | 4 |
 | 25 | 169 | 169 | 17 |
 | 29 | 590 | 575 | 53 |
+
+## A separate transfer list controls the next site's activation bits
+
+Assume small binary concatenation grammars for the pairs of
+collision masks and, separately, for the word of \(\eta_i\)
+on each B-run clock. No placement of those bits on physical ticks
+is assumed. Then **one bit per C run saying whether its a is
+positive** also has a small grammar. All costs in this implication
+are polynomial in n and the source sizes. At site one the bits
+are constant. The following argument applies for \(j\ge2\).
+
+Let \(N_i\) count C runs inside the i-th positive run of L.
+Let \(G_i\) count runs of ones in \(v_i\), equivalently in
+\(w_i\). Then
+\[
+                N_i+T_i=1+G_i,\qquad
+                N_i-N_{\bar i}=\eta_{i-1}-\eta_i .
+\]
+Indeed if there are no gains then \(N_i=[b_i>1]\).
+When v ends in a one the final B stretch adds no new C run.
+When v has a gain but ends in a zero, its last zero follows
+a one and sends a positive amount to the right, so the first
+B tick starts one further C run. This proves the first equality.
+The second follows from \(G_i=G_{\bar i}\) and the transfer
+difference formula.
+
+Both N and its reversal have small grammars. The list N counts
+the runs of ones in each gap word \(w_i\) extended by the single
+bit \([b_i>1]\). A grammar rule can store its unfinished fragments'
+first and last bits, counts and lengths. Joining two rules
+completes at most one new gap, with the cyclic seam handled
+separately. Equivalently give each distinct gap word its own
+name, as in the [contraction argument](rank-gap-odd.md#contracting-the-gains).
+This also gives \((N_i,e_i,T_i)\) jointly.
+
+The [addition theorem](additive-history.md) now gives a joint
+grammar of N, its reversal and the transfer differences.
+Integrate with the initial bit by a two-state scan to recover
+\((N_i,\eta_{i-1})\) jointly. For \(N_i>0\) output
+\[
+                       \eta_{i-1}\,0^{N_i-1}.
+\]
+For \(N_i=0\) output nothing. An incoming transfer to S on
+the previous L discharge keeps S positive through the following
+L zeros. This yields exactly one C start with a positive a,
+the first start of that L run. Without the transfer S is empty
+through those L zeros. All later C starts in that run have
+a zero since L stays positive. The root is empty at both sites,
+so the resulting list has the right origin. Use binary doubling
+for long strings of zeros since \(N_i\le p<4^n\).
+The [checker](rank-gain-check.py) compares both identities
+and the emitted list to the true runs through width 29.
+
+One can retain \((N_i,e_i,T_i)\) jointly with the bits in
+this proof. Encode \((N_i,e_i,1-T_i)\) as three digits in
+base \(4^n+2\). Subtraction of the mirrored letter is the
+same three-place sum of \(\eta_{i-1}-\eta_i\) at every index.
+Apply addition to the resulting scalar words. This also allows
+the core of \(v_i\), from first through last one, as a further
+digit using the reversed core on the mirror side. The two
+names there agree by reflection. The transfer list thus
+controls the shape of the gain intervals. The length of a
+completely isolated initial stretch need not be visible in
+those intervals.

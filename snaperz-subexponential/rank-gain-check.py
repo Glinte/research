@@ -130,11 +130,29 @@ def check_transfers(rows, j, b, c, extra, result):
     t = [v[-1] if any(v) else int(length == 1) for _, length, v in records]
     e = [len(v)+1-v.index(1) if any(v) else int(length > 1)
          for _, length, v in records]
+    counts = []
+    active = []
     for i, bit in enumerate(eta):
+        _, width, v = records[i]
+        q = v+(int(width > 1),)
+        cnt = sum(x and not y for x, y in zip(q, (0,)+q))
+        gains = sum(x and not y for x, y in zip(v, (0,)+v))
+        if cnt+t[i] != gains+1:
+            raise AssertionError('run count mismatch')
+        counts.append(cnt)
+        if cnt:
+            active.extend([eta[i-1]]+[0]*(cnt-1))
+        elif eta[i-1]:
+            raise AssertionError('unmatched transfer')
         if bit-eta[i-1] != t[i]-t[-1-i]:
             raise AssertionError((j, i, bit, t[i], t[-1-i]))
         if e[i]-e[-1-i] != eta[i-1]-bit:
             raise AssertionError('reflected lengths disagree')
+    if active != [int(rows[h-1][j] > 0) for h, _, _ in starts(b, c)]:
+        raise AssertionError('activation word mismatch')
+    for i, count in enumerate(counts):
+        if count-counts[-1-i] != eta[i-1]-eta[i]:
+            raise AssertionError('reflected run counts disagree')
     for i, expected in enumerate(seed(records)):
         if expected is not None and eta[i] != expected:
             raise AssertionError((j, i, eta[i], expected))
