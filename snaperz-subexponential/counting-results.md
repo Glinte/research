@@ -458,9 +458,11 @@ interval lengths along a path between reflection-fixed ends.
   overestimate what one real suffix supplies.
 * With d hidden cells, the [projected component](prefix-thresholds.md)
   uses the same labels at all surpluses. [Last-digit intervals](prefix-stacks.md)
-  compress this closure. At 64 visible and 94 hidden cells the
-  [descent bound](prefix-descent.md) still gives over \(10^{35}\)
-  distinct shorter names. The [physical lift](prefix-lift.md)
+  compress this closure. A [32-level descent](prefix-blocks.md)
+  proves exponential growth at any fixed positive ratio of hidden
+  to visible cells. With sublinear but growing d the
+  [alternating lifts](prefix-allowance.md) give at least
+  \((27/4)^{d+o(d)}\) labels. The [physical lift](prefix-lift.md)
   selects the actual lap and reduces to five possible slots per
   label with two hidden cells.
 

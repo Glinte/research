@@ -11,7 +11,8 @@ canonical-period-bounds canonical69-shared-wait carry-return-*
 [wall]
 title = "Walls, transfers and first arrivals"
 notes = """
-wall-stacks wall-* prefix-vertical prefix-thresholds prefix-lift prefix-stacks prefix-descent
+wall-stacks wall-* prefix-vertical prefix-thresholds prefix-lift prefix-stacks
+prefix-descent prefix-blocks prefix-allowance
 mass-kernel-* mass-shell-* mass-prefix-*
 inert-cut-clocks first-deletion-obstruction canonical-ramp-simplex
 near-canonical-mass section-prefix-recognizer dilation-sections

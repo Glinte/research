@@ -28,6 +28,9 @@ open whether the count can be exponential in h.
 This obstructs enumeration of the whole relaxed component.
 The [actual packed orbit](prefix-lift.md) can visit far fewer
 labels. This lower bound says nothing about its running time.
+The [alternating mass allocation](prefix-allowance.md) uses
+the same certificate to improve the bound when fewer cells
+are hidden.
 
 ## A block independent of the lower width
 
