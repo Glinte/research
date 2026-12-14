@@ -49,6 +49,12 @@ episode discharges **exactly once**. On A keep the same
 adjacency rule. The same polynomial bound holds with
 \(D_+\) measured after these deletions.
 
+The [singleton counter](rank-singletons.md) can omit the
+A marks entirely if a binary disjointness test on the
+list of selected drops is cheap. An [eleven-site example](rank-positive-strip.md)
+separates the marked bound from the two-mask bound under
+local constraints.
+
 At a site we can instead use the A mark whenever \(u=1\)
 on a selected episode. The sparse version is a projection
 by a finite scan of that version, using the previous run's
