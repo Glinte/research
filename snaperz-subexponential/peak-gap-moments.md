@@ -789,3 +789,67 @@ mass n through eight on 1 through n+1 sites and follows the
 [ring dynamics](peak_gap_moments.py) to activation or repetition.
 It compares marked words against launches by wait, mass and
 site count, and verifies (17) from the uniquely last words.
+
+### Ties and a pointwise upper bound
+
+At the critical weights, ties among the last sites of a large
+ring cost more than any fixed power of its mass. More precisely,
+
+    sum_(n>=r,m,h>=1) 2^(-n-m) (B_h(n,m)-C_h(n,m)/m)
+        <= C exp(-c log² r)                                    (18)
+
+for absolute positive c,C. One may replace the parenthesis by
+the number of labelled ring words with H=h and at least two
+last sites, at the price of changing the constants. Indeed a
+word with k last sites contributes (k-1)/m after averaging over
+rotations. Multiply the bound at each n by n and sum.
+
+To prove (18) put r_h=R_h(1/2,1/2)=b_h/(1+b_h), where b_h is
+as in the proof of (13). Thus r_h<=3/8, and for large h it is
+at most h^(-3/4). At the series level (17) shows that the
+difference counts lists of k>=2 pieces with factor 1-1/k.
+So all terms with h>J together cost O(J^(-1/2)), by summing
+r_h²/(1-r_h). Over all h the part with k>K costs O((3/8)^K)
+by summability of r_h².
+
+In a list of total mass at least r with k<=K at least one piece
+has mass at least r/K. Such a piece is an inverse stopping word
+through h-1. Its total weight is bounded by
+
+    Pr(N_(h-1)>=r/K)/2 <= C h exp(-c log²(r/K))
+
+by [the finite-horizon tail](mass-kernel-launch.md#subpolynomial-moments-at-finite-horizons).
+The other k-1 pieces cost at most r_h^(k-1), with k possible
+positions for the large piece. Sum over k and h<=J to get
+O(J² exp(-c log²(r/K))). Choose K=ceil(log² r) and
+J=ceil(exp(c' log² r)) with c' sufficiently small, enlarging
+the final constant for small r. This proves (18).
+
+In particular, at mass n and slack d, put m=n-d>=1 and write
+g_(n,d) for the probability of a record at that cut with that
+slack. From (15) and (18),
+
+    g_(n,d) = 2^(-n-m) # {ring words of mass n on m sites
+                              with 0<H<infinity} / m + e_(n,d),
+
+    0 <= e_(n,d),    sum_(n>=r,d>=0) e_(n,d) <= C exp(-c log² r).
+
+Bounding the count by binom(n+m-1,n) gives the joint bound
+
+    g_(n,d) <= Pr(Z_n=d)/n + e_(n,d).                          (19)
+
+Here Z is the **unrestricted** geometric walk, since its n gaps
+must sum to m. Thus in either marginal of (13) we have the
+pointwise bound l_k<=1/k+C exp(-c log² k). For width just sum
+(19) over d. For slack d>=1, sum the main term over n=d+m,
+m>=1. Even including m=0 this sum is 1/d. Indeed it is the
+coefficient of v^d in
+
+    -log(1-v/2-1/(2v)) = log 2 - log(1-v) - log(1-1/v)
+
+on the unit circle, interpreted by a radial limit in the
+original nonnegative series. More directly, sum first with
+weight s^(n+m) for 0<s<1. Set u=s/(1+sqrt(1-s²)) and factor
+1-s(v+1/v)/2=(1-uv)(1-u/v)/(1+u²). The coefficient is
+u^d/d and increases to 1/d. The errors in this marginal have
+n>d, so (18) controls their sum as well.
