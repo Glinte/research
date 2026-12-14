@@ -94,6 +94,11 @@
 - Code · [`mass_kernel_groups.py`](../../mass_kernel_groups.py)
 - Tests · [`mass_kernel_groups_test.py`](../../mass_kernel_groups_test.py)
 
+## [First covers on the whole stopped basin](../../mass-kernel-launch.md)
+
+- Code · [`mass_kernel_launch.py`](../../mass_kernel_launch.py)
+- Tests · [`mass_kernel_launch_test.py`](../../mass_kernel_launch_test.py)
+
 ## [An elapsed-time lift across arbitrarily many even wall levels](../../mass-kernel-lift.md)
 
 - Code · [`mass_kernel_lift.py`](../../mass_kernel_lift.py)

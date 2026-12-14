@@ -91,6 +91,11 @@
 - Code · [`peak_gap_modes.py`](../../peak_gap_modes.py)
 - Tests · [`peak_gap_modes_test.py`](../../peak_gap_modes_test.py)
 
+## [What full Catalan growth would force at the right boundary](../../peak-gap-moments.md)
+
+- Code · [`peak_gap_moments.py`](../../peak_gap_moments.py)
+- Tests · [`peak_gap_moments_test.py`](../../peak_gap_moments_test.py)
+
 ## [Sparse suppression bounds the full native period independently of width](../../peak-gap-native.md)
 
 - Code · [`peak_gap_native.py`](../../peak_gap_native.py)
