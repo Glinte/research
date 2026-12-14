@@ -29,6 +29,8 @@ def trace(m, contacts):
                 for k in (j-1, j):
                     if tied[k]:
                         row['U' if blocked[k] else 'V', j] = 1
+            elif j in (1, 3, 7):
+                assert not tied[j] or blocked[j]
             elif j < m-1 and (b[j] == 1) != bool(tied[j]):
                 row['R', j] = 1
         rows.append(row)
@@ -93,7 +95,7 @@ class Tests(unittest.TestCase):
                     self.assertEqual(verify.after(offers, t), state)
 
     def test_long_copy(self):
-        m = 3
+        m = 4
         for contacts in (False, True):
             rows = trace(m, contacts)
             w = Words()

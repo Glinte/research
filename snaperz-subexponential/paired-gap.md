@@ -11,7 +11,7 @@ root. Set \(A_i=[g_i=1]\), \(B_i=[g_i=0]\), with \(A_0=B_m=0\).
 Choose one of two families of additional **binary** words.
 
 * Record \(R_i=A_i\mathbin{\mathrm{XOR}}B_{i+1}\) at each
-  interior mark \(1\le i<m-1\).
+  interior mark \(1\le i<m-1\) except \(1,3,7\).
 * At a contact between marks i and \(i+1\), call the left
   mark blocked if it would otherwise have gone straight.
   For each \(1\le i<m\) record two separate bits. Bit
@@ -84,7 +84,9 @@ This forces the current and previous gaps and the free
 accelerations at the next frame, assuming correctness up to it.
 
 With the first family use \(R_0=B_1\), \(R_{m-1}=A_{m-1}\)
-for \(m>1\). Check
+for \(m>1\). At the three omitted interior marks every
+contact blocks by the [classification below](#the-cuts-where-every-contact-blocks).
+Use \(R_i=A_i-B_{i+1}\) with the two operands separate. Check
 \[
  2Y_i=(A_{i-1}+B_i-R_{i-1})-(A_i+B_{i+1}-R_i).
 \]
@@ -148,7 +150,7 @@ The [tests](test_paired_gap.py) compare the gap update with
 literal controlled swaps on every packed lap through width
 26, compare both counters with the scalar reference through
 width 14, perturb independent source offsets, and test a
-single final error after over 200 million frames on a
+single final error after over 500 million frames on a
 repeated grammar. Both counters also gave period 468 and
 451 physical pulses at width 18.
 

@@ -8,6 +8,10 @@ from carry_return_patterns import SparseClocks, repeated
 from level_history import Check
 
 
+# At these cuts every contact on a packed lap is blocking.
+KERNELS = {1, 3, 7}
+
+
 class Record(NamedTuple):
     prior: int
     now: int
@@ -52,7 +56,7 @@ def frame(state, contacts):
                 row['U', i] = 1
             if hits[i-1]+hits[i]-u:
                 row['V', i] = 1
-        elif i < m-1 and (now[i-1] == 1) != bool(hits[i]):
+        elif i < m-1 and i not in KERNELS and (now[i-1] == 1) != bool(hits[i]):
             row['R', i] = 1
     return row, (now, tuple(new), 1-phase)
 
@@ -110,11 +114,17 @@ class Verify(Check):
                 tail = [image(u, neg)] + y
             yield tail
         else:
-            prev = b[1]
+            prev = [b[1]]
             for i in range(1, m):
-                r = image(gaps[i], one) if i == m-1 else offers.get(('R', i), blank)
+                if i == m-1:
+                    r = [image(gaps[i], one)]
+                elif i in KERNELS:
+                    # Here R_i=A_i-B_{i+1}. Keep the two operands separate.
+                    r = [image(gaps[i], one), image(b[i+1], neg)]
+                else:
+                    r = [offers.get(('R', i), blank)]
                 yield [image(gaps[i-1], left_term), image(gaps[i], middle_term),
-                       b[i+1], prev, image(r, neg)]
+                       b[i+1], *prev, *(image(x, neg) for x in r)]
                 prev = r
 
     def agree(self, first, offers, ticks):
