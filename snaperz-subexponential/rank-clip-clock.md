@@ -225,6 +225,15 @@ through width six at deadline 44. A period-three example
 uses deadline \(3\cdot2^{91}+2\). The packed wrapper
 also checks random access to every row through width 15.
 
+At width 25 a call on ranks 17 through 22 has a horizon
+of 419 ticks. Cut 16 stays free from output 493, and all
+lower cuts have met by output 508. Starting there, the
+test checks the isolated ordinary row against the entire
+419-tick interval. On its 369 interior ticks it also checks
+the inverse row against the global lap at ordinary time
+\(3-508-t\bmod p\), including the nonzero shift for the
+three ranks farther right.
+
 | Packed width | Period | Calls | Repeated-row shortcuts | Literal strip steps | Copied strip steps |
 |---:|---:|---:|---:|---:|---:|
 | 19 | 936 | 194 | 25 | 474 | 0 |
