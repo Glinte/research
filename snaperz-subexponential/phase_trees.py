@@ -48,39 +48,40 @@ class Tree:
         return out
 
 
+def combine(oracle, limit, bound, i, j, left=None, right=None):
+    if left is None:
+        options = ((a, (a,)) for a in range(oracle.n+1))
+    else:
+        options = (((p, q), a+b) for p, a in enumerate(left.labels)
+                   for q, b in enumerate(right.labels))
+    visible = []
+    for symbol, row in options:
+        t = oracle.minimum(i, row)
+        if t < limit:
+            visible.append((t, symbol, row))
+    basis = []
+    rule = {}
+    for t, symbol, row in sorted(visible):
+        for k, (s, other) in enumerate(basis):
+            if oracle.distance(i, row, t, other, s) >= limit-t:
+                break
+        else:
+            k = len(basis)
+            if k >= bound:
+                return None
+            basis.append((t, row))
+            s = t
+        rule[symbol] = k, t-s
+    return Tree(i, j, tuple(a for _, a in basis), rule, left, right)
+
+
 def predict(oracle, limit, bound):
     """Build a minimum-width visible tree, or None if the bound fails."""
     n = oracle.n
     tables = {}
 
-    def combine(i, j, left=None, right=None):
-        if left is None:
-            options = ((a, (a,)) for a in range(n+1))
-        else:
-            options = (((p, q), a+b) for p, a in enumerate(left.labels)
-                       for q, b in enumerate(right.labels))
-        visible = []
-        for symbol, row in options:
-            t = oracle.minimum(i, row)
-            if t < limit:
-                visible.append((t, symbol, row))
-        basis = []
-        rule = {}
-        for t, symbol, row in sorted(visible):
-            for k, (s, other) in enumerate(basis):
-                if oracle.distance(i, row, t, other, s) >= limit-t:
-                    break
-            else:
-                k = len(basis)
-                if k >= bound:
-                    return None
-                basis.append((t, row))
-                s = t
-            rule[symbol] = k, t-s
-        return Tree(i, j, tuple(a for _, a in basis), rule, left, right)
-
     for i in range(n):
-        tables[i, i+1] = combine(i, i+1)
+        tables[i, i+1] = combine(oracle, limit, bound, i, i+1)
         if tables[i, i+1] is None:
             return None
     for length in range(2, n+1):
@@ -91,7 +92,7 @@ def predict(oracle, limit, bound):
                       for k in range(i+1, j) if (i, k) in tables and (k, j) in tables]
             if splits:
                 _, k = min(splits)
-                node = combine(i, j, tables[i, k], tables[k, j])
+                node = combine(oracle, limit, bound, i, j, tables[i, k], tables[k, j])
                 if node is not None:
                     tables[i, j] = node
     return tables.get((0, n))
@@ -118,10 +119,21 @@ def retain(prices, x):
     prices[:] = sorted(saved)
 
 
-def gates(n, i, x, step):
+def gates(n, i, x, step, right_first=False):
     """Read x, returning possible incoming and outgoing gate messages and output."""
     if not step:
         yield 0, 0, x
+        return
+    if right_first:
+        # Act on the right, then receive the left gate's transfer.
+        if x == 1:
+            outputs = ((-1-b, 1+b) for b in range(n+1))
+        else:
+            outputs = [(int(x > 0), max(0, x-1))]
+        for right, a in outputs:
+            yield -1-a, right, 0
+            yield 0, right, a
+            yield 1, right, a+1
         return
     if i:
         # The previous gate has pulled this whole site.
@@ -140,7 +152,7 @@ def gates(n, i, x, step):
 class Oracle:
     """Minima and first mismatches of H and its update, with fixed subwords."""
 
-    def __init__(self, tree):
+    def __init__(self, tree, right_first=frozenset()):
         self.tree = tree
         self.n = n = tree.j
         self.root = (n,) + (0,)*(n-1)
@@ -166,7 +178,7 @@ class Oracle:
                 rows = ((a,)*len(steps) for a in range(n+1)) if fixed == (None,) else fixed
                 for xs in rows:
                     flags = tuple(step and a == self.root[i] for a, step in zip(xs, steps))
-                    inputs = [gates(n, i, a, step) for a, step in zip(xs, steps)]
+                    inputs = [gates(n, i, a, step, i in right_first) for a, step in zip(xs, steps)]
                     for records in product(*inputs):
                         left, right, ys = zip(*records)
                         labels, costs = zip(*(node.rule.get(y, (-1, 0)) for y in ys))
