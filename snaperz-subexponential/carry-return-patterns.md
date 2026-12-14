@@ -1,0 +1,167 @@
+# Counting a packed lap with separate binary pattern indicators
+
+A window of the [Fredkin sweep](facilitated-sweep.md) has a few
+unprocessed input bits, two bits which earlier gates may have touched,
+and an output prefix determined by the window alone. These three views
+let us use a separate clock for **each individual pattern**, including
+when the window length grows with the row width. Neither the sequence
+of whole patterns nor the individual input bit histories enter the cost.
+
+Take a packed lap of width n starting at the root, with p ticks and
+tape length L=2n. Number bits starting at zero. Choose 3≤b≤L. For each
+0≤j≤L−b write B_j(t) for the b bits beginning at j immediately before
+gate j at tick t. For each pattern u occurring there, define
+
+    C(j,u)[t] = [B_j(t) = u],       0≤t<p.
+
+Let S count the pairs (j,u) which occur. Let Z be the maximum, over
+these binary words and k≥1, of the number of distinct length-k factors
+divided by k. Use ordinary factors without wrapping around the end.
+
+**Theorem.** [Patterns().packed(n,b)](carry_return_patterns.py) computes
+p, epsilon and the physical pulse count deterministically in
+poly(n,S,Z) bit work. It also constructs a separate concatenation
+grammar for every indicator. For n=1 use the direct answer.
+
+In particular S≤(L−b+1)2^b. For any computable choice b=o(n) with
+subexponential selection cost it suffices to show Z=exp(o(n)). One
+can also try all lengths in parallel with polynomial overhead and use
+the first answer. A bound on the minimum of S+Z over b would suffice.
+The theorem gives no such growth bound.
+
+## Checking the first error
+
+Write G for the single controlled swap of the second and third bits at
+a leading one. Write F for a complete left-to-right Fredkin sweep on a
+b-bit word. Thus F applies the b−2 gates wholly inside the word. Take
+a candidate interval with one separately proposed binary word C(j,u)
+per known key. Unlisted patterns have implicit zero words. The first
+frame must agree with the known correct next frame, which costs one
+literal sweep. Check the following two families of equations.
+
+* **Across neighboring gates.** For j<L−b and every (b−1)-bit word v,
+  compare the sum of C(j,u) over u with G(u)[1:b]=v to the sum of
+  C(j+1,w) over w with w[0:b−1]=v. Each side has at most two terms
+  since G permutes the b-bit patterns. The gate can touch only bits
+  inside the first window. The windows therefore agree on the overlap
+  after applying G.
+* **Across ticks.** For each position i from 0 to L−b+2 take the
+  interval of b−2 bits beginning there. Its input at the next tick is
+  a projection of B_a at that tick, with a=max(0,i−2). Its output at
+  the current tick is a projection of F(B_c), with c=min(i,L−b).
+  In each case project to that same absolute interval. For every
+  (b−2)-bit word v compare the two sums of indicators projecting to v.
+  There are at most four terms per side since F is a permutation. Only
+  compare pairs of ticks contained in the candidate.
+
+For the input claim, the first window at 0 sees the entire initial
+block. At any positive a, bits from offset two onward have never been
+touched. For the output claim, after the internal sweep of window c
+every bit except possibly the last has finalized. The next control is
+at c+b−2 and can change only bits from c+b−1 on. In the last window
+all bits have finalized.
+
+Suppose a tick is correct. The vertical equations imply that every
+window at the next tick has exactly one present pattern, since its
+suffix projection appears in the equations and the correct preceding
+output contributes exactly one unit. They force every suffix of length
+b−2 and all input bits in the first window, including positions 0 and
+1 by the extra intervals i=0,1. Now go from left to right. The
+horizontal tests fix the first b−1 bits of each succeeding window,
+which together with the suffix fix its entire pattern. The correct
+Fredkin windows satisfy the tests, proving uniqueness. This induction
+also covers b=L, when there is just one window.
+
+Use [the deterministic sum test](carry-return-linear.md) to find the
+first failed equation, charging vertical failure to the later tick.
+There are at most eight signed streams per equation and only O(S)
+nontrivial equations. The first failure coincides with the first
+incorrect predicted frame. To read the successor tape after a verified
+interval, take the leading bit at every window except the last, then
+the complete F image of the last window.
+
+## Discovery and termination
+
+Use one [online phrase predictor](local-history.md) per observed key.
+Take a common proposed length up to the shortest offered copy and the
+next horizon. Accept the good prefix and do the next tick literally
+when an offer fails or a predictor requests a literal. A newly seen
+pattern must first occur at a literal, since its implicit history so
+far predicts zeros. Initialize its earlier all-zero word by doubling,
+with the last zero as a single anchor if the word was nonempty. Every
+factor of that earlier prefix has an occurrence ending at the anchor.
+The predictor proof for subsequent phrases thus applies unchanged,
+allowing one extra initial phrase. In particular every failed copy or
+request for a literal can still be charged to some individual predictor.
+
+Use horizons 2h for h=1,2,4,8,... . At a horizon take the indicators
+for the initially present patterns, one per j. For each one find all
+shifts 1≤s≤h matching its entire length-h prefix. These starts form an
+arithmetic progression returned by the [short-window search](local_history_words.py).
+Intersect the progressions. A common shift already forces equality of
+all windows at that tick to their initial values, hence forces equality
+of all input bits to the packed tape. Conversely p is a common shift
+whenever p≤h. Stop at the first nonempty intersection and take its
+minimum, which is exactly p. Thus the last horizon is less than 4p
+and there are O(n) extra copy truncations, since p≤4^n.
+
+The substring ratio at any such horizon is at most Z+1. For k≤p at
+most k−1 new factors can cross a lap seam, and for k>p there are at
+most p phases. The predictor bound therefore gives polynomially many
+rounds in n,S,Z. All word lengths and shifts have O(n) bits. A search
+progression can be normalized to step one for a singleton, or its
+step can be kept as an lcm of O(S) integers of O(n) bits. Either choice
+gives polynomial bit work. Read epsilon by the usual midpoint rule.
+When p is even the penultimate input bit at time p/2 is the terminal
+occupancy, and for odd p take epsilon=0.
+
+## Measuring a binary history from its occurrences
+
+For growth questions Z can equivalently be replaced, up to polynomial
+cost in n and Z, by the maximum substring ratio of the successive
+distance words for the occurrences of each individual pattern. Indeed a
+binary grammar gives a gap grammar with at most one extra distance at a
+concatenation seam. Compute it from the two bordering zero runs when
+both children have a one. Conversely encode each distance d by d−1
+zeros and one, adding the initial zeros, first one and trailing zeros
+separately. Doubling costs O(n) per distinct distance. The equivalence
+follows from the [substring ratio and grammar bounds](local-history.md).
+
+There is also a direct exact measurement of the binary ratio. Given a
+binary word of length m by the increasing positions of its r ones,
+[sparse_peak](carry_return_sparse.h) takes O(1+r log(r+1)) operations
+on O(log(m+2))-bit integers and O(1+r) space. This can measure all the
+indicator ratios of a column in O(p log(p+1)) total work regardless of
+the number of distinct patterns there.
+
+Build the compact trie of suffixes starting at ones. A nonzero factor
+is a run of x initial zeros, then a prefix of one of these suffixes.
+For an edge from a parent of depth a−1 to a node of depth d let z be
+the largest preceding zero run at any suffix below this edge, counting
+also a suffix terminating at the node itself. For every prefix depth
+h in [a,d] the possible x are exactly [0,z]. The edge thus contributes
+to the distinct factor counts by length the convolution
+
+    1_[a,d] * 1_[0,z].
+
+No factor is counted twice since its first one recovers x and its
+remaining bits determine the trie location. Add the all-zero factors
+separately up to the longest zero run. The second difference of the
+convolution consists of four signed points, +1 at a and d+z+2, −1 at
+d+1 and a+z+1. Sort and accumulate these points for all edges. Between
+changes the count is affine in k and its ratio to k is monotone, so
+checking both endpoints suffices.
+
+For the trie, sort suffixes of the successive distance list with larger
+distances ordered first and append a unique smallest sentinel at the
+last one. This order matches the binary suffix order since a longer
+gap keeps a zero at the next differing bit. The last suffix has only
+zeros after its one and is smallest, regardless of the trailing run.
+If two suffixes have t common distances, the binary common-prefix
+length is the sum of these t distances plus the lesser next distance,
+using distance to the end of the word if a suffix has no next one.
+Use the [suffix array](local_history_measure.h) on compressed gap
+ranks and the usual linear adjacent common-prefix scan. A stack of
+open trie nodes closes edges at these depths and propagates maxima
+of preceding zero runs to their parents. This accounts for O(r)
+edges including the case of one suffix ending inside another.
