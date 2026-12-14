@@ -273,3 +273,143 @@ with explicit times, perturb the letters and threshold boundaries,
 and verify a compressed history exceeding 2^22 laps. The
 [scanner tests](test_local_history_measure.py) independently
 compare word counts and substring maxima through width 15.
+
+## Keeping each histogram with its own particle
+
+The [separate histogram counter](carry_return_histograms.py)
+moves the list of surviving run counts onto the Y clock. This gives
+a polynomial comparison of the criteria. For any sample set,
+
+    S_hist <= (n+1) S_active,      Z_hist <= poly(n,Z_active).
+
+Together with the [rank decomposition comparison](carry-return-stars.md#comparison-with-rank-decompositions)
+this also gives a bound in terms of n, J and the number of active
+profiles. Neither inequality requires synchronizing the clocks of
+two different particles.
+
+    from carry_return_histograms import Histograms
+    print(Histograms().packed(15, samples=range(0, 15, 2)))
+
+Change the tag magnitude to min(r,3). A single J now uses tag −1
+regardless of the left group. Retain the sign convention for longer
+runs. In a group without F put a shifted mark on the right only when
+s is at least two, using an ordinary hold for a singleton. The cap
+three suffices since the shift is at least −1. Start the shifted
+comparisons at q=2. This removes any need for Y to distinguish the
+two types of group when its J run has length one.
+
+For an X group with F, use the original star vertex summary with an
+ordinary hold for **each** Y J step. Do not include any additional
+counts. Supply a separate word at each Y vertex for child chunks at
+that vertex. A letter is the histogram (N_1,N_2,...) of **unmarked**
+runs, truncated after its last positive count. An empty histogram
+is allowed. Thus a singleton contributes one to N_1, and a
+shifted mark contributes nothing. Emit the previous histogram on
+starting each new child chunk, keeping the last one pending.
+
+Compare the following projections.
+
+* Y's child chunk summary counts each unmarked run once, counting
+  also those reaching two separately. Compare the two counts with
+  N_1 and N_2. For q at least two compare the threshold chunks
+  with the ordered nonempty pairs (N_q,N_{q+1}) of the histogram
+  word as above. The only runs reaching these levels in this word
+  belong to groups with F.
+* Compare X and Y vertex summaries ignoring the multiplicity of
+  ordinary holds but retaining their presence, and dropping the
+  second count. Keep the entrance, first and last steps and all
+  other counts. Compare the X ordinary hold multiplicity separately
+  with the sum of the histogram. A group without F can have at most
+  one ordinary hold. Thus no positive-tag run can enter such a
+  group, and a shifted mark cannot enter an F group. As before the
+  per-vertex summaries certify the ordered walk, now with the
+  prescribed total number of ordinary holds at each vertex.
+
+For prefixes with k child chunk starts on completed movements,
+consume max(k−1,0) histograms. When k is positive recover the last
+histogram using the chunk's first two counts and then the last
+positive threshold chunks successively. A virtual Y J run either
+opens a new histogram or adds one through every threshold it
+reaches in the current one, unless marked. A virtual positive-tag
+run is first at threshold q exactly when the prior count in that
+chunk was zero. This also supplies all data for literal discovery.
+The preceding argument proves a deterministic poly(n,S_hist,Z_hist)
+counting algorithm.
+
+### A transformation of one active word
+
+Fix a rank and profile node. Split its active word into blocks
+J^r M, where M is U or D, omitting an unfinished J suffix. All
+letters in a block are consecutive in this word since J stays at
+the node. Each block gives one primary movement letter.
+
+* For r=0 the right summary either stays exactly the same or, at
+  the start, is empty. In particular with no F the Y walk then has
+  length at most one. For positive r combine the old right
+  summaries in order. These are one-tick walks, possibly with an
+  initial empty piece. Change a run of at least two Y holds to
+  the single mark given by the difference of the lengths. The
+  remaining movement fields are taken from the first and last
+  letters of the block.
+* For r at least two, at ranks above one the tag is positive
+  precisely when the second J lacks the **old** start bit. The
+  first two J steps are consecutive at this node. During the second
+  the left particle stays, so an old active mark means a J of the
+  left particle, while its absence means F. No such decision is
+  needed for r=1.
+* The new start bit is the old one on the first letter of the
+  block. A left movement certainly sets the old mark. If the old
+  mark were set by a left J alone since the previous departure
+  here, the two visits would be in a single left group without F.
+  The previous departure at this vertex was a movement. In the
+  simple star walk a U departs the center, which cannot depart
+  again, and a D ends the walk. Neither could be followed by the
+  present visit. The first-visit conventions agree.
+
+It follows that the run lengths, marks and chunk divisions are
+obtainable independently at every node. In particular all
+histograms are sums within individual child chunks of this same
+word. For each q the further start bits merely mark the first
+positive-tag run reaching q in each chunk.
+
+For the grammar bound, use a concatenation grammar of size
+poly(n,Z_active) for the active word. Keep the two boundary blocks
+at every rule explicitly, at most n letters each. At a join at
+most one block is merged. This builds a polynomial-size grammar
+of complete blocks, including the exact run lengths for this
+intermediate calculation. Adjacent-block projections supply the
+arrival directions. For a fixed q the first-bit calculation scans
+the block word with one bit of memory, reset at a child chunk
+start. Carry the two possible entry states separately for each
+rule. Do this for each q individually. Histograms use the same
+boundary-chunk summation as the star summaries. All resulting
+grammars have polynomial size. A length-k substring of a grammar
+word can be charged to a production and its offset across a seam,
+giving at most k choices per rule. This proves the claimed bound
+on Z_hist. Every resulting word belongs to a node with active
+departures and there are at most n+1 words there.
+
+The [tests](test_carry_return_histograms.py) implement this
+single-word transformation independently of the discovery code
+and compare the resulting letters through width 13. They also
+check corrupt histograms, threshold starts, the singleton rule
+and a compressed history exceeding 2^22 laps.
+
+### Separate histogram measurements
+
+    /tmp/snaperz-measure --histograms 69 8
+
+| n | Step | S | Primary Z | Threshold Z | Histogram Z |
+|---:|---:|---:|---:|---:|---:|
+| 31 | 8 | 5301 | 3439/4 | 2799/10 | 3187/14 |
+| 35 | 8 | 13939 | 2820/5 | 4573/12 | 249/2 |
+| 50 | 8 | 82542 | 3808/7 | 7568/13 | 451/2 |
+| 69 | 8 | 234768 | 4096/4 | 9824/14 | 506/2 |
+| 31 | 1 | 42205 | 838/2 | 1136/6 | 601/7 |
+| 35 | 1 | 87275 | 888/2 | 2336/10 | 349/4 |
+| 50 | 1 | 239625 | 3531/6 | 7594/13 | 451/2 |
+| 69 | 1 | 629235 | 4200/4 | 9833/14 | 505/2 |
+
+The separate histories can cost more than keeping additional
+counts together, as at width 69. Their advantage is the proved
+reduction from the active criterion.
