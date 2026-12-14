@@ -140,3 +140,112 @@ Combine the two time halves, each itself a free rank split
 into smaller-time components. With \(O(n)\) span sizes this
 proves \(J_{\rm rank}\le\operatorname{poly}(n)(1+M_1)\) by
 the same converse.
+
+## Counting activated neighborhoods at arbitrary excess
+
+Number positions from zero here. For a Catalan input of width n
+let m be its last occupied position and \(\delta=n-1-m\). Let
+\(A_h(t,z)\) be the [finite cover series](mass-kernel-launch.md#a-polynomial-reciprocal-at-every-horizon)
+counting rows where every gap makes contact by time h, with
+weight \(t^n z^\delta\) and time zero included. For a fully
+shortened passage, (1) puts the shifted input in this family
+at horizon \(T+f(u)-1\), even if its occupied prefix has more
+particles than sites. The shifted input and lower bit recover
+the initial mark by one inverse sweep and mark recognition.
+
+There is a positive polynomial matrix \(N_h(z)\), indexed from
+zero through h, with
+
+\[
+   [t^n]A_h(t,z)=(N_h(z)^{n-1+h})_{h,0},\qquad
+   \frac{t}{A_h(t,z)}=\det(I-tN_h(z)).                         \tag{3}
+\]
+
+Write \(U_h(t,z)\) for all finite nonnegative words fully
+activated under closed inverse sweeps at times zero through h,
+weighted by t per particle and z per unit of mass above site
+count. Include the empty word. Then
+
+\[
+                U_h(t,z)=(1-tz)\,A_h(t,z)/t.                   \tag{4}
+\]
+
+Thus (3) also gives the count at each prescribed excess.
+
+### Proof
+
+All contacts by h are equivalent to activation of the first m
+sites by h, by the gap argument above. Use the actual initial
+piles there, with the remaining positive pile at m discarded.
+Their first hits have no dependence on that pile, in either
+direction of time. Conversely every such activated prefix and
+positive final pile specify one Catalan row after padding with
+zeros. Every prefix mass inequality holds by the first-deficit
+argument. At each mass and width, the numbers of fully covered
+prefixes in the two directions agree by the bijection of
+sweeping h times on the prefix. This proves (4), with factor
+\(t/(1-tz)\) for the discarded pile. It also lets us prove
+(3) with **inverse** first contact times.
+
+Let g be the list of gaps. Its length is \(n-1\), its sum is m,
+and \(\delta=|g|-\sum g\). Write \(c_0,\ldots,c_{n-2}\)
+for the inverse first contact times on this list, indexed
+from zero. Split after every strict right-to-left record of
+\(c_i-i\), as in the [site transfer](terminal-opposite.md#physical-blocks).
+The times of every piece are unchanged by isolation.
+
+Indeed when splitting after gap i, the left sublist retains
+its contact times by the first-hit argument. The head of the
+right part stays fixed through \(c_i\). A change at that head
+on the next tick can affect the jth gap to its right no
+earlier than \(c_i+j\). The [inverse rank gates](facilitated-sweep.md#particle-gates-and-reordering)
+run from the right, so a disturbance travels to the right by
+at most one particle per tick. The strict record gives each
+such gap an earlier contact. Every resulting sublist is itself
+Catalan in gap coordinates. Otherwise its first violated
+prefix bound would give a permanent unoccupied site before
+its last particle. Conversely this propagation argument
+permits concatenating any such sublists under the allowance
+rule below.
+
+More precisely, define a jump from v to \(v+r\) for each valid
+gap list g of length \(r+1\) whose local times satisfy
+
+\[
+           c_i\le v+i\quad(0\le i\le r),\qquad c_r=v+r.
+\]
+
+Give it weight \(z^{r+1-\sum g}\). These are the weakly upper
+triangular entries of \(N_h(z)\), allowing only states at most h.
+Add a single unit edge from v to \(v-1\) when v is positive.
+For example
+
+    N_4(1) = [ 2 1 1 2 4 ]
+             [ 1 0 0 1 1 ]
+             [ 0 1 0 0 0 ]
+             [ 0 0 1 0 0 ]
+             [ 0 0 0 1 0 ]
+
+The source of the next jump can be any value at most the
+current destination. This makes the ends exactly the strict
+records, and all contact times are preserved. From h descend to
+the first source and take the jump for each piece in turn, using
+unit descents as needed and ending at zero. This uses exactly
+\(n-1+h\) steps. Concatenating the labels inverts the path,
+proving the first identity in (3). The unit subdiagonal gives
+the second by the lower-left cofactor of \(I-tN_h\).
+
+At z zero the matrix is exactly the
+[balanced transfer](terminal-opposite.md#one-matrix-for-rows-and-rings).
+Indeed its leading determinants are the same by (4). For an
+upper Hessenberg matrix with unit subdiagonal these determine
+each new column. Writing \(D_j\) for the determinant through
+index j and \(D_{-1}=1\), expansion gives
+
+\[
+ D_j=D_{j-1}-\sum_{i=0}^j N_{ij}\,t^{j-i+1}D_{i-1}.
+\]
+
+The factors multiplying the new entries have distinct lowest
+degrees. To compute the whole polynomial matrix one may
+enumerate through width \(h+2\), once per gap list.

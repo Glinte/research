@@ -1,9 +1,14 @@
+from collections import Counter
 from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
 from snaperz import states, sweep
 from terminal_barrier import observed
-from terminal_rank_transfer import contacts, gaps, occupancy, positions, rank_slice, shifted
+from terminal_opposite import transfer as balanced
+from terminal_rank_transfer import (
+    contacts, counts, determinant, gaps, jumps, occupancy, path, positions,
+    rank_slice, shifted, transfer,
+)
 from test_terminal_atoms import vertices
 
 
@@ -40,3 +45,41 @@ class ContactTest(TestCase):
                     both += a > 0 and b > 0
                     p = p.then(observed(p.end))
         self.assertGreater(both, 0)
+
+    def test_matrix(self):
+        for h in range(7):
+            labels = set(jumps(h))
+            self.assertEqual(transfer(h, 0), balanced(h))
+            expected = []
+            for n in range(1, 9):
+                by_direction = [Counter(), Counter()]
+                for x in states(n):
+                    g = gaps(x)
+                    for inverse, tally in enumerate(by_direction):
+                        if max(direct(x, h, inverse), default=0) <= h:
+                            tally[len(g)-sum(g)] += 1
+                    edges = path(x, h)
+                    if edges is None:
+                        self.assertGreater(max(direct(x, h, True)), h)
+                        continue
+                    self.assertEqual(len(edges), h+n-1)
+                    u, recovered = h, ()
+                    for edge in edges:
+                        if edge is None:
+                            u -= 1
+                        else:
+                            v = u+len(edge)-1
+                            self.assertIn((u, v, edge), labels)
+                            u = v
+                            recovered += edge
+                        self.assertIn(u, range(h+1))
+                    self.assertEqual((u, recovered), (0, g))
+                self.assertEqual(*by_direction)
+                expected.append(by_direction[0])
+            for z in range(3):
+                self.assertEqual(counts(transfer(h, z), 8),
+                                 [sum(k*z**d for d, k in c.items()) for c in expected])
+
+    def test_lower_bounds(self):
+        for z, a in ((1, 288), (2, 359)):
+            self.assertLess(determinant(transfer(8, z), a, 100), 0)
