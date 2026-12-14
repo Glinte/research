@@ -1,6 +1,9 @@
 import unittest
 
-from carry_return_resets import graph, saturated, transfer, viable
+from carry_return_resets import (
+    ambiguous, graph, predecessors, saturated, transfer, viable,
+)
+from height_rows import branch
 
 
 def lift(a, start):
@@ -37,6 +40,21 @@ class TestResets(unittest.TestCase):
         for gap in range(2, 29, 2):
             expected = {(1, 0, 3, 2, 1, 0, 1)} if gap == 6 else set()
             self.assertEqual(viable(gap), expected)
+
+    def test_reverse_rows(self):
+        columns = list(branch(80))
+        for marker in (2, 6, 16):
+            for phase in range(16):
+                x = [w[phase % len(w)] for w in columns[marker:marker+22]]
+                y = [w[(phase+1) % len(w)] for w in columns[marker:marker+22]]
+                self.assertIn(tuple(x[:-1]), predecessors(y, phase % 2))
+
+    def test_ambiguity_certificate(self):
+        words = list(ambiguous())
+        self.assertEqual(len(words), 12)
+        for z, a, b in words:
+            self.assertEqual(z[:6], (0, 0, 1, 0, 1, 1))
+            self.assertEqual((a, b), ({0}, {0}))
 
 
 if __name__ == "__main__":

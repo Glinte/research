@@ -447,3 +447,132 @@ the one displayed above. This proves (8). Run
 [checks](carry_return_resets_test.py) of the list of saturations,
 the two transfers and the component test. Larger return distances
 remain open.
+
+## 9. A marker resolves the inverse with probability at least one half
+
+The common failure in Section 6 can be **eliminated entirely** as
+a source of entropy. The following finite test also works on an
+individual finite branch at a uniform phase.
+
+**Lemma.** Compare two histories with a marker at level i. Assume
+they agree in Y on the 22 sites from i through i+21, and have
+different values of X_i. In both histories,
+
+    X_i(−4)=0.                                               (9)
+
+Here time zero is the old row X and time one the common observation
+of Y. The histories must extend back through time −13. No condition
+on the sites beyond i+21 is needed.
+
+### From one ambiguous marker to eleven pairs
+
+At a marker the bit can change only from an even phase to an
+odd phase, by Section 4. In comparing histories the parity is
+fixed by Y_(i+1). Thus X has even values at odd levels and Y has
+odd values there. In fact throughout the 22 sites the two X
+restrictions have the form
+
+    P(z) = (z_0,2z_0,z_1,2z_1,...,z_10,2z_10)
+
+and P of its bitwise complement.
+
+For the induction, at an even level j suppose Y_j is a bit and
+the two X_j are the two bits. Then Y_(j+1)=1, and u_(j+1) is
+either zero or two. Since y_(j+1)=Y_j, equation (5) forces
+X_(j+1)=2X_j. In particular u_(j+1) takes both zero and two.
+If j+2 is included, y_(j+2)=2−Y_(j+2) cannot be zero since
+(5) must produce two. Hence Y_(j+2) is binary, and (5) again
+forces X_(j+2) to take the two distinct bits. This proves the
+claimed form.
+
+### A finite backward calculation
+
+Given any known row v of length d starting at the marker, try
+each of the three classes 0,1,≥2 for the rightmost carry in (5).
+Compute the preceding row on its first d−1 sites, discarding the
+last site. Reject negative heights, incorrect parity at odd
+levels and a first entry above one. Every actual predecessor
+is retained, since (5) uses only the class of the entering carry.
+
+Start at P(z), take thirteen such backward steps, and record the
+set of possible first entries at step four among surviving paths.
+The [calculation](carry_return_resets.py) tries this also on P of
+the complement. Of the 1024 words z beginning with zero just
+twelve have both sets nonempty. They are
+
+    00101100000   00101100001   00101100100   00101100101
+    00101100110   00101100111   00101111000   00101111001
+    00101111010   00101111011   00101111110   00101111111
+
+For every one, both recorded sets are {0}, proving (9). The
+[tests](carry_return_resets_test.py) check the certificate and
+inclusion of actual predecessors.
+
+### Consequences
+
+Suppose a cut is followed, including the cut itself, by r markers
+with their 22-site windows available. Observe Y from the cut to
+the end of the last window. Condition also on the marked positions.
+If two compatible old rows disagree at the cut, they must disagree
+at **every** intervening site. Agreement at one site would give
+the same carry there and, by (5), the same row back to the cut.
+By (9) all r marker bits four phases earlier must therefore be
+zero. These bits are independent and fair, so the probability of
+ambiguity is at most 2^(−r). In particular the entire new row
+determines the old row almost surely given D.
+
+On E the same conclusion at the marker needs only the new
+**past**. To see it, on E write F_j for the information in D
+and Y through marker M_j. The event E itself is measurable there.
+By (7), given F_j for j≥0, the old bits at markers zero and M_j
+determine each other by XOR with known Y entries. Therefore
+
+    H(X_0 | F_j, E) = H(X_(M_j) | F_j, E) = H(X_0 | F_0, E),
+
+where the entropies here are under the law conditioned on the
+event E if it has positive probability. The last equality is
+stationarity under recentering. As j increases the left side tends
+to zero by the inverse determination just proved. Thus E contributes
+no entropy to (4).
+
+In (6) one may consequently replace Pr(N_r) by Pr(N_r and not E).
+The latter tends to zero. Exponential growth would require positive
+conditional loss L_i at some finite distance from a marker. What
+remains is a question about the hidden heights between marked
+levels, even though the inverse from the full spatial row is
+almost surely unique.
+
+### At least half the entropy must be regenerated
+
+There is a quantitative version requiring no conditioning on E.
+Write α=H(X_0 | F_0) for (4). The
+[doubling gap bound](clock-lift-doublings.md) gives M_1≥34
+almost surely. Its finitely many initial exceptions disappear
+when centering at a uniform marker. Thus F_1 includes the whole
+22-site test at level zero.
+
+Put U=[X_(−1)=0] and S={X_0(−4)=0}. The bit U and X_0 determine
+each other given F_1, since Y_0 is present. At every observation
+of F_1 with nontrivial posterior for U, both old marker values
+are possible and (9) forces S. Hence
+
+    H(X_0 | F_1) = H(U | F_1)
+                 = Pr(S) H(U | F_1, S occurs)
+                 ≤ Pr(S) H(U | Y_i for i<0, D, S occurs)
+                 = α/2.                                      (10)
+
+The second equality holds because outside the ambiguous
+observations the bit is already determined. The last uses
+independence of S from D and all lower trajectories.
+
+By (5) the whole X past through a specified marker has the same
+residual entropy as its last entry when the corresponding Y past
+is known. At M_1 this is α by stationarity. Subtract (10) to get
+
+    H(X_1,...,X_(M_1) | X_i for i≤0, F_1) ≥ α/2 ≥ 1/(4g).     (11)
+
+The random endpoint is specified by D. Consequently the sum of
+the local losses in (6) over one marker interval, computed given
+the gaps and then averaged, is at least 1/(4g). This follows by
+the chain rule in (11), dropping all Y observations except the
+current one at each site.
