@@ -165,3 +165,45 @@ ranks and the usual linear adjacent common-prefix scan. A stack of
 open trie nodes closes edges at these depths and propagates maxima
 of preceding zero runs to their parents. This accounts for O(r)
 edges including the case of one suffix ending inside another.
+
+## Literal measurements
+
+The [scanner](carry_return_pattern_measure.cpp) simulates the forward
+lap and stores one bit per time and tape position. At one position at
+a time it collects the occurrence lists of the B patterns, then uses
+sparse or [ordinary](local_history_measure.h) suffix arrays. An
+indicator with r ones has ratio at most r+1 since every nonzero
+length-k substring has a one at one of k offsets. Thus a list may be
+skipped when it cannot beat an existing maximum. This skip still
+counts its pattern towards S.
+
+Each cell below gives S and the exact maximizing ratio d/k. The
+winning pattern at b=6 is `000011` at j=28 in all four cases, and at
+b=9 it is `000001111` at j=27 in all four. Increasing b to 18 does
+lower the peak, at a large cost in the number of patterns. In these
+four cases S then exceeds the period. There is no indication here that
+letting the length grow solves the problem.
+
+| b | n=31 | n=35 | n=50 | n=69 |
+|---|---|---|---|---|
+| 3 | 443, 31520/33 | 510, 61921/35 | 745, 148072/41 | 1049, 288368/43 |
+| 6 | 2443, 70141/29 | 2965, 97987/29 | 4194, 178367/44 | 6187, 316979/46 |
+| 9 | 12721, 59223/41 | 16781, 86001/40 | 17558, 172982/53 | 26978, 299724/54 |
+| 12 | 64784, 51689/92 | 96748, 67841/86 | 66811, 170439/86 | 107983, 303305/92 |
+| 15 | 234020, 93133/300 | 439848, 130407/303 | 236298, 258027/256 | 418611, 491115/294 |
+| 18 | 465788, 83762/463 | 1071304, 125822/463 | 738139, 249518/444 | 1489082, 436455/452 |
+
+Reproduce the table with
+
+    g++ -std=c++17 -O3 carry_return_pattern_measure.cpp -o /tmp/patterns
+    for n in 31 35 50 69; do
+      for b in 3 6 9 12 15 18; do /tmp/patterns "$n" "$b"; done
+    done
+
+Output fields are n, b, p, S, d, k, j, pattern in tape order, and
+number of ones of the winning indicator. Optional trailing arguments
+are a period cap (default 2000000) and one position to measure instead
+of all positions. This literal tool uses b≤64. Run
+`python3 -m unittest test_carry_return_patterns test_carry_return_pattern_measure`
+for the discovery counter, perturbed histories, a long compressed lap,
+literal scanner comparisons and the exhaustive short binary ratio check.
