@@ -303,15 +303,31 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [Reading both boundaries from three time delays](../../rank-block-grid.md)
+
+- Tests · [`test_rank_block_grid.py`](../../test_rank_block_grid.py)
+
+## [A different clock at each sampled cut](../../rank-block-grid-shifts.md)
+
+- Tests · [`test_rank_block_grid_shifts.py`](../../test_rank_block_grid_shifts.py)
+
 ## [A typical interval mass suffices for exact counting](../../rank-block-mass.md)
 
 - Code · [`rank_block_mass.cpp`](../../rank_block_mass.cpp)
 - Tests · [`test_rank_block_mass.py`](../../test_rank_block_mass.py)
 
+## [Replaying one interval from its mass and its reflection](../../rank-block-reflection.md)
+
+- Tests · [`test_rank_block_reflection.py`](../../test_rank_block_reflection.py)
+
 ## [A whole band of ranks survives changes of timing](../../rank-block-rigidity.md)
 
 - Code · [`rank_block_rigidity.py`](../../rank_block_rigidity.py)
 - Tests · [`test_rank_block_rigidity.py`](../../test_rank_block_rigidity.py)
+
+## [Four intervals across one site](../../rank-block-shifts.md)
+
+- Tests · [`test_rank_block_shifts.py`](../../test_rank_block_shifts.py)
 
 ## [Distinct middle words force independent rows](../../rank-block-span.md)
 
@@ -717,6 +733,11 @@
 
 - Code · [`rank_native_columns.py`](../../rank_native_columns.py)
 - Tests · [`test_rank_native_columns.py`](../../test_rank_native_columns.py)
+
+## [Four consecutive piles control the outgoing current](../../rank-native-drift.md)
+
+- Code · [`rank_native_drift.py`](../../rank_native_drift.py)
+- Tests · [`test_rank_native_drift.py`](../../test_rank_native_drift.py)
 
 ## [An excess test for positive entropy in a native limit](../../rank-native-excess.md)
 

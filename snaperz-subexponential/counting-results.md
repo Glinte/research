@@ -100,6 +100,23 @@ site would therefore force complicated totals in many
 overlapping blocks. Proving the required frequency bound
 remains open.
 
+We can also work around one site at a time. Pick two cuts
+on each side and measure the four intervals that cross
+the site. If all four totals compress well, the
+[four-interval theorem](rank-block-shifts.md) controls the
+site. Conversely an exponential score at one site forces
+exponential scores on almost all nearby crossing intervals.
+This remains true [with short time delays](rank-block-grid-shifts.md)
+between the observations at the two ends.
+
+For just one block, [three different delays](rank-block-grid.md)
+can recover the two boundary histories. Another test uses
+the [total and its reflection](rank-block-reflection.md)
+read together. On blocks of width \(o(\sqrt n)\), this pair
+has subexponential score exactly when the full list of
+piles in the block does. These tests use observations on
+the true lap to bound the work of the same site counter.
+
 ### What the current counter has to prove
 
 The [all-width counter](rank-flux-visible.md) splits a site's
@@ -1540,6 +1557,13 @@ forces period dividing 12. A [pile bound of five](rank-native-cap.md)
 through \(214m+181\) consecutive rows of width m forces
 period dividing 180. Long queries outside these classes
 must repeatedly exceed the corresponding bounds.
+For a prefix alone, [the same calculation](rank-native-cap.md#a-prefix-with-unrestricted-sites-on-the-right)
+still controls sites a short distance inside its right end.
+A [four-site test](rank-native-drift.md) at every width
+bounds the number of failures of a six-tick repeat in the
+outgoing prefix mass by the accumulated pile excess above
+two. At even packed widths a four-tick test allows piles
+up to three.
 
 There is a [test for repeated prefixes](rank-gap-products.md#the-cost-of-the-merge-counter-from-just-a-pair)
 that restricts the remaining cost to pairs of vertices.
