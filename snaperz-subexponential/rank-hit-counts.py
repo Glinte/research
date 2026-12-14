@@ -18,6 +18,15 @@ def counts(a, c):
     return x, y
 
 
+def retained(a, c):
+    """Scan just the right mask to identify the removed hits independently."""
+    n = len(a)
+    keep = bytes(bit and (c[i] or not c[i-1]) for i, bit in enumerate(a))
+    ends = bytes(c[i-1] and not c[i] and not c[(i+1) % n] for i in range(n))
+    assert all(x+y == z for x, y, z in zip(keep, ends, a, strict=True))
+    return ends
+
+
 def decode(s, x, y):
     """Use only the supplied count lists and the site support."""
     episodes = list(reference["hits"](s))
@@ -41,6 +50,7 @@ def check(n):
         a = bytes(bool(l and z) for l, z in zip(left, center, strict=True))
         c = bytes(bool(z and r) for z, r in zip(center, right, strict=True))
         x, y = counts(a, c)
+        marks = retained(a, c)
         rows = decode(s, x, y)
         occupied = reference["hits"](s)
         incoming = reference["hits"](a)
@@ -53,6 +63,7 @@ def check(n):
             wait = hit.first-birth
             q = visible and episode.end-birth > 1
             w = visible and wait+center[birth] > 1
+            assert marks[hit.end-1] == q
             assert rows[i] == (r, wait, b, q)
             assert rows[-1-i][3] == w
             assert r-rows[-i][0] == wait-rows[i-1][1]

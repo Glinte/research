@@ -104,13 +104,63 @@ and on zero waits Q just tests \(b>1\). This allows
 the three-reading lemma to attach Q to the lengths.
 There is no iteration through the width.
 
+## A single binary word instead of the two counts
+
+When the plain collision masks are among the observations
+there is also a **binary** version. At every site keep
+the occupancy S, the plain incoming mask A, and the
+following subword of hits on the same tick clock,
+separately. Suppress a hit when the right collision
+just ended. Write
+\[
+             X(t)=A(t)\,[C(t)\lor\neg C(t-1)] .
+\]
+Equivalently each run of length at least two loses
+its last hit, while a singleton hit survives exactly
+when its Q is zero. The same polynomial equivalence
+with F holds. Instead of S one may use the separate
+m and a lists or the separate m and e lists.
+
+To prove this, the [outgoing group rule](rank-mask-marks.md#a-projection-for-the-right-mark-alone)
+supplies a third binary word using the next site's
+plain mask alone,
+\[
+               Y(t)=C(t-1)(1-C(t))(1-C(t+1)).
+\]
+These are precisely the drops carrying Q. In particular
+\(A=X+Y\) pointwise. One can verify the identity
+directly. If \(A(t)=1,C(t-1)=1,C(t)=0\), the right
+neighbor is empty at the hit, so the center drops and
+\(C(t+1)=0\). Conversely a hit of C followed by two
+zeros ends a group of outgoing runs, one tick before
+the corresponding Q drop.
+
+By [addition](additive-history.md) the separate A, X
+and Y grammars give their joint word. Thus one recovers
+the Q-labelled mask, moving the bit from the last hit
+to the first by reversal and a bounded scan. Apply the
+same two-length theorem as above. Conversely the
+Q-labelled mask gives X by shortening the indicated
+runs. Exterior C is taken as zero.
+
+The [open-strip obstruction](rank-hit-counts-strip.md)
+shows why retaining **some** information about the
+alignment of the two edges matters. On that strip X
+distinguishes all three center pieces. The middle hit
+survives at either of two locations in the silent
+cases and disappears in the visible case. Thus X
+alone has exponentially large factor ratio there,
+while the separate A and S ratios stay bounded.
+
 ## Checks
 
 The [checker](rank-hit-counts.py) builds the two
 count lists directly from A and C. It reconstructs
 \(R,a,b,Q\) from S and these lists and checks them
 against the inverse columns and the reflected
-identities at widths 2 through 36. At width 35 the
+identities at widths 2 through 36. It also checks
+the independent right-hand scan for Y and the
+binary addition identity. At width 35 the
 875,746 intervals give 358,478 zeros, 55,157 ones
 and 462,111 larger y values. At width 36 there
 are no y values equal to one, as expected from the
