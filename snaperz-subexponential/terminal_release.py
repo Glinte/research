@@ -34,8 +34,10 @@ def unframe(a, b, tail):
     return (a,) + w
 
 
-def _read(u, target):
+def read_runs(u, target):
     """Stop when zeros minus ones reaches target. Count zeros between ones."""
+    if type(target) is not int or target < 0:
+        raise ValueError("nonnegative target required")
     debt = target
     runs = [0]
     while debt:
@@ -73,7 +75,7 @@ class Release:
 def birth(u):
     """Source u || 11. Stop at the first decrease of the last prime."""
     u = catalan(u) if u else ()
-    z, runs = _read(u, 1)
+    z, runs = read_runs(u, 1)
     runs[-1] -= 1
     code = tuple(reversed(runs[1:]))
     v = triangle(code)
@@ -87,7 +89,7 @@ def release(u, v):
     if v == (1,):
         return Release(_wrap(u), (), 1)
     a, b, tail = frame(v)
-    z, runs = _read(u, b)
+    z, runs = read_runs(u, b)
     ticks = sum(runs) + 1
     runs[0] += a
     runs[-1] -= 1
