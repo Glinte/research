@@ -3,7 +3,7 @@ from dataclasses import replace
 from itertools import product
 
 from facilitated_sweep import gaps
-from gap_clock import Clock, Weights, advance, lap_clock
+from gap_clock import Clock, Layer, Weights, advance, lap_clock
 from snaperz import reference_count, states, sweep
 
 
@@ -42,6 +42,30 @@ class GapClockTests(unittest.TestCase):
                         delta = w.sub(w.power(sum(y)), p if not any(y) else 0)
                         self.assertEqual(w.add(before, delta), after)
                 self.assertEqual(counts, reference_count(n)['period'])
+
+    def test_infinite_domain(self):
+        # The five packed states plus all two-cycles with first gap 0 or 1.
+        first = (((1, 0),), ((2, 0),))
+        a, b = (1, 0), (1, 1)
+        end = Layer(((a, b),)*3, ((a, a), (b, a), (b, a)), period=1)
+        clock = Clock(Weights(2), (Layer(first, first), end))
+        self.assertEqual(clock.verify(), 1)
+        for i, j in product(range(4), (*range(6), 10**80)):
+            before, after = clock.value((i, j)), clock.value(advance((i, j)))
+            if i < 2:
+                self.assertEqual(after, before ^ int((i, j) != (1, 0)))
+            else:
+                self.assertIsNone(before)
+                self.assertIsNone(after)
+        for k in (-1, 1.5, 2):
+            with self.assertRaisesRegex(ValueError, 'high-letter period'):
+                Clock(clock.weights, (clock.layers[0], replace(end, period=k))).verify()
+        with self.assertRaisesRegex(ValueError, 'high-letter period'):
+            Clock(Weights(5, 2), clock.layers).verify()
+        # Consistent on the finite prefix, inconsistent at the wrap.
+        broken = Layer(end.X+((a, a),), end.Y+((b, b),), period=2)
+        with self.assertRaisesRegex(ValueError, 'local exchange'):
+            Clock(clock.weights, (clock.layers[0], broken)).verify()
 
     def test_all_readouts(self):
         for n in range(2, 15):

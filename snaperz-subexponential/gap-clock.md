@@ -80,11 +80,16 @@ it includes the final state and register for every incoming e.
 
   The Y_0 edge from state 1 must survive.
 
-The [verifier](gap_clock.py) allows a different finite letter
-bound at each layer and rejects higher letters. In (3) the
-second letter must also be tested **one beyond** its bound,
-since the exchange can lower that letter. All remaining identities
-are automatic for the infinite alphabet.
+The [verifier](gap_clock.py) allows a different alphabet at each
+layer. A zero period rejects all letters beyond the last stored
+column. A positive period repeats that many final columns, starting
+at a letter at least two. Require a multiple of the order of u
+so that the scaling also repeats. In (3) the second letter must
+be tested **one beyond** the last stored column since the exchange
+can lower that letter. This checks the transition back to the start
+of a repeating block in both directions. Larger second letters
+give the same tests by translation or reject on both sides. A
+first letter at least two is inert and needs just its own column.
 
 **Soundness.** Color the first letter X. Move it through the word
 using (3). The register and acceptance are unchanged. Apply (4),

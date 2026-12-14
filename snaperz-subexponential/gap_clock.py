@@ -100,9 +100,15 @@ def follow(w, first, a, second, b, s):
 
 @dataclass(frozen=True)
 class Layer:
-    """X[a][s-1], Y[a][s-1] give destination and register increment."""
+    """The last period columns repeat forever. Zero period rejects larger gaps."""
     X: tuple
     Y: tuple
+    period: int = 0
+
+    def index(self, a):
+        if self.period and a >= len(self.X):
+            return len(self.X) - self.period + (a - len(self.X)) % self.period
+        return a
 
 
 @dataclass(frozen=True)
@@ -117,7 +123,7 @@ class Clock:
         w = self.weights
         s, r = 1, 0
         for layer, a in zip(self.layers, z):
-            s, add = edge(layer.Y, a, s)
+            s, add = edge(layer.Y, layer.index(a), s)
             if not s:
                 return None
             r = w.add(w.shift(r, -a), add)
@@ -128,11 +134,15 @@ class Clock:
         if not self.layers:
             raise ValueError('use the direct count at n=1')
         w = self.weights
+        for site in self.layers:
+            if len(site.X) != len(site.Y) or len(site.X) < 2:
+                raise ValueError('invalid alphabet')
+            if (type(site.period) is not int or not 0 <= site.period <= len(site.X)-2
+                    or site.period % len(w.powers)):
+                raise ValueError('invalid high-letter period')
         size = 1
         for i, site in enumerate(self.layers):
             x, y = site.X, site.Y
-            if len(x) != len(y) or len(x) < 2:
-                raise ValueError('invalid alphabet')
             if not i and x != y:
                 raise ValueError('left boundary')
             last = i+1 == len(self.layers)
@@ -168,13 +178,14 @@ class Clock:
                 return defect
             nxt = self.layers[i+1]
             for a in range(len(x)):
-                # H can decrease b by one even when the direct path rejects.
+                # Check both directions across a repeat or rejection boundary.
                 for b in range(len(nxt.X)+1):
                     pair = [a, b]
                     toggle(pair, 0)
                     c, d = pair
+                    j, k = nxt.index(b), nxt.index(d)
                     for s in range(1, size+1):
-                        if follow(w, x, a, nxt.Y, b, s) != follow(w, y, c, nxt.X, d, s):
+                        if follow(w, x, a, nxt.Y, j, s) != follow(w, y, c, nxt.X, k, s):
                             raise ValueError('local exchange')
             size = high
 
