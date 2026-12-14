@@ -25,7 +25,7 @@ def test_binary():
             bool(original[i, j]) == (min(i, j) < h[i - j])
             for i, j in product(range(k), repeat=2)
         )
-        assert weight(h) <= 3 * score(joint) * log2(p) ** 2
+        assert weight(h) <= 3 * score(joint) * log2(p)
         for labels in ([0] * p, [0, 0, 0, 0, 1]):
             r = rectangles(x, y, labels, k)
             side = [tuple(zip(w, labels, strict=True)) for w in (x, y, joint)]
@@ -39,7 +39,7 @@ def test_binary():
             assert (
                 both <= leaves(side[0]) + leaves(side[1]) - len(set(labels)) + r.total()
             )
-            assert r.total() <= both * log2(p) ** 2
+            assert r.total() <= both * log2(p)
             assert weight(heights(r)) <= weight(h)
 
 
