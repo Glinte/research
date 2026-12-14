@@ -307,7 +307,7 @@
 
 ## [One letter replays the surrounding prefix marks](../../rank-gap-word.md)
 
-- Code · [`rank_gap_word.py`](../../rank_gap_word.py)
+- Code · [`rank_gap_word.py`](../../rank_gap_word.py), [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_gap_word_tests.py`](../../rank_gap_word_tests.py)
 
 ## [The individual particle moves form a median graph](../../rank-geometry.md)
