@@ -129,6 +129,51 @@ activation converges up to \(b_h\), by the
 [positive quotient argument](erasure-law.md#why-the-first-failure-must-occur-at-a-zero-record).
 This proves (1).
 
+## Entropy and the time until insertion finishes
+
+Take the [invariant deletion law](erasure-law.md) \(\mu_z\) at
+\(0<z<1/\beta\), or at \(z=1/4\) even if \(\beta=4\).
+Let \(N_h\) count ones in h raw deletion bits. Both \(\mathbb E N_h\)
+and the entropy of the length-h record in nats are
+
+* \(O(h^\theta)\) for some \(\theta<1\) at every interior z,
+* \(O(\exp(C\sqrt{\log(2+h)}))=h^{o(1)}\) at \(1/4\).
+
+Indeed the first h bits can be sampled by taking a covered row x
+with probability \(z^{|x|}/V_{h-1}(z)\), by the
+[positive quotient](erasure-law.md#a-positive-quotient-for-every-record).
+The mean width bounds \(\mathbb E N_h\). For any larger r in
+the convergence interval of this V,
+
+\[
+   \mathbb E |x|\le
+     \frac{\log V_{h-1}(r)-\log V_{h-1}(z)}{\log(r/z)} .
+\]
+
+Use interpolation at a fixed \(z<r<1/\beta\) in the interior
+and (1) at \(r=b_h\) for \(z=1/4\). The entropy of x is
+\(\log V_{h-1}(z)-\mathbb E|x|\log z\). This also bounds the
+entropy of the h ordinary terminal observations, since those
+are a deterministic function of the h deletion bits.
+
+Drive the singleton queue P by a sample w of this law. Let
+\(M_j=1+N_j(w)-N_j(Pw)\) be its residual width after j steps,
+and \(\tau\) its first empty time. There is an exact identity
+
+\[
+    z\,\mathbb E M_j=\Pr(w_{j+1}=1),\qquad
+    \Pr(\tau>h)\le\frac{\mathbb E N_{h+1}}{z(h+1)} .
+\]
+
+Indeed apply \(S_*\mu_z+zP_*\mu_z=(1+z)\mu_z\) to \(N_j\),
+where S shifts one bit, and use \(\Pr(w_1=1)=z\). Sum over
+\(0\le j\le h\), observing that the queue stays empty once it
+empties. Thus P changes only a finite prefix almost surely,
+including in any interior regime with infinite records. At
+\(1/4\) the empty time has every positive moment below one.
+These estimates concern the invariant sampling law. They do
+not bound the entropy on an individual packed lap.
+
 ## Separating two thresholds
 
 The same operator distinguishes activation growth from unrestricted
@@ -323,3 +368,5 @@ also check the suffix of ones through nine ticks and the covered
 conjugation through width and horizon five. The paired checks
 cover reversal through five pairs, the activation reciprocal
 through eight paired ticks and the suffix through five.
+Both insertion residence identities are tested through eleven
+ticks in their respective units.

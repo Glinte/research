@@ -72,6 +72,20 @@ class ErasureOperatorsTest(unittest.TestCase):
                                       if w[-j:] == tail}),
                              Counter((len(x), w+tail) for x, w in erasers(j)))
 
+    def test_insertion_residence(self):
+        for paired in (False, True):
+            expected = []
+            for h, layer in enumerate(levels(11, paired=paired)):
+                if h:
+                    last = [sum(w[-1]*q[i] for w, q in layer.items())
+                            for i in range(h+1)]
+                    self.assertEqual(last, [0]+expected)
+                expected = [0]*(h+1)
+                for w, q in layer.items():
+                    width = 1+sum(w)-sum(insert(w, paired))
+                    for i, c in enumerate(q):
+                        expected[i] += width*c
+
     def test_covered_conjugation(self):
         limit = 5
         for j in range(1, 6):
