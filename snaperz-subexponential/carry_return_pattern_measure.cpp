@@ -1,8 +1,10 @@
 // Literal binary indicator maxima for one packed lap. See carry-return-patterns.md.
 #include <charconv>
 #include <iostream>
+#include <map>
 #include <string>
 #include <string_view>
+#include <tuple>
 #include <unordered_map>
 #include <utility>
 #include "carry_return_sparse.h"
@@ -50,10 +52,18 @@ struct Maximum {
     Key winner = 0;
     int occurrences = 0;
 
-    void measure(const Column& codes, int j) {
+    void measure(const Column& codes, int j, bool skip_zero = false,
+                 std::int64_t bound = std::numeric_limits<std::int64_t>::max()) {
         int p = int(codes.size());
         std::unordered_map<Key, List> groups;
-        for (int t = 0; t < p; ++t) groups[codes[t]].push_back(t);
+        for (int t = 0; t < p; ++t) {
+            if (skip_zero && !codes[t]) continue;
+            groups[codes[t]].push_back(t);
+            if (size+std::int64_t(groups.size()) >= bound) {
+                size = bound;
+                return;
+            }
+        }
         size += groups.size();
         std::vector<std::pair<int, Key>> order;
         for (const auto& pair : groups) {
@@ -82,6 +92,137 @@ struct Maximum {
         }
     }
 };
+
+struct Tile {
+    int j, width, mode;  // 0 ordinary, 1 wall, 2 and 3 select 01 and 00, 4 both
+    int span() const { return mode ? 3 : 1; }
+    bool operator<(const Tile& other) const {
+        return std::tie(j, width, mode) < std::tie(other.j, other.width, other.mode);
+    }
+};
+using Plan = std::vector<Tile>;
+using Costs = std::map<Tile, int>;
+
+// Seek a strict improvement, minimizing the number of fresh measurements.
+Plan improve(int length, int limit, int bound, const Costs& costs) {
+    struct Path { int fresh, mode, next; };
+    std::map<std::pair<int, int>, Path> paths;
+    for (int j = length-3; j >= 0; --j) {
+        for (int w = 3; w <= std::min(limit, length-j); ++w) {
+            Path best{length, 0, 0};
+            int modes = w == 3 && j+5 <= length ? 4 : 0;
+            for (int mode = 0; mode <= modes; ++mode) {
+                Tile tile{j, w, mode};
+                auto value = costs.find(tile);
+                if (value != costs.end() && value->second >= bound) continue;
+                int fresh = value == costs.end(), end = j+tile.span();
+                if (end-1+w == length) {
+                    if (fresh < best.fresh) best = {fresh, mode, 0};
+                } else {
+                    for (int a = w-1; a <= w+1; ++a) {
+                        auto next = paths.find({end, a});
+                        if (next != paths.end() && fresh+next->second.fresh < best.fresh)
+                            best = {fresh+next->second.fresh, mode, a};
+                    }
+                }
+            }
+            if (best.fresh < length) paths[{j, w}] = best;
+        }
+    }
+    int w = 0, fresh = length;
+    for (int b = 3; b <= limit; ++b) {
+        auto path = paths.find({0, b});
+        if (path != paths.end() && path->second.fresh < fresh) {
+            w = b;
+            fresh = path->second.fresh;
+        }
+    }
+    Plan out;
+    for (int j = 0; w;) {
+        auto step = paths.at({j, w});
+        out.push_back({j, w, step.mode});
+        j += out.back().span();
+        w = step.next;
+    }
+    return out;
+}
+
+// Nonzero codes store one plus the prefix mass in the high 32 bits.
+// The pattern determines the unseen stack length once the mass is known.
+int cost(const Lap& lap, Tile tile, int bound) {
+    int p = lap.p, j = tile.j;
+    List prefix(p);
+    for (int i = 0; i < j; ++i)
+        for (int t = 0; t < p; ++t) prefix[t] += lap.at(i, t);
+    Column codes(p);
+    List flag(p);
+    for (int t = 0; t < p; ++t) {
+        int u = (t+1)%p;
+        Key x = prefix[u], a = lap.at(j, u);
+        Key b = prefix[t]+lap.at(j, t)+lap.at(j+1, t)-x-a;
+        codes[t] = ((x+1) << 32) | a | (b << 1) | (lap.at(j+2, t) << 2);
+        if (!a && tile.mode) {
+            bool send = tile.mode == 1 ? b && 2*x == Key(j+1) :
+                        tile.mode == 2 ? b : tile.mode == 3 ? !b : true;
+            if (send) flag[t] = int(b)+1;
+        }
+    }
+    for (int i = 3; i < tile.width; ++i)
+        for (int t = 0; t < p; ++t) codes[t] |= lap.at(j+i, t) << i;
+
+    Maximum maximum;
+    for (int i = 0; i < tile.span(); ++i) {
+        if (tile.mode && i < 2) {
+            Column visible(codes);
+            for (int t = 0; t < p; ++t)
+                if (flag[t]) visible[t] = 0;
+            maximum.measure(visible, j+i, true, bound);
+        } else {
+            if (tile.mode)
+                for (int t = 0; t < p; ++t) codes[t] |= Key(flag[t]) << 3;
+            maximum.measure(codes, j+i, false, bound);
+        }
+        auto best = maximum.best;
+        if (maximum.size >= bound || best.d > std::int64_t(bound-1)*best.k)
+            return bound;
+        if (i+1 == tile.span()) break;
+        for (int t = 0; t < p; ++t) {
+            Key x = codes[t], mass = (x >> 32) + (x & 1);
+            if ((x & 1) && ((x ^ (x >> 1)) & 2)) x ^= 6;
+            codes[t] = (mass << 32) | ((x >> 1) & 3) | (lap.at(j+i+3, t) << 2);
+        }
+    }
+    auto best = maximum.best;
+    return std::max(int(maximum.size), (best.d-1)/best.k+1);
+}
+
+void report_layout(const Lap& lap, int n, int limit) {
+    Plan chosen, trial;
+    for (int j = 0; j+2 < 2*n; ++j) trial.push_back({j, 3, 0});
+    Costs costs;
+    int bound = lap.p+1;
+    while (!trial.empty()) {
+        int score = 0;
+        for (Tile tile : trial) {
+            auto [entry, fresh] = costs.emplace(tile, 0);
+            if (fresh) entry->second = cost(lap, tile, bound);
+            score = std::max(score, entry->second);
+            if (score >= bound) break;
+        }
+        if (score < bound) {
+            chosen = trial;
+            bound = score;
+        }
+        trial = improve(2*n, limit, bound, costs);
+    }
+    const char* names[] = {"", "wall", "01", "00", "both"};
+    std::cout << n << ' ' << limit << ' ' << lap.p << ' ' << bound << ' ' << costs.size();
+    for (Tile tile : chosen) {
+        if (tile.mode) std::cout << ' ' << names[tile.mode];
+        else std::cout << ' ' << tile.width;
+    }
+    std::cout << '\n';
+}
 
 struct ColoredStacks {
     struct Node {
@@ -237,6 +378,13 @@ void report_ties(const Lap& lap, int n) {
 
 int main(int argc, char** argv) {
     try {
+        if ((argc == 4 || argc == 5) && std::string_view(argv[1]) == "--layout") {
+            int n = number(argv[2], 2, std::numeric_limits<int>::max()/2);
+            int limit = number(argv[3], 3, std::min(32, 2*n));
+            int cap = argc == 5 ? number(argv[4], 1, std::numeric_limits<int>::max()-2) : 2000000;
+            report_layout(Lap(n, cap), n, limit);
+            return 0;
+        }
         if ((argc == 5 || argc == 6) && std::string_view(argv[1]) == "--colors") {
             int n = number(argv[2], 2, std::numeric_limits<int>::max()/2);
             int b = number(argv[3], 3, std::min(32, 2*n));
@@ -253,7 +401,7 @@ int main(int argc, char** argv) {
             return 0;
         }
         if (argc < 3 || argc > 5)
-            throw std::invalid_argument("usage: patterns n b [cap [position]] | --parity/--ties n [cap] | --colors n b palette [cap]");
+            throw std::invalid_argument("usage: patterns n b [cap [position]] | --parity/--ties n [cap] | --colors n b palette [cap] | --layout n max-b [cap]");
         int n = number(argv[1], 2, std::numeric_limits<int>::max()/2);
         int b = number(argv[2], 3, std::min(64, 2*n));
         int cap = argc >= 4 ? number(argv[3], 1, std::numeric_limits<int>::max()-2) : 2000000;

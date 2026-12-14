@@ -1,5 +1,6 @@
 """Check the sparse indicator maximum against literal binary factor sets."""
 
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 import shutil
@@ -7,10 +8,12 @@ import subprocess
 import tempfile
 import unittest
 
-from carry_return_colors import sweep as colored_sweep
+from carry_return_colors import blank, sweep as colored_sweep
+from carry_return_relay import MODES, Tile, relay
 from snaperz import reference_count
 from test_carry_return_parity import trace as parity_trace
 from test_carry_return_patterns import trace
+from test_carry_return_relay import plans
 from test_carry_return_ties import trace as ties_trace
 from test_local_history_measure import peak
 
@@ -81,6 +84,44 @@ class Tests(unittest.TestCase):
                 answer.extend((d, k, winner))
             out = subprocess.check_output([self.binary, '--parity', str(n)], text=True)
             self.assertEqual(list(map(int, out.split())), answer)
+
+    def test_layout(self):
+        for n in range(2, 6):
+            ticks = reference_count(n)['period']
+            options = list(plans(2*n))
+            scores = {}
+            for tiles in options:
+                sizes = tuple(t.width for t in tiles for _ in range(t.size))
+                tape = (1,)*n+(0,)*n
+                frames = []
+                for _ in range(ticks):
+                    ordinary, tape = colored_sweep(tape, sizes, blank)
+                    frames.append(relay(n, tiles, ordinary))
+                keys = set.union(*frames)
+                burden = Counter()
+                for key in keys:
+                    owner = next(t for t in tiles if t.j <= key[0] < t.j+t.size)
+                    burden[owner] += 1
+                score = max(burden.values())
+                for key in keys:
+                    d, k = peak(tuple(key in frame for frame in frames))
+                    score = max(score, (d+k-1)//k)
+                scores[tiles] = score
+            for limit in sorted({3, n+1, 2*n}):
+                output = subprocess.check_output(
+                    [self.binary, '--layout', str(n), str(limit)], text=True)
+                width, cap, length, bound, measured, *path = output.split()
+                self.assertEqual(list(map(int, (width, cap, length))), [n, limit, ticks])
+                self.assertGreater(int(measured), 0)
+                chosen, j = [], 0
+                for token in path:
+                    tile = Tile(j, 3, token) if token in MODES else Tile(j, int(token))
+                    self.assertLessEqual(tile.width, limit)
+                    chosen.append(tile)
+                    j += tile.size
+                self.assertEqual(scores[tuple(chosen)], int(bound))
+                self.assertEqual(int(bound), min(value for plan, value in scores.items()
+                                                  if max(t.width for t in plan) <= limit))
 
     def test_colors(self):
         for n in range(2, 11):
