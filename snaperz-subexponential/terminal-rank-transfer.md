@@ -265,7 +265,10 @@ constants c and C such that
                                                                \tag{5}
 \]
 
-Thus the loss from four at a fixed horizon is at least
+At [critical weight two](terminal-critical-tail.md) an analogous
+gap has exponent \(2/3\), with a corresponding exponential moment
+for the finite stopping law. At weights zero through one the
+loss from four at a fixed horizon is at least
 \(h^{-1/2-o(1)}\). The limit could still be four. For every
 \(0<\theta<1\) one has the interpolation bound
 

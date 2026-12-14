@@ -1,4 +1,5 @@
 from collections import Counter
+from itertools import accumulate
 from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
@@ -10,6 +11,7 @@ from terminal_rank_transfer import (
     rank_slice, shifted, transfer,
 )
 from test_terminal_atoms import vertices
+from test_rank_release_speed import path as marker_path, reverse_prefix
 
 
 def direct(x, horizon, inverse):
@@ -83,3 +85,38 @@ class ContactTest(TestCase):
     def test_lower_bounds(self):
         for z, a in ((1, 288), (2, 359)):
             self.assertLess(determinant(transfer(8, z), a, 100), 0)
+
+    def test_excess_words(self):
+        tallies = [Counter() for _ in range(7)]
+        for n in range(2, 10):
+            for x in states(n):
+                m = positions(x)[-1]
+                if x[m] != 1:
+                    continue
+                y, rows = x[:m], []
+                pending = set(range(m))
+                for h, tally in enumerate(tallies):
+                    rows.append(y)
+                    pending = {j for j in pending if not y[j]}
+                    if not pending:
+                        tally[n-1] += 2**(n-1-m)
+                    y = sweep(y)
+                if pending:
+                    continue
+                heights = [list(accumulate((a-1 for a in v), initial=0))
+                           for v in rows]
+                d = list(map(min, zip(*heights)))
+                self.assertEqual(d, sorted(d))
+                for t, v in enumerate(rows):
+                    for j, a in enumerate(v):
+                        if heights[t][j] != d[j]:
+                            continue
+                        self.assertGreater(a, 0)
+                        for bits, sites, _ in marker_path(rows, d, t, j, 6):
+                            b, k = t+len(bits), sites[-1]
+                            self.assertEqual(heights[b][k], d[j])
+                            self.assertEqual(reverse_prefix(rows[b][:k], bits), v[:j])
+        for h, tally in enumerate(tallies):
+            a = counts(transfer(h, 2), 9)
+            for k, number in enumerate(a[1:], 1):
+                self.assertEqual(number-2*a[k-1], tally[k])
