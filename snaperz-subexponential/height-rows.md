@@ -392,3 +392,58 @@ marker. In fact no reset anywhere agrees almost surely with no
 reset to the left of that marker by Section 6. Therefore conditioning
 on all E_s preserves the independence of the marker bit from all
 lower trajectories. The proof of (4) now applies unchanged.
+
+## 8. Testing simultaneous rows with no reset
+
+Two phases with E_s=1 can be separated by a positive distance
+less than 30 only at distance six. In that case the seven heights
+at every level immediately before a marker are exactly
+
+    1, 0, 3, 2, 1, 0, 1.
+
+Consequently the right side of (6) can be replaced by
+
+    1/30 + Pr(N_r and not E_1) + sum_(i=−r+1)^0 L_i.           (8)
+
+Indeed the switch at phase zero is forced when E_(−5)=E_1=1.
+Phase indices s with E_s=1 and E_(s−6)=0 have mutual spacing at
+least 30, so their probability is at most 1/30. Condition on the
+E sequence using Section 7. Off N_r the reset still works, and
+the local conditional losses can only decrease.
+
+### Transfer for a specified distance T
+
+Consider phases 0 and T with E_0=E_T=1. By (7) the distance T
+is even. At both ends every odd level has height one and each
+even level is binary. Take as a vertex an odd level's T+1 heights
+a on this interval. At a marker immediately after this level,
+a is saturated. All such starting vertices come from compositions
+of T/2. Start with one, and for each part r append zero followed
+by 2r−1, 2r−2, ..., 1. Indeed a positive entry must fall and every
+jump from zero reaches an odd value by phase parity.
+
+Take two more levels b,c with initial values e,1 for e=0 or 1.
+The update (2) determines both on the entire phase interval.
+Keep the edge labelled e to c if b_T≤1 and c_T=1. Construct
+only vertices reachable from the saturated starts. The graph is
+finite since a_s≤1+T−s by the one-step bound on falling.
+
+If the endpoint event has positive probability then some saturated
+vertex has **both outgoing edges inside its own strongly connected
+component**. More precisely this applies to any saturated vertex
+seen immediately before a marker with positive probability on
+the event. The marker bit is independent of the lower history
+and of the event itself by Section 7, so both edges occur. Almost
+surely that vertex recurs before a later marker by stationarity
+under recentering. For example, the events that a specified
+marker gives the last such occurrence are disjoint and have
+equal probability, hence each has probability zero. The segment
+up to a recurrence supplies the directed return.
+
+The [finite calculation](carry_return_resets.py) tests all even
+T from 2 through 28. Only T=6 has a surviving saturated vertex,
+the one displayed above. This proves (8). Run
+`python3 -m unittest -q carry_return_resets_test` for the
+[checks](carry_return_resets_test.py) of the list of saturations,
+the two transfers and the component test. Larger return distances
+remain open.
