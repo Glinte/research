@@ -173,3 +173,19 @@ was needed. The total log cost after normalization is at most
                 (2c-K(a-c-\delta)+o(1))\log^2 b .
 \]
 This proves (1). Increasing K gives any fixed saving coefficient.
+
+## Finite checks
+
+The [tests](test_rank_erasure_scales.py) enumerate records through
+seven operations from every word of up to four piles of sizes
+zero through three, including empty. In both unit systems they
+check the independent evolution through s, injectivity of the
+recursive code at fixed input and duration, and the coefficient
+bound (4), including records with initial waits.
+
+For \(J=2,K=1,b=1,D=2\) the tests check selection and rounding
+on all \(3^9\) gap lists, covering every binary label word.
+Nested stretches with up to 2,401 bundles test repeated descent
+past higher labels, larger grids and unused final gaps.
+
+    python3 -m pytest -q test_rank_erasure_scales.py test_rank_release_renewal.py
