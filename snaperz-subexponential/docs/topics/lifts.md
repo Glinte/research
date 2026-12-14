@@ -172,7 +172,7 @@
 
 - Code · [`payload_records.py`](../../payload_records.py)
 - Tests · [`test_payload_records.py`](../../test_payload_records.py)
-- Audit · [`payload_record_audit.py`](../../payload_record_audit.py)
+- Audit · [`payload_record_audit.cpp`](../../payload_record_audit.cpp), [`payload_record_audit.py`](../../payload_record_audit.py)
 - Data · [`payload-record-maxima.json`](../../results/payload-record-maxima.json)
 
 ## [Ordinary sweeps as a repair of the physical functional graph](../../payload-sweep-surgery.md)

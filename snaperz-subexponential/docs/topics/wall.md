@@ -54,6 +54,32 @@
 - Tests · [`test_wall_window.py`](../../test_wall_window.py)
 - Data · [`wall-window.jsonl`](../../results/wall-window.jsonl)
 
+## [Forgetting a suffix of the ordinary sweep](../../prefix-vertical.md)
+
+- Tests · [`test_prefix_vertical.py`](../../test_prefix_vertical.py)
+
+## [Projected components from terminal returns](../../prefix-thresholds.md)
+
+- Code · [`prefix_thresholds.py`](../../prefix_thresholds.py)
+- Tests · [`test_prefix_thresholds.py`](../../test_prefix_thresholds.py)
+
+## [Picking the physical lap in a projected component](../../prefix-lift.md)
+
+- Code · [`prefix_lift.py`](../../prefix_lift.py)
+- Tests · [`test_prefix_lift.py`](../../test_prefix_lift.py)
+- Audit · [`prefix_lift_audit.cpp`](../../prefix_lift_audit.cpp)
+
+## [Close a projected component by intervals in the last digit](../../prefix-stacks.md)
+
+- Code · [`prefix_stacks.py`](../../prefix_stacks.py)
+- Tests · [`test_prefix_stacks.py`](../../test_prefix_stacks.py)
+
+## [How many labels survive a projected cut?](../../prefix-descent.md)
+
+- Code · [`prefix_descent.py`](../../prefix_descent.py)
+- Tests · [`test_prefix_descent.py`](../../test_prefix_descent.py)
+- Data · [`prefix-descent.txt`](../../results/prefix-descent.txt)
+
 ## [Exact cost parameter from pairs of marked pulls](../../mass-kernel-blocks.md)
 
 - Code · [`mass_kernel_blocks.py`](../../mass_kernel_blocks.py)

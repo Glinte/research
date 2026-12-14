@@ -456,6 +456,13 @@ interval lengths along a path between reflection-fixed ends.
   the sixteen-site code. The other 14 lie on a single erodible
   native orbit. Arbitrary choices at successive pulls can
   overestimate what one real suffix supplies.
+* With d hidden cells, the [projected component](prefix-thresholds.md)
+  uses the same labels at all surpluses. [Last-digit intervals](prefix-stacks.md)
+  compress this closure. At 64 visible and 94 hidden cells the
+  [descent bound](prefix-descent.md) still gives over \(10^{35}\)
+  distinct shorter names. The [physical lift](prefix-lift.md)
+  selects the actual lap and reduces to five possible slots per
+  label with two hidden cells.
 
 For example these independent forms give the same diagonal count.
 

@@ -7,10 +7,10 @@ Run commands from the [project directory](../../README.md).
 
 | Topic | Notes | Start here |
 | --- | ---: | --- |
-| [Packed periods and recursive rank cuts](packed.md) | 72 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
-| [Walls, transfers and first arrivals](wall.md) | 34 | [Growing packed periods by reversing stacks of terminal runs](../../wall-stacks.md) |
+| [Packed periods and recursive rank cuts](packed.md) | 73 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
+| [Walls, transfers and first arrivals](wall.md) | 39 | [Growing packed periods by reversing stacks of terminal runs](../../wall-stacks.md) |
 | [Terminal queries, colex corrections and deletion codes](terminal.md) | 52 | [A uniform bound for the weighted recursion and its last several digits](../../terminal-recursion-bound.md) |
-| [Erasures, completions and growing clock bounds](erasures.md) | 30 | [A global invariant from an eroding Catalan prefix](../../eroding-prefix-invariant.md) |
+| [Erasures, completions and growing clock bounds](erasures.md) | 32 | [A global invariant from an eroding Catalan prefix](../../eroding-prefix-invariant.md) |
 | [Peak gaps and stopped sweeps](peaks.md) | 49 | [Internal gaps shared by all larger canonical orbits](../../peak-gap.md) |
 | [Moving cuts and independent ranges](cuts.md) | 40 | [A change of time at every cut, with either slope](../../cut-time.md) |
 | [Pulse lifts and orbit reductions](lifts.md) | 37 | [One corner equation for the ordinary, pulse and paired clocks](../notes/pulses/pulse-lift.md) |

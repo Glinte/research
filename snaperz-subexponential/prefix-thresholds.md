@@ -6,6 +6,11 @@ hidden suffix, subject only to the full Catalan constraints. This
 is the [prefix graph](canonical-period-bounds.md). Its root component
 gives an upper bound on the actual lap. It can contain extra cycles.
 
+[Last-digit intervals](prefix-stacks.md) count this component
+without expanding each label. A [lower bound](prefix-descent.md)
+shows how large it can be. To recover the actual lap, keep the
+[physical suffix](prefix-lift.md) at the section crossings.
+
 Put \(j=m-2\). Use the [threshold returns](peak-gap-terminal.md)
 on the set \(V_s=V_{j,s}\) of words v of length j with surplus
 \(\delta(v)=\sum v_i-j\le s\) and every site occupied at some

@@ -13,6 +13,12 @@
 - Code · [`erasure_bulk.py`](../../erasure_bulk.py), [`transposed_caps.py`](../../transposed_caps.py)
 - Tests · [`test_erasure_bulk.py`](../../test_erasure_bulk.py)
 
+## [Complete erasures and a failed Catalan bound](../../erasure-census.md)
+
+- Code · [`erasure_census.cpp`](../../erasure_census.cpp)
+- Tests · [`test_erasure_census.py`](../../test_erasure_census.py)
+- Data · [`erasure-census-paired.csv`](../../results/erasure-census-paired.csv), [`erasure-census.csv`](../../results/erasure-census.csv)
+
 ## [A synchronized cycle of erasure completions](../../erasure-completion-counter.md)
 
 - Code · [`erasure_completion_counter.py`](../../erasure_completion_counter.py)
@@ -37,6 +43,10 @@
 - Tests · [`test_all_one_erasure.py`](../../test_all_one_erasure.py), [`test_balanced_prefix_erasures.py`](../../test_balanced_prefix_erasures.py), [`test_erasure_marginal_clock.py`](../../test_erasure_marginal_clock.py), [`test_eroding_prefix.py`](../../test_eroding_prefix.py)
 - Audit · [`erasure_marginal_audit.py`](../../erasure_marginal_audit.py)
 - Data · [`deletion-job-scope.json`](../../results/deletion-job-scope.json), [`erasure-marginal-clock.json`](../../results/erasure-marginal-clock.json)
+
+## [Bounding activation by complete erasures](../../erasure-operators.md)
+
+- Tests · [`test_erasure_operators.py`](../../test_erasure_operators.py)
 
 ## [Deletion records by singleton insertion](../../erasure-polynomials.md)
 

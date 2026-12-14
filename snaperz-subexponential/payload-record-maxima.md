@@ -17,6 +17,11 @@ occupancy a is at least two, and a lone terminal payload stays fixed.
 Nonterminal occupied segments use the ordinary piston rule. All gates
 are processed from left to right. A_n denotes the blockless sweep.
 
+The [direct recount](payload_record_audit.cpp) implements this
+physical rule from the all-one configuration. It reports the first
+retraction or the row at a supplied pulse limit, with an optional
+intermediate sample. See the [width 94 comparison](data/README.md#length-94-recount).
+
 Delete the rightmost unit and the resulting final zero to define pi.
 For x in C_n let r(x) be the index of its rightmost occupied cell. The
 physical states above x are exactly

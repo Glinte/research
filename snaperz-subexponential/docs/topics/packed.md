@@ -269,6 +269,11 @@
 - Code · [`carry_return_minors.py`](../../carry_return_minors.py), [`phase_minors.py`](../../phase_minors.py)
 - Tests · [`test_carry_return_minors.py`](../../test_carry_return_minors.py), [`test_phase_minors.py`](../../test_phase_minors.py)
 
+## [Concatenation grammars with interleaved terminals](../../carry-return-nested.md)
+
+- Code · [`carry_return_nested.py`](../../carry_return_nested.py), [`carry_return_nested_words.py`](../../carry_return_nested_words.py), [`carry_return_progression_measure.cpp`](../../carry_return_progression_measure.cpp), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_carry_return_nested.py`](../../test_carry_return_nested.py), [`test_carry_return_nested_words.py`](../../test_carry_return_nested_words.py), [`test_carry_return_progression_measure.py`](../../test_carry_return_progression_measure.py)
+
 ## [All opening labels survive a change of scan](../../carry-return-openings.md)
 
 - Code · [`carry_return_openings.py`](../../carry_return_openings.py)
