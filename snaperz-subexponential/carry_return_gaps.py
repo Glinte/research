@@ -3,6 +3,7 @@
 from functools import cache
 from typing import NamedTuple
 
+from level_history import Check as Projections
 from local_history import inverse
 
 
@@ -191,3 +192,214 @@ def segment(i):
         close = (e.color if e.x == 1 else i+1) if e.left else None
         return Run(e.x-e.gains, e.gains+1-e.left, e.span-e.gains+e.left, close)
     return emit
+
+
+def bad_bit(bit):
+    return 1 if bit not in (0, 1) else None
+
+
+def one(bit):
+    return 1 if bit else None
+
+
+def bad_successor(a, b):
+    if (a.x > 1) != bool(b.span) or (a.x == 1 and a.color != b.color):
+        return 1
+    return None
+
+
+@cache
+def invalid_drop(i, n):
+    def check(e):
+        if not (0 <= e.gains <= e.span < n-i and e.gains < e.x <= n):
+            return 1
+        if e.left not in (0, 1) or (not e.left and e.span != e.gains):
+            return 1
+        if i+2 <= e.color < n or e.color == n+1:
+            return 1 if i+1 == n and e.x != 1 else None
+        return 1
+    return check
+
+
+@cache
+def packed_input(n):
+    def test(e):
+        return 1 if e.x == n else None
+    return test
+
+
+def transfer(e, next_drop):
+    if e.x > 1:
+        return ("transfer", e.x-1, e.left, next_drop.span, e.color)
+    return None
+
+
+@cache
+def activation(left_ends_empty):
+    def read(prior, run):
+        waited = run.zeros > 0 or (not run.ones and left_ends_empty)
+        return ("transfer", run.first, int(waited), run.ones, prior.end)
+    return read
+
+
+@cache
+def expected_life(left_ends_empty):
+    def read(run):
+        if run.zeros:
+            return Run(0, run.zeros, 0, int(run.ones > 0 or not left_ends_empty))
+        return None
+    return read
+
+
+class Site(NamedTuple):
+    drops: int
+    left: int
+    flux: int
+    gains: int
+    span: int
+
+
+class Frame(NamedTuple):
+    tails: tuple
+    counts: dict
+
+
+class Verify:
+    """Check all three types of prefix, stopping at or before a return."""
+
+    def __init__(self, words):
+        self.w = words
+        self.maps = Projections(words)
+        self.groups = Groups(words)
+        self.walks = Walks(words)
+        self.sums = {0: (0, 0, 0)}
+
+    def summary(self, x):
+        """Left occupied count, sent mass and required 11 labels."""
+        if x not in self.sums:
+            w = self.w
+            if w.children[x]:
+                a, b = w.children[x]
+                l, u, p = self.summary(a)
+                r, v, q = self.summary(b)
+                result = l+r, u+v, w.join(p, q)
+            else:
+                e = w.value[x]
+                bits = w.build([0]*e.gains+[1]*(e.span-e.gains))
+                result = e.left, e.x-1, bits
+            self.sums[x] = result
+        return self.sums[x]
+
+    def site(self, n, i, drops, pairs):
+        w, image = self.w, self.maps.image
+        require(not image(drops, invalid_drop(i, n)))
+        require(not image(drops, bad_successor, True))
+        require(not image(pairs, bad_bit))
+        if drops:
+            first = w.at(drops, 0)
+            require(first.color == n+1 and not first.span)
+        left, sent, bits = self.summary(drops)
+        k = w.size[bits]
+        require(k <= w.size[pairs] and w.equal(bits, w.slice(pairs, 0, k)))
+        span = w.size[pairs]-k
+        require(span < n-i)
+        gains = 0
+        if span:
+            require(drops and w.at(drops, w.size[drops]-1).x > 1)
+            while gains < span and not w.at(pairs, k+gains):
+                gains += 1
+            require(all(w.at(pairs, k+j) for j in range(gains, span)))
+        left += w.size[image(pairs, one)]
+        return Site(drops, left, sent-w.size[pairs], gains, span)
+
+    def positive(self, i, s, end):
+        w = self.w
+        finish = None
+        if end:
+            require(s.gains < end)
+            finish = Run(end-s.gains, s.gains, s.span-s.gains, 0)
+        else:
+            require(not s.span)
+            if s.drops:
+                require(w.at(s.drops, w.size[s.drops]-1).left)
+        return self.groups.word(self.maps.image(s.drops, segment(i)), finish)
+
+    def adjacent(self, n, x, end, runs, color):
+        w, image = self.w, self.maps.image
+        left_ends_empty = end == 0
+        marker = w.letter(Drop(0, 0, n+1, 0, x.span))
+        give = image(w.join(x.drops, marker), transfer, True)
+        init = w.letter(Run(0, 0, 0, n+1))
+        take = image(w.join(init, runs), activation(left_ends_empty), True)
+        require(w.equal(give, take))
+        if x.drops:
+            last = w.at(x.drops, w.size[x.drops]-1)
+            if last.x == 1:
+                wanted = w.at(runs, w.size[runs]-1).end if runs else n+1
+                require(last.color == wanted)
+        actual = self.groups.word(image(color, lifetime))
+        require(w.equal(actual, image(runs, expected_life(left_ends_empty))))
+
+    def prefix(self, n, data, ticks, exclude_return=True):
+        try:
+            return self.read(n, data, ticks, exclude_return)
+        except _Wrong:
+            return None
+
+    def read(self, n, data, ticks, exclude_return):
+        w, image = self.w, self.maps.image
+        counts = {}
+
+        def take(key, size):
+            if not size:
+                return 0
+            x = data.get(key, 0)
+            require(w.size[x] >= size)
+            counts[key] = size
+            return w.slice(x, 0, size)
+
+        if not ticks:
+            return Frame(start(n), {})
+        sites, colors, fronts = [None]*n, {}, {}
+        fronts[n+1], colors[n+1] = self.walks.scan(
+            take((n+1, WALK), ticks), n-1, True, 0)
+        both = 0
+        for i in reversed(range(n)):
+            visits = {k: image(word, at_site(i)) for k, word in colors.items() if k >= i+2}
+            length = sum(w.size[x] for x in visits.values())
+            require(length+both <= ticks)
+            drops = take((i, DROP), length)
+            for k, word in visits.items():
+                require(w.equal(word, image(drops, at_color(k))))
+            sites[i] = self.site(n, i, drops, take((i, PAIR), both))
+            color = length+both-sites[i].left
+            both = sites[i].left
+            if i >= 2:
+                fronts[i], colors[i] = self.walks.scan(
+                    take((i, WALK), color), i-2, False, i-2)
+            elif i == 1:
+                require(not color)
+            else:
+                require(not both and color == ticks)
+
+        require(sites[0].drops and w.at(sites[0].drops, 0).x == n)
+        if exclude_return:
+            require(w.size[image(sites[0].drops, packed_input(n))] == 1)
+        tails = []
+        last, flux = -1, n
+        for i, s in enumerate(sites):
+            end = flux-s.flux
+            require(0 <= end <= n and 0 <= s.flux <= n-i-1)
+            runs = self.positive(i, s, end)
+            if i:
+                self.adjacent(n, sites[i-1], tails[-1].x, runs, colors.get(i, 0))
+                if end and not tails[-1].x:
+                    require(i >= 2 and fronts[i] == last)
+            else:
+                require(end and w.size[runs] == 1 and w.at(runs, 0).first == n)
+            tails.append(Tail(end, s.gains, s.span))
+            flux = s.flux
+            if end:
+                last = i
+        require(fronts[n+1] == last)
+        return Frame(tuple(tails), counts)
