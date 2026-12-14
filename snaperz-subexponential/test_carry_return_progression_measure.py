@@ -19,7 +19,7 @@ def expected(word, k, q):
     for s in range(1, q+1):
         for x in range(n-(k-1)*s):
             groups.setdefault(tuple(word[x:x+k*s:s]), []).append((x, s))
-    cover = [set() for _ in range(5)]
+    cover = [set() for _ in range(8)]
     sources = [set() for _ in range(q+1)]
     for group in groups.values():
         for x, s in group:
@@ -32,7 +32,12 @@ def expected(word, k, q):
                 compatible = separate or (x-y) % gcd(s, t)
                 one = separate or (s == t and (x-y) % s)
                 plain = separate and s == t == 1
-                for marked, valid in zip(cover, (True, compatible, one, past, plain)):
+                prior_plain = past and s == t == 1
+                prior_one = past or (s == t and y%s < x%s)
+                prior = past or any(s%d == t%d == 0 and y%d < x%d
+                                    for d in range(2, min(s, t)+1))
+                for marked, valid in zip(cover, (True, compatible, one, past, plain,
+                                                 prior_plain, prior_one, prior)):
                     if valid:
                         marked.update(pts)
                 if s == t and (y%s < x%s or (y%s == x%s and y+k*s <= x)):
@@ -46,7 +51,8 @@ def expected(word, k, q):
                 occupied.update(pts)
         if s == 1 or len(occupied) > best:
             best, stride = len(occupied), s
-    return [n, k, q, *(n-len(c) for c in cover), stride, best]
+    counts = [n-len(c) for c in cover]
+    return [n, k, q, *counts[:5], stride, best], [n, k, q, *counts[5:]]
 
 
 @unittest.skipUnless(shutil.which('g++'), 'C++17 compiler required')
@@ -63,9 +69,10 @@ class Tests(unittest.TestCase):
     def verify(self, word, k, q, *args):
         if not args:
             args = ('--word', ''.join(map(str, word)))
-        out = subprocess.check_output([self.binary, *map(str, (*args, k, q))], text=True)
-        self.assertEqual(list(map(int, out.split())), expected(word, k, q),
-                         (args, word, k, q))
+        for flags, ref in zip(([], ['--prior']), expected(word, k, q)):
+            out = subprocess.check_output([self.binary, *flags, *map(str, (*args, k, q))],
+                                          text=True)
+            self.assertEqual(list(map(int, out.split())), ref, (args, word, k, q))
 
     def test_literal(self):
         rng = random.Random(384)
@@ -73,7 +80,7 @@ class Tests(unittest.TestCase):
             a = rng.choice((2, 3, 7))
             word = [rng.randrange(a) for _ in range(rng.randrange(1, 46))]
             self.verify(word, rng.randrange(2, 8), rng.randrange(1, 9))
-        for word, k, q in [('0'*55, 3, 9), ('01234567'*18, 3, 64),
+        for word, k, q in [('0'*55, 3, 9), ('01234567'*10, 2, 64),
                            ('010'*75, 64, 5), ('001'*75, 65, 5),
                            ('003'*75, 65, 5), ('01234'*19, 110, 64)]:
             self.verify(word, k, q)

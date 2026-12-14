@@ -90,8 +90,9 @@ class Measure {
         if (hi-lo < 2) return;
         // For each eligible common outer stride, mark whether two starting
         // residues differ. Also retain the earliest word in each lane order.
-        std::array<int, 65> residue, by_stride, earliest;
+        std::array<int, 65> residue, min_residue, by_stride, earliest;
         std::fill_n(residue.begin(), q+1, -1);
+        std::fill_n(min_residue.begin(), q+1, q);
         std::fill_n(by_stride.begin(), q+1, -1);
         std::fill_n(earliest.begin(), q+1, -1);
         int first_end = n, last_start = -1, last_plain = -1;
@@ -101,7 +102,10 @@ class Measure {
             first_end = std::min(first_end, x+(k-1)*s);
             last_start = std::max(last_start, x);
             if (s == 1) last_plain = std::max(last_plain, x);
-            for (int d : divisors[s]) record(residue[d], x%d);
+            for (int d : divisors[s]) {
+                record(residue[d], x%d);
+                min_residue[d] = std::min(min_residue[d], x%d);
+            }
             record(by_stride[s], x%s);
             int& e = earliest[s];
             if (e < 0 || x%s < e%s || (x%s == e%s && x < e)) e = x;
@@ -113,11 +117,18 @@ class Measure {
             bool separate = past || last_start > end;
             bool one = separate || by_stride[s] == -2;
             bool compatible = one;
-            for (int d : divisors[s]) compatible |= residue[d] == -2;
-            bool plain = s == 1 && (earliest[1]+k <= x || last_plain > end);
-            int flags = 1 + 2*compatible + 4*one + 8*past + 16*plain;
-            for (int j = x; j <= end; j += s) covered[j] |= flags;
             int e = earliest[s];
+            bool earlier_plain = s == 1 && e+k <= x;
+            bool earlier_one = past || e%s < x%s;
+            bool earlier = earlier_one;
+            for (int d : divisors[s]) {
+                compatible |= residue[d] == -2;
+                earlier |= min_residue[d] < x%d;
+            }
+            bool plain = s == 1 && (earlier_plain || last_plain > end);
+            int flags = 1 + 2*compatible + 4*one + 8*past + 16*plain
+                          + 32*earlier_plain + 64*earlier_one + 128*earlier;
+            for (int j = x; j <= end; j += s) covered[j] |= flags;
             if (e%s < x%s || x-e >= k*s) source[x] |= U64(1) << (s-1);
         }
     }
@@ -162,7 +173,7 @@ public:
             for (int d = 2; d <= s; ++d) if (s%d == 0) divisors[s].push_back(d);
     }
 
-    void run() {
+    void run(bool prior) {
         bool exact = k <= 64 && *std::max_element(text.begin(), text.end()) <= 1;
         U64 base = exact ? 2 : 0x9e3779b185ebca87ULL, power = 1;
         for (int j = 0; j < std::min(n, k); ++j) power *= base;
@@ -188,10 +199,14 @@ public:
             batch(exact);
         }
         std::cout << n << ' ' << k << ' ' << q;
-        for (int flag = 1; flag <= 16; flag *= 2) {
+        for (int flag = prior ? 32 : 1; flag <= (prior ? 128 : 16); flag *= 2) {
             int uncovered = 0;
             for (int f : covered) uncovered += !(f&flag);
             std::cout << ' ' << uncovered;
+        }
+        if (prior) {
+            std::cout << '\n';
+            return;
         }
         // At fixed stride, all candidate source intervals precede the target
         // in lane order. Greedy equal-length packing is optimal per lane.
@@ -215,6 +230,8 @@ public:
 
 int main(int argc, char** argv) {
     try {
+        bool prior = argc >= 2 && std::string_view(argv[1]) == "--prior";
+        if (prior) { --argc; ++argv; }
         List text;
         int arg;
         constexpr int max_size = std::numeric_limits<int>::max()-128;
@@ -231,8 +248,8 @@ int main(int argc, char** argv) {
             int cap = argc == 7 ? number(argv[6], 1, max_size) : 2000000;
             text = history(argv[1], n, i, cap);
             arg = 4;
-        } else throw std::invalid_argument("usage: progressions A/R/V/P n i k q [cap] | --word digits k q");
-        Measure(text, number(argv[arg], 2, max_size), number(argv[arg+1], 1, 64)).run();
+        } else throw std::invalid_argument("usage: progressions [--prior] A/R/V/P n i k q [cap] | --word digits k q");
+        Measure(text, number(argv[arg], 2, max_size), number(argv[arg+1], 1, 64)).run(prior);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;
