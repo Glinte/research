@@ -4,9 +4,13 @@ from collections import Counter
 from itertools import product
 import unittest
 
-from erasure_polynomials import levels
+from erasure_polynomials import insert, levels
+from local_score_obstruction import sector
+from paired_erasure_clocks import paired_step
 from queue_cycles import drive
+from reverse_erasure import dual
 from snaperz import states, sweep
+from test_erasure_law import coverage
 from test_erasure_traffic import run
 
 
@@ -18,7 +22,7 @@ def erasers(h):
                 yield x, w
 
 
-def power(terms, j, limit):
+def power(terms, j, limit, paired=False):
     """Apply B^j on finite words, retaining coefficients through limit."""
     for _ in range(j):
         updated = Counter()
@@ -27,7 +31,7 @@ def power(terms, j, limit):
                 updated[m, (0,)+word] += c
                 if m < limit:
                     updated[m+1, (1,)+word] += c
-                    updated[m+1, (0,)+drive((1,), word)] -= c
+                    updated[m+1, (0,)+insert(word, paired)] -= c
         terms = updated
     return terms
 
@@ -85,3 +89,40 @@ class ErasureOperatorsTest(unittest.TestCase):
                 source = Counter((len(y), drive(y, tail)) for _, y in pairs)
                 target = Counter((len(x), drive(x, (0,)*j+tail)) for x, _ in pairs)
                 self.assertEqual(power(source, j, limit), target)
+
+    def test_paired_coverage_and_reversal(self):
+        def phi(x):
+            return sweep(dual(x))
+
+        def move(x, a):
+            return (x+(2, 0), 0) if a else paired_step(x)
+
+        counts = Counter()
+        complete = Counter()
+        for n in range(6):
+            for x in states(2*n):
+                if n and sector(x) != 1:
+                    continue
+                for a in range(2):
+                    y, b = move(x, a)
+                    self.assertEqual(move(phi(y), b), (phi(x), a))
+                for h in range(1, 9):
+                    counts[h, n] += coverage(x, 2*h)
+                    if n <= h <= 5:
+                        y, w = run(x, (0,)*(2*h))
+                        if not y:
+                            complete[h, n, w[::2]] += 1
+        for h, layer in enumerate(levels(8, paired=True)):
+            if not h:
+                continue
+            zero = layer[(0,)*h]
+            for n in range(6):
+                self.assertEqual(sum(c*counts[h, n-i] for i, c in enumerate(zero)),
+                                 int(n == 0))
+            if h <= 5:
+                tail = (1,)*h
+                terms = power({(0, tail): 1}, h, h, paired=True)
+                self.assertEqual(Counter({(n, w): c for (n, w), c in terms.items()
+                                          if w[-h:] == tail}),
+                                 Counter({(n, w+tail): c
+                                          for (j, n, w), c in complete.items() if j == h}))

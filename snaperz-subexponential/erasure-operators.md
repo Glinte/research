@@ -235,8 +235,91 @@ bound by \((z/r)^j\), using degree at most j. Let r increase to z
 after taking j-th roots. The norm is always at least one, proving
 (4).
 
+## The packed even sector
+
+The same results hold in [sector \(S_1\)](paired-erasure-clocks.md),
+in units of pairs. Use \(K=A^2,\ \Gamma=G^2\), replace a singleton
+by \(20\), and use the [paired insertion](erasure-polynomials.md#counting-by-pairs).
+Let \(V_{h-1}^{(2)}\) count \(S_1\) rows covered at all physical
+sites by ordinary outputs 1 through \(2h\), with one power per
+pair. Let \(\beta_2\) be the supremum of their fixed-horizon
+growth rates per pair, and let \(E^{(2)}_{m,t}\) count rows of
+m pairs erasing in at most t paired steps. Then
+
+\[
+\begin{aligned}
+  V_{h-1}^{(2)}\left(\tfrac4{27}
+           \exp(c e^{-C\sqrt{\log(2+h)}})\right)&\le4,\\
+  \lim_{m\to\infty}
+  \left(E^{(2)}_{m,\lfloor m f(m)\rfloor}\right)^{1/m}
+             &=\beta_2\qquad (f(m)\to\infty,\ f(m)=m^{o(1)}).
+\end{aligned}
+\]
+
+Thus among both sectors at width \(2m\), including the packed
+orbit, at most
+\(8(27/4)^m\exp(-cm e^{-C\sqrt{\log(2+h)}})\) rows can activate
+all sites during h ordinary outputs. Indeed inverse sweep sends
+\(S_0\) to \(S_1\), costing one more output, and \(h+1\le2h\).
+There is no bound here on how many phases need a larger horizon.
+
+Here are the changes to the proofs.
+
+* Every balanced cut of an \(S_1\) row is even. At an interior
+  balanced cut the last site of the prefix is zero, since an
+  initial positive even head and the complete staggered pairs
+  through the preceding site have even mass. The first site of
+  the suffix must be positive even by the staggered rule.
+  Hence the pieces are in \(S_1\), and conversely concatenate
+  freely there. The rightmost miss split and sorted inverse
+  blocks therefore apply in this sector. The inverse window
+  \(0,\ldots,2h-1\) has the same count by taking \(2h\) sweeps.
+  A terminal miss throughout the forward window is equivalent
+  to h zero paired deletions.
+* In (2), a paired deletion removes \(20\) after K. A complete
+  driver has doubled bits in ordinary time. The remaining queue
+  after insertion is again exactly the residual of the extended
+  row, so the cancellation is unchanged. For (1) use the
+  [paired renewal estimate](rank-release-renewal.md) and the
+  containing ternary tree series, whose value at \(4/27\) is
+  \(3/2\). This proves the claimed finite-horizon bound.
+* For the [traffic proof](erasure-traffic.md), the paired
+  deletion law has the same positivity threshold argument with
+  \(\beta_2\). In particular paired insertion sends \(1^h\)
+  to \(0^h\), since physical arrivals keep growing the head of
+  \(20\). Interpolation uses the sorted inverse blocks and
+  Hölder's inequality with \(27/4\) in place of four and at
+  most \(2h\) heights. This gives
+  \(\log V_{h-1}^{(2)}(r)=O(h^\theta)\) for some \(\theta<1\)
+  whenever \(0<r<1/\beta_2\).
+* The paired queue reverses by \(\Phi=A\mathcal D\), with
+  \(\mathcal D\) the [ordinary erasure reflection](reverse-erasure.md).
+  It is an involution reversing K. For a paired deletion
+  \(x\mapsto y\) the two ordinary deletions give
+  \(\mathcal D x=\mathcal D y\Vert11\).
+  The row \(A\mathcal D y=\mathcal D I y\) ends in zero when
+  nonempty, since its terminal equals that of y. Hence
+  \(\Phi x=\Phi y\Vert20\). Taking
+  \(x=K^{-1}(y\Vert20)\) shows
+  \(\Phi(y\Vert20)=K^{-1}(\Phi y\Vert20)\).
+  In particular \(\Phi\) preserves the paired erodibles,
+  generated from empty by K and appending \(20\) by reversing
+  their erasures. For a paired service with no deletion,
+  \(\Phi x\) cannot end in \(20\), since that would force
+  \(\mathcal D x\) to end in one and thus the first ordinary
+  sweep to delete. These identities give exactly the required
+  reversal. Thus the likelihood and hitting arguments apply.
+
+The two thresholds (4) also carry over. In (5) the residual on a
+nonempty overflow has even mass. Feeding ones in pairs keeps its
+head growing, so at least one pair's worth of departures is lost
+by the paired output rule. In (6) use only \(S_1\) rows and
+their driven queues on doubled bits.
+
 Run `python3 -m unittest test_erasure_operators` for direct
 checks of (2) through eight ticks with every four-bit tail
 and of (3) on prefix probabilities through ten ticks. The tests
 also check the suffix of ones through nine ticks and the covered
-conjugation through width and horizon five.
+conjugation through width and horizon five. The paired checks
+cover reversal through five pairs, the activation reciprocal
+through eight paired ticks and the suffix through five.
