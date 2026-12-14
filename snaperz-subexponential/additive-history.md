@@ -12,6 +12,18 @@ given just the three grammars. It finds the first discrepancy
 if there is one, and can output a polynomial-size joint grammar
 through the last correct position.
 
+**Sharper bound.** The [first disagreement argument](rank-block-breaks.md#counting-first-disagreements)
+gives \(O(g^3k)\) distinct joint factors. Repeat the three
+words periodically. Each cyclic score is at most \(g+1\)
+by the grammar seam count below. At a first disagreement
+of triples, at least two coordinates differ because any two
+coordinates determine the third. Apply the argument with
+zero delay and ambiguity one. This also applies to the
+matched prefix in the algorithm, since taking a prefix
+does not increase any nonwrapping score. The original
+proof below gives more information on possible alignments
+used by the [layered argument](additive-layers.md).
+
 The relation matters. Two independent periodic indicators with
 coprime periods \(m,m+1\), each having one pulse per period,
 have grammars of size \(O(\log m)\) on two joint periods.

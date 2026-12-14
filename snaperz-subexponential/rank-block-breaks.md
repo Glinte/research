@@ -46,7 +46,12 @@ next letters minus one. For every d we have
                            B(d)\le 18E^2.                       \tag{2}
 \]
 
-Here is a direct proof. The cases \(d=0,1\) are immediate.
+This is a periodic version of the bound on branching for
+linear factor complexity. For background see the discussion
+of Cassaigne's theorem in
+[Subword complexity and decomposition of the set of factors, section 3.1](https://arxiv.org/pdf/1406.3974#page=5).
+We give a direct proof with the constant used here.
+The cases \(d=0,1\) are immediate.
 Choose \(\lceil d/2\rceil\le m<d\) with \(B(m)\le 3E\) by
 summing the increments up to d. Every special d-factor ends
 in a special m-factor z. For each d-factor with this suffix,
