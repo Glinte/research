@@ -197,3 +197,96 @@ anchor words of the chosen x and y occurrences both fit
 inside \(J'\) in the chosen stretch. This gives the two
 period requirements. Hence the number of offsets per group
 is at most T. This proves the claimed cost.
+
+## What a large count would require
+
+Take a stretch contributing \(t>1\) different shifts in (3).
+Let d be the smallest positive spacing between them. Then
+\[
+                    d\le k/(16(t-1)).
+\]
+The entire K word on J has period d. For shifts \(s,s+d\)
+and \(i,i+d\in J\), compare both keys via \(i+s+d\).
+In particular there is one periodic input to the
+[modified prefix](rank-prefix-input.md) throughout J. The
+input in each record is zero except for \(Q-P\) on the last
+empty tick. Its period in ticks is the sum of \(z+m\) over
+d consecutive records. Its sum over a period is zero by
+periodicity of P.
+
+This forces many different states on **both** sides of the
+empty site j in this one actual trajectory.
+
+* At the starts of records \(k/4+v\), for multiples v of d
+  from zero through \(k/8\), all the strict prefixes are
+  distinct. Equal prefixes would give equal modified states
+  since site j is empty at each start. The periodic input
+  and (1) of the modified prefix rule would give equal left
+  supports from those two starts through the common part
+  of J, making their spacing a period of a on \(J'\).
+* At the starts \(k/4+s\) for the t accepted shifts the
+  strict suffixes are distinct. Otherwise splice them both to
+  the same prefix at \(k/4\). The complete rows would agree
+  there and hence throughout J by determinism. The two
+  shifted \(\chi\) readings would coincide, making their
+  spacing a period of \(\chi\) on \(J'\).
+
+Both statements contradict the specified least periods if
+two states coincide. All the indicated starting records have
+the same P. Thus the strict prefixes use P particles, and
+the strict suffixes use \(n-P\). In particular an exponential
+number of delays needs linearly many sites and particles on
+**each** side. This follows by bounding either side with w
+sites and M particles by \(\binom{M+w}{w}\). If \(w=o(n)\)
+or \(M=o(n)\) its logarithm is \(o(n)\).
+
+## A simpler sufficient test and measurements
+
+Let L be the least positive integer with the following
+property at all sites. Take any d-periodic interval of K.
+Trim Ld records at each end. In what remains, at least one
+of a and \(\chi\) has period qd for some \(1\le q\le L\).
+The empty interval passes, as does a period at least the
+remaining length. Then
+\[
+                         T\le\lceil L/2\rceil .
+\]
+Indeed for \(t>1\) as above, \(2(t-1)\ge L\) would give
+\(Ld\le k/8\). The trimmed J would contain \(J'\), and a
+period at most \(k/8\) on either mark there is forbidden.
+The [scanner](rank-prefix-splice.cpp) uses the existing
+[repetition scale calculation](repeat_scale.h) with one
+piece. It also measures the same test using only \((z,m)\)
+in place of K.
+
+On widths 2 through 46 and 48, 50, 52, 56, 69, the scale
+using only lengths reaches six at 39 and 45. With both
+prefix masses included, **L is one except at the three
+widths below**, where it is two. Thus T is one in this
+sample. The intervals are inclusive and records count from
+one, with sites still numbered from zero.
+
+| Width | Site | Records failing at L equal to one | Period d |
+|---:|---:|---:|---:|
+| 42 | 23 | 10992–10995 | 1 |
+| 52 | 28 | 28650–28653 | 1 |
+| 69 | 32 | 63913–63916 | 1 |
+
+For example the four keys at width 42 are all
+\((17,5,28,28)\). The a values are \(3,1,3,1\) and the
+\(\chi\) bits are \(0,0,1,1\). The two middle records
+disagree on both marks. Moving the later right side to the
+earlier left side fails (1), while the opposite swap works.
+
+The [direct check](rank-prefix-splice.py) compares (1) with
+actual sweeps on all 2,261,692 ordered pairs of records having
+equal keys at the same site through packed width 25. It finds
+2,728 rejections and 14,288 accepted pairs with different a.
+It also verifies the reflected annotations on 35,098 records.
+The scanner compares with a direct definition of L through
+width 25. These checks use the full lap for measurement.
+
+    python3 rank-prefix-splice.py
+    g++ -O3 -std=c++17 -Wall -Wextra -pedantic rank-prefix-splice.cpp -o /tmp/splice
+    /tmp/splice --check $(seq 2 25)
+    /tmp/splice $(seq 26 46) 48 50 52 56 69
