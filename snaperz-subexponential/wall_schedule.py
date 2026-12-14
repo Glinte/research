@@ -16,6 +16,12 @@ class Return(NamedTuple):
     positive: bool       # Has a descendant at the head.
 
 
+class Tree(NamedTuple):
+    cut: int
+    mass: int
+    children: tuple
+
+
 class Schedule:
     """A query is the physical prefix through an active pull, including its pile."""
 
@@ -82,3 +88,92 @@ class Schedule:
             x = answer.end
             if x == first:
                 return Count(period, visits, runs)
+
+    def forest(self, n):
+        """One rule per distinct ordered pull tree, with mass labels only."""
+        self.count(n)
+        if n == 1:
+            return (), ()
+        keys, ids = {}, {}
+
+        def encode(x):
+            if x not in ids:
+                children = tuple(encode(y) for y in self.children[x])
+                tree = Tree(len(x)-1, sum(x), children)
+                ids[x] = keys.setdefault(tree, len(keys))
+            return ids[x]
+
+        roots = []
+        first = decode((1,)*(n-1))+(1,)
+        x = first
+        while True:
+            roots.append(encode(x))
+            x = self.returns[x].end
+            if x == first:
+                return tuple(keys), tuple(roots)
+
+
+class Clock(NamedTuple):
+    outside: int
+    extra: int
+
+
+def clocks(trees):
+    """Derive exterior durations without a single occupancy or marker address."""
+    data = []
+    for _, m, word in trees:
+        reduced = bool(word and trees[word[-1]].mass < m)
+        full = word[:-1] if reduced else word
+        d = 2+sum(data[i].outside for i in full)+sum(data[i].extra for i in full[:-1])
+        extra = data[word[-1]].outside-1 if reduced else 0
+        data.append(Clock(d, extra))
+    return tuple(data)
+
+
+def replay(n, trees, roots):
+    """Literal test decoder for a packed mass forest, one column per site."""
+    if n == 1:
+        return ((1,),)
+    data = clocks(trees)
+    before = list(range(n))
+    flag = [False]+[not decode((1,)*h)[-1] for h in range(1, n)]
+    columns = [[] for _ in range(n)]
+
+    def visit(i):
+        h, m, word = trees[i]
+        a = m-before[h]
+        first = trees[word[0]].mass-before[h-1] if word else 1
+        for j in word:
+            visit(j)
+        d, extra = data[i]
+        previous = flag[h]
+        flag[h] = bool(extra)
+        before[h] = trees[word[-1]].mass if extra else before[h-1]+1
+        b = m-before[h]
+        out = columns[h-1]
+        if h == 1:
+            out.append(1)
+            out.extend(range(m, 1, -1))
+        else:
+            out.append(int(not previous))
+            full = word[:-1] if extra else word
+            if not full:
+                # The initial transfers run until the remaining pile decreases.
+                feeds = b+first-a-1
+                out.extend(a+1-max(t-feeds, 0) for t in range(b))
+            for k, j in enumerate(full):
+                out.append(first if not k else 1)
+                out.extend([0]*(data[j].outside-1))
+                out.extend([1]*(data[j].extra if k+1 < len(full) else b))
+            if extra:
+                out.append(1 if full else first)
+                out.extend([0]*(extra-1))
+        if h == n-1:
+            columns[h].extend([1]+[0]*(d-1)+[1]*(b+extra-1))
+
+    for i in roots:
+        visit(i)
+    for j, col in enumerate(columns):
+        k = min(j+1, n-1)
+        columns[j] = tuple(col[k:]+col[:k])
+    return tuple(columns)

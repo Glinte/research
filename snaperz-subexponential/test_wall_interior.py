@@ -11,7 +11,7 @@ from snaperz import sweep
 from wall_interior import (Count, children, delay, delay_terms, head_blocks,
                            jump, length, locate, parent, positive_jump,
                            scattering, schedules, turn)
-from wall_schedule import Schedule
+from wall_schedule import Schedule, replay
 from wall_stacks import Stacks
 
 
@@ -75,7 +75,9 @@ class InteriorTest(unittest.TestCase):
             root = (n,)+(0,)*(n-1)
             x = root
             reached = set()
+            rows = []
             while True:
+                rows.append(x)
                 # Check that every table query is a physical pull and conversely.
                 for h in range(1, n):
                     if x[h] and sweep(x[:h])[-1] == 1:
@@ -84,6 +86,7 @@ class InteriorTest(unittest.TestCase):
                 if x == root:
                     break
             self.assertEqual(reached, set(solver.returns))
+            self.assertEqual(replay(n, *solver.forest(n)), tuple(zip(*rows)))
             if n > 1:
                 self.assertEqual(sum(r.positive for r in solver.returns.values()),
                                  schedule_stats(n)[3])
