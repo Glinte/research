@@ -26,6 +26,17 @@ class NativeTests(unittest.TestCase):
     def test_instruction_table(self):
         self.assertTrue(verify())
 
+    def test_padding(self):
+        for root, period in (((1, 3, 0, 2, 0, 0), 6),
+                             ((1, 3, 0, 2, 0, 2, 0, 0), 14)):
+            self.assertTrue(catalan(root))
+            y = root
+            for t in range(period):
+                self.assertEqual(y == root, t == 0)
+                self.assertFalse(y[-1])
+                y = sweep(y)
+            self.assertEqual(y, root)
+
     def test_short_tapes(self):
         for z in SHAPES:
             for a, b in product((0, 2, 4), repeat=2):
