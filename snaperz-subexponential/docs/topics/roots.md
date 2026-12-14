@@ -96,6 +96,11 @@
 - Audit · [`reflection_order_audit.py`](../../reflection_order_audit.py)
 - Data · [`reflection-order.json`](../../results/reflection-order.json)
 
+## [Independent pairs give exponentially many symmetric terminal gaps](../../reflection-packets.md)
+
+- Code · [`reflection_packets.py`](../../reflection_packets.py)
+- Tests · [`test_reflection_packets.py`](../../test_reflection_packets.py)
+
 ## [Exact reflection endpoints in an independent product of cycles](../../reflection-products.md)
 
 - Code · [`reflection_products.py`](../../reflection_products.py)

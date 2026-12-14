@@ -58,6 +58,16 @@ each q in a range of order sqrt(n). A signed sum of counts certifies
 agreement without combining the words. Here too separate small
 grammars suffice.
 
+The [support reflection](support-mirror.md) reads pile transfers
+from the lengths of occupied runs at the same edge in reversed time.
+The [edge counter](idle-history.md#hiding-every-11-pair) can therefore
+omit all ticks at which both sites are occupied. At n=69 its largest
+ratio is 168196/34, about 4947. A [further reduction](carry-return-gaps.md#constant-alphabet-including-the-gain-clocks)
+uses separate binary words, with the growth bound still open. One
+useful [addition theorem](additive-history.md) lets three separately
+compressed integer words satisfying A+B=C be combined and checked
+in polynomial time. Independent words need not combine cheaply.
+
 Away from the packed start, the [site period algorithm](site-periods.md)
 needs fewer than four times the largest individual period in literal
 sweeps. It solves a family of [interacting examples](local-history-spectrum.md)
@@ -102,6 +112,14 @@ substring ratio for these words, with a minimum of one, the cost is
 At n=69 the largest ratio is 42178/13, about 3244, on visits by
 particle 32 to site 24. The rank merge bound below implies this
 criterion. Its relation to the site criterion on packed laps is open.
+
+The [sampled version](carry-return-stars.md) records extra information
+about particles on the right, separating visits to the same position.
+The work is polynomial in n, the largest ratio and the number of
+nonempty words. Sampling every eighth rank at n=69 gives 63242
+words and reduces the largest ratio to 82523/49, about 1684.
+Sampling o(n) ranks suffices to keep the number of words
+subexponential. The remaining ratio has no such proof.
 
 The [binary path counter](path-history.md) records three bits at
 each lattice point the path visits. On returning to the same point,
@@ -239,6 +257,15 @@ sweeps for pile 392. Its balanced input lies on a separate erodible
 orbit with period 371237020808 and 58 terminal visits. The proof
 of disjointness from the packed root uses only the gap and the
 two fixed points of the reflection.
+
+The [independent pairs construction](reflection-packets.md) includes
+this example. There are exponentially many erodible candidates for the
+other end of the [two-return path](peak-gap-pair.md), even with the
+sixteen-zero section and both known colors. They pass the even-sector
+test at even widths. The [ramp tests](ramp-invariants.md) also force
+any invariant linear score using two invertible letter matrices of
+dimension o(n^0.25) to be constant on these promised inputs, even
+when fitted anew at each width.
 
 ## Counting the beginning of a packed trajectory
 

@@ -208,8 +208,8 @@
 
 ## [Discharges and moving gaps](../../carry-return-gaps.md)
 
-- Code · [`carry_return_bits.py`](../../carry_return_bits.py), [`carry_return_gaps.py`](../../carry_return_gaps.py), [`carry_return_masks.py`](../../carry_return_masks.py), [`local_history_words.py`](../../local_history_words.py)
-- Tests · [`test_carry_return_bits.py`](../../test_carry_return_bits.py), [`test_carry_return_gaps.py`](../../test_carry_return_gaps.py), [`test_carry_return_masks.py`](../../test_carry_return_masks.py)
+- Code · [`carry_return_bits.py`](../../carry_return_bits.py), [`carry_return_gains.py`](../../carry_return_gains.py), [`carry_return_gaps.py`](../../carry_return_gaps.py), [`carry_return_masks.py`](../../carry_return_masks.py), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_carry_return_bits.py`](../../test_carry_return_bits.py), [`test_carry_return_gains.py`](../../test_carry_return_gains.py), [`test_carry_return_gaps.py`](../../test_carry_return_gaps.py), [`test_carry_return_masks.py`](../../test_carry_return_masks.py)
 
 ## [Excluding return times by moving ranks in one eroding prefix](../../carry-return-layers.md)
 

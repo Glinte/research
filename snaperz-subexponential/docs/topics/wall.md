@@ -124,6 +124,11 @@
 - Code · [`mass_kernel_suffix.py`](../../mass_kernel_suffix.py)
 - Tests · [`mass_kernel_suffix_test.py`](../../mass_kernel_suffix_test.py)
 
+## [Rotating selected bits on a circular tape](../../mass-kernel-tape.md)
+
+- Code · [`mass_kernel_tape.py`](../../mass_kernel_tape.py)
+- Tests · [`mass_kernel_tape_test.py`](../../mass_kernel_tape_test.py)
+
 ## [Ordinary wall lifts and the support of the erasure clock](../../mass-kernel-units.md)
 
 - Code · [`mass_kernel_units.py`](../../mass_kernel_units.py)
