@@ -42,6 +42,30 @@ of V for radii at least B in a T-window together have at most
 recording positive and negative parts of the differences. For
 \(T\ge n\) this costs \(O(nT\log(2+B)/(1+B))\) bits.
 
+### A one-sided bound on every diagonal
+
+Every entry of \(J_b\) is at least \(-1\). If a run length
+\(\gamma_i(s-i)\) is at least two, the matching transfer leaves
+that many particles in the receiving pile. Stays cannot decrease
+its size, so the next transfer on the path is positive and sends
+at least \(\gamma_i(s-i)-1\). It lies on the same diagonal by
+[the path identity](rank-mask-diagonals.md#the-path-in-the-other-time-direction).
+A final site cannot receive two particles by the suffix bound.
+Thus moving right by one reduces the run length by at most one,
+also for lengths zero and one. Taking the positive excess over
+one, then the sliding minimum, preserves this inequality.
+
+Consequently even a one-tick vector has weight at most
+\(2\max(0,n-2b-1)\), since negative entries can occur only
+immediately after the \(n-2b-1\) possible internal centers and
+the sum is zero. At even widths the whole vector vanishes on even
+diagonals. Indeed a positive matching transfer at inverse time t
+from site \(i-1\) requires \(i-1+t\) even by the
+[alternating sectors](support-alphabet.md#two-ticks-at-even-width).
+The prefix mass \(P_i(t)\) is then even, consisting of complete
+pairs and possibly an even head. Hence
+\(s=i-t-n+P_i(t)\) is odd, with parity preserved modulo the lap.
+
 ## Reading the stream once in ordinary time
 
 Set \(Z_B(t)=J_B(-t)\). For the cut parameters of

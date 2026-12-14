@@ -20,6 +20,10 @@ def test_sparse_replay():
                           for j in range(n+1)]
                 diff = [y-x for x, y in pairwise(values)]
                 cost = sum(map(abs, diff))
+                assert min(diff) >= -1
+                assert cost <= 2*max(0, n-2*b-1)
+                if n % 2 == t % 2 == 0:
+                    assert not cost
                 assert cost <= last[t]
                 last[t] = cost
                 recovered = list(accumulate(diff, initial=0))
