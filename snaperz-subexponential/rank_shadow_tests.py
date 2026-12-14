@@ -6,14 +6,15 @@ import subprocess
 import tempfile
 import unittest
 
-from carry_return_activation import positions
+from carry_return_activation import piles, positions
+from defect_front import front
 from rank_cover import step
-from rank_shadow import Reply, Shadow, letter
+from rank_shadow import Reply, Shadow, letter, project
 from snaperz import reference_count, states
 
 
-def naive(row, m, cap, stop_at_root):
-    x = row[:m]
+def naive(row, m, cap, stop_at_root, binary=False):
+    x = project(row, m) if binary else row[:m]
     parity = changed = longest = streak = 0
     signal = []
     stop = ''
@@ -54,6 +55,36 @@ class ShadowTests(unittest.TestCase):
                         self.assertEqual(counter.words.size[v], len(signal))
                         self.assertEqual([counter.words.at(v, i) for i in range(len(signal))],
                                          signal)
+
+    def test_rounding(self):
+        counter = Shadow()
+        raised = failed = 0
+        for n in range(2, 11, 2):
+            for state in states(n):
+                if front(state) is not None:
+                    continue
+                row = positions(state)
+                after = step(row)
+                for m in range(2, n, 2):
+                    x = project(row, m)
+                    next_x = project(after, m)
+                    self.assertIsNone(front(piles(x)))
+                    self.assertEqual(piles(x)[0] % 2, state[0] % 2)
+                    forecast = step(x)
+                    blocked = x[-1] > row[m-1]
+                    raised += blocked
+                    failure = blocked and forecast[-1] > x[-1]
+                    self.assertEqual(forecast != next_x, failure)
+                    if failure:
+                        failed += 1
+                        self.assertEqual(next_x, after[:m])
+                        self.assertEqual(next_x[-2:], (x[-1]-1,)*2)
+                    if n <= 8:
+                        expected = naive(row, m, 53, False, binary=True)[0]
+                        answer = counter.forecast(row, m, 53, stop_at_root=False, binary=True)
+                        self.assertEqual(answer, expected)
+        self.assertGreater(raised, failed)
+        self.assertGreater(failed, 0)
 
     def test_periods(self):
         self.assertEqual(Shadow().packed(1), reference_count(1))

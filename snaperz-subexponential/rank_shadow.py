@@ -3,6 +3,8 @@
 import argparse
 from typing import NamedTuple
 
+from carry_return_activation import piles
+from defect_front import front
 from local_history_words import Words
 from rank_cover import step
 from rank_merge import Merge
@@ -15,6 +17,17 @@ def letter(old, new, i):
     if new[i] > old[i]:
         return 'D'
     return 'J' if i and new[i-1] == old[i] else 'F'
+
+
+def project(row, m):
+    """Native projection with rank m rounded to the parity of the right cell."""
+    if not 2 <= m <= len(row) or m % 2:
+        raise ValueError("use an even projection width")
+    state = piles(row)
+    if front(state) is not None:
+        raise ValueError("use a row in an alternating even sector")
+    last = row[m-1]
+    return row[:m-1]+(last+((last-state[0]) % 2),)
 
 
 class Reply(NamedTuple):
@@ -98,46 +111,56 @@ class Shadow(Merge):
             ticks -= run.ticks
         return self.words.join(out, self._frame_word(x, ticks, i))
 
-    def apply(self, word, tail, terminal):
+    def apply(self, word, tail, terminal, binary=False):
         """Read through a packed return, or up to but excluding a wrong prediction."""
         if not word:
             return Reply(0, tail)
-        key = word, tail, terminal
+        key = word, tail, terminal, binary
         if key not in self.replies:
             pair = self.words.children[word]
             if pair:
                 left, right = pair
-                result = self.apply(left, tail, terminal)
+                result = self.apply(left, tail, terminal, binary)
                 if not result.stop:
-                    result = result.then(self.apply(right, result.tail, terminal))
+                    result = result.then(self.apply(right, result.tail, terminal, binary))
             else:
                 move = self.words.value[word]
-                if move in ('D', 'J') and (move == 'J') != (tail[0] == tail[1]):
+                next_site = tail[0]+(move == 'D')-(move == 'U')
+                if binary:
+                    # tail[0] is the virtual rank m, tail[1] the true one.
+                    assert move in ('U', 'D') and tail[0]-tail[1] in (0, 1)
+                    fault = move == 'D' and tail[0] > tail[1]
+                    head = min(tail[0], next_site)
+                else:
+                    fault = move in ('D', 'J') and (move == 'J') != (tail[0] == tail[1])
+                    head = next_site
+                if fault:
                     result = Reply(0, tail, 0, 'fault')
                 else:
-                    head = tail[0]+(move == 'D')-(move == 'U')
-                    after = step((head,)+tail[1:])
+                    after = (next_site,)+step((head,)+tail[1:])[1:]
                     result = Reply(1, after, int(terminal > 0 and after[-1] == terminal),
                                    'root' if terminal and not after[-1] else '')
             self.replies[key] = result
         return self.replies[key]
 
-    def forecast(self, row, m, cap, *, stop_at_root=True):
+    def forecast(self, row, m, cap, *, stop_at_root=True, binary=False):
         """Correct output, length and parity before a possible fault at the next tick."""
         if not 2 <= m <= len(row) or cap < 0:
             raise ValueError("use a valid retained width and nonnegative cap")
-        x, tail = row[:m], row[m-2:]
+        x = project(row, m) if binary else row[:m]
+        index = m-1 if binary else m-2
+        tail = (x[index],)+row[m-1:]
         terminal = len(row)-1 if stop_at_root else 0
         horizon = min(cap, 16)
         while True:
             pending = self._pending(x, horizon)
             known = horizon if pending is None else pending.ticks-1
-            result = self.apply(self.signal(x, known, m-2), tail, terminal)
+            result = self.apply(self.signal(x, known, index), tail, terminal, binary)
             if result.stop or known == cap:
                 prefix = self._read(x, result.ticks).end
-                assert prefix[-2] == result.tail[0]
+                assert prefix[index] == result.tail[0]
                 self.longest = max(self.longest, result.ticks)
-                return result._replace(tail=prefix[:-2]+result.tail)
+                return result._replace(tail=prefix[:-1]+result.tail[1:])
             if pending is None:
                 horizon = min(cap, 2*horizon)
             else:
@@ -157,7 +180,7 @@ class Shadow(Merge):
         row = tuple(range(n))
         elapsed, parity = n-1, 1
         while row[-1]:
-            result = self.forecast(row, m, 4**n-elapsed)
+            result = self.forecast(row, m, 4**n-elapsed, binary=n%2 == m%2 == 0)
             elapsed += result.ticks
             parity ^= result.parity
             row = result.tail
