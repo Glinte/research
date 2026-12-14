@@ -299,12 +299,36 @@ new arithmetic tests stay easy. At width 28 the counter
 reuses 4,770 of 7,520 ticks and recovers 7,493 pulses.
 Direct simulation is faster on these samples.
 
+There is a second way to supply the prediction bound.
+[Flag a run](rank-multiple.md) on the left collision
+history if it discharges more than once. The right
+collision history sees every such run and misses some
+one-tick runs. Between consecutive flags the reflected
+history can locate all the longer runs except possibly
+the very first one. [Three successive additions](additive-layers.md)
+resolve that ambiguity and recover the original marks.
+The resulting bound is polynomial in n, the largest
+individually flagged ratio and the cost parameter for
+the binary gap test. The full flags also settle the
+last-discharge test. [Removing interior flags](local-history-measure.md#multiple-discharges)
+preserves the prediction bound but raised the largest
+ratio slightly on all six samples.
+
+With the original marking, the last-discharge check
+can now charge [only difficult factors of one pair](rank-product-sum.md#application-to-visible-episodes).
+On each visible run read the multiple-discharge bit with
+either the initial absence length or the final collision
+length. The [reflection test](rank-visible-amount.md)
+gives another choice with small integer letters.
+
 If the plain edge ratios are small but \(E_v\) is
 exponential, [three offsets](rank-visible-triangle.md) must
 vary together. Fix one left collision pattern. Its reflection
 and its right neighbor must shift relative to it and to
 each other, changing the surviving birth bits across
-exponentially many disjoint windows.
+exponentially many disjoint windows. The [reflected
+neighbors](rank-visible-align.md) must shift relative to
+one another on the same windows too.
 
 ### How widely would the difficulty have to spread?
 
@@ -337,6 +361,13 @@ legal exchanges. The strip itself must reproduce an actual
 packed history. Near the head, even a scan that moves
 inward between edges must distinguish the same large
 collection of collision windows.
+
+Even one simple incoming mass history imposes a
+[two-sided restriction](rank-clock-waves.md). If a nearby
+cut is complicated, every outward edge must distinguish
+the same large collection of samples. The earliest
+differences move earlier in time at each step outwards,
+and the latest reflected differences move later.
 
 How could we rule out that behavior? Local constraints already
 exclude the [first example of drifting patterns](rank-single-reflect-obstruction.md).

@@ -229,4 +229,3 @@ r letters and \(g+1\) complete periods since
 \(P\le8D_*^2H\). This verifies the uses of interior margins.
 The number of refinements is polynomial in g at each of a
 fixed number of stages. Summing proves the theorem.
-

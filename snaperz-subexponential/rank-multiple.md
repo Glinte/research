@@ -337,4 +337,3 @@ with the same 1,114 extra Q slots. Flag counts alone do
 not bound factor ratios.
 
     python3 rank-multiple-check.py --ends
-

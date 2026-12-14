@@ -17,6 +17,8 @@
 - Code · [`additive_history.py`](../../additive_history.py), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_additive_history.py`](../../test_additive_history.py)
 
+## [Reusing the result of an addition in a later equation](../../additive-layers.md)
+
 ## [Learning a lap by linear combinations on the time digits](../../time-tensor.md)
 
 - Code · [`time_tensor.py`](../../time_tensor.py), [`time_tensor_measure.cpp`](../../time_tensor_measure.cpp)
@@ -306,6 +308,10 @@
 
 - Code · [`rank-clock-opposite.py`](../../rank-clock-opposite.py)
 
+## [Disagreements moving outward on both collision clocks](../../rank-clock-waves.md)
+
+- Code · [`rank-clock-waves.py`](../../rank-clock-waves.py)
+
 ## [A bounded delay from a small pile to a short occupied run](../../rank-column-delay.md)
 
 - Code · [`rank-column-delay.py`](../../rank-column-delay.py)
@@ -580,6 +586,10 @@
 - Code · [`rank_mass_cuts.py`](../../rank_mass_cuts.py)
 - Tests · [`test_rank_mass_cuts.py`](../../test_rank_mass_cuts.py)
 
+## [Marking only runs with multiple discharges](../../rank-multiple.md)
+
+- Code · [`rank-multiple-check.py`](../../rank-multiple-check.py)
+
 ## [Many offsets force frequent visible drops](../../rank-offset-drops.md)
 
 ## [The same two displaced patterns throughout a forest of particle interactions](../../rank-offset-forest.md)
@@ -636,6 +646,11 @@
 ## [Checking independent periodic discharges without forming a joint word](../../rank-product-progressions.md)
 
 - Code · [`rank-product-progressions-check.py`](../../rank-product-progressions-check.py), [`rank-product-progressions.py`](../../rank-product-progressions.py)
+
+## [Checking a product against a sum of compressed words](../../rank-product-sum.md)
+
+- Code · [`rank_product_sum.py`](../../rank_product_sum.py)
+- Tests · [`test_rank_product_sum.py`](../../test_rank_product_sum.py)
 
 ## [Ordered endpoints and the exact nesting depth](../../rank-queues.md)
 
@@ -768,6 +783,10 @@
 
 - Code · [`rank-visible-check.py`](../../rank-visible-check.py), [`rank_visible.py`](../../rank_visible.py)
 - Tests · [`test_rank_visible.py`](../../test_rank_visible.py)
+
+## [A fifth pair of shifts forced by the visible mark](../../rank-visible-align.md)
+
+## [One pair for the last discharge](../../rank-visible-amount.md)
 
 ## [Two exact tests for exchanging parts of a packed lap](../../rank-visible-splice.md)
 

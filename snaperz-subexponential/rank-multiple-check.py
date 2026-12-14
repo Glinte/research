@@ -168,4 +168,3 @@ if __name__ == "__main__":
         if n < 2 or n % 2:
             parser.error("expected a positive even width")
         print(*check(n, "ends" if args.ends else "all"))
-

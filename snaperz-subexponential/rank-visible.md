@@ -74,7 +74,17 @@ notation g applied to a word denotes its factor ratio. The
 growth of these parameters on packed laps is open. Large
 joint ratios require many [legal exchanges](rank-visible-splice.md)
 if the marked masks are small. A large marked ratio with
-small plain masks requires [three simultaneous shifts](rank-visible-triangle.md).
+small plain masks requires [five pairwise shifts](rank-visible-align.md).
+
+There are now two further options for the triple test.
+At each site one can take the least scale of the
+[product test](rank-product-sum.md#application-to-visible-episodes)
+on either \((a,I)\) or \((b,I)\), or the scale for the
+[reflected pair](rank-visible-amount.md) with \(O(n)\)-sized
+alphabets. Each charges only difficult factors, with its
+own arithmetic test. A different [multiple-discharge
+marking](rank-multiple.md) suffices for both the predictions
+and this triple test, leaving only the gap test.
 
 The [sole-discharge examples](rank-sole-strip.md#the-visible-episode-tests-stay-small)
 have bounded \(E_v\) and bounded scanner scales on eleven
@@ -411,6 +421,15 @@ test is now \(d+q_s I=aI\). It is vacuous for a sole
 discharge. Otherwise it is equivalent to (3) since
 \(a+b=d+1+\gamma_s\). In particular even large joint
 triple ratios need not force a large verification cost.
+
+If both constructions exhaust their budgets, the verifier
+uses the [reflected pair](rank-visible-amount.md) and then
+tries [two product equations](rank-product-sum.md) directly.
+The product check can reuse an earlier factor even when
+the individual transfer amounts have changed. It compares
+the two **sums** of the proposed terms on those stretches.
+These checks use the same true prefix and the same
+endpoint conventions as the full pair fallbacks.
 
 ## Cost and checks
 

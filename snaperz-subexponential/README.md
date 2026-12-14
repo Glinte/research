@@ -15,7 +15,9 @@ on each edge also suffices. One marking can be replaced by a
 [check on one-tick piles](rank-singletons.md). The [visible episode
 counter](rank-visible.md) compares runs in the two directions of time.
 Its remaining checks tell us [when parts of two stretches can be
-exchanged](rank-visible-splice.md). The [rank merge theorem](rank-merge.md)
+exchanged](rank-visible-splice.md). [Flagging runs that discharge
+more than once](rank-multiple.md) reduces the extra cost bound
+to a single check on gaps. The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
 
 [Problem and small examples](review/problem.md) · [Research guide](docs/README.md) · [Notes by topic](docs/topics/README.md)
