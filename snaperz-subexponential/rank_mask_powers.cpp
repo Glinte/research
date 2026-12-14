@@ -73,18 +73,53 @@ struct Result {
     int score = 1, start = 0, length = 0, period = 0;
 };
 
-static Result measure(const List& x, bool keep_inner) {
+enum class Mode { Gaps, Inner, Paired };
+
+static Result measure(const List& x, Mode mode) {
     int n = int(x.size());
     List c = x;
     for (int j = 0; j < n; ++j)
-        if (!keep_inner || !x[(j+1)%n]) c[j] = x[j] > 0;
+        if (mode == Mode::Gaps || !x[(j+1)%n]) c[j] = x[j] > 0;
+    if (mode == Mode::Paired) {
+        List one = c;
+        int base = 1+*std::max_element(one.begin(), one.end());
+        for (int j = 0; j < n; ++j) c[j] += base*one[(n-j)%n];
+    }
     Rotations gaps(c), back_gaps(List(c.rbegin(), c.rend()));
     Rotations sizes(x), back_sizes(List(x.rbegin(), x.rend()));
     Result best;
 
+    // Greedily end each subinterval as soon as all required mismatches
+    // have occurred. X(-q) starts at q-1 in the plain reversed list.
+    auto passes = [&](int p, int start, int end, int s) {
+        for (int block = 0; block < s; ++block) {
+            int next = start;
+            for (int e = s; e > 0; --e) {
+                int d = e*p;
+                if (start+d >= end) return false;
+                int a = sizes.common(start,start+d);
+                int b = back_sizes.common((start+n-1)%n,start+d-1);
+                next = std::max(next, start+d+1+std::max(a,b));
+                if (next > end) return false;
+            }
+            start = next;
+        }
+        return true;
+    };
+
     auto inspect = [&](int p, int start, int length, bool cyclic) {
         int k = std::min(n,length);
         if (k/p < (best.score+1LL)*(best.score+1)) return;
+        if (mode == Mode::Paired) {
+            int lo = best.score, hi = int(std::sqrt(k/p))+1;
+            while (lo+1 < hi) {
+                int s = (lo+hi)/2;
+                if (passes(p,start,start+k,s)) lo = s;
+                else hi = s;
+            }
+            if (lo > best.score) best = Result{lo,start,k,p};
+            return;
+        }
         int extra = length-k;
         Starts possible;
         if (extra) possible.ranges[0] = extra;
@@ -118,9 +153,11 @@ static Result measure(const List& x, bool keep_inner) {
     };
 
     for (int p = 1; p <= n/4 && n/p >= (best.score+1LL)*(best.score+1); ++p) {
-        for (int t = 0; t < n+p; t += p) {
+        bool linear = mode == Mode::Paired;
+        for (int t = 0; t < (linear ? n-p : n+p); t += p) {
             int u = t%n, v = (u+p)%n;
             int right = gaps.common(u,v);
+            if (linear) right = std::min(right,n-p-t);
             if (right == n) {
                 inspect(p,0,2*n-1,true);
                 break;
@@ -129,6 +166,7 @@ static Result measure(const List& x, bool keep_inner) {
             // in the first p positions, with at least 2p matches left.
             if (right < 2*p) continue;
             int left = back_gaps.common(n-u,n-v);
+            if (linear) left = std::min(left,t);
             int start = (u+n-left)%n;
             inspect(p,start,left+right+p,false);
             t += (right/p)*p;
@@ -144,16 +182,18 @@ static int integer(std::string_view x) {
     return result.ec == std::errc{} && result.ptr == end ? value : -1;
 }
 
-static void report(const List& x, int edge, bool keep_inner) {
-    auto r = measure(x, keep_inner);
+static void report(const List& x, int edge, Mode mode) {
+    auto r = measure(x, mode);
     std::cout << edge << ' ' << x.size() << ' ' << r.score << ' '
               << r.start << ' ' << r.length << ' ' << r.period << '\n';
 }
 
 int main(int argc, char** argv) {
     constexpr int limit = (std::numeric_limits<int>::max()-4)/4;
-    bool keep_inner = argc > 1 && std::string_view(argv[1]) == "--keep-inner";
-    if (keep_inner) {
+    Mode mode = Mode::Gaps;
+    if (argc > 1 && std::string_view(argv[1]) == "--keep-inner") mode = Mode::Inner;
+    if (argc > 1 && std::string_view(argv[1]) == "--paired") mode = Mode::Paired;
+    if (mode != Mode::Gaps) {
         --argc;
         ++argv;
     }
@@ -166,7 +206,7 @@ int main(int argc, char** argv) {
                 if (c < '0' || c > '9') return 2;
                 x.push_back(c-'0');
             }
-            report(x,0,keep_inner);
+            report(x,0,mode);
         }
         return 0;
     }
@@ -174,8 +214,8 @@ int main(int argc, char** argv) {
     int first = argc == 3 ? integer(argv[2]) : 1;
     int stop = argc == 3 ? first : std::max(n,1)-1;
     if (argc > 3 || n < 2 || n > 64 || first < 1 || first >= n) {
-        std::cerr << "usage: rank-mask-powers [--keep-inner] n [cut]   (2 <= n <= 64)\n"
-                     "       rank-mask-powers [--keep-inner] --words   (single-digit entries)\n";
+        std::cerr << "usage: rank-mask-powers [--keep-inner|--paired] n [cut]   (2 <= n <= 64)\n"
+                     "       rank-mask-powers [--keep-inner|--paired] --words   (single-digit entries)\n";
         return 2;
     }
     std::vector<std::uint64_t> masks;
@@ -210,6 +250,6 @@ int main(int argc, char** argv) {
             }
         }
         x[0] = run;  // the root is a zero, with the last run before it
-        report(x,j,keep_inner);
+        report(x,j,mode);
     }
 }

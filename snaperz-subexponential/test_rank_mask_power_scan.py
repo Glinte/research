@@ -89,3 +89,60 @@ def test_packed_power_scan(scanner, inner):
         out = subprocess.check_output([*args, str(n)], text=True)
         for line, j in zip(out.splitlines(), range(1,n), strict=True):
             check(line, j, diagonal_word(masks, j, 0), inner)
+
+
+def paired_projection(x):
+    y = projection(x, True)
+    return tuple((a, y[-i]) for i, a in enumerate(y))
+
+
+def packable(x, y, p, s):
+    # Dynamic programming over possible ends, trying every subinterval.
+    count = [0]
+    for end in range(1, len(x)+1):
+        best = count[-1]
+        for j in range(end-s*p):
+            if count[j] <= best-1:
+                continue
+            if all(not period(word[j:end], e*p) for word in (x, y) for e in range(1, s+1)):
+                best = count[j]+1
+        if best == s:
+            return True
+        count.append(best)
+    return False
+
+
+def check_paired(line, edge, x):
+    j, n, s, q, k, p = map(int, line.split())
+    assert (j, n) == (edge, len(x))
+    c = paired_projection(x)
+    y = tuple(x[-i] for i in range(n))
+    if s > 1:
+        assert 0 <= q < q+k <= n and 1 <= p <= k//(s*s)
+        assert period(c[q:q+k], p)
+        assert not any(period(c[q:q+k], d) for d in range(1, p))
+        assert packable(x[q:q+k], y[q:q+k], p, s)
+    for a in range(n):
+        for d in range(1, (n-a)//((s+1)**2)+1):
+            b = a+d
+            while b < n and c[b] == c[b-d]:
+                b += 1
+            if b-a >= d*(s+1)**2:
+                assert not packable(x[a:b], y[a:b], d, s+1), (line, x)
+
+
+def test_paired_scan(scanner):
+    rng = Random(14)
+    words = [x for n in range(1, 9) for x in product(range(3), repeat=n)]
+    for _ in range(200):
+        n = rng.randint(8, 24)
+        words.append(tuple(v for _ in range(n) for v in (rng.randint(1, 2), 0)))
+    data = "\n".join("".join(map(str, x)) for x in words)
+    out = subprocess.check_output([scanner, "--paired", "--words"], text=True, input=data)
+    for line, x in zip(out.splitlines(), words, strict=True):
+        check_paired(line, 0, x)
+    for n in range(2, 15):
+        masks = list(map(collisions, lap(n)))
+        out = subprocess.check_output([scanner, "--paired", str(n)], text=True)
+        for line, j in zip(out.splitlines(), range(1,n), strict=True):
+            check_paired(line, j, diagonal_word(masks, j, 0))
