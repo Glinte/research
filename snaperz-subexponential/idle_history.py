@@ -264,6 +264,7 @@ class Verify:
 class Idle:
     """Discover the histories at each site from the packed input alone."""
 
+    synchronous = False
     tapes = 3
     verifier = Verify
     advance = staticmethod(step)
@@ -336,7 +337,7 @@ class Idle:
                 tails = after
                 if charged or tails[0].x == n:
                     break
-                if self.tapes == 2 and hasattr(verify, 'refine'):
+                if self.synchronous and hasattr(verify, 'refine'):
                     # Every tape emitted its correct prediction. The
                     # conservative test rejected an actual one-tick extension.
                     verify.refine()
@@ -350,6 +351,34 @@ class Idle:
 
         epsilon = parity if n > 1 else 0
         return {"period": time, "epsilon": epsilon, "pulses": (1+epsilon)*time-n+1}
+
+
+class Synchronous(Idle):
+    """Emit one letter on every tape at every tick."""
+
+    synchronous = True
+
+    @staticmethod
+    def horizon(words, data, time, base):
+        return min(words.size[word] for word in data.values())
+
+    def probe(self, data, ticks, time, tails, parity):
+        # All tapes are synchronous. For a short offer, compare from the
+        # last certified endpoint instead of rechecking the entire lap.
+        n = len(tails)
+        if ticks-time > n:
+            return super().probe(data, ticks, time, tails, parity)
+        w = self.words
+        if any(w.size[word] < ticks for word in data.values()):
+            return None
+        for t in range(time, ticks):
+            if t and tails[0].x == n:
+                return None
+            parity ^= tails[-1].x & 1
+            tails, symbols = self.advance(tails)
+            if any(w.at(data[key], t) != value for key, value in symbols.items()):
+                return None
+        return Frame(tails, dict.fromkeys(data, ticks), parity)
 
 
 def reflected_cargo(timings, site, width):

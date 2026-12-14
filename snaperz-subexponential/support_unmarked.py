@@ -5,7 +5,7 @@ See support-product.md. Scale grows only on a demonstrated false rejection.
 
 from functools import cache
 
-from idle_history import Frame, Idle, _check
+from idle_history import Synchronous, _check
 from support_pairs import PairVerify, step
 from support_product import Product
 
@@ -98,31 +98,9 @@ class UnmarkedVerify(PairVerify):
                    for q in range(1, self.scale+1)))
 
 
-class Unmarked(Idle):
+class Unmarked(Synchronous):
     tapes = 2
     verifier = UnmarkedVerify
-
-    @staticmethod
-    def horizon(words, data, time, base):
-        return min(words.size[word] for word in data.values())
-
-    def probe(self, data, ticks, time, tails, parity):
-        # All tapes are synchronous. For a short offer, compare from the
-        # last certified endpoint instead of rechecking the entire lap.
-        n = len(tails)
-        if ticks-time > n:
-            return super().probe(data, ticks, time, tails, parity)
-        w = self.words
-        if any(w.size[word] < ticks for word in data.values()):
-            return None
-        for t in range(time, ticks):
-            if t and tails[0].x == n:
-                return None
-            parity ^= tails[-1].x & 1
-            tails, symbols = self.advance(tails)
-            if any(w.at(data[key], t) != value for key, value in symbols.items()):
-                return None
-        return Frame(tails, dict.fromkeys(data, ticks), parity)
 
     @staticmethod
     def advance(tails):
