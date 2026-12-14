@@ -5,6 +5,7 @@ from itertools import product
 from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
+from mass_kernel_launch import paired_turn, paired_word
 from ring_dynamics import ring_inverse
 from snaperz import states
 
@@ -100,6 +101,27 @@ class TypicalSupportTest(TestCase):
                     else:
                         actual[0].add(y[2:])
                 self.assertEqual(actual, [set(rows(n-1, m)), set(rows(n, m-1))])
+
+    def test_paired_decision(self):
+        for c in range(4):
+            for m in range(13):
+                pairs = set(rows(2, m))
+                self.assertEqual({paired_turn(c, d, e) for d, e in pairs}, pairs)
+        for letters in product(range(3), repeat=8):
+            x = paired_word(letters)
+            if not x[3]:
+                continue
+            left = bool(x[2])
+            y = inverse_sweep(x)
+            c, d, e = letters[2:5]
+            self.assertEqual(y[3:5], paired_word(paired_turn(c, d, e)))
+            if not e:
+                self.assertEqual(y[4], x[3]-1)
+                self.assertEqual(bool(y[3]), not left)
+            else:
+                self.assertGreater(y[4], 0)
+                self.assertEqual(paired_turn(c, d, e), (d+1, e-1))
+                self.assertLessEqual(inverse_sweep(y)[3]-x[3], 2*(1-left))
 
     def test_mark_decoder_and_ambiguity(self):
         for n in range(1, 9):

@@ -7,6 +7,8 @@ of these laws, \(L=\Theta(\log N)\) with probability at least
 \(1-N^{-b}\) for any fixed \(b>0\), for all large \(N\).
 
 * A uniform Catalan row of width \(N\) under ordinary inverse sweeps.
+  At even width one may instead sample uniformly in either
+  [paired sector](paired-layers.md).
 * A uniform labelled ring of width \(N\) and mass \(M\), with
   \(M/N\) in a fixed compact subinterval of
   \((0,(5+\sqrt{57})/4)\). The upper bound even identifies the row
@@ -177,6 +179,67 @@ divided by \(p\) gives
 In particular a sequence of orbits of size \(4^N\exp(-o(N))\)
 would have sublinear average mask horizon. The masks themselves
 may still be expensive to construct.
+
+## The even packed sectors
+
+For an orbit in the paired sectors, including every even packed lap,
+the preceding mean bound improves to
+
+\[
+ O\big(\log(N+1)+\log((27/4)^{N/2}/p)\big).
+\]
+
+Use the [paired product law](mass-kernel-launch.md#the-paired-sectors).
+Draw independent geometric letters of parameter \(1/3\), decoding
+each pair \(c,d\) to \((0,2d)\) when \(c=0\) and to
+\((2c-1,2d+1)\) otherwise. The staggered alignment has a virtual
+zero before the first letter. Each sector row has weight
+\((2/3)^N 3^{-N/2}\) in its own alignment.
+Each sector at \(N=2m\) has \(\binom{3m}{m}/(2m+1)\) states,
+so conditioning again costs \(O(N^{3/2})\).
+
+Sample a live mark whenever it is in the **second** position of
+a pair. At these decisions the unexposed compressed letters to
+its right are fresh. A mark starting in a positive first position
+must stay once and is then in the second position. From a decision
+there are two possibilities.
+
+* With probability \(2/3\) the next letter \(e\) is zero.
+  The mark moves and the shifted alignment again puts it second.
+* With probability \(1/3\) the next letter is positive.
+  The mark stays twice, since after the first stay it is in a
+  positive first position.
+
+For freshness, the shifted pair on the old \(d,e\) sites is
+the [compressed permutation](mass-kernel-launch.md#stationarity)
+of \(d,e\) given \(c\). Each such permutation preserves the
+product law, and the shifted pairs farther right are fresh
+conditional on every old letter through \(e\). This last claim
+follows by exposing pairs from left to right, applying the
+permutation given the entire old prefix before each pair.
+On a move the mark lands at \(e\), so this suffices. On a
+positive test the new compressed pair is \((d+1,e-1)\).
+The second letter is fresh when only the positive test has been
+revealed. Hence the forced stay from that positive first position
+leaves a fresh right tail by the same permutation argument.
+This also handles the initial forced stay.
+
+At a decision write \(A\) for the left positivity. A move flips it,
+since the old marked site keeps \(1-A\). In the two-stay case
+the total gain is at most \(2(1-A)\), as a positive left neighbor
+remains positive for the second input. Therefore \(H-A/3\) has
+conditional drift at most \(-2/9\) if \(A=0\) and at most
+\(-2/3+1/3\) otherwise. The same exponential estimate applies,
+with at most two ticks per decision and one initial stay.
+
+The Catalan right-suffix bound used above still applies. Thus the
+number of sector rows surviving the \(4t\)-tick test is at most
+\(C N (27/4)^{N/2} e^{-ct}\), proving the improved mean bound
+and the logarithmic upper bound under sampling. For the lower
+bound move **two** units from a later tall pile to an earlier one.
+Both remain positive, their parities are preserved, and two such
+initial piles of logarithmic height exist with the required
+probability by the independent compressed letters.
 
 ## Every finite geometric mean
 
