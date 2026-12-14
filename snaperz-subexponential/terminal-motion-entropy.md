@@ -94,6 +94,27 @@ O(n²). The [fixed interior zero](peak-gap-scanner.md) excludes
 erodibility in both constructions. No lower bound on the complexity
 of a single packed trajectory follows.
 
+## A sufficient condition for the erodible language
+
+Suppose every Catalan word y admits a Catalan prefix u (possibly
+empty) such that u || y ever hits its final site. Then the erodible
+and full motion languages coincide. Indeed take a realization of
+an h-step word of width at least h+1 as above or by prepending copies
+of a silent Catalan block, and let y be its final row. The last h+1
+particles in u || y are the same up to translation. Each inverse
+update needs only the previous rank and the ranks to its right, so
+the [inverse cone](peak-gap-reflect.md) preserves these h increments.
+Remove the [longest shielded prefix](terminal-observation.md) from
+u || y. The remaining suffix is erodible and nonempty by the hit
+hypothesis. The removed prefix evolves independently, so removal
+translates the entire last-particle history.
+
+The hypothesis remains open. Through width seven every y even
+occurs as the exact suffix of an erodible row of width at most
+eleven. A complete test of these finite cases uses the fact that
+a Catalan word is erodible exactly when its ordinary cycle has no
+permanently empty site, by the shield characterization.
+
 Run `python -m unittest test_terminal_motion_entropy` for direct
-physical decoding, the residual identities and a rational bracket
-for r.
+physical decoding, the residual identities, a rational bracket
+for r and the finite suffix test.

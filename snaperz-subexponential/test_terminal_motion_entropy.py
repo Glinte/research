@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import product
 
 from frontier_rotation import decode, step
-from snaperz import sweep
+from snaperz import states, sweep
 
 
 RUN = (1, 1, 2, 5, 2)
@@ -88,3 +88,21 @@ class TerminalMotionTests(unittest.TestCase):
 
         self.assertGreater(weight(Fraction(1406111, 10**6)), 1)
         self.assertLess(weight(Fraction(1406112, 10**6)), 1)
+
+    def test_erodible_suffixes(self):
+        needed = {x for m in range(1, 8) for x in states(m)}
+        for n in range(1, 12):
+            unseen = set(states(n))
+            while unseen:
+                root = unseen.pop()
+                cycle = [root]
+                x = sweep(root)
+                while x != root:
+                    unseen.remove(x)
+                    cycle.append(x)
+                    x = sweep(x)
+                if all(map(any, zip(*cycle))):
+                    for x in cycle:
+                        for k in range(1, min(n, 7)+1):
+                            needed.discard(x[-k:])
+        self.assertEqual(needed, set())
