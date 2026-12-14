@@ -245,3 +245,89 @@ At a marker the bit flips exactly at a zero of the preceding
 saturated level. Thus B_0 equals Y_0 XOR [X_(-1)=0]. The fair
 bit Y_0 is independent of all lower trajectories and D, giving
 both equalities in (4).
+
+## 6. A reset test for the predecessor entropy
+
+In the stationary law of Section 5 put
+
+    x_i=1+X_(i−1)−X_i,      y_i=1+Y_(i−1)−Y_i,
+    u_i=1+Y_i−X_i.
+
+Read y from right to left. The update T implies
+
+    u_(i−1) = y_i       if u_i=0,
+              0         if u_i=1,
+              y_i+1     if u_i≥2.                             (5)
+
+Indeed y_i=x_i+u_(i−1)−u_i. In the three cases x_i is zero,
+u_(i−1) is zero, or x_i=u_i−1, respectively. A zero in y sends
+all three classes of u into {0,1}. A one exchanges those two
+classes. Therefore the pattern 0, any number of ones, 0 resets
+the carry to zero, regardless of what lay farther right.
+
+Let E_r be the absence of that pattern in y_(-r+1),...,y_0.
+A quantitative consequence is
+
+    1/(2g) ≤ Pr(E_r) + sum_(i=−r+1)^0 L_i,
+    L_i = H(X_i | X_j for j<i, Y_i, D).                       (6)
+
+Indeed Y through level zero and the single bit X_0 recover all X
+through zero by (5). Off E_r, Y alone through zero recovers X
+through −r. Thus the residual entropy through −r is at most Pr(E_r).
+Use the chain rule on the remaining r sites and discard some of
+the conditioning to bound the rest by the sum in (6). Equation
+(4) supplies the lower bound.
+
+In (6) the loss L_i is zero at each marked site and the saturated
+site immediately before it, conditional on D specifying these
+roles. At a marker the lower neighbor tells whether to flip. At a
+saturated site, either X_i=0 or X_i=X_(i−1)+1. The two give
+different Y_i by T. At an arbitrary site
+with b=X_(i−1) there are two possible sources of positive loss.
+
+* If the lower neighbor falls, X_i=b and X_i=b+1 both give Y_i=b.
+* Otherwise, all X_i≤b give Y_i=b+1.
+
+Finite periodic rows are conditionally injective with the entire
+prefix and branch known, by invertibility on their cycle. This
+does not establish L_i=0 in a limit. The prefix needed to make a
+site predictable can grow faster than any fixed window.
+
+### What can prevent a reset
+
+Put E equal to the intersection of all E_r. On E almost surely
+the entire spatial row Y is shallow, meaning it takes only the
+values zero and one. In fact there are bits z_j such that
+
+    X_(2j)=z_j,       X_(2j+1)=2z_j,
+    Y_(2j)=1 XOR z_j XOR z_(j−1),       Y_(2j+1)=1.           (7)
+
+To prove this, the event of no reset to the left of a marker
+decreases as the marker moves right. Its probability is unchanged
+by recentering. Thus E agrees almost surely at all markers, giving
+no reset anywhere on the line. In a block of n successive marker
+gaps, sum y_i−1 from just after the first marker through the last.
+The answer is between −1 and 1 since both endpoint heights are
+bits. Delete ones and call each remaining y_i≥2 high. There cannot
+be two adjacent zeros in the reduced list. Thus the number of
+zeros is at most the high count plus one. The total excess of
+highs over two is at most two, and there are at most two pairs of
+consecutive highs in the reduced list. Since n is arbitrary,
+invariance under recentering on E excludes both defects. Indeed
+the expected defect count in n disjoint translates of any fixed
+finite block would otherwise grow linearly.
+
+The remaining zeros and twos alternate, so the range of Y has
+diameter at most one. Since infinitely many fair independent
+marker bits take both values almost surely, Y is shallow. If the
+odd levels were zero, a one at an even level would keep the next
+odd level at zero after T, violating parity. Thus all odd levels
+of Y are one, and those of X have even values at most two. The
+even levels of X cannot be two, since that would produce three
+at the next odd level of Y. Writing the even levels as z_j, T
+gives X_(2j+1)=2z_j and then the stated formula for Y_(2j).
+
+Consequently positive exponential growth requires either a
+positive loss at some finite distance to the left of a marker,
+or positive probability for (7). The estimate does not by itself
+exclude either possibility.
