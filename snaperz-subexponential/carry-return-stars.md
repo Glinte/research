@@ -313,3 +313,83 @@ after a return carries the pending group at the packed row, so the
 long test repeats the second lap after an initial first lap. The
 [measurement tests](test_local_history_measure.py) independently
 compare counts and maxima with sets of substrings through width 15.
+
+## Comparison with rank decompositions
+
+Let J count [first rank endpoints](rank-merge.md). For any fixed
+sample set the two profile ratios, keeping every visit or only the
+active ones, satisfy
+
+    Z_all, Z_active <= poly(n,J,S_active).
+
+In particular for o(n) samples a subexponential J estimate implies
+both profile criteria. This argument leaves open a bound for all
+samples on S_active itself.
+
+First, the number of nodes with ordinary visits is at most S_active+n.
+A visit word with no active departure consists entirely of stays. Its
+node must therefore persist from its first appearance through the
+end of the observed prefix. There is at most one such node per rank.
+
+Use a [description in time and rank](rank-merge.md#a-converse-for-decompositions-in-time-and-rank)
+with polynomially many nodes in n,J, and restrict to the observed
+prefix. We can assume every used piece has a full occurrence in
+that prefix. To see this, push interval restrictions down to their
+children, memoizing by piece and pair of time endpoints. Every
+interior endpoint comes from a restriction boundary somewhere
+above it. One specified boundary descends at a time split into at
+most one child as an interior point. At a rank split it descends
+on disjoint rank ranges. Thus at any depth it has at most n copies.
+The depth and number of originating boundaries are polynomial, so
+the numbers of endpoints and pairs are polynomial as well. This
+eliminates the restrictions without a superpolynomial cost.
+
+Give each remaining piece variants for the actual rank and site
+translations, and for the profile of the first external particle
+on its right if present. All exterior cuts are free on the output
+ticks. That external particle uses F and its profile is constant,
+including the first input. This one profile supplies every sampled
+minimum extending beyond the piece. It also specifies the external
+particle's position, so it gives the initial boundary gap even on a
+first input with contact. At a rank split the initial row of the
+right child and the external profile give the context for the
+left child. The right child's first particle is inactive throughout.
+Thus the active groups across the split are empty. The bit requiring
+a preceding active neighbor is never queried on the first particle
+of the right child. In particular no history of the entire exterior
+is needed. The number of variants is polynomial in n,S_active.
+
+Within each variant construct grammars for the nonempty visit lists
+with the first records provisionally initialized at the start of the
+piece. Rank splits simply take the children with the indicated
+contexts. At a time join, concatenate the lists. Only the following
+updates are needed.
+
+* Record first and last visit times per node and first and last
+  active times per rank. On all-visit lists the first elapsed field
+  on the right can now be supplied from the last visit on the left.
+* On active lists also keep, at the first event of each node, the
+  time of this particle's most recent active event strictly earlier
+  in the piece, if any. This gives the end of a crossing inner
+  excursion. If absent there, take the last active event on the
+  left. The beginning is the previous departure at this node.
+  The h field changes only at the first active event of each rank.
+* For the start bit at each node, record whether the preceding
+  particle has been active through this node's first active event
+  of the piece. At a join also check if its last active time on the
+  left is later than the previous visit to the node on the left.
+  Only the first event at the node on the right can need a change.
+* Keep the summary of Y's active events strictly before the first
+  X activity and from the last X activity onwards. If X has none,
+  retain a single summary for the whole interval. These are parts
+  of single groups. Their vertex counts add and their first and last
+  steps combine in order. The types can be computed at single ticks
+  from the two motions and input gap. An X motion U gives RISE,
+  a D from far gives RESUME, a D from one gives FALL, and a stay
+  gives SAME. Only the first X activity on the right can need the
+  combined group.
+
+These summaries update by translating times and taking the available
+earlier or later entry as appropriate. The changes use single-letter
+patches and joins, hence polynomial grammar size. The substring
+bound follows by counting substrings crossing grammar rule seams.
