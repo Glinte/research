@@ -24,6 +24,7 @@ Use a cap that fits available memory for large widths.
     /tmp/local-history --positive 16
     /tmp/local-history --positive 16 465 6
     /tmp/local-history --singletons 16
+    /tmp/local-history --visible 18
 
 These modes include the root at tick zero and omit its first return.
 The first line reports the period p. The optional cap still counts
@@ -55,6 +56,36 @@ The third command measures only site 6. Counted substrings never wrap.
   palindrome after removing its last letter. The ratio includes that
   last letter. Lengths count letters on these lists. An empty list
   gives \(0/1\). The three final lines maximize the columns separately.
+
+### Visible episodes
+
+At even widths `--visible` measures the
+[visible-episode criterion](rank-visible.md) at sites \(1\le j<n\).
+Let \(A=M_j\) and \(C=M_{j+1}\) be the left and right collision
+masks. An episode is an occupied run of j. Call it selected if
+the left neighbor is absent at birth, and ordinary otherwise.
+It is visible if its length or its birth pile exceeds one.
+
+* **E** reports \(E_v\) on the tick clock. Mark the first A hit
+  of a selected episode exactly when its right neighbor was
+  present at birth and the preceding episode was ordinary.
+  Use the cyclic predecessor for this mark.
+* **G** reads one pair \((H,T)\) per visible episode. H records
+  any invisible episode after this one and before the next
+  visible episode, stopping at the end of the lap without
+  wrapping. T is the right support just after this episode's
+  final tick, called its drop.
+* **D** reads one triple \((b,g,q)\) per visible episode. Here b
+  is the length of the final A run, g counts consecutive C hits
+  immediately before the drop and q is the pile at the drop
+  minus one. When the drop is the only discharge in the episode,
+  use \((b,-1,-1)\). A discharge is an occupied tick with C zero.
+
+An empty list has ratio \(0/1\). The final lines maximize the
+three columns separately. G and D measure the entire joint
+query words, including factors the arithmetic tests handle
+directly. At width 18 the respective maxima are \(305/16\) at
+site 10, \(40/5\) at site 11 and \(57/4\) at site 10.
 
 ## What is measured
 

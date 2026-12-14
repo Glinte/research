@@ -78,6 +78,32 @@ def singleton_words(rows, i):
     return tuple(full), tuple(sparse), tuple(both)
 
 
+def visible_words(rows, i):
+    p = len(rows)
+    starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
+    stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
+    left = [bool(x[i-1]) for x in rows]
+    right = [i+1 < len(x) and bool(x[i+1]) for x in rows]
+    marked = [int(left[t] and x[i] > 0) for t, x in enumerate(rows)]
+    visible, drops = [], []
+    for k, (start, stop) in enumerate(zip(starts, stops, strict=True)):
+        hit = left.index(True, start, stop)
+        if hit > start and right[start] and left[starts[k-1]]:
+            marked[hit] = 2
+        if stop == start+1 and rows[start][i] == 1:
+            continue
+        visible.append(k)
+        discharges = [t for t in range(start, stop) if not right[t]]
+        g = q = -1
+        if len(discharges) > 1:
+            g = discharges[-1]-discharges[-2]-1
+            q = rows[stop-1][i]-1
+        drops.append((stop-hit, g, q))
+    gaps = tuple((nxt > k+1, right[stops[k] % p])
+                 for k, nxt in pairwise(visible+[len(starts)]))
+    return tuple(marked), gaps, tuple(drops)
+
+
 def recover(word, first, last):
     """Reconstruct right supports from occupancy and two endpoint bits."""
     out = [first]
@@ -335,6 +361,30 @@ class LocalHistory(unittest.TestCase):
             if n == 16:
                 one = subprocess.check_output(cmd+[str(len(rows)-1), "10"], text=True)
                 self.assertEqual(one.splitlines(), [*out[:2], out[11], *out[-3:]])
+
+    def test_visible(self):
+        for n in range(2, 19, 2):
+            rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--visible", str(n)]
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[:2], [f"lap {len(rows)}", "site E_d E_k G_d G_k D_d D_k"])
+            expected = []
+            for i in range(1, n):
+                marked, gaps, drops = visible_words(rows, i)
+                expected.append((i, *peak(marked), *peak(gaps), *peak(drops)))
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-3]], expected)
+            for j, name, line in zip((1, 3, 5), "EGD", out[-3:]):
+                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+                label, i, d, k, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+                self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
+            if n == 18:
+                one = subprocess.check_output(cmd+[str(len(rows)-1), "10"], text=True)
+                self.assertEqual(one.splitlines()[:3], [*out[:2], out[11]])
+                short = subprocess.run(cmd+[str(len(rows)-2)], capture_output=True, check=False)
+                self.assertNotEqual(short.returncode, 0)
+                self.assertFalse(short.stdout)
 
     def test_idle(self):
         for n in list(range(1, 21))+[24]:
@@ -887,6 +937,7 @@ class LocalHistory(unittest.TestCase):
                      ["--routes", "1"], ["--gates", "5", "1", "0"], ["--active", "5", "3", "5"],
                      ["--positive", "1"], ["--positive", "7"],
                      ["--singletons", "3"], ["--singletons", "16", "464"],
-                     ["--singletons", "8", "29", "0"]):
+                     ["--singletons", "8", "29", "0"],
+                     ["--visible", "7"], ["--visible", "8", "29", "0"]):
             status = subprocess.run([self.exe, *args], capture_output=True, check=False)
             self.assertNotEqual(status.returncode, 0)
