@@ -374,6 +374,8 @@ struct ProfileColumn {
         int previous = -1;
         std::vector<List> levels{};
         List stamps{};
+        List hist{}, closed{};
+        bool pending = false;
     };
     int width;
     std::vector<Node> nodes;
@@ -447,7 +449,8 @@ struct ProfileColumn {
     // In groups without F, replace the entire neighbor J run by its
     // difference from this run. Preserve its order on a child.
     void moving(int i, int t, int branch, const List& motion, const List& recent,
-                int r, int after, const List& sampled, const List& limit, const List& drop) {
+                int r, int after, const List& sampled, const List& limit, const List& drop,
+                bool detached) {
         if (i == 0) return;
         auto& v = nodes[current];
         bool first = i > 1 && (motion[i-1] == D || motion[i-1] == U ||
@@ -458,14 +461,14 @@ struct ProfileColumn {
         } else if (motion[i] != F) {
             if (run) first = run_first;
             explicit_run |= i > 1 && motion[i-1] == F;
-            int tag = (explicit_run ? 1 : -1)*std::min(run, 2);
-            int left = tag < 0 ? (prior == D)-(motion[i] == D) : 2;
+            int tag = (explicit_run && run > int(detached) ? 1 : -1)*std::min(run, 2+detached);
+            int left = tag < -int(detached) ? (prior == D)-(motion[i] == D) : 2;
             int delay = v.opened < 0 ? 0 : recent[i]+1-v.opened;
             int idle = t-recent[i]-1-run;
             int child = -1, shift = 2;
             List key{motion[i], r, after, delay, branch, idle, int(first), tag};
             for (auto& [u, part] : block) {
-                if (!idle && part.counts.count(-2)) {
+                if (!idle && part.counts.count(-2) && part.counts.at(-2) > int(detached)) {
                     child = u;
                     shift = part.counts.at(-2)-run;
                     part.counts.erase(-2);
@@ -474,13 +477,24 @@ struct ProfileColumn {
                     if (part.last == -2) part.last = -4+shift;
                 }
                 part.append(u, key);
-                if (idle) {
+                if (idle && !detached) {
                     const auto& counts = bands[u];
                     key.push_back(int(counts.size()));
                     key.insert(key.end(), counts.begin(), counts.end());
                 }
             }
             v.word.push_back(active_codes.emplace(std::move(key), int(active_codes.size())).first->second);
+            // In detached mode a new child chunk closes the previous
+            // histogram. Its entries are numbers of unmarked runs of
+            // length >= q, including the anonymous singleton holds.
+            if (detached && i > 1 && first && (run || motion[i] == D)) {
+                if (v.pending) {
+                    int z = active_codes.emplace(v.hist, int(active_codes.size())).first->second;
+                    v.closed.push_back(z);
+                }
+                v.pending = true;
+                v.hist.clear();
+            }
             for (int q = 1; q <= run; ++q) {
                 if (q > int(v.levels.size())) {
                     v.levels.emplace_back();
@@ -491,6 +505,10 @@ struct ProfileColumn {
                 List code{tag, left, child, shift, int(q < run), int(mark)};
                 int z = active_codes.emplace(std::move(code), int(active_codes.size())).first->second;
                 v.levels[q-1].push_back(z);
+                if (detached && i > 1 && tag >= -1) {
+                    if (q > int(v.hist.size())) v.hist.push_back(0);
+                    ++v.hist[q-1];
+                }
             }
             v.previous = t;
             v.opened = (motion[i] == U && r == 2) ? t : -1;
@@ -503,7 +521,7 @@ struct ProfileColumn {
             explicit_run = false;
         }
         int j = i+1;
-        if (j < width && motion[j] == J) {
+        if (!detached && j < width && motion[j] == J) {
             if (++neighbor_run >= 2) {
                 int u = sampled[drop[j]]-sampled[j+1];
                 auto& counts = bands[u];
@@ -516,9 +534,9 @@ struct ProfileColumn {
         add_step(i, motion, r, sampled, limit, drop);
     }
 
-    std::size_t report(int rank, RankPeak& all, RankPeak* higher = nullptr) const {
-        RankPeak top{{rank}, -1}, aux{{rank}, -1};
-        std::size_t count = 0, levels = 0;
+    std::size_t report(int rank, RankPeak& all, RankPeak* higher, RankPeak* hist) const {
+        RankPeak top{{rank}, -1}, aux{{rank}, -1}, sums{{rank}, -1};
+        std::size_t count = 0, levels = 0, groups = 0;
         List dense(symbols.size()+active_codes.size()), text;
         auto measure_word = [&](const List& word, int position, RankPeak& best) {
             // Keep the suffix-array alphabet local even at small nodes.
@@ -541,6 +559,10 @@ struct ProfileColumn {
                 ++levels;
                 measure_word(level, v.position, aux);
             }
+            if (!v.closed.empty()) {
+                ++groups;
+                measure_word(v.closed, v.position, sums);
+            }
         }
         std::cout << rank << ' ' << count << ' ' << top.position << ' '
                   << top.best.d << ' ' << top.best.k;
@@ -549,19 +571,25 @@ struct ProfileColumn {
                       << aux.best.d << ' ' << aux.best.k;
             if (higher->best < aux.best) *higher = aux;
         }
+        if (hist) {
+            std::cout << ' ' << groups << ' ' << sums.position << ' '
+                      << sums.best.d << ' ' << sums.best.k;
+            if (hist->best < sums.best) *hist = sums;
+        }
         std::cout << '\n';
         if (all.best < top.best) all = top;
-        return count+levels;
+        return count+levels+groups;
     }
 };
 
 void profiles(int width, int step, int cap, int first, int stop, std::string_view mode) {
-    const bool stills = mode == "--stills", stars = stills || mode == "--stars";
+    const bool detached = mode == "--histograms";
+    const bool stills = detached || mode == "--stills", stars = stills || mode == "--stars";
     constexpr int batch = 4;
     List sampled(width+1);
     for (int i = 0; i < width; ++i)
         sampled[i+1] = sampled[i] + (step && i%step == 0);
-    RankPeak all{{first+1}, -1}, higher{{first+1}, -1};
+    RankPeak all{{first+1}, -1}, higher{{first+1}, -1}, hist{{first+1}, -1};
     std::uint64_t count = 0;
     for (int base = first; base < stop; base += batch) {
         const int end = std::min(stop, base+batch);
@@ -588,7 +616,7 @@ void profiles(int width, int step, int cap, int first, int stop, std::string_vie
                 int after = i+1 < width ? std::min(2, next[i+1]-next[i]) : 0;
                 if (stills)
                     data[i-base].moving(i, length, branch, motion, recent, r, after,
-                                        sampled, limit, drop);
+                                        sampled, limit, drop, detached);
                 else if (stars)
                     data[i-base].active(i, length, branch, motion, recent, r, after,
                                         sampled, limit, drop);
@@ -603,13 +631,16 @@ void profiles(int width, int step, int cap, int first, int stop, std::string_vie
         }
         if (base == first)
             std::cout << (!next.back() ? "lap " : "cap ") << length
-                      << "\nrank nodes position d k" << (stills ? " levels position d k" : "") << '\n';
+                      << "\nrank nodes position d k" << (stills ? " levels position d k" : "")
+                      << (detached ? " groups position d k" : "") << '\n';
         for (int i = base; i < end; ++i)
-            count += data[i-base].report(i+1, all, stills ? &higher : nullptr);
+            count += data[i-base].report(i+1, all, stills ? &higher : nullptr,
+                                         detached ? &hist : nullptr);
     }
     std::cout << (stills ? "words " : "nodes ") << count << '\n';
     all.print(mode.substr(2));
     if (stills) higher.print("thresholds");
+    if (detached) hist.print("groups");
 }
 
 void ranks(int width, int cap, int first, int stop, RankMode mode) {
@@ -1094,7 +1125,8 @@ int main(int argc, char** argv) {
         const RankMode mode = opt == "--blanks" ? RankMode::blanks :
                               opt == "--arcs" ? RankMode::arcs : opt == "--close" ? RankMode::close :
                               opt == "--before" ? RankMode::before : RankMode::both;
-        const bool sampled = opt == "--stills" || opt == "--stars" || opt == "--profiles";
+        const bool sampled = opt == "--histograms" || opt == "--stills" ||
+                             opt == "--stars" || opt == "--profiles";
         const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
@@ -1104,7 +1136,7 @@ int main(int argc, char** argv) {
             ++argv;
         }
         if (sampled && (argc < 3 || argc > 5))
-            throw std::invalid_argument("usage: measure [--profiles | --stars | --stills] width sample-step [max-nonroot-rows [rank]]");
+            throw std::invalid_argument("usage: measure [--profiles | --stars | --stills | --histograms] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
             throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);

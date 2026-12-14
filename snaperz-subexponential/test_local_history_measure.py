@@ -441,9 +441,24 @@ class LocalHistory(unittest.TestCase):
         self.compare_profiles(trace, "stars")
 
     def test_movements(self):
-        from test_carry_return_profiles import label
         from test_carry_return_stills import trace
 
+        self.compare_movements(trace, "stills")
+
+    def test_histograms(self):
+        from test_carry_return_histograms import trace
+
+        self.compare_movements(trace, "histograms")
+
+    def compare_movements(self, trace, mode):
+        from rank_history import D
+        from test_carry_return_profiles import label
+
+        detached = mode == "histograms"
+        names = [mode, "thresholds"] + (["groups"] if detached else [])
+        header = "rank nodes position d k levels position d k"
+        if detached:
+            header += " groups position d k"
         for n in range(1, 16):
             for step in (0, 1, 3):
                 samples = range(0, n, step) if step else ()
@@ -451,16 +466,15 @@ class LocalHistory(unittest.TestCase):
                 length = len(path)-2
                 for cap, rank in ((0, None), (11, n//2+1), (length, None)):
                     steps = min(cap, length)
-                    cmd = [self.exe, "--stills", str(n), str(step), str(cap)]
+                    cmd = [self.exe, "--"+mode, str(n), str(step), str(cap)]
                     if rank:
                         cmd.append(str(rank))
                     out = subprocess.check_output(cmd, text=True).splitlines()
                     status = "lap" if length == steps else "cap"
-                    self.assertEqual(out[:2], [f"{status} {steps}",
-                                               "rank nodes position d k levels position d k"])
+                    self.assertEqual(out[:2], [f"{status} {steps}", header])
                     total = 0
-                    maxima = [Fraction(0), Fraction(0)]
-                    for line, i in zip(out[2:-3], [rank-1] if rank else range(n), strict=True):
+                    maxima = [Fraction(0)]*len(names)
+                    for line, i in zip(out[2:-1-len(names)], [rank-1] if rank else range(n), strict=True):
                         counts = {}
                         run = 0
                         for t, p in enumerate(path[:steps]):
@@ -471,22 +485,29 @@ class LocalHistory(unittest.TestCase):
                             for q in range(run+1):
                                 counts[v, q] = counts.get((v, q), 0)+1
                             run = 0
+                        if detached and i > 1:
+                            for (v, q), size in list(counts.items()):
+                                if not q:
+                                    heads = sum(c.first and bool(c.tag or c.move == D)
+                                                for c in records[i, v, 0][:size])
+                                    if heads > 1:
+                                        counts[v, -1] = heads-1
                         j, *fields = map(int, line.split())
                         self.assertEqual(j, i+1)
                         total += len(counts)
-                        for h in (0, 1):
+                        for h in range(len(names)):
                             results = [(i-v[0], *peak(tuple(records[i, v, q][:k])))
-                                       for (v, q), k in counts.items() if bool(q) == h]
+                                       for (v, q), k in counts.items() if (2 if q < 0 else bool(q)) == h]
                             size, position, d, k = fields[4*h:4*h+4]
                             self.assertEqual(size, len(results))
                             self.assertIn((position, d, k), results or [(-1, 0, 1)])
                             best = max((Fraction(a, b) for _, a, b in results), default=0)
                             self.assertEqual(Fraction(d, k), best)
                             maxima[h] = max(maxima[h], best)
-                    self.assertEqual(out[-3], f"words {total}")
-                    for name, best, line in zip(("stills", "thresholds"), maxima, out[-2:]):
-                        mode, _, _, d, k, ratio = line.split()
-                        self.assertEqual(mode, name)
+                    self.assertEqual(out[-1-len(names)], f"words {total}")
+                    for name, best, line in zip(names, maxima, out[-len(names):]):
+                        label_mode, _, _, d, k, ratio = line.split()
+                        self.assertEqual(label_mode, name)
                         self.assertEqual(Fraction(int(d), int(k)), best)
                         self.assertAlmostEqual(float(ratio), float(best))
 
