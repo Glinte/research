@@ -399,3 +399,63 @@ set of size at least \(2^{\epsilon n/4}\) for small enough
 use of directed edges is important. No common set of
 exponentially many fine positions had to survive a
 pigeonhole argument across all the samples.
+
+## Other local decodings
+
+The period failures (5) need only a local bound on ambiguity.
+Let a target word W and polynomially many readings have the
+same length \(p<4^n\), with \(g(W)\ge2^{\epsilon n}\) and
+\(\sum_X\log_2(2g(X))\le\delta n\). For any list of pairs
+XY suppose that on each interval the two readings with
+polynomial margins determine the W word there up to at most
+\(2^{\delta n}\) possibilities. Take \(m=1\). There are
+exponentially many disjoint samples with common templates,
+each having exponentially many separated selected positions
+where (5) holds for every listed pair and every other sample.
+
+Indeed mark first occurrences in W and use the same tree
+and templates, omitting the strip states. For each XY use
+both alignments in the directed graph. At fixed z the pair
+on \([z-L,z+3L]\) allows at most \(2^{\delta n}\) words
+on \([z,z+2L]\). Two candidates with the same word would
+copy the later mark. This replaces the strip bound and
+proves the assertion.
+
+In particular take the [visible marked mask](rank-visible.md)
+at even width for W and the four plain masks
+\(A=M_j,B=N_j,C=M_{j+1},D=N_{j+1}\) as readings. If the
+marked ratio grows exponentially with subexponential plain
+ratios, the [local decodings](rank-visible-triangle.md#a-mark-readable-from-any-two-of-three-masks)
+apply to AB, AC, BC and AD. All four relative shifts must
+therefore change both templates near the same separated
+positions as in (5). This argument only uses a local
+decoding for each displayed pair.
+
+## Finite comparisons
+
+The [checker](rank-clock-waves.py) verifies the one-comparison
+test at widths 16, 21, 22, 27, 28, 30 and 32. For window
+length \(2n\) and strip widths 2, 3 and 5, use every left
+cut divisible by eight and every target cut in the strip.
+Group by the required common data and take one example per
+distinct central mass word. This gives 10,262 comparisons.
+For each lower cut a the longest possible match in either
+direction uses the largest still available matching edge
+at each tick, keeping all possible continuations on smaller
+edges. The two maxima must sum to less than \(B-A-2(a-j)\)
+to rule out a matching split.
+
+For a concrete repeated test at width 32 use \(l=16,j=17,r=21\)
+and samples at inverse times 1920 and 2424. The incoming mass
+agrees from offset \(-32\) through 146. In the two windows
+the first and last disagreements measured from each start are
+
+| Window | Edge 17 | Edge 18 | Edge 19 | Edge 20 | Edge 21 |
+| --- | --- | --- | --- | --- | --- |
+| \([0,64]\) | 20, 60 | 19, 61 | 18, 62 | 17, 63 | 16, 64 |
+| \([82,146]\) | 4, 44 | 3, 45 | 2, 46 | 1, 47 | 0, 48 |
+
+This checks the two sequences and all scan choices on actual
+intervals. It makes no claim about asymptotic growth.
+
+    python3 rank-clock-waves.py
