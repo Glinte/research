@@ -65,6 +65,7 @@ class PairedSignalTest(unittest.TestCase):
     def test_residuals(self):
         for m in range(1, 13):
             p = paired_count(2*m)['period']
+            previous = {}
             for _, _, frame in frames(m, p):
                 for i in range(-1, 3*m):
                     x, y, xx, yy, occupied, q = frame['E', i]
@@ -75,8 +76,19 @@ class PairedSignalTest(unittest.TestCase):
                     self.assertEqual((xx, yy), (y, x) if c else (x, y))
                     self.assertEqual(occupied, x | y)
                     self.assertIn(c+q, (0, 1))
+                    self.assertEqual(c+q, c ^ int(x != y))
                     self.assertEqual(x+y, xx+yy)
                     self.assertEqual(x-yy, xx-y)
+                    self.assertEqual(x+2*xx-(yy+2*y), 3*(x-yy))
+                    if x != xx:
+                        previous.pop(i, None)
+                    else:
+                        if i in previous:
+                            a, b, control = previous[i]
+                            self.assertEqual(a < b, x < y)
+                            if x and a:
+                                self.assertEqual(c, control)
+                        previous[i] = (x, y, c)
 
 
 if __name__ == "__main__":
