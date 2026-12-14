@@ -1,6 +1,6 @@
 # Two collision masks facing opposite directions
 
-At **even width** the masks needed for one site can be taken
+At **every width** the masks needed for one site can be taken
 from opposite directions of time. The key is one tick that is
 guaranteed to lie inside the reflected occupied run, even though
 we do not know either endpoint of that run in advance.
@@ -17,7 +17,11 @@ over positive k without wrapping. Set
               V=\max_{0\le j<n} g(M_j,N_{j+1}).
 \]
 
-**Theorem.** For even n,
+**Theorem.** At every width,
+\[
+        \max_j g(M_j,M_{j+1},N_{j+1})=O((n+1)^3 V).
+\]
+At even width we also have
 \[
   \max_j g(M_j,N_j,M_{j+1},N_{j+1})=O((n+1)^3 V).
 \]
@@ -150,3 +154,105 @@ count residues separately to restore the annotations. This
 costs polynomially many choices per coordinate pair. For
 \(k<8n\) charge all \(k^4\) choices in a group. The number
 of groups is \(O((n^2 E)^4)\), proving the claim.
+
+## What survives at odd width
+
+Again write \(A=M_j,\ D=N_{j+1}\) and put \(C=M_{j+1}\).
+Consider \(1\le j<n\). At odd width the reflected support need
+not be known. We first recover the list of h values, with at
+most one ambiguity on a factor. This suffices to read C.
+
+Write \(U=S_{j+1}\), \(v=U[g,s)\), \(u=U(g)\) and \(w=U(e+1)\).
+The bit w is the next u since U persists across empty ticks
+of \(S_j\). With \(p=s+d\), \(E=p+h-1\), the two words are
+\[
+     C[g,e]=v\,1^{b-1}0,\qquad
+     D[g+d,E]=0\,1^{h-1}v .                                  \tag{3}
+\]
+The second formula follows from the
+[third-bit rules](support-mirror.md#what-one-edge-sees) for
+the h reflected 11s and the a retained 01s. D vanishes between
+these runs, so \(D(E+1)=D(E+2)=0\), counting the first bit of
+the next run if necessary.
+
+By the [one-block rules](gap-transfer.md#all-choices-on-one-block),
+if a is zero then \(u=[b>1]\), \(w=[h>1]\). Otherwise u and w
+are the first and last bits of v. In particular \(D(E)=w\)
+always. The word v avoids 00 and starts with one if nonempty
+and \(h=1\), except for the special choice \(h=b=1,\ v=0^a\).
+Thus each D word in (3) either vanishes or has its **first
+one on the second tick** and avoids 00 from there through E.
+
+### At most two lists of birth sizes
+
+Compare occurrences of a common interval of A starts with the
+same A bits, the same D bits through n+2 ticks past the
+interval and the same d at its first start. Supply the previous
+A bit to locate starts. Each next pivot is known once h at
+the preceding pivot is fixed.
+
+At the first disagreement the pivot p is common. Label the
+two readings so that \(h_0<h_1\), hence \(E_0<E_1\). Reading
+1 has its first one by \(p+1\le E_0+1\). The two zeros after
+\(E_0\) force \(E_1=E_0+1\). Now \(D(E_1)=0\), and the first
+one in reading 1 must be by \(E_0\), so \(D(E_0)=1\). The
+next incoming bits are \(u_0=1,\ u_1=0\). The next d values
+differ by one.
+
+At the next A start the preceding reflected endpoints are
+\(f,f+1\) and the pivots are \(p,p+1\), reusing p for this
+new step. Use subscripts 0,1 again for the current quantities.
+The reflected run starts are \(r_i=p+i-a_i\).
+
+* If \(a_0>0\), then \(v_0\) begins with one. Thus D has ones
+  from \(r_0+1\le p\) through \(r_0+h_0\). The first of these
+  is the first hit after f. It is also the first hit after
+  \(f+1\) and lies in the second reading's current run, which
+  ends no earlier than \(p+1\). Therefore \(r_1=r_0\), giving
+  \(a_1=a_0+1\). But \(v_1\) starts with zero, so
+  \(D(r_1+h_1)=0\), forcing \(h_1>h_0\). This would give
+  \(E_1\ge E_0+2\), impossible by the two zeros after \(E_0\).
+* Hence \(a_0=0\) and \(b>1\) since \(u_0=1\). Then \(u_1=0\)
+  forces \(a_1>0\) and \(h_1>1\). Reading 1 hits by \(p+1\).
+  Reading 0 has zeros from \(f+1\) through p, so the first
+  hit is at \(p+1\), giving \(a_1=1\) and \(h_0>1\). The
+  ones there have length \(h_i-1\) in each reading. They are
+  followed by a gap in reading 0 and the single bit \(v_1=0\)
+  in reading 1. Thus \(h_0=h_1\).
+
+The endpoints again differ by one and the outgoing bits are
+again 1 and 0. Induction proves agreement of all later h values.
+All comparisons use only D from the first disputed pivot through
+two ticks after each current endpoint, covered by the margin
+since \(d+h\le n\).
+
+In a family of occurrences take the earliest disagreement. Its h
+values have only two possibilities by the first comparison.
+Comparing every pair across these two classes proves that the
+whole family has at most two h lists. On full packed laps d
+starts and finishes at zero, ruling out even this disagreement.
+
+### Reading the ordinary right mask
+
+On A ones use (2). For any zero t before the next start s let
+f be the preceding reflected endpoint. Then
+\[
+     C(t)=D(t+d+h)\,[\,D\text{ has a one in }[f+1,t+d+1]\,].
+\]
+Indeed before g the indicator vanishes. From g through \(s-1\)
+the D bit is the corresponding bit of v by (3), and a nonzero
+v ensures a hit by \(g+d+1\). In particular we need no choice
+of g for a wholly invisible run.
+
+For length k supply the preceding A bit, one following A bit
+and the D margin above. Supply the initial scan value d, which
+is updated as at even width. For an initial partial zero gap
+one bit suffices to report any earlier D hit since f. There
+are at most two h lists for starts on the factor and at most
+n choices of h for a zero gap whose start s lies beyond the
+right endpoint. Thus \(O((n+1)^2)\) choices per padded opposite
+pair recover C. Charging boundary starts separately proves
+the first bound, using the head argument above for \(j=0\).
+The scan here leaves the reflected left mask undetermined on
+some local blocks. This proof makes no claim about the full
+four-reading bound at odd width.
