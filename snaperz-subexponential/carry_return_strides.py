@@ -1,10 +1,11 @@
 """Independent time strides for compressed histories. See carry-return-strides.md."""
 
-from math import gcd, lcm
+from math import gcd, isqrt, lcm
 from typing import NamedTuple
 
 from carry_return_linear import first_nonzero
 from level_history import Check
+from local_history import Predictor
 from local_history_words import Progression, combine
 
 
@@ -109,3 +110,108 @@ class Sample(Check):
             bad = first_nonzero(self.w, terms, modulus=modulus)
             good = min(good, i + stride*bad)
         return good
+
+
+class Model:
+    """One predictor per residue. Charge only progress on that predictor."""
+
+    def __init__(self, words, stride, budget):
+        self.w = words
+        self.lanes = [Predictor(words) for _ in range(stride)]
+        self.budget = budget
+        self.charges = 0
+
+    def data(self, ticks):
+        return Stripe(tuple(h.data for h in self.lanes), ticks)
+
+    def fit(self, sample, source):
+        """Reparse a previous model's text using only self copies and literals."""
+        w, step = self.w, len(self.lanes)
+        for a, h in enumerate(self.lanes):
+            at = a
+            while at < source.length:
+                request = h.propose()
+                if request:
+                    length = min(request.length, count(source.length, at, step))
+                    predicted = w.slice(h.data, request.start, request.start+length)
+                    good = sample.common(predicted, source, at, step)
+                    if good:
+                        h.copy(request.start, good)
+                        at += step*good
+                    if good == request.length:
+                        self.charges += 1
+                    if self.charges > self.budget:
+                        return False
+                    if good == length:
+                        continue
+                h.put(source.at(w, at))
+                self.charges += 1
+                at += step
+                if self.charges > self.budget:
+                    return False
+        return True
+
+    def propose(self, ticks):
+        """Bound the next block by the time of the earliest running-out lane."""
+        m = len(self.lanes)
+        trials = [h.propose() for h in self.lanes]
+        limit = min((a-ticks) % m + (m*c.length if c else 0)
+                    for a, c in enumerate(trials))
+        return trials, limit
+
+    def block(self, ticks, trials, length):
+        m = len(self.lanes)
+        lanes = [0]*m
+        for i in range(min(m, length)):
+            a = (ticks+i) % m
+            pos = trials[a].start
+            lanes[i] = self.w.slice(self.lanes[a].data, pos, pos+count(length, i, m))
+        return Stripe(tuple(lanes), length)
+
+    def accept(self, ticks, trials, good, literal):
+        m = len(self.lanes)
+        for a, h in enumerate(self.lanes):
+            used = count(good, (a-ticks) % m, m)
+            c = trials[a]
+            if used:
+                h.copy(c.start, used)
+                self.charges += int(used == c.length)
+            if literal is not None and (ticks+good) % m == a:
+                if c is None or self.w.at(h.data, c.start+used) != literal:
+                    self.charges += 1
+                h.put(literal)
+
+
+def candidates(initial, fixed=None):
+    if fixed is not None:
+        if type(fixed) is not int or fixed <= 0:
+            raise ValueError('use positive strides')
+        yield fixed, None
+        return
+    budget = initial
+    while True:
+        for stride in range(1, isqrt(budget)+1):
+            yield stride, budget
+        budget *= 2
+
+
+class History:
+    """Try strides independently. A switch reparses only this history."""
+
+    def __init__(self, sample, initial, fixed):
+        self.sample = sample
+        self.options = candidates(initial, fixed)
+        self.model = Model(sample.w, *next(self.options))
+        self.reparses = 0
+
+    def accept(self, ticks, trials, good, literal):
+        self.model.accept(ticks, trials, good, literal)
+        if self.model.budget is None or self.model.charges <= self.model.budget:
+            return
+        source = self.model.data(ticks+good+int(literal is not None))
+        for stride, budget in self.options:
+            self.reparses += 1
+            successor = Model(self.sample.w, stride, budget)
+            if successor.fit(self.sample, source):
+                self.model = successor
+                return

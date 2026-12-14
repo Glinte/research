@@ -3,7 +3,7 @@
 from random import Random
 import unittest
 
-from carry_return_strides import Sample, Stripe
+from carry_return_strides import History, Model, Sample, Stripe
 from local_history_words import Progression, Words
 from test_carry_return_linear import repeat
 
@@ -17,6 +17,39 @@ def negative(x):
 
 
 class StrideTests(unittest.TestCase):
+    def test_reparse(self):
+        rng = Random(23)
+        for old, new in ((1, 7), (5, 1), (6, 8), (13, 11)):
+            data = [rng.randrange(4) for _ in range(391)]
+            w = Words()
+            sample = Sample(w)
+            source = stripe(w, data, old)
+            self.assertFalse(Model(w, new, 1).fit(sample, source))
+            model = Model(w, new, len(data))
+            self.assertTrue(model.fit(sample, source))
+            text = model.data(len(data))
+            self.assertEqual([text.at(w, t) for t in range(text.length)], data)
+
+    def test_adaptive_prediction(self):
+        rng = Random(332)
+        w = Words()
+        history = History(Sample(w), 1, None)
+        data = [rng.randrange(2) for _ in range(8)]*20
+        ticks = 0
+        while ticks < len(data):
+            trials, limit = history.model.propose(ticks)
+            limit = min(limit, 3, len(data)-ticks)
+            proposal = history.model.block(ticks, trials, limit)
+            good = 0
+            while good < limit and data[ticks+good] == proposal.at(w, good):
+                good += 1
+            literal = data[ticks+good] if not limit or good < limit else None
+            history.accept(ticks, trials, good, literal)
+            ticks += good+int(literal is not None)
+        self.assertGreater(history.reparses, 1)
+        text = history.model.data(len(data))
+        self.assertEqual([text.at(w, t) for t in range(text.length)], data)
+
     def test_long_phase(self):
         w = Words()
         h = 7*5*(1 << 22)
