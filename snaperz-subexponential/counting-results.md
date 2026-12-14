@@ -225,6 +225,44 @@ column fails to extend one site farther. This leaves open
 whether independent timing can persist all the way to the
 boundaries on a packed lap.
 
+For the left side there is now an [exact list of possible
+gaps](rank-column-gaps.md) across all even alternating
+trajectories. If the prefix is balanced at the next arrival,
+an empty gap of \(2r+1\) ticks and arriving pile h are possible
+exactly when \(r+h\) is odd or \(r\ge5\). Starting at the
+preceding drop, a [test on that row](rank-column-launch.md)
+either predicts the next gap and pile or gives a lower bound
+on the wait. The constructions realizing the list allow
+arbitrary starting rows in those sectors.
+
+### Can one side of the row move ahead in time?
+
+At one site, record the length of each occupied run and of
+the gap before it. Add the total mass strictly to its left
+before and after the run. [Either incident flow](rank-column-flux.md)
+reveals the two masses at the run boundaries. Their difference
+is the only external input needed to evolve the
+[modified prefix](rank-prefix-input.md). It enters on the
+tick that creates the pile.
+
+Suppose these records repeat. Keep the left side of the row
+and take the right side from a later copy. The total mass
+fixes the pile at the join. The [exact test](rank-prefix-splice.md)
+asks how long the left neighbor stays empty at the start of
+the run. That length must agree between copies whenever the
+later copy discharges more than once. With just one discharge
+the amount sent at the end already agrees.
+
+The [pair counter](support_pairs.py) costs **poly(n,D,T)**.
+Here D measures the variety of windows in each adjacent pair
+of occupied-or-empty bits, taken separately. T counts how
+many delays pass the test on **one stretch** where both the
+left absence lengths and the multiple-discharge bits have
+no short period. Neither quantity is needed as input. On the
+50 widths measured, including width 69, only delay zero can
+pass under these conditions. Proving subexponential growth
+of both D and T would suffice. Both bounds remain open.
+
 ## Counting distinct substrings at one site
 
 The [local history counter](local-history.md) takes **poly(n,D)**
@@ -349,6 +387,17 @@ The [boundary test](support-boundary.md) summarizes any stretch
 of two- and three-tick runs at the following record. It requires
 two product checks only at runs of length at least four. Scale
 two and modulus two suffice at every site in the same census.
+
+The [arithmetic progression test](rank-product-progressions.md)
+can also verify marks that repeat at long independent periods.
+It counts intersections of progressions without expanding
+their joint period. A [five-tape counter](rank-product-even.md)
+at even widths can check the same relationship on two shorter
+lists. On the eleven-site example it verifies the central
+column's \(4(2^{64}+1)(2^{64}+3)\) episodes in one such check.
+The [general product check](rank-product-barrier.md) on
+arbitrary compressed proposals is coNP-complete even with one
+periodic control. These examples have open boundaries.
 
 On [four compressed cut profiles](support-strip.md) the central
 transfer test is coNP-complete even with correct neighboring site

@@ -101,7 +101,7 @@
 
 ## [Exact Snaperz counting and the remaining bounds](../../counting-results.md)
 
-- Code · [`scalar_counter.py`](../../scalar_counter.py), [`snaperz.py`](../../snaperz.py), [`wall_totals.py`](../../wall_totals.py), [`wall_wait.py`](../../wall_wait.py)
+- Code · [`scalar_counter.py`](../../scalar_counter.py), [`snaperz.py`](../../snaperz.py), [`support_pairs.py`](../../support_pairs.py), [`wall_totals.py`](../../wall_totals.py), [`wall_wait.py`](../../wall_wait.py)
 - Tests · [`test_scalar_counter.py`](../../test_scalar_counter.py)
 - Data · [`pulse-table.csv`](../../data/pulse-table.csv), [`pulses-12gt.csv`](../../data/pulses-12gt.csv)
 
@@ -301,6 +301,18 @@
 ## [Column restrictions near a prefix contact at even width](../../rank-column-even.md)
 
 - Code · [`rank-column-even.py`](../../rank-column-even.py), [`rank-column-left-check.py`](../../rank-column-left-check.py)
+
+## [What the two incident fluxes tell us separately](../../rank-column-flux.md)
+
+- Code · [`rank-column-flux.py`](../../rank-column-flux.py)
+
+## [Exact lengths of empty runs ending at height zero](../../rank-column-gaps.md)
+
+- Code · [`rank-column-gaps.py`](../../rank-column-gaps.py)
+
+## [Predicting an empty gap from the row at its first drop](../../rank-column-launch.md)
+
+- Code · [`rank-column-launch.py`](../../rank-column-launch.py)
 
 ## [Independent phases through eleven neighboring columns](../../rank-column-left.md)
 
@@ -553,6 +565,10 @@
 - Code · [`rank_prefix_excursions.py`](../../rank_prefix_excursions.py), [`sixteen_section.py`](../../sixteen_section.py)
 - Tests · [`rank_prefix_excursions_tests.py`](../../rank_prefix_excursions_tests.py)
 
+## [Driving a prefix only at births of its last site](../../rank-prefix-input.md)
+
+- Code · [`rank-prefix-input.py`](../../rank-prefix-input.py)
+
 ## [Repeated prefixes at a kernel cut](../../rank-prefix-kernel.md)
 
 - Code · [`rank_prefix_kernel.py`](../../rank_prefix_kernel.py)
@@ -562,6 +578,22 @@
 
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_prefix_reach_tests.py`](../../rank_prefix_reach_tests.py)
+
+## [Moving one half of a packed trajectory in time](../../rank-prefix-splice.md)
+
+- Code · [`rank-prefix-splice.cpp`](../../rank-prefix-splice.cpp), [`rank-prefix-splice.py`](../../rank-prefix-splice.py), [`repeat_scale.h`](../../repeat_scale.h), [`support_pairs.py`](../../support_pairs.py)
+
+## [A hard product check on compressed candidate strips](../../rank-product-barrier.md)
+
+- Code · [`rank-product-barrier.py`](../../rank-product-barrier.py)
+
+## [Five tapes with independent time and mass groups at even width](../../rank-product-even.md)
+
+- Code · [`rank-product-even-check.py`](../../rank-product-even-check.py), [`rank-product-even.py`](../../rank-product-even.py)
+
+## [Checking independent periodic discharges without forming a joint word](../../rank-product-progressions.md)
+
+- Code · [`rank-product-progressions-check.py`](../../rank-product-progressions-check.py), [`rank-product-progressions.py`](../../rank-product-progressions.py)
 
 ## [Ordered endpoints and the exact nesting depth](../../rank-queues.md)
 
