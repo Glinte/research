@@ -24,7 +24,8 @@ def lap(n, *, waits=False):
         tapes[0, 0].append((1, 1, 0, 0))
         for j in range(1, n):
             s, nxt = int(x[j] > 0), int(y[j] > 0)
-            tapes[j, 0].append((s, nxt, int(s and x[j-1] > 0), int(not s and y[j] > 1)))
+            big = int(not s and y[j] > 1 and (not waits or y[j-1] > 0))
+            tapes[j, 0].append((s, nxt, int(s and x[j-1] > 0), big))
             if not s and nxt:
                 tapes[j, 1].append(y[j])
             start = t

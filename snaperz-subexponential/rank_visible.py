@@ -30,7 +30,8 @@ def step(tails, *, waits=False):
         x = row[j]
         s, nxt = int(x > 0), int(out[j] > 0)
         a = int(s and row[j-1] > 0)
-        records[j, 0] = (s, nxt, a, int(not s and out[j] > 1))
+        large = int(not s and out[j] > 1 and (not waits or out[j-1] > 0))
+        records[j, 0] = (s, nxt, a, large)
         if not s:
             if nxt:
                 records[j, 1] = out[j]
@@ -146,6 +147,11 @@ def _links(letter, after):
 
 def _big(h):
     return int(h > 1)
+
+
+def _ordinary_big(record):
+    a, h, _ = record
+    return int(not a and h > 1)
 
 
 def _last_discharge(b, gamma, q):
@@ -307,6 +313,7 @@ class Verify(Check):
         def episodes(letter, state):
             a, h, v = letter
             _check(a >= 0 and 1 <= h < n and v in (0, 1))
+            _check(v or h == 1)
             return state, _Episodes(h, v, a, (a+h) if v else None, a if v else None)
 
         @_scan(words, _Head)
@@ -473,18 +480,28 @@ class Verify(Check):
 
                 h = take(j, 1, w.size[left.big])
                 self.same(sent, h)
-                self.same(self.image(h, _big), left.big)
                 q = self.amounts(take(j, 2, w.size[right.labels]))[1]
                 sent = q.sent
                 self.same(q.labels, right.labels)
                 self.same(q.interior, right.interior)
 
-                d = self.episodes(take(j, 3, w.size[left.tags]))[1]
+                ends = take(j, 3, w.size[left.tags])
+                d = self.episodes(ends)[1]
                 self.same(d.tags, left.tags)
                 absence, a = self.totals(left.lengths)
                 self.same(d.absence, absence)
                 _check(w.size[h] == w.size[left.tags]+end.s)
                 self.same(d.amounts, w.slice(h, 0, w.size[left.tags]))
+                if self.waits:
+                    flags = self.image(ends, _ordinary_big)
+                    if end.s:
+                        birth = w.at(h, w.size[h]-1)
+                        ordinary = a == 0 if end.continuing else states[-1].x > 0
+                        flags = w.join(flags, w.letter(int(ordinary and birth > 1)))
+                        _check(not end.waiting or birth == 1)
+                    self.same(flags, left.big)
+                else:
+                    self.same(self.image(h, _big), left.big)
                 reflected, _ = self.totals(q.weights)
                 self.same(d.reflected, reflected)
                 _check(self.gap_check(gaps, tapes[j], right, q))
@@ -519,7 +536,7 @@ class Visible(Positive):
 
 
 class FluxVerify(Verify):
-    """The fourth tick bit records silence while occupied, large births otherwise."""
+    """Mark silent ticks and large births with the left neighbor already present."""
 
     waits = True
 
