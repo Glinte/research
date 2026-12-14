@@ -43,9 +43,9 @@ class NativeProductTests(unittest.TestCase):
             self.assertEqual(self.scan("--witness", "--cube", "--repeats", r, *widths), rows)
 
     def test_square_witnesses(self):
-        self.assertEqual(self.scan("--witness", "--cube", 54, 58), [
-            (54, 5194040, 1342, 4, 9416, 588, 6, 404, 0, 0,
+        self.assertEqual(self.scan("--witness", "--cube", "--exterior", 54, 58), [
+            (54, 5194040, 1342, 4, 9416, 588, 6, 404, 0, 0, 0, 0,
              428, 16, 30, 42, 54, 2352970, 2354858, 2838314, 2840202),
-            (58, 7763970, 3931, 16, 108102, 4504, 16, 355, 122, 0,
+            (58, 7763970, 3931, 16, 108102, 4504, 16, 355, 122, 0, 0, 0,
              511, 24, 34, 44, 58, 670336, 764776, 1491652, 1586092),
         ])

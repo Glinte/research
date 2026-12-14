@@ -197,3 +197,151 @@ that common offset. All exteriors are free by nesting. The
 common period across the chosen strips is at most
 \(4^{m W_1}=2^{S/32}\). The extra bottom choices have the
 same individual bound from (2). This proves the theorem.
+
+## The product can be required inside an arbitrary long window
+
+Assume \(M=2^{o(n)}\). In **every** interval of at least
+\(2^{\delta n}\) consecutive packed outputs, for any fixed
+\(\delta>0\), we can find such a graph product for all
+sufficiently large n. In this statement replace p in the length
+and period bounds by the span T of a whole vertex contained in
+the interval. One can take
+\[
+                  T\ge\frac{2^{\delta n}}{(2n+1)M}.
+\]
+
+Indeed partition the interval into maximal vertex occurrences
+contained in it. At each depth at most two parent intervals
+are cut by its endpoints. There are at most M children per
+parent, since the children are distinct. Include up to M whole
+sinks. Thus at most \((2n+1)M\) parts suffice. A largest part v
+has at least the stated span. Apply the proof with v as sole
+sink, using just its descendants and \(p'=l_v=T\) paths. This
+also explains why no hypothesis on p is needed for this version.
+
+## A weaker test suffices to count by merging
+
+For every nonleaf v let \(H_v\) count the distinct **joint**
+rows of its right strip, from rank one past its cut through
+\(w(v)\), during its leaf interval. This is the smaller of
+\(l_v\) and the isolated period of that strip. Set
+\(H'=\max(1,\max_v H_v)\). The [piece bound](rank-gap-tapes.md)
+implies
+\[
+                          J\le\operatorname{poly}(n) M H',
+\]
+since the period clipped at the span of any individual piece
+costs at most the distinct rows of the whole strip. Using the
+joint strip simplifies the measurement here.
+
+In the search for products impose the following extra requirement
+on the highest vertex z used in the chain. For some **strict**
+ancestor v of z, require
+\[
+                              H_v\ge l_z^2.                    \tag{4}
+\]
+Thus a further group to the right, outside the h chosen groups,
+must have at least the square of the *entire* z span in distinct
+states during v. In particular \(w(z)<n\). One can replace the
+exponent two by any fixed integer greater than one.
+
+**Consequence.** If M is subexponential and \(H'\) grows
+exponentially along a subsequence, for any fixed h and m there
+are products satisfying (4) there with L exponential and
+\(Q\le L^{1/16}\). Hence bounding the lengths of only those
+products by \(2^{o(n)}\) for one fixed h and m suffices for
+subexponential merge counting given the M bound. In fact one
+can require the right strip of v to have **no repeated rows**
+from the first through the last chosen output, including every
+intervening tick.
+
+Choose v realizing \(H'\). Its first \(H'\) leaves see distinct
+right rows by invertibility. Take any interval of
+\(\lfloor\sqrt{H'}\rfloor\) leaves inside those and apply the
+preceding window assertion. The highest vertex z of the product
+is wholly within that interval, so it is a strict descendant and
+\(l_z^2\le H'\). The length and period bounds follow since
+\(L\ge\sqrt T\). The same proof works with a single piece in
+place of the full right strip if one uses the H statistic of the
+piece bound. Condition (4) alone need not put a given occurrence
+in the first \(H'\) leaves. The search uses the weaker condition.
+
+For comparison, if the only restriction on the top is
+\(w(z)<n\), then under subexponential M the absence of long
+products already bounds p. Apply the first theorem with one more
+group and drop the last group, keeping its choice fixed. Its
+predecessor is a proper top.
+
+## Testing squares and cubes
+
+Use the [Python check](rank_gap_products.py) or the
+[single-pass scanner](rank_gap_products.cpp). For each pair
+\((x,z)\) keep the paths with strip period at most \(l_x\),
+counting the pair only when at least two paths survive. The
+period is the least common multiple of the right-piece periods
+encountered on the path from x to z, excluding x. The Python
+code works from a [two-pass layout](rank_gap_tapes.py). The
+native code saves the whole row on the first leaf entering a
+queue. When that queue drains, its newly exposed strip can be
+advanced in isolation from that row up to the leaf count. A
+return in this time gives exactly the same period as testing the
+pieces. In particular a return at the time limit itself is valid.
+
+For two surviving pairs \((x,u),(u,z)\) choose two paths from
+each. Require their four strip periods to divide a common Q
+at most \(l_x\). Also require the lower two offsets to differ
+by a multiple of **both** upper periods. Count this triple
+of vertices once if some choices pass. This is the square
+test above. To extend to a cube add a pair below it and require
+the new offset difference to be a multiple of the periods of
+all four preceding strips. All six periods must fit jointly
+within the new bottom leaf length. These are sufficient tests,
+with no search over arbitrary rectangles outside the graph.
+
+The census uses no lower bound on L and allows \(Q\le L\).
+In particular its positive examples need not satisfy the much
+stronger asymptotic scale separation. The optional repetition
+threshold r changes the fit to \(rQ\le L\). The tests can
+take at least the full period to construct the graph and may
+visit many paths. They play no role in the cost of the merge
+counter.
+
+With `--witness` the scanner reports the total chains of two
+and three qualifying pairs, even before checking congruences.
+For a positive square it also gives one maximizing \(L/Q\),
+including the widths and starts. The `--exterior` columns count
+squares at proper tops and the subset satisfying (4). In this
+mode save even the child lists of vertices with no return in
+their span. In descending vertex order send to every child
+the maximum of the parent's own \(H_v\) and the score arriving
+from its ancestors. This gives exactly the maximum over strict
+ancestors at each vertex. The [native tests](test_rank_gap_products_native.py)
+compare the scanner with the two-pass implementation. The
+[Python tests](rank_gap_products_tests.py) also compare path
+periods with isolated sweeps and replay a positive square
+through the occupancy gates.
+
+    g++ -O3 -std=c++17 rank_gap_products.cpp -o /tmp/products
+    /tmp/products --witness --cube --exterior 31 54 58 66 69
+    python3 -m unittest rank_gap_products_tests test_rank_gap_products_native
+
+## Packed examples
+
+At width 54 the four windows start at
+\[
+                2352970+1888i+485344j,\qquad i,j\in\{0,1\}.
+\]
+Each has 428 outputs. The prefix through rank 30 agrees on
+all four. Ranks 31 through 42 depend only on i, and ranks 43
+through 54 only on j. Both strips have period dividing 16.
+At width 58 the corresponding starts are
+\[
+                670336+94440i+821316j .
+\]
+Here \(L=511, Q=24\), and the three widths are 34, 44 and 58.
+Both examples were replayed directly with the occupancy sweep.
+For instance from the project directory one can run
+
+    from rank_gap_products import replay
+    assert replay(54, (30, 42, 54), (2352970, 2354858, 2838314, 2840202), 428, 16)
+    assert replay(58, (34, 44, 58), (670336, 764776, 1491652, 1586092), 511, 24)

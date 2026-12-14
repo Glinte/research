@@ -59,7 +59,7 @@ struct Graph {
     std::vector<Vertex> nodes;
     Tick ticks = 0;
 
-    Graph(int n, Tick repeats) {
+    Graph(int n, Tick repeats, bool exterior) {
         std::unordered_map<Row, int> ids;
         std::vector<Queue> q(n);
         std::vector<Tick> last(n), before(n);
@@ -88,9 +88,10 @@ struct Graph {
                     id = static_cast<int>(nodes.size());
                     ids.emplace(key, id);
                     const Tick span = a == 1 ? 1 : in.span;
-                    const Tick clock = a == 1 ? 0 : period(in.first, a, b, span/repeats);
+                    const Tick clock = a == 1 ? 0 :
+                        period(in.first, a, b, exterior ? span : span/repeats);
                     nodes.push_back({span, clock, a == 1 ? ticks : in.tick, b, {}});
-                    if (clock) nodes.back().children = in.children;
+                    if (clock || exterior) nodes.back().children = in.children;
                 } else {
                     id = it->second;
                 }
@@ -107,6 +108,19 @@ struct Graph {
                 in.span = 0;
             }
         } while (row.back());
+    }
+
+    // Maximum number of distinct right-strip rows at a strict ancestor.
+    // This pass needs full-span clocks and edges even at aperiodic vertices.
+    std::vector<Tick> outside() const {
+        std::vector<Tick> maximum(nodes.size());
+        for (size_t i = nodes.size(); i-- > 0;) {
+            const Vertex& v = nodes[i];
+            Tick score = std::max(maximum[i], v.clock ? v.clock : v.span);
+            for (int child : v.children)
+                maximum[child] = std::max(maximum[child], score);
+        }
+        return maximum;
     }
 };
 
@@ -166,6 +180,7 @@ struct Census {
     std::vector<int> touched;
     Tick pairs = 0, degree = 1, span = 0, laps = 0, squares = 0;
     Tick triples = 0, quadruples = 0, cubes = 0;
+    Tick proper = 0, extended = 0;
     Square best;
 
     // Traverse chronologically so offsets of each repeated type increase.
@@ -182,8 +197,9 @@ struct Census {
         }
     }
 
-    Census(const Graph& graph, Tick threshold, bool check_cubes)
+    Census(const Graph& graph, Tick threshold, bool check_cubes, bool exterior)
         : nodes(graph.nodes), repeats(threshold), paths(nodes.size()) {
+        const auto outside = exterior ? graph.outside() : std::vector<Tick>();
         // IDs are topological. When visiting z, all lower pairs ending
         // at any descendant u have already been collected.
         std::unordered_map<int, std::vector<std::pair<int, Copies>>> below;
@@ -227,6 +243,10 @@ struct Census {
                                 });
                             if (!aligned) continue;
                             ++squares;
+                            if (exterior && outside[z]) {
+                                ++proper;
+                                extended += nodes[z].span <= outside[z]/nodes[z].span;
+                            }
                             if (check_cubes && next != below.end()) {
                                 for (const auto& low : next->second)
                                     cubes += cube(low.second, pair.second, list,
@@ -245,11 +265,12 @@ struct Census {
 
 int main(int argc, char** argv) {
     Tick repeats = 1;
-    bool witness = false, check_cubes = false;
+    bool witness = false, check_cubes = false, exterior = false;
     std::vector<int> widths;
     for (int i = 1; i < argc; ++i) {
         if (std::string(argv[i]) == "--witness") witness = true;
         else if (std::string(argv[i]) == "--cube") check_cubes = true;
+        else if (std::string(argv[i]) == "--exterior") exterior = true;
         else if (std::string(argv[i]) == "--repeats" && i+1 < argc) {
             if (argv[i+1][0] == '-') return 1;
             repeats = std::stoull(argv[++i]);
@@ -263,15 +284,17 @@ int main(int argc, char** argv) {
     std::cout << "n p pairs max_copies max_span max_laps squares";
     if (witness) std::cout << " triples quadruples";
     if (check_cubes) std::cout << " cubes";
+    if (exterior) std::cout << " proper extended";
     if (witness) std::cout << " [length clock a b c start00 start10 start01 start11]";
     std::cout << '\n';
     for (int n : widths) {
-        Graph graph(n, repeats);
-        Census c(graph, repeats, check_cubes);
+        Graph graph(n, repeats, exterior);
+        Census c(graph, repeats, check_cubes, exterior);
         std::cout << n << ' ' << graph.ticks << ' ' << c.pairs << ' ' << c.degree
                   << ' ' << c.span << ' ' << c.laps << ' ' << c.squares;
         if (witness) std::cout << ' ' << c.triples << ' ' << c.quadruples;
         if (check_cubes) std::cout << ' ' << c.cubes;
+        if (exterior) std::cout << ' ' << c.proper << ' ' << c.extended;
         if (witness) {
             const auto& w = c.best;
             if (w.length) {
