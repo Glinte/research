@@ -3,6 +3,7 @@
 from itertools import product
 
 from clock_lift_doublings import prime
+from height_rows import local
 from queue_cycles import step
 
 
@@ -58,6 +59,58 @@ def certificate():
     return tuple(rows)
 
 
+def ancestors(first):
+    """Possible ancestors of cut 10 between A and B in the 17-site test."""
+    a = (first, 3, 2, 1, 0, 5, 4, 3, 2, 1, 0, 1, 0, 3, 2, 1, 0)
+    cuts = {10}
+    for _ in range(10):
+        yield tuple(sorted(cuts))
+        b = local(a)
+        if not cuts or not 0 < min(cuts) or max(cuts) >= len(b):
+            raise ArithmeticError("insufficient window for the tested cuts")
+        cuts = ({i-1 for i in cuts if a[i-1] == 1}
+                | {i for i in cuts if b[i] == 0})
+        a = b
+    yield tuple(sorted(cuts))
+
+
+def survive(queues, first, pairs):
+    """Number of paired drives keeping every queue alive at each prefix."""
+    counts = [0]*(pairs+1)
+
+    def visit(row, depth):
+        counts[depth] += 1
+        if depth == pairs:
+            return
+        for bit in (0, 1) if depth else (first,):
+            next_row = []
+            for q in row:
+                out, y = step(q, bit)
+                other, z = step(y, bit)
+                if out != other:
+                    raise ArithmeticError("unpaired output")
+                if not z:
+                    break
+                next_row.append(z)
+                bit = out
+            else:
+                visit(next_row, depth+1)
+
+    visit(queues, 0)
+    return tuple(counts)
+
+
+def six_runs():
+    """Three forbidden runs, sampled through the first failing pair."""
+    a, b = prime(3), prime(1)+prime(2)
+    return (survive((a,)*5, 0, 14), survive((b,)*8, 1, 17),
+            survive((b, a, a), 1, 5))
+
+
 if __name__ == "__main__":
     for m, (count, maximum) in enumerate(certificate(), 1):
         print(2*m, count, maximum)
+    for first in (0, 4):
+        print(first, tuple(ancestors(first)))
+    for counts in six_runs():
+        print(len(counts)-1, sum(counts), counts[-1])

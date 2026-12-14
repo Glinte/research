@@ -375,3 +375,86 @@ For an open string of k such intervals the same calculation gives
 total width at least 6k−4, plus two for each interval initially
 of width at least eight. The [tests](carry_return_survival_test.py)
 check the table and both copies of actual doublings on two branches.
+
+## 7. A backward restriction and the full 34 ticks
+
+Suppose the saturated column S immediately before the doubling
+is at level at least ten, and use **34 ticks** beginning with the
+doubling tick. The gap theorem ensures they fit. In this case at
+most floor(9d/56) old labels survive on both sides. Consequently
+the limsup of the live fraction along doublings is at most 9/56.
+
+Here is a local form of the bound. Select any cuts at S with
+ancestors ten levels earlier. Suppose that in each of two
+continuations with opposite first bits these cuts are still
+distinct after the 34 ticks. Then consecutive selected cuts are
+at least six apart. Among any nine consecutive intervals at least
+one has width at least eight.
+
+### Looking down two levels
+
+Every selected cut s follows a prime of width at least four.
+Indeed write H for the [column predecessor](height-rows.md).
+The two steps from H²S to S either stay at s or start at s−2
+and move twice. Staying requires HS(s)=0, thus S(s+1)=1.
+But S(s+2)=0 by saturation, so HS(s+1)=0 as well and the flat
+step gives H²S(s)>0. Moving twice requires HS(s−2)=1, and
+S(s−1)=1 then forces S(s−2)=2. This proves the claim.
+
+Thus the smallest candidate interval is P_2. On the side
+starting with an idle pair there are two idle pairs by Section 6.
+These send P_2 first to P_1 and then to empty. So every interval
+has width at least six. There are just two choices of width six,
+
+    A = P_3,          B = P_1 || P_2.
+
+### Looking down ten levels
+
+The order AB is impossible. At its middle cut the 17 entries
+of S from ten phases before through six after are
+
+    c321 054321 010321 0,          c=0 or 4.
+
+Only the initial digit depends on the prime preceding the first
+selected cut. Number these sites from zero. The possible ancestors
+of the middle cut, starting at index 10 and descending one level at
+a time, are the same in both cases.
+
+    10 → {9,10} → 8 → 7 → 6 → {5,6} → {4,6}
+       → {3,4,5} → 2 → 1 → ∅.
+
+For each current site i include i−1 if the current height there
+is one, and i if the preceding column has a zero there. This is
+exactly (7) in reverse. The [check](carry_return_survival.py)
+uses H on the available window, dropping unfinished flat runs
+at the right. Every entry needed is reached.
+
+### Looking up 34 levels
+
+Three more patterns are impossible. Force just the given first
+digit in the paired drive on the left, and try both digits at
+each later step. Pass the digit through the listed queues in
+order, retaining a prefix only while all queues are nonempty.
+
+| Pattern | First digit | First depth with no prefix | Total prefixes retained including empty |
+|---|---:|---:|---:|
+| AAAAA | 0 | 14 | 265 |
+| BBBBBBBB | 1 | 17 | 1355 |
+| BAA | 1 | 5 | 15 |
+
+Both starting digits occur by hypothesis. This gives the three
+exclusions by finite recursion, also in the [check](carry_return_survival.py).
+Without AB a run must have all its B intervals before all its
+A intervals. There are at most four A intervals if no B occurs.
+Otherwise there are at most seven B intervals followed by at most
+one A interval. Hence nine successive intervals have total width
+at least 56.
+
+For a finite branch choose the left endpoints of the surviving
+labels as in Section 6. Counting all cyclic groups of nine proves
+the bound even for a shorter cycle by repetition. The updated
+live fraction is at most half the old one plus half of 9/56,
+and it cannot increase before the next doubling.
+
+Run `python3 -m unittest carry_return_survival_test` for both
+finite tests and checks against the transported cuts.
