@@ -160,3 +160,33 @@ Choose a fixed A large enough that \(A R\ge 4D m+e+1\).
 The count and length requirements at the top follow from
 \(R=o(n)\) and the original exponential count everywhere.
 This proves the theorem.
+
+## A three-level tree with a nonempty omitted suffix
+
+The [checker](rank-spread-example.py) gives \(R_4\ge3\) for the
+two collision bits at width 37. Use site 20, k equal to 32,
+zero overlap and half-open intervals with the first output
+indexed zero. Take \([85000,122900)\) with 12721 fresh words
+as the top node. Split it at 105000. The exclusive counts are
+6726 and 5976. Both sides use all 37 ranks and all 37 sites.
+
+The two rows below give the two children. In each row use
+the first and last endpoints for the node and split at the
+middle endpoint. Use the resulting two parts in full as the
+last level nodes, splitting them at the second and fourth
+endpoints respectively.
+
+| Child | Five endpoints | Count | Counts in its four final parts |
+|---|---|---:|---|
+| Left | 90100, 92600, 95000, 98800, 102800 | 5046 | 1251, 1255, 1246, 1230 |
+| Right | 109800, 112900, 116900, 120500, 122900 | 4760 | 1212, 1147, 1164, 1202 |
+
+Every interval below the top split, starting with the two
+children, uses ranks 1 through 34 and sites 0 through 32.
+All rows projected onto these ranks in the two children are
+distinct. The last three particles have period five on each
+child and all listed endpoints agree modulo five. Thus small
+trees satisfying the common period and terminal congruences
+can occur even with a nontrivial strip.
+
+    python3 rank-spread-example.py
