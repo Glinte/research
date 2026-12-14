@@ -225,3 +225,114 @@ bound measures this particular way of reaching the last site.
 The [tests](mass_kernel_carrier_test.py) check every intermediate
 triple against ordinary inverse sweeps on all feasible passes
 through suffix length seven.
+
+## The last reset between saturations
+
+There is a different restriction on the paired drives from one
+positive saturation of a [singleton branch](height-window.md) to a
+later saturation. Here digits are in forward order. A digit 0 means
+two idle ticks and 1 means two arrivals. Write
+
+    P_m = (2) || O_(2m−2) || (0),      R_j = (j) || 0^(j−1).
+
+Take a nonempty staggered queue whose first prime is shallow, drive
+it by a nonempty word w of g digits, and suppose its final first
+prime is P_m. Use [head resets](clock-lift-records.md), meaning
+an idle pair beginning at head two. The queue stays nonempty since
+the empty queue is absorbing.
+
+**Claim.** Cut w just after the last reset, or at the beginning if
+there was none. At this cut the first prime is packed R_(2b) for
+some 1≤b≤m, and the rest of w is exactly
+
+    1^(m−b) 0^(m−1).                                            (1)
+
+Without a reset b=1. If b>1 the first prime just before the last
+reset was P_1. In this case the preceding digit, if present, was
+itself a reset to P_1. The endpoint index m and the word w alone
+therefore determine the cut and b. Remove the last m−1 zeros,
+then the maximal suffix of ones, leaving a prefix ending with the
+reset digit or empty.
+
+Every suffix of w has at least as many zeros as ones. A nonempty
+suffix with equality must be 1^(m−1) 0^(m−1). Both statements also
+apply with an arbitrary staggered initial queue provided its final
+first prime is P_m.
+
+### Proof
+
+Over any suffix take h to be the starting head, and let r be the
+sum of all new reset heads in it. Each arrival pair adds two, each
+idle pair subtracts two, with the indicated additional contribution
+at a reset. Since the final head is two,
+
+    2 (#zeros − #ones) = h−2+r.
+
+Equality of the digit counts thus requires h=2 and no reset.
+
+Consider a final interval without a reset, now counting physical
+ticks. At its start write l for the first prime width and h for the
+head. Let A be the number of individual arrivals, so the duration
+is h+2A−2. Until a reset the first prime keeps its width on idle
+ticks and grows by one on arrivals. Indeed writing this prime as
+the wrapping of v, its interior v changes by the
+[prime identities](prime-slices.md) to the sweep of v on idle ticks
+and the sweep of (1)||v on arrivals.
+
+If A>0 let t be the one-based time of the last arrival. At the end
+the interior is O_(l+A−1). Undoing through that last arrival must
+restore a word beginning with a singleton. The first j inverse
+sweeps of O_n give
+
+    (j+1) || O_(n−j−1) || 0^j      for 0≤j<n,
+
+so a positive number of inverse sweeps to such a singleton must be
+at least n. Hence
+
+    h+2A−2−t+1 ≥ l+A−1,      A ≤ t ≤ h−l+A.
+
+As l≥h, equality holds throughout. The starting first prime was
+packed and all arrivals came first. In particular any balanced
+nonempty suffix starts at P_1 and has the claimed form.
+
+Use this argument on the whole interval since the last reset.
+If A=0 the same inverse ramp with j=h−2 and n=l−1 gives the
+starting first prime
+
+    (h) || O_(l−h) || 0^(h−1).
+
+When there was a reset this word must have l=h. Otherwise its
+second entry is positive, so applying I to undo the final tick of
+the reset increases the head, whereas the intermediate head had
+to be one. A positive entry stays positive when processed from
+the right. Without a reset the initial shallow head is two, so
+A=0 would give zero duration. Thus in every case l=h=2b. The
+width and duration identities now give (1).
+
+If b>1 undo the last reset from the packed prime. The first
+inverse sweep gives a prefix (1,2b−1,0,0) and the next gives
+(2,0) as its first two cells. The trailing zeros of the packed
+prime isolate this computation from any later cells or restored
+deletions. Reaching P_1 on the preceding digit is possible only
+by a reset, since a positive interval without a reset ending at
+P_1 was just excluded. This proves all assertions.
+
+### Drives at old zero cuts
+
+The [transport of zeros](height-queue.md#5-queue-boundaries-as-paths-of-zeros)
+supplies such a queue at any cut of the earlier saturation by
+including enough copies on its right to avoid extinction. One may
+also take enough preceding copies on the left to view the same
+drive as the output of a wide shallow queue. Thus if g≥13 every
+such drive contains a reset. Otherwise (1) would require an initial
+run of g individual arrivals, contradicting the
+[sharp upper bound of twelve](height-runs.md) on that output.
+In particular its **whole** idle excess is positive.
+
+The [filter](mass_kernel_carrier.py) also checks the suffix inequalities
+on the prefix just before each forced reset, where the head is two.
+It gives necessary conditions only. The
+[tests](mass_kernel_carrier_test.py) check all paired drives through
+eight digits on staggered queues through width eight starting with
+a shallow prime, including the actual reset positions and packed
+prefixes.

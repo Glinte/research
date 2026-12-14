@@ -120,6 +120,37 @@ def transfer(zero, one, steps=128, width=WINDOW, paired=False):
     return max(weights)
 
 
+def shallow_stage(word, m):
+    """Necessary final stage for a paired drive from a shallow first prime to P_m.
+
+    Return (prefix length, packed half-width), or None if the test rules it out.
+    The prefix includes the last reset. A zero prefix length means no reset.
+    """
+    word = tuple(word)
+    if type(m) is not int or m < 1 or not word or any(b not in (0, 1) for b in word):
+        raise ValueError("positive final prime index and nonempty binary drive required")
+    k = len(word)-m+1
+    if k < 0 or any(word[k:]):
+        return None
+    while k and word[k-1]:
+        k -= 1
+    arrivals = len(word)-k-(m-1)
+    b = m-arrivals
+    if b < 1 or (not k and b != 1):
+        return None
+    # The last reset starts at head two. For b>1 the preceding
+    # prefix digit (if present) also reset, to P_1.
+    for stop in ((k-1, k-2) if b > 1 else (k-1,)):
+        if stop <= 0:
+            continue
+        excess = 0
+        for digit in reversed(word[:stop]):
+            excess += 1-2*digit
+            if excess < 0:
+                return None
+    return k, b
+
+
 def schedule(tail):
     """Zero for a stall, one for an advance, at the incoming pile."""
     room = 0

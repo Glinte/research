@@ -5,7 +5,7 @@ from arithmetic_return_family import inverse_sweep
 from eroding_prefix import ErasureClassifier
 from local_score_obstruction import sector
 from mass_kernel_carrier import (
-    complete, language, schedule, suffix, transfer, undo, witness,
+    complete, language, schedule, shallow_stage, suffix, transfer, undo, witness,
 )
 from queue_cycles import drive, step
 from snaperz import states
@@ -96,6 +96,55 @@ class CarrierTest(TestCase):
                             continue
                         out = drive(x, tuple(b for b in bits for _ in range(unit)))
                         self.assertIn(out[::-unit], language(len(bits), paired))
+
+    def test_last_reset(self):
+        def prime(x):
+            height = 0
+            for i, v in enumerate(x):
+                height += v-1
+                if not height:
+                    return x[:i+1]
+            return ()
+
+        def shallow(p):
+            return p and p == (2,)+(1,)*(len(p)-2)+(0,)
+
+        seen = set()
+
+        def check(rows, word, k):
+            x = rows[-1]
+            if not x:
+                return
+            p = prime(x)
+            if word and shallow(p):
+                m = len(p)//2
+                b = rows[k][0]//2
+                seen.add((k > 0, b > 1, m > b))
+                self.assertEqual(shallow_stage(word, m), (k, b))
+                self.assertEqual(prime(rows[k]), (2*b,)+(0,)*(2*b-1))
+                self.assertEqual(word[k:], (1,)*(m-b)+(0,)*(m-1))
+                if b > 1:
+                    self.assertGreater(k, 0)
+                    self.assertEqual(prime(rows[k-1]), (2, 0))
+                for i in range(len(word)):
+                    excess = sum(1-2*v for v in word[i:])
+                    self.assertGreaterEqual(excess, 0)
+                    if not excess:
+                        self.assertEqual(word[i:], (1,)*(m-1)+(0,)*(m-1))
+            if len(word) < 8:
+                for bit in (0, 1):
+                    _, y = step(x, bit)
+                    _, z = step(y, bit)
+                    reset = x[0] == 2 and not bit
+                    check(rows+[z], word+(bit,), len(rows) if reset else k)
+
+        for n in range(2, 9, 2):
+            for x in states(n):
+                if sector(x) == 1 and shallow(prime(x)):
+                    check([x], (), 0)
+        self.assertEqual(len(seen), 5)
+        self.assertIsNone(shallow_stage((1, 0, 1, 0), 2))
+        self.assertIsNone(shallow_stage((1, 0, 0, 0), 2))
 
     def test_schedule(self):
         erasure = ErasureClassifier()
