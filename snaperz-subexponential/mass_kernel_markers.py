@@ -3,6 +3,25 @@
 from height_rows import local
 
 
+def rightmost(columns, phase=1):
+    """Last inspected phase of each successive lift for one predecessor query.
+
+    The columns are in increasing level order with phase zero first. The
+    result keeps unreduced phase indices even when a period changes.
+    """
+    path = [phase]
+    for column in columns[1:]:
+        value = column[phase % len(column)]
+        for _ in column:
+            phase += 1
+            if column[phase % len(column)] != value:
+                break
+        else:
+            raise ValueError("constant lift")
+        path.append(phase)
+    return tuple(path)
+
+
 def lower(bits, gap):
     """Recover the previous paired marker, on a promised window of its lift.
 

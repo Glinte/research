@@ -35,7 +35,10 @@ paired bits per intervening gap. In the stationary law
 [Section 13](#13-recovering-older-phases-through-several-markers)
 also recovers earlier phases at an average of one phase per
 marker. Together these improve the entropy bound in (4) to
-1/(2g−5).
+1/(2g−5). The [crossing argument](#14-overtaking-zeros)
+saves a number of phases growing logarithmically in each
+marker gap, giving at least 1/(2g−6) when all gaps are at
+least 62.
 
 This is an information requirement on the columns at a closely
 spaced series of doublings. For instance, suppose that along a
@@ -1073,3 +1076,164 @@ preserves recentering, phase stationarity and the independent
 choices given D. Use weight 1/(h(D)+δ) and cancel the
 normalization. The upper side is at most 2(g−2). Letting δ
 decrease to zero gives E(1/h(D))≤2g−5. Convexity proves (16).
+
+## 14. Overtaking zeros
+
+The rightmost phase needed in a predecessor computation is
+itself a useful path. Its displacement has a logarithmic
+saving on average over the two marker orientations. In the
+law of Section 5 with the notation of Section 13 put
+
+    b(d) = ceil(log₂(d+4)) − 2.
+
+**Theorem.** The phase entropy at fixed gaps satisfies
+
+    E(1/h(D)) ≤ 2g − 1 − E b(D_0).                           (17)
+
+In particular this gives h≥1/(2g−6) for gaps of at least
+62 levels. The estimate applies also under conditioning on
+any event of D invariant under recentering.
+
+### A deterministic pair of strips
+
+Start at a binary marker column B and take d further lifts
+to another marker. Use the parity and pairing of Section 4.
+Number these columns 0 through d, and write them as X_i.
+Take an odd phase s and put p_0=s. To obtain p_i, scan in X_i
+starting at p_(i−1) and stop just after the first change.
+This is the rightmost inspection for one predecessor query.
+The map on phases is nondecreasing. Thus any prefix from s
+through p_d at the top recovers all entries at phase s in
+the strip, by truncating as in Section 3.
+
+The last scan ends at an odd phase, determined by the
+column just below the top marker since either direction
+of a binary flip gives the same stopping phase. Set
+
+    K = (s+2d−p_d)/2.
+
+This is the saving in paired bits. Take **any** two such
+strips, with complementary initial columns and the same d.
+The rest of the columns may differ. We will prove
+
+    K_0 + K_1 ≥ b(d),                                        (18)
+
+where the subscripts distinguish the two strips.
+
+### Crossings in one strip
+
+Write v=B(s), and let e_i count the scans up to and including
+step i ending on a drop. The predecessor formula telescopes to
+
+    p_i + X_i(p_i) = s + v + 2i − e_i.
+
+In particular 2K=e_(d−1)+1−v≥0, using the final binary flip.
+Start a zero at z_0=s+2r+1 for any r≥0 with B(s+2r)=0.
+Use [zero transport](height-queue.md#5-queue-boundaries-as-paths-of-zeros)
+
+    z_i = z_(i−1) + X_i(z_(i−1)).
+
+It stays a zero, moving by zero or one, with no move at step
+one since X_1 at that even phase is twice the old bit. For
+r<d/2−K we have z_d≤s+2r+d<p_d. Take the first crossing i
+at which p_i>z_i.
+
+The constant part of the scan in X_i contains z_i, so it
+consists of zeros and ends with a rise. The old column
+descends strictly from p_(i−1) through p_i−1. Its zero at
+z_(i−1) must therefore be at p_i−1. Thus
+
+    z_(i−1) = z_i = p_i−1,            X_i(p_i) = 1.
+
+The index i must be even. In fact at an odd level there
+are no flats, so a crossing would require p_(i−1)=p_i−1
+even and X_(i−1)(p_(i−1))=0. For i=1 this contradicts the
+odd start. Otherwise the previous scan must have ended on
+a drop to zero. This forces X_(i−2)(p_(i−1)−1)=0, impossible
+at an odd phase of an odd level.
+
+Hence p_i is odd by the parity of the old zero. The cost
+at this crossing is an integer
+
+    c = (s+2i−p_i)/2 = (e_i+1−v)/2 ≤ K.
+
+If i=d the last step was a rise so e_i=e_(d−1) as required.
+Successive crossings at distinct steps have **strictly
+increasing** costs starting at one or more. To see this,
+recall from Section 11 that the heights X_j(p_j−1) just
+before the final rises cannot decrease across consecutive
+scans ending in rises. After a crossing the next such height
+is positive since p_i is odd and the next column has odd
+level. So there must be a drop before another crossing,
+and integrality gives strict increase. If v=1 the first
+scan is already a rise from height one and also requires
+a drop before the first crossing. If v=0 positivity of c
+follows directly by integrality.
+
+At the crossing, 0≤z_i−z_0≤i−2 since both the first and
+the crossing steps stayed still. Thus a step of cost c
+can account only for paired offsets in the interval
+
+    i/2−c ≤ r < i−c.                                         (19)
+
+### Covering the paired offsets
+
+Put L=K_0+K_1. Each offset r gives an old zero in one of
+the strips. Thus their crossing intervals together cover
+the integers from zero up to but excluding d/2−L. Within
+each strip the right endpoints i−c increase strictly,
+since a cost increase between crossings is half the increase
+in the drop count. Order both lists together by right endpoint.
+Before each crossing insert empty slots for any skipped
+positive costs on its own list, then append empty slots
+through K_0 and K_1. There are L slots and any crossing
+in slot j has cost c≤j.
+
+Starting with R=0, use each interval reaching the end of
+the covered prefix to extend that prefix. An interval whose
+left endpoint exceeds R cannot yet help. If a later interval
+covers R it passes the skipped right endpoint as well.
+By (19) an extension has i/2−c≤R, so the new prefix has
+length at most 2R+c≤2R+j. Empty slots also obey this bound.
+Iteration gives
+
+    d/2−L ≤ sum_(j=1)^L j 2^(L−j) = 2^(L+1)−L−2.
+
+This proves (18). The [path calculation](mass_kernel_markers.py)
+and [tests](mass_kernel_markers_test.py) check these crossing
+intervals, the reconstruction by truncation, and (18) on
+paired periods through eight with up to forty further lifts.
+
+### Using the variable windows
+
+Start at phase one and concatenate the scans through k gaps.
+Let W_j be twice K in gap D_j, the number of ordinary phases
+saved. The incoming phase at marker j is known given D and
+all strictly lower trajectories, since the final scan into
+that marker is independent of its bit. Given this information
+the two orientations are equally likely by Section 5. Thus for
+any positive integer a, (18) implies
+
+    E(min(W_j,2a) | D, trajectories below M_j) ≥ min(b(D_j),a).
+
+Indeed the two savings sum to at least twice b(D_j) before
+truncation. Each W_j is known strictly below the next marker.
+Subtracting the conditional means gives bounded martingale
+differences. The sum of their variances is at most 4ka².
+Consequently for any fixed ε>0, with probability tending to
+one the final phase is at most
+
+    1 + εk + sum_(j=0)^(k−1) (2D_j−min(b(D_j),a)).
+
+Supply this prefix rounded up to whole paired bits, and a
+flag for failure. On failure also supply the full prefix
+through 1+2 sum D_j. The expected extra cost is o(k) by
+uniform integrability of the average gaps, as in Section 13.
+In both cases truncation recovers the whole row interval
+through marker k. No list of the individual savings is needed.
+The paired entropy estimate of Section 13 now gives
+
+    1+h ≤ η ≤ E ((ε+2D_0−min(b(D_0),a)) h(D)).
+
+Let ε decrease to zero and a tend to infinity. Applying the
+same reweighting by 1/(h(D)+δ) as in Section 13 proves (17).
