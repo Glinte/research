@@ -24,7 +24,7 @@ for any fixed \(0<\alpha<1\). That gives coefficient
 \(\alpha-o(1)\) on the \(\log n/\log\log n\) scale.
 More locally, **every** sufficiently large K-row window
 without a repeated phase either has such a chain or includes
-a row with at least \(\lfloor K/12floor\) consecutive
+a row with at least \(\lfloor K/12\rfloor\) consecutive
 occupied sites. We also obtain a different way of forcing
 chains from a single pile.
 
@@ -232,3 +232,22 @@ take the largest b with \(K_b\le K\). Then
 a burst but places no upper bound on the number of
 different patterns that a long succession of bursts
 can produce.
+
+## Checks
+
+The [checker](rank-clock-bursts.py) uses the packed laps
+at widths 21, 22, 27, 28, 30, 32, 34, 36, 38 and 40.
+It tests (1) at 3,901,900 adjacent pairs of collision
+counts. On the maximal intervals unmarked at seven cuts,
+287 windows meet the local period hypothesis, 221 too
+short for the old threshold \(12(n+2)\). Each yielded a
+source with the required shape.
+
+On each of 309 piles above 21 it also finds an explicit
+chain strictly to the right for the largest eligible
+\(b=\lfloor(x_i-1)/3\rfloor\). On these samples the first
+19 subsequent transitions always suffice. The largest b
+tested was 13. This small-window observation is empirical.
+The asymptotic K-row conclusion uses the proof above.
+
+    python3 rank-clock-bursts.py
