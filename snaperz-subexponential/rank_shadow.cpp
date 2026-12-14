@@ -135,29 +135,59 @@ int to_root(int n, int cap) {
     return cap+1;
 }
 
-void early_returns() {
-    int total = 0;
-    for (int n = 6; n < 224; n += 2) {
-        const int residual = to_root(n, horizon);
-        for (int m = 4; m < n; m += 2) {
-            const int k = n-m, l = int(paired(m, k, horizon));
-            if (l > horizon) continue;
-            const bool early = (k == 2 && (m == 4 || m == 10)) ||
-                (k <= 4 && (m == 8 || m == 16)) ||
-                (k <= 6 && (m == 6 || m == 18));
-            check(early == (residual == l-2));
-            if (early) {
-                ++total;
-                check((l+m-3) % (m-1+to_root(m, horizon)) == 0);
-            } else if (residual <= horizon) check(residual >= m-3+2*l);
+// On every width at least 64 the second position is known at these dates.
+// Find all long palindromic suffixes by exact comparison.
+void suffix_check() {
+    Row x(64, 1), second;
+    for (int t = 0; t < 439772; ++t) {
+        check(x.size() >= 2 && x.front() > 0);
+        second.push_back(x.front() == 1);
+        erase_one(x);
+    }
+    for (int start = 0; start <= 439772-2321; ++start) {
+        int i = start, j = 439771;
+        while (i < j && second[i] == second[j]) ++i, --j;
+        check((i >= j) == (start == 1 || start == 439772-2321));
+    }
+    check(to_root(50, 439773) == 439773);
+}
+
+void small_returns(const std::vector<Row>& table) {
+    Row periods(64);
+    int early = 0, tight = 0;
+    // The cap covers both alternatives for every pair ending at n.
+    // Censored periods exceed all thresholds being compared.
+    for (int n = 3; n < 64; ++n) {
+        int cap = 2*horizon+64;
+        if (n == 54 || n == 56 || n == 57) cap = 2*73079+64;
+        if (n == 62) cap = 2*366649+64;
+        periods[n] = n-1+to_root(n, cap);
+        for (int m = 3; m < n; ++m) {
+            const int k = n-m;
+            int length = table[m][k];
+            if (length > horizon) length = measure(m, k, cap).first;
+            check(2*length+m <= cap);
+            const bool listed = (m == 3 && k == 1) ||
+                ((m == 4 || m == 5) && k <= 2) ||
+                (m == 6 && (k == 2 || k == 3 || k == 4 || k == 6)) ||
+                ((m == 8 || m == 16) && (k <= 2 || k == 4)) ||
+                ((m == 9 || m == 17) && k <= 3) ||
+                (m == 10 && k == 2) || (m == 18 && k%2 == 0 && k <= 6);
+            check(listed == (periods[n] == n-3+length));
+            if (listed) {
+                ++early;
+                check(periods[m] < 1000 && (periods[n]-k) % periods[m] == 0);
+            } else {
+                const int slack = periods[n]-(n+m-5+2*length);
+                check(slack >= 0);
+                if (!slack) {
+                    ++tight;
+                    check(n <= 24 && (m%2 || k%2));
+                }
+            }
         }
     }
-    check(total == 12);
-    // The classified long cases have not finished even a single smaller lap.
-    check(to_root(50, 366649) > 366649);
-    check(to_root(66, 366883) > 366883);
-    check(to_root(114, 101933) > 101933);
-    check(to_root(242, 300547) > 300547);
+    check(early == 25 && tight == 16);
 }
 
 void certificate() {
@@ -165,7 +195,6 @@ void certificate() {
     for (int t = 1; t <= horizon; ++t) {
         check(erase_one(a) == erase_one(b));
         erase_one(c);
-        check(c.size() >= 192 && c.front() < int(c.size()));
     }
     check(a.size() == 96 && b.size() == 128 && c.size() == 192);
 
@@ -198,9 +227,10 @@ void certificate() {
     check(measure(242, 6, 300547).first == 300547);
     const auto sample = measure(50, 19, 366649);
     check(sample.first == 366649 && sample.changed == 11989 && sample.longest == 1);
-    early_returns();
-    std::cout << "verified " << count << " short comparisons and all long cases outside"
-              << " k=6, m=146+32j\n";
+    suffix_check();
+    small_returns(table);
+    std::cout << "verified " << count << " short comparisons, classified long cases"
+              << " and return bounds\n";
 }
 } // namespace
 

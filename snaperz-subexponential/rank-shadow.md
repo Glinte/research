@@ -262,29 +262,6 @@ projection by (1). That projection is packed since the full
 row is packed. The smaller system's time from its own packed
 start is \(p_n-k\), proving divisibility.
 
-### The finite early cases
-
-Outside the unresolved last row of the classification the
-following table is exhaustive for early returns.
-
-| m | k |
-|---:|:---|
-| 4 or 10 | 2 |
-| 8 or 16 | 2 or 4 |
-| 6 or 18 | 2, 4 or 6 |
-
-For \(L\le5117\) an early return would be a packed row
-at step \(L-2\) after the all-one phase. At every such
-positive step the width-224 eroder retains at least 192
-particles and has some away from the head, by direct check.
-The same is therefore true on the ordinary trajectory at
-every width at least 224 by prefix coupling. At smaller n
-the certificate checks the first return directly up to this
-horizon. For every classified longer case it verifies that
-the smaller system has yet to return even once by its
-step \(m-3+L\) from packed. This contradicts the divisibility
-required of an early return.
-
 The paired mode of the [checker](rank_shadow.cpp) applies
 the two tapes' swaps in blocks of 64 sites. It starts the
 comparison after rows \(m-2\) and \(d+m-2\) respectively,
@@ -296,6 +273,100 @@ long test at 242. The three-billion-step lower bound uses
 the separate command below. This still pays for each layer.
 
     /tmp/snaperz-shadow --paired 146 6 3000000000
+
+## Return times without parity restrictions
+
+For **all** \(m\ge3,\ k\ge1\) either the same early return
+holds, or
+\[
+                        p_n\ge n+m-5+2L.                      \tag{2}
+\]
+The loss of one tick is necessary, for example at
+\(m=3,\ k=2,\ L=5,\ p_5=13\). If \(p_m\mid(p_n-k)\)
+and the return is later, the stronger
+\(p_n\ge n+m-3+2L\) holds without any computation.
+
+### A congruence test from one rank
+
+Use all-one time zero, writing \(W_i^n(t)=P_i^n(n-1+t)\)
+and \(K=p_n-n\). The [rank reflection](family-reversal.md)
+gives
+\[
+                     W_i^n(t)=W_i^n(K+2-i-t).
+\]
+Indeed \(P_i^n(n-i-t)\) starts at zero by the ramp and
+obeys the same gates as \(P_i^n(t)\). Put \(s=n-i-t\).
+In the reversed update the new left neighbor is sampled at
+ordinary time s and the old right neighbor at \(s-1\).
+These are exactly the inputs for undoing the involutive
+gate. This proves the identity by stepping from packed.
+
+First, the agreement must end by two ticks after the larger
+return. If the systems still agree through that return, the
+first \(m-1\) smaller positions there are all zero. If the
+last position is positive, rank \(m-1\) advances immediately.
+If it is zero, the entire smaller row is packed, so
+\(p_m\mid(p_n-k)\) and rank \(m-1\) advances on the second
+tick. The larger one stays zero on both. Hence \(L\le K+3\),
+and equality implies the stated divisibility.
+
+Now suppose \(p_m\mid(p_n-k)\), equivalently
+\(K\equiv -m\bmod p_m\). The reflection formula then holds
+**with this same K** at smaller width. Rank \(m-1\) agrees
+on all dates \([1-m,L-1]\), including the synchronized
+ramps, but disagrees at L. Thus its reflected date
+\(K+3-m-L\) lies outside that interval. This gives
+\(K=L-3\) or \(K\ge m-3+2L\), proving the stronger claim.
+
+### Recovering a uniform bound using two particles
+
+For \(n\ge64\) we can recover the [known lower bound](carry-return-layers.md)
+\(K\ge877222\) by using only a palindrome test at rank two
+and one failure at rank 49. The earlier theorem covers more
+general orbit segments.
+
+The eroder from 64 ones keeps at least two particles at all
+times \(0,\ldots,T\) with \(T=439771\). Thus the first two
+positions agree across all widths at least 64 through T.
+Also \(K\ge T\) by the [erasure lower bound](erasure-front-counterexample.md)
+\(p_n\ge n-1+H(O_n)\) and monotonicity of H. The retained
+two particles alone require two further erasure ticks.
+
+For \(T\le K\le2T\), the common second-position word has a
+palindromic suffix starting at \(K-T\). The checker compares
+all suffixes of length at least 2321. Only those starting
+at 1 and at 437451 qualify. The latter already gives
+\(K=877222\). The former gives \(K=439772=p_{50}-50\).
+This is excluded by the congruence test with \(m=50\)
+and \(L=366649\). In fact rank 49 would also have to
+disagree at the reflected date 73076.
+
+### Finishing the classification
+
+For \(n>5376\) the [erasure delay](clock-lift-growth.md)
+gives \(p_n\ge2n+244977\). Combining with the preceding
+bound for \(64\le n\le5376\) proves (2) strictly whenever
+\(n\ge64,\ L\le5117\). The classified longer comparisons
+at \(n\ge64\) have \(m\le242,\ L\le366883\), so
+\(K\ge877222\) suffices for these as well. The remaining
+family has even m and k, covered by the paired proof.
+
+For \(n<64\) the checker follows each larger lap from the
+all-one phase to the first return or a cap above the claimed
+thresholds. It finds 16 cases of equality in (2), all with
+\(n\le24\), and the following 25 early returns. The table
+is exhaustive except for possible further early returns in
+the unresolved six-particle family.
+
+| m | k |
+|---:|:---|
+| 3 | 1 |
+| 4 or 5 | 1 or 2 |
+| 6 | 2, 3, 4 or 6 |
+| 8 or 16 | 1, 2 or 4 |
+| 9 or 17 | 1, 2 or 3 |
+| 10 | 2 |
+| 18 | 2, 4 or 6 |
 
 ## Compressed construction and cost
 
@@ -312,7 +383,7 @@ Define two more statistics directly on the packed lap.
 
 The counter takes
 \[
-                  \operatorname{poly}(n)(1+Q+J_b)S             \tag{2}
+                  \operatorname{poly}(n)(1+Q+J_b)S             \tag{3}
 \]
 bit work. In particular S costs \(2^{o(n)}\) whenever
 \(k=o(n)\). The procedure needs none of these bounds as input.
@@ -383,7 +454,7 @@ recovers the birth row without assuming that the true rank m
 was stationary. Hence the number of keys, including starts,
 is at most \(\operatorname{poly}(n)(1+Q+J_b)\). There are
 only polynomially many merges per key and horizon increases
-per restart. This proves (2).
+per restart. This proves (3).
 
 ### Relation to the full merge count
 
@@ -406,7 +477,7 @@ exterior stays free, so from this row run to the first
 contact there at or after the recorded tick. This recovers
 the endpoint. Ranges confined to the suffix cost at most
 \(n^2 S\). Thus a subexponential bound on the right of
-(2) would imply subexponential J as well. A general bound
+(3) would imply subexponential J as well. A general bound
 on either is open.
 
 ## Checks

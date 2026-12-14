@@ -166,19 +166,23 @@ class ShadowTests(unittest.TestCase):
         self.assertLess(len(counter.words.size), 300)
 
     def test_return_gap(self):
-        periods = {n: paired_count(n)['period'] for n in range(4, 33, 2)}
-        early = []
-        for n in range(6, 33, 2):
-            for m in range(4, n, 2):
+        periods = {n: (reference_count(n) if n%2 else paired_count(n))['period']
+                   for n in range(3, 29)}
+        early = tight = 0
+        for n in range(4, 29):
+            for m in range(3, n):
                 reply, *_ = naive(tuple(range(n)), m, periods[n], False)
                 self.assertEqual(reply.stop, 'fault')
                 length = reply.ticks+1
+                multiple = (periods[n]-(n-m)) % periods[m] == 0
                 if periods[n] == n-3+length:
-                    early.append((m, n-m))
-                    self.assertEqual((periods[n]-(n-m)) % periods[m], 0)
+                    early += 1
+                    self.assertTrue(multiple)
                 else:
-                    self.assertGreaterEqual(periods[n], n+m-4+2*length)
-        self.assertEqual(len(early), 12)
+                    slack = periods[n]-(n+m-5+2*length)
+                    tight += slack == 0
+                    self.assertGreaterEqual(slack, 2 if multiple else int(n%2 == m%2 == 0))
+        self.assertEqual((early, tight), (25, 16))
 
     @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
     def test_cutoffs(self):
