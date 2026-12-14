@@ -83,6 +83,13 @@ At n=69 the largest ratio is 42178/13, about 3244, on visits by
 particle 32 to site 24. The rank merge bound below implies this
 criterion. Its relation to the site criterion on packed laps is open.
 
+The [binary path counter](path-history.md) records three bits at
+each lattice point the path visits. On returning to the same point,
+the incoming motion reverses the previous departure. This allows
+verification without storing excursion lengths. The same polynomial
+cost holds with the substring ratio of these individual three-bit
+words, about 3925 at n=69.
+
 ## Counting distinct subrows at marked pulls
 
 The [forward wall counter](mass-kernel-debit.md) uses local records

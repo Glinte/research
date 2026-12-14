@@ -300,9 +300,39 @@ class LocalHistory(unittest.TestCase):
                         self.assertEqual(tuple(map(int, values)), winner)
                         self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
+    def test_path_visits(self):
+        from path_history import sweep as scan
+
+        for n in range(1, 21):
+            length = len(forward_lap(n))
+            for cap, index in ((0, None), (6, n), (11, 2*n), (length, None)):
+                cmd = [self.exe, "--paths", str(n), str(cap)]
+                if index:
+                    cmd.append(str(index))
+                out = subprocess.check_output(cmd, text=True).splitlines()
+                steps = min(cap, length)
+                status = "lap" if length == steps else "cap"
+                self.assertEqual(out[:2], [f"{status} {steps}", "index ones d k"])
+                bits = (1,)*n+(0,)*n
+                records = {}
+                for _ in range(steps):
+                    bits, tiles = scan(bits)
+                    for key, code in tiles.items():
+                        records.setdefault(key, []).append(code)
+                expected = [(i, j, *peak(tuple(stack))) for (i, j), stack in sorted(records.items())
+                            if not index or i == index]
+                self.assertEqual([tuple(map(int, a.split())) for a in out[2:-1]], expected)
+                winner = max(expected, key=lambda a: Fraction(a[2], a[3]),
+                             default=(index or 1, 0, 0, 1))
+                label, *values, ratio = out[-1].split()
+                self.assertEqual(label, "paths")
+                self.assertEqual(tuple(map(int, values)), winner)
+                self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
+
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],
                      ["2x"], ["2", "2147483647"], ["--ranks", "2", "1", "0"],
-                     ["--ranks", "2", "1", "3"]):
+                     ["--ranks", "2", "1", "3"], ["--paths", "2", "1", "5"],
+                     ["--paths", "2", "1", "0"]):
             status = subprocess.run([self.exe, *args], capture_output=True)
             self.assertNotEqual(status.returncode, 0)

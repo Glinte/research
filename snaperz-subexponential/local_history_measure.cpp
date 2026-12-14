@@ -1,4 +1,5 @@
-// Literal factor complexity on a packed lap. See local-history-measure.md and rank-history.md.
+// Literal factor complexity on a packed lap. See local-history-measure.md,
+// rank-history.md and path-history.md.
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -369,6 +370,57 @@ void ranks(int width, int cap, int first, int stop, RankMode mode) {
     if (has_excursions(mode)) arcs.print(mode == RankMode::arcs ? "arcs" : "blanks");
 }
 
+// At vertex (i,j), only the three input bits of the gate are recorded.
+// Recover j from the initial height and the preceding motions in its column.
+void paths(int width, int cap, int first, int stop) {
+    constexpr int batch = 16;
+    RankPeak visits{{first+1}};
+    const int length = 2*width;
+    for (int base = first; base < stop; base += batch) {
+        const int size = std::min(batch, stop-base);
+        std::vector<std::vector<unsigned char>> columns(size);
+        List bits(length+1);
+        std::fill_n(bits.begin(), width, 1);
+        int ticks = 0;
+        bool packed;
+        for (;;) {
+            std::array<unsigned char, batch> codes;
+            int control = 0, carry = 1;
+            for (int i = 0; i < length; ++i) {
+                int right = bits[i+1];
+                if (base <= i && i < base+size)
+                    codes[i-base] = 4*control + 2*carry + right;
+                int change = -control & (carry ^ right);
+                bits[i] = control = carry ^ change;
+                carry = right ^ change;
+            }
+            packed = std::find(bits.begin(), bits.begin()+width, 0) == bits.begin()+width;
+            if (packed || ticks == cap) break;
+            for (int j = 0; j < size; ++j) columns[j].push_back(codes[j]);
+            ++ticks;
+        }
+        if (base == first)
+            std::cout << (packed ? "lap " : "cap ") << ticks << "\nindex ones d k\n";
+        for (int k = 0; k < size; ++k) {
+            int i = base+k+1;
+            std::vector<List> stacks(width+1);
+            int j = std::min(width, i);
+            for (int code : columns[k]) {
+                stacks[j].push_back(1+code);
+                j += (code == 5) - (code == 6);
+            }
+            for (j = (i+1)/2; j <= std::min(width, i); ++j) {
+                if (stacks[j].empty()) continue;
+                stacks[j].push_back(0);
+                std::cout << i << ' ' << j;
+                visits.add(peak(stacks[j], i), j);
+                std::cout << '\n';
+            }
+        }
+    }
+    visits.print("paths");
+}
+
 int parse(std::string_view s) {
     int value;
     auto end = s.data()+s.size();
@@ -388,20 +440,25 @@ int main(int argc, char** argv) {
                               opt == "--arcs" ? RankMode::arcs : opt == "--close" ? RankMode::close :
                               opt == "--before" ? RankMode::before : RankMode::both;
         const bool particles = opt == "--ranks" || mode != RankMode::both;
-        if (levels || particles) {
+        const bool binary = opt == "--paths";
+        if (levels || particles || binary) {
             --argc;
             ++argv;
         }
         if (argc < 2 || argc > 4)
-            throw std::invalid_argument("usage: measure [--levels | --split | --ranks | --close | --before | --arcs | --blanks] width [max-nonroot-rows [site-or-rank]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --ranks | --close | --before | --arcs | --blanks | --paths] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int cap = argc >= 3 ? parse(argv[2]) : limit;
-        const int first = argc == 4 ? parse(argv[3])-int(particles) : 0;
-        if (width < 1 || width > 32768 || first < 0 || first >= width || cap > limit)
-            throw std::invalid_argument("width, site, rank or row cap out of range");
-        const int stop = argc == 4 ? first+1 : width;
-        if (particles) ranks(width, cap, first, stop, mode);
+        const int first = argc == 4 ? parse(argv[3])-int(particles || binary) : 0;
+        if (width < 1 || width > 32768 || cap > limit)
+            throw std::invalid_argument("width or row cap out of range");
+        const int indices = binary ? 2*width : width;
+        if (first < 0 || first >= indices)
+            throw std::invalid_argument("site, rank or index out of range");
+        const int stop = argc == 4 ? first+1 : indices;
+        if (binary) paths(width, cap, first, stop);
+        else if (particles) ranks(width, cap, first, stop, mode);
         else if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);
     } catch (const std::exception& e) {
