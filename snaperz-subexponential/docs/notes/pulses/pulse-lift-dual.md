@@ -102,3 +102,140 @@ This proves (3).
 Run `python -m unittest pulse_lift_dual_tests` for direct checks of
 (2) through seven particles, all levels in (3) through six including
 nonpackable words, and (4) on packed laps through twelve.
+
+## The excess over packed erasure
+
+Use even physical width n=2m and let P be the F period of R at
+threshold two. The physical blockless period is 2P. On this lap set
+
+    A(t) = t-g(x_t),       B(t) = t+h(x_t),       f(t) = p(x_t)-t.
+
+Both clocks are nondecreasing, since one F step is an allowed
+control, and both gain P over one lap. By (3) and (4),
+
+    A(t) = -B(f(t)).                                                  (6)
+
+The map f is nonincreasing by the unit advance bound. Thus an
+increment A(t)-A(t-1) is precisely the sum of the increments
+B(s+1)-B(s) for f(t) <= s < f(t-1). This works across the lap
+boundary without reducing the times modulo P.
+
+Write E for the ordinary erasure time of the packed physical
+root. By the [shortest return theorem](pulse-lift-reverse.md)
+and [doubling of g](pulse-lift-jumps.md#3-suffix-powers-and-visit-counting),
+E/2=1+g(x_(-1)). The predecessor x_(-1) is the ramp ending at 2a.
+Consequently
+
+    E/2 = -A(-1) = B(2a+1),
+    (2P-E)/2 = sum_(s=2a+1..P-1) (B(s+1)-B(s)).                     (7)
+
+Indeed A(P-1)>=0 so B(2a+1)<=P. On this last summation interval
+a positive term requires a rise of the last rank. Otherwise F
+agrees with clamping, reducing h by one at every nonpacked input.
+
+## One jump for erasure and one per further contribution
+
+There is a way to count this excess by whole spans, without
+evaluating the clocks along the lap. From a phase r, perform the
+following steps on the ordinary F orbit.
+
+1. Advance one tick.
+2. Advance until the first q>=0 with p(x_(r+1+q))<=q.
+3. Starting there at y=x_(r+1+q), advance by h(y) ordinary ticks.
+
+The packed reflection test at the final rank gives
+q=p(x_(-r-1))<=2a. Hence y=D(x_(-r-1)) and (3) gives the length
+and endpoint time of the jump,
+
+    length = 1+g(x_(-r-1)),
+    Z(r) = r+length = -A(-r-1) = P-A(P-1-r).                        (8)
+
+At every r in [0,P) the jump has positive length and ends by P
+since A(P-1-r)>=0. Starting at r_0=0 and iterating r_(i+1)=Z(r_i)
+therefore reaches exactly P. The first jump accounts for E/2.
+Twice the sum of **all further jump lengths** is the excess 2P-E.
+The jumps from the second onwards group the terms of (7). Indeed,
+r_(i+1)=B(f(-r_i-1)), so each length after the first is a difference
+of B at successive nondecreasing arguments. At the final argument
+B has reached P, and terms up to phase P still outside the groups
+vanish.
+
+For physical n>=18 **each** of these jumps accounts for at least
+468 physical ticks. The first takes twice the increment A(0)-A(-1).
+Each later length in paired ticks is a positive sum of increments of
+A by (8). Under duplication twice each increment is a single
+unit-threshold clock increment, as the intervening split step has
+zero weight. The [section bound](pulse-lift-signals.md#4-every-emitted-label-is-a-section-time)
+puts every positive physical increment at 467 or more, and these
+increments are even. Thus the number of jumps after the first is
+at most floor((2P-E)/468).
+
+**Jump count.** It is exactly the number of
+[increasing-rank jumps](pulse-lift-jumps.md) at the same width.
+For that method the next phase from t is
+
+    C(t) = min {u : A(u)>t}.
+
+Write V(u)=A(u)-1. Monotonicity and integrality give
+
+    C(t)>u   iff   t>V(u).
+
+Iterating the equivalence gives C^k(0)>P-1 iff V^k(P-1)<0. By
+(8) the latter iterate is P-1-r_k up to termination. Both methods
+therefore finish at the same k, even though their intermediate
+phases can differ.
+
+## Strictly decreasing first-hit queries
+
+The third step of a jump works for any positive threshold tuple k.
+Let h_j(x) be the clamped packing time of the prefix through rank j
+and let z=F x. Whenever x_j=0, h_j(x)=0. Otherwise
+
+    h_j(x) = 1+h_j(z)         if x_j-x_(j-1)>k_j,
+             1+h_(j-1)(z)     otherwise.
+
+In the first case the clamped and ordinary steps agree through
+rank j. In the second the clamped last rank copies its updated
+predecessor and stays tied forever. The shorter prefix at that
+first update agrees with z even if the full sweep raises rank j.
+
+Start at j=a. During the first case the rank stays fixed and the
+prefix strictly before it runs independently. Use the
+[wait and suffix powers](pulse-lift-jumps.md#3-suffix-powers-and-visit-counting)
+until the preceding rank first reaches x_j-k_j. Then take one full
+step and decrease j by one. Stop when the current rank is zero.
+The recurrence proves that the elapsed time equals h(y) and the
+output is the ordinary iterate F^h(y) y. There are at most a
+waits, with strictly decreasing prefix sizes, and at most a full
+steps here. Including steps 1 and 2, the entire jump uses at
+most 3a+1 full sweeps. The terminal count includes visits on
+the waits and on all full steps.
+
+The [counter](../../../pulse_lift_dual.py) reuses the first-hit
+memo and work counters of the increasing method. Measurements
+start from an empty table. Durations in the work columns use
+paired ticks.
+
+| n | 2P | E | Jumps | Wait calls | Longest wait | Full | Prefix | Cached | Suffix |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 28 | 7520 | 478 | 16 | 23 | 209 | 464 | 1859 | 1437 | 496 |
+| 34 | 8920 | 2356 | 3 | 9 | 2108 | 126 | 4124 | 210 | 347 |
+| 42 | 185444 | 2364 | 173 | 698 | 12913 | 8319 | 69014 | 15389 | 30955 |
+| 50 | 439822 | 2372 | 43 | 266 | 35452 | 2627 | 215282 | 2002 | 10627 |
+
+    from pulse_lift_dual import Work, count, jumps
+    work = Work()
+    print(count(50, work=work))
+    print(work)
+    print([2*e.steps for e in jumps(50)])
+
+At width 50 the decreasing method makes fewer wait calls than the
+536 of the increasing method, but spends more prefix sweeps since
+it reuses fewer cached steps. The number of jumps and the work of
+the smaller queries still lack subexponential bounds.
+
+The same test module checks every packed phase through twelve
+particles against (8), arbitrary positive threshold profiles of
+length three with entries through three against literal clamping,
+and paired counts, erasure and equality of jump counts at even
+physical widths through 36.
