@@ -7,6 +7,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 
 namespace {
 using snaperz::complexity::List;
@@ -71,6 +72,62 @@ Count private_factors(const Word& word, int start, int length) {
         if (best < current) best = current;
     }
     return best;
+}
+
+// A suffix left in the list has an earlier (start,site) pair. Its two
+// neighbors give the longest earlier match when it is removed.
+void pooled_phrases(const std::vector<Word>& words, int period) {
+    if (words.size()*std::size_t(period+1) >= std::numeric_limits<int>::max()-1)
+        throw std::length_error("pooled text too long for suffix array");
+    const int stride = period+1;
+    List text;
+    text.reserve(words.size()*stride+1);
+    for (const auto& w : words) {
+        for (auto c : w) text.push_back(c+2);
+        text.push_back(1);
+    }
+    const int end = int(text.size());
+    text.push_back(0);
+    List left(end+1), right(end+1, -1), lcp(end+1);
+    {
+        auto sa = suffix_array(text, 10);
+        for (int r = 1; r <= end; ++r) {
+            left[sa[r]] = sa[r-1];
+            right[sa[r-1]] = sa[r];
+        }
+    }
+    for (int i = 0, h = 0; i < end; ++i) {
+        const int j = left[i];
+        while (text[i+h] == text[j+h]) ++h;
+        lcp[i] = h;
+        if (h) --h;
+    }
+    const int n = int(words.size());
+    for (int t = period-1; t >= 0; --t) {
+        for (int j = n-1; j >= 0; --j) {
+            const int i = j*stride+t, a = left[i], b = right[i];
+            right[a] = b;
+            if (b >= 0) {
+                left[b] = a;
+                const int match = std::max(lcp[i], lcp[b]);
+                lcp[b] = std::min(lcp[i], lcp[b]);
+                lcp[i] = match;
+            }
+        }
+    }
+    // A match reaching a separator leaves an unfinished final phrase.
+    for (int j = 0; j < n; ++j) {
+        std::cout << n << ' ' << j;
+        for (int t = 0; t < period; ) {
+            int change = t+1;
+            while (change < period && words[j][change] == words[j][t]) ++change;
+            const int match = lcp[j*stride+t];
+            if (change == period || match >= period-t) break;
+            t = std::max(change, t+match)+1;
+            std::cout << ' ' << t;
+        }
+        std::cout << '\n';
+    }
 }
 
 struct Range {
@@ -147,8 +204,9 @@ class Scan {
 public:
     explicit Scan(int width) : n(width), words(n), best(n) {}
 
-    void report() {
+    void report(bool phrases) {
         lap();
+        if (phrases) return pooled_phrases(words, period);
         split(0, period, ranges(0, period));
         // Only breakpoints of H_C, including H_0. Starts are one-based.
         Count high;
@@ -166,10 +224,11 @@ public:
 } // namespace
 
 int main(int argc, char** argv) {
-    std::cout << "n p C private_L private_R k site start length a b b_L b_R\n";
-    for (int i = 1; i < argc; ++i) {
+    bool phrases = argc > 1 && std::string_view(argv[1]) == "--phrases";
+    if (!phrases) std::cout << "n p C private_L private_R k site start length a b b_L b_R\n";
+    for (int i = phrases ? 2 : 1; i < argc; ++i) {
         int n = std::stoi(argv[i]);
         if (n < 2 || n > 256) throw std::invalid_argument("use widths 2 to 256");
-        Scan(n).report();
+        Scan(n).report(phrases);
     }
 }

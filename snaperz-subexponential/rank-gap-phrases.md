@@ -144,3 +144,36 @@ artificial root. The [profile identity and count](rank-gap-forest.md#counting-th
 apply to this pruned tree without change. They give
 \(\log(1+U)=O(r\log(2+n/r))\), including the case U zero.
 Substitution proves (2).
+
+## Exact scans
+
+The [suffix scanner](rank_gap_novel.cpp) concatenates the site
+words with separators. In suffix order link every suffix to its
+two neighbors, retaining adjacent common prefix lengths. Remove
+the starts in reverse order of (time, site). At removal the longest
+match with any earlier start is the larger of the two neighboring
+matches. Joining the neighbors gives the smaller of those matches.
+Separators cannot falsely complete a phrase, since a match reaching
+the separator already covers the remaining suffix.
+
+At a restart take one more letter than the longer of this match
+and the initial constant run, stopping if there are too few letters.
+The scan takes linear work in the total length of the words after
+the full lap has been generated. Its output gives the one-based
+end times of the finished phrases at each site.
+
+The [tree scanner](rank_gap_phrases.py) indexes contacts, then
+finds the ancestors of these phrases on demand. For any binary
+profile it keeps the best minimum terminal weight in each subtree.
+To fork, take the second largest such weight among the children.
+To skip, take the largest. A suffix of a local profile with at
+least one split still satisfies the same band condition, so other
+profiles with a split can be discarded. The [tests](rank_gap_phrases_tests.py)
+compare the ends with literal pooled factors, the ancestors with
+the complete first forest and the scores with separate searches
+at every weight threshold.
+
+    g++ -std=c++17 -O3 rank_gap_novel.cpp -o /tmp/snaperz-novel
+    /tmp/snaperz-novel --phrases 19 25 31 35 50 69 > /tmp/ends
+    python3 rank_gap_phrases.py /tmp/ends
+    python3 -m unittest rank_gap_phrases_tests rank_gap_novel_tests
