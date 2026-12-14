@@ -73,6 +73,32 @@ class MassTests(unittest.TestCase):
         self.assertEqual(got.tails, rows[-4])
         self.assertEqual(got.parity, parity[-4] ^ parity[-1])
 
+    def test_coherent_cut_substitutions(self):
+        # A cyclic shift starting at the same mass and support passes the
+        # one-cut checks. Its neighbors still have to reject different motion.
+        n = 10
+        rows, symbols, parity = lap(n)
+        p = len(rows)-1
+        w = Words()
+        data = {k: w.build(v) for k, v in symbols.items()}
+        verify = Verify(w, n)
+        verify.scan = Disjoint(w, 8)
+        trials = 0
+        for key, v in symbols.items():
+            if key[0] < 2:
+                continue
+            for t in range(1, p):
+                if v[t][:2] != v[0][:2] or v[t:]+v[:t] == v:
+                    continue
+                y = w.build(v[t:]+v[:t])
+                self.assertEqual(verify.summary(y, key[0]), verify.summary(data[key], key[0]))
+                self.assertIsNone(verify.prefix({**data, key: y}, p))
+                trials += 1
+        self.assertGreater(trials, 0)
+        for t in range(1, p):
+            part = verify.segment(data, p, t, rows[t], parity[t])
+            self.assertEqual((part.tails, part.parity), (rows[p], parity[p]))
+
     def test_drifting(self):
         # The central site of the eleven-column open strip. Add 10 to
         # all heights to work in absolute prefix masses. Its right cut
@@ -108,3 +134,7 @@ class MassTests(unittest.TestCase):
     def test_discovery(self):
         for n in range(1, 17):
             self.assertEqual(MassCuts().packed(n), reference_count(n))
+        counter = MassCuts()
+        self.assertEqual(counter.packed(19), reference_count(19))
+        self.assertGreater(counter.work.longest, 19)
+        self.assertGreater(counter.verify.scan.splits, 0)

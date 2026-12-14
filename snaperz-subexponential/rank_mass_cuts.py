@@ -82,32 +82,38 @@ class Verify(Check):
 
     def prefix(self, data, ticks, *, unique=True):
         """Check an entire proposal, including its endpoint support and mass."""
-        if type(ticks) is not int or ticks < 0:
+        initial = (Tail(self.n),)+(Tail(0),)*(self.n-1)
+        return self.segment(data, ticks, 0, initial, 0, unique=unique)
+
+    def segment(self, data, ticks, time, first, parity, *, unique=True):
+        """Only the suffix after the previously certified endpoint needs checking."""
+        if type(ticks) is not int or ticks < time:
             raise ValueError("bad prefix length")
         w, n = self.w, self.n
         counts = {(i, 0): ticks for i in range(n)}
-        if not ticks:
-            return Frame((Tail(n),)+(Tail(0),)*(n-1), counts, 0)
+        if ticks == time:
+            return Frame(first, counts, parity)
         if unique and n == 1 and ticks > 1:
             return None
         try:
             end = []
-            x = 0
+            x = initial_mass = 0
             for i in range(n):
                 word = data.get((i, 0), 0)
                 _check(w.size[word] >= ticks)
-                y = w.slice(word, 0, ticks)
-                start, last, roots, parity = self.summary(y, i)
-                _check(start == ((n, 0) if i else (0, 1)))
+                y = w.slice(word, time, ticks)
+                start, last, roots, part = self.summary(y, i)
+                _check(start == (initial_mass, first[i].x > 0))
+                initial_mass += first[i].x
                 if i:
-                    _check(not (unique and i == 1) or roots == 1)
+                    _check(not (unique and i == 1) or roots == int(time == 0))
                     _check(self.compatible(x, y))
                 x = y
                 end.append(last[0])
             exterior = self.image(x, self.exterior)
             _check(self.compatible(x, exterior))
             tails = tuple(Tail(b-a) for a, b in pairwise([*end, n]))
-            return Frame(tails, counts, parity)
+            return Frame(tails, counts, parity ^ part)
         except _Wrong:
             return None
 
@@ -119,3 +125,8 @@ class MassCuts(Synchronous):
     tapes = 1
     verifier = Verify
     advance = staticmethod(step)
+
+    def probe(self, data, ticks, time, tails, parity):
+        if ticks-time <= len(tails):
+            return super().probe(data, ticks, time, tails, parity)
+        return self.verify.segment(data, ticks, time, tails, parity)
