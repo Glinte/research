@@ -222,3 +222,68 @@ target, and the sum of \(G_v\) is \(O(k)\).
 The extra removal therefore costs \(O(Lk)\) targets at
 large scales. The remaining greedy choices satisfy all
 five pair tests, proving the bound.
+
+## What must repeat in a surviving family
+
+Take H centers passing the five tests, \(H>1\). On the
+reference window the endpoints of nonsingletons have a
+period at most \(2k/(H-1)\) by the
+[AC argument](rank-visible-triangle.md#a-short-period-despite-the-changing-mark).
+The **starts** of reflected nonsingletons in increasing
+reflected coordinates have the same bound on their least
+period on \([-7k,7k)\). Indeed B marks these starts by 011
+with the start on the first one, and D recovers them by the
+left-tick rule. At each center shift the origin by
+\(-s_B^i\). B is now common and D has shifts
+\(s_D^i-s_B^i\) of diameter below \(2k\), all distinct.
+The reduced interval leaves room for both shifts and the
+local tests.
+
+There is a third repetition, between A and B. Index all
+**ordinary** starts \(t_\ell\) on the reference A, keeping
+the starts in \([-4k,5k)\) for the test. Write m for
+their number. Between consecutive such starts record
+
+* the number of selected episodes,
+* the number of A zeros,
+* if there are no selected episodes, the bit saying the
+  second ordinary run has length greater than one.
+
+This list of \(m-1\) letters satisfies
+\[
+        m\ge H,\qquad
+        \text{least period}\le (m-1)/(H-1).
+\]
+There are H distinct integer translations \(\nu_i\) of
+ordinary indices, with \(\nu_1=0\). Each preserves every
+listed letter, allowing the translated copy to use the
+larger reference window. Also
+\[
+                |t_{\ell+\nu_i}-t_\ell-s_B^i|\le n .
+\]
+
+To see this, each ordinary A start is a birth, and its
+corresponding B start follows by the delay \(d\in[0,n]\).
+All ordinary starts are identifiable on both words by
+odd lengths. Thus the translated B starts match in order
+with one constant index shift \(\nu_i\), and subtracting
+the two delays proves the inequality. The margins suffice
+even after allowing \(2k\) for the translation and n for
+run lengths. The B reading counts the same intervening
+selected runs by parity. It gives the same number of
+zeros since every empty length contributes to both counts
+and every intervening a contributes once to both. The
+ordinary endpoints themselves have \(a=0\). The optional
+bit is the test \(h>1\) on the first ordinary B run.
+This proves the letter agreements.
+
+Each tested mark in condition 3 uses a preceding ordinary
+start in \([-k,2k)\). Its bit is determined by the length
+of the corresponding B run. Equal index shifts would
+therefore give equal vectors, so all H shifts are distinct.
+Choose any one such preceding ordinary start. Its H
+translated indices all lie in the test interval by the
+delay inequality, proving \(m\ge H\). Positive differences
+of index shifts are periods of the listed letters by
+the common reference copies. The closest two shifts
+give the claimed bound.
