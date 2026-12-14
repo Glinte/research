@@ -8,9 +8,12 @@ using just the root alphabet and how often several cuts have long
 waits in increasing order. The graph also separates its size from
 the number of paths it represents.
 
-The [implementation](rank_gap_root.py) still builds the graph by
-a literal scan. The path count is polynomial work in the graph
-size, but an efficient construction from n alone remains open.
+The [reference implementation](rank_gap_root.py) scans a literal
+lap. The [indexed builder](rank-gap-extract.md) finds the graph
+with polynomially many queries per vertex. The cost of the index
+and growth of the graph remain open. The
+[chronological construction](rank-gap-leaves.md) also preserves
+the order of the ticks.
 
 ## Keep the cut which supplied a letter
 
@@ -89,8 +92,9 @@ Equivalently set \(N(v)=1\) at sinks and otherwise use
 This counts occurrences of v. Sum over cut-one vertices to get p.
 All these counts are bounded by p, so arithmetic uses \(O(n)\)-bit
 integers. The local rule gives a way to expand a supplied list
-of **all** full-width types by descending in width. Both finding
-the list and paying for long inverse sweeps need further work.
+of **all** full-width types by descending in width. The indexed
+builder finds these types and skips long inverse sweeps by
+searching for increases in the oldest contact time.
 
 ## A linear representation of all edge sets
 
@@ -116,7 +120,7 @@ set. At each new width distribute accumulated values down its
 inclusion trees by addition, obtaining N at their singleton leaves.
 Sets at different child widths are disjoint, so every tree is
 processed once. This gives linear arithmetic work on the compressed
-graph if supplied, with the same construction question as before.
+graph if supplied.
 
 ## When many paths force many simultaneous waits
 
