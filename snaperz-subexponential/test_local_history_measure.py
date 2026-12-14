@@ -475,6 +475,16 @@ class LocalHistory(unittest.TestCase):
             # palindrome. The middle dwell corrects the half-lap count.
             for i in range(1, n-1):
                 gs = [part[4] == D for part in words[i]]
+                # The inverse site-flow transducer sees only one pile
+                # and the support of its right neighbor.
+                mass, reverse_bits = n, []
+                for p in reversed(path[1:]):
+                    x = p.count(i-1)
+                    flow = x*(i not in p)-int(x > 0)
+                    if mass > i and mass-flow == i:
+                        reverse_bits.append(flow == 1)
+                    mass -= flow
+                self.assertEqual(reverse_bits, gs[::-1])
                 self.assertFalse(gs[-1])
                 self.assertEqual(gs[:-1], gs[:-1][::-1])
                 m, odd = divmod(len(gs), 2)

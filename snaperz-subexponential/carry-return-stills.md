@@ -413,3 +413,8 @@ and a compressed history exceeding 2^22 laps.
 The separate histories can cost more than keeping additional
 counts together, as at width 69. Their advantage is the proved
 reduction from the active criterion.
+
+The [wall bit](carry-return-wall-bit.md) gives a common lower bound
+for all sample sets. At width 53 it alone has ratio 6359458/41
+on one particle. This is a finite obstruction to making the
+criterion small just by changing samples.
