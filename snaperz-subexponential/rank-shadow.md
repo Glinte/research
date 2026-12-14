@@ -7,7 +7,7 @@ Write \(L(m,k)\) for the first positive sweep when their first
 
 Keeping all m positions gives the uniform bound
 [919](all-one-projection.md). Dropping just the last comparison
-can preserve agreement for **millions** of steps. For example
+can preserve agreement for **billions** of steps. For example
 at \((m,k)=(50,19)\) rank 50 first disagrees on step four.
 It differs on 11989 isolated outputs before rank 49 first
 disagrees on step 366649. This explains the shared segment in
@@ -37,6 +37,12 @@ For example \(L(146,6)>3\,000\,000\,000\). Both systems
 are evolved cyclically without stopping at a packed state.
 The [return test](#a-gap-in-the-possible-return-times) below
 relates these comparisons to actual periods.
+
+The [extra-particle analysis](rank-shadow-tail.md) bounds the
+last family by \(L\le2p_m-m+3\) and restricts every early
+return to \(p_m+k\) or \(2p_m+k\). A [separate comparison](rank-shadow-gap.md)
+of the entire first m sites explains the long agreement at
+146 by an independent cycle of the last six particles.
 
 There is also a finite rule for all the short cases. Put
 \(f(m,k)=\min(L(m,k),5118)\). Then
@@ -199,7 +205,11 @@ For example at \(m=18,\ k=6\) the first case gives
 \(942=2\cdot468+6\). At \(m=146,\ k=6\) the certified
 comparison gives \(p_{152}\ge3\,000\,000\,150\). Unless
 \(p_{146}\) divides \(p_{152}-6\), the lower bound is
-\(6\,000\,000\,296\).
+\(6\,000\,000\,296\). Tracking the [next terminal visit at
+146](rank-shadow-gap.md#what-three-billion-steps-imply) improves
+the unconditional bound to \(3\,000\,003\,920\). It gives
+\(6\,000\,000\,300\) unless width 146 has exactly 788 terminal
+visits per lap and \(p_{146}\equiv292\pmod{14}\).
 
 **Proof.** Put \(a=m/2,\ r=n/2,\ d=r-a\).
 Use the [paired tape](paired-layers.md) of width n with

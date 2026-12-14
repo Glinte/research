@@ -120,6 +120,11 @@
 - Code · [`paired_history.cpp`](../../paired_history.cpp)
 - Tests · [`test_paired_history.py`](../../test_paired_history.py)
 
+## [Counting even laps with separate target and control histories](../../paired-signal.md)
+
+- Code · [`paired_signal.py`](../../paired_signal.py)
+- Tests · [`test_paired_signal.py`](../../test_paired_signal.py)
+
 ## [The fastest boundary supply on the paired tape](../../paired-clamp.md)
 
 - Code · [`paired_clamp.py`](../../paired_clamp.py)
@@ -390,6 +395,10 @@
 - Code · [`rank_gap_novel.cpp`](../../rank_gap_novel.cpp)
 - Tests · [`rank_gap_novel_tests.py`](../../rank_gap_novel_tests.py)
 
+## [Two collision masks and a length on each positive run](../../rank-gap-odd.md)
+
+- Code · [`rank-gap-odd-check.py`](../../rank-gap-odd-check.py)
+
 ## [Two gap observations of one particle gate](../../rank-gap-pairs.md)
 
 - Code · [`rank_gap_pairs.py`](../../rank_gap_pairs.py)
@@ -503,6 +512,15 @@
 
 - Code · [`local_history_words.py`](../../local_history_words.py), [`rank_shadow.cpp`](../../rank_shadow.cpp), [`rank_shadow.py`](../../rank_shadow.py)
 - Tests · [`rank_shadow_tests.py`](../../rank_shadow_tests.py)
+
+## [When the six extra particles run independently](../../rank-shadow-gap.md)
+
+- Code · [`rank-shadow-gap.cpp`](../../rank-shadow-gap.cpp), [`rank_shadow_gap.py`](../../rank_shadow_gap.py)
+- Tests · [`rank_shadow_gap_tests.py`](../../rank_shadow_gap_tests.py)
+
+## [Six extra particles can follow at most two shorter laps](../../rank-shadow-tail.md)
+
+- Code · [`rank-shadow-tail.py`](../../rank-shadow-tail.py)
 
 ## [How far can isolation alone bound an individual profile?](../../rank-source-grafting.md)
 

@@ -25,8 +25,12 @@ row can repeat many times. Two exact algorithms exploit this.
   ticks 80 through 99 while its neighbor replays ticks 35 through
   54. Check that they agree about the particles crossing their
   boundary. Compressed comparisons can check an entire stretch
-  together. The [site counter](local-history.md) pays for how much
-  new material appears on the most complicated individual site.
+  together. At the first disagreement the [site counter](local-history.md)
+  calculates the next row directly and updates the histories.
+  It cannot skip the return. The first site holds all n particles
+  only at the packed root, and the counter never copies that value.
+  The cost depends on how much new material appears on the most
+  complicated individual site.
 * **Reuse a group of particles.** When two neighbors are at
   least two sites apart, the groups on either side can advance
   separately until contact. The [merge counter](rank-merge.md) remembers the positions
@@ -63,8 +67,15 @@ At even widths there is a shorter target. At each site record
 two bits per tick, one for each neighboring edge. Each bit says
 whether **both ends** of that edge are occupied. A bound on the
 variety of substrings in these [two-bit histories](rank-gap-signal.md)
-alone would suffice. At odd widths, if these histories are simple
-but the first score is exponential, a single repeating pattern
+alone would suffice. At [all widths](rank-gap-odd.md) it suffices
+to add the separate occupied-or-empty history of the site. One
+can also use a length and a flag per occupied run. With a suitable
+choice of length it is at most three whenever the run contains
+a gain. The two-bit history and the extra record can each reuse
+different stretches of the past.
+
+At odd widths, if the two-bit histories are simple but the first
+score is exponential, a single repeating pattern
 of gains must support exponentially many different fresh blocks.
 The [excursion bound](rank-gap-excursion.md) also forces either
 many repeated words with different surroundings, many different
@@ -373,6 +384,14 @@ proved for either parameter. At even widths the [binary walk
 description](paired-history.md) gives another way to bound W
 through prediction from a single mark.
 
+The [paired counter](paired-signal.md) works directly on the
+binary tape at even widths. It copies each site's bits independently
+and checks them with two extra signals at each bond. At width 26
+it copies 3338 of the 4691 rows before the first return. This
+measures how often the predictions work. Finding and checking
+the copies still costs time, and the growth of the number of
+distinct substrings in the extra signals is open.
+
 The [gap pair counters](rank-gap-pairs.md) use two observations
 of each particle gate related by reflection. On the plain gap
 pairs the analogous L can be large, reaching 28365 at width 69.
@@ -485,10 +504,23 @@ from one particle per site, widths 50 and 69 agree on the first
 particle 50. For widths m and m+k, the first disagreement on
 the first m minus one comes by step 366883 whenever m is at
 least three and k is positive and different from six. The
-exceptional family with six extra particles remains open. At
-widths 146 and 152 the first 145 particles agree through
-three billion sweeps. The [return bound](rank-shadow.md#return-times-without-parity-restrictions)
-then gives a period of at least 3000000150 for width 152.
+exceptional family with six extra particles remains open.
+Even there the [comparison lasts at most two shorter laps](rank-shadow-tail.md).
+An early return can only have period \(p_m+k\) or \(2p_m+k\).
+At even widths with even k it can be tested using just the
+smaller last particle's walk to the midpoint, if available.
+
+At widths 146 and 152 the first 145 particles agree through
+three billion sweeps. From sweep 3618 the [last six particles](rank-shadow-gap.md)
+repeat a 14-step cycle independently of the smaller system
+until its next terminal visit. This gives \(p_{152}\ge3000003920\).
+More generally, suppose a match starts at a smaller terminal
+visit and we know both initial segments through the match.
+The smaller period and visit count tell us whether the gap to
+the next smaller visit spans its midpoint. If so, the k extra
+particles suffice to test for a larger return centered in that
+gap. The cost of getting the smaller totals and handling later
+returns remains open.
 
 The cost bound for restarting after failures also pays for
 distinct tail configurations. Proving that bound subexponential
