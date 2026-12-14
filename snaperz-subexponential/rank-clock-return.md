@@ -477,3 +477,100 @@ in 27 cases and the pulse ordering and crossing-time
 bounds on 39,514 large piles.
 
     python3 rank-clock-return.py
+
+## Short windows must reach a whole linear range of sites
+
+The charged chains in short windows cannot always occur
+in the same small part of the row. Fix \(\epsilon>0\).
+Take any interval I of at least \(2^{\epsilon n}\) rows
+of the packed lap with no repeated phase. Fix constants
+\[
+  \alpha\ge0,\qquad 0\le\beta<1,\qquad 0<c<\alpha+\beta,
+\]
+and put
+\[
+  K=\lceil12(n+2)n^\alpha\rceil,\qquad
+  b=\lfloor c\log n/\log\log n\rfloor,\qquad
+  H=\begin{cases}0&\beta=0,\\ \lceil n^\beta\rceil&\beta>0.\end{cases}
+\]
+Call a chain b consecutive receiving sites with at least
+one charge in every seven consecutive sites, using only
+the transitions in **one K-row window** inside I.
+
+For all sufficiently large n there are \(\Omega_\epsilon(n)\)
+consecutive sites i with the following property. **For
+each i some chain meets \([i,i+H]\).** The window and the
+chain may depend on i.
+
+* With \(\beta=0\), every site in this linear region lies
+  in such a chain. One can use any positive \(\alpha\).
+* With \(\alpha=0\), use windows of only \(12(n+2)\)
+  rows. Every stretch of \(\lceil n^\beta\rceil+1\)
+  sites in the region meets such a chain, for any fixed
+  positive \(\beta<1\).
+
+The same linear region can even work in exponentially many
+disjoint subintervals of I, with all windows required
+to fit in the relevant subinterval. Use disjoint blocks of
+\(\lceil2^{\epsilon n/2}\rceil\) rows and the result for
+rate \(\epsilon/2\). Pigeonhole the endpoints of the region,
+costing at most \(n^2\) choices.
+
+### Periodic readings in the absence of a chain
+
+Call a cut i uncovered if **no** K-row window in I
+has a chain meeting \([i,i+H]\). In any such window W
+form the source cuts on its core as above. We show that
+\(P_i,S_i\) on this core have a common period at most a
+quarter of the core length whenever i is uncovered.
+
+If i is itself a source cut, its period bound \(n+2\)
+suffices. Otherwise i is strictly inside a strip of
+width \(d\le b\). Indeed if its interior included b or
+more sites we could choose b of them consecutively to
+include i. There are at most \(n^{c+o(1)}\) possible strip
+states per phase on the first half of the core by the
+pulse encoding. The phase count Q satisfies
+\[
+                         Q\le n^{1-\beta+o(1)} .           \tag{8}
+\]
+For \(\beta=0\) this follows directly from alignment.
+
+For \(\beta>0\), consider either source period bounding
+the strip. If it exceeds \(2b+2\) then it must continue
+unchanged to the right across every strip of width at
+most b, by the proof of (6). No strip of greater width
+can start to the right of i and strictly before \(i+H\),
+since its first b interior sites would be a chain meeting
+the prohibited interval. The high period cannot continue
+up to the exterior period one. Thus it occurs at least
+\(H/b-O(1)\) times among the source periods in W.
+Their sum is \(O(n)\), so each such period is \(O(nb/H)\).
+For the two boundary periods p and q, the alignment
+\(Q\le(b+2)(p+q)\) proves (8).
+
+Consequently the number of keys on this strip is at most
+\(n^{1-\beta+c+o(1)}=o(K)\). The first repetition gives
+a period this short on the whole core of W. It includes
+the phase of the left mass and the entire strip state,
+so gives \(P_i,S_i\) as required.
+
+### Keeping one set of cuts in time
+
+Slide W one row at a time through I. The two periodic
+extensions of the readings of a uncovered cut from
+successive cores agree everywhere. Indeed if their periods
+are a and b, they agree on at least \(a+b\) rows. The
+first extension therefore agrees with its shift by b
+through a full period a. Hence both have period b, and
+the common b rows suffice. This gives a **single period**
+of size at most K at this cut on all of I apart from the
+original \(4(n+2)\) rows on either end.
+
+Use **all** uncovered cuts and the two exteriors for (1)
+on this long core. The repetition proof only needs periodic
+mass and support words. The phase cost is now at most
+\(K^2\), polynomial in n. By (2) one strip must therefore
+have linear width with a constant depending only on
+\(\epsilon\). Every site strictly between these two cuts
+has the desired short-window chain nearby.
