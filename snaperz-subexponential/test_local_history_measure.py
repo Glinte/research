@@ -126,6 +126,24 @@ def flux_words(rows, i):
     return tuple(marked), gaps
 
 
+def token_words(rows, i):
+    p = len(rows)
+    starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
+    stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
+    plain = bytearray(int(bool(x[i-1] and x[i])) for x in rows)
+    right = [i+1 < len(x) and bool(x[i+1]) for x in rows]
+    d, e = plain.copy(), plain.copy()
+    for start, stop in zip(starts, stops, strict=True):
+        hit = plain.index(1, start, stop)
+        u, sent = right[start], right[stop % p]
+        visible = any(right[t] or rows[t][i] > 1 for t in range(start, stop))
+        multiple = visible and right[start:stop].count(False) > 1
+        # Use the discharge identities independently of the C++ length tests.
+        d[hit] += u + 2*multiple
+        e[hit] += u + 2*(multiple or u) + 4*(multiple or sent)
+    return bytes(plain), bytes(d), bytes(e)
+
+
 def first_hit_words(rows, i):
     p = len(rows)
     starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
@@ -486,17 +504,24 @@ class LocalHistory(unittest.TestCase):
                 self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
 
     def test_first_hits(self):
+        self.check_first_hits("--first-hits", "WBP", first_hit_words)
+
+    def test_tokens(self):
+        self.check_first_hits("--tokens", "ADE", token_words)
+
+    def check_first_hits(self, mode, names, words):
         for n in (2, 8, 13, 14, 15, 17, 19, 21):
             rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
-            cmd = [self.exe, "--first-hits", str(n)]
+            cmd = [self.exe, mode, str(n)]
             out = subprocess.check_output(cmd, text=True).splitlines()
-            self.assertEqual(out[:2], [f"lap {len(rows)}", "site W_d W_k B_d B_k P_d P_k"])
+            header = "site" + "".join(f" {name}_d {name}_k" for name in names)
+            self.assertEqual(out[:2], [f"lap {len(rows)}", header])
             expected = []
             for i in range(1, n):
-                w, b, p = first_hit_words(rows, i)
-                expected.append((i, *peak(w), *peak(b), *peak(p)))
+                a, b, c = words(rows, i)
+                expected.append((i, *peak(a), *peak(b), *peak(c)))
             self.assertEqual([tuple(map(int, line.split())) for line in out[2:-3]], expected)
-            for j, name, line in zip((1, 3, 5), "WBP", out[-3:], strict=True):
+            for j, name, line in zip((1, 3, 5), names, out[-3:], strict=True):
                 row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
                 label, i, d, k, ratio = line.split()
                 self.assertEqual(label, name)

@@ -801,9 +801,10 @@ struct FluxTrace {
     }
 };
 
-// Compare the first-hit alphabets of rank-flux-waits.md, rank-flux-blocks.md
-// and rank-flux-sole.md. The initial zero gap includes the tail of the lap.
-void first_hit_words(const Incident& word, List& waits, List& blocks, List& propagated) {
+// Compare the first-hit alphabets W,B,P or the A,D,E of rank-flux-tokens.md.
+// The initial zero gap includes the tail of the lap.
+void first_hit_words(const Incident& word, List& waits, List& blocks, List& propagated,
+                     bool tokens) {
     const int size = int(word.size());
     int last = size;
     while (last && !(word[last-1] & hit_a)) --last;
@@ -833,6 +834,16 @@ void first_hit_words(const Incident& word, List& waits, List& blocks, List& prop
         const int first = t;
         while (t < size && (word[t] & hit_a)) ++t;
         const int hits = t-first, gap = first-last;
+        if (tokens) {
+            // Leave A plain. D stores (u,I), E stores (u,Q,W).
+            // A wait at a silent birth still has both length bits clear.
+            const bool q = !silent && t-birth > 1;
+            const bool w = !silent && (first > birth || !(word[birth] & unit_pile));
+            blocks[first] = 2 + right + 2*(!silent && multiple);
+            propagated[first] = 2 + right + 2*q + 4*w;
+            last = t;
+            continue;
+        }
         const int label = first == birth ? 1 : silent ? 4 : multiple ? 3 : 2;
         const int block = label == 2 && hits > 1 ? 1 : label == 3 && right ? 5 : label;
         int kept = block;
@@ -942,7 +953,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     const bool opposite = mode == "--opposite", positive = mode == "--positive";
     const bool singletons = mode == "--singletons", visible = mode == "--visible";
     const bool multiple = mode == "--multiple", flux = mode == "--flux";
-    const bool first_hits = mode == "--first-hits";
+    const bool tokens = mode == "--tokens", first_hits = tokens || mode == "--first-hits";
     const bool incident_words = opposite || positive || visible || multiple;
     if ((positive || singletons || visible || multiple) && n % 2)
         throw std::invalid_argument("episode measurements require even width");
@@ -951,7 +962,8 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     digit_best.fill(RankPeak{{first}, -1});
     RankPeak top{{first}, -1};
     const std::string_view names = opposite ? "V" : positive ? "AC" : visible ? "EGD" :
-                                   multiple ? "EIFV" : flux ? "ED" : first_hits ? "WBP" : singletons ? "RrB" :
+                                   multiple ? "EIFV" : flux ? "ED" : tokens ? "ADE" :
+                                   first_hits ? "WBP" : singletons ? "RrB" :
                                    collisions ? "DE" : gaps ? "DCRAHW" : "VTEFKB";
     Peak marked{first};
     std::array<Peak, fields> best;
@@ -1082,7 +1094,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
             }
             if (positive || visible || multiple) mark_episodes(incident[j], positive, multiple);
             if (first_hits)
-                first_hit_words(incident[j], data[j][0], data[j][1], data[j][2]);
+                first_hit_words(incident[j], data[j][0], data[j][1], data[j][2], tokens);
             if (singletons) {
                 // The return root can expose a final drop, never a new birth.
                 auto& w = data[j];
@@ -1385,7 +1397,8 @@ int main(int argc, char** argv) {
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
         const bool receiving = opt == "--singletons" || opt == "--visible" ||
-                               opt == "--multiple" || opt == "--flux" || opt == "--first-hits";
+                               opt == "--multiple" || opt == "--flux" || opt == "--first-hits" ||
+                               opt == "--tokens";
         const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" ||
                             opt == "--digits" || opt == "--collisions" ||
                             opt == "--opposite" || opt == "--positive" || receiving;
@@ -1396,7 +1409,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars | --stills | --histograms] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --collisions | --opposite | --positive | --singletons | --visible | --multiple | --flux | --first-hits | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --collisions | --opposite | --positive | --singletons | --visible | --multiple | --flux | --first-hits | --tokens | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
