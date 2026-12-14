@@ -42,11 +42,18 @@ def split_marks(j, edge, previous, current):
     return first, second
 
 
-def read_left(left, mark, previous):
+def read_left(j, left, mark, previous):
     """Use only the incident A edge, including the marks from both ends."""
+    sender = bytearray(len(left))
+    if j == 1:
+        sender[:] = b"\1" * len(left)
+    else:
+        for g, s, e in read_right(j - 1, left, previous):
+            if g < s:
+                sender[g:e] = b"\1" * (e - g)
     blocks = list(runs(left))
     last = blocks[-1][1] - len(left)
-    gap, length, birth, flagged = [], [], [], []
+    gap, length, birth, gamma = [], [], [], []
     for hit, end in blocks:
         b = end - hit
         gap.append(hit - last)
@@ -55,10 +62,9 @@ def read_left(left, mark, previous):
         # A is also the preceding site's C. Its positive gamma entries
         # are exactly these runs, with a mark inside a P drop run.
         assert previous.count(1, hit, end) <= 1
-        flagged.append(previous.find(1, hit, end) >= 0)
+        gamma.append((b, sender[hit], previous.find(1, hit, end) >= 0))
         last = end
-    incoming = list(zip(reversed(length), reversed(flagged)))
-    return blocks[0][0], gap, length, birth, incoming
+    return blocks[0][0], gap, length, birth, gamma[::-1]
 
 
 def read_right(j, right, mark):
@@ -147,6 +153,7 @@ def check(n):
     support = bytes(bool(row[1]) for row in rows)
     left = support
     previous = bytes(period)
+    selected = b"\1" * period
     fresh = set()
     count = positive = marked = flagged = gaps = 0
     for j in range(1, n):
@@ -161,9 +168,11 @@ def check(n):
                 right_mark[s] = 1
                 assert right[s]
         first, second = split_marks(j, left, previous, left_mark)
-        anchor, r, b, u, incoming = read_left(left, second, first)
-        assert incoming == [(rows[g][j], g - 1 in fresh) for g, _, _ in actual]
-        h = [x for x, _ in incoming]
+        anchor, r, b, u, incoming = read_left(j, left, second, first)
+        assert incoming == [
+            (rows[g][j], selected[g - 1], g - 1 in fresh) for g, _, _ in actual
+        ]
+        h = [x for x, _, _ in incoming]
         visible = read_right(j, right, right_mark)
         assert visible == [v for v in actual if v.end - v.start > 1]
         totals = list(right_gaps(visible, period))
@@ -178,10 +187,12 @@ def check(n):
         got, hits, outside = reconstruct(period, anchor, z, a, b, h, u)
         assert got == support and hits == left
         expected = list(zip(neighbor, neighbor[1:] + neighbor[:1]))
+        selected = bytearray(period)
         fresh = set()
         for g, s, e in actual:
             if g < s:
                 assert right[s - 1] == neighbor[e % period]
+                selected[g:e] = b"\1" * (e - g)
                 expected[g:e] = [None] * (e - g)
                 fresh.add(right.index(0, g, e))
         assert outside == expected
@@ -189,7 +200,7 @@ def check(n):
         count += len(actual)
         positive += sum(right_mark)
         marked += sum(left_mark)
-        flagged += sum(bit for _, bit in incoming)
+        flagged += sum(bit for _, _, bit in incoming)
         gaps += sum(
             len(inner) >= 2
             for _, inner, _ in between([i for i, x in enumerate(a) if x], len(a))
