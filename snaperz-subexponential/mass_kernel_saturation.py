@@ -97,7 +97,8 @@ class Readings:
                     masks[w] |= 1 << i
             self.directions.append((words, masks))
 
-    def intersect(self, other, opposite=False):
+    def product(self, other, opposite=False):
+        """Filter vertices by their finite pasts and futures, retaining transient paths."""
         if self.length != other.length:
             raise ValueError("use equal window lengths")
         mask = (1 << self.length)-1 if opposite else 0
@@ -114,9 +115,47 @@ class Readings:
                 j = (candidates & -candidates).bit_length()-1
                 pairs[i, j] = len(pairs)
                 candidates &= candidates-1
-        return reduce_graph(Graph(tuple(x.label[i] for i, j in pairs), tuple(
+        return Graph(tuple(x.label[i] for i, j in pairs), tuple(
             tuple(pairs[a, b] for a in x.edges[i] for b in y.edges[j] if (a, b) in pairs)
-            for i, j in pairs)))
+            for i, j in pairs))
+
+    def intersect(self, other, opposite=False):
+        return reduce_graph(self.product(other, opposite))
+
+
+def opposite_windows(x, margin=15):
+    """Keep simultaneous opposite-bit paths that can extend by margin on either side."""
+    readings = Readings(x, margin+1)
+    return readings.product(readings, opposite=True)
+
+
+def vote(z):
+    """First bit of the strictly nearer alternating word of length four."""
+    parity = sum(b ^ (i % 2) for i, b in enumerate(z))
+    if len(z) != 4 or parity == 2:
+        raise ValueError("need four bits with a strict majority after parity correction")
+    return int(parity > 2)
+
+
+def local_signs():
+    """Check that the signs in the two-window argument are periodic on opposed paths."""
+    counts = {}
+    for info, x in graphs():
+        g = info[0]
+        y = opposite_windows(x)
+        if not y.label:
+            continue
+        counts[g] = len(y.label)
+        if any(not row for row in y.edges+y.reverse().edges):
+            raise ValueError(f"unexpected transient vertex at {g}")
+        if g == 7:
+            for w in set().union(*y.words(6)):
+                z = tuple((w >> j) & 1 for j in reversed(range(6)))
+                if vote(z[:4]) != vote(z[2:]):
+                    raise ValueError("the vote fails to repeat")
+        elif any((w >> 12) != (w & 1) for row in y.words(13) for w in row):
+            raise ValueError(f"nonperiodic letters at {g}")
+    return counts
 
 
 def _back(x, cap):
@@ -212,3 +251,4 @@ if __name__ == '__main__':
                              certificate()):
         print(label, sorted(result))
     print('weight inequalities', inequalities())
+    print('opposite windows', local_signs())

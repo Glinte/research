@@ -678,3 +678,89 @@ components fixed by exchange have uniformly periodic labels.
 One can take p/k to be a sufficiently large common multiple of
 the corresponding periods. Proving this criterion for arbitrarily
 large cutoffs would give log N_t=o(t).
+
+### An explicit constant from smaller graphs
+
+For dyadic k≥32 the bound can use a single ternary symbol at
+each level and windows one quarter as long. Let R_t be the number
+of powers of two in [max(32,log(t+1)),t]. When R_t>0 we obtain
+
+    log N_t ≤ 2 + t/64 + 153 t/R_t.
+
+The constant illustrates the dependence on the finite test.
+For practical sizes the exponential bounds of Section 5 are
+stronger.
+
+Take the product of G with itself on opposite bits, **before**
+the subset construction. Require each vertex to admit a path
+of length 15 into it and a path of length 15 out of it. Any
+opposed reading thus survives except possibly for its first
+and last 15 vertices. The [finite check](mass_kernel_saturation.py)
+finds these nonempty graphs.
+
+| g | Vertices left | Local symbol | Period |
+|---:|---:|---|---:|
+| 2 | 2 | Current bit | 12 |
+| 5 | 4 | Current bit | 12 |
+| 7 | 10 | Vote | 2 |
+| 25 | 6 | Current bit | 12 |
+| 31 | 12 | Current bit | 12 |
+
+Here a period need not be minimal. For g=7 compare the four
+bits starting at the current position with 0101 and 1010.
+Vote for the first bit of the strictly nearer word in Hamming
+distance. The check verifies the period on all 13-letter
+paths for the current bit. For the vote it verifies on every
+six-letter path that the two votes starting at positions zero
+and two exist and agree. All remaining vertices have at least
+one outgoing edge. Reproduce this with
+
+    python3 -c 'from mass_kernel_saturation import local_signs; print(local_signs())'
+    python3 -m unittest mass_kernel_saturation_test
+
+Choose a uniformly random ordering of the 31 half-gaps,
+independently of the array and shared over all observations.
+For each fixed ordering, replace the vector in (2) by the
+symbol for the first g in that order where at least one test
+passes. Use ? if none passes. When only one orientation passes,
+use its sign as before. When both pass use the local symbol
+in the table. Complementation still interchanges signs and
+the bound (2) still applies since at a short choice the set of
+eligible g is always nonempty.
+
+Put p=3k. Call an endpoint bad if its selected g loses at least
+one passing orientation when increasing its radius from k to 4k.
+If neither endpoint is bad the symbols agree. Indeed the
+selected g at either endpoint passes somewhere at the other
+endpoint by inclusion of the small window in the large one.
+Thus the selected g is the same at both, with the same passing
+orientations. This includes simultaneous empty sets. In case
+both orientations pass, the whole path between the centers
+and three further positions fits inside the surviving part of
+the larger window. Since p is divisible by 12, the table gives
+equal symbols.
+
+At a fixed center split the powers k into two lists of common
+ratio four. Along either list the set of eligible g decreases.
+Order its initially eligible members by when they cease to be
+eligible, breaking ties arbitrarily and putting those that never
+leave last. If g has rank r counting from the **end**, whenever
+it is still eligible it has probability at most 1/r of being
+selected. It can lose passing orientations at most twice. Thus
+the sum of bad probabilities at that center over one list is
+at most twice the harmonic number H_31. This argument fixes
+the whole array and averages over the random ordering.
+Stationarity gives the same bound in expectation at the moving
+second center. Hence the sum in (3) averaged over orderings
+is at most 8 H_31.
+
+Now the adjacent windows have length 6k. This suffices since
+the latest inspected index is at most 2k+2(k−1)+1=4k−1.
+The telescoping bound becomes 26. Averaging (5) over orderings
+and summing as before bounds R_t times the short-choice
+entropy by
+
+    t (4 + 2·26 + 3·8 H_31) < 153 t.
+
+This gives the explicit bound after adding back the remaining
+choices and the first positive level.

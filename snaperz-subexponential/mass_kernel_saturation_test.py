@@ -1,10 +1,12 @@
+from fractions import Fraction
 from itertools import product
 from unittest import TestCase
 
 from height_rows import back, saturated
 from height_window import graphs
 from mass_kernel_saturation import (
-    Readings, after, certificate, components, inequalities, repeats,
+    Readings, after, certificate, components, inequalities, local_signs,
+    opposite_windows, repeats, vote,
 )
 
 
@@ -45,6 +47,33 @@ class SaturationTest(TestCase):
                         ok = x.supports(z) and y.supports(tuple(u ^ opposite for u in z))
                         self.assertEqual(a.supports(z), ok)
                         self.assertEqual(b.supports(z), ok)
+
+    def test_opposite_windows(self):
+        counts = local_signs()
+        self.assertEqual(counts, {2: 2, 5: 4, 7: 10, 25: 6, 31: 12})
+        for g, x in self.tables.items():
+            y = opposite_windows(x, 7)
+            rev = y.reverse()
+            keep = set(range(len(y.label)))
+            for _ in range(8):
+                keep = {i for i in keep if keep.intersection(y.edges[i])
+                        and keep.intersection(rev.edges[i])}
+            self.assertEqual(len(keep), counts.get(g, 0), g)
+        self.assertTrue(opposite_windows(self.tables[28], 14).label)
+
+    def test_alternating_vote(self):
+        for z in product((0, 1), repeat=4):
+            errors = sum(a != b for a, b in zip(z, (0, 1, 0, 1)))
+            if errors == 2:
+                with self.assertRaises(ValueError):
+                    vote(z)
+            else:
+                self.assertEqual(vote(z), int(errors > 2))
+                self.assertEqual(vote(tuple(1-v for v in z)), 1-vote(z))
+
+    def test_entropy_constant(self):
+        harmonic = sum(Fraction(1, g) for g in range(1, 32))
+        self.assertLess(4+52+3*8*harmonic, 153)
 
     def test_repeated_shift(self):
         for g, j, expected in [(7, 21, False), (15, 30, True), (17, 17, True)]:
