@@ -181,6 +181,11 @@
 - Code · [`carry_return_counter.py`](../../carry_return_counter.py)
 - Tests · [`carry_return_counter_test.py`](../../carry_return_counter_test.py)
 
+## [A uniform cutoff for the prime lengths between circular lifts](../../carry-return-erosion.md)
+
+- Code · [`carry_return_erosion.py`](../../carry_return_erosion.py)
+- Tests · [`carry_return_erosion_test.py`](../../carry_return_erosion_test.py)
+
 ## [Excluding return times by moving ranks in one eroding prefix](../../carry-return-layers.md)
 
 - Code · [`carry_return_layers.cpp`](../../carry_return_layers.cpp)

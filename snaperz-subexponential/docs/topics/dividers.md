@@ -27,7 +27,7 @@
 - Code · [`divider_growth_clock.py`](../../divider_growth_clock.py)
 - Tests · [`test_divider_growth_clock.py`](../../test_divider_growth_clock.py)
 
-## [Many cycles with periods of order \(n^{9/2}\)](../../divider-growth-labels.md)
+## [Many cycles with periods of order \(n^{23/5}\)](../../divider-growth-labels.md)
 
 - Code · [`divider_growth_labels.py`](../../divider_growth_labels.py)
 - Tests · [`test_divider_growth_labels.py`](../../test_divider_growth_labels.py)
