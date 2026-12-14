@@ -82,6 +82,24 @@ class ProductTests(unittest.TestCase):
         bad = w.join(w.slice(right, 0, n-1), w.letter(5))
         self.assertFalse(check.arithmetic(x, y, left, bad))
 
+    def test_mixed_residues(self):
+        rng = Random(87)
+        w = Words()
+        a, b = [], []
+        for i in range(150):
+            a.extend((2+(i == 9), rng.randrange(3), int(i % 7 == 0)))
+            b.extend((rng.randrange(4), 5-(i == 43), int(i % 9 == 0)))
+        target = [x*y for x, y in zip(a, b)]
+        x, y = w.build(a), w.build(b)
+        check = ProductSum(w, 3)
+        self.assertIsNone(check._decompose(x))
+        self.assertIsNone(check._decompose(y))
+        self.assertTrue(check.arithmetic(x, y, w.build(target)))
+        for j in (3*9, 3*43+1, 3*63+2):
+            bad = target.copy()
+            bad[j] += 1
+            self.assertFalse(check.arithmetic(x, y, w.build(bad)))
+
     def test_earlier_pair_with_changed_summands(self):
         w = Words()
         base = [i.bit_count() % 2 for i in range(128)]

@@ -16,13 +16,22 @@ either operand.
 
 ## The bound
 
-Call an interval easy at scale L if it has length at most
-64 or the following test succeeds for each of A and B.
-Choose a modulus \(1\le q\le L\), independently per word.
-In each residue choose at most one default letter. For
-every other letter require that its occurrences within this
-residue have at most L constant runs of consecutive differences.
-This property passes to subintervals by rotating residues.
+In a residue modulo \(1\le q\le L\), call an operand
+arithmetic if, except for at most one default letter, each
+letter's occurrences there have at most L constant runs of
+consecutive differences. Call an interval easy at scale L
+if it has length at most 64 or passes either test below.
+
+1. Both A and B are arithmetic in all residues, allowing
+   each operand to choose its own modulus.
+2. With a common modulus, in each residue either both
+   operands are arithmetic or one operand has at most L
+   departures from a constant value. The other operand in
+   the latter case is arbitrary.
+
+Both tests pass to subintervals by rotating residues.
+The second includes the [binary gap criterion](rank-disjoint.md#a-check-on-one-interval)
+with one as the exceptional letter.
 
 **Theorem.** Suppose for each dyadic k there are at most
 \(Lk\) different length-k factors of \((A,B)\) on intervals
@@ -89,7 +98,7 @@ This proves the claimed bit bound for a list of any size.
 
 ## Verification on the product pair
 
-For an easy interval get separate progression lists for
+For the first test get separate progression lists for
 A and B by [gap summaries](rank-product-progressions.md#exact-arithmetic-for-an-interval).
 Each explicit occurrence list is a singleton followed by
 at most L finite progressions. A default is the residue
@@ -98,6 +107,20 @@ g rules needs \(O(gL^2+L)\) terms. Intersect the two lists
 pairwise and multiply coefficients to obtain P for the
 product, then apply the preceding test. Short intervals
 can also be checked literally.
+
+For the second test, whenever A is a constant c up to
+L exceptions in a residue, move \(-cB\) into the grammar
+sum there. Keep the corrections \((A-c)B\) at the
+exceptional positions as singleton progressions on the
+target side. Handle almost constant B the same way.
+The remaining residues use the progression product.
+This adds at most two grammar streams, each an original
+operand times a periodic list of coefficients, with at
+most q starting phases per rule. The gap summaries
+let us find all exceptional positions since a letter
+whose gaps overflow the run budget already occurs more
+than L times and must be the constant background if
+this option applies.
 
 On other intervals run the [difficult factor scan](rank-disjoint.md#a-bound-for-the-whole-word).
 Search only A and B for the earlier occurrence of the pair
@@ -147,8 +170,8 @@ number of different difficult factors. The parameter's
 growth on packed laps remains open.
 
 The [tests](test_rank_product_sum.py) include signed
-targets, coprime pulses, a length-\(2^{60}\) sum, a pair
-with arbitrary cancelling summands, and a repeated pair
+targets, coprime pulses, a length-\(2^{60}\) sum, mixed
+residues, arbitrary cancelling summands, and a repeated pair
 with changing summands. The [counter tests](test_rank_visible.py)
 force both applications separately.
 

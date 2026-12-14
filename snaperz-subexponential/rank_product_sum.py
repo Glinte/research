@@ -1,8 +1,11 @@
 """Compare a sum of compressed words with progression or product targets."""
 
+from functools import cache
+
 from carry_return_linear import _field_update, _minor, _template, first_nonzero
 from level_history import Check
 from local_history_words import Progression
+from rank_progressions import terms
 from rank_relation import Relation, _expand
 
 
@@ -83,6 +86,44 @@ def _negate(x):
     return -x
 
 
+def _exceptions(group, scale):
+    """Find a default with at most scale exceptions in one residue."""
+    sizes = [scale+1 if hits is None else 1+sum(c for _, c in hits[2])
+             for _, hits in group]
+    top = max(sizes)
+    if sum(sizes)-top > scale:
+        return None
+    default = group[sizes.index(top)][0]
+    return default, [(v-default, i) for v, hits in group if v != default
+                     for p in terms(hits) for i in range(p.first, p.last+1, p.step)]
+
+
+def _scaled(w, word, coefficients):
+    """Multiply by a short periodic list of coefficients."""
+    q = len(coefficients)
+
+    @cache
+    def visit(node, phase):
+        if not w.children[node]:
+            return w.letter(w.value[node]*coefficients[phase])
+        a, b = w.children[node]
+        return w.join(visit(a, phase), visit(b, (phase+w.size[a]) % q))
+
+    return visit(word, 0)
+
+
+def _product(left, right):
+    return [(x*y, shared) for x, p in left for y, q in right
+            if (shared := p.intersect(q)) is not None]
+
+
+def _weights(group, residue):
+    expansion = _expand(group, residue)
+    if expansion is not None:
+        return [(v*s, p) for v, s, p in expansion if v]
+    return None
+
+
 class ProductSum(Relation):
     """Verify A*B=sum(streams), charging only difficult factors of (A,B)."""
 
@@ -90,21 +131,51 @@ class ProductSum(Relation):
         super().__init__(words, scale, None)
         self.maps = Check(words)
 
+    def _classes(self, node, q):
+        classes = {}
+        for (r, value), hits in self.positions(node, q).items():
+            classes.setdefault(r, []).append((value, hits))
+        return classes
+
     def _decompose(self, node):
         n = self.w.size[node]
         for q in range(1, self.scale+1):
-            classes = {}
-            for (r, value), hits in self.positions(node, q).items():
-                classes.setdefault(r, []).append((value, hits))
-            terms = []
-            for r, group in classes.items():
+            result = []
+            for r, group in self._classes(node, q).items():
                 full = Progression(r, r+q*((n-1-r)//q), q)
-                expansion = _expand(group, full)
+                expansion = _weights(group, full)
                 if expansion is None:
                     break
-                terms.extend((c*sign, p) for c, sign, p in expansion if c)
+                result.extend(expansion)
             else:
-                return terms
+                return result
+        return None
+
+    def _mixed(self, a, b, streams):
+        # A near-constant residue allows arbitrary letters opposite it.
+        w = self.w
+        n = w.size[a]
+        for q in range(1, self.scale+1):
+            left, right = self._classes(a, q), self._classes(b, q)
+            ca, cb = [0]*q, [0]*q
+            target = []
+            for r in left:
+                for group, other, coefficients in ((left[r], b, cb), (right[r], a, ca)):
+                    sparse = _exceptions(group, self.scale)
+                    if sparse is not None:
+                        default, changes = sparse
+                        coefficients[r] = -default
+                        target.extend((d*w.at(other, i), Progression(i, i)) for d, i in changes)
+                        break
+                else:
+                    full = Progression(r, r+q*((n-1-r)//q), q)
+                    x, y = _weights(left[r], full), _weights(right[r], full)
+                    if x is None or y is None:
+                        break
+                    target.extend(_product(x, y))
+            else:
+                extra = [_scaled(w, word, c) for word, c in ((a, ca), (b, cb)) if any(c)]
+                return equal_sum(w, (*streams, *extra), target)
         return None
 
     def arithmetic(self, a, b, *streams):
@@ -115,10 +186,8 @@ class ProductSum(Relation):
                        for i in range(n))
         left, right = self._decompose(a), self._decompose(b)
         if left is None or right is None:
-            return None
-        target = [(x*y, shared) for x, p in left for y, q in right
-                  if (shared := p.intersect(q)) is not None]
-        return equal_sum(w, streams, target)
+            return self._mixed(a, b, streams)
+        return equal_sum(w, streams, _product(left, right))
 
     def _earlier(self, words, pieces, ends, k):
         return super()._earlier(words[:2], pieces[:2], ends, k)
