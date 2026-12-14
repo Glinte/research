@@ -280,3 +280,61 @@ forces the unique correct digits. A wrong low digit can also make
 a correct higher digit fail a check. At the first failing time
 evaluate the verified previous row and perform the scalar local
 update to identify exactly which digits to correct.
+
+## The best possible layout on four packed inputs
+
+Let d be the bit length of p. Consider the maximum rank over all
+sites, streams and tree nodes, minimized over all common binary
+trees on the time bits. For each of the two encodings above these
+four minima are exact.
+
+| n | p | d | Low bits tested | Unordered splits tested | Minimum |
+|---:|---:|---:|---:|---:|---:|
+| 31 | 115318 | 17 | 16 | 25883 | 64 |
+| 35 | 201661 | 18 | 16 | 25883 | 64 |
+| 50 | 439822 | 19 | 19 | 218348 | 108 |
+| 69 | 1125011 | 21 | 19 | 218348 | 128 |
+
+These minima equal the **worst-case upper bounds** for arbitrary
+binary words supported on times 0 through p. To see the upper
+bounds, separate the d active bits into three groups of sizes
+l,l,d-2l with the last group the most significant bits. Join three
+trees at one vertex and root by subdividing an edge. A cut inside
+one of the first two trees has rank at most 2^l. In the last tree
+at most ceil((p+1)/2^(2l)) group assignments occur, so this also
+bounds every cut there by restriction to the separated digits.
+Attach all additional high bits as a separate subtree testing zero.
+Use l=6 on the first three examples and l=7 at width 69.
+
+For the lower bound fix every digit above the tested m low bits
+to zero. Any original tree induces a tree on these m leaves by
+deleting the fixed leaves and suppressing vertices of degree two.
+Each induced edge represents some original edge, so the new ranks
+are at most the originals. Some edge separates at least ceil(m/3)
+leaves on both sides. Indeed move toward any branch with more than
+half the leaves until there is none, then choose a largest branch
+among at most three.
+
+The [finite check](time_tensor_measure.cpp) tries every such unordered
+split. At each split it takes the smaller side as rows, using only
+the first r assignments for the claimed minimum r. It tests a
+non-head site's support tape by subtracting column zero from each
+column, then performing ordinary binary elimination. The resulting
+rank lower bound applies to the complement too. For a window strictly
+inside the lap this tests both the shifted high bit and the one-hot
+zero indicator. At width 50 the window crosses the return, so test
+both modes separately with the required zero padding. At every
+split at least one of the listed sites attains r.
+
+    g++ -O3 -march=native -std=c++17 time_tensor_measure.cpp -o /tmp/time-tensor
+    /tmp/time-tensor 31 16 positive 18
+    /tmp/time-tensor 35 16 positive 17
+    /tmp/time-tensor 50 19 positive 24 26 22
+    /tmp/time-tensor 50 19 empty 24 26 22
+    /tmp/time-tensor 69 19 positive 26 24 22
+
+The output gives n, m, mode, number of unpadded times, splits,
+lower bound, number of unsuccessful splits, then how often each
+site first met the target. For the periods themselves use the
+[direct layer counter](layer-clock.md). This is a finite test of a
+growth criterion. It gives no asymptotic lower bound.
