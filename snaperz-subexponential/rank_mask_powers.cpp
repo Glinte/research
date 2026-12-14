@@ -73,10 +73,11 @@ struct Result {
     int score = 1, start = 0, length = 0, period = 0;
 };
 
-static Result measure(const List& x) {
+static Result measure(const List& x, bool keep_inner) {
     int n = int(x.size());
     List c = x;
-    for (int& v : c) v = v > 0;
+    for (int j = 0; j < n; ++j)
+        if (!keep_inner || !x[(j+1)%n]) c[j] = x[j] > 0;
     Rotations gaps(c), back_gaps(List(c.rbegin(), c.rend()));
     Rotations sizes(x), back_sizes(List(x.rbegin(), x.rend()));
     Result best;
@@ -143,14 +144,19 @@ static int integer(std::string_view x) {
     return result.ec == std::errc{} && result.ptr == end ? value : -1;
 }
 
-static void report(const List& x, int edge) {
-    auto r = measure(x);
+static void report(const List& x, int edge, bool keep_inner) {
+    auto r = measure(x, keep_inner);
     std::cout << edge << ' ' << x.size() << ' ' << r.score << ' '
               << r.start << ' ' << r.length << ' ' << r.period << '\n';
 }
 
 int main(int argc, char** argv) {
     constexpr int limit = (std::numeric_limits<int>::max()-4)/4;
+    bool keep_inner = argc > 1 && std::string_view(argv[1]) == "--keep-inner";
+    if (keep_inner) {
+        --argc;
+        ++argv;
+    }
     if (argc == 2 && std::string_view(argv[1]) == "--words") {
         std::string word;
         while (std::cin >> word) {
@@ -160,7 +166,7 @@ int main(int argc, char** argv) {
                 if (c < '0' || c > '9') return 2;
                 x.push_back(c-'0');
             }
-            report(x,0);
+            report(x,0,keep_inner);
         }
         return 0;
     }
@@ -168,8 +174,8 @@ int main(int argc, char** argv) {
     int first = argc == 3 ? integer(argv[2]) : 1;
     int stop = argc == 3 ? first : std::max(n,1)-1;
     if (argc > 3 || n < 2 || n > 64 || first < 1 || first >= n) {
-        std::cerr << "usage: rank-mask-powers n [cut]   (2 <= n <= 64)\n"
-                     "       rank-mask-powers --words   (single-digit entries)\n";
+        std::cerr << "usage: rank-mask-powers [--keep-inner] n [cut]   (2 <= n <= 64)\n"
+                     "       rank-mask-powers [--keep-inner] --words   (single-digit entries)\n";
         return 2;
     }
     std::vector<std::uint64_t> masks;
@@ -204,6 +210,6 @@ int main(int argc, char** argv) {
             }
         }
         x[0] = run;  // the root is a zero, with the last run before it
-        report(x,j);
+        report(x,j,keep_inner);
     }
 }

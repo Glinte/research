@@ -17,10 +17,15 @@ def period(word, p):
     return word[:-p] == word[p:]
 
 
-def brute(x):
+def projection(x, inner):
+    return tuple(v if inner and x[(j+1) % len(x)] else int(v > 0)
+                 for j, v in enumerate(x))
+
+
+def brute(x, inner):
     best = 1
     xx = x*2
-    cc = tuple(map(bool, xx))
+    cc = projection(x, inner)*2
     n = len(x)
     for start in range(n):
         for p in range(1, n//4+1):
@@ -36,13 +41,13 @@ def brute(x):
     return best
 
 
-def check(line, edge, x):
+def check(line, edge, x, inner):
     j, n, s, q, k, p = map(int, line.split())
-    assert (j, n, s) == (edge, len(x), brute(x)), (line, x)
+    assert (j, n, s) == (edge, len(x), brute(x, inner)), (line, x)
     if s > 1:
         assert 0 <= q < n and 1 <= p <= k//(s*s) and k <= n
         word = (x*2)[q:q+k]
-        c = tuple(map(bool, word))
+        c = (projection(x, inner)*2)[q:q+k]
         assert period(c, p)
         assert not any(period(c, d) for d in range(1, p))
         assert not any(period(word, p*e) for e in range(1, s+1))
@@ -58,7 +63,8 @@ def scanner(tmp_path_factory):
     return exe
 
 
-def test_cyclic_words(scanner):
+@pytest.mark.parametrize("inner", [False, True])
+def test_cyclic_words(scanner, inner):
     rng = Random(23)
     words = [x for n in range(1, 9) for x in product(range(3), repeat=n)]
     for _ in range(480):
@@ -69,14 +75,17 @@ def test_cyclic_words(scanner):
         q = rng.randrange(n)
         words.append(x[q:]+x[:q])
     data = "\n".join("".join(map(str, x)) for x in words)
-    out = subprocess.check_output([scanner, "--words"], text=True, input=data)
+    args = [scanner, "--keep-inner"] if inner else [scanner]
+    out = subprocess.check_output([*args, "--words"], text=True, input=data)
     for line, x in zip(out.splitlines(), words, strict=True):
-        check(line, 0, x)
+        check(line, 0, x, inner)
 
 
-def test_packed_power_scan(scanner):
+@pytest.mark.parametrize("inner", [False, True])
+def test_packed_power_scan(scanner, inner):
     for n in range(2, 15):
         masks = list(map(collisions, lap(n)))
-        out = subprocess.check_output([scanner, str(n)], text=True)
+        args = [scanner, "--keep-inner"] if inner else [scanner]
+        out = subprocess.check_output([*args, str(n)], text=True)
         for line, j in zip(out.splitlines(), range(1,n), strict=True):
-            check(line, j, diagonal_word(masks, j, 0))
+            check(line, j, diagonal_word(masks, j, 0), inner)

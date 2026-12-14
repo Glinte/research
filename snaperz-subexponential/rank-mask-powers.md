@@ -344,3 +344,126 @@ margin of L ordinary ticks inside I and at least \(2L\)
 between chosen subintervals. The same zero gap bound gives
 the stated margins in indices. This proves the strengthening
 and (4).
+
+### Keeping all run lengths followed by a single zero
+
+We can strengthen the necessary pattern in (4). In defining
+\(V_0\) replace C by
+\[
+           C_*(q)=
+              \begin{cases}
+              X(q)&X(q+1)>0,\\
+              [X(q)>0]&X(q+1)=0 .
+              \end{cases}
+\]
+Use cyclic lookahead even at the last position of an interval.
+Write \(V_*(l)\) for the result. It satisfies \(V_*\le V_0\),
+since C is its letter projection and the divisibility argument
+above applies for \(s\ge2\).
+
+Take any fixed \(b\ge1\). Then \(C_*\) is a projection of W.
+Indeed if \(X(q)>0\) at tick t, the sender at \(l-1\) is
+occupied and site l is empty. The diagonal entry immediately
+to the left is \(\gamma_{l-1}(t+1)\). It is positive exactly
+when the sender drops on this tick. A drop forces a zero of
+\(M_l\) at \(t+1\), hence \(X(q+1)=0\). Without a drop the
+sender had a vacant left neighbor also on the preceding tick,
+since a positive one would have persisted. It therefore gained
+one on that last collision and sends a positive amount at t
+while staying occupied. This gives a hit at \(t+1\), hence
+\(X(q+1)>0\). In this last case D has no left extension, so
+it specifies X exactly. The zero case is already recorded.
+This proves the claim and gives sufficiency of (4) with
+\(V_*\) in place of \(V_0\).
+
+The first cut separates these two tests unconditionally.
+For \(n\ge2\), vacancy at site 1 forces at least two at the
+head by the Catalan prefix condition. It fills immediately.
+Thus all zeros of \(M_1\) are isolated, \(C\equiv1\), and
+\(C_*=X\). If N is the number of zeros on this cut,
+\[
+                 V_*(1)=1,\qquad V_0(1)=\lfloor\sqrt N\rfloor,
+                 \qquad N\ge P/n ,
+\]
+where P is the packed period. Indeed every zero resets the
+head to one, and each hit adds one. A run of \(n-1\) hits
+therefore ends at the unique packed root and there is no
+longer run. This gives the bound on N and primitivity of X.
+For \(s=\lfloor\sqrt N\rfloor\ge2\), each cyclic shift e
+from 1 through s has a mismatch in X. Cutting the cycle to a
+length-N word hides a chosen mismatch at at most e starts.
+Since \(s(s+1)/2<N\), some start shows every mismatch.
+This attains the upper bound. In particular a subexponential
+**maximum** of \(V_0\) would already imply a subexponential
+period. Condition (4) uses the average log.
+
+## Exact measurements
+
+The [scan](rank_mask_powers.cpp) computes \(V_0\) or \(V_*\)
+on cyclic intervals limited to one lap. With N zeros it uses
+\(O(N\log^2(2N))\) work and linear space after obtaining X.
+The [tests](test_rank_mask_power_scan.py) compare with direct
+enumeration of all intervals and periods on every ternary X
+of lengths one through eight, 480 further sampled words, and
+every internal cut of packed laps through width 14. They also
+verify the reported witnessing intervals.
+
+For each \(p\le N/4\) find maximal intervals where the chosen
+projection has period p, retaining only lengths at least \(4p\).
+Compare the projection with its shift p at multiples of p up
+through \(N+p-1\). Every qualifying interval has one of these
+in its first p positions (choosing a start between 0 and
+\(N-1\)), with at least \(2p\) matching letters ahead.
+Extend these matches both ways, skipping multiples inside
+an already extended forward match. We can test a period p
+without checking minimality. If a smaller least period applies
+it divides p, so gives at least the same score. For each
+retained interval try \(e=1,2,\ldots\) until the length bound
+fails or some \(ep\) is a period of X there. Extending an
+interval preserves any mismatch already present.
+
+If a maximal interval has length \(N+j\) with \(0<j<p\),
+check candidate starts 0 through j relative to its beginning.
+For a shift \(d=ep\), all the length-\((N-d)\) comparisons
+include position j. The starts where d is a period are thus
+one interval, found by extending the equality about j in
+both directions. Delete this interval from the remaining
+starts, maintained as disjoint ranges. For a globally cyclic
+period p use all N starts and the seam argument from the first
+cut with distances \(ep\). The sum of excluded lengths is at
+most \(ps(s+1)/2<N\) when testing \(s\ge2\) and \(s^2p\le N\).
+
+At each p these searches take \(O(N/p)\) extension queries
+and amortized range updates. Indeed the equality runs for the
+shift p are disjoint up to seam duplication, and a run of
+length L uses at most \(O(1+L/p)\) tests. Use
+[suffix arrays](local_history_measure.h) on two copies in
+each orientation, with interval minima over adjacent common
+prefix lengths. Every extension or range update then takes
+logarithmic time, amortized for deletion of multiple ranges.
+
+| Width | Mean \(\log_2 V_0\) | Mean \(\log_2 V_*\) | \(V_0(1)\) | \(V_*(17)\) |
+|---:|---:|---:|---:|---:|
+| 21 | 1.866 | 1.567 | 21 | 1 |
+| 27 | 2.708 | 2.371 | 36 | 1 |
+| 31 | 4.551 | 4.112 | 165 | 1 |
+| 37 | 5.113 | 4.622 | 303 | 1 |
+| 42 | 4.330 | 3.975 | 210 | 1 |
+| 45 | 5.388 | 4.937 | 417 | 1 |
+| 50 | 5.037 | 4.606 | 323 | 1 |
+
+The last column is not an identity. At width 41 the same cut
+gives \(V_*=2\), witnessed at zero index 120865 with length
+4391 and projected period 772. The table covers selected full
+laps and gives no growth bound.
+
+~~~sh
+g++ -std=c++17 -O3 rank_mask_powers.cpp -o /tmp/powers
+/tmp/powers 50
+/tmp/powers --keep-inner 50
+/tmp/powers --keep-inner 41 17
+~~~
+
+Each line gives the cut, number of zeros, score, witnessing
+zero index, length and period. The last three fields are zero
+for a score of one.
