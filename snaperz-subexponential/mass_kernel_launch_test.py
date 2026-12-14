@@ -3,7 +3,9 @@ from fractions import Fraction
 from itertools import product
 from unittest import TestCase
 
-from mass_kernel_launch import census, covers, join, launches, orbit, slack, split, tables
+from mass_kernel_launch import (
+    census, covers, exceptions, join, launches, nodes, orbit, slack, split, tables,
+)
 from peak_gap_stopped import settle
 from snaperz import states
 
@@ -50,6 +52,13 @@ class LaunchTest(TestCase):
                             self.assertEqual(info.first, left.first+(wait,)+right.first)
                             self.assertEqual(slack(y, info),
                                              max(c-q, slack(x, left), slack(z, right)))
+                            expected = list(nodes(x, left))+[(c, c-q, wait)]
+                            expected.extend((i+c, d, t) for i, d, t in nodes(z, right))
+                            self.assertEqual(list(nodes(y, info)), expected)
+                            for cap, horizon in ((0, 0), (1, 2)):
+                                self.assertEqual(exceptions(y, info, cap, horizon),
+                                                 sum(d > cap and t > horizon
+                                                     for _, d, t in expected))
                             if wait >= len(orbit(z)):
                                 self.assertEqual(info.before, q+right.top)
             self.assertEqual(seen, table.keys())
@@ -73,3 +82,23 @@ class LaunchTest(TestCase):
             actual.append((len(table), sum(launch.values()), nested[0], nested[0]+nested[1]))
         self.assertEqual(actual[-3:], [(1052, 934, 468, 795), (3265, 2855, 1147, 2188),
                                        (10264, 9162, 2795, 6080)])
+
+    def test_slack_contraction(self):
+        degrees = Counter()
+        for r, table in enumerate(tables(10), 1):
+            for d, count in Counter(r-1-v.top for v in table.values()).items():
+                degrees[d] += Fraction(count, 4**r)
+        z = Fraction(3, 2)
+        for cap in range(9):
+            eta = Fraction(1, 8*(cap+3)**2)
+            low = [2**k*(k+3)*(2*cap+3-k) for k in range(cap+1)]
+            factor = 2*sum(low)
+            rho = eta/(4*factor)
+
+            def weight(k):
+                return low[k] if k <= cap else factor*z**k
+
+            for d in range(2*cap+4):
+                total = sum(v*sum(weight(k)*(1 if k <= cap else rho) for k in range(d+j))
+                            for j, v in degrees.items())
+                self.assertLessEqual(total, (1-eta/2)*weight(d))

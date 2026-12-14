@@ -95,19 +95,27 @@ def split(x, info):
     return x[:c], q, tuple(v-q for v in x[c:])
 
 
-def slack(x, info):
-    """Maximum launch slack in the complete recursive decomposition."""
+def nodes(x, info):
+    """Yield (cut, slack, wait) for every nontrivial recursive split."""
     stack = []
-    high = 0
     for i, t in enumerate(info.first, 1):
         if not t:
             continue
         while stack and info.first[stack[-1]-1] <= t:
             stack.pop()
         j = stack[-1] if stack else 0
-        high = max(high, (i-j)-(x[i]-x[j]))
+        yield i, (i-j)-(x[i]-x[j]), t
         stack.append(i)
-    return high
+
+
+def slack(x, info):
+    """Maximum launch slack in the complete recursive decomposition."""
+    return max((d for _, d, _ in nodes(x, info)), default=0)
+
+
+def exceptions(x, info, cap, horizon):
+    """Count nodes exceeding both the slack cap and the wait horizon."""
+    return sum(d > cap and t > horizon for _, d, t in nodes(x, info))
 
 
 def census(table):
