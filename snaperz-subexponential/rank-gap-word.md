@@ -140,3 +140,27 @@ including ties for the widest letter, and check the gap bounds,
 corrections and reconstruction on packed gaps through width 19.
 
     python3 -m unittest rank_gap_word_tests
+
+At width 69, for example, the 1125011 outputs of the packed
+lap give 9013 different letters. In any genuine gap the largest
+**clipped** alphabet has size 1829, so the two-sided alphabet
+there has size at most 1897. The maximum over all gaps including
+the root is thus exactly 9013. The corresponding prefix endpoint
+counts, using `rank_merge_measure.cpp` with `69 --gaps 1`, are
+12205 for the root and at most 2333 for the others.
+
+    from rank_gap_word import word
+    from rank_prefix_duration_tests import intervals
+    from rank_release_images import Lap
+    from rank_window_tests import relative
+
+    lap = Lap(69)
+    rows = lap.rows[1:] + lap.rows[:1]
+    print(len(set(word(rows))))
+    best = 0
+    for c, gaps in enumerate(intervals(lap)[1:-1], 1):
+        for i, t in gaps:
+            if t-i > best:
+                w = word([relative(x[c:]) for x in rows[i:t]])
+                best = max(best, len(set(w)))
+    print(best)
