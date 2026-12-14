@@ -74,6 +74,8 @@ def annotations(w, n):
 
 
 class Verify:
+    relation = Relation
+
     def __init__(self, words, n):
         self.w, self.n, self.scale = words, n, 1
         self.mark, self.look, self.modulus = annotations(words, n)
@@ -169,7 +171,7 @@ class Verify:
                     def check(*args, site=i):
                         return self.allowed(site, *args, exclude_root=unique and not site and n > 1)
 
-                    scan = Relation(w, self.scale, check)
+                    scan = self.relation(w, self.scale, check)
                     _check(scan.certify(*(w.slice(x, max(start, 1), ticks) for x in streams)))
                 last = self.read(i+1, w.at(streams[2], ticks-1), w.at(streams[3], ticks-1))
                 _check(last is not None)

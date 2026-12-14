@@ -185,9 +185,10 @@ def check_terms(terms, allowed):
 class PowerRelation(Relation):
     """Use nested repetitions whenever the progression test is inconclusive."""
 
-    def __init__(self, words, scale, allowed, depth=2):
+    def __init__(self, words, scale, allowed, depth=2, width=None):
         super().__init__(words, scale, allowed)
         self.depth = depth
+        self.width = scale if width is None else width
         self.parsed = 0
 
     def arithmetic(self, *words):
@@ -199,7 +200,7 @@ class PowerRelation(Relation):
                 return False
         expansions = []
         for word in words:
-            terms = parse(self.w, word, self.depth, self.scale)
+            terms = parse(self.w, word, self.depth, self.width)
             if terms is None:
                 return None
             expansions.append(terms)
