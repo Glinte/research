@@ -180,3 +180,101 @@ root now gives
 \]
 The binomial bound \(\binom Nk\le(eN/k)^k\), the exact
 identity and (2) give (1).
+
+## Only long histories in a narrow band
+
+Let D be the largest arity used in **any** profile, taking at
+least one. This can be much smaller than the maximum number of
+children. For a real level let
+\[
+           u=b-a+\lfloor\log_2(t-s)\rfloor.
+\]
+Use integer \(1\le d\le n\). Let \(B_d\) be the largest product
+in a profile with no artificial root, satisfying all of
+
+* the terminal witnesses last at least \(4^d\) outputs,
+* u drops by less than d over the whole profile,
+* the left endpoint a stays fixed.
+
+Take at least one. Then
+\[
+          R\le 4^d D (D B_d)^{\lceil 3n/d\rceil}.             \tag{3}
+\]
+In particular a necessary and sufficient test for subexponential
+J is that for some \(d=o(n)\) tending to infinity both
+\(\log D\) and \(\log B_d\) are \(o(d)\). For necessity take d
+growing faster than \(\log(1+J)\). The prefix version again tests M.
+
+To prove this, pay at most D for the artificial root. Discard
+the suffix starting with the first witness shorter than \(4^d\).
+Its product is at most \(4^d\), by disjointness of terminals
+inside one such witness. Partition the remaining levels by
+consecutive bins of d values of u, starting at one. There are
+at most \(\lceil3n/d\rceil\) since \(p<4^n\). In one bin use
+just one top occurrence and stop at its last selected level
+in the bin. This gives another realizable profile, declaring
+that last level terminal. Pay at most D for the arity lost
+there, including a possible split into the discarded suffix.
+
+Within this bin the width drops by less than d. Suppose the
+left endpoint of a descendant moved from a to i with
+\(0<i-a<d\). Cut i is free on the entire descendant witness,
+yet meets inside the top witness, during which a stays free.
+Take a nearest such meeting on either flank. The
+[two directions of the closing bound](rank-gap-descent.md#how-far-back-in-rank-the-parent-must-start)
+give fewer than \(4^{i-a}\) free ticks at i next to this
+meeting while a remains free. This contradicts the minimum
+duration. Thus the left endpoint is fixed, proving (3).
+
+Consequently if J is exponential along a subsequence but D
+is subexponential, for **every** \(d=o(n)\) there with
+\(\log(2D)=o(d)\) one must see \(B_d=2^{\Omega(d)}\).
+One can even insist on terminal durations \(2^{\eta n}\) for
+some fixed \(\eta>0\). Indeed (1) gives \(R\ge2^{\epsilon n}\)
+along that subsequence. Discarding all durations less than
+\(2^{\lceil\epsilon n/2\rceil}\) instead costs only that
+factor and still ensures the fixed left endpoint.
+
+These trees have further restrictions. Each split is to the
+**right** of every selected descendant, since its cut lies
+outside the descendant and the left endpoint is fixed. The
+marked sites increase strictly going back up the tree.
+The longest duration is less than \(2^d\) times the shortest.
+On any descendant witness the extra ranks up to the top width
+make at least \(4^d/4^{d-1}\) revolutions when present.
+Indeed they are isolated there, and splitting at all cuts
+that never meet gives independent normalized Catalan pieces
+of total width less than d. The product of their periods is
+at most \(4^{d-1}\) by the
+[strip argument](rank-gap-products.md#copies-at-offsets).
+At the exponential terminal threshold the number of revolutions
+is itself exponential in n.
+
+## Controlling a single level
+
+Let \(\Delta\) be the largest number of **distinct** immediate
+child marks at any occurrence, allowing the artificial root
+and using all children before the first-occurrence selection.
+For Q from the [width band bound](rank-gap-bands.md) one has
+\[
+         D\le\Delta,\qquad Q\le\Delta+n-1,\qquad
+                   \Delta\le(n-1)^2 Q.                        \tag{4}
+\]
+For prefixes take only prefix children and use \(Q_0\) instead.
+In a fixed prefix rectangle the rows are all distinct, so the
+time and row counts there agree.
+
+Indeed fix a rectangle of ranks with free exterior cuts and
+count full-range endpoints. Select one supplying cut per
+endpoint. At most one event per cut can have previous contact
+earlier than the output just before the rectangle. Every
+other mark has the exact range of the rectangle. All have
+the same next exterior event, or the artificial root.
+Conversely at one parent the immediate child ranges have one
+end at the parent cut. There are at most \(n-1\) possible
+ranges including the case of the artificial root. For any one
+range the earliest child witness start through the output just
+before the parent is a single rectangle with free exteriors.
+For the root use the entire lap. There are at most Q different
+endpoint rows and at most \(n-1\) cuts per row. This proves
+(4). The local test (3) needs only D.

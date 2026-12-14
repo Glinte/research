@@ -16,6 +16,16 @@ class Label(NamedTuple):
     scale: int
 
 
+def band(profile):
+    """Integer d allowed by the local test, or the empty range."""
+    top = profile[0][0]
+    bottom = profile[-1][0]
+    if not top.cut or top.left != bottom.left:
+        return range(0)
+    drop = top.right-bottom.right+top.scale-bottom.scale
+    return range(drop+1, 1+bottom.scale//2)
+
+
 def leaves(profile):
     """Profiles run from top to bottom. Only the terminal arity is zero."""
     return prod(m for label, m in profile[:-1])
@@ -87,6 +97,7 @@ if __name__ == "__main__":
     parser.add_argument("width", nargs="+", type=int)
     parser.add_argument("--minimum", type=int, default=1)
     parser.add_argument("--show", action="store_true")
+    parser.add_argument("--bands", action="store_true")
     parser.add_argument("--prefix", action="store_true")
     args = parser.parse_args()
     print("n p types eligible largest_fork levels product interior_product")
@@ -99,6 +110,13 @@ if __name__ == "__main__":
               max((m for p in profiles.all for _, m in p), default=0),
               max((len(p)-1 for p in profiles.all), default=0),
               leaves(best) if best else 0, inner, flush=True)
+        if args.bands:
+            maxima = {}
+            for p in profiles.all:
+                if len(p) > 1:
+                    for d in band(p):
+                        maxima[d] = max(maxima.get(d, 1), leaves(p))
+            print("B_d above one", sorted(maxima.items()), flush=True)
         if args.show:
             for label, count in best:
                 print(count, label)

@@ -5,7 +5,7 @@ import unittest
 
 from rank_gap_band_tests import rectangles, witnesses
 from rank_gap_forest import Forest, unpack
-from rank_gap_profiles import Profiles, leaves
+from rank_gap_profiles import Profiles, band, leaves
 from rank_gap_root import graph
 from rank_release_images import Lap
 
@@ -74,6 +74,27 @@ class ProfileTests(unittest.TestCase):
                             self.assertLess(b.scale, a.scale)
                             self.assertTrue(b.right <= a.cut or b.left >= a.cut)
                             self.assertEqual(a.site < b.site, a.cut < b.cut)
+
+    def test_bands(self):
+        for n in (12, 19, 25, 28, 29, 31):
+            profiles = Profiles(Forest(n))
+            for p in profiles.all:
+                for i, (x, _) in enumerate(p):
+                    if not x.cut:
+                        continue
+                    for y, _ in p[i+1:]:
+                        drop = x.right-x.left-y.right+y.left
+                        if 2*drop <= y.scale:
+                            self.assertEqual(x.left, y.left)
+                            self.assertLessEqual(y.right, x.cut)
+                top, bottom = p[0][0], p[-1][0]
+                if not top.cut:
+                    self.assertFalse(band(p))
+                    continue
+                delta = top.right-top.left-bottom.right+bottom.left+top.scale-bottom.scale
+                self.assertEqual(band(p), range(delta+1, bottom.scale//2+1))
+        self.assertEqual(leaves(profiles.best()), 120)
+        self.assertEqual(len(profiles.all), 59350)
 
     def test_degree(self):
         for n in range(2, 19):
