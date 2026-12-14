@@ -320,3 +320,152 @@ Keep just those tests on at most s such strips. Their
 assignments have the required multiplicity by the
 deletion before compression. This proves the theorem
 after decreasing c.
+
+## Robust independent readings with linear total information
+
+A different form gives \(\Omega(n)\) independent bits if
+one allows local functions of the short records. We can
+require that these bits survive **timing errors and changes
+to a positive multiple of d individual observations** on
+each strip.
+
+Use the same hypotheses, increasing the lower bound on
+d to \(D\log(n+M)\) and adjusting the constants. Fix the
+target at the middle of the copies. On each of at least
+\(c n/d\) strips there is a separate function of its
+\(2d+1\) successive collision masks, beginning at the
+target, and U at the target. Its output has
+\(\lfloor c d\rfloor\) bits. U can again be omitted at
+even widths. All assignments on all these strips occur
+in at least \(2^{cn}\) copies each. In every such chosen
+copy the assigned reading on each strip is unchanged if
+
+* the target is moved by any integer at most
+  \(2^{\gamma d}\) in absolute value, and
+* up to \(\gamma d\) bits are flipped anywhere in its
+  resulting input.
+
+Here \(\gamma>0\) is a constant. These are functions of
+local observations chosen for this family. They do not
+prescribe particular strip histories. In fact changing a
+choice on an earlier strip can change the phase of a later
+one. The result is a necessary pattern for exponential
+growth under the M assumption. We have no proof ruling
+it out on the packed input.
+
+### Independent paths with dependent phases
+
+Return to the bin selection. Before fixing the first
+positions, **all combinations** of paths within the bins
+are possible. The edges between bins are fixed, and each
+concatenation is an actual path in the expansion of u.
+This remains true on fixing the first positions and the
+positions beyond the strips. Indeed the first position of
+a strip over the \(x_i\) copy is fixed by the first
+parent on that bin path. It equals the position of the
+last particle of \(x_i\) at its exterior close plus one
+by the [closing rule](rank-gap-exposure.md#which-positions-to-expose).
+The position just beyond the strip is fixed by the edge
+out of \(z_i\), already fixed between bins, or by the
+chosen u occurrence if \(z_i=u\).
+
+Let \(N_i\) count the remaining paths in bin i after
+fixing these positions. For a surviving strip
+\(N_i\le 2^{(C+1)d}\). In fact each path gives a
+periodic strip trajectory during a copy of \(x_i\) in
+\(z_i\). At **any one** offset of that \(x_i\) copy
+the paths all have different strip rows. This uses
+distinct prefix rows in \(z_i\) and agreement through
+the width of \(x_i\).
+
+We can discard the other strips by fixing **one path**
+in each discarded bin. The product of \(N_i\) over the
+surviving strips is at least \(2^{\sigma n}\) for some
+fixed \(\sigma>0\). To see this directly, each discarded
+bin has at most as many paths as possible first rows at
+offset zero of its \(x_i\) copy. These rows all lie in
+the already fixed ordered site intervals. The tuple is
+encoded by concatenating its sorted positions and uses
+at most \(n/C+2\rho n\) particles, just as in the
+earlier cost calculation. The change to offset zero
+in this argument matters since we want a product of
+path sets after deletion.
+
+Since \(b\le2n/d\), there are at least \(\lambda n/d\)
+bins with \(N_i\ge2^{\lambda d}\) for some constant
+\(\lambda>0\). Select \(s=\lceil\beta n/d\rceil\)
+of them for small fixed \(\beta>0\). Decrease c
+so that \(s\le2\beta n/d\), and take \(\beta\) so
+small that even the **unselected** surviving bins have
+product at least \(2^{\sigma n/2}\).
+
+Proceed through the bins from lower to higher ranks.
+When arriving at a selected bin, the earlier choices
+have fixed the offset of the target inside \(x_i\).
+There are at most \(4^n\) possible offsets since the
+whole lap is shorter than that. At each such offset we
+have a set of \(N_i\) distinct possible strip rows at
+the target, by varying just this bin's path. We need
+one coding which can realize all labels on **each**
+of these sets.
+
+### A packing that works at every offset
+
+Fix one selected bin and use as vertices the possible
+rows at the target over all these sets. Each row specifies
+its whole isolated orbit in the same site interval. Put
+\(H=\lfloor2^{\gamma d}\rfloor\). Join distinct vertices
+if for some two shifts in \([-H,H]\) their corresponding
+rows have Hamming distance at most \(4\gamma d\). All
+readings at these shifts fit inside the copy since
+\(L\ge T^{1-\theta}\) and c is small.
+
+For a fixed vertex the number of vertices in its closed
+neighborhood is at most
+\[
+  (2H+1)^2\sum_{j\le4\gamma d}
+       \binom{\lceil Cd\rceil}{j}\binom{d+j}{j}.
+\]
+Indeed specify the shifts, the sites of disagreement
+and the replacement piles whose sum is at most d.
+Invertibility recovers the unshifted second row.
+For \(\gamma\) sufficiently small and D large this
+bound is at most \(\Delta=2^{\lambda d/8}\).
+
+Use \(q=2^{\lfloor c d\rfloor}\le\Delta\) labels.
+Independently at each vertex, with probability
+\(1/(2\Delta)\) select it and give it an independent
+uniform label. Retain the selected vertices having
+no selected neighbor. For a fixed label the probability
+of retaining a vertex with that label is at least
+\(1/(4\Delta q)\) by the union bound on its neighbors.
+
+In a set of \(N_i\) rows for one offset, greedily take
+at least \(N_i/\Delta^2\) vertices with disjoint closed
+neighborhoods. Each choice removes at most \(\Delta^2\)
+possibilities. Their retention events with a given label
+are independent. Thus the probability that a given label
+is missing from this set is at most
+\[
+        \exp\big(-N_i/(4\Delta^3 q)\big)
+             \le \exp\big(-2^{\lambda d/2}/4\big).
+\]
+Since \(d\ge D\log(n+M)\) for sufficiently large D,
+even multiplication by \(4^n q\) leaves this below one.
+We can therefore fix a packing with every label present
+at every offset. Repeat separately on every selected strip.
+
+Define the local function on the mask readings for each
+retained vertex, its allowed shifts and all allowed bit
+changes, by giving it the assigned label. Distinct retained
+vertices have rows farther apart than \(4\gamma d\) even
+after the shifts. By (2) their readings differ on more
+than \(2\gamma d\) bits, so these definitions are consistent.
+Use arbitrary outputs elsewhere.
+
+Now fix arbitrary choices in all the unselected surviving
+bins. In increasing order of rank choose a retained vertex
+with the desired label at the resulting offset on each
+selected strip and use its path. Every assignment thus has
+at least \(2^{\sigma n/2}\) different realizing paths,
+as required.
