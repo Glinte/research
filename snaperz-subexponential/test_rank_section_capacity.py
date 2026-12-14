@@ -63,3 +63,46 @@ class CapacityTests(TestCase):
                         block({2, 426, 430, 433}), block(())])
         self.check_run(2, [2, 4, 2, 2],
                        [block({2, 6, 430, 434}), block(range(0, 433, 4)), block(())])
+
+
+def infer_right(rows, k):
+    """Infer the support at k from the preceding two sites and exceptional bits."""
+    previous = False
+    previous_left = None
+    bit = rows[0][k] > 0
+    exceptions = set()
+    for t, (x, y) in enumerate(pairwise(rows)):
+        if not x[k-1]:
+            if previous:
+                bit = previous > 1
+        elif x[k-2]:
+            bit = y[k-1] > 0
+        elif previous:
+            assert not previous_left
+            bit = x[k] > 0
+            exceptions.add(t)
+        assert bit == (x[k] > 0)
+        previous_left = x[k-2]
+        previous = x[k-1]
+    return exceptions
+
+
+class ExtensionTests(TestCase):
+    def test_two_more_masks(self):
+        for n in (20, 21, 24, 28, 31, 36, 40):
+            rows = lap(n)
+            starts, _ = section_clock(rows)
+            repeated = rows+rows[:17]
+            a = infer_right(repeated, 18)
+            b = infer_right(repeated, 19)
+            for s in [*starts[1:], len(rows)]:
+                window = set(range(s-15, s+17))
+                if repeated[s][17]:
+                    self.assertFalse(window & b)
+                    self.assertLessEqual(len(window & a), 30)
+                else:
+                    self.assertFalse(window & a)
+                    self.assertLessEqual(len(window & b), 32)
+                a -= window
+                b -= window
+            self.assertTrue(all(t <= 16 for t in a | b))
