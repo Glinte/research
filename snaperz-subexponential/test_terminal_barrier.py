@@ -1,11 +1,13 @@
 import unittest
 
+from prime_slices import unpack
 from snaperz import states, sweep
-from terminal_atoms import size
+from terminal_atoms import factor, size
 from terminal_barrier import BarrierTable, Support, cuts, observed, right
 from terminal_component import packed
 from terminal_passage import one
 from terminal_table import row
+from terminal_turns import Link
 from test_terminal_atoms import vertices
 from test_terminal_turns import parked
 
@@ -18,6 +20,23 @@ def follow(v, k):
 
 
 class BarrierTest(unittest.TestCase):
+    def test_atom_from_peak(self):
+        for n in range(2, 11):
+            for v in vertices(n):
+                link = v.turn.read()
+                if not isinstance(link, Link):
+                    continue
+                x = row(v)
+                clipped = n-int(v.lower)
+                path = []
+                for t in range(one(v).ticks+1):
+                    z, inside = unpack(x[:clipped])
+                    path.append((t, z, inside[0]))
+                    x = sweep(x)
+                t, z, head = max(path, key=lambda a: len(a[1]))
+                k = len(v.turn.code)-1-len(link.y)
+                self.assertEqual((t, z, head), (k+link.i, link.terminal, link.j+link.s))
+
     def test_strict_example(self):
         v = next(v for v in vertices(6) if row(v) == (3, 0, 2, 0, 1, 0))
         self.assertIsNone(one(v).reduce()[2])
@@ -46,6 +65,10 @@ class BarrierTest(unittest.TestCase):
                         self.assertEqual(p, small.lift(x, r))
                         if x or r:
                             self.assertEqual(small, follow(small.start, k))
+                            a, b = p.start, small.start
+                            for _ in range(k):
+                                self.assertEqual(factor(a).atom, factor(b).atom)
+                                a, b = one(a).end, one(b).end
                         if not margin:
                             self.assertEqual(small.reduce(), (small, (), None))
                             prev, left, _ = old.reduce()
