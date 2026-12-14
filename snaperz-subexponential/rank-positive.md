@@ -44,6 +44,11 @@ on discharges, singleton locations, timing offsets or
 verification difficulty is required. The growth of \(D_+\)
 on packed laps is open.
 
+**Stronger version.** On C keep the mark only when the
+episode discharges **exactly once**. On A keep the same
+adjacency rule. The same polynomial bound holds with
+\(D_+\) measured after these deletions.
+
 At a site we can instead use the A mark whenever \(u=1\)
 on a selected episode. The sparse version is a projection
 by a finite scan of that version, using the previous run's
@@ -235,6 +240,88 @@ Conversely X supplies the fuller A marks by reading u
 from the preceding empty tick and carrying it up to s.
 The proof of smallness is complete.
 
+## Removing every C mark on an episode with multiple discharges
+
+We first need a variant of the two additions. Suppose C
+identifies which of its visible episodes are selected but
+does not locate s inside them. This is possible under the
+stronger version. A discharge is a tick with S one and U
+zero, hence a C zero within the episode. Every episode
+with more than one discharge is selected. Among the rest
+selection is indicated by the retained mark.
+
+**Claim.** With this selection information alone on C
+and no marks on A, the word \((S,A,P)\) has a small grammar.
+
+In the X proof omit all birth bits u and their shared
+digits. The only other use of s on C in the two additions
+was to keep \(b_i\) jointly. Instead keep
+\[
+                  G_i+b_i=Z_i+m_i,\qquad m_i=a_i+b_i.
+\]
+The left side is known from A. The right side needs only
+the selected interval length on C. Retain the same digit
+on the second addition using the forward reading and the
+first result. Subtract \(G_i\) afterwards. The whole
+reconstruction of \((S,A,P)\) now goes through.
+
+### Synchronizing the gains on selected episodes
+
+All the following words use **only selected episodes**
+in their original order. Let I indicate multiple discharges.
+At each discharge count the gains since the preceding
+discharge or birth. For \(I=1\) write f for the first
+count, c for the last, and W for the list of strictly
+interior counts, possibly empty. Write d for the number
+of ticks through the penultimate discharge, starting at
+the birth, so
+\[
+       d=(1+f)+\sum_{y\in W}(1+y),\qquad a=d+c .
+\]
+All ticks before that final string of right hits are
+before the first A hit. In the final string just the
+last \(b-1\) hits are idle. If \(I=0\), use instead
+\(d=a,\ f=c=0,\ W=()\). This convention uses the sole
+remaining mark in that episode.
+
+The reduced C word gives \((I,d,W)\). For \(I=1\) the
+counts other than the final one are just lengths of
+consecutive C hits preceding each corresponding discharge.
+By [reflection](rank-single-even.md#the-reflected-gains)
+the selected list is reversed, the interior counts are
+reversed and the first and last gains interchange. Thus
+\((I,c,W)\) is also small. Since a is small by the claim,
+apply addition to \(d+c=a\), keeping \((I,W)\) on the
+two summands with canceling signs. This gives
+\((I,d,W,c)\) jointly.
+
+We must still put these data back at the correct times.
+For each selected episode use the two keys
+
+* B consisting of \(m_i\) and a name for the entire C
+  substring between the previous selected episode and
+  this one, excluding the two endpoints' episodes,
+* \(K=(I,d,W)\).
+
+The reduced C grammar gives \((B,K)\). The claim gives
+\((B,a)\) because outside selected episodes C is exactly
+\(S S'\), including empty ticks. We just obtained
+\((K,c)\). Apply the [three-reading lemma](rank-local-pairs.md#a-lemma-on-three-compressed-readings)
+with desired extra word c. Given both keys, the first
+auxiliary reading gives \(c=a-d\), and the other gives
+c directly. Hence \((B,K,c)\) has a small grammar.
+
+This determines the fully marked C history. For \(I=1\)
+recover f by subtraction, hence the C bits through the
+penultimate discharge. The remaining ticks are hits
+followed by one zero. For \(I=0\) the whole episode is
+hits followed by one zero. In either case place the mark
+at offset \(d+c\). Expand the named gaps and rotate to
+the root. We can reuse names of the original C intervals
+and their compressed expansions, since their contents and
+mark are now specified. The preceding theorem thus applies
+with the sparse A marks unchanged.
+
 ## Verifying proposals
 
 Check prefixes from the root with a common tick horizon.
@@ -333,7 +420,9 @@ The [independent decoder](rank-positive-check.py) checks the
 marking and reconstruction at all even widths through 36.
 At width 36 it covers 159,952 episodes, of which 52,571 are
 selected. The A marks fall from 12,778 to 10,469 under the
-adjacency restriction. The [solver tests](test_rank_positive.py)
+adjacency restriction. Just 7,108 of the 52,571 C marks
+suffice to restore every selected hit by the gain formula.
+The [solver tests](test_rank_positive.py)
 check all prefixes through width 12, single-field corruption
 and rearrangements at width eight, a prefix spanning nearly
 \(2^{35}\) laps and discovery against direct sweeps.
