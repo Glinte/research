@@ -1,0 +1,86 @@
+"""Check joint exterior powers against all lags on small packed laps."""
+
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from snaperz import sweep
+from test_rank_block_mass import lap
+
+
+@pytest.fixture(scope="module")
+def scanner(tmp_path_factory):
+    if not shutil.which("g++"):
+        pytest.skip("C++17 compiler required")
+    source = Path(__file__).with_name("rank_mask_exterior.cpp")
+    exe = tmp_path_factory.mktemp("binaries") / "exterior"
+    subprocess.run(["g++", "-std=c++17", "-O2", source, "-o", exe], check=True)
+    return exe
+
+
+def scan(exe, n, m):
+    line = subprocess.check_output([exe, str(n), str(m)], text=True)
+    width, extent, ticks, exponent, start, length, period = map(int, line.split())
+    assert (width, extent) == (n, m)
+    assert 0 <= start < start+length <= ticks
+    assert 1 <= period <= length and length//period == exponent
+    return ticks, (exponent, start, length, period)
+
+
+def brute(word):
+    # For every period and end position keep the longest valid suffix.
+    # Among equal integer exponents prefer the shortest period, then
+    # earliest start, extending that witness fully to the right.
+    best = (1, -1, 0, 1)
+    for p in range(1, len(word)//2+1):
+        length = p
+        for end in range(p, len(word)):
+            if word[end] != word[end-p]:
+                length = p
+            else:
+                length += 1
+                if length >= 2*p:
+                    best = max(best, (length//p, -p, length-end-1, length))
+    score, neg_period, neg_start, length = best
+    return score, -neg_start, length, -neg_period
+
+
+def test_all_small_laps(scanner):
+    for n in range(1, 21):
+        rows = lap(n)
+        for m in range(n+1):
+            word = [row[:m]+row[n-m:] for row in rows]
+            assert scan(scanner, n, m) == (len(rows), brute(word)), (n, m)
+
+
+def test_common_period_on_actual_sizes(scanner):
+    rows = lap(16)
+    front = [x[0] for x in rows]
+    back = [x[-1] for x in rows]
+    assert brute(front)[0] == 4
+    assert brute(back)[0] == 435
+    assert brute([(bool(x[0]), bool(x[-1])) for x in rows])[0] == 435
+    assert scan(scanner, 16, 1) == (466, (3, 16, 113, 32))
+
+
+def test_long_witness(scanner):
+    ticks, result = scan(scanner, 42, 3)
+    assert (ticks, result) == (185444, (7, 48371, 3740, 468))
+    _, start, length, p = result
+    # Read the inverse interval backwards with the reference forward sweep.
+    row = (42,)+(0,)*41
+    seen = []
+    for t in range(ticks-start+2):
+        if t >= ticks-start-length:
+            seen.append(row[:3]+row[-3:])
+        row = sweep(row)
+    assert seen[1:-1-p] == seen[1+p:-1]
+    assert seen[0] != seen[p] and seen[-1] != seen[-1-p]
+
+
+@pytest.mark.parametrize("args", [[], ["3"], ["0", "0"], ["3", "4"], ["3", "-1"], ["3", "1a"]])
+def test_bad_arguments(scanner, args):
+    proc = subprocess.run([scanner, *args], capture_output=True, text=True, check=False)
+    assert proc.returncode == 2 and "usage:" in proc.stderr
