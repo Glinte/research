@@ -59,22 +59,18 @@ def crossed(data, i, scale, k):
     d, correction, z, left, right, output = data
     margin = scale*k
     start, end = i-margin, i+k+margin
-    sender_changed = receiver_changed = False
+    sender_changed, receiver_changed = set(), set()
     for t in range(max(-start, 1-k), min(len(d)-end, k-1)+1):
         if not t or d[start:end] != d[start+t:end+t]:
             continue
-        if (not sender_changed
-                and any(output[j] and correction[j] != correction[j+t]
-                        for j in range(i, i+k))
+        if (any(output[j] and correction[j] != correction[j+t] for j in range(i, i+k))
                 and feasible(d, correction, z, left, right, start+t, start, end-start)):
-            sender_changed = True
-        if (not receiver_changed
-                and output[i:i+k] != output[i+t:i+k+t]
+            sender_changed.add(-t)
+        if (output[i:i+k] != output[i+t:i+k+t]
                 and feasible(d, correction, z, left, right, start, start+t, end-start)):
-            receiver_changed = True
-        if sender_changed and receiver_changed:
-            return True
-    return False
+            receiver_changed.add(t)
+    paired = sum(t > 0 for t in sender_changed & receiver_changed)
+    return bool(sender_changed and receiver_changed), paired
 
 
 def changes(d, first, second, scale, k):
@@ -103,7 +99,10 @@ def census(d, keep, z, correction, left, right, scales, stats):
             stats[scale] += len(hard)
             stats["longest"] = max(stats["longest"], k)
             if scale <= 1:
-                stats["cross", scale] += sum(crossed(data, i, scale, k) for i in hard)
+                for i in hard:
+                    verified, paired = crossed(data, i, scale, k)
+                    stats["cross", scale] += verified
+                    stats["paired", scale] = max(paired, stats["paired", scale])
         d, x, y = (shifts["doubled"](v, k) for v in (d, x, y))
         k *= 2
 
@@ -126,7 +125,7 @@ def check(n, scales):
             census(d, keep, z, k, left, right, scales, stats)
         previous = mask
     fields = ("groups", "positive", "adjusted", *scales, "longest", ("cross", 0), ("cross", 1))
-    return n, *(stats[f] for f in fields)
+    return n, *(stats[f] for f in fields), *(1+stats["paired", scale] for scale in (0, 1))
 
 
 if __name__ == "__main__":
@@ -134,6 +133,6 @@ if __name__ == "__main__":
     parser.add_argument("widths", nargs="*", type=int)
     args = parser.parse_args()
     scales = [0, 1, 2, 4, 8]
-    print("n groups positive adjusted", *scales, "longest cross0 cross1")
+    print("n groups positive adjusted", *scales, "longest cross0 cross1 bound0 bound1")
     for n in args.widths or range(2, 37):
         print(*check(n, scales), flush=True)

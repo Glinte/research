@@ -157,6 +157,61 @@ holds for a shared y and a sender shift. Thus the
 \(2k\) charge per group still works with the restricted
 test. The shifts need only pass separately.
 
+## Counting shifts on one stretch
+
+We can also replace \(B_L\) by a maximum over **single
+occurrences**, using only shifts that work in both directions.
+At one start i and dyadic length k, keep shifts
+\(0\le d<k\) for which the following two combinations
+agree in D and pass all the checks above on the window
+\([i-Lk,i+k+Lk)\). Every shifted window must fit.
+
+| Combination at position t | Sender data | Receiver data |
+|---|---:|---:|
+| First | t | \(t+d\) |
+| Second | \(t-d\) | t |
+
+Let \(U_d,V_d\) be the length-k words of f at i from the
+first and second combinations respectively. Choose a set
+of these d including zero with the \(U_d\) pairwise
+distinct and the \(V_d\) pairwise distinct. Let \(N_L\)
+maximize its size over all choices including site, start
+and dyadic length, with minimum one.
+
+**Local bound.** \(F\le\operatorname{poly}(n,M,L,N_L)\).
+All shifts in a set refer to the same actual stretch of
+the two masks. A new choice of stretch does not add to
+the count.
+
+**Proof.** To bound factors of dyadic length m, use
+\(k=4m\). Make the same grammar groups as above at length
+m with bins of width m, this time requiring \((L+2)k\)
+extra positions on each side. The boundary and group
+costs increase by at most constant factors. In a group
+use x and y for the sender and receiver offsets. Choose
+as reference a member minimizing \(y-x\).
+
+Write u and v for the changes in x and y from this
+reference to another member. Then \(|u|,|v|<m\) and
+\(0\le d=v-u<2m\). Take i one m before the start of
+the reference target. Both combinations in the table
+pass because in the rule coordinates they are portions
+of the **other member's** true readings. In detail the
+first is read at displacement \(-u\) relative to the
+other target and the second at \(-v\), when times are
+measured from the reference target. The margins cover
+both readings through the test window. The other
+target of length m occurs at offset \(m+u\) in \(U_d\)
+and \(m+v\) in \(V_d\).
+
+Take any inclusion-maximal set of shifts in the test
+containing zero. Each d from the group shares either
+its U word or its V word with a selected shift. Otherwise
+we could add d. Hence all targets are substrings of at
+most \(2N_L\) words of length k. This costs \(O(mN_L)\)
+different targets per group. Finish as in the first
+bound.
+
 ## Checks
 
 The [literal checker](rank-wait-sender.py) compares D on
@@ -188,5 +243,12 @@ the only surviving widths are 23, 35 and 36, with
 The checker first screens for both changes using exact
 names of dyadic factors, then tries individual shifts
 on the surviving windows.
+
+For the local bound it counts all positive d passing
+both checks with \(U_d\ne U_0\) and \(V_d\ne V_0\).
+Adding one bounds \(N_L\). In widths 2 through 36
+there is at most one such d per stretch at \(L=0\),
+so the bound is exact. Only widths 23 and 36 reach
+\(N_0=2\). At \(L=1\) every width tested has \(N_1=1\).
 
     python3 rank-wait-sender.py
