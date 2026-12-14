@@ -18,7 +18,7 @@ class Scan:
         self.splits = self.copies = self.direct = 0
 
     def _earlier(self, words, pieces, ends, k):
-        """Find an earlier joint occurrence crossing some verified leaf end."""
+        """Find the start of an earlier joint occurrence crossing a leaf end."""
         w = self.w
         for end in reversed(ends):
             lo = max(0, end-k+1)
@@ -28,8 +28,12 @@ class Scan:
                 if match is None or (hits := hits.intersect(match)) is None:
                     break
             else:
-                return True
-        return False
+                return hits.first
+        return None
+
+    def _copy_matches(self, words, pieces, source, k):
+        # By default _earlier has matched every operand.
+        return True
 
     def certify(self, *words):
         """A split costs one unit at its scale, with a fresh budget per call."""
@@ -60,7 +64,10 @@ class Scan:
                     self.direct += 1
                     ends.append(t+k)
                     continue
-                if self._earlier(words, pieces, ends, k):
+                source = self._earlier(words, pieces, ends, k)
+                if source is not None:
+                    if not self._copy_matches(words, pieces, source, k):
+                        return False
                     self.copies += 1
                     ends.append(t+k)
                     continue

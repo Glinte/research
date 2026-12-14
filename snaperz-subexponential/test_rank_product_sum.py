@@ -4,7 +4,7 @@ import unittest
 from random import Random
 
 from local_history_words import Progression, Words
-from rank_product_sum import equal_sum
+from rank_product_sum import ProductSum, equal_sum
 from test_rank_disjoint import pulse
 from test_support_product import repeat
 
@@ -52,3 +52,48 @@ class SumTests(unittest.TestCase):
         self.assertTrue(equal_sum(w, [root], target))
         i = n-789
         self.assertFalse(equal_sum(w, [root], [*target, (1, Progression(i, i))]))
+
+
+class ProductTests(unittest.TestCase):
+    def test_literal_comparisons(self):
+        rng = Random(765)
+        for n in (54, 100, 193):
+            w = Words()
+            xs = [rng.randrange(-3, 5) for _ in range(n)]
+            ys = [rng.randrange(-3, 5) for _ in range(n)]
+            zs = [rng.randrange(-5, 6) for _ in range(n)]
+            target = [x*y-z for x, y, z in zip(xs, ys, zs)]
+            words = [w.build(data) for data in (xs, ys, zs)]
+            check = ProductSum(w, 4)
+            self.assertTrue(check.certify(*words, w.build(target)))
+            target[-2] -= 1
+            self.assertFalse(check.certify(*words, w.build(target)))
+
+    def test_arbitrary_summands(self):
+        w = Words()
+        n = 1 << 20
+        x, y = pulse(w, n, 0, 130), pulse(w, n, 1, 132)
+        left, right = w.letter(1), w.letter(-1)
+        for _ in range(20):
+            left, right = w.join(left, right), w.join(right, left)
+        check = ProductSum(w, 1)
+        self.assertIsNone(check._decompose(left))
+        self.assertTrue(check.arithmetic(x, y, left, right))
+        bad = w.join(w.slice(right, 0, n-1), w.letter(5))
+        self.assertFalse(check.arithmetic(x, y, left, bad))
+
+    def test_earlier_pair_with_changed_summands(self):
+        w = Words()
+        base = [i.bit_count() % 2 for i in range(128)]
+        copies = 1 << 28
+        x = repeat(w, w.build(base), copies)
+        y = repeat(w, w.build(1-i for i in base), copies)
+        # The product repeats every block. The two summands change on
+        # alternate blocks, so a valid copy can require comparing sums.
+        a = repeat(w, w.build([0]*128+[1]*128), copies//2)
+        b = repeat(w, w.build([0]*128+[-1]*128), copies//2)
+        check = ProductSum(w, 2)
+        self.assertTrue(check.certify(x, y, a, b))
+        self.assertGreater(check.copies, 0)
+        bad = w.join(w.slice(b, 0, w.size[b]-1), w.letter(4))
+        self.assertFalse(check.certify(x, y, a, bad))
