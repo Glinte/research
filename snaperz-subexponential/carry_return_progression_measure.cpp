@@ -80,6 +80,8 @@ class Measure {
     std::vector<List> divisors;
     std::vector<unsigned char> covered;
     std::vector<U64> source;
+    std::vector<std::uint32_t>* masks = nullptr;
+    std::array<std::uint32_t, 17> roots{};
 
     bool same(const Occurrence& a, const Occurrence& b) const {
         for (int j = 0; j < k; ++j)
@@ -122,6 +124,17 @@ class Measure {
             bool earlier_plain = s == 1 && e+k <= x;
             bool earlier_one = past || e%s < x%s;
             bool earlier = earlier_one;
+            if (masks) {
+                std::uint32_t general = earlier_plain ? 1 : 0;
+                if (past) general |= roots[s];
+                for (int d : divisors[s]) {
+                    if (min_residue[d] < x%d) general |= roots[d];
+                }
+                std::uint32_t active = general << q;
+                if (s == 1 ? earlier_plain : earlier_one) active |= 1U << (s-1);
+                for (int j = x; j <= end; j += s) (*masks)[j] |= active;
+                continue;
+            }
             for (int d : divisors[s]) {
                 compatible |= residue[d] == -2;
                 earlier |= min_residue[d] < x%d;
@@ -174,7 +187,13 @@ public:
             for (int d = 2; d <= s; ++d) if (s%d == 0) divisors[s].push_back(d);
     }
 
-    void run(bool prior) {
+    void run(bool prior, std::vector<std::uint32_t>* requested = nullptr) {
+        masks = requested;
+        if (masks) {
+            if (q > 16) throw std::invalid_argument("at most 16 strides for bounds");
+            for (int s = 1; s <= q; ++s)
+                for (int d : divisors[s]) roots[s] |= 1U << (d-1);
+        }
         bool exact = k <= 64 && *std::max_element(text.begin(), text.end()) <= 1;
         U64 base = exact ? 2 : 0x9e3779b185ebca87ULL, power = 1;
         for (int j = 0; j < std::min(n, k); ++j) power *= base;
@@ -199,6 +218,7 @@ public:
             }
             batch(exact);
         }
+        if (masks) return;
         std::cout << n << ' ' << k << ' ' << q;
         for (int flag = prior ? 32 : 1; flag <= (prior ? 128 : 16); flag *= 2) {
             int uncovered = 0;
@@ -306,13 +326,96 @@ public:
                   << k*copies << ' ' << changed << ' ' << extra << '\n';
     }
 };
+
+// Lower bounds for the pruned tree. Record the first unsupported length
+// at each position, separately for each possible outer stride.
+class Weights {
+    using Int = std::int64_t;
+    static constexpr Int scale = 1 << 20;
+    static constexpr Int factor = 420; // lcm(1,...,7)
+    static constexpr Int unit = scale*factor;
+    const int n, q;
+    List weights;
+    std::vector<unsigned char> first;
+    static constexpr Int inf = std::numeric_limits<Int>::max()/2;
+
+    struct Prefix {
+        Int total = 0, left = 0, best = inf;
+        int pos = 0;
+    };
+
+    Int solve(bool one) const {
+        std::vector<Int> value(n+1);
+        std::vector<Prefix> prefix(q+1);
+        for (int j = 1; j <= n; ++j) {
+            Int cost = value[j-1]+2*factor*weight(j-1, 1, one);
+            for (int r = 2; r <= q; ++r) {
+                Prefix& z = prefix[r];
+                Int bonus = factor/(one ? 1 : std::max(1, q/r-1));
+                z.total += weight(j-1, r, one);
+                while (z.pos < j && z.total-z.left >= r*scale) {
+                    z.best = std::min(z.best, value[z.pos]-(factor+bonus)*z.left);
+                    z.left += weight(z.pos, r, one);
+                    ++z.pos;
+                }
+                if (z.pos < j)
+                    cost = std::min(cost, value[z.pos]+(2+r)*unit);
+                if (z.best < inf)
+                    cost = std::min(cost, z.best+2*unit+(factor+bonus)*z.total-bonus*r*scale);
+            }
+            value[j] = cost;
+        }
+        return std::max<Int>(0, (value[n]+unit-1)/unit-2);
+    }
+
+    int weight(int pos, int stride, bool one) const {
+        auto slot = std::size_t(pos)*(2*q)+(one ? 0 : q)+stride-1;
+        return weights[first[slot]];
+    }
+
+public:
+    Weights(const List& text, int bound, std::string_view lengths)
+        : n(int(text.size())), q(bound), weights{int(scale/n)}, first(std::size_t(n)*2*q) {
+        List tests;
+        for (;;) {
+            auto end = lengths.find(',');
+            int lo = tests.empty() ? 2 : tests.back()+1;
+            tests.push_back(number(lengths.substr(0, end), lo, std::numeric_limits<int>::max()-128));
+            if (tests.size() > 255) throw std::invalid_argument("too many lengths");
+            if (end == lengths.npos) break;
+            lengths.remove_prefix(end+1);
+        }
+        std::vector<std::uint32_t> masks(n);
+        for (int k : tests) {
+            weights.push_back(int(scale/std::min(n, k-1)));
+            std::fill(masks.begin(), masks.end(), 0);
+            Measure(text, k, q).run(false, &masks);
+            std::size_t slot = 0;
+            for (auto mask : masks) {
+                for (int j = 0; j < 2*q; ++j, ++slot) {
+                    if (!first[slot] && !(mask & (std::uint32_t(1) << j)))
+                        first[slot] = static_cast<unsigned char>(weights.size()-1);
+                }
+            }
+        }
+    }
+
+    void report() const {
+        Int ordinary = 0;
+        for (int i = 0; i < n; ++i) ordinary += weight(i, 1, true);
+        std::cout << n << ' ' << q << ' ' << weights.size()-1 << ' '
+                  << std::max<Int>(0, 2*((ordinary+scale-1)/scale)-2)
+                  << ' ' << solve(true) << ' ' << solve(false) << '\n';
+    }
+};
 } // namespace
 
 int main(int argc, char** argv) {
     try {
         bool prior = argc >= 2 && std::string_view(argv[1]) == "--prior";
+        bool lower = argc >= 2 && std::string_view(argv[1]) == "--lower";
         int width = 0;
-        if (prior) { --argc; ++argv; }
+        if (prior || lower) { --argc; ++argv; }
         else if (argc >= 3 && std::string_view(argv[1]) == "--blocks") {
             width = number(argv[2], 1, std::numeric_limits<int>::max());
             argc -= 2;
@@ -334,8 +437,13 @@ int main(int argc, char** argv) {
             int cap = argc == 7 ? number(argv[6], 1, max_size) : 2000000;
             text = history(argv[1], n, i, cap);
             arg = 4;
-        } else throw std::invalid_argument("usage: progressions [--prior | --blocks width] A/R/V/P n i k q [cap] | --word digits k q");
-        int k = number(argv[arg], 2, max_size), q = number(argv[arg+1], 1, 64);
+        } else throw std::invalid_argument("usage: progressions [--prior | --lower | --blocks width] A/R/V/P n i k q [cap] | --word digits k q");
+        int q = number(argv[arg+1], 1, lower ? 16 : 64);
+        if (lower) {
+            Weights(text, q, argv[arg]).report();
+            return 0;
+        }
+        int k = number(argv[arg], 2, max_size);
         if (width) BlockPlan(text, k, q).run(width);
         else Measure(text, k, q).run(prior);
     } catch (const std::exception& e) {

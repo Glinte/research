@@ -1,6 +1,7 @@
 """Check arithmetic-progression reuse against literal pairs of occurrences."""
 
-from math import gcd
+from fractions import Fraction
+from math import ceil, gcd
 from pathlib import Path
 import random
 import shutil
@@ -89,6 +90,59 @@ def block_plan(word, k, q, width):
     return [len(word), k, q, width, copied, changed, extra]
 
 
+def lower_bounds(word, tests, q):
+    """Enumerate pairs, outer divisors, bands and every last cut."""
+    n = len(word)
+    scale = 1 << 20
+    weights = [[[scale//n]*n for _ in range(q+1)] for _ in range(2)]
+    for k in tests:
+        covered = [[set() for _ in range(q+1)] for _ in range(2)]
+        pairs = {}
+        for s in range(1, q+1):
+            for x in range(n-(k-1)*s):
+                pairs.setdefault(word[x:x+k*s:s], []).append((x, s))
+        for group in pairs.values():
+            for x, s in group:
+                pts = range(x, x+k*s, s)
+                for y, t in group:
+                    past = y+(k-1)*t < x
+                    if s == t == 1 and past:
+                        for c in covered:
+                            c[1].update(pts)
+                    if s > 1 and (past or (s == t and y%s < x%s)):
+                        covered[0][s].update(pts)
+                    for r in range(2, s+1):
+                        if s%r:
+                            continue
+                        earlier = any(s%d == t%d == 0 and y%d < x%d
+                                      for d in range(r, min(s, t)+1, r))
+                        if past or earlier:
+                            covered[1][r].update(pts)
+        for config in range(2):
+            for r in range(1, q+1):
+                for i in range(n):
+                    if i not in covered[config][r]:
+                        dst = weights[config][r]
+                        dst[i] = max(dst[i], scale//(k-1))
+
+    def solve(config):
+        w = weights[config]
+        best = [0]
+        for j in range(1, n+1):
+            cost = best[j-1]+2*w[1][j-1]
+            for i in range(j):
+                for r in range(2, q+1):
+                    m = max(2, q//r) if config else 2
+                    count = max(sum(w[r][i:j]), r*scale)
+                    price = 2*scale+count+Fraction(count-r*scale, m-1)
+                    cost = min(cost, best[i]+price)
+            best.append(cost)
+        return max(0, ceil(Fraction(best[n], scale))-2)
+
+    ordinary = max(0, 2*ceil(Fraction(sum(weights[0][1]), scale))-2)
+    return [n, q, len(tests), ordinary, solve(0), solve(1)]
+
+
 @unittest.skipUnless(shutil.which('g++'), 'C++17 compiler required')
 class Tests(unittest.TestCase):
     @classmethod
@@ -146,10 +200,23 @@ class Tests(unittest.TestCase):
             out = subprocess.check_output([self.binary, *args], text=True)
             self.assertEqual(list(map(int, out.split())), block_plan(text, k, q, width), args)
 
+    def test_lower(self):
+        rng = random.Random(138)
+        cases = [('00'*9, 8), ('00111'*5, 16), ('01', 1), ('0', 2)]
+        for _ in range(20):
+            word = ''.join(str(rng.randrange(2)) for _ in range(rng.randrange(3, 30)))
+            cases.append((word, rng.randrange(1, 10)))
+        tests = (2, 4, 5, 7, 10, 15, 20)
+        for word, q in cases:
+            args = ['--lower', '--word', word, ','.join(map(str, tests)), str(q)]
+            out = subprocess.check_output([self.binary, *args], text=True)
+            self.assertEqual(list(map(int, out.split())), lower_bounds(word, tests, q), args)
+
     def test_invalid(self):
         for args in ('A 4 3 2 3', 'R 4 2 2 3', 'P 4 6 2 3', 'V 4 7 2 3',
                      'V 4 1 1 3', 'P 4 1 2 65', 'A 4 1 2 2 1',
-                     '--word xyz 2 1', '--word 000 2 0'):
+                     '--word xyz 2 1', '--word 000 2 0', '--lower --word 101 2,3 17',
+                     '--lower --word 000 3,2 1', '--lower --word 010 2, 4'):
             p = subprocess.run([self.binary, *args.split()], capture_output=True)
             self.assertNotEqual(p.returncode, 0)
 
