@@ -71,12 +71,13 @@ def unpack(event):
 class Forest:
     """Select the first occurrence of every normalized mark for its parent."""
 
-    def __init__(self, n):
+    def __init__(self, n, *, prefix=False):
         if type(n) is not int or n < 2:
             raise ValueError("use at least two particles")
         self.n = n
         children = self.children = {None: []}
         span = self.span = {}
+        self.first = {}
         last = [0]*(n+1)
         waiting = [set() for _ in last]
         row = (0,)*n
@@ -86,6 +87,8 @@ class Forest:
             row = step(row)
             arrivals = []
             for c, s, a, b, v in witnesses(row, last, t):
+                if prefix and a:
+                    continue
                 # Cuts drain in increasing order for the tie rule.
                 for item in waiting[c]:
                     u, i, j, child = item
@@ -98,6 +101,7 @@ class Forest:
                 if v not in span:
                     children.setdefault(v, [])
                     span[v] = t-s
+                    self.first[v] = (t, a, row[c-1])
                     arrivals.append((t, a, b, v))
                 else:
                     assert span[v] == t-s
