@@ -374,3 +374,21 @@ Now compare the periods at scale k.
 
 Either case costs \(\operatorname{poly}(n)kH^2\) per group.
 Summing and dividing by k gives the bound.
+
+## Checks
+
+The [checker](rank-clock-opposite.py) enumerates local blocks
+with gap length at most nine, \(b\le4\) and \(h\le5\). It
+finds 11 distinct comparable pairs of tails from the pivot
+giving a disagreement and 96 compatible block pairs in the
+continuation case. Each satisfies the claimed restrictions.
+
+On packed laps of widths 2 through 30 it tries the possible
+h values using only the two masks and the packed boundaries.
+Across 147,303 episodes it retains two lists after 9,700
+prefixes. The final delay selects one list throughout. The
+checker compares the recovered birth sizes and ordinary right
+mask with literal sweeps. At even widths it also checks the
+parity scan, the support and the reflected left mask.
+
+    python3 rank-clock-opposite.py
