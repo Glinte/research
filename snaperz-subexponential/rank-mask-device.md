@@ -22,9 +22,9 @@ way of tagging the entries, even if chosen separately for each
 pair. Every ordinary mask pair has bounded cyclic factor score.
 The period statement uses one primitive cycle of the strip.
 
-The exterior of the strip is free. The first return to the
-packed root and distinct full rows are not imposed. In particular
-this example does not give a lower bound for packed counting.
+The exterior of the strip is free. Distinct full rows can also
+be imposed as below. The trajectory need never visit the packed
+root, so this gives no lower bound for packed counting.
 
 ## A finite loop
 
@@ -219,3 +219,28 @@ opposite stretch. A run of s full blocks then has at most
 s exact-match runs of length at most 233, plus fewer than
 s deleted or substituted letters. They cannot cover \(234s\)
 ticks. This proves the claimed distance and all the conflicts.
+
+## Predictors and distinctness
+
+In particular the [predictor budget](rank-mask-conflicts.md#allowing-a-predictor-with-memory)
+on this sequence is at least s at every indicated l, for any
+initial state of the predictor at the start of the period.
+A radius at least s already costs that much. Otherwise trim
+s ticks from each end of each of the s windows. The observations
+including the radius are identical and every pair still has a
+conflict. With J errors at least \(s-J\) windows have perfect
+answers. Their states at the trimmed starts must all be distinct.
+Indeed starting from equal states, the chosen fields and correct
+values agree inductively until a conflict makes that impossible.
+Thus \(K+J\ge s\) for a predictor with K states.
+
+One may additionally enforce distinct rows by the
+[exterior digits](rank-mask-open.md#optional-distinct-exterior-rows).
+Before the final zero and remaining mass, insert \(2m+9\)
+groups of four positive piles encoding the time modulo
+\(468L<4^{2m+9}\). Use one three in the indicated position
+of each group and ones elsewhere. Subtract the cost \(12m+54\)
+from the remaining mass of at least \(40m-22\). This fits
+for large m. The head determines parity and hence the group
+locations. All new supports depend only on parity and location.
+As before, these exterior values need not obey the updates.
