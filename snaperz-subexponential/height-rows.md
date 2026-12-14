@@ -152,3 +152,96 @@ short cyclic inputs of height at most three, the T update through
 500 levels on each of two paths, a cross-check of the first split
 and unequal period branches, and reconstruction of the independent
 bits through level 650.
+
+## 5. A stationary law forced by exponential growth
+
+Here is a necessary condition on **all** branches, allowing even
+the choice of branch to depend on the target level. Use base-two
+Shannon entropy. A marker is the binary level immediately after
+a doubling, excluding level one.
+
+**Proposition.** Suppose some sequence of finite branches through
+levels n tending to infinity has at least λn markers, with λ>0.
+Then there is a random two-sided array of heights X_i(s), with
+integer levels i and phases s, and random marker locations
+...<M_(-1)<M_0=0<M_1<..., all even. Write D for their gap sequence.
+It has the following properties.
+
+* The law is invariant under a phase step and under recentering at
+  the next marker. The mean gap g satisfies g≤1/λ.
+* The update is T, with (1) on nonconstant columns or locally up
+  to a change. Every marker column is binary and the column just
+  before it is saturated. All odd levels have the same parity at
+  each phase, alternating between phases.
+* At any fixed phase, each marker bit is fair and independent of
+  D and **the entire trajectories at all strictly smaller levels**.
+* Put X_i=X_i(0), Y_i=X_i(1), and B_s=X_0(s). Then
+
+      H(B_0 | B_1,B_2,...,D)
+        = H(X_0 | Y_i for i≤0, D)
+        = H([X_(-1)=0] | Y_i for i<0, D)
+        ≥ 1/(2g) ≥ λ/2.                                      (4)
+
+Thus it would suffice to prove that in every such stationary
+array, the previous zero test at a marker can be recovered from
+the current spatial past and D. Another sufficient condition is
+given below. Neither recovery nor subexponential growth has been
+proved.
+
+### Construction
+
+Choose a marker uniformly on the finite branch, center it at
+level zero, and choose a uniform phase on the final cycle. Keep
+the markers in order with the chosen one numbered zero. For any
+fixed window of marker indices the chance of hitting either end
+tends to zero. Missing gaps can be filled with twos and missing
+heights with zeros while taking limits.
+
+For each fixed gap index, its expectation is at most n divided
+by the number of markers, plus a term tending to zero. Indeed
+the sum over possible centers uses each actual gap at most once.
+All fixed finite sets of gaps are therefore tight. Heights are
+also tight since a marker is binary and the height increases by
+at most one per level. Take a subsequential limit of all finite
+distributions. The mean bound follows by first truncating the gap.
+Moving the center one marker changes the uniform finite choice only
+at the ends, proving invariance. The update, saturation and parity
+pass to the limit by their local formulas.
+
+In the finite system, shifting by the period just before the chosen
+doubling flips its marker bit and preserves the entire trajectory
+at every lower level. This proves fairness and independence for
+finite observations, hence in the limit for the full lower
+trajectories and D. In particular every finite list of marker bits
+at a fixed phase consists of independent fair bits given D.
+
+### Entropy of one marker
+
+The local reconstruction of Section 3 applies also in the limit.
+For clarity, to compute one predecessor value b_s from a, the
+number of flat steps of a before the first change is at most b_s,
+since each such step forces b to fall. Thus even a one-sided
+infinite flat tail is excluded at every level. The same window
+bound follows with no periodicity assumption.
+
+Given D put R_j=−M_(-j). The 2R_j+2 bits beginning at phase zero
+determine the j+1 marker bits from −j through zero there. Condition
+on a fixed gap sequence. The temporal process remains stationary
+because D does not change under a phase step. Its entropy rate
+is therefore at least
+
+    limsup_(j→∞) (j+1)/(2R_j+2).
+
+Indeed the entropy per letter of prefixes converges to the
+entropy of the first letter given the infinite future, by the
+chain rule read backwards. Average over D. The fractions are
+bounded by one, so the expectation of the limsup is at least the
+limsup of expectations. Convexity of the reciprocal and
+E R_j=jg now give the bound in (4).
+
+The future B_1,B_2,... determines all Y_i for i≤0 by the same
+reconstruction. Conversely those Y_i give the whole future by T.
+At a marker the bit flips exactly at a zero of the preceding
+saturated level. Thus B_0 equals Y_0 XOR [X_(-1)=0]. The fair
+bit Y_0 is independent of all lower trajectories and D, giving
+both equalities in (4).
