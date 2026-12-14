@@ -240,3 +240,159 @@ The [tests](test_carry_return_gaps.py) check the frontier rule on
 all Catalan rows through width eight, individual prefix edits,
 multiple laps with a compressed horizon greater than 2^40 and
 construction from n alone.
+
+## Smaller words by thresholding the gaps
+
+The [threshold counter](carry_return_masks.py) weakens the
+hypothesis. Retain the C walks. In place of D use these separate
+histories. Write b=1 for B, b=0 for A and let m be the step
+determined by (L,b). Denote the actual color by j.
+
+| Word | When to record | Letter |
+| --- | --- | --- |
+| A_i | Each discharge | L,b |
+| Q_(i,k) | Discharge with j at least k | m, [j=k] |
+| F_i | Each discharge | L,c |
+| K_i | Each discharge with g>0 | L,g |
+| B_i | Each discharge with L=1 | g |
+
+For Q take k=i+2,...,n−1 and then n+1, in that order. A_i and B_i
+are word names, while A and B without subscripts name discharge
+types. F,K,B are exactly the [edge clocks](idle-history.md).
+The same polynomial bound holds with Z computed on these words
+and C. Each replacement for D is just a filtered projection of
+D, so the first criterion implies this one.
+
+### Checking the actions and clocks
+
+At i, once the walks above it are available, the number of
+discharges is fixed. Read that much A and F. The attached
+positive gap bit [g>0] at each discharge is the preceding b,
+initially zero. The fresh bit, saying that this piece begins
+a positive interval by activation from empty, is the preceding L,
+initially one except at the head. This supplies all flags
+needed for the two directions of the
+[edge clock test](idle-history.md#checking-the-lists).
+
+Concretely, the clock test checks two auxiliary lists of pairs
+(c,g) where L=1 and (c,x−1) where fresh. The outgoing mass list
+(fresh,x−1) on discharges with b=1 is also predicted separately.
+Their grammars are controlled by F,K,B on the true lap by the
+[reflected transfers](idle-history.md#reflection-supplies-the-transfer-amounts)
+and [addition theorem](additive-history.md). For checking arbitrary
+offers, compare flags, positive bits, c and positive amounts
+on the filtered projections in the clock test. This fixes every
+discharge's numerical data without producing the joint D word.
+
+For partial prefixes replace P by a shorter auxiliary word.
+Emit 0 at each 011 gain and 1 at the first positive tick with L=1
+of each interval. Completed pieces contribute
+
+    0^c 1^L,
+
+a direct expansion of F. The number h of unfinished 11 ticks
+is the previous edge's known 11 count here minus the sum of K
+amounts. Consume zeros up to h or stop after the first one,
+whichever comes first. The number a of zeros consumed is exactly
+the number of pending gains. No later bit is needed in this run.
+This word has a grammar controlled by F and n, including the
+unfinished part of the lap.
+
+The left-empty count for C_i is now the sum of c+1−L over F
+plus a. The flux and endpoint checks are unchanged. No joint
+interval summaries are necessary.
+
+* The r counts of the positive intervals use only F, grouped
+  at L=1 with the contribution a for the pending piece.
+  All completed intervals have s>0. For an open last interval
+  use s=h−a. This checks the L test on transfers and the lifetime
+  list of C_i.
+* Each completed interval has s=g+1−c from its final discharge
+  alone. Use the first auxiliary list above, appending h−a for
+  any last open interval. Compare with K amounts to the left,
+  appending its pending span if it ends in B.
+* The activation sizes use x−c from the second auxiliary list.
+  For an open interval with no discharge yet, append the endpoint
+  size minus a. Compare with outgoing positive masses to the left.
+
+### Checking colors one threshold at a time
+
+At the first threshold compare the movements to those from A_i.
+At every threshold compare the marked steps with visits to i
+on C_k. The unmarked movement word fixes the length and movements
+of the next Q, and must be empty after the permanent threshold.
+Thus each discharge has a unique implicit color at which it was
+removed. The first marked bit on its path determines this color.
+
+Consider adjacent sites X=i and Y=i+1. If Y ends empty, append
+a virtual B at X of the color given by the first occupied site
+strictly after Y at the endpoint, or permanent if absent.
+Append it only to the Q words whose thresholds it reaches.
+This finishes the last empty block, even if it has no observed
+X discharge. If Y ends occupied require X to have ended in B.
+
+Within each Q require the bit after a non-upward movement to
+agree with that movement's bit whenever a successor is present.
+This forces colors to stay constant after every A. Indeed at
+the first threshold the two events are consecutive. If both
+survive, they are consecutive at the next threshold too.
+
+Compare the bits on upward movements in Q_(X,k), including the
+virtual B when appropriate, with these two lists.
+
+* For finite k=Y+1 use b at the closing discharges L=1 of Y.
+* For every k>Y+1 use the bits on downward movements of Q_(Y,k).
+
+In each case prepend [k=n+1] for the initial gap. The first list
+says exactly which blocks have nearest possible color, since
+that happens after a closing B. All other blocks follow a closing
+A, hence a downward step at Y, or start the lap. For these blocks
+the next threshold checks the next possible color. Removing its
+marked events on both sides leaves the next comparison, and so
+on through permanent color. This also covers Y=n−1, which cannot
+close with B. At X=n−1 the only color is permanent.
+
+These tests force the same block colors as in the original
+construction. The virtual B simply checks the inherited color
+through the endpoint. Thus the original timing proof applies
+unchanged. The [tests](test_carry_return_masks.py) include
+shortened and altered offers, compressed repetition beyond
+2^50 laps and discovery through width 16.
+
+    from carry_return_masks import Thresholds
+    t = Thresholds()
+    print(t.packed(19), t.work)
+
+At n=19 this gives period 936 and pulse count 918. It copies
+380 ticks with longest jump 18. The example tests the construction,
+and carries no asymptotic implication.
+
+### Literal measurements
+
+The [audit](local_history_measure.cpp) includes the root.
+The optional cap counts further nonroot ticks. At each width
+the entries below are maxima of the substring ratio over sites
+and lengths, also over thresholds for Q. C denotes finite colors,
+W the permanent color. R and H are intermediate projections
+of D included for comparison.
+
+    g++ -O3 -march=native -std=c++17 local_history_measure.cpp -o /tmp/measure
+    /tmp/measure --gaps 69
+    /tmp/measure --masks 69
+    /tmp/measure --idle 69
+
+| Word | Fields | n=31 | n=69 |
+| --- | --- | ---: | ---: |
+| D | x,L,j,c,g | 6582/4 | 50758/6 |
+| C | m | 9853/24 | 61289/30 |
+| W | m | 16161/27 | 146/19 |
+| R | L,b,j | 8529/9 | 54811/10 |
+| A | L,b | 9525/15 | 60958/19 |
+| H | m,j | 9228/11 | 57410/12 |
+| Q | m,[j=k] | 10255/15 | 59629/17 |
+| F | L,c | 8953/14 | 55534/17 |
+| K | L,g | 5121/6 | 39428/8 |
+| B | g | 5946/8 | 38993/9 |
+
+The [audit tests](test_local_history_measure.py) independently
+check the factors by sets of substrings through n=20.
