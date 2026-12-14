@@ -174,8 +174,30 @@ def check_mirror(data, mirror, preceding):
                         assert right[index - i] == int(i > 1)
 
 
+def check_visible(data):
+    """Check the drop triples and the locality of the hidden-gap query."""
+    first = ((9, -1, -1), (4, -1, -1), (2, 5, 4), (2, 3, 2), (4, 5, 2))
+    for key, expected in zip(TYPES, first, strict=True):
+        for c in data[key].values():
+            assert any(
+                0 < g < end < LENGTH and (c.pile[g] > 1 or end - g > 1)
+                for g, end in episodes(c.pile)
+            )
+        c = data[key][0]
+        drops = [
+            (before, run, sent) for after, before, _, run, sent in timing(c) if after
+        ]
+        triples = []
+        for (g, end), (sole, run, sent) in zip(episodes(c.pile), drops, strict=True):
+            assert c.pile[g] > 1
+            b = sum(c.left[g:end])
+            triples.append((b, -1, -1) if sole else (b, run, sent))
+        assert triples == [expected, (2, 1, 0), (2, 1, 0), (10, 13, 4)]
+
+
 def check_pieces():
     data = {key: strip(*key) for key in TYPES}
+    check_visible(data)
     for piece in data.values():
         c = piece[-6]
         assert c.pile[39:50] == [2] + [1] * 8 + [0, 8]

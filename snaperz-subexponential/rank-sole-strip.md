@@ -123,6 +123,51 @@ p and q works too, since the window length is at most pq.
 This gives \(N-2q+1\) different length-\(180q\) factors
 of B alone at the aligned starts.
 
+## The visible-episode tests stay small
+
+Both families have **bounded** \(E_v\) and scanner scale for
+the [visible-episode criterion](rank-visible.md), on the
+columns present. For \(E_v\) mark A on the first hit when
+\(a>0,\ u=1\) and the preceding episode has \(a=0\), with u
+the birth value of U. The scan of the preceding A run's
+parity just restricts the fuller A marks above. At the center
+the alternative tag \([h>1]\) is always one.
+
+Away from the center each whole column depends on only
+one divisibility bit, up to the single exception in the
+second family. Thus both **joint** query words there have
+bounded factor ratio. Indeed the marked mask, gap query
+and last-discharge query are obtained by fixed finite scans
+of these bounded pieces. The gap bit records any invisible
+episode between successive visible ones. Each piece at
+these sites has a visible episode, so at most adjacent
+pieces affect a record. In each period the resulting
+word repeats one bounded block with a bounded exceptional
+part. For length l at most \(O(l)\) different factors touch
+that part by their offset within the period. The rest read
+a fixed repetition. A single extra alteration or a cyclic
+cut adds only \(O(l)\) starts. The same argument bounds
+the center's marked A ratio.
+
+At the center there are no hidden episodes, so the gap
+query passes directly. On each visible drop the other
+query reads b, the preceding C run length and the amount
+sent, replacing the last two by \(-1\) at a sole discharge.
+The [checker](rank-sole-strip.py) gives these first-episode
+triples in type order \(P_0,P_1,Q_0,Q_1,R\).
+\[
+       (9,-1,-1),\ (4,-1,-1),\ (2,5,4),\ (2,3,2),\ (4,5,2).
+\]
+The next three triples are always \((2,1,0),(2,1,0),(10,13,4)\).
+Use the [arithmetic test](rank-disjoint.md#arbitrary-local-constraints-on-a-fixed-number-of-words)
+with modulus 12 in the first family and 4 in the second.
+In each residue each coordinate is constant except possibly
+on one progression. In the second family the progression
+for \(b=9\) misses index zero, giving at most three runs
+of equal gaps. Thus an absolute constant scale suffices
+even though the center's triple word in the first family
+recovers both group bits and has exponential factor ratio.
+
 ## Checking the surrounding columns
 
 The [checker](rank-sole-strip.py) uses six predecessor steps
