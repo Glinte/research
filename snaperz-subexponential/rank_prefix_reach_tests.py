@@ -9,7 +9,9 @@ import tempfile
 import unittest
 
 from rank_cover import contacts, step
+from carry_return_activation import positions
 from rank_release_images import Lap, links
+from rank_source_grafting_tests import closed_width, sources
 from rank_window_tests import relative
 
 
@@ -44,6 +46,25 @@ def direct(lap, cap):
 
 
 class ReachTests(unittest.TestCase):
+    def test_long_gap_segment(self):
+        examples = 0
+        for n in range(3, 20):
+            lap = Lap(n)
+            time = {x: t for t, x in enumerate(lap.rows)}
+            runs = defaultdict(list)
+            for h, rows in sources(n):
+                c = sum(rows[0][:h])
+                w = closed_width(rows[0][h:])
+                first = time[positions(rows[0])] + 1
+                for t in range(first, first+len(rows)-2):
+                    runs[t].append((c, c+w, first))
+            for a, b, t, d, k in events(lap):
+                if k > d:
+                    self.assertTrue(any(c <= a and b <= end and first <= t-k+2
+                                        for c, end, first in runs[t]))
+                    examples += 1
+        self.assertGreater(examples, 100)
+
     @unittest.skipUnless(shutil.which("g++"), "needs g++")
     def test_measurement(self):
         with tempfile.TemporaryDirectory() as work:
