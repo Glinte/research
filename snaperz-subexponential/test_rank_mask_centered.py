@@ -1,47 +1,82 @@
-"""A centered flux ambiguity in a single packed lap of width 49."""
+"""A four-mask window with both time margins can hide the central flux."""
 
+from itertools import accumulate
+
+import pytest
+
+from arithmetic_return_family import inverse_sweep
+from defect_front import front
+from rank_mask_passages import current, widest
 from rank_strip_entropy import collisions
-from test_rank_charge_seventeen import inverse
+from snaperz import sweep
 
 
-def test_centered_flux():
-    n = 49
-    start, stop = 25844, 264563
-    lo, hi = -104, 450
-    root = x = (n,) + (0,) * (n - 1)
-    first, second = [], []
-    for t in range(stop + hi + 2):
-        assert not t or x != root
-        if start + lo - 1 <= t <= start + hi + 1:
-            first.append(x)
-        if stop + lo - 1 <= t <= stop + hi + 1:
-            second.append(x)
-        x = inverse(x)
+def lap_from(x):
+    assert sum(x) == len(x)
+    assert all(v >= i for i, v in enumerate(accumulate(x), 1))
+    rows = [x]
+    while (x := inverse_sweep(x)) != rows[0]:
+        rows.append(x)
+    return rows
 
-    def supports(row):
-        return tuple(map(bool, row[33:38]))
 
-    def flux(row):
-        return row[35] * (row[36] == 0) - (row[35] > 0)
+def reading(x, edge):
+    return (collisions(x) >> (edge - 2)) & 15, bool(x[edge])
 
-    common = []
-    differences = {}
-    for i, (x, y) in enumerate(zip(first, second, strict=True), lo - 1):
-        agree = supports(x) == supports(y)
-        masks = ((collisions(x) ^ collisions(y)) >> 34) & 15
-        assert agree == (lo <= i <= hi) == (masks == 0)
-        if agree:
-            common.append((supports(x), flux(x), flux(y)))
-            if flux(x) != flux(y):
-                differences[i] = flux(x), flux(y)
 
-    assert len(common) == 555
-    assert common[:-21] == common[21:]
-    assert differences == {
-        i: (1, 2) if i % 21 == 0 else (2, 1)
-        for i in range(lo, hi + 1)
-        if i % 21 in (0, 10)
-    }
-    assert len(differences) == 52
-    assert differences[178] == (2, 1)
-    assert min(178 - lo, hi - 178) == 272
+def first_difference(x, y, edge, step):
+    for t in range(100):
+        if reading(x, edge) != reading(y, edge):
+            return t
+        x, y = step(x), step(y)
+    raise AssertionError("expected a difference within 100 steps")
+
+
+@pytest.mark.parametrize(
+    "edge,x,y,flux,periods,span",
+    [
+        (
+            8,
+            (2, 1, 0, 2, 0, 3, 0, 4, 0, 0, 0, 0, 1),
+            (2, 1, 0, 2, 0, 3, 0, 3, 0, 0, 0, 2, 0),
+            (3, 2),
+            (312, 316),
+            (28, 29),
+        ),
+        (
+            9,
+            (3, 1, 0, 1, 0, 3, 0, 0, 4, 0, 0, 2, 0, 0),
+            (3, 1, 0, 1, 0, 3, 0, 0, 3, 0, 0, 3, 0, 0),
+            (3, 2),
+            (1465, 1465),
+            (29, 35),
+        ),
+        (
+            13,
+            (2, 0, 2, 0, 4, 0, 0, 1, 1, 0, 2, 0, 6, 0, 0, 0, 0, 0),
+            (2, 0, 2, 0, 4, 0, 0, 1, 1, 0, 2, 0, 4, 0, 0, 0, 2, 0),
+            (5, 3),
+            (460, 336),
+            (46, 50),
+        ),
+    ],
+)
+def test_centered_flux(edge, x, y, flux, periods, span):
+    n = len(x)
+    assert n == len(y)
+    assert (current(x, edge), current(y, edge)) == flux
+    assert min(span) >= 2 * n + 1
+    assert (
+        tuple(first_difference(x, y, edge, f) - 1 for f in (sweep, inverse_sweep))
+        == span
+    )
+    a, b = lap_from(x), lap_from(y)
+    assert (len(a), len(b)) == periods
+    if n == 14:
+        # Distinct phases on a single nonpacked cycle.
+        assert a[392] == y
+        assert widest(a, centered=True)[0] == 1
+    if n == 18:
+        # Two different cycles, both in the same native sector at the center.
+        assert front(x) is front(y) is None
+        assert x[0] % 2 == y[0] % 2

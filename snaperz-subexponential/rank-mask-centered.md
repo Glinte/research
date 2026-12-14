@@ -28,7 +28,7 @@ is zero over each full 21-tick period. This obstructs exact
 pointwise recovery on this strip and time scale. It leaves
 open the number of distinct flux histories over longer windows.
 
-The [certificate](test_rank_mask_centered.py) generates the two
+The [certificate](test_rank_mask_centered_packed.py) generates the two
 intervals directly from the packed root and checks that no
 earlier return intervenes. Run
-`python -m pytest -q test_rank_mask_centered.py`.
+`python -m pytest -q test_rank_mask_centered_packed.py`.
