@@ -137,6 +137,15 @@ At n=69 only 85 of the 204806 recorded rows have full width. The
 include J=5749345 at n=47, whose period is 21589350. No subexponential
 growth estimate for J follows from these data.
 
+The [simultaneous maxima argument](mass-kernel-rank.md#a-uniform-upper-bound-for-first-cover-endpoints)
+proves an unconditional upper bound
+
+    J(n) <= alpha^n exp(-Omega(log² n)),
+    alpha = sqrt(27/4) for even n, 4 otherwise.
+
+It saves more than any fixed power of n over the corresponding sector
+bound. The exponential base is still greater than one.
+
 Related reductions explain how much freedom there is in choosing
 which interactions to count.
 
@@ -151,6 +160,23 @@ which interactions to count.
 * [Two forward searches](rank-release-dual.md) enumerate the resulting
   packets. At n=69 there are nine. The [stopped prefix](mass-kernel-cover.md)
   gives a separate description of ordered contact times.
+
+## Extracting the period from the last particle
+
+For any word of h motions of the last particle, the generating series
+counting Catalan rows with these motions, divided by the series for
+all nonempty Catalan rows, is an integer polynomial of degree at most h.
+The [coefficient formula](peak-gap-moments.md#an-exact-coefficient-for-the-packed-period-and-the-pulse-bit)
+uses h = n+L−2. Sum the polynomials for words containing a run of n−1
+right moves. The coefficient at degree n−1 is exactly min(L,p). A
+second sum gives the terminal visit count for L >= p. Computing the
+polynomials by enumeration still costs exponential work in h.
+
+There is a separate [entropy bound for random rows](mass-kernel-launch.md#critical-geometric-occupancies).
+With independent initial occupancies of law P(X=j) = 2^(-1-j) on
+the integer line, the entropy of b sites through h inverse sweeps
+is O(b + exp(O(sqrt(log(h+2))))) bits. This average over initial
+rows gives no bound on the complexity of the specific packed lap.
 
 ## Running the exact counters
 

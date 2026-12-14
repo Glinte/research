@@ -24,6 +24,14 @@ first position to zero and count each list once across all ranges.
 Call this count `J(n)`. The counter takes at most
 `poly(n) (1 + J(n))` bit operations, including construction. A growth
 bound on the full range alone leaves the smaller ranges open.
+The [current estimate](../mass-kernel-rank.md#a-uniform-upper-bound-for-first-cover-endpoints)
+saves a factor of exp(Omega(log² n)) over the exponential sector bound.
+
+The [last particle formula](../peak-gap-moments.md#an-exact-coefficient-for-the-packed-period-and-the-pulse-bit)
+expresses the period as a coefficient of a polynomial in the width
+variable. Its observation window can still be as long as a lap.
+The [local entropy bound](../mass-kernel-launch.md#critical-geometric-occupancies)
+concerns a random initial row and leaves the packed start open.
 
 The [marked pull counter](../mass-kernel-blocks.md) counts a different
 set of subrows with no restriction on the right exterior. Its recursion

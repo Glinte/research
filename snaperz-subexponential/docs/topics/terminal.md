@@ -87,6 +87,10 @@
 - Code · [`terminal_fold.py`](../../terminal_fold.py)
 - Tests · [`test_terminal_fold.py`](../../test_terminal_fold.py)
 
+## [Positive entropy of the last particle's motion](../../terminal-motion-entropy.md)
+
+- Tests · [`test_terminal_motion_entropy.py`](../../test_terminal_motion_entropy.py)
+
 ## [Terminal history loses information even on erodible states](../../terminal-observation.md)
 
 - Code · [`terminal_observation.py`](../../terminal_observation.py)
