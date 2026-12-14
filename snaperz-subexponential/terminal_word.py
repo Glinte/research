@@ -133,7 +133,7 @@ class Word:
             horizon = max(horizon, time+a.deadline)
             time += a.ticks
             offset += len(a.after)-len(b.atom.turn.z)
-            loss = max(loss, -offset)
+            loss = max(loss, -offset-time)
         horizon = max(horizon, time+self.letters[-1].deadline)
         return horizon, loss+horizon
 
