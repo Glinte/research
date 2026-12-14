@@ -10,8 +10,9 @@ charged sites in every exponentially long interval.
 
 In fact **one contiguous spatial interval of linear width**
 must have a charge in every seven successive sites. Moreover
-inside that interval a strip of piles has almost no repetitions
-throughout the original time interval. The result uses one
+the piles across this interval, together with the site just
+to its left, have almost no repetitions after trimming the
+two ends of the time window. The result uses one
 window at a time. Individual charged sites can change between
 windows.
 
@@ -96,7 +97,8 @@ For any positive integer b, if
      L>8(n+2)+(n+2)^2{n+b-1\choose b-1},
 \]
 one needs at least b consecutive interior sites with
-no run of seven uncharged sites. In particular:
+no run of seven uncharged sites. This gives bounds at
+several time scales.
 
 * If \(L\ge2^{\epsilon n}\) one can take
   \(b=\lfloor c_\epsilon n\rfloor\), since the logarithm
@@ -310,6 +312,22 @@ birth occurs on any of those steps.
 
 ## Where a tall pile forces large charges
 
+There is a spatial version of (6) for any
+\(x_i(t)=h\) in the first half of the core. Start the list
+of cuts at i, followed by all source cuts strictly to its
+right, ending at n. If the largest gap in this list is
+\(D_i^+\), the same period propagation bounds each
+source period strictly to the right by \(2D_i^++2\).
+Use (5) at i with the next cut. Its proof needs only the
+right boundary and gives
+\[
+                        h\le 3D_i^++1 .
+\]
+Thus somewhere strictly to the right of i, at least
+\((h-1)/3-1\) consecutive sites have no seven consecutive
+uncharged ones. This holds regardless of the total mass
+to the right.
+
 The characteristic (4) also gives a direct bound with a
 specified starting row. It uses no source cuts. At any
 time t start with a pile \(x_i(t)=h\ge2\) and let
@@ -345,8 +363,8 @@ width.**
                \qquad(H\ge1\text{ integral}).
  \end{split}                                                \tag{7}
 \]
-Thus for \(h\gg\sqrt R\) a positive fraction of the
-following h sites must each receive a negative charge
+Thus as \(h\to\infty\) with \(R=o(h^2)\), a positive fraction of the
+following \(h-1\) sites must each receive a negative charge
 of magnitude at least \(\lfloor h/8\rfloor\) on this
 single passage. The times in the claim are the birth times,
 even if the episode used to compute b ends later.
