@@ -160,6 +160,39 @@ Since \(azb\) has length at least two and is new, **every**
 occurrence at m crosses at least one of these cuts. This uses
 the strict decrease of width in the dictionary theorem.
 
+## Multiplicity at the new width
+
+Sort all rotations of widths 17 through m by their infinite
+continuations. They are distinct because the maximum identifies
+the width and occurs once per lap. Label each rotation by the
+letter immediately **before** its start. Let \(D_m\) count just
+the rotations of width m with a predecessor or successor in this
+order having a different label. If \(J_m=|C_m|\), then
+\[
+                        r_m\le(1+\log_2 J_m)D_m.                \tag{3}
+\]
+This test uses a single ordered list at m. The multiplicity
+allows all context lengths at once.
+
+For each z and label a such that \(az\) first appears at m,
+insert first an edge \((a,b)\) maximizing the number of
+occurrences of \(azb\) at m. It cannot be charged because the
+left vertex is new. Insert the remaining edges arbitrarily.
+For any charged edge the rotations beginning with \(zb\) form
+an interval containing both label a and another label, by the
+cycle. Every rotation in this interval with label a has width
+m since \(azb\) is new. At a color change we can therefore
+assign the charge to one of the \(D_m\) rotations with label a.
+
+Fix an assigned rotation. The words \(azb\) read from its
+preceding letter are nested prefixes. There is at most one
+length where \(az\) occurred earlier but \(azb\) did not.
+Whenever \(az\) itself is new, the assigned next letter b
+has at most half the occurrences of \(az\) within this width,
+since another child was inserted first with at least as many.
+Along the nested prefixes this can happen at most
+\(\log_2 J_m\) times, proving (3).
+
 The [literal counter](rank_section_cycles.py) pools widths
 17 through 41. It finds 108 new cycles at width 31, 346 at
 37, 592 at 39 and 305 at 41. The [checks](rank_section_cycles_tests.py)
