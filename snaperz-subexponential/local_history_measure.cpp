@@ -1,5 +1,5 @@
 // Literal factor complexity on a packed lap. See local-history-measure.md,
-// rank-history.md and path-history.md.
+// rank-history.md, path-history.md and mass-kernel-positions.md.
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -330,6 +330,16 @@ void rank_at(const std::vector<unsigned char>& column, int rank, RankMode mode,
     }
 }
 
+void rank_sweep(const List& p, List& next, List& motion) {
+    const int width = int(p.size());
+    for (int i = 1; i < width; ++i) {
+        int gap = p[i]-next[i-1];
+        motion[i] = gap > 1 ? F : gap == 1 ? U :
+                    i+1 < width && p[i+1] == p[i] ? J : D;
+        next[i] = p[i] + (motion[i] == D) - (motion[i] == U);
+    }
+}
+
 void ranks(int width, int cap, int first, int stop, RankMode mode) {
     constexpr int batch = 8;
     RankPeak visits{{first+1}}, arcs{{first+1}};
@@ -339,12 +349,7 @@ void ranks(int width, int cap, int first, int stop, RankMode mode) {
         List p(width), next(width), motion(width, F);
         int length = 0;
         for (;;) {
-            for (int i = 1; i < width; ++i) {
-                int gap = p[i]-next[i-1];
-                motion[i] = gap > 1 ? F : gap == 1 ? U :
-                            i+1 < width && p[i+1] == p[i] ? J : D;
-                next[i] = p[i] + (motion[i] == D) - (motion[i] == U);
-            }
+            rank_sweep(p, next, motion);
             if (!next.back() || length == cap) break;
             for (int j = 0; j < size; ++j) {
                 int i = base+j, r = 0, after = 0;
@@ -368,6 +373,84 @@ void ranks(int width, int cap, int first, int stop, RankMode mode) {
     visits.print(has_excursions(mode) ? "visits" : mode == RankMode::close ? "close" :
                  mode == RankMode::before ? "before" : "ranks");
     if (has_excursions(mode)) arcs.print(mode == RankMode::arcs ? "arcs" : "blanks");
+}
+
+// A route to the immediate successor carries a site fixed by the step.
+// Two consecutive farther routes coincide, so one 45-bit triple suffices
+// for both, with a bit for each route indicating whether it was immediate.
+std::uint64_t triple(int a, int b, int c) {
+    return (std::uint64_t(a) << 30) | (std::uint64_t(b) << 15) | c;
+}
+
+void gates(int width, int cap, int first, int stop, bool positions) {
+    constexpr int batch = 4;
+    std::array<RankPeak, 3> best{{{{first}}, {{first}}, {{first}}}};
+    const char* labels[] = {"left", "right", "gate", "site", "edge", "source"};
+    for (int base = first; base < stop; base += batch) {
+        const int size = std::min(batch, stop-base);
+        const int sites = positions ? width : 1;
+        std::vector<std::array<List, 3>> stacks(size*sites);
+        std::array<std::uint64_t, batch> prior{};
+        std::array<std::unordered_map<std::uint64_t, int>, batch> departures, sources;
+        auto encode = [](auto& codes, std::uint64_t value) {
+            return codes.try_emplace(value, int(codes.size())+1).first->second;
+        };
+        List p(width), next(width), motion(width, F), active(width+1);
+        int ticks = 0;
+        for (;;) {
+            rank_sweep(p, next, motion);
+            if (!next.back() || ticks == cap) break;
+            int count = 1;
+            for (int i = 1; i < width; ++i)
+                if (motion[i] != F) active[count++] = i;
+            active[count] = width;
+            for (int k = 1; k < count; ++k) {
+                int i = active[k], b = i-base;
+                if (b < 0 || b >= size) continue;
+                int h = active[k-1], j = active[k+1];
+                bool direct = h == i-1, resume = p[i]-p[i-1] > 1;
+                int flags = 4*motion[i]+2*direct+resume;
+                if (!positions) {
+                    stacks[b][0].push_back(1+h);
+                    stacks[b][1].push_back(1+2*j+resume);
+                    stacks[b][2].push_back(1+2*flags+(j == i+1));
+                    continue;
+                }
+                auto route = j == i+1 ? 0 : triple(j-1, j < width ? next[j-1] : 0, next[i+1]-1);
+                auto code = ((route | prior[b]) << 6) | (4*flags + 2*!route + !prior[b]);
+                int z = p[i], r = next[i-1];
+                stacks[b*sites+z][0].push_back(encode(departures[b], code));
+                prior[b] = route;
+                int parent = direct ? motion[h] : F;
+                stacks[b*sites+r][1].push_back(1+8*motion[i]+2*parent+resume);
+                auto source = direct ? triple(h, r, r) : triple(h, p[h], next[h]);
+                stacks[b*sites+r][2].push_back(encode(sources[b], source));
+            }
+            ++ticks;
+            p.swap(next);
+        }
+        if (base == first) {
+            std::cout << (!next.back() ? "lap " : "cap ") << ticks << "\ncut position";
+            for (int t = 0; t < 3; ++t) {
+                auto label = labels[t+3*positions];
+                std::cout << ' ' << label << "_d " << label << "_k";
+            }
+            std::cout << '\n';
+        }
+        for (int b = 0; b < size; ++b) {
+            for (int z = 0; z < sites; ++z) {
+                auto& words = stacks[b*sites+z];
+                if (words[0].empty() && words[1].empty()) continue;
+                std::cout << base+b << ' ' << z;
+                for (int t = 0; t < 3; ++t) {
+                    words[t].push_back(0);
+                    best[t].add(peak(words[t], base+b), z);
+                }
+                std::cout << '\n';
+            }
+        }
+    }
+    for (int t = 0; t < 3; ++t) best[t].print(labels[t+3*positions]);
 }
 
 // At vertex (i,j), only the three input bits of the gate are recorded.
@@ -441,23 +524,25 @@ int main(int argc, char** argv) {
                               opt == "--before" ? RankMode::before : RankMode::both;
         const bool particles = opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
-        if (levels || particles || binary) {
+        const bool active = opt == "--gates" || opt == "--active";
+        if (levels || particles || binary || active) {
             --argc;
             ++argv;
         }
         if (argc < 2 || argc > 4)
-            throw std::invalid_argument("usage: measure [--levels | --split | --ranks | --close | --before | --arcs | --blanks | --paths] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int cap = argc >= 3 ? parse(argv[2]) : limit;
-        const int first = argc == 4 ? parse(argv[3])-int(particles || binary) : 0;
+        const int first = argc == 4 ? parse(argv[3])-int(particles || binary || active) : 0;
         if (width < 1 || width > 32768 || cap > limit)
             throw std::invalid_argument("width or row cap out of range");
-        const int indices = binary ? 2*width : width;
+        const int indices = binary ? 2*width : width-active;
         if (first < 0 || first >= indices)
             throw std::invalid_argument("site, rank or index out of range");
         const int stop = argc == 4 ? first+1 : indices;
-        if (binary) paths(width, cap, first, stop);
+        if (active) gates(width, cap, first+1, stop+1, opt == "--active");
+        else if (binary) paths(width, cap, first, stop);
         else if (particles) ranks(width, cap, first, stop, mode);
         else if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);

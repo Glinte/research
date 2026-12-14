@@ -329,10 +329,47 @@ class LocalHistory(unittest.TestCase):
                 self.assertEqual(tuple(map(int, values)), winner)
                 self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
+    def test_active_gates(self):
+        from mass_kernel_events import events
+        from mass_kernel_positions import events as positions
+
+        for mode, scan, labels in (("gates", events, ("left", "right", "gate")),
+                                   ("active", positions, ("site", "edge", "source"))):
+            for n in range(2, 16):
+                length = len(forward_lap(n))
+                for cap, cut in ((0, None), (6, n-1), (length, None)):
+                    cmd = [self.exe, "--"+mode, str(n), str(cap)]
+                    if cut:
+                        cmd.append(str(cut))
+                    out = subprocess.check_output(cmd, text=True).splitlines()
+                    steps = min(cap, length)
+                    status = "lap" if length == steps else "cap"
+                    header = "cut position"+"".join(f" {k}_d {k}_k" for k in labels)
+                    self.assertEqual(out[:2], [f"{status} {steps}", header])
+                    row, records, ids = (0,)*n, {}, {}
+                    for _ in range(steps):
+                        row, emitted = scan(row)
+                        for (i, t, *z), letter in emitted.items():
+                            if not cut or i == cut:
+                                word = records.setdefault((i, z[0] if z else 0), [[], [], []])[t]
+                                word.append(ids.setdefault(letter, len(ids)))
+                    expected = [(i, z, *(v for s in words for v in peak(tuple(s))))
+                                for (i, z), words in sorted(records.items())]
+                    self.assertEqual([tuple(map(int, a.split())) for a in out[2:-3]], expected)
+                    for pos, name, line in zip((2, 4, 6), labels, out[-3:]):
+                        choices = [(a[0], a[1], a[pos], a[pos+1]) for a in expected if a[pos]]
+                        winner = max(choices, key=lambda a: Fraction(a[2], a[3]),
+                                     default=(cut or 1, 0, 0, 1))
+                        label, *values, ratio = line.split()
+                        self.assertEqual(label, name)
+                        self.assertEqual(tuple(map(int, values)), winner)
+                        self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
+
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],
                      ["2x"], ["2", "2147483647"], ["--ranks", "2", "1", "0"],
                      ["--ranks", "2", "1", "3"], ["--paths", "2", "1", "5"],
-                     ["--paths", "2", "1", "0"]):
+                     ["--paths", "2", "1", "0"], ["--gates", "1"],
+                     ["--gates", "5", "1", "0"], ["--active", "5", "3", "5"]):
             status = subprocess.run([self.exe, *args], capture_output=True)
             self.assertNotEqual(status.returncode, 0)

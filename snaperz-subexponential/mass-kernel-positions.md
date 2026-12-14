@@ -219,3 +219,34 @@ and the bound on substrings crossing grammar joins give the claim.
 
 Run `python -m unittest mass_kernel_positions_test` for direct counts,
 prefix and corruption checks and a test with 2^31 concatenated laps.
+
+## Measurements
+
+The [literal scanner](local_history_measure.cpp) measures the original
+three active words with `--gates` and the site, edge and source words
+with `--active`. Both accept n>=2, an optional cap on nonreturning
+sweeps and an optional one-based cut after the cap. The unsplit words
+use a dummy position zero. The [scanner tests](test_local_history_measure.py)
+compare each maximum to explicit sets of substrings.
+
+    g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/snaperz-words
+    /tmp/snaperz-words --gates 69
+    /tmp/snaperz-words --active 69
+    /tmp/snaperz-words --active 69 100000 31
+
+These are complete nonreturning prefixes. The Y column gives the cut
+and largest d/k among the three unsplit words, attained by the motion
+word in these examples. The remaining columns give (cut, position) and
+d/k for each split track. V is the largest of the three ratios.
+
+| n | Y | Site | Edge | Source |
+|---:|---:|---:|---:|---:|
+| 21 | 11 · 317/10 | (13,10) 70/4 | (9,8) 190/14 | (20,19) 36/1 |
+| 28 | 21 · 507/11 | (21,18) 244/9 | (17,16) 546/25 | (21,18) 34/1 |
+| 31 | 25 · 22974/12 | (25,22) 5782/7 | (17,16) 31321/51 | (29,27) 2642/14 |
+| 35 | 26 · 45306/13 | (25,22) 9853/8 | (17,16) 57704/55 | (32,30) 6998/13 |
+| 40 | 29 · 6516/15 | (27,22) 1099/8 | (27,22) 1132/13 | (39,34) 1300/16 |
+| 50 | 33 · 146347/24 | (31,24) 24845/12 | (17,16) 165012/113 | (43,42) 22472/27 |
+| 69 | 33 · 288982/25 | (31,24) 40870/12 | (17,16) 283401/101 | (31,24) 37645/41 |
+
+These measurements leave the asymptotic comparison open.
