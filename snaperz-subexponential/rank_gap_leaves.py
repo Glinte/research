@@ -9,7 +9,7 @@ from rank_cover import contacts, step
 from rank_gap_root import Event, graph
 
 
-def ordered(children, n):
+def ordered(children, n, sinks=None):
     """The root scanner emits simultaneous contacts in ascending cut order.
 
     Equal row labels coincide in time within one list, and also among sinks.
@@ -17,8 +17,13 @@ def ordered(children, n):
     def reorder(nodes):
         return tuple(v for _, group in groupby(nodes, key=lambda x: x.row)
                      for v in reversed(list(group)))
-    sinks = reorder(x for x in children if len(x.row) == n)
-    return {x: reorder(kids) for x, kids in children.items()}, sinks
+    if sinks is None:
+        sinks = (x for x in children if len(x.row) == n)
+    shared = {}
+    for kids in children.values():
+        if id(kids) not in shared:
+            shared[id(kids)] = reorder(kids)
+    return {x: shared[id(kids)] for x, kids in children.items()}, reorder(sinks)
 
 
 class Grammar:

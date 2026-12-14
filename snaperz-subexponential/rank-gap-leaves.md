@@ -130,8 +130,15 @@ by assembling each list from its maximal proper sublists in order.
 The final sink sequence costs at most \(M-m\) more combinations.
 The replacements cost at most M joins. This proves the \(3M\)
 bound, given the ordered graph. The Python construction takes
-explicit lists and shares their expansions. It does not construct
-the graph from the grammar.
+explicit lists and shares their expansions. One can use the
+[indexed construction](rank_gap_extract.py) from n alone, with
+its cost for the underlying time index.
+
+    from rank_gap_extract import packed
+    from rank_gap_leaves import Grammar, ordered
+    n = 25
+    answer, graph, work = packed(n)
+    grammar = Grammar(*ordered(graph.children(), n, graph.sinks))
 
 ## The widest label protects the entire factor
 

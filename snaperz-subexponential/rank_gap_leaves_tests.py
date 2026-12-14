@@ -6,6 +6,7 @@ from rank_gap_leaves import (
     Grammar, contracted, cycle, leaf_row, ordered, path_count, replay, retimed,
 )
 from rank_gap_root import Event, graph
+from rank_gap_extract import packed
 from rank_gap_word import marks
 from rank_release_images import Lap
 
@@ -33,6 +34,14 @@ def direct(lap):
 
 
 class LeafTests(unittest.TestCase):
+    def test_from_index(self):
+        for n in (3, 12, 13, 19, 25):
+            answer, index, _ = packed(n)
+            grammar = Grammar(*ordered(index.children(), n, index.sinks))
+            self.assertEqual(len(list(grammar.letters())), answer["period"])
+            self.assertEqual(ordered(index.children(), n, index.sinks),
+                             ordered(graph(n)[0], n))
+
     def test_order_and_grammar(self):
         delayed = 0
         for n in range(2, 22):
