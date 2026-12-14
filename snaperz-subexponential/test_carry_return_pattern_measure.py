@@ -62,6 +62,7 @@ class Tests(unittest.TestCase):
 
     def test_boundaries(self):
         for args in ('8 2', '8 17', '8 5 29', '8 5 30 12', '33 65',
+                     '--layout 8 2', '--layout 8 17', '--layout 8 16 29',
                      '--colors 5 3 2', '--colors 5 4 01 1', '--colors 19 33 0'):
             proc = subprocess.run([self.binary, *args.split()], capture_output=True)
             self.assertNotEqual(proc.returncode, 0)
@@ -122,6 +123,23 @@ class Tests(unittest.TestCase):
                 self.assertEqual(scores[tuple(chosen)], int(bound))
                 self.assertEqual(int(bound), min(value for plan, value in scores.items()
                                                   if max(t.width for t in plan) <= limit))
+
+    def test_long_layout_keys(self):
+        # Every width > 32 at n=17 contains one of the two width-33 keys.
+        n = 17
+        tape = (1,)*n+(0,)*n
+        keys = set()
+        for _ in range(reference_count(n)['period']):
+            frame, tape = colored_sweep(tape, 33, blank)
+            keys.update(frame)
+        def score(limit):
+            output = subprocess.check_output(
+                [self.binary, '--layout', '17', str(limit)], text=True)
+            return int(output.split()[3])
+
+        small, full = score(32), score(34)
+        self.assertGreater(min(Counter(key[0] for key in keys).values()), small)
+        self.assertEqual(full, small)
 
     def test_colors(self):
         for n in range(2, 11):

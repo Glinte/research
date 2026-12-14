@@ -147,28 +147,35 @@ Plan improve(int length, int limit, int bound, const Costs& costs) {
     return out;
 }
 
-// Nonzero codes store one plus the prefix mass in the high 32 bits.
-// The pattern determines the unseen stack length once the mass is known.
-int cost(const Lap& lap, Tile tile, int bound) {
+// The pattern determines the unseen stack length once the prefix mass is
+// known. Use the high 32 bits for one plus this mass and intern longer keys.
+int cost(const Lap& lap, const List& prefix, Tile tile, int bound) {
     int p = lap.p, j = tile.j;
-    List prefix(p);
-    for (int i = 0; i < j; ++i)
-        for (int t = 0; t < p; ++t) prefix[t] += lap.at(i, t);
     Column codes(p);
     List flag(p);
+    std::unordered_map<std::string, Key> labels;
     for (int t = 0; t < p; ++t) {
         int u = (t+1)%p;
         Key x = prefix[u], a = lap.at(j, u);
         Key b = prefix[t]+lap.at(j, t)+lap.at(j+1, t)-x-a;
         codes[t] = ((x+1) << 32) | a | (b << 1) | (lap.at(j+2, t) << 2);
+        if (tile.width > 32) {
+            std::string pattern(reinterpret_cast<const char*>(&codes[t]), sizeof(Key));
+            for (int i = 3; i < tile.width; ++i)
+                pattern.push_back(char(lap.at(j+i, t)));
+            codes[t] = labels.emplace(pattern, labels.size()+1).first->second;
+            if (int(labels.size()) >= bound) return bound;
+        }
         if (!a && tile.mode) {
             bool send = tile.mode == 1 ? b && 2*x == Key(j+1) :
                         tile.mode == 2 ? b : tile.mode == 3 ? !b : true;
             if (send) flag[t] = int(b)+1;
         }
     }
-    for (int i = 3; i < tile.width; ++i)
-        for (int t = 0; t < p; ++t) codes[t] |= lap.at(j+i, t) << i;
+    if (tile.width <= 32) {
+        for (int i = 3; i < tile.width; ++i)
+            for (int t = 0; t < p; ++t) codes[t] |= lap.at(j+i, t) << i;
+    }
 
     Maximum maximum;
     for (int i = 0; i < tile.span(); ++i) {
@@ -201,11 +208,22 @@ void report_layout(const Lap& lap, int n, int limit) {
     for (int j = 0; j+2 < 2*n; ++j) trial.push_back({j, 3, 0});
     Costs costs;
     int bound = lap.p+1;
+    List prefix(lap.p);
+    int start = 0;
     while (!trial.empty()) {
         int score = 0;
         for (Tile tile : trial) {
             auto [entry, fresh] = costs.emplace(tile, 0);
-            if (fresh) entry->second = cost(lap, tile, bound);
+            if (fresh) {
+                while (start != tile.j) {
+                    int step = start < tile.j ? 1 : -1;
+                    int site = std::min(start, start+step);
+                    for (int t = 0; t < lap.p; ++t)
+                        prefix[t] += step*int(lap.at(site, t));
+                    start += step;
+                }
+                entry->second = cost(lap, prefix, tile, bound);
+            }
             score = std::max(score, entry->second);
             if (score >= bound) break;
         }
@@ -380,7 +398,7 @@ int main(int argc, char** argv) {
     try {
         if ((argc == 4 || argc == 5) && std::string_view(argv[1]) == "--layout") {
             int n = number(argv[2], 2, std::numeric_limits<int>::max()/2);
-            int limit = number(argv[3], 3, std::min(32, 2*n));
+            int limit = number(argv[3], 3, 2*n);
             int cap = argc == 5 ? number(argv[4], 1, std::numeric_limits<int>::max()-2) : 2000000;
             report_layout(Lap(n, cap), n, limit);
             return 0;
