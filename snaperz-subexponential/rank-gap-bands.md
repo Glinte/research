@@ -139,8 +139,9 @@ charge an offset below S to z.
 
 Instead specify the range of the **last short row** within z.
 There are at most \(n^2\) choices. The same longest-realization
-argument, now keeping the width as well, puts every possible last short row for these data in
-one rectangle ending just before u. It uses that rectangle's
+argument, now keeping the width as well, puts every possible
+last short row for these data in one rectangle ending just
+before u. It uses that rectangle's
 entire width. Thus over all chains there are at most
 \[
                Q\left(1+n^2\sum_i N_i\right)

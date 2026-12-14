@@ -295,15 +295,35 @@
 - Code · [`rank_follower_reset.py`](../../rank_follower_reset.py)
 - Tests · [`rank_follower_reset_tests.py`](../../rank_follower_reset_tests.py)
 
+## [Paying once per band of particle counts](../../rank-gap-bands.md)
+
+- Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
+- Tests · [`rank_gap_band_tests.py`](../../rank_gap_band_tests.py)
+
 ## [One gap at a time suffices for rank counting](../../rank-gap-descent.md)
 
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_gap_descent_tests.py`](../../rank_gap_descent_tests.py)
 
+## [Widest letters on the reduced kernel permutation](../../rank-gap-kernel.md)
+
+- Code · [`rank_gap_kernel.py`](../../rank_gap_kernel.py)
+- Tests · [`rank_gap_kernel_tests.py`](../../rank_gap_kernel_tests.py)
+
+## [The packed period is a path count on the root alphabet](../../rank-gap-root.md)
+
+- Code · [`rank_gap_root.py`](../../rank_gap_root.py)
+- Tests · [`rank_gap_root_tests.py`](../../rank_gap_root_tests.py)
+
 ## [How much of one gap is visible from its head?](../../rank-gap-visibility.md)
 
 - Code · [`rank_gap_visibility.cpp`](../../rank_gap_visibility.cpp)
 - Tests · [`rank_gap_visibility_tests.py`](../../rank_gap_visibility_tests.py)
+
+## [What the widths of prefix marks can tell us](../../rank-gap-widths.md)
+
+- Code · [`rank_gap_widths.py`](../../rank_gap_widths.py)
+- Tests · [`rank_gap_widths_tests.py`](../../rank_gap_widths_tests.py)
 
 ## [One letter replays the surrounding prefix marks](../../rank-gap-word.md)
 

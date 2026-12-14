@@ -462,6 +462,27 @@ allows a different clock for every gap and every scale, and
 charges ambiguity only where matching heads can hide different
 first components.
 
+The [width band bound](rank-gap-bands.md) restricts the count to
+long witnesses on prefixes close to the size of their enclosing
+group. Pay once per band, plus one count of full-range endpoints
+in a single isolated group. At n=66 the largest of the latter
+counts is 10567. For bands of 12 ranks and at least 58786 ticks
+the other six maxima are 0, 0, 0, 1, 12 and 247. The growth of
+the product and the separate full-range count remains open.
+Counting completion ticks at the original left edge gives a
+related bound on p itself.
+
+The [root graph](rank-gap-root.md) represents each tick by a
+path through marked prefix rows. At n=69 there are 1125011 paths
+on 8821 vertices. The incoming neighbor sets are nested or disjoint,
+allowing linear arithmetic work once supplied. The cost of building
+the graph from n remains an obstacle. A [reduced permutation](rank-gap-kernel.md)
+gives an equivalent alphabet bound on the kernel section. The
+[width observation](rank-gap-widths.md) shows one reason the
+actual rows matter. In genuine gaps at n=43 and 50 even the head
+history and every window's first-component width together repeat
+in half the period of the marked word.
+
 The [simultaneous maxima argument](mass-kernel-rank.md#a-uniform-upper-bound-for-first-cover-endpoints)
 proves an unconditional upper bound
 
