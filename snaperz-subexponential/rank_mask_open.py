@@ -85,3 +85,20 @@ class Strip:
         middle = tuple(self.pile(j, t) for j in range(a, c))
         right = (0, self.n - self.prefix(c, t)) + (0,) * (self.n - c - 2)
         return left + middle + right
+
+    def distinct_row(self, t):
+        """Use only the free exterior to distinguish every time modulo period."""
+        if self.r < 16:
+            raise ValueError("the extra digits require r >= 16")
+        x = list(self.row(t))
+        c = 8 * self.r + 1 + t % 2
+        q = 2 * self.r + 6
+        rest = x[c + 1] - 6 * q
+        phase = t % self.period
+        for i in range(q):
+            a = c + 4 * i
+            x[a : a + 4] = [1] * 4
+            x[a + phase % 4] = 3
+            phase //= 4
+        x[c + 4 * q : c + 4 * q + 2] = [0, rest]
+        return tuple(x)

@@ -21,7 +21,9 @@ the alternating even sectors, with primitive strip period below
                   [P_j(t)\ge h]=[P_j(h-n-t)\ge h].
   \]
 * Every ordinary pair of masks on those cuts has cyclic factor
-  score bounded by an absolute constant.
+  score bounded by an absolute constant. This extends to every mask pair of
+  the completed rows. For \(r\ge16\) even all complete rows in
+  one period can be made distinct.
 * At **each** \(2r\le l\le6r\), use \(b=r\) in the definition
   of \(A_b(l)\). There are s disjoint windows with exactly the
   same observations, even on all retained supports. Their
@@ -151,22 +153,49 @@ a pair boundary. It therefore translates X by a period.
 The primitive support period is \(10K<2^n\), also a period of
 the full construction.
 
-The factor score of a single mask is \(O(1)\). Each is a shift
-of the stream replacing each X letter with the ten ticks of
-its two collision gaps. A k-factor crossing either end of
-the reversed piece costs at most \(2k\) choices. Within that
-piece, a factor crossing either run boundary of its periodic
-extension has at most \(2k\) choices by the offset of such a
-boundary. All other factors are in ten-periodic words.
-Every pair of masks consists of two shifts of the same word.
-For a pair separated by u the same argument applies, with
-at most four end boundaries and four run boundaries per
-period in the two coordinates. More explicitly, on each
-of the at most four intervals cut out by the ends, the
-two fields have a fixed joint periodic extension of period
-\(10D\), with at most four run boundaries per period.
-Away from boundaries the pair has at most 40 possible
-ten-periodic patterns.
+## Bounded scores, including the reflected observations
+
+In fact any w fields drawn from the strip masks, currents, piles
+and prefix masses have joint cyclic factor score \(O(w^2)\).
+Each may have its own shift and direction of time. We may
+also use any completed-row masks. Group the ticks into tens.
+At each fixed residue with group index a, (1) and (2) need
+only constantly many bits of the form \(X_{\pm a+c}\).
+Indeed q is twice a shifted or reversed index plus one of
+two offsets selected by a single bit, and the linear terms in
+the two h values cancel. Include both possible lookups for the
+reflected gaps. The exterior supports used in the completion
+depend only on parity and location.
+
+The needed \(O(w)\) shifted or reversed streams have in total
+\(O(w)\) ends of their periodic pieces on the cycle of length K.
+A k-factor crossing any end costs \(O(wk)\) choices by that
+end and its offset. The ends partition the cycle into \(O(w)\)
+intervals. On each, the joint word has a periodic extension
+of period D with at most \(O(w)\) run boundaries per period.
+Thus it has only \(O(wk)\) k-factors, counting those crossing
+a boundary by that boundary and its offset, and the others
+by the constant run. Ungrouping costs a constant factor since
+a k-tick factor uses at most k groups and its first residue.
+This proves the claim. In particular even the full strip has
+polynomial score.
+
+## Optional distinct exterior rows
+
+For \(r\ge16\) one can enforce distinctness of the completed
+rows across the whole period while preserving every strip
+statement and the score bound for exterior masks. Put
+\(u=2r+6\). At site c in the previous completion first append
+u groups of four positive piles. Encode the u base-four digits
+of \(t\bmod 10K\) by placing a three at the indicated position
+of each group and ones at the other three. This fits since
+\(10K<4^u\). Finish with \((0,n-P_c-6u)\) and zeros.
+Indeed \(n-P_c\ge16r-20>6u\). Every group is two odd-odd
+pairs and contributes positive surplus. The head determines
+the parity, hence c and the digit positions. All added
+supports depend only on parity and location. The digits
+belong to the free exterior, where the update equations
+are still omitted.
 
 ## Separation on the windows
 

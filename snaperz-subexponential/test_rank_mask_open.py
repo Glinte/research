@@ -128,3 +128,27 @@ def test_both_parities_of_cut():
                     t = 10 * (i * u.window + a) + 1 - ell
                     expected = [4 - 2 * ((a >= k) ^ e), 2 + 2 * ((a + e >= k) ^ e)]
                     assert [u.flux(ell, t + j) for j in (0, 4)] == expected
+
+
+def test_distinct_completion():
+    from itertools import accumulate
+
+    from arithmetic_return_family import inverse_sweep
+    from defect_front import front
+
+    for r in (16, 20, 45):
+        u = Strip(r)
+        for t in (0, -1, u.period // 2, -(u.period**3) + 123456789):
+            row = u.distinct_row(t)
+            assert sum(row) == len(row) == u.n and front(row) is None
+            sums = list(accumulate(row))
+            assert all(y >= i for i, y in enumerate(sums, 1))
+            end = 8 * r + 1 + int(row[0] == 1)
+            phase = 0
+            for i in reversed(range(2 * r + 6)):
+                a = end + 4 * i
+                word = row[a : a + 4]
+                assert sorted(word) == [1, 1, 1, 3]
+                phase = phase * 4 + word.index(3)
+            assert phase == t % u.period
+            assert inverse_sweep(row)[4 : 8 * r] == u.distinct_row(t + 1)[4 : 8 * r]
