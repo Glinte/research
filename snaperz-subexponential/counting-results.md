@@ -286,6 +286,13 @@ Only two need the full width. Knowing an atom and the sizes of both
 removed parts does not determine the next atom. Over all starting
 rows the [atom alphabet grows exponentially](terminal-atom-growth.md).
 
+A [given word of atoms](terminal-word.md) has independent tests for
+the two exteriors. Their [generating function](terminal-word-series.md)
+counts all realizations at every width, including cases with several
+smallest realizations. The [last prime cut](terminal-profile.md)
+records all the used code digits at both ends of each move. Even on
+erodible examples it can hide part of the atom on the left.
+
 For a [whole passage](terminal-passage.md), two integers specify the
 tests that allow reuse at larger widths. The [table counter](terminal-table.md)
 discovers these passages and includes failed tests in its cost bound.
@@ -293,7 +300,9 @@ Take a fixed range of sites and disjoint windows of length L/2 in one
 packed lap, with the range starting at a mark and evolving independently.
 Run each range by itself to the first mark at or beyond L. A subexponential
 bound on the number of different shortened starts, uniform over the range
-and long L, would suffice. Such a bound remains open.
+and long L, would suffice. The [silent site test](terminal-barrier.md)
+allows more shortening, cutting the table from 327,786 to 166,947
+entries at width 69. The required growth bound remains open.
 
 ## Running the exact counters
 

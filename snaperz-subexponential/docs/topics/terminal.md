@@ -71,6 +71,11 @@
 - Code · [`terminal_atom_measure.cpp`](../../terminal_atom_measure.cpp), [`terminal_atoms.py`](../../terminal_atoms.py)
 - Tests · [`test_terminal_atom_measure.py`](../../test_terminal_atom_measure.py), [`test_terminal_atoms.py`](../../test_terminal_atoms.py)
 
+## [A silent site protects a whole word of atoms](../../terminal-barrier.md)
+
+- Code · [`terminal_barrier.py`](../../terminal_barrier.py)
+- Tests · [`test_terminal_barrier.py`](../../test_terminal_barrier.py)
+
 ## [Terminal laws: exact cancellation and a critical Catalan mixture](../../terminal-boltzmann-law.md)
 
 - Code · [`terminal_boltzmann.py`](../../terminal_boltzmann.py)
@@ -112,10 +117,20 @@
 - Tests · [`test_eroding_prefix.py`](../../test_eroding_prefix.py), [`test_terminal_observation.py`](../../test_terminal_observation.py)
 - Data · [`terminal-observation.json`](../../results/terminal-observation.json)
 
+## [Increasing deadlines and positive coefficients for terminal activation](../../terminal-opposite.md)
+
+- Code · [`terminal_opposite.py`](../../terminal_opposite.py)
+- Tests · [`test_terminal_opposite.py`](../../test_terminal_opposite.py)
+
 ## [Two numbers protect a whole passage of turns](../../terminal-passage.md)
 
 - Code · [`terminal_passage.py`](../../terminal_passage.py)
 - Tests · [`test_terminal_passage.py`](../../test_terminal_passage.py)
+
+## [The motion of the last cut records both used codes](../../terminal-profile.md)
+
+- Code · [`terminal_atom_measure.cpp`](../../terminal_atom_measure.cpp), [`terminal_profile.py`](../../terminal_profile.py)
+- Tests · [`test_terminal_atom_measure.py`](../../test_terminal_atom_measure.py), [`test_terminal_profile.py`](../../test_terminal_profile.py)
 
 ## [Packed projections forced by a strict passage](../../terminal-projection-passages.md)
 
@@ -172,6 +187,16 @@
 - Tests · [`test_terminal_window_counts.py`](../../test_terminal_window_counts.py)
 - Audit · [`terminal_window_audit.py`](../../terminal_window_audit.py)
 - Data · [`terminal-window-counts.json`](../../results/terminal-window-counts.json)
+
+## [A word of atoms has two independent tests](../../terminal-word.md)
+
+- Code · [`terminal_word.py`](../../terminal_word.py)
+- Tests · [`test_terminal_word.py`](../../test_terminal_word.py)
+
+## [Counting a prescribed atom word at every width](../../terminal-word-series.md)
+
+- Code · [`terminal_word_series.py`](../../terminal_word_series.py)
+- Tests · [`test_terminal_word_series.py`](../../test_terminal_word_series.py)
 
 ## [One increment and a cubic grammar of integer jumps](../../colex-sweep.md)
 

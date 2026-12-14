@@ -158,3 +158,27 @@ The maximum test covers all internal turns through width ten.
 Runs up to four turns through width nine are compared before
 and after shortening, including each atom. The power masks
 are checked by replay on every Catalan input through width seven.
+
+For comparison with the [record rule](terminal-table.md#checks-and-scale)
+use the same margins b and defaults leaf=1, direct=0.
+
+    from terminal_barrier import BarrierTable
+    table = BarrierTable(margin=8)
+    print(table.packed(69))
+    print(len(table.cache), table.work)
+
+| n | b | period | visits | entries | turns | sweeps |
+|---:|---:|---:|---:|---:|---:|---:|
+| 28 | 1 | 7,520 | 78 | 860 | 103 | 7,345 |
+| 31 | 5 | 115,318 | 45,826 | 32,111 | 5,656 | 114,001 |
+| 35 | 5 | 201,661 | 56,320 | 77,688 | 21,022 | 212,458 |
+| 50 | 6 | 439,822 | 71,672 | 91,665 | 15,582 | 661,563 |
+| 69 | 8 | 1,125,011 | 791,548 | 166,947 | 35,022 | 1,750,114 |
+
+At width 69, stored entries fell from 327,786 to 166,947.
+Sweeps in power loops and searches for marks fell from
+7,007,992 to 1,750,114. These sweep counts exclude the short
+checks during lifting and all work inside a single turn,
+including the replay to compute its mask. At this width even
+the reported sweeps exceed the period. Short entries contribute
+to the table size, so this is not a measurement of J.

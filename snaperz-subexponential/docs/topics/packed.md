@@ -59,7 +59,7 @@
 
 ## [Exact substring counts on the inverse lap](../../local-history-measure.md)
 
-- Code · [`local_history_measure.cpp`](../../local_history_measure.cpp)
+- Code · [`local_history_measure.cpp`](../../local_history_measure.cpp), [`local_history_measure.h`](../../local_history_measure.h)
 - Tests · [`test_local_history_measure.py`](../../test_local_history_measure.py)
 
 ## [An exponential lap with short individual site histories](../../local-history-products.md)
@@ -294,6 +294,11 @@
 - Code · [`carry_return_stars.py`](../../carry_return_stars.py)
 - Tests · [`test_carry_return_stars.py`](../../test_carry_return_stars.py)
 
+## [Only record movements of a particle](../../carry-return-stills.md)
+
+- Code · [`carry_return_histograms.py`](../../carry_return_histograms.py), [`carry_return_stills.py`](../../carry_return_stills.py)
+- Tests · [`test_carry_return_histograms.py`](../../test_carry_return_histograms.py), [`test_carry_return_stills.py`](../../test_carry_return_stills.py)
+
 ## [A short packed return forces a long final deletion run](../../carry-return-streak.md)
 
 - Code · [`carry_return_streak.py`](../../carry_return_streak.py)
@@ -318,6 +323,8 @@
 
 - Code · [`carry_return_values.py`](../../carry_return_values.py)
 - Tests · [`carry_return_values_test.py`](../../carry_return_values_test.py)
+
+## [A sampling-independent bit at maximum position](../../carry-return-wall-bit.md)
 
 ## [Assembling an ordinary sweep from all narrower walls](../../carry-return-walls.md)
 
