@@ -190,6 +190,41 @@ exponentially many disjoint trees of logarithmic height with
 matching motion of the omitted particles. Neither case has
 been ruled out on packed laps.
 
+### How widely would the difficulty have to spread?
+
+A [strip of sites](rank-spread-edges.md) can be reconstructed
+from its initial piles, the mass to its left and three records.
+Read its left edge forward and backward from the root, and its
+right edge forward. The two left readings give the amounts
+entering the strip. Its rightmost pile and the right reading
+give the amounts leaving it. For strips of width \(\sqrt n\)
+there are only \(\exp(o(n))\) initial choices. This lets us
+study just the edges on a grid with that spacing.
+
+Suppose all but \(o(n)\) edges have subexponential individual
+ratios. If \(D_{\rm pair}\) still grows exponentially along a
+subsequence, many pairs must change their offsets during
+[the same intervals](rank-spread-simultaneous.md). In fact
+either a growing number of edges must each do this with their
+own reflection, or it must happen for
+[every crossing pair](rank-spread-rectangle.md) between two
+growing sets of edges, possibly reflecting the left set.
+For each pair fix two patterns. Every interval on one common
+exponentially long list must realize a different displacement
+of those patterns, for every pair at once.
+
+How could we rule out that behavior? Local constraints already
+exclude the [first example of drifting patterns](rank-single-reflect-obstruction.md).
+The [right-hand test](rank-column-delay.md) bounds the delay
+between a small arriving pile and a short run of occupied
+ticks. A [left-hand test](rank-column-even.md) uses the mass
+available before the site at even widths. A modified example
+still passes the local constraints across
+[eleven sites](rank-column-left.md). Its chosen leftmost
+column fails to extend one site farther. This leaves open
+whether independent timing can persist all the way to the
+boundaries on a packed lap.
+
 ## Counting distinct substrings at one site
 
 The [local history counter](local-history.md) takes **poly(n,D)**

@@ -294,6 +294,18 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [A bounded delay from a small pile to a short occupied run](../../rank-column-delay.md)
+
+- Code · [`rank-column-delay.py`](../../rank-column-delay.py)
+
+## [Column restrictions near a prefix contact at even width](../../rank-column-even.md)
+
+- Code · [`rank-column-even.py`](../../rank-column-even.py)
+
+## [Independent phases through eleven neighboring columns](../../rank-column-left.md)
+
+- Code · [`rank-column-left-check.py`](../../rank-column-left-check.py)
+
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 
 - Code · [`rank_contour.py`](../../rank_contour.py)
@@ -608,6 +620,10 @@
 
 - Tests · [`rank_source_steering_tests.py`](../../rank_source_steering_tests.py)
 
+## [How far can a complicated collision history be confined?](../../rank-spread-edges.md)
+
+- Code · [`rank-spread-edges.py`](../../rank-spread-edges.py)
+
 ## [Many covers inside one trajectory with a short periodic suffix](../../rank-spread-pairs.md)
 
 - Code · [`rank-spread-check.py`](../../rank-spread-check.py)
@@ -615,6 +631,10 @@
 ## [A common period on all the omitted suffixes of a cover tree](../../rank-spread-period.md)
 
 - Code · [`rank-spread-example.py`](../../rank-spread-example.py)
+
+## [Every crossing pair must change its displacement](../../rank-spread-rectangle.md)
+
+## [Many edges must realize different offsets in the same windows](../../rank-spread-simultaneous.md)
 
 ## [A binary tree of equal covers with common ranges at each level](../../rank-spread-tree.md)
 
