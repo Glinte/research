@@ -120,9 +120,9 @@ def retained(attempts, priced):
 
 def first_side(start, end, root, reverse, scanner=None):
     """Minimize the source price on a support mismatch or two odd unequal prices."""
-    # The ordinary inverse reads backwards. Custom scanners read both
-    # directions left to right, with the same one-symbol output delay.
-    backward = reverse and scanner is None
+    # All scans have the same one-symbol output delay. Some inverse
+    # transitions read both automata from the right.
+    backward = reverse and (scanner is None or scanner.backward)
     if backward:
         start, end = end, start
     active = frozenset([start])

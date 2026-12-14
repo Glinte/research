@@ -1,9 +1,9 @@
 import unittest
 
 from carry_return_basis import Node
-from carry_return_halt import Layers, first_hit, packed
+from carry_return_halt import Layers, Visits, exact_visits, first_hit, packed
 from facilitated_sweep import gaps, idle_count, layers, scheduled
-from snaperz import states
+from snaperz import states, sweep
 from test_carry_return_xor import add_path
 
 
@@ -34,6 +34,37 @@ class HaltTests(unittest.TestCase):
         first = first_hit(u, v, 2, (), lambda i, s, a: s if i else a, bool)
         self.assertEqual(first, (2**90, (1, 1)))
 
+    def test_visit_scanner(self):
+        for n in range(1, 8):
+            b = Visits(n, 3)
+            for x in states(n):
+                for count in range(3):
+                    word = x+(count,)
+                    y = sweep(x)
+                    other = y+((count+y[-1]) % 3,)
+                    for reverse in (False, True):
+                        out = []
+                        carry = None
+                        source = other[::-1] if reverse else word
+                        for i, a in enumerate(source):
+                            carry, c = b.update(i, carry, a, reverse)
+                            if i:
+                                out.append(c)
+                        out.append(b.flush(carry))
+                        self.assertEqual(tuple(out), word[::-1] if reverse else other)
+
+    def test_exact(self):
+        for n in range(1, 9):
+            root = x = (n,)+(0,)*(n-1)
+            p = v = 0
+            while True:
+                p += 1
+                v += x[-1]
+                x = sweep(x)
+                if x == root:
+                    break
+            self.assertEqual(exact_visits(n), (p, v))
+
     def test_physical(self):
         for n in range(1, 13):
             r = packed(n)
@@ -41,7 +72,9 @@ class HaltTests(unittest.TestCase):
             self.assertEqual((r.period, r.epsilon, r.pulses),
                              tuple(target[k] for k in ("period", "epsilon", "pulses")))
             self.assertLessEqual(max(a for a, _ in r.trials), 2*r.trials[-1][0])
-            self.assertEqual(Layers(n).forward(r.idle)[1:], r.idle[1:])
+            self.assertEqual(Layers(n).forward(r.witness)[1:], r.witness[1:])
+            ordinary = packed(n, ordinary=True)
+            self.assertEqual((ordinary.period, ordinary.epsilon), (r.period, r.epsilon))
 
 
 if __name__ == "__main__":

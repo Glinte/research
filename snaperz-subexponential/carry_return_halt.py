@@ -1,9 +1,13 @@
 """Stop a synchronized XOR prediction at its first certified regular hit."""
 
 from dataclasses import dataclass
+from math import gcd
 
+from arithmetic_return_family import inverse_sweep
+from carry_return_basis import gate
 from carry_return_union import Trial, default_tag
-from carry_return_xor import Partial, conflict, discrepancy, emit, repair, retained
+from carry_return_xor import Partial, conflict, discrepancy, emit, evaluate, repair, retained
+from snaperz import sweep
 
 
 def first_hit(start, end, size, initial, step, accept):
@@ -32,6 +36,8 @@ def first_hit(start, end, size, initial, step, accept):
 
 class Layers:
     """A layer bit and n gaps, alternating two disjoint involutions."""
+
+    backward = False
 
     def __init__(self, n):
         self.n = n
@@ -69,12 +75,48 @@ class Layers:
         return first_hit(start, end, self.n+1, (), self.idle, lambda _: True)
 
 
+class Visits:
+    """The ordinary sweep with a modular count of terminal-one arrivals."""
+
+    backward = True
+
+    def __init__(self, n, modulus):
+        self.n = n
+        self.root = (n,)+(0,)*n
+        self.last = inverse_sweep(self.root[:-1])
+        self.modulus = modulus
+
+    def update(self, i, carrier, a, reverse):
+        if reverse and i == 1:
+            return a, (carrier-(a == 1)) % self.modulus
+        if not reverse and i == self.n:
+            return (a+(carrier == 1)) % self.modulus, carrier
+        return gate(carrier, a, reverse)
+
+    @staticmethod
+    def flush(carrier):
+        return carrier
+
+    def forward(self, word):
+        x = sweep(word[:-1])
+        return x+((word[-1]+(x[-1] == 1)) % self.modulus,)
+
+    def halt(self, start, end):
+        hits = []
+        for b in range(self.modulus):
+            x = self.last+(b,)
+            cost = evaluate(start, end, x)
+            if cost is not None:
+                hits.append((cost, x))
+        return min(hits, default=None)
+
+
 @dataclass(frozen=True)
 class Result:
     period: int
     epsilon: int
     pulses: int
-    idle: tuple
+    witness: tuple
     forced: frozenset
     trials: tuple
 
@@ -98,11 +140,8 @@ def trial(t, system):
             return None, split
 
 
-def packed(n, tag=default_tag):
-    """First idle alternating layer, including the final inactive tick."""
-    if type(n) is not int or n < 1:
-        raise ValueError("positive width required")
-    system = Layers(n)
+def solve(system, tag):
+    """Compute the first hit and the total resources used by all trials."""
     forced = set()
     trials = []
     while True:
@@ -110,9 +149,35 @@ def packed(n, tag=default_tag):
         hit, split = trial(t, system)
         trials.append((len(t.canonical)+1, t.insertions))
         if hit is not None:
-            q, idle = hit
-            p = q+1
-            e = int(p % 2 == 0 and idle[-1] == 1)
-            return Result(p, e, (1+e)*p-n+1, idle, frozenset(forced), tuple(trials))
+            return hit, frozenset(forced), tuple(trials)
         assert split not in forced
         forced.update(split[:i] for i in range(1, len(split)+1))
+
+
+def packed(n, tag=default_tag, *, ordinary=False):
+    """Stop at the idle layer, or at the last ordinary phase with visit parity."""
+    if type(n) is not int or n < 1:
+        raise ValueError("positive width required")
+    system = Visits(n, 2) if ordinary else Layers(n)
+    (q, word), forced, trials = solve(system, tag)
+    p = q+1
+    e = int(p % 2 == 0 and word[-1] == 1)
+    return Result(p, e, (1+e)*p-n+1, word, forced, trials)
+
+
+def exact_visits(n, tag=default_tag):
+    """Recover the full terminal count by modular sweeps and the Chinese remainder theorem."""
+    if type(n) is not int or n < 1:
+        raise ValueError("positive width required")
+    v, m = 0, 1
+    for q in range(2, 4*n+1):
+        g = gcd(m, q)
+        if g == q:
+            continue
+        (t, word), _, _ = solve(Visits(n, q), tag)
+        a = word[-1]+(n == 1)
+        v += m*((a-v)//g * pow(m//g, -1, q//g) % (q//g))
+        m *= q//g
+        if m > t+1:
+            return t+1, v
+    raise AssertionError("insufficient modulus product")
