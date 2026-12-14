@@ -23,7 +23,10 @@ marks. The [implementation](empty_forest.py) decodes compressed
 marked forests and accepts explicit unmarked ones. Its physical
 encoder can take a full lap. The counting theorem uses the
 [support counter](support-mirror.md) for discovery. The growth
-of G remains open.
+of G remains open. On individual wall returns, even
+[one bare chain](wall-unary.md) has exponentially many possible
+markings at a common mass. A bound on the packed forest could
+still exploit which returns its orbit visits.
 
 ## A forest in inverse time
 
