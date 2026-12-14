@@ -110,7 +110,12 @@ The [density bound](paired-launch-density.md) also forces
 many splits where the same left tape admits every one of
 the first K possible attachment positions, for each fixed K.
 This statement extends to prescribed bounded sequences of
-attachments.
+attachments. In fact [a single packed prefix](paired-launch-wave.md)
+can realize all those choices at spatially disjoint splits
+of the same starting phase. The number of phases missing
+one of the choices has a strict exponential saving for fixed
+parameters. This leaves open how many of the remaining phases
+occur on the packed lap.
 
 There is a [stopping test](rank-mask-transport.md) for reading
 the current at an edge from a finite past of ordinary masks.
@@ -210,6 +215,29 @@ Each also assumes small average log score of ordinary mask pairs.
   The resulting test charges its number of states, observation
   radius and total errors. It requires no prediction table as
   input to the counter.
+
+A [test on one ordinary mask](rank-mask-powers.md#a-test-on-one-ordinary-mask)
+uses the run lengths themselves, still assuming small average
+log score of ordinary pairs. Exponential adjacent complexity
+requires long intervals where the lengths of the gaps between
+collision runs repeat exactly while the collision lengths
+keep breaking the pattern. In the stronger version the same
+must happen in [both directions at once](rank-mask-powers.md#simultaneous-breaks-and-the-open-examples)
+in exponentially many disjoint intervals, with nearby path
+endings. The [scanner](rank-mask-powers.md#exact-measurements)
+tests the simpler one-direction condition.
+
+Two examples show why the extra requirements matter. An
+[open seven-site strip](rank-mask-device.md) can have
+exponential predictor cost and many simultaneous conflicts.
+It allows only linearly many disjoint intervals with the
+two period failures on the indicated cuts. A different
+[pair of pulse periods](rank-mask-lag-open.md) gives exponential
+reflected scores. A [sparser construction](rank-mask-lag-shifts.md)
+keeps that separation even if the ordinary observations use
+any prescribed subexponential number of simultaneous time
+shifts. Its paths traverse the rigid interior without ending.
+Both constructions leave exterior updates free.
 
 ### Further ordinary comparisons
 

@@ -133,6 +133,10 @@
 - Code · [`paired_launch_density.py`](../../paired_launch_density.py)
 - Tests · [`test_paired_launch_density.py`](../../test_paired_launch_density.py)
 
+## [A fixed packed prefix supports every bounded attachment pattern](../../paired-launch-wave.md)
+
+- Tests · [`test_paired_launch_wave.py`](../../test_paired_launch_wave.py)
+
 ## [Binary walks and changing the direction of prediction](../../paired-history.md)
 
 - Code · [`paired_history.cpp`](../../paired_history.cpp)
@@ -852,6 +856,11 @@
 - Code · [`rank_mask_conflicts.py`](../../rank_mask_conflicts.py)
 - Tests · [`test_rank_mask_conflicts.py`](../../test_rank_mask_conflicts.py)
 
+## [A seven-site device that changes both the amount and the last site](../../rank-mask-device.md)
+
+- Code · [`rank_mask_device.py`](../../rank_mask_device.py)
+- Tests · [`test_rank_mask_device.py`](../../test_rank_mask_device.py)
+
 ## [Keeping only the minimum on long collision diagonals](../../rank-mask-diagonals.md)
 
 - Code · [`rank_mask_diagonals.cpp`](../../rank_mask_diagonals.cpp), [`rank_mask_diagonals.py`](../../rank_mask_diagonals.py)
@@ -878,7 +887,15 @@
 
 ## [A single rectangle per reflection center](../../rank-mask-lag-centers.md)
 
+## [Bounded ordinary mask scores with exponentially complex reflected diagonals](../../rank-mask-lag-open.md)
+
+- Code · [`rank-mask-lag-open.py`](../../rank-mask-lag-open.py)
+
 ## [One parity of a diagonal minimum in both directions](../../rank-mask-lag-probes.md)
+
+## [Ordinary mask readings at arbitrary simultaneous time shifts](../../rank-mask-lag-shifts.md)
+
+- Code · [`rank-mask-lag-shifts.py`](../../rank-mask-lag-shifts.py)
 
 ## [Counting by the temporal separation of two independent mask choices](../../rank-mask-lags.md)
 
@@ -910,6 +927,11 @@
 
 - Code · [`rank_mask_passages.py`](../../rank_mask_passages.py)
 - Tests · [`test_rank_mask_passages.py`](../../test_rank_mask_passages.py)
+
+## [Repetition on the noncollision clock forces many changes of amount](../../rank-mask-powers.md)
+
+- Code · [`rank_mask_powers.cpp`](../../rank_mask_powers.cpp), [`rank_mask_powers.py`](../../rank_mask_powers.py)
+- Tests · [`test_rank_mask_power_scan.py`](../../test_rank_mask_power_scan.py), [`test_rank_mask_powers.py`](../../test_rank_mask_powers.py)
 
 ## [Reading a missing birth bit at a later discharge](../../rank-mask-relay.md)
 
