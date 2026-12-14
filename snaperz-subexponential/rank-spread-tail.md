@@ -237,3 +237,44 @@ Since \(L\le m\), exponential size forces
 trajectories cannot coincide at any aligned tick by
 invertibility. Pass to a final subsequence fixing the case,
 sizes and pair if necessary. This proves the alternative.
+
+## Two independently chosen phases at width 35
+
+The [checker](rank-spread-tail.py) gives a small realization
+of the strip choices, including the nesting of the covers.
+Use the collision pair at site 19 and k equal to 32. Number
+ordinary outputs from 1 through 201661 and sites from zero.
+On an s-site prefix take the inclusive intervals below.
+Split each just after the middle tick in the table, with no
+overlap. The first interval has two children and each of
+those has two children, one per side.
+
+| s | First | Split | Last | Ranks in prefix | Left fresh | Right fresh |
+|---:|---:|---:|---:|---:|---:|---:|
+| 35 | 1 | 100000 | 201661 | 35 | ≥3428 | ≥1381 |
+| 32 | 26591 | 37400 | 37633 | 33 | ≥3342 | ≥86 |
+| 32 | 164030 | 164270 | 175072 | 33 | ≥76 | ≥1305 |
+| 29 | 26620 | 34189 | 37350 | 31 | 1675 | 1667 |
+| 29 | 37473 | 37536 | 37622 | 31 | 23 | 32 |
+| 29 | 164043 | 164143 | 164192 | 31 | 31 | 18 |
+| 29 | 164315 | 168805 | 175045 | 31 | 655 | 650 |
+
+Each side visits every site of the indicated prefix while
+the next site stays empty. At each level all rows projected
+onto the indicated ranks are different throughout, including
+between different intervals. The fresh counts only use words
+wholly in last-level intervals and test against all earlier
+occurrences across all sites.
+
+On sites 29–31 and 32–34 take the two motions alternating
+011 and 020. Label a motion zero if its row at even times is
+011, one if it is 020. In chronological order the last four
+intervals carry the pairs **01, 11, 00, 10**. Each pair lasts
+at least 150 outputs. The checker verifies the replacements
+by all four phase choices on each interval using the full
+ordinary sweep. This example has unequal rounded lengths
+and counts in the last level. It demonstrates independent
+phases in one packed lap, leaving the stronger synchronized
+tree requirements open.
+
+    python3 rank-spread-tail.py
