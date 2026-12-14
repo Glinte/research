@@ -237,3 +237,36 @@ of (3) and makes (5) impossible. Failure of its second condition
 gives (1), using \(\log_2 K=O(d)\) and
 \(\log_2 n=O(d+n/d)\). For smaller d the trivial bound
 \(\log_2 B\le2n\) suffices.
+
+## Checks and a nonempty omitted suffix
+
+The [checker](rank-spread-check.py) takes every interval of
+each packed lap through width 14. It tests every pair of sites
+with a nonempty open interval between the last visit to one and
+the first visit to the other. After removing duplicate choices
+of sites and visit times there are 125 forward bridges and 254
+reverse bridges. Each intervening strip has distinct rows, follows
+the isolated sweep and supplies the claimed activation.
+
+For a concrete lower bound on \(H_4\), use width 37, site 20,
+k equal to 32 and the interval \([86016,118784)\). Here only,
+times are **zero-based** indices into the ordinary outputs, so
+the first row is the result of one sweep. The interval visits
+all 37 sites, connects all particles and has 10619 fresh words
+using the earliest pooled starts.
+
+Use zero overlap and length 4096 on each side of each pair.
+Both sides in every pair connect precisely the first 34 ranks
+and visit sites 0 through 32 with them. Site 33 remains empty.
+The counts meet the required minimum of 664. Thus \(H_4\ge 3\).
+
+| Pair start | Left count | Right count | Final three positions at start |
+|---:|---:|---:|---|
+| 86016 | 755 | 2110 | 34, 34, 36 |
+| 94208 | 1402 | 1319 | 34, 34, 34 |
+| 110592 | 1234 | 1241 | 34, 35, 36 |
+
+The omitted suffix runs through the same five-cycle in three
+different phases. The example verifies a lower bound only.
+
+    python3 rank-spread-check.py
