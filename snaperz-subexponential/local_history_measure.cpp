@@ -837,16 +837,20 @@ void routes(int width, int cap, int first, int stop) {
     for (int t = 0; t < 8; ++t) best[t].print(names[t]);
 }
 
-void gates(int width, int cap, int first, int stop, bool positions) {
+void gates(int width, int cap, int first, int stop, bool positions, bool branches) {
     constexpr int batch = 4;
-    std::array<RankPeak, 3> best{{{{first}}, {{first}}, {{first}}}};
-    const char* labels[] = {"left", "right", "gate", "site", "edge", "source"};
+    std::array<RankPeak, 7> best;
+    best.fill(RankPeak{{first}});
+    const char* labels[] = {"left", "right", "gate", "site", "edge", "source",
+                            "depart", "edge", "source", "arrive", "parent", "gap", "direct"};
+    const int fields = branches ? 7 : 3;
+    const int offset = branches ? 6 : 3*positions;
     for (int base = first; base < stop; base += batch) {
         const int size = std::min(batch, stop-base);
         const int sites = positions ? width : 1;
-        std::vector<std::array<List, 3>> stacks(size*sites);
+        std::vector<std::array<List, 7>> stacks(size*sites);
         std::array<std::uint64_t, batch> prior{};
-        std::array<std::unordered_map<std::uint64_t, int>, batch> departures, sources;
+        std::array<std::unordered_map<std::uint64_t, int>, batch> departures, sources, arrivals, gaps;
         auto encode = [](auto& codes, std::uint64_t value) {
             return codes.try_emplace(value, int(codes.size())+1).first->second;
         };
@@ -872,12 +876,23 @@ void gates(int width, int cap, int first, int stop, bool positions) {
                     continue;
                 }
                 auto route = j == i+1 ? 0 : triple(j-1, j < width ? next[j-1] : 0, next[i+1]-1);
-                auto code = ((route | prior[b]) << 6) | (4*flags + 2*!route + !prior[b]);
                 int z = p[i], r = next[i-1];
-                stacks[b*sites+z][0].push_back(encode(departures[b], code));
-                prior[b] = route;
                 int parent = direct ? motion[h] : F;
-                stacks[b*sites+r][1].push_back(1+8*motion[i]+2*parent+resume);
+                if (branches) {
+                    auto& site = stacks[b*sites+z];
+                    auto& edge = stacks[b*sites+r];
+                    site[0].push_back(encode(departures[b], (route << 2) | motion[i]));
+                    edge[1].push_back(1+2*(motion[i] == U)+direct);
+                    site[3].push_back(encode(arrivals[b], (prior[b] << 2) | motion[i]));
+                    site[4].push_back(1+2*motion[i]+direct);
+                    site[5].push_back(encode(gaps[b], 2*(prior[b] >> 15)+resume));
+                    if (direct && h) edge[6].push_back(1+2*parent+resume);
+                } else {
+                    auto code = ((route | prior[b]) << 6) | (4*flags + 2*!route + !prior[b]);
+                    stacks[b*sites+z][0].push_back(encode(departures[b], code));
+                    stacks[b*sites+r][1].push_back(1+8*motion[i]+2*parent+resume);
+                }
+                prior[b] = route;
                 auto source = direct ? triple(h, r, r) : triple(h, p[h], next[h]);
                 stacks[b*sites+r][2].push_back(encode(sources[b], source));
             }
@@ -886,8 +901,8 @@ void gates(int width, int cap, int first, int stop, bool positions) {
         }
         if (base == first) {
             std::cout << (!next.back() ? "lap " : "cap ") << ticks << "\ncut position";
-            for (int t = 0; t < 3; ++t) {
-                auto label = labels[t+3*positions];
+            for (int t = 0; t < fields; ++t) {
+                auto label = labels[t+offset];
                 std::cout << ' ' << label << "_d " << label << "_k";
             }
             std::cout << '\n';
@@ -897,7 +912,7 @@ void gates(int width, int cap, int first, int stop, bool positions) {
                 auto& words = stacks[b*sites+z];
                 if (words[0].empty() && words[1].empty()) continue;
                 std::cout << base+b << ' ' << z;
-                for (int t = 0; t < 3; ++t) {
+                for (int t = 0; t < fields; ++t) {
                     words[t].push_back(0);
                     best[t].add(peak(words[t], base+b), z);
                 }
@@ -905,7 +920,7 @@ void gates(int width, int cap, int first, int stop, bool positions) {
             }
         }
     }
-    for (int t = 0; t < 3; ++t) best[t].print(labels[t+3*positions]);
+    for (int t = 0; t < fields; ++t) best[t].print(labels[t+offset]);
 }
 
 // At vertex (i,j), only the three input bits of the gate are recorded.
@@ -981,7 +996,7 @@ int main(int argc, char** argv) {
         const bool sampled = stars || opt == "--profiles";
         const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
-        const bool active = opt == "--gates" || opt == "--active" || opt == "--routes";
+        const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
         const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" || opt == "--digits";
         if (levels || particles || binary || active || hidden) {
             --argc;
@@ -990,7 +1005,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
@@ -1004,7 +1019,7 @@ int main(int argc, char** argv) {
         const int stop = argc == 4+sampled ? first+1 : indices;
         if (hidden) idle(width, cap, first, stop, opt);
         else if (opt == "--routes") routes(width, cap, first+1, stop+1);
-        else if (active) gates(width, cap, first+1, stop+1, opt == "--active");
+        else if (active) gates(width, cap, first+1, stop+1, opt != "--gates", opt == "--branches");
         else if (binary) paths(width, cap, first, stop);
         else if (sampled) profiles(width, step, cap, first, stop, stars);
         else if (particles) ranks(width, cap, first, stop, mode);

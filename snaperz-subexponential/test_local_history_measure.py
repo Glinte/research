@@ -509,11 +509,15 @@ class LocalHistory(unittest.TestCase):
                 self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
     def test_active_gates(self):
+        from carry_return_branches import events as branches
         from mass_kernel_events import events
         from mass_kernel_positions import events as positions
 
         for mode, scan, labels in (("gates", events, ("left", "right", "gate")),
-                                   ("active", positions, ("site", "edge", "source"))):
+                                   ("active", positions, ("site", "edge", "source")),
+                                   ("branches", branches, ("depart", "edge", "source", "arrive",
+                                                           "parent", "gap", "direct"))):
+            fields = len(labels)
             for n in range(2, 16):
                 length = len(forward_lap(n))
                 for cap, cut in ((0, None), (6, n-1), (length, None)):
@@ -530,12 +534,12 @@ class LocalHistory(unittest.TestCase):
                         row, emitted = scan(row)
                         for (i, t, *z), letter in emitted.items():
                             if not cut or i == cut:
-                                word = records.setdefault((i, z[0] if z else 0), [[], [], []])[t]
+                                word = records.setdefault((i, z[0] if z else 0), [[] for _ in labels])[t]
                                 word.append(ids.setdefault(letter, len(ids)))
                     expected = [(i, z, *(v for s in words for v in peak(tuple(s))))
                                 for (i, z), words in sorted(records.items())]
-                    self.assertEqual([tuple(map(int, a.split())) for a in out[2:-3]], expected)
-                    for pos, name, line in zip((2, 4, 6), labels, out[-3:]):
+                    self.assertEqual([tuple(map(int, a.split())) for a in out[2:-fields]], expected)
+                    for pos, name, line in zip(range(2, 2+2*fields, 2), labels, out[-fields:]):
                         choices = [(a[0], a[1], a[pos], a[pos+1]) for a in expected if a[pos]]
                         winner = max(choices, key=lambda a: Fraction(a[2], a[3]),
                                      default=(cut or 1, 0, 0, 1))

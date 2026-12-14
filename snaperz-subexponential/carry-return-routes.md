@@ -304,3 +304,25 @@ The [tests](test_carry_return_branches.py) cover individual field
 corruptions, prefixes and a compressed repetition. Smaller observed
 ratios do not guarantee practical speed. For example, on width 13
 the online loop copied just one of 128 nonreturn ticks.
+
+### Position measurements
+
+The table gives the original maximum and the seven new ones at the
+same four widths. The first four new columns are the position words
+in the order defined above, then the edge bits, source word and
+direct parent list. Ratios are rounded to the nearest integer.
+
+| n | Original | Depart | Arrive | Parent directness | Gap | Edge | Source | Direct |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 31 | 826 | 685 | 622 | 648 | 421 | 606 | 189 | 554 |
+| 35 | 1232 | 1060 | 1025 | 1029 | 602 | 1035 | 538 | 979 |
+| 50 | 2070 | 1862 | 1723 | 1509 | 1166 | 1452 | 832 | 1420 |
+| 69 | 3406 | 3078 | 2843 | 2833 | 2084 | 2786 | 918 | 2735 |
+
+At width 69, the original maximum is \(40870/12\) at cut 31,
+position 24. The new one is \(43086/14\) at the same place.
+The numbers use independently selected words and lengths.
+
+    for n in 31 35 50 69; do /tmp/measure --active "$n" | tail -3; done
+    for n in 31 35 50 69; do /tmp/measure --branches "$n" | tail -7; done
+    python3 -m unittest test_local_history_measure.LocalHistory.test_active_gates
