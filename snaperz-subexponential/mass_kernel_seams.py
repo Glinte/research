@@ -2,12 +2,13 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import product
 from math import gcd
 import sys
 
 from cyclic_fuss import parents, saturated
-from fuss_sweep import inverse
+from fuss_sweep import inverse, sweep
 from orbit_lift_returns import components
 
 
@@ -107,6 +108,22 @@ def dictionaries(records):
     for g, names in transient.items():
         names.update(b.word for b in periodic if b.active <= g and b.at(g))
     return words, dict(transient)
+
+
+def openings(info):
+    """First positive times after one step at internal 0-to-1 changes."""
+    @lru_cache(None)
+    def time(u):
+        x = tuple(2*j-int(b) for j, b in enumerate(u))
+        t = 1
+        while True:
+            x = sweep(x, 2)
+            t += 1
+            if x[-1] == 2*(len(u)-1):
+                return t
+
+    return {time(w[:j]) for w, b in info.items() if b.period
+            for j in range(1, len(w)) if w[j-1:j+1] == "01"}
 
 
 def _dyadic(d):
@@ -238,6 +255,7 @@ def certificate(info, words):
 if __name__ == "__main__":
     info, words = dictionaries(read_blocks(sys.stdin))
     print("Durations", len(words), "maximum", max(words, default=0))
+    print("Opening times", len(openings(info)))
     for title, tests in zip(("Siblings", "Successive", "After siblings"),
                             certificate(info, words)):
         print(title, len(tests))

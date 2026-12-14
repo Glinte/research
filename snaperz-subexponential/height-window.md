@@ -33,7 +33,7 @@ The [single-vertex conversion](#11-one-vertical-list-is-one-box-history)
 connects the two graphs directly. The
 [first-return test](#12-loss-at-the-first-binary-return) partitions
 all complementary words by their unique first lift duration.
-[Sections 13–14](#13-splitting-at-ranks-that-stay-zero) give a
+[Sections 13–15](#13-splitting-at-ranks-that-stay-zero) give a
 second count using the number of lifts that have a long interval
 with no rank staying zero.
 
@@ -1648,3 +1648,92 @@ This gives at most 1+1+2 groups in this case too. At the end
 there are at most two completed passing ascents left and a
 possible partial one. Summing over the number of groups
 through B proves the count.
+
+## 15. Long lifts have many ranks in long gaps
+
+Here K≥2 can be arbitrary. Let T_K be the largest duration in
+the list of Section 13, using 1 for an empty list. Suppose y
+has complementary halves and its first ascent has g>T_K.
+A long block lies between successive fixed zeros at distance
+strictly greater than K. If there are no fixed zeros, count
+all ranks as belonging to long blocks.
+
+**Theorem.** There is an integer R_K≤2^(K−2) computed below.
+Put S_K=K(1+floor(R_K/2)). The fraction of ranks belonging
+to long blocks is at least
+
+    (K+1) / (2(K+1+S_K)).
+
+For instance T_18=14287 and R_18=42 in the calculation of
+Section 14. Thus for g>14287 at least 19/830 of the ranks
+are in long blocks. At least 1/830 of all starting positions
+give an interval of 18 ranks in which every rank becomes
+positive at some time. The times can differ.
+
+In general T_K≤binom(3K,K)≤(27/4)^K, using the binomial
+expansion of (1+1/2)^(3K) for the second bound. With
+K=floor(log_(27/4)(g−1)) this gives a fraction
+Ω(g^(−log_(27/4) 2)) of ranks in blocks of length Ω(log g).
+
+### Comparing two periodic continuations
+
+Call a block permanent when its finite list repeats with no leak.
+All blocks of length at most K here are permanent by g>T_K.
+Their first rank stays zero and their last rank stays positive
+under all forward finite sweeps. Thus any finite string of them
+can be repeated to give a periodic circular G evolution.
+
+Consider a common interval of y and its complement in which **both**
+tracks are covered by permanent blocks of length at most K.
+Extend the covering blocks on each track separately to periodic
+evolutions. Give the initial binary profiles time zero for
+these forward sweeps. Consider every block start c in the
+common interval except at its very first rank. In one track
+the bits at c−1,c are 1,0, so they are 0,1 in the other.
+In particular c cannot be a block start in both. At time one
+both ranks labelled c are zero. Subsequently c stays zero
+in the first track. In the other track it first becomes positive
+again at a finite time t_c by periodicity.
+
+These times are **strictly increasing** in c. For two starts
+c<d, the depth profiles agree from c through d at time one.
+Indeed the first binary sweep puts zeros at the changes
+and ramps between them, starting with a zero at c. While
+c and d both stay zero on both tracks this agreement persists.
+The rule reads at most one rank ahead, and both endpoint
+values are prescribed. At the first step of disagreement at
+either endpoint, d cannot open. Its old value is zero and
+its new value is positive exactly when its left neighbor
+was zero, a test with the same result on both tracks. Thus
+t_c<t_d.
+
+### Counting times
+
+In a permanent block w and at an internal change 01, let u
+be the prefix ending just before the 1. Its last bit is zero.
+The time to reopen the position of the 1 is one plus the
+first positive return time of the last rank of u to zero
+under the finite forward sweep. The first step on u ignores
+the following 1 since that depth is too small to trigger a
+copy. The following rank then stays zero through this return
+time, so all these steps on u really are finite sweeps.
+
+Let R_K count the different times so obtained on all permanent
+blocks of length at most K retained by Section 13, requiring
+each internal rank to have been positive at least once.
+The function `openings` computes them. Each u starts and
+ends in zero and has length less than K. The number of
+possibilities is at most 1+sum_(j=2)^(K−1) 2^(j−2)=2^(K−2).
+An interval of length L covered as above has at least
+ceil(L/K)−1 counted starts on each track. Hence L≤S_K.
+
+Finally let N be the full circumference and A the number of
+ranks of y in long blocks. The opposite track is a translate
+and has the same A. Their long blocks cover at most 2A ranks
+in at most 2A/(K+1) pieces. They cannot be absent since the
+common interval could then be arbitrarily long by repetition.
+Their complement consists of at most as many intervals, each
+of length at most S_K. This proves the claimed bound on A/N.
+A long block of length r contributes r−K≥r/(K+1) starts of
+K consecutive ranks without a fixed zero, proving the second
+numerical claim too.

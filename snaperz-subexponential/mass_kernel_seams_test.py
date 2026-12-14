@@ -3,8 +3,10 @@ from itertools import product
 import unittest
 
 from cyclic_fuss import back_section, lifts, parents, ramps, saturated
+from fuss_sweep import sweep
 from mass_kernel_seams import (
-    block, blocks, certificate, dictionaries, fixed_blocks, Link, read_blocks,
+    block, blocks, certificate, dictionaries, fixed_blocks, Link, openings,
+    read_blocks,
 )
 
 
@@ -69,6 +71,24 @@ class SeamsTest(unittest.TestCase):
                  ("000101", "001011", "0111")),
         ])
         self.assertEqual(after, [])
+
+    def test_openings(self):
+        info, _ = dictionaries(blocks(10))
+        times = set()
+        for w, b in info.items():
+            if not b.period:
+                continue
+            x = tuple(2*j-int(a) for j, a in enumerate(w))
+            remaining = {j for j in range(1, len(w)) if w[j-1:j+1] == "01"}
+            for t in range(1, b.period+1):
+                x = sweep(x, 2)
+                hit = {j for j in remaining if x[j] < 2*j}
+                if hit:
+                    times.add(t)
+                    remaining -= hit
+            self.assertFalse(remaining)
+        self.assertEqual(times, {2, 4, 6, 9})
+        self.assertEqual(openings(info), times)
 
     def test_adjacent_witnesses(self):
         for g, h, w, v in (
