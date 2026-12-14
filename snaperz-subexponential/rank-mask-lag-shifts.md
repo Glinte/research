@@ -11,15 +11,20 @@ there, such that
 
 * any w ordinary masks read with individual shifts have joint
   cyclic factor score at most \((Cw)^{C\sqrt n}\) for an absolute
-  constant C, even allowing repeated edges;
-* the same bound holds on the zero clock for w shifted diagonal
-  minima from any of the interior cuts and radii below;
-* at all those cuts and radii the reflected scores
+  constant C, even allowing repeated edges.
+* The same bound holds on the zero clock for w shifted diagonal
+  minima from any of the interior cuts and radii below.
+* At all those cuts and radii the reflected scores
   \(R_b(j), E(M_j(t),M_j(-t))\) and the current score \(E(F_j)\)
   are each \(2^{\Omega(n)}\). Even the
   [reflection center test](rank-mask-lag-centers.md) has
   exponentially many centers sharing one pair of exponentially
   long preceding words.
+
+One can even prescribe **any** \(w(n)=2^{o(n)}\) and choose
+the construction to give joint score
+\(2^{O(\sqrt{n\log(2w)})}=2^{o(n)}\) at that many arbitrary
+shifts, while retaining the same exponential lower bounds.
 
 Thus a bootstrap from ordinary readings to the diagonal test using
 arbitrary ordinary time translations still needs additional input
@@ -79,7 +84,7 @@ Indeed the offset has magnitude at most \(G/2+m\), and
 window because the group is a singleton. Denote the reference
 anchor by \(T_\sigma(a)\), leaving its high digits unspecified.
 
-For another window, including the reference window itself, try
+For each window, including the reference window itself, try
 either sign \(\tau\) of a group it might hit. A possible anchor
 difference is
 \[
@@ -140,6 +145,27 @@ By the [pulse decoding formulas](rank-mask-lag-open.md#recovering-both-pulse-pha
 the mask pair and the current each recover such readings in
 \(40p\) ticks, and the diagonal pair in \(16p\) zero indices.
 This proves the three exponential lower bounds.
+
+## Choosing the digits for a prescribed number of shifts
+
+Let \(n=40r\) grow with \(w=w(n)\ge1\) and
+\(a=\log_2(2w)=o(r)\). Instead of fixing the digit count t
+and alphabet size d together, set
+\[
+        t=\lfloor\sqrt{r/a}\rfloor,\quad
+        h=\lfloor r/t\rfloor-1,\quad d=2^h .
+\]
+Keep all other definitions in terms of these parameters.
+For large r both t and h exceed eight and
+\[
+          r-2t< ht\le r-t .
+\]
+Thus \(p=2^{ht}=2^{r-o(r)}\) and
+\(10K=640\cdot 2^{4ht+2t}<4^{2r+6}\).
+The same proof of (1) costs
+\(O(h+ta)=O(\sqrt{ra})\) bits in the log of the score.
+All lower bounds still apply since they use only the spacing
+and placement of the pulses and \(r=o(p)\).
 
 ## Many centers with the very same history
 
