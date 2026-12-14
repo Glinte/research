@@ -1,11 +1,12 @@
 from collections import Counter
 from fractions import Fraction
-from itertools import accumulate, product
+from itertools import accumulate, combinations, product
 from unittest import TestCase
 
+from arithmetic_return_family import inverse_sweep
 from mass_kernel_launch import (
     census, covers, exceptions, free_probability, horizon_rows, join, launches,
-    nodes, orbit, reciprocal, records, slack, split, tables, wait_path,
+    nodes, orbit, reciprocal, records, slack, split, stopping_words, tables, wait_path,
 )
 from mass_kernel_rank import peak_anchors
 from peak_gap_stopped import settle
@@ -206,3 +207,26 @@ class LaunchTest(TestCase):
                     self.assertGreaterEqual(slacks[0]+slacks[-1], degree)
                 self.assertEqual(tail, actual)
                 tail -= atom
+
+    def test_inverse_stopping_words(self):
+        for n, table in enumerate(tables(7), 1):
+            expected = [{} for _ in range(6)]
+            for bars in combinations(range(2*n), n):
+                edges = (-1, *bars, 2*n)
+                word = tuple(j-i-1 for i, j in zip(edges, edges[1:]))
+                row = word
+                used = set()
+                for layer in expected:
+                    used.update(i for i, v in enumerate(row) if v)
+                    end = next((i for i in range(n+1) if i not in used), None)
+                    if end is not None and not any(word[end:]):
+                        layer[word[:end+1]] = tuple(i for i, v in enumerate(row)
+                                                    for _ in range(v))
+                    row = inverse_sweep(row)
+            for h, layer in enumerate(expected):
+                words = list(stopping_words(table, h))
+                self.assertEqual(dict(words), layer)
+                self.assertEqual(len(words), len(layer))
+                for word, _ in words:
+                    self.assertTrue(all(v >= i for i, v in
+                                        enumerate(accumulate(word[:-1]), 1)))

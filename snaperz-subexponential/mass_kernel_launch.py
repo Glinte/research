@@ -176,6 +176,16 @@ def horizon_rows(table, h):
             yield path, len(x)-1-max(y[-1] for y in path)
 
 
+def stopping_words(table, h):
+    """Positive-mass stopping words of the inverse occupancy process."""
+    for path, degree in horizon_rows(table, h):
+        x = path[-1]
+        word = [0]*(len(x)+1-degree)
+        for i in x:
+            word[i] += 1
+        yield tuple(word), path[0]
+
+
 def wait_path(x, atlas):
     """Read the unique sequence of appends generating x in the launch walk.
 

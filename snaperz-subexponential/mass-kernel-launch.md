@@ -32,7 +32,9 @@ save a stretched exponential factor in the count of basin rows.
 At every finite horizon h we prove an
 [unconditional subpolynomial bound](#subpolynomial-moments-at-finite-horizons)
 on all fixed moments of the critical width, of order
-exp(O(sqrt(log(h+2)))).
+exp(O(sqrt(log(h+2)))). The same scale bounds the
+[history entropy](#critical-geometric-occupancies)
+of any fixed window in the critical geometric process.
 
 ## Rightmost last cut
 
@@ -679,6 +681,136 @@ For A sufficiently large the factor h+1 on the remaining
 tail is absorbed by half the exponent in (12), proving the
 moment estimate.
 
+## Critical geometric occupancies
+
+Take i.i.d. occupancies with Pr(X=j)=2^(-1-j) on the integer
+line. Evolve by the [inverse sweep](bulk-stationary-law.md).
+Call a site a separator if it stays zero at times 0 through h.
+Write H(b,h) for the Shannon entropy in bits of the occupancies
+of sites 1 through b at all those times.
+
+**Theorem.** For an absolute C,
+
+    H(b,h) <= C (b + exp(C sqrt(log(h+2)))).                 (13)
+
+In addition, simply running the inverse sweep on sites 1-m
+through b+m with closed boundaries gives the correct entire
+rectangle except with probability at most
+
+    C (h+1) exp(-c log² m),         m>=1,                    (14)
+
+for absolute c,C>0, uniformly in b. These results concern the
+product law. They improve the [critical entropy estimate](critical-records.md)
+without requiring a positive probability of a permanent zero.
+
+### The finite stopping words
+
+Start at a fixed left boundary and stop at the first separator,
+including it in the word. Whether a site stays zero is decided
+by the prefix through that site. Indeed while zero its outgoing
+flux vanishes in the inverse rule. On the full line the same
+decision uses just the initial cells through that site, and runs
+of h+1 initial zeros guarantee separators. Beyond a separator the
+initial occupancies are fresh, and its right side evolves with a
+closed left boundary through time h.
+
+Write W,M for the width and mass of this stopping word. With
+probability 1/2 we have W=1, M=0. Otherwise the exact conditional
+law is
+
+    M=N_h,     W=N_h+1-D_h
+
+under pi_h. To see this, take a stopping word of positive mass n.
+All sites before its final zero are occupied at least once within
+the h+1 rows. Its particles have the usual isolated inverse
+motion, since the rightmost occupied site always has another
+cell available. Every cut has a contact in this interval.
+Otherwise the right head would stay fixed with the site just to
+its left always empty. Thus the row y of particle positions at
+time h is Catalan, F(y)<=h in ordinary time, and
+
+    W = 2 + max_(0<=j<=h) b(A^j y) = n+1-D_h(y).
+
+Conversely take any such y and write the positions in A^h y as
+occupancies on these W sites. The inverse evolution has a zero
+final site throughout. Every earlier site must be occupied at
+least once, since a site missed throughout separates the particles
+on its two sides into parts with no contact. Both sides are
+nonempty for an interior missed site, by the definition of W and
+the unit speed bound on particles. This gives a bijection.
+The initial word has probability 2^(-W-n)=pi_h(y)/2, proving
+the law.
+
+In particular E W=E N_h/2 by the finite degree mean. On the
+stationary line the probability of a separator is 1/E W=2p_h.
+Indeed, partition into words ending at successive separators.
+For a fixed cell, each possible covering word and offset has
+probability equal to the separator probability times the
+one-sided word probability. Sum over offsets to get the formula,
+and hence the word at that cell has the W-biased law.
+
+### Encoding the rectangle
+
+Use the consecutive stopping words meeting the b cells. The
+occupancies in these words at time zero suffice. The fluxes
+across the two outer boundaries vanish throughout the h steps.
+Transmit the left offset and total length in unary, followed
+by each occupancy in unary. This prefix code costs a constant
+times the total length plus mass. Their combined expectation
+is at most
+
+    2b + 2 E[W(W+M)] / E W,
+
+by charging any overhang to the words covering the two endpoints.
+Equation (12) proves (13).
+
+### Coupling to the finite sweep
+
+Every proper prefix of a stopping word has mass at least its
+length. Indeed the particle row at the start is Catalan, so for
+a prefix of length j<=W-1<=n it contains at least j particles.
+This statement includes the single zero with no nonempty proper
+prefix. Thus any strict new low of the initial partial sums
+of X-1, measured starting immediately after a separator, is
+itself a separator. Otherwise the current stopping word would
+have a proper prefix of negative surplus.
+
+Compare the full process with the one begun at 1-m using the
+same initial occupancies and closed left boundary, still on
+the half-line. It suffices to find a common separator in the m
+cells to the left of the window, and a full-process separator
+in the m cells to the right. From the first one the processes
+agree to the right through h. Truncating beyond the second one
+cannot affect the rectangle since that site remains zero by a
+test on its prefix.
+
+Set L=floor(sqrt(m)). Except with probability
+O((h+1) exp(-Omega(log² m))), both processes have a separator
+in every length-L interval in the left margin, and the full
+process has one in the right margin. For the stationary process
+use a union bound and the W-biased tail from (12), with a factor
+W absorbed into a smaller exponent. For the half-line process
+bound the first m+1 stopping words by (12) directly. Polynomial
+factors in m are absorbed as well.
+
+In the left margin take disjoint trials of 2L cells each. Write
+S_j for the partial sums of X-1 in a trial. With probability
+bounded below by an absolute positive constant for large L,
+
+    S_(2L) < min_(0<=j<=L) S_j.
+
+For example the first half stays within 4 sqrt(L) of zero with
+probability bounded below by the maximal inequality for a mean
+zero walk of variance two. Independently, the second half drops
+by more than 8 sqrt(L) with probability bounded below by the
+central limit theorem. Trials use independent cells. Failure of
+all trials has probability exp(-Omega(sqrt(m))).
+
+On the good events each process has a separator in the first
+half of a successful trial. The first subsequent strict low
+below all first-half sums is a common separator by the proper
+prefix property. This proves (14).
+
 ## Checks
 
 The [implementation](mass_kernel_launch.py) constructs the basin
@@ -694,7 +826,8 @@ through width nine. The tests reconstruct the successive blocks,
 record times and exact path probabilities through width ten.
 They compare the finite-horizon atoms with the survival
 probabilities and check the slack assignment through h=6
-and width ten.
+and width ten. They also compare the inverse stopping words
+with all occupancy compositions through mass seven and h=5.
 
 | n | S_n | W_n |
 |---:|---:|---:|
