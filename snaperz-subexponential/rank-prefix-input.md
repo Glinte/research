@@ -139,3 +139,21 @@ a row. These give \(u_{j+1}=b-h\) at that positive letter.
 Only the last such b in the window can need extra data, with
 at most n choices. This proves (3). The two-mask bound can
 still be smaller than the occupancy bound.
+
+## Checks
+
+The [cycle checker](rank-prefix-input.py) gets the virtual
+pile from future collisions on the actual rows, the left flux
+from consecutive prefix masses, and the input independently
+from the start and length of the collision overlap. It checks
+(1) in both directions for every strip ending at \(r\ge1\),
+including one-site strips. Use the inverse pair gates on a
+shortened word. Its terminal pile can exceed one, so imposing
+the terminal bound of a full Catalan word would lose mass.
+
+| Sample | Rows | Births | Nonzero inputs | Strip transitions |
+|---|---:|---:|---:|---:|
+| All 826 cycles through width 10 | 23,713 | 33,098 | 18,350 | 1,185,928 |
+| Packed laps through width 24 | 9,250 | 23,111 | 14,608 | 2,024,969 |
+
+    python3 rank-prefix-input.py
