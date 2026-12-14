@@ -440,3 +440,29 @@ whole disjoint fresh factors at that site, losing at most
 one across its right endpoint. Excluding this pattern
 would suffice for subexponential work of the two-mask
 counter under the M hypothesis.
+
+## Small checks
+
+The [path audit](rank_strip_capacity.py) expands a supplied
+lap and evaluates the conditional tables directly. The
+[tests](test_rank_strip_capacity.py) check the width groups,
+coverage of all marks, the small-occurrence bound and the
+per-color sums with exact rational arithmetic through width
+17 on full and sparse mark sets.
+
+For a separate short example take width 33 and mark five
+outputs beginning at each of
+
+    15980 16012 16044 16078 16110 16144 16180 16214 16246 16280 16312
+
+Use \(d=13\) and a small-occurrence threshold of **two**.
+The partition and table calculation work with that threshold,
+while the \(4^d\) excursion-length guarantee does not apply.
+One record has eleven lower choices ending at width 20.
+The final thirteen ranks distinguish all eleven. A separate
+abstract table checks compensation between lower and upper
+choices and removal of one choice by a mark restriction.
+It makes no claim that this compensation example is a packed
+trajectory.
+
+    uv run --locked pytest -q test_rank_strip_capacity.py
