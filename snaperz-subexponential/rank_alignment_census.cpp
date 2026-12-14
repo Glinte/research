@@ -101,7 +101,7 @@ void print(const Result& r) {
     std::cout << r.scale << ' ' << r.a << ' ' << r.b << ' ' << r.shift << std::endl;
 }
 
-void packed(int n, bool repeats) {
+void packed(int n, bool repeats, bool gaps) {
     if (n < 1 || n > 255) throw std::invalid_argument("width outside 1..255");
     vector<vector<uint8_t>> sites(n, vector<uint8_t>(1,0));
     vector<int> x(n,0);
@@ -121,9 +121,17 @@ void packed(int n, bool repeats) {
     Result worst;
     int rank = 0;
     vector<int> word(p-1), marks(p-1);
-    for (int j = 1; j < n-2; j += n%2 ? 1 : 2) {
+    for (int j = gaps ? 0 : 1; j < n-2; j += gaps || n%2 ? 1 : 2) {
         const auto &left = sites[j], &y = sites[j+1], &right = sites[j+2];
         for (int t = 1; t < p; ++t) {
+            if (gaps) {
+                int c = y[t]-left[t], b = right[t-1]-y[t-1];
+                int a = y[t-1]-left[t], d = right[t-1]-y[t];
+                word[t-1] = (c == 1 && b == 1) ? 0 : c*n+b;
+                marks[t-1] = int(c == 1 && b == 1) + 2*int(a == 1 && d == 1);
+                if (marks[t-1] && word[t-1]) throw std::logic_error("wrong gap key");
+                continue;
+            }
             word[t-1] = 3*y[t]+1+y[t-1]-y[t];
             marks[t-1] = 0;
             if (y[t] == y[t-1]) {
@@ -145,6 +153,8 @@ void packed(int n, bool repeats) {
 int main(int argc, char** argv) {
     bool repeats = argc > 1 && std::string(argv[1]) == "--repeats";
     int first = repeats ? 2 : 1;
+    bool gaps = argc > first && std::string(argv[first]) == "--gaps";
+    if (gaps) ++first;
     if (argc == first+1 && std::string(argv[first]) == "--words") {
         std::string word, flags;
         while (std::cin >> word >> flags) {
@@ -156,6 +166,6 @@ int main(int argc, char** argv) {
             print(repeats ? repeat_scale(symbols, marks) : measure(symbols, marks));
         }
     } else {
-        for (int i = first; i < argc; ++i) packed(std::stoi(argv[i]), repeats);
+        for (int i = first; i < argc; ++i) packed(std::stoi(argv[i]), repeats, gaps);
     }
 }
