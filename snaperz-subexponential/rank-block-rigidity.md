@@ -145,3 +145,51 @@ By the [middle-word lemma](rank-block-span.md), if both
 count is \(O(R^3)\). That contradicts \(V\ge Q^{7/2}\) and
 \(R\le Q^{1/128}\). All choices made after fixing H and the
 edge interval were arbitrary, as required.
+
+## Finite certificates
+
+The [finite check](rank_block_rigidity.py) gives lower bounds
+on rank over GF(2) at **every grid origin** on a supplied lap.
+These measurements also hold in characteristic zero and in
+characteristic two, allowing arbitrary edited field elements.
+They do not require individual factor bounds.
+
+Take d selected rows and allow e edits on each. In a common
+column interval omit e columns on each side and split the
+interior into \(de+1\) disjoint consecutive equal chunks,
+dropping any remainder. For each chunk, read all d unedited
+rows restricted to that chunk at all offsets \(-e,\ldots,e\).
+Require the \(d(2e+1)\) resulting vectors to be independent
+over GF(2). This also gives an odd integer minor.
+
+At most de chunks can be affected by edits. Charge a substitution
+or insertion to its output column, and a deletion to the gap in
+the output, charging only if the gap is strictly inside a chunk.
+On a surviving chunk each edited row equals one of its listed
+shifts, since the total displacement is at most e. Hence the d
+edited rows remain independent. Discarding f whole grid rows
+still leaves rank at least \(d-f\).
+
+For even h select d interior blocks from the grid with origin
+zero, omitting the first and last full blocks. Choose the block
+containing the midpoint of each of d equal subdivisions of this
+interior, breaking ties to the right. Check the first halves
+as one common interval and the second halves as another. For
+any new origin in \([0,h/2]\), all second halves fit at common
+columns in distinct full grid blocks. For origins in
+\((h/2,h)\) use the first halves instead. The omission at each
+end ensures complete grid blocks in both cases.
+
+At width 31 with \(p=115318\) and two edits per row the
+[tests](test_rank_block_rigidity.py) certify the following
+simultaneous bounds before discarding rows.
+
+| Edges | Block lengths | Rank at least |
+|---|---|---:|
+| 9 through 13 | 2048, 4096, 8192 | 8 |
+| 1 through 14 | 4096, 8192 | 6 |
+
+The check constructs the entire lap. An unsuccessful check
+gives no upper bound, and the measurements give no growth rate.
+
+    uv run --frozen pytest -q test_rank_block_rigidity.py
