@@ -335,3 +335,64 @@ The common period statement uses only the local motion.
 The length estimate uses the actual orbit through its
 lack of repetitions. Neither controls how complicated
 the charges can be when many sites receive them.
+
+## Why six cuts are different with an external input
+
+The local proof allows an arbitrary driver to the left of the
+uncharged strip. For six cuts this freedom allows arbitrarily
+many different output histories, even with Catalan rows in the
+[alternating sectors](support-alphabet.md#two-ticks-at-even-width).
+This example concerns a driven strip. It gives no lower bound
+on a packed lap.
+
+At width 14 start at
+\[
+                        (2,0,6,0,4,0,2,0,0,0,0,0,0,0).
+\]
+Use either of two instructions.
+
+* X takes ten inverse steps, a complete true cycle.
+* Y takes fourteen inverse steps. On steps from times 8
+  and 10 only, change the output of the final gate on
+  sites 0 and 1 from \((1,7)\) to \((7,1)\).
+
+Both return to the same start. The inverse updates on all
+sites from 2 onward are exact throughout any concatenation.
+For sites 2 through 7 the adjusted masses are always
+\[
+                        8,\ 8,\ 12,\ 12,\ 14,\ 14 .
+\]
+Thus the differences are \(0,4,0,2,0\), just short of
+the alternating obstruction in (3). Each site empties in
+each instruction, so checking the four pairs of instructions
+covers every episode in any cyclic concatenation. The
+\(M_7\) outputs are respectively
+
+    0100010100
+    01000101000100
+
+They do not commute. Choosing XY or YX independently
+therefore transmits a bit every 24 ticks. Concatenating
+the encodings of all b-bit strings gives a single driven
+trajectory with at least \(2^b\) distinct length-\(24b\)
+mask words. The construction reuses full rows and changes
+the gate rule on the left when instructed.
+
+## Finite checks
+
+The [checker](rank-clock-quiet.py) verifies the two driven
+instructions and (2) on all applicable complete episodes in
+826 Catalan cycles through width 10 and the packed laps at
+widths 21, 22, 27, 28, 30, 32, 34, 36, 38 and 40. The two
+samples give 11,135 and 163,526 such episodes. The checker
+also measures the least periods after trimming maximal
+uncharged intervals of at least \(12(n+2)\) rows on seven
+cuts. If no charge ever appears it repeats the full cycle.
+Of the 66 tested packed windows, 21 have nonconstant
+output mass after trimming. At width 28, for example,
+the 470 rows starting at inverse time 3302 have no charges
+on sites 16 through 22. The six differences are
+\(0,2,2,2,2,0\) and \(P_{22}\) has least period four
+on the core.
+
+    python3 rank-clock-quiet.py
