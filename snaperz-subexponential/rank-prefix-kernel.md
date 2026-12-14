@@ -130,8 +130,9 @@ multiplicity when \(m=n\).
 | 12 | 28 | 78 | 16 |
 
 The [tests](rank_prefix_kernel_tests.py) replay every bridge
-through suffix width five for all four kernels and compare
-against packed gaps through suffix width six.
+through suffix width five for all four kernels. They verify
+sharpness by scanning every section cycle with one more particle,
+and compare against packed gaps through suffix width six.
 
     python3 rank_prefix_kernel.py 12
     python3 -m unittest rank_prefix_kernel_tests

@@ -10,6 +10,37 @@ from rank_release_images import Lap
 from snaperz import states, sweep
 
 
+def section_maximum(r, w):
+    """Scan all (r+w+1)-particle section laps for gaps one cut from the end."""
+    m = r + w
+    prefix = sweep_power((1,) * r, CANONICAL_FAMILIES[r].q)
+    best = 0
+    seen = set()
+    for v in states(w + 1):
+        if v in seen:
+            continue
+        x = prefix + v
+        previous_free = True
+        ticks = []
+        while True:
+            if x[:r] == prefix and x[r]:
+                seen.add(x[r:])
+            x = sweep(x)
+            y = positions(x)
+            free = y[r] - y[r - 1] >= 2
+            ticks.append((previous_free and not free, y[m] - y[m - 1] >= 2))
+            previous_free = free
+            if x == prefix + v:
+                break
+        if all(outside_free for _, outside_free in ticks):
+            continue
+        run = 0
+        for close, outside_free in ticks * 2:
+            run = run + int(close) if outside_free else 0
+            best = max(best, run)
+    return best
+
+
 class KernelMultiplicityTests(unittest.TestCase):
     def test_bridges(self):
         for r in (2, 4, 8, 16):
@@ -51,6 +82,11 @@ class KernelMultiplicityTests(unittest.TestCase):
         self.assertEqual(peak_gap([(3, 5), (1, 3), (3, 4)]), 3)
         self.assertEqual(peak_gap([(5, 5), (1, 3), (3, 4)]), 2)
         self.assertEqual(peak_gap([(5, 5)]), 0)
+
+    def test_section_sharpness(self):
+        for r in (2, 4, 8, 16):
+            for w in range(1, 6):
+                self.assertEqual(section_maximum(r, w), census(w, r)[0])
 
 
 if __name__ == "__main__":
