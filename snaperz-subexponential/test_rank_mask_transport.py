@@ -53,3 +53,28 @@ def test_long_paths():
         row = (2,) + (1,)*(n-2) + (0,)
         check(row, 2*n-4)
         assert record(row, 0, 2*n-4) is not None
+
+
+def test_certificates():
+    from rank_mask_transport import certify, witness
+
+    outcomes = set()
+    for n in range(2, 9):
+        for row in states(n):
+            x = row
+            masks = [collisions(x)]
+            for t in range(1, 2*n+3):
+                y = inverse_sweep(x)
+                masks.append(collisions(y))
+                if t >= 2:
+                    for i in range(n):
+                        flag = witness(*masks[-3:], i)
+                        assert int(flag) <= x[i] <= 1 + flag*n
+                        value = certify(masks, i)
+                        outcomes.add(value)
+                        if value is not None:
+                            assert value == max(y[i]-1, 0)
+                        elif t >= 2*n+1:
+                            raise AssertionError("an uncertified history is too long")
+                x = y
+    assert {None, 0, 1, 2} <= outcomes

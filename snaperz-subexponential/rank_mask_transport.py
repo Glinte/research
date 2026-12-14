@@ -80,3 +80,31 @@ def excess_ages(row, ages):
         elif size > 2:
             live[i+1] = ages[i]+1
     return live
+
+
+def witness(before, mask, after, i):
+    """False certifies zero excess, True certifies positive support."""
+    if (mask >> i) & 3 or (before >> (i+1)) & 1:
+        return True
+    return bool(i and (before >> (i-1)) & 3 == 1 and (after >> (i+1)) & 1)
+
+
+def certify(masks, i):
+    """Read from the most recent mask backward. None requests a longer past.
+
+    Return the excess of site i on the row of masks[-1]. Exterior bits vanish.
+    """
+    bias = floor = 0
+    for t in range(len(masks)-2, 0, -1):
+        m = masks[t]
+        if (m >> (i+1)) & 1:
+            bias += 1-((m >> i) & 1)
+        elif i == 0 or (m >> i) & 1:
+            return max(bias, floor)
+        else:
+            floor = max(floor, bias)
+            bias -= 1
+            i -= 1
+        if not witness(masks[t-1], m, masks[t+1], i):
+            return max(bias, floor)
+    return None
