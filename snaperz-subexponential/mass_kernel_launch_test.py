@@ -1,12 +1,14 @@
 from collections import Counter
 from fractions import Fraction
-from itertools import product
+from itertools import accumulate, product
 from unittest import TestCase
 
 from mass_kernel_launch import (
-    census, covers, exceptions, join, launches, nodes, orbit, slack, split, tables,
+    census, covers, exceptions, free_probability, join, launches, nodes, orbit,
+    reciprocal, slack, split, tables,
 )
 from peak_gap_stopped import settle
+from rank_cover import step
 from snaperz import states
 
 
@@ -102,3 +104,59 @@ class LaunchTest(TestCase):
                 total = sum(v*sum(weight(k)*(1 if k <= cap else rho) for k in range(d+j))
                             for j, v in degrees.items())
                 self.assertLessEqual(total, (1-eta/2)*weight(d))
+
+    def test_reciprocal(self):
+        atlas = list(tables(10))
+        for h in range(8):
+            denominator = reciprocal(atlas, h)
+            self.assertFalse(any(denominator[h+2:]))
+            self.assertEqual(denominator[:h+2], reciprocal(atlas[:h+2], h))
+            if h > 4:
+                continue
+            k = h+1
+            # Every gap >=h+2 stays free and may be replaced by h+2.
+            counts = Counter()
+            for gaps in product(range(h+3), repeat=k):
+                x = tuple(accumulate(gaps, initial=0))
+                for _ in range(h):
+                    if x[-1]-x[-2] < 2:
+                        break
+                    x = step(x)
+                if x[-1]-x[-2] >= 2:
+                    counts[sum(gaps), k-gaps.count(h+2)] += 1
+            for b in (Fraction(1, 3), Fraction(1, 2), Fraction(3, 4)):
+                p = sum(n*b**i*(1-b)**j for (i, j), n in counts.items())
+                self.assertEqual(free_probability(denominator, b), p)
+
+    def test_product_and_simultaneous_launches(self):
+        atlas = list(tables(9))
+        for h in range(1, 7):
+            for n, table in enumerate(atlas, 1):
+                fresh = Counter()
+                forced = Counter()
+                cuts = Counter()
+                for x, info in table.items():
+                    for q, wait in launches(x, info):
+                        if wait == h:
+                            cuts[n-q] += 1
+                            if info.end < h:
+                                fresh[n-q] += 1
+                    if info.end >= h:
+                        continue
+                    y = x
+                    peak = x[-1]
+                    for _ in range(h-1):
+                        y = step(y)
+                        peak = max(peak, y[-1])
+                    tail = tuple(i for i in y if i > 0)
+                    if tail and step(tail)[-1] > peak:
+                        forced[n-2-peak] += 1
+                if n == 1:
+                    all_launch, forced_launch = [Counter()], [Counter()]
+                for c in range(1, n):
+                    for d, count in all_launch[c].items():
+                        for k, v in forced_launch[n-c].items():
+                            fresh[d+k] += count*v
+                self.assertEqual(fresh, cuts)
+                all_launch.append(cuts)
+                forced_launch.append(forced)

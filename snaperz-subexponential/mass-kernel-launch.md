@@ -296,6 +296,154 @@ that beta=t^(-1) rho^(-epsilon)<4 proves the strict bound.
 The proof gives no epsilon uniform in H and does not establish
 the mark bound on the packed orbits.
 
+## A polynomial reciprocal at every horizon
+
+The same decomposition gives a product over launch times and
+an exact finite recurrence. Keep all rows with F<=h for an
+integer h>=0. Define two-variable series
+
+    A_h(t,z) = sum_(F(x)<=h) t^n z^delta(x),
+    L_h(t,z) = sum_(launches of wait h) t^c z^d     for h>=1.
+
+Then
+
+    A_0(t,z) = t / (1-(1+z)t),
+    A_h(t,z) = A_(h-1)(t,z) (1+L_h(t,z)).                   (8)
+
+Indeed the terms with F=h in (1) use exactly those launches with
+wait h and suffixes counted by A_(h-1). The slacks add. Recurse
+only on the suffix to write a row as a strictly decreasing list
+of independently chosen launch times with their launches, followed
+by one binary-gap row. The infinite product gives the entire basin
+series since each width has only finitely many waits.
+
+**Theorem.** For every h, the reciprocal t/A_h(t,z) is a polynomial
+in t of degree at most h+1 with polynomial coefficients in z.
+Thus enumerating through width h+2 gives the series at all widths.
+This result also covers z=1, with no trailing-zero weight.
+
+### Geometric gaps and renewal
+
+Use independent initial gaps g_i between successive particles with
+
+    Pr(g_i=j) = (1-b) b^j,     j>=0,     0<b<1.
+
+In this argument b is a probability parameter. Put a=b(1-b).
+Use a fixed first particle and call cut i free through h if its
+gap is at least two on times 0 through h. Put a free boundary at
+cut zero. Let u_i be the probability that cut i is free through h,
+so u_0=1. These events are determined by finite prefixes. Indeed
+the first contact at a cut depends only on the particles through
+its right head. Until contact the head stays fixed and the lower
+particles evolve autonomously.
+
+A free cut leaves the entire right suffix independent, evolving
+from its own first particle with fresh initial gaps. Consequently
+the free cuts form a renewal process. If N is the first positive
+one, the successive distances have its law. It has finite mean
+since a gap of at least h+2 forces a free cut through h.
+No free cut among the first n-1 means precisely F<=h on the
+first n particles. Such a row is necessarily Catalan by coverage.
+Its probability is
+
+    (1-b)^(n-1) b^b(x) = a^(n-1) (1/b)^delta(x).
+
+Let U(s)=sum_(i>=0) u_i s^i. By renewal U(s)=1/(1-E[s^N]).
+Taking the generating series of Pr(N>=n) gives
+
+    A_h(a s,1/b) / (a s)
+       = (1-E[s^N]) / (1-s) = 1 / ((1-s) U(s)).              (9)
+
+### Locality in reverse
+
+The probabilities u_i are constant for i>=h+1. To see this,
+read the same absence of contact under inverse sweeps. The
+probabilities agree by stationarity. On any finite list of
+independent geometric gaps each [rank gate](facilitated-sweep.md)
+preserves the product law since it permutes pairs of fixed total.
+For cut i use i+1 gaps, making the last particle fixed. This
+extra boundary has no influence on the first contact in question,
+and stationarity on this finite list suffices for time reversal.
+
+While cut i is free its right head stays fixed also in reverse,
+and the left part evolves by the inverse rank sweep. On each
+inverse tick particle i updates before the lower ranks. Its
+position through h inverse ticks therefore needs only the initial
+positions from i-h through i, provided i-h>=1. At equality the
+first particle is needed only at time zero. By translation,
+including the right head requires just gaps i-h through i.
+Thus u_i is constant from h+1 onward.
+
+It follows that (1-s) U(s) is polynomial through degree h+1.
+By (9) every higher coefficient of t/A_h(t,z) vanishes for
+z=1/b. Each coefficient is itself polynomial in z, so it
+vanishes identically.
+
+### Probabilities of individual launches
+
+Write p_h for that constant u_i. Evaluating (9) at s=1 by a
+limit and using (8) gives
+
+    p_h = a / A_h(a,1/b),
+    p_0 = b²,      p_(h-1) - p_h = p_h L_h(a,1/b).            (10)
+
+More precisely, for a specified launch (x,q) of width c, slack
+d and wait h, its probability at a cut i>=c+h+1 is
+
+    p_h a^c b^(-d).
+
+Here it sits immediately after the nearest earlier cut j free
+through h, so i=j+c. Indeed this needs the free event at j and
+one specific list of c fresh gaps summing to q. These conditions
+are sufficient since every intervening cut has a contact by h.
+Conversely every first contact at h gives such a launch by using
+its nearest earlier free cut as left boundary. This is the same
+slack test as for the marked nodes. The sum over all launches of
+wait h exhausts the limiting probability in (10), so there is no
+missing mass from unbounded c.
+
+The probability of first contact at any finite h>H with slack
+d>K is consequently
+
+    sum_(h>H) p_h sum_(launches at h, d>K) a^c b^(-d)
+
+on the stationary line of gaps. For the two-sided interpretation
+each fixed horizon has a free cut to the left almost surely by
+the large-gap test. At b=1/2 the factor a^c b^(-d) is 4^(-c) 2^d.
+Taking h to infinity in (10) gives 1/(4P(2)), interpreted as zero
+if the series diverges. This equals half the permanent empty-site
+probability of the [critical geometric law](peak-gap-renewal.md)
+by its one-sided series.
+
+### Simultaneous meetings
+
+There is a second factorization of L_h. Among suffixes v of
+width r with F(v)<h put m=max b(A^t v) for 0<=t<h.
+Use weight t^r z^(r-2-m), with t now the series variable,
+for two possible events.
+
+* In E_h count v if its terminal position reaches m+1 on
+  the autonomous tick h.
+* In V_h count v if the terminal reaches m+1 on tick h
+  with a forced pull of its head one site left. This moves all
+  particles still tied at the head one site left, and sweeps
+  the remaining particles autonomously.
+
+Each event first reaches m+1 by a right move, so r-2-m>=0.
+For the forced case this follows by the same rank bound on the
+last tick, since the change to the head is a decrease.
+
+    L_h = E_h + L_h V_h.
+
+Indeed a launch whose prefix has F<h is precisely the first
+event, with q=m+2. Otherwise its prefix has F=h. Apply (1)
+inside that prefix to obtain an earlier launch of the same
+wait h and a suffix v with F(v)<h. The outer launch needs the
+suffix to attain a new maximum under the forced meeting on
+that very tick. Its slack adds the term r-2-m. Conversely these
+two conditions ensure every necessary contact and the new
+maximum. This proves the identity.
+
 ## Checks
 
 The [implementation](mass_kernel_launch.py) constructs the basin
@@ -304,6 +452,10 @@ The [tests](mass_kernel_launch_test.py) check membership independently
 through width eight, (1) as a bijection through width ten, and
 the slack formulas on the same launches. They also check the
 transfer bound (6) on suffixes through width ten for K through eight.
+The reciprocal tests compare (9) with finite gap enumeration through
+h=4 at three geometric parameters and check higher coefficients
+through width ten. The simultaneous meeting factorization is checked
+through width nine.
 
 | n | S_n | W_n |
 |---:|---:|---:|

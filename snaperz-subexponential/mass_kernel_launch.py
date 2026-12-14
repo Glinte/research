@@ -1,6 +1,7 @@
 """First contact times and the last joining cut on stopped-basin rows."""
 
 from collections import Counter
+from fractions import Fraction
 from typing import NamedTuple
 
 from rank_cover import contacts, step
@@ -127,3 +128,30 @@ def census(table):
         launch.update(range(n-1-info.top, n-1-info.before))
         nested[slack(x, info)] += 1
     return launch, nested
+
+
+def reciprocal(atlas, horizon):
+    """Coefficients of t/P_h(t,z), through the widths supplied in atlas.
+
+    The index is the power of t and a Counter maps powers of z to signed
+    coefficients. Only h+2 consecutive tables, starting at width one, are
+    needed. Additional tables check the vanishing tail.
+    """
+    counts = [Counter(len(x)-1-x[-1] for x, info in table.items()
+                      if info.end <= horizon) for table in atlas]
+    denominator = [Counter({0: 1})]
+    for j in range(1, len(counts)):
+        coeff = Counter()
+        for i in range(1, j+1):
+            for a, u in counts[i].items():
+                for b, v in denominator[j-i].items():
+                    coeff[a+b] -= u*v
+        denominator.append(Counter({a: u for a, u in coeff.items() if u}))
+    return denominator
+
+
+def free_probability(denominator, b=Fraction(1, 2)):
+    """Stationary probability that a cut stays free through the horizon."""
+    t = b*(1-b)
+    return sum(t**j*sum(c/b**k for k, c in term.items())
+               for j, term in enumerate(denominator))
