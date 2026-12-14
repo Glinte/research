@@ -4,7 +4,8 @@ from functools import cache
 from typing import NamedTuple
 
 from level_history import Check as Projections
-from local_history import inverse
+from local_history import Predictor, Work, inverse
+from local_history_words import Words
 
 
 DROP, PAIR, WALK = range(3)
@@ -403,3 +404,79 @@ class Verify:
                 last = i
         require(fronts[n+1] == last)
         return Frame(tuple(tails), counts)
+
+
+class Discharges:
+    """Discover the histories from the initial row with no zero-run clocks."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.words = Words()
+        self.verify = Verify(self.words)
+        self.work = Work()
+        self.histories = {}
+
+    def propose(self, tails, first, initial):
+        w, histories = self.words, self.histories
+        n = len(tails)
+        trials = {key: c for key, h in histories.items() if (c := h.propose())}
+        if any(key not in trials or w.at(histories[key].data, trials[key].start) != c
+               for key, c in initial.items()):
+            return None
+        past = {key: h.data for key, h in histories.items()}
+        offers = past.copy()
+        for key, c in trials.items():
+            source = w.slice(past[key], c.start, c.start+c.length)
+            offers[key] = w.join(past[key], source)
+        low, high = 1, trials[n+1, WALK].length
+        best, additional = first, dict.fromkeys(initial, 1)
+        while low < high:
+            mid = (low+high+1)//2
+            frame = self.verify.prefix(n, offers, self.work.copied+self.work.literals+mid)
+            if frame is None:
+                high = mid-1
+            else:
+                best, low = frame.tails, mid
+                additional = {k: count-w.size[past.get(k, 0)] for k, count in frame.counts.items()
+                              if count > w.size[past.get(k, 0)]}
+        exhausted = False
+        for key, k in additional.items():
+            c = trials[key]
+            histories[key].copy(c.start, k)
+            exhausted |= k == c.length
+        self.work.copied += low
+        self.work.longest = max(self.work.longest, low)
+        return best, exhausted
+
+    def packed(self, n):
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
+        self.reset()
+        tails = start(n)
+        while True:
+            after, records = step(tails)
+            self.work.rounds += 1
+            result = self.propose(tails, after, records)
+            if result is not None:
+                tails, exhausted = result
+                if tails[0].x == n:
+                    break
+                if exhausted:
+                    continue
+                after, records = step(tails)
+                self.work.conflicts += 1
+            for key, c in records.items():
+                if key not in self.histories:
+                    self.histories[key] = Predictor(self.words)
+                self.histories[key].put(c)
+            tails = after
+            self.work.literals += 1
+            if tails[0].x == n:
+                break
+
+        period = self.work.copied + self.work.literals
+        visits = self.words.size[self.histories[n-1, DROP].data]
+        epsilon = visits % 2 if n > 1 else 0
+        return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)

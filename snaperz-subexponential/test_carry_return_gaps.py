@@ -4,10 +4,10 @@ import unittest
 
 from arithmetic_return_family import inverse_sweep
 from carry_return_gaps import (
-    DROP, PAIR, WALK, Drop, Groups, Run, Tail, Verify, Walks, lifetime, start, step,
+    DROP, PAIR, WALK, Discharges, Drop, Groups, Run, Tail, Verify, Walks, lifetime, start, step,
 )
 from local_history_words import Words
-from snaperz import states
+from snaperz import reference_count, states
 
 
 def events(path):
@@ -145,3 +145,20 @@ class VerifyTests(unittest.TestCase):
         self.assertIsNone(check.prefix(n, offers, ticks))
         frame = check.prefix(n, offers, ticks, exclude_return=False)
         self.assertEqual(tuple(s.x for s in frame.tails), path[-4])
+
+
+class Discovery(unittest.TestCase):
+    def test_counts(self):
+        table = Discharges()
+        longest = conflicts = 0
+        for n in range(1, 16):
+            self.assertEqual(table.packed(n), reference_count(n))
+            longest = max(longest, table.work.longest)
+            conflicts += table.work.conflicts
+            _, data = trace(n)
+            w = table.words
+            self.assertEqual(data.keys(), table.histories.keys())
+            for key, seq in data.items():
+                self.assertTrue(w.equal(w.build(seq), table.histories[key].data), (n, key))
+        self.assertGreater(longest, 1)
+        self.assertGreater(conflicts, 0)
