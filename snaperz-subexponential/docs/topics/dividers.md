@@ -126,6 +126,11 @@
 - Audit · [`support_history_audit.py`](../../support_history_audit.py)
 - Data · [`support-history.json`](../../results/support-history.json)
 
+## [Reading pile transfers from reflected supports](../../support-mirror.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`support_mirror.py`](../../support_mirror.py)
+- Tests · [`test_support_mirror.py`](../../test_support_mirror.py)
+
 ## [The exact support horizon and its unique long ambiguity](../../support-wave.md)
 
 - Code · [`support_wave.py`](../../support_wave.py)

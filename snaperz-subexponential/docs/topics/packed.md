@@ -226,6 +226,11 @@
 - Code · [`carry_return_counter_stacks.py`](../../carry_return_counter_stacks.py), [`carry_return_stacks.py`](../../carry_return_stacks.py)
 - Tests · [`test_carry_return_counter_stacks.py`](../../test_carry_return_counter_stacks.py), [`test_carry_return_stacks.py`](../../test_carry_return_stacks.py)
 
+## [Active profile visits with one group per idle interval](../../carry-return-stars.md)
+
+- Code · [`carry_return_stars.py`](../../carry_return_stars.py)
+- Tests · [`test_carry_return_stars.py`](../../test_carry_return_stars.py)
+
 ## [A short packed return forces a long final deletion run](../../carry-return-streak.md)
 
 - Code · [`carry_return_streak.py`](../../carry_return_streak.py)
