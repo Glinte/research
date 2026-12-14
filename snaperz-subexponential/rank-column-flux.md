@@ -127,3 +127,20 @@ Indeed the positions differing by that amount read the same
 position on the opposite word. At even widths include the
 visible schedule in this conclusion. A constant common word
 gives no restriction on the offsets.
+
+## Checks
+
+The [cycle checker](rank-column-flux.py) reads fluxes by
+differencing prefix masses on reversed ordinary sweeps. It
+starts each column on an empty tick, skipping permanently
+occupied columns on general cycles. It checks both readings
+of A and B against the actual surplus and the inferred visible
+intervals against the actual support.
+
+| Sample | Episodes | \(d\ne d'\) | Invisible | Visible with \(h=b=1\) |
+|---|---:|---:|---:|---:|
+| All 826 cycles through width 10 | 33,098 | 18,350 | 8,789 | 2,167 |
+| Packed even widths through 30 | 64,009 | 37,594 | 13,358 | 0 |
+| Packed odd widths through 30 | 83,294 | 53,418 | 17,155 | 2,148 |
+
+    python3 rank-column-flux.py
