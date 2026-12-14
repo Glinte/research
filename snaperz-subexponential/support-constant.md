@@ -63,3 +63,90 @@ with a single piece. B and D have opposite record parities, so
 both the packed bound and the use of a bounded phase multiplier.
 
     python3 -m unittest support_constant_tests
+
+## A decoder for (1,4) using the reflected left pair
+
+There is a direct factor bound for the shorter letter \((1,4)\)
+on a packed lap, with no piece count hypothesis. For a fixed site,
+the number of distinct length-k factors of \((b,\chi)\) wholly
+inside such stretches is at most **5gk**, where g is the size
+of a binary grammar for the following single record word.
+
+For each positive run of S write \((a,h)\), where \(a=m-b\) is the
+initial number of ticks with L zero and h is the positive amount
+received at birth. This word is available from the left pair alone
+on a packed lap. In fact it is the reversal of the list of
+\((a,b)\) from the same pair. By the
+[reflection rule](support-mirror.md#a-record-available-at-the-end-of-a-run),
+the incoming transfer and the following a copies of 01 give a
+reflected positive run with h copies of 11 followed by a copies of
+01. Reading the reflected lap backwards gives the claimed swap.
+The two ramps identify that reversed lap with the original packed
+one. Thus \(g=\operatorname{poly}(n,D)\) for D the separate support
+pair factor ratio, by the [run grammar](support-repeat.md#proof).
+
+### Five states
+
+The local calculation applies to arbitrary trajectories, including
+mixed lengths m. Require one zero immediately before each run,
+and either \(a\le1\) or \((a,b)=(3,1)\). This covers all unit-gap
+stretches with \(m\le4\), since a cannot be two. With one of five
+entrance states, the [decoder](support_constant.py) recovers the
+whole \(\chi\) word from \((a,h)\).
+
+On the empty tick write \(d=x_{i+1}\) and \(v=s_{i+2}\), with
+zero exterior. Retain the three bits
+\[
+             Q(d,v)=([d>0],v,[d=1\text{ and }v=0]).
+\]
+The first bit is u since right support persists on an empty tick.
+Only five states are possible. The table gives the next state at
+the empty tick immediately after the run. Write \(Q=Q(d,v)\).
+
+| Condition | \(\chi\) | Next state |
+|---|---:|---|
+| \(a=0\) | 0 | \(Q(h-1,v)\) |
+| \(a>0, u=0, h=1\) | 1 | Q |
+| \(a=1, u=0, h>1\) | 1 | \(Q(0,[h>2])\) |
+| \(a=1, u=1\) | 0 | \(Q(h,v)\) |
+| \(a=3, u=0, h>1\) | 1 | \(Q(2,[h>2])\) |
+| \(a=3, u=1, d=1, v=0\) | 1 | \(Q(1,[h>1])\) |
+| Other \(a=3, u=1\) | 0 | \(Q(2,v)\) |
+
+For the proof use the [local rule](local-history.md#1-enough-local-information)
+and [discharge choices](gap-transfer.md#all-choices-on-one-block).
+Let U and V be the supports at the two right sites on the run.
+For \(a=0\) or \(1\), u fixes all of U, since the last b bits are
+\(1^{b-1}0\). For \(a=3\) with \(u=0\) the choices are 0000 at
+\(h=1\) and 0110 otherwise. For \(a=3\) with \(u=1\) they are
+1010 and 1110. In 1010 the pile at \(i+1\) on tick one must be
+one. Otherwise it sends a positive amount to \(i+2\) on tick one,
+which persists through tick two and prevents the drop on tick three.
+The tick-one pile is \(1+dv\), so \(v=0\). Also V must vanish on
+tick one, forcing \(d=1\). Conversely \(d=1,v=0\) forces that
+drop on tick one and thus 1010.
+
+For the next state, the pile sent by the final discharge is the
+last pile at i minus one. If U is always zero then V persists.
+Otherwise the last positive stretch of U ends just before the
+final discharge of i. Throughout this stretch its pile stays
+fixed until the drop, so the next v says whether that pile exceeds
+one. If U starts positive and never drops early, the pile is
+\(1+dv\), giving the original v back. After a drop at the first
+tick of i the new pile is \(h-1\). After the drop into tick two
+of 1010, i sends h on tick two. These cases give the table.
+
+### Charging the factors
+
+Each \((a,h)\) factor has at most five resulting discharge words,
+regardless of the starting state. On a \((1,4)\) stretch, \(b=4-a\)
+is known as well. A size-g grammar supplies at most gk factors of
+length k. This bound applies across all such stretches together.
+One can therefore omit these repetitions from the K hypothesis of
+the [sufficient condition](support-repeat.md#a-sufficient-condition-for-counting).
+Factors meeting the margins are still charged as there.
+
+More generally, on any one repeated template of unit gaps with
+\(m\le4\) and period d, the same argument gives at most \(5dgk\)
+factors, by choosing the starting phase for m. The d factor
+prevents an immediate uniform bound for long templates.
