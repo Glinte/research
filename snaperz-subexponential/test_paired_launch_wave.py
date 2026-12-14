@@ -45,7 +45,7 @@ def check_tree(horizon, levels, depth, width):
     ]
     seen = set()
 
-    def extend(word, chain):
+    def extend(word, chain, bound):
         times, right = inspect(word, phase, limit)
         large = [(times[j], j+1) for j in range(len(times)) if times[j] > horizon]
         assert large == chain
@@ -57,9 +57,11 @@ def check_tree(horizon, levels, depth, width):
                 site = peak+2+level
                 tick = next(t for t, u in enumerate(right) if u+2 >= site)
                 for v in sides[(phase-site) % 2]:
-                    extend(word | (v << site), [*chain, (tick, word.bit_count())])
+                    extend(word | (v << site), [*chain, (tick, word.bit_count())],
+                           bound-levels+level)
             return
-        assert word.bit_length() <= k+limit
+        assert max(times) <= bound
+        assert word.bit_length() <= k+bound
         assert word not in seen
         seen.add(word)
 
@@ -73,14 +75,14 @@ def check_tree(horizon, levels, depth, width):
                 left |= 1 << (start-1-size)
                 count += 1
         tail = 1 | rng.getrandbits(7)
-        ambient = left | (word << start) | (tail << (start+k+limit+3))
+        ambient = left | (word << start) | (tail << (start+k+bound+3))
         exterior, _ = inspect(ambient, (phase+start) % 2, limit)
         first = left.bit_count()
         last = first+word.bit_count()-1
         assert exterior[first:last] == times
         assert min(exterior[first-1], exterior[last]) > max(times)
 
-    extend((1 << k)-1, [])
+    extend((1 << k)-1, [], limit)
     assert len(seen) >= levels**depth
 
 

@@ -38,9 +38,13 @@ Apart from at most
 \[
                      2^{T+4}\lambda^m \exp(-c A_I)             \tag{1}
 \]
-starting phases of the packed lap, **each** prescription occurs
-at least \(c A_I\) times inside I in the recursive split tree
-of that phase. Here c is an absolute positive constant. The copies
+starting phases of the packed lap, **each** prescription of
+levels \(L_1,\ldots,L_d\) and right tapes occurs at least
+\[
+              c A_I(3/2)^{dK-\sum_j L_j}                      \tag{2}
+\]
+times inside I in the recursive split tree of that phase.
+Here c is an absolute positive constant. The copies
 for each prescription are spatially disjoint. In fact copies
 for distinct prescriptions are disjoint too. These statements
 count occurrences, allowing the same normalized x throughout.
@@ -58,8 +62,12 @@ of these simultaneous witnesses on almost every starting phase,
 even in every interval of fixed positive relative length by a
 union bound. For \(d=r=1\) these witnesses give split occurrences
 counted by [the density bound](paired-launch-density.md) with
-a specified packed left tape and a singleton right part. A
-uniformly missing prescription on actual laps would give a
+a specified packed left tape and a singleton right part.
+Taking the whole tape at fixed H, the level-one copies alone
+give \(E_K\ge c_H m\,3^{-K/2}/\sqrt K\) outside (1), since
+the same bottom tape has all K levels in that very phase.
+
+A uniformly missing prescription on actual laps would give a
 strict growth gap, but there is no such obstruction in the
 isolated dynamics, even at arbitrary fixed depth. The bound
 does not control the number of phases passing all tests.
@@ -94,7 +102,7 @@ in isolation so its last endpoint is at most \(a_j+3r-2\)
 by the [component bound](paired-critical.md#components-of-the-controlled-swaps).
 Hence inductively
 \[
-                 a_j\le k+H+2+jK+3r(j-1).
+                 a_j\le k+H+2+\sum_{i=1}^j L_i+3r(j-1).
 \]
 Indeed given this head position, the isolated left endpoint
 reaches \(a_j-2\) by time \(a_j-2-k\le T\) by the front assertion.
@@ -103,14 +111,15 @@ and at least as late as the previous f by definition of U.
 The new right tape has joined internally strictly earlier.
 Thus the cut is the rightmost latest join, and the next U uses
 only times strictly before this crossing, giving the induction.
-In particular throughout the inputs up to the final join the
-rightmost mark is at most \(a_d+3r-3\le k+T-1\).
+Write \(T'=T-dK+\sum_j L_j\) for the time bound using
+the chosen levels. Throughout the inputs up to the final join
+the rightmost mark is at most \(a_d+3r-3\le k+T'-1\).
 
 ## Keeping the prescribed interval separate
 
 Place the constructed word starting at site zero in local
 coordinates, with the appropriate phase. Fix all bits from
-zero through \(k+T+2\), using zeros elsewhere in this range.
+zero through \(k+T'+2\), using zeros elsewhere in this range.
 A mark farther right cannot join by the final joining time.
 Indeed the next head remains fixed up to such a join and
 the separation is at least four.
@@ -155,7 +164,8 @@ for bounded T.
 
 The fixed part including site \(-1\) has probability at least
 \[
-      3^{-k}(2/3)^{T+4}2^{-dr}\ge c\lambda^{-T/2}2^{-dr},
+      3^{-k}(2/3)^{T'+4}2^{-dr}
+           \ge c\lambda^{-T/2}2^{-dr}(3/2)^{T-T'},
 \]
 since beyond x there are at most dr required ones.
 In a block of \(8(T+1)\) sites try k consecutive origins
@@ -164,12 +174,14 @@ parity. There are at least \(T/4\) trials. They fit inside
 the block and are mutually exclusive since the packed prefix
 is immediately followed by a vacancy. Thus each independent
 block succeeds with probability at least
-\(c\sqrt T\,\lambda^{-T/2}2^{-dr}\) for the given prescription.
+\(c\sqrt T\,\lambda^{-T/2}2^{-dr}(3/2)^{T-T'}\) for the
+given prescription.
 
-By the binomial lower tail the chance of fewer than \(c A_I\)
-successes is at most \(\exp(-c A_I)\), decreasing c as needed.
+By the binomial lower tail the chance of fewer successes than
+(2) is at most \(\exp(-c A_I)\), decreasing c as needed.
 There are at most \(2^{T+3}\) prescriptions since the T+3 bits
-after x suffice. In each phase every legal m-mark row has
+after x suffice, padding each isolated word with zeros. In each
+phase every legal m-mark row has
 probability exactly \(\lambda^{-m}\) on the full \(3m\) sites.
 The packed lap visits distinct phased rows, proving (1).
 
