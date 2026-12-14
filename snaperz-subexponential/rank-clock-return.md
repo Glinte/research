@@ -307,3 +307,70 @@ The packed lap reaches the all-one row. The next \(n-1\)
 inverse steps move from that row to the root, growing the
 head and emptying one site at a time from the right. No
 birth occurs on any of those steps.
+
+## Where a tall pile forces large charges
+
+The characteristic (4) also gives a direct bound with a
+specified starting row. It uses no source cuts. At any
+time t start with a pile \(x_i(t)=h\ge2\) and let
+\(R=n-P_{i+1}(t)\) be the number of particles strictly
+to its right. Follow it through its first \(h-1\) moves.
+On landing j, at site \(i+j\) and time \(t_j\), write
+\(h_j\) for the birth pile and \(b_j\) for the number
+of left collisions in this episode. The landings have
+\[
+ t<t_1<\cdots<t_{h-1}\le t+h-1+R\le t+n-i-1,\qquad
+ h_j\ge h-j .
+\]
+Indeed each move enters an empty site and costs one unit
+or less counting gains on stays. The same increasing
+integer as in (4) proves that each required move happens.
+Applying the identity through the last landing gives
+\[
+             t_{h-1}-t-(h-1)
+               =P_{i+h}(t_{h-1})-P_{i+1}(t)\le R .
+\]
+The final time bound uses \(P_i(t)\ge i\).
+
+Let \(a_j=(h_j-b_j)_+\) be the negative part of the signed
+charge at this birth. **The following bounds hold at every
+width.**
+\[
+ \begin{split}
+     \sum_{j=1}^{h-2}a_j
+         &\ge\left\lfloor (h-2)^2/4\right\rfloor-R,\\
+     \#\{1\le j\le h-2:a_j\ge H\}
+         &\ge \left\lfloor\frac{h-1-2H}{2}\right\rfloor
+                                  -\left\lfloor\frac{R}{H+1}\right\rfloor
+               \qquad(H\ge1\text{ integral}).
+ \end{split}                                                \tag{7}
+\]
+Thus for \(h\gg\sqrt R\) a positive fraction of the
+following h sites must each receive a negative charge
+of magnitude at least \(\lfloor h/8\rfloor\) on this
+single passage. The times in the claim are the birth times,
+even if the episode used to compute b ends later.
+
+To prove (7), write \(w_j=t_{j+1}-t_j-1\) for the stays
+before the next move. Their sum is at most R. If this
+move is a final discharge then \(b_j\le1+w_j\), giving
+\[
+                  a_j+w_j\ge h-j-1 .
+\]
+If it is nonfinal, the old site is still occupied at the
+next landing. Thus this landing is ordinary, and its own
+first discharge is final. In every pair \(2u-1,2u\)
+among the first \(h-2\) landings one can use the displayed
+bound with right side at least \(h-2u-1\).
+Summing these bounds proves the first inequality.
+For the second use the pairs with \(h-2u-1\ge2H\).
+Each pair failing to supply the required charge uses
+at least \(H+1\) stays.
+
+One may sum these inequalities over different starting
+piles in **one row** without counting any birth twice.
+Indeed at any fixed tick a characteristic's site determines
+the initial value of \(i+P_{i+1}(t)\) by subtracting elapsed
+time. These values increase strictly with starting site i.
+Different characteristics therefore cannot use the same
+site at the same tick.
