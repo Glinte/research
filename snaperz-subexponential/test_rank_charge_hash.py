@@ -121,3 +121,37 @@ def test_exit_after_many_matching_shifts():
     assert short(matches[0], h)
     assert not short(matches[-1], h)
     assert matches[-1][:k] == prefix
+
+
+def test_branching_with_shared_history():
+    # A tag distinguishes the parents after deleting the shared prefix.
+    # Children end with one and their respective siblings end with zero.
+    h = 16
+    tags = range(2, 10)
+    k = 6 * h + 1 + 3 * h
+    word = tuple(
+        x
+        for tag in tags
+        for bit in (1, 0)
+        for x in (0,) * (6 * h) + (tag,) + (0,) * (3 * h) + (bit,)
+    )
+    starts = list(range(0, len(word), k + 1))
+    readings = factors(word, 9 * h)
+    for i in starts[::2]:
+        sibling = i + k + 1
+        assert word[i : i + k] == word[sibling : sibling + k]
+        assert not short(word[i + 6 * h : i + k + 1], h)
+        for j in [sibling, *starts[::2]]:
+            if i == j:
+                continue
+            assert word[i : i + 6 * h] == word[j : j + 6 * h]
+            first = next(d for d in range(k + 1) if word[i + d] != word[j + d])
+            assert first == (k if j == sibling else 6 * h)
+            assert all(
+                readings[i + d] == readings[j + d] for d in range(first - 9 * h + 1)
+            )
+            # One side already has enough distinct windows for the
+            # collision argument at this mismatch, within the parent margin.
+            witnesses = range(first - 6 * h, first - 3 * h + 1)
+            assert len({readings[i + d] for d in witnesses}) >= h
+            assert all(readings[i + d] != readings[j + d] for d in witnesses)

@@ -145,3 +145,65 @@ The [checks](test_rank_charge_hash.py) test the local periods
 and extensions through binary period eight, enumerate every
 assignment of bits to windows through period six, and include
 an exit after more than eighty matching shifts.
+
+## A bound at every window size
+
+A period may be enormous relative to H. Even then with
+probability at least \(1-2^{2-H/4}\),
+\[
+             \min\{E(X),2^{H/8}\}\le 6000 H^2 E(Y)^3.          \tag{4}
+\]
+In particular a large input score forces a large binary
+score even when the chosen window is much shorter than
+\(\log_2 P\). Use the same distribution as in (1).
+
+Set \(N_X(0)=1\) and \(B_X(k)=N_X(k+1)-N_X(k)\). There
+is a k with \(B_X(k)\ge E(X)-1\), by summing to a length
+attaining the score. Put
+\[
+             m=\min\{B_X(k),\lfloor 2^{H/8}\rfloor\}.
+\]
+It suffices to show \(m\le5508H^2 E(Y)^3\). We may assume
+\(m>H\), so X has no global period at most H.
+
+First put \(a=\min(m,N_X(8H))\). Choose \(a\) distinct
+\(8H\)-words. Use one extension per word of length \(11H\) without a short
+period as in the exit argument above. For each pair there
+is a mismatch with at least H distinct windows on one side,
+as in (3). Thus except with probability \(a^2 2^{-H/2}\)
+the \(a\) readings with left margin \(6H\) are different.
+Then \(a\le17H E(Y)\).
+
+If \(a=m\) this suffices, including whenever \(k<8H\).
+Otherwise set \(d=k-6H\ge2H\). A branching k-word has at least
+two children obtained by appending one letter. After deleting
+the first \(6H\) letters, at most one child of a given parent
+has a period at most H, by uniqueness of the periodic extension
+of the first \(2H\) remaining letters. A parent with c children
+contributes \(c-1\) to \(B_X(k)\). We can therefore choose m
+distinct children without short periods after this deletion.
+
+Among those choose a group of \(b\ge m/a\) starting with the
+same \(6H\) letters, since \(N_X(6H)\le a\). Their remaining
+words are distinct. Choose one occurrence of each child and
+of any one sibling per child. Set offset zero just after the
+common prefix. The sibling still shares the entire parent
+including the prefix.
+
+With probability at least \(1-2b^2 2^{-H/2}\) all \(b\)
+child readings on \([-6H,d]\) are distinct and each differs
+from its chosen sibling reading. Indeed for any comparison
+we have a child without a short period on one side, so
+a single mismatch chosen before drawing h suffices as before.
+There are at most \(\binom b2+b\) comparisons.
+
+Each sibling pair agrees on every window contained within the
+parent. Thus its first differing bit falls among the last
+\(9H\) positions. Each child reading has a branching prefix
+whose length is one of at most \(9H\) values. For each length
+there are at most \(18 E(Y)^2\) branching prefixes by the
+[branch bound](rank-block-breaks.md#how-many-words-can-branch-at-a-given-length).
+Specify the **last** branching prefix and its next bit. The
+rest of the reading is forced. Thus \(b\le324H E(Y)^2\).
+Multiplying by the bound on a gives the claim, since the total
+failure probability is at most \(3m^2 2^{-H/2}\).
