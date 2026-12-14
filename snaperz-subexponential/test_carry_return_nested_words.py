@@ -129,6 +129,35 @@ class NestedTests(unittest.TestCase):
             self.assertEqual(first_nonzero(w, words), bad)
             self.assertEqual(first_nonzero(w, words, modulus=4), n)
 
+    def test_out_of_order_errors(self):
+        w = self.table()
+        data = [0]*256
+        # The interior length-64 dyadic block starting at 64 first visits
+        # 64 mod 3, then the lane containing the earlier failure at 65.
+        data[76], data[65] = 1, 6
+        x = w.interleave(w.build(data[i::3]) for i in range(3))
+        self.assertEqual(w.terminal_sum((x,), 0, len(data), x, None), 65)
+        self.assertEqual(w.terminal_sum((x,), 0, len(data), x, 6), 76)
+        self.assertEqual(first_nonzero(w, [x]), 65)
+        self.assertEqual(first_nonzero(w, [x], binary=True), 76)
+
+    def test_lane_intervals(self):
+        rng = Random(5019)
+        for _ in range(10):
+            w = self.table()
+            n = rng.randrange(120, 420)
+            data = [rng.randrange(-3, 5) for _ in range(n)]
+            inverse = [-x for x in data]
+            for _ in range(8):
+                inverse[rng.randrange(n)] += rng.choice((2, 3, 4))
+            x = w.interleave(build(w, rng, data[i::3], 3) for i in range(3))
+            y = w.interleave(build(w, rng, inverse[i::5], 2) for i in range(5))
+            for modulus in (None, 2, 4, 6):
+                a, b = sorted(rng.randrange(n+1) for _ in range(2))
+                bad = next((i for i in range(a, b)
+                            if (data[i]+inverse[i]) % (modulus or 99)), b)
+                self.assertEqual(w.terminal_sum((x, y), a, b-a, x, modulus), bad-a)
+
     def test_interleaved_pulses(self):
         w = self.table()
         q = 1 << 8

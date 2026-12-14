@@ -122,6 +122,8 @@ def first_nonzero(words, streams, *, binary=False, modulus=None):
     length = words.size[streams[0]]
     if any(words.size[word] != length for word in streams):
         raise ValueError("stream lengths differ")
+    if hasattr(words, 'lane_sum'):
+        return words.lane_sum(streams, modulus)
     r = len(streams)
     bases = {}
     pending = [(0, 1 << length.bit_length())]

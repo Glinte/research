@@ -3,7 +3,7 @@
 from math import gcd, lcm
 from typing import NamedTuple
 
-from carry_return_linear import first_nonzero
+from carry_return_linear import _field_update, _modular_update, _template
 from carry_return_strides import Stripe, count
 from local_history_words import Progression, Words, combine
 
@@ -19,6 +19,55 @@ def small_prime_stride(limit, cutoff):
             power *= d
         stride = lcm(stride, power)
     return stride
+
+
+def _lane_nonzero(words, streams, start, length, modulus):
+    """First bad offset in an interval, using one scan across all strides."""
+    r = len(streams)
+    margin = 1 if modulus is None else modulus.bit_length()-1
+    bases, lanes = {}, {}
+    end = best = start+length
+    pending = [(start, 1, length)]
+    while pending:
+        first, step, size = pending.pop()
+        if first >= best:
+            continue
+        if size == 1:
+            total = sum(words.at(x, first) for x in streams)
+            if (total % modulus if modulus else total):
+                best = first
+            continue
+
+        # A previous node in the same lane cannot have diverged at a
+        # stride split. Bisections visit its earlier positions first.
+        u, a = divmod(first, step)
+        k = 1 << (size-1).bit_length()
+        if u-k >= count(start, a, step) and u+2*k <= count(end, a, step):
+            if (a, step) not in lanes:
+                lanes[a, step] = tuple(words.sample(x, a, step) for x in streams)
+            width = (k-1)//(r*margin)+1
+            templates, offsets = zip(*(_template(words, x, u, k, width)
+                                       for x in lanes[a, step]))
+            if None in templates:
+                m = words.value[offsets[templates.index(None)]].stride
+                for i in reversed(range(min(size, m))):
+                    pending.append((first+i*step, step*m, count(size, i, m)))
+                continue
+
+            # Nodes of scale k occupy more than k/2 positions. Distinct
+            # starts in the same phase differ by at least 2k positions.
+            key = a, step, k, (2*u//k) % 6, templates
+            if modulus and modulus != 2:
+                parts = bases.setdefault(key, [(modulus, (None,)*r)])
+                if not _modular_update(parts, offsets, modulus):
+                    continue
+            elif not _field_update(bases, key, offsets, modulus == 2):
+                continue
+
+        half = size//2
+        pending.append((first+half*step, step, size-half))
+        pending.append((first, step, half))
+    return best-start
 
 
 class NestedWords(Words):
@@ -165,21 +214,16 @@ class NestedWords(Words):
                 groups.append(Progression(a+m*part.first, a+m*part.last, m*part.step))
         return combine(groups)
 
+    def lane_sum(self, streams, modulus):
+        """One shared table per complete query, across all lane splits."""
+        return self.terminal_sum(streams, 0, self.size[streams[0]], None, modulus)
+
     def terminal_sum(self, streams, start, length, terminal, modulus):
-        """Check a dyadic interval inside an interleaved terminal of one stream."""
-        m = self.value[terminal].stride
-        good = length
-        for i in range(min(length, m)):
-            size = count(length, i, m)
-            parts = tuple(self.extract(x, start+i, m, size) for x in streams)
-            key = parts, modulus
-            if key not in self.sums:
-                self.sums[key] = first_nonzero(self, parts, modulus=modulus)
-            bad = self.sums[key]
-            good = min(good, i+m*bad)
-            if i+1 >= good:
-                break
-        return good
+        """Check an interval. An enclosing terminal need not be known."""
+        key = streams, start, length, modulus
+        if key not in self.sums:
+            self.sums[key] = _lane_nonzero(self, streams, start, length, modulus)
+        return self.sums[key]
 
 
 class View(NamedTuple):
@@ -278,4 +322,4 @@ class UniformWords(NestedWords):
     def terminal_sum(self, streams, start, length, terminal, modulus):
         t = self.table
         roots = tuple(t.root(x) for x in streams)
-        return t.terminal_sum(roots, start, length, t.root(terminal), modulus)
+        return t.terminal_sum(roots, start, length, None, modulus)
