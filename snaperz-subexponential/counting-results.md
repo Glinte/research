@@ -128,6 +128,9 @@ suffices if its score is subexponential for a fraction at
 least \(2^{-n}\) of the stated rules. A rule reads overlapping
 windows of boundary data. The [binary window bound](rank-charge-hash.md)
 controls the loss even for large alphabets.
+The [shorter-window test](rank-mask-hash.md#a-test-on-shorter-windows)
+gives an explicit target for a \(2^{O(\sqrt n\log n)}\) count
+using \(9\lceil\sqrt n\rceil\) visits per window.
 
 ### Other ways to bound the local histories
 
