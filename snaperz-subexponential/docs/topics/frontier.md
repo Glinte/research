@@ -90,6 +90,11 @@
 - Code · [`frontier_mass_jump.py`](../../frontier_mass_jump.py)
 - Tests · [`test_frontier_mass_jump.py`](../../test_frontier_mass_jump.py)
 
+## [Exponential head complexity inside the two even sectors](../../frontier-native.md)
+
+- Code · [`frontier_native.py`](../../frontier_native.py)
+- Tests · [`test_frontier_native.py`](../../test_frontier_native.py)
+
 ## [Padding defeats several finite tests for divider growth](../../frontier-padding.md)
 
 - Tests · [`test_frontier_padding.py`](../../test_frontier_padding.py)

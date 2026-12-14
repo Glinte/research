@@ -392,4 +392,6 @@ In this run \(b=2\) from the left and the right gives two
 discharges with \(\gamma_2=0\), violating (3).
 This example addresses local edge rules on general trajectories.
 It leaves open whether the pair words alone suffice for a
-packed counter.
+packed counter with work polynomial in just n and the individual
+pair ratios. The [product test](support-product.md) predicts
+only pairs with an additional scale in the work bound.

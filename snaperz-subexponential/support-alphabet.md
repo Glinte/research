@@ -17,6 +17,8 @@ per length.
 * At every width the pair \(P=(S,U)\) takes exactly p bits when
   \(p\ge43\). The [pair counter](support_pairs.py) also uses a
   separate binary word of at most p bits for each receiving site.
+  The [product test](support-product.md) can omit this list at
+  a cost depending on its comparison scale.
 
 The counting algorithms construct their own predictions from n.
 The codes below give sufficient conditions for small work. A bound

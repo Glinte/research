@@ -321,6 +321,22 @@
 
 ## [Descending to individual sites of isolated cycles](../../rank-transfer-descent.md)
 
+## [Predicting isolated sources with one clock for the whole row](../../rank-transfer-phase.md)
+
+## [Keep the entire prefix until a head is used directly](../../rank-transfer-prefix.md)
+
+- Tests · [`rank_transfer_prefix_tests.py`](../../rank_transfer_prefix_tests.py)
+
+## [Individual long profiles suffice under endpoint prediction](../../rank-transfer-seeds.md)
+
+- Tests · [`rank_transfer_seeds_tests.py`](../../rank_transfer_seeds_tests.py)
+
+## [Pool a descent target once, regardless of the path](../../rank-transfer-union.md)
+
+## [Descend only on observed intervals of the packed orbit](../../rank-transfer-windows.md)
+
+- Tests · [`rank_transfer_windows_tests.py`](../../rank_transfer_windows_tests.py)
+
 ## [Repetition from ordered site updates on either side of a moving wall](../../rank-wall.md)
 
 - Code · [`rank_wall.py`](../../rank_wall.py)

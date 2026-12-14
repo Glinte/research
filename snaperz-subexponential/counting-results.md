@@ -52,12 +52,22 @@ require a bound on the period itself.
 An [isolated cycle](rank-transfer-components.md) can explain
 many errors at once. At width 69 and radius 4096 a single
 12-state cycle covers all 10,505 short errors. Four long
-exceptions remain. The [recursive bound](rank-transfer-descent.md)
-follows only the target site inside each smaller cycle. This
-gives \(2^{O(\sqrt{n\log n})}\) times a polynomial in two
-remaining quantities, the pooled factor ratio of head histories
-and the number of exceptions to prediction from nearby sites.
-Both growth bounds remain open.
+exceptions remain. A different choice, adding the [time modulo
+four](rank-transfer-phase.md) to the predictions, removes
+all the errors and exemptions at this width and radius.
+
+The [recursive bound](rank-transfer-descent.md) follows only
+the target site. [Counting each target once](rank-transfer-union.md)
+makes the cost polynomial in n, the prediction radius, the pooled
+head factor ratio and the number of exceptions. The recursion
+can use just [finite intervals of the actual lap](rank-transfer-windows.md)
+and predictors can [retain the prefix](rank-transfer-prefix.md).
+With the original endpoint predictions, subexponential bounds
+on the head, radius, exceptions and [each individual isolated
+profile](rank-transfer-seeds.md) suffice. Their growth remains
+open. The even parity sectors alone cannot imply the head bound.
+[Other inputs in those sectors](frontier-native.md) have
+exponential head factor ratios with all occupancies at most 20.
 
 The [height clock counter](level-history.md) gives another way to
 bound construction. Each site keeps the support of itself and its
@@ -93,11 +103,24 @@ marks by a fixed rule per phase. Runs lasting at most three ticks
 always have a common backward rule. All 51 measured widths had
 K at most two. The growth of both D and K remains open.
 
+The [product test](support-product.md) gives another counter
+using **only the adjacent supports** in the two time directions.
+Its work is polynomial in n, D and a scale L. Link run records
+with matching neighborhoods of lengths and record phases. In
+each connected component one of the two marks must be constant.
+Different phases can use different marks. All 1,305 receiving
+sites at the [51 measured widths](support-product-census.md)
+pass with scale and phase modulus at most three. A general
+subexponential bound on L remains open.
+
+    from support_unmarked import Unmarked
+    print(Unmarked().packed(15))
+
 The [binary encodings](support-alphabet.md) preserve factor
 ratios up to constant factors. At even widths one bit per site
 and tick covers the full support observation. At all widths
 one bit per tick suffices for adjacent supports from length 43
-onwards, with a separate list of transfer marks. A
+onwards. The original pair counter adds a transfer list. A
 [five-state decoder](support-constant.md#five-states) recovers
 the marks on repetitions of one empty and four occupied ticks.
 With five occupied ticks a nonpacked example needs p/18 pieces

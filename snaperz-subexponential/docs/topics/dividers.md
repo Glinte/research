@@ -141,6 +141,16 @@
 - Code · [`local_history_words.py`](../../local_history_words.py), [`support_mirror.py`](../../support_mirror.py), [`support_pairs.py`](../../support_pairs.py)
 - Tests · [`test_support_mirror.py`](../../test_support_mirror.py)
 
+## [Counting with adjacent supports and a test for a product](../../support-product.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`support_product.py`](../../support_product.py), [`support_unmarked.py`](../../support_unmarked.py)
+- Tests · [`test_support_product.py`](../../test_support_product.py), [`test_support_unmarked.py`](../../test_support_unmarked.py)
+
+## [How often do both transfer marks vary on one component?](../../support-product-census.md)
+
+- Code · [`repeat_scale.h`](../../repeat_scale.h), [`support_product_census.cpp`](../../support_product_census.cpp), [`support_unmarked.py`](../../support_unmarked.py)
+- Tests · [`test_support_product_census.py`](../../test_support_product_census.py)
+
 ## [Reading two transfer marks on a repeated support pattern](../../support-repeat.md)
 
 - Code · [`repeat_scale.h`](../../repeat_scale.h), [`support_pairs.py`](../../support_pairs.py), [`support_repeat.cpp`](../../support_repeat.cpp)
