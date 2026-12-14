@@ -159,3 +159,52 @@ two preceding words of length \(4p\) give all four choices at
 every indicated center. At dyadic scale \(8p\) all these centers
 fit, giving \(A_{8p}(h)\ge(4p+1)^2\) and normalized center
 score at least \(p/16\).
+
+## Physical lags with identical initial strip data
+
+Take **any** \(4\le i,j\le8r\). Apply the
+[lag test](rank-mask-lags.md) to \(M_i(t),M_j(-t)\), even
+requiring agreement in all strip piles, currents and prefix
+masses throughout the first p ticks and also the p preceding
+ticks in **both** time directions. A single common history gives
+exponentially many lags, each with exponentially long agreement.
+In fact the same starts work simultaneously for all these cuts.
+
+Again take \(p/4\le c<p/2\) and \(u,v\) independently in
+\(\{0,p/8\}\). This time put
+\[
+        s=c+u-v,\qquad a=A_s-u,\qquad T=10(a-p).
+\]
+Then \(c-a=C_s+v\). Read the two masks from T. Their respective
+first variable letters occur at offsets
+\[
+            10p+5-i,\qquad 10(p-c)+j-8.
+\]
+Indeed, in frame x the only mask letters affected by \(X_x\)
+have local time (tick plus cut index) from \(10x+5\) through
+\(10x+8\). The first two equal \(X_x\) and the last two equal
+\(1-X_x\). Thus the first offset above reads \(X_a\).
+In decreasing time the first variable letter has local time
+\(10(c-a)+8\), so the second offset reads \(1-X_{c-a}\).
+No earlier frames in these readings
+have pulses. This gives all four pairs with common preceding
+words, at \(p/4\) different positive lags \(10c+13-i-j\).
+
+To see the common initial strip data, at \(\pm T+e,\ |e|\le p\),
+the [strip equations](rank-mask-open.md#two-readings-of-one-stream)
+use stream letters within \(p/10+16r\) of either \(a-p\)
+or \(-a+p\). Indeed the hole index differs from
+\(\pm 2(a-p)\) by at most \(2(p+8r)/10+3\), and its mate
+is obtained by negating and adding \(\theta+j\).
+The terms linear in a cancel in the prefix masses. The two
+frame centers have distances \(p+u\) and \(p-c+v\) from
+their respective pulses, both at least \(p/2\) and at most
+\(2p\). By the spacing bound all these letters are zero.
+This proves the claim including the common initial data.
+
+Run [the sparse checker](rank-mask-lag-shifts.py) with
+`python rank-mask-lag-shifts.py`. It takes the smaller \(t=3\)
+case, checks all digit groups, all pairs of upper digit strings
+and their difference and sum multiplicity bounds, and verifies
+the four physical choices for two lags including sample rows of
+the common initial history.
