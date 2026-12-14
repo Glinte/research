@@ -8,6 +8,7 @@ import unittest
 
 from carry_return_activation import piles, positions
 from defect_front import front
+from paired_layers import paired_count
 from rank_cover import step
 from rank_release_images import Lap, links
 from rank_shadow import Reply, Shadow, letter, project
@@ -164,6 +165,21 @@ class ShadowTests(unittest.TestCase):
         self.assertEqual(reply.tail, row)
         self.assertLess(len(counter.words.size), 300)
 
+    def test_return_gap(self):
+        periods = {n: paired_count(n)['period'] for n in range(4, 33, 2)}
+        early = []
+        for n in range(6, 33, 2):
+            for m in range(4, n, 2):
+                reply, *_ = naive(tuple(range(n)), m, periods[n], False)
+                self.assertEqual(reply.stop, 'fault')
+                length = reply.ticks+1
+                if periods[n] == n-3+length:
+                    early.append((m, n-m))
+                    self.assertEqual((periods[n]-(n-m)) % periods[m], 0)
+                else:
+                    self.assertGreaterEqual(periods[n], n+m-4+2*length)
+        self.assertEqual(len(early), 12)
+
     @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
     def test_cutoffs(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -177,6 +193,10 @@ class ShadowTests(unittest.TestCase):
                 expected, _, d, r = naive(tuple(range(m+k)), m, cap, False)
                 out = subprocess.check_output([exe, str(m), str(k), str(cap)], text=True)
                 self.assertEqual(list(map(int, out.split())), [expected.ticks+1, d, r])
+                if m%2 == k%2 == 0:
+                    out = subprocess.check_output(
+                        [exe, '--paired', str(m), str(k), str(cap)], text=True)
+                    self.assertEqual(int(out), expected.ticks+1)
 
 
 if __name__ == "__main__":

@@ -124,11 +124,48 @@ bool exceptional(int m, int k) {
         || (m >= 114 && m%32 == 18 && k == 6);
 }
 
+// Ordinary time from the all-one phase to the next packed state.
+int to_root(int n, int cap) {
+    Row x(n);
+    std::iota(x.begin(), x.end(), 0);
+    for (int t = 1; t <= cap; ++t) {
+        advance(x);
+        if (!x.back()) return t;
+    }
+    return cap+1;
+}
+
+void early_returns() {
+    int total = 0;
+    for (int n = 6; n < 224; n += 2) {
+        const int residual = to_root(n, horizon);
+        for (int m = 4; m < n; m += 2) {
+            const int k = n-m, l = int(paired(m, k, horizon));
+            if (l > horizon) continue;
+            const bool early = (k == 2 && (m == 4 || m == 10)) ||
+                (k <= 4 && (m == 8 || m == 16)) ||
+                (k <= 6 && (m == 6 || m == 18));
+            check(early == (residual == l-2));
+            if (early) {
+                ++total;
+                check((l+m-3) % (m-1+to_root(m, horizon)) == 0);
+            } else if (residual <= horizon) check(residual >= m-3+2*l);
+        }
+    }
+    check(total == 12);
+    // The classified long cases have not finished even a single smaller lap.
+    check(to_root(50, 366649) > 366649);
+    check(to_root(66, 366883) > 366883);
+    check(to_root(114, 101933) > 101933);
+    check(to_root(242, 300547) > 300547);
+}
+
 void certificate() {
     Row a(128, 1), b(160, 1), c(224, 1);
     for (int t = 1; t <= horizon; ++t) {
         check(erase_one(a) == erase_one(b));
         erase_one(c);
+        check(c.size() >= 192 && c.front() < int(c.size()));
     }
     check(a.size() == 96 && b.size() == 128 && c.size() == 192);
 
@@ -161,6 +198,7 @@ void certificate() {
     check(measure(242, 6, 300547).first == 300547);
     const auto sample = measure(50, 19, 366649);
     check(sample.first == 366649 && sample.changed == 11989 && sample.longest == 1);
+    early_returns();
     std::cout << "verified " << count << " short comparisons and all long cases outside"
               << " k=6, m=146+32j\n";
 }

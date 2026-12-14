@@ -28,13 +28,15 @@ for \(L>5117\). The cap is sharp on the remaining pairs since
 | 50 | 12 or any \(k\ge14\) | 366649 |
 | 66 | 12 | 366883 |
 | 114 | 6 | 101933 |
-| \(146+32j,\ j\ge0\) | 6 | greater than 5117 |
+| 242 | 6 | 300547 |
+| \(146+32j,\ j\ge0,\ j\ne3\) | 6 | greater than 5117 |
 
 In particular for **every** added mass except six, 366883 is
 a uniform upper bound. The last row is unresolved in general.
-For example \(L(146,6)>5000000\). These times measure a common
-history, not a return. Both systems are evolved cyclically
-without stopping at a packed state.
+For example \(L(146,6)>3\,000\,000\,000\). Both systems
+are evolved cyclically without stopping at a packed state.
+The [return test](#a-gap-in-the-possible-return-times) below
+relates these comparisons to actual periods.
 
 There is also a finite rule for all the short cases. Put
 \(f(m,k)=\min(L(m,k),5118)\). Then
@@ -82,8 +84,9 @@ the input to a [rank sweep](rank-history.md#result).
 For the longer comparisons at m equal to 50, the eroder at
 width 64 retains 56 particles through step 366649, so k
 equal to 14 covers every larger k. All other exact entries
-come from individual comparisons. This leaves just the last
-row for a possible unbounded family.
+come from individual comparisons, including a separate check
+at 242. This leaves just the last row for a possible unbounded
+family.
 
 The [certificate](rank_shadow.cpp) verifies the erasures, the
 full finite comparison, all exact long cases and the rank 50
@@ -182,6 +185,117 @@ right steps** when the first is suppressed at m. Until that
 event, differences at rank m can occur only on isolated ticks.
 The proof of this rule uses the even sector. The width 69
 example in the classification is checked separately.
+
+## A gap in the possible return times
+
+Take **even** m and k with \(m\ge4,\ k\ge2,\ n=m+k\).
+Write \(p_a\) for the packed period at width a and \(L=L(m,k)\).
+Then L is finite, and exactly one of the following holds.
+
+* **Early return.** \(p_n=n-3+L\) and \(p_m\mid(p_n-k)\).
+* **Later return.** \(p_n\ge n+m-4+2L\).
+
+For example at \(m=18,\ k=6\) the first case gives
+\(942=2\cdot468+6\). At \(m=146,\ k=6\) the certified
+comparison gives \(p_{152}\ge3\,000\,000\,150\). Unless
+\(p_{146}\) divides \(p_{152}-6\), the lower bound is
+\(6\,000\,000\,296\).
+
+**Proof.** Put \(a=m/2,\ r=n/2,\ d=r-a\).
+Use the [paired tape](paired-layers.md) of width n with
+r marks. Write q for the row number, so row 1 is the
+first update from packed and row 0 fixes the packed tape.
+The active left endpoints have parity \(r+q\). Mark j,
+numbered from zero, is at
+\[
+               j+P_{2j+1}(q+r-j)
+\]
+after row q, where P denotes ordinary particle positions
+starting from packed at time zero. We use both this retiming
+and the fact that the phased tape has period \(p_n\).
+
+Call a row marked if marks \(a-1\) and a occupy **the same
+active bond** and the preceding bond is occupied. Removing
+all marks from a onward before this row changes the update
+of the first a marks exactly in this case. Indeed a control
+uses only sites to the left, and only the last retained mark
+could swap into a deleted one. The marked-row predicate is
+unchanged by the row itself since each bond keeps its mass.
+Since each row is an involution and row zero fixes the packed
+tape, the dates of marked rows are invariant under
+\(q\mapsto p_n-q\).
+
+Row \(h=d-1\) is marked. For \(h=0\) use the packed tape
+directly. Otherwise the first \(a+1\) marks just before that
+row are still at sites 0 through a. Indeed on the ordinary
+ramp \(P_i(t)=\max(0,t+i-n)\) for \(0\le t\le n-1\).
+Substituting \(q=d-2,\ j\le a\) in the retiming gives the
+claim. The active bond starts at \(a-1\), and \(a\ge2\)
+supplies its control.
+
+After row d the first a marks still occupy the packed
+positions, again by the ramp. Row d itself cannot be marked
+since the bond starting at \(a-1\) has the wrong parity and
+the first a marks were packed after h. Align row \(d+u\)
+of the large tape with row u of the smaller tape. Both
+use the same active parity. The two ordinary times sampled
+for mark \(a-1\) are \(u+k+1\) and \(u+1\). These give
+identical positions until \(u=m-2\) inclusive by the ramp,
+ending at the two all-one phases. Thereafter the first
+disagreement is exactly L steps later. Only mark \(a-1\)
+can disagree first, and this occurs on the first marked row
+after h. Thus its date is
+\[
+                   q_* = d+m-2+L.
+\]
+
+In fact such a row always exists. The reflection of h occurs
+at \(p_n-h>d+m-2\) since the last particle needs \(n-1\)
+steps out and at least as many back. Hence \(q_*\le p_n-h\).
+If strict, its reflection is also after h, so
+\(p_n-q_*\ge q_*\). This proves the later bound.
+
+In the equality case \(p_n=q_*+h=n-3+L\). The first
+disagreement is two ordinary steps **after** the full return.
+At the return, the smaller system agrees with the rounded
+projection by (1). That projection is packed since the full
+row is packed. The smaller system's time from its own packed
+start is \(p_n-k\), proving divisibility.
+
+### The finite early cases
+
+Outside the unresolved last row of the classification the
+following table is exhaustive for early returns.
+
+| m | k |
+|---:|:---|
+| 4 or 10 | 2 |
+| 8 or 16 | 2 or 4 |
+| 6 or 18 | 2, 4 or 6 |
+
+For \(L\le5117\) an early return would be a packed row
+at step \(L-2\) after the all-one phase. At every such
+positive step the width-224 eroder retains at least 192
+particles and has some away from the head, by direct check.
+The same is therefore true on the ordinary trajectory at
+every width at least 224 by prefix coupling. At smaller n
+the certificate checks the first return directly up to this
+horizon. For every classified longer case it verifies that
+the smaller system has yet to return even once by its
+step \(m-3+L\) from packed. This contradicts the divisibility
+required of an early return.
+
+The paired mode of the [checker](rank_shadow.cpp) applies
+the two tapes' swaps in blocks of 64 sites. It starts the
+comparison after rows \(m-2\) and \(d+m-2\) respectively,
+testing for a right swap that the larger tape would suppress.
+It prints L capped at one more than the supplied horizon.
+The default certificate compares the two implementations
+on every even pair in the finite classification and on the
+long test at 242. The three-billion-step lower bound uses
+the separate command below. This still pays for each layer.
+
+    /tmp/snaperz-shadow --paired 146 6 3000000000
 
 ## Compressed construction and cost
 
