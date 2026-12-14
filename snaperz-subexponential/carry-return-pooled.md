@@ -10,8 +10,10 @@ strides. Omit unary operations and interleavings of single letters.
 computes the packed period, epsilon and the physical pulse count in
 exp(o(n)) deterministic bit work from n alone. In particular there
 is **no additional depth assumption** and no advice about the
-grammars or their sizes. The two growth bounds remain unproved for
-the packed histories.
+grammars or their sizes. The [exceptional substring criterion](carry-return-exceptional.md)
+gives an equivalent condition in terms of factor counts, including
+a sufficient fractional assignment. The growth bounds remain
+unproved for the packed histories.
 
 More precisely, put K=2n+2 and let J=O(log(2+ngq)) with a suitable
 absolute constant. A bit work bound is
