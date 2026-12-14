@@ -106,6 +106,82 @@ closing predictor never needs to be constructed or analyzed for
 this method. The proof uses the unaugmented observations W and
 the original packed sources.
 
+## Prefix keys and a phase
+
+The same reduction works with the larger [prefix
+keys](rank-transfer-prefix.md) when **no child is selected**.
+One can include the phase modulo q, charging q as in the
+[clock bound](rank-transfer-phase.md). This version lets a
+predictor use every available site of the earlier prefix. It
+still requires the individual head and profile ratios and a
+bound on the opening and short exceptions.
+
+Write \(M_j(t)=\sum_{k<j}X_k(t)\). At time t take the last
+site \(b<i\) whose source covers \([t-R,t+R]\), or \(b=0\)
+if none, and put
+\[
+        V^R(t)=(M_b(t), (W_j(t))_{b\le j<i}).
+\]
+Here \(W_j=(X_j,[X_{j+1}>0])\). For lengths at most R
+predict from \(V^R[a-R,c+R)\) and the length. For longer
+lengths predict from \(V^R[a-R,a+R+1)\) alone, using agreement
+through the shorter profile. Both keys may include the opening
+phase \(a\bmod q\). Then at radius
+\[
+                         S=2R+2n
+\]
+the two-ended prefix theorem applies, with at most twice as many
+exceptions. In particular its individual profile version applies
+without a separate bound on the ambiguity of opening keys.
+
+To see this consider a source longer than S. The closing key of
+radius S gives \(V^S\) centered at \(c-1\), hence M and the
+ordinary W letters needed in the previous construction. We
+recover the partner's entire radius R opening key. For
+\(u=a^*+d,\ |d|\le R\) set \(t=c-1-d\). Inspect
+\[
+                     T=[t-R-n,t+R+n]
+\]
+using inclusive endpoints. Let b be the maximum restart site
+of all the supplied letters on T, observable by their lengths.
+If b is positive, it has a source containing a radius S window
+at some \(w\in T\). Under source reflection its center tick w
+maps to \(p+M_b(w)-n-w\), at distance at most
+\[
+                    |w-t|+|M_b(w)-M|\le R+2n
+\]
+from u. Thus its partner covers \([u-R,u+R]\). The restart at
+u for radius R is at least b, including when b is zero.
+
+At every time in T we know all occupancies on \([b,i)\) and
+the preceding mass. For every integer \(|v|\le R\), rank j
+at \(u+v\) is read at \(t-v+j-M\) in T. This determines
+whether it precedes b, occupies a given site in \([b,i)\),
+or lies beyond this prefix. We recover the prefix from b on
+the full radius R window around u, including its initial mass.
+Testing the 01 condition for each site strictly between b and i
+now determines the actual restart, even if it is later than b.
+For the remaining support at i use the partner's W letters on
+the outside and one inside. This gives \(V^R(u)\).
+
+The closing phase \((c-1)\bmod q\) also fixes \(a^*\bmod q\),
+since \(p,n\) are common to the packed lap and M is visible.
+If phases are attached to every letter, all their seams are
+recognizable from the recovered letters. A packed root has
+restart zero and head n, which no other row can have.
+
+The direct reduction from \(V^S\) to \(V^R\) on the same side
+is simpler. To recover the letter at t use the largest restart
+on \([t-R,t+R]\). Its source, if any, covers that whole window
+since \(S\ge2R\), so the same test for later restarts works.
+Consequently opening and short keys work by restriction, with
+lengths between R and S treated by opening prediction as before.
+
+The [implementation](rank_source_reflection.py) reconstructs
+the unclocked prefix letters by the rank samples. The tests
+compare full partner opening windows on the packed orbits of
+widths 17 through 26 at radii 1 and 4 for all eligible sources.
+
 ## An obstruction to isolated native scanners
 
 Continue the suffix at either opening **as a closed word**,

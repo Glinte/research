@@ -6,7 +6,7 @@ import unittest
 from crossing_duality import retiming_word
 from frontier_native import EXCHANGE, SWAP, XOR
 from local_history import inverse
-from rank_source_reflection import partner_opening
+from rank_source_reflection import partner_opening, partner_prefix
 from snaperz import sweep
 
 
@@ -32,6 +32,24 @@ def context(rows, i, start, stop):
     for t in range(start, stop):
         x = rows[t % len(rows)]
         yield x[i - 1], int(x[i] > 0)
+
+
+def augmented(rows, i, center, radius):
+    p = len(rows)
+    window = range(center - radius, center + radius + 1)
+    result = []
+    for t in window:
+        x = rows[t % p]
+        first = 0
+        for j in range(1, i):
+            if not x[j - 1] and x[j] and all(
+                not rows[u % p][j - 1] and rows[u % p][j]
+                for u in range(t - radius, t + radius + 1)
+            ):
+                first = j
+        word = tuple((x[j], int(x[j + 1] > 0)) for j in range(first, i))
+        result.append((sum(x[:first]), word))
+    return tuple(result)
 
 
 class SourceReflectionTests(unittest.TestCase):
@@ -60,6 +78,23 @@ class SourceReflectionTests(unittest.TestCase):
                         self.assertEqual(partner_opening(closing, radius),
                                          tuple(context(rows, i, b - radius, b)))
                 self.assertLessEqual(fixed, 1)
+
+    def test_augmented_prefix(self):
+        examples = 0
+        for n in range(17, 27):
+            rows = lap(n)
+            for i in range(1, n):
+                for a, c in sources(rows, i):
+                    for radius in (1, 4):
+                        size = 2 * radius + 2 * n
+                        if c - a <= size:
+                            continue
+                        b = len(rows) + sum(rows[a][:i]) - n + 1 - c
+                        closing = augmented(rows, i, c - 1, size)
+                        self.assertEqual(partner_prefix(closing, n, radius),
+                                         augmented(rows, i, b, radius))
+                        examples += 1
+        self.assertGreater(examples, 50)
 
     def test_delay_orientation(self):
         pairs = set()

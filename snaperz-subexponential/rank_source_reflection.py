@@ -26,3 +26,52 @@ def partner_opening(closing, radius):
     if len(supports) != radius:
         raise ValueError("closing context too short")
     return tuple(zip(reversed(piles), reversed(supports), strict=True))
+
+
+def partner_prefix(closing, n, radius):
+    """Reconstruct the partner's augmented opening window without a clock.
+
+    Use the no-child prefix letters (mass before restart, tuple of W).
+    The input window is centered at the last source tick and uses radius
+    S = 2R + 2n. The source must have length above S.
+    """
+    size = 2 * radius + 2 * n
+    if len(closing) != 2 * size + 1:
+        raise ValueError("wrong augmented window length")
+    base, letters = closing[size]
+    mass = base + sum(x for x, _ in letters)
+    outside = partner_opening((word[-1] for _, word in closing[size + 1:]), radius)
+
+    def prefix_at(offset, width):
+        # Sample only the last 'width' sites of the prefix and its earlier mass.
+        before = 0
+        piles = [0] * width
+        for j in range(1, n + 1):
+            total, word = closing[size - offset + j - mass]
+            for x, _ in word[:-width]:
+                total += x
+            if j <= total:
+                before += 1
+                continue
+            for k, (x, _) in enumerate(word[-width:]):
+                total += x
+                if j <= total:
+                    piles[k] += 1
+                    break
+        return before, tuple(piles)
+
+    result = []
+    for d in range(-radius, radius + 1):
+        t = size - d
+        nearby = closing[t - radius - n:t + radius + n + 1]
+        width = min(len(word) for _, word in nearby)
+        heads = [prefix_at(u, width) for u in range(d - radius, d + radius + 1)]
+        drop = 0
+        for k in range(1, width):
+            if all(not x[k - 1] and x[k] for _, x in heads):
+                drop = k
+        before, x = heads[radius]
+        right = outside[d][1] if d < 0 else 1
+        bits = tuple(int(v > 0) for v in x[drop + 1:]) + (right,)
+        result.append((before + sum(x[:drop]), tuple(zip(x[drop:], bits, strict=True))))
+    return tuple(result)
