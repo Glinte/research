@@ -13,6 +13,7 @@ from rank_flux_multi import (
     _schedule,
     conditional,
     contexts,
+    phases,
     schedule_contexts,
 )
 from rank_visible import FluxVerify
@@ -102,6 +103,9 @@ class MultiTests(unittest.TestCase):
         right = stream(q, [(0, 0)] * 4, [(0, 0), (0, 0), (1, 5), (0, 0)])
         last = stream(q, [0] * 4, [0, 0, 4, 0])
         self.assertIsNone(conditional(w, keys, a, right, last, 200))
+        phased = phases(w, keys, 4)
+        self.assertTrue(conditional(w, phased, a, right, last, 200))
+        self.assertEqual(w.at(phased, 4 * n - 2), (2, "A"))
         refined = contexts(w, keys, 1)
         self.assertTrue(conditional(w, refined, a, right, last, 200))
         bad = w.join(w.slice(last, 0, 4 * n - 2), w.build([3, 0]))

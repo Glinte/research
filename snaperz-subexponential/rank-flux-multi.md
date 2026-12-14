@@ -41,23 +41,26 @@ wrapping around the return.
 At a visible episode the **key** consists of this episode's
 entry on each schedule and up to r entries on either side
 on that schedule. Take an empty second key when Q is zero.
+Also include the index in the visible list modulo s,
+where s is a power of two including one.
 An episode is ambiguous if among the occurrences of its key
 at this site there are both distinct a values and distinct
 I values. The witnesses may be different pairs of episodes.
 
 Add just one bit to the first-hit label. Set it to I on
 ambiguous episodes with \(u=T=1\), and zero otherwise.
-Write \(B_r\) for the largest number of distinct nonwrapping
+Write \(B_{r,s}\) for the largest number of distinct nonwrapping
 length-k factors divided by k over these individual labelled
 words and positive k, with minimum one.
 
 **Theorem.** From n alone MultiVisible counts the packed
 period, midpoint bit and physical pulses in deterministic
-\(\operatorname{poly}(n,r,B_r)\) bit work for every
-nonnegative integer radius r. The algorithm needs no
-advance knowledge of r, the schedules, or the ambiguous keys.
+\(\operatorname{poly}(n,r,s,B_{r,s})\) bit work for every
+nonnegative integer radius r and such s. The algorithm
+needs no advance knowledge of either parameter, the
+schedules, or the ambiguous keys.
 
-In particular it would suffice to bound the unaugmented
+In particular with s one it would suffice to bound the unaugmented
 \((u,Q,W)\) score and the first radius with **no** ambiguous
 \(u=T=1\) episode by \(\exp(o(n))\). The latter radius is
 at most the length of the visible list, which need not be
@@ -65,18 +68,18 @@ small. Neither required growth bound is established here.
 
 ## A check on separately compressed words
 
-On the list of completed visible episodes let s count
+On the list of completed visible episodes let l count
 discharges, \(\gamma_i\) count the right hits immediately
-before discharge i, and \(q_s\) be the proposed final amount.
+before discharge i, and \(q_l\) be the proposed final amount.
 The [last-discharge test](rank-visible.md#two-fallbacks-for-the-last-discharge)
 is exactly
 \[
-             a I = d + q_s I,\qquad
-             d=\sum_{i<s}(1+\gamma_i).
+             a I = d + q_l I,\qquad
+             d=\sum_{i<l}(1+\gamma_i).
 \]
 For a sole discharge both sides vanish. The right reading
 supplies \((I,d)\), and a separate transfer tape gives
-\(q_s I\). The left reading gives a. The following check
+\(q_l I\). The left reading gives a. The following check
 works for arbitrary keys K used identically by both readings.
 
 Build \((K,a)\) and \((K,I,d)\) separately by the
@@ -95,7 +98,7 @@ the right grammar replace I by zero outside those cases.
 Pair that word with the left grammar, again within budget.
 We can now check
 \[
-                              Y+q_sI=X
+                              Y+q_lI=X
 \]
 by [compressed addition](additive-history.md). This is
 equivalent to the required equation on **every** proposal,
@@ -146,6 +149,8 @@ the filtered schedule. A grammar of g rules gives at most
 are boundary prefixes or suffixes. This proves polynomial
 work in the grammar size and r, with radius zero handled
 directly. The two augmented schedules are then paired.
+Tracking the visible index modulo s takes at most s
+versions of each grammar rule.
 All pairings use the same round budget, so a false proposal
 also takes polynomial work.
 
@@ -158,8 +163,8 @@ payload jointly with both neighborhoods.
 
 ## Why the true pairings are small
 
-Call a grammar small if its size is polynomial in n, r
-and \(B_r\). By [the reconstruction theorem](rank-flux-tokens.md)
+Call a grammar small if its size is polynomial in n, r,
+s and \(B_{r,s}\). By [the reconstruction theorem](rank-flux-tokens.md)
 the four prediction tapes and the gap check on all visible
 episodes are small. The common keys are available on each
 of two small readings.
@@ -214,7 +219,8 @@ r is zero.
 By the [phrase bound](local-history.md#4-bounding-the-number-of-phrases),
 every required true pairing therefore completes within a
 polynomial round budget. At scale L the verifier tries
-radius zero and powers of two up to L. The original
+radius zero and powers of two up to L, each with every
+power of two modulus up to L. The original
 [discovery and refinement](rank-visible.md#cost-and-checks)
 doubles L after conservative rejections of true predictions.
 It reaches a sufficient scale in polynomial work and
@@ -223,7 +229,8 @@ retains the original exactness guarantee.
 ## Measurements
 
 The [scalar checker](rank-flux-multi.py) tries radii
-\(0,1,2,4,8,\ldots\). Each column headed by a radius counts
+\(0,1,2,4,8,\ldots\) with modulus one by default. Each
+column headed by a radius counts
 ambiguous episodes with \(u=T=1\), across all receiving sites.
 The last column is the first tested radius with no such
 episodes. The first column of counts includes all episodes
@@ -259,3 +266,69 @@ Changing one final amount then makes it fail.
     python3 rank-flux-multi.py
     python3 rank-flux-multi.py 41 42 45 50
     uv run --frozen pytest -q test_rank_flux_multi.py
+
+## A strict separation on eleven open sites
+
+The modulus can matter even at radius zero. On the
+[reflected strips](rank-sole-strip.md#five-pieces) use just
+the three self-reflected 90-tick pieces \(P_0,P_1,R\).
+Each has four visible episodes at the center. For the
+first episode the entries are
+
+| Piece | a | b | u | T | I |
+|---|---:|---:|---:|---:|---:|
+| \(P_0\) | 0 | 9 | 1 | 1 | 0 |
+| \(P_1\) | 5 | 4 | 1 | 1 | 0 |
+| R | 5 | 4 | 1 | 1 | 1 |
+
+All other center episodes are fixed and every episode
+there has \(Q=W=1\). Set \(D_0=P_1,\ D_1=R\). For
+\(p=2^k+1,\ q=p+2,\ k\ge1\), concatenate \(N=pq\)
+two-piece groups. Group i, starting at index zero, is
+\[
+           P_{x_i}\ D_{y_i},\qquad
+           x_i=[p\mid i],\quad y_i=[q\mid 2i+1].
+\]
+Negating the individual piece index modulo \(2N\) preserves
+the type. Thus the local update, parity, surplus and
+reflection checks of the original strips still hold.
+
+The old \((u,I)\) label at the first hit and the plain A
+mask together distinguish all four groups. From any q
+successive groups we can recover both starting residues
+and hence the group index. Therefore the central score
+for those labels is at least
+\[
+                            (N-q+1)/(180q).
+\]
+
+In contrast, \(B_{0,8}\) is bounded by an absolute
+constant. At the center the visible index modulo eight
+separates the first episodes of P and D. The P slots
+have fixed I, the D slots have fixed a. There is no
+ambiguous position. The central labelled collision word
+depends only on x. At sites strictly to the left the
+whole column depends only on x, and at sites strictly
+to the right it depends only on y. The incoming labels
+there are obtained from periodic sequences with one
+exceptional group per period by a bounded local scan
+and the visible index modulo eight. Every piece has a
+visible episode at every site. A starting cut affects
+only boundedly many keys apart from the index. The
+index repeats after at most eight periods. Within a
+background stretch it is periodic with a bounded period,
+and at most eight bounded exceptional regions occur per
+enlarged period. Hence only \(O(t)\) distinct length-t
+factors occur, by their offsets from those regions or
+their bounded background phases.
+
+The strips are open and cannot extend one more site
+to the left. This separates local scores without proving
+any separation for packed laps. The checker verifies the
+joins and readings and counts the aligned factors through
+\(k=7\). On actual packed laps, modulus eight at width 45
+reduces the number of ambiguous positions at radius eight
+from 581 to 73.
+
+    python3 rank-flux-multi.py --strips
+    python3 rank-flux-multi.py --modulus 8 45

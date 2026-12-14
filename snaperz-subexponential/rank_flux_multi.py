@@ -83,6 +83,21 @@ def schedule_contexts(w, visible, long, radius, budget):
     return _pair(w, contexts(w, visible, radius), contexts(w, long, radius), budget)
 
 
+def phases(w, keys, modulus):
+    """Include the visible index modulo a public modulus."""
+    if modulus == 1 or not keys:
+        return keys
+
+    @cache
+    def visit(node, phase):
+        if not w.children[node]:
+            return w.letter((phase, w.value[node]))
+        a, b = w.children[node]
+        return w.join(visit(a, phase), visit(b, (phase + w.size[a]) % modulus))
+
+    return visit(keys, 0)
+
+
 def _fixed(w, node, value):
     """Return one value per context, with None for a varying value."""
     result = {}
@@ -179,11 +194,19 @@ class MultiVerify(FluxVerify):
         while radius <= self.scale:
             keys = schedule_contexts(w, visible, long, radius, self.scale)
             if keys is not None:
-                result = conditional(w, keys, absent, amounts, final, self.scale)
-                if result is not None:
-                    return result
+                modulus = 1
+                while modulus <= self.scale:
+                    result = conditional(
+                        w, phases(w, keys, modulus), absent, amounts, final, self.scale
+                    )
+                    if result is not None:
+                        return result
+                    modulus *= 2
             radius = max(1, 2 * radius)
-        return None
+        return self.final_fallback(visible, long, absent, amounts, final)
+
+    def final_fallback(self, visible, long, absent, amounts, final) -> bool | None:
+        """Return None unless a subclass can decide the remaining check."""
 
     def last_check(self, left, right, q, d):
         ok = super().last_check(left, right, q, d)
