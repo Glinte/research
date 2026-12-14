@@ -4,7 +4,6 @@ from collections import deque
 
 from rank_section_root import PERIOD, WIDTH, advance, connector, continuation
 
-
 STEADY = (18,) + (0,) * 16 + (451,) + (467,) * 45
 
 
