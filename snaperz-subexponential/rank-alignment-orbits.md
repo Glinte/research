@@ -18,12 +18,13 @@ all edges. In particular
   [two even sectors](defect-front.md) with occupancy at most seven
   throughout and \(L=\Omega(n^{23/5})\).
 
-The prefix has a permanently empty last cell. These inputs are
-outside the [erodible class](periodic-contact-transfer.md) and
-the packed orbit. The example rules out bounding L by a constant
-from the even-sector rank rules alone. A large L is a limitation
-of the sufficient bound on the counter's work. It gives no lower
-bound on that work.
+The prefix has a permanently empty last cell. These products are
+outside the [erodible class](periodic-contact-transfer.md).
+A separate **erodible native example has least scale five** at
+width 30. Both constructions lie outside the packed orbit. The
+product rules out bounding L by a constant from the even-sector
+rank rules alone. A large L is a limitation of the sufficient
+bound on the counter's work. It gives no lower bound on that work.
 
 ## A finite closing calculation
 
@@ -116,7 +117,32 @@ distinct cycles by projection, so this also supplies at least
 \(3^{n/12-O(\log n)}\) native cycles with the claimed scale
 at their specified starting phases.
 
-Run the certificate and the comparison with literal component
+## Keeping erodibility
+
+The same search on a finite interval, with the two sides allowed
+to continue in the ordinary sweep after the prescribed Y ends,
+gives the following aligned word. Append twelve zeros.
+
+    3 1 0 0 1 5 3 1 0 4 1 3 3 1 0 2 0 2
+
+Its primitive period is 6,064. The [check](test_rank_alignment_orbits.py)
+finds that every rank j reaches \(j-1\), proving erodibility by
+the [prefix contact theorem](periodic-contact-transfer.md). The
+occupancy never exceeds sixteen, excluding the packed phase.
+At rank 23 the positions at times 2 through 57 agree with the
+word \(12,12,12,12,11,11\) repeated from time zero. We have
+A at time 27 and B at time 33. Their inclusive radius-24
+transition neighborhoods coincide, ruling out scale four.
+
+For the upper bound, check every rank at scale five. Keep all
+edges with shifts one through five. Also join every pair of
+identical full radius-30 transition neighborhoods. This includes
+every edge of larger shift, which requires at least that radius.
+Even these enlarged components separate A and B on the entire
+lap. Whether erodible native examples allow unbounded L remains
+open here.
+
+Run the certificates and the comparison with literal component
 construction on three products from the project directory.
 
     python3 -m unittest test_rank_alignment_orbits
