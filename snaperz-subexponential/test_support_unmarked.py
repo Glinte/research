@@ -4,6 +4,7 @@ import unittest
 
 from local_history_words import Words
 from snaperz import reference_count
+from idle_history import Idle
 from support_pairs import RunTail
 from support_unmarked import Unmarked, UnmarkedVerify
 from test_support_repeat import lap, records
@@ -73,7 +74,7 @@ class UnmarkedTests(unittest.TestCase):
 
     def test_counter(self):
         counter = Unmarked()
-        for n in (1, 2, 5, 9, 15):
+        for n in range(1, 16):
             self.assertEqual(counter.packed(n), reference_count(n))
             self.assertEqual(len(counter.histories), 2*n)
         self.assertGreater(counter.work.longest, 1)
@@ -85,10 +86,29 @@ class UnmarkedTests(unittest.TestCase):
                     return None
                 return super().prefix(data, ticks, unique=unique)
 
-        counter = Unmarked()
-        counter.verifier = SmallTrial
+        class NoShortcut(Unmarked):
+            verifier = SmallTrial
+            probe = Idle.probe
+
+        counter = NoShortcut()
         self.assertEqual(counter.packed(15), reference_count(15))
         self.assertEqual(counter.verify.scale, 4)
+
+    def test_short_offers(self):
+        counter = Unmarked()
+        w = counter.words = Words()
+        counter.verify = UnmarkedVerify(w, 7)
+        data, _ = proposal(w, 7, 29)
+        for time in (0, 17, 25, 28):
+            frame = counter.verify.prefix(data, time)
+            for ticks in range(time+1, min(time+7, 29)+1):
+                self.assertEqual(counter.probe(data, ticks, time, frame.tails, frame.parity),
+                                 counter.verify.prefix(data, ticks))
+        for key in data:
+            missing = {**data, key: w.slice(data[key], 0, 3)}
+            self.assertEqual(counter.horizon(w, missing, 3, {}), 3)
+            frame = counter.verify.prefix(data, 3)
+            self.assertIsNone(counter.probe(missing, 4, 3, frame.tails, frame.parity))
 
     def test_record_phases(self):
         w = Words()

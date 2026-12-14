@@ -263,6 +263,15 @@ and can only lose neighborhood edges. There are at most
 scale at most \(2L\). The [predictor bound](local-history.md)
 and the pair verification therefore give the theorem.
 
+For an extension of at most n ticks the implementation compares
+the proposed letters directly from the last certified endpoint.
+Both tapes at every site are indexed by the same elapsed time,
+so the shortest offer also bounds the search horizon.
+The direct check also rejects any internal return to the root.
+It adds polynomial work per probe and avoids repeated scans of
+the already certified prefix. Longer extensions use the product
+test on the proposed prefix.
+
 The [arithmetic tests](test_support_product.py) include
 independent periods, late corruption and possible or conflicting
 values inside alignment bins. The [counter tests](test_support_unmarked.py)

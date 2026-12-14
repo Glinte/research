@@ -271,6 +271,9 @@ class Idle:
     def horizon(words, data, time, base):
         return words.size[data[0, 0]]
 
+    def probe(self, data, ticks, time, tails, parity):
+        return self.verify.prefix(data, ticks)
+
     def packed(self, n):
         if type(n) is not int or n < 1:
             raise ValueError('positive n required')
@@ -295,7 +298,7 @@ class Idle:
             lo, hi, best = time, self.horizon(w, data, time, base), None
             while lo < hi:
                 mid = (lo+hi+1)//2
-                frame = verify.prefix(data, mid)
+                frame = self.probe(data, mid, time, tails, parity)
                 if frame is None:
                     hi = mid-1
                 else:
