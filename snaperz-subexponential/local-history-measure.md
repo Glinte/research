@@ -25,6 +25,7 @@ Use a cap that fits available memory for large widths.
     /tmp/local-history --positive 16 465 6
     /tmp/local-history --singletons 16
     /tmp/local-history --visible 18
+    /tmp/local-history --multiple 36
 
 These modes include the root at tick zero and omit its first return.
 The first line reports the period p. The optional cap still counts
@@ -86,6 +87,32 @@ three columns separately. G and D measure the entire joint
 query words, including factors the arithmetic tests handle
 directly. At width 18 the respective maxima are \(305/16\) at
 site 10, \(40/5\) at site 11 and \(57/4\) at site 10.
+
+### Multiple discharges
+
+At even widths `--multiple` compares four markings of the
+same incoming collision mask at each site \(1\le j<n\).
+E uses the plain A bits. I adds a flag on the first A hit
+if the episode discharges more than once. F uses just the
+[ends of short-gap chains](rank-multiple.md#a-choice-requiring-no-marks-on-c).
+V uses the visible marking, identical to the E column of
+`--visible`. All four are measured on ticks. The chains
+use cyclic neighbors and the substrings never wrap.
+
+| Width | E | I | F | V |
+|---:|---:|---:|---:|---:|
+| 22 | 353/18 | 377/18 | 373/17 | 318/16 |
+| 26 | 364/18 | 389/18 | 384/17 | 390/19 |
+| 28 | 854/25 | 891/25 | 893/25 | 921/25 |
+| 36 | 3857/28 | 3818/27 | 3989/28 | 3702/26 |
+| 42 | 68414/36 | 67841/34 | 69199/34 | 68829/35 |
+| 50 | 136951/41 | 135705/39 | 134053/38 | 136939/40 |
+
+F has fewer flags but a slightly higher maximum ratio
+than I at all six widths. Locating the ends uses information
+from neighboring runs. It can distinguish equal substrings
+near their boundaries. None of these ratios measures the
+additional cost of checking the gaps.
 
 ## What is measured
 

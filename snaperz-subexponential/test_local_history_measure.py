@@ -104,6 +104,27 @@ def visible_words(rows, i):
     return tuple(marked), gaps, tuple(drops)
 
 
+def multiple_words(rows, i):
+    p = len(rows)
+    starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
+    stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
+    plain = tuple(bool(x[i-1] and x[i]) for x in rows)
+    full, ends = list(plain), list(plain)
+    if i+1 < len(rows[0]):
+        # A nonfinal discharge occurs exactly when the right neighbor
+        # is absent sometime before the episode's final tick.
+        active = {k for k, (a, b) in enumerate(zip(starts, stops, strict=True))
+                  if any(not x[i+1] for x in rows[a:b-1])}
+        for k in active:
+            hit = plain.index(True, starts[k], stops[k])
+            full[hit] = 2
+            prev, nxt = (k-1) % len(starts), (k+1) % len(starts)
+            if (prev not in active or nxt not in active or (starts[k]-stops[prev]) % p > 3
+                    or (starts[nxt]-stops[k]) % p > 3):
+                ends[hit] = 2
+    return plain, tuple(full), tuple(ends), visible_words(rows, i)[0]
+
+
 def recover(word, first, last):
     """Reconstruct right supports from occupancy and two endpoint bits."""
     out = [first]
@@ -385,6 +406,24 @@ class LocalHistory(unittest.TestCase):
                 short = subprocess.run(cmd+[str(len(rows)-2)], capture_output=True, check=False)
                 self.assertNotEqual(short.returncode, 0)
                 self.assertFalse(short.stdout)
+
+    def test_multiple(self):
+        for n in range(2, 19, 2):
+            rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--multiple", str(n)]
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[:2], [f"lap {len(rows)}", "site E_d E_k I_d I_k F_d F_k V_d V_k"])
+            expected = []
+            for i in range(1, n):
+                peaks = [peak(word) for word in multiple_words(rows, i)]
+                expected.append((i, *(x for pair in peaks for x in pair)))
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-4]], expected)
+            for j, name, line in zip((1, 3, 5, 7), "EIFV", out[-4:], strict=True):
+                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+                label, i, d, k, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+                self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
 
     def test_idle(self):
         for n in list(range(1, 21))+[24]:
@@ -938,6 +977,8 @@ class LocalHistory(unittest.TestCase):
                      ["--positive", "1"], ["--positive", "7"],
                      ["--singletons", "3"], ["--singletons", "16", "464"],
                      ["--singletons", "8", "29", "0"],
-                     ["--visible", "7"], ["--visible", "8", "29", "0"]):
+                     ["--visible", "7"], ["--visible", "8", "29", "0"],
+                     ["--multiple", "7"], ["--multiple", "8", "29", "0"],
+                     ["--multiple", "8", "28"]):
             status = subprocess.run([self.exe, *args], capture_output=True, check=False)
             self.assertNotEqual(status.returncode, 0)
