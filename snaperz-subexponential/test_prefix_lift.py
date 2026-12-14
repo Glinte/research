@@ -162,14 +162,17 @@ class PrefixLiftTest(unittest.TestCase):
             self.assertEqual(gap % 2, 0)
 
     def test_packed_suffix_parity(self):
+        lower = {(2, 0), (1, 1)}
         for n in range(4, 33, 2):
             root = (n,)+(0,)*(n-1)
             x = root
             ticks = visits = fours = 0
+            lap = set()
             bits = []
             previous = 0
             while True:
                 ticks += 1
+                lap.add(x)
                 visits += x[-1]
                 fours += x[-4:] == (4, 0, 0, 0)
                 if ticks % 2:
@@ -193,6 +196,13 @@ class PrefixLiftTest(unittest.TestCase):
             if odds:
                 self.assertEqual(odds[0] % 2, ticks//2 % 2)
             self.assertEqual(visits % 2, (ticks//2 % 2)*(fours % 2))
+            rho = sum(y[:-2]+(4, 0, 0, 0) in lap for y in lower if y[-2:] == (2, 0))
+            overlap = sum(y+(2, 0) in lap for y in lower)
+            c0 = (n-2,)+(0,)*(n-3)+(2, 0) in lap
+            q0 = len(lower)//2
+            self.assertEqual(rho*visits % 2, overlap % 2)
+            self.assertEqual(overlap % 2, ((1+q0)*rho + q0*c0) % 2)
+            lower = lap
             if n <= 26:
                 c = even_component(n)
                 self.assertEqual(next(c.laps()).labels, fours)

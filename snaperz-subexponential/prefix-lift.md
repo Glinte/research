@@ -362,12 +362,66 @@ twice. If \(r_n\) is even there is no D loop. If \(r_n\) is
 odd the only J loop is at a and its half-length is even.
 These cases give (5).
 
+### A smaller period when two packed sections overlap oddly
+
+Write \(\mathcal O_i\) for the packed lap at width i. Set
+\(m=n-2,\ q_0=p_m/2\) and define
+
+\[
+\begin{aligned}
+ \rho &= \#\{v:v\Vert20\in\mathcal O_m,\
+                   v\Vert4000\in\mathcal O_n\},\\
+ \lambda &= \#\{y\in\mathcal O_m:y\Vert20\in\mathcal O_n\},\\
+ c &= [R_m\Vert20\in\mathcal O_n].
+\end{aligned}
+\]
+
+Then
+
+\[
+        \rho\epsilon_n\equiv\lambda
+           \equiv (1+q_0)\rho+q_0 c\pmod2.                    \tag{6}
+\]
+
+In particular, for odd \(\rho\), a smaller period divisible
+by four forces \(\epsilon_n=1\). For a smaller period congruent
+to two modulo four, odd \(\rho\) gives \(\epsilon_n=c\).
+This still requires an overlap test. Widths 12 and 20 give
+examples of the first case, with \(\rho=3,73\) respectively.
+
+To prove (6), let Y be the packed lower cycle of L. It contains
+a, so \(\rho=|Y\cap F|\) where F is the packed cycle of \(LU\).
+Both cycles are preserved by D. For Y this follows from
+\(L=DP\) and the D loop at \(Pa=La\).
+
+Partition the staggered rows of \(\mathcal O_m\) into arcs
+from \(w\Vert20\) to \(Lw\Vert20\), excluding the final row.
+Each has \(\ell(w)/2\) staggered rows. Appending 20 follows
+these rows in order under two sweeps at a time, then reaches
+\(Lw\Vert4000\) by the terminal run proof. Thus this entire
+arc contributes to \(\lambda\) exactly when \(Lw\in F\).
+Putting \(w=Pv\) gives
+
+\[
+          \lambda=\sum_{v\in Y\cap F}\ell(Pv)/2 .
+\]
+
+Nonloop D terms pair. F has at most one D loop, included in
+the sum exactly when \(\rho\) is odd. This proves the first
+congruence by (4). On Y the alternating path of D and P has
+one D loop at \(Pa\), with half-length \(j+1\) odd. Its arc
+starts at \(a\Vert20\) and contains \(R_m\), so this loop
+contributes exactly when \(c=1\). There is at most one other
+D loop. Its half-length is \(q_0-1\) modulo two since the
+sum over Y is \(q_0\). Its inclusion indicator is \(\rho-c\)
+modulo two, also valid if it is absent. This proves (6).
+
 Run `python3 -m unittest test_prefix_lift`. Tests compare
 the section transitions with individual ordinary sweeps through
 width nine and the packed counts at every cut through width 25.
 They also check (3) through width ten, (4) on all erodible
 sector laps through width twelve, the even component formulas
-through width 26 and (5) through width 32.
+through width 26 and (5) and (6) through width 32.
 
 ### Independent audit
 
