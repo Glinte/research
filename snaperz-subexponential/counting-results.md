@@ -85,6 +85,17 @@ If each of these three words at each site has subexponential
 score, so do the joint edge histories. The same method
 allows five separate binary readings per strip.
 
+There is a [one-bit test on distant edges](rank-mask-xor.md)
+as well. Let \(M_i(t)\) be the collision bit on edge i at
+inverse tick t, with the packed root at tick zero. Score
+\(M_i(t)\oplus M_j(-t)\) separately for each pair, once
+with two distinct edges and once with the same edge twice.
+If the average logarithm of the score is \(o(n)\) in each
+case, counting takes subexponential work. Either test can
+also be replaced by the ordinary XOR at distinct edges.
+The [strip proof](rank-mask-bidirectional.md) can start
+from either end of a time interval.
+
 ### A route through charges at births
 
 When an empty site receives h particles, count the b ticks
@@ -108,6 +119,35 @@ by strips of width \(o(n)\) with subexponential joint scores
 of their respective inputs would give a subexponential counter.
 The counter itself takes only n.
 
+**One number per pair suffices.** Choose two distinct
+receiving sites i and j uniformly. Score the word of sums
+\(u_i+u_j\) over all lengths. If the average logarithm
+of this score is \(o(n)\), the counter takes subexponential
+work. This allows every pair at distance \(o(n)\) to be
+exceptional. The [sum theorem](rank-charge-sums.md) allows
+any comparison where either charge and the result determine
+the other charge. For [differences](rank-charge-differences.md)
+only a bounded number of distances need testing at one scale.
+
+The proof uses [two ways of enclosing each site](rank-charge-pairs.md).
+Either strip suffices to replay it, so we can restrict
+attention to pairs taken from different strips. Near the head,
+one initial prefix forces a known zero charge in each adjacent
+pair at the first disagreement. This lets us undo the sums.
+For [arbitrary words](rank-sum-words.md) every pair sum can
+have bounded score while each individual score is exponential.
+On a [suffix with an external input](rank-charge-strip.md)
+every individual charge score can be bounded while all seven
+output collision scores are exponential.
+
+The [reset argument](rank-charge-reset.md) also gives an
+unconditional restriction on long stretches without repeated
+rows. On an exponentially long stretch, a
+[band of linear width](rank-charge-periods.md) must contain
+a charge word of exponentially large least period in every
+twelve consecutive sites. A long period by itself says little
+about the number of different short patterns.
+
 On stretches of \(2n\) transitions the growth question
 [reduces to a single bit](rank-charge-bands.md) recording
 whether one particular nonzero charge occurred at a site.
@@ -116,6 +156,16 @@ increases. Exponential growth would force linearly many
 sites to exhibit different timings of small charges on the
 same exponentially many stretches. Both this short bound
 and the longer history bound remain open.
+
+For example, at width 43 the [first seven charge histories](rank-charge-spectrum.md)
+together score 167 through length 86 and peak above 649 at
+length 2,783. The [first sixteen sites](rank-charge-head.md)
+reduce to the excess in the head pile at visits to the
+sixteen-zero section. At [site seventeen](rank-charge-seventeen.md)
+a fixed number of extra collision bits per visit suffices.
+For any sublinear prefix, two consecutive section rows with a
+sublinear number of piles retained determine the intervening
+prefix history.
 
 ### A route through a partition of the row
 

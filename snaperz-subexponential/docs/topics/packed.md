@@ -366,6 +366,44 @@
 
 ## [A common band of separated charge patterns](../../rank-charge-bands.md)
 
+## [Counting from differences between signed charges](../../rank-charge-differences.md)
+
+- Code · [`rank_charge_decode.py`](../../rank_charge_decode.py)
+- Tests · [`test_rank_charge_differences.py`](../../test_rank_charge_differences.py)
+
+## [Exact charge counts at the first sixteen sites](../../rank-charge-head.md)
+
+- Tests · [`test_rank_charge_head.py`](../../test_rank_charge_head.py)
+
+## [A typical pair of signed charges suffices at all lengths](../../rank-charge-pairs.md)
+
+- Tests · [`test_rank_charge_pairs.py`](../../test_rank_charge_pairs.py)
+
+## [Long stretches require long individual charge periods](../../rank-charge-periods.md)
+
+- Tests · [`test_rank_charge_periods.py`](../../test_rank_charge_periods.py)
+
+## [A birth can reset the seven-cut prediction](../../rank-charge-reset.md)
+
+- Tests · [`test_rank_charge_reset.py`](../../test_rank_charge_reset.py)
+
+## [Site seventeen and replay from adjacent section rows](../../rank-charge-seventeen.md)
+
+- Tests · [`test_rank_charge_seventeen.py`](../../test_rank_charge_seventeen.py)
+
+## [Short and long cyclic charge scores](../../rank-charge-spectrum.md)
+
+- Code · [`rank-charge-spectrum.cpp`](../../rank-charge-spectrum.cpp)
+- Tests · [`test_rank_charge_spectrum.py`](../../test_rank_charge_spectrum.py)
+
+## [Two independent charge patterns can reach the same seven masks](../../rank-charge-strip.md)
+
+- Tests · [`test_rank_charge_strip.py`](../../test_rank_charge_strip.py)
+
+## [One arbitrary reversible comparison per pair of charges](../../rank-charge-sums.md)
+
+- Tests · [`test_rank_charge_sums.py`](../../test_rank_charge_sums.py)
+
 ## [Two collision clocks for a strip with an arbitrary starting row](../../rank-clip-clock.md)
 
 - Code · [`rank_clip_clock.py`](../../rank_clip_clock.py)
@@ -739,6 +777,10 @@
 
 - Code · [`rank-mask-ambiguity.cpp`](../../rank-mask-ambiguity.cpp)
 
+## [Ordinary mask pairs and reflection at one edge](../../rank-mask-bidirectional.md)
+
+- Tests · [`test_rank_mask_bidirectional.py`](../../test_rank_mask_bidirectional.py)
+
 ## [Predicting only single collision bits in both directions](../../rank-mask-clock.md)
 
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
@@ -751,6 +793,10 @@
 ## [Counting from separate delayed parities of collision masks](../../rank-mask-parity.md)
 
 - Tests · [`test_rank_mask_parity.py`](../../test_rank_mask_parity.py)
+
+## [Counting from typical one-bit comparisons of collision masks](../../rank-mask-xor.md)
+
+- Tests · [`test_rank_mask_xor.py`](../../test_rank_mask_xor.py)
 
 ## [Counting with one mass history per cut](../../rank-mass-cuts.md)
 
@@ -1065,6 +1111,10 @@
 
 - Code · [`rank_strip_queries.py`](../../rank_strip_queries.py)
 - Tests · [`test_rank_strip_queries.py`](../../test_rank_strip_queries.py)
+
+## [Simple unordered sums can hide every individual word](../../rank-sum-words.md)
+
+- Code · [`rank-sum-words.py`](../../rank-sum-words.py)
 
 ## [Delaying the entire suffix at a fixed tick rate](../../rank-support-offset.md)
 
