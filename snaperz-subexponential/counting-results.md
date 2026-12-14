@@ -104,6 +104,31 @@ also be replaced by the ordinary XOR at distinct edges.
 The [strip proof](rank-mask-bidirectional.md) can start
 from either end of a time interval.
 
+### A route through three occupied sites
+
+Give site i a bit \(T_i(t)\) when it and both neighbors
+are occupied. The [triple test](rank-triple-xor.md)
+works at both parities. It suffices that the two separate
+binary words
+\[
+             T_i(t)\oplus T_j(t),\qquad T_i(t)\oplus T_j(-t)
+\]
+have average log-score \(o(n)\) over distinct pairs. At a
+chosen scale m, the reflected comparison is needed only at
+distances m and \(2m+9\).
+
+The triple tells us when a collision continues on the next
+tick. At the left boundary of a strip, one triple and its
+reflection give the changes of the mass before that site
+plus its occupancy bit. A [counter](rank-triple-stream.md)
+passes these changes to the next site using just its ordinary
+triple. Omitting the counter's initial state can affect at
+most three output ticks, and width 27 attains three.
+[Four consecutive cuts](rank-triple-predict.md) now determine
+the physical boundary mass given initial values. Two suffice
+at even widths. A single ordinary triple at the other end
+then completes the strip.
+
 ### A route through charges at births
 
 When an empty site receives h particles, count the b ticks
@@ -161,6 +186,20 @@ Two neighboring sites cannot both receive particles on one
 tick. This identifies the missing absolute level when only
 differences are available.
 
+Alternatively, mark only the [last \(b-h\) collisions](rank-birth-tail.md)
+when \(b>h\). This [binary test](rank-birth-xor.md) needs two
+XOR scores per pair at even widths and a third with a single
+directed lag at odd widths. The marks close exactly the
+[particle excursions](rank-birth-excursions.md) across the cut
+that include a vacancy at the receiving site. Erasing only
+the shortest returning excursion at each birth gives the
+triple test above. The proof also allows intermediate choices.
+The [density bound](rank-birth-density.md) limits positive
+births to \(np/10\) per lap and \(3np/52\) at even widths.
+[Following a marked rank](rank-birth-weight.md) to the right
+eventually finds an unmarked return in an episode with a wait.
+Different starting cuts can share that return.
+
 The [reset argument](rank-charge-reset.md) also gives an
 unconditional restriction on long stretches without repeated
 rows. On an exponentially long stretch, a
@@ -199,6 +238,15 @@ sixteen and 1,942,978 at site seventeen.
 For any sublinear prefix, two consecutive section rows with a
 sublinear number of piles retained determine the intervening
 prefix history.
+
+The [open prefix construction](rank-section-root.md) tests
+how much the actual right boundary matters. Even a single
+63-site prefix returning through all ones with every packed
+rank reflection can have exponentially many site-17 patterns
+if given a free input bit at its right edge. [The same obstruction](rank-triple-section.md)
+holds for the triples and survives every choice of erasures
+at the pair 16,17. This supplies no such lower bound on
+an actual packed lap.
 
 ### A route through a partition of the row
 

@@ -127,8 +127,8 @@ The unchanged update with \(x_i=R^s_{i+1}-R^s_i+Y_i-Y_{i+1}\)
 and these rules are all the comparison uses. In particular
 it compares *increments* at births and during collisions.
 It never requires that an episode with a fall have no later
-rise. Thus initial R and Y on the seven sites and their
-increments on \(K+n+1\) ticks suffice, and (4) gives the same
+rise. Thus initial R and Y on the seven sites and the
+increments of R on \(K+n+1\) ticks suffice, and (4) gives the same
 \(k+2n+2\) observation length for a k-tick strip.
 
 One may minimize the strip score over all depth assignments.

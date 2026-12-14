@@ -303,9 +303,18 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [A density bound for positive births in both orientations](../../rank-birth-density.md)
+
+- Code · [`rank_birth_density.py`](../../rank_birth_density.py)
+
 ## [Two comparisons of positive births at distant sites](../../rank-birth-differences.md)
 
 - Tests · [`test_rank_birth_differences.py`](../../test_rank_birth_differences.py)
+
+## [Erasing excursions of individual ranks](../../rank-birth-excursions.md)
+
+- Code · [`rank_birth_excursions.py`](../../rank_birth_excursions.py)
+- Tests · [`test_rank_birth_excursions.py`](../../test_rank_birth_excursions.py)
 
 ## [Positive births suffice on both sides of a strip](../../rank-birth-mixed.md)
 
@@ -314,6 +323,19 @@
 ## [Recovering negative charges from positive episodes](../../rank-birth-positive.md)
 
 - Code · [`rank_birth_positive.py`](../../rank_birth_positive.py)
+
+## [Keeping only collisions beyond repayment](../../rank-birth-tail.md)
+
+- Code · [`rank_birth_tail.py`](../../rank_birth_tail.py)
+- Tests · [`test_rank_birth_tail.py`](../../test_rank_birth_tail.py)
+
+## [Where the excess collisions at the next cut come from](../../rank-birth-weight.md)
+
+- Code · [`rank_birth_weight.py`](../../rank_birth_weight.py)
+
+## [XOR comparisons of the last collisions in a run](../../rank-birth-xor.md)
+
+- Tests · [`test_rank_birth_xor.py`](../../test_rank_birth_xor.py)
 
 ## [Replaying from a neighboring block with few particles](../../rank-block-anchor.md)
 
@@ -1013,6 +1035,11 @@
 - Code · [`rank_section_capacity.py`](../../rank_section_capacity.py)
 - Tests · [`test_rank_section_capacity.py`](../../test_rank_section_capacity.py)
 
+## [Returning an open prefix through all ones](../../rank-section-root.md)
+
+- Code · [`rank_section_root.py`](../../rank_section_root.py)
+- Tests · [`rank_section_root_tests.py`](../../rank_section_root_tests.py)
+
 ## [How long do the first m minus one particles agree?](../../rank-shadow.md)
 
 - Code · [`local_history_words.py`](../../local_history_words.py), [`rank_shadow.cpp`](../../rank_shadow.cpp), [`rank_shadow.py`](../../rank_shadow.py)
@@ -1173,6 +1200,23 @@
 ## [Descend only on observed intervals of the packed orbit](../../rank-transfer-windows.md)
 
 - Tests · [`rank_transfer_windows_tests.py`](../../rank_transfer_windows_tests.py)
+
+## [Four cuts for triple occupancy, two at even width](../../rank-triple-predict.md)
+
+- Code · [`rank-triple-predict.py`](../../rank-triple-predict.py)
+
+## [An open prefix can defeat every erasure choice](../../rank-triple-section.md)
+
+- Tests · [`test_rank_triple_section.py`](../../test_rank_triple_section.py)
+
+## [Sending the signed triple reading one site to the right](../../rank-triple-stream.md)
+
+- Code · [`rank_triple_stream.py`](../../rank_triple_stream.py)
+- Tests · [`test_rank_triple_stream.py`](../../test_rank_triple_stream.py)
+
+## [Two unshifted binary comparisons at every width](../../rank-triple-xor.md)
+
+- Tests · [`test_rank_triple_xor.py`](../../test_rank_triple_xor.py)
 
 ## [Counting on the episodes visible from the next site](../../rank-visible.md)
 
