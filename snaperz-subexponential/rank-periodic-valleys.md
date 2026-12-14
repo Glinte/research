@@ -104,6 +104,99 @@ we get \(u=[r>h+1]\) and \(v=[r>k+1]\). The induction gives
 the desired constant interval for \(Z_b\) and all the remaining
 endpoint identities since \((m-1)+1-(j-1)=m+1-j\).
 
+## The only exception through period six
+
+Use the [one-sided repetition test](rank-repeat.md) at either
+width parity. Suppose the transition word S of Y on an interval
+has period \(d\le6\). Trim d ticks at each end. If Y is constant,
+its blocked-stay bit A is constant by unit speed of the preceding
+particle. Otherwise **the split-stay bit B has period d on the
+remainder**, with just one possible exception up to translation
+in time and height,
+\[
+                d=6,\qquad Y=(h,h,h,h,h-1,h-1)^{\infty}
+\]
+restricted to the given interval. This exception is necessary
+even on packed laps, by the [width-42 witness](rank-alignment-census.md).
+The [six-follower language](rank-periodic-six.md) and
+[true-head calculation](rank-periodic-left.md) give additional
+constraints on that case at even widths.
+
+It suffices to treat a pair of interior ticks d apart. They
+have d extra ticks on either side. Read the cyclic pattern of
+Y values, a closed walk since S repeats. Here are the details.
+
+**Forced stays.** Only a peak can have a free stay. The
+[hidden excursion](rank-fringes.md#what-one-rank-can-hide)
+of the preceding rank X in such a peak lasts as many steps
+as there are visits in the peak. All stays of X inside this
+excursion must themselves be free, since Y is strictly higher.
+A free stay requires a right move followed, after the stays,
+by a left move. Consequently a peak of duration three or five
+cannot be free. Indeed an excursion of that length has at
+least one stay and at most four moving steps. After deleting
+stays its strict interior below the starting height forces
+the moving steps to be UD or UUDD, neither containing DU.
+Here U means left and D right. On every forced J stay B is zero.
+
+Write h for the maximum of Y. If the follower Z ever reaches
+\(h+2\) it stays there in both time directions on this interval.
+The only other possible updates end at most at \(h+1\).
+In that case every stay splits. Hence take \(Z\le h+1\).
+
+**One rise and one fall per cycle, counting whole legs.**
+First suppose all steps in each leg are consecutive. With
+a peak of duration two, the straight-valley identity gives
+identical B on the sole high stay of successive cycles.
+The only untreated possibility is a peak of duration four,
+with depth one and either one or two bottom visits. Two
+bottom visits give the stated exception.
+
+For one bottom visit, take
+\(Y(0),\ldots,Y(5)=h,h,h,h,h-1,h\).
+The one-visit valley on each side gives \(Z(0)=Z(2)=h\).
+Indeed each indicated endpoint is either h or at least
+\(h+2\) by the stronger statement above. Also
+\(Z(-1)=Z(3)=h+1\). A tie at either descent would persist
+and prevent the immediate rise.
+
+Only the middle stay can split. If \(Z(1)=h+1\), the next
+follower T must satisfy \(T(0)>h\). Since Z just descended
+from \(h+1\), this means \(T(0)\ge h+2\). Equality would
+give \(T(1)=h+1\) and \(T(2)=h\), preventing the required
+rise of Z at time 3. Thus T is absent or at least \(h+3\),
+frozen throughout the interval. This forces the middle split
+on every copy. The argument for the middle stay uses only
+the preceding and following valleys, both within the margins.
+
+**An interrupted leg.** With a potentially free peak there
+must be at least one high stay. An extra stay strictly
+between maximum and minimum then requires depth two, a
+double peak and a single bottom visit to fit into six ticks.
+Set \(Y(0)=Y(1)=h\). On the descent to the bottom, Z must
+be separated at the final left move or the immediate rise
+would fail.
+
+* If the interruption occurs on descent, Y at times 2 through
+  6 is \(h-1,h-1,h-2,h-1,h\). The stay at 3 is J, so
+  \(Z(2)=h-1\). Separation at the last descent forces
+  \(Z(3)=h\). Then \(Z(4)=h,\ Z(5)=h-1\), preventing
+  the last rise.
+* On ascent the values are \(h-1,h-2,h-1,h-1,h\).
+  To avoid a tie through the two descents requires \(Z(1)>h\).
+  Thus Z stays at \(h+1\) through time 4, contradicting
+  the required tie for the stay at 5.
+
+**Several peaks.** At most two pairs of moving steps fit if
+there is any stay. Two peaks therefore require alternating
+movement directions, both peaks at h. A peak that could be
+free has duration two. At least one of its neighboring valleys
+has just one bottom visit, since two double bottoms would
+require at least seven ticks. The one-visit identity on that
+side forces Z at the start of the double peak to be h or
+at least \(h+2\). Only h remains, so B is zero. This
+exhausts the patterns and proves the assertion.
+
 ## Checks
 
 The [tests](rank_periodic_valleys_tests.py) check every such valley
@@ -113,5 +206,12 @@ bottom durations 1 through 8. These strips start with at most b
 followers in positions \(h,h+1,h+2,\max(h,k)+1,\max(h,k)+2\).
 At follower b the outside tie can be chosen independently at every
 tick. Both permitted pairs of split bits occur for each shape.
+
+A separate check takes every nonconstant closed unit-step pattern
+through length six starting on a stay. It compares two interior
+copies of the stay using four followers with free outside tie.
+It imposes J on nonpeak stays and on peaks of duration three
+and five. The only pattern admitting distinct split bits in
+this relaxed check is the displayed period-six exception.
 
     python3 -m unittest rank_periodic_valleys_tests

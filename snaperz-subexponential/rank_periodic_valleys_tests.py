@@ -1,6 +1,6 @@
 """Finite right strips and direct laps for rank-periodic-valleys.md."""
 
-from itertools import combinations_with_replacement
+from itertools import combinations_with_replacement, product
 from math import inf
 from unittest import TestCase
 
@@ -56,7 +56,56 @@ def strips(h, k, bottom):
             yield from paths
 
 
+def short_splits(y):
+    """All pairs of observed B bits in three copies and a tick.
+
+    Force J away from peaks and on peaks of duration three and five.
+    Four followers suffice for the longest bottom opposite a double peak.
+    Larger initial sites at follower i are frozen above max(Y)+i.
+    """
+    d = (len(y)-2)//3
+    h = max(y)
+    if y[d] != y[d+1]:
+        return {(False, False)}
+    states = {(row, ()) for row in combinations_with_replacement(range(y[0], h+6), 4)}
+    for t in range(1, len(y)):
+        old, new = y[t-1], y[t]
+        force = False
+        if old == new:
+            a, b = t-1, t
+            while a and y[a-1] == old:
+                a -= 1
+            while b+1 < len(y) and y[b+1] == old:
+                b += 1
+            if a and b+1 < len(y):
+                force = max(y[a-1], y[b+1]) > old or b-a+1 in (3, 5)
+        nxt = set()
+        for row, bits in states:
+            if (new > old and row[0] == old) or (force and row[0] != old):
+                continue
+            if t in (d+1, 2*d+1):
+                bits += (row[0] > old,)
+            for after in followers(row, new, True):
+                nxt.add((after, bits))
+        states = nxt
+    return {bits for _, bits in states}
+
+
 class ValleyTest(TestCase):
+    def test_short_periods(self):
+        exceptions = set()
+        for d in range(2, 7):
+            for moves in product((-1, 0, 1), repeat=d):
+                if sum(moves) or moves[0] or not any(moves):
+                    continue
+                y = [0]
+                for step in moves*3+(0,):
+                    y.append(y[-1]+step)
+                if any(a != b for a, b in short_splits(y)):
+                    p = tuple(z-min(y) for z in y[:d])
+                    exceptions.add(min(p[t:]+p[:t] for t in range(d)))
+        self.assertEqual(exceptions, {(0, 0, 1, 1, 1, 1)})
+
     def identities(self, states, h, k, bottom):
         start = states[0]
         self.assertGreaterEqual(len(start), bottom-1)

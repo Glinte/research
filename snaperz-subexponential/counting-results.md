@@ -236,9 +236,10 @@ which offsets of two compressed words would place both marks at
 the same time. It can handle a [native prefix](rank-alignment-orbits.md)
 where L grows linearly with an exponential period. Even an erodible
 orbit outside the packed case needs L equal to five at width 30.
-The [valley identity](rank-periodic-valleys.md) forces one mark
-to propagate through certain oscillations. On the [period-six
-pattern](rank-periodic-six.md), six followers force unsplit peaks
+Through period six, [only one pattern](rank-periodic-valleys.md#the-only-exception-through-period-six)
+can need H above one at either width parity. It has four high
+visits and two visits one site lower. In the [even sectors](rank-periodic-six.md),
+six followers force unsplit peaks
 in a mixed chain to occur at spacings three or five. Including
 the [whole prefix](rank-periodic-left.md) bounds the blocked
 peak period by 24 at heights through 18 when at least 299
