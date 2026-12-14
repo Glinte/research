@@ -11,6 +11,7 @@ from snaperz import sweep
 from wall_interior import (Count, children, delay, delay_terms, head_blocks,
                            jump, length, locate, parent, positive_jump,
                            scattering, schedules, turn)
+from wall_schedule import Schedule
 from wall_stacks import Stacks
 
 
@@ -67,6 +68,26 @@ def schedule_stats(n):
 
 
 class InteriorTest(unittest.TestCase):
+    def test_physical_return_counter(self):
+        for n in range(1, 25):
+            solver = Schedule()
+            self.assertEqual(solver.count(n), Stacks().count(n))
+            root = (n,)+(0,)*(n-1)
+            x = root
+            reached = set()
+            while True:
+                # Check that every table query is a physical pull and conversely.
+                for h in range(1, n):
+                    if x[h] and sweep(x[:h])[-1] == 1:
+                        reached.add(x[:h+1])
+                x = sweep(x)
+                if x == root:
+                    break
+            self.assertEqual(reached, set(solver.returns))
+            if n > 1:
+                self.assertEqual(sum(r.positive for r in solver.returns.values()),
+                                 schedule_stats(n)[3])
+
     @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
     def test_schedule_measure(self):
         source = Path(__file__).with_name("wall_schedule_measure.cpp")
