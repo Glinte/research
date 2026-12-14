@@ -152,15 +152,82 @@ Both calculations now finish after a total of three
 eliminations. The example tests the row procedure directly,
 before the matching shortcuts.
 
-## 5. Work bounds
+## 5. Eliminating a recurring column
+
+The history rule by itself can still require exponentially many
+reductions in a fixed orientation. An optional third operation
+is used on a third visit to the same leading column \(j\).
+Take the actual frozen pivot \(P\) of order \(b\), and set
+\[
+                R\gets P_j R+R_j P.                     \tag{2}
+\]
+This clears the entire column, so the two copies of \(P_jR_j\)
+can be omitted in the sparse multiplications. The determinant
+order rises by exactly \(b\) on a nonzero determinant. Record
+this correction and discard all earlier snapshots of \(R\),
+since \(P_j\) need not be a unit. Subsequent snapshots within
+the new epoch satisfy the same unit argument as above.
+
+Here is an explicit family testing the distinction. Take
+\(k\ge3,\ D=2^k,\ m=D/2\) and work at zero. In column order
+\(d,c,a_0,\ldots,a_{k-1},q,r\), use the following rows in
+order, where \(e_j\) is the corresponding unit vector.
+
+* The first row has ones except at \(a_0,r\), where it has zeros.
+* The second row is all ones.
+* Next come \(e_{a_i}+z^{2^i}e_c\) in order.
+* The last rows are \(e_q+e_d,\ e_r+z^D e_d\).
+
+The diagonal is optimal. The matched graph is strongly connected
+and the cycle through \(c,a_0\) gives gcd one. With the smaller
+row index breaking a final tie, the second row freezes at \(r\)
+and the first at \(q\). Reducing the last two rows against them
+gives \(e_c+\sum_{i>0} e_{a_i}\) and \(e_{a_0}+z^D e_d\),
+respectively. The auxiliary rows then freeze, reducing these
+two to
+\[
+   \left(1+\sum_{i=1}^{k-1} z^{2^i}\right)e_c,\qquad
+   z e_c+z^D e_d .
+\]
+The former freezes at \(c\). In particular the determinant order
+is \(D\).
+
+Write \(s=z^2\) and let \(P_0=P_1=1\),
+\(P_{j+1}=P_j+sP_{j-1}\), using subscripted \(P\)'s for these
+polynomials only. The identities
+\(P_{2j+1}=P_j^2,\ P_{2j}=P_j^2+sP_{j-1}^2\) follow by
+induction in characteristic two. Thus \(P_{m-1}=1\) and
+\(P_m=1+\sum_{i=1}^{k-1}z^{2^i}\). Before any reduction
+against the pivot at \(c\) the last row's \(c\) entry is
+\(zP_{m-1}\). The first reduction gives \(zsP_{m-2}\).
+At step \(j\), for \(0\le j<m\), the entry is
+\[
+                        zs^j P_{m-1-j}.
+\]
+Indeed each subsequent history reduction adds \(s\) times
+the preceding snapshot by the recurrence. The orders of the
+displayed entries increase by two and stay below \(D\).
+The other entry retains order \(D\) throughout. The next
+history step after \(j=m-1\) clears \(c\), so this takes
+\(m-1\) history steps in addition to the first pivot step.
+
+In contrast (2) clears \(c\) on its third visit, leaving only
+the \(d\) entry of order \(D\). The test at \(k=70\) takes
+76 reductions altogether, including the preliminary ones.
+Transposing the input can also change the number required.
+This family gives no lower bound for other pivot orders.
+
+## 6. Work bounds
 
 For an \(s\)-row block let \(B\) be the sum of the largest
 exponents in each original row. A nonzero determinant has order
-at most \(B\). At every stage the sum of the row orders is a
-lower bound on this same determinant order. Exceeding \(B\)
+at most \(B\). At every stage the sum of row orders less the
+accumulated corrections from (2) is a lower bound on this
+same determinant order. Exceeding \(B\)
 therefore certifies zero even when shifts have increased the
 current polynomial degrees. Each reduction either increases
-a row order or decreases its leading bit index at equal order.
+the corrected sum or decreases its leading bit index at equal
+sum, since (2) cancels the leading bit at order \(h+b\).
 Hence there are \(O(sB+s^2)\) steps even on a singular input
 when using this cutoff. This bound can still be exponential in
 the bit length.
@@ -168,12 +235,13 @@ the bit length.
 The implementation charges steps and sparse dictionary sizes
 separately. A supplied budget aborts the row test if exceeded,
 never returning an unproved order. The default oracle tries both
-orientations with and without snapshots at a budget of \(8s^2\)
-per test, then uses sparse fraction-free elimination if needed.
-All prices, including those created by shifts, require only
-polynomial bit length. In particular every shift uses an order
-difference at most \(B\) before the cutoff, and degrees can
-increase by at most that much per step.
+orientations with (2) and snapshots, then with just snapshots,
+then with neither, at a budget of \(8s^2\) per test. It uses
+sparse fraction-free elimination if needed. All prices in the
+bounded tests require only polynomial bit length. The maximum
+degree over all rows and stored versions can at most double in
+one step, since a shift uses an order difference bounded by the
+current maximum degree.
 
 Thus the oracle takes polynomial bit work per queried matrix
 whenever the bounded tests finish. More generally the cost is
