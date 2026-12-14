@@ -561,6 +561,10 @@
 - Code · [`rank_contour.py`](../../rank_contour.py)
 - Tests · [`test_rank_contour.py`](../../test_rank_contour.py)
 
+## [A local bound on how much mass can cross a cut](../../rank-current-window.md)
+
+- Tests · [`test_rank_current_window.py`](../../test_rank_current_window.py)
+
 ## [Distinct rows at both signs of a legal delay](../../rank-delay-forcing.md)
 
 - Code · [`rank-delay-forcing.py`](../../rank-delay-forcing.py)
@@ -1436,6 +1440,10 @@
 - Tests · [`test_rank_trace_capacity.py`](../../test_rank_trace_capacity.py)
 
 ## [Bounding exterior histories by two moving cuts](../../rank-trace-prefix.md)
+
+## [Counting exterior histories by the hidden width alone](../../rank-trace-width.md)
+
+- Tests · [`test_rank_trace_width.py`](../../test_rank_trace_width.py)
 
 ## [Carrying an isolated component past prediction errors](../../rank-transfer-components.md)
 
