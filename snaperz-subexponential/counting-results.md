@@ -16,6 +16,31 @@ since there are fewer than 4^n Catalan rows. **An exp(o(n)) general
 counter remains open.** All costs must include construction of
 subproblems, tables and any intermediate trajectory data.
 
+## Where a speedup could come from
+
+The full row cannot repeat before the return. Smaller parts of the
+row can repeat many times. Two exact algorithms exploit this.
+
+* **Repeat a stretch of time at one site.** One site might replay
+  ticks 80 through 99 while its neighbor replays ticks 35 through
+  54. Check that they agree about the particles crossing their
+  boundary. Compressed comparisons can check an entire stretch
+  together. The [site counter](local-history.md) pays for how much
+  new material appears on the most complicated individual site.
+* **Reuse a group of particles.** When two neighbors are at
+  least two sites apart, the groups on either side can advance
+  separately until contact. The [merge counter](rank-merge.md) remembers the positions
+  when groups finish joining. If the same arrangement recurs
+  shifted along the row, the same computation applies again.
+
+The second picture can help prove a bound for the first. Inside
+a long gap a site reads from just one group. Repeated group
+histories can therefore explain many stretches of the site's
+history at once. The [finite recursion](rank-gap-finite.md) and
+[individual period test](rank-gap-escape.md) make this precise.
+The unresolved step is to bound the number of different histories
+encountered on the orbit from the packed start.
+
 ## Counting distinct substrings at one site
 
 The [local history counter](local-history.md) takes **poly(n,D)**
@@ -318,6 +343,12 @@ proved for either parameter. At even widths the [binary walk
 description](paired-history.md) gives another way to bound W
 through prediction from a single mark.
 
+The [gap pair counters](rank-gap-pairs.md) use two observations
+of each particle gate related by reflection. On the plain gap
+pairs the analogous L can be large, reaching 28365 at width 69.
+Adding a bit about unit gaps on consecutive ticks removes the
+scale from the cost. The enlarged word's ratio still needs a bound.
+
 A different condition suffices on each repeated stretch of the
 shared particle. The [joint history theorem](rank-factor-runs.md)
 needs just one of the two marks or their common absence to repeat
@@ -501,6 +532,12 @@ endpoints in one group. At n=69 no such group visits more than
 bounds this cost by the number of incorrect predictions. The
 growth of M and these local costs is open.
 
+Across different erodible starts, a [chain of twelve-particle
+groups](rank-gap-branch.md) allows independent choices of phase
+at successive contacts, even with the past of the exposed prefix
+and the closing times known. The construction leaves open how
+many choices occur on one packed lap.
+
 The [finite recursion](rank-gap-finite.md) repeats the graph
 construction on those groups. For subexponential J it suffices to
 bound the largest prefix count in any one selected interval at
@@ -518,6 +555,13 @@ Either test characterizes subexponential J using fixed positive
 exponents for the block lengths. The general growth estimates
 remain open.
 
+For the [support counter](support-mirror.md) one can
+[discard samples](rank-gap-escape.md) at block length K
+if every individual occupancy indicator on
+their isolated cycle has period below the cube root of 2K.
+In particular the combined period of many short clocks need
+not be charged.
+
 A [reduced permutation](rank-gap-kernel.md)
 gives an equivalent alphabet bound on the kernel section. The
 [width observation](rank-gap-widths.md) shows one reason the
@@ -533,6 +577,11 @@ proves an unconditional upper bound
 
 It saves more than any fixed power of n over the corresponding sector
 bound. The exponential base is still greater than one.
+
+For endpoints witnessed within polynomially many ticks the
+[finite contact bound](rank-gap-capacity.md) saves a factor
+of \(\exp(n^{1-o(1)})\) over the sector bound. Longer waits between
+contacts are still possible.
 
 Related reductions explain how much freedom there is in choosing
 which interactions to count.

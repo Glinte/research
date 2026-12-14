@@ -300,10 +300,25 @@
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_gap_band_tests.py`](../../rank_gap_band_tests.py)
 
+## [Arbitrary phase choices along a chain of long nested gaps](../../rank-gap-branch.md)
+
+- Code · [`rank_gap_branch.py`](../../rank_gap_branch.py)
+- Tests · [`rank_gap_branch_tests.py`](../../rank_gap_branch_tests.py)
+
+## [A subpower loss in the exponential rate for finite rank covers](../../rank-gap-capacity.md)
+
+- Code · [`rank_gap_capacity.py`](../../rank_gap_capacity.py)
+- Tests · [`rank_gap_capacity_tests.py`](../../rank_gap_capacity_tests.py)
+
 ## [One gap at a time suffices for rank counting](../../rank-gap-descent.md)
 
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_gap_descent_tests.py`](../../rank_gap_descent_tests.py)
+
+## [Ignoring sampled cycles with short individual periods](../../rank-gap-escape.md)
+
+- Code · [`rank_gap_escape.py`](../../rank_gap_escape.py)
+- Tests · [`rank_gap_escape_tests.py`](../../rank_gap_escape_tests.py)
 
 ## [Ordered rank samples for the hidden pieces](../../rank-gap-exposure.md)
 
@@ -329,6 +344,11 @@
 
 - Code · [`rank_gap_leaves.py`](../../rank_gap_leaves.py)
 - Tests · [`rank_gap_leaves_tests.py`](../../rank_gap_leaves_tests.py)
+
+## [Two gap observations of one particle gate](../../rank-gap-pairs.md)
+
+- Code · [`rank_gap_pairs.py`](../../rank_gap_pairs.py)
+- Tests · [`rank_gap_pairs_tests.py`](../../rank_gap_pairs_tests.py)
 
 ## [Bounding the short charge from sparse rank observations](../../rank-gap-peaks.md)
 
