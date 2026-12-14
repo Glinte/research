@@ -1,8 +1,10 @@
 // Finite certificate for agreement through the penultimate rank.
 // Compile with g++ -std=c++17 -O3 rank_shadow.cpp -o /tmp/snaperz-shadow
 #include <algorithm>
+#include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <limits>
 #include <numeric>
 #include <stdexcept>
 #include <string>
@@ -64,6 +66,58 @@ Sample measure(int m, int k, int steps) {
     return {steps+1, changed, longest};
 }
 
+using Word = std::uint64_t;
+constexpr Word even = ~Word(0)/3;
+
+// Each block has a zero-padded successor. If there is a larger tape,
+// check for a right swap that its first extra mark would suppress.
+template<bool compare>
+bool layer(Word* a, int blocks, Word mask, const Word* larger = nullptr) {
+    Word prev = 0, carry = 0, blocked = 0;
+    for (int i = 0; i < blocks; ++i) {
+        const Word x = a[i], right = (x >> 1) | (a[i+1] << 63);
+        const Word enabled = mask & ((x << 1) | (prev >> 63) | (x << 2) | (prev >> 62));
+        const Word swap = (x ^ right) & enabled;
+        if constexpr (compare) {
+            const Word neighbor = (larger[i] >> 1) | (larger[i+1] << 63);
+            blocked |= x & swap & neighbor;
+        }
+        a[i] ^= swap | (swap << 1) | carry;
+        carry = swap >> 63;
+        prev = x;
+    }
+    return blocked != 0;
+}
+
+Word scan(int m, int k, Word limit, int blocks) {
+    const int p = m/2, r = p+k/2;
+    std::vector<Word> x(blocks+1), y(blocks+1);
+    for (int i = 0; i < r; ++i) {
+        y[i/64] |= Word(1) << (i%64);
+        if (i < p) x[i/64] |= Word(1) << (i%64);
+    }
+    for (int q = 1; q <= 2*p-2; ++q)
+        layer<false>(x.data(), blocks, even << ((p+q)%2));
+    for (int q = 1; q <= r+p-2; ++q)
+        layer<false>(y.data(), blocks, even << ((r+q)%2));
+    Word mask = even << ((p-1)%2);
+    for (Word t = 1; t <= limit; ++t) {
+        if (layer<true>(x.data(), blocks, mask, y.data())) return t;
+        layer<false>(y.data(), blocks, mask);
+        mask = ~mask;
+    }
+    return limit+1;
+}
+
+Word paired(int m, int k, Word limit) {
+    if (m < 4 || k < 2 || m%2 || k%2 || m > 1000000000-k ||
+        limit == std::numeric_limits<Word>::max())
+        throw std::invalid_argument("use even m >= 4 and k >= 2 with m+k <= 10^9");
+    const int blocks = (3*((m+k)/2)+63)/64;
+    if (blocks <= 4) return scan(m, k, limit, 4);
+    return scan(m, k, limit, blocks);
+}
+
 bool exceptional(int m, int k) {
     return (m == 50 && (k == 4 || k == 6 || k == 7 || k == 12 || k >= 14))
         || (m == 66 && k == 12)
@@ -83,6 +137,7 @@ void certificate() {
     for (int m = 3; m <= 161; ++m) {
         for (int k = 1; m+k <= 224; ++k) {
             const int v = measure(m, k, horizon).first;
+            if (m%2 == 0 && k%2 == 0) check(paired(m, k, horizon) == Word(v));
             table[m][k] = v;
             ++count;
             check((v > horizon) == exceptional(m, k));
@@ -102,6 +157,8 @@ void certificate() {
     for (int k : {12, 14}) check(measure(50, k, 366649).first == 366649);
     check(measure(66, 12, 366883).first == 366883);
     check(measure(114, 6, 101933).first == 101933);
+    check(paired(242, 6, 300547) == 300547);
+    check(measure(242, 6, 300547).first == 300547);
     const auto sample = measure(50, 19, 366649);
     check(sample.first == 366649 && sample.changed == 11989 && sample.longest == 1);
     std::cout << "verified " << count << " short comparisons and all long cases outside"
@@ -111,11 +168,16 @@ void certificate() {
 
 int main(int argc, char** argv) {
     if (argc == 1) certificate();
+    else if (argc == 5 && std::string(argv[1]) == "--paired") {
+        const int m = std::stoi(argv[2]), k = std::stoi(argv[3]);
+        const Word limit = std::stoull(argv[4]);
+        std::cout << paired(m, k, limit) << '\n';
+    }
     else if (argc == 4) {
         const int m = std::stoi(argv[1]), k = std::stoi(argv[2]), t = std::stoi(argv[3]);
         if (m < 3 || k < 1 || t < 0 || t >= 2147483647 || m > 2147483647-k)
             throw std::invalid_argument("use m >= 3, k >= 1 and a nonnegative horizon");
         const auto result = measure(m, k, t);
         std::cout << result.first << ' ' << result.changed << ' ' << result.longest << '\n';
-    } else throw std::invalid_argument("usage: rank_shadow [m k horizon]");
+    } else throw std::invalid_argument("usage: rank_shadow [[--paired] m k horizon]");
 }
