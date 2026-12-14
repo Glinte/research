@@ -261,6 +261,9 @@ class VisibleTests(unittest.TestCase):
             changed = next(variations(key[1], w.at(node, end-1)))
             altered = w.join(w.slice(node, 0, end-1), w.letter(changed))
             self.assertIsNone(verify.prefix({**data, key: altered}, ticks, unique=False), key)
+        verify.scale = 4096
+        verify.gaps.certify = lambda *args: None
+        self.assertEqual(verify.prefix(data, ticks, unique=False), frame)
 
     def test_discovery(self):
         for n in range(2, 15, 2):

@@ -201,6 +201,8 @@ The [tests](test_rank_visible.py) force the fallback at
 every prefix of widths eight and fourteen. They compare
 the retained projections with direct sweeps and inject
 conflicts at all four combinations of adjacent flags and
-at a terminal gap.
+at a terminal gap. The compressed prefix spanning nearly
+\(2^{35}\) laps at width eight gives the same endpoint,
+counts and parity with both gap checks.
 
     python3 -m unittest test_rank_visible
