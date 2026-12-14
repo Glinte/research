@@ -208,3 +208,114 @@ together, proving the bound on F.
 All bare summaries and both uses of C read only the
 original inputs. There is no chain of polynomial
 bounds through successive sites.
+
+## What is left if the wait list contains only a
+
+Write \(D_0\) for the same score using the retained a
+word with **no** bit on ordinary episodes. As before the
+first word is A marked with P and Q. In particular at
+even widths these inputs are just plain A and the list
+of waits, separately.
+
+We still get \((R,a,N)\) by the addition above and
+\((R,Q,N)\) from forward A on the reduced list. The
+shorter clock by itself does not complete the argument.
+Its episode end positions are given by the successive
+lengths \(R+1-a\) and its Q positions separately by
+\(Z+1\) from C. We would have to align these two
+individually compressed sets, one inside the other.
+In particular, knowing where C places its marks need
+not tell us cheaply which episode indices they occupy.
+
+There is a sufficient condition using only nearby shifts
+of the reduced list. Put \(S=(R,P,N)\) there. Fix an
+integer \(L\ge0\). On each dyadic length k call a start i
+difficult if **both** of the following hold.
+
+* For some nonzero shift d with \(|d|<k\), the S windows
+  \([i-Lk,i+k+Lk)\) and its translate by d both fit
+  and agree. The length-k a factors starting at i and
+  \(i+d\) differ.
+* Such a shift changes the length-k Q factor instead.
+  This may be the same shift or a different one.
+
+Let B maximize one and the number of distinct joint
+\((a,Q)\) length-k factors having a difficult occurrence,
+divided by k, over all sites and dyadic k.
+
+**Shift bound.** The score F is at most
+\(\operatorname{poly}(n,D_0,L,B)\). In particular if
+one can exclude all difficult starts at a subexponential
+scale L, it suffices to bound \(D_0\) subexponentially.
+The general growth rates are open.
+
+**Proof.** The two words \((S,a)\) and \((S,Q)\) have
+grammars of sizes at most \(g=\operatorname{poly}(n,D_0)\)
+by the preceding addition. At length k set aside the
+\(O((1+L)k)\) starts where an extra \((1+L)k\)
+margin on each side does not fit. On each remaining
+occurrence in either grammar descend to the lowest
+rule whose span contains the length-k factor with
+these margins. Its seam lies strictly inside the
+enlarged interval. Record the rule and the bin of
+the factor's starting offset in that rule, using bins
+of k positions. Each rule has \(O(1+L)\) such bins.
+Together the two records give \(O(g^2(1+L)^2)\) groups.
+
+In one group let x and y be the offsets within these
+bins on the a and Q readings. Consider any occurrence
+at i. If another member has the same x and offset
+\(y'\) giving a different Q factor, then \(d=y'-y\)
+certifies the second condition. Indeed the Q reading
+at i contains both intervals in its rule because the
+extra margin covers this shift. Their S projections
+agree over the required windows because the other
+member used exactly the same x on the a reading.
+Similarly a member with the same y and a different
+a factor gives the first condition.
+
+Consequently at every nondifficult occurrence either
+x fixes the joint factor throughout that row of the
+group or y fixes it throughout that column. These
+contribute at most \(2k\) distinct factors per group.
+All other distinct factors cost at most Bk globally.
+This proves the bound at dyadic k. At an intermediate
+length use the next power of two and take prefixes,
+paying at most that many starts near the end where
+extension fails. This proves the claimed bound by
+the first theorem.
+
+## Checks
+
+The [scalar checker](rank-flux-erasure-split.py) verifies
+the two length formulas on both the full and reduced
+lists against C groups, checks the reflected readings
+and recovers W using just the next initial support at
+Q positions. To test the shift bound it names dyadic
+factors by pairs of exact half names, collecting
+\(2L+1\) names per S window. In either direction, for
+each window and each payload it suffices to remember
+the most recent occurrence and the most recent one with
+a different payload. This finds every difficult start
+without enumerating all its possible shifts.
+
+At scale one no difficult start occurs at any width
+from 2 through 36. At scale zero there are two such
+starts at width 35 among 812,061 retained episodes.
+Take site 29 and episode 15,468 in its reduced list,
+both numbered from zero. The following six entries have
+N zero throughout.
+
+| Field | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| R | 6 | 3 | 6 | 3 | 6 | 3 |
+| a | 1 | 0 | 3 | 0 | 3 | 0 |
+| b | 4 | 1 | 2 | 1 | 2 | 2 |
+| Q | 1 | 0 | 1 | 0 | 1 | 1 |
+
+The two length-four windows at offsets zero and two
+agree in S. Their a factors differ at the first entry
+and their Q factors at the last. The conflict disappears
+when the required matching margins are added.
+
+    python3 rank-flux-erasure-split.py
