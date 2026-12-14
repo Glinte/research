@@ -38,7 +38,10 @@ marker. Together these improve the entropy bound in (4) to
 1/(2g−5). The [crossing argument](#14-overtaking-zeros)
 saves a number of phases growing logarithmically in each
 marker gap. Combining it with the [two-pair test](#15-two-earlier-pairs)
-gives at least 1/(2g−7) when all gaps are at least 62.
+gives at least 1/(2g−7) when all gaps are at least 62. The
+[rank comparison](#16-comparing-the-first-different-rank) saves
+1+ceil(log₂(d/2)) paired bits deterministically at each gap d
+and yields at least 1/(2g−16) for gaps of at least 106.
 
 This is an information requirement on the columns at a closely
 spaced series of doublings. For instance, suppose that along a
@@ -1327,3 +1330,206 @@ probability tending to one by the bounded martingale
 difference estimate of Section 14. The same proof as for
 (15) now gives η≥1+2h. Apply the upper estimate and
 reweighting of Section 14 to obtain (20).
+
+## 16. Comparing the first different rank
+
+The saving in Section 14 can be made deterministic, in **paired**
+bits for every strip. For even d>0 set
+
+    m = d/2,       c(d) = 1 + ceil(log₂ m).
+
+**Theorem.** Suppose a binary marker is d levels above another.
+For L≥1, the first L+d−c(d) paired bits of the upper marker
+starting at phase one determine both of the following.
+
+* The first L paired bits of the lower marker.
+* Every entry in the strip at phase one, including both markers.
+
+The [algorithm](mass_kernel_markers.py) uses O(d²(L+d)) operations
+on integers of O(log(L+d)) bits. The [checks](mass_kernel_markers_test.py)
+compare the reconstruction to direct predecessors on all upper
+paired periods through eight and gaps through eighteen.
+
+### Ranks at odd levels
+
+For a paired marker y, write its odd-level lift as
+
+    C(y)_(2j−1) = 1,          C(y)_(2j) = 2 y_j.
+
+Here y_j is the bit of the pair at phases 2j−1,2j. Use (2) to
+check the lift. The two markers give the initial and final
+columns of a sequence A_t starting at the upper C(y), taking
+A_(t+1)=H² A_t through t=m−1. For each column A, put
+
+    n(s) = (s+A(s))/2,        z_i = max {s : n(s) ≤ i},
+    Q_i = 2i−z_i.
+
+Thus rank i stands at phase z_i. The ranks at phase s are
+n(s) through n(s+1)−1. The profiles are bounded in a fixed strip,
+so these maxima exist. For C(y) we have Q_i=y_i. Use the ranks
+without spatial drift, q^t_i=Q_(i−t) for A_t. Then
+
+    q^(t+1) = G q^t,
+
+by the [paired rank formula](cyclic-fuss.md#5-the-erasure-tree).
+Writing x=q^t and v=q^(t+1), the rule is
+
+    v_i = x_i           if x_i < x_(i−1),
+          v_(i−1)+2     otherwise if x_i=x_(i−1) or x_(i+1)=x_i+2,
+          x_i−1         otherwise.                             (21)
+
+These are local equalities and also apply in the limits of
+Section 5. All ranks are nonnegative, with upward steps at most
+two. The decrease at a fixed rank is at most one per tick, since
+in positions a particle moves right by at most one. Equivalently
+apply (21) from a drop on a finite circle, then pass to limits.
+Thus with u=m−t ticks left, terminal binarity gives
+
+    q^t_i ≤ u+1,             A_t(s) ≤ u+2.                      (22)
+
+Indeed rank n(s)−1 has position at most s−1. Also, a block of r
+consecutive ranks of height at least two needs at least r more
+ticks before binarity. By (21) every rank in it except possibly
+the leftmost remains at least two after one tick.
+
+### Following a difference
+
+Take two strips with different answers. Stop at the first t
+when their A_t differ at phase one or two, or at t=m if earlier
+columns agree at those phases. This suffices since the even
+column H A_t at phase one uses only those two values. In the
+second case the terminal columns must differ within phases 1
+through 2L. At every step through the stop let p≥1 be the first
+phase where the two current odd columns differ, and put
+
+    h = min A_t(p),          r_t = (p+h)/2.
+
+Such a p exists, since agreement on a whole right half-line
+would give agreement at every later tick by (1). Call the side
+with the larger value at p high. Rank r_t on that side is at
+phase at most p−1, giving rank height at least h+1. Consequently
+h≤u. If the stop is T,
+
+    r_T ≤ L + floor((m−T)/2).                                 (23)
+
+At the top r_0 is the first different paired bit. We will show
+that r_t decreases by at most two per step and a decrease by
+two has a further cost.
+
+Suppose t<T, so p≥3. Write A for the current odd column on
+each side, B=H A and V=H B. The first difference in B is at
+j=p−1. Its smaller value w there is h on a drop to h in A and
+h−1 otherwise. The high side stays high. If V differs at j−1,
+that difference extends to the left precisely through any
+preceding flats in B, up to phase one. Each backward extension
+raises both values by one. Thus
+
+    2r_(t+1) = j−1 + min V(j−1) ≥ j−1 + w−1 ≥ 2r_t−4.
+
+The first inequality uses B(j)−1 as a lower bound for V(j−1)
+on a rise in B, and B(j) on a drop or flat. For a flat use
+V(j)≥B(j)−1. If V agrees at j−1, it agrees also to its left,
+so 2r_(t+1)≥j+min V(j)≥j+w−1 by monotonicity of s+V(s).
+
+For equality r_(t+1)=r_t−2 both sides must rise at j in A
+and at j−1 in B. In particular w=h−1>B(j−1), and the high
+side remains high. Put k=r_t+t in its undrifted ranks x. Then
+
+    x_k = x_(k−1)+2,          x_(k−1) > x_(k−2).
+
+Indeed ranks r_t and r_t−1 are both at j in the current phase
+coordinates. If rank r_t−2 is not there, only one of these
+ranks is shared at j with the other column, giving h=A(j)+1.
+Then B(j−1)<A(j) requires a rise into A(j), placing rank r_t−2
+at j−1. These relations give both assertions. By (21),
+
+    v_(k−1) = v_(k−2)+2,         v_k ≥ x_k−1 ≥ 2.
+
+This fastest decrease is impossible at t=0 since x is binary.
+A run of a≥1 fastest decreases produces **a+1 consecutive
+ranks at least two** in one side. Each new step adds a rank
+on the left since k decreases by one. The two ranks just
+checked include the previous left endpoint, and the rest of
+the block stays at least two by (21). The high side is the
+same throughout. Therefore each such run ending with u ticks
+left has a+1≤u.
+
+### Counting runs
+
+Let b be the number of steps through T with decrease less than
+two and put u=m−T. We have
+
+    r_0 ≤ L + 2m − b − ceil(3u/2).
+
+Read back from the stop, starting with u remaining ticks. Each
+of b groups prepends a possibly empty fastest run followed in
+this reading order by one slower step. This exhausts the steps
+since the initial step is slower. When v ticks remain, a group
+increases v to at most v+max(0,v−1)+1=max(1,2v).
+If u=0 this gives m≤2^(b−1). If u≥1 it gives m≤2^b u,
+and ceil(3u/2)≥1+ceil(log₂ u). In either case
+
+    b + ceil(3u/2) ≥ c(d).
+
+So the upper columns already differ within the stated prefix.
+
+### Reconstruction without a continuation oracle
+
+Try the 2^(1+c(d))=O(d) possible tails extending the supplied
+prefix to N=L+2m+1 paired bits. Complete each to a nonconstant
+periodic word of odd period, appending 01 and one more zero if
+needed. Such a period cannot collapse by the
+[period-loss rule](cyclic-fuss.md#2-a-permutation-with-lengths).
+Compute the columns A_t and H A_t in each trial. Reject violations
+of A_t(s)≤u+2 at phases one and two, and any terminal prefix
+through phase 2L outside the form C(y). The remaining trials
+have definite answers, possibly different.
+
+All these local checks are safe. If two completions of one
+N-bit word differ at phase s in A_t, then
+
+    s + min A_t(s) + 4t > 2N                                 (24)
+
+by Section 3 applied to the smaller value. Hence any true
+completion passes the same checks as its trial and gives the
+same answer. This uses s≤2 and A_t(s)≤u+2, or s≤2L and
+A_m(s)≤2, for the true completion.
+
+For two surviving trials giving different answers use the same
+first differences through T. The argument for r_(t+1)≥r_t−2
+did not use terminal binarity. The local checks give
+r_T≤L+u+1, where u=m−T. Hence r_t+2t≤N throughout the comparison.
+By (24) all phases before each first difference, its smaller
+value and which side is high remain unchanged under **any**
+completion on either side. For the earlier phases use the
+monotonicity of s+A_t(s).
+
+If h>m−T at a stop with p≤2, reject the high trial by (22).
+Otherwise (23) holds. The counting argument then forces some
+fastest run with a+1>v at v remaining ticks, since the two
+trials agree on the supplied prefix. Reject the high trial in
+that run. The same high ranks would be forced on every true
+completion of its N bits, even keeping the other trial fixed.
+The algorithm can use either violation as soon as found.
+
+Keep a stack of guesses all giving one answer. A new surviving
+guess giving that answer joins the stack. For a different
+answer compare with the last guess, discarding the loser until
+the new guess loses or the stack is empty. Insert the new
+guess if it survived. A true guess is never discarded, so the
+final common answer is correct on the promise. There are O(d)
+trials and comparisons, each taking O(d(L+d)) operations even
+recomputing the columns of a stored guess.
+
+### Entropy
+
+For the law of Section 5 with gaps at least 22, Section 15 and
+the deterministic prefix estimate give
+
+    E(1/h(D)) ≤ 2g − 2 − 2 E c(D_0).                           (25)
+
+Indeed concatenate the windows for k gaps starting with L=1.
+The row through those gaps is read from 1+sum_j (D_j−c(D_j))
+paired bits at the top. The upper entropy estimate and
+reweighting of Section 13 apply directly, with η≥1+2h.
+For gaps at least 106, this yields h≥1/(2g−16).

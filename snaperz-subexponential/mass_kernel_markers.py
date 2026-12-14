@@ -4,7 +4,7 @@ from functools import cache
 from itertools import product
 
 from carry_return_resets import predecessors
-from height_rows import local
+from height_rows import back, local
 
 
 def _extensions(b, odd):
@@ -101,3 +101,92 @@ def choices(bits, gaps):
         bits = lower(bits, gap)
         out.append(bits[0])
     return tuple(reversed(out))
+
+
+def rank_saving(gap):
+    """Paired bits saved by comparing ranks in a strip of gap levels."""
+    if type(gap) is not int or gap < 2 or gap % 2:
+        raise ValueError("use a positive even marker gap")
+    return 1+(gap//2-1).bit_length()
+
+
+def _trial(bits, half, length):
+    """Periodic continuation, rejected only on forced local violations."""
+    # A nonconstant word of odd period avoids every loss of period.
+    word = bits+(0, 1)+(0,)*(1-len(bits) % 2)
+    column = tuple(v for a in word for v in (1, 2*a))
+    odd = []
+    row = []
+    for remaining in reversed(range(half+1)):
+        if max(column[:2]) > remaining+2:
+            return None
+        odd.append(column)
+        if remaining < half:
+            row.append(column[0])
+        even = back(column)
+        row.append(even[0])
+        if remaining:
+            column = back(even)
+    if (any(v != 1 for v in column[:2*length:2])
+            or any(v > 2 for v in column[1:2*length:2])):
+        return None
+    lower_bits = tuple(v//2 for v in column[1:2*length:2])
+    return odd, (lower_bits, tuple(reversed(row)))
+
+
+def _loser(first, second):
+    """Eliminate one of two trials with distinct answers, by Section 16."""
+    previous = None
+    run = 0
+    for t, (a, b) in enumerate(zip(first, second)):
+        remaining = len(first)-1-t
+        i = next(i for i, v in enumerate(a) if v != b[i])
+        small = min(a[i], b[i])
+        rank = (i+1+small)//2
+        high = int(a[i] < b[i])
+        if previous == rank+2:
+            run += 1
+            if run+1 > remaining:
+                return high
+        else:
+            run = 0
+        if i < 2:
+            if small > remaining:
+                return high
+            break
+        previous = rank
+    raise AssertionError("insufficient rank saving")
+
+
+def recover(bits, gap):
+    """Recover a lower marker prefix and a row from a promised upper prefix.
+
+    The upper bits start at an odd phase. The row lists the heights at
+    that phase in increasing level order, including both markers. See
+    Section 16 of height-rows.md for the polynomial comparison algorithm.
+    """
+    bits = tuple(bits)
+    saving = rank_saving(gap)
+    length = len(bits)-gap+saving
+    if length < 1 or any(v not in (0, 1) for v in bits):
+        raise ValueError("a longer binary marker prefix is required")
+    # All survivors so far give the same answer. Keep even duplicate
+    # answers, as a particular representative can fail a later comparison.
+    survivors = []
+    answer = None
+    for tail in product(range(2), repeat=saving+1):
+        trial = _trial(bits+tail, gap//2, length)
+        if trial is None:
+            continue
+        odd, result = trial
+        while survivors and result != answer:
+            other, _ = _trial(bits+survivors[-1], gap//2, length)
+            if _loser(odd, other) == 0:
+                break
+            survivors.pop()
+        else:
+            survivors.append(tail)
+            answer = result
+    if not survivors:
+        raise ValueError("no compatible marker prefix")
+    return answer

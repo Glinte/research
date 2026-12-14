@@ -2,7 +2,9 @@ import unittest
 from itertools import product
 
 from height_rows import back, branch, lifts, local, saturated, window
-from mass_kernel_markers import ambiguity, choices, lower, rightmost
+from mass_kernel_markers import (
+    ambiguity, choices, lower, rank_saving, recover, rightmost,
+)
 
 
 class PairedMarkerTests(unittest.TestCase):
@@ -90,6 +92,41 @@ class PairedMarkerTests(unittest.TestCase):
                         self.assertEqual(lower(z, gap), b[1::2])
                         gaps.add(gap)
         self.assertTrue({4, 6, 8, 10, 14} <= gaps)
+
+    def test_rank_windows(self):
+        gaps = set()
+        for d in range(2, 9):
+            for y in product(range(2), repeat=d):
+                b = tuple(v for v in y for _ in range(2))
+                b = (b[-1],)+b[:-1]
+                row = [b[1]]
+                for gap in range(1, 19):
+                    if min(b) == max(b):
+                        break
+                    b = back(b)
+                    row.append(b[1])
+                    if gap % 2 or min(b) or max(b) != 1:
+                        continue
+                    gaps.add(gap)
+                    for length in (1, d):
+                        bits = window(y, 0, length+gap-rank_saving(gap))
+                        old, heights = recover(bits, gap)
+                        self.assertEqual(old, window(b[1::2], 0, length))
+                        self.assertEqual(heights, tuple(reversed(row)))
+        self.assertTrue({4, 6, 8, 10, 14, 18} <= gaps)
+
+    def test_rank_saving(self):
+        self.assertEqual(rank_saving(106), 7)
+        for half in range(1, 1025):
+            saving = rank_saving(2*half)
+            self.assertLessEqual(half, 2**(saving-1))
+            self.assertLess(2**(saving-1), 2*half)
+        for gap in (0, 3, 5, 6.0):
+            with self.assertRaises(ValueError):
+                rank_saving(gap)
+        for bits in ((0, 0), (1, 1, 2)):
+            with self.assertRaises(ValueError):
+                recover(bits, 4)
 
     def test_single_zero_proof(self):
         # A true zero is always computed. A one can follow from failure
