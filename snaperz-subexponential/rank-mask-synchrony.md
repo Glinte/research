@@ -54,6 +54,10 @@ In the second case at least one period is at most
 \(p_i\le D/(R-1)\) on each edge. The proportional case is
 unresolved, and D can itself be exponentially large.
 
+The shifts can also be required to
+[break every corresponding period](#the-same-shifts-break-periods-on-both-boundaries)
+of both run lengths and transfer amounts on one common slot.
+
 ## Choosing both boundaries
 
 Use the [marked windows](rank-mask-passages.md#a-common-strip-in-many-windows)
@@ -197,3 +201,67 @@ Otherwise triangulate the hull using every point as a vertex,
 subdividing edges at collinear points. There are at least
 \(R-2\) triangles, each of area at least \(1/(2U_lU_r)\)
 by the integer determinant bound. This proves (2).
+
+## The same shifts break periods on both boundaries
+
+We can take a subfamily still of size \(R\ge Q^{44}\), sorting
+and indexing again from zero so (1) and the alternatives hold
+for this subfamily. At both edges i, write \(X_i\) for preceding
+1-run lengths at ordinary zeros, and \(F_i^a\) for amounts sent
+at those zeros in window a. There is a common ordinary time
+interval inside the aligned windows such that, on its zero
+indices at each i, **none** of the words \(X_i,F_i^a\) has any
+of the periods
+\[
+                  d_i^c-d_i^f,\qquad c>f .
+\]
+In particular all periods \(e p_i,\ 1\le e<R\) fail there too.
+Indeed among R multiples of \(p_i\) two must agree modulo
+\(e p_i\), and a period implies all its positive multiples.
+
+Choose a slot marked in at least \(Q^{49}\) windows, beginning
+at offset \(A=jL\) from the respective anchors. Use the same
+relative offsets
+\[
+       [A-L/2,A+5L/2]
+\]
+about u for ordinary replay and v for reflected replay, rounding
+inwards. In the latter replay use the negatives of these ticks
+in increasing inverse time. In each replay fix the row on
+\([l,r)\) at the initial tick and just after the final tick.
+Also fix \(P_l\) at the initial reflected tick and \(P_r\)
+just after the final reflected tick. This costs at most
+\(Q^4(n+1)^2\) choices, leaving the claimed size.
+
+For **each** replay and either i, any two members must have
+different signed current words at i. If the left currents
+agreed, the initial strip row and common right mask would
+give the same strip evolution. If the right currents agreed,
+the final strip row and common left supports and masks would
+do so by backward replay. In the reflected replay the fixed
+mass on the corresponding end also gives \(P_h,P_{h+1}\) on
+the whole replay interval. The [rank identity](rank-mask-powers.md#using-the-other-replay)
+therefore gives both masses on \([A,A+2L]\) about v, with a
+tick to spare. Positive increments give the target masks.
+Thus agreement in either replay would repeat the later marked
+k-word, since both choices of origin are at most \(L/64\)
+before the anchor and \(k\le L/Q\).
+
+Use the ordinary interval \([A-L,A+3L)\) about u. It lies
+inside \([-2L,(Q+2)L)\) even at the last slot. Every mismatch
+is at a zero, as collision currents are always minus one.
+At a reflected mismatch with relative zero index j the amounts
+in windows c and f are
+\(X_i(j-z_i^c),X_i(j-z_i^f)\) by the matching rule. Both
+positions lie in the stated ordinary interval since the change
+of relative time is at most \(L/64+n\).
+
+At an ordinary mismatch of c and f with relative zero index q,
+their two amounts appear in **any** retained window a at
+\[
+                 q+z_i^c-z_i^a,\qquad q+z_i^f-z_i^a.
+\]
+Indeed these are the positions reading the same reflected
+run lengths as the two mismatching amounts. The shifts cost
+at most \((n+1)B\) ordinary ticks, so both positions are
+inside the interval. This proves the simultaneous failures.
