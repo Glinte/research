@@ -117,6 +117,15 @@ have average log-score \(o(n)\) over distinct pairs. At a
 chosen scale m, the reflected comparison is needed only at
 distances m and \(2m+9\).
 
+The [mixed test](rank-triple-backward.md) uses just one
+distance m for reflected comparisons. Take ordinary XORs
+between collision masks and compare \(M_i(t)\) with
+\(T_{i+m}(-t)\) by XOR. It suffices that the two kinds
+of words have sublinear average log-score over the pairs
+as in that test. The proof replays a strip backwards from
+changes in the mass at its right cut plus an adjustment
+that vanishes when the receiving site is empty.
+
 The triple tells us when a collision continues on the next
 tick. At the left boundary of a strip, one triple and its
 reflection give the changes of the mass before that site

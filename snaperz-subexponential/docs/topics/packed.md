@@ -1241,6 +1241,11 @@
 
 - Tests · [`rank_transfer_windows_tests.py`](../../rank_transfer_windows_tests.py)
 
+## [One distance for reflected comparisons with a triple](../../rank-triple-backward.md)
+
+- Code · [`rank_triple_backward.py`](../../rank_triple_backward.py)
+- Tests · [`test_rank_triple_backward.py`](../../test_rank_triple_backward.py)
+
 ## [Linear error through a chain of triple readings at even widths](../../rank-triple-chain.md)
 
 - Tests · [`test_rank_triple_chain.py`](../../test_rank_triple_chain.py)
