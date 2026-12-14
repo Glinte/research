@@ -401,7 +401,15 @@ rectangle. The corresponding range is given as \((a,b]\).
 | 50 | 168 | 0 | 40 | 23 |
 | 69 | 168 | 0 | 40 | 23 |
 
-In particular the high counts here need not grow with the
-length of the lap. The equality at widths 50 and 69 concerns
-the optimum and its listed coordinates. It does not show
-that the underlying words are equal.
+The matching maxima in the table come with identical particle
+histories. At widths 50 and 69 the winning gap for the first
+40 particles consists of outputs 73179 through 129893 and
+73198 through 129912 respectively. The 56715 prefix rows
+agree term by term. At site 23 all 844 phrase ends in this
+gap agree after subtracting n from the time. At widths 19
+and 25 the first 16 particles likewise agree over outputs
+19 through 453 and 25 through 459, and all 30 ends at
+site 11 agree after the same adjustment. These are finite
+comparisons. The phrases use a dictionary pooled over the
+entire lap, so even identical rows within a gap would not
+by themselves force equal phrase ends.

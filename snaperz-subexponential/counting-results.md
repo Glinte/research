@@ -41,6 +41,23 @@ history at once. The [finite recursion](rank-gap-finite.md) and
 The unresolved step is to bound the number of different histories
 encountered on the orbit from the packed start.
 
+A [joint test](rank-gap-phrases.md) uses both ideas. At a fixed
+site end a phrase as soon as its nonconstant support word is
+new anywhere on the lap so far. A phrase belongs to a group of
+particles. When that group next meets a neighbor, the resulting
+interaction must itself be new. This lets us keep just the
+branches producing new phrases for that site. At width 69 at
+most 3116 of 969867 interaction types survive for any one site.
+
+Two bounds together would suffice. Inside one isolated group,
+bound the number of disjoint blocks of phrases in which every
+internal cut meets. Also bound how many times the same kind of
+split at [two nearby cuts](rank-gap-phrases.md#a-single-rectangle-and-two-cuts-near-its-right-edge)
+recurs with many new phrases on both branches. The second score
+never exceeds one through width 42 or at widths 50 and 69.
+The first reaches 619 at width 39. The general growth of both
+scores is open.
+
 ## Counting distinct substrings at one site
 
 The [local history counter](local-history.md) takes **poly(n,D)**
@@ -468,6 +485,15 @@ reach a fixed threshold. Exponential growth would force linearly
 many such choices with every combination occurring on the lap.
 Both routes still require growth bounds.
 
+For the one-step count G, [edge contacts](rank-gap-edge.md)
+either give a large interior group or lead to disjoint covers
+on shorter ranges, possibly on different cycles. When individual
+rank words have small factor ratios, a large G also forces
+[many histories with common boundary motions](rank-gap-drive.md).
+[Narrow binary trees](rank-gap-narrow.md) of every fixed depth
+exist on connected laps away from the packed start. Their
+construction does not show exponential terminal durations.
+
 The [sliding window theorem](rank-window.md) gives an equivalent
 factor ratio for J. Join neighboring particles whenever they have
 had contact in the last k outputs. Count the different normalized
@@ -610,6 +636,13 @@ further. Even a long-period block can be discarded if it
 contains few different words at the site and length being
 tested. A bound on the number of representatives needed for
 the remaining words is equivalent to the site support criterion.
+
+One can also [bisect the time interval](rank-gap-novel.md).
+At each split count the distinct support words of one length
+seen only on the left and those seen only on the right, at a
+common site. The smaller count divided by length suffices,
+testing only splits where the two halves keep the parent's
+left boundary and lose a bounded number of ranks at the right.
 
 A [reduced permutation](rank-gap-kernel.md)
 gives an equivalent alphabet bound on the kernel section. The

@@ -325,6 +325,16 @@
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_gap_descent_tests.py`](../../rank_gap_descent_tests.py)
 
+## [Common boundary histories on one side of a closing contact](../../rank-gap-drive.md)
+
+- Code · [`rank_gap_drive.py`](../../rank_gap_drive.py)
+- Tests · [`rank_gap_drive_tests.py`](../../rank_gap_drive_tests.py)
+
+## [Moving a first cover away from an edge](../../rank-gap-edge.md)
+
+- Code · [`rank_gap_edge.py`](../../rank_gap_edge.py)
+- Tests · [`rank_gap_edge_tests.py`](../../rank_gap_edge_tests.py)
+
 ## [Ignoring sampled cycles with short individual periods](../../rank-gap-escape.md)
 
 - Code · [`rank_gap_escape.py`](../../rank_gap_escape.py)
@@ -364,6 +374,16 @@
 - Code · [`rank_gap_leaves.py`](../../rank_gap_leaves.py)
 - Tests · [`rank_gap_leaves_tests.py`](../../rank_gap_leaves_tests.py)
 
+## [Two branches per level from one programmable suffix](../../rank-gap-narrow.md)
+
+- Code · [`rank_gap_narrow.py`](../../rank_gap_narrow.py)
+- Tests · [`rank_gap_narrow_tests.py`](../../rank_gap_narrow_tests.py)
+
+## [Two halves with their own site histories](../../rank-gap-novel.md)
+
+- Code · [`rank_gap_novel.cpp`](../../rank_gap_novel.cpp)
+- Tests · [`rank_gap_novel_tests.py`](../../rank_gap_novel_tests.py)
+
 ## [Two gap observations of one particle gate](../../rank-gap-pairs.md)
 
 - Code · [`rank_gap_pairs.py`](../../rank_gap_pairs.py)
@@ -373,6 +393,11 @@
 
 - Code · [`rank_gap_peaks.py`](../../rank_gap_peaks.py)
 - Tests · [`rank_gap_peaks_tests.py`](../../rank_gap_peaks_tests.py)
+
+## [Which first contacts carry new site words?](../../rank-gap-phrases.md)
+
+- Code · [`rank_gap_phrases.py`](../../rank_gap_phrases.py)
+- Tests · [`rank_gap_phrases_tests.py`](../../rank_gap_phrases_tests.py)
 
 ## [Independent choices inside one packed orbit](../../rank-gap-products.md)
 
