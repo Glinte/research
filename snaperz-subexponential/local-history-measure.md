@@ -28,6 +28,7 @@ Use a cap that fits available memory for large widths.
     /tmp/local-history --multiple 36
     /tmp/local-history --flux 35
     /tmp/local-history --first-hits 35
+    /tmp/local-history --tokens 43
 
 These modes include the root at tick zero and omit its first return.
 The first line reports the period p. The optional cap still counts
@@ -185,6 +186,58 @@ P ties B at widths 21 and 26 and is smaller at the other
 six widths. W has the smallest ratio in each row. Its
 counting bound also depends on the retained gap check.
 The B and P criteria each suffice on their own.
+
+### Erasing silent waits
+
+For either parity and \(n\ge2\), `--tokens` compares the
+plain collision mask A against the two [first-hit scores](rank-flux-tokens.md#results)
+that omit silent waits. A noncollision is 0 and a hit after
+the first in its run is 1. The alphabets differ at first hits.
+
+* **A** gives 1.
+* **D** gives \(1+u+2I\), retaining whether the right
+  neighbor was occupied at birth and whether this was a
+  visible episode with multiple discharges.
+* **E** gives \(1+u+2Q+4W\), with Q and W the visible
+  length tests in the two directions of time.
+
+D alone suffices to bound the work. With E the bound
+also uses the [alignment scale](rank-product-alignment-census.md).
+The table gives the maximizing site and number of distinct
+patterns divided by length, separately for each alphabet.
+
+| Width | A site | A | D site | D | E site | E |
+|---:|---:|---:|---:|---:|---:|---:|
+| 21 | 10 | 361/18 | 11 | 383/17 | 11 | 384/17 |
+| 26 | 10 | 364/18 | 11 | 386/17 | 11 | 387/17 |
+| 29 | 22 | 2703/22 | 22 | 2366/17 | 22 | 2327/17 |
+| 31 | 23 | 29602/27 | 23 | 29055/24 | 23 | 28905/24 |
+| 35 | 23 | 54194/29 | 23 | 55352/26 | 23 | 54707/26 |
+| 36 | 25 | 3857/28 | 25 | 3676/25 | 27 | 3685/25 |
+| 42 | 26 | 68414/36 | 26 | 68884/33 | 26 | 68798/33 |
+| 43 | 25 | 1142029/38 | 24 | 1098706/33 | 24 | 1119012/34 |
+| 50 | 27 | 136951/41 | 27 | 135073/37 | 27 | 134927/37 |
+
+Both marked scores are within 14% of A in these nine
+samples. This gives no general bound on the cost of the
+marks. E can slightly exceed D even though a full D word
+determines E. Computing W from \(I\lor T\) can use the
+next birth, beyond the end of the substring being counted.
+Similarly, recovering u from the earlier B encoding may need
+the hit after the first one.
+
+There are uniform one-sided bounds \(A\le E\le4D\) and
+\(A\le D\le4B\) for these encodings. Either marked word
+projects to A by testing for a nonzero letter. Given a
+length-k substring in D, supply one bit for whether its first
+letter begins a run and one bit for the next u beyond its
+last run start. All first hits and all required T values
+are then known, so at most four E substrings are possible.
+For B, a 2, 3, 4 or 5 gives the corresponding D letter
+immediately. A 1 becomes 2 precisely if it starts a run of
+length at least two. The collision bits immediately before
+and after the substring suffice for this test. Each bound
+holds before maximizing over sites and lengths.
 
 ## What is measured
 

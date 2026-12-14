@@ -6,6 +6,8 @@ labelled. There is **no additional gap parameter** in this
 version. It uses an extra bit at visible runs that discharge
 more than once. We can omit a different label everywhere,
 including at odd widths with arbitrarily long silent waits.
+The [later reconstruction](rank-flux-tokens.md) also
+allows **every 4 to be changed back to 1**.
 
 ## What to measure
 

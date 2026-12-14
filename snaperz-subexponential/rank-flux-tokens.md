@@ -56,7 +56,9 @@ the existing FluxVisible counter computes the first packed
 return, midpoint bit and physical pulse count from n alone
 in deterministic \(\operatorname{poly}(n,D)\) bit work.
 No gap or wait parameter is needed. A subexponential growth
-bound for D on packed laps is open.
+bound for D on packed laps is open. See the [score comparison](local-history-measure.md#erasing-silent-waits)
+for exact values and the [alignment theorem](rank-product-alignment.md#counting-the-packed-period)
+for a counting bound using E.
 
 Indeed \((u,I)\) gives \((u,Q,W)\) by a scan with one
 step of context. It is equivalent to the B marking
