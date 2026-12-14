@@ -4,6 +4,8 @@ from unittest import TestCase
 
 from pruned_forest import positions
 from rank_follower import cut, follower, free_bits, restore, tagged
+from rank_follower_census import anchors, census, edge
+from rank_fringes import exceptions, plateaus
 
 
 class FollowerTest(TestCase):
@@ -51,3 +53,43 @@ class FollowerTest(TestCase):
         self.assertIsNone(follower(y[:-1], s[:-1], 6))
         with self.assertRaises(ValueError):
             follower(y[:7], s[:7], 6)
+
+    def test_predictors(self):
+        radius = 3
+        for n in range(3, 18):
+            paths = positions(n)
+            for i in range(1, n):
+                y, s = cut(paths, i+1)
+                _, j = tagged(paths, i+1)
+                results = edge(paths, i, radius)
+                for right, (mask, outputs) in enumerate(
+                    ((s, paths[i]), (j, free_bits(y, j, s)))
+                ):
+                    if (right and i+1 == n) or (not right and i == 1):
+                        continue
+                    omitted = exceptions(outputs, y, mask, radius)
+                    self.assertEqual(len(omitted), results[right].omitted)
+                    pooled = set()
+                    table = {}
+                    for a, b in plateaus(y):
+                        if right and j[a+1]:
+                            continue
+                        if b-a-1 > radius:
+                            pooled.add(tuple(outputs[a+1:b]))
+                        if a in omitted:
+                            continue
+                        for t in range(a+1, b):
+                            for side, (u, v) in enumerate(((a, t), (t, b))):
+                                key = side, tuple((y[r], mask[r]) if 0 <= r < len(y)
+                                                  else None for r in range(u-radius, v+radius+1))
+                                self.assertEqual(table.setdefault(key, outputs[t]), outputs[t])
+                    self.assertEqual(sum(map(len, pooled)), results[right].symbols)
+
+    def test_anchors(self):
+        paths = positions(27)
+        costs = [edge(paths, i, 27) for i in range(1, 27)]
+        for total, largest, anchor in anchors(costs):
+            choices = [c[0 if i < anchor else 1] for i, c in enumerate(costs, 1)]
+            self.assertEqual(total, sum(c.omitted for c in choices))
+            self.assertEqual(largest, max(c.symbols for c in choices))
+        self.assertEqual(census(paths, 27), (5634, 4, 130, 0, 1135, 17))
