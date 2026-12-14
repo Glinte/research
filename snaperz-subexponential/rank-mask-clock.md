@@ -260,30 +260,49 @@ twice in succession.
 
 ### Candidates after the match
 
-Now put \(d=n-r\), so \(j\le d\) and \(P_j(t)\ge n-d\).
-At ordinary time b the prefix still contains at least
-\(P_j(t)\) particles. Indeed by [particle retiming](support-mirror.md#what-one-edge-sees)
-particle \(P_j(t)\) has the same position there as at
-inverse time t. In ordinary time a prefix loses one unit
-when the destination row has a collision and never loses
-mass otherwise. There are at most d ones of N in
-\((b,t+n-j]\), so the prefix mass stays at least \(n-2d\).
+In fact \(r<T=j(j+1)/2\). Read the interval
+\((b,t+n-j]\) in inverse order, starting at ordinary time
+\(t+n-j\) and ending just after the last update, at b.
+Write C for its number of collisions. Its length is
+\(r+C=P_j(t)-j\). The final prefix mass is at least
+\(P_j(t)\) since by [particle retiming](support-mirror.md#what-one-edge-sees)
+particle \(P_j(t)\) has the same position at ordinary time
+b as at inverse time t.
 
-If \(n-2d\le j(j+1)/2\), then \(d=\Omega(\sqrt n)\).
-Otherwise read each zero run in this interval in inverse
-order. Site j is first empty, then occupied with site
-\(j-1\) empty, allowing either part to be absent. An empty
-site with h predecessors of total mass above \(h(h+1)/2\)
-must fill within \(h(h+1)/2\) steps. Some predecessor at
-distance a has more than a particles and its
-[moving pile](giant-activation.md#8-transferring-both-bounds-to-a-silent-interval)
-reaches the site by that deadline. Apply this first to
-site j and then to site \(j-1\), whose predecessors in the
-second part have the whole prefix mass. For \(j=1\) the
-second part is impossible. A run thus lasts at most
-\(j(j+1)/2+(j-1)j/2=j^2\) ticks. It follows that
-\(n-d\le(d+1)j^2\), giving \(d=\Omega(n^{1/3})\).
-Together the two estimates prove the modulus bound.
+Here is a general bound that allows collisions to interrupt
+the [silent interval argument](giant-activation.md#8-transferring-both-bounds-to-a-silent-interval).
+After T or more noncollisions in any inverse interval,
+the final prefix mass is at most \(T+C\), where C counts
+all collisions in that interval.
+
+Start one mark on every positive pile strictly before j.
+When the right neighbor is occupied, the mark stays with
+its pile and its mass cannot decrease. Otherwise move the
+mark one site right with all but one unit of the pile,
+ending the mark if it dies or reaches j. The marks remain
+distinct because moves are into empty sites.
+
+At distance a from j a mark moves or dies within a
+noncollision ticks. Indeed at the first noncollision there
+is an empty site somewhere to its right through j. If the
+nearest hole is h sites away with \(h\ge2\), the two piles
+just before it are positive. The second empties at the
+next step. Thus the nearest hole advances at least one
+site closer per tick, even during intervening collisions.
+At \(h=1\) the mark moves or dies.
+
+Consequently after T noncollisions every mark has ended.
+A mark initially of mass x at distance a has contributed
+at least \(x-a\) to total positive flux across j, since
+each move costs one and a mark dying earlier has \(x\le a\).
+Summing charges at most T units against the initial prefix
+mass. The only incoming mass is one unit per collision,
+proving the general bound.
+
+In our interval \(r\ge T\) would therefore give
+\(j+r+C=P_j(t)\le T+C\), impossible. Combining \(r<T\)
+and \(r\le n-j\) gives \(n-r=\Omega(\sqrt n)\). Together
+the two estimates prove the modulus bound.
 
 ## Checks
 
