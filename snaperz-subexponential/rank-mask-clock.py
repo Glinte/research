@@ -102,19 +102,22 @@ def check_right(reflected, j, r, t, b):
     later = r[b+1:end+1].count(0)
     d = n-later
     high = j*(j+1)//2
+    ones = sum(r[b+1:end+1])
     assert sum(reflected[b][:j]) >= t+n-b
-    assert sum(r[b+1:end+1]) <= d
+    assert ones == t+n-b-j-later <= d-j
     if n-2*d > high:
         assert later <= (d+1)*j*j
+    if later+j > high:
+        assert later <= (ones+1)*j*j
 
     # Also test the local high-mass condition, which can hold even when
-    # the single lower bound n-2*d on the entire window is too small.
+    # the lower bound later+j on the entire window is too small.
     checked = 0
     empty = active = 0
     for u in range(end, b, -1):
         row = reflected[u]
         mass = sum(row[:j])
-        assert mass >= n-2*d
+        assert mass >= later+j >= n-2*d
         if r[u] or mass <= high:
             empty = active = 0
         else:
@@ -127,7 +130,7 @@ def check_right(reflected, j, r, t, b):
                 empty += 1
                 assert active == 0 and empty <= high
             assert active+empty <= j*j
-    return int(n-2*d > high), checked
+    return int(later+j > high), checked
 
 
 def edge(n, j, m, reflected):
