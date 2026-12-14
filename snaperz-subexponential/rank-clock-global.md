@@ -387,3 +387,36 @@ schedules its distinct k-words are ordinary factors, and
 at most \(k+m\) starts of the reflected readings can cross
 the seam. This conclusion requires neither a bound on
 other masks nor an assumption on the occupied run lengths.
+
+## Finite checks
+
+The [checker](rank-clock-global.py) gives a small example of
+the joining step at width 22. Take the prefix before site 7
+from time 374, sites 7 through 9 from time 672 and the suffix
+from site 10 onward from time 378. Advance all three in
+parallel for 12 rows, using inverse time. Both cut readings
+match, and the three initial strip rows are identical. The
+joined row lies outside the packed lap but the motion is
+exact. On edge 9 the original, joined and delayed words are
+respectively
+
+    011101111101
+    011111011101
+    011111011100
+
+This checks the local exchange mechanism only. It does not
+realize the asymptotic margins or a whole cube.
+
+For the moving scans use \(b=8,\ k=4n\), at widths
+16, 21, 22, 27 and 28. Group occurrences by both starting
+prefixes and take one per distinct target in the group,
+for all \(1\le j\le8\). The checker verifies the disagreement
+inequalities and all splits and schedules for 11,331 pairs.
+In either direction the longest possible match on a
+nonincreasing schedule is obtained by always choosing
+the largest matching edge still available. This choice
+keeps every option that would follow a smaller edge.
+Two windows could still agree at some split only if the
+two maximum matching lengths summed to at least \(k+n-j\).
+
+    python3 rank-clock-global.py
