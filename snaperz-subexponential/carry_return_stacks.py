@@ -224,6 +224,7 @@ class Transcript(NamedTuple):
 def check_stack(v, first, size, now, following):
     """One leaf's contributions to the crossing and internal-edge tests."""
     final = isinstance(following, End)
+    require(len(now.previous) == len(now.delayed) == len(now.crossings) == depth(size))
     initial = now.delayed[0] == -1
     for j in range(len(now.previous)):
         k = j + 1

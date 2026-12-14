@@ -7,7 +7,8 @@ not carry timestamps or elapsed times.
 
 ## 1. Streams available online
 
-Take any path on labels 0 through m−1, padding to a power of two.
+Take any path on labels 0 through m−1, padding to a power of two
+of at least two.
 Give each visit any payload. A node at height k with index j contains
 the labels v with floor(v/2^k)=j. The path in a node is the subsequence
 of visits in that node, in time order. Remember the first label at
@@ -160,3 +161,119 @@ also determine the online recorder's state for continuation.
 The tests cover altered predecessor, exit, delayed and crossing
 records, continuation at every prefix and more than 190000 events
 given by repeated blocks.
+
+## 4. Counting the packed lap with a state machine at each site
+
+Run the inverse sweep at times 1 through p−1 from the packed root,
+omitting both copies of the root. Give each site any deterministic
+machine with at most m states. On its first tick it uses a distinguished
+initial predecessor. On each tick it sees
+
+    pile x_i, right support s_(i+1), incoming flux f_(i−1),
+
+where s_i is positive support and
+
+    f_i = x_i (1−s_(i+1)) − s_i,    x_i' = x_i + f_(i−1) − f_i.
+
+Take outside support and boundary flux zero. The machine chooses its
+state from the previous state and these three fields. Use that state
+as the label of the current event. The payload is the three fields
+plus both neighboring labels on this tick and on the preceding tick.
+Give missing labels their own null value. Store separate visit lists
+with the annotations from Section 1. No exit lists enter the following
+size parameter.
+
+Let D be the largest of one and d/r over all positive r and all such
+visit lists, with d the number of distinct length-r substrings in one
+list. Assume computing the machines and their transitions costs
+poly(n,m) bit operations. The [counter](carry_return_counter_stacks.py)
+finds the packed period, midpoint bit and pulse count **from n alone**
+in deterministic bit work
+
+    poly(n,m,D) (n+1)^O(log(m+1)).
+
+Thus one can use polynomially many states per site, or even
+log(m+1)=o(n/log(n+1)), and still obtain subexponential work if
+D is subexponential. This growth bound for the packed orbit is open.
+
+### Synchronizing the sites
+
+For each site verify the proposed prefixes from Section 3 through
+the requested time. Check its first pile against the first inverse
+sweep. Check the state transitions locally. Reject head n anywhere
+and enforce both outside boundaries. For every directed step between
+two labels at one site, compare
+
+* on the source, the next pile computed by the inverse rule and the
+  present neighbor labels,
+* on the target, the pile and the preceding neighbor labels.
+
+The verified order at that site identifies both ends of each such
+step. The first preceding neighbor labels must be null.
+
+Now take adjacent sites i and i+1. For each fixed pair of labels
+project the records showing that pair on both sites. On the left emit
+the preceding pair, right support and outgoing flux. On the right
+emit the preceding pair, own support and incoming flux. Require
+equality. The predecessor argument of Section 3 shows that the two
+sites have **the same ordered list of pairs**, so the exchanged
+messages match at every tick. Induction on time now gives the true
+inverse trajectory and labels. These tests are necessary as well.
+Hence a successful test through T implies success at every shorter
+positive length.
+
+### Discovery and cost
+
+Give each visit and exit list an independent [copy predictor](local-history.md).
+On a literal tick all the required letters can be computed immediately,
+including the delayed fields. A new list starts by a literal. For a copy
+trial append each predictor's offer to its existing history and verify
+these cumulative prefixes. The known first labels suffice because no
+previously unseen state has a proposed visit. A trial with agreement
+on the first new tick can binary search for its longest valid prefix.
+An upper bound is the smallest total number of offered and existing
+visits at one site. Section 2 identifies every consumed prefix. The
+last labels, last crossing markers and latest exits also restore the
+recorder for the next literal without replay.
+
+A maximal copy either exhausts some offered list or reaches a tick
+where a predictor failed or a literal is needed. A literal on that tick
+charges one such predictor, unless it is the first return. This is
+the [unequal clock accounting](level-history.md). The largest substring
+ratio on the exit lists is at most D+1 since each exit list projects
+from one delayed field with at most one extra final letter. Thus the
+number of rounds and the sizes of the raw visit and exit grammars are
+polynomial in n,m,D, using log p=O(n). Each verification builds its
+projections from the raw grammars. Projections are never used as
+future copy sources. The only extra factor in the displayed bound is
+the recursive selection in Section 2.
+
+Stop at the first literal return to the root. The stored duration
+plus one gives p. Counting positive terminal visits by sums on the
+terminal visit grammars gives the [midpoint bit](counting-results.md)
+modulo two for n>=2. For n=1 take zero. The physical answer is
+(1+epsilon)p−n+1.
+
+### Choices and checks
+
+    from carry_return_counter_stacks import SiteStacks
+
+    print(SiteStacks.piles(3).packed(16))
+    print(SiteStacks.contexts(2).packed(11))
+
+The first groups piles as 0,1,2,3 or more. The second keeps the last
+two support bits. The [tests](test_carry_return_counter_stacks.py)
+compare period and pulse counts, check continuation from unequal
+prefixes, reject a passed return and corrupt each kind of message.
+At n=16 the four pile labels give p=466 and 451 pulses, with only
+one copied tick in this small example.
+
+The one-state case includes the [ordinary site criterion](local-history.md).
+Indeed all neighbor labels are then trivial except at the ends. The
+right support can be adjoined by that criterion's local decoding.
+The incoming flux is the next pile minus the current one plus the
+outgoing flux, using the final root at the end. Thus all payloads
+come from projections on consecutive letters. For larger alphabets
+the neighbor labels are extra information and could substantially
+increase the complexity. A counter can run several choices, including
+the one-state case, in parallel until one finishes.
