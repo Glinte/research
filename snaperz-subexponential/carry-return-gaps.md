@@ -396,3 +396,118 @@ of D included for comparison.
 
 The [audit tests](test_local_history_measure.py) independently
 check the factors by sets of substrings through n=20.
+
+## Separating the digits of the clocks
+
+The [digit counter](carry_return_bits.py) keeps A, Q, F and the
+walks from the previous section. Replace K and B by the following
+five families of separate words. In each family use independent
+tapes for the binary places t=0,...,w−1, where w is at least one
+and is the least such integer with 2^w at least n. Write [z]_t
+for bit t of a nonnegative integer z.
+
+For time set
+
+    p = [g>0],    u = max(0,g−1),    a = g−c.
+
+Here p is just a bit and a is the incoming duration minus one at
+a flagged discharge. The flag in this direction is L. In direction
+mass replace g by x−1 and L by fresh throughout these formulas and
+the table. The lists for time alone enter the growth hypothesis.
+
+| List | On which discharges | Letter at t |
+| --- | --- | --- |
+| K_t | p=1 | flag, [u]_t |
+| U_t | flag=1 | [u]_t if p=1, otherwise −1 |
+| R_t | flag=1 | r_t |
+| V_t | flag=1 | [c]_t + [a]_t |
+| W_t | flag=1 | [u]_t + r_t |
+
+The signed carry is defined by
+
+    r_0 = p,
+    r_(t+1) = floor(([u]_t + r_t − [c]_t)/2).
+
+It lies in {−1,0,1}. Since u+p−c=a on flagged positions, it
+ends at r_w=0. Omit the R_0 predictor as this bit is already
+known. The K,U,R,V,W labels in this section and in the
+`--digits` mode are local to the digit test.
+
+**Claim.** With Z now calculated on A, Q, F, C and these time
+lists, the whole construction still costs poly(n,Z). The previous
+growth hypothesis implies this one.
+
+Indeed each digit list is a projection of K or of the checked
+(c,g) list at L=1. The latter has a small grammar under the
+previous hypothesis by the addition theorem. For the new bound
+the mass lists are just the reversals of the time lists by
+[discharge reflection](idle-history.md#reflection-supplies-the-transfer-amounts).
+At n>1 prepend the known head mass digit to each reversed K_t at
+the head. The other head lists are empty. No joint timing
+grammar is assumed in the digit construction.
+
+### Verifying the arithmetic
+
+In either direction the flag and p are known on A by a
+one-step scan. Check the flags on K_t and the presence bits
+on U_t against these lists. At unflagged positions the amount
+equals c with the initial head mass exception. Thus F fixes its
+positive bit and every corresponding K_t digit. At flagged
+positions project U_t to its nonnegative symbols and compare
+with K_t filtered to these flags. This also fixes [u]_t on
+all flagged positions by replacing each −1 with zero.
+
+The sum of the positive amounts is the length of K_0 plus
+the sum over t of 2^t times the number of set digits on K_t.
+This computes both flux totals and the unfinished span before
+the adjacent checks. Count head returns using F, since head
+masses after the initial discharge have x−1=c.
+
+At a flagged position check three equalities of words at
+every t, using [compressed addition](additive-history.md).
+
+    [u]_t + R_t      = W_t
+    V_t + 2 R_(t+1)  = W_t
+    [c]_t + [a]_t    = V_t
+
+Use p at the first carry and zero at the last. The last line
+uses the digits sent from the adjacent site to the left on its
+K_t. These are exactly the supposed incoming amount minus one.
+In direction time, if the left site ends with B and the right
+interval has closed, append the pending span minus one from
+the left. Require a positive span in this case. If the right
+interval remains open, check its observed overlap directly
+against that span and append nothing. In direction mass remove
+a last activation whose discharge is still pending, checking
+its digits directly against the endpoint size minus pending gains
+minus one. The head has no flagged positions.
+
+Multiplying by 2^t and summing proves u+p=c+a on the flagged
+positions. Conversely the low-to-high equations determine every
+carry uniquely. In particular no spurious bit predictions can
+survive by exchanging a carry and an incoming digit. Every
+positive transfer or completed wait is positive by the +1
+offset. The w-bit tests by themselves permit amounts as high
+as 2^w. The timing proof above uses only the exact matching,
+positivity, local equations and exterior conditions. It forces
+the actual dynamics, giving the original n-dependent bounds.
+Thus each digit check is polynomial and their number contributes
+only a polynomial factor.
+
+The [tests](test_carry_return_bits.py) compute the same carries
+independently from low residues, alter individual bits and sums,
+and check a prefix of more than 2^38 laps. To reproduce the
+literal maxima below use `/tmp/measure --digits 69` or change
+the width to 31. The bit index shown is zero-based.
+
+| Word | n=31 | bit | n=69 | bit |
+| --- | ---: | ---: | ---: | ---: |
+| K_t | 5942/10 | 0 | 41998/13 | 1 |
+| U_t | 6643/12 | 0 | 46271/15 | 1 |
+| R_t | 13961/40 | 1 | 45581/30 | 1 |
+| V_t | 6938/14 | 0 | 47827/21 | 1 |
+| W_t | 6643/12 | 0 | 47722/18 | 1 |
+
+At both widths the largest remaining ratio is a Q threshold.
+At n=69 this is 59629/17 at site 26, threshold 28.
+There is still no asymptotic bound on these maxima.
