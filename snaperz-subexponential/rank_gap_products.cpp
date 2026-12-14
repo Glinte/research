@@ -121,9 +121,9 @@ struct Square {
     Tick starts[4];
 };
 
-static bool align(const Copies& lower, const Copies& upper, Tick cap,
-                  const Vertex& x, const Vertex& y, const Vertex& z, Square& best) {
-    bool found = false;
+// Call visit for each aligned square, stopping if it returns true.
+template<class Visit>
+static bool align(const Copies& lower, const Copies& upper, Tick cap, Visit visit) {
     for (size_t j = 1; j < upper.size(); ++j) {
         for (size_t i = 0; i < j; ++i) {
             Tick q = joint(upper[i].clock, upper[j].clock, cap);
@@ -135,19 +135,28 @@ static bool align(const Copies& lower, const Copies& upper, Tick cap,
                     if ((lower[v].offset - lower[u].offset) % q) continue;
                     Tick clock = joint(r, lower[u].clock, cap);
                     if (!clock) continue;
-                    found = true;
-                    if (__uint128_t(x.span)*best.clock <= __uint128_t(best.length)*clock)
-                        continue;
-                    Tick first = z.first + upper[i].offset;
-                    Tick second = z.first + upper[j].offset;
-                    best = {x.span, clock, x.width, y.width, z.width,
-                            {first+lower[u].offset, first+lower[v].offset,
-                             second+lower[u].offset, second+lower[v].offset}};
+                    if (visit(clock, lower[u], lower[v], upper[i], upper[j])) return true;
                 }
             }
         }
     }
-    return found;
+    return false;
+}
+
+// Choose the top two pairs as a square. Both of their strips retain
+// phase when changing the bottom choice iff its shift is 0 modulo q.
+static bool cube(const Copies& low, const Copies& mid, const Copies& high, Tick cap) {
+    return align(mid, high, cap, [&](Tick q, Copy, Copy, Copy, Copy) {
+        for (size_t j = 1; j < low.size(); ++j) {
+            Tick r = joint(q, low[j].clock, cap);
+            if (!r) continue;
+            for (size_t i = 0; i < j; ++i) {
+                if ((low[j].offset-low[i].offset) % q == 0 &&
+                    joint(r, low[i].clock, cap)) return true;
+            }
+        }
+        return false;
+    });
 }
 
 struct Census {
@@ -156,7 +165,7 @@ struct Census {
     std::vector<Copies> paths;
     std::vector<int> touched;
     Tick pairs = 0, degree = 1, span = 0, laps = 0, squares = 0;
-    Tick triples = 0, quadruples = 0;
+    Tick triples = 0, quadruples = 0, cubes = 0;
     Square best;
 
     // Traverse chronologically so offsets of each repeated type increase.
@@ -173,7 +182,7 @@ struct Census {
         }
     }
 
-    Census(const Graph& graph, Tick threshold)
+    Census(const Graph& graph, Tick threshold, bool check_cubes)
         : nodes(graph.nodes), repeats(threshold), paths(nodes.size()) {
         // IDs are topological. When visiting z, all lower pairs ending
         // at any descendant u have already been collected.
@@ -202,8 +211,27 @@ struct Census {
                             auto next = below.find(pair.first);
                             if (next != below.end()) quadruples += next->second.size();
                             const Vertex& x = nodes[pair.first];
-                            squares += align(pair.second, list, x.span/repeats,
-                                             x, nodes[u], nodes[z], best);
+                            bool aligned = false;
+                            align(pair.second, list, x.span/repeats,
+                                [&](Tick clock, Copy a, Copy b, Copy c, Copy d) {
+                                    aligned = true;
+                                    if (__uint128_t(x.span)*best.clock >
+                                        __uint128_t(best.length)*clock) {
+                                        Tick first = nodes[z].first + c.offset;
+                                        Tick second = nodes[z].first + d.offset;
+                                        best = {x.span, clock, x.width, nodes[u].width, nodes[z].width,
+                                                {first+a.offset, first+b.offset,
+                                                 second+a.offset, second+b.offset}};
+                                    }
+                                    return false;
+                                });
+                            if (!aligned) continue;
+                            ++squares;
+                            if (check_cubes && next != below.end()) {
+                                for (const auto& low : next->second)
+                                    cubes += cube(low.second, pair.second, list,
+                                                  nodes[low.first].span/repeats);
+                            }
                         }
                     }
                     below[z].emplace_back(u, std::move(list));
@@ -217,10 +245,11 @@ struct Census {
 
 int main(int argc, char** argv) {
     Tick repeats = 1;
-    bool witness = false;
+    bool witness = false, check_cubes = false;
     std::vector<int> widths;
     for (int i = 1; i < argc; ++i) {
         if (std::string(argv[i]) == "--witness") witness = true;
+        else if (std::string(argv[i]) == "--cube") check_cubes = true;
         else if (std::string(argv[i]) == "--repeats" && i+1 < argc) {
             if (argv[i+1][0] == '-') return 1;
             repeats = std::stoull(argv[++i]);
@@ -232,15 +261,18 @@ int main(int argc, char** argv) {
     }
     if (!repeats || widths.empty()) return 1;
     std::cout << "n p pairs max_copies max_span max_laps squares";
-    if (witness) std::cout << " triples quadruples [length clock a b c start00 start10 start01 start11]";
+    if (witness) std::cout << " triples quadruples";
+    if (check_cubes) std::cout << " cubes";
+    if (witness) std::cout << " [length clock a b c start00 start10 start01 start11]";
     std::cout << '\n';
     for (int n : widths) {
         Graph graph(n, repeats);
-        Census c(graph, repeats);
+        Census c(graph, repeats, check_cubes);
         std::cout << n << ' ' << graph.ticks << ' ' << c.pairs << ' ' << c.degree
                   << ' ' << c.span << ' ' << c.laps << ' ' << c.squares;
+        if (witness) std::cout << ' ' << c.triples << ' ' << c.quadruples;
+        if (check_cubes) std::cout << ' ' << c.cubes;
         if (witness) {
-            std::cout << ' ' << c.triples << ' ' << c.quadruples;
             const auto& w = c.best;
             if (w.length) {
                 std::cout << ' ' << w.length << ' ' << w.clock
@@ -250,4 +282,5 @@ int main(int argc, char** argv) {
         }
         std::cout << std::endl;
     }
+    return 0;
 }
