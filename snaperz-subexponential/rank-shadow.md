@@ -182,3 +182,140 @@ right steps** when the first is suppressed at m. Until that
 event, differences at rank m can occur only on isolated ticks.
 The proof of this rule uses the even sector. The width 69
 example in the classification is checked separately.
+
+## Compressed construction and cost
+
+Let Q be the number of failed forecasts in the restart procedure.
+Define two more statistics directly on the packed lap.
+
+* \(J_b\) counts [distinct normalized endpoints](rank-merge.md)
+  on the first b rank positions, with cut b treated as absent.
+  Use the true positions at every time, including effects of
+  the tail. Put \(J_1=0\).
+* S counts the different simultaneous positions of ranks m
+  through n. For \(k=n-m\) one has
+  \(S\le\binom{n+k}{k+1}\) by weak ordering.
+
+The counter takes
+\[
+                  \operatorname{poly}(n)(1+Q+J_b)S             \tag{2}
+\]
+bit work. In particular S costs \(2^{o(n)}\) whenever
+\(k=o(n)\). The procedure needs none of these bounds as input.
+
+**Construction.** Use the [merge table](rank-merge.md) on
+m-particle queries, shared across restarts. A forecast begins
+with a short horizon, then doubles up to the remaining cap
+from \(4^n\). Ask for the earliest pending merge in this
+horizon. Before committing such an event at step t, check
+the entire forecast up to \(t-1\). If no event is pending,
+check through the horizon. Every checked interval is already
+certified on the smaller system. Stop on the first return or
+disagreement. Commit the pending event only if the check
+passed without stopping and the next step passes too.
+For that extra check simply sweep the known row at step
+t minus one. A fault there leaves the last accepted row
+available. At a correct packed return finish certifying
+that tick as well. Thus every committed event falls within
+accepted time.
+
+To read the motion word of one rank, concatenate binary powers
+of known whole covers and a final partial cover. For a whole
+power concatenate its two halves, memoizing by key, power
+and rank. For a partial cover ending on a merge frame, append
+the single letter from the positions immediately before and
+after that frame. Otherwise find the component containing the
+rank in the last frame. Read the word to that component's
+birth, then the remaining word in its smaller trajectory.
+Both its exteriors have stayed free throughout that part,
+so even the distinction of blocked and free stays is correct.
+A singleton contributes a run of free stays.
+
+Memoize partial words as well. Within a key the frame times
+and the times immediately before them have only polynomially
+many possible rank requests. Each other read produces at most
+one other such unlisted request, on a strictly narrower
+component. Known powers use at most \(O(n)\) levels. This
+costs polynomially many grammar nodes per key and per check,
+including the [balanced concatenations](local_history_words.py).
+Read each grammar node by the suffix machine, keeping its
+reply for each encountered entering state. Such a state has
+one site in addition to the true tail of size S, even in
+the binary version. A failed letter is tested but never
+consumed, so no fictitious tail states are charged. The
+reply gives the accepted length, ending state, terminal
+parity and reason for stopping.
+
+**Why few keys suffice.** Each new component in a committed
+merge has a witness in the isolated forecast, by the
+[merge charge](rank-merge.md#why-the-charge-is-on-the-packed-lap).
+Births wholly within b are counted by
+\(J_b\). Consider a birth ending at m with a witness ending
+at t. If a last required cut is strictly before b, deleting
+the m-th position still leaves an endpoint in \(J_b\). There
+are at most n choices for the extra position. Two-particle
+births have just two normalized rows anyway.
+
+It remains to consider a last required cut at b on a witness
+of at least three particles. This cut stays free until t.
+Stop at first coverage of the remaining ranks on the left,
+strictly before t. Their normalized row is counted in
+\(J_b\), with cut b absent. In the predicted system they then
+advance autonomously to the first hit of one below the
+stationary right particle, including that final unblocked
+advance. On that tick the right particle steps left into a tie.
+Its relative height at rest has at most n choices. This
+recovers the birth row without assuming that the true rank m
+was stationary. Hence the number of keys, including starts,
+is at most \(\operatorname{poly}(n)(1+Q+J_b)\). There are
+only polynomially many merges per key and horizon increases
+per restart. This proves (2).
+
+### Relation to the full merge count
+
+The improvement in agreement time alone does not weaken the
+known sufficient condition on J. In fact
+\[
+                J_b\le n^2 J,\qquad
+                J\le\operatorname{poly}(n)(1+J_b)S .
+\]
+For the first inequality extend a witness to the component
+on all ranks. Its last required cut still first meets on
+the final tick, so take a subrow of a full endpoint. For
+the other direction consider an endpoint involving both
+sides of b. Stop the witness when its ranks through b have
+first connected. Use the first tick for a singleton. Record
+this prefix row up to translation, its base site, all
+remaining positions through n and the index of a cut first
+meeting at the end of the original witness. The left
+exterior stays free, so from this row run to the first
+contact there at or after the recorded tick. This recovers
+the endpoint. Ranges confined to the suffix cost at most
+\(n^2 S\). Thus a subexponential bound on the right of
+(2) would imply subexponential J as well. A general bound
+on either is open.
+
+## Checks
+
+The [tests](rank_shadow_tests.py) compare forecasts on every
+Catalan row through width seven, test the binary transition
+on every even-sector row through ten and check the period
+and pulse count at every retained width through 18. They
+also evaluate a repeated input of length \(2^{60}+13\)
+using fewer than 300 grammar nodes.
+
+| n | m | Period | Faults Q | Longest accepted prefix | Merge keys | Grammar rules | Cached replies |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 26 | 20 | 4692 | 380 | 51 | 359 | 345 | 1218 |
+| 31 | 26 | 115318 | 12934 | 4387 | 15874 | 22340 | 86083 |
+| 35 | 16 | 201661 | 751 | 467 | 154 | 1703 | 409963 |
+| 35 | 34 | 201661 | 6845 | 11952 | 29518 | 241560 | 218557 |
+
+These are separate runs with empty tables. Width 35 illustrates
+the tradeoff between generating a smaller driver's word and
+tracking a larger tail.
+
+    python3 rank_shadow.py 26 20
+    python3 rank_shadow.py 35 16
+    python3 rank_shadow.py 25 18 --compare 8000
+    python3 -m unittest rank_shadow_tests

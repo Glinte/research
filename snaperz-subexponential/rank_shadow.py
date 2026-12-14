@@ -164,6 +164,13 @@ class Shadow(Merge):
             if pending is None:
                 horizon = min(cap, 2*horizon)
             else:
+                # Check the joining tick before charging its new components.
+                before = self._read(x, known).end
+                move = self.words.letter(letter(before, step(before), index))
+                check = self.apply(move, result.tail, terminal, binary)
+                if check.stop == 'fault':
+                    self.longest = max(self.longest, known)
+                    return result._replace(tail=before[:-1]+result.tail[1:], stop='fault')
                 self._merge(pending)
 
     def packed(self, n, m=None):
