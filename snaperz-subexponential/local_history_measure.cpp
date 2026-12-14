@@ -802,7 +802,7 @@ struct FluxTrace {
 };
 
 // Compare W,B,P, the A,D,E of rank-flux-tokens.md, or the prediction
-// readings of rank-flux-erasure-split.md and rank-wait-subsequence.md.
+// readings of rank-flux-erasure-split.md and rank-wait-positive.md.
 // The initial zero gap includes the tail of the lap.
 void first_hit_words(const Incident& word, std::array<List, 6>& words, std::string_view mode) {
     auto& waits = words[0];
@@ -856,6 +856,7 @@ void first_hit_words(const Incident& word, std::array<List, 6>& words, std::stri
                     propagated.push_back(symbols.try_emplace(key, int(symbols.size())+1).first->second);
                     words[3].push_back(a+1);
                     if (q) words[4].push_back(a+1);
+                    if (a) words[5].push_back(a);
                 }
                 last = t;
                 continue;
@@ -985,7 +986,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     RankPeak top{{first}, -1};
     const std::string_view names = opposite ? "V" : positive ? "AC" : visible ? "EGD" :
                                    multiple ? "EIFV" : flux ? "ED" : tokens ? "ADE" :
-                                   prediction ? "FMJUV" : first_hits ? "WBP" : singletons ? "RrB" :
+                                   prediction ? "FMJUV+" : first_hits ? "WBP" : singletons ? "RrB" :
                                    collisions ? "DE" : gaps ? "DCRAHW" : "VTEFKB";
     Peak marked{first};
     std::array<Peak, fields> best;

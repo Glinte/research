@@ -152,7 +152,8 @@ def token_words(rows, i, prediction=False):
     if prediction:
         reduced = tuple(a for a, _ in waits)
         selected = tuple(a for a, q in waits if q)
-        return bytes(e), bytes(d), tuple(waits), reduced, selected
+        positive = tuple(a for a, _ in waits if a)
+        return bytes(e), bytes(d), tuple(waits), reduced, selected, positive
     return bytes(plain), bytes(d), bytes(e)
 
 
@@ -522,7 +523,7 @@ class LocalHistory(unittest.TestCase):
         self.check_first_hits("--tokens", "ADE", token_words)
 
     def test_prediction(self):
-        self.check_first_hits("--prediction", "FMJUV", lambda rows, i: token_words(rows, i, True))
+        self.check_first_hits("--prediction", "FMJUV+", lambda rows, i: token_words(rows, i, True))
 
     def check_first_hits(self, mode, names, words):
         for n in (2, 8, 13, 14, 15, 17, 19, 21):

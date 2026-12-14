@@ -273,7 +273,7 @@ bounding the plain collision score by the parity test
 on the full runs. At either parity we still need the
 [window checks](rank-product-windows.md) when using F.
 
-The last two columns of the program give the scores
+The U and V columns of the program give the scores
 of two unmarked numerical lists. U uses all a values
 from J. V keeps only those with Q one. Both retain
 zeros on their respective lists. The [subsequence
@@ -295,6 +295,24 @@ suffice for prediction.
 U is a projection of J. V deletes entries, so it
 measures lengths on a different list. Its smaller
 score here is an observation.
+
+The final column, `+`, measures just the positive
+waits from V. This is the [positive wait score](rank-wait-positive.md).
+Together with M it suffices to bound F at both parities.
+The preceding V list can contain long stretches of zeros
+that are absent from this measurement.
+
+| Width | Site | Positive wait score |
+|---:|---:|---:|
+| 21 | 13 | 9/2 |
+| 26 | 24 | 96/14 |
+| 29 | 24 | 244/8 |
+| 31 | 23 | 2586/13 |
+| 35 | 25 | 2998/10 |
+| 36 | 24 | 423/11 |
+| 42 | 25 | 4785/11 |
+| 43 | 25 | 56125/13 |
+| 50 | 28 | 7352/10 |
 
 ## What is measured
 
