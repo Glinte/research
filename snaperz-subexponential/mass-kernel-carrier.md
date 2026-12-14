@@ -10,9 +10,10 @@ O(1.73^h) such records. Given a proposed record with m zero bits, the
 [constructor](mass_kernel_carrier.py) finds a witness or proves
 infeasibility in O(2.4^m poly(h+1)) bit work.
 
-This concerns unforced deletions. An arbitrary incoming stream can
-change the possible outputs of a driven queue. The growth estimate
-is exponential and does not give a subexponential packed count.
+The [paired version](#paired-records-and-driven-queues) gives the
+same language bound with h counting pairs. It applies to all cyclic
+singleton-queue words. The growth estimates are exponential and
+do not give a subexponential packed count.
 
 ## A recursion on the number of zeros
 
@@ -89,6 +90,76 @@ individual sweeps and reflections use rows of polynomial size.
 Run `python3 -m unittest mass_kernel_carrier_test` for direct
 G records through nine ticks, longer witness replays, and both
 integer tests.
+
+## Paired records and driven queues
+
+Start in the [staggered sector S₁](paired-erasure-clocks.md) or
+empty. The deletion bits arrive in equal pairs. Denote by J_h the
+language of reversed records of h pairs, one digit per pair. Its
+recursion uses the same tail test with two changes.
+
+* On digit 1 append **two** singletons.
+* On digit 0 perform two queue steps. The first arrival repeats
+  the last arrival so far, or is zero at the beginning. Only
+  the second arrival is new.
+
+Indeed G² preserves S₁ or empty. The reflection E=D A^n at even
+width n [interchanges the sectors](cut-time-native-fixed.md).
+Thus the reflected starting prefix v lies in S₀ or is empty.
+Its first sweep has terminal zero and takes it to S₁. Over the
+2m required arrivals the stream has form
+
+    0 c₁ c₁ c₂ c₂ ... c_(m−1) c_m,
+
+meaning a zero followed by the first 2m−1 entries of the doubled
+word c₁ ... c_m. These c digits in reverse order must belong to
+J_m. Conversely if w realizes those paired deletions, take v=I(w).
+The empty case uses v empty. This gives the required arrivals.
+The reflected process stays in S₀ or empty after each digit since
+both appending two ones and sweeping twice preserve this class.
+Consequently the reverse construction yields an erodible S₁ or
+empty witness of width at most 2h, with residual width at most 2m.
+
+For J_0 through J_16 the same constructor gives
+
+    1 2 4 8 15 28 51 92 166 296 525 924 1617
+    2814 4871 8389 14380.
+
+The two integer tests on this graph hold with 241 replacing 240
+in the second bound. Thus |J_h|=O(1.73^h) and membership with a
+witness costs O(2.41^m poly(h+1)) bit work.
+
+**Driven outputs.** Given a queue of width W and an arbitrary
+input with at most W zero bits, its output reversed belongs to L.
+For a queue in S₁ or empty and a paired input, its compressed output
+reversed likewise belongs to J.
+
+To see this, write z_j for the queue after j ticks and m_j for
+the number of output zeros through j. Then
+
+    |z_j|−m_j = W−(number of input zeros through j) ≥ 0.
+
+Start with the actual final queue and undo the output while ignoring
+all leading insertions. At time j the resulting word agrees with
+z_j in at least its final m_j cells. Indeed undoing a zero requires
+an actual final zero and loses at most one known cell by the
+[inverse cone](terminal-window-counts.md). Undoing a one appends a
+cell before the inverse sweep and loses no known cells. The actual
+row before removing the incoming singleton contains the required
+suffix in z_(j−1) itself by the width inequality. This proves the
+claim inductively. In paired mode undoing 00 uses I². Undoing 11
+uses B², equivalently I² after appending 20. Both preserve S₁ or
+empty.
+
+In particular every h-bit word on a [singleton queue cycle](queue-cycles.md)
+can be read at the end of arbitrarily many concatenated singletons,
+using the inputs at the preceding stages of that cycle. After the
+first tick these queues are in S₁ or empty, and all later bits group
+into equal pairs by the [pairing rule](clock-lift-doublings.md).
+Choose enough copies that the width still exceeds h. The total
+number of cyclic words on **all** branches is consequently
+O(1.73^(h/2)), allowing a free first and final bit. The same estimate
+applies to any internal window of h ticks in those cyclic records.
 
 ## Carrying a pile to the last site
 

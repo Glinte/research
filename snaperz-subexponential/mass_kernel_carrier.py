@@ -23,7 +23,7 @@ def undo(row, word):
     return row
 
 
-def _sources(word, allowed):
+def _sources(word, allowed, paired):
     """Reversed input streams keeping every swept tail terminal zero."""
     stack = [(0, (), ())]
     while stack:
@@ -31,11 +31,17 @@ def _sources(word, allowed):
         if i == len(word):
             yield source
         elif word[i]:
-            stack.append((i+1, tail+(1,), source))
+            stack.append((i+1, tail+((1, 1) if paired else (1,)), source))
         else:
+            if paired:
+                # The hidden prefix starts in S_0, so its outputs begin
+                # with zero, then repeat in pairs across these steps.
+                out, tail = step(tail, source[0] if source else 0)
+                if out:
+                    continue
             for bit in (1, 0):
                 longer = (bit,)+source
-                if not allowed(longer):
+                if not allowed(longer, paired):
                     continue
                 out, following = step(tail, bit)
                 if not out:
@@ -43,43 +49,43 @@ def _sources(word, allowed):
 
 
 @cache
-def language(length):
-    """All length-bit reversed deletion records of arbitrary Catalan inputs."""
+def language(length, paired=False):
+    """Reversed deletion records, optionally compressed on staggered words."""
     if type(length) is not int or length < 0:
         raise ValueError("nonnegative length required")
     if not length:
         return frozenset({()})
-    shorter = language(length-1)
+    shorter = language(length-1, paired)
     possible = set()
     for prefix in shorter:
         for bit in (0, 1):
             word = prefix+(bit,)
             if word[1:] not in shorter:
                 continue
-            if not any(word) or next(_sources(word, _known), None) is not None:
+            if not any(word) or next(_sources(word, _known, paired), None) is not None:
                 possible.add(word)
     return frozenset(possible)
 
 
-def _known(word):
-    return word in language(len(word))
+def _known(word, paired):
+    return word in language(len(word), paired)
 
 
-def _allowed(word):
-    return _known(word[:WINDOW])
+def _allowed(word, paired):
+    return _known(word[:WINDOW], paired)
 
 
-def witness(word):
-    """Return an erodible residual allowing undo, or None if none is possible."""
+def witness(word, paired=False):
+    """An erodible residual for undo, doubling each digit in paired mode."""
     word = tuple(word)
     if any(bit not in (0, 1) for bit in word):
         raise ValueError("bits required")
-    if any(not _allowed(word[i:i+WINDOW]) for i in range(len(word))):
+    if any(not _allowed(word[i:i+WINDOW], paired) for i in range(len(word))):
         return None
     memo = {}
 
     def problem(bits):
-        options = _sources(bits, _allowed) if any(bits) else iter(((),))
+        options = _sources(bits, _allowed, paired) if any(bits) else iter(((),))
         return bits, options, next(options, None)
 
     pending = [problem(word)]
@@ -91,16 +97,21 @@ def witness(word):
         elif source not in memo:
             pending.append(problem(source))
         elif memo[source] is not None:
-            memo[bits] = dual(undo(memo[source], source))
+            if paired:
+                doubled = tuple(b for b in source for _ in range(2))
+                v = inverse_sweep(undo(memo[source], doubled))
+            else:
+                v = undo(memo[source], source)
+            memo[bits] = dual(v)
             pending.pop()
         else:
             pending[-1] = bits, candidates, next(candidates, None)
     return memo[word]
 
 
-def transfer(zero, one, steps=128, width=WINDOW):
+def transfer(zero, one, steps=128, width=WINDOW, paired=False):
     """Maximum weighted extension count in the width-bit factor restriction."""
-    edges = language(width)
+    edges = language(width, paired)
     index = {x: i for i, x in enumerate(edges)}
     graph = [(index.get(x[1:]+(0,), -1), index.get(x[1:]+(1,), -1)) for x in edges]
     weights = [1]*len(edges)+[0]

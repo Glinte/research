@@ -3,10 +3,11 @@ from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
 from eroding_prefix import ErasureClassifier
+from local_score_obstruction import sector
 from mass_kernel_carrier import (
     complete, language, schedule, suffix, transfer, undo, witness,
 )
-from queue_cycles import step
+from queue_cycles import drive, step
 from snaperz import states
 
 
@@ -55,6 +56,46 @@ class CarrierTest(TestCase):
         ))
         self.assertLess(100**128*transfer(1, 1), 173**128)
         self.assertLess(transfer(173, 100), 240**128)
+        self.assertEqual(tuple(len(language(i, True)) for i in range(17)), (
+            1, 2, 4, 8, 15, 28, 51, 92, 166, 296, 525, 924, 1617,
+            2814, 4871, 8389, 14380,
+        ))
+        self.assertLess(100**128*transfer(1, 1, paired=True), 173**128)
+        self.assertLess(transfer(173, 100, paired=True), 241**128)
+
+    def test_paired_witnesses(self):
+        rows = [()]
+        erasure = ErasureClassifier()
+        for n in range(10):
+            if 1 <= n <= 5:
+                rows.extend(x for x in states(2*n) if sector(x) == 1)
+            if n <= 5:
+                seen = {reverse_code(row, 2*n)[0][::2] for row in rows}
+                self.assertEqual(language(n, True), seen)
+            for word in language(n, True):
+                u = witness(word, True)
+                self.assertIsNotNone(u)
+                self.assertLessEqual(len(u), 2*word.count(0))
+                doubled = tuple(b for b in word for _ in range(2))
+                x = undo(u, doubled)
+                self.assertIsNotNone(x)
+                if x:
+                    self.assertEqual(sector(x), 1)
+                self.assertEqual(erasure.classify(x)[0], 0)
+                self.assertEqual(reverse_code(x, 2*n), (doubled, u))
+
+    def test_driven_outputs(self):
+        for paired, limit in ((False, 5), (True, 4)):
+            unit = 2 if paired else 1
+            for k in range(limit+1):
+                for x in states(unit*k):
+                    if paired and x and sector(x) != 1:
+                        continue
+                    for bits in product((0, 1), repeat=limit+2):
+                        if bits.count(0) > k:
+                            continue
+                        out = drive(x, tuple(b for b in bits for _ in range(unit)))
+                        self.assertIn(out[::-unit], language(len(bits), paired))
 
     def test_schedule(self):
         erasure = ErasureClassifier()
