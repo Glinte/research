@@ -1,7 +1,7 @@
 from random import Random
 import unittest
 
-from carry_return_linear import _nonsingular, first_nonzero
+from carry_return_linear import _content, _modular_update, _nonsingular, first_nonzero
 from local_history_words import Words
 
 
@@ -24,6 +24,11 @@ class LinearTests(unittest.TestCase):
             first_nonzero(w, [])
         with self.assertRaises(ValueError):
             first_nonzero(w, [w.letter(1), 0])
+        for bad in (0, 1, -2, 4.5):
+            with self.assertRaises(ValueError):
+                first_nonzero(w, [0], modulus=bad)
+        with self.assertRaises(ValueError):
+            first_nonzero(w, [0], modulus=3, binary=True)
 
     def test_independent_pulses(self):
         w = Words()
@@ -64,3 +69,48 @@ class LinearTests(unittest.TestCase):
         rows = ((0, 0, 0, 0), (0, 0, 1, 1), (0, 1, 0, 1), (0, 1, 1, 0))
         self.assertTrue(_nonsingular(rows, (0, 1, 2, 3), False))
         self.assertFalse(_nonsingular(rows, (0, 1, 2, 3), True))
+
+    def test_composite_basis(self):
+        rows = ((0, 0, 0, 0), (0, 0, 1, 1), (0, 1, 0, 1), (0, 1, 1, 0))
+        for m in (2, 4, 6, 12, 2*3**35*5**20):
+            parts = [(m, (None,)*4)]
+            self.assertEqual([_modular_update(parts, row, m) for row in rows],
+                             [True, True, True, m != 2])
+            if m > 2 and m % 4:
+                # The last row lowers every odd-prime valuation, leaving
+                # the component at two on the preceding three-row basis.
+                self.assertEqual([(i, _content(a, m)) for i, a in parts],
+                                 [(m//2, 2), (2, m)])
+            for row in rows:
+                self.assertFalse(_modular_update(parts, row, m))
+
+    def test_modular_sums(self):
+        rng = Random(31)
+        for m in (2, 3, 4, 8, 12, 25, 30, 2**30*3**7):
+            for _ in range(10):
+                n = rng.randrange(300)
+                end = rng.randrange(n+1)
+                data = [[rng.randrange(-m, m+1) for _ in range(n)]
+                        for _ in range(rng.randrange(1, 5))]
+                last = [(-sum(row[i] for row in data)) % m for i in range(n)]
+                if end < n:
+                    last[end] += m//2
+                w = Words()
+                roots = list(map(w.build, data+[last]))
+                self.assertEqual(first_nonzero(w, roots, modulus=m), end)
+
+    def test_modular_pulses(self):
+        w = Words()
+        period = 1 << 10
+        length = period*(period+1)
+
+        def pulses(p, v):
+            block = w.join(w.letter(v), repeat(w, w.letter(0), p-1))
+            return repeat(w, block, length//p)
+
+        for m in (4, 6, 8, 15):
+            roots = [pulses(period, 1), pulses(period+1, 2),
+                     pulses(period, m-1), pulses(period+1, m-2)]
+            self.assertEqual(first_nonzero(w, roots, modulus=m), length)
+            roots[1] = w.join(w.slice(roots[1], 0, length-1), w.letter(m//2))
+            self.assertEqual(first_nonzero(w, roots, modulus=m), length-1)
