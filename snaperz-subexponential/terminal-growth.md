@@ -110,8 +110,9 @@ power. Otherwise rewind at most n steps from x. This gives
 the [physical count](counting-results.md).
 
 The [implementation](terminal-growth.py) uses a literal reference
-for left queries and stops a right power at its first cycle.
-With N adjacent starts the work outside left queries is
+for left queries and finds independent cycles within the right
+power as described below. With N adjacent starts one bound on
+the work outside left queries is
 \[
           \operatorname{poly}(n)\,N\binom{2n-k-q_*}{n-k},
 \]
@@ -126,6 +127,58 @@ through width 22 to the scalar packed count.
 
     python3 terminal-growth-check.py
     python3 -c "import runpy; print(runpy.run_path('terminal-growth.py')['CounterAtRank']().packed(21, 17))"
+
+## Discovering independent cycles within a power
+
+Take any nonnegative word v of positive width, including a
+word with mass different from its width. Partition it into
+consecutive nonempty blocks. Require that **every block
+except the last** has a permanently empty last site on its
+isolated cycle. Call \(P(v)\) the minimum possible largest
+block period. One block is always allowed.
+
+**Theorem.** One can compute \(A^T v\) in
+\(\operatorname{poly}(n)(1+\min(T,P(v)))\) bit work for
+mass and width at most n and \(\log(T+1)=O(n)\). If
+\(T\ge P(v)\) the algorithm also returns an optimal partition
+and its block periods. In particular the work on right
+powers in the rank counter is at most
+\[
+        \operatorname{poly}(n)\sum_{\text{starts}}(1+\min(L,P(v))).
+\]
+There is no need for a proposed partition or a period bound.
+
+Sweep v until the first time a nonempty prefix equals its
+initial state and has had zero last site on **every output**
+so far. For the entire word omit this last-site test.
+Cut at the longest successful prefix, save its period and
+start over on the initial suffix. At a search reaching T
+without success, use the actual T-step result on that entire
+remaining suffix. At each successful cut, reduce T modulo
+the period for the power on the removed part.
+
+For correctness, zero on a boundary site in the full output
+implies zero just before the boundary gate, since that gate
+preserves positivity of its left entry. Thus the successful
+prefix has gone through its isolated cycle, with exactly
+the detected period. The last site is zero forever at a
+proper cut, so both new parts are independent. If the
+period were smaller, the cut would already have succeeded.
+
+For optimality let P be the optimum for the current word.
+In an optimal partition the first block will trigger the
+test within P steps. Any successful cut also leaves a suffix
+of optimum at most P. Indeed keep the optimal block
+boundaries beyond the new cut. When it cuts an optimal
+block internally, that block's surviving part evolves
+independently, being insulated on both sides or ending
+the word. Its period divides the original block's period
+and its last-site test is inherited. Induction therefore
+gives a partition with maximum period at most P. There
+are at most n searches and each needs at most one more
+replay of the removed part. The [checks](terminal-growth-check.py)
+compare with dynamic programming over all cuts on words
+of length through six with entries 0, 1, 2.
 
 ## Long independent intervals in the six-particle family
 
@@ -301,6 +354,36 @@ suffix needs only reductions modulo the two periods. At 178
 the suffix period is 5403300 and at 210 it is 2578800.
 The [checker](terminal-growth-ages.py) confirms both z waits
 exceed three billion sweeps in its optional long run.
+
+Applying the optimal partition to \(w\Vert v\) gives the
+following smaller blocks. For each block u let \(M\) be
+the mass of all earlier blocks. The last column gives
+\(M+c\) modulo the indicated period, where \(Du=A^c u\).
+
+| m | Width | Mass | Period | Shift |
+|---:|---:|---:|---:|---:|
+| 178 | 15 | 18 | 124 | 73 |
+| 178 | 15 | 16 | 332 | 19 |
+| 178 | 9 | 8 | 30 | 11 |
+| 178 | 7 | 8 | 4 | 1 |
+| 178 | 15 | 12 | 14 | 1 |
+| 178 | 15 | 14 | 100 | 5 |
+| 210 | 42 | 42 | 12894 | 4905 |
+| 210 | 10 | 10 | 16 | 7 |
+| 210 | 27 | 28 | 210 | 147 |
+| 210 | 15 | 14 | 100 | 71 |
+
+Thus at 178 the 5403300-step cycle uses only **604 discovery
+sweeps** over successively shorter words. Although each
+block has its reflected row on its own cycle, their shifts
+are incompatible. At 178 the first two differ modulo four.
+At 210 the last two differ modulo ten. By the
+[reflection product formula](reflection-products.md), the
+whole suffix cannot match its reflection at any phase.
+The mass offset formula holds on these blocks of varying
+surplus since their product is independent in both time
+directions and D samples each rank at its prescribed inverse
+time.
 
 At 178 every odd phase of \(w\Vert v\) is prime, meaning
 there is no nonempty proper balanced prefix. To check this

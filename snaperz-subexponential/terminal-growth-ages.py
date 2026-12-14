@@ -3,10 +3,15 @@
 import argparse
 import json
 import math
+from pathlib import Path
+import runpy
 import subprocess
 
+from crossing_duality import retiming_word
 from prefix_ages import first_prime_length, next_oldest
 from snaperz import sweep
+
+CounterAtRank = runpy.run_path(str(Path(__file__).with_name('terminal-growth.py')))['CounterAtRank']
 
 
 def require(test):
@@ -94,12 +99,36 @@ def silent(x, period, slack, prime):
     require(y == x)
 
 
+def phases(y, m):
+    """Find a minimum maximum-period partition, then check its reflection phases."""
+    tables = {
+        178: [(15, 18, 124, 73), (15, 16, 332, 19), (9, 8, 30, 11),
+              (7, 8, 4, 1), (15, 12, 14, 1), (15, 14, 100, 5)],
+        210: [(42, 42, 12894, 4905), (10, 10, 16, 7),
+              (27, 28, 210, 147), (15, 14, 100, 71)]
+    }
+    data = []
+    mass = 0
+    for z, p in CounterAtRank().pieces(y, 10**12):
+        require(p is not None)
+        dual = retiming_word(z)
+        row = z
+        for t in range(p):
+            if row == dual:
+                data.append((len(z), sum(z), p, (mass+t) % p))
+                break
+            row = sweep(row)
+        mass += sum(z)
+    require(data == tables[m])
+
+
 def verify(m, date, old, q, k, period, program):
     x = timeline(m, date, old)
     w, v = x[old:q], x[q:]
     require(sum(w) == k-old and sum(v) == m-k)
     silent(w, period, 0, m == 178)
     silent(v, 2100, k-q, m == 178)
+    phases(w+v, m)
     if m == 210:
         require(first_prime_length(sweep(w+v)) == 8)
     print(m, old, math.lcm(period, 2100), flush=True)

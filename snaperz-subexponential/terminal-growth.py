@@ -65,18 +65,38 @@ class CounterAtRank:
                 self.work['longest'] = max(length, self.work['longest'])
                 return length, x
 
+    def pieces(self, v, steps):
+        """Yield independent (start, period) pieces or a final (endpoint, None)."""
+        while v:
+            quiet = [True]*len(v)
+            y = v
+            for t in range(1, steps+1):
+                y = sweep(y)
+                self.work['right_steps'] += 1
+                same, end = True, 0
+                for i, a in enumerate(y):
+                    same = same and v[i] == a
+                    quiet[i] = quiet[i] and a == 0
+                    if same and (quiet[i] or i+1 == len(v)):
+                        end = i+1
+                if end:
+                    yield v[:end], t
+                    v = v[end:]
+                    break
+            else:
+                yield y, None
+                return
+
     def power(self, v, steps):
-        """Evaluate the suffix power. Count sweeps actually taken."""
-        x = v
-        for t in range(1, steps+1):
-            x = sweep(x)
-            self.work['right_steps'] += 1
-            if x == v:
-                for _ in range(steps % t):
-                    x = sweep(x)
+        """Reduce each independent cycle separately. Count all discovery work."""
+        result = []
+        for y, period in self.pieces(v, steps):
+            if period:
+                for _ in range(steps % period):
+                    y = sweep(y)
                     self.work['right_steps'] += 1
-                break
-        return x
+            result.extend(y)
+        return tuple(result)
 
     def packed(self, n, k):
         if not 1 <= k < n:
