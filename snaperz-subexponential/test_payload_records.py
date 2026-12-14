@@ -1,8 +1,13 @@
 from itertools import product
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 from payload_records import WalkSummary,summarize,describe_cycle
-from payload_record_audit import audit_width,huge_control
+from payload_record_audit import audit_width,huge_control,physical_step
 
 
 def position_step(r,s,j):
@@ -54,6 +59,33 @@ class PayloadRecordTests(unittest.TestCase):
     def test_direct_physical_graphs(self):
         for n in range(1,7):
             audit_width(n)
+
+    @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
+    def test_direct_pulse_recount(self):
+        source = Path(__file__).with_name("payload_record_audit.cpp")
+        with tempfile.TemporaryDirectory() as tmp:
+            program = Path(tmp)/"direct"
+            subprocess.run(["g++", "-std=c++17", "-O3", source, "-o", program],
+                           check=True)
+            for n in range(1, 23):
+                row = (1,)*(n+1)
+                expected = []
+                while True:
+                    last = max(i for i, a in enumerate(row) if a)
+                    expected.append(dict(pulses=len(expected), last=last, cells=list(row)))
+                    if not last:
+                        break
+                    row = physical_step(row)
+                t = len(expected)-1
+                samples = range(t) if n <= 8 else [0, t//2, t-1]
+                for k in samples:
+                    run = subprocess.run([program, str(n), str(k)], capture_output=True)
+                    self.assertEqual(run.returncode, 1)
+                    self.assertEqual(json.loads(run.stdout), expected[k])
+                got = subprocess.check_output([program, str(n), str(t+1), str(t//2)])
+                rows = [json.loads(line) for line in got.splitlines()]
+                self.assertEqual(rows, [expected[t//2], expected[t]] if t > 1
+                                 else [expected[t]])
 
     def test_compressed_real_cycle(self):
         row = huge_control()
