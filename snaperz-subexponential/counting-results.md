@@ -482,8 +482,11 @@ groups the ticks into consecutive blocks and contracts the graph
 to 6517 letters. Its size, M and the root prefix count are within
 polynomial factors of one another. The [indexed builder](rank-gap-extract.md)
 finds the graph from rows and last contact times in polynomially
-many queries per vertex. It queried 77031 times at n=69. The work
-to answer those queries must also be counted.
+many queries per vertex. It queried 77031 distinct times at n=69.
+The [width query variant](rank-gap-sensors.md#a-smaller-alphabet-bound-and-a-width-oracle)
+can use first-component widths on windows in place of contact
+times. Both need row access, and the work to answer those queries
+must also be counted.
 
 Three exact counters start with just n. Each would run in
 subexponential time if M and one further cost are subexponential.
@@ -494,8 +497,26 @@ the particles omitted by each graph block. For the site counter
 it suffices to bound the factor ratio of one site in one such
 group. For the merge counter one can use the number of contact
 endpoints in one group. At n=69 no such group visits more than
-5686 distinct rows during its block. The growth of M and these
-local costs is open.
+5686 distinct rows during its block. [Predicting ranks on paths](rank-gap-exposure.md)
+bounds this cost by the number of incorrect predictions. The
+growth of M and these local costs is open.
+
+The [finite recursion](rank-gap-finite.md) repeats the graph
+construction on those groups. For subexponential J it suffices to
+bound the largest prefix count in any one selected interval at
+each fixed depth. The bound can depend on the depth. Following
+the recursion to the end and pooling equal labels gives a second
+test within a polynomial factor of J.
+
+One can now test only exponentially spaced samples. On each pair
+of adjacent time blocks keep the first connected group and cover
+its final rows by [short arcs of isolated orbits](rank-window-arcs.md).
+At n=69 with blocks of 1024 ticks the whole lap needs 302 centers
+for 1097 sampled rows. Alternatively the [majority test](rank-window-majority.md)
+keeps only a group occupying more than half of a given rank range.
+Either test characterizes subexponential J using fixed positive
+exponents for the block lengths. The general growth estimates
+remain open.
 
 A [reduced permutation](rank-gap-kernel.md)
 gives an equivalent alphabet bound on the kernel section. The

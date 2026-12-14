@@ -15,8 +15,9 @@ does not need p.
 Write U for the number of types before pruning and M for the number
 afterwards. **Theorem.** The builder takes \(O(n^2 U)\) queries and
 \(\operatorname{poly}(n)U\) additional bit work. The
-[leaf bounds](rank-gap-leaves.md) give
-\(M\le U\le(n-1)J_0\le(n-1)^3 M\). This separates the cost of the
+[alphabet bound](rank-gap-sensors.md#a-smaller-alphabet-bound-and-a-width-oracle)
+gives \(M\le U\le(n-1)K\le(n-1)M\), where K counts
+[retimed letters](rank-gap-leaves.md). This separates the cost of the
 index from that of finding and counting all the paths. Neither M
 nor the cost of constructing the index is known to be subexponential.
 

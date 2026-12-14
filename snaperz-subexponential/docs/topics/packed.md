@@ -305,10 +305,20 @@
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_gap_descent_tests.py`](../../rank_gap_descent_tests.py)
 
+## [Ordered rank samples for the hidden pieces](../../rank-gap-exposure.md)
+
+- Code · [`rank_gap_exposure.py`](../../rank_gap_exposure.py)
+- Tests · [`rank_gap_exposure_tests.py`](../../rank_gap_exposure_tests.py)
+
 ## [Discovering the root graph by indexed jumps](../../rank-gap-extract.md)
 
 - Code · [`rank_gap_extract.py`](../../rank_gap_extract.py)
 - Tests · [`rank_gap_extract_tests.py`](../../rank_gap_extract_tests.py)
+
+## [Repeating the prefix construction inside a finite piece](../../rank-gap-finite.md)
+
+- Code · [`rank_gap_finite.py`](../../rank_gap_finite.py)
+- Tests · [`rank_gap_finite_tests.py`](../../rank_gap_finite_tests.py)
 
 ## [Widest letters on the reduced kernel permutation](../../rank-gap-kernel.md)
 
@@ -334,6 +344,11 @@
 
 - Code · [`rank_gap_root.py`](../../rank_gap_root.py)
 - Tests · [`rank_gap_root_tests.py`](../../rank_gap_root_tests.py)
+
+## [Hiding full events while exposing every proper row](../../rank-gap-sensors.md)
+
+- Code · [`rank_gap_sensors.py`](../../rank_gap_sensors.py)
+- Tests · [`rank_gap_sensors_tests.py`](../../rank_gap_sensors_tests.py)
 
 ## [Only the hidden particles on the leaf intervals remain](../../rank-gap-tapes.md)
 
@@ -444,6 +459,16 @@
 
 - Code · [`rank_window_measure.cpp`](../../rank_window_measure.cpp)
 - Tests · [`rank_window_tests.py`](../../rank_window_tests.py)
+
+## [Covering sampled prefixes by short arcs on isolated orbits](../../rank-window-arcs.md)
+
+- Code · [`rank_window_arcs.py`](../../rank_window_arcs.py)
+- Tests · [`rank_window_arcs_tests.py`](../../rank_window_arcs_tests.py)
+
+## [One majority row per adjacent pair of time blocks](../../rank-window-majority.md)
+
+- Code · [`rank_window_measure.cpp`](../../rank_window_measure.cpp)
+- Tests · [`rank_window_majority_tests.py`](../../rank_window_majority_tests.py)
 
 ## [What the head predictions imply for rank counting](../../rank-window-transfer.md)
 
