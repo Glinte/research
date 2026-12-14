@@ -3,14 +3,30 @@
 from random import Random
 import unittest
 
-from carry_return_piecewise import Segments
-from carry_return_strides import Sample, Stripe
+from carry_return_piecewise import Piecewise, Segments
+from carry_return_strides import Gaps, Parities, Sample, Stripe
 from local_history_words import Progression, Words
+from snaperz import reference_count
 from test_carry_return_linear import repeat
 from test_carry_return_strides import stripe
 
 
 class SegmentTests(unittest.TestCase):
+    def test_packed(self):
+        for circuit in (Gaps, Parities):
+            for n in (2, 5, 8, 11):
+                table = Piecewise(initial_budget=1, circuit=circuit)
+                self.assertEqual(table.packed(n), reference_count(n))
+                ticks = table.work.copied+table.work.literals
+                data = {k: h.data(ticks) for k, h in table.histories.items()}
+                row = table.spec.initial
+                for t in range(ticks):
+                    frame, row = table.spec.frame(row)
+                    for k, text in data.items():
+                        self.assertEqual(text.at(table.words, t), frame.get(k, 0))
+                if n >= 8:
+                    self.assertGreater(max(b.stride for x in data.values() for b in x.blocks), 1)
+
     def check(self, data, cuts, strides):
         w = Words()
         blocks = [stripe(w, data[a:b], m) for a, b, m in zip(cuts, cuts[1:], strides)]

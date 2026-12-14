@@ -203,9 +203,19 @@ class History:
 
     def __init__(self, sample, initial, fixed):
         self.sample = sample
+        self.start = 0
         self.options = candidates(initial, fixed)
         self.model = Model(sample.w, *next(self.options))
         self.reparses = 0
+
+    def propose(self, ticks):
+        return self.model.propose(ticks-self.start)
+
+    def block(self, ticks, trials, length):
+        return self.model.block(ticks-self.start, trials, length)
+
+    def data(self, ticks):
+        return self.model.data(ticks)
 
     def accept(self, ticks, trials, good, literal):
         self.model.accept(ticks, trials, good, literal)
@@ -278,6 +288,8 @@ class Parities:
 class Strides:
     """Packed counter with automatic per-history strides or a fixed partial map."""
 
+    history = History
+
     def __init__(self, initial_budget=128, circuit=Gaps):
         if type(initial_budget) is not int or initial_budget <= 0:
             raise ValueError('use a positive budget')
@@ -304,12 +316,12 @@ class Strides:
             trials = {}
             length = horizon-ticks
             for key, h in histories.items():
-                trials[key], limit = h.model.propose(ticks)
+                trials[key], limit = h.propose(ticks)
                 length = min(length, limit)
             first, successor = self.spec.frame(state)
             good = 0
             if length:
-                offers = {key: h.model.block(ticks, trials[key], length)
+                offers = {key: h.block(ticks, trials[key], length)
                           for key, h in histories.items()}
                 good = self.agree(first, offers, length)
                 if good:
@@ -343,12 +355,12 @@ class Strides:
         if strides is None:
             strides = {}
         for key in self.spec.keys:
-            self.histories[key] = History(self.sample, self.initial_budget, strides.get(key))
+            self.histories[key] = self.history(self.sample, self.initial_budget, strides.get(key))
         ticks, half = 0, 1
         state = self.spec.initial
         while True:
             state = self.advance(state, ticks, 2*half)
-            data = {key: self.histories[key].model.data(2*half) for key in self.spec.state_keys}
+            data = {key: self.histories[key].data(2*half) for key in self.spec.state_keys}
             hits = Progression(1, half)
             for text in data.values():
                 hits = hits.intersect(text.matches(self.words))

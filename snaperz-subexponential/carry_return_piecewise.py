@@ -1,9 +1,9 @@
 """Join intervals with different time strides. See carry-return-strides.md."""
 
 from bisect import bisect_right
-from math import lcm
+from math import isqrt, lcm
 
-from carry_return_strides import count
+from carry_return_strides import History, Model, Strides, candidates, count
 from local_history_words import Progression, combine
 
 
@@ -126,3 +126,43 @@ class Segments:
             if hits:
                 groups.append(self.extend(hits.shift(low), u, v, h))
         return combine(groups)
+
+
+def schedule(initial, fixed=None):
+    if fixed is not None:
+        yield from candidates(initial, fixed)
+        return
+    budget = initial
+    while True:
+        for _ in range(budget):
+            for stride in range(1, isqrt(budget)+1):
+                yield stride, budget
+        budget *= 2
+
+
+class Pieces(History):
+    """Keep earlier models frozen and learn a fresh stride on each new segment."""
+
+    def __init__(self, sample, initial, fixed):
+        self.sample = sample
+        self.start = 0
+        self.closed = []
+        self.options = schedule(initial, fixed)
+        self.model = Model(sample.w, *next(self.options))
+
+    def data(self, ticks):
+        tail = self.model.data(ticks-self.start)
+        return Segments(self.sample, self.closed+[tail])
+
+    def accept(self, ticks, trials, good, literal):
+        self.model.accept(ticks-self.start, trials, good, literal)
+        if self.model.budget is None or self.model.charges <= self.model.budget:
+            return
+        end = ticks+good+int(literal is not None)
+        self.closed.append(self.model.data(end-self.start))
+        self.start = end
+        self.model = Model(self.sample.w, *next(self.options))
+
+
+class Piecewise(Strides):
+    history = Pieces

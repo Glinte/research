@@ -147,3 +147,102 @@ well. This proves the claimed bit cost including discovery. The
 [tests](test_carry_return_strides.py) cover independent strides,
 model changes, differences at prescribed ticks, and a long history of
 period five represented with stride seven.
+
+## Different strides on different intervals
+
+**Stronger theorem.** Each history may be partitioned independently
+into at most H contiguous blocks. Use a separate stride at most M on
+each block, measured from its own beginning. Let Z be the maximum of
+one and the substring ratios of the individual lanes **within** the
+blocks. [Piecewise().packed(n)](carry_return_piecewise.py) computes the
+same answer in deterministic poly(n,H,M,Z) bit work. Neither block
+boundaries nor strides are supplied. The choice of gap or prefix
+parity criteria works as before.
+
+This also allows different sorts of clocks on two sides of a long
+transient. The two sides need never share a common sampling interval.
+There is no bound here showing that subexponentially many such blocks
+with subexponential strides and ratios suffice on packed laps.
+
+### Discovery by closing blocks
+
+In the previous algorithm replace reparsing by the following rule,
+independently in each history. In an epoch with budget B, make B
+passes through the choices 1,...,floor(√B), then double B. Give each
+choice B individual predictor charges on its lanes. As soon as this
+number is exceeded at the end of a round, freeze that block as it
+stands and try the next choice on a **fresh** block starting at the
+next tick. All equations during any round apply to just the active
+blocks. Checking their first frame literally already enforces the
+transition across any boundary.
+
+For the proof repeat the optimal one-lap partition up to the
+last horizon, using at most 4H pieces. Within any one such piece,
+starting a fresh block anywhere and using its correct stride gives
+lanes which are factors of its lanes up to a change of residues. Thus
+there is a uniform poly(n,M,Z) bound on the charges before leaving
+that optimal piece. At a budget at least this large and at least M²,
+**every failed pass** must cross an optimal boundary. Indeed the
+stride for the piece containing the first tick of the pass occurs
+in that pass. If still within the piece then, it cannot spend its
+budget until the piece has ended. Distinct failed passes use disjoint
+intervals of ticks. Therefore an epoch with B≥4H at such a budget
+cannot end before the computation does. This bounds all attempts,
+charges and frozen blocks by a polynomial in the indicated parameters.
+The round bound still holds because reaching a new block at any
+history is itself a charged event.
+
+### Matching across block boundaries
+
+Suppose a single word T of length 2h has J strided blocks, as can
+happen after this discovery procedure. The goal is to find all
+shifts s from 1 to h with T[s:s+h]=P, where P=T[0:h]. Here and below
+slices omit their upper endpoints.
+
+Equality of two arbitrary slices is inexpensive. Overlay their
+boundaries and within each common piece compare every residue modulo
+the least common multiple of the two relevant strides. This uses the
+sampled grammars from the earlier proof. Binary search gives common
+extensions to the right or left. No interleaving is materialized.
+
+Split the proposed shifts into O(J) consecutive groups, each of size
+at most max(1,floor(h/(4J))). A singleton requires just equality. In
+a group with shifts s₀,...,s₀+w, overlay the boundaries in P and in
+T[s₀:s₀+h]. Choose a longest common piece and trim w letters from
+its right. The remaining interval [u,v) has length at least w since
+there are at most 2J−1 original pieces. For all shifts in this group
+P[u:v] is in one block and T[s+u:s+v] stays in one block.
+
+Find all shifts matching this anchor. With q the least common
+multiple of the two strides, split the offset s−s₀ by residue modulo
+q and compare the q lane projections using the short-window search.
+Just as for one stride the diameter of the quotient range is at most
+every nonempty lane length. Combine the results into one progression.
+If there is only one possible shift, test equality on the full word.
+
+Otherwise let the first and last surviving shifts be a and b with
+step d≤w. The anchor in P and the whole interval [u+a,v+b) in T
+are d-periodic. Compute the maximum extensions of these periodic
+intervals on each side inside their respective words. A right
+extension is the common prefix length starting at the right endpoint
+and d positions earlier, capped at the word end. Use the analogous
+common suffix at the left endpoint and d positions later. Call the
+right extension lengths p and t respectively.
+
+* If p<h−v, there is a first break of the period within P to the
+  right. A full match must align that break with the first break in
+  T, forcing s=b+t−p. Retain at most that shift.
+* Otherwise T must extend far enough to cover the matched length.
+  Keep only s≤b+t−p.
+
+With left extension lengths p' and t', a break within P similarly
+forces s=a+p'−t'. In the absence of that break require s≥a+p'−t'.
+Check any lone candidate by full equality. If several still survive,
+P is d-periodic throughout and each corresponding portion of T is
+d-periodic throughout. Their common anchor contains a full period,
+so every surviving shift is correct. Finally combine the disjoint
+results over the groups into one progression. The tests in
+[test_carry_return_piecewise.py](test_carry_return_piecewise.py)
+include intermediate breaks on either side, changing strides during
+packed discovery, and a 31,457,280-tick compressed word with two
+strides and period five.
