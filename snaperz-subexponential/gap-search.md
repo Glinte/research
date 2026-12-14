@@ -330,3 +330,58 @@ Run `graph_audit(d, q, unbounded=True)` for the individual checks.
 The [tests](test_gap_search.py) also reconstruct all high columns of
 root-only clocks through n=16 from their low columns and matchings
 over three coefficient systems.
+
+## 7. A simultaneous width bound still survives
+
+Let gap i reach L on the packed lap, where the gaps are numbered
+1,...,n-1. Suppose a family of clocks at u=1, with possibly different
+invariant domains, has integer moduli with least common multiple at
+least the Catalan number C_n. **At least one clock needs width at
+least L just before gap i**, even if its domain can be infinite.
+The modulus witnessing this can depend on i and on the chosen lap
+state. More precisely the bound holds for every modulus failing to
+divide a particular smaller period T described below.
+
+First, the period of any word on j-1 arbitrary gaps is at most C_j.
+For a Catalan input this is immediate. Otherwise take the first index
+k with prefix sum S>k. The preceding k-1 gaps are Catalan. The k-th
+gap is at least two and stays so under inverse steps, since by
+Section 4 the preceding gaps evolve by their own inverse sweep and
+their sum stays at most k-1, with S fixed. The remaining j-k-1
+gaps evolve independently. By induction the product period is at
+most C_k C_(j-k) < C_j. The strict inequality follows by concatenating
+Dyck words, which misses the single mountain of semilength j.
+
+Write the chosen state as p L z. Let U and V be the separate
+free-end orbits of p and z. Put
+
+    T = lcm(|U|, |V|) <= C_i C_(n-i) < C_n.
+
+For any v in U, w in V and a so large that |v|+a exceeds i, the
+input v a w stays permanently separated at gap i. Here |v| denotes
+the gap sum. Its period is exactly T, since the two factors evolve
+independently and the intervening letter is determined by the prefix
+sum. It misses the root. Summing the clock equation on this orbit
+therefore forces rejection whenever the modulus does not divide T.
+
+For such a modulus, define B(v) as in Section 4 with the suffix
+restricted to **V**. Every nonempty maximum is finite. The proof
+that B follows the gap until it reaches one is unchanged, since
+both directions of the free suffix sweep preserve V. The same
+triangular submatrix gives rank at least L. Some modulus fails to
+divide T by the hypothesis on the least common multiple.
+
+This also works for a field-valued invariant g with g(root)=1 if
+a global function h satisfies
+
+    h(Fx) - h(x) = g(x) - P [Fx=root].
+
+In characteristic not dividing T, the permanently separated inputs
+must have g=0. Taking B over the nonzero support gives a triangular
+matrix with nonzero diagonal. No restriction on values off that
+support is needed.
+
+In particular the [gap-33 witness](peak-gap.md#larger-witnesses-by-a-packed-sweep)
+forces width at least 33 in one period search at every n>=224.
+No linear lower bound on packed gaps is known here. This obstruction
+does not by itself rule out the required o(n/log n) estimate.
