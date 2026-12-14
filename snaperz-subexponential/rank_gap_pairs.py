@@ -19,6 +19,15 @@ def records(before, after):
     return out
 
 
+def guarded(before, after):
+    """Append one bit to each reflected word about two consecutive outputs."""
+    out = records(before, after)
+    for i in range(len(before)-1):
+        guard = before[i+1]-before[i] == 1 or out[i, 0][0] == 1
+        out[i, 1] += (guard,)
+    return out
+
+
 def left(pair):
     return pair[0]
 
@@ -40,11 +49,36 @@ def reflected(pair):
     return ((0, y-1) if x else (1, y+1)), False
 
 
+def ordinary_key(pair):
+    return ordinary(pair)[0]
+
+
+def reflected_key(letter):
+    return reflected(letter[:2])[0]
+
+
+def consecutive(x, y):
+    return x[0] == 1 or y[0] == 1
+
+
+def guard(letter):
+    return letter[2]
+
+
+def violation(x, y):
+    if x[:2] == (1, 1) and guard(y):
+        return 1
+
+
 class Verify(Aligned):
     """The proposals are copies, so each local letter is individually legal."""
 
     def horizon(self, size, offers):
         return min(self.w.size[offers[i, d]] for i in range(size-1) for d in (0, 1))
+
+    def gates(self, pairs, ticks):
+        joins = [(self.image(x, ordinary), self.image(y, reflected)) for x, y in pairs]
+        return self.compatible(joins, ticks)
 
     def prefix(self, first, offers, ticks):
         if ticks < 1:
@@ -73,21 +107,41 @@ class Verify(Aligned):
                 old, last = self.image(x, right), self.image(y, right)
                 if not w.equal(w.slice(old, 1, ticks), w.slice(last, 0, ticks-1)):
                     return None
-            joins.append((self.image(x, ordinary), self.image(y, reflected)))
+            joins.append((x, y))
             row.append(row[-1]+w.at(new, ticks-1))
-        if not self.compatible(joins, ticks):
+        if not self.gates(joins, ticks):
             return None
         return Frame(tuple(row), dict.fromkeys(first, ticks))
 
 
+class GuardCheck(Verify):
+    def gates(self, pairs, ticks):
+        w = self.w
+        for x, y in pairs:
+            if not w.equal(self.image(x, ordinary_key), self.image(y, reflected_key)):
+                return False
+            # The first bit was checked literally. A left move with a
+            # tied follower leaves that follower tied on the next input.
+            if not w.equal(self.image(x, consecutive, True), w.slice(self.image(y, guard), 1, ticks)):
+                return False
+            if self.image(y, violation, True):
+                return False
+            if w.at(x, ticks-1) == (1, 1) and w.at(y, ticks-1)[:2] == (1, 1):
+                return False
+        return True
+
+
 class GapPairs(Clocks):
+    verifier = Verify
+    encode = staticmethod(records)
+
     def checker(self, words):
-        self.verify = Verify(words)
+        self.verify = self.verifier(words)
         return self.verify
 
     def step(self, row):
         after = step(row)
-        return after, records(row, after)
+        return after, self.encode(row, after)
 
     def packed(self, n):
         if type(n) is not int or n < 1:
@@ -98,3 +152,10 @@ class GapPairs(Clocks):
             last = self.histories[n-2, 1].data
             epsilon = int(self.words.at(last, period//2-1)[1] == 2)
         return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
+
+
+class Guarded(GapPairs):
+    """Use only projections and equality, with no alignment search."""
+
+    verifier = GuardCheck
+    encode = staticmethod(guarded)
