@@ -511,3 +511,112 @@ the width to 31. The bit index shown is zero-based.
 At both widths the largest remaining ratio is a Q threshold.
 At n=69 this is 59629/17 at site 26, threshold 28.
 There is still no asymptotic bound on these maxima.
+
+## Constant alphabet, including the gain clocks
+
+The [gain counter](carry_return_gains.py) makes one further
+replacement. Keep the digit construction except for the
+numerical F=(L,c). Use the same binary places as above.
+Here every separate word has **at most six letters** for all n.
+
+### Individual gains
+
+On every discharge use the following separate lists. Let
+u=max(0,c−1), p=[c>0] and e_0=p. Define
+e_(t+1)=[u]_t e_t, the binary carry in adding p to u.
+
+| List | Letter at t |
+| --- | --- |
+| Gain | L, [c]_t |
+| Plain | L, [u]_t if p=1, otherwise −1 in the second field |
+| Increment | [u]_t, e_t |
+| Head only | [c]_t, [floor(c/2^(t+1))=floor((n−1)/2^(t+1))] |
+
+Check the L fields against A and the p bits against one another.
+Check the increment's projections against Plain and the previous
+carry, its xor against the gain digit, and its final carry against
+zero. This gives exactly u+p=c, including c=0. The flags on
+either direction of the clock check use only current or preceding
+L. Hence the marked digits of c come from Gain, while Plain gives
+both the unflagged positivity and the unflagged outgoing digit
+of c−1 where positive. Continue to require no observed gains at
+the first head discharge and to use n−1 for its outgoing amount.
+
+At the head check the equality bits downwards. Above the highest
+bit equality is true. At each step it survives just when it held
+above and the current digit agrees. For n>1 a second head input
+of size n is equivalent to equality at the bottom on some
+discharge, since the initial c is zero. This avoids comparing
+the entire numerical word to n−1.
+
+### Summing the gains within intervals
+
+Use two types of binary words. On a positive interval, write a
+1 at the first positive tick with L=1. Before that marker emit
+zeros according to the following rules.
+
+* In the **sum word** at t, emit a zero every 2^t-th 011 gain
+  within each piece, restarting the count at each discharge.
+* In the **left word**, emit a zero on every positive tick
+  with L=0.
+
+For completed pieces each ends in a discharge. At fixed t,
+write C_t for the sum of [c]_t over these pieces in one interval.
+On the sum word the zero count for this interval should be
+
+    S_t = sum floor(c/2^t),     S_t = C_t + 2 S_(t+1).
+
+The left word should have S_0 plus the number of discharges
+in the interval with L=0. These equalities apply to the lists
+of interval totals, including a final group of completed pieces
+since the last marker, possibly empty. Each C_t list is read by
+grouping Gain at L=1. Group the binary words at their markers.
+Apply the addition theorem to the indicated identities, with
+S_w=0. The left word now gives exactly the r values needed to
+check the walks. Its last group receives the pending gains
+if an interval remains open.
+
+For precision about prefixes, the total over all groups of S_t
+is known numerically from the counts of gain digits. Adding the
+number of closing discharges fixes the base length to read on
+the sum word at t. On the left word it is the total of S_0 plus
+the number of discharges. At place zero look beyond the base
+for up to h zeros, stopping at the first one as in the threshold
+test. This determines the pending gain count a. Check the extra
+part on each sum word as floor(a/2^t) zeros and on the left word
+as a zeros, followed on each by one marker exactly if a<h.
+The interval identities apply to the base parts alone. Thus a
+marker already seen during an unfinished 111 run causes no
+boundary ambiguity.
+
+The threshold timing proof and digit checks now apply with the
+implicit c values. Conversely every new word has a small grammar
+under the previous hypothesis. For the individual digits this
+is a letter map on F. For the binary sums replace each F letter
+by floor(c/2^t) zeros and L markers, adding at most n final
+symbols. For the left word use c+1−L zeros and L markers.
+The [tests](test_carry_return_gains.py) include the discovered
+words, corruption checks and a compressed prefix over 2^32 laps.
+
+    from carry_return_gains import Gains
+    print(Gains().packed(13))
+
+### A binary formulation of the same criterion
+
+One can even state the criterion with binary words alone, using
+a constant number of letter projections per word. Number an
+alphabet of size s at most six from 0 to s−1. For s>2 use the
+three projections
+
+    a=floor(x/2),    b=x mod 2,    d=a+b.
+
+Each alphabet is strictly smaller. Repeat on each until the
+alphabets are binary. Small grammars on all the leaves imply
+a small grammar for x by the addition theorem at each internal
+node, since the joint a,b,d word determines x. The depth is
+bounded by three, so the polynomial degree stays constant.
+The converse follows by projection. Thus the counter still has
+a polynomial bound with Z maximized only over these binary
+projections. This last binary reformulation is equivalent in
+growth to the constant-alphabet condition. It leaves the
+subexponential growth question open.
