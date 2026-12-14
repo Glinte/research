@@ -36,6 +36,9 @@ all complementary words by their unique first lift duration.
 [Sections 13–15](#13-splitting-at-ranks-that-stay-zero) give a
 second count using the number of lifts that have a long interval
 with no rank staying zero.
+[Section 17](#17-exact-first-returns-from-the-reduced-graphs)
+counts exact first visits from the reduced graphs and classifies
+their primitive growth through tick 104.
 
 There are extra cases at distances 50 and 64 outside this tree. For a finite
 cyclic binary word y with complementary halves, form the column
@@ -1837,3 +1840,163 @@ filter in place of length eight. They also compare all these
 graphs with direct lifts for words through length five, check
 the binary returns at g=32, and verify the local signs of
 Section 7 and the cyclic classes of Section 9.
+
+## 17. Exact first returns from the reduced graphs
+
+The [reduced counter](mass_kernel_first.py) works directly on
+the files of Sections 4 and 16. The graph before subset
+determinization still counts **actual strips of the specified
+circumference**, with their multiplicities. This gives another
+method for both the [binary first-return series](orbit-lift-returns.md)
+and the ring counts of Sections 8 and 12.
+
+**Theorem.** For 1≤g≤52, the numbers N_(2g)(d) of labelled
+binary sources on d boxes making their first positive binary
+visit at tick 2g are bounded in d in precisely these cases.
+
+| g | N_(2g)(d) |
+| ---: | --- |
+| 1, 6 | 0 |
+| 2 | 2 [2 divides d] |
+| 4 | 3 [3 divides d] |
+| 5 | 4 [4 divides d] |
+| 47 | 9 [9 divides d] + 17 [17 divides d] + 20 [20 divides d] |
+
+At each other g in this range even the number of sources of
+**primitive period d** grows exponentially on all large
+multiples of some integer depending on g. In particular,
+branching of these unrestricted first returns is common even
+where the exchange test of Section 3 excludes every period loss.
+
+### Why multiplicity survives
+
+Count closed walks with a specified label word and with a fixed
+origin. Suppose the count has a bound independent of repetitions
+of that word. Merging equally labelled vertices with identical
+successor sets preserves the count. Indeed, each transition
+between two new classes can choose any representative of the
+target class reached from the source class. This choice works
+from every representative of the source. Thus on a closed walk
+each incoming transition can choose its endpoint independently,
+even across the origin. If any of these choices had multiplicity
+at least two, repeating the new walk k times would give at least
+2^k old walks with the repeated label, a contradiction. This
+also proves the reversed merge by reversal. Removing sources,
+sinks or edges between strongly connected components cannot
+change any of the counts.
+
+Initially in the upward construction every cyclic height reading
+has at most one walk. A new height reading determines its old
+one by H, and on a fixed old walk it prescribes exactly which
+vertices to attach. Thus the bound one persists, using the
+merge argument at each stage. The saturation restriction keeps
+precisely the walks with saturated labels. In the constructor of
+Section 16 the initial saturated graph likewise has at most one
+walk per reading.
+
+On descent a fixed new height reading permits at most two old
+readings. Indeed a predecessor has minimum zero, and its lift
+is fixed by the bit at any zero. A constant upper column cannot
+have a cyclic predecessor by the flat-step equation. For all
+other columns the converse in
+[the cyclic column rule](height-rows.md#1-cyclic-column-rule)
+verifies the lift equation. Each fixed old walk has at most
+one attachment with those new labels. This multiplies the bound
+by at most two at each step. The masks and window restrictions
+of Section 16 delete no genuine strip. Finally erasing the
+intervening odd phases with label 1 also preserves counts,
+since any ambiguity at one erased position could again be chosen
+independently on every repetition.
+
+Write G_g for this reduced graph on bits and c_g(y) for its
+closed-walk count on y. It is the number of strips from C(y)
+to saturation at distance 2g−2, on exactly 2|y| phases, and is
+at most 2^(2g−2). By Section 11 the trace of the d-th power of
+its adjacency matrix counts precisely the binary sources on d
+boxes reaching a binary row at tick 2g with g departures per
+box. The exchange trace of Section 8 on G_g gives B_g(m)
+without ever constructing the unmerged graph.
+
+### Excluding earlier visits
+
+For each y with any successful strip the *earliest* compatible
+index h is the same with or without permission to repeat y.
+Indeed up to the first saturation each lift is unique and keeps
+the specified circumference. In particular c_h(y)=1. For
+g≥2 a source contributes to N_(2g) precisely when its strip
+is the earliest one for its y. An intermediate saturation would
+give another binary visit by Section 11, and every earlier first
+visit on a nonconstant source has even time and gives such a
+saturation. The special all-zero y is already successful at
+h=1 and cannot contribute here. This proves
+
+    N_(2g)(d) = sum_(|y|=d) c_g(y) product_(1≤h<g) (1−c_h(y)).
+
+Even if some later c_h(y) exceeds one, the earliest factor
+kills the entire product for g>h. The same formula restricted
+to complementary halves counts Q_g(m) when d=2m. At g=1 both
+constants first visit at tick one, so N_2 and Q_1 are zero.
+
+Expand the product in decreasing index order. Multiplication
+of two walk counts on y uses the graph product synchronized
+on equal bits. The multiplicity bound multiplies as well, so
+the same reductions are valid after each product. Split the
+result into strongly connected components. For a component
+that is a single directed cycle, every walk reads repetitions
+of its cyclic word. If any remaining earlier graph supports
+that periodic word, the earliest one closes on the original
+cycle and its repetitions. Thus discard the component in this
+case and otherwise include it with its current sign, without
+expanding any further factors. For Q_g use the exchange trace
+on each resulting signed component. The odd-divisor inversion
+of Section 8 still applies.
+
+For ordinary visits a signed component with adjacency A
+contributes the logarithmic derivative −zD'(z)/D(z) with
+D(z)=det(I−zA), times its sign. Start with polynomial edge
+weights z. Eliminate a vertex v without a self-loop by adding
+the product of the weights on i→v and v→j to the weight on
+i→j for every such pair. The pivot of I minus the weight
+matrix is one, so this preserves D by the Schur complement.
+On at most twelve remaining vertices the implementation sums
+signed determinant terms by subsets of used columns. Otherwise
+it uses Newton identities on the original component. Through
+g=52 at most ten signed components per duration are needed,
+the largest with 928 vertices and determinant degree 420 at
+g=44. For unrestricted g the simultaneous products can be
+large. The separate single-exponential construction bounds in
+[the temporal transfer](orbit-lift-returns.md) and Section 8
+do not require these products.
+
+### Proving exponential primitive growth
+
+Suppose G_g has a branching strongly connected component with
+a closed walk reading w which no earlier graph supports even
+allowing repetitions. A sufficiently long fixed repetition
+of w cannot occur even as a path in any earlier graph.
+Otherwise some vertex would recur at a boundary between copies
+and permit a closed walk on a repetition. Work from a vertex
+on the chosen circuit. After the fixed repetition, insert a
+path to a branching vertex. There choose two return walks
+starting with different edges, run both in either order and
+return to the starting vertex by a fixed path.
+
+This gives two distinct walks of the same length K.
+Concatenating n of them freely gives 2^n distinct first visits
+on width nK. Indeed the fixed path exclusion makes every such
+walk earliest, and the walk is unique for its labels. The
+source determines the labels by Section 11. If the source
+has period k<nK dividing nK, the labels and hence the walk
+have period k by equivariance and uniqueness. Specifying k
+and the first ceil(n/2) choices then determines it. At most
+nK 2^ceil(n/2) of these walks can be imprimitive.
+
+The [tests](mass_kernel_first_test.py) check the bounded entries
+by their exact signed series. For every other g through 52,
+`growth_witness` finds a suitable w by taking an outgoing edge
+at a branching vertex and a shortest return. These checks cover
+all widths. Independent finite checks compare balanced and first
+counts with the actual flow on all 510 binary sources of widths
+one through eight through tick 104. Run
+
+    python3 -m unittest mass_kernel_first_test
