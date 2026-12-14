@@ -3,9 +3,10 @@
 Use the [local clock identities](gap-clock.md) at n>=2 with
 N=n-1 gap positions. Write q for the coefficient ring size
 (as implemented, integers modulo q or a binary field). Consider
-**all finite-domain** register clocks with at most d live states
+**all** register clocks with at most d live states
 per cut, including the flag for the all-zero prefix. There is
-no supplied upper bound on the gap letters.
+no supplied upper bound on the gap letters. Sections 1–5 handle
+finite domains. Section 6 proves the same bound for infinite ones.
 
 **Theorem.** A graph constructible in
 
@@ -22,8 +23,9 @@ a witness at every position can be different.
 For enough small moduli and field elements this would compute the
 physical count in subexponential work if d=o(n/log n). **This width
 bound is open.** There is an obstruction from the largest canonical
-particle gap, described below. Already d=4 fails to obtain even the
-period residue modulo two at any n>=5.
+particle gap, described below. For finite domains d=4 fails to obtain even the
+period residue modulo two at any n>=5. Infinite domains remove
+this obstruction for every even n.
 
 ## 1. Sufficient information at a cut
 
@@ -232,3 +234,99 @@ to 2,3,4. Run `python gap_search.py` for this calculation or
 smaller controls. These check the pruning and exchange equations
 also against full-lap programs through width sixteen. No large-n
 width upper bound follows from these controls.
+
+## 6. Removing the finite-domain hypothesis
+
+**The same synthesis bound (1) holds over arbitrary domains.** No
+periodicity of the transition tables is assumed. The algorithm finds
+ultimately periodic tables whenever a solution exists. Use
+`search(n, weights, d, unbounded=True)` in [the compiler](gap_search.py).
+
+First choose an inclusion-minimal domain. For fixed N, d and ring
+there are countably many table entries, each in a finite set. Every
+exchange identity, boundary rule and word acceptance test involves
+finitely many of them. Enumerate the words. At each step require
+rejection of the current word if this is compatible with all previous
+choices and a valid clock. All these decisions hold simultaneously
+for some clock by taking a diagonal subsequence of the finite-stage
+witnesses. Its domain is inclusion-minimal. This is only an existence
+argument. Minimize its states by residuals as in Section 1. By the
+deletion argument of Section 2 every live component still touches a
+low letter. At the final layer each live component must even touch
+a forced entry, as all right boundary constraints are included there.
+
+Fix a previous profile with m states. For a high column b>=2,
+tie the two colors at every source, and complete the new partial
+matching arbitrarily to a weighted permutation of all d-1 nonflag
+destinations. It determines either color from the other, sending
+death to death. At the final layer use the single pair (1,1,-1)
+for the difference X minus Y. Once the low columns and this
+matching are fixed, the remaining columns are forced as follows.
+
+* Consider source sites at heights b,b+1,... . Identify the two
+  colors at each site for connectivity only. Ignoring prior dead
+  edges, the same-height links (3) and adjacent-height links (4)
+  are translation invariant. Some incident variables are separately
+  required to reject by a dead edge. Check these constraints when
+  their columns are produced.
+* At height b, the equivalence relation of connectivity using paths
+  rising at most h levels stabilizes by h=m. At h=0 use horizontal
+  closure. For the next relation add all pairs with upward neighbors
+  equivalent by the old relation and take transitive closure. This
+  works by splitting a walk into excursions above its starting level.
+  Equality at one step implies stability, and at most m-1 strict
+  increases are possible.
+* Start with the known column b-1. From each vertical link to b
+  propagate the labels, including rejection, along a spanning forest
+  in levels b through b+m. Each individual step is forced by the
+  affine offset identity or the chosen matching. A bottom site missed
+  by this forest cannot reach level b-1 by any path at all, so reject
+  it. Discard the temporary upper levels. Test every equation inside
+  b and across b-1,b, rejecting the candidate on any failure.
+
+This rule recovers each column of the chosen minimum-domain solution
+by induction. For soundness all equations are checked, regardless
+of which forest was used. At the first position no high component
+touches a low letter, so all high edges can reject.
+
+Only the preceding column and b modulo the order of u are needed
+for the next step. There are at most `ord(u) (1+d q)^(2m)` such
+pairs. A repetition yields a periodic continuation with period a
+multiple of the order of u, as required by the [verifier](gap-clock.md).
+This includes a constant dead tail. There are at most (d q)^O(d)
+choices of low columns and weighted permutations, proving (1).
+
+The implementation first uses Section 3 on letters 0 through m+1,
+leaving the upper boundary open. A component disconnected from
+the low letters **in this strip** is discarded provisionally.
+All retained live pairs constrain the matching. For the last layer,
+every low letter connected to a forced entry is already connected
+in this strip by the excursion argument at b=2, with at most m-1
+strict increases. If the top column is dead there is no path
+carrying a live label above it, so the resulting finite table works.
+Otherwise recompute all high columns from scratch with each possible
+completion of the retained matching. Row distinctness is tested only
+on the resulting full tables. This precaution allows paths that
+leave the initial strip before returning to an interior site.
+
+### A strict improvement for one residue
+
+With d=3, modulus two, u=1, the sizes of the incoming sets at
+k=0,...,8 are
+
+    1, 1, 39, 232, 38, 28, 25, 28, 25.
+
+The set at k=9 equals that at k=5. The accepted widths n=k+2 are
+three and **every even n**. Width two fails for all n>=4. At
+d=4 the incoming sets repeat from k=7 with period 12 and give the
+same accepted widths as d=3. Thus for n even and at least six the
+infinite-domain search gives a three-state certificate where even
+four states fail for finite domains. The parity itself also follows
+from the [two alternating sectors](even-peak-contraction.md).
+
+At d=3, u=1 each modulus q=3,...,7 accepts just n=2,3,4.
+For each such q the incoming sets repeat from k=5 with period 2q.
+Run `graph_audit(d, q, unbounded=True)` for the individual checks.
+The [tests](test_gap_search.py) also reconstruct all high columns of
+root-only clocks through n=16 from their low columns and matchings
+over three coefficient systems.

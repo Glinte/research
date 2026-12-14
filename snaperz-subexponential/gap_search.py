@@ -1,6 +1,7 @@
 """Synthesize a register clock for arbitrary gaps. See gap-search.md."""
 
 from dataclasses import dataclass
+from itertools import permutations, product
 from math import gcd
 
 from gap_clock import DEAD, Clock, Layer, Weights
@@ -15,7 +16,7 @@ class Profile:
     large: tuple
 
 
-def _constraints(w, p, last, limit):
+def _constraints(w, p, last, limit, *, open_top=False):
     """Connect table entries whose labels determine one another."""
     m = p.size if p else 1
     count = 2*m*(limit+1)
@@ -47,7 +48,7 @@ def _constraints(w, p, last, limit):
         for k in (0, 1):
             for (r, f), (s, g) in zip(p.one[k], p.zero[1-k]):
                 d = w.sub(w.shift(f, 1), g)
-                for b in range(1, limit+2):
+                for b in range(1, limit+2-int(open_top)):
                     link(var(b-1, 1-k, r), var(b, k, s), w.shift(d, -b))
     if last:
         for s in range(1, m+1):
@@ -158,12 +159,12 @@ def _distinct(w, cols, size):
     return len(used) == size
 
 
-def _rows(w, p, last, limit, cap):
+def _rows(w, p, last, limit, cap, *, open_top=False):
     """Enumerate one consistent layer, fusing identical continuation problems."""
     if last:
         cap = 1
     m = p.size if p else 1
-    analysis = _constraints(w, p, last, limit)
+    analysis = _constraints(w, p, last, limit, open_top=open_top)
     if analysis is None:
         return
     groups, killed = analysis
@@ -212,7 +213,7 @@ def _rows(w, p, last, limit, cap):
         if k == len(groups):
             cols = tuple(tuple(table[i:i+m]) for i in range(0, len(table), m))
             x, y = cols[::2], cols[1::2]
-            if not last and (not _distinct(w, x, used) or not _distinct(w, y, used)):
+            if not open_top and not last and (not _distinct(w, x, used) or not _distinct(w, y, used)):
                 return
             large = tuple(sorted((a, b, d) for a, (b, d) in forward.items()))
             profile = Profile(used, (x[0], y[0]), (x[1], y[1]), large)
@@ -240,10 +241,134 @@ def _rows(w, p, last, limit, cap):
     yield from assign(0, 1)
 
 
-def search(n, weights, width, *, limits=None, ledger=None):
+def _completions(w, pairs, cap, last):
+    """Complete a partial high-letter matching. Ignore unused pairs later."""
+    if last:
+        yield {1: (1, w.sub(0, 1))}, {1: (1, 1)}
+        return
+    forward = {x: (y, d) for x, y, d in pairs}
+    backward = {y: (x, w.sub(0, d)) for x, y, d in pairs}
+    left = [x for x in range(2, cap+1) if x not in forward]
+    right = [y for y in range(2, cap+1) if y not in backward]
+    for perm in permutations(right):
+        for weights in product(range(w.q), repeat=len(left)):
+            links = list(zip(left, perm, weights))
+            yield (forward | {x: (y, d) for x, y, d in links},
+                   backward | {y: (x, w.sub(0, d)) for x, y, d in links})
+
+
+class _High:
+    """Copy the next high column from its predecessor along forced links."""
+
+    def __init__(self, w, p):
+        self.w = w
+        self.m = m = p.size
+        # Flat indices X then Y, with -1 for an already rejected edge.
+        self.horiz = [(m+x-1, y-1, d) for x, y, d in p.large]
+        self.vert = []
+        for k in (0, 1):
+            for (r, f), (s, g) in zip(p.one[k], p.zero[1-k]):
+                i, j = ((1-k)*m+r-1 if r else -1), (k*m+s-1 if s else -1)
+                self.vert.append((i, j, w.sub(w.shift(f, 1), g)))
+
+        # Merge both colors at each high source. Connectivity between
+        # bottom sites stabilizes after at most m levels of excursions.
+        links = [[] for _ in range(m)]
+        for rise, edges in enumerate((self.horiz, self.vert)):
+            for i, j, d in edges:
+                if i < 0 or j < 0:
+                    continue
+                links[i % m].append((i//m, rise, j, w.shift(d, -rise)))
+                links[j % m].append((j//m, -rise, i, w.sub(0, d)))
+        self.program = []
+        found, queue = {}, []
+
+        def reach(h, j, parent, color, d):
+            key = h, j % m
+            if key not in found:
+                found[key] = len(queue)
+                queue.append(key)
+                self.program.append((parent, color, j//m, d))
+
+        for i, j, d in self.vert:
+            if i >= 0 and j >= 0:
+                reach(0, j, -1, i, d)
+        for t, (h, s) in enumerate(queue):
+            for color, rise, j, d in links[s]:
+                if 0 <= h+rise <= m:
+                    reach(h+rise, j, t, color, w.shift(d, -h))
+        self.bottom = tuple(found.get((0, s), -1) for s in range(m))
+
+    def extend(self, low, match):
+        w, m = self.w, self.m
+        x, y = list(low.X[:2]), list(low.Y[:2])
+        prev, seen = x[1]+y[1], {}
+        while True:
+            b = len(x)
+            key = prev, b % len(w.powers)
+            if key in seen:
+                return Layer(tuple(x), tuple(y), b-seen[key])
+            seen[key] = b
+            pairs = []
+            for t, color, k, d in self.program:
+                r, f = (prev if t < 0 else pairs[t])[color]
+                if not r:
+                    pairs.append((DEAD, DEAD))
+                    continue
+                f = w.add(f, w.shift(d, -b))
+                s, g = match[k][r]
+                other = s, w.sub(f, g)
+                pairs.append((other, (r, f)) if k else ((r, f), other))
+            pairs.append((DEAD, DEAD))  # For bottom sources with no predecessor.
+            cur = tuple(pairs[t][k] for k in (0, 1) for t in self.bottom)
+            for before, edges in ((prev, self.vert), (cur, self.horiz)):
+                for i, j, d in edges:
+                    r, f = before[i] if i >= 0 else DEAD
+                    target = (r, w.add(f, w.shift(d, -b))) if r else DEAD
+                    if target != (cur[j] if j >= 0 else DEAD):
+                        return None
+            x.append(cur[:m])
+            y.append(cur[m:])
+            prev = cur
+
+
+def _periodic_rows(w, p, last, cap):
+    """Synthesize over all gap sizes, including infinite invariant domains."""
+    if p is None:
+        yield from _rows(w, None, last, 1, cap)
+        return
+    plan, seen = None, set()
+    for profile, row in _rows(w, p, last, p.size+1, cap, open_top=True):
+        if not any(r for r, f in row.X[-1]):
+            if last or (_distinct(w, row.X, profile.size) and _distinct(w, row.Y, profile.size)):
+                yield profile, row
+            continue
+        if plan is None:
+            plan = _High(w, p)
+        for match in _completions(w, profile.large, cap, last):
+            extended = plan.extend(row, match)
+            if extended is None:
+                continue
+            if last:
+                yield profile, extended
+                return
+            x, y = extended.X, extended.Y
+            sources = {r for col in x[2:] for r, _ in col if r}
+            large = tuple((r, *match[0][r]) for r in sorted(sources))
+            size = max(profile.size, max(max(i, j) for i, j, _ in large))
+            q = Profile(size, profile.zero, profile.one, large)
+            if q in seen or not _distinct(w, x, size) or not _distinct(w, y, size):
+                continue
+            seen.add(q)
+            yield q, extended
+
+
+def search(n, weights, width, *, limits=None, ledger=None, unbounded=False):
     """Find a clock, or prove none exists within the width and letter bounds."""
     if type(n) is not int or n < 2 or type(width) is not int or width < 1:
         raise ValueError('bad width')
+    if unbounded and limits is not None:
+        raise ValueError('cannot specify letter limits in unbounded mode')
     if limits is None:
         limits = (width,)*(n-1)
     limits = tuple(limits)
@@ -256,7 +381,9 @@ def search(n, weights, width, *, limits=None, ledger=None):
     for i, bound in enumerate(limits, 1):
         next_rows = {}
         for prev, path in states.items():
-            for p, row in _rows(weights, prev, i == n-1, bound, width):
+            choices = (_periodic_rows(weights, prev, i == n-1, width) if unbounded
+                       else _rows(weights, prev, i == n-1, bound, width))
+            for p, row in choices:
                 if i == n-1:
                     witness = Clock(weights, path+(row,))
                     return witness.verify(), witness
@@ -268,7 +395,7 @@ def search(n, weights, width, *, limits=None, ledger=None):
     return None
 
 
-def count(n, width):
+def count(n, width, *, unbounded=False):
     """Use only the local compiler, a finite-field sum, and CRT."""
     if type(n) is not int or n < 1 or type(width) is not int or width < 1:
         raise ValueError('positive n and width required')
@@ -278,7 +405,7 @@ def count(n, width):
     parity = 0
     for u in range(1, q):
         w = Weights(q, u, binary=True)
-        a = search(n, w, width)
+        a = search(n, w, width, unbounded=unbounded)
         if a is None:
             return None
         parity ^= w.shift(a[0], 1-n)
@@ -289,7 +416,7 @@ def count(n, width):
         factor = m // div
         if factor == 1:
             continue
-        a = search(n, Weights(m), width)
+        a = search(n, Weights(m), width, unbounded=unbounded)
         if a is None:
             continue
         j = ((a[0]-residue) // div) * pow(common // div, -1, factor)
@@ -301,23 +428,29 @@ def count(n, width):
     return None
 
 
-def graph_audit(width, modulus):
+def graph_audit(width, modulus, *, unbounded=False):
     """Enumerate reachable subsets until repetition. For small fixed inputs."""
     if type(width) is not int or width < 1:
         raise ValueError('bad width')
     w = Weights(modulus)
     incoming = frozenset({None})
     seen, audit = {}, []
+
+    def rows(p, last):
+        if unbounded:
+            return _periodic_rows(w, p, last, width)
+        return _rows(w, p, last, width, width)
+
     while incoming not in seen:
         seen[incoming] = len(audit)
         outputs = set()
         nxt = set()
         for p in incoming:
-            for _, row in _rows(w, p, True, width, width):
+            for _, row in rows(p, True):
                 # Incoming root register is zero. Read (4) at b=0,a=1.
                 outputs.add(w.sub(1, w.sub(row.Y[0][0][1], w.shift(row.X[1][0][1], 1))))
                 break
-            nxt.update(z for z, _ in _rows(w, p, False, width, width))
+            nxt.update(z for z, _ in rows(p, False))
         audit.append((len(incoming), tuple(sorted(outputs))))
         incoming = frozenset(nxt)
     start = seen[incoming]
