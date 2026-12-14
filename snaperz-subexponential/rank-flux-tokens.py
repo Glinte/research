@@ -1,4 +1,4 @@
-"""Reconstruct the collision lists from first hits labelled only by I and u."""
+"""Reconstruct the collision lists from first hits labelled only by u, Q and W."""
 
 import argparse
 from collections import Counter
@@ -15,14 +15,15 @@ runs = flux["runs"]
 class Reading(NamedTuple):
     gap: int
     b: int
-    multi: bool
     u: int
+    q: bool
+    w: bool
 
 
 class Group(NamedTuple):
     excess: int
     wait: int
-    height_term: int
+    height: int
     weight: int
 
 
@@ -36,8 +37,9 @@ def receive(left, site, right):
         assert end == stop
         u = int(right[g] > 0)
         visible = site[g] > 1 or u
-        multi = bool(visible and right.count(0, g, end) > 1)
-        raw.append(Reading((start-hits[i-1][1]) % len(site), end-start, multi, u))
+        q = bool(visible and end-g > 1)
+        w = bool(visible and start-g+site[g] > 1)
+        raw.append(Reading((start-hits[i-1][1]) % len(site), end-start, u, q, w))
         actual.append((start-g, end-start))
     c = bytes(bool(s and r) for s, r in zip(site, right, strict=True))
     return raw, c, actual
@@ -46,14 +48,17 @@ def receive(left, site, right):
 def summary(raw, c):
     """The visible-only summaries and a on visible entries, zero elsewhere."""
     n = len(raw)
-    ids = [i for i, x in enumerate(raw) if x.multi or x.u or raw[(i+1) % n].u]
+    ids = [i for i, x in enumerate(raw) if x.q or x.w]
+    assert [x.w for x in raw] == [x.q for x in reversed(raw)]
     mask = bytearray(len(c))
     time = 0
     for i, x in enumerate(raw):
         time += x.gap
-        if x.multi or x.u or raw[(i+1) % n].u:
+        if x.q or x.w:
             mask[time:time+x.b] = bytes([1])*x.b
-            mask[time] = 3 if x.multi else 2 if x.u and x.b == 1 else 1
+            # The anchor routine needs Q and u. No true discharge count is supplied.
+            known_multi = (x.q and not x.u) or (x.w and not raw[(i+1) % n].u)
+            mask[time] = 3 if known_multi else 2 if x.u and x.b == 1 else 1
         else:
             assert x.b == 1
         time += x.b
@@ -69,7 +74,7 @@ def summary(raw, c):
     for k, i in enumerate(ids):
         visible_a[i] = offsets[k]
         assert offsets[k] == offsets[-1-k]
-    q = [k for k, i in enumerate(ids) if raw[i].u or raw[i].multi]
+    q = [k for k, i in enumerate(ids) if raw[i].q]
     result = []
     for t, k in enumerate(q):
         x = raw[ids[k]]
@@ -80,9 +85,7 @@ def summary(raw, c):
         excess = elapsed-m+1-x.u
         # These last two amounts come from separate sender readings.
         h = kept[-1-k].b
-        term = (h-1)*x.multi-(1-x.u)
-        assert term >= 0
-        result.append(Group(excess, z*x.u, term, elapsed-excess))
+        result.append(Group(excess, z*x.u, h, elapsed-excess))
     return visible_a, result
 
 
@@ -94,7 +97,7 @@ def restore(raw, visible_a, sender, stats):
     n = len(raw)
     rev = raw[::-1]
     forward, backward, delta = [], [], []
-    x, y, term = [], [], []
+    x, y, heights = [], [], []
     middle = []
     for i, (f, r) in enumerate(zip(raw, rev, strict=True)):
         j = (i+1) % n
@@ -111,10 +114,10 @@ def restore(raw, visible_a, sender, stats):
         h = rev[j].b-1 if not visible_a[j] and r.gap == 1 else 0
         assert b == h
         middle.append(b)
-    for c, wait, amount, _ in sender:
+    for c, wait, height, _ in sender:
         assert 0 <= wait <= c and c > 0
         delta.extend([1]*(c-wait)+[0]*wait)
-        term.extend([0]*(c-1)+[amount])
+        heights.extend([0]*(c-1)+[height])
     assert len(forward) == len(backward) == len(delta) > 0
     # Cut the reversed list at the same token, inside its cyclic last run.
     offset = sender[0].excess-sender[0].wait if forward[0] == 0 else 0
@@ -128,7 +131,11 @@ def restore(raw, visible_a, sender, stats):
     for a, b in zip(df, dr, strict=True):
         recovered.append(recovered[-1]+a-b)
     assert recovered == delta+[delta[0]]
-    assert all(a+b == c for a, b, c in zip(x, term, y, strict=True))
+    for t, width in enumerate(df):
+        assert bool(heights[t]) == bool(width)
+        multiple = bool(width and (width > 1 or recovered[t]))
+        term = (heights[t]-1)*multiple-recovered[t]*bool(width)
+        assert x[t]+term == y[t]
 
     # From token distances recover one record per group.
     result = []
