@@ -5,6 +5,7 @@ import unittest
 from pulse_lift_dual import count as literal, jumps
 from pulse_lift_extension import sweep, words
 from pulse_lift_ties import Ties, count
+from pruned_forest import positions
 from rank_merge import Run
 from snaperz import reference_count
 
@@ -19,6 +20,48 @@ def direct(x, k, steps, target=None):
 
 
 class TieTests(unittest.TestCase):
+    def test_strict_exteriors(self):
+        for k, m in ((1, 13), (2, 10), (3, 7)):
+            tab = Ties(k)
+            period, _ = tab.packed(m)
+            root = x = (0,)*m
+            seen = {root}
+            last_tie = [0]*(m+1)
+            last_stay = [0]*m
+            for t in range(1, period+1):
+                y = sweep(x, (k,)*(m-1))
+                for i in range(1, m):
+                    if y[i] == y[i-1]:
+                        last_tie[i] = t
+                    elif y[i] == x[i]:
+                        last_stay[i] = t
+                    else:
+                        self.assertEqual(y[i], x[i]+1)
+                        self.assertLessEqual(last_stay[i], last_tie[i])
+                for i in range(m-1):
+                    for j in range(i+2, m+1):
+                        if max(last_tie[i], last_tie[j]) < min(last_tie[i+1:j]):
+                            seen.add(tuple(v-y[i] for v in y[i:j]))
+                x = y
+            self.assertLessEqual(tab.frames.keys(), seen)
+            for key, frames in tab.frames.items():
+                self.assertLessEqual(len(frames)-1, (k+1)*(len(key)-1))
+
+    def test_diagonal_and_ties(self):
+        for n in range(2, 21):
+            paths = positions(n)
+            p = len(paths[n])-1
+            x = (0,)*n
+            for t in range(p):
+                for i in range(1, n):
+                    z = x[i]
+                    s = (t-z) % p
+                    self.assertLessEqual(paths[i+1][s], z)
+                    self.assertGreaterEqual(paths[i+1][s+1], z)
+                    self.assertEqual(x[i-1] == z,
+                                     paths[i+1][s] == paths[i][s+1] == z)
+                x = sweep(x, (1,)*(n-1))
+
     def test_arbitrary_rows(self):
         for k, m in ((1, 6), (2, 5), (3, 4), (5, 3)):
             c = Ties(k)
