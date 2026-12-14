@@ -155,7 +155,7 @@ class Learner:
         self.depth = depth
         self.source = source
         self.offset = self.w.size[source.data] if source else 0
-        self.strides = range(1, isqrt(budget)+1) if fixed is None else (fixed,)
+        self.strides = self._strides(fixed)
         self.books = {m: Dictionary() for m in self.strides}
         self.read = source.books if source else self.books
         self.phrases = 0
@@ -164,6 +164,9 @@ class Learner:
         self.length = 0
         self.mode = 'seed'
         self.used = {'copy': 0, 'reuse': 0, 'fresh': 0}
+
+    def _strides(self, fixed):
+        return range(1, isqrt(self.budget)+1) if fixed is None else (fixed,)
 
     def _scale(self):
         self.goal = self.base + 2*(self.length-self.base)
@@ -178,21 +181,30 @@ class Learner:
         self.mode, m = next(self.options, ('seed', None))
         self.start = self.length
         if self.mode == 'copy':
-            h = self.copy = Predictor(self.w)
-            if self.source is None:
-                h.data, h.base = self.committed, self.base
-                h.anchor = self.anchors[:bisect_left(self.anchors, self.base)]
-            else:
-                h.data = self.w.join(self.source.data, self.committed)
-                h.base = self.offset
-                h.anchor = self.source.anchors.copy()
+            self.copy = self._predictor()
         elif self.mode in ('reuse', 'fresh'):
             self.book = self.books[m]
             source = self.read[m] if self.mode == 'reuse' else None
-            if self.depth == 1:
-                self.model = OrdinaryLanes(self.sample, m, self.budget, source)
-            else:
-                self.model = RecursiveLanes(self.sample, m, self.budget, source, self.depth-1)
+            self.model = self._lanes(m, source)
+
+    def _predictor(self):
+        h = Predictor(self.w)
+        if self.source is None:
+            h.data, h.base = self.committed, self.base
+            h.anchor = self.anchors[:bisect_left(self.anchors, self.base)]
+        else:
+            h.data = self.w.join(self.source.data, self.committed)
+            h.base = self.offset
+            h.anchor = self.source.anchors.copy()
+        return h
+
+    def _lanes(self, m, source):
+        if self.depth == 1:
+            return OrdinaryLanes(self.sample, m, self.budget, source)
+        return RecursiveLanes(self.sample, m, self.budget, source, self.depth-1)
+
+    def _deposit(self, package):
+        self.book.deposit(self.w, package)
 
     def data(self, ticks):
         assert ticks == self.length
@@ -219,7 +231,7 @@ class Learner:
                 # which supplied their earlier copies.
                 packages = tuple(self.model.seal())
                 for package in packages:
-                    self.book.deposit(self.w, package)
+                    self._deposit(package)
                 atom = self.w.interleave(p.data for p in packages)
                 self.committed = self.w.join(self.committed, atom)
             self.anchors.append(self.length-1)
