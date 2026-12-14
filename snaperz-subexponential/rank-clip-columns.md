@@ -64,6 +64,23 @@ into at most F intervals with the height property or singleton
 exceptions. For one site only the two adjacent grid partitions
 need refining together, so \(Q\le 2F\).
 
+## An alternative without a productive graph bound
+
+Use the entire ordinary lap as one interval starting at the
+root, with free boundaries at 0 and n. Recompute the same
+score Q on this interval. The bound (1) still holds, since
+the two exterior masses are constant everywhere. Now the
+[two-mask counter](rank-local-pairs.md) gives
+\[
+                  \operatorname{poly}\left(n,Q,\binom{n+b}b\right)
+\]
+bit work **without M**. Indeed the pair of reflected fields
+is exactly the target pair on the inverse lap.
+
+Here cuts no longer come free in the interior and all
+time intervals are charged, including those before the
+lower contacts in the clipped test.
+
 ## From allowed cuts to the two clocks
 
 On a nonsingleton piece split again into at most 427 pieces
@@ -98,7 +115,7 @@ is its ordinary position at \(t+n-a\). Hence the mass of that inverse row before
 site j is
 \[
                 \bar P_j(t)=
-                  \sum_{a=1}^n [a\le P_j(t+n-a)]
+                  \sum_{a=1}^n [a\le P_j(t+n-a)].
 \]
 The reflected collision is \([\bar P_j(t+1)>\bar P_j(t)]\).
 Thus the same period works for the four records on trimming
