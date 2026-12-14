@@ -323,6 +323,13 @@
 - Code · [`rank_contour.py`](../../rank_contour.py)
 - Tests · [`test_rank_contour.py`](../../test_rank_contour.py)
 
+## [Paying only for new substrings that resist an arithmetic check](../../rank-disjoint.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_disjoint.py`](../../rank_disjoint.py), [`rank_progressions.py`](../../rank_progressions.py), [`rank_relation.py`](../../rank_relation.py)
+- Tests · [`test_rank_disjoint.py`](../../test_rank_disjoint.py), [`test_rank_relation.py`](../../test_rank_relation.py)
+
+## [Legal delays that all resist the arithmetic test](../../rank-disjoint-offset.md)
+
 ## [Propagating factor bounds from the head](../../rank-factor-transfer.md)
 
 - Code · [`rank_factor_transfer.cpp`](../../rank_factor_transfer.cpp)
@@ -547,6 +554,16 @@
 
 ## [Two neighboring collision masks suffice at every width](../../rank-local-pairs.md)
 
+## [Predicting only single collision bits in both directions](../../rank-mask-clock.md)
+
+- Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
+- Tests · [`test_rank_mask_clock.py`](../../test_rank_mask_clock.py), [`test_rank_relation.py`](../../test_rank_relation.py)
+
+## [Counting with one mass history per cut](../../rank-mass-cuts.md)
+
+- Code · [`rank_mass_cuts.py`](../../rank_mass_cuts.py)
+- Tests · [`test_rank_mass_cuts.py`](../../test_rank_mass_cuts.py)
+
 ## [Many offsets force frequent visible drops](../../rank-offset-drops.md)
 
 ## [The same two displaced patterns throughout a forest of particle interactions](../../rank-offset-forest.md)
@@ -668,7 +685,19 @@
 
 ## [Many edges must realize different offsets in the same windows](../../rank-spread-simultaneous.md)
 
+## [A fixed suffix or independent periodic strips on the same lap](../../rank-spread-tail.md)
+
+- Code · [`rank-spread-tail.py`](../../rank-spread-tail.py)
+
 ## [A binary tree of equal covers with common ranges at each level](../../rank-spread-tree.md)
+
+## [Independent visits at both ends of a fixed time delay](../../rank-spread-visit.md)
+
+- Code · [`rank-spread-visit.py`](../../rank-spread-visit.py)
+
+## [Delaying the entire suffix at a fixed tick rate](../../rank-support-offset.md)
+
+- Code · [`rank-support-offset.py`](../../rank-support-offset.py)
 
 ## [The entire orbit partition from a sparse alternating matrix](../../rank-surface.md)
 

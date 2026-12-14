@@ -116,6 +116,17 @@ where all omitted particles share a [common short period](rank-spread-period.md)
 would be necessary. At width 37 a three-level example has the
 last three particles repeating every five ticks below the root.
 
+Two more conditions would have to hold on the same packed lap.
+At [two times a fixed delay apart](rank-spread-visit.md),
+every combination of two pile sizes at each of linearly many
+sites must occur in each of exponentially many disjoint
+intervals. The strip between the samples must repeatedly
+carry particles in both directions. Also, across many trees,
+either the [omitted particles](rank-spread-tail.md) share one
+periodic motion through a growing number of levels or many
+disjoint short strips realize independent binary choices of
+motion.
+
 ## Two collision bits per site suffice at every width
 
 At each tick, write one bit on each edge. It is one precisely
@@ -235,6 +246,38 @@ either predicts the next gap and pile or gives a lower bound
 on the wait. The constructions realizing the list allow
 arbitrary starting rows in those sectors.
 
+### Counting directly from single-edge histories
+
+The [collision counter](rank-mask-clock.md) predicts exactly
+one bit per edge in each direction of time. Match the first
+zero on one record with the first zero on the other, the second
+with the second, and so on. The time difference at the next
+match tells us how many particles are on the right of that
+edge. The match is always within n ticks. Subtract the counts
+at neighboring edges to recover a pile. This lets the counter
+check the sweep and exclude an early return using only four
+readings at a time. It can start with n alone.
+
+Work is polynomial in n, the single-edge ratio E and a
+scale L. The [compressed check](rank-disjoint.md) handles
+regularly spaced occurrences by arithmetic and reuses earlier
+matches for the rest. L bounds the variety of joint windows
+that resist the arithmetic check. Even if E is small, L might
+be large. This would require [many shifts on one stretch](rank-disjoint-offset.md#two-offsets-suffice-for-the-four-collision-readings),
+all observed on the lap and all difficult on the same interval.
+Three readings determine the fourth up to polynomially many
+choices, so two relative offsets suffice for this bound.
+Both growth questions remain open.
+
+At width 21 this counter copied 1,094 of 1,874 ticks. Its
+longest copy was 153 ticks. It recovered the same 3,728 pulses
+as the scalar reference.
+
+    from rank_mask_clock import MaskClock
+    counter = MaskClock()
+    print(counter.packed(21))
+    print(counter.work)
+
 ### Can one side of the row move ahead in time?
 
 At one site, record the length of each occupied run and of
@@ -274,6 +317,18 @@ their copy lengths differ. Direct simulation is faster here.
     counter = Pairs()
     print(counter.packed(21))
     print(counter.work)
+
+An alternative [mass counter](rank-mass-cuts.md) predicts
+the number of particles on one side of each cut, with local
+support and one step of lookahead. Here we pay for the
+separate mass histories and for difficult windows of two
+binary tests at a time. If the first cost is subexponential
+and the second exponential, one stretch must admit exponentially
+many [legal delays of its whole suffix](rank-support-offset.md).
+The two cut readings at each delay must occur together on
+the lap and [defeat the same arithmetic test](rank-disjoint-offset.md).
+The spliced full row need only be legal. It need not occur
+on the packed lap.
 
 ## Counting distinct substrings at one site
 
