@@ -431,6 +431,26 @@ def blank_tick(c):
     return c if c == BLANK else None
 
 
+def forget_opening(c):
+    return NESTED if c == OUTER else c
+
+
+def forget_depth(c):
+    return VISIT if c == BLANK else c
+
+
+def split_letters(records):
+    """Keep opening types and interior depths on separate clocks."""
+    out = {}
+    for key, c in arc_letters(records, True).items():
+        if len(key) == 2:
+            out[key] = c
+        else:
+            out[key] = forget_opening(c)
+            out[key[:2]+("duration",)] = forget_depth(c)
+    return out
+
+
 def decode_visit(c, following):
     if c == VISIT:
         return U if following == BLANK else F if following == VISIT else D
@@ -448,11 +468,12 @@ class Arc(NamedTuple):
 
 
 class Arcs:
-    """Verify one additional fixed-alphabet word per rank and position."""
+    """Verify auxiliary excursion words for one rank and position at a time."""
 
-    def __init__(self, words, blanks=False):
+    def __init__(self, words, blanks=False, split=False):
         self.w = words
-        self.blanks = blanks
+        self.blanks = blanks or split
+        self.split = split
         self.cache = {}
 
     def blank_step(self, x, state):
@@ -527,6 +548,21 @@ class Arcs:
                     counts[key] = k
                     data[key] = w.join(old, w.slice(offer, 0, k))
                 word = data.get(key, 0)
+                if self.split:
+                    clock = i, j, "duration"
+                    supplied = offers.get(clock, 0)
+                    if k > w.size[supplied]:
+                        return None
+                    if k:
+                        counts[clock] = k
+                        data[clock] = w.join(data.get(clock, 0), w.slice(supplied, 0, k))
+                    times = data.get(clock, 0)
+                    # Check all opener locations before using either projection.
+                    if not w.equal(image(word, forget_depth), image(times, forget_opening)):
+                        return None
+                    untyped = image(start, forget_opening)
+                else:
+                    untyped = start
                 if self.blanks and word:
                     # The last V, if terminal, is known from the
                     # required list of first-level motions.
@@ -534,9 +570,17 @@ class Arcs:
                     pad = BLANK if last == U else VISIT if last == F else OUTER
                     word = image(w.join(word, w.letter(pad)), decode_visit, True)
                 arc = self.scan(word, j)
-                if (arc is None or not w.equal(start, arc.starts)
+                if (arc is None or not w.equal(untyped, arc.starts)
                         or not w.equal(first, arc.first) or not w.equal(nested, arc.deeper)):
                     return None
+                if self.split:
+                    # Flatten each excursion to F ... F D. The depth scan
+                    # distinguishes a final close from an unfinished wait.
+                    pad = VISIT if arc.depth else OUTER
+                    flat = image(w.join(times, w.letter(pad)), decode_visit, True)
+                    arc = self.scan(flat, j)
+                    if arc is None or not w.equal(start, arc.starts):
+                        return None
                 waits[key] = arc.waits
                 nested = arc.nested
             if nested:
@@ -553,11 +597,12 @@ class Verify:
     """Check a prefix from the packed start. The step returning is excluded."""
 
     def __init__(self, words, divisors=(), gaps="both"):
-        if gaps not in ("both", "close", "before", "arcs", "blanks"):
+        if gaps not in ("both", "close", "before", "arcs", "blanks", "split"):
             raise ValueError("unknown gap encoding")
         self.gaps = gaps
-        self.arcs = Arcs(words, gaps == "blanks") if gaps in ("arcs", "blanks") else None
-        if self.arcs:
+        self.arcs = None
+        if gaps in ("arcs", "blanks", "split"):
+            self.arcs = Arcs(words, gaps == "blanks", gaps == "split")
             divisors = ()
         self.all_returns = gaps == "before"
         self.mark = clock_before if self.all_returns else far
@@ -569,6 +614,8 @@ class Verify:
         self.span = lcm(*divisors) if divisors else None
 
     def encode(self, records):
+        if self.gaps == "split":
+            return split_letters(records)
         if self.arcs:
             return arc_letters(records, self.arcs.blanks)
         if self.gaps == "close":
@@ -637,6 +684,7 @@ class Verify:
             "before": (illegal_before, invalid_before, receive_up_before),
             "arcs": (illegal_before, invalid_arcs, receive_up_before),
             "blanks": (illegal_before, invalid_arcs, receive_up_before),
+            "split": (illegal_before, invalid_arcs, receive_up_before),
         }[self.gaps]
         give, take, deferred = waits or {}, {}, {}
         n = len(ends)
