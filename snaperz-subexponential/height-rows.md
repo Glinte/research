@@ -576,3 +576,146 @@ the local losses in (6) over one marker interval, computed given
 the gaps and then averaged, is at least 1/(4g). This follows by
 the chain rule in (11), dropping all Y observations except the
 current one at each site.
+
+## 10. Mixing of the marker choices given all observations of zero phase entropy
+
+Continue with the law in Section 5. Let σ advance the phase and τ
+recenter at the next marker. These shifts commute. For a finite
+observation Z write h_σ(Z | D) for the phase entropy rate given
+the entire gap sequence, and likewise h_τ for the marker rate.
+Let P contain D and all binary observations on the array with
+h_σ(Z | D)=0. This is the relative Pinsker factor for σ. In
+particular it contains every phase-invariant event and every
+event invariant under **any fixed positive power** of σ.
+
+**Theorem.** For every binary observation Z in P,
+
+    h_τ(Z | D) = 0.
+
+Consequently each marker bit at a fixed phase stays fair given
+P **and** all trajectories at strictly smaller levels. In
+particular its whole column still has the same conditional law
+as its complement. For instance the phase averages of the two bits
+are both one half even along every fixed arithmetic progression.
+
+There is a stronger independence statement at distant phases.
+Let U consist of the k bits at phase zero at any k specified
+markers of index at most zero. Then
+
+    H(U | P, X_i(s) for i≤0 and s≥r) → k     as r→∞.          (12)
+
+In particular m samples of U at arbitrary increasing phases of
+successive spacings at least r have joint entropy at least
+m(k−δ_r) given P, with δ_r tending to zero independently of m.
+At fixed m the joint conditional law approaches uniform in
+mean total variation. This applies to every rapid-growth limit
+of Section 5. It does not assert mixing on a single finite cycle.
+
+### One upper marker suffices for the entropy comparison
+
+For either shift the observations of zero rate given D are
+closed under finite tuples by subadditivity. They are also
+closed under measurable binary functions of any collection of
+such observations and D. Indeed approximate the function by one
+depending on finitely many observations and D to error δ<1/2.
+This adds at most H_binary(δ) to the rate by coding the errors.
+Both shifts preserve P by commutation and invariance of the
+information in D.
+
+The phase entropy rate h of B is unchanged when P is supplied.
+Here and below the rate h is conditional on D. To verify the
+claim for any finite list from P, encode all their phase
+translates through n phases, with a fixed number of extra phases
+on both sides. The cost given D is o(n). Use the conditional
+chain rule on the n bits of B in reverse, retaining a fixed
+future of B and a fixed window of the extra observations at
+each interior bit. Divide by n and let n increase, then increase
+the windows. Approximating conditional probabilities by finite
+lists proves
+
+    H(B_0 | B_1,B_2,..., P) = h,
+    I((B_0,...,B_(n−1)) ; P | D) = o(n).                     (13)
+
+For the second line the conditional block entropy with P
+is at least nh by the first line and phase stationarity.
+
+Take Z in P and approximate it to error δ by the gaps and
+a fixed finite set of array coordinates. The observation can
+first be shifted down by a fixed number of markers so that the
+approximating coordinates are all at or below marker zero.
+This shift does not change the rate. We can bound their depths
+below this marker by a fixed integer b, and their phases by
+an interval [−b,b], at the expense of another error δ. Indeed
+each of the finitely many gaps involved is almost surely finite.
+
+Now approximate the translates at markers 0 through −k+1.
+On the event −M_(−k)≤Ck, every required coordinate lies
+within Ck+b levels below marker zero. Its height is at most
+Ck+b+1. By Section 3 an interval of O_C(k+b) consecutive
+bits of B therefore suffices for all of them. The gap sequence
+is supplied, and the exceptional event has probability at most
+g/C by Markov's inequality. Choose C large enough to make this
+at most δ.
+
+The k observations lie in P, so their mutual information with
+this block given D is o(k) by (13). Their remaining entropy
+given the block and D is at most k H_binary(3δ) by the
+approximations, for 3δ<1/2. Letting δ decrease proves the
+zero marker rate.
+
+### Keeping the lower histories in the conditioning
+
+Let L_j denote D and the whole trajectories strictly below
+marker j. Write U_j for its bit at phase zero. For any finite
+list Z from P supply its translates through markers 0,...,n−1.
+By Section 5 the n bits U_0,...,U_(n−1) have entropy n given
+L_0. Supplying the list costs o(n) given D. To keep the
+conditioning on the intermediate levels, apply the chain rule
+to **information about the list** along the increasing
+sequence L_j. For 0≤j<n, the bit U_j belongs to L_(j+1).
+Thus with V the supplied list and its translates,
+
+    o(n) = H(V | D)
+         ≥ sum_(j=0)^(n−1) I(U_j ; V | L_j)
+         ≥ n I(U_0 ; Z | L_0).
+
+The last line uses marker stationarity. This proves fairness
+even after giving P by finite approximation. The flip rule at
+a marker determines its entire column from that bit and the
+lower trajectories, proving complement symmetry. The phase
+average claim follows by the ergodic theorem for the relevant
+power of σ, whose invariant events belong to P.
+
+### Remote future and widely spaced samples
+
+By Section 5, P and B from phase r onward give exactly the
+conditioning in (12). Put F_r equal to this information and
+let F be the intersection over r. Every binary observation Z
+in F has zero phase rate given D. Indeed supplying F does not
+lower the conditional entropy of B_0 given its future and D,
+since F is contained in F_1 and (13) applies.
+As in (13), F therefore contains only o(n) bits of information
+about any n consecutive bits of B given D. Approximate Z using
+a finite list from P, D and a finite window of B to error δ.
+Its n translates belong to F and are approximated from n+O(1)
+bits of B together with the translates of that finite list.
+The latter cost o(n) bits given D, proving the claim by the
+same error bound. Thus F equals P up to null events.
+
+The k bits in U are independent and fair given P by exposing
+them in order of increasing marker. Conditional probabilities
+of their patterns given F_r converge in mean to those given F.
+For example these conditional expectations are L² projections
+onto decreasing closed subspaces. Their squared norms decrease,
+the squared distances equal differences of squared norms and
+the limit is the projection onto the intersection. Continuity
+of finite-alphabet entropy now gives (12). It even allows an
+additional **fixed finite** observation from below the lowest
+specified marker in the conditioning. Apply the same convergence
+to the joint patterns and subtract the entropy of that observation.
+For the sampling claim apply the chain rule
+in reverse to samples spaced by at least r. All later samples
+are available in the corresponding F_r, proving the joint
+entropy bound. For fixed m, uniform is the unique maximizer
+of entropy on the compact probability simplex, giving the
+total variation assertion.
