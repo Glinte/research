@@ -82,6 +82,9 @@ operations and \(O(B)\) bits for one bound. For example at
 \(m=25\), \(T_{75}=2372\) while \(T_{76}=439822\).
 Every bound through \(B=3m\) is exactly a
 [smaller erasure time plus a linear offset](paired-erasure-bound.md).
+The [complete exit list](paired-exits.md) at \(B=3m\) gives
+every ordinary deletion time in either sector, even for a
+partially erasing start.
 The final jump can bury most of the work. The bounds do not give
 a subexponential counting algorithm.
 
