@@ -308,6 +308,37 @@ class LocalHistory(unittest.TestCase):
             self.assertEqual(label, "masks")
             self.assertEqual(tuple(map(int, values)), best)
             self.assertAlmostEqual(float(ratio), best[-2]/best[-1], places=7)
+            cmd[1] = "--digits"
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[0], f"{status} {len(rows)}")
+            expected = []
+            for i in sites:
+                planes = [[[] for _ in range(5)] for _ in range(max(1, (n-1).bit_length()))]
+                for _, l, _, c, g in words[i][0]:
+                    carry = int(g > 0)
+                    for t, (k, u, r, v, z) in enumerate(planes):
+                        bit = ((g-1) >> t) & 1 if g else 0
+                        if g:
+                            k.append((l, bit))
+                        if l:
+                            u.append(bit if g else None)
+                            if t:
+                                r.append(carry)
+                            v.append(((c >> t) & 1) + (((g-c) >> t) & 1))
+                            z.append(bit+carry)
+                            carry = (bit+carry-((c >> t) & 1))//2
+                top = []
+                for field in zip(*planes):
+                    choices = [(-1, 0, 1)] + [(t, *peak(tuple(col))) for t, col in enumerate(field)]
+                    top.extend(max(choices, key=lambda a: Fraction(a[-2], a[-1])))
+                expected.append((i, *top))
+            self.assertEqual([tuple(map(int, a.split())) for a in out[2:-5]], expected)
+            for j, name, line in zip(range(1, 16, 3), "KURVW", out[-5:]):
+                row = max(expected, key=lambda a: Fraction(a[j+1], a[j+2]))
+                label, *values, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual(tuple(map(int, values)), (row[0], *row[j:j+3]))
+                self.assertAlmostEqual(float(ratio), row[j+1]/row[j+2], places=7)
 
     def test_level_clocks(self):
         for n in range(1, 21):

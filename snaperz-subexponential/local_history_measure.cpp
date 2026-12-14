@@ -574,12 +574,46 @@ RankPeak mask_peak(List& raw, int i, int n) {
     return top;
 }
 
+constexpr std::string_view digit_names = "KURVW";
+using DigitPeaks = std::array<RankPeak, digit_names.size()>;
+
+DigitPeaks digit_peaks(const List& left_span, const List& gains, int i, int n) {
+    DigitPeaks peaks;
+    peaks.fill(RankPeak{{i}, -1});
+    for (int t = 0; t == 0 || (1 << t) < n; ++t) {
+        const int unit = 1 << t;
+        std::array<List, digit_names.size()> lists;
+        for (std::size_t p = 0; p < gains.size(); ++p) {
+            const int l = left_span[p]%2, g = left_span[p]/2, c = gains[p];
+            const int u = g ? ((g-1) >> t)&1 : 0;
+            if (g) lists[0].push_back(1+2*l+u);
+            if (!l) continue;
+            // Carry into this digit from the lower t positions.
+            const int low = (g ? (g-1)%unit+1 : 0) - c%unit - (g-c)%unit;
+            const int r = low/unit;
+            lists[1].push_back(g ? 1+u : 3);
+            if (t) lists[2].push_back(2+r);
+            lists[3].push_back(1+((c >> t)&1)+(((g-c) >> t)&1));
+            lists[4].push_back(2+u+r);
+        }
+        for (std::size_t j = 0; j < lists.size(); ++j) {
+            lists[j].push_back(0);
+            const auto p = peak(lists[j], i);
+            if (peaks[j].best < p) peaks[j] = {p, t};
+        }
+    }
+    return peaks;
+}
+
 // These words include the initial root. As in other modes the cap counts
 // additional nonroot rows. Report the actual number of input ticks here.
 void idle(int n, int cap, int first, int stop, std::string_view mode) {
     constexpr int batch = 6;
     constexpr int fields = 6;
     const bool masks = mode == "--masks", gaps = masks || mode == "--gaps";
+    const bool digits = mode == "--digits";
+    DigitPeaks digit_best;
+    digit_best.fill(RankPeak{{first}, -1});
     RankPeak top{{first}, -1};
     const char* names = gaps ? "DCRAHW" : "VTEFKB";
     std::array<Peak, fields> best;
@@ -594,7 +628,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
         do {
             if (ticks == std::numeric_limits<int>::max()-1)
                 throw std::invalid_argument("lap too long for suffix array");
-            if (!gaps) {
+            if (!gaps && !digits) {
                 y = x;
                 inverse(y);
             }
@@ -602,7 +636,12 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 const int i = base+j;
                 const bool l = i && x[i-1], s = x[i], u = i+1 < n && x[i+1];
                 auto& w = data[j];
-                if (gaps) {
+                if (digits) {
+                    if (s && !u) {
+                        w[0].push_back(2*h[j]+l);
+                        w[1].push_back(c[j]);
+                    }
+                } else if (gaps) {
                     if (s && !u) {
                         int k = i+2;
                         while (k < n && !x[k]) ++k;
@@ -630,7 +669,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                     w[0].push_back(1+4*core+2*gap+give);
                     if (!s || !u) w[2].push_back(1+4*s+2*u+give);
                 }
-                if (!gaps && s && !u) {
+                if (!gaps && !digits && s && !u) {
                     const auto t = triple(l, c[j], h[j]-c[j]);
                     w[1].push_back(codes[j].try_emplace(t, int(codes[j].size())+1).first->second);
                     w[3].push_back(1+2*c[j]+l);
@@ -640,7 +679,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 c[j] = s && u ? c[j]+!l : 0;
                 h[j] = s && u ? h[j]+1 : 0;
             }
-            if (gaps) inverse(x);
+            if (gaps || digits) inverse(x);
             else x.swap(y);
             ++ticks;
         } while (x[0] != n && ticks <= cap);
@@ -648,6 +687,9 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
             std::cout << (x[0] == n ? "lap " : "cap ") << ticks << "\nsite";
             if (masks) {
                 std::cout << " threshold d k";
+            } else if (digits) {
+                for (auto k : digit_names)
+                    std::cout << " " << k << "_bit " << k << "_d " << k << "_k";
             } else {
                 for (int k = 0; k < fields; ++k)
                     std::cout << " " << names[k] << "_d " << names[k] << "_k";
@@ -663,6 +705,16 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 if (top.best < local.best) top = local;
                 continue;
             }
+            if (digits) {
+                auto local = digit_peaks(data[j][0], data[j][1], base+j, n);
+                for (std::size_t k = 0; k < local.size(); ++k) {
+                    auto [value, bit] = local[k];
+                    std::cout << ' ' << bit << ' ' << value.d << ' ' << value.k;
+                    if (digit_best[k].best < value) digit_best[k] = local[k];
+                }
+                std::cout << '\n';
+                continue;
+            }
             for (int k = 0; k < fields; ++k) {
                 auto& text = data[j][k];
                 text.push_back(0);
@@ -674,6 +726,11 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
         }
     }
     if (masks) return top.print("masks");
+    if (digits) {
+        for (std::size_t k = 0; k < digit_best.size(); ++k)
+            digit_best[k].print(digit_names.substr(k, 1));
+        return;
+    }
     for (int k = 0; k < fields; ++k) {
         auto [site, d, length] = best[k];
         std::cout << names[k] << ' ' << site << ' ' << d << ' ' << length << ' '
@@ -826,7 +883,7 @@ int main(int argc, char** argv) {
         const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active";
-        const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks";
+        const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" || opt == "--digits";
         if (levels || particles || binary || active || hidden) {
             --argc;
             ++argv;
@@ -834,7 +891,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
