@@ -166,6 +166,13 @@ def main():
     for r in range(-6, 5):
         cols = [data[key][r] for key in TYPES]
         tags = [timing(col) for col in cols]
+        if r == -6:
+            # One more predecessor would have to send eight after
+            # starting its overlap on an odd pile of size one.
+            for col in cols:
+                assert col.pile[42:44] == [0, 2] and col.pile[52:54] == [0, 8]
+                assert col.left[43:52] == [0]+[1]*8
+                assert all(col.pile[43:52]) and col.prefix[44] == 0
         for first, second in product(cols, repeat=2):
             col = join(first, second)
             check(r, col)
