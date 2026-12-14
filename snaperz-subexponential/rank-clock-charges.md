@@ -324,3 +324,54 @@ This checks all lengths, including arbitrarily many laps. In both
 samples some sets after nonzero charges have different counts
 inside the strip even as their last counts agree. The tests also
 check failure with six sites on the driven example.
+
+## Decoding directly on a compressed input
+
+The [decoder](rank_charge_decode.py) takes an initial seven-cut
+state and a [binary concatenation grammar](local_history_words.py)
+of simultaneous charge vectors. Its output grammar gives \(P_r\)
+after each transition. It can therefore operate on a much longer
+interval than a row-by-row simulation. This is a conversion given
+the input grammar. Producing the input from n is a separate issue.
+
+Use a state consisting of the seven masses and seven counts,
+all in \([0,n]\). Require \(P_i=m_i-y_i\ge0\), nonnegative
+piles with support given by the counts, and (2) wherever all
+three counts are available. For one input letter increment
+the masses and apply rule 4 to update every count except the
+first. Reject a charge without a positive transfer or a
+transfer without a positive newborn count. For the leftmost
+count allow the following choices and require the new state
+to be valid.
+
+* An occupied site with zero charge can hold its count or
+  decrement it. Decrement requires (2) at that site with
+  the left support taken to be present.
+* An empty site can remain empty with no charge or take
+  any positive transfer at most n yielding a positive count.
+
+Every true trajectory supplies a path. Conversely these tests
+imply all local rules used in the proof. In particular rule 3
+uses only a donor whose left neighbor is inside the seven sites.
+The proof forces identical outputs on any two paths from the
+same state with the same input. It does not require the paths
+to extend to a packed lap.
+
+For each grammar node and possible starting state, store all
+possible ending states and one common output node if the set is
+nonempty. At a concatenation use each attainable middle state,
+discarding those with no continuation. All surviving outputs
+agree and use the same tree shape as the input. The implementation
+checks agreement by comparing interned node identifiers.
+With \(D=(n+1)^{14}\) and G input nodes, the table uses
+\(O(GD^2)\) state entries and \(O(GD^3)\) elementary operations
+suffice, with polynomial bit costs. The implementation visits
+only requested entries.
+
+In the [test](test_rank_charge_decode.py) at width 21, the
+charge grammar at cut 15 is doubled 60 times after building
+one 1,874-tick lap. The decoder uses 8,882 distinct calls
+after memoization. It retains 23 possible final count lists
+and gives exactly the grammar of the true prefix mass repeated
+\(2^{60}\) times. This checks the conversion on a known input,
+without making a prediction about compression of an unknown lap.
