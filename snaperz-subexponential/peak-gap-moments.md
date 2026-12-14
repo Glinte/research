@@ -18,6 +18,8 @@ evaluation cost still to be bounded.
 A [separate stopping law](#the-critical-block-tail-and-the-mean-number-of-permanent-zeros)
 gives an exact square-root tail limit and characterizes finite
 moments of the width by moments of the permanent trailing zeros.
+In that law the [expected number of record contact times](#logarithmic-bounds-for-the-record-counts)
+among the first m cuts is O(log(m+1)).
 
 Consider the following probability law on **finite** rows. Draw
 a basin row y of mass r with probability 4^(-r)/P for each y.
@@ -591,3 +593,108 @@ conditional probability given the past is at most 1/2 for K
 large by the same atom bound. So Pr(N>=n,H<=r) is at most
 O(exp(-c n/r²)). Balance the two bounds at r of order
 n^(1/(b+2)), and use S_n/4^n<=Pr(N=n).
+
+## Logarithmic bounds for the record counts
+
+Under pi let T count the weak records among **positive** first
+meeting times, from left to right. Equivalently these are the
+successes in the [launch walk](mass-kernel-launch.md#the-exact-walk).
+Record j has cut c_j and slack d_j=Z_(c_j). Define
+
+    U_m = E min(N,m),       V_m = sum_(k=0..m-1) (2-E min(D,k+1)).
+
+There are two estimates with bounded additive errors, for m>=1.
+
+    E #{j : c_j <= m} = log U_m + O(1),
+    E #{j : d_j <  m} = log V_m + O(1).                       (12)
+
+Here and below logarithms are natural. In fact for either histogram,
+if l_k is the expected number of records at k, then
+
+    sum_(k>=1) max(0,l_k-1/k) < infinity.                    (13)
+
+Consequently at most a constant number of records is expected in
+any one dyadic interval of widths, or of slacks. Also
+
+    log U_m - O(1) <= E min(T,m) <= log U_(m²) + O(1)
+                                  <= log m + O(1).           (14)
+
+Thus **every positive moment of T below one is finite**. This
+complements the [moment equivalence at and above one](mass-kernel-launch.md#record-counts-and-width-moments).
+In the case a>0, (7) gives U_m of order sqrt(m) and V_m of
+order m. In that case the truncated mean record count has order
+log m, even though N has infinite moments starting at order 1/2.
+
+### Proof
+
+Use s for the width variable and v for slack. Set
+
+    F(s,v) = E sum_(0<=j<N) s^j v^Z_j,
+    G(s,v) = E sum_(1<=j<=T) s^c_j v^d_j.
+
+The two series are determined by the same launch series L_h.
+Writing l_h(s,v)=L_h(s/4,2v), we have
+
+    F(s,v) = (1-(1+2v)s/4)^(-1) product_(h>=1) (1+l_h(s,v)),
+    G(s,v) = sum_(h>=1) l_h(s,v).
+
+Indeed F is the series of all nonempty basin rows weighted as in
+(10) with the extra variables, so this is the [product over first
+meeting times](mass-kernel-launch.md#a-polynomial-reciprocal-at-every-horizon).
+A specified launch at c,d,h is used with probability 4^(-c) 2^d,
+which gives G. The two specializations needed are
+
+    F(s,1) = (1-E s^N)/(1-s),
+    F(1,v) = (1-2v+E v^D)/(1-v)².
+
+The latter follows by putting z=2v in (2) of the
+[slack and degree calculation](mass-kernel-launch.md#slack-and-degree).
+Their coefficients are respectively Pr(N>k) and 2-E min(D,k+1).
+Both sequences are nonnegative and nonincreasing.
+
+The difference G-log F has **absolutely summable coefficients**.
+To check this, write b_h=l_h(1,1) and let p_h be the stationary
+probability of a cut staying free from time zero through h. Then
+
+    b_h = (p_(h-1)-p_h) / p_h.
+
+The numerator is nonincreasing in h. It is the probability of h
+free samples followed by one contact, by stationarity. Hence it
+is at most 1/h. The [finite horizon estimate](mass-kernel-launch.md#subpolynomial-moments-at-finite-horizons)
+gives 1/p_h <= exp(O(sqrt(log(h+2)))), so sum b_h² is finite.
+Moreover b_h<1 for every h. In the [simultaneous meeting
+factorization](mass-kernel-launch.md#simultaneous-meetings), each
+of E_h and V_h at these parameters is at most half the mass of
+nonsingletons under pi_(h-1). The singleton has weight 1/4 and
+cannot reach a new maximum under either update. Thus b_h<=3/5.
+
+The logarithm of the initial factor has summable coefficients.
+Each l_h-log(1+l_h) has absolute coefficient sum bounded by
+sum_(j>=2) b_h^j/j = O(b_h²). Addition proves the assertion,
+including after either specialization. Taking limits from below
+justifies the logarithm when the other variable is set to one.
+
+For a series W(x) with nonincreasing nonnegative coefficients and
+W(0)>0, write (1-x)W(x)=W(0)(1-R(x)) with R nonnegative and
+R(0)=0. Thus the kth coefficient of log W for k>=1 is at most
+1/k, by expanding log(1-R). Applying this to each specialization
+of F gives (13). At width k the exact coefficient is
+
+    1/k - sum_(j=1..k) Pr(N_1+...+N_j=k)/j
+
+for independent copies of N. The [test](peak_gap_moments_test.py)
+compares both logarithmic expansions to direct tables.
+
+Finally substitute x=exp(-1/m) in each specialization. By (13)
+the resulting G differs from the sum of its first m coefficients
+by O(1). For k<m use 1-x^k<=k/m and for k>=m sum x^k/k.
+The corresponding F is within constant factors of the sum of
+its first m coefficients, by monotonicity and grouping into
+blocks of length m. Taking logs gives (12). The possible shift
+by one in the width cutoff costs only O(1).
+
+There is at most one record per cut, so all records at c<=m
+count toward min(T,m). On N<=m² all records have c<=m².
+The remaining probability contributes at most m Pr(N>m²)=O(1)
+to the capped expectation by (7). This proves (14). In particular
+Pr(T>=m)=O(log(m+1)/m), which gives the fractional moments.

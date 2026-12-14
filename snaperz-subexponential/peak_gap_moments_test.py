@@ -74,6 +74,35 @@ class MomentTest(TestCase):
                     survive -= p
                     conditioned -= d*p/2
 
+    def test_record_product_logarithm(self):
+        from mass_kernel_launch import launches
+        from peak_gap_moments import critical_prefixes
+
+        def log_coefficients(series):
+            # F' = F (log F)' for a series with constant term one.
+            self.assertEqual(series[0], 1)
+            result = [Fraction(0)]
+            for n in range(1, len(series)):
+                terms = sum(k*result[k]*series[n-k] for k in range(1, n))
+                result.append(series[n] - terms/Fraction(n))
+            return result
+
+        limit = len(self.basin)
+        by_time = {}
+        for n, table in enumerate(self.basin, 1):
+            for x, info in table.items():
+                for q, h in launches(x, info):
+                    series = by_time.setdefault(h, [1]+[0]*limit)
+                    series[n] += Fraction(2**(n-q), 4**n)
+        stats = list(critical_prefixes(limit+1))
+        logs = log_coefficients([s.survive for s in stats])
+        parts = [log_coefficients(s) for s in by_time.values()]
+        stopped = [0]+[s.survive-t.survive for s, t in zip(stats, stats[1:])]
+        renewal = log_coefficients([1]+[-p for p in stopped[1:]])
+        for n in range(1, limit+1):
+            self.assertEqual(logs[n], Fraction(1, n)+renewal[n])
+            self.assertEqual(logs[n], Fraction(3, 4)**n/n+sum(v[n] for v in parts))
+
     def test_suffix_and_motion(self):
         for horizon in (1, 2, 3, 5, 9, 20):
             for domain in (self.basin, self.catalan):
