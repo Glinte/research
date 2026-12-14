@@ -167,6 +167,68 @@ arrival rule gives \(r=b\) with exactly the specified h
 and \(\delta\). In particular all \(r,h\) are available
 when \(\delta>0\), by taking e equal to zero or one.
 
+## What a preceding singleton forces
+
+Suppose the dropping pile at i was **born on tick zero with
+one unit**.
+If b is even then \(P=1\). To see this, the newborn one
+came from a pile of two on its left, which reset to one at
+the birth. Thus the site one step left has pile one. If the
+site two steps left is also one, this too is a newborn one,
+since the two at the previous tick was a right member with
+left neighbor absent. Apply the same argument repeatedly
+across the b intervening ones. At odd distance \(b+1\)
+one necessarily sees a reset to one.
+
+Consequently, a full descent after a singleton that ends
+with \(h>1\) requires **odd** b, since \(P=h+e\). At height
+zero it also requires even h. In particular a newborn one
+followed by a gap ending with odd \(h>1\) at height zero
+forces at least eleven empty ticks. Full descent is impossible,
+and gaps shorter than eleven always descend fully by the
+[spacing and pairing rules](rank-column-gaps.md#what-the-preceding-site-can-do).
+
+Now return to any gap at height zero, and let u be the
+**last** interior visit by the site on its left, if there
+is one. Put \(k=2r+1\). Then
+\[
+        k-u\ \ge 12
+           \quad\text{or}\quad
+        h\text{ is odd and }k-u\in\{4,8\}.
+\]
+Indeed that singleton is followed by \(k-u-1\) empty ticks
+and then a birth of \(h+1\) at height zero. If the empty
+length is below eleven, it equals \(2b'+1\) for an odd
+\(b'\) by the preceding argument, and \(h+1\) is even.
+The same restriction holds at every depth along the chain
+of gaps obtained by keeping the last visit, incrementing h
+each time. Thus the last gap in that chain with any interior
+visits must have **odd** arrival, and its last visit is
+followed by an odd number of descents to a unit gap.
+
+As a consequence the first arrival rule has a stronger
+failure bound when \(\delta=0\) and \(h+d\) is odd. It gives
+\[
+                     r\ge b+5+[d=1].
+\]
+Let q be the number of descents before the first interior
+visit, \(0\le q\le d-1\). At that depth the last empty
+tick is \(2r+1-q\) in the original coordinates and the
+arrival is \(h+q\). If \(q=d-1\), the first interior visit
+is at \(b+H\), just \(2(r-b)\) ticks before that last
+empty tick. Since \(h+q\) is even, the last visit must
+be at least twelve ticks earlier, so \(r\ge b+6\).
+This covers \(d=1\).
+
+If \(q<d-1\), the first interior visit is at site \(i-q-1\)
+strictly to the right of \(j=i-d\). As seen in the failure
+proof, site \(j+1\) stays empty through \(b+H+4\) after
+its drop. The earliest visit at \(i-q-1\) is therefore at
+\(b+H+5+(d-q-2)=2b+5-q\). This leaves at most \(2(r-b)-4\)
+ticks until the last empty tick. Four ticks do not suffice,
+since a visit four ticks before the end forces another one
+two ticks earlier. Thus \(r\ge b+5\).
+
 ## Checks
 
 The [checker](rank-column-launch.py) uses the ordinary
@@ -176,5 +238,8 @@ descents and 1,795 failures. The failed cases attain their
 lower bound 674 times at positive height and eight times at
 height zero. Direct inverse sweeps also verify the 3,224
 constructions with \(0\le r\le20,\ 1\le h\le8,\ 0\le\delta\le10\).
+The small cycles contain no failures at height zero with
+\(h+d\) odd. The checker also tests all 99,801 drops on the
+packed lap of width 40, including four such cases.
 
     python3 rank-column-launch.py

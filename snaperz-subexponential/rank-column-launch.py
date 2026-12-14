@@ -73,6 +73,8 @@ def verify_cycle(rows, counts):
             y = rows[(t+k+1) % p]
             r, h, height = k//2, y[i], sum(y[:i])-i
             a, b, hit, stock = launch(x, i)
+            if not rows[t-1][i] and x[i] == 1 and not b % 2:
+                assert x[a] == 1
             for s in range(1, min(stock, b+2)):
                 for u in range(b+2-s, b+1+s):
                     assert not rows[(t+u) % p][a+s]
@@ -85,6 +87,12 @@ def verify_cycle(rows, counts):
                     assert 3 <= stock <= b+1 and stock % 2
                     assert j < d and (j < d-1 or hits[0] == 2*stock-1)
                     assert r >= b+2+(height == 0)
+                    if height == 0:
+                        last = length-hits[-1]
+                        assert last >= 12 or ((h+j) % 2 and last in (4, 8))
+                        if (h+d) % 2:
+                            assert r >= b+5+(d == 1)
+                            counts["strong"] += 1
                     counts["failed"] += 1
                     counts["sharp_positive" if height else "sharp_zero"] += int(
                         r == b+2+(height == 0))
@@ -109,3 +117,13 @@ if __name__ == "__main__":
         for rows in gap["cycles"](n):
             verify_cycle(rows, counts)
     print("Alternating through 14", dict(counts))
+    packed = Counter()
+    root = (40,)+(0,)*39
+    rows = [root]
+    x = inverse(root)
+    while x != root:
+        rows.append(x)
+        x = inverse(x)
+    verify_cycle(rows, packed)
+    assert packed["strong"] == 4
+    print("Packed 40", dict(packed))
