@@ -577,3 +577,105 @@ same choice of parameters. In particular at the
 full-lap level only the records on these periodic
 pieces need carry the exponential rate, even after
 the stated bit errors.
+
+## A counting test strictly to the left of the observed site
+
+We apply (3) to the [two-mask counter](rank-local-pairs.md).
+On the ordinary lap use
+\[
+  W_j=(M_j,M_{j+1}),\qquad
+  F=\max_{j,k}\frac{\#\{\text{different k-words of }W_j\}}k .
+\]
+Use outputs 1 through p, with exterior edges zero and
+no wrapping. Reversing this order gives the inverse lap
+from the packed root through the tick before the return.
+The counter needs only n and takes
+\(\operatorname{poly}(n,F)\) bit work.
+
+Here is a test with no productive-graph data in the
+definition of the observations. Choose one rank cut a
+and one interval I of the packed outputs on which a
+stays free. Write q for the fixed position of particle
+\(a+1\) there. Choose **one site \(j\ge q\)**.
+Select pairwise disjoint nonconstant factors of \(W_j\)
+lying wholly in I. Require that each factor be fresh,
+meaning that this occurrence begins earlier than every
+other occurrence of the same word at j on the entire
+linear lap. The lengths can differ. Use their starting
+times as A in the observation test defining Q above.
+Impose two restrictions.
+
+* All the enclosing stretches of at least L outputs for
+  the observations must lie inside I.
+* All the site intervals supplying observations lie
+  **strictly below q**. Thus every measured bit comes
+  from particles on the opposite side of the free cut.
+
+Maximize the resulting covering number over these choices,
+using at least one even if no selection is possible.
+Write the result as \(Q_{\rm new}\). Then
+\[
+              Q_{\rm new}=O(nF),\qquad
+              F=O\big(M B Q_{\rm new}\big).                   \tag{4}
+\]
+In particular, under the small M and parameter assumptions
+following (3),
+\[
+                     \log F=\log Q_{\rm new}+o(n).
+\]
+Thus subexponential growth of \(Q_{\rm new}\) would
+suffice for subexponential counting under the same M
+hypothesis. This permits testing just the short records
+on the periodic strips on the **left** of a cut even
+if the factors to its right can be exponentially long.
+Neither the required M bound nor a subexponential estimate
+for these covering numbers is proved here.
+
+For the first inequality in (4), each fresh factor at j
+contains a phrase end by the
+[greedy parsing bound](local-history.md#4-bounding-the-number-of-phrases).
+The number of ends in the whole word is \(O(nF)\), using
+\(\log p=O(n)\). Disjointness gives \(|A|=O(nF)\), which
+bounds every covering number in this test.
+
+For the second inequality use the
+[leaf interval decomposition](rank-gap-tapes.md#two-bounds-for-the-same-partition)
+at a fixed site j. The word \(W_j\) has at most M distinct
+binary joins there, with at most M terminal words. One
+can take for terminals the single-output leaves, constant
+zero words and the words inside the right strips of
+nonleaf vertices. This is the same bound as for the
+occupancy at j. In detail the mask pair vanishes when
+the center is empty. When the center is occupied, neither
+incident collision can cross a free cut. Hence throughout
+a vertex with cut a and right head q, site \(j<q\) reads
+only the left prefix, obtained by joining the children.
+Site \(j\ge q\) reads only the right strip on the vertex's
+leaf interval. The fixed prefix history through its
+width and the free exterior make the resulting words
+intrinsic to the vertex. At the root join the sinks
+chronologically as in the decomposition.
+
+Count first occurrences at j of nonconstant length-k words.
+A join can yield at most \(k-1\) distinct words crossing
+its seam. For each remaining first occurrence descend
+to the terminal word containing it. This must be a
+nonleaf right strip since the factor is nonconstant.
+Only the earliest use of that terminal in the expansion
+can contain such a first occurrence, as the same word
+at the same offset in an earlier use would refute freshness.
+
+Fix this one occurrence of a vertex v and use its leaf
+interval for I. The cut a of v stays free throughout I.
+Select greedily the earliest available length-k first
+occurrence assigned here and discard overlapping starts,
+repeating to exhaustion. Each selected word accounts
+for at most k assigned starts including its own. For
+their set A use (3) restricted to v. The resulting
+observations are on the left of the cut of v and their
+site intervals can be taken below q. In the proof the
+right endpoint of each half-open interval was the first
+position just beyond the strip, at most q here. Thus
+\(|A|\le B Q_{\rm new}\). Summing over the terminals,
+adding the join contributions and at most four constant
+words, and dividing by k proves the second inequality.
