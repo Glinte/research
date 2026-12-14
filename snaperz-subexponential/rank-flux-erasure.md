@@ -334,3 +334,70 @@ a, of which 20,663 needed the correction K. Counts of
 marks give no bound here on the factor ratios.
 
     python3 rank-flux-erasure.py
+
+## Separating F from E on eleven open sites
+
+Both [alignment checks](rank-product-alignment.md) can
+have scale one with bounded F even when E grows exponentially.
+Use the [three legal pieces](rank-gap-strip.md#three-legal-pieces)
+of length 256 and the [palindrome of two pulse trains](rank-flux-separation.md#the-full-gap-list-versus-the-scanner).
+For \(k\ge1\) set \(p=2^k+1,\ q=p+2\) and on the
+piece indices \(-pq,\ldots,pq\) use
+\[
+             x_i=[2p\mid i],\qquad y_i=[i=q\bmod 2q].
+\]
+The two ones never coincide. Use the local strip clock,
+starting at the first piece boundary.
+
+Each piece has two visible center episodes with
+\(a=57,b=h=2,I=1\). The second has u equal to y.
+The first has u zero. In between are two silent ordinary
+singletons if x is one, none otherwise. Therefore E
+distinguishes all three pieces at the center. From any
+\(2q\) consecutive pieces we can recover both starting
+residues modulo \(2p,2q\), hence the starting index
+modulo \(2pq\). Thus
+\[
+                       E\ge\frac{2pq-2q+2}{512q}.
+\]
+In contrast the central F letters depend only on x.
+Every site to the left sees only x, and every site to
+the right sees only y. At site one its A, pile and
+right support are enough even if its left support on
+empty ticks varies. These assertions follow from the
+[strip projections](rank-gap-strip.md#splicing-the-predictions).
+Each of the resulting periodic inputs has just one
+exceptional piece in a period, and each piece has both
+empty and occupied ticks at every site. Reading P, Q
+and W thus takes only bounded context across pieces.
+A length-t factor has either a bounded background phase
+or one of \(O(t)\) offsets to an exceptional region.
+This proves an absolute bound on F.
+
+For the two checks group visible episodes at each site by
+their duration m and index modulo four. At the center,
+index modulo four separates second episodes of even pieces,
+where a preceding silent singleton can occur, from second
+episodes of odd pieces, where u can be one. Every episode
+has I one there. At each other site, the
+[finite check](rank-flux-erasure-strips.py) establishes both
+of the following already with m alone.
+
+* No class sees both a preceding hidden episode and a
+  positive u.
+* In each class either a or \(I\lor\neg(uT)\) is constant.
+
+It checks all 27 triples of legal pieces. The middle piece
+contains at least one visible birth at every site, and the
+flanks suffice for every preceding gap and following drop
+of a visible episode born in the middle piece. Hence the
+tests apply to every occurrence on the strip. Each connected
+component for a schedule containing m and index modulo four
+stays inside a single such class, even at scale one.
+
+The same open left boundary as in the original construction
+prevents an extension to a packed lap. This separates
+local score conditions only. The checker also counts
+distinct aligned E factors through \(k=7\).
+
+    python3 rank-flux-erasure-strips.py
