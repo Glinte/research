@@ -3,12 +3,14 @@ from itertools import product
 from random import Random
 from unittest import TestCase
 
+from carry_return_resets import transfer, viable
 from height_window import Graph
+from mass_kernel_exchange import heights
 from mass_kernel_first import StripCounts, _determinant
 from mass_kernel_saturation import components
 from orbit_lift_flow import flow
 from orbit_lift_returns import _determinant as newton
-from orbit_lift_returns import _trace, first_series
+from orbit_lift_returns import _trace, first_series, return_graph
 
 
 def _direct(d, limit):
@@ -96,3 +98,26 @@ class FirstTest(TestCase):
         for wrong in (True, 0, -1, 53):
             with self.assertRaises(ValueError):
                 c.first_count(wrong, 1)
+
+    def test_vertical_profiles(self):
+        for g in range(1, 10):
+            rows = {w: tuple(1-t+2*sum(u < t for u in w) for t in range(2*g+1))
+                    for w in return_graph(g)}
+            for w, edges in return_graph(g).items():
+                for v, f in edges:
+                    self.assertEqual(tuple(transfer(rows[w], 1-v[0])), rows[v])
+                z = tuple(2*i+1-t for i, t in enumerate(w))
+                if max(z) <= 1:
+                    self.assertEqual(heights(w), tuple(h for b in z for h in (2*b, b))[:-1])
+
+    def test_paired_test(self):
+        survivors = {}
+        windows = []
+        for g in range(1, 53):
+            length, words = self.counter.paired_test(g)
+            windows.append(length)
+            if words:
+                survivors[g] = words
+        self.assertEqual(max(windows), 28)
+        self.assertEqual(survivors, {3: {(0, 0, 1), (1, 1, 0)}})
+        self.assertEqual(viable(6), {(1, 0, 3, 2, 1, 0, 1)})

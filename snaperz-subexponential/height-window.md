@@ -2000,3 +2000,112 @@ counts with the actual flow on all 510 binary sources of widths
 one through eight through tick 104. Run
 
     python3 -m unittest mass_kernel_first_test
+
+## 18. Reading a lower bit across a short strip
+
+Suppose a saturated column is followed by its binary lift,
+C(y), then a further 2g−2 lifts ending at a saturation. At any
+phase, observe the **next** phase of the first min(28,2g)
+levels starting with the binary lift. For 1≤g≤52 other than
+g=3 this determines the old bit at the binary level. It holds
+even across different strips with the same g and with arbitrary
+periods. Also, two phases of the stationary array can both have
+no reset anywhere at positive distance at most 104 only at
+distance six. This extends the [two-phase test](height-rows.md#8-testing-simultaneous-rows-with-no-reset).
+The gap bound in Section 1 already puts sufficiently late
+doublings outside the range of this finite recovery test.
+
+### A marked phase
+
+Suppose two old bits differ and their next observations agree.
+The parity of the old phase is known from C(y) at the next
+phase. The old phase must be even, since on an odd phase the
+bit is unchanged. Across a common window of 2k sites the old
+profiles then have to be
+
+    P(z) = (z_0, 2z_0, ..., z_(k−1), 2z_(k−1))
+
+and P of its complement, by the
+[carry induction](height-rows.md#from-one-ambiguous-marker-to-eleven-pairs).
+That induction uses just the binary initial level, the pairing
+and the triangular rule, so applies to any k here.
+
+Starting with G_g from Section 17, restore the odd phases of
+C(y) and allow any even phases to be marked. At a marked phase
+of height 2b remember the one-letter word b. Lift as in Section 2,
+retaining the remembered word as part of the label in all
+reductions. At a marked phase require the next lift height
+to be a bit c and the subsequent one to be 2c. Append c to
+the word at this second step. Continue in pairs, finally
+imposing saturation. One can stop as soon as the remembered
+words at vertices on closed walks contain no complementary
+pair. Indeed every actual P(z) would survive on the walk with
+the specified phase marked, taking common multiples of the
+periods as needed.
+
+Through g=52 this [test](mass_kernel_first.py) stops by k=14
+except for g=3, where the complete words 001 and 110 survive.
+At g=42 it needs all fourteen pairs. A surviving pair need
+not by itself give two equal next-phase observations.
+
+### A second reading of the same graph
+
+The [no-reset transfer](carry_return_resets.py) of length N=2g
+uses the heights (10) of precisely the temporal vertices of
+Section 11, on retaining closed walks reachable from saturated
+vertices. To see the rule, let a be the height (10) of the box
+on the right. With state (u,v) of its left neighbor define
+intermediate height b and left height c at each tick by
+
+    b = a−2v+[u=0],       c = a+2−2(u+v).
+
+The initial b is 1−e for the initial left bit e, and c=1.
+By conservation c is (10) for the left box. With r arriving
+from the right, a changes to a+2r−1. The
+[flow rule](orbit-lift-flow.md#1-one-queue-and-a-one-bit-inverse)
+gives the following updates.
+
+| Condition | Next b | Next c |
+| --- | --- | --- |
+| u+v=0 | a | a+1 |
+| u+v>0, r>0 | a+1 | a+1−2v |
+| u=0, v>0, r=0 | b | b |
+| u>0, r=0 | b | b+1 |
+
+These are exactly two triangular lifts, first b from a,
+then c from b. Conversely, c ending at one enforces a binary
+end state with b again a bit. The alternating parity of a and c
+and the bound on drops allow (10) to be inverted throughout.
+On a closed walk all the resulting departure lists are realized
+by the actual flow by chronological induction.
+
+At a saturated a both choices of b at the start give binary
+b throughout, complementary to each other. In each choice put
+z_j=b_(2j)=b_(2j+1). The left column satisfies
+
+    c_(2j)=1,      c_(2j+1)=2z_j,       c_N=1.
+
+Indeed a can have zeros only at odd indices. Its binary lift
+flips at each such zero and otherwise stays fixed, and the
+second lift gives the stated values starting at one. Thus
+the j-th left departure occurs at 2j+1−z_j. In Section 11
+its strip list in top-to-bottom order is exactly
+
+    2z_0, z_0, 2z_1, z_1, ..., 2z_(g−1).
+
+For this, (12) bounds the odd entries by one, so even entries
+are at most two. The zero test from (13)'s preceding formula
+gives the odd entries, and (11) at q=1 distinguishes zero
+and two at each even entry. Reversing the list and adjoining
+the paired bit therefore gives P of the reversed word z.
+
+If both outgoing edges return to this saturation in the
+no-reset graph, both complementary P profiles must occur
+in the strip test. This excludes every g through 52 except
+three. There the surviving saturation is (1,0,3,2,1,0,1)
+as in the earlier two-phase result. The spacing argument of
+that result now gives 1/106 in place of 1/30 in its (8).
+The later [inverse result](height-rows.md#9-a-marker-resolves-the-inverse-with-probability-at-least-one-half)
+already eliminates the common no-reset event from that entropy
+bound. Run `python3 -m unittest mass_kernel_first_test` for the
+marked calculation and the checks against temporal edges.

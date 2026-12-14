@@ -5,7 +5,7 @@ from itertools import chain
 
 from height_window import Graph, _components, extra_graphs, graphs
 from mass_kernel_exchange import _count, _odd_divisors
-from mass_kernel_saturation import Readings, _cyclic, components
+from mass_kernel_saturation import Readings, _cyclic, column, components, reduce_graph
 from orbit_lift_returns import _determinant as _newton
 from orbit_lift_returns import _trace
 
@@ -39,6 +39,48 @@ def _simple_word(graph):
         word.append(graph.label[j])
         j, = graph.edges[j]
     return tuple(word)
+
+
+def _marked(x):
+    """Make marking optional at each doubled bit of C(y)."""
+    bottom = column(x)
+    n = len(x.label)
+    edges = tuple(tuple(k for j in row for k in ((j, j+2*n) if j < n else (j,)))
+                  for row in bottom.edges)
+    label = tuple((h, None) for h in bottom.label)+tuple((2*b, (b,)) for b in x.label)
+    return Graph(label, edges+edges[:n])
+
+
+def _marked_lift(x, paired):
+    """Retain the paired vertical profile P(z) only at marked phases."""
+    ids, label = {}, []
+    for i, (h, word) in enumerate(x.label):
+        for c in range(h+2):
+            z = word
+            if z is not None:
+                if paired:
+                    if c != 2*h:
+                        continue
+                    z += (h,)
+                elif c > 1:
+                    continue
+            ids[i, c] = len(ids)
+            label.append((c, z))
+    edges = []
+    for i, c in ids:
+        h = x.label[i][0]
+        row = []
+        for j in x.edges[i]:
+            r = min(c, h) if x.label[j][0] < h else h+1-(c == h+1)
+            if (j, r) in ids:
+                row.append(ids[j, r])
+        edges.append(tuple(row))
+    return reduce_graph(Graph(tuple(label), tuple(edges)))
+
+
+def _ambiguous(x):
+    words = {z for _, z in x.label if z is not None}
+    return {z for z in words if tuple(1-b for b in z) in words}
 
 
 def _add(target, a, b, sign=1):
@@ -133,6 +175,18 @@ class StripCounts:
         j = self._index(g)
         if j:  # Both constant binary sources first return at tick one.
             yield from self._terms(self.strips[j], j, 1)
+
+    def paired_test(self, g):
+        """Return the window length and surviving opposite vertical words."""
+        j = self._index(g)
+        x = _marked(self.strips[j])
+        for k in range(1, g):
+            x = _marked_lift(_marked_lift(x, False), True)
+            if not _ambiguous(x):
+                return 2*k+2, set()
+        edges = tuple(tuple(j for j in row if h == 0 or x.label[j][0] == h-1)
+                      for (h, _), row in zip(x.label, x.edges))
+        return 2*g, _ambiguous(_cyclic(Graph(x.label, edges)))
 
     def growth_witness(self, g):
         """Try short returns at branching vertices. Failure is inconclusive."""
