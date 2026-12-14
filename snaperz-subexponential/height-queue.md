@@ -458,3 +458,103 @@ and it cannot increase before the next doubling.
 
 Run `python3 -m unittest carry_return_survival_test` for both
 finite tests and checks against the transported cuts.
+
+## 8. Two possibilities for a stationary array
+
+Use the [stationary law forced by rapid growth](height-rows.md#5-a-stationary-law-forced-by-exponential-growth).
+Write S_j for the saturated column just before marker M_j, and
+Z_j for its zero phases. Let p_j send Z_j to Z_(j+1) by following
+(7) through all D_j=M_(j+1)−M_j steps. Write
+
+    E_j(k) = p_(j−1) ... p_(j−k)(Z_(j−k)),
+    E_j = intersection over k≥1 of E_j(k),      ρ = Pr(0 in E_0).
+
+Thus E_j consists of the cuts reached from arbitrarily early
+markers. Here is a dichotomy, allowing mixtures of the two cases.
+
+* Where E_0 is empty, every pair of zero paths started at one
+  such column eventually merges. Any finite interval between
+  zeros is recovered from the input and output drives up to that
+  merger.
+* Where E_0 is nonempty it is unbounded on both sides, and each
+  p_j maps E_j **bijectively** to E_(j+1), in order. The spacing
+  between cuts satisfies the local restrictions of Section 7.
+  In particular ρ≤9/56.
+
+The density here is measured on the phase line of the height
+columns. It concerns all possible old zero cuts. One need not
+keep the distinguished singleton labels in taking the limit.
+
+### Proof
+
+The sets E_j(k) decrease in k. Each point has finitely many
+possible antecedents in one marker interval since the displacement
+lies in [0,D_j]. Thus p_j(E_j)=E_(j+1). The event that E_j is
+empty is independent of j and invariant under phase translation.
+On the other event there is almost surely no first or last cut,
+since a distinguished finite position would have the same
+probability at every integer.
+
+Use the following counting identity. If selected integers send
+one unit each to integer destinations by a translation-covariant
+rule, the expected mass sent from zero equals the expected mass
+received at zero. Sum over the possible displacements and use
+translation invariance in each term.
+
+Apply this to p_j on E_j. By stationarity under marker shifts,
+both E_j and its image have intensity ρ. Hence every destination
+in E_(j+1) has just one antecedent in E_j almost surely.
+Membership in E_j depends only on the gaps and trajectories
+strictly below M_j. The first drive at a selected cut is therefore
+still fair conditional on all that information. For any specified
+finite collection of selected cuts there exist two continuations
+with opposite first bits and with no mergers. Indeed the first
+bits at other cuts follow from the first one by the flip rule of
+the binary column. The local bound in Section 7 therefore applies.
+Counting in a long interval and taking expectations gives ρ≤9/56.
+
+For the other case condition on emptiness, if it has positive
+probability. Send a unit from the last member of each fiber of
+p_(k−1) ... p_0 on Z_0 to its image. The intensity of these
+representatives is Pr(0 in E_k(k)), which equals Pr(0 in E_0(k))
+and tends to zero under this conditioning. If two given starting
+cuts have distinct images there must be a representative between
+them, including the first cut. The union bound proves eventual
+merger almost surely. Take the countable intersection over cuts
+and starting markers. At merger the interval queue is empty.
+Knowing each input a and output b one recovers the preceding q
+from q' by applying I to q' || 1^b and removing the first a
+cells. Thus (8) recovers the starting interval.
+
+### A stationary queue with a fair first pair
+
+For ρ>0 condition on 0 in E_0. Under this law one may move to
+the next cut of E_0, or move to the next marker and to the
+transported cut, recentering at the new origin in either case.
+Both preserve the law by the same counting identity with the
+transported mass weighted by any bounded observation at the
+destination. The next-cut distance W has finite mean at most
+1/ρ, since each phase with cuts belongs to exactly one interval.
+The gap D_0 also retains finite mean.
+
+Let Q be the queue between the first two cuts and let U_j,V_j
+be the paired input and output words of its descendant in the
+j-th marker interval. The sequences U and V have the same law
+jointly with D. At each marker the first digit of U_j is fair
+over D and the whole lower history. In particular with base-two
+entropy, for finite strings of n intervals,
+
+    H(U_[0,n) | D) ≥ n,
+    H(U_[0,n) | V_[0,n), D) = H(V_[0,n) | U_[0,n), D) ≤ H(Q).
+
+The last bound holds since Q and U determine V by the queue
+update. It is finite since W has finite mean and there are at
+most 4^W queues of width W. Thus neighboring input streams can
+differ at arbitrarily many markers while each contains at most
+a bounded amount of information missing from the other.
+
+These conditions give two distinct targets for a zero entropy
+proof. In the merger case small live fractions alone do not
+control the entropy of a height column. Its phases have been
+retimed by (7). In the second case the constraints on stationary
+nonempty queues have not been shown inconsistent.
