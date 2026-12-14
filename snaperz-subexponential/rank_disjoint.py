@@ -1,6 +1,7 @@
 """Check two compressed bit streams, remembering only hard first occurrences."""
 
 from functools import cache
+from itertools import chain
 
 from rank_progressions import difference_runs, terms
 
@@ -41,7 +42,7 @@ class Disjoint:
 
     def arithmetic(self, x, y):
         """For each residue, try exact progressions or a few individual probes."""
-        for q in range(1, self.scale+1):
+        for q in chain((self.scale,), range(1, self.scale)):
             a, b = self.positions(x, q, 0), self.positions(y, q, 0)
             for residue in a.keys() & b.keys():
                 ok = self._residue(a[residue], b[residue], x, y)

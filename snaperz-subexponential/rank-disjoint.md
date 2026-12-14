@@ -72,14 +72,16 @@ range returns no match or one arithmetic progression. Intersect
 the two progressions to decide whether there is a joint match.
 The search never needs a grammar of the joint word.
 
-Split only on failing to find a copy. Every such split at
-length k, except possibly the first block at zero, gives **k
-new difficult words of length \(2k\)**. Indeed use the starts
-from \(t-k\) through \(t-1\). Each extended word contains the
-difficult block at a specified offset, so is difficult too and
-has no earlier occurrence. Different splits at this length use
-disjoint ranges of starts. Consequently at most \(1+2L\) such
-splits are needed per level. Enforce that budget even on false
+Split only on failing to find a copy. Suppose this happens h
+times at length k with \(h\ge2\). Omit the first split. For
+each intermediate split take the k starts from \(t-k\) through
+\(t-1\). Each admits a length-\(2k\) word since the preceding
+and following splits are each at least k ticks away. For the
+last split use just \(t-k\), which always fits. Each extended
+word contains the difficult block at a specified offset, so is
+difficult too and has no earlier occurrence. The ranges of starts
+are disjoint. Thus \((h-2)k+1\le 2Lk\), giving at most \(1+2L\)
+such splits per level. Enforce that budget even on false
 proposals. There is also at most one split straddling the end
 per level. This bounds all visits and searches, including all
 grammar slices of logarithmic height.
