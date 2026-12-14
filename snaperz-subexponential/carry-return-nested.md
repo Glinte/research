@@ -50,38 +50,76 @@ crossing table.
 
 In the extra case at least one operand is an interleaved terminal of
 stride m. Split the allowed starts by residue modulo m. In one residue
-write them as a+mt, 0≤t≤q. For each nonempty lane P[i::m] match it at
-starts 0,...,q in T[a+i::m], trimming T to the needed length. The
-lane length is at least q by the initial width bound. These are
-short-window searches with the sum of the two operands' depths
-strictly smaller, since the terminal operand became one lane. Intersect
-the progressions for t and combine over a using the ordinary-word
-progression property. Within one level the outer crossing table has at
-most one entry per pair of nodes. Each entry needs only constantly
-many shorter pattern searches and each search visits polynomially
-many outer text nodes. The new cases make polynomially many calls on
-smaller depth, with polynomial-size inputs for each. This proves the
-bound by induction.
+write them as a+mt, 0≤t≤q. For each nonempty lane P[i::m], put
+j=floor((a+i)/m) and b=(a+i) mod m. Match that lane in **all** of
+T[b::m] at starts j,...,j+q. Subtract j from the results to recover
+the values of t. These remain short-window searches since every
+nonempty lane has length at least q by the initial width bound.
+Intersect the progressions for t and combine over a using the
+ordinary-word progression property.
+
+The terminal operand becomes one lane, reducing the sum of depths.
+At fixed depth this already gives a polynomial bound by induction,
+since one outer crossing table has a polynomial number of calls.
+Keeping complete text lanes will also give the stronger uniform bound
+below.
 
 ### Sums
 
-Use the [dyadic sum scan](carry-return-linear.md) with its margins
-and group certificates. At a candidate interval each operand normally
-gives a template crossing an outer concatenation seam. If one operand
-instead has its enlarged interval inside an interleaved terminal, use
-that terminal's stride m. Split the current interval into residues
-modulo m. Sample **all** the operands at each such residue within this
-interval and find the first nonzero sum recursively, converting each
-answer back to its original position. Again one operand reduces in
-depth and the others do not increase. This case completely decides
-the interval, so it causes no further descents in the outer dyadic
-scan. The bound on outer visits is unchanged. This works over the
-integers or modulo any supplied integer M≥2.
+Use a single [dyadic sum scan](carry-return-linear.md) with its
+margin certificates for integer or modular sums. The following
+modification handles all terminal reductions inside the same scan.
+It is implemented by `_lane_nonzero` in the [word operations](carry_return_nested_words.py).
 
-The [operation tests](test_carry_return_nested_words.py) use literal
-comparisons at depths up to three, late sum failures, and two pulse
-trains with coprime periods interleaved and repeated. The tests also
-exercise the interleaved terminal cases of both base algorithms.
+A node asks about b positions starting at x with step d, initially
+the whole interval with step one. Keep the smallest bad index found
+so far, initially the exclusive end. Skip nodes starting at or beyond
+that index. At a singleton evaluate the sum directly and update this
+bound on failure.
+
+For longer nodes let k be the least power of two ≥b, let a=x mod d,
+and let u=floor(x/d). Work inside the lanes X_j[a::d]. If the
+enlarged interval [u−k,u+2k) is available within the query, try to
+obtain the ordinary template crossing a seam for each lane.
+
+* If the enlarged interval in a lane lies inside an interleaved
+  terminal of stride m, split the current b positions into residues
+  modulo m. Each nonempty child starts at x+id for 0≤i<m and uses
+  step dm. Visit the children by depth-first search.
+* With all seam templates, use the usual rule and bin groups and
+  the usual field or modular update with scale k. Include (a,d) in
+  the group key, and replace the old parity by floor(2u/k) mod 6.
+  A successful certificate skips the whole node.
+
+In the absence of margins or after an unsuccessful certificate,
+bisect the b positions into lengths floor(b/2) and ceil(b/2).
+Visit the first half first, again by depth-first search.
+
+**Why the certificates remain valid.** On visiting a node at x
+which has not been pruned, every earlier position in its own lane
+within the query has already passed. Indeed any such position and
+x agree modulo every step on the way to this node. Their paths
+cannot first separate at a residue split. They separate at a
+bisection, where the earlier half was processed first. No earlier
+position in this lane could have been pruned, since the current
+smallest bad index only decreases and is still greater than x.
+The claim follows inductively with each successful certificate.
+
+For fixed (a,d,k), nodes are disjoint in their lane. Bisections
+decrease the scale strictly and residue splits increase d strictly.
+Their lengths exceed k/2, so starts in the same phase modulo six
+as above differ by at least 2k. Thus a prior basis row in the same
+group has its entire enlarged window before the current start.
+All its positions have passed by the lane property. The ordinary
+determinant argument applies, certifying even the k positions
+beginning at u, which include all b requested positions. This proves
+the induction and shows that the final smallest failure is exact,
+even when the first failure visited comes from a later position.
+
+The [operation tests](test_carry_return_nested_words.py) include
+literal comparisons, out-of-order failures at different residues,
+checks on clipped intervals with composite moduli, and two pulse
+trains with coprime periods interleaved and repeated.
 
 ## Learning a depth-one grammar
 
@@ -375,9 +413,9 @@ There is a quantitative version for D growing with width. With g≥1
 bounding separate grammar sizes and D≥1 bounding interleaving depths,
 the bit work can be bounded by
 
-    (2+n g)^{O(D²)}.                                          (1)
+    (2+n g)^{O(D)}.                                          (1)
 
-In particular, **D² log(2+n g)=o(n)** would suffice for the desired
+In particular, **D log(2+n g)=o(n)** would suffice for the desired
 subexponential counter. This includes logarithmic depth at polynomial
 grammar size. It remains a conditional result. If usable depths are
 unknown, interleave the computations for D from 1 to 2n+1 with
@@ -454,18 +492,71 @@ existing view by another step q composes the indices in its original
 rule, multiplying its present step by q. No intermediate grammar
 needs to become a new original grammar.
 
-Along any branch of a short-window search or sum check on r operands,
-there are at most rD terminal reductions. Each takes samples at
-stride at most M, and at least one operand enters a lower lane.
-Restrictions to children or to intervals never increase the step.
-Thus one may take Q=M^{rD} throughout. Between such reductions the
-crossing-table or dyadic arguments cost polynomial in S,Q,n, also
-bounding the number of recursive calls made at this level. Here r
-is at most six. Raising that polynomial bound to O(D) levels gives
-X^{O(D²)}, since both S and Q are X^{O(D)}. Multiplying by all the
-rounds and commands above proves (1). All bit indices have polynomial
-length in n,D,log X. The usual explicit work stacks can replace
-recursion for large instances.
+### A uniform operation bound by path product
+
+Suppose each input grammar has path products at most q. For a fixed
+number r of operands, the bit work of either matching or sum testing
+is polynomial in S, q and the bit lengths of lengths, letters and
+moduli, with **no depth dependence** in the polynomial. Here r=2 for
+matching.
+
+Follow any chain of terminal reductions, tracking the common sampling
+stride d, initially one. For an operand whose path has already passed
+interleavings of product P, the local step in its current view is
+d/P and P divides d. Restriction to a concatenation child preserves
+the step. Traversing an original interleaving of stride h when h
+divides this local step divides the step by h, as required. Otherwise
+using its residual stride m=h/gcd(h,d/P) changes d to
+
+    d m = lcm(d,P h).
+
+For sums, the node positions lie in the terminal just used. Along a
+branch they remain a subset of those positions. For matching, each
+operand of a subcall is a complete sample of the current rule or
+one of its descendants. Following a branch therefore fixes a
+consistent path in each original grammar. In either operation the
+final d divides the lcm of products along r paths, so d≤Q=q^r.
+
+**Matching.** Only complete samples of input rules occur in the
+crossing table. Taking a further complete residue class of a complete
+sample preserves this property, including in the text because the
+start offset j is handled in the search range. Thus there are
+O(S Q²+S) possible nodes and polynomially many pairs. Compute each
+crossing entry once. Its ordinary longer-child procedure starts O(1)
+short-window searches. To bound all the work outside crossing
+entries, charge each initial search and each search initiated within
+a new entry separately. Ignore the cost of computing any further
+crossing entries it encounters, since those will have their own
+charges.
+
+One ordinary text traversal visits O(S) nodes, since at each tree
+level at most two disjoint text intervals can each contain a whole
+candidate match in the short window. At most two disjoint terminal
+occurrences can likewise give rise to terminal calls, or the
+pattern itself can give one immediately. A terminal call of stride
+m makes at most m² subsearches. Between crossing entries this gives
+at most Q³ leaves per starting search. To see it, with remaining
+stride budget R use at most two terminal calls, each with at most
+m² children having remaining budget R/m. Their combined leaf bound
+is at most R³ because every m≥2. The depth of these calls is at
+most log₂ Q. This proves the matching bound.
+
+**Sums.** For each of the O(Q²) lanes, each scale has polynomially
+many groups since the operands are complete samples with polynomially
+many reachable nodes, and r is fixed. Each group charges only the
+ordinary bounded number of basis updates. There are also O(1) nodes
+at each scale without full margins in a fixed lane, by disjointness.
+Thus there are polynomially many bisections. Between bisections the
+residue splits alone have at most Q leaves. Assign weight 1/d to a
+node. The nonempty children have total weight at most that of their
+parent, and each leaf has weight at least 1/Q. This bounds all visits
+by a polynomial, including the direct singleton tests.
+
+Apply these operation bounds to the packed learner with q=M^D.
+Both S and q are X^{O(D)}, and r≤6. Multiplication by the earlier
+round and request bounds proves (1). All bit indices have polynomial
+length in n,D,log X. Explicit work stacks can replace recursion for
+large instances.
 
 The packed learner uses this view table. The [operation tests](test_carry_return_nested_words.py)
 check the ordinary and view-based implementations against the same
@@ -517,7 +608,7 @@ bound the number of steps with c>1 on any path. It is at most
 the largest number of prime factors with multiplicity of the displayed
 ratio. Applying (1) at depth 1+D_M gives a sufficient criterion
 
-    (1+D_M)² log(2+n g M) = o(n).                              (2)
+    (1+D_M) log(2+n g M) = o(n).                              (2)
 
 M may be chosen separately per history with common upper bounds for
 M and D_M. This is a grammar transformation used to bound the work
@@ -531,7 +622,7 @@ prime factors greater than h, so D_M≤log q/log(h+1). For polynomial
 q this is bounded and log M=o(n), proving the claim by (2).
 More generally any h≥1 gives the criterion
 
-    (1+log q/log(h+1))² (log(2+n g) + h log q) = o(n).
+    (1+log q/log(h+1)) (log(2+n g) + h log q) = o(n).
 
 The [word operations](carry_return_nested_words.py) include
 `small_prime_stride(q,h)` and `flatten(x,M)`. The first uses the lcm
