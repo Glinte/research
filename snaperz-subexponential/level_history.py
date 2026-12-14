@@ -264,31 +264,25 @@ def agree(check, first, row, offers):
     return low, frame
 
 
-class Levels:
+class Clocks:
     """Discover the first packed return using unequal local clock rates."""
-
-    checker = Check
-    encode = staticmethod(records)
 
     def __init__(self):
         self.words = Words()
         self.histories = {}
         self.work = Work()
 
-    def packed(self, n):
-        if type(n) is not int or n < 1:
-            raise ValueError("positive width required")
+    def discover(self, root):
         self.work = work = Work()
         self.words = w = Words()
         self.histories = histories = {}
         check = self.checker(w)
-        root = x = (n,) + (0,)*(n-1)
+        x = root
         while True:
-            y = inverse(x)
+            y, first = self.step(x)
             if y == root:
                 break
             work.rounds += 1
-            first = self.encode(x, y)
             trials = {key: c for key, h in histories.items() if (c := h.propose())}
             if all(key in trials and w.at(histories[key].data, trials[key].start) == c
                    for key, c in first.items()):
@@ -307,10 +301,9 @@ class Levels:
                     continue
                 # A clock has either requested a literal or predicted
                 # the wrong symbol for the next physical tick.
-                y = inverse(x)
+                y, first = self.step(x)
                 if y == root:
                     break
-                first = self.encode(x, y)
                 work.conflicts += 1
             for key, code in first.items():
                 if key not in histories:
@@ -318,7 +311,23 @@ class Levels:
                 histories[key].put(code)
             work.literals += 1
             x = y
-        period = work.copied+work.literals+1
-        last = histories.get((n-1, 1))
-        epsilon = w.size[last.data] % 2 if last else 0
+        return work.copied+work.literals+1
+
+
+class Levels(Clocks):
+    """Record each positive level and a support pair per site."""
+
+    checker = Check
+    encode = staticmethod(records)
+
+    def step(self, x):
+        y = inverse(x)
+        return y, self.encode(x, y)
+
+    def packed(self, n):
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
+        period = self.discover((n,) + (0,)*(n-1))
+        last = self.histories.get((n-1, 1))
+        epsilon = self.words.size[last.data] % 2 if last else 0
         return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)

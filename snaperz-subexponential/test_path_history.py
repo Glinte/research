@@ -5,7 +5,7 @@ from random import Random
 
 from level_history import Frame
 from local_history_words import Words
-from path_history import Check, Tile, sweep
+from path_history import Check, Paths, Tile, sweep
 from snaperz import reference_count, states, sweep as ordinary
 
 
@@ -108,3 +108,20 @@ class PathVisits(unittest.TestCase):
         words[n, n] = w.slice(v, 0, w.size[v]-1)
         self.assertIsNone(checker.prefix(root, words, t))
         self.assertIsNotNone(checker.prefix(root, words, t-p))
+
+    def test_discovery(self):
+        engine = Paths()
+        for invalid in (0, -1, True, 2.5):
+            with self.assertRaises(ValueError):
+                engine.packed(invalid)
+        for n in range(1, 16):
+            result = engine.packed(n)
+            self.assertEqual(result, reference_count(n))
+            t = result['period']-1
+            self.assertEqual(t, engine.work.copied+engine.work.literals)
+            root = binary((n,)+(0,)*(n-1))
+            _, actual, _ = trace(engine.words, root, t)
+            self.assertEqual(actual.keys(), engine.histories.keys())
+            for key, v in actual.items():
+                self.assertTrue(engine.words.equal(engine.histories[key].data, v))
+        self.assertGreater(engine.work.copied, 0)

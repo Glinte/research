@@ -4,7 +4,7 @@ from functools import cache
 from itertools import accumulate
 from typing import NamedTuple
 
-from level_history import Check as Projections, Frame
+from level_history import Check as Projections, Clocks, Frame
 
 
 class Tile(NamedTuple):
@@ -178,3 +178,33 @@ class Initial(NamedTuple):
 
 def sent_one(pair):
     return 1 if pair[1] else None
+
+
+class PackedCheck(Check):
+    """The vertices of the first departure specify the entire initial path."""
+
+    def horizon(self, size, offers):
+        return self.w.size[offers[1, 1]]
+
+    def prefix(self, first, offers, ticks):
+        q = (0,) + tuple(j for i, j in sorted(first))
+        bits = tuple(b-a for a, b in zip(q, q[1:]))
+        return super().prefix(bits, offers, ticks, stop=True)
+
+
+class Paths(Clocks):
+    """Predict and verify a packed lap on separately timed binary vertices."""
+
+    checker = PackedCheck
+    step = staticmethod(sweep)
+
+    def packed(self, n):
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
+        period = self.discover((1,)*n+(0,)*n)
+        last = self.histories.get((2*n-2, n-1))
+        count = self.words.size[last.data] if last else 0
+        # The omitted departure is (1,n-1,0,...), terminal only at n=2
+        # among widths n>=2. Width one has no half-turn.
+        epsilon = (count + (n == 2)) % 2
+        return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
