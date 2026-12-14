@@ -89,8 +89,10 @@ Result measure(vector<int> clock, const vector<int>& a, const vector<int>& b, in
     return {};
 }
 
-Result scan(const Column& left, const Column& center, const Column& right, int phase) {
-    vector<int> clock, a, b;
+Result scan(const Column& left, const Column& center, const Column& right,
+            int phase, bool boundary) {
+    vector<int> clock, a, b, suffix, mask;
+    int trailing = 0, marked = 0;
     std::map<std::pair<int, int>, int> ids;
     const int p = center.size();
     for (int t = 0; t < p;) {
@@ -105,17 +107,42 @@ Result scan(const Column& left, const Column& center, const Column& right, int p
         }
         auto key = std::make_pair(wake-start, t-wake);
         clock.push_back(ids.emplace(key, ids.size()).first->second);
-        a.push_back(overlap);
-        b.push_back(discharges > 1);
+        const int m = t-wake;
+        const bool multiple = discharges > 1;
+        a.push_back(!boundary || m >= 4 ? overlap : 0);
+        b.push_back(!boundary || m >= 4 ? multiple : 0);
+        if (!boundary) continue;
+
+        // See support-boundary.md. Each short stretch leaves one check at
+        // its following record. A final short stretch needs no alignment.
+        if (m == 2 || m == 3) {
+            if (overlap < m-1 || (!multiple && marked))
+                throw std::logic_error("invalid short record");
+            trailing = overlap == m-1 ? trailing+1 : 0;
+            marked = multiple ? marked+1 : 0;
+            suffix.push_back(0);
+            mask.push_back(0);
+        } else {
+            suffix.push_back(trailing);
+            mask.push_back(m == 1 || marked > 0);
+            if (marked != trailing*mask.back())
+                throw std::logic_error("invalid short suffix");
+            trailing = marked = 0;
+        }
     }
-    return measure(std::move(clock), a, b, phase);
+    if (marked != trailing)
+        throw std::logic_error("invalid final suffix at packed return");
+    if (!boundary) return measure(std::move(clock), a, b, phase);
+    auto product = measure(clock, a, b, phase);
+    auto check = measure(std::move(clock), suffix, mask, phase);
+    return product.scale >= check.scale ? product : check;
 }
 
 void print(const Result& r) {
     std::cout << r.scale << ' ' << r.a << ' ' << r.b << ' ' << r.shift << '\n';
 }
 
-void packed(int n, int phase, bool sites) {
+void packed(int n, int phase, bool sites, bool boundary) {
     if (n < 1 || n > 255) throw std::invalid_argument("width outside 1..255");
     vector<Column> columns(n+1);
     vector<int> x(n);
@@ -141,7 +168,7 @@ void packed(int n, int phase, bool sites) {
     Result worst;
     int site = 0;
     for (int i = 1; i < n; ++i) {
-        auto r = scan(columns[i-1], columns[i], columns[i+1], phase);
+        auto r = scan(columns[i-1], columns[i], columns[i+1], phase, boundary);
         if (sites) {
             std::cout << n << ' ' << p << ' ' << i << ' ';
             print(r);
@@ -181,13 +208,17 @@ int main(int argc, char** argv) {
             if (phase < 1) throw std::invalid_argument("expected a positive phase modulus");
             arg += 2;
         }
+        bool boundary = arg < argc && std::string(argv[arg]) == "--boundary";
+        if (boundary) ++arg;
         bool sites = arg < argc && std::string(argv[arg]) == "--sites";
-        if (argc == arg+1 && std::string(argv[arg]) == "--words") {
+        if (!boundary && argc == arg+1 && std::string(argv[arg]) == "--words") {
             words(phase);
         } else {
             if (argc <= arg+sites)
-                throw std::invalid_argument("usage: support_product_census [--phase Q] [--sites] WIDTH...");
-            for (int i = arg+sites; i < argc; ++i) packed(std::stoi(argv[i]), phase, sites);
+                throw std::invalid_argument(
+                    "usage: support_product_census [--phase Q] [--boundary] [--sites] WIDTH...");
+            for (int i = arg+sites; i < argc; ++i)
+                packed(std::stoi(argv[i]), phase, sites, boundary);
         }
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
