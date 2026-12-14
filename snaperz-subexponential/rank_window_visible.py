@@ -24,6 +24,8 @@ def _effective(item):
 class WindowVerify(AlignedVerify):
     """Use each of the two reflected durations separately on the same list."""
 
+    scanner = WindowProduct
+
     def _pair(self, x, y):
         return _pair(self.w, x, y, self.scale)
 
@@ -66,7 +68,7 @@ class WindowVerify(AlignedVerify):
             if left is None or annotated is None:
                 return None
             views.append((left, annotated, swap))
-        return WindowProduct(self.w, self.scale).certify(a, b, d, c, *views)
+        return self.scanner(self.w, self.scale).certify(a, b, d, c, *views)
 
     def _initial(self, sends):
         w = self.w

@@ -55,6 +55,10 @@ def power_sum(w, operands, function, streams, depth, width):
     def at(u):
         return function(*(w.at(x, u) for x in operands))
 
+    for i in (0, n-1):
+        if at(i) != sum(w.at(x, i) for x in streams):
+            return False
+
     expansions = []
     for x in operands:
         terms = parse(w, x, depth, width)

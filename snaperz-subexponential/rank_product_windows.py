@@ -49,6 +49,9 @@ class WindowProduct(ProductSum):
                 return result
         return None
 
+    def _fallback(self, pieces, views):
+        return None
+
     def certify(self, a, b, d, c, *views):
         """Return True, False or None for a budget overrun.
 
@@ -91,14 +94,14 @@ class WindowProduct(ProductSum):
                         return False
                     self.direct += 1
                     continue
-                for left, right, swap in views:
-                    answer = self._align(
-                        w.slice(left, u, u + k),
-                        w.slice(right, u, u + k),
-                        pieces[2 if swap else 3],
-                    )
+                local = tuple((w.slice(left, u, u + k), w.slice(right, u, u + k), swap)
+                              for left, right, swap in views)
+                for left, right, swap in local:
+                    answer = self._align(left, right, pieces[2 if swap else 3])
                     if answer is not None:
                         break
+                if answer is None:
+                    answer = self._fallback(pieces, local)
                 if answer is False:
                     return False
                 if answer:
