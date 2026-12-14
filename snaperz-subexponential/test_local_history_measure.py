@@ -210,6 +210,50 @@ class LocalHistory(unittest.TestCase):
         for i in (0, 1, 23, n-1):
             self.compare(n, rows, 100, i)
 
+    def test_idle(self):
+        for n in list(range(1, 21))+[24]:
+            rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--idle", str(n)]
+            sites = range(n)
+            status = "lap"
+            if n == 24:
+                cmd.extend(["57", "8"])
+                rows, sites, status = rows[:58], [8], "cap"
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[0], f"{status} {len(rows)}")
+            expected = []
+            for i in sites:
+                v, t, e, f, k, b = words = [[] for _ in range(6)]
+                c = h = 0
+                for x in rows:
+                    l, s, u = (i > 0 and x[i-1] > 0, x[i] > 0,
+                               i+1 < n and x[i+1] > 0)
+                    if not (l and s and u):
+                        give = x[i] > 1 and not u
+                        v.append((s, inverse_sweep(x)[i] > 0, u, s and not u and h > 0, give))
+                        if not (s and u):
+                            e.append((s, u, give))
+                    if s and not u:
+                        t.append((l, c, 1+h-c))
+                        f.append((l, c))
+                        if h:
+                            k.append((l, h))
+                        if l:
+                            b.append(h)
+                    if s and u:
+                        c += int(not l)
+                        h += 1
+                    else:
+                        h = c = 0
+                expected.append((i, *(z for word in words for z in peak(tuple(word)))))
+            self.assertEqual([tuple(map(int, a.split())) for a in out[2:-6]], expected)
+            for j, name, line in zip(range(1, 13, 2), "VTEFKB", out[-6:]):
+                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+                label, i, d, k, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+                self.assertAlmostEqual(float(ratio), row[j]/row[j+1], places=7)
+
     def test_level_clocks(self):
         for n in range(1, 21):
             rows = forward_lap(n)

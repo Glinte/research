@@ -398,3 +398,30 @@ ticks, so counting its discharges modulo two gives the parity.
 The [tests](test_idle_edges.py) include both reflected lists,
 single-field corruptions, a 01 misplaced across a transfer and
 a compressed prefix containing over 2^70 laps.
+
+### Comparing the two criteria
+
+The [literal audit](local_history_measure.cpp) computes the maxima
+over all sites and substring lengths. The optional cap counts
+nonroot rows, and this mode always includes the initial root.
+The [audit tests](test_local_history_measure.py) independently form
+the words and use sets of substrings through width 20.
+
+    g++ -O3 -march=native -std=c++17 local_history_measure.cpp -o /tmp/measure
+    /tmp/measure --idle 31
+    /tmp/measure --idle 69
+
+| Word | n=31 | n=69 |
+| --- | ---: | ---: |
+| V | 23044/22 | 204060/34 |
+| T | 7980/7 | 57579/10 |
+| E | 20981/25 | 168196/34 |
+| F | 8953/14 | 55534/17 |
+| K | 5121/6 | 39428/8 |
+| B | 5946/8 | 38993/9 |
+
+At width 69, storing the two redundant bits in E would raise the
+ratio from about 4947 to 5098. The shorter definition is enough
+for the growth condition. The edge counter at width 19 copies
+414 of 936 ticks, including a jump of length 42. Neither these
+finite ratios nor the jumps establish a bound for general n.
