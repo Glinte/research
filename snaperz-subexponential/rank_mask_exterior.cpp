@@ -1,5 +1,7 @@
 // g++ -O3 -std=c++17 rank_mask_exterior.cpp -o /tmp/exterior
 // /tmp/exterior [--prefix] n m -> n m lap exponent start length period
+// /tmp/exterior --head n -> n 1 lap exponent start length period
+// The head mode uses the section letters in rank-mask-head.md.
 // Read the first and last m piles jointly, or just the first m with --prefix.
 // Times run forward in inverse ticks, beginning at the packed root.
 // The witness is [start,start+length), with no wrap at the end of the lap.
@@ -18,6 +20,20 @@ using snaperz::complexity::List;
 using snaperz::complexity::suffix_array;
 
 constexpr int max_length = std::numeric_limits<int>::max()-3;
+
+template<class Cell>
+static void advance_inverse(std::vector<Cell>& row) {
+    for (int j = int(row.size())-2; j >= 0; --j) {
+        if (!row[j]) continue;
+        if (row[j+1]) {
+            ++row[j];
+            --row[j+1];
+        } else {
+            row[j+1] = row[j]-1;
+            row[j] = 1;
+        }
+    }
+}
 
 // Each symbol is the exact tuple, including pile sizes. A hash collision
 // cannot merge tuples. Release the dictionary before indexing the lap.
@@ -41,16 +57,7 @@ static int exterior(int n, int m, bool prefix, List& word) {
             if (!prefix) std::memcpy(key.data()+bytes, row.data()+n-m, bytes);
             word.push_back(names.try_emplace(key, int(names.size())+1).first->second);
         }
-        for (int j = n-2; j >= 0; --j) {
-            if (!row[j]) continue;
-            if (row[j+1]) {
-                ++row[j];
-                --row[j+1];
-            } else {
-                row[j+1] = row[j]-1;
-                row[j] = 1;
-            }
-        }
+        advance_inverse(row);
     } while (row[0] != n);
     if (names.size() == size_t(lap)) word.clear();
     if (!word.empty()) word.push_back(0);  // unique sentinel
@@ -126,7 +133,7 @@ struct Witness {
 // proper nonempty suffix already at a differing letter. Thus i+p is the
 // nearest such suffix. Reversing the suffix ranks handles the other order.
 // Time O(lap log lap), space O(lap), after interning the exterior tuples.
-static Witness measure(List& word) {
+static Witness measure(List& word, bool allow_larger_end = false) {
     int n = int(word.size())-1;
     Suffixes forward(word);
     std::reverse(word.begin(), word.end()-1);
@@ -151,10 +158,45 @@ static Witness measure(List& word) {
                 if (left >= p) continue;  // keep only roots in the first block
             }
             int right = forward.common(i, j);
-            if (left+right >= p) best.consider(i-left, left+p+right, p);
+            if (left+right < p) continue;
+            // A relaxed power of exponent >= 5 still has >= 4 complete
+            // ordinary copies. Try one additional letter at a maximal run.
+            int end = j+right;
+            int extra = allow_larger_end && end < n && word[end] > word[end-p];
+            best.consider(i-left, left+p+right+extra, p);
         }
     }
     return best;
+}
+
+// Only retain section excesses, plus one so that zero is the sentinel.
+// The final ramp ends one tick short because the return is excluded.
+static void report_head(int n) {
+    List row(n), word;
+    row[0] = n;
+    std::int64_t lap = 0;
+    do {
+        advance_inverse(row);
+        ++lap;
+        if (row[0] >= 17 && !row[1]) {
+            if (word.size() >= max_length)
+                throw std::length_error("too many sections for suffix array");
+            word.push_back(row[0]-15);
+        }
+    } while (row[0] != n);
+    --word.back();
+    word.push_back(0);
+    auto best = measure(word, true);
+    int exponent = 4;
+    std::int64_t start = 1, period = 32;
+    if (best.exponent > exponent) {
+        exponent = best.exponent;
+        for (int i = 0; i < best.start; ++i) start += 465LL+word[i];
+        period = 0;
+        for (int i = 0; i < best.period; ++i) period += 465LL+word[best.start+i];
+    }
+    std::cout << n << " 1 " << lap << ' ' << exponent << ' ' << start << ' '
+              << period*exponent << ' ' << period << '\n';
 }
 
 static int integer(std::string_view x) {
@@ -165,15 +207,21 @@ static int integer(std::string_view x) {
 }
 
 int main(int argc, char** argv) {
+    bool head = argc == 3 && std::string_view(argv[1]) == "--head";
     bool prefix = argc > 1 && std::string_view(argv[1]) == "--prefix";
     int first = prefix ? 2 : 1;
-    int n = argc == first+2 ? integer(argv[first]) : -1;
-    int m = argc == first+2 ? integer(argv[first+1]) : -1;
-    if (n < 1 || m < 0 || m > n) {
-        std::cerr << "usage: rank-mask-exterior [--prefix] n m   (n >= 1, 0 <= m <= n)\n";
+    int n = head ? integer(argv[2]) : argc == first+2 ? integer(argv[first]) : -1;
+    int m = head ? 1 : argc == first+2 ? integer(argv[first+1]) : -1;
+    if (n < (head ? 17 : 1) || m < 0 || m > n || n > max_length) {
+        std::cerr << "usage: rank-mask-exterior [--prefix] n m   (n >= 1, 0 <= m <= n)\n"
+                     "       rank-mask-exterior --head n         (n >= 17)\n";
         return 2;
     }
     try {
+        if (head) {
+            report_head(n);
+            return 0;
+        }
         List word;
         int lap = n <= 255 ? exterior<unsigned char>(n, m, prefix, word)
                            : exterior<int>(n, m, prefix, word);

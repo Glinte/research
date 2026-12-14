@@ -97,9 +97,32 @@ def test_head_template():
             assert heads[i+1:j+1] == fixed + list(range(1, heads[j]+1))
 
 
+def test_head_sections(scanner):
+    for n in [*range(17, 33), 37, 42, 45, 50]:
+        line = subprocess.check_output([scanner, "--head", str(n)], text=True)
+        width, m, ticks, exponent, start, length, p = map(int, line.split())
+        direct, result = scan(scanner, n, 1, prefix=True)
+        assert (width, m, ticks, exponent) == (n, 1, direct, result[0])
+        assert 0 < start < start+length <= ticks and length == p*exponent
+        if n <= 32:
+            word = [row[0] for row in lap(n)[start:start+length]]
+            assert word == word[:p]*exponent
+
+
+def test_last_rise_can_continue(scanner):
+    # At width 31 the maximizing block ends before the next section.
+    # The interval has six copies even though only five gaps equal 467.
+    line = subprocess.check_output([scanner, "--head", "31"], text=True)
+    _, _, _, exponent, start, length, p = map(int, line.split())
+    assert (exponent, start, length, p) == (6, 48263, 2802, 467)
+    rows = lap(31)
+    assert [rows[start+j*p][0] for j in range(7)] == [1]*6 + [18]
+
+
 @pytest.mark.parametrize("args", [
     [], ["3"], ["0", "0"], ["3", "4"], ["3", "-1"], ["3", "1a"],
     ["--prefix", "3"], ["--prefix", "3", "4"], ["--other", "3", "1"],
+    ["--head", "16"], ["--head", "17", "1"],
 ])
 def test_bad_arguments(scanner, args):
     proc = subprocess.run([scanner, *args], capture_output=True, text=True, check=False)
