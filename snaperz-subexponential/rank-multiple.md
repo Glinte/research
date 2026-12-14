@@ -203,25 +203,16 @@ In the last conclusion whole lists are **names**. There
 is no assumption yet that an arbitrary such name can be
 expanded into a small joint grammar of its entries.
 
-Apply the same size result in the reflected direction.
-Indeed the readings exist there by the same hypotheses,
-and the record boundaries are still the I episodes.
-Reverse their order and use a neighboring record for the
-endpoint changes. Thus a second small word gives the
-lists \(z,a,h,I\) on our records. This uses the reversal
-of the empty stretches, with the preceding z becoming
-a following z.
-
 Use the [three-reading lemma](rank-local-pairs.md#a-lemma-on-three-compressed-readings)
 with the following fields.
 
-* The first record word supplies the pair of fields
-  consisting of \((l,D,z,a)\) and the ordered list of
-  nonsingleton m values in the record. These two fields
-  reconstruct the whole first record. Indeed the count r
-  and D supply the missing positions, then \(b=m-a\).
-* The reflected record word supplies the first field
-  and all h values.
+* The joint answer supplies the pair of fields consisting
+  of \((l,D,J_0,\ldots,J_{l-1})\) and the ordered list of
+  nonsingleton m values with their endpoint distances.
+  Together these reconstruct z and \(a_0,\ldots,a_{l-1}\)
+  as just proved, since D and r fix all Q positions.
+* The original reflected record word supplies the first
+  field and the h values through episode \(l-1\).
 * C supplies the second field and \(u_l\).
 
 The visible mark on the final flagged episode is
@@ -232,8 +223,9 @@ When \(l=1\) the preceding episode is flagged and hence
 selected. Otherwise the preceding unflagged episode gives
 \(u_l=[h_{l-1}>1]\). Thus either auxiliary word together
 with the first two fields determines the mark. The lemma
-attaches it to the full first record with a polynomial
-factor bound. All unflagged selected episodes have
+attaches it to the pair of fields with a polynomial
+factor bound. Adjoin the next record for \(a_l\) to
+recover all b values. All unflagged selected episodes have
 \(u=1\), so their marks require just the preceding run
 parity.
 
@@ -265,4 +257,84 @@ It contributed an extra Q slot 1,114 times and was absent
 from C the other 9,213 times.
 
     python3 rank-multiple-check.py
+
+
+## Erasing visible marks on a chosen set of runs
+
+The prediction part works with much more freedom. Choose
+a reversal-invariant set F of **selected** episodes. This
+means membership is unchanged at the corresponding index
+in reflected order. For each site use two separate readings.
+
+* On A flag F and keep the original visible mark only
+  outside F.
+* On C flag the ends of the episodes in F. These endpoints
+  are located by the nonsingleton rule. A separate bit
+  suffices.
+
+Then \(E_v\) is polynomial in n and the largest factor
+ratio of these individual readings. This allows different
+choices at different sites. If F is empty the result is
+immediate. We make **no** claim that an arbitrary F also
+settles the last-discharge test. In general keep both
+checks of the visible counter.
+
+To prove this, use F as delimiters throughout the record
+argument. For an interior ordinary episode t with \(t>1\),
+the previous episode is unflagged. If it is ordinary,
+then \(Q_t=[h_{t-1}>1]\) as before. If it is selected,
+read the surviving visible mark at that previous episode
+in the **reflected** reading. Its preceding episode in
+reflected order is t, an ordinary episode with reflected
+birth pile \(b_t\). Thus the mark equals \([b_t>1]=Q_t\).
+This gives exactly the same guaranteed list D. Only
+episode 1 can still be ambiguous. All three equations
+work unchanged. At the final flagged episode the needed
+bit still comes from a preceding ordinary episode or is
+automatically zero. Expand from the original A pieces
+keeping their surviving marks. For this expansion a
+record's surviving marks are determined by its \(z,a,b\)
+list together with the h flags on the preceding ordinary
+episodes. Equivalently, one can retain these surviving
+marks as a common field of the two A readings. The
+reflected reading knows every such bit from h, since the
+forward selection flags and ordinary predecessors are
+known there as well. Keep this common field in layer one
+and in the first key of the three-reading lemma, using
+the original reflected A for h.
+
+### A choice requiring no marks on C
+
+At an I episode omit the flag precisely when its two
+neighbors are also I episodes and both intervening empty
+lengths are at most three. Keep all other I flags. In
+particular, in a chain of multiple discharges separated
+by short gaps we need only its two ends. This choice is
+reversal invariant. The surviving visible marks outside
+F require no extra input. An omitted I episode has a
+selected predecessor, hence no visible mark. On a sole
+discharge with a selected episode and ordinary predecessor
+the visible mark is always one.
+
+Plain C can make the same choice. It sees every I episode
+and can test for neighboring nonsingleton intervals of
+type I with intervening time at most three. No actual
+singleton can fit in such a stretch. If there were one,
+the last singleton before the selected episode would
+require at least three empty ticks after it by the
+[unit-gap restriction](rank-visible.md#deleting-marks-using-only-a).
+There must also be an empty tick before that singleton.
+Hence the elapsed gap would be at least five.
+
+More directly, the reflected decoder in this example
+still uses \([h_{t-1}>1]\) at interior ordinary t. A
+previous unflagged selected episode cannot be an omitted
+I, so it has a sole discharge.
+
+The checker verifies this choice at all even widths
+through 36. At 36 it retains 24,033 of the 45,463 flags,
+with the same 1,114 extra Q slots. Flag counts alone do
+not bound factor ratios.
+
+    python3 rank-multiple-check.py --ends
 

@@ -91,13 +91,28 @@ def decode(a, b, c, initial, stats):
     return end, list(zip(gaps[1:], offsets, m[:-1], strict=True)), eligible and bool(c[-1][-1])
 
 
-def check_site(columns, j, stats):
+def delimiters(episodes, c, mode):
+    flags = [c.count(0, g, e) >= 2 for g, e in episodes]
+    if mode == "all":
+        return flags
+    close = [
+        flags[i-1] and flags[i] and (g-episodes[i-1][1]) % len(c) <= 3
+        for i, (g, _) in enumerate(episodes)
+    ]
+    return [
+        active and not (close[i] and close[(i+1) % len(flags)])
+        for i, active in enumerate(flags)
+    ]
+
+
+def check_site(columns, j, stats, mode):
     x, u = columns[j:j+2]
     p = len(x)
     episodes = list(runs(bytes(bool(v) for v in x)))
     a = bytes(bool(v and l) for v, l in zip(x, columns[j-1], strict=True))
     c = bytes(bool(v and w) for v, w in zip(x, u, strict=True))
-    flags = [c.count(0, g, e) >= 2 for g, e in episodes]
+    flags = delimiters(episodes, c, mode)
+    assert flags == flags[::-1]
     stats["episodes"] += len(flags)
     hits = list(runs(a))
     assert len(flags) == len(hits)
@@ -114,7 +129,8 @@ def check_site(columns, j, stats):
     parity = 1-j % 2
     q = [(2*g+parity-1, 2*e+parity) for g, e in runs(c[parity::2])]
     outgoing = [(e-g, (e-q[i-1][1]) % p or p, c[g]) for i, (g, e) in enumerate(q)]
-    c_flags = [c.count(0, g, e) > 1 for g, e in q]
+    c_flags = delimiters(q, c, mode)
+    assert c_flags == [flag for flag, (g, e) in zip(flags, episodes, strict=True) if e-g > 1]
     indices = list(partition(list(range(len(flags))), flags))
     initial = next(row[0] for row, flag in zip(reversed(outgoing), reversed(c_flags)) if flag)
     for ids, left, rev, right_block in zip(
@@ -130,12 +146,12 @@ def check_site(columns, j, stats):
     assert marks == expected
 
 
-def check(n):
+def check(n, mode="all"):
     rows = reference["lap"](n)
     columns = list(zip(*rows, strict=True))+[(0,)*len(rows)]
     stats = Counter()
     for j in range(1, n):
-        check_site(columns, j, stats)
+        check_site(columns, j, stats, mode)
     return [n, len(rows), *(stats[k] for k in FIELDS)]
 
 
@@ -145,10 +161,11 @@ FIELDS = ["episodes", "records", "optional", "absent", "consecutive"]
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("widths", nargs="*", type=int)
+    parser.add_argument("--ends", action="store_true", help="omit internal short-gap flags")
     args = parser.parse_args()
     print("n period", *FIELDS)
     for n in args.widths or range(2, 37, 2):
         if n < 2 or n % 2:
             parser.error("expected a positive even width")
-        print(*check(n))
+        print(*check(n, "ends" if args.ends else "all"))
 
