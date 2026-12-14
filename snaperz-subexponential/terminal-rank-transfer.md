@@ -249,3 +249,188 @@ index j and \(D_{-1}=1\), expansion gives
 The factors multiplying the new entries have distinct lowest
 degrees. To compute the whole polynomial matrix one may
 enumerate through width \(h+2\), once per gap list.
+
+## Quantitative growth for variable horizons
+
+Fix \(0\le z\le1\). Write \(a_{k,h}=[t^{k+1}]A_h(t,z)\),
+\(\rho_h=\rho(N_h(z))\) and \(\gamma=\sup_h\rho_h\).
+At z zero, \(\gamma\) is the
+[terminal atom growth rate](terminal-atom-growth.md) \(\beta\).
+At z one it covers arbitrary excess. There are absolute positive
+constants c and C such that
+
+\[
+        \rho_h \ \le\ 4\exp\!\left(
+       -\frac{c}{\sqrt{h+1}}\exp(-C\sqrt{\log(h+2)})\right).
+                                                               \tag{5}
+\]
+
+Thus the loss from four at a fixed horizon is at least
+\(h^{-1/2-o(1)}\). The limit could still be four. For every
+\(0<\theta<1\) one has the interpolation bound
+
+\[
+        a_{k,h}\le
+        4^k(\rho_h/4)^{\theta k}
+           \exp\left(\frac{C(h+1)^\theta}{1-\theta}\right).     \tag{6}
+\]
+
+For example if \(h\to\infty\) with \(h\le k^{d+o(1)}\),
+\(d\ge1\) fixed, then
+
+\[
+       \gamma\ \le\ \liminf a_{k,h}^{1/k}
+       \ \le\ \limsup a_{k,h}^{1/k}
+       \ \le\ 4(\gamma/4)^{1/d}.
+\]
+
+In particular there is equality for \(d=1\). Strict growth
+below four at the limiting fixed horizons would imply strict
+growth below four at **every polynomial horizon**. These bounds
+concern entire families of rows. They give no subexponential
+bound on the number of packed descriptions.
+
+### Proof of the gap
+
+At z one the [slow crossing count](rank-release-speed.md#many-disjoint-starts)
+and [growth record estimate (7)](rank-release-renewal.md#slow-rank-crossings-and-finite-activation)
+give
+
+\[
+  4^{-k} a_{k,h}\ \le\
+   C(h+1)(k+1)^C\exp(-c\sqrt{k}\exp(-C\sqrt{\log(h+2)})).        \tag{7}
+\]
+
+Indeed take a row covered in times zero through h. Begin a
+first-cover witness one tick before it, ending by tick \(h+1\)
+of that witness. Apart from \(4^{k+1}e^{-\Omega(\sqrt k)}\)
+possible endpoints, there is a constant-level group giving
+\(\lfloor\sqrt{k+1}/10\rfloor\) marker moves within the witness.
+Apply the cited crossing estimate with \(T=h+1\). An endpoint
+and its elapsed time recover the row by invertibility, costing
+the factor \(h+1\). This proves (7) and it holds at smaller z
+by monotonicity.
+
+The reciprocal determinant \(D(t)=t/A_h(t,z)\) has degree at
+most \(h+1\). Moreover
+
+\[
+             |[t^k]D|\le a_{k,h},
+\]
+
+since \(-\log D=\sum_{j\ge1}t^j\operatorname{tr}(N_h^j)/j\)
+has nonnegative coefficients. At \(t=1/4\) one has
+\(D(t)\ge1/4\), by the Catalan sum
+\(\sum_{k\ge0}C_{k+1}4^{-k}=4\).
+
+Take
+\(\epsilon=c_1(h+1)^{-1/2}\exp(-C_1\sqrt{\log(h+2)})\)
+with \(C_1\ge C\) from (7) and \(c_1\) sufficiently small.
+For \(0\le s\le\epsilon\) bound the change of D from \(1/4\)
+to \(e^s/4\) by
+
+\[
+       \sum_{k=1}^{h+1}4^{-k} a_{k,h}(e^{\epsilon k}-1).
+\]
+
+Through \(k\le(h+1)^{1/3}\) this is \(o(1)\) by the same
+Catalan sum. Above that cutoff \(\epsilon k\) absorbs at most
+half the negative exponent in (7), leaving a sum tending to
+zero faster than any power of h. Thus D stays positive.
+For finitely many smaller horizons reduce \(c_1\), since each
+D is positive at \(1/4\) and has no earlier positive zero by
+the Catalan comparison. The first positive zero is \(1/\rho_h\).
+This proves (5).
+
+### Proof of interpolation
+
+Instead of the strict records used for the matrix, split the
+inverse gap list after each **weak** right-to-left record of its
+first contact times without the index shift. These are pieces
+whose last gap is uniquely latest within the piece. Their
+heights, the last times, decrease weakly. All such lists work
+by the same independence through a first contact. Write \(R_i(t)\)
+for the series of single pieces of height i with the same weights
+per gap and unit of slack. This gives
+
+\[
+     A_h(t,z)/t=\prod_{i=0}^h(1-R_i(t))^{-1}.
+\]
+
+Put \(r_i=R_i(1/4)\). Then
+\(\sum_{i\le h}r_i\le\log 4\) and \(r_i\le3/4\) by the
+Catalan bound. Also \(R_i(1/\rho_h)\le1\) for \(i\le h\),
+by taking the limit from below. At
+\(t=4^{\theta-1}\rho_h^{-\theta}\), Hölder's inequality gives
+
+\[
+   R_i(t)\le r_i^{1-\theta},\qquad
+   \sum_{i\le h}R_i(t)\le (h+1)^\theta(\log 4)^{1-\theta}.
+\]
+
+Every factor has \(1-R_i(t)\ge(1-\theta)/4\). Take logs
+of the product and bound \(-\log(1-x)\le x/(1-x)\).
+Coefficient estimation at t proves (6).
+
+For the upper exponential rate take any fixed \(\theta<1/d\)
+then let it increase to \(1/d\). For the lower rate any fixed
+h eventually fits. Its matrix is primitive because of the
+down steps, the loop at zero and the jump from zero to h from
+the packed pile followed by one particle at site h+1.
+Hence (3) gives its spectral radius as the growth rate.
+Take the supremum.
+
+### A strict growth test using single jumps
+
+Let \(P_k(v)\) be the total weight of jumps from v to \(v+k-1\).
+Then
+
+\[
+        \gamma<4\quad\Longleftrightarrow\quad
+        \limsup_{k\to\infty}\sup_v P_k(v)^{1/k}<4.
+\]
+
+One direction follows by repeating any jump of length k with
+the necessary descents. For the other, allow any starting
+state u and lists of jumps using the allowance rule, without
+a height cap. Give each list weight \(4^{-k}\) times its label
+weight, with k now its total gap length. Write B(u) for their
+total weight. Then \(1\le B(u)\le4\) by unique decoding of
+gap lists and the Catalan sum. In particular
+
+\[
+  \sum_{v\le u,k\ge1}4^{-k}P_k(v)B(v+k-1)
+       =B(u)-1\le \tfrac34 B(u).
+\]
+
+Multiply each summand by
+\(\exp(\epsilon k+\epsilon(v+k-1-u))\), with
+\(\epsilon=a/L\) and a small positive constant a.
+For \(k<L\) this costs a factor at most \(e^{2a}\).
+Under the hypothesis \(P_k(v)\le\eta^k\) for large k
+with \(\eta<4\), the modified tail is bounded by
+
+\[
+  \frac4{1-e^{-\epsilon}}\sum_{k\ge L}
+           (\eta e^{2\epsilon}/4)^k=o(1)
+\]
+
+uniformly in u. Choose \(3e^{2a}/4<1\) and fix L large.
+The modified one-step sum is at most \(\lambda B(u)\)
+for some \(\lambda<1\). Iteration proves convergence of
+the modified list sum. The state difference telescopes,
+so for each fixed h all the lists in (3) starting at h
+converge with length weight \(e^\epsilon/4\), at the price
+of a factor \(e^{\epsilon h}\). Thus
+\(\gamma\le 4e^{-\epsilon}\).
+
+## Checks
+
+    python3 -m unittest test_terminal_rank_transfer test_terminal_opposite
+
+The tests compare first contacts with direct gap scans in both
+directions through width nine, (1) with uncapped shortening on
+passages of one through four turns through width ten, and the
+labelled walks and weighted counts with direct enumeration
+through width eight. For example \(\rho(N_8(1))>2.88\) by the
+negative sign of \(\det(288I-100N_8(1))\).
