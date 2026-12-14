@@ -12,12 +12,15 @@ compress over time. A [second counter](rank-mask-clock.md) predicts
 each edge separately and pays for the combinations that are hard
 to verify. At even widths, [marking certain collisions](rank-positive.md)
 on each edge also suffices. One marking can be replaced by a
-[check on one-tick piles](rank-singletons.md). The [visible episode
-counter](rank-visible.md) compares runs in the two directions of time.
-Its remaining checks tell us [when parts of two stretches can be
-exchanged](rank-visible-splice.md). [Flagging runs that discharge
-more than once](rank-multiple.md) reduces the extra cost bound
-to a single check on gaps. The [rank merge theorem](rank-merge.md)
+[check on one-tick piles](rank-singletons.md).
+
+The [all-width visible counter](rank-flux-visible.md) compares
+occupied runs in the two directions of time. Its cost is polynomial
+in the width and [two measured quantities](local-history-measure.md#marked-masks-and-retained-gaps-at-every-width).
+One counts patterns on individual marked edges. The other counts
+patterns in gaps between runs that both discharge multiple times.
+[Open strips](rank-gap-strip.md) show how these costs can differ.
+The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
 
 [Problem and small examples](review/problem.md) · [Research guide](docs/README.md) · [Notes by topic](docs/topics/README.md)

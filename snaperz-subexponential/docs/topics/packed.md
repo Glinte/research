@@ -308,6 +308,10 @@
 
 - Code · [`rank-clock-opposite.py`](../../rank-clock-opposite.py)
 
+## [Seven cuts with no change of adjusted mass](../../rank-clock-quiet.md)
+
+- Code · [`rank-clock-quiet.py`](../../rank-clock-quiet.py)
+
 ## [Disagreements moving outward on both collision clocks](../../rank-clock-waves.md)
 
 - Code · [`rank-clock-waves.py`](../../rank-clock-waves.py)
@@ -356,6 +360,10 @@
 
 - Code · [`rank_factor_transfer.cpp`](../../rank_factor_transfer.cpp)
 - Tests · [`rank_factor_transfer_tests.py`](../../rank_factor_transfer_tests.py)
+
+## [Visible episodes at every width](../../rank-flux-visible.md)
+
+- Code · [`rank-flux-check.py`](../../rank-flux-check.py)
 
 ## [Bounding histories from a cut in either direction](../../rank-follower.md)
 
@@ -531,6 +539,10 @@
 - Code · [`rank_gap_simple.py`](../../rank_gap_simple.py)
 - Tests · [`rank_gap_simple_tests.py`](../../rank_gap_simple_tests.py)
 
+## [Arbitrary binary gap checks on eleven columns](../../rank-gap-strip.md)
+
+- Code · [`rank-gap-strip.py`](../../rank-gap-strip.py)
+
 ## [Large endpoint counts require every small isolated phase](../../rank-gap-tail.md)
 
 - Code · [`rank_gap_tail.py`](../../rank_gap_tail.py)
@@ -589,6 +601,8 @@
 ## [Marking only runs with multiple discharges](../../rank-multiple.md)
 
 - Code · [`rank-multiple-check.py`](../../rank-multiple-check.py)
+
+## [Only gaps with a multiple discharge on each side](../../rank-multiple-gaps.md)
 
 ## [Many offsets force frequent visible drops](../../rank-offset-drops.md)
 

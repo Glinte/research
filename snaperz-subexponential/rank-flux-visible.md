@@ -321,4 +321,10 @@ short offers and compressed repetitions.
 
     python3 rank-flux-check.py
     uv run --frozen pytest -q test_rank_visible.py
-    python3 -c 'from rank_visible import FluxVisible; print(FluxVisible().packed(15))'
+    python3 -c 'from rank_visible import FluxVisible; c = FluxVisible(); print(c.packed(21), c.work)'
+
+At width 21 this found period 1,874 and midpoint bit one.
+It copied 1,137 ticks and calculated 737 directly. The
+[measurements](local-history-measure.md#marked-masks-and-retained-gaps-at-every-width)
+give E and the full D at eight widths, separately from
+these run statistics.

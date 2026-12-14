@@ -56,6 +56,41 @@ The [comparisons](local-history.md) operate on compressed
 strings, so a long match can be checked in one operation on
 those strings. At this small width direct simulation is faster.
 
+### What the current counter has to prove
+
+The [all-width counter](rank-flux-visible.md) splits a site's
+history further. It keeps a tick record and three shorter
+lists giving arriving piles, transfers and the ends of
+occupied runs. A long stretch may recur on each list at a
+different earlier position. The counter learns these repeats
+as it goes. It checks a proposed copy before advancing the
+clock by its length. At width 21 this version computed 737
+ticks directly and copied 1,137, with a longest copy of
+73 ticks. It recovered the same period of 1,874 and the
+physical count of 3,728 pulses.
+
+Why should this help? One collision record gives the lengths
+of the final parts of occupied runs. A symmetry of the packed
+lap gives the arriving piles from those same lengths in
+reverse order. The proof uses this symmetry to bound how many
+new patterns the counter has to learn. The checks themselves
+use the local update rules, so a wrong prediction cannot
+change the answer.
+
+One sufficient route to subexponential time is to bound
+[two quantities](local-history-measure.md#marked-masks-and-retained-gaps-at-every-width).
+On each edge count distinct stretches of k collision bits
+with a few events marked, then divide by k. Do the same on
+a shorter list of gaps. Its two bits record whether a particle
+waited silently and whether an earlier transfer would have
+made that impossible. Maximize each score over edges and k.
+The total work is polynomial in n and these two maxima,
+including finding and verifying the copies. Showing both
+maxima grow as \(\exp(o(n))\) would finish this route even
+if the period itself grows exponentially.
+
+### Other ways to bound the cost
+
 The [two-bit bound](#two-collision-bits-per-site-suffice-at-every-width)
 below uses a variant that predicts occupancy and checks transfers
 with the help of reflection. The key question is how often the
@@ -314,6 +349,20 @@ last-discharge test. [Removing interior flags](local-history-measure.md#multiple
 preserves the prediction bound but raised the largest
 ratio slightly on all six samples.
 
+The [all-width version](rank-flux-visible.md) also handles
+a lone particle waiting with neither neighbor present.
+Mark the start of each such wait and classify the first
+left collision of other runs that begin without a left
+neighbor. The verifier can now [restrict the gap check](rank-multiple-gaps.md)
+to consecutive visible runs that **both** discharge more
+than once. At width 26 this leaves 3,628 of 11,850 adjacent
+pairs. The [individual marked ratio](local-history-measure.md#marked-masks-and-retained-gaps-at-every-width)
+exceeded the remaining gap ratio in all eight samples.
+There is a reason to use the packed boundaries in trying
+to prove a bound. On [eleven open sites](rank-gap-strip.md)
+the gap scanners can require exponential scale even with
+bounded individual ratios.
+
 With the original marking, the last-discharge check
 can now charge [only difficult factors of one pair](rank-product-sum.md#application-to-visible-episodes).
 On each visible run read the multiple-discharge bit with
@@ -361,6 +410,15 @@ legal exchanges. The strip itself must reproduce an actual
 packed history. Near the head, even a scan that moves
 inward between edges must distinguish the same large
 collection of collision windows.
+
+There is a [restriction on exponentially long intervals](rank-clock-quiet.md)
+even without any assumption about compression. Mark a site
+whenever the pile at birth differs from the eventual number
+of collisions with its left neighbor in that run. If only
+\(o(n)\) sites are marked anywhere on an interval before
+the first return, its length is subexponential. In fact,
+seven consecutive unmarked sites force a short period on
+the local mass history away from the interval ends.
 
 Even one simple incoming mass history imposes a
 [two-sided restriction](rank-clock-waves.md). If a nearby
