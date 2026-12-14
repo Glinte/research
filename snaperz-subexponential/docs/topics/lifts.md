@@ -76,6 +76,11 @@
 
 ## [All three-particle cycles are arithmetic rotations](../notes/pulses/pulse-lift-three.md)
 
+## [Paying for a first hit by distinct rows at ties](../notes/pulses/pulse-lift-ties.md)
+
+- Code · [`pulse_lift_ties.py`](../../pulse_lift_ties.py)
+- Tests · [`pulse_lift_ties_tests.py`](../../pulse_lift_ties_tests.py)
+
 ## [A shared digit list for crossing any active cut](../../orbit-method-active.md)
 
 - Code · [`orbit_method_active.py`](../../orbit_method_active.py)

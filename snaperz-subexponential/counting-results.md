@@ -199,6 +199,19 @@ a group the bit can be predicted from one side with at most as
 many errors as occurrences of the rarest outcome. At width 50,
 grouping peaks by the preceding 50 positions leaves 169 exceptions
 across 192,086 groups. The work bound charges for the groups as well.
+The [periodic context variant](rank-peak-context.md) can remember
+the last few departures from a repeating pattern across a long run.
+
+The [position counter](rank-separation.md) eliminates the peak bit
+histories. It costs **poly(n,W,L)**, with W the largest substring
+ratio of adjacent position paths, or just individual even ranks
+at even widths. The [alignment test](rank-alignment.md) uses L
+to separate two incompatible events in repeated neighborhoods of
+the shared particle. In the [census](rank-alignment-census.md)
+L was one or two at all 51 measured widths. No general bound is
+proved for either parameter. At even widths the [binary walk
+description](paired-history.md) gives another way to bound W
+through prediction from a single mark.
 
 The [sampled version](carry-return-stars.md) records extra information
 about particles on the right, separating visits to the same position.
@@ -416,7 +429,10 @@ ordinary deletion time from individual site queries. The
 accounts for the entire additional time in the actual period
 using first hits on fewer ranks. At width 50 the first jump
 accounts for 2,372 of 439,822 sweeps and the next 42 account for
-the rest. The number of jumps and cost of these hits remain open.
+the rest. A [shared table at ties](docs/notes/pulses/pulse-lift-ties.md)
+charges both jumps and hits to distinct normalized positions
+at a sequence of ties. Bounding their number is equivalent up
+to polynomial factors to the rank merge problem.
 
 For a first visit in either direction from an arbitrary state use
 the [event counter](event-clock.md). It returns an ordinary row

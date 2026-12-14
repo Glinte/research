@@ -111,6 +111,11 @@
 - Code · [`paired_layers.py`](../../paired_layers.py)
 - Tests · [`test_paired_layers.py`](../../test_paired_layers.py)
 
+## [Binary walks and changing the direction of prediction](../../paired-history.md)
+
+- Code · [`paired_history.cpp`](../../paired_history.cpp)
+- Tests · [`test_paired_history.py`](../../test_paired_history.py)
+
 ## [The fastest boundary supply on the paired tape](../../paired-clamp.md)
 
 - Code · [`paired_clamp.py`](../../paired_clamp.py)
@@ -204,6 +209,26 @@
 
 - Code · [`rank_peak_bits.py`](../../rank_peak_bits.py), [`rank_peak_census.py`](../../rank_peak_census.py)
 - Tests · [`test_rank_peak_bits.py`](../../test_rank_peak_bits.py)
+
+## [Looking past periodic stretches in the short peak test](../../rank-peak-context.md)
+
+- Code · [`rank_peak_context.py`](../../rank_peak_context.py)
+- Tests · [`test_rank_peak_context.py`](../../test_rank_peak_context.py)
+
+## [An exact counter using only adjacent position histories](../../rank-separation.md)
+
+- Code · [`rank_separation.py`](../../rank_separation.py)
+- Tests · [`test_rank_separation.py`](../../test_rank_separation.py)
+
+## [Checking two compressed masks against a common word](../../rank-alignment.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_alignment.py`](../../rank_alignment.py)
+- Tests · [`test_rank_alignment.py`](../../test_rank_alignment.py)
+
+## [Measuring the least separation scale on a literal lap](../../rank-alignment-census.md)
+
+- Code · [`rank_alignment_census.cpp`](../../rank_alignment_census.cpp)
+- Tests · [`test_rank_alignment_census.py`](../../test_rank_alignment_census.py)
 
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 

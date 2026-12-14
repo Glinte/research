@@ -7,13 +7,13 @@ Run commands from the [project directory](../../README.md).
 
 | Topic | Notes | Start here |
 | --- | ---: | --- |
-| [Packed periods and recursive rank cuts](packed.md) | 97 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
+| [Packed periods and recursive rank cuts](packed.md) | 102 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
 | [Walls, transfers and first arrivals](wall.md) | 46 | [Growing packed periods by reversing stacks of terminal runs](../../wall-stacks.md) |
 | [Terminal queries, colex corrections and deletion codes](terminal.md) | 52 | [A uniform bound for the weighted recursion and its last several digits](../../terminal-recursion-bound.md) |
 | [Erasures, completions and growing clock bounds](erasures.md) | 35 | [A global invariant from an eroding Catalan prefix](../../eroding-prefix-invariant.md) |
 | [Peak gaps and stopped sweeps](peaks.md) | 49 | [Internal gaps shared by all larger canonical orbits](../../peak-gap.md) |
 | [Moving cuts and independent ranges](cuts.md) | 40 | [A change of time at every cut, with either slope](../../cut-time.md) |
-| [Pulse lifts and orbit reductions](lifts.md) | 38 | [One corner equation for the ordinary, pulse and paired clocks](../notes/pulses/pulse-lift.md) |
+| [Pulse lifts and orbit reductions](lifts.md) | 39 | [One corner equation for the ordinary, pulse and paired clocks](../notes/pulses/pulse-lift.md) |
 | [Root restrictions, projections and reflections](roots.md) | 29 | [The canonical orbit escapes the full-domain tower obstruction](../../canonical-tower-restriction.md) |
 | [Return operators, clocks and learning experiments](returns.md) | 30 | [Arithmetic induction: a reusable family, with an unresolved cost](../../arithmetic-induction-closure.md) |
 | [Fixed widths and arithmetic counters](counters.md) | 33 | [Complete ordinary dynamics through width four at binary mass](../../four-cell-dynamics.md) |
