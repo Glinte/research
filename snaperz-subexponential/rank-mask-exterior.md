@@ -157,3 +157,62 @@ with absolute constant in the O term. Taking \(\delta\)
 sufficiently small in terms of \(\epsilon\) proves (2).
 For the version with one sublinear m use monotonicity,
 since observing more sites can only decrease the exponent.
+
+## Measurements on the ordinary clock
+
+The [scanner](rank_mask_exterior.cpp) takes the width and
+number of sites at **each** end. It reports width, sites
+per end, lap length, maximum integer exponent, zero-based
+witness start, length and period. The last three fields
+are in ordinary inverse ticks. The optional `--prefix`
+reads the first m sites alone. In particular its result
+at \(m=1\) is the [head exponent](rank-mask-head.md).
+
+~~~sh
+g++ -std=c++17 -O3 rank_mask_exterior.cpp -o /tmp/exterior
+/tmp/exterior 72 16
+/tmp/exterior --prefix 72 1
+~~~
+
+| Width | P | Head only | \(R_1\) | \(R_4\) | \(R_9\) |
+|---:|---:|---:|---:|---:|---:|
+| 21 | 1,874 | 4 | 2 | 1 | 1 |
+| 27 | 5,634 | 4 | 4 | 1 | 1 |
+| 31 | 115,318 | 6 | 4 | 3 | 1 |
+| 37 | 386,156 | 5 | 5 | 3 | 2 |
+| 42 | 185,444 | 10 | 8 | 7 | 6 |
+| 45 | 729,889 | 9 | 9 | 8 | 2 |
+| 50 | 439,822 | 11 | 11 | 10 | 5 |
+| 52 | 1,527,300 | 10 | 10 | 9 | 5 |
+| 56 | 926,640 | 13 | 13 | 5 | 4 |
+| 69 | 1,125,011 | 11 | 10 | 9 | 9 |
+| 72 | 3,778,640 | 11 | 11 | 5 | 5 |
+
+At width 72 even \(R_{16}=5\), witnessed at 1,301,384
+by a period of 938 ticks on a stretch of length 5,596.
+At width 50 the seven sites at each end have \(R_7=10\)
+at 153,229 with length 5,136 and period 468. These are
+selected finite laps.
+
+The scanner interns exact tuples, then examines maximal
+periodic intervals in \(O(P\log(2P))\) work and linear
+space on the resulting word. For a maximal interval of
+least period p and length at least \(2p\), choose the
+alphabet order in which the suffix just beyond the interval
+is below the suffix p letters earlier. If this is the end
+of the word, use the usual order with the empty suffix
+smallest. Within the first p positions take the least
+rotation of the primitive p-block. The suffix p letters
+later is smaller, and every intervening suffix is larger,
+as the comparison with any proper suffix of the least
+rotation is decided before that suffix ends. Thus nearest
+smaller suffixes in the two orders supply the candidate
+pair. In the reversed order a suffix ending early would
+change the treatment of the sentinel, but the comparisons
+just used are all decided by differing letters in that
+case. Reversing the suffix ranks therefore suffices.
+Extend the match both ways by interval minima on adjacent
+common-prefix lengths. The [checks](test_rank_mask_exterior.py)
+compare against every lag for all m through width 20.
+The implementation indexes the full lap with signed
+32-bit integers.

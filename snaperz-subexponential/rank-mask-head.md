@@ -147,3 +147,66 @@ The head is supplied by the template. Thus
 by projection. Apply the same shared observation bound.
 This test retains the entire string between visits. It does
 not assume that one bit per visit determines that string.
+
+## A smaller exact scan
+
+Use the [exterior scanner](rank_mask_exterior.cpp) with
+`--head` to measure H while indexing only one letter
+per section. The output gives width, 1, lap length,
+exponent, start, length and period. The last three fields
+are in ticks. The reported length is exactly the exponent
+times the period.
+
+~~~sh
+g++ -std=c++17 -O3 rank_mask_exterior.cpp -o /tmp/exterior
+/tmp/exterior --head 63
+/tmp/exterior --prefix 42 1
+/tmp/exterior --head 42
+~~~
+
+During one lap append \(x_0-16\) whenever the head is at
+least 17 and site 1 is empty, starting just after the root
+and including the return. This tests the marker, since
+the next head will be one exactly when site 1 is vacant.
+Decrease the final letter by one for the omitted return.
+Start with the four fixed copies of period 32. For any
+improvement, a relaxed repetition of period p has at
+least four full exact copies followed by all but possibly
+the last letter of another copy. Use the
+[maximal interval scan](rank-mask-exterior.md#measurements-on-the-ordinary-clock)
+on the section letters. Extend each maximal run one more
+position on the right if the next letter is larger than
+its periodic prediction. This suffices even if p was not
+minimal. The least period of the exact part divides p by
+comparison of the rotations of a whole primitive block.
+The next prediction therefore agrees for both periods.
+A maximal extension keeping the least period either
+includes that final letter or has this same comparison
+at its right end. Expanding the first complete section
+block supplies the period in ticks.
+
+The simulation still takes \(O(nP)\) work. The subsequent
+search takes \(O(N\log(2N)+n)\) work and the whole procedure
+uses \(O(N+n)\) space, where \(N\le P/467\). The limit on
+signed 32-bit indices now applies to N, and tick counts use
+64 bits. This is a measurement tool.
+
+The [tests](test_rank_mask_exterior.py) enumerate all lags
+on the fixed template, verify its expansion through width
+31 and compare both scans through width 32 and at 37, 42,
+45 and 50. At width 31 the maximizing interval starts at
+48,263 with period 467. There are five complete sections
+of this length, followed by a sixth rise which continues
+to 18 after reaching 17. The last-letter allowance makes
+the exact head exponent six.
+
+| Width | P | H | Start | Period |
+|---:|---:|---:|---:|---:|
+| 31 | 115,318 | 6 | 48,263 | 467 |
+| 42 | 185,444 | 10 | 1 | 468 |
+| 49 | 94,695,837 | 12 | 13,024,070 | 467 |
+| 56 | 926,640 | 13 | 142,401 | 468 |
+| 63 | 209,109,131 | 12 | 37,094,570 | 467 |
+| 72 | 3,778,640 | 11 | 153,223 | 468 |
+
+These finite maxima leave the asymptotic question open.
