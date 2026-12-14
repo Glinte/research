@@ -115,6 +115,7 @@ class PackedTensorTests(unittest.TestCase):
                 k = catalan_number(n).bit_length()
                 tree = balanced(tuple(range(0, k, 2))+tuple(range(1, k, 2)))
                 self.assertEqual(packed(n, tree), a)
+                self.assertEqual(packed(n, tree, binary=True), a)
         for n, tree in ((0, None), (6, balanced(5))):
             with self.assertRaises(ValueError):
                 packed(n, tree)
@@ -132,3 +133,28 @@ class PackedTensorTests(unittest.TestCase):
                 for i, a in enumerate(x):
                     out = _inverse_site(s, *(rows[v] for v in y[i:i+3]))
                     self.assertEqual(out, rows[a])
+
+    def test_shifted_digits(self):
+        from snaperz import states, sweep
+        from time_tensor import _bit_step
+
+        s = Digits(0)
+        for n in range(2, 8):
+            high = 1 << (n-1).bit_length()
+            offsets = (high-n,)+(high-1,)*(n-1)
+
+            def code(i, a):
+                return tuple(s.one if (a+offsets[i]) >> j & 1 else s.zero
+                             for j in range(high.bit_length()))
+
+            for x in states(n):
+                old = [code(i, a) for i, a in enumerate(sweep(x))]
+                for i, a in enumerate(x):
+                    target = code(i, a)
+                    for j in range(len(target)):
+                        # Even a corrupted bit must be predicted correctly
+                        # when the lower output bits are still true.
+                        bad = list(target)
+                        bad[j] = s.xor(s.one, bad[j])
+                        out = tuple(_bit_step(s, old, bad, i, offsets))
+                        self.assertEqual(out[:j+1], target[:j+1])

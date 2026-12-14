@@ -352,7 +352,34 @@ def _inverse_site(space, left, current, right):
     return tuple(out)
 
 
-def packed(n, tree=None, *, ledger=None):
+def _bit_step(space, old, target, i, offsets):
+    """Low-to-high check. A carry depends only on adjacent input/output bits."""
+    add, mul, one, zero = space.xor, space.mul, space.one, space.zero
+    active = one if i == 0 else old[i][-1]
+    left = zero if i == 0 else one if i == 1 else old[i-1][-1]
+    right = old[i+1][-1] if i+1 < len(old) else zero
+
+    def plus(source, constant):
+        carry = add(one, left)
+        for j, y in enumerate(target):
+            x = source[j] if source else zero
+            c = constant >> j & 1
+            yield add(x, carry, one if c else zero)
+            # Recover the outgoing carry using this candidate output.
+            if c:
+                carry = add(one, y, mul(x, y))
+            else:
+                carry = mul(x, add(one, y))
+
+    transfer = plus(old[i-1], offsets[i]-offsets[i-1]-1)
+    retain = plus(old[i], 0)
+    reset = plus(None, offsets[i])
+    for a, b, c in zip(transfer, retain, reset):
+        positive = add(c, mul(right, add(b, c)))
+        yield add(a, mul(active, add(a, positive))) if i else positive
+
+
+def packed(n, tree=None, *, binary=False, ledger=None):
     """Find the primitive period and both readouts without supplied histories."""
     from snaperz import catalan_number
 
@@ -364,44 +391,66 @@ def packed(n, tree=None, *, ledger=None):
         raise ValueError('include time through the Catalan bound')
     if n == 1:
         return {'period': 1, 'epsilon': 0, 'pulses': 1}
-    sites = [[Learner(space) for _ in range(n+1)] for _ in range(n)]
+    high = 1 << (n-1).bit_length()
+    offsets = (high-n,)+(high-1,)*(n-1)
+    width = high.bit_length() if binary else n+1
+    sites = [[Learner(space) for _ in range(width)] for _ in range(n)]
     for i, site in enumerate(sites):
-        site[0 if i else n].correct(0)
+        initial = n if i == 0 else 0
+        code = initial+offsets[i] if binary else 1 << initial
+        for k in _bits(code):
+            site[k].correct(0)
     exterior = (space.one,)+(space.zero,)*n
     rounds = 0
 
     @cache
     def failure(w):
-        return first(w)
+        return first(space.xor(w, space.initial) if w.value(0) else w)
 
     while True:
         rounds += 1
         words = [tuple(x.word for x in site) for site in sites]
         # Ignore the forced time-zero marker. Later ones stop the test.
-        end = failure(space.xor(words[0][n], space.initial))
+        end = failure(words[0][-1])
+        if binary:
+            old = [tuple(space.delay(w) for w in row) for row in words]
         stop, failed = space.size, []
         for i, current in enumerate(words):
-            left = words[i-1] if i else exterior
-            right = words[i+1] if i+1 < n else exterior
-            for k, expected in enumerate(_inverse_site(space, left, current, right)):
-                error = space.xor(space.delay(expected), current[k])
-                if k == (0 if i else n):
-                    error = space.xor(error, space.initial)
-                t = failure(error)
+            if binary:
+                expected = _bit_step(space, old, current, i, offsets)
+            else:
+                left = words[i-1] if i else exterior
+                right = words[i+1] if i+1 < n else exterior
+                expected = map(space.delay, _inverse_site(space, left, current, right))
+            for k, output in enumerate(expected):
+                t = failure(space.xor(output, current[k]))
                 if t is None or t > stop:
                     continue
                 if t < stop:
                     stop, failed = t, []
-                failed.append(sites[i][k])
+                failed.append((i, k))
         if end is not None and end < stop:
-            epsilon = space.mul(words[-1][1], space.prefix(end)).parity()
+            epsilon = space.mul(words[-1][-1 if binary else 1], space.prefix(end)).parity()
             if ledger is not None:
                 ledger.update(rounds=rounds, nodes=len(space._words),
                               mistakes=sum(x.mistakes for row in sites for x in row),
                               rank=max(x.rank for row in sites for x in row))
             return {'period': end, 'epsilon': epsilon, 'pulses': (1+epsilon)*end-n+1}
-        # Even if the marker itself is wrong, all discrepancies here are
-        # exact corrections because every previous time has been checked.
         assert 0 < stop <= bound
-        for learner in failed:
-            learner.correct(stop)
+        if binary:
+            # A failed carry check may be caused by a wrong lower output.
+            # Use the verified predecessor to fix all bad bits at once.
+            values = [sum(w.value(stop-1) << j for j, w in enumerate(row))-offsets[i]
+                      for i, row in enumerate(words)]
+            values = [0]+values+[0]
+            corrections = []
+            for i in {i for i, k in failed}:
+                a, b, c = values[i:i+3]
+                new = (int(not a) + (b if c else 0)) if b else max(a-1, 0)
+                for k, w in enumerate(words[i]):
+                    if w.value(stop) != ((offsets[i]+new) >> k & 1):
+                        corrections.append((i, k))
+            failed = corrections
+        assert failed
+        for i, k in failed:
+            sites[i][k].correct(stop)

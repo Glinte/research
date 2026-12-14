@@ -235,3 +235,48 @@ controls construction cost, and these small cases show no saving
 in elapsed steps. The [all-time lower bound](binary-time-obstruction.md)
 uses indices extending to order p² and does not apply to these
 single-lap words.
+
+## Logarithmically many streams per site
+
+The option `packed(n, binary=True)` uses only the binary digits of
+shifted occupancies. Put B equal to the smallest power of two at
+least n, and use
+
+    U_i = x_i + h_i,    h_0 = B-n,    h_i = B-1 for i>0.
+
+Use the digits from the units through B. At the head the high bit
+is exactly the return marker. At every other site it is the support
+bit, including the terminal readout. Head support is constant one
+on genuine rows. As before, only times 0 through p matter.
+
+The same poly(n,r) bound holds using just these individual digit
+ranks. Each digit is a sum of at most n+1 one-hot streams, so the
+earlier bound implies this one. Expanding one-hot tests as products
+of all the digits could instead cost an exponent growing with n.
+The following check avoids those products.
+
+Let L and R be the old left and right support bits, with zero at
+missing sites. Write the new code Y at i as X+C+(1-L). Select
+one of three inputs and constants using the old supports.
+
+| Condition | X | C |
+|---|---|---|
+| Empty site | U_(i-1) | h_i-h_(i-1)-1 |
+| Occupied site with R=1 | U_i | 0 |
+| Occupied site with R=0 | 0 | h_i |
+
+The first case never applies at the head. All answers fit in the
+chosen number of digits, so check the addition modulo 2B. At bit
+j require Y_j to be the XOR of X_j, the j-th digit of C and the
+incoming carry. The initial carry is 1-L. For the next carry use
+
+    X_j AND (NOT Y_j)     if the constant bit is zero,
+    X_j OR  (NOT Y_j)     if the constant bit is one.
+
+These are the two binary addition tables with the incoming carry
+eliminated. Thus every check is of constant degree in time streams,
+even at the top bit. On a given tick, induction from low to high
+forces the unique correct digits. A wrong low digit can also make
+a correct higher digit fail a check. At the first failing time
+evaluate the verified previous row and perform the scalar local
+update to identify exactly which digits to correct.
