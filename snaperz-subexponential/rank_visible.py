@@ -104,6 +104,10 @@ class _Head(NamedTuple):
     sent: int
 
 
+class _GapFlags(NamedTuple):
+    flags: int
+
+
 class _Centered(NamedTuple):
     weight: int
 
@@ -142,6 +146,21 @@ def _last_discharge(b, gamma, q):
 
 def _multiple(last):
     return int(last >= 0)
+
+
+def _interior_gap(before, after):
+    (hidden, multiple), (_, sends) = before
+    (_, following), (long, _) = after
+    if multiple and following:
+        return hidden
+    # A sole discharge sends precisely for reflected length > 1.
+    # The next sole discharge starts with U present iff length > 1.
+    _check(not (hidden and (long if multiple else sends)))
+    return None
+
+
+def _interior_send(last, following):
+    return int(last > 0) if last >= 0 and following >= 0 else None
 
 
 def _masked_hit(pair):
@@ -201,6 +220,17 @@ class Verify(Check):
         self.reduce_absence = lambda a: a % modulus
         self.center_runs = _centered_scan(words, modulus, reflected=False)
         self.center_amounts = _centered_scan(words, modulus, reflected=True)
+
+        @_scan(words, _GapFlags)
+        def gap_flags(letter, state):
+            s, nxt, a, big = letter
+            long, large = state
+            large = int(big or s and (large or not a))
+            drop = s and not nxt
+            flags = (long, large) if drop and (long or large) else None
+            return (s*nxt, large), _GapFlags(flags)
+
+        self.gap_flags = gap_flags
 
         @_scan(words, _Incoming)
         def incoming(letter, state):
@@ -293,6 +323,7 @@ class Verify(Check):
     def refine(self):
         self.scale = max(1, 2*self.scale)
         self.gaps = Disjoint(self.w, self.scale)
+        self.multiple_gaps = Disjoint(self.w, self.scale)
         self.last = Relation(self.w, self.scale, _last_discharge)
         self.centered = Relation(self.w, self.scale, self.centered_test)
         self.product = ProductSum(self.w, self.scale)
@@ -315,6 +346,31 @@ class Verify(Check):
         if first is None:
             return 0, tail
         return self.w.join(self.w.letter(first), rest), tail
+
+    def gap_check(self, gaps, tape, right, q):
+        w = self.w
+        ok = self.gaps.certify(gaps, w.join(w.letter(0), right.sends))
+        if ok is not None:
+            return ok
+        # Ignore the leading gap at the root and compare the last gap
+        # directly. Its next visible episode may still be unfinished.
+        n = w.size[right.sends]
+        _check(w.size[gaps] == n+1 and w.size[q.last] == n)
+        if n and w.at(gaps, n) and w.at(right.sends, n-1):
+            return False
+        if n < 2:
+            return True
+        hidden = w.slice(gaps, 1, n+1)
+        pair = _pair(w, hidden, self.image(q.last, _multiple), self.scale)
+        if pair is None:
+            return None
+        flags = self.gap_flags(tape, (0, 0))[1].flags
+        data = _pair(w, pair, flags, self.scale)
+        if data is None:
+            return None
+        h = self.image(data, _interior_gap, pairs=True)
+        t = self.image(q.last, _interior_send, pairs=True)
+        return self.multiple_gaps.certify(h, t)
 
     def last_check(self, left, right, q, d):
         ok = self.last.certify(left.hits, right.last, q.last)
@@ -393,7 +449,6 @@ class Verify(Check):
                 gaps = left.gaps
                 if not end.continuing:
                     gaps = w.join(gaps, w.letter(end.hidden))
-                _check(self.gaps.certify(gaps, w.join(w.letter(0), right.sends)))
 
                 h = take(j, 1, w.size[left.big])
                 self.same(sent, h)
@@ -411,6 +466,7 @@ class Verify(Check):
                 self.same(d.amounts, w.slice(h, 0, w.size[left.tags]))
                 reflected, _ = self.totals(q.weights)
                 self.same(d.reflected, reflected)
+                _check(self.gap_check(gaps, tapes[j], right, q))
                 _check(self.last_check(left, right, q, d))
 
                 if not end.s:

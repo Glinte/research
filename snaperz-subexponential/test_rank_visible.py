@@ -69,6 +69,63 @@ def variations(k, value):
 
 
 class VisibleTests(unittest.TestCase):
+    def test_multiple_gap_fallback(self):
+        for n in (8, 14):
+            tails, tapes, _, _ = lap(n)
+            w, verify, data = setup(n, tapes)
+            verify.scale = 512
+            verify.gaps.certify = lambda *args: None
+            for t, state in enumerate(tails[:-1]):
+                self.assertEqual(verify.prefix(data, t).tails, state, (n, t))
+
+            expected = []
+            for j in range(1, n):
+                visible = [i for i, (_, _, v) in enumerate(tapes[j, 3]) if v]
+                drops = [(1-fresh, int(q > 0)) for q, fresh, end in tapes[j, 2] if end]
+                if len(drops) < 2:
+                    continue
+                keep = [i for i, (a, b) in enumerate(pairwise(drops)) if a[0] and b[0]]
+                expected.append(([int(visible[i+1] > visible[i]+1) for i in keep],
+                                 [drops[i][1] for i in keep]))
+            with patch.object(verify.multiple_gaps, "certify",
+                              wraps=verify.multiple_gaps.certify) as scan:
+                self.assertEqual(verify.prefix(data, len(tails)-1).tails, tails[-1])
+            self.assertEqual(len(scan.call_args_list), len(expected))
+            for call, (hidden, sends) in zip(scan.call_args_list, expected):
+                h, t = call.args
+                self.assertTrue(w.equal(h, w.build(hidden)))
+                self.assertTrue(w.equal(t, w.build(sends)))
+            self.assertTrue(any(any(h) for h, _ in expected))
+            self.assertTrue(any(any(t) for _, t in expected))
+
+    def test_multiple_gap_conflicts(self):
+        tails, tapes, counts, _ = lap(14)
+        w, verify, data = setup(14, tapes)
+        verify.scale = 512
+        verify.gaps.certify = lambda *args: None
+        check = verify.gap_check
+
+        def inject(gaps, tape, right, q):
+            size = w.size[right.sends]
+            for i in range(size):
+                if not w.at(right.sends, i):
+                    continue
+                where = (w.at(q.last, i) >= 0, w.at(q.last, i+1) >= 0) if i+1 < size else None
+                if where == target:
+                    prefix = w.join(w.slice(gaps, 0, i+1), w.letter(1))
+                    gaps = w.join(prefix, w.slice(gaps, i+2, size+1))
+                    break
+            return check(gaps, tape, right, q)
+
+        verify.gap_check = inject
+        for target in ((False, False), (False, True), (True, False), (True, True)):
+            self.assertIsNone(verify.prefix(data, len(tails)-1), target)
+        target = None
+        first = next(t for t, c in enumerate(counts) if any(
+            k == 2 and length and tape[length-1][0] and tape[length-1][2]
+            for (j, k), tape in tapes.items() if (length := c[j, k])))
+        self.assertIsNone(verify.prefix(data, first))
+
     def test_prefixes(self):
         for n in range(2, 15, 2):
             tails, tapes, counts, parity = lap(n)
