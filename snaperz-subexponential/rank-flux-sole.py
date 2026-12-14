@@ -28,6 +28,38 @@ def reduced(mask):
     return result
 
 
+def propagate(data, starts, stats):
+    # Keep a remaining positive bit only if the previous drop does not
+    # settle it. Use the actual grammar letters only in that case.
+    phase = 0
+    ordinary = False
+    for i, x in enumerate(data):
+        if phase is not None:
+            assert phase == starts[i]
+        if x.multiple:
+            if x.gap == 2:
+                assert starts[i] == 0
+            elif phase is None:
+                stats["trials"] += 1
+                stats["marked"] += starts[i]
+            phase = 0 if x.gap == 2 else 1 if x.b == 1 else None
+        elif x.wait:
+            phase = 0
+        elif x.gap <= 5 and x.gap % 2 == 0:
+            phase = 1
+        elif x.b == 1 and x.gap > 5:
+            if phase is None:
+                stats["kept"] += x.selected
+                phase = starts[i]
+            assert phase == x.selected
+            phase = 1 if phase else None
+        elif i and x.gap == 1 and (ordinary or data[i-1].b > 1):
+            phase = int(data[i-1].b > 1)
+        else:
+            phase = None
+        ordinary = x.b == 1 and not x.selected and not x.wait
+
+
 def incoming(mask):
     left = [Reading(r.gap, r.b, r.b > 1 or r.selected, r.multiple, r.wait)
             for r in flux["read"](mask)]
@@ -191,6 +223,7 @@ def check(n):
         stats["unit"] += short.count(2)
         stats["long_gap"] += sum(
             r.selected and not r.multiple and r.b == 1 and r.gap > 5 for r in labels)
+        propagate(labels, starts, stats)
         for x in labels:
             if x.gap <= 5:
                 assert (x.selected or x.wait > 0) == (x.gap % 2 == 0)
@@ -212,7 +245,8 @@ def check(n):
     return [n, *(stats[f] for f in FIELDS)]
 
 
-FIELDS = ["twos", "unit", "long_gap", "records", "positive", "missing"]
+FIELDS = ["twos", "unit", "long_gap", "kept", "trials", "marked",
+          "records", "positive", "missing"]
 
 
 if __name__ == "__main__":

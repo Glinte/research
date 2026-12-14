@@ -35,6 +35,42 @@ these short gaps. First restore those specified by the
 criterion using R and the known 3s and 4s. Do this before
 deleting any waits.
 
+### Carrying a known transfer forward
+
+We can also omit some long-gap unit labels and some u
+bits on the 3s. Use the actual episode list before deleting
+waits. If the preceding T is known, it equals the current
+u. Use zero at the root. This gives the extra bit on 3
+or decides between 1 and 2 at an otherwise unresolved
+unit run. Indeed with \(b=1\) a 1 has u zero and a 2
+has u one.
+
+Propagate T by the following rules. Leave it unknown at
+all other positions.
+
+* A known 2 sends positively since \(a+h>1\). This
+  includes the inferred 2s on short gaps even for
+  \(b>1\). A 4 sends nothing.
+* A 3 with \(R=2\) has \(z=a=1\). The first tick must
+  discharge, so u is zero and the pile resets to one.
+  The remaining b ticks start with left support present,
+  so T is zero. A 3 with \(b=1\) instead has T one.
+  Its last discharge follows a collision and sends the
+  length of that final collision run by the
+  [last discharge equation](rank-visible.md#amounts).
+* At \(R=1\) after the first episode, T is one if the
+  preceding run had more than one hit. It is zero if
+  that run had one hit with label 1. In fact the current
+  episode has \(a=0\) and sends \(h-1\). By the
+  [unit-gap rule](gap-transfer.md#restrictions-from-the-preceding-cell)
+  h is at least the preceding b and equals it if the
+  preceding episode also had \(a=0\).
+
+These are finite scans with a pending state for an
+unknown transfer. In particular no reading of an erased
+long-gap label at \(b>1\) is used. Erasing and restoring
+the specified bits both have polynomial grammar cost.
+
 ## The bare summaries
 
 Use these two separately compressed words at a site.
@@ -285,8 +321,10 @@ The [independent checker](rank-flux-sole.py) tests both
 methods, with waits shortened or removed, on the packed
 laps through width 36. At 35 there were 91,848 sole
 labels, 41,577 with \(b=1\) and only 2,333 of those
-outside the short-gap rule. Among 199,723 records in
-the shortened version, position 1 in a record of length
+outside the short-gap rule. Transfer propagation leaves
+594 such labels. It requests u at 100,849 of 199,723
+episodes with multiple visible discharges, with 20,209
+ones. In the shortened version, position 1 in a record of length
 greater than one had positive d in 6,084 cases and was
 missing from Q in 56,362 cases. These frequencies do
 not bound the factor ratios.
