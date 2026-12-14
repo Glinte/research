@@ -29,6 +29,11 @@ powers of two. [Section 10](#10-a-dyadic-test-for-the-packed-period)
 relates a version at pure powers of two to the ordinary packed
 period.
 
+The [single-vertex conversion](#11-one-vertical-list-is-one-box-history)
+connects the two graphs directly. The
+[first-return test](#12-loss-at-the-first-binary-return) partitions
+all complementary words by their unique first lift duration.
+
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
 
@@ -1309,3 +1314,95 @@ edge reversal. The [functions](mass_kernel_exchange.py)
 [tests](mass_kernel_exchange_test.py) check every vertex,
 edge and intermediate test on the independently constructed
 graphs through g=9.
+
+## 12. Loss at the first binary return
+
+Let Q_g(m) count the sources in B_g(m) which first return to
+**any** binary row at tick 2g. Use the same
+[counter](mass_kernel_exchange.py), for example
+
+    halving_count(5, 2, first=True)
+
+The time bounds in Section 8 are unchanged, including with
+`primitive=True`. The words counted by Q_g(m) admit a simpler
+description. For every m≥1,
+
+    sum_(g≥1) Q_g(m) = 2^m.                                  (14)
+
+Each possible m-bit word w contributes once, at the smallest g
+for which y consisting of w and its complement passes Section 1.
+In particular there is no circumference increase in this first
+successful test.
+
+### The counter
+
+Use the unmerged vertices a of Section 11. At tick 2k, for
+1≤k<g, the trajectory is binary exactly when a_(2k−1)≤1
+at **every** vertex on the closed walk. Indeed (12) then
+gives k departures at each box, or equivalently one unit left
+in each box by conservation and (10). The first binary return
+has even time on the nonconstant sources being counted.
+
+Apply inclusion-exclusion over these g−1 earlier tests in
+the trace of Section 8. To impose visits for a given subset,
+restrict to product vertices where both tracks meet the
+corresponding inequalities. This restriction is closed under
+exchange. The factor at most 2^(g−1) preserves the stated
+cost. Repetition preserves all earlier visits, so the odd-divisor
+inversion remains valid.
+
+### The partition
+
+Start at C(y) and lift until the first saturation. Before it
+every lift is unique on the given circumference, by the
+[lift rule](height-rows.md#2-forward-lifting). This process
+terminates. Otherwise two columns would agree by finiteness
+at fixed period, since a minimum of zero and unit downward
+steps bound all heights. Apply H repeatedly to move the earlier
+one down to the binary column immediately below C(y). The
+later one would give another binary column, forcing saturation
+just below it. This is impossible by construction.
+
+The first saturation is at distance 2g−2 from C(y) by the
+parity rule. It gives one source counted by B_g(m). An earlier
+binary visit in its flow would give another saturation between
+the endpoints, so it contributes to Q_g(m). Conversely every
+source in Q_g(m) gives one such first strip by Section 8.
+This proves (14). Its primitive version keeps precisely the
+words where y itself is primitive. Their count is
+
+    sum_(d dividing m, d odd) μ(d) 2^(m/d),
+
+by (6) and Möbius inversion.
+
+### Equivalent rate tests through a cutoff
+
+The rate of Q_g on factorial half-widths is computed like a_g,
+retaining only components in which **each** earlier test at
+2k fails at some vertex on at least one track. In the lower
+bound of Section 9 the fixed-length completion can be required
+to visit all those witnesses. Indeed from each possible endpoint
+choose a tour covering them and returning to that endpoint,
+then pad the connecting path to one common large length as
+before. Thus the same rate exists also for the primitive count.
+The analogous restriction to components with power-of-two
+period gives the rate on dyadic half-widths.
+
+On either sequence of half-widths the running maxima through
+any cutoff of the rates for Q_g, B_g and W_g are equal. Indeed
+at any m and g,
+
+    Q_g(m) ≤ B_g(m) ≤ 2^(2g) W_g(m),
+    W_g(m) ≤ sum_(1≤h≤g) Q_h(m).
+
+The first line uses at most two choices at each lift. The second
+uses the partition. For W_g at dyadic half-widths the existence
+of a rate follows exactly as for B_g in Section 10, using the
+subset graph.
+
+In particular (7) holds for the primitive Q_g count at some
+fixed g≥32. The quantitative packed-period implication in
+Section 10 also holds with the dyadic rate of Q_g. Equivalently,
+for subexponential growth of all cyclic singleton words it
+suffices that the minimum first lift duration in (14) tend
+to infinity as the power of two dividing m tends to infinity.

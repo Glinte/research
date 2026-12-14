@@ -28,10 +28,13 @@ def height_profiles(g):
     return Graph(even, bits.edges)
 
 
+def _bits(x):
+    return Graph(tuple(a[-1]//2 for a in x.label), x.edges)
+
+
 def exact_strip(g):
     """Keep the original paired bit at each vertex of the full height strip."""
-    x = height_profiles(g)
-    return Graph(tuple(a[-1]//2 for a in x.label), x.edges)
+    return _bits(height_profiles(g))
 
 
 def _update(a, b, c):
@@ -71,13 +74,18 @@ def heights(w):
     return tuple(a)
 
 
-def opposed(x, margin=7):
-    """Opposed readings and the vertex involution on a right-resolving graph."""
+def _opposed(x, margin):
     if any(len({x.label[j] for j in row}) != len(row) for row in x.edges):
         raise ValueError("outgoing labels must be distinct")
     a = Readings(x, margin+1)
     graph, pairs = a.indexed_product(a, opposite=True)
-    return graph, tuple(pairs[j, i] for i, j in pairs)
+    return graph, tuple(pairs[j, i] for i, j in pairs), tuple(pairs)
+
+
+def opposed(x, margin=7):
+    """Opposed readings and the vertex involution on a right-resolving graph."""
+    graph, swap, _ = _opposed(x, margin)
+    return graph, swap
 
 
 def preserving(x, swap, *, dyadic=False):
@@ -141,9 +149,10 @@ def _multiply(a, b, mod):
     return rows
 
 
-def _count(x, swap, m, mod):
+def _count(x, swap, m, mod, allowed=None):
     """Trace of A^m times the coordinate exchange on the full product strip."""
-    a = [{j: 1 for j in row} for row in x.edges]
+    a = [{j: 1 for j in row} if allowed is None or i in allowed else {}
+         for i, row in enumerate(x.edges)]
     b = [{j: 1} for j in range(len(a))]
     while m:
         if m & 1:
@@ -172,19 +181,39 @@ def _odd_divisors(m):
     return out
 
 
-def halving_count(g, m, *, primitive=False, modulus=None):
+def _first_terms(profiles, pairs):
+    """Inclusion-exclusion over all earlier binary visits, collecting equal masks."""
+    if not pairs:
+        return {}
+    terms = {frozenset(range(len(pairs))): 1}
+    for r in range(1, len(profiles[0]), 2):
+        hits = frozenset(i for i, (a, b) in enumerate(pairs)
+                         if profiles[a][r] <= 1 and profiles[b][r] <= 1)
+        for vertices, c in tuple(terms.items()):
+            selected = vertices & hits
+            if selected:
+                terms[selected] = terms.get(selected, 0) - c
+        terms = {v: c for v, c in terms.items() if c}
+    return terms
+
+
+def halving_count(g, m, *, primitive=False, first=False, modulus=None):
     """Count binary starts on 2m boxes ending in two odd-weight halves at tick 2g.
 
     With primitive=True, count just the starts of full spatial period 2m.
     For these, the target condition is the first spatial period loss at 2g.
+    With first=True, require the loss to be the first binary visit after time zero.
     """
     if type(m) is not int or m < 1:
         raise ValueError("use a positive half-width")
     if modulus is not None and (type(modulus) is not int or modulus < 1):
         raise ValueError("use a positive modulus")
-    x, swap = opposed(exact_strip(g))
+    strip = height_profiles(g)
+    x, swap, pairs = _opposed(_bits(strip), 7)
+    terms = _first_terms(strip.label, pairs) if first else {None: 1}
     divisors = _odd_divisors(m) if primitive else [(1, 1)]
-    total = sum(sign*_count(x, swap, m//d, modulus) for d, sign in divisors)
+    total = sum(sign*c*_count(x, swap, m//d, modulus, vertices)
+                for d, sign in divisors for vertices, c in terms.items())
     return total if modulus is None else total % modulus
 
 

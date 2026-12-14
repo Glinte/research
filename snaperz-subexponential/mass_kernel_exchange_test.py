@@ -5,6 +5,7 @@ from unittest import TestCase
 from height_rows import branch, lifts, saturated
 from height_window import Graph, graphs
 from mass_kernel_exchange import (
+    _count, _first_terms,
     departures, exact_strip, exchanged_words, halving_count, height_profiles,
     heights, opposed, path_bound, preserving,
 )
@@ -56,10 +57,11 @@ class ExchangeTest(TestCase):
 
     def test_ring_first_period_loss(self):
         for m in range(1, 6):
-            doubled, primitive = Counter(), Counter()
+            doubled, primitive, first = Counter(), Counter(), Counter()
             for e in product((0, 1), repeat=2*m):
                 z = tuple((1-u, u) for u in e)
                 still_full = _period(z) == 2*m
+                first_visit = True
                 for t in range(1, 15):
                     z = flow(z)
                     if still_full and _period(z) < 2*m:
@@ -70,9 +72,14 @@ class ExchangeTest(TestCase):
                     if (not t % 2 and z[:m] == z[m:] and
                             all(a+b == 1 for a, b in z) and sum(b for _, b in z[:m]) % 2):
                         doubled[t//2] += 1
+                        if first_visit:
+                            first[t//2] += 1
+                    if all(a+b == 1 for a, b in z):
+                        first_visit = False
             for g in range(1, 8):
                 self.assertEqual(halving_count(g, m), doubled[g], (g, m))
                 self.assertEqual(halving_count(g, m, primitive=True), primitive[g], (g, m))
+                self.assertEqual(halving_count(g, m, first=True), first[g], (g, m))
 
     def test_modular_and_primitive(self):
         m = 2**91+1
@@ -113,3 +120,15 @@ class ExchangeTest(TestCase):
             f = tuple(int(a == 0) for a in x[i][::2])
             self.assertEqual(z, tuple((1-u, u) for u in f+f))
             self.assertEqual(sum(f) % 2, 1)
+            # Restrict the transfer to this one actual walk, including the
+            # 608-tick gap with an intervening period-preserving binary visit.
+            profiles = [tuple(x[r][2*a % len(x[r])] for r in range(j, i+1, -1))
+                        for a in range(d)]
+            swap = tuple((a+d//2) % d for a in range(d))
+            terms = _first_terms(profiles, tuple(enumerate(swap)))
+            cycle = Graph(tuple(v[-1]//2 for v in profiles),
+                          tuple(((a+1) % d,) for a in range(d)))
+            count = sum(c*_count(cycle, swap, d//2, None, vertices)
+                        for vertices, c in terms.items())
+            expected = 0 if any(saturated(x[r]) for r in range(i+1, j)) else d
+            self.assertEqual(count, expected)
