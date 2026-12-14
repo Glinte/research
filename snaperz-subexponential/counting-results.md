@@ -446,6 +446,28 @@ At n=69 only 85 of the 204806 recorded rows have full width. The
 include J=5749345 at n=47, whose period is 21589350. No subexponential
 growth estimate for J follows from these data.
 
+The [forest of first occurrences](rank-gap-forest.md) gives
+a test on one packed lap for J itself. Mark the cut that makes
+the last required contact. Use the longest witness for that cut,
+record the whole component there, and keep just the first use of
+each normalized mark. The first subsequent exterior contact is
+itself a first use. These links form a tree after attaching one
+root. Select common levels of branching with equal particle
+ranges, contact cuts, sites and dyadic time scales at each level.
+The largest number of terminals is subexponential exactly when
+J is. At n=69 it is 84 among 969867 different marks.
+
+There is a [smaller sufficient test](rank-gap-forest.md#a-test-with-one-group-and-one-binary-tree).
+Bound the number of first marks with equal geometry and time
+scale inside one interval with free exteriors. Also bound the
+durations of a fixed depth of binary branching within a narrow
+range of widths. Taking only prefixes gives a test for M.
+The [spatial test](rank-gap-density.md#two-consequences-for-local-tests)
+instead checks independent choices of whether particle gaps
+reach a fixed threshold. Exponential growth would force linearly
+many such choices with every combination occurring on the lap.
+Both routes still require growth bounds.
+
 The [sliding window theorem](rank-window.md) gives an equivalent
 factor ratio for J. Join neighboring particles whenever they have
 had contact in the last k outputs. Count the different normalized
@@ -519,6 +541,13 @@ can use first-component widths on windows in place of contact
 times. Both need row access, and the work to answer those queries
 must also be counted.
 
+The [renewal test](rank-gap-renew.md) uses the single bit that
+the first pile has size one. If its factor ratio is subexponential
+but M grows exponentially, exponentially many different active
+prefixes must share one exponentially long bit history. The
+first differing particle can be studied by locating the times
+when its follower separates from it.
+
 Three exact counters start with just n. Each would run in
 subexponential time if M and one further cost are subexponential.
 The [prefix counter](rank-gap-queries.md) needs the factor ratio
@@ -540,7 +569,11 @@ some larger enclosing vertex must have at least the square of
 the duration of z in distinct states on its right. Let B be
 the longest x passing both tests, using one if none passes.
 Then \(\log J\le4\log B+O(\sqrt{n\log(nM)})\). Neither
-growth bound is proved.
+growth bound is proved. At width 92 the
+[exterior construction](rank-gap-exterior.md) verifies that
+99540 erodible starting rows pass the test with bottom span
+seven. Their common 44-particle prefix never occurs on the
+packed lap. This leaves B on packed inputs open.
 
 Across different erodible starts, a [chain of twelve-particle
 groups](rank-gap-branch.md) allows independent choices of phase

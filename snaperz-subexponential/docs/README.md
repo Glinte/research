@@ -38,6 +38,11 @@ first position to zero and count each list once across all ranges.
 Call this count `J(n)`. The counter takes at most
 `poly(n) (1 + J(n))` bit operations, including construction. A growth
 bound on the full range alone leaves the smaller ranges open.
+The [forest of first occurrences](../rank-gap-forest.md) gives
+an equivalent growth question. How many different histories can
+one tree exhibit when all branches must split at common particle
+cuts, sites and time scales? The [spatial test](../rank-gap-density.md)
+asks which particle gaps can vary independently on one lap.
 The [current estimate](../mass-kernel-rank.md#a-uniform-upper-bound-for-first-cover-endpoints)
 saves a factor of exp(Omega(log² n)) over the exponential sector bound.
 

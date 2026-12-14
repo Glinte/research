@@ -310,6 +310,11 @@
 - Code · [`rank_gap_capacity.py`](../../rank_gap_capacity.py)
 - Tests · [`rank_gap_capacity_tests.py`](../../rank_gap_capacity_tests.py)
 
+## [Independent local choices at first coverage](../../rank-gap-density.md)
+
+- Code · [`rank_gap_density.py`](../../rank_gap_density.py)
+- Tests · [`rank_gap_density_tests.py`](../../rank_gap_density_tests.py)
+
 ## [How long a branch can keep most of its duration](../../rank-gap-depth.md)
 
 - Code · [`rank_gap_depth.py`](../../rank_gap_depth.py)
@@ -330,6 +335,10 @@
 - Code · [`rank_gap_exposure.py`](../../rank_gap_exposure.py)
 - Tests · [`rank_gap_exposure_tests.py`](../../rank_gap_exposure_tests.py)
 
+## [A repeated pair with a varying exterior outside the packed orbit](../../rank-gap-exterior.md)
+
+- Code · [`rank_gap_exterior.cpp`](../../rank_gap_exterior.cpp), [`rank_gap_exterior.py`](../../rank_gap_exterior.py)
+
 ## [Discovering the root graph by indexed jumps](../../rank-gap-extract.md)
 
 - Code · [`rank_gap_extract.py`](../../rank_gap_extract.py)
@@ -339,6 +348,11 @@
 
 - Code · [`rank_gap_finite.py`](../../rank_gap_finite.py)
 - Tests · [`rank_gap_finite_tests.py`](../../rank_gap_finite_tests.py)
+
+## [A forest of first occurrences for the whole merge count](../../rank-gap-forest.md)
+
+- Code · [`rank_gap_forest.py`](../../rank_gap_forest.py), [`rank_gap_profiles.py`](../../rank_gap_profiles.py)
+- Tests · [`rank_gap_forest_tests.py`](../../rank_gap_forest_tests.py), [`rank_gap_profiles_tests.py`](../../rank_gap_profiles_tests.py)
 
 ## [Widest letters on the reduced kernel permutation](../../rank-gap-kernel.md)
 
@@ -369,6 +383,11 @@
 
 - Code · [`rank_gap_queries.py`](../../rank_gap_queries.py)
 - Tests · [`rank_gap_queries_tests.py`](../../rank_gap_queries_tests.py)
+
+## [Renewing one rank at a time under a common head history](../../rank-gap-renew.md)
+
+- Code · [`rank_gap_renew.py`](../../rank_gap_renew.py)
+- Tests · [`rank_gap_renew_tests.py`](../../rank_gap_renew_tests.py)
 
 ## [The packed period is a path count on the root alphabet](../../rank-gap-root.md)
 
