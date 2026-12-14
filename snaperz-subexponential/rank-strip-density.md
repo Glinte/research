@@ -321,3 +321,30 @@ for some allowed d. The [pair counter](rank-local-pairs.md)
 would then have subexponential work from n alone. The tests
 are necessary properties of a failure of that bound.
 The growth estimates remain open.
+
+## Finite checks
+
+The [audit](rank_strip_density.py) uses a literal lap and
+computes the success probability of every attained record in
+(2) as an exact fraction. The [checks](test_rank_strip_density.py)
+verify the probability bound, (1) and coverage of the marked
+set for all bin widths through n equal to 15. They use all
+nonempty subsets through n equal to four, then three selections
+per width.
+
+For example, at width 29 and d equal to 15 take Z beginning at
+output 2804 of span 5678. One group with \(a=16,\ b=29,\ q=16\)
+has twelve copies of length 17 beginning at
+
+    2858 3325 3800 4270 4742 5209 5677 6144 6616 7086 7561 8028
+
+Each copy starts 14 ticks into the same 435-output prefix
+excursion. At **every** aligned tick of those excursions, the
+twelve right strips differ. With all outputs marked, these
+copies cover 204 of the 5678 marks of Z. If marks occur just
+on outputs congruent to one modulo three, they still form one
+group and cover 69 of 1892 marks. Each copy then carries five
+or six marks. This checks the finite grouping and excursions,
+without asserting the asymptotic estimates at these parameters.
+
+    uv run --locked pytest -q test_rank_strip_density.py
