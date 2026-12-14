@@ -1,0 +1,158 @@
+"""Concatenation grammars with interleaved terminals. See carry-return-nested.md."""
+
+from math import gcd
+
+from carry_return_linear import first_nonzero
+from carry_return_strides import Stripe, count
+from local_history_words import Progression, Words, combine
+
+
+class NestedWords(Words):
+    """Use integer letters and interleavings. A zero root is the empty word."""
+
+    def __init__(self):
+        super().__init__()
+        self.parts = {}
+        self.images = {}
+        self.sums = {}
+
+    def interleave(self, lanes):
+        lanes = tuple(lanes)
+        n, m = sum(self.size[x] for x in lanes), len(lanes)
+        if m < 1 or any(self.size[x] != count(n, i, m) for i, x in enumerate(lanes)):
+            raise ValueError('incompatible interleaved lane lengths')
+        if m == 1:
+            return lanes[0]
+        if n <= m:
+            x = 0
+            for y in lanes:
+                x = self.join(x, y)
+            return x
+        # An atomic terminal for the outer concatenation tree. Its AVL
+        # height is one, irrespective of the guaranteed positive bit length.
+        word = self.letter(Stripe(lanes, n))
+        self.size[word] = n
+        return word
+
+    def terminal(self, x):
+        return self.size[x] > 1 and not self.children[x]
+
+    def at(self, x, i):
+        if not 0 <= i < self.size[x]:
+            raise IndexError(i)
+        while self.size[x] > 1:
+            if self.children[x]:
+                left, right = self.children[x]
+                if i < self.size[left]:
+                    x = left
+                else:
+                    i -= self.size[left]
+                    x = right
+            else:
+                piece = self.value[x]
+                i, a = divmod(i, piece.stride)
+                x = piece.lanes[a]
+        return self.value[x]
+
+    def slice(self, x, start, stop):
+        if not self.terminal(x):
+            return super().slice(x, start, stop)
+        assert 0 <= start <= stop <= self.size[x]
+        if not start and stop == self.size[x]:
+            return x
+        piece = self.value[x]
+        m = piece.stride
+        lanes = [0]*m
+        for i in range(min(m, stop-start)):
+            q, a = divmod(start+i, m)
+            lanes[i] = self.slice(piece.lanes[a], q, q+count(stop-start, i, m))
+        return self.interleave(lanes)
+
+    def image(self, x, f):
+        """Apply a length-preserving letter map."""
+        if not x or f is None:
+            return x
+        key = x, f
+        if key not in self.images:
+            if self.children[x]:
+                a, b = self.children[x]
+                y = self.join(self.image(a, f), self.image(b, f))
+            elif self.terminal(x):
+                y = self.interleave(self.image(lane, f) for lane in self.value[x].lanes)
+            else:
+                y = self.letter(f(self.value[x]))
+            self.images[key] = y
+        return self.images[key]
+
+    def sample(self, x, start, step):
+        """Represent x[start::step] with 0<=start<step."""
+        if start >= self.size[x]:
+            return 0
+        if step == 1 or self.size[x] == 1:
+            return x
+        key = x, start, step
+        if key not in self.parts:
+            if self.children[x]:
+                a, b = self.children[x]
+                right = (start-self.size[a]) % step
+                y = self.join(self.sample(a, start, step), self.sample(b, right, step))
+            else:
+                piece = self.value[x]
+                cycle = piece.stride//gcd(step, piece.stride)
+                skip = step*cycle//piece.stride
+                length = count(piece.length, start, step)
+                lanes = [0]*cycle
+                for i in range(min(length, cycle)):
+                    q, a = divmod(start+i*step, piece.stride)
+                    lanes[i] = self.extract(piece.lanes[a], q, skip, count(length, i, cycle))
+                y = self.interleave(lanes)
+            self.parts[key] = y
+        return self.parts[key]
+
+    def extract(self, x, start, step, size):
+        q, a = divmod(start, step)
+        y = self.sample(x, a, step)
+        return self.slice(y, q, q+size)
+
+    def near(self, pattern, text, lo, hi):
+        if self.terminal(pattern):
+            return self.terminal_near(pattern, text, lo, hi)
+        return super().near(pattern, text, lo, hi)
+
+    def terminal_near(self, pattern, text, lo, hi):
+        """One operand is an interleaving. Split possible starts by its stride."""
+        length = self.size[pattern]
+        if not length or hi-lo > length:
+            raise ValueError('use a nonempty pattern and a short search window')
+        terminal = pattern if self.terminal(pattern) else text
+        m = self.value[terminal].stride
+        lo, hi = max(0, lo), min(hi, self.size[text]-length)
+        groups = []
+        for a in range(lo, min(hi+1, lo+m)):
+            limit = (hi-a)//m
+            part = Progression(0, limit)
+            for i in range(min(length, m)):
+                needle = self.sample(pattern, i, m)
+                haystack = self.extract(text, a+i, m, self.size[needle]+limit)
+                part = part.intersect(self.near(needle, haystack, 0, limit))
+                if part is None:
+                    break
+            if part:
+                groups.append(Progression(a+m*part.first, a+m*part.last, m*part.step))
+        return combine(groups)
+
+    def terminal_sum(self, streams, start, length, terminal, modulus):
+        """Check a dyadic interval inside an interleaved terminal of one stream."""
+        m = self.value[terminal].stride
+        good = length
+        for i in range(min(length, m)):
+            size = count(length, i, m)
+            parts = tuple(self.extract(x, start+i, m, size) for x in streams)
+            key = parts, modulus
+            if key not in self.sums:
+                self.sums[key] = first_nonzero(self, parts, modulus=modulus)
+            bad = self.sums[key]
+            good = min(good, i+m*bad)
+            if i+1 >= good:
+                break
+        return good

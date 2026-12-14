@@ -88,6 +88,9 @@ def _template(words, word, u, k, width):
     """Center the window at [u,u+k), with k positions on both sides."""
     start = u - k
     while True:
+        if not words.children[word]:
+            # A compressed terminal with its own internal access method.
+            return None, word
         left, right = words.children[word]
         size = words.size[left]
         if start + 3*k <= size:
@@ -135,6 +138,12 @@ def first_nonzero(words, streams, *, binary=False, modulus=None):
             width = (k - 1) // (r*margin) + 1
             templates, offsets = zip(*(_template(words, word, u, k, width)
                                        for word in streams))
+            if None in templates:
+                terminal = offsets[templates.index(None)]
+                bad = words.terminal_sum(streams, u, k, terminal, modulus)
+                if bad < k:
+                    return u+bad
+                continue
             key = k, (u // k) % 2, templates
             if modulus and not binary:
                 parts = bases.setdefault(key, [(modulus, (None,)*r)])

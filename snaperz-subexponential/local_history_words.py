@@ -171,6 +171,12 @@ class Words:
                 groups.append(Progression(start, start))
                 continue
             if not self.children[word]:
+                # NestedWords can give one terminal a compressed internal
+                # representation. Ordinary one-letter leaves are done.
+                if self.size[word] > 1:
+                    hits = self.terminal_near(pattern, word, lo-start, hi-start)
+                    if hits is not None:
+                        groups.append(hits.shift(start))
                 continue
             a, b = self.children[word]
             mid = start + self.size[a]
