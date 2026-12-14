@@ -291,3 +291,62 @@ the grammar version gives at least 65 rules, far weaker than the
 bounds at q=16 from [first-use positions](carry-return-nested.md#requiring-a-common-outer-stride).
 The advantage here is a direct test of the substring criterion at
 larger stride caps.
+
+## A separation from piecewise stride bounds
+
+The criterion allows polynomial-size descriptions even for some
+words requiring exponential cost parameters under the earlier
+[piecewise stride](carry-return-strides.md) condition. Here is a
+family of binary words of length exp(Θ(n)). It is a separation of
+word descriptions and makes no claim that these words occur on
+packed laps.
+
+Put M=2ⁿ and N=4M²(M+1). For each prime l≤n form a block B_l
+of l interleaved lanes, each of length N. Lane zero has a one at
+multiples of M, lane one at multiples of M+1, and all other entries
+are zero. Concatenate the blocks in increasing prime order and
+repeat that concatenation M times.
+
+A depth-one grammar has size polynomial in n and path products at
+most n. Build each periodic lane by doubling ordinary concatenations
+and repeat the entire word by another n doublings. Thus Z_n is
+polynomial as well.
+
+Suppose a partition has fewer than M pieces. One complete repetition
+has no interior cut and lies inside one piece, of stride s. If s is
+divisible by every prime ≤n then already s≥2^{n−o(n)}. Indeed
+the lcm of 1 through n is at least 2ⁿ/(n+1). Each binomial coefficient
+in row n divides that lcm, since in the factorial valuations at each
+prime power the floor difference is at most one. Dividing the lcm
+by the product of primes removes at most a factor n^√n, since only
+primes at most √n can have further powers.
+
+Otherwise take a prime l≤n not dividing s, and assume s≤M. Inside
+B_l sample from position l a with stride s, for a to be chosen.
+This is a factor of one lane of the piece. In groups of l samples
+the positions in lanes zero and one are respectively
+
+    a + t s,       a + c + t s,      t=0,1,... ,
+
+where j is the unique index 0<j<l with js congruent to one modulo
+l, and c=(js−1)/l. Choose 0≤a<s satisfying
+
+    a = 0 modulo gcd(s,M),      a = −c modulo gcd(s,M+1).
+
+The moduli are coprime and their product divides s. Both sampled
+pulse trains now have a one in every cycle, with coprime periods
+
+    u = M/gcd(s,M),      v = (M+1)/gcd(s,M+1).
+
+There is room for 2uv full groups because (2uv+1)s≤N. At the starts
+of the first uv groups take words of length l max(u,v). Each word
+determines both pulse phases, hence the group index modulo uv.
+The uv words are distinct. Consequently this lane has substring
+ratio at least
+
+    min(u,v)/l ≥ M/(s n).
+
+For all large n, at least one of the number of pieces, maximum
+stride and maximum ordinary lane ratio therefore exceeds 2^{n/3}.
+Reusing the differently interleaved blocks is essential for the
+small grammar above.
