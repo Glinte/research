@@ -87,3 +87,63 @@ def count(n, d=2, step=arc):
             epsilon = visits % 2
             return dict(period=period, epsilon=epsilon,
                         pulses=(1+epsilon)*period-n+1)
+
+
+class Edge(NamedTuple):
+    end: tuple
+    ticks: int
+
+
+class EvenLap(NamedTuple):
+    period: int
+    visits: int
+    labels: int
+
+
+def even_edges(v, step=arc):
+    """Lower and upper edges at a balanced staggered, erodible label."""
+    lower = step(v, 0)
+    w, t = v, 0
+    while True:
+        a = step(w, 2)
+        t += a.ticks
+        w = a.end
+        if not slack(w):
+            return Edge(lower.end, lower.ticks), Edge(w, t)
+
+
+class EvenComponent(NamedTuple):
+    lower: dict
+    upper: dict
+
+    def laps(self):
+        """All physical laps in this component. The first is packed."""
+        seen = set()
+        for origin in self.lower:
+            if origin in seen:
+                continue
+            v = origin
+            total = visits = labels = 0
+            while v not in seen:
+                seen.add(v)
+                w, a = self.upper[v]
+                v, b = self.lower[w]
+                total += a+b
+                visits += b//2
+                labels += 1
+            assert v == origin
+            yield EvenLap(total, visits, labels)
+
+
+def even_component(n, step=arc):
+    """Close the balanced labels under both section edges at even width."""
+    if type(n) is not int or n < 4 or n % 2:
+        raise ValueError("use an even width at least four")
+    todo = [start(n).label]
+    c = EvenComponent({}, {})
+    while todo:
+        v = todo.pop()
+        if v not in c.lower:
+            c.lower[v], c.upper[v] = even_edges(v, step)
+            todo.extend((c.lower[v].end, c.upper[v].end))
+    return c

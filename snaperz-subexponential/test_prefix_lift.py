@@ -1,9 +1,12 @@
 """Verify physical lifts by individual ordinary sweeps."""
 
+from collections import Counter
 import unittest
 
+from local_score_obstruction import sector
+from peak_gap_code import encode
 from peak_gap_terminal import slack
-from prefix_lift import Lift, advance, count, start
+from prefix_lift import EvenComponent, Lift, advance, count, even_component, even_edges, start
 from prefix_thresholds import Arc, arc, component
 from snaperz import reference_count, states, sweep
 from test_prefix_vertical import components
@@ -94,3 +97,43 @@ class PrefixLiftTest(unittest.TestCase):
             c = component(m, 2)
             top = components(c.labels, [(v, arc(v, 2).end) for v in c.labels])
             self.assertEqual(len(laps) % 2, (len(top)+c.rows[0]+c.positive[1]) % 2)
+
+    def test_every_even_erodible_lap(self):
+        for n in range(4, 13, 2):
+            c = EvenComponent({}, {})
+            for v in states(n-4):
+                if not v or (sector(v) == 1 and encode(v) is not None):
+                    c.lower[v], c.upper[v] = even_edges(v)
+            predicted = Counter((p, t) for p, t, _ in c.laps())
+            actual = Counter()
+            seen = set()
+            # Every such lap has an S_1 phase ending in 20.
+            for y in states(n-2):
+                if sector(y) != 1 or encode(y) is None:
+                    continue
+                x = y+(2, 0)
+                if x in seen:
+                    continue
+                t = visits = 0
+                while x not in seen:
+                    seen.add(x)
+                    t += 1
+                    visits += x[-1]
+                    x = sweep(x)
+                actual[t, visits] += 1
+            self.assertEqual(actual, predicted)
+
+    def test_even_components(self):
+        for n in range(4, 27, 2):
+            c = even_component(n)
+            laps = list(c.laps())
+            self.assertEqual(laps[0].period, reference_count(n)['period'])
+            self.assertEqual(sum(f.period for f in laps),
+                             sum(a.ticks for t in c for a in t.values()))
+            self.assertEqual(2*sum(f.visits for f in laps),
+                             sum(a.ticks for a in c.lower.values()))
+            vertices = sum(len(components(t, [(v, a.end) for v, a in t.items()]))
+                           for t in c)
+            gap = len(c.lower)+2-vertices-len(laps)
+            self.assertGreaterEqual(gap, 0)
+            self.assertEqual(gap % 2, 0)
