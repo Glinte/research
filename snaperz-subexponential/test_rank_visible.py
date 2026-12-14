@@ -2,9 +2,10 @@
 
 import unittest
 from itertools import pairwise
+from unittest.mock import patch
 
 from local_history_words import Words
-from rank_visible import Site, Verify, Visible, step
+from rank_visible import Site, Verify, Visible, _pair, step
 from snaperz import reference_count, sweep
 from test_support_product import repeat
 
@@ -100,6 +101,35 @@ class VisibleTests(unittest.TestCase):
                         self.assertIsNone(verify.prefix(bad, t), (key, i, t, changed))
                 short = {**data, key: w.slice(data[key], 0, i)}
                 self.assertIsNone(verify.prefix(short, consumed), (key, i))
+
+    def test_last_discharge_fallbacks(self):
+        tails, tapes, _, _ = lap(14)
+        _, verify, data = setup(14, tapes)
+        verify.scale = 512
+        verify.last.certify = lambda *args: None
+        self.assertEqual(verify.prefix(data, len(tails)-1).tails, tails[-1])
+
+        # Force the b,I attempt to run out of rounds. Use a,I instead.
+        calls = []
+
+        def only_second_attempt(w, a, b, limit):
+            calls.append(a)
+            return _pair(w, a, b, limit) if len(calls) % 2 == 0 else None
+
+        with patch("rank_visible._pair", only_second_attempt):
+            for t in (58, 59, len(tails)-1):
+                self.assertEqual(verify.prefix(data, t).tails, tails[t])
+        self.assertEqual(len(calls), 6*13)
+
+    def test_paired_grammar(self):
+        w = Words()
+        word = [1, 2, 2, 1, 0, 0, 0]
+        flags = [0, 1, 1, 0, 1, 0, 1]
+        copies = 1 << 32
+        a, b, target = (repeat(w, w.build(xs), copies)
+                        for xs in (word, flags, list(zip(word, flags, strict=True))))
+        self.assertIsNone(_pair(w, a, b, 2))
+        self.assertTrue(w.equal(_pair(w, a, b, 4096), target))
 
     def test_compressed_repetitions(self):
         tails, tapes, counts, parity = lap(8)

@@ -3,9 +3,10 @@
 from functools import cache
 from typing import NamedTuple
 
+from additive_history import match
 from idle_history import Frame, _check, _Wrong
 from level_history import Check
-from local_history import inverse
+from local_history import Predictor, inverse
 from rank_disjoint import Disjoint
 from rank_positive import Positive, _scan
 from rank_relation import Relation
@@ -78,6 +79,7 @@ class _Outgoing(NamedTuple):
     interior: int
     last: int
     sends: int
+    elapsed: int
 
 
 class _Amounts(NamedTuple):
@@ -94,6 +96,7 @@ class _Episodes(NamedTuple):
     tags: int
     absence: int
     reflected: int
+    visible_absence: int
 
 
 class _Head(NamedTuple):
@@ -112,6 +115,47 @@ def _big(h):
 def _last_discharge(b, gamma, q):
     # The sole discharge is checked by the episode total alone.
     return gamma == q == -1 or gamma >= 0 and q >= 0 and gamma == b-1+q
+
+
+def _multiple(last):
+    return int(last >= 0)
+
+
+def _masked_hit(pair):
+    return (pair[0]-1)*pair[1]
+
+
+def _masked_absence(pair):
+    return pair[0]*pair[1]
+
+
+def _masked_last(last):
+    return max(0, last)
+
+
+def _pair(w, left, right, budget):
+    """Build the exact paired word or give up after this many prediction rounds."""
+    n = w.size[left]
+    _check(w.size[right] == n)
+    history = Predictor(w)
+    i = 0
+    while i < n:
+        if not budget:
+            return None
+        budget -= 1
+        offer = history.propose()
+        if offer is not None:
+            length = min(offer.length, n-i)
+            for word in (left, right):
+                length = w.common(word, offer.start, word, i, length)
+            if length:
+                history.copy(offer.start, length)
+                i += length
+            if i == n or length == offer.length:
+                continue
+        history.put((w.at(left, i), w.at(right, i)))
+        i += 1
+    return history.data
 
 
 class Verify(Check):
@@ -152,9 +196,9 @@ class Verify(Check):
             _check(v or not state.active)
             if c:
                 _check(u and state.gamma+1 < n)
-                return _Right(1, state.paid, state.gamma+1), _Outgoing(1, 0, *([None]*5))
+                return _Right(1, state.paid, state.gamma+1), _Outgoing(1, 0, *([None]*6))
             if not v:
-                return _Right(), _Outgoing(0, 0, *([None]*5))
+                return _Right(), _Outgoing(0, 0, *([None]*6))
             _check(not u)
             fresh, drop = 1-state.paid, 1-after
             _check(drop or send)
@@ -163,7 +207,7 @@ class Verify(Check):
             return end, _Outgoing(1, drop, (fresh, drop, send), g if fresh else None,
                                   g if not fresh and not drop else None,
                                   (-1 if fresh else g) if drop else None,
-                                  send if drop else None)
+                                  send if drop else None, (0 if drop else 1+g, drop))
 
         @_scan(words, _Amounts)
         def amounts(letter, state):
@@ -178,7 +222,7 @@ class Verify(Check):
         def episodes(letter, state):
             a, h, v = letter
             _check(a >= 0 and 1 <= h < n and v in (0, 1))
-            return state, _Episodes(h, v, a, (a+h) if v else None)
+            return state, _Episodes(h, v, a, (a+h) if v else None, a if v else None)
 
         @_scan(words, _Head)
         def head(letter, state):
@@ -221,6 +265,25 @@ class Verify(Check):
         if first is None:
             return 0, tail
         return self.w.join(self.w.letter(first), rest), tail
+
+    def last_check(self, left, right, q, d):
+        ok = self.last.certify(left.hits, right.last, q.last)
+        if ok is not None:
+            return ok
+        # The discharge labels already agree. Either small joint pair
+        # suffices, even if the three aligned readings do not compress.
+        many = self.image(right.last, _multiple)
+        last = self.image(q.last, _masked_last)
+        n = self.w.size[many]
+        pair = _pair(self.w, left.hits, many, self.scale)
+        if pair is not None:
+            g = self.image(right.last, _masked_last)
+            return match(self.w, self.image(pair, _masked_hit), last, g).length == n
+        pair = _pair(self.w, d.visible_absence, many, self.scale)
+        if pair is None:
+            return False
+        elapsed, _ = self.totals(right.elapsed)
+        return match(self.w, elapsed, last, self.image(pair, _masked_absence)).length == n
 
     def same(self, a, b):
         _check(self.w.equal(a, b))
@@ -277,7 +340,6 @@ class Verify(Check):
                 sent = q.sent
                 self.same(q.labels, right.labels)
                 self.same(q.interior, right.interior)
-                _check(self.last.certify(left.hits, right.last, q.last))
 
                 d = self.episodes(take(j, 3, w.size[left.tags]))[1]
                 self.same(d.tags, left.tags)
@@ -287,6 +349,7 @@ class Verify(Check):
                 self.same(d.amounts, w.slice(h, 0, w.size[left.tags]))
                 reflected, _ = self.totals(q.weights)
                 self.same(d.reflected, reflected)
+                _check(self.last_check(left, right, q, d))
 
                 if not end.s:
                     states.append(Site(0))
