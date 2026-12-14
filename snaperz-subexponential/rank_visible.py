@@ -1,4 +1,4 @@
-"""Even-width counting on the episodes visible in the outgoing flux."""
+"""Count on the episodes visible in the outgoing flux."""
 
 from functools import cache
 from typing import NamedTuple
@@ -19,9 +19,10 @@ class Site(NamedTuple):
     age: int = 0
     absence: int = 0
     paid: int = 0
+    waiting: int = 0
 
 
-def step(tails):
+def step(tails, *, waits=False):
     row = tuple(t.x for t in tails)
     out = inverse(row)
     states, records = [Site(out[0])], {(0, 0): (1, 1, 0, 0)}
@@ -35,15 +36,22 @@ def step(tails):
                 records[j, 1] = out[j]
             states.append(Site(out[j], out[j]))
             continue
-        _, h, age, absence, paid = tails[j]
+        _, h, age, absence, paid, waiting = tails[j]
         absence += 1-a
-        visible = int(h > 1 or age > 0 or nxt)
-        if visible and (j+1 == len(row) or not row[j+1]):
+        empty = j+1 == len(row) or not row[j+1]
+        if waits:
+            if not age:
+                waiting = int(h == 1 and empty)
+            records[j, 0] = (s, nxt, a, waiting)
+            visible = 1-waiting
+        else:
+            visible = int(h > 1 or age > 0 or nxt)
+        if visible and empty:
             records[j, 2] = (x-1, 1-paid, 1-nxt)
             paid = 1
         if not nxt:
             records[j, 3] = (absence, h, visible)
-        states.append(Site(out[j], h, age+1, absence, paid) if nxt else Site(0))
+        states.append(Site(out[j], h, age+1, absence, paid, waiting) if nxt else Site(0))
     return tuple(states), records
 
 
@@ -54,6 +62,7 @@ class _Left(NamedTuple):
     hits: int = 0
     hidden: int = 0
     parity: int = 0
+    waiting: int = 0
 
 
 class _Incoming(NamedTuple):
@@ -209,8 +218,12 @@ def _pair(w, left, right, budget):
 
 
 class Verify(Check):
+    waits = False
+
     def __init__(self, words, n):
-        if n < 2 or n % 2:
+        if n < 1:
+            raise ValueError('positive width required')
+        if not self.waits and n % 2:
             raise ValueError('positive even width required')
         super().__init__(words)
         self.n = n
@@ -223,10 +236,10 @@ class Verify(Check):
 
         @_scan(words, _GapFlags)
         def gap_flags(letter, state):
-            s, nxt, a, big = letter
+            s, nxt, a, mark = letter
             long, large = state
-            large = int(big or s and (large or not a))
-            drop = s and not nxt
+            large = int(large or not a) if s else mark
+            drop = s and not nxt and not mark
             flags = (long, large) if drop and (long or large) else None
             return (s*nxt, large), _GapFlags(flags)
 
@@ -234,8 +247,9 @@ class Verify(Check):
 
         @_scan(words, _Incoming)
         def incoming(letter, state):
-            s, nxt, a, big = letter
+            s, nxt, a, mark = letter
             _check(all(x in (0, 1) for x in letter))
+            big, waiting = (1-s)*mark, s*mark
             born = (1-s)*nxt
             _check(s == state.s and a <= s and big <= born)
             _check(not state.hits or a)
@@ -243,11 +257,17 @@ class Verify(Check):
             _check(hits < n)
             drop = s*(1-nxt)
             _check(drop <= a)
-            visible = int(s and (state.big or state.continuing or nxt))
+            if self.waits:
+                _check(not state.continuing or state.waiting == waiting)
+                _check(not waiting or (not state.big and a == drop))
+                visible = s-waiting
+            else:
+                _check(not waiting)
+                visible = int(s and (state.big or state.continuing or nxt))
             start = visible and not state.continuing
             hidden = 0 if start else int(state.hidden or (s and not visible))
             end = _Left(nxt, s*nxt, state.big*nxt if s else big,
-                        hits*nxt, hidden, state.parity ^ s)
+                        hits*nxt, hidden, state.parity ^ s, waiting*nxt)
             return end, _Incoming(visible, visible*drop, big if born else None,
                                   (s-a, drop), visible if drop else None,
                                   hits if visible and drop else None,
@@ -439,15 +459,16 @@ class Verify(Check):
             sent = outputs.sent
             for j in range(1, n):
                 end, left = self.incoming(tapes[j], _Left())
-                boundary = w.letter((0, 0, end.continuing, 0))
+                active = end.continuing-end.waiting
+                boundary = w.letter((0, 0, active, 0))
                 links = self.image(w.join(tapes[j+1], boundary), _links, pairs=True)
                 trail, right = self.outgoing(links, _Right())
                 self.same(left.visible, right.visible)
                 self.same(left.drops, right.drops)
-                _check(end.continuing == trail.active)
+                _check(active == trail.active)
                 # Compare the leading gap too, with no transfer from the root.
                 gaps = left.gaps
-                if not end.continuing:
+                if not active:
                     gaps = w.join(gaps, w.letter(end.hidden))
 
                 h = take(j, 1, w.size[left.big])
@@ -480,9 +501,9 @@ class Verify(Check):
                     _check(first_q == birth-1+first_c)
                 pile = (1 if trail.paid else birth)+trail.gamma-end.hits
                 _check(1 <= pile <= n)
-                states.append(Site(pile, birth, a+end.hits, a, trail.paid))
+                states.append(Site(pile, birth, a+end.hits, a, trail.paid, end.waiting))
             _check(not sent)
-            return Frame(tuple(states), counts, end.parity)
+            return Frame(tuple(states), counts, end.parity if n > 1 else ticks % 2)
         except _Wrong:
             return None
 
@@ -495,3 +516,19 @@ class Visible(Positive):
     @staticmethod
     def horizon(words, data, time, base):
         return min(words.size[node] for (_, k), node in data.items() if not k)
+
+
+class FluxVerify(Verify):
+    """The fourth tick bit records silence while occupied, large births otherwise."""
+
+    waits = True
+
+
+class FluxVisible(Visible):
+    """Allow a silent unit pile to persist for an arbitrary number of ticks."""
+
+    verifier = FluxVerify
+
+    @staticmethod
+    def advance(tails):
+        return step(tails, waits=True)

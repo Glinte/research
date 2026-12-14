@@ -5,12 +5,12 @@ from itertools import pairwise
 from unittest.mock import patch
 
 from local_history_words import Words
-from rank_visible import Site, Verify, Visible, _pair, step
+from rank_visible import FluxVerify, FluxVisible, Site, Verify, Visible, _pair
 from snaperz import reference_count, sweep
 from test_support_product import repeat
 
 
-def lap(n):
+def lap(n, *, waits=False):
     root = (n,)+(0,)*(n-1)
     rows = [root]
     while (row := sweep(rows[-1])) != root:
@@ -34,13 +34,25 @@ def lap(n):
             h = rows[start+1][j]
             absence = sum(v[j-1] == 0 for v in episode)
             discharges = [v for v in episode if j+1 == n or not v[j+1]]
+            waiting = 0
             if s:
-                visible = int(len(episode) > 1 or nxt or h > 1)
+                # Read silence independently from the whole episode's flux.
+                if waits:
+                    end = t+1
+                    while rows[end][j]:
+                        end += 1
+                    waiting = int(all(row[j] == 1 and (j+1 == n or not row[j+1])
+                                      for row in rows[start+1:end]))
+                    tapes[j, 0][-1] = (s, nxt, int(x[j-1] > 0), waiting)
+                    visible = 1-waiting
+                else:
+                    visible = int(len(episode) > 1 or nxt or h > 1)
                 if visible and (j+1 == n or not x[j+1]):
                     tapes[j, 2].append((x[j]-1, int(len(discharges) == 1), 1-nxt))
                 if not nxt:
                     tapes[j, 3].append((absence, h, visible))
-            states.append(Site(y[j], h, len(episode), absence, int(bool(discharges)))
+            paid = int(bool(discharges) and not waiting)
+            states.append(Site(y[j], h, len(episode), absence, paid, waiting)
                           if nxt else Site(0))
         tails.append(tuple(states))
         parity.append(parity[-1] ^ x[-1])
@@ -48,9 +60,9 @@ def lap(n):
     return tails, tapes, counts, parity
 
 
-def setup(n, tapes):
+def setup(n, tapes, verifier=Verify):
     w = Words()
-    verify = Verify(w, n)
+    verify = verifier(w, n)
     while verify.scale < 16:
         verify.refine()
     return w, verify, {k: w.build(v) for k, v in tapes.items()}
@@ -69,6 +81,10 @@ def variations(k, value):
 
 
 class VisibleTests(unittest.TestCase):
+    widths = range(2, 15, 2)
+    counter = Visible
+    waits = False
+
     def test_multiple_gap_fallback(self):
         for n in (8, 14):
             tails, tapes, _, _ = lap(n)
@@ -127,14 +143,14 @@ class VisibleTests(unittest.TestCase):
         self.assertIsNone(verify.prefix(data, first))
 
     def test_prefixes(self):
-        for n in range(2, 15, 2):
-            tails, tapes, counts, parity = lap(n)
-            w, verify, data = setup(n, tapes)
+        for n in self.widths:
+            tails, tapes, counts, parity = lap(n, waits=self.waits)
+            w, verify, data = setup(n, tapes, self.counter.verifier)
             for t, state in enumerate(tails):
                 if t:
                     emitted = {k: tape[counts[t][k]-1] for k, tape in tapes.items()
                                if counts[t][k] > counts[t-1][k]}
-                    self.assertEqual(step(tails[t-1]), (state, emitted), (n, t))
+                    self.assertEqual(self.counter.advance(tails[t-1]), (state, emitted), (n, t))
                 exact = {k: w.slice(v, 0, counts[t][k]) for k, v in data.items()}
                 for offer in (exact, data):
                     frame = verify.prefix(offer, t)
@@ -145,8 +161,9 @@ class VisibleTests(unittest.TestCase):
             self.assertIsNone(verify.prefix(data, len(tails)))
 
     def test_corruption(self):
-        tails, tapes, counts, _ = lap(8)
-        w, verify, data = setup(8, tapes)
+        n = 9 if self.waits else 8
+        tails, tapes, counts, _ = lap(n, waits=self.waits)
+        w, verify, data = setup(n, tapes, self.counter.verifier)
         for key, tape in tapes.items():
             for i, record in enumerate(tape):
                 consumed = next(t for t, c in enumerate(counts) if c[key] > i)
@@ -242,9 +259,10 @@ class VisibleTests(unittest.TestCase):
         self.assertTrue(w.equal(_pair(w, a, b, 4096), target))
 
     def test_compressed_repetitions(self):
-        tails, tapes, counts, parity = lap(8)
+        n = 9 if self.waits else 8
+        tails, tapes, counts, parity = lap(n, waits=self.waits)
         p, copies = len(tails)-1, 1 << 35
-        w, verify, words = setup(8, tapes)
+        w, verify, words = setup(n, tapes, self.counter.verifier)
         while verify.scale < p:
             verify.refine()
         data = {k: repeat(w, word, copies) for k, word in words.items()}
@@ -266,10 +284,10 @@ class VisibleTests(unittest.TestCase):
         self.assertEqual(verify.prefix(data, ticks, unique=False), frame)
 
     def test_discovery(self):
-        for n in range(2, 15, 2):
-            counter = Visible()
+        for n in self.widths:
+            counter = self.counter()
             self.assertEqual(counter.packed(n), reference_count(n))
-            _, tapes, _, _ = lap(n)
+            _, tapes, _, _ = lap(n, waits=self.waits)
             w = counter.words
             for key, tape in tapes.items():
                 self.assertTrue(w.equal(counter.histories[key].data, w.build(tape)), (n, key))
@@ -281,3 +299,22 @@ class VisibleTests(unittest.TestCase):
                 Visible().packed(n)
             with self.assertRaises(ValueError):
                 Verify(Words(), n)
+
+
+class FluxTests(unittest.TestCase):
+    widths = range(1, 16)
+    counter = FluxVisible
+    waits = True
+    test_prefixes = VisibleTests.test_prefixes
+    test_corruption = VisibleTests.test_corruption
+    test_discovery = VisibleTests.test_discovery
+    test_compressed_repetitions = VisibleTests.test_compressed_repetitions
+
+    def test_waiting_gap_fallback(self):
+        tails, tapes, _, _ = lap(15, waits=True)
+        _, verify, data = setup(15, tapes, FluxVerify)
+        verify.scale = 512
+        verify.gaps.certify = lambda *args: None
+        self.assertTrue(any(t.waiting and t.age > 1 for row in tails for t in row))
+        for i, state in enumerate(tails):
+            self.assertEqual(verify.prefix(data, i).tails, state, i)
