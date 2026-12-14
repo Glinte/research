@@ -301,7 +301,17 @@ class LocalHistory(unittest.TestCase):
                         self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
     def test_profile_visits(self):
-        from test_carry_return_profiles import label, trace
+        from test_carry_return_profiles import trace
+
+        self.compare_profiles(trace, "profiles")
+
+    def test_active_profiles(self):
+        from test_carry_return_stars import trace
+
+        self.compare_profiles(trace, "stars")
+
+    def compare_profiles(self, trace, mode):
+        from test_carry_return_profiles import label
 
         for n in range(1, 16):
             for step in (0, 1, 3):
@@ -310,7 +320,7 @@ class LocalHistory(unittest.TestCase):
                 length = len(path)-2
                 for cap, rank in ((0, None), (11, n), (length, None)):
                     steps = min(cap, length)
-                    cmd = [self.exe, "--profiles", str(n), str(step), str(cap)]
+                    cmd = [self.exe, "--"+mode, str(n), str(step), str(cap)]
                     if rank:
                         cmd.append(str(rank))
                     out = subprocess.check_output(cmd, text=True).splitlines()
@@ -320,7 +330,9 @@ class LocalHistory(unittest.TestCase):
                     maximum = Fraction(0)
                     for line, i in zip(out[2:-2], [rank-1] if rank else range(n), strict=True):
                         counts = {}
-                        for p in path[:steps]:
+                        for t, p in enumerate(path[:steps]):
+                            if mode == "stars" and (not i or p[i]-path[t+1][i-1] > 1):
+                                continue
                             v = label(p, i, samples)
                             counts[v] = counts.get(v, 0)+1
                         results = {(i-v[0], *peak(tuple(records[i, v][:k])))
@@ -333,7 +345,7 @@ class LocalHistory(unittest.TestCase):
                         maximum = max(maximum, Fraction(d, k))
                     self.assertEqual(out[-2], f"nodes {total}")
                     name, _, _, d, k, ratio = out[-1].split()
-                    self.assertEqual(name, "profiles")
+                    self.assertEqual(name, mode)
                     self.assertEqual(Fraction(int(d), int(k)), maximum)
                     self.assertAlmostEqual(float(ratio), float(maximum))
 
