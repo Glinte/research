@@ -37,7 +37,7 @@ class Trial:
         self.insertions = 0
 
     def insert(self, word, phase):
-        """Add a genuine missing word, stopping as soon as its ending is known."""
+        """Insert a true occurrence, or ask to split a previously aliased branch."""
         self.insertions += 1
         u = self.start
         for i, a in enumerate(word, 1):
@@ -52,6 +52,9 @@ class Trial:
             if prefix not in self.forced and key in self.pool:
                 u.connect(a, self.pool[key], phase-u.birth)
                 return
+            if a in u.out:
+                # Canonical states always start at the first time of their prefix.
+                return prefix
             v = Node(prefix, phase)
             self.pool.setdefault(key, v)
             self.canonical[prefix] = v
@@ -74,7 +77,9 @@ class Trial:
             accepted = path(self.start, self.end, x)
             if accepted is None:
                 assert not error.excess
-                self.insert(x, error.phase)
+                split = self.insert(x, error.phase)
+                if split is not None:
+                    return split
                 continue
 
             # This path predicts the wrong phase. It must use at least one alias.

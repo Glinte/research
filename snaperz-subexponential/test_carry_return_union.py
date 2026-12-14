@@ -35,6 +35,18 @@ class UnionTests(unittest.TestCase):
                 self.assertLess(r.trials[-1][1], r.period)
             self.assertLessEqual(len(r.trials), len(r.forced)+1)
             self.assertLess(len(r.forced), r.trials[-1][0])
+            self.assertLessEqual(max(a for a, _ in r.trials), 2*r.trials[-1][0])
+            pending = [r.start]
+            seen = set(pending)
+            for u in pending:
+                self.assertEqual(u.birth, min(t for y, t in entries.items()
+                                              if y[:len(u.prefix)] == u.prefix))
+                for arcs in u.out.values():
+                    for v in arcs:
+                        if v is not r.end and v not in seen:
+                            seen.add(v)
+                            pending.append(v)
+            self.assertLessEqual(r.forced, {u.prefix for u in pending})
 
     def test_literal_key(self):
         r = packed(7, tag=lambda word, phase, cut: word[:cut])
@@ -47,13 +59,19 @@ class UnionTests(unittest.TestCase):
             for phase, word in enumerate(marked(k)):
                 found = path(t.start, t.end, word)
                 if found is None:
-                    t.insert(word, phase)
+                    self.assertIsNone(t.insert(word, phase))
                 else:
                     self.assertEqual(found[0], phase)
             self.assertIsNone(conflict(t.start, t.end))
             self.assertEqual(totals(t.start, t.end)[0], k*2**k)
             self.assertEqual(t.insertions, k*(k+1))
             self.assertEqual(len(t.canonical), k*(k+1)+1)
+
+    def test_split_on_new_anchor(self):
+        t = Trial(set(), default_tag)
+        self.assertIsNone(t.insert((0, 0), 0))
+        self.assertIsNone(t.insert((1, 0), 1))
+        self.assertEqual(t.insert((1, 1), 2), (1,))
 
     def test_invalid(self):
         for n in (False, 0, -1, 1.5):
