@@ -3,7 +3,7 @@ from itertools import permutations
 from math import gcd, inf
 from random import Random
 
-from carry_return_minors import MatchingMinors, assignment, components, odd, primitive
+from carry_return_minors import MatchingMinors, assignment, components, lift, odd, primitive
 from phase_minors import order_one
 from test_phase_minors import expansion
 
@@ -21,6 +21,30 @@ class MatchingTests(unittest.TestCase):
                 self.assertEqual(oracle.order(a, True), want[1])
                 self.assertEqual(oracle.orders(a), want)
                 self.assertEqual(oracle.order(a), want[0])
+
+    def test_lift(self):
+        random = Random(299792458)
+        for n in range(1, 7):
+            for _ in range(40):
+                a = tuple(tuple(random.choice((None, None, *range(16))) for _ in range(n))
+                          for _ in range(n))
+                f = expansion(a)
+                self.assertEqual(lift(a), min(f, default=inf))
+                self.assertEqual(lift(a, True), order_one(f))
+
+    def test_long_gap(self):
+        a = 1 << 450
+        matrix = ((0, 0, a), (0, 0, None), (1, None, 2))
+        self.assertEqual(lift(matrix, limit=100), a+1)
+        self.assertEqual(lift(matrix, True, limit=100), 0)
+        self.assertIsNone(lift(matrix, limit=0))
+        self.assertEqual(MatchingMinors(lift_limit=0).orders(matrix), (a+1, 0))
+
+    def test_phase_count(self):
+        from phase_series import packed
+        from snaperz import reference_count
+        for n in (3, 5, 8):
+            self.assertEqual(packed(n, MatchingMinors()), reference_count(n))
 
     def test_assignment(self):
         random = Random(1733)

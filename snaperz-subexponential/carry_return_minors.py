@@ -1,5 +1,6 @@
 """Matching certificates for monomial determinants over GF(2)."""
 
+from heapq import heappop, heappush
 from math import gcd, inf
 
 from phase_minors import Minors, determinant, order_one
@@ -145,11 +146,98 @@ def odd(matrix, at_one):
                      for row in matrix)
 
 
+def add_shift(left, right, d):
+    """Vector polynomials in z with column masks for coefficients."""
+    out = left.copy()
+    for a, mask in right.items():
+        b = a+d
+        x = out.get(b, 0) ^ mask
+        if x:
+            out[b] = x
+        else:
+            del out[b]
+    return out
+
+
+def leading(row, at_one):
+    """Order and first nonzero vector, keeping the support in the z basis."""
+    if not at_one:
+        a = min(row)
+        return a, row[a]
+    order = 0
+    while len(row) > 1:
+        d = 1 << (max(row).bit_length()-1)
+        low = {a: x for a, x in row.items() if a < d}
+        high = {a-d: x for a, x in row.items() if a >= d}
+        if low == high:
+            order += d
+            row = high
+        else:
+            row = add_shift(low, high, 0)
+    return order, next(iter(row.values()))
+
+
+def lift(matrix, at_one=False, *, work=None, limit=None):
+    """Reduce leading column masks. Return None if a supplied budget is exceeded."""
+    n = len(matrix)
+    rows = []
+    todo = []
+    degree = total = steps = 0
+    for i, original in enumerate(matrix):
+        row = {}
+        for j, a in enumerate(original):
+            if a is not None:
+                row[a] = row.get(a, 0) | 1 << j
+        if not row:
+            return inf
+        degree += max(row)
+        h, mask = leading(row, at_one)
+        rows.append(row)
+        heappush(todo, (h, -mask.bit_length(), i))
+        total += h
+
+    pivots = {}
+    while todo:
+        if total > degree:
+            return inf
+        h, col, i = heappop(todo)
+        if col not in pivots:
+            pivots[col] = h, rows[i]
+            continue
+        steps += 1
+        if limit is not None and steps > limit:
+            return None
+        b, pivot = pivots[col]
+        shift = h-b
+        if at_one:
+            # Multiply by (1+z)^shift using only set bits in shift.
+            while shift:
+                d = shift & -shift
+                pivot = add_shift(pivot, pivot, d)
+                shift -= d
+                if limit is not None and len(pivot) > limit:
+                    return None
+        row = add_shift(rows[i], pivot, shift)
+        if work is not None:
+            work["row_steps"] += 1
+            work["row_support"] = max(work["row_support"], len(row), len(pivot))
+        if not row:
+            return inf
+        if limit is not None and len(row) > limit:
+            return None
+        a, mask = leading(row, at_one)
+        total += a-h
+        rows[i] = row
+        heappush(todo, (a, -mask.bit_length(), i))
+    return total
+
+
 class MatchingMinors(Minors):
     """Single-place certificates with a sparse fraction-free fallback."""
 
-    def __init__(self):
+    def __init__(self, *, lift_limit=None):
         super().__init__()
+        self.lift_limit = lift_limit
         self.values = {}
         self.assigned = {}
         self.solved = {}
@@ -209,6 +297,14 @@ class MatchingMinors(Minors):
         elif odd(block, at_one):
             self.solved[block, at_one] = 0
         else:
+            cap = 8*len(block)**2 if self.lift_limit is None else self.lift_limit
+            if cap:
+                for matrix in (block, tuple(zip(*block))):
+                    value = lift(matrix, at_one, work=self.work, limit=cap)
+                    if value is not None:
+                        self.work["lifted"] += 1
+                        self.solved[block, at_one] = value
+                        return
             self.work["eliminations"] += 1
             self.work["elimination_size"] = max(self.work["elimination_size"], len(block))
             f = determinant(block, self.work)
