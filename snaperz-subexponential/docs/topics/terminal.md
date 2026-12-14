@@ -61,6 +61,16 @@
 - Code · [`terminal_recursion_translation.py`](../../terminal_recursion_translation.py)
 - Tests · [`test_terminal_recursion_translation.py`](../../test_terminal_recursion_translation.py)
 
+## [The exact growth constant for the terminal atoms](../../terminal-atom-growth.md)
+
+- Code · [`terminal_atom_growth.py`](../../terminal_atom_growth.py)
+- Tests · [`test_terminal_atom_growth.py`](../../test_terminal_atom_growth.py)
+
+## [Atoms of the terminal matching](../../terminal-atoms.md)
+
+- Code · [`terminal_atom_measure.cpp`](../../terminal_atom_measure.cpp), [`terminal_atoms.py`](../../terminal_atoms.py)
+- Tests · [`test_terminal_atom_measure.py`](../../test_terminal_atom_measure.py), [`test_terminal_atoms.py`](../../test_terminal_atoms.py)
+
 ## [Terminal laws: exact cancellation and a critical Catalan mixture](../../terminal-boltzmann-law.md)
 
 - Code · [`terminal_boltzmann.py`](../../terminal_boltzmann.py)
@@ -87,6 +97,11 @@
 - Code · [`terminal_fold.py`](../../terminal_fold.py)
 - Tests · [`test_terminal_fold.py`](../../test_terminal_fold.py)
 
+## [Extending a turn path independently at both ends](../../terminal-lifts.md)
+
+- Code · [`terminal_lifts.py`](../../terminal_lifts.py)
+- Tests · [`test_terminal_lifts.py`](../../test_terminal_lifts.py)
+
 ## [Positive entropy of the last particle's motion](../../terminal-motion-entropy.md)
 
 - Tests · [`test_terminal_motion_entropy.py`](../../test_terminal_motion_entropy.py)
@@ -97,12 +112,27 @@
 - Tests · [`test_eroding_prefix.py`](../../test_eroding_prefix.py), [`test_terminal_observation.py`](../../test_terminal_observation.py)
 - Data · [`terminal-observation.json`](../../results/terminal-observation.json)
 
+## [Two numbers protect a whole passage of turns](../../terminal-passage.md)
+
+- Code · [`terminal_passage.py`](../../terminal_passage.py)
+- Tests · [`test_terminal_passage.py`](../../test_terminal_passage.py)
+
 ## [Packed projections forced by a strict passage](../../terminal-projection-passages.md)
 
 ## [The first decrease of the last prime](../../terminal-release.md)
 
 - Code · [`terminal_release.py`](../../terminal_release.py)
 - Tests · [`test_terminal_release.py`](../../test_terminal_release.py)
+
+## [A short section on every ordinary cycle](../../terminal-section.md)
+
+- Code · [`terminal_section.py`](../../terminal_section.py)
+- Tests · [`test_terminal_section.py`](../../test_terminal_section.py)
+
+## [Counting with a table of shortened passages](../../terminal-table.md)
+
+- Code · [`terminal_table.py`](../../terminal_table.py)
+- Tests · [`test_terminal_table.py`](../../test_terminal_table.py)
 
 ## [A sharp terminal-pattern bound and finite erodible extension chains](../../terminal-three-barrier.md)
 

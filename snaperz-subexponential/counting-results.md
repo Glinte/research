@@ -278,6 +278,23 @@ Each move needs O(n²) coordinate work, including any smaller return
 it uses. The period weight is between one and 3n−4. Consequently
 enumerating individual vertices still needs at least p/(3n−4) steps.
 
+The [marked section](terminal-section.md) also works on every ordinary
+cycle. Each move of the second matching has a [unique atom](terminal-atoms.md)
+after [two independent removals](terminal-lifts.md). At width 69, the
+168,414 directed moves on the packed component use 1,187 atoms.
+Only two need the full width. Knowing an atom and the sizes of both
+removed parts does not determine the next atom. Over all starting
+rows the [atom alphabet grows exponentially](terminal-atom-growth.md).
+
+For a [whole passage](terminal-passage.md), two integers specify the
+tests that allow reuse at larger widths. The [table counter](terminal-table.md)
+discovers these passages and includes failed tests in its cost bound.
+Take a fixed range of sites and disjoint windows of length L/2 in one
+packed lap, with the range starting at a mark and evolving independently.
+Run each range by itself to the first mark at or beyond L. A subexponential
+bound on the number of different shortened starts, uniform over the range
+and long L, would suffice. Such a bound remains open.
+
 ## Running the exact counters
 
 From this directory use

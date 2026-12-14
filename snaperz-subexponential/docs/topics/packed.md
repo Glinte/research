@@ -141,6 +141,14 @@
 - Code · [`rank_release_order.py`](../../rank_release_order.py)
 - Tests · [`test_rank_release_order.py`](../../test_rank_release_order.py)
 
+## [A renewal bound for erasure with a time limit](../../rank-release-renewal.md)
+
+- Tests · [`test_rank_release_renewal.py`](../../test_rank_release_renewal.py)
+
+## [Slow crossings at most distinct rank cover endpoints](../../rank-release-speed.md)
+
+- Tests · [`test_rank_release_speed.py`](../../test_rank_release_speed.py)
+
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 
 - Code · [`rank_contour.py`](../../rank_contour.py)
@@ -270,6 +278,11 @@
 
 - Code · [`carry_return_rotation.py`](../../carry_return_rotation.py)
 - Tests · [`carry_return_rotation_test.py`](../../carry_return_rotation_test.py)
+
+## [Active cuts without storing neighbor names](../../carry-return-routes.md)
+
+- Code · [`carry_return_branches.py`](../../carry_return_branches.py), [`carry_return_routes.py`](../../carry_return_routes.py)
+- Tests · [`test_carry_return_branches.py`](../../test_carry_return_branches.py), [`test_carry_return_routes.py`](../../test_carry_return_routes.py)
 
 ## [Reading a trajectory split by arbitrary local states](../../carry-return-stacks.md)
 

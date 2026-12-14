@@ -50,6 +50,12 @@ set of subrows with no restriction on the right exterior. Its recursion
 can stop a smaller computation as soon as the cost of using its result
 would exceed the available time.
 
+The [turn counter](../terminal-turns.md) reduces a cycle to moves between
+[marks](../terminal-section.md). Each move of the second matching has a
+[unique atom](../terminal-atoms.md) obtained by removing two independent
+parts. The [table counter](../terminal-table.md) reuses whole passages
+of moves and bounds its work by counting shortened starts on one lap.
+
 ## Where to start
 
 | Question | Read first | What to check |
