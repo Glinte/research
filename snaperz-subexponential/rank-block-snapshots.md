@@ -34,6 +34,8 @@ Indeed take \(u=\lceil n(B^2\mu/n)^{1/3}\rceil\) at large n.
 The [site counter](local-history.md) needs neither B nor
 the samples. A sparse version below uses only interval masses
 near selected boundaries. The growth estimate remains open.
+The [row-average refinement](rank-block-snapshot-rows.md)
+improves (2) when the costs at nearby cuts are comparable.
 
 For example, use the [sixteen-zero visits](rank-mask-head.md)
 and subdivide any gap longer than 932 into pieces of length
@@ -45,6 +47,9 @@ single letter always has at most \(932(n+1)\) possibilities.
 The theorem needs no bound on head repetitions and allows
 every interval shorter than \(o(n)\) to be omitted for fixed
 B, as made precise below.
+In a [rooted prefix with a free right boundary](rank-block-snapshot-gaps.md)
+the gaps alone can have bounded score even when the interval
+measurements beyond site 16 have exponential scores.
 
 Another choice is to sample every B ticks, starting at zero.
 Here the length field can be dropped entirely. Only the last

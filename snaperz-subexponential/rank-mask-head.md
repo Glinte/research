@@ -28,6 +28,9 @@ Thus the cost of the head repetition test below is controlled
 by plain section repetitions as well. A large value of H has
 to come from repeating complete section data up to one letter.
 There is no bound here on how often that happens.
+In [other closed cycles](rank-mask-head-cycle.md), even
+one visit per lap can have unbounded excess. The construction
+fails explicit packed restrictions.
 
 ## Decoding the repetitions
 
@@ -147,6 +150,9 @@ The head is supplied by the template. Thus
 by projection. Apply the same shared observation bound.
 This test retains the entire string between visits. It does
 not assume that one bit per visit determines that string.
+The [binary window test](rank-mask-hash.md#what-this-changes)
+allows scoring one bit per visit by reading overlapping
+windows consisting of several such strings.
 
 ## A smaller exact scan
 

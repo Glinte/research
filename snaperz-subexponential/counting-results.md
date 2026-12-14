@@ -107,6 +107,28 @@ has [401,821 distinct strings](rank-mask-head.md#how-many-strings-occur-between-
 over 445,970 sections. A short bound on head repetitions
 alone would leave a large cost in this test.
 
+### Sparse samples in time
+
+At sample times at most B ticks apart, record the gap to the
+next sample and the mass in a spatial interval. Score each
+interval separately. If the mean \(\mu\) of \(\log_2(2E)\)
+satisfies \(B^2\mu=o(n)\), the [snapshot theorem](rank-block-snapshots.md)
+gives subexponential counting. A [stronger version](rank-block-snapshot-rows.md)
+can save a factor B by averaging at each cut first. Both
+use a [bound per neighbor](rank-charge-star.md). There are
+also [clipped parity tests](rank-mask-snapshots.md).
+
+At width 63 [four visits](rank-block-snapshots.md#measurements-at-sixteen-zero-visits)
+already distinguish 434,217 records on one interval. The
+growth bound is open. [Gaps alone](rank-block-snapshot-gaps.md)
+can miss exponential complexity with an open right boundary.
+
+Alternatively [one bit per strip per visit](rank-mask-hash.md)
+suffices if its score is subexponential for a fraction at
+least \(2^{-n}\) of the stated rules. A rule reads overlapping
+windows of boundary data. The [binary window bound](rank-charge-hash.md)
+controls the loss even for large alphabets.
+
 ### Other ways to bound the local histories
 
 The [lag test](rank-mask-lags.md) separates the individual
@@ -265,6 +287,8 @@ The two boundaries of a strip must also admit
 the shifts between the aligned windows. Either the two
 lists of shifts in zero indices are exactly proportional
 or the product of their local periods has a stronger bound.
+For paths crossing a strip, [missing intersections](rank-mask-incidence.md)
+in the two time directions bound changes in transferred amounts.
 On the ordinary clock the same growth hypotheses force a
 [common period at both ends](rank-mask-exterior.md) of
 the full row. An entire linear number of piles at each end
