@@ -237,3 +237,134 @@ for the [learner tests](test_carry_return_nested.py) and grammar
 operations. The former also check the earlier-copy property of the
 actual dictionary anchors by literal searches and exercise all three
 modes on interleaved pulses of periods 17 and 18.
+
+## Arbitrary fixed depth
+
+**Theorem.** For every fixed D≥1 the same conclusion holds when
+each history has a grammar of interleaving depth at most D and size
+at most g. Use `Nested(depth=D).packed(n)`. The exponent of the
+polynomial bound may depend on D. The proof does not give a uniform
+polynomial bound when the depth grows with n.
+
+### Recursive dictionaries
+
+At each level store a dictionary consisting of a word, its outer
+anchors, and a dictionary one level lower for each stride used. Its
+invariant is that each piece ending at an anchor either
+
+* has a strictly earlier copy of all but its last letter before the
+  piece begins, or
+* is an interleaving whose separate lanes occur in the dictionary
+  immediately below for its stride.
+
+The second alternative is absent at depth zero. Any factor of a
+dictionary either has an occurrence containing an anchor or its
+**first** occurrence is internal to one piece of the second kind.
+In that case all the lower-level factors are present. This invariant
+also describes a fresh learner's committed prefix at any moment.
+
+Two different tasks occur recursively. A **fresh** parser learns a
+word assuming a small grammar. A **reuse** parser has a frozen source
+dictionary and must be able to read a word if it occurs anywhere in
+that source. The reuse parser can read other words too. The needed
+property is one-sided. Whenever it has read a prefix and refuses to
+take the next letter, no extension by even one letter can occur in
+its source. Both parsers deliver the consumed word as a dictionary
+with its own outer anchors and lower dictionaries for eventual
+insertion. They may be stopped even within an attempt.
+
+At positive depth the fresh parser runs the previous procedure.
+At a reuse attempt with stride m give each of the m lanes a reuse
+parser one level lower, with a frozen copy of the dictionary for m.
+At a fresh attempt give each lane a fresh parser one level lower
+starting from scratch. Stop the attempt when the next **required**
+lane can no longer continue, or on reaching the scale end. At the
+bottom use ordinary predictors as before, with their total charge
+budget in a fresh attempt. In a reuse attempt each bottom predictor
+is limited to one unfinished phrase over its given source.
+
+A positive-depth reuse parser learns only **one** outer phrase.
+It uses the same scales and first-letter convention. Its copy mode
+always uses the frozen source word and anchors as the earlier prefix.
+Its dictionary attempts always use the source's frozen lower
+dictionaries. There are no fresh attempts. Once all available modes
+at a scale have failed it refuses to extend the word. The parameters
+of a frozen dictionary guarantee all its used strides are tried.
+
+Prove the stated reuse property by induction. At the bottom a
+possible extension in the source would have been found by the ordinary
+anchor search. At positive depth, suppose a prefix with its next
+letter occurs in the source but the parser refuses that letter. Its
+length lies within the present scale. If an occurrence touches a
+source anchor, the copy attempt could not have stopped strictly
+before that length. Otherwise the earliest occurrence is internal to
+an interleaving. For its stride the attempt, even if it starts partway
+through that prefix, has all lane continuations through the needed
+letter available in the lower source. Induction excludes its failure.
+
+### Appending the results safely
+
+In a reuse call keep all additions separate from the frozen source,
+including at lower levels. The outer copy references of its result
+use the frozen word, and all lower reuse calls read only **frozen**
+subdictionaries. Thus one may append its result to a dictionary which
+still has the original frozen prefix at every level. The earlier-copy
+invariant survives even when several results are appended in another
+order. The lower lanes are also present after appending their results
+recursively. No reference in a reuse result depends on the source
+remaining adjacent to the new data. In contrast, a fresh result is
+self-contained at every level and can be appended as a whole to any
+dictionary. Its internal relative order is preserved at every level.
+A partial attempt is sealed by treating the letters already consumed
+as its entire deliverable. This uses exactly the same earlier-copy
+property except for a possible new final letter of a copied piece.
+
+The ordinary first position of a phrase and any unsuccessful last
+literal needed to test an offer both come from a verified frame.
+A parser which has run out in advance on an unused lane cannot force
+a stop until the next time that lane is due. These details ensure
+that the one-sided reuse property and all the dictionary invariants
+apply to the simultaneous online process.
+
+### Fresh calls and the work bound
+
+A factor of the expansion of a size-g, depth-d grammar has the same
+O(g)-piece decomposition used above, intersecting the pieces with the
+factor where appropriate. There is one subtlety. A copy in the
+original decomposition might point **outside** the factor. Instead
+first take the grammatical slice, retaining full outer subtrees
+interior to the factor and at most two partial endpoint paths. This
+uses O(g) outer nodes. A partial endpoint interleaving restricts its
+lanes to contiguous lower-level factors and rotates their order.
+Now traverse the sliced grammar by first encounters. This makes every
+copy internal to the new factor. The fresh lower tasks are factors of
+lanes in the original grammar at one smaller depth. Empty lanes need
+no parser beyond the trivial empty prefix.
+
+Inductively there is a polynomial budget sufficient for all fresh
+lower tasks. At depth zero this is the ordinary phrase and median
+bound. At positive depth each completed phrase of a fresh call
+charges a decomposition boundary as before. If the boundary were
+absent, a repeated piece would survive the frozen-source tests by
+the reuse property, and a material piece would survive its correct
+fresh stride by the induction hypothesis. This proves a polynomial
+budget for fresh calls of the required depth.
+
+For fixed D, the **number of deposits** is polynomial independently
+of how many anchors are already stored. There are at most B phrases
+per fresh call and one per reuse call, O(n) scales per phrase,
+O(√B) attempts per scale, and at most √B direct subcalls per attempt.
+The ordinary bottom level adds O(B+√B) anchors per attempt. Induction
+through D levels bounds all deposited pieces and anchors, including
+the partial attempts. Now apply the ordinary median charge bound
+separately at each copy search, with this polynomial bound on the
+available anchors. End-of-attempt truncations charge the attempt.
+Every accepted global round still either charges such an event or
+reaches a horizon. This bounds all rounds and dictionary sizes, and
+the fixed-depth operations above complete the polynomial bit bound.
+
+The [learner tests](test_carry_return_nested.py) check depths two and
+three under both packed criteria. They also parse multiple factors
+against a frozen source, append the results in reverse order, check
+the recursive invariant by literal searches and then parse a factor
+crossing the old and new portions.
