@@ -4,7 +4,7 @@
 title = "Packed periods and recursive rank cuts"
 notes = """
 local-history idle-history additive-history additive-layers additive-conditional time-tensor phase-rows phase-series site-periods level-history* path-history path-potential path-locality rank-history rank-factor local-history-* rank-merge counting-results layer-clock
-paired-layers paired-critical paired-launch paired-history paired-arch paired-gap paired-verify* paired-factor-* paired-signal paired-clamp binary-clamp paired-erasure-bound paired-exits paired-autonomy paired-boundary parity-layers event-clock
+paired-layers paired-critical paired-launch paired-launch-density paired-history paired-arch paired-gap paired-verify* paired-factor-* paired-signal paired-clamp binary-clamp paired-erasure-bound paired-exits paired-autonomy paired-boundary parity-layers event-clock
 rank-cover rank-cover-* rank-release-* pruned-forest rank-fringes rank-anchors rank-peak-bits rank-peak-context rank-separation rank-alignment rank-alignment-census rank-alignment-orbits rank-shifts rank-factor-runs rank-repeat rank-periodic-valleys rank-periodic-six rank-periodic-left rank-* facilitated-sweep gap-walks gap-peaks peak-clock-obstruction gap-transfer subset-* necklace-rotations parallel-relaxations
 canonical-period-bounds canonical69-shared-wait carry-return-*
 """

@@ -78,6 +78,15 @@ The 49-tick example illustrates the copying step. The proof
 that just two collision bits suffice to bound its cost also
 uses the reflection symmetry of the packed lap.
 
+The [lag test](rank-mask-lags.md) separates the individual
+mask scores from the extra cost of reading two masks together.
+At each lag record how long two prefixes can agree while
+still allowing all four combinations of next bits at the two
+different times. With small individual scores, an exponential
+joint score requires exponentially many lags with exponentially
+long agreement. One can require the four witnesses to agree
+on the starting row of any prescribed \(o(n)\) sites.
+
 There is an [unconditional bound at linear time](rank-trace-capacity.md).
 Even if we pool all Catalan starts and watch every site except
 one interval of length at least a fixed fraction of n, the
@@ -97,6 +106,11 @@ For full exponential growth at even widths a separate
 2.4069 of delayed attachments to observed shorter tapes, for
 arbitrarily large shorter sizes. The ratio is taken over
 distinct tapes from recursive splits on packed laps.
+The [density bound](paired-launch-density.md) also forces
+many splits where the same left tape admits every one of
+the first K possible attachment positions, for each fixed K.
+This statement extends to prescribed bounded sequences of
+attachments.
 
 There is a [stopping test](rank-mask-transport.md) for reading
 the current at an edge from a finite past of ordinary masks.
@@ -163,6 +177,36 @@ have exponentially large least periods, even when collision
 ticks are deleted. The [width 49 example](rank-mask-centered.md)
 hides 52 current differences in 555 ticks, but both currents
 repeat every 21 ticks there.
+
+### Which hidden transfers matter
+
+An [open strip](rank-mask-open.md) admits the large current
+families above with simple mask histories, exact rank reflection
+and zero net current. Its exterior updates are unrestricted.
+Two further tests use different features of the actual paths.
+Each also assumes small average log score of ordinary mask pairs.
+
+* The [diagonal test](rank-mask-diagonals.md) keeps the minimum
+  amount over \(2b+1\) successive transfers on one path. A
+  descending diagonal of ordinary collision runs gives these
+  amounts in the opposite direction. Even after discarding
+  short paths, exponential adjacent complexity forces high
+  joint scores of the minimum word and its reversal for every
+  fixed b. One may discard the most common amount for each
+  shape, then use [binary probes](rank-mask-lag-probes.md)
+  and [one rectangle per reflection center](rank-mask-lag-centers.md).
+  There is also a [sparse difference record](rank-mask-survival.md)
+  common to all cuts and all radii above a given threshold.
+* The [endpoint test](rank-mask-endings.md) ignores transfers
+  passing all the way through a strip. For the other incoming
+  paths it suffices to know where they end. The
+  [conflict condition](rank-mask-conflicts.md) requires many
+  windows agreeing on the boundary observations in which every
+  two windows have some entry differing in **both** amount and
+  last site at the same tick. Of the 52 differing amounts at
+  width 49, only [26 also differ in last site](rank-mask-centered.md#where-the-incoming-paths-stop).
+
+### Further ordinary comparisons
 
 One can also skip distance two at both parities. The
 [branch count](rank-mask-branching.md) uses ordinary

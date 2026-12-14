@@ -128,6 +128,11 @@
 - Code · [`paired_launch.py`](../../paired_launch.py)
 - Tests · [`test_paired_launch.py`](../../test_paired_launch.py)
 
+## [Many splits must support every early attachment](../../paired-launch-density.md)
+
+- Code · [`paired_launch_density.py`](../../paired_launch_density.py)
+- Tests · [`test_paired_launch_density.py`](../../test_paired_launch_density.py)
+
 ## [Binary walks and changing the direction of prediction](../../paired-history.md)
 
 - Code · [`paired_history.cpp`](../../paired_history.cpp)
@@ -842,6 +847,18 @@
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
 - Tests · [`test_rank_mask_clock.py`](../../test_rank_mask_clock.py), [`test_rank_relation.py`](../../test_rank_relation.py)
 
+## [Requiring a change in amount and last site at the same tick](../../rank-mask-conflicts.md)
+
+## [Keeping only the minimum on long collision diagonals](../../rank-mask-diagonals.md)
+
+- Code · [`rank_mask_diagonals.py`](../../rank_mask_diagonals.py)
+- Tests · [`test_rank_mask_diagonals.py`](../../test_rank_mask_diagonals.py)
+
+## [Only the paths that end inside a strip](../../rank-mask-endings.md)
+
+- Code · [`rank_mask_endings.py`](../../rank_mask_endings.py)
+- Tests · [`test_rank_mask_endings.py`](../../test_rank_mask_endings.py)
+
 ## [The spatial cost of unresolved current](../../rank-mask-errors.md)
 
 - Code · [`rank_mask_errors.py`](../../rank_mask_errors.py)
@@ -856,6 +873,15 @@
 
 - Tests · [`test_rank_mask_interpolation.py`](../../test_rank_mask_interpolation.py)
 
+## [A single rectangle per reflection center](../../rank-mask-lag-centers.md)
+
+## [One parity of a diagonal minimum in both directions](../../rank-mask-lag-probes.md)
+
+## [Counting by the temporal separation of two independent mask choices](../../rank-mask-lags.md)
+
+- Code · [`rank_mask_lags.py`](../../rank_mask_lags.py)
+- Tests · [`test_rank_mask_lags.py`](../../test_rank_mask_lags.py)
+
 ## [A mask disagreement confined to two edges for linear time](../../rank-mask-localized.md)
 
 - Tests · [`test_rank_mask_localized.py`](../../test_rank_mask_localized.py)
@@ -863,6 +889,11 @@
 ## [Two shifted drops supply the marks on one collision mask](../../rank-mask-marks.md)
 
 - Code · [`rank-mask-marks.py`](../../rank-mask-marks.py)
+
+## [Hidden currents with zero net flux and full rank reflection](../../rank-mask-open.md)
+
+- Code · [`rank_mask_open.py`](../../rank_mask_open.py)
+- Tests · [`test_rank_mask_open.py`](../../test_rank_mask_open.py)
 
 ## [An ordinary XOR test without adjacent comparisons](../../rank-mask-orientation.md)
 
@@ -881,6 +912,10 @@
 
 - Code · [`rank_mask_relay.py`](../../rank_mask_relay.py)
 - Tests · [`test_rank_mask_relay.py`](../../test_rank_mask_relay.py)
+
+## [Sparse differences encode all larger radii](../../rank-mask-survival.md)
+
+- Tests · [`test_rank_mask_survival.py`](../../test_rank_mask_survival.py)
 
 ## [An exponential tail for pile lifetimes and mask decoding](../../rank-mask-transport.md)
 
