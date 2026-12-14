@@ -54,3 +54,37 @@ class NativeProductTests(unittest.TestCase):
             (58, 7763970, 3931, 16, 108102, 4504, 16, 355, 122, 0, 0, 0, 1623, 0, 0,
              511, 24, 34, 44, 58, 670336, 764776, 1491652, 1586092),
         ])
+
+    def test_exterior_threshold(self):
+        # Abstract path counts, without claiming physical realizability.
+        # The ancestor two levels above the square supplies the large score.
+        code = """
+        #define main census_main
+        #include "rank_gap_products.cpp"
+        #undef main
+        #include <cassert>
+        int main() {
+            Graph g(2, 1, true);
+            g.nodes = {
+                {24,0,1,16,{}},
+                {24,2,1,18,{0}}, {24,3,25,18,{0}},
+                {48,1,1,20,{1,2}},
+                {48,2,1,22,{3}}, {48,4,49,22,{3}},
+                {96,1,1,24,{4,5}},
+                {96,0,1,26,{6}}, {9120,0,97,26,{}},
+                {9216,0,1,64,{7,8}}
+            };
+            Census full(g,1,true,true);
+            assert(full.squares == 1 && full.extended == 1 && full.inner_span == 48);
+            g.nodes.back().clock = 9215;
+            Census one(g,1,true,true);
+            assert(one.squares == 1 && !one.extended && one.inner_span == 24);
+            g.nodes.back().clock = 1;
+            Census none(g,1,true,true);
+            assert(none.squares == 1 && !none.extended_pairs && !none.inner_span);
+        }
+        """
+        check = self.exe.with_name("threshold")
+        subprocess.run(["g++", "-std=c++17", "-I", Path(__file__).parent, "-x", "c++",
+                        "-", "-o", check], text=True, input=code, check=True)
+        subprocess.run([check], check=True)
