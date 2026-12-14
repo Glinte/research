@@ -166,6 +166,11 @@
 - Code · [`facilitated_sweep.py`](../../facilitated_sweep.py)
 - Tests · [`test_facilitated_sweep.py`](../../test_facilitated_sweep.py)
 
+## [Two rotations of balanced binary words](../../necklace-rotations.md)
+
+- Code · [`necklace_rotations.py`](../../necklace_rotations.py)
+- Tests · [`test_necklace_rotations.py`](../../test_necklace_rotations.py)
+
 ## [Four parallel relaxations](../../parallel-relaxations.md)
 
 - Code · [`short_cycle_count.py`](../../short_cycle_count.py)
@@ -215,6 +220,11 @@
 
 - Code · [`carry_return_bits.py`](../../carry_return_bits.py), [`carry_return_gains.py`](../../carry_return_gains.py), [`carry_return_gaps.py`](../../carry_return_gaps.py), [`carry_return_masks.py`](../../carry_return_masks.py), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_carry_return_bits.py`](../../test_carry_return_bits.py), [`test_carry_return_gains.py`](../../test_carry_return_gains.py), [`test_carry_return_gaps.py`](../../test_carry_return_gaps.py), [`test_carry_return_masks.py`](../../test_carry_return_masks.py)
+
+## [Stopping a phase prediction at its first certified hit](../../carry-return-halt.md)
+
+- Code · [`carry_return_halt.py`](../../carry_return_halt.py)
+- Tests · [`test_carry_return_halt.py`](../../test_carry_return_halt.py)
 
 ## [Excluding return times by moving ranks in one eroding prefix](../../carry-return-layers.md)
 
@@ -266,6 +276,11 @@
 - Code · [`carry_return_turn.py`](../../carry_return_turn.py)
 - Tests · [`carry_return_turn_test.py`](../../carry_return_turn_test.py)
 
+## [Learning unions of translated phase rows](../../carry-return-union.md)
+
+- Code · [`carry_return_basis.py`](../../carry_return_basis.py), [`carry_return_union.py`](../../carry_return_union.py)
+- Tests · [`test_carry_return_basis.py`](../../test_carry_return_basis.py), [`test_carry_return_union.py`](../../test_carry_return_union.py)
+
 ## [Colex carries by the larger of two values](../../carry-return-values.md)
 
 - Code · [`carry_return_values.py`](../../carry_return_values.py)
@@ -275,3 +290,8 @@
 
 - Code · [`carry_return_walls.py`](../../carry_return_walls.py)
 - Tests · [`test_carry_return_walls.py`](../../test_carry_return_walls.py)
+
+## [Phase diagrams with cancellation at equal times](../../carry-return-xor.md)
+
+- Code · [`carry_return_xor.py`](../../carry_return_xor.py)
+- Tests · [`test_carry_return_xor.py`](../../test_carry_return_xor.py)

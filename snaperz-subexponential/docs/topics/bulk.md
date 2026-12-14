@@ -121,6 +121,11 @@
 - Code · [`height_clip.py`](../../height_clip.py), [`height_clip_check.cpp`](../../height_clip_check.cpp)
 - Tests · [`test_height_clip.py`](../../test_height_clip.py)
 
+## [Which parts of the height history can be skipped?](../../height-excursions.md)
+
+- Code · [`height_excursions.py`](../../height_excursions.py), [`sixteen_section.py`](../../sixteen_section.py)
+- Tests · [`test_height_excursions.py`](../../test_height_excursions.py)
+
 ## [Closing the wave collision: an exact cycle at growing width](../../height-four-wave-cycle.md)
 
 - Code · [`height_four_wave.py`](../../height_four_wave.py)
@@ -140,8 +145,8 @@
 
 ## [Local reconstruction of earlier phases on the height cycles](../../height-rows.md)
 
-- Code · [`carry_return_resets.py`](../../carry_return_resets.py), [`height_rows.py`](../../height_rows.py)
-- Tests · [`carry_return_resets_test.py`](../../carry_return_resets_test.py), [`test_height_rows.py`](../../test_height_rows.py)
+- Code · [`carry_return_resets.py`](../../carry_return_resets.py), [`height_rows.py`](../../height_rows.py), [`mass_kernel_markers.py`](../../mass_kernel_markers.py)
+- Tests · [`carry_return_resets_test.py`](../../carry_return_resets_test.py), [`mass_kernel_markers_test.py`](../../mass_kernel_markers_test.py), [`test_height_rows.py`](../../test_height_rows.py)
 
 ## [Sharp initial deletion runs from shallow words](../../height-runs.md)
 

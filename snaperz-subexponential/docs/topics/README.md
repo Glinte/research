@@ -7,7 +7,7 @@ Run commands from the [project directory](../../README.md).
 
 | Topic | Notes | Start here |
 | --- | ---: | --- |
-| [Packed periods and recursive rank cuts](packed.md) | 54 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
+| [Packed periods and recursive rank cuts](packed.md) | 58 | [Constructing a lap from the complexity of individual site histories](../../local-history.md) |
 | [Walls, transfers and first arrivals](wall.md) | 34 | [Growing packed periods by reversing stacks of terminal runs](../../wall-stacks.md) |
 | [Terminal queries, colex corrections and deletion codes](terminal.md) | 35 | [A uniform bound for the weighted recursion and its last several digits](../../terminal-recursion-bound.md) |
 | [Erasures, completions and growing clock bounds](erasures.md) | 27 | [A global invariant from an eroding Catalan prefix](../../eroding-prefix-invariant.md) |
@@ -20,7 +20,7 @@ Run commands from the [project directory](../../README.md).
 | [Frontiers and controlled dynamics](frontier.md) | 38 | [An exponential ordinary period from a ternary counter](../../frontier-counter.md) |
 | [Dividers, transport and queues](dividers.md) | 34 | [A four-digit period lift on one parity of time](../../divider-growth.md) |
 | [Cycle families, spectra and intervals](cycles.md) | 30 | [Exponentially many distinct periods at the same width](../../period-spectrum.md) |
-| [Bulk motion, rings and waves](bulk.md) | 33 | [Zero entropy below density one, and mixing transport above it](../../bulk-entropy.md) |
+| [Bulk motion, rings and waves](bulk.md) | 34 | [Zero entropy below density one, and mixing transport above it](../../bulk-entropy.md) |
 | [Contact traces and spatial profiles](contacts.md) | 25 | [Balanced-prefix contact lattices](../../contact-lattice.md) |
 | [Membership tests, invariants and filters](invariants.md) | 29 | [Canonical membership can support counting without phase coordinates](../../canonical-membership-counting.md) |
 | [Algebraic and spectral approaches](algebra.md) | 26 | [Spectral matrix encodings: one obstruction and a positive control](../../spectral-matrix-embeddings.md) |
