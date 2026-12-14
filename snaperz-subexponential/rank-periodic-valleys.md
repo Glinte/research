@@ -80,33 +80,13 @@ Write \(T=Z_2\). At the first tick \(u=0\) requires \(T(0)=h\),
 since Z then stays by J. At the last tick \(v=0\) holds exactly
 when \(T(m-1)=h\).
 
-**Two visits.** Here Z descends and immediately ascends. T must
-be separated at time 1, just as in the one-visit case. From
-\(u=0\) it therefore moves from h to \(h+1\), stays there and
-returns to h at time \(m-1\). From \(u=1\) we must have
-\(T(0)\ge h+2\), since a tie would persist through the left moves
-of Z. T stays there through time \(m-1\). This proves \(u=v\)
-and both follower identities.
-
-**Three or more visits.** Z has the displayed valley at times
-1 through \(m-1\), with bottom duration \(b-1\). Applying the
-same elementary tie and speed argument to Z gives
-\[
-   T(0)=h+u,\qquad T(m-1)=h+v .
-\]
-Indeed T follows Z down from h at time 1 and reaches h on the
-way back at \(m-2\). At the first tick a tie at \(h+1\) is
-necessary when \(u=1\) to reach h, and the final stay or advance
-of T is determined by v. At times 1 through \(m-2\), T itself
-has the valley with bottom duration \(b-2\).
-
-Now \(u=0\) exactly when \(Z_3(0)=h\). In that case T stays by J,
-and for \(u=1\) its follower starts at least at \(h+1\).
-Likewise \(v=0\) exactly when \(Z_3(m-2)=h\), by the rank gate
-of T with updated predecessor \(Z(m-1)=h\). Induction applied to
-T gives \(Z_3(0)=Z_3(m-2)\), so \(u=v\). Its bit is u and its
-remaining follower identities have precisely the required times
-since \((m-2)+1-(j-2)=m+1-j\). This finishes the proof.
+The positions just obtained for Z at times 1 through \(m-1\)
+give the same valley with bottom duration \(b-1\). By induction
+\(T(0)=T(m-1)\), including the possible absent case. Since
+\(u=1\) implies \(T(0)\ge Z(0)=h+1\), it follows that \(u=v\)
+and this is also the bit for the induction on Z. Its follower
+identities give exactly the required times for \(j\ge2\), since
+\((m-1)+1-(j-1)=m+1-j\).
 
 ## Checks
 
