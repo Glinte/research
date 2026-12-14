@@ -26,6 +26,7 @@ Use a cap that fits available memory for large widths.
     /tmp/local-history --singletons 16
     /tmp/local-history --visible 18
     /tmp/local-history --multiple 36
+    /tmp/local-history --flux 35
 
 These modes include the root at tick zero and omit its first return.
 The first line reports the period p. The optional cap still counts
@@ -113,6 +114,34 @@ than I at all six widths. Locating the ends uses information
 from neighboring runs. It can distinguish equal substrings
 near their boundaries. None of these ratios measures the
 additional cost of checking the gaps.
+
+### Marked masks and retained gaps at every width
+
+For either parity and n at least two, `--flux` measures the
+[all-width visible bound](rank-flux-visible.md) at sites
+\(1\le j<n\). E uses the incoming mask with the two
+first-hit marks and the silent wait start. D uses the
+pair of bits on each gap between consecutive visible
+episodes that both discharge multiple times. Count all
+factors of this list, even those the scanner handles
+directly. The first and last episodes are never paired
+across the root. Empty lists print as 0/1 before taking
+the minimum parameter value of one.
+
+| Width | E site | E | D site | D |
+|---:|---:|---:|---:|---:|
+| 21 | 10 | 345/16 | 4 | 2/1 |
+| 26 | 10 | 348/16 | 24 | 96/16 |
+| 29 | 22 | 2419/18 | 20 | 255/11 |
+| 31 | 23 | 28105/23 | 23 | 1420/11 |
+| 35 | 23 | 54490/26 | 20 | 2649/13 |
+| 36 | 25 | 3685/26 | 24 | 319/13 |
+| 42 | 26 | 67953/34 | 24 | 2481/17 |
+| 50 | 27 | 135871/39 | 20 | 5922/21 |
+
+E is larger on these samples. On [open strips](rank-gap-strip.md)
+the gap test can be exponentially costly even when all
+individual marked masks have bounded factor ratios.
 
 ## What is measured
 

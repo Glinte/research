@@ -104,6 +104,28 @@ def visible_words(rows, i):
     return tuple(marked), gaps, tuple(drops)
 
 
+def flux_words(rows, i):
+    p = len(rows)
+    starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
+    stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
+    marked = [int(bool(x[i-1] and x[i])) for x in rows]
+    right = [i+1 < len(x) and bool(x[i+1]) for x in rows]
+    visible = []
+    for k, (start, stop) in enumerate(zip(starts, stops, strict=True)):
+        hit = marked.index(1, start, stop)
+        if not any(right[t] or rows[t][i] > 1 for t in range(start, stop)):
+            if start < hit:
+                marked[start] = 4
+            continue
+        multiple = right[start:stop].count(False) > 1
+        visible.append((k, multiple))
+        if start < hit:
+            marked[hit] = 2+multiple
+    gaps = tuple((b > a+1, right[stops[a] % p])
+                 for (a, m), (b, n) in pairwise(visible) if m and n)
+    return tuple(marked), gaps
+
+
 def multiple_words(rows, i):
     p = len(rows)
     starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
@@ -406,6 +428,24 @@ class LocalHistory(unittest.TestCase):
                 short = subprocess.run(cmd+[str(len(rows)-2)], capture_output=True, check=False)
                 self.assertNotEqual(short.returncode, 0)
                 self.assertFalse(short.stdout)
+
+    def test_flux(self):
+        for n in range(2, 20):
+            rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--flux", str(n)]
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[:2], [f"lap {len(rows)}", "site E_d E_k D_d D_k"])
+            expected = []
+            for i in range(1, n):
+                mask, gaps = flux_words(rows, i)
+                expected.append((i, *peak(mask), *peak(gaps)))
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-2]], expected)
+            for j, name, line in zip((1, 3), "ED", out[-2:], strict=True):
+                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+                label, i, d, k, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+                self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
 
     def test_multiple(self):
         for n in range(2, 19, 2):
@@ -979,6 +1019,6 @@ class LocalHistory(unittest.TestCase):
                      ["--singletons", "8", "29", "0"],
                      ["--visible", "7"], ["--visible", "8", "29", "0"],
                      ["--multiple", "7"], ["--multiple", "8", "29", "0"],
-                     ["--multiple", "8", "28"]):
+                     ["--multiple", "8", "28"], ["--flux", "9", "2"], ["--flux", "9", "99", "0"]):
             status = subprocess.run([self.exe, *args], capture_output=True, check=False)
             self.assertNotEqual(status.returncode, 0)
