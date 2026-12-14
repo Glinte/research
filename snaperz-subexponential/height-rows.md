@@ -265,15 +265,15 @@ all three classes of u into {0,1}. A one exchanges those two
 classes. Therefore the pattern 0, any number of ones, 0 resets
 the carry to zero, regardless of what lay farther right.
 
-Let E_r be the absence of that pattern in y_(-r+1),...,y_0.
+Let N_r be the absence of that pattern in y_(-r+1),...,y_0.
 A quantitative consequence is
 
-    1/(2g) ≤ Pr(E_r) + sum_(i=−r+1)^0 L_i,
+    1/(2g) ≤ Pr(N_r) + sum_(i=−r+1)^0 L_i,
     L_i = H(X_i | X_j for j<i, Y_i, D).                       (6)
 
 Indeed Y through level zero and the single bit X_0 recover all X
-through zero by (5). Off E_r, Y alone through zero recovers X
-through −r. Thus the residual entropy through −r is at most Pr(E_r).
+through zero by (5). Off N_r, Y alone through zero recovers X
+through −r. Thus the residual entropy through −r is at most Pr(N_r).
 Use the chain rule on the remaining r sites and discard some of
 the conditioning to bound the rest by the sum in (6). Equation
 (4) supplies the lower bound.
@@ -295,7 +295,7 @@ site predictable can grow faster than any fixed window.
 
 ### What can prevent a reset
 
-Put E equal to the intersection of all E_r. On E almost surely
+Put E equal to the intersection of all N_r. On E almost surely
 the entire spatial row Y is shallow, meaning it takes only the
 values zero and one. In fact there are bits z_j such that
 
@@ -331,3 +331,64 @@ Consequently positive exponential growth requires either a
 positive loss at some finite distance to the left of a marker,
 or positive probability for (7). The estimate does not by itself
 exclude either possibility.
+
+## 7. Common phase information carries zero entropy
+
+A binary observation of the stationary array, invariant almost
+surely under recentering at the next marker, has temporal entropy
+rate zero. In particular let E_s be the indicator that the spatial
+row X(s) has no reset anywhere, as in Section 6. The whole sequence
+of E_s may be added to the conditioning in (4) without changing
+the entropy bound.
+
+Here is a direct proof. At a fixed phase group the spatial row
+into blocks between consecutive markers, including the first
+marker of each block. This gives a stationary process W_j under
+marker shifts, of finite one-letter entropy. The block length has
+finite mean, hence finite entropy by comparison with a geometric
+distribution. Given length d there are at most exponentially many
+blocks in d. Indeed the starting height is a bit and the d
+nonnegative occupancies through the next marker sum to at most
+d+1, giving at most twice binom(2d+1,d) choices.
+
+The full array need not follow from the row at time zero. First
+approximate the invariant observation to error probability δ by
+a function of finitely many blocks on finitely many phases, and
+translate this approximation in time and marker index. Such an
+approximation exists since finite observations generate the array
+and D. If the earliest needed phase is −a with a≥0, use W for
+the row there. The first t letters of the observed process can
+now be predicted, with error probability at most δ per letter,
+from O(t) consecutive W blocks. The forward rule uses only two
+earlier levels per tick. The block lengths already record the
+marked locations needed for the approximation.
+
+By invariance the same prediction can be made from either of
+two disjoint adjacent windows U,V of that length. Their mutual
+information is o(t) by the spatial entropy rate, since it is
+twice the entropy of one window minus that of a double window.
+For the observed t-letter word Z,
+
+    H(Z) ≤ I(U,V) + H(Z | U) + H(Z | V)
+         ≤ o(t) + 2t H_binary(δ),
+
+where I(U,V) denotes mutual information and δ<1/2. For the first
+inequality use I(U,V)≥I(Z,V)−H(Z | U). For the second, given
+a window it is enough to specify the prediction error bits.
+Letting δ decrease to zero proves the assertion.
+
+In particular, in computing the conditional entropy rate of B,
+one can supply the E sequence for free. For fixed r, first encode
+E from −r through t+r, costing o(t) bits of entropy. Then use
+the conditional entropy chain rule on B from t−1 down to zero,
+keeping D and conditioning at each step on up to r future B bits
+and the 2r+1 nearby E bits. Divide by t, let t increase without
+bound, and then let r increase. The result is
+
+    H(B_0 | B_1,B_2,..., D, all E_s) = H(B_0 | B_1,B_2,..., D).
+
+Each E_s is measurable from the entire lower trajectories at any
+marker. In fact no reset anywhere agrees almost surely with no
+reset to the left of that marker by Section 6. Therefore conditioning
+on all E_s preserves the independence of the marker bit from all
+lower trajectories. The proof of (4) now applies unchanged.
