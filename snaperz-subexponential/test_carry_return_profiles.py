@@ -4,7 +4,7 @@ from random import Random
 import unittest
 
 from carry_return_profiles import (
-    Record, TreeWalks, branches, child, parent, profiles, recorded,
+    Record, TreeWalks, Verify, branches, child, parent, profiles, recorded,
 )
 from local_history_words import Words
 from rank_history import D, F, J, U
@@ -77,3 +77,91 @@ class WalkTests(unittest.TestCase):
         offers = {start: pair, left: down, right: down}
         self.assertEqual(TreeWalks(w).read(offers, 4*laps-1, start),
                          (right, {start: 2*laps, left: laps, right: laps-1}))
+
+
+def trace(n, samples):
+    x = (n,) + (0,)*(n-1)
+    records, seen, path = {}, {}, [particles(x)]
+    while True:
+        t = len(path)-1
+        x = sweep(x)
+        p, q = path[-1], particles(x)
+        for i, j in enumerate(p):
+            node = label(p, i, samples)
+            key = i, node
+            move = q[i]-j
+            if not move and i and q[i-1] == j:
+                move = J
+            right = min(2, p[i+1]-j) if i+1 < n else 0
+            after = min(2, q[i+1]-q[i]) if i+1 < n else 0
+            # A selected rank is counted if every intervening depth
+            # strictly exceeds this rank's current depth.
+            k = sum(all(a-p[a] > i-j for a in range(i+1, r+1)) for r in samples if r > i)
+            word = records.setdefault(key, [])
+            clock = 0
+            if word and word[-1].move == U and word[-1].right == 2:
+                clock = t-seen[key]
+            word.append(Record(move, right, after, clock, k))
+            seen[key] = t
+        path.append(q)
+        if not q[-1]:
+            return path, records
+
+
+class VerifyTests(unittest.TestCase):
+    def test_prefixes(self):
+        for n in range(1, 13):
+            for samples in ((), range(0, n, 2), range(n)):
+                path, data = trace(n, samples)
+                w = Words()
+                check = Verify(w, samples)
+                offers = {key: w.build(seq) for key, seq in data.items()}
+                for t in {0, 1, len(path)//2, len(path)-2, len(path)-1}:
+                    result = check.prefix(n, offers, t, exclude_return=False)
+                    self.assertEqual(result.positions, path[t])
+                self.assertIsNone(check.prefix(n, offers, len(path)-1))
+
+    def test_tampering(self):
+        n = 9
+        samples = {2, 5, 6, 8}
+        path, data = trace(n, samples)
+        w = Words()
+        check = Verify(w, samples)
+        offers = {key: w.build(seq) for key, seq in data.items()}
+        rng = Random(23)
+        legal_alternatives = 0
+        for key, seq in data.items():
+            i, node = key
+            j = rng.randrange(len(seq))
+            c = seq[j]
+            cases = [c._replace(right=(c.right+1) % 3),
+                     c._replace(move=F if c.move != F else U),
+                     c._replace(after=(c.after+1) % 3),
+                     c._replace(delay=c.delay+1)]
+            for k, item in enumerate(seq):
+                if item.right or i+1 == n:
+                    continue
+                choices = [b for b in branches(node)
+                           if b != item.branch and (b or i+1 not in samples)]
+                if choices:
+                    legal_alternatives += 1
+                    alt = item._replace(branch=choices[0])
+                    bad = {**offers, key: w.build(seq[:k]+[alt]+seq[k+1:])}
+                    self.assertIsNone(check.prefix(n, bad, len(path)-1, False))
+                    break
+            for alt in cases:
+                bad = {**offers, key: w.build(seq[:j]+[alt]+seq[j+1:])}
+                self.assertIsNone(check.prefix(n, bad, len(path)-1, False))
+        self.assertGreater(legal_alternatives, 8)
+
+    def test_repeated_lap(self):
+        n, samples = 7, (2, 4, 6)
+        path, data = trace(n, samples)
+        w = Words()
+        check = Verify(w, samples)
+        offers = {key: w.build(seq) for key, seq in data.items()}
+        for _ in range(32):
+            offers = {key: w.join(x, x) for key, x in offers.items()}
+        p = len(path)-1
+        answer = check.prefix(n, offers, p*(1 << 32)-3, False)
+        self.assertEqual(answer.positions, path[-4])
