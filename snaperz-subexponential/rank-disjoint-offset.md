@@ -248,6 +248,74 @@ and hence every target word. There are at most
 \(k(2H)^{r-1}\) possibilities in the group. Summation gives
 (2).
 
+### Two offsets suffice for the four collision readings
+
+For the [mask counter](rank-mask-clock.md) take the annotated
+readings A and B on each of cuts j and \(j+1\), in that order.
+Use E for the largest factor ratio of one raw collision mask.
+Then for every arithmetic budget,
+\[
+                         F\le \operatorname{poly}(n) E^4 H^2 .
+\]
+At **even widths** one can restrict H to tests where the
+anchor and the distinguished moving tape are on **opposite
+cuts**. The other coordinates may still move. This is a
+restriction on the obstruction, with growth open.
+
+Use the groups in (2). Each individual ratio is \(O(n^2 E)\).
+For \(k<8n\) just charge \(k^4\) targets per group. Otherwise
+keep the anchor and two more coordinates. Their residues and
+\(z_l\) specify the three target words including margins of
+\(3n\) ticks on each side, since each \(u_i\) is known modulo
+\(p_i\) and the padded intervals fit in \([-8k,8k)\).
+There are at most \(k(2H)^2\) choices. We show that the
+omitted word has only polynomially many possibilities.
+
+First omit either **right** reading other than the anchor.
+Work with raw masks M and N from the retained readings.
+Suppose N on the right is missing. On the left the
+[clock rule](rank-mask-clock.md#a-bounded-clock-comparison)
+gives \(P=P_j\) and its flux throughout the target with
+\(2n\) margins. Supply the initial P and use at most n
+ticks of right lookahead. Supply also the initial central
+pile x. Since \(xS_{j+1}=xM_{j+1}\), evolve
+\[
+               x'=xM_{j+1}+[x>0]+P-P'.
+\]
+This gives \(R=P_{j+1}=P+x\). Its flux emits the missing
+N word on the clock \(t+n-R(t)\), which stays within n
+ticks ahead. Thus the target and its n following bits are
+covered. Supply the two initial residues of the omitted
+reading to recover its annotations. Exterior masses and
+readings are constants.
+
+If M is missing instead, reverse the padded raw words and
+exchange M with N on **both** cuts. Indeed for any actual
+occurrence, reading N at decreasing ticks t gives M at
+increasing ticks \(-t\) on the same cyclic lap, and conversely.
+The preceding reconstruction therefore applies at these
+new times, supplying fresh boundary data. Reverse the recovered
+raw bits back and supply the original starting residues.
+This argument never reverses running counts as though they
+were raw bits.
+
+At even widths we can also omit either **left** reading.
+Again take missing N first. The right pair gives R and
+\(F_{j+1}=R-R'\). Now
+\[
+                S_j=M_j\lor[F_{j+1}\ne0].
+\]
+Indeed a positive [left member](support-alphabet.md#two-ticks-at-even-width)
+has a positive right neighbor. A positive right member
+with \(M_j=0\) is even and sends positive flux if that
+neighbor is empty. At zero both terms vanish. Supply a
+final P and work backwards. At \(S_j=0\) take \(P=R\),
+and at \(S_j=1\) take \(P=P'-M_j\). This recovers the
+missing N by emission, with the same margins. Reversal
+handles missing M. Hence at even width always omit the
+anchor's partner on its own cut, so only opposite-cut
+residue counts enter the proof.
+
 ### Sharp dependence on the number of shifts
 
 For general input words even the difficult ratio can need
