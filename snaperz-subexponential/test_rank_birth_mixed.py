@@ -65,7 +65,7 @@ def check_strips(rows, prefix, mass, count, stats):
             stats["strip ticks"] += len(rows)
 
 
-def check(n, cycles, *, packed=False):
+def check(n, cycles, *, packed=False, measure=terminal):
     """Pool cyclic starts over every placement of the seven cuts at this width."""
     stats = Counter()
     groups = defaultdict(list)
@@ -75,7 +75,7 @@ def check(n, cycles, *, packed=False):
         stats["rows"] += period
         prefix = [tuple(accumulate(row, initial=0)) for row in rows]
         fields = [[0] * period] + [
-            terminal(rows, prefix, i, stats, packed) for i in range(1, n)
+            measure(rows, prefix, i, stats, packed) for i in range(1, n)
         ]
         mass = list(map(bytes, zip(*fields, strict=True)))
         count = [
