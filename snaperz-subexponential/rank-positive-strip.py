@@ -59,6 +59,7 @@ def episodes(values):
             end = start + 1
             while values[end % len(values)]:
                 end += 1
+            assert end - start + 2 <= LENGTH
             yield start, end
 
 
@@ -181,6 +182,7 @@ def discharges(c):
             before += 1
         while not c.pile[(t + after + 1) % size]:
             after += 1
+        assert before + gamma + after + 3 <= LENGTH
         records.append((before, after, gains, gamma, x - 1))
     return records
 
