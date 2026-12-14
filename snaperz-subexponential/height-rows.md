@@ -1533,3 +1533,106 @@ The row through those gaps is read from 1+sum_j (D_j−c(D_j))
 paired bits at the top. The upper entropy estimate and
 reweighting of Section 13 apply directly, with η≥1+2h.
 For gaps at least 106, this yields h≥1/(2g−16).
+
+## 17. First times that the high ranks fall to one
+
+The interval estimate in Section 16 can be improved using the
+order in which the ranks first decrease to one. Define
+
+    F(t) = t − [t≥7] − [t≥15] − [t≥20] − [t≥28].
+
+**Lemma.** In a strip as in Section 16, a block of consecutive
+ranks of height at least two at t ticks before the terminal
+binary profile has length at most F(t).
+
+The extra four restrictions use a finite calculation. Here we
+use only the lower marker and the T histories through the
+interval. We can take extra lifts above the strip when needed,
+either in the two-sided law or by the cyclic lift construction
+of Section 2, allowing a doubled period.
+
+### Order of the first decreases
+
+Index the profiles from the binary end by x^0,...,x^t, so
+G x^(j+1)=x^j. Suppose all the ranks in the block are at least
+two in x^t. For each rank i in the block, let j_i be the last
+j<t with x^j_i at most one. This exists by binarity.
+At this index the rank has value one and at j_i+1 it has value
+two by the unit decrease bound. For consecutive ranks i,i+1,
+
+    j_i > j_(i+1).
+
+Otherwise at index j_(i+1)+1 both are at least two, so the
+second stays at least two on returning to index j_(i+1) by
+(21), a contradiction. Thus the chosen indices are distinct.
+Read j=0,...,t−1 in order. Each chosen index marks one event,
+processing the ranks from right to left. Call the other indices
+skips. We test for t−s high ranks using exactly s skips.
+
+### A row moving by two phases on each skip
+
+Use odd columns A_j and their even predecessors B_j=H A_j,
+now numbered upwards from B_0 at the lower marker. Take i to
+be the next rank to process and set
+
+    p = 2(i+j)−1.
+
+On an event decrease i by one. Thus p stays fixed on events
+and increases by two on skips. After the last event keep using
+the rank one before the block. The following conditions refer
+to the phase and rank before processing index j.
+
+* On an event x^j_i=1. The rank stands at phase p and the
+  previous rank cannot stand there because its value would be
+  negative. Thus A_j(p)=1 with a rise into A_j(p+1), giving
+  B_j(p) positive and odd.
+* Once any event has occurred, rank i+1 is at least two at
+  index j. Its position is at most p+1. Counting ranks before
+  p+2 gives A_j(p+2)≥3. This also applies at j=t.
+* Immediately after an event we have B_j(p)≤1. Indeed the
+  preceding odd column was one at p, so B_j(p)≤2. Equality
+  forces B_j(p+1)=1 and then A_j(p+2)≤2, a contradiction.
+
+For the [enumeration](mass_kernel_release.py) store at phase p
+all heights from B_0 through A_(j−1), the number of skips, and
+whether the preceding index was an event. Start empty. Try all
+entries B_j(p),A_j(p) satisfying the unit upward bounds,
+A_j(p) odd, and B_j(p)≤1 at the marker or just after an event.
+Use the first condition above when taking an event. For both
+choices compute the row at p+2 by applying T twice and test the
+second condition when applicable. In these two steps the first
+pair is initially (b,1), then (b,2b), then (b′,1) by the marker
+rule. The last A entry when j≥1 does not depend on b′. On a
+skip keep the new row with either b′ and on an event keep the
+original row with its two appended heights.
+
+On every append also apply the backward test of Section 9.
+Take all three carry classes in (5), shorten the row by one
+on the right, and reject negative heights, incorrect odd-level
+parity or a first entry above one. Check the first two entries
+when present using the marker rule just given, including bit
+agreement from an odd phase to the next even one. Iterate down
+to a single entry. At least one path must survive. No joint
+consistency of these separate backward tests is needed.
+
+After t steps require s skips. Try a final pair B_t,A_t as
+above, without another event or skip, then r further pairs
+at the same phase subject only to the upward bounds, parity
+and the backward test. The table counts states after merging
+duplicates. Peak and total count the t ordinary stages. The
+last two columns count states with s skips before the final
+pair and those admitting the required extension.
+
+| t | s | r | Peak | Total | Before | Survive |
+|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 0 | 0 | 1 | 7 | 1 | 0 |
+| 15 | 1 | 4 | 15 | 117 | 4 | 0 |
+| 20 | 2 | 6 | 117 | 1251 | 28 | 0 |
+| 28 | 3 | 0 | 764 | 9965 | 0 | 0 |
+
+Each row excludes t−s consecutive high ranks and therefore
+also a longer interval. At any earlier time each extra tick
+can increase the maximum length by at most one by (21). This
+proves the lemma. The [checks](mass_kernel_release_test.py)
+verify the table and compare to direct lifts from binary
+profiles of width through eight.
