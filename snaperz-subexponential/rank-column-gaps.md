@@ -141,3 +141,123 @@ it starts at most h, and the final one-tick gap requires
 pile \(h+r+1\) there at tick \(r+1\). So it starts at h,
 has height zero and gains on every step, giving the absence
 on its left.
+
+## Constructions
+
+Take the observed site \(i=n-h\), followed by \(h-1\) zeros.
+Its arriving pile h then forces \(D_i=0\) by the total mass.
+Use phase \(i\bmod 2\) at tick zero so i is a right member.
+All displayed rows have even length and satisfy the Catalan
+prefix inequalities. To check the sector, the pairs of a left
+member and its right neighbor are either zero and an even
+pile, or two odd piles. Any unpaired head is even and any
+unpaired terminal is zero.
+
+**Odd \(h+r\).** Use
+\[
+                         (h,1^{r+1},0^{h-1}).
+\]
+The ones drop one per step from the right, at ticks 0 through
+r. Each remains one until its drop because its left neighbor
+is present. At the head h increases by one each step through
+tick \(r+1\), when it faces an empty site. It now sends
+\(h+r\) right, which reaches site i as h after r more steps,
+at tick \(2r+2\). Indeed at each empty site the incoming pile
+loses one, and prior to that arrival the site stays empty
+because its left neighbor was empty or a singleton. This
+attains the full-descent width bound.
+
+**Even \(h+r\) with \(r\ge5\).** Put \(a=i-r\). We first
+arrange for the triple at \(a,a+1,a+2\) to have values
+\[
+                      (h+t-2,1,3)
+\]
+from tick 2 through tick \(r-2\). The sites \(a+3,\ldots,i\)
+start as ones and drop from right to left at ticks 0 through
+\(r-3\). The left neighbor of a must be empty at ticks 2
+through r and positive on tick \(r+1\).
+
+For \(h\ge2\) let \(a=r+2+(h\bmod2)\), an even number. Take
+the first a sites to be
+\[
+       (a,0^{a-1})\quad(h\text{ even}),\qquad
+       (1,a-1,0^{a-2})\quad(h\text{ odd}).
+\]
+The second row is one inverse step after the first. In the
+first the rightmost occupied site advances one step per tick
+until reaching \(a-1\) at time \(a-1\), losing one unit at
+each new site. Thus in either case the first hit at \(a-1\)
+is at \(r+1\), since a zero pile does not read its right
+neighbor. Append the triple
+\[
+               (h-2,1,3)\quad(h\ge3),\qquad (2,0,2)\quad(h=2)
+\]
+and \(1^{r-2}0^{h-1}\). The second triple updates to
+\((1,1,3)\) in one tick. With the rightward ones still
+present the first pile of the triple then gains one per tick.
+This gives all stated conditions.
+
+For \(h=1\), r is odd. At \(r=7\) take the separate witness
+\((1,3,0,0,1,1,1,1)\). Direct updates give terminal support
+\(1\,0^{15}\,1\) through tick 16. In every other case take a
+smaller witness with \(h=1\), \(r'=(r-1)/2\). It exists by
+induction since \(r'=2,4\) or \(r'\ge5\). Let its width be a.
+Replace its last one by three and append \(0,0,1^{r-1}\).
+The added two units account for the two new zeros, so this
+preserves the Catalan conditions. Parities are unchanged on
+the old prefix, including its last pair, and the added cells
+are pairs of zeros followed by pairs of ones.
+
+The old terminal at \(a-1\) still drops at zero. Its own
+support and its left neighbor's update are unaffected since
+both the old and new piles are positive. Thus the original
+first a sites agree again on tick one and remain identical
+through the next birth there, since \(a-1\) stays empty on
+ticks 1 through \(2r'+1=r\). This gives the prescribed
+absence and arrival. The triple at a evolves as
+\[
+                 (0,0,1)\ \longrightarrow\ (2,0,2)\
+                            \longrightarrow\ (1,1,3)
+\]
+and continues as required. The recursive construction increases
+width by \(r+1\), so all these witnesses have \(n\le2r+h+4\).
+
+Here is the remaining evolution for both constructions with
+even \(h+r\), apart from the separate witness. Put \(H=h+r\).
+In the six sites starting at a, the last three initial ones
+have dropped by tick \(r-2\). The table shows the relevant
+entries, leaving blanks after a site ceases to matter.
+
+| Tick | a | \(a+1\) | \(a+2\) | \(a+3\) | \(a+4\) | \(a+5\) |
+|---|---:|---:|---:|---:|---:|---:|
+| \(r-2\) | \(H-4\) | 1 | 3 | 0 | 0 | 0 |
+| \(r-1\) | \(H-3\) | 1 | 0 | 2 | 0 | 0 |
+| \(r\) | \(H-2\) | 0 | 0 | 1 | 1 | 0 |
+| \(r+1\) | 1 | \(H-3\) | 0 | 2 | 0 | 0 |
+| \(r+2\) | 1 | 0 | \(H-4\) | 1 | 1 | 0 |
+| \(r+3\) | 0 | 0 | \(H-3\) | 1 | 0 | 0 |
+| \(r+4\) | | 0 | \(H-2\) | 0 | 0 | 0 |
+| \(r+5\) | | | | \(H-3\) | 0 | 0 |
+| \(r+6\) | | | | | \(H-4\) | 0 |
+| \(r+7\) | | | | | | \(H-5\) |
+
+These are direct inverse updates. In particular a sees a
+positive left neighbor again at \(r+2\) by persistence on
+the preceding tick. Throughout, sites farther right stay
+empty after their initial drops until the incoming pile
+reaches them. It travels another \(r-5\) steps from \(a+5\)
+to i, losing one per step. This gives h at \(2r+2\) exactly.
+The two singleton visits at \(a+4\) occur at r and \(r+2\),
+inside a gap of length eleven at \(a+5\).
+
+## Checks
+
+The [checker](rank-column-gaps.py) verifies the 1,000 allowed
+witnesses for \(0\le r\le64,\ 1\le h\le16\) with the inverse
+update. It independently uses reversed ordinary sweep cycles
+to test descent, spacing, pairing, the two forced visits and
+the balanced prefix. Over the 161 alternating cycles through
+width 12 it checks 2,338 gaps ending at height zero. Of them
+2,305 descend to a unit gap and 33 encounter an interior visit.
+
+    python3 rank-column-gaps.py
