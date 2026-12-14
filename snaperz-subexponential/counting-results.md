@@ -263,6 +263,18 @@ no short period. Neither quantity is needed as input. On the
 pass under these conditions. Proving subexponential growth
 of both D and T would suffice. Both bounds remain open.
 
+On the width-21 example above, the pair counter copies 1,099
+ticks and calculates 775 directly. Its longest copy spans 96
+ticks. It agrees with the scalar reference on the period of
+1,874 and the physical count of 3,728 pulses. The pair counter
+predicts different histories from the occupancy counter, so
+their copy lengths differ. Direct simulation is faster here.
+
+    from support_pairs import Pairs
+    counter = Pairs()
+    print(counter.packed(21))
+    print(counter.work)
+
 ## Counting distinct substrings at one site
 
 The [local history counter](local-history.md) takes **poly(n,D)**
