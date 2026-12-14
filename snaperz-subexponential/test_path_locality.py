@@ -1,4 +1,6 @@
+from csv import DictReader
 from itertools import product
+from pathlib import Path
 from unittest import TestCase
 
 from facilitated_sweep import gaps, layers, scheduled
@@ -59,3 +61,24 @@ class PathLocalityTest(TestCase):
                     self.check_dependence(table, size)
         self.assertEqual([len(nonempty(*endpoint(n))) for n in range(27, 38)],
                          [2, 2, 4, 1, 2, 1, 5, 7, 5, 3, 5])
+
+    def test_saved_endpoints(self):
+        root = Path(__file__).parent
+        with (root / "data/pulses-12gt.csv").open() as f:
+            given = {int(r["length"]): int(r["pulses"]) for r in DictReader(f)}
+        with (root / "results/path-endpoints.csv").open() as f:
+            table = list(DictReader(f))
+        widths = list(range(1, 70)) + list(range(70, 99, 2))
+        self.assertEqual([int(row["n"]) for row in table], widths)
+        for n, row in zip(widths, table):
+            z = tuple(map(int, row["gaps"].split()))
+            p, e, d = (int(row[key]) for key in ("period", "epsilon", "pairs"))
+            phase = (p-1) % 2
+            self.assertEqual((len(z), sum(z)), (n, n))
+            self.assertTrue(all(v >= 0 and sum(z[:i]) <= i for i, v in enumerate(z)))
+            self.assertEqual(scheduled(z, layers(n)[phase]), z)
+            self.assertEqual(e, phase * (z[-1] == 1))
+            self.assertEqual(d, len(nonempty(z, phase)))
+            self.assertEqual((1+e)*p-n+1-given[n], 1010 if n == 94 else 0)
+            if n <= 24:
+                self.assertEqual(endpoint(n), (z, phase))

@@ -89,6 +89,22 @@ example d is 7, 11, 8 at widths 47, 49, 50 and only 3 at 62.
 It does not establish a uniform asymptotic lower bound for
 augmented gaps.
 
+The [saved endpoints](results/path-endpoints.csv) cover widths
+1–69 and even widths 70–98. The largest d in this range is 20,
+at widths 90 and 94. Each row gives the period, epsilon, d and
+the entire gap list in rank order. These give the same physical
+counts as the [data audit](data/README.md#length-94-recount).
+Reproduce the rows with
+
+    g++ -O3 -std=c++17 layer_clock.cpp -o /tmp/snaperz-layers
+    python3 path_locality.py /tmp/snaperz-layers $(seq 1 69) $(seq 70 2 98) | cmp - results/path-endpoints.csv
+
+The original calculation used two parity planes even at even
+width. The reproduction uses [paired layers](paired-layers.md)
+at even width. It repeats the computation capped one row before
+the idle step. In the paired case that idle test belongs to V,
+so decoding uses the new bond parity after U.
+
 Run `python3 -m unittest test_path_locality`. The
 [cube constructors](path_locality.py) are tested for all
 choices at the root through width 32, at every idle state through
