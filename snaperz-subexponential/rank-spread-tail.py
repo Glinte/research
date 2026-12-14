@@ -81,7 +81,7 @@ def covers(rows, marked):
 
 def substitute(rows):
     observed = set()
-    for lo, cut, hi in LEVELS[-1][2]:
+    for lo, _, hi in LEVELS[-1][2]:
         key = tuple(PHASE.index(rows[lo][j:j+3]) ^ (lo & 1) for j in (29, 32))
         observed.add(key)
         for a, b in product((0, 1), repeat=2):
@@ -90,6 +90,8 @@ def substitute(rows):
                 row = rows[t][:29]+PHASE[a ^ (t & 1)]+PHASE[b ^ (t & 1)]
                 if (a, b) == key:
                     assert rows[t] == row
+                    if not t % 2:
+                        assert (row[31], row[34]) == (1-a, 1-b)
                 assert sum(row) == WIDTH
                 assert all(sum(row[:j]) >= j for j in range(30, WIDTH))
                 if previous:

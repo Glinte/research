@@ -82,6 +82,27 @@ The substitutions themselves need not be packed phases.
 The independent choices *on* the packed lap can have different
 surroundings.
 
+In fact one can observe the independent choices with **one
+support bit per strip**, at the same relative site in every
+strip. Take one residue class modulo a fixed positive integer
+q independent of n. Every assignment of the bits holds on
+every output in this residue throughout some midpoint node.
+
+To see this take q a common period of the two fixed strip
+motions. They cannot have equal support at all q phases.
+Otherwise follow an occupancy difference in inverse time as
+in the [support characteristic](support-history.md#1-differences-move-along-nonmerging-characteristics).
+The right exterior stays empty, so the final site has at most
+one particle and cannot differ. A difference at an earlier
+site i stays if its right neighbor is occupied and moves one
+step right otherwise. In the first case the total mass M
+through i within the strip increases by one. In the second
+case the mass through the new site equals the old M. Thus
+\(i+M\) would grow by one each step forever, although it is
+bounded by \(s+w\). This argument allows the leading empty
+separator in each strip. A site and phase distinguishing the
+motions now give the required common bit.
+
 The [nested-gap example](rank-gap-branch.md) allows a similar
 choice of phases by varying the initial row. Here the choices
 must coexist in every tree on one packed lap with exponentially
@@ -270,11 +291,26 @@ On sites 29–31 and 32–34 take the two motions alternating
 011 and 020. Label a motion zero if its row at even times is
 011, one if it is 020. In chronological order the last four
 intervals carry the pairs **01, 11, 00, 10**. Each pair lasts
-at least 150 outputs. The checker verifies the replacements
+at least 150 outputs. The supports at sites 31 and 34 give
+the complemented bits on every even output in that interval.
+The checker verifies the replacements
 by all four phase choices on each interval using the full
 ordinary sweep. This example has unequal rounded lengths
 and counts in the last level. It demonstrates independent
 phases in one packed lap, leaving the stronger synchronized
 tree requirements open.
+
+This particular pair is impossible on even packed laps. In
+the [alternating sectors](support-alphabet.md#two-ticks-at-even-width)
+a positive even pile must be a right member. The parity of
+the middle site and the time therefore fix which phase can
+contain 020. Indeed any two alternatives at even width must
+use at least four sites per strip. The empty initial separator
+leaves at most two sites in a three-site strip. Its mass is
+even since its zero boundaries cannot split a positive odd
+pair. If it is nonempty, its last pile is at most one on the
+cycle. Positive mass at least four would force the middle pile
+always at least three, increasing the last pile by one on
+every ordinary sweep. At mass two only 011 and 020 remain.
 
     python3 rank-spread-tail.py
