@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from functools import cache
 
 from level_history import Check as Projections
-from mass_kernel_events import Prefix
+from mass_kernel_events import EventHistories, Prefix
 from rank_history import D, F, J, U, Walks, sweep
 
 
@@ -478,3 +478,15 @@ class PositionCheck:
         if full is None or not self._adjacent(n, data, full) or not self._links(n, data, full):
             return None
         return Prefix(row, {k: self.w.size[x] for k, x in data.items()})
+
+
+class PositionHistories(EventHistories):
+    """Discover the site, edge and source words from the packed root."""
+
+    emit = staticmethod(events)
+    checker = PositionCheck
+    clocks = ((1, EDGE, 0), (1, SOURCE, 0))
+
+    def _last_position(self, n, data, ticks):
+        row, _ = self.verify.read(n, data, ticks)
+        return row[-1]

@@ -4,8 +4,9 @@ from dataclasses import replace
 from unittest import TestCase
 
 from local_history_words import Words
-from mass_kernel_positions import D, EDGE, J, SITE, U, PositionCheck, events
+from mass_kernel_positions import D, EDGE, J, SITE, U, PositionCheck, PositionHistories, events
 from rank_cover import step
+from snaperz import reference_count
 
 
 def lap(n):
@@ -24,6 +25,12 @@ def lap(n):
 
 
 class PositionTests(TestCase):
+    def test_packed(self):
+        table = PositionHistories()
+        for n in range(1, 14):
+            self.assertEqual(table.packed(n), reference_count(n))
+        self.assertGreater(table.work.copied, 0)
+
     def test_prefixes(self):
         rng = random.Random(127)
         for n in range(2, 16):

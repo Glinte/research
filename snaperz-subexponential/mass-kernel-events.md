@@ -13,6 +13,9 @@ count are computable from n alone in **poly(n,Y) bit operations**.
 The [rank endpoint bound](rank-merge.md) implies this criterion.
 The growth of Y is open.
 
+A [position variant](mass-kernel-positions.md) also separates the
+active records by site and crossed edge.
+
     from mass_kernel_events import EventHistories
     table = EventHistories()
     print(table.packed(19))

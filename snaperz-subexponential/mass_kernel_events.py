@@ -284,12 +284,16 @@ class EventCheck:
 class EventHistories:
     """Discover the active event lists with independent predictors on each side."""
 
+    emit = staticmethod(events)
+    checker = EventCheck
+    clocks = tuple((1, side) for side in TRACKS)
+
     def __init__(self):
         self._reset()
 
     def _reset(self):
         self.words = Words()
-        self.verify = EventCheck(self.words)
+        self.verify = self.checker(self.words)
         self.histories = {}
         self.work = Work()
 
@@ -302,9 +306,9 @@ class EventHistories:
 
         # Cut one sees every sweep. Other offers can last for more ticks
         # than their lengths, or be empty during an entire proposed copy.
-        upper = min(trials[1, side].length for side in TRACKS)
+        upper = min(trials[key].length for key in self.clocks)
         lengths = {key: w.size[h.data] for key, h in table.items()}
-        done = lengths[1, LEFT]
+        done = lengths[self.clocks[0]]
         used = dict.fromkeys(letters, 1)
         lower = 1
         if upper > 1:
@@ -331,13 +335,18 @@ class EventHistories:
         self.work.longest = max(self.work.longest, lower)
         return after, exhausted
 
+    def _last_position(self, n, data, ticks):
+        prefix = self.verify.read(n, data, ticks)
+        last, _ = self.verify.displacement(prefix[n-1, GATE])
+        return last
+
     def packed(self, n):
         if type(n) is not int or n < 1:
             raise ValueError("positive width required")
         self._reset()
         row = (0,)*n
         while True:
-            after, letters = events(row)
+            after, letters = self.emit(row)
             if not after[-1]:
                 break
             self.work.rounds += 1
@@ -346,7 +355,7 @@ class EventHistories:
                 row, exhausted = result
                 if exhausted:
                     continue
-                after, letters = events(row)
+                after, letters = self.emit(row)
                 if not after[-1]:
                     break
                 self.work.conflicts += 1
@@ -361,7 +370,5 @@ class EventHistories:
         epsilon = 0
         if period % 2 == 0:
             data = {key: h.data for key, h in self.histories.items()}
-            half = self.verify.read(n, data, period//2)
-            last, _ = self.verify.displacement(half[n-1, GATE])
-            epsilon = int(last == n-1)
+            epsilon = int(self._last_position(n, data, period//2) == n-1)
         return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)

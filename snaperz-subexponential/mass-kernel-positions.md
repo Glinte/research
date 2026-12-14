@@ -7,6 +7,15 @@ an earlier return, in polynomial time in n, the sizes of the supplied
 concatenation grammars and the bit length of the requested duration.
 The words carry no elapsed times.
 
+Let V be the maximum of one and all ratios d/k over these individual
+words for the first p-1 sweeps, with d the number of distinct length-k
+substrings. **The packed period, midpoint bit and pulse count can be
+computed from n alone in poly(n,V) bit operations.** The growth of V
+remains open.
+
+    from mass_kernel_positions import PositionHistories
+    print(PositionHistories().packed(13))
+
 ## What is supplied
 
 Number particles from one, positions from zero and cuts from 1 to n-1.
@@ -171,3 +180,42 @@ give the polynomial cost claimed above. The last particle is at zero
 exactly at a return. Each return before M gives a further active
 departure from zero on the next tick, and a return at M is visible
 in the endpoint.
+
+## Counting and comparison to rank endpoints
+
+The [online prediction argument](mass-kernel-events.md#discovering-the-words)
+applies without change. Keep one predictor per word. The edge and
+source words of cut one at r=0 each receive a letter at every tick.
+Use these two words for the time cap on each proposed copy, and test
+all the words with the verifier above. A new site requiring its first
+letter always needs a literal tick. There are only O(n²) words. The
+phrase bound gives polynomial cost in n and V for discovery, and the
+midpoint position follows by reading the known words again.
+
+In fact V <= poly(n,J) for the [rank endpoint count](rank-merge.md).
+Use the [grammar argument for active events](mass-kernel-events.md#why-rank-decompositions-suffice)
+at each node of a decomposition in time and rank. Keep the last active
+cut on each tick with the old and new positions of the particle that it
+moves. Allow null neighbors, treating them as nonadjacent. Use a missing
+field for a base that refers outside the node.
+
+For a split across a free cut c the first active cut j on the right, if
+present, is fixed. So is the position r of particle j since j-1 is
+inactive. Thus **one entire source word**, at j and r, becomes the
+left child's last-active word. No other source word changes. The edge
+letters stay unchanged. On the left the output routes formerly pointing
+outside now have fixed replacements for the destination and target.
+The only missing base, at c-1, becomes the position of particle c+1
+minus one, another constant. These replacements work also for the
+input routes after the first sweep. The first input may have c active,
+so patch the site letters on that first sweep directly.
+
+Translations of ranks and positions, constant substitutions in missing
+fields and restoration of the outer sentinels require only polynomially
+many variants of each grammar rule. Time concatenation, restriction
+and first-sweep patches use joins and slices. Thus a decomposition of
+size S gives grammars of size poly(n,S). The rank merge construction
+and the bound on substrings crossing grammar joins give the claim.
+
+Run `python -m unittest mass_kernel_positions_test` for direct counts,
+prefix and corruption checks and a test with 2^31 concatenated laps.
