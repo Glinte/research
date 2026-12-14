@@ -853,3 +853,84 @@ weight s^(n+m) for 0<s<1. Set u=s/(1+sqrt(1-s²)) and factor
 1-s(v+1/v)/2=(1-uv)(1-u/v)/(1+u²). The coefficient is
 u^d/d and increases to 1/d. The errors in this marginal have
 n>d, so (18) controls their sum as well.
+
+## A sorted factorization of every erodible row
+
+At equal mass and site count the ring identity gives a factorization
+of the **actual finite words**. Use closed inverse sweeps I. Write
+a_i for the first time site i is positive, starting at time zero,
+H=max_i a_i and T=a_(n-1). For a nonempty Catalan row, H is finite
+exactly on the [erodible class](periodic-contact-transfer.md).
+Indeed a permanently empty site precludes zero minimum surplus just
+before it, and every nonempty shielded prefix ends in a permanent
+zero. Taking I or A traverses the same finite cycle.
+
+Call a block of height h a Catalan row whose terminal site is the
+unique last site to turn positive, at finite time h. The only block
+of height zero is (1). Then
+
+* Every erodible row is a unique concatenation of blocks with
+  weakly **decreasing** heights. All such concatenations work.
+* The block ends are precisely the weak records of a_i scanned
+  from right to left. The first and last heights are H and T.
+* Every block evolves independently up to **and including** its
+  terminal activation time. At that time it has terminal one.
+
+For example, (2,1,1,0,5,0,0,0,0) splits into (2,1,1,0) of
+height five followed by (5,0,0,0,0) of height four.
+
+### Proof
+
+Split just after the **leftmost** index attaining H. Up to H
+the two parts evolve as closed rows since the separating site
+is zero at all ticks used as inputs. This includes the case H=0
+with no ticks. In each part all sites have now been occupied
+at least once. Every such isolated word has at least as much
+mass as length and meets every Catalan prefix inequality. Indeed
+the first prefix deficit would be a zero after a balanced Catalan
+word or a leading zero. That zero is permanent since the balanced
+word can never send mass to its right. The total mass equals
+the total length, so both parts are balanced individually.
+
+The prefix is a block by the leftmost choice. Recurse on the
+suffix, whose activation times are unchanged by isolation, to
+obtain the stated ordering and record positions. Conversely,
+given a sorted list, each block has zero flux from its preceding
+block and zero outgoing flux at its right boundary during all
+ticks before its own deadline. Thus each records exactly its
+isolated first times. This proves existence and uniqueness,
+including ties. The terminal activation gives one by the
+Catalan condition.
+
+### Counting two cutoffs
+
+Write D_h(t)=t/A_h(t,0), a polynomial of degree at most h+1,
+and D_(-1)=1. For 0<=u<=v,
+
+    1 + sum_(erodible x with u<=T<=H<=v) t^|x| = D_(u-1)/D_v.  (20)
+
+In fact the blocks of positive height h have the series
+R_h from (17) restricted to equal mass and length. When the
+terminal site is last, closing the ring adds no current before
+the activation tick. Conversely a ring with unique last site
+at its end gives a Catalan block by the same prefix test.
+The contribution of height h including an empty list is
+1+L_h(t,0)=D_(h-1)/D_h. For height zero use 1/(1-t).
+Multiply in descending order to get (20).
+
+In particular, for E_n erodible rows of length n and E_0=1,
+
+    sum_(n>=0) E_n t^n = 1 / D_infinity(t)
+        = exp(sum_(n>=1) t^n C(n)/n),
+
+where C(n) counts labelled rings of mass and length n with no
+permanent zero, including the all-one word. The last equality
+is (15) with the height-zero factor included. All series limits
+are coefficientwise. The [checks](peak_gap_moments_test.py)
+factor and reassemble all erodible words through length nine
+and compare (20) to the independent forward contact calculation.
+
+This decomposition requires the first activation times. It gives
+no bound on their evaluation cost. A packed root R_n itself is
+one block of height n-1, and its later phases can have very large
+block heights.

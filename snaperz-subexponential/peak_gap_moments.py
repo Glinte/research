@@ -170,3 +170,43 @@ def ring_activation(state):
         seen.add(state)
         state = ring_inverse(state)
     return None
+
+
+def activation_parts(state):
+    """Erodible factorization by weak records from the right, or None.
+
+    At each pair (h, word), the terminal cell alone is last to activate
+    in the isolated word, with activation time h. This literal check can
+    take a full period.
+    """
+    from cut_reflection import inverse_sweep
+
+    state = tuple(state)
+    if any(type(a) is not int or a < 0 for a in state) or sum(state) != len(state):
+        raise ValueError("nonnegative row of mass equal to width required")
+    times = [-1]*len(state)
+    pending = set(range(len(state)))
+    x = state
+    h = 0
+    while pending:
+        for i in [i for i in pending if x[i]]:
+            pending.remove(i)
+            times[i] = h
+        if not pending:
+            break
+        x = inverse_sweep(x)
+        if x == state:
+            return None
+        h += 1
+    ends = []
+    high = 0
+    for i in reversed(range(len(state))):
+        if times[i] >= high:
+            ends.append(i+1)
+            high = times[i]
+    start = 0
+    parts = []
+    for end in reversed(ends):
+        parts.append((times[end-1], state[start:end]))
+        start = end
+    return tuple(parts)

@@ -235,3 +235,69 @@ class RingLogTest(TestCase):
             k += 1
         self.assertEqual(lists, marked)
         self.assertEqual(rings, counts)
+
+
+class ErodibleFactorsTest(TestCase):
+    def test_isolated_parts_and_reassembly(self):
+        from peak_gap_moments import activation_parts
+
+        limit = 9
+        self.assertEqual(activation_parts(()), ())
+        strict = []
+        assembled = {(): ()}
+        for n, table in enumerate(tables(limit), 1):
+            actual = {}
+            for x in states(n):
+                pieces = activation_parts(x)
+                p = tuple(i for i, size in enumerate(x) for _ in range(size))
+                self.assertEqual(pieces is not None, p in table and table[p].top == n-1)
+                if pieces is None:
+                    continue
+                actual[x] = pieces
+                if len(pieces) == 1:
+                    strict.append(pieces[0])
+
+            # Construct the whole next class from smaller classes by
+            # prepending any admissible block, plus the single blocks.
+            layers = {}
+            for h, block in strict:
+                for v, prev in assembled.items():
+                    if len(block)+len(v) != n or (prev and prev[0][0] > h):
+                        continue
+                    self.assertNotIn(block+v, layers)
+                    layers[block+v] = ((h, block),)+prev
+            self.assertEqual(layers, actual)
+            assembled.update(layers)
+
+    def test_two_terminal_cutoffs(self):
+        from mass_kernel_launch import reciprocal
+        from peak_gap_moments import activation_parts
+        from cut_reflection import inverse_sweep
+
+        atlas = list(tables(9))
+        counts = Counter()
+        for n in range(1, len(atlas)):
+            for x in states(n):
+                pieces = activation_parts(x)
+                if pieces is None:
+                    continue
+                first = 0
+                y = x
+                while not y[-1]:
+                    y = inverse_sweep(y)
+                    first += 1
+                self.assertEqual(first, pieces[-1][0])
+                counts[n, pieces[0][0], first] += 1
+
+        # Right-to-left series division at every cutoff.
+        for start in range(6):
+            for end in (start, start+1, 10, 30):
+                den = [c[0] for c in reciprocal(atlas, end)]
+                num = ([1] if start == 0 else
+                       [c[0] for c in reciprocal(atlas, start-1)])
+                series = [1]+[sum(v for (j, h, k), v in counts.items()
+                                  if j == n and start <= k <= h <= end)
+                              for n in range(1, len(atlas))]
+                for n in range(len(atlas)):
+                    self.assertEqual(sum(den[k]*series[n-k] for k in range(n+1)),
+                                     num[n] if n < len(num) else 0)
