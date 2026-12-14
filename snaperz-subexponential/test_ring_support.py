@@ -3,7 +3,9 @@ from math import comb
 import unittest
 
 from ring_dynamics import ring_inverse
-from ring_support import Impossible, Support
+from ring_support import Impossible, Support, largest_fibre, lifetime
+from snaperz import states
+from cut_reflection import inverse_sweep
 from support_history import support
 from support_wave import horizon, pair
 from test_bulk_stationary import compositions
@@ -111,6 +113,59 @@ class RingSupportTests(unittest.TestCase):
                     self.assertLessEqual(expected, ties)
                     if m >= 7:
                         self.assertEqual(ties, expected)
+
+    def test_mark_lifetimes(self):
+        for m in range(1, 11):
+            longest = [0] * (m+1)
+            for x in states(m):
+                marks = [i for i, v in enumerate(x) if v]
+                frames = 0
+                while marks:
+                    frames += 1
+                    k = len(marks)
+                    longest[k] = max(longest[k], frames)
+                    moved = []
+                    for j in marks:
+                        if j+1 < m and x[j+1]:
+                            moved.append(j)
+                        elif x[j] > 1:
+                            moved.append(j+1)
+                    x, marks = inverse_sweep(x), moved
+            for k in range(1, m+1):
+                self.assertEqual(max(longest[k:]), lifetime(m, k))
+
+    def test_maximum_at_every_horizon(self):
+        for m in range(1, 9):
+            counts = [largest_fibre(m, h).size for h in range(1, 2*m+1)]
+            for ordinary, rows in [(True, states(m)), (False, compositions(m, m)),
+                                   (False, compositions(m, m+1))]:
+                groups = [defaultdict(int) for _ in counts]
+                step = inverse_sweep if ordinary else ring_inverse
+                for x in rows:
+                    key = 0
+                    for g in groups:
+                        for a in x:
+                            key = (key << 1) | bool(a)
+                        g[key] += 1
+                        x = step(x)
+                self.assertEqual(counts, [max(g.values()) for g in groups])
+
+    def test_sharp_witnesses(self):
+        for m in range(1, 37):
+            for h in range(1, horizon(m)+1):
+                witness = largest_fibre(m, h)
+                self.assertEqual(witness.size == 1, h == horizon(m))
+                x = list(witness.base)
+                if witness.extras:
+                    x[witness.sites[0]] += witness.extras
+                word, _ = follow(tuple(x) + (0,), h)
+                rule = Support.word(word)
+                self.assertEqual(rule.count(m), witness.size)
+                for i in witness.sites:
+                    x = list(witness.base)
+                    x[i] += witness.extras
+                    rule.advance(tuple(x) + (0,))
+                    self.assertTrue(all(sum(x[:j]) >= j for j in range(1, m+1)))
 
     def test_rejections(self):
         a = Support.frame([1, 0])

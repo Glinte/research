@@ -175,3 +175,59 @@ class Support:
         if extra % size:
             return 0
         return distributions(extra // size, cycles)
+
+
+def lifetime(width, count):
+    """Most frames with count initial marks still alive in a Catalan row."""
+    if type(width) is not int or type(count) is not int or not 1 <= count <= width:
+        raise ValueError("need a positive count at most the width")
+    if count == 1:
+        return 2*width - 1
+    if (width, count) == (4, 2):
+        return 4
+    return max(width - count + 1, 2*width - 3*count + 1)
+
+
+@dataclass(frozen=True)
+class Fibre:
+    """Add extras at the listed sites in any distribution to get the witnesses."""
+
+    size: int
+    base: tuple[int, ...]
+    sites: tuple[int, ...]
+    extras: int
+
+
+def largest_fibre(mass, frames):
+    """Largest number of mass-M rows with the same first h support masks.
+
+    The base is padded to the ordinary width M. For rings of width N >= M
+    append N-M more zeros. The count is exact in either setting.
+    """
+    from support_wave import background
+
+    if type(mass) is not int or type(frames) is not int or min(mass, frames) < 1:
+        raise ValueError("need positive mass and frame count")
+    best, choice = 1, None
+    for k in range(2, mass+1):
+        m = min(frames+k-1, (frames+3*k)//2)
+        if (frames, k) == (4, 2):
+            m = 4
+        if m >= mass:
+            break
+        size = distributions(mass-m, k)
+        if size > best:
+            best, choice = size, (m, k)
+    if choice is None:
+        return Fibre(1, (mass,) + (0,) * (mass-1), (), 0)
+
+    m, k = choice
+    if m == frames+k-1:
+        base = (1,) * m
+        sites = tuple(range(k))
+    elif (m, k) == (4, 2):
+        base, sites = (1, 2, 0, 1), (0, 1)
+    else:
+        base = tuple(background(m+1, 0, j) for j in range(m))
+        sites = (0,) + tuple(1 + 3*i//2 for i in range(k-1))
+    return Fibre(best, base + (0,) * (mass-m), sites, mass-m)

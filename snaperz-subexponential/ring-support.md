@@ -10,6 +10,11 @@ rows is
 At M >= 7 the only pairs agreeing one frame short of this are rotations
 of the [ordinary extremal pair](support-wave.md) with N−M extra zeros.
 
+The [maximum number of indistinguishable states](#the-maximum-ambiguity-at-every-observation-length)
+at each shorter horizon is given by three explicit binomial
+bounds and one exceptional width. The same families attain the
+maximum on ordinary rows and all wider rings.
+
 There is also a counting formula for **arbitrary** mass. On a given
 finite or periodically repeated sequence of masks the compatible
 initial states have a coordinatewise minimum. All the freedom consists
@@ -169,3 +174,161 @@ Run `python3 -m unittest test_ring_support`. The tests compare the
 counts, closed counts and endpoints with literal evolution, check
 the horizon at all masses through width eight, and compose a
 rotation raised to a power of more than a thousand bits.
+
+## The maximum ambiguity at every observation length
+
+For M particles and h >= 1 frames let C(M,h) be the largest number
+of rows sharing their first h masks. This quantity is **exactly the
+same** on ordinary Catalan rows of width M and on labelled rings
+of any width N >= M. It is the largest of the following integers.
+Ignore empty ranges.
+
+* One.
+* The central binomial coefficient of order M−h if h <= M.
+* binom(u+v,u) over nonnegative integers satisfying
+  2u+3v <= 2M−h−2.
+* M−3 if h=4.
+
+For example, at M=10 the maxima until separation are
+
+    126, 70, 35, 20, 10, 10, 6, 6, 4, 3, 3, 2, 2, 1.
+
+The function `largest_fibre(M,h)` returns both the count and an
+attaining family with M sites. Pad on the right for a wider ring.
+
+In particular let rho > 1 satisfy rho^3=rho+1. Uniformly in h,
+
+    log C(M,h) = max(0, (M−h) log 2, (2M−h) log rho) + O(log(M+1)).
+
+For the third candidate, summing instead of maximizing counts all
+words with letters of costs two and three and total cost at most
+2M−h−2. The count at exact cost L obeys a_L=a_(L−2)+a_(L−3)
+and is of order rho^L for L >= 2, by induction from L=2,3,4.
+Taking a maximum loses only a polynomial factor. The same argument
+for binary words gives the second candidate. Thus an o(M) logarithm
+of worst-case ambiguity requires at least 2M−o(M) frames.
+
+### Simultaneous lifetimes
+
+In an ordinary row of width m, mark some initial positive sites.
+Follow each mark by the single-mask rule, killing it when its
+destination becomes empty. Count the initial frame. For 1 <= k <= m
+the longest possible common lifetime of k marks is
+
+    2m−1                            if k=1,
+    4                               if (m,k)=(4,2),
+    max(m−k+1, 2m−3k+1)             otherwise.              (1)
+
+Here is a proof of the upper bound. For a live mark at j write P
+for the prefix mass through j, Q=j+P and B=P−x_j−j. At every step
+of continued life Q rises by one and is at most 2m−1. Also B is
+nonnegative and never decreases. A move preserves B and a stay
+adds the support bit to the left. This proves the one-mark bound.
+
+Suppose k >= 2 marks live through h frames. If one always stays,
+its prefix gains h−1 units while retaining at least one initial
+unit per mark on or to its left. Those to its right still need
+one each, so h <= m−k+1. From now on assume h > m−k+1.
+
+The Q values of successive marks differ by at least three. A gap
+of two would place them on adjacent sites with the right pile
+equal to one. It cannot move without dying or grow while staying,
+since the left mark stays beside it. Thus the last mark starts
+with Q >= 3k−2. We obtain h <= 2m−3k+2.
+
+Consider equality. Then m >= 2k, the first mark starts at the head
+with value one, and all Q gaps equal three. The last mark ends at
+the last site with value one, hence its B vanishes throughout. A
+gap of three permits just two words strictly after the left mark
+through the right mark,
+
+    A = (2),         D = (0,1).
+
+In A the left mark stays and the next word is D exactly when
+the right mark moves. In D the left mark moves and the right
+mark must stay, giving A. Consequently for steps t starting at one,
+
+    move_i(t+1) = move_(i+1)(t),         1 <= t <= h−2.      (2)
+
+The rightmost mark must move in A since a stay would increase B.
+It therefore alternates moves and stays.
+
+Initially every mark has B=0. Indeed work backwards from the last.
+If the right mark has B=0 in A, the surplus just after the left
+mark is zero, forcing its B=0 and its value one. In D this surplus
+is one and the left mark must move on the first step, forcing
+value two and again B=0. Thus the initial values alternate one,
+two, one, two from the head. Mark two moves on the first step.
+For k=2 this follows from B=0 throughout at the last mark. For
+k>2 the next gap is D. On the second step mark one moves from
+the head to site one with value one. From then on the positive
+head prevents its growth and another move would kill it.
+
+But the last mark moves at precisely the steps of parity opposite
+to k. By (2) mark one must move on every even step t with
+k <= t <= h−1. As h−1 >= k+1, for k>=3 this requires another
+move at or after step four. For k=2 it does too unless m=4.
+This proves the upper bound in (1), including the exception.
+
+For attainment, the all-one row at time t through m−1 is
+
+    (1+t, 1^(m−1−t), 0^t).
+
+Its first k marks all survive m−k+1 frames. Its head mark grows
+to m and then moves m−1 times, giving 2m−1 frames. The first
+two marks of 1201 survive four frames. Finally if m>2k and k>=2
+use the [three-phase background](support-wave.md#4-a-single-extra-unit-and-the-complete-orbit)
+of width m+1 with the last zero removed. The mark starting at
+site one is at 1+floor(t/2) for 0 <= t <= 2m−6 and alive
+throughout. The head mark reaches that initial situation after
+three ticks. The row itself repeats after three ticks, so the
+marks starting at
+
+    0,     1+floor(3i/2) for i=0,...,k−2
+
+are simultaneous copies of that path spaced by three ticks.
+Even the last lives at least 2m−5−3(k−2)=2m−3k+1 frames.
+
+### Optimizing the number of extras
+
+For k >= 1 let w(k) be the least width supporting k marks through
+h frames. Inverting (1) gives
+
+    w(1) = ceil((h+1)/2),
+    w(k) = min(h+k−1, floor((h+3k)/2))       for k >= 2,
+
+with w(2)=4 at h=4. This function is subadditive. For two arguments
+at least two, subtract k from w(k). The result is the minimum
+of h−1 and ceil((h+k−1)/2), hence subadditive since h >= 1.
+At h=4 the exceptional reduction still leaves each term at least
+two and the sum need only reach three. For adding one to any
+argument the increment is at most two, and at h=1 it is one.
+
+Consider a history realized by at least two rows of mass M on a
+ring. Its minimum a from the composition formula has mass m<M,
+so it splits at empty parking sites into Catalan blocks. A site is
+free just when its initial mark in a survives all h frames. Indeed
+an extra moves with the mark and would change the first mask where
+it reaches an empty destination. These marks stay in their blocks.
+If k of them survive, applying (1) in each block and subadditivity
+give m >= w(k). Thus the number of states is at most
+
+    binom(M−w(k)+k−1, k−1).
+
+This ring upper bound covers the ordinary counter too, by adjoining
+a single permanent zero. Conversely take an attaining block of
+width w(k) from (1), pad it to M and distribute M−w(k) units
+arbitrarily on its k surviving marks. Every resulting row is
+Catalan, and the extras stay on positive sites of the original
+block through frame h. When there are extras, the final padding
+zero ensures the same history on any ring of width at least M.
+This proves attainment.
+
+For the first branch of w(k) the binomial has top M−h. The other
+branch allows u extras at v+1 marks precisely when
+2u+3v <= 2M−h−2. The exceptional block gives M−3 choices.
+This proves the formula for C. The tests compare the maximum
+for every length through separation with direct enumeration on
+both ordinary rows and rings through mass eight. They also check
+(1) through width ten and the explicit maximizing families through
+width 36.
