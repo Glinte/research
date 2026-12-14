@@ -53,6 +53,21 @@ def project(word):
     return gains, heights, marks
 
 
+def contract(gains, boundaries):
+    """Skip all but the last unit between a block's first and last gains."""
+    n = len(gains)
+    names = [(x,) for x in gains]
+    for i, stop in enumerate(boundaries):
+        start = boundaries[i-1]+1 if i else boundaries[-1]+1-n
+        ones = [t for t in range(start, stop+1) if gains[t]]
+        if ones:
+            a, b = ones[0] % n, ones[-1] % n
+            assert a <= b
+            names[b] = tuple(gains[a:b+1])
+            names[a:b] = [()]*(b-a)
+    return names
+
+
 def recover(gains, ends, births, marks):
     # A retained tick followed by a positive LS run contributes
     # a single extra discharge. All 111 ticks are absent.
@@ -91,6 +106,14 @@ class OddTests(unittest.TestCase):
         self.assertEqual([x.gap for x in rec], [q for h, q in zip(heights, marks) if h])
         hits = [i for i, h in enumerate(ends) if h]
         birth = [i for i, c in enumerate(births) if c]
+        names = contract(gains, hits)
+        self.assertEqual(names, contract(gains, birth))
+        self.assertEqual([e for token in names for e in token], gains)
+        kept = [i for i, token in enumerate(names) if token]
+        short_hits = [i for i, t in enumerate(kept) if ends[t]]
+        short_birth = [i for i, t in enumerate(kept) if births[t]]
+        self.assertEqual(len(short_hits), len(rec))
+        self.assertEqual(len(short_birth), len(rec))
         r = [x.z+x.a for x in rec]
         n = len(ends)
         for i, x in enumerate(rec):
@@ -99,7 +122,15 @@ class OddTests(unittest.TestCase):
             self.assertEqual(hits[i]-birth[i], x.a)
             self.assertEqual(r[-i-1], x.a+rec[(i+1) % len(rec)].z)
             self.assertEqual(x.gap, int(any(x.gains[-2:])) + x.mark)
+            self.assertEqual(x.gap, int(any(x.gains)) + x.mark)
             self.assertEqual(x.gains, rec[-i-1].gains[::-1])
+            length = short_hits[i]-short_birth[i]
+            if any(x.gains):
+                self.assertEqual(length, 1+x.gains.index(1)+x.gains[::-1].index(1))
+                self.assertLessEqual(length, 3)
+            else:
+                self.assertEqual(length, x.a)
+            self.assertEqual((short_birth[i]-short_hits[i-1]-1) % len(kept)+1, x.z)
         reduced = [event for event in word if event.gap != -1]
         decoded = recover(gains, ends, births, marks)
         self.assertEqual(len(decoded), len(reduced))

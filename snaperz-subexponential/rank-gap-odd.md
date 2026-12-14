@@ -28,13 +28,18 @@ Write v for the a right bits on the initial ticks. The right bits
 during the last b ticks are \(1^{b-1}0\).
 
 **Theorem.** In addition to the two-mask word, it suffices to have
-one of the following two separate words at each receiving site,
+one of the following three separate words at each receiving site,
 with one letter per positive run, starting with the first run after
 the packed root. The choice may vary by site.
 \[
-           (z,\nu)\qquad\text{or}\qquad(a,\nu),\qquad
+           (z,\nu),\quad(a,\nu),\quad(\ell,\nu),\qquad
            \nu=[b>1]\,[v\text{ is empty or the single bit }0].
 \]
+Here \(\ell=a\) if v contains no one. Otherwise \(\ell\)
+is one plus the number of leading and trailing zeros in v.
+In particular **\(\ell\le3\) whenever there is a gain**.
+Large values occur only during stretches of isolated support.
+
 The [edge counter](idle-history.md#hiding-every-11-pair) computes
 the period, terminal parity and pulse count from n alone in bit
 work polynomial in n and the maximum factor ratio of the selected
@@ -198,6 +203,66 @@ each \(LS=1,SU=0\) record the preceding SU length including
 zero. All counters are bounded by n. The [checks](rank-gap-odd-check.py)
 compare the identities and the reconstruction with literal
 packed sweeps at every receiving site through width 25.
+
+## Contracting the gains
+
+We prove the third choice \((\ell,\nu)\). If v has a one then
+it cannot contain two consecutive zeros. At a zero the next
+center pile is one. If the right bit is again zero, this
+singleton with two empty neighbors persists until the left
+neighbor appears. Also a zero immediately following a one
+starts with a pile of at least two, so the next right bit
+must be one. This proves the bound on \(\ell\), and gives
+the useful identity
+\[
+                    Q=[v\text{ contains a one}]+\nu.
+\]
+
+In the unit word contract the interval from the first through
+the last gain of each run with any gains into one token. Store
+the full string of E on that interval as its name. This changes
+a into \(\ell\) and leaves z unchanged. No C lies in a
+contracted interval. A J in one must be at its final unit
+and is kept on the token, carrying its Q.
+
+The two grammars \((E,J,Q)\) and \((E,C)\) can do this
+**independently**, including assigning the same names.
+Between successive J marks, excluding the first and including
+the second, the E word is \(0^{z_i}v_i\). Between successive
+C marks with the same convention it is \(v_i0^{z_{i+1}}\).
+Thus they specify the same contraction intervals.
+
+To see that only polynomially many names are needed, split
+each grammar at its marks. A rule has two unfinished fragments
+and a list of complete blocks. At a join at most one new
+complete block forms, and the cyclic seam adds at most one.
+Each distinct block therefore has a polynomial-size grammar,
+as does its slice between the two extreme ones. The total
+number of such slices is polynomial. Use identical names
+for equal slices in the two lists. The zeros outside each
+slice can be expanded by binary doubling. The root unit has
+E zero and remains available to align the starts. All these
+operations are needed only to prove the grammar bound.
+
+On the contracted clock the two distances are now
+\(R_i^\circ=z_i+\ell_i\) and
+\({R'}_i^\circ=\ell_i+z_{i+1}\). Both are small words
+by their respective contracted grammars. Apply the difference
+argument to \(\ell\) to obtain the joint word
+\((R^\circ,z,\ell)\). The first contracted grammar also gives
+\((R^\circ,\nu)\) by the displayed identity for Q. Pair these
+with the assumed \((\ell,\nu)\) to obtain
+\((R^\circ,\ell,\nu)\). Expand to \((J,\nu,C)\), carrying
+the bit on J. With the two contracted grammars we have all
+three pairs of the token name, the marked J, and C.
+Their joint grammar therefore remains small. Here a zero
+outside contracted intervals has its own name.
+
+Expand every token, retaining its marks at the last unit.
+The indicator of any gain since the preceding J through the
+current J supplies the summand needed to recover Q.
+This restores precisely the joint word \((E,J,Q,C)\)
+used by the edge counter argument.
 
 ## When the support word is already available
 
