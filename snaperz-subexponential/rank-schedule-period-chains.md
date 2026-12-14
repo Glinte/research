@@ -96,7 +96,7 @@ Call a grammar small when its size is polynomial in n
 and C. Reflection exchanges m and \(m^*\) and u and T.
 It reverses every chain and preserves the middle set.
 Thus J is invariant under reflection. By the
-[reconstruction](rank-flux-tokens.md#delete-all-silent-episodes)
+[reconstruction](rank-flux-tokens.md#delete-all-silent-episodes-temporarily)
 with J as a common field, the two readings
 \[
           (a,m,u,T,J),\qquad (a,m^*,u,T,J)
