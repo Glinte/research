@@ -1,6 +1,10 @@
 from fractions import Fraction
 from itertools import product
-from unittest import TestCase
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from unittest import TestCase, skipUnless
 
 from erasure_uniform import Uniform, children, descendants, prefix_count, record
 from mass_kernel_carrier import undo
@@ -59,5 +63,29 @@ class UniformTest(TestCase):
             Uniform(0)
         with self.assertRaises(ValueError):
             prefix_count((), -1)
+
+    @skipUnless(shutil.which("g++"), "needs a C++17 compiler")
+    def test_integer_certificate(self):
+        source = Path(__file__).with_name("erasure_uniform.cpp")
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "uniform"
+            subprocess.run(["g++", "-std=c++17", "-O2", source, "-o", binary],
+                           check=True)
+            for h in (1, 2, 5, 10, 12, 17):
+                model = Uniform(h)
+                for steps in (0, 15, 99):
+                    f = [1]*len(model.words)
+                    for _ in range(steps):
+                        f = model.apply(f)
+                        if max(f) >= 1 << 53:
+                            f = [max(1, x >> 10) for x in f]
+                    expected = min(Fraction(a, b) for a, b in zip(model.apply(f), f))
+                    text = subprocess.check_output([binary, str(h), str(steps)], text=True)
+                    count, ratio, lo, hi = text.split()
+                    self.assertEqual((int(count), Fraction(ratio), int(lo), int(hi)),
+                                     (len(f), expected, min(f), max(f)))
+            for args in [[], ["0", "1"], ["32", "1"], ["1", "-1"], ["2x", "1"]]:
+                result = subprocess.run([binary, *args], capture_output=True)
+                self.assertEqual(result.returncode, 1)
         with self.assertRaises(ValueError):
             descendants((), -1)

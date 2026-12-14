@@ -17,7 +17,7 @@ the [unrestricted erodible count](erasure-census.md), and
 with
 \[
    \alpha=\lim_m a_m^{1/m}=\sup_{m\ge1}a_m^{1/m},
-   \qquad 2.4468<\alpha\le\beta\le
+   \qquad 2.53615<\alpha\le\beta\le
                     \gamma=\limsup_m E_m^{1/m}\le4.
 \]
 There are finite lower bounds converging to \(\alpha\), and a
@@ -122,6 +122,37 @@ ratio is exactly
 
 which exceeds 2.4468. Reproduce with
 `python3 erasure_uniform.py 20 99`.
+
+### A larger certificate
+
+The [integer counter](erasure_uniform.cpp) constructs just the
+feasible words using \(Q_h(w)=4^h q(w,1/4)\). These nonnegative
+integers sum to \(4^h\), and a word occurs just when its weight
+is positive, since the total Catalan series is finite and
+positive at \(1/4\). The [deletion recurrence](erasure-polynomials.md)
+gives \(Q_{h+1}(1w)=Q_h(w)\) and
+\[
+        Q_{h+1}(0w)=4Q_h(w)-\sum_{P v=w}Q_h(v).
+\]
+This needs at most 62 bits for \(h+1\le31\).
+
+Start f at all ones. At each iteration replace f by \(K_h f\).
+If its maximum reaches \(2^{53}\), replace each entry x by
+\(\max(1,\lfloor x/1024\rfloor)\). Each J sum has at most
+\(h+1\) terms, so 58 bits suffice. This rounding is only for
+choosing f. The final minimum ratio uses exact cross-products
+in 128 bits.
+
+At \(h=31\), after 200 iterations, the 32,013,723 entries
+range from 67,514,585,540,434 to 2,289,883,072,780,474 and
+\[
+   \min_w (K_{31} f)(w)/f(w)
+   =\frac{98127866458513}{38691638522394}>2.53615.
+\]
+Reproduce the word count, reduced fraction and extrema with
+
+    g++ -O3 -std=c++17 erasure_uniform.cpp -o /tmp/erasure_uniform
+    /tmp/erasure_uniform 31 200
 
 ## An exact measure criterion
 
