@@ -85,8 +85,10 @@ Peak pool_peak(const List& text, int site) {
     return best;
 }
 
+using End = std::pair<int, int>; // exterior context and phase of the adjacent 01 tick
+
 struct Interval {
-    int left, right;
+    End left, right;
     Column prefix, suffix;
 };
 
@@ -107,7 +109,7 @@ int exempt(std::vector<Interval>& runs) {
     std::stable_sort(runs.begin(), runs.end(), [](const auto& a, const auto& b) {
         return a.prefix.size() > b.prefix.size();
     });
-    std::map<int, Group> left, right;
+    std::map<End, Group> left, right;
     int count = 0;
     for (int j = 0; j < int(runs.size()); ++j) {
         const auto& v = runs[j];
@@ -133,12 +135,12 @@ struct Count {
 };
 
 Count measure(const Column& left, const Column& here, const Column& right,
-              int site, int radius) {
+              int site, int radius, int modulus) {
     const int p = int(here.size());
     List word(p);
     for (int t = 0; t < p; ++t) word[t] = 1+2*left[t]+int(here[t]>0);
     const List id = names(std::move(word), radius);
-    using Key = std::tuple<int, int, int>;
+    using Key = std::tuple<int, End, End>;
     std::map<Key, std::map<Column, int>> groups;
     std::vector<Interval> runs;
     Count result;
@@ -153,7 +155,8 @@ Count measure(const Column& left, const Column& here, const Column& right,
         while (t < p && !left[t] && here[t]) ++t;
         ++result.intervals;
         result.hidden += t-a;
-        int before = id[(a+p-radius%p)%p], after = id[t%p];
+        End before{id[(a+p-radius%p)%p], a%modulus};
+        End after{id[t%p], (t-1)%modulus};
         Column marks;
         for (int b = a; b < t; ++b) marks.push_back(!right[b]);
         if (t-a > radius) {
@@ -180,7 +183,8 @@ Count measure(const Column& left, const Column& here, const Column& right,
     return result;
 }
 
-void run(int n, int radius, int cap) {
+void run(int n, int radius, int cap, int modulus) {
+    if (modulus < 1) throw std::invalid_argument("expected positive modulus");
     if (n < 1 || n > 255 || cap < 1 || cap > 3000000)
         throw std::invalid_argument("expected width 1..255 and lap cap 1..3000000");
     std::vector<Column> columns(n);
@@ -209,7 +213,7 @@ void run(int n, int radius, int cap) {
     const Peak root = peak(head, 0);
     std::cout << "head " << p << ' ' << root.d << ' ' << root.k << '\n';
     for (int i = 1; i < n-1; ++i) {
-        Count r = measure(columns[i-1], columns[i], columns[i+1], i, radius);
+        Count r = measure(columns[i-1], columns[i], columns[i+1], i, radius, modulus);
         std::cout << i << ' ' << r.intervals << ' ' << r.hidden << ' '
                   << r.long_count << ' ' << r.long_ticks << ' ' << r.errors << ' '
                   << r.exemptions << ' '
@@ -220,8 +224,10 @@ void run(int n, int radius, int cap) {
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 4) throw std::invalid_argument("usage: transfer width radius cap");
-        run(number(argv[1]), number(argv[2]), number(argv[3]));
+        if (argc != 4 && argc != 5)
+            throw std::invalid_argument("usage: transfer width radius cap [modulus]");
+        run(number(argv[1]), number(argv[2]), number(argv[3]),
+            argc == 5 ? number(argv[4]) : 1);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;

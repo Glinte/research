@@ -60,7 +60,7 @@ def long_cost(records):
     return removed, *best
 
 
-def census(rows, radius):
+def census(rows, radius, modulus=1):
     words = list(zip(*map(messages, rows)))
     yield "head", len(rows), *factors(words[0])
     for i in range(1, len(words)-1):
@@ -78,13 +78,14 @@ def census(rows, radius):
                 b += 1
             intervals += 1
             profile = tuple(not row[i+1] for row in rows[a:b])
+            before = context(left, a-radius, radius), a % modulus
+            after = context(left, b, radius), (b-1) % modulus
             if b-a > radius:
                 long += 1
                 ticks += b-a
-                records.append((context(left, a-radius, radius),
-                                context(left, b, radius), profile))
+                records.append((before, after, profile))
             else:
-                key = b-a, context(left, a-radius, b-a+2*radius)
+                key = b-a, before, after
                 groups[key][profile] += 1
             a = b
         errors = sum(sum(c.values())-max(c.values()) for c in groups.values())
@@ -187,6 +188,21 @@ class CensusTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(result.stdout)
         self.assertIn(b"cap reached", result.stderr)
+
+    def test_phase(self):
+        for n in (10, 13, 16):
+            rows = lap(n)
+            for radius in (0, 3, n):
+                for modulus in (3, 4, len(rows)+1):
+                    result = subprocess.check_output(
+                        [self.exe, str(n), str(radius), str(len(rows)), str(modulus)],
+                        text=True)
+                    expected = "".join(" ".join(map(str, row))+"\n"
+                                       for row in census(rows, radius, modulus))
+                    self.assertEqual(result, expected, (n, radius, modulus))
+        invalid = subprocess.run([self.exe, "16", "3", "1000", "0"], capture_output=True)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn(b"positive modulus", invalid.stderr)
 
 
 if __name__ == "__main__":
