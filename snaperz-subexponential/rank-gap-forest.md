@@ -413,3 +413,45 @@ the common lower prescription. For any assignment of these
 m bits a realizing candidate still permits every assignment
 below. This proves the induction. The same proof works
 for the prefix forest with M in place of J.
+
+## Measurements on the packed lap
+
+The [scanner](rank_gap_forest.py) keeps each mark waiting for
+its parent only on its first appearance. The
+[profile calculation](rank_gap_profiles.py) stores a set per
+subtree. Without a duration filter its sizes sum to at most
+\((n+1)U\) by the identity and the width bound on depth.
+The initial scan still runs through the whole period. None of
+these scans is used by the merge algorithm.
+
+| n | U | G | D | Maximum splits | R | \(T_1\) | \(T_2\) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 19 | 1884 | 22 | 22 | 2 | 22 | 1 | 1 |
+| 25 | 3120 | 28 | 28 | 2 | 28 | 1 | 1 |
+| 31 | 59350 | 115 | 115 | 3 | 120 | 256 | 1 |
+| 35 | 125012 | 97 | 97 | 3 | 97 | 256 | 1 |
+| 50 | 307574 | 82 | 82 | 3 | 82 | 256 | 1 |
+| 69 | 969867 | 82 | 82 | 3 | 84 | 16384 | 1 |
+
+Here maximum splits is the largest possible number of branching
+levels of an unrestricted profile, counting the artificial root
+if selected. The maximizing R profile may use fewer levels.
+At width 69 a real contact at cut 66 on ranks 1 through 68
+splits in two. Both branches reach a contact at cut 16 on
+ranks 1 through 42. Each of those splits into 42 terminals
+at cut 17 on ranks 17 through 42. The time scales are
+17, 8 and 0, and the marked sites are 64, 15 and 16.
+The much narrower test in (5) finds no two-level tree on
+these six laps. At width 69 the only \(B_d\) above one
+are \(B_4=B_6=B_7=2\). No growth estimate follows from
+the finite results.
+
+The [inverse tests](rank_gap_forest_tests.py) compare child
+placements, including repetitions, on every packed occurrence
+through width 21. The [profile tests](rank_gap_profiles_tests.py)
+check direct subsets, disjointness and lifting, compare degrees
+with a rectangle scan, and independently group first marks for G.
+
+    python3 rank_gap_profiles.py --bands --show 19 25 31 35 50 69
+    python3 rank_gap_profiles.py --prefix --minimum 256 31 35
+    python3 -m unittest rank_gap_forest_tests rank_gap_profiles_tests
