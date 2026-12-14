@@ -105,7 +105,7 @@
 
 ## [Exact Snaperz counting and the remaining bounds](../../counting-results.md)
 
-- Code · [`scalar_counter.py`](../../scalar_counter.py), [`snaperz.py`](../../snaperz.py), [`support_pairs.py`](../../support_pairs.py), [`wall_totals.py`](../../wall_totals.py), [`wall_wait.py`](../../wall_wait.py)
+- Code · [`rank_charge_decode.py`](../../rank_charge_decode.py), [`scalar_counter.py`](../../scalar_counter.py), [`snaperz.py`](../../snaperz.py), [`support_pairs.py`](../../support_pairs.py), [`wall_totals.py`](../../wall_totals.py), [`wall_wait.py`](../../wall_wait.py)
 - Tests · [`test_scalar_counter.py`](../../test_scalar_counter.py)
 - Data · [`pulse-table.csv`](../../data/pulse-table.csv), [`pulses-12gt.csv`](../../data/pulses-12gt.csv)
 
@@ -311,6 +311,10 @@
 
 - Tests · [`test_rank_block_breaks.py`](../../test_rank_block_breaks.py)
 
+## [Many extension cycles in both directions on one open strip](../../rank-block-cycle-strip.md)
+
+- Tests · [`test_rank_block_cycle_strip.py`](../../test_rank_block_cycle_strip.py)
+
 ## [An additive bound from the cycles of an extension graph](../../rank-block-cycles.md)
 
 - Code · [`rank_block_cycles.py`](../../rank_block_cycles.py)
@@ -360,6 +364,8 @@
 
 - Tests · [`test_rank_block_strip.py`](../../test_rank_block_strip.py)
 
+## [A common band of separated charge patterns](../../rank-charge-bands.md)
+
 ## [Two collision clocks for a strip with an arbitrary starting row](../../rank-clip-clock.md)
 
 - Code · [`rank_clip_clock.py`](../../rank_clip_clock.py)
@@ -373,6 +379,11 @@
 
 - Code · [`rank-clock-bursts.py`](../../rank-clock-bursts.py)
 
+## [Seven charge histories determine the output](../../rank-clock-charges.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_charge_decode.py`](../../rank_charge_decode.py)
+- Tests · [`test_rank_charge_decode.py`](../../test_rank_charge_decode.py), [`test_rank_clock_charges.py`](../../test_rank_clock_charges.py)
+
 ## [A single large mask forces exchanges across whole strips](../../rank-clock-global.md)
 
 - Code · [`rank-clock-global.py`](../../rank-clock-global.py)
@@ -384,6 +395,11 @@
 ## [Two collision masks facing opposite directions](../../rank-clock-opposite.md)
 
 - Code · [`rank-clock-opposite.py`](../../rank-clock-opposite.py)
+
+## [Predicting the last cut from the start of a quiet interval](../../rank-clock-predict.md)
+
+- Code · [`rank_clock_predict.py`](../../rank_clock_predict.py)
+- Tests · [`test_rank_clock_predict.py`](../../test_rank_clock_predict.py)
 
 ## [Seven cuts with no change of adjusted mass](../../rank-clock-quiet.md)
 
@@ -732,6 +748,10 @@
 
 - Code · [`rank-mask-marks.py`](../../rank-mask-marks.py)
 
+## [Counting from separate delayed parities of collision masks](../../rank-mask-parity.md)
+
+- Tests · [`test_rank_mask_parity.py`](../../test_rank_mask_parity.py)
+
 ## [Counting with one mass history per cut](../../rank-mass-cuts.md)
 
 - Code · [`rank_mass_cuts.py`](../../rank_mass_cuts.py)
@@ -742,6 +762,11 @@
 - Code · [`rank-multiple-check.py`](../../rank-multiple-check.py)
 
 ## [Only gaps with a multiple discharge on each side](../../rank-multiple-gaps.md)
+
+## [Independent cuts for replaying a strip](../../rank-native-boundaries.md)
+
+- Code · [`rank_native_boundaries.py`](../../rank_native_boundaries.py)
+- Tests · [`test_rank_native_boundaries.py`](../../test_rank_native_boundaries.py)
 
 ## [Every native Catalan cycle with piles at most five has period dividing 180](../../rank-native-cap.md)
 

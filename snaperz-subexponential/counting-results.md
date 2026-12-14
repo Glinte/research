@@ -78,6 +78,45 @@ The 49-tick example illustrates the copying step. The proof
 that just two collision bits suffice to bound its cost also
 uses the reflection symmetry of the packed lap.
 
+We can also study [separate binary readings](rank-mask-parity.md).
+For one site take the XOR of its two edge bits at three
+different relative delays, for example zero, one and two.
+If each of these three words at each site has subexponential
+score, so do the joint edge histories. The same method
+allows five separate binary readings per strip.
+
+### A route through charges at births
+
+When an empty site receives h particles, count the b ticks
+in that occupied run on which the left neighbor is present.
+Record the signed charge \(b-h\) on the transition into the
+run and zero otherwise. A zero can hide the entire run.
+
+The [seven-site theorem](rank-clock-charges.md) recovers the
+mass to the left of a cut from the charges on that site and
+the six sites just before it, together with a single initial
+state. It works across arbitrarily many charges. The
+[decoder](rank_charge_decode.py) does this directly on
+compressed words. When the charges vanish, a simpler
+[predictor](rank-clock-predict.md) works through both ends
+of the interval.
+
+For a strip add just the charge at its right boundary.
+[These eight histories together](rank-charge-bands.md#a-strip-costs-eight-charge-words)
+and the starting piles suffice to replay the strip. A cover
+by strips of width \(o(n)\) with subexponential joint scores
+of their respective inputs would give a subexponential counter.
+The counter itself takes only n.
+
+On stretches of \(2n\) transitions the growth question
+[reduces to a single bit](rank-charge-bands.md) recording
+whether one particular nonzero charge occurred at a site.
+It suffices to handle each fixed value separately as n
+increases. Exponential growth would force linearly many
+sites to exhibit different timings of small charges on the
+same exponentially many stretches. Both this short bound
+and the longer history bound remain open.
+
 ### A route through a partition of the row
 
 Divide the row into m nearly equal blocks. For each block
@@ -110,7 +149,10 @@ This leaves the growth of the ordinary scores open. A
 [six-site example with open boundaries](rank-block-strip.md)
 shows why the starting boundary matters. A four-site block
 there has a simple total throughout the cycle, even though
-its first pile has exponentially many patterns.
+its first pile has exponentially many patterns. Even the
+[extra cost of repeated branches](rank-block-cycle-strip.md)
+can be exponential in both directions on an open strip.
+That construction fails when extended one site farther.
 
 ### A route through typical groups of sites
 
@@ -1630,6 +1672,9 @@ For histories of length \(2n+1\), one can instead count
 in windows of comparable length. The
 [interleaving argument](rank-native-interleave.md) lets us
 use different cuts in each window and count only releases.
+With [separate boundary decoders](rank-native-boundaries.md),
+the maximum spacing between these cuts and the number of large
+releases near each cut can each be sublinear independently.
 These estimates still require a bound on how frequently the
 events occur, and longer histories need a separate argument.
 
