@@ -101,3 +101,34 @@ class TimeTensorTests(unittest.TestCase):
         self.assertEqual(learner.rank, 16)
         with self.assertRaises(ValueError):
             learner.correct(0)
+
+
+class PackedTensorTests(unittest.TestCase):
+    def test_packed(self):
+        from snaperz import catalan_number, reference_count
+        from time_tensor import packed
+
+        for n in range(1, 11):
+            a = reference_count(n)
+            self.assertEqual(packed(n), a)
+            if n <= 8:
+                k = catalan_number(n).bit_length()
+                tree = balanced(tuple(range(0, k, 2))+tuple(range(1, k, 2)))
+                self.assertEqual(packed(n, tree), a)
+        for n, tree in ((0, None), (6, balanced(5))):
+            with self.assertRaises(ValueError):
+                packed(n, tree)
+
+    def test_local_rule(self):
+        from snaperz import states, sweep
+        from time_tensor import _inverse_site
+
+        for n in range(2, 8):
+            s = Digits(0)
+            rows = [tuple(s.one if j == i else s.zero for i in range(n+1))
+                    for j in range(n+1)]
+            for x in states(n):
+                y = (0,)+sweep(x)+(0,)
+                for i, a in enumerate(x):
+                    out = _inverse_site(s, *(rows[v] for v in y[i:i+3]))
+                    self.assertEqual(out, rows[a])

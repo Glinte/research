@@ -7,6 +7,11 @@
 - Code · [`local_history.py`](../../local_history.py), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_local_history.py`](../../test_local_history.py), [`test_local_history_words.py`](../../test_local_history_words.py)
 
+## [Learning a lap by linear combinations on the time digits](../../time-tensor.md)
+
+- Code · [`time_tensor.py`](../../time_tensor.py)
+- Tests · [`test_time_tensor.py`](../../test_time_tensor.py)
+
 ## [Recovering a full lap from individual site periods](../../site-periods.md)
 
 - Code · [`local_history_words.py`](../../local_history_words.py), [`site_periods.py`](../../site_periods.py)

@@ -162,3 +162,76 @@ word in three layouts, compare each rank with direct matrix elimination
 on random examples and learn the k=16 example using first errors only.
 This is a separation between word descriptions. It makes no claim
 that these words occur on a packed Snaperz lap.
+
+## The packed counter
+
+Use K equal to the bit length of the Catalan number C_n, so even
+time C_n has an index. From the packed start take inverse sweeps.
+For each site i and occupancy a use the binary word
+
+    X_(i,a)(t) = [site i has a units at time t]   for 0 <= t <= p,
+
+zero elsewhere. This includes the return. Fix one digit tree shared
+by all sites and let r be the largest rank over all these words and
+all nodes of the tree. The [counter](time_tensor.py) computes p,
+terminal parity and the physical pulse count in **poly(n,r) bit
+work from n and the layout alone**. In the default layout the
+digits in ordinary order are recursively split into equal halves
+up to rounding. Neither p nor a compressed history is required.
+A uniform construction of layouts with r=exp(o(n)) would suffice
+for subexponential counting. This growth bound is open.
+
+Start each learner with the prescribed bit at time zero. Keep the
+whole predicted words, and form a one-step inverse prediction by
+the following rule. For consecutive occupancies a,b,c the new
+central occupancy is
+
+    max(a-1,0)               if b=0,
+    [a=0] + b [c>0]          otherwise.
+
+Use exterior zeros. This is the [simultaneous flux](ring-support.md)
+written at a single cell. Sum the products of the three one-hot
+indicators giving each output. This is binary arithmetic on the
+verified prefix, with just one contributing triple. The code
+factors the expression using the tests for zero.
+
+Compare the inverse prediction delayed by one with the learner's
+current word, ignoring time zero. Delay costs a polynomial factor
+even for interleaved digit trees. Sum over the K possibilities
+for the lowest set bit j of t. On that cube, t-1 flips the digits
+through j, a separate substitution on each leaf. Zero has no such
+bit and gives zero. The first nonzero test locates the earliest
+disagreement over all sites and occupancies. Separately locate
+the first positive time with predicted head n.
+
+If the head marker occurs strictly before any disagreement, all
+bits through it are genuine by induction and it gives the first
+return. Count last-site ones strictly before this marker modulo
+two. The prefix mask is a disjoint sum of at most K digit cubes,
+by the highest differing bit in a comparison. After masking, each
+sum over all times factors into sums over child assignments. Apply
+[terminal parity](canonical-membership-counting.md), which is the
+same in either direction of traversal.
+
+Otherwise every disagreement at the earliest time must be flipped.
+The whole preceding row has already been verified, so each flip is
+a first-error query answered exactly. There may be many errors at
+later times, and no correctness of those predictions is assumed.
+The first disagreement cannot be after p unless the marker already
+stopped the procedure. Therefore the zero padding contributes no
+additional learning requirement. Summing (1) over n(n+1) learners
+bounds all corrections. The branch at n=1 is direct.
+
+Run `python3 -m unittest test_time_tensor` for direct counts in two
+layouts and the local rule on every Catalan state through n=7.
+
+    from time_tensor import packed
+    work = {}
+    print(packed(10, ledger=work))
+    print(work)
+
+At n up to 12 the default layout still takes p+1 rounds. The proof
+controls construction cost, and these small cases show no saving
+in elapsed steps. The [all-time lower bound](binary-time-obstruction.md)
+uses indices extending to order p² and does not apply to these
+single-lap words.

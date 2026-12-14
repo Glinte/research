@@ -329,3 +329,79 @@ class Learner:
         ranks = {}
         self.word = predict(self.space, self.space.xor(self.word, point), self.stop, ranks=ranks)
         self.rank = max(self.rank, max(ranks.values()))
+
+
+def _inverse_site(space, left, current, right):
+    """One-hot outputs under the simultaneous inverse sweep."""
+    add, mul = space.xor, space.mul
+    empty = current[0]
+    # At a positive pile, retain it if the right neighbor is positive,
+    # then gain one if the left neighbor is empty.
+    keep = add(space.one, right[0])
+    base = [mul(right[0], add(space.one, empty))]
+    base.extend(mul(keep, word) for word in current[1:])
+    out = []
+    for k, value in enumerate(base):
+        plus = base[k-1] if k else space.zero
+        positive = add(value, mul(left[0], add(value, plus)))
+        # An empty pile receives all but one unit from its left neighbor.
+        arrived = left[k+1] if k+1 < len(left) else space.zero
+        if k == 0:
+            arrived = add(arrived, left[0])
+        out.append(add(positive, mul(empty, arrived)))
+    return tuple(out)
+
+
+def packed(n, tree=None, *, ledger=None):
+    """Find the primitive period and both readouts without supplied histories."""
+    from snaperz import catalan_number
+
+    if type(n) is not int or n < 1:
+        raise ValueError('positive n required')
+    bound = catalan_number(n)
+    space = Digits(balanced(bound.bit_length()) if tree is None else tree)
+    if space.size <= bound:
+        raise ValueError('include time through the Catalan bound')
+    if n == 1:
+        return {'period': 1, 'epsilon': 0, 'pulses': 1}
+    sites = [[Learner(space) for _ in range(n+1)] for _ in range(n)]
+    for i, site in enumerate(sites):
+        site[0 if i else n].correct(0)
+    exterior = (space.one,)+(space.zero,)*n
+    rounds = 0
+
+    @cache
+    def failure(w):
+        return first(w)
+
+    while True:
+        rounds += 1
+        words = [tuple(x.word for x in site) for site in sites]
+        # Ignore the forced time-zero marker. Later ones stop the test.
+        end = failure(space.xor(words[0][n], space.initial))
+        stop, failed = space.size, []
+        for i, current in enumerate(words):
+            left = words[i-1] if i else exterior
+            right = words[i+1] if i+1 < n else exterior
+            for k, expected in enumerate(_inverse_site(space, left, current, right)):
+                error = space.xor(space.delay(expected), current[k])
+                if k == (0 if i else n):
+                    error = space.xor(error, space.initial)
+                t = failure(error)
+                if t is None or t > stop:
+                    continue
+                if t < stop:
+                    stop, failed = t, []
+                failed.append(sites[i][k])
+        if end is not None and end < stop:
+            epsilon = space.mul(words[-1][1], space.prefix(end)).parity()
+            if ledger is not None:
+                ledger.update(rounds=rounds, nodes=len(space._words),
+                              mistakes=sum(x.mistakes for row in sites for x in row),
+                              rank=max(x.rank for row in sites for x in row))
+            return {'period': end, 'epsilon': epsilon, 'pulses': (1+epsilon)*end-n+1}
+        # Even if the marker itself is wrong, all discrepancies here are
+        # exact corrections because every previous time has been checked.
+        assert 0 < stop <= bound
+        for learner in failed:
+            learner.correct(stop)
