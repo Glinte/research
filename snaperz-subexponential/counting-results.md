@@ -311,6 +311,9 @@ rows the [atom alphabet grows exponentially](terminal-atom-growth.md).
 Its exact rate β exceeds 2.5125. One can [characterize 1/β](erasure-law.md)
 as the largest possible leading deletion probability under a
 stationary law with a specified conditional distribution.
+A [row version](erasure-intervals.md) samples independent prefixes
+as a time window grows in either direction. A local exchange of
+two prefixes implements a sweep on the activation blocks.
 The [same rate](erasure-traffic.md) counts width-n rows that
 erase within n log n sweeps, and 1/β is the threshold in input
 odds above which a randomly driven queue grows at least linearly.

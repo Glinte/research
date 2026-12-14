@@ -27,6 +27,9 @@ In particular **β<4 is equivalent to constructing one such law
 with z>1/4**. At z=1/4 a law already exists by sampling a Catalan
 row of width n with probability 4^(−n)/2 per row. The theorem
 does not settle whether the law can be continued past this point.
+There is a [stationary realization on rows](erasure-intervals.md)
+at every admissible parameter, with independent layers for
+successive activation windows.
 
 ## A positive quotient for every record
 

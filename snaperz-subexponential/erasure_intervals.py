@@ -48,6 +48,24 @@ def swap(h, later, earlier):
     return inverse_sweep(first), new_later
 
 
+def unswap(h, earlier, later):
+    """Return (output layer h, next carrier) in the inverse sweep."""
+    next_carrier, output = split(inverse_sweep(later)+earlier, h+1)
+    return output, next_carrier
+
+
+def inverse_layers(layers):
+    """Apply I to a finite sequence of valid later layers, low to high."""
+    carrier = inverse_sweep(layers[0]) if layers else ()
+    out = []
+    while carrier or len(out)+1 < len(layers):
+        h = len(out)
+        above = layers[h+1] if h+1 < len(layers) else ()
+        y, carrier = unswap(h, carrier, above)
+        out.append(y)
+    return out
+
+
 def shorten(x, h):
     """Expose the final one, erase it, rewind and retain h-coverage."""
     if not x or split(x, h)[0]:

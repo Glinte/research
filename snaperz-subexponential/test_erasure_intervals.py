@@ -2,8 +2,9 @@ from collections import Counter
 import unittest
 
 from cut_reflection import inverse_sweep
-from erasure_intervals import contract, extend, layer, shorten, split, swap
-from erasure_polynomials import levels
+from erasure_intervals import contract, extend, inverse_layers, layer, shorten, split, swap, unswap
+from erasure_polynomials import diagonal, levels
+from peak_gap_moments import activation_parts
 from reverse_erasure import reverse_step
 from snaperz import states, sweep
 
@@ -66,6 +67,7 @@ class IntervalTest(unittest.TestCase):
                     if len(a)+len(b) > 8:
                         continue
                     c, d = swap(h, a, b)
+                    self.assertEqual(unswap(h, c, d), (a, b))
                     self.assertEqual(b+a, inverse_sweep(d)+c)
                     self.assertNotIn((c, d), got)
                     got.add((c, d))
@@ -75,6 +77,19 @@ class IntervalTest(unittest.TestCase):
                                              extend(extend(y, c, True), d))
             self.assertEqual(got, {(c, d) for c in self.left[h] for d in self.right[h+1]
                                    if len(c)+len(d) <= 8})
+
+    def test_sweep(self):
+        def encode(parts):
+            layers = [()]*(parts[0][0]+1) if parts else []
+            for h, row in parts:
+                layers[h] += row
+            return layers
+
+        for x in self.rows:
+            parts = activation_parts(x)
+            if parts is not None:
+                self.assertEqual(inverse_layers(encode(parts)),
+                                 encode(activation_parts(inverse_sweep(x))))
 
     def test_shortening(self):
         for h, rows in enumerate(self.covered):
@@ -105,3 +120,21 @@ class IntervalTest(unittest.TestCase):
                 for n in range(9):
                     self.assertEqual(sum(a * coeff[n-i, w] for i, a in enumerate(delta)),
                                      q[n] if n <= h else 0)
+
+    def test_triangular_stop(self):
+        for u in range(1, 5):
+            counts = [0]*9
+            for x in self.rows:
+                parts = activation_parts(x)
+                if parts is None:
+                    continue
+                mass = Counter()
+                for h, row in parts:
+                    mass[h] += len(row)
+                length = 0
+                for h in range(len(x)+u+1):
+                    if h-length == u:
+                        counts[len(x)] += (length == len(x))
+                        break
+                    length += mass[h]
+            self.assertEqual(counts, diagonal(8, u))
