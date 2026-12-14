@@ -166,6 +166,38 @@ identically zero, by the Chinese remainder theorem and
 constant. The result leaves noncoprime periods and finite
 shorter gaps open.
 
+## What the preceding bond determines on its own
+
+The preceding E record alone determines
+\[
+                           P=(1-C)x
+\]
+on the full scheduled clock, with a single initial bit if
+the clock starts inside a zero run of C. Thus it knows the
+entire **left input on every disabled row**, even if the
+right input changes many times. This is stronger than knowing
+which rows are disabled.
+
+Write \(u,v\) for the bits of the preceding bond and use primes
+for their outputs. On consecutive disabled rows x is constant.
+Indeed v ends the first row and starts the second at zero,
+so no intervening exchange between v and x can occur.
+At the transition from an enabled row to a disabled one, x
+on the latter equals \(v'\) on the former. If \(v'=1\)
+the mark must have moved into x since v is now zero. If
+\(v'=0\) then \(u'=1\), so the intervening bond of v and x
+is enabled. It must have read zero at x in order to leave
+zero at v. This proves the rule. The state machine copies
+the entry bit to the end of the run and outputs zero when
+C is one. The two leftmost bonds with no preceding bond
+are always disabled and have constant left bits.
+
+For example any long run of \(C=0\) with entry bit zero
+has constant T and U, by the gap restriction. With entry bit
+one, both masks reduce to \(1-y\) on the run. The issue
+remaining even in the latter case is the alignment of the
+right input word to the runs selected by the left history.
+
 ## Checks
 
 The [tests](test_paired_signal.py) compare the counts and

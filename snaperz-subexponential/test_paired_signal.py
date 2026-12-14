@@ -66,6 +66,7 @@ class PairedSignalTest(unittest.TestCase):
         for m in range(1, 13):
             p = paired_count(2*m)['period']
             previous = {}
+            control_history = {}
             for _, _, frame in frames(m, p):
                 for i in range(-1, 3*m):
                     x, y, xx, yy, occupied, q = frame['E', i]
@@ -80,6 +81,11 @@ class PairedSignalTest(unittest.TestCase):
                     self.assertEqual(x+y, xx+yy)
                     self.assertEqual(x-yy, xx-y)
                     self.assertEqual(x+2*xx-(yy+2*y), 3*(x-yy))
+                    if i >= 1:
+                        if not c and i in control_history:
+                            enabled, right, old_x = control_history[i]
+                            self.assertEqual(x, right if enabled else old_x)
+                        control_history[i] = c, frame['E', i-2][3], x
                     if x != xx:
                         previous.pop(i, None)
                     else:
