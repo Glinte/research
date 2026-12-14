@@ -179,3 +179,189 @@ At Snaperz width 16 the period is 466, the largest level has
 120 nodes and 440 corrections are used. At width 13 the period
 is 129 and the learner makes 135 corrections, including one at
 time 214. Small examples do not show a large saving.
+
+## Choosing the best interval tree during discovery
+
+The [tree counter](phase_trees.py) can decide which variables to
+combine first, using only the verified part of the current prediction.
+For any nonempty interval \(S\) of sites, take assignments \(a\) to
+\(S\) and put the whole complement on the columns. Define
+\(m_S(a),R_{S,a},d_S\) as for prefixes. Write
+
+\[
+      d_*=\min_{\text{ordered binary trees on the sites}}
+             \ \max_{\text{nodes }S} d_S .
+\]
+
+**Theorem.** From \(n\) alone one can find the packed counts and
+an optimal tree for \(F\) in \(\operatorname{poly}(n,d_*)\) bit
+work. The predictor uses \(O(n^3 d_*^3+n^2 d_*)\) corrections.
+The tree may change on every correction.
+
+The model is a deterministic calculation from leaves to root.
+At a leaf use the cell value. At a join use the two child labels.
+Each table entry supplies one label and one nonnegative cost.
+A missing entry rejects the state. Successful paths sum the costs
+at all nodes. A node with one possible live label can still contribute
+different costs through its different entries.
+
+Two assignments to \(S\) producing the same label have the same
+possible contexts and their total times differ by a constant over
+these contexts. So at least \(d_S\) live labels are necessary.
+We prove sufficiency even when the time function has to be learned.
+
+### Tables for a fixed tree
+
+Use the visible representatives as before at **each interval**
+separately. At a leaf try all \(n+1\) letters. At a join try just
+the pairs \(a,b\) of kept child assignments. Indeed, if \(a\) is
+sent to an earlier \(a'\), any visible assignment \(ab\) matches
+the earlier \(a'b\) to its whole visible horizon, by fixing \(b\)
+in their corresponding contexts. The first times differ by
+\(m(a)-m(a')\), just as for one-letter extension. The same holds
+for the other child. Thus every kept parent is in the grid tested.
+The list of kept representatives and their order depend only on
+the interval and the threshold. In particular they are independent
+of the split and of all lower choices.
+
+If \(ab\) has first time \(t<T\), send this table entry to the
+earliest agreeing representative \(c\) of first time \(s\) at the
+parent. Charge cost \(t-s\). Leaves charge the analogous difference
+for a letter. In a context \(z\) this substitution changes
+
+\[
+           F(ab,z)\quad\text{to}\quad t-s+F(c,z).
+\]
+
+These agree below \(T\) on either side by the row test. An invisible
+entry can be rejected outright. Apply substitutions up the tree,
+keeping all earlier costs. Since these costs are nonnegative the
+agreements still hold at the original threshold. The sole kept
+assignment at the root has first time zero. Hence the prediction
+is correct below \(T\). With all times visible this construction
+also proves sufficiency of \(d_S\) labels per node.
+
+### Changing the tree
+
+Start with the exact packed singleton and bound one. At each new
+threshold try to build a table within the width bound for every
+interval, shortest first. For an internal interval choose a feasible
+split minimizing the larger child-tree width. If no split is
+feasible discard this interval. At any chosen split stop if the
+number of kept representatives exceeds the bound. Split independence
+shows that this gives the minimum feasible width. If the root fails,
+double the bound and retry. Never decrease the bound, which stays
+below \(2d_*\).
+
+At a first error consider the **old** tree rebuilt at the new
+threshold, even if the algorithm ultimately chooses another one.
+Its prediction through the error must change. If a node exceeds
+the current width bound, charge this to an increase in the number
+of kept representatives at that interval. Otherwise a table for
+an old split must change. Name labels by their actual representative
+assignments so inserting a new label does not rename old ones.
+Each leaf letter and each pair of kept children at a split is
+inserted at most once and moves only to later destinations.
+Its cost is completely determined by its destination and the
+first times, which are fixed. Across increasing thresholds with
+an interval still feasible there can be at most \(2d_*\) kept
+representatives there in total. Once the number exceeds the final
+bound that interval never appears again. There are \(O(n^3)\)
+splits with \(O(d_*^2)\) possible child pairs each and \(n(n+1)\)
+leaf inputs. This gives the stated correction bound. At termination
+the chosen tree minimizes true width, since even the visible lower
+bounds it minimizes are attained by an exact diagram.
+
+### Making all queries against the previous tree
+
+As before use \(G\) from a single sweep applied to \(H\).
+The old tree suffices during an entire new prediction, including
+queries for intervals crossing any of its splits. The queries are
+
+* the minimum of \(G\) over all completions of a fixed assignment,
+* the earliest difference between two such functions after
+  subtracting their respective minima, on the **same** exterior,
+* the earliest difference between \(H\) and \(G\) on the same input.
+
+Evaluate one or two copies on the old tree. In the first two
+queries fix the requested letters at their leaves. For the other
+leaves use every common input value. The sequential gates for
+\(G\) have a message between adjacent sites. It is zero for no
+action, one for an incoming push or \(-1-b\) for a pull that
+requires the next site to have value \(b\). Guess a pull's amount
+at the sending site and check it at the receiving one. A receiving
+site produces output zero after a pull. In the other two cases
+use its value plus the message as the current pile. Zero stays
+zero, one pulls, and a larger pile pushes. At the final site use
+the current pile unchanged. Both exterior messages are zero.
+For a fixed input this gives exactly one valid sweep. A copy for
+\(H\) uses the input unchanged with all messages zero.
+
+At each interval in the old tree group evaluations by the two
+boundary messages per copy, the resulting labels including rejection,
+and flags for matching the packed input on that interval.
+Join by matching the internal messages and applying the old table.
+Rejection is absorbing. Keep the sum of costs even in a rejecting
+copy, using zero for a missing rule. The root alone finally sets
+a rejection to infinity, adds one in a swept copy and overrides
+that copy by zero at a packed input.
+
+For a minimum keep just the cheapest cost in each group. For
+comparisons keep at most four pairs of costs. For each of the
+two cost directions keep a cheapest pair and a cheapest pair
+with a **different difference** between the two costs, if any.
+For any fixed exterior, each final cost, unless rejected or
+overridden, is the local cost plus a constant. If both are of
+this form a mismatch excludes just one local difference.
+Thus the cheapest remaining cost in each direction is retained.
+For a rejected or overridden value a single minimum suffices here.
+In the override case the matching packed flag fixes a whole input
+on the interval, which also fixes the other input because the two
+copies differ only on prescribed letters. With boundary messages
+fixed the partial computation on each is unique. The argument
+applies at every pruning step, with the sibling included in the
+exterior, so it remains valid at a join of two pruned tables.
+This proves polynomial cost in the previous width and \(n\).
+The code also keeps a first minimizing exterior with the minimum,
+to skip comparisons already distinguished at offset zero.
+
+### Other cuts
+
+An interval tree can improve exponentially over a specified
+prefix order, even on a simple finite list. Use words
+\(xx^{\mathrm{rev}}\) with \(x\) of length \(k\) and time equal
+to its binary value. At the central prefix cut there are \(2^k\)
+different rows. Grow an interval from the middle, adding the two
+matched bits in succession. A complete centered interval has one
+live row and an unmatched bit raises this to at most two.
+The [tests](test_phase_trees.py) include this example, a comparison
+with direct optimization on packed laps through width seven and
+queries with non-Catalan completions. No asymptotic bound on
+\(d_*\) for the packed start follows.
+
+More generally allow any node to be a union of at most \(k\)
+intervals and minimize width \(d_*(k)\) over these trees. There
+are \(\exp(O(k\log(1+n/k)))\) such subsets and at most the square
+of that many joins. Keep messages only at their boundaries in
+the query calculation. Pull messages at different edges specify
+values of different input cells, so on a mass-\(n\) input the sum
+of their amounts is at most \(n\). Impose this bound locally
+and keep the total mass in each copy at every subset, requiring
+\(n\) at the root. When comparing two assignments of different
+mass their visible rows are already distinguished at zero.
+Otherwise all common contexts worth checking have the prescribed
+mass, since the finite predictions preserve mass by the first
+ending argument. Thus these restrictions preserve every query.
+The number of message tuples is at most
+\(3^{O(k)}\binom{n+O(k)}{O(k)}\) by weak composition.
+The proof gives bit work
+
+\[
+       \operatorname{poly}(n,d_*(k))\,
+           \exp(O(k\log(1+n/k))).
+\]
+
+The implementation uses \(k=1\). Dovetailing the algorithms for
+\(1\le k\le n\) costs a polynomial overhead, so even the choice
+of \(k\) need not be supplied. A sublinear \(k\) with
+subexponential \(d_*(k)\) would suffice.
