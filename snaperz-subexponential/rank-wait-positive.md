@@ -132,3 +132,30 @@ and M by projection. The even-width conclusion uses
 All cuts and grammars in this proof are for bounding
 sizes on the true lap. The exact counter needs neither
 the positive waits nor a precomputed codebook.
+
+## Checks
+
+The [literal decoder](rank_wait_positive.py) constructs
+the unmarked gap list on the right, rotating after the
+last positive record using the physical drop time.
+It decodes sequentially from H alone with that stream.
+It checks both the waits and all Q positions against
+the inverse lap obtained by reversing scalar forward
+sweeps. Widths 2 through 36 pass. At width 35 the sites
+with positive retained waits use 474,698 gap letters for
+291,571 records. The longest encoded record uses 4,338
+letters. The other sites require no decoding.
+
+The [tests](test_rank_wait_positive.py) also enumerate
+abstract records through five episodes, with R in
+\(\{1,2,5\}\), all interior Q choices and all allowed
+positive final waits. They check that no encoding is
+a prefix of another at fixed H and that decoding stops
+at the exact end of the record.
+
+    python3 rank_wait_positive.py
+    uv run --frozen pytest -q test_rank_wait_positive.py
+
+See the [score measurements](local-history-measure.md#separating-the-wait-list)
+and the [sender test](rank-wait-sender.md) for a further
+sufficient condition on pairs of adjacent marked masks.
