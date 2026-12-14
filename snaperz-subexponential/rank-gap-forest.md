@@ -338,3 +338,78 @@ contributes only \(o(d)\) bits at a suitable d. The
 [repeated-copy test](rank-gap-products.md) addresses a different
 regime. Its repeated prefix histories agree. The branches here
 exhibit different normalized rows at every common level.
+
+## Independent spatial choices at several nested times
+
+Here is a further restriction on the case of small G. Assume
+\(G=2^{o(n)}\) and \(J\ge2^{\epsilon n}\) on a subsequence.
+Choose any fixed positive integer H. Before examining the tree
+select **one arbitrary output per first mark** inside its
+witness, for example the closing output.
+
+For all sufficiently large n on the subsequence there are H
+nested levels of real marks with fixed labels at each level.
+Each selected mark has exponentially long duration. At each
+level there are \(\lfloor\gamma n\rfloor\) fixed blocks of b
+particles and two possible local histories on each block,
+with \(\gamma>0\) and b constant. The blocks can be taken
+disjoint even across levels. Each history starts at the selected
+output of the mark and continues for a fixed positive number
+of steps, using the whole lap cyclically. The two histories
+agree exactly at both borders and have the separation under
+staggered sampling in the [spatial theorem](rank-gap-density.md#what-must-occur).
+
+All choices can be made successively in the actual forest.
+Choose the bits at level one and take a corresponding mark.
+Keeping that occurrence, choose the bits at level two and
+take a corresponding descendant, and so on. The blocks and
+the two **absolute** histories for each block are the same
+at a level regardless of all preceding choices. Distinct
+choices at a level inside the same parent use disjoint
+witnesses. The H sampling times need not be equally spaced.
+
+**Proof.** By (1) and (5) take a profile of product at least
+\(2^{\rho n}\) for fixed \(\rho>0\) with every individual
+arity \(2^{o(n)}\). Put \(\delta=\rho/(2H+2)\). Starting at
+the top, group consecutive splits until each group has product
+at least \(2^{\delta n}\). A group costs at most
+\(\delta n+o(n)\) bits. Use H groups, retaining a spare
+factor at least \(2^{\delta n}\) below them. Take the level
+just after each group. From any selected parent at the
+preceding level there are at least \(2^{\delta n}\) different
+marks there. At the top start from just one occurrence.
+Disjointness of the remaining terminal witnesses implies the
+duration claim.
+
+Work up from the last selected level. Each candidate mark
+is supplied with a common prescription of the blocks and
+allowed histories on all levels strictly below it, valid
+for every combination there. At the last level this is the
+empty prescription. We will take only \(m=\lfloor\gamma n\rfloor\)
+blocks at each level. The total number of possible prescriptions
+through H levels is at most
+\[
+          \left[\binom nm\binom{n+m}m C^m\right]^H
+\]
+for a constant C. Indeed specify block starts, the sorted
+list of first positions on the initial frame, and the two
+histories translated to these positions. Here we use a fixed
+block size b and a fixed horizon from the spatial theorem
+at exponent \(\delta/2\). The proof there discards initial
+block spans larger than a fixed multiple of b. Bounded speed
+then gives only constantly many translated pairs.
+
+Choose \(\gamma\) small enough to make this cost at most
+\(\delta n/2\) bits. Inside each parent retain a largest
+class of candidates with identical lower prescription.
+The spatial theorem applies to these at least
+\(2^{\delta n/2}\) different normalized endpoint rows,
+since their rank range and cut agree. Of the linearly many
+independent b-rank blocks it supplies, omit those meeting
+any prescribed lower block. This loses at most \(2Hm\)
+blocks by disjointness and equal size. For small enough
+\(\gamma\) there are still m left. Use those m and append
+the common lower prescription. For any assignment of these
+m bits a realizing candidate still permits every assignment
+below. This proves the induction. The same proof works
+for the prefix forest with M in place of J.
