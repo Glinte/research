@@ -17,6 +17,11 @@
 - Code · [`level_history.py`](../../level_history.py), [`level_history_split.py`](../../level_history_split.py)
 - Tests · [`test_level_history.py`](../../test_level_history.py)
 
+## [Verifying a lap with three bits at each visited lattice point](../../path-history.md)
+
+- Code · [`path_history.py`](../../path_history.py)
+- Tests · [`test_path_history.py`](../../test_path_history.py)
+
 ## [Counting from visits by one particle to one position](../../rank-history.md)
 
 - Code · [`rank_history.py`](../../rank_history.py)

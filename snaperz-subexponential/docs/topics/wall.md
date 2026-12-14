@@ -99,6 +99,11 @@
 - Code · [`mass_kernel_lift.py`](../../mass_kernel_lift.py)
 - Tests · [`mass_kernel_lift_test.py`](../../mass_kernel_lift_test.py)
 
+## [Active rank gates separated by position](../../mass-kernel-positions.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`mass_kernel_positions.py`](../../mass_kernel_positions.py)
+- Tests · [`mass_kernel_positions_test.py`](../../mass_kernel_positions_test.py)
+
 ## [Comparing rank endpoints with marked site blocks](../../mass-kernel-rank.md)
 
 - Code · [`mass_kernel_rank.py`](../../mass_kernel_rank.py)
