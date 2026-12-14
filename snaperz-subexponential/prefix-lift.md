@@ -6,6 +6,8 @@ cells the rule uses **five possible slots** and three fixed
 permutations. At width 19 the whole component has one section
 label and 2339 physical rows. The rule separates the three laps
 of lengths 936, 935 and 468 and identifies the first as packed.
+This is the [physical cut rule](wall-cut.md) on phases just
+after a pull, expressed using the projected arcs.
 
 [Code](prefix_lift.py) · [Tests](test_prefix_lift.py)
 
@@ -264,9 +266,76 @@ Their total size is 1406, while the
 One can compute only the packed cycle by alternating the upper
 and lower calls and stopping on return to \(U_j\).
 
+### A parity test using the suffix 4000
+
+For every even \(n\ge4\), let \(r_n\) count the occurrences of
+the four final cells \(4000\) on the packed lap. Then
+
+\[
+             \epsilon_n = ((p_n/2)\bmod 2)\,(r_n\bmod 2).
+                                                               \tag{5}
+\]
+
+In fact \(r_n\) is exactly the number of labels in the packed
+cycle of \(LU\). Slot 300 at a balanced label is \(v\Vert4000\),
+and every occurrence of this suffix has that form.
+
+Write P for the common [terminal involution](terminal-recursion.md)
+on the labels. On W it is the contact reflection since
+nonempty labels end in zero. It preserves W by the
+[paired reversal](erasure-operators.md#the-packed-even-sector).
+The two maps
+
+\[
+               D=L P,\qquad J=P U
+\]
+
+are involutions with symmetric edge lengths \(\ell(Pv)\) and
+\(u(v)\), respectively. To see the clock assertion, at level s
+the zero count of \(\pi_s\) is symmetric on the involution
+\(P\pi_s=E_{j,s} R_{j,s,2}\) by
+[threshold reversal](peak-gap-terminal.md#3-a-common-reversal-and-opposite-run).
+The positive count on an arc ending at w is
+\(s-\delta(w)+\operatorname{weight}_P(w)\), unchanged under
+replacing w by \(Pw\). Reversing a sequence of arcs therefore
+only trades the two endpoint contributions. Those agree on W,
+where this count is \(s+1\). This proves symmetry for both
+first returns, using that P preserves W in either direction.
+All edge lengths are even since the physical section always
+lies in \(S_1\) and each upper or lower return starts and ends
+there.
+
+At \(a=U_j\), J fixes a and \(u(a)=2j+4\), a multiple of four.
+Indeed at either level \(s=0,2\), the threshold-two lift starts
+at \(U_j\Vert(2+s)\), j steps before the packed pile on
+\(j+1\) sites. The first threshold-two hit occurs \(j+1\)
+steps after that pile. For \(j>0\) the resulting row is
+\((s+1,1^{j-1},2)\). The positive phase pushes s times and
+pulls on sweeping \(1^{j+1}\), since j is even. Both levels
+thus reach the same balanced label in \(2j+2+s\) ticks. At
+level zero this label equals \(Pa\), by the
+[packed threshold identity](peak-gap-terminal.md#2-terminal-runs-at-width-n)
+and \(E_{j,0}O_j=U_j\). Hence level two already returns to W
+in one arc. The same identities at \(j=0\) follow directly.
+
+The \(LU=DJ\) cycle of a is the path component of a under
+the two matchings. Ignoring loops, start at the J-fixed end
+and follow edges of alternating types. The product visits all
+vertices, going out along one parity of positions and back
+along the other. The second fixed edge is of type D precisely
+when the number \(r_n\) of vertices is odd. This also covers
+one vertex with two loops.
+
+Sum (4) around this cycle, reindexing the lower terms by J.
+The terminal count is the sum of half the D lengths, and the
+half-period adds half the J lengths. Every nonloop contributes
+twice. If \(r_n\) is even there is no D loop. If \(r_n\) is
+odd the only J loop is at a and its half-length is even.
+These cases give (5).
+
 Run `python3 -m unittest test_prefix_lift`. Tests compare
 the section transitions with individual ordinary sweeps through
 width nine and the packed counts at every cut through width 25.
 They also check (3) through width ten, (4) on all erodible
-sector laps through width twelve and the even component formulas
-through width 26.
+sector laps through width twelve, the even component formulas
+through width 26 and (5) through width 32.

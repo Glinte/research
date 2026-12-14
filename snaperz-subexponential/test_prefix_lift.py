@@ -8,6 +8,7 @@ from peak_gap_code import encode
 from peak_gap_terminal import slack
 from prefix_lift import EvenComponent, Lift, advance, count, even_component, even_edges, start
 from prefix_thresholds import Arc, arc, component
+from reflection_bridge import contact_reflection_diagonal
 from snaperz import reference_count, states, sweep
 from test_prefix_vertical import components
 
@@ -137,3 +138,26 @@ class PrefixLiftTest(unittest.TestCase):
             gap = len(c.lower)+2-vertices-len(laps)
             self.assertGreaterEqual(gap, 0)
             self.assertEqual(gap % 2, 0)
+
+    def test_packed_suffix_parity(self):
+        for n in range(4, 33, 2):
+            root = (n,)+(0,)*(n-1)
+            x = root
+            ticks = visits = fours = 0
+            while True:
+                ticks += 1
+                visits += x[-1]
+                fours += x[-4:] == (4, 0, 0, 0)
+                x = sweep(x)
+                if x == root:
+                    break
+            self.assertEqual(visits % 2, (ticks//2 % 2)*(fours % 2))
+            if n <= 26:
+                c = even_component(n)
+                self.assertEqual(next(c.laps()).labels, fours)
+                p = lambda v: contact_reflection_diagonal(v) if v else ()
+                a = start(n).label
+                self.assertEqual(c.upper[a], (p(a), 2*n-4))
+                for table in c:
+                    for v, (w, length) in table.items():
+                        self.assertEqual(table[p(w)], (p(v), length))
