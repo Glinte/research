@@ -63,6 +63,19 @@ width 42 or at widths 50 and 69. It [reaches four](rank-gap-forks.md)
 at width 49, with two occurrences before the midpoint. The
 general growth of both scores is open.
 
+A [single test on repeated meetings](rank-rate.md) also works.
+Look for m disjoint stretches at one site, each split into two
+parts in which exactly the same group of particles connects.
+Each part must supply at least mk new length-k words, all
+distinct across the 2m parts. Use one power of two k ≥ 2 and
+one group throughout. The parts can share up to the square
+root of k ticks, outside the counted words, with the same
+overlap length in every pair. If H is the largest such m,
+the log of the support factor ratio differs from
+twice the log of H by at most O(√(n log n)). Bounding H
+subexponentially is equivalent to the desired support bound.
+The first-occurrence version reaches 22 at width 31.
+
 At even widths there is a shorter target. At each site record
 two bits per tick, one for each neighboring edge. Each bit says
 whether **both ends** of that edge are occupied. A bound on the
@@ -73,6 +86,18 @@ third bit is only needed at certain starts after long gaps.
 The [transfer rule](rank-gain.md#resolving-marks-with-transfers-in-the-preceding-column)
 reduces these to 53 corrections over 38050 starts at width 29.
 There is no bound yet on the growth of the correction count.
+
+At all widths there is now a [test using the two masks alone](rank-ambiguity.md).
+Package each run of hits on the left edge with the right-edge
+bits in the preceding gap. Read a transfer difference using
+these records forward and backward. Where a repeated window
+allows different backward readings at its center, mark that
+center. We can ignore simple alternating windows. It suffices
+to bound both the mask factor ratio and the largest number of
+marks in k consecutive records for windows of length 2k,
+with k ranging over powers of two.
+This last score is zero through width 40, four at width 47
+and five at width 51. Its general growth is open.
 
 One can also keep the two bits and add a [separate record per
 occupied run](rank-isolated.md). Write minus one if the right
@@ -406,7 +431,17 @@ either one parity at most interior marks or two binary records
 of contacts that omit which side touched. Only marks 1, 3 and
 7 have the property that every contact on the right blocks a
 straight move at every larger even width. For these the parity
-record can be dropped. A gap-only bound remains open.
+record can be dropped.
+
+A [counter using just the individual gaps and phase](paired-verify-colors.md)
+learns which neighboring gap determines a contact bit from short
+contexts. Its cost also depends on the radius and how often the
+lap needs splitting for that test to work. At radius n the worst
+mark takes three intervals at width 36 and seven at width 42.
+The [width-16 obstruction](paired-verify.md) explains why simply
+testing linear identities on separate recent gaps can miss a
+wrong turn. A bound in terms of just n and the individual gap
+ratios remains open.
 
 The [paired counter](paired-signal.md) works directly on the
 binary tape at even widths. It copies each site's bits independently
@@ -568,6 +603,12 @@ and 210 it gives \(p_{178}\ge6000734008\) and
 \(p_{210}\ge6000734724\). The left searches at widths 102
 and 116 each still scan three billion sweeps. These are lower
 bounds on the period, with no asymptotic speedup established.
+
+On [arbitrary starting rows](terminal-front.md) comparing the
+left waiting time with a supplied bound is PSPACE-complete.
+Even given the duration, recovering the endpoint is PSPACE-hard.
+Both constructions are excluded on the packed lap. A separate
+family has exponentially long waits with polynomial-time jumps.
 
 The [forest of first occurrences](rank-gap-forest.md) gives
 a test on one packed lap for J itself. Mark the cut that makes

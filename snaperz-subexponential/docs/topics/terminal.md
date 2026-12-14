@@ -118,6 +118,11 @@
 - Code · [`terminal_fold.py`](../../terminal_fold.py)
 - Tests · [`test_terminal_fold.py`](../../test_terminal_fold.py)
 
+## [A circuit observed by the last particle](../../terminal-front.md)
+
+- Code · [`frontier_space.py`](../../frontier_space.py), [`terminal_front.py`](../../terminal_front.py)
+- Tests · [`terminal_front_test.py`](../../terminal_front_test.py)
+
 ## [Extending a turn path independently at both ends](../../terminal-lifts.md)
 
 - Code · [`terminal_lifts.py`](../../terminal_lifts.py)

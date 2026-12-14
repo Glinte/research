@@ -130,6 +130,14 @@
 - Code · [`paired-gap-check.py`](../../paired-gap-check.py), [`paired_gap.py`](../../paired_gap.py)
 - Tests · [`test_paired_gap.py`](../../test_paired_gap.py)
 
+## [A limit on linear checks of the individual gaps](../../paired-verify.md)
+
+- Code · [`paired-verify-check.py`](../../paired-verify-check.py)
+
+## [Counting with individual gaps and two-sided contexts](../../paired-verify-colors.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`paired-verify-census.py`](../../paired-verify-census.py), [`paired-verify-colors.py`](../../paired-verify-colors.py)
+
 ## [Counting even laps with separate target and control histories](../../paired-signal.md)
 
 - Code · [`paired_signal.py`](../../paired_signal.py)
@@ -277,6 +285,10 @@
 
 - Code · [`rank_periodic_left.cpp`](../../rank_periodic_left.cpp)
 - Tests · [`rank_periodic_left_tests.py`](../../rank_periodic_left_tests.py)
+
+## [Counting with sparse disagreements between repeated collision histories](../../rank-ambiguity.md)
+
+- Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 
@@ -525,6 +537,10 @@
 
 - Code · [`rank_queues.py`](../../rank_queues.py)
 - Tests · [`test_rank_queues.py`](../../test_rank_queues.py)
+
+## [Repeated pairs of full covers with new factors on both sides](../../rank-rate.md)
+
+- Code · [`rank-rate.py`](../../rank-rate.py)
 
 ## [How long do the first m minus one particles agree?](../../rank-shadow.md)
 
