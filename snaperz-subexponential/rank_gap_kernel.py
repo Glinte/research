@@ -95,15 +95,18 @@ def census(table):
     return len(root), len(alphabet), sum(len(x) == w for x in alphabet), len(proper)
 
 
-def guarded(bits, extend=False):
-    """Native width-16 kernel example, optionally with a later contacting pair."""
-    guard = (3,) * 470
+def guarded(bits, extend=False, kernel=16):
+    """Native even kernel example, optionally with a later contacting pair."""
+    if kernel not in (2, 4, 8, 16):
+        raise ValueError("use an even kernel with a free run")
+    length = CANONICAL_FAMILIES[kernel].constant + 2
+    guard = (3,) * (length + 2)
     data = tuple(x for bit in bits for x in ((1, 3) if bit else (3, 1)))
     start = (2,) + guard + data
     width = sum(start)
     if not extend:
         return start + (0,) * (width - len(start))
-    site = len(start) - 1 + 468 + 2
+    site = len(start) - 1 + length + 2
     return start + (0,) * (site - len(start)) + (2,) + (0,) * (width + 1 - site)
 
 

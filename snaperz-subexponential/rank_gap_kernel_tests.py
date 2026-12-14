@@ -56,26 +56,32 @@ class KernelWordTests(unittest.TestCase):
                         eligible.update(candidates(blocks))
 
     def test_guard(self):
-        prefix = sweep_power((1,) * 16, 435)
+        for r in (2, 4, 8, 16):
+            self.check_guard(r)
+
+    def check_guard(self, r):
+        family = CANONICAL_FAMILIES[r]
+        prefix = sweep_power((1,) * r, family.q)
+        length = family.constant + 2
         endpoints = set()
         for bits in [(0, 0), (0, 1), (1, 0), (1, 1)]:
-            x = prefix + guarded(bits, extend=True)
+            x = prefix + guarded(bits, extend=True, kernel=r)
             m = len(x) - 2
             self.assertEqual(sum(x), m + 2)
             for a, b in zip(x[1::2], x[2::2] + (0,), strict=True):
                 self.assertTrue((not a and not b % 2) or (a % 2 and b % 2))
             initial = positions(x)[m - 1]
             union = 0
-            for t in range(1, 469):
+            for t in range(1, length + 1):
                 x = sweep(x)
                 y = positions(x)
                 self.assertEqual(y[m - 1], initial + t)
-                self.assertEqual(y[m], initial + 470)
-                if t in (1, 32):
+                self.assertEqual(y[m], initial + length + 2)
+                if t in (1, family.d + 1):
                     union |= contacts(y)
             self.assertEqual(union & ((1 << m) - 2), (1 << m) - 2)
             endpoints.add(y[:m])
-            self.assertEqual(positions(sweep(x))[m - 1:m + 1], (initial + 469,) * 2)
+            self.assertEqual(positions(sweep(x))[m - 1:m + 1], (initial + length + 1,) * 2)
         self.assertEqual(len(endpoints), 4)
 
 

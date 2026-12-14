@@ -226,10 +226,19 @@ This rules out a bound based only on native parity, the
 kernel-section test and exclusion of peak blocks. It does
 not give exponentially many letters on a single packed lap.
 
+For any of the four kernels put \(l=d+q+2\). The identical
+construction takes \(l+2\) threes, giving reduced width
+\(3l+8+4s\). The block has length l and the first injection
+is at tick \(d+1\). Each q is odd, so \(Q_q\) is staggered
+with a trailing zero, and l is even as required for the
+appended pair. For example at kernel two the larger native
+section cycles have width only \(30+4s\).
+
 The [tests](rank_gap_kernel_tests.py) compare reduced masks and
 both alphabet inequalities on all section cycles through reduced
 width five for the four kernels. They check the packed filter
-through width nine and replay the four two-bit examples.
+through width nine and replay the four two-bit examples at
+every kernel.
 
     python3 rank_gap_kernel.py 12
     python3 -m unittest rank_gap_kernel_tests
