@@ -57,3 +57,58 @@ class MomentTest(TestCase):
                                 self.assertTrue(all(b-a <= horizon for a, b in zip(y, y[1:])))
                     self.assertEqual(observed, expected)
                     h.append(count)
+
+
+class MotionPolynomialTest(TestCase):
+    def test_motion_across_both_domains(self):
+        from peak_gap_moments import count_words, motion_polynomials
+        from snaperz import catalan_number
+
+        for h in range(7):
+            polynomials = motion_polynomials(h)
+            longer = motion_polynomials(h, 9)
+            self.assertEqual(longer, {v: p+(0,)*(8-h) for v, p in polynomials.items()})
+            self.assertEqual(polynomials[(1,)*h], (0,)*h+(1,))
+            sizes = [catalan_number(n) for n in range(1, 10)]
+            for n in range(1, 10):
+                measured = Counter()
+                for row in states(n):
+                    x = tuple(i for i, a in enumerate(row) for _ in range(a))
+                    _, displacement = observe(x, h+1)
+                    measured[tuple(b-a for a, b in zip(displacement, displacement[1:]))] += 1
+                expected = Counter({v: count_words(p, sizes, n)
+                                    for v, p in polynomials.items()})
+                self.assertEqual(measured, expected)
+
+    def test_excursion_identity(self):
+        from mass_kernel_launch import reciprocal
+        from peak_gap_moments import free_polynomial, motion_polynomials
+
+        atlas = list(tables(9))
+        for h in range(22):
+            p = free_polynomial(h, 9)
+            self.assertEqual(p, tuple(sum(d.values()) for d in reciprocal(atlas, h)))
+            if h < 8:
+                self.assertEqual(p, motion_polynomials(h+1, 9)[(0,)*(h+1)])
+        self.assertEqual([free_polynomial(h, 9)[8] for h in (17, 18, 19, 20)],
+                         [-98, -97, -96, -97])
+
+    def test_canonical_coefficient(self):
+        from peak_gap_moments import motion_polynomials
+        from snaperz import reference_count
+
+        for n in range(2, 8):
+            m = n-1
+            period = reference_count(n)["period"]
+            for length in (1, period-1, period, period+1):
+                polys = motion_polynomials(length+m-1, n)
+                hits = positive = 0
+                for word, coeff in polys.items():
+                    starts = [i for i in range(length) if word[i:i+m] == (1,)*m]
+                    if starts:
+                        hits += coeff[m]
+                        if sum(word[:starts[0]+m]) == 0:
+                            positive += coeff[m]
+                self.assertEqual(hits, min(length, period))
+                if length >= period:
+                    self.assertEqual(positive % 2, reference_count(n)["epsilon"])

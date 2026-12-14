@@ -1,0 +1,104 @@
+"""Exact width polynomials for motions of the last particle.
+
+All constructions enumerate the stopped basin, so they are intended for
+finite checks. Long excursions are counted once per start, in linear time.
+"""
+
+from collections import Counter
+
+from peak_gap_tree import Component
+
+
+def charts(width):
+    if type(width) is not int or width < 1:
+        raise ValueError("positive width required")
+    chart = Component.packed(1)
+    yield chart
+    for _ in range(1, width):
+        chart = chart.extend()
+        yield chart
+
+
+def motion(chart, phase, steps):
+    """Forward increments on one ordinary lap, with wraparound."""
+    out = []
+    for _ in range(steps):
+        j = chart.ordinary[phase]
+        out.append(chart.site[j] - chart.site[phase])
+        phase = j
+    return tuple(out)
+
+
+def motion_polynomials(steps, width=None):
+    """Map each increment word to its normalized coefficients in ascending order.
+
+    By default compute all coefficients, including zeros up to degree steps.
+    Smaller width truncates after degree width-1. Larger width checks the
+    vanishing tail without assuming the theorem.
+    """
+    if type(steps) is not int or steps < 0:
+        raise ValueError("nonnegative observation length required")
+    if width is None:
+        width = steps+1
+    counts, terms = [], []
+    for chart in charts(width):
+        counts.append(len(chart.site))
+        coeff = Counter(motion(chart, j, steps) for j in range(len(chart.site)))
+        for i, old in enumerate(reversed(terms), start=1):
+            for word, c in old.items():
+                coeff[word] -= counts[i]*c
+        terms.append({word: c for word, c in coeff.items() if c})
+    return {word: tuple(t.get(word, 0) for t in terms)
+            for word in set().union(*terms)}
+
+
+def count_words(coefficients, sizes, n):
+    """Recover width-n counts using the nonempty domain sizes, starting at one."""
+    if type(n) is not int or not 1 <= n <= len(sizes):
+        raise ValueError("width outside available table")
+    return sum(sizes[n-1-i]*c for i, c in enumerate(coefficients[:n]))
+
+
+def excursion_lengths(chart):
+    """Histogram of strict falls and the first returns to their initial level."""
+    seen = bytearray(len(chart.site))
+    result = Counter()
+    for i in range(len(seen)):
+        if seen[i]:
+            continue
+        lap = []
+        while not seen[i]:
+            seen[i] = 1
+            lap.append(chart.site[i])
+            i = chart.ordinary[i]
+        pending = []
+        for j in range(2*len(lap)):
+            b = lap[j % len(lap)]
+            while pending and pending[-1][1] <= b:
+                start, _ = pending.pop()
+                if j-start > 1:
+                    result[j-start] += 1
+            if j < len(lap):
+                pending.append((j, b))
+        assert not pending
+    return result
+
+
+def free_polynomial(horizon, width=None):
+    """Normalized polynomial for a free final cut at times 0 through horizon.
+
+    Equivalently the last particle stays still for horizon+1 moves.
+    Evaluate all the earlier excursion tails by a single weighted count.
+    """
+    if type(horizon) is not int or horizon < 0:
+        raise ValueError("nonnegative horizon required")
+    if width is None:
+        width = horizon+2
+    sizes, reduced = [], []
+    for chart in charts(width):
+        n = len(sizes)
+        sizes.append(len(chart.site))
+        total = sum(min(horizon, length-1)*count
+                    for length, count in excursion_lengths(chart).items())
+        reduced.append(total - sum(sizes[n-i]*c for i, c in enumerate(reduced)))
+    return (1,) + tuple(-c - 2*(i == 0) for i, c in enumerate(reduced[:-1]))

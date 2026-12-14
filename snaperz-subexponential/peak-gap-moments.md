@@ -9,6 +9,12 @@ Here 1/2 < P < 1. The rows with all gaps zero or one contribute
 1/2 and omit some basin rows. All nonempty Catalan rows contribute
 one and include some nonbasin rows.
 
+The [finite motion formula](#every-finite-motion-has-a-width-polynomial)
+expresses the last particle's motion over h sweeps by polynomials of
+degree at most h. A [pair of coefficients](#an-exact-coefficient-for-the-packed-period-and-the-pulse-bit)
+gives the exact packed period and midpoint bit, with a large-time
+evaluation cost still to be bounded.
+
 Consider the following probability law on **finite** rows. Draw
 a basin row y of mass r with probability 4^(-r)/P for each y.
 Use the ordinary lap of y to read the last particle's position
@@ -188,47 +194,12 @@ bounded c contributes negligibly. Thus L(h) tends to 1/P_T.
 Equivalently the limiting probability of each fixed suffix y
 covered in the first T rows is 4^(-r)/P_T.
 
-For the Catalan case the all-n limit can be obtained without
-moment averages. We include the details to justify the fixed-window
-statement at the start. In the tree of Catalan rows, extensions at
-each step can place the new particle at any q from b through c.
-For current slack d=c-1-b, the new value of the slack ranges from 0 to d+1. Consequently
-the probability of slack d at mass n tends to (d+1)/2^(d+2). Indeed
-the count is
-
-    binom(2n-2-d,n-1) - binom(2n-2-d,n)
-
-by the ballot count for paths ending in exactly d+1 down steps,
-or directly by the extension recurrence. For each fixed d and
-each fixed list of subsequent gap increments the limiting
-probability exists, by C_(n-j)/C_n -> 4^(-j). The displayed
-probabilities sum to one, so the joint law of any fixed number
-of final gaps converges.
-
-Use inverse sweeps to observe the terminal motion. For a fixed
-number of inverse steps its relative positions are determined by
-a bounded neighborhood of the last occupied site. The inverse has
-radius one and the last site moves at most one per step. To justify
-using finitely many final gaps, a terminal window of h sites
-contains at least m particles only if the last m-1 gaps have sum
-at most h-1. Under the uniform Catalan law its probability has
-limsup at most
-
-    binom(h+m-2,m-1) 4^(-(m-1)),
-
-by deleting m-1 particles. This tends to zero for fixed h. Hence
-the motion law converges, also for forward windows by stationarity
-and time translation. In particular E[M_T-b] converges since
-0<=M_T-b<T, and E[n-1-b] tends to two by the extension count.
-
-It follows that H_(T,c)/C_c = E[c-1-b-(M_T-b)] has a limit. In (1)
-the bound H_(T,c)<=C_(c+1) and exponential decay of A_(T,r)/4^r
-allow passage to the limit after division by C_n. For r<=n/2
-the Catalan ratio is O(4^(-r)), and the remaining exponential
-tail beats the O(n^(3/2)) loss. The limit must be 1/P_T.
-Thus again the limiting probability of each y is 4^(-r)/P_T.
-Letting T increase gives the law 4^(-r)/P for any fixed interval
-of motion, since the sets of allowed y increase to all basin rows.
+For the Catalan case, the [motion polynomial](#every-finite-motion-has-a-width-polynomial)
+below gives convergence without any mass averaging. The limit for
+each motion test is its normalized series at 1/4. Equation (1) gives
+exactly the same suffix probabilities 4^(-r)/P_T in that series.
+Allow T to increase beyond the test interval. The sets of allowed y
+increase to all basin rows, proving the Catalan assertion.
 
 In particular both limits have the same quantitative formula
 
@@ -236,9 +207,158 @@ In particular both limits have the same quantitative formula
 
 For the basin mixtures use the extension identity
 sum_(x in S_n)(B-b)=S_(n+1)-2S_n and part 1, so that E[B-b]
-tends to two. The right side in (4) increases to 2-1/P. The
-difference is O(1/sqrt(log T)), since every row of mass below
+tends to two. For the unconditional Catalan case one can use (1)
+directly at t=1/4. The series of nonempty Catalan rows there is one.
+Subtract the series of H_(T,c) from that of H_(1,c). Their
+difference counts M_T-b and equals 1/P_1 - 1/P_T. The motion
+polynomial therefore gives the same answer.
+
+The right side in (4) increases to 2-1/P. The difference is
+O(1/sqrt(log T)), since every row of mass below
 log_4 T has period below T and the omitted Catalan tail has this
 bound. This identifies the order of the limits that a stronger
 estimate on launches must control. A fixed window leaves the
 strictly positive remainder 1/P_T even as the mass grows.
+
+## Every finite motion has a width polynomial
+
+This also gives an unconditional identity at **every** mass. Let v be
+a word of h increments of the last particle's position, each in
+{-1,0,1}. Use ordinary forward time. For R_n equal to S_n or C_n
+write N_(v,n) for the number of rows giving v in that domain. Then
+
+    sum_(n>=1) N_(v,n) t^n = Q_v(t) sum_(n>=1) R_n t^n,       (5)
+
+where Q_v is the **same integer polynomial of degree at most h**
+in both cases. In particular every realizable length-h word occurs
+on a basin row of mass at most h+1. The bound is sharp. For v
+consisting of h right moves, Q_v=t^h. The uniform Catalan limiting
+probability of v is Q_v(1/4).
+
+The [implementation](peak_gap_moments.py) computes all these
+polynomials by formal division through mass h+1. For example
+
+    from peak_gap_moments import motion_polynomials
+    print(motion_polynomials(3)[0, 0, 0])     # (1, -2, -1, -1)
+
+The cost here is exponential in h. No large-time acceleration is
+assumed in the proof.
+
+### Proof using independent initial particle gaps
+
+For h=0 use Q=1. For h>0 test the reversed, negated increments
+under h inverse sweeps. This gives the same counts by stationarity.
+Use the decomposition of (1) on the first h **input rows** of those
+steps. A cut free on an inverse input leaves its right head fixed
+and the two parts autonomous on that step. The rightmost such
+persistent cut therefore isolates the motion through all h steps.
+Every internal gap of the translated suffix has been active on an
+input. The suffix is Catalan as before. In inverse time the right
+particle can increase only from a tie, so even just after a contact
+it is at most one above the preceding particle's earlier maximum.
+The q bounds in (1) apply with M_h computed in inverse time.
+
+For a formal weight z let A(t,z) count the inverse-covered suffixes,
+using t^r z^(r-1-b(y)), and let V(t,z) restrict to those with the
+required motion. By the suffix decomposition the ratio in (5) is
+V(t,1)/A(t,1). We prove that V(t,z)/A(t,z) is polynomial in t.
+This extends the [reciprocal proof](mass-kernel-launch.md#a-polynomial-reciprocal-at-every-horizon)
+to motion tests.
+
+On i particles fix the first at zero and use independent gaps with
+Pr(g=j)=(1-b)b^j for 0<b<1. Here b denotes a parameter. These
+rows need not be Catalan. Put a=b(1-b). Let u_j be the probability
+cut j stays free on the h inverse inputs, with u_0=1. The test only
+uses gaps through j, since its right head is fixed until contact.
+The suffix after it thus has fresh independent gaps. In particular
+the probability of a given covered suffix of size r is weighted by
+
+    (1-b)^(r-1) b^b(y) = a^(r-1) (1/b)^(r-1-b(y)).
+
+Let E_i be the probability of the specified motion of particle i
+on the unrestricted i-particle sample. Splitting at the rightmost
+free cut as above gives the formal identities, with U(s)=sum u_j s^j,
+
+    1/(1-s)          = U(s) A(a s,1/b)/(a s),
+    sum E_i s^(i-1)  = U(s) V(a s,1/b)/(a s).
+
+On an inverse sweep particles update in decreasing order. Thus
+through h steps the final position, relative to its starting point,
+uses at most the last h initial gaps. It follows that E_i is
+constant for i>=h+1. Dividing the identities gives a polynomial
+of degree at most h in s. Each coefficient of V/A in t is a
+polynomial in z since both series start at positive degree and
+the denominator starts with t. The coefficients above h vanish
+at all z=1/b and hence identically. This proves (5).
+
+To have h right moves, the final row must have h consecutive final
+gaps of one. In reverse a last particle moves left exactly at gap
+one. To repeat that move its predecessor must also just have moved
+left, and iteration proves the claim in both directions. Each
+specified final gap of one appends freely in either domain. This
+proves Q=t^h. The probability limit uses C_(n-j)/C_n -> 4^(-j).
+
+### An exact coefficient for the packed period and the pulse bit
+
+Let n>=2, m=n-1, L>=1. In a motion word of length m+L-1 look for
+m consecutive right moves starting at one of the first L positions.
+Sum Q_v over all words passing this test to get Q. For a second
+sum Q' also demand that the displacement from time zero to the end
+of the first such run be zero. Then
+
+    [t^m] Q = min(L,p_n).
+    [t^m] Q' = number of last-site visits per lap     if L>=p_n.
+
+Indeed smaller masses cannot make the run. At mass n it must
+start at the packed root, and the known ramp realizes it. The
+first test counts exactly the phases of its orbit at forward
+distance less than L from the root. The displacement condition
+places the initial last particle at the top site. Since the domain
+series starts with t, these counts are exactly the indicated
+coefficients in (5). For example L=4^n suffices, and reducing the
+second result modulo two gives the physical multiplier bit.
+The [temporal transfer bound](temporal-transfer-obstruction.md)
+still applies to a linear model stepping through L. Taking second
+differences of the first coefficient exposes the first-return spike.
+
+### Excursion counts and failure of coefficient monotonicity
+
+Write Z_h=Q_(0 repeated h+1 times). For at least two particles
+the terminal stays put on an inverse step exactly at a free last
+gap. The singleton also stays put. Thus
+
+    Z_h = t / sum_(r>=1) A_(h+1,r) t^r,     Z_0 = 1-2t.
+
+Indeed the rightmost isolated suffix is then the singleton. The
+covered counts in either time direction agree by reversing a
+window of h+1 rows. Equivalently, on the full domain use (1)
+with one possible suffix and divide by the domain series.
+
+For a basin row x starting a strict fall of b, let ell(x) be
+the first positive time b returns to that initial level. For h>=1,
+
+    Z_(h-1) - Z_h =
+        t sum_(x starting a fall, ell(x)>h) t^mass(x)
+          / sum_(n>=1) S_n t^n.                              (6)
+
+To prove this take the last gap in forward time. The difference
+requires it first to make contact at time h. Removing the last
+particle leaves a basin row y whose site b at h is a strict new
+maximum over times 0 through h. The added particle must have
+started at b(A^h y)+1, and this choice always works. Such a strict
+record is the end of a matched fall and rise with duration greater
+than h, by taking the last earlier visit to its level. This gives
+the stated bijection, with cyclic phases distinguished.
+
+Consequently the weighted sum of min(h,ell-1) over all falls gives
+Z_0-Z_h after the same normalization. The histogram can be computed
+on each cycle in linear work by scanning it twice and keeping a
+stack of starts still waiting for the first weakly higher position.
+The [tests](peak_gap_moments_test.py) check (5) on both domains,
+the packed readout through width seven, and (6) against independent
+first-cover counts.
+
+Despite nonnegative excursion counts, the differences in (6) need
+not have nonnegative coefficients. For h=17,18,19,20 respectively
+the coefficients [t^8] Z_h are -98, -97, -96, -97. In particular
+the difference at h=18 has coefficient -1.
