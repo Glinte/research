@@ -147,3 +147,30 @@ control the averages in (1). Run `python paired_launch.py 10`
 for the census with rational bounds. The [tests](test_paired_launch.py)
 compare (2) and the permitted slack interval with literal one-mark
 extensions of every phased 2-Dyck word through five marks.
+
+## Observations on actual packed laps
+
+For \(H=32\) the largest observed ratio across all \(k<m\) and
+\(2\le m\le23\) is \(15528/15533\), at \(m=22,k=21\).
+The average can hide several attachments to one left tape.
+For example at \(m=18,k=11\) the ratio is only \(10/68\),
+yet the phase-one tape with bit set encoded by the integer
+89,428,165 has four delayed choices \(a=29,30,32,33\).
+This rules out a uniform two-choice bound at that horizon
+over these widths.
+
+The scanner goes backward from the packed row, where all cuts
+join, maintaining the next join of each cut. The first times
+are inherited at every split, so each recursive call needs
+only a subinterval of this same list. This scan pays for a
+literal lap. The tests compare it with isolated forward
+simulation through seven marks and check the four-choice example.
+
+```python
+from fractions import Fraction
+from paired_launch import packed_splits
+
+print(max((Fraction(w, r), m, k)
+          for m in range(2, 24)
+          for k, (r, w) in enumerate(packed_splits(m, 32)[:-1]) if r))
+```
