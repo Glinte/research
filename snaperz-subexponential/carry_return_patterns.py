@@ -88,8 +88,8 @@ class Verify(Check):
         return tuple(bits) + end
 
 
-def repeated_zero(w, ticks):
-    x, piece = 0, w.letter(0)
+def repeated(w, ticks, bit):
+    x, piece = 0, w.letter(bit)
     while ticks:
         if ticks & 1:
             x = w.join(x, piece)
@@ -98,7 +98,14 @@ def repeated_zero(w, ticks):
     return x
 
 
-class Patterns:
+class BinaryClocks:
+    """Discover binary histories given frame, verify and return_keys."""
+
+    def reset(self):
+        self.work = Work()
+        self.words = Words()
+        self.histories = {}
+
     def put(self, first, ticks):
         for key in first.difference(self.histories):
             h = self.histories[key] = Predictor(self.words)
@@ -106,7 +113,7 @@ class Patterns:
                 # Every factor in the all-zero prefix has a copy ending here.
                 h.anchor = [ticks-1]
                 h.base = ticks
-                h.data = repeated_zero(self.words, ticks)
+                h.data = repeated(self.words, ticks, 0)
         for key, h in self.histories.items():
             h.put(int(key in first))
         self.work.literals += 1
@@ -114,7 +121,7 @@ class Patterns:
     def advance(self, tape, ticks, horizon):
         w, hs, work = self.words, self.histories, self.work
         while ticks < horizon:
-            first, successor = sweep(tape, self.b)
+            first, successor = self.frame(tape)
             work.rounds += 1
             trials = {key: h.propose() for key, h in hs.items()}
             if trials and all(trials.values()):
@@ -131,7 +138,7 @@ class Patterns:
                     tape = self.verify.after(offers, good-1)
                     if good == length:
                         continue
-                    first, successor = sweep(tape, self.b)
+                    first, successor = self.frame(tape)
                 work.conflicts += 1
             self.put(first, ticks)
             tape = successor
@@ -141,19 +148,34 @@ class Patterns:
     def period(self, half):
         w = self.words
         matches = Progression(1, half)
-        for key in self.initial:
+        for key in self.return_keys():
             x = self.histories[key].data
             matches = matches.intersect(w.near(w.slice(x, 0, half), x, 1, half))
             if matches is None:
                 return None
         return matches.first
 
+    def discover(self, tape):
+        ticks, half = 0, 1
+        while True:
+            tape = self.advance(tape, ticks, 2*half)
+            p = self.period(half)
+            if p is not None:
+                return p
+            ticks, half = 2*half, 2*half
+
+
+class Patterns(BinaryClocks):
+    def frame(self, tape):
+        return sweep(tape, self.b)
+
+    def return_keys(self):
+        return self.initial
+
     def packed(self, n, b=3):
         if type(n) is not int or n < 1:
             raise ValueError('positive width required')
-        self.work = Work()
-        self.words = Words()
-        self.histories = {}
+        self.reset()
         if n == 1:
             return dict(period=1, epsilon=0, pulses=1)
         if type(b) is not int or not 3 <= b <= 2*n:
@@ -162,13 +184,7 @@ class Patterns:
         tape = (1,)*n + (0,)*n
         self.initial, _ = sweep(tape, b)
         self.verify = Verify(self.words, n, b)
-        ticks, half = 0, 1
-        while True:
-            tape = self.advance(tape, ticks, 2*half)
-            p = self.period(half)
-            if p is not None:
-                break
-            ticks, half = 2*half, 2*half
+        p = self.discover(tape)
         # Terminal occupancy is the penultimate input bit. When b=3 it
         # belongs to the penultimate window's untouched suffix.
         j = min(2*n-b, 2*n-4)
