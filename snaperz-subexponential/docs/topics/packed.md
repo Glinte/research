@@ -820,6 +820,10 @@
 
 - Tests · [`test_rank_mask_bidirectional.py`](../../test_rank_mask_bidirectional.py)
 
+## [Ordinary comparisons at distances three through twenty-two](../../rank-mask-branching.md)
+
+- Tests · [`test_rank_mask_branching.py`](../../test_rank_mask_branching.py)
+
 ## [Predicting only single collision bits in both directions](../../rank-mask-clock.md)
 
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)

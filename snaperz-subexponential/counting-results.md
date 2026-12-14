@@ -114,8 +114,17 @@ recovers adjacent pairs using ordinary joint scores at
 distances two through six. Whether an average over ordinary
 comparisons suffices remains open.
 
-At even width, skipping distance two in the joint scores
-leaves [one bit at certain births](rank-mask-two-holes.md).
+One can also skip distance two at both parities. The
+[branch count](rank-mask-branching.md) uses ordinary
+unshifted XORs at distances **three through twenty-two**.
+It counts the first disagreements of histories read backward.
+Each disagreement away from the boundary forces another
+nearby one, and their projections bound the number of
+possible common histories. This gives a sufficient test
+without having to decode every missing bit in isolation.
+
+For comparison, directly filling two missing masks at even
+width leaves [one bit at certain births](rank-mask-two-holes.md).
 The [later discharge test](rank-mask-relay.md) resolves all
 but 86 of 60,922 such candidates at width 50. Two width 36
 sector rows show that a residual bit can differ even with
