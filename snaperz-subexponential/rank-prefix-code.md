@@ -11,6 +11,7 @@ letter h of H the code \(c_h\) is injective and prefix-free
 on the pairs used with h. Its codewords have positive
 lengths between \(b_h\) and \(L b_h\), with \(L\ge1\).
 There is **no bound on the ratio between different h**.
+Take \(b_h\) to be the shortest used length at h.
 C has no boundary marks. The codes need not be supplied
 as part of any algorithm.
 
@@ -153,3 +154,19 @@ only p offsets of the desired k-factor inside the first
 block, and \(mp\le k+2p\). This gives \(O(Lg^7k)\) joint
 factors in the group. Summing over the groups proves the
 theorem.
+
+## Decoding just a function of the two inputs
+
+The same bound holds for \((H,T)\) if \(T_i=f(H_i,X_i,Y_i)\)
+and the code at h is injective and prefix-free on the
+**values of T** used with h. It need not distinguish
+input pairs giving the same output value.
+
+Indeed with a fixed relative offset the two factors still
+determine the target. In the periodic case map each joint
+block symbol to its T block. This can only decrease the
+alphabet size, and concatenation with the fixed B again
+gives a prefix code on that alphabet. Apply (1) exactly
+as before. In particular one may take T itself to be the
+list of output letters in a record when these lists form
+a prefix-free set for each h.
