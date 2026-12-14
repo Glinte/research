@@ -181,6 +181,7 @@ struct Census {
     Tick pairs = 0, degree = 1, span = 0, laps = 0, squares = 0;
     Tick triples = 0, quadruples = 0, cubes = 0;
     Tick proper = 0, extended = 0;
+    Tick proper_pairs = 0, extended_pairs = 0, inner_span = 0;
     Square best;
 
     // Traverse chronologically so offsets of each repeated type increase.
@@ -212,6 +213,13 @@ struct Census {
                     ++pairs;
                     degree = std::max<Tick>(degree, list.size());
                     span = std::max(span, nodes[u].span);
+                    if (exterior && outside[z]) {
+                        ++proper_pairs;
+                        if (nodes[z].span <= outside[z]/nodes[z].span) {
+                            ++extended_pairs;
+                            inner_span = std::max(inner_span, nodes[u].span);
+                        }
+                    }
                     Tick first = nodes[u].span+1, second = first;
                     for (auto c : list) {
                         if (c.clock < first) {
@@ -284,7 +292,7 @@ int main(int argc, char** argv) {
     std::cout << "n p pairs max_copies max_span max_laps squares";
     if (witness) std::cout << " triples quadruples";
     if (check_cubes) std::cout << " cubes";
-    if (exterior) std::cout << " proper extended";
+    if (exterior) std::cout << " proper extended proper_pairs extended_pairs inner_span";
     if (witness) std::cout << " [length clock a b c start00 start10 start01 start11]";
     std::cout << '\n';
     for (int n : widths) {
@@ -294,7 +302,8 @@ int main(int argc, char** argv) {
                   << ' ' << c.span << ' ' << c.laps << ' ' << c.squares;
         if (witness) std::cout << ' ' << c.triples << ' ' << c.quadruples;
         if (check_cubes) std::cout << ' ' << c.cubes;
-        if (exterior) std::cout << ' ' << c.proper << ' ' << c.extended;
+        if (exterior) std::cout << ' ' << c.proper << ' ' << c.extended << ' '
+            << c.proper_pairs << ' ' << c.extended_pairs << ' ' << c.inner_span;
         if (witness) {
             const auto& w = c.best;
             if (w.length) {

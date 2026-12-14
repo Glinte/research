@@ -60,6 +60,17 @@ def copies(layout, pieces, repeats=1):
                 yield (x, z), tuple(sorted(paths))
 
 
+def outside(layout, pieces):
+    """Largest number of distinct right rows at any strict ancestor."""
+    best = dict.fromkeys(layout.span, 0)
+    for z in reversed(layout.span):
+        if z in pieces:
+            p = period(pieces[z], layout.span[z]) or layout.span[z]
+            for x in layout.children[z]:
+                best[x] = max(best[x], best[z], p)
+    return best
+
+
 def align(lower, upper, cap):
     """Find a two by two product with all four strip periods dividing q <= cap."""
     for j, a in enumerate(upper):
