@@ -470,6 +470,21 @@ class LocalHistory(unittest.TestCase):
                         words = step
                     self.assertEqual(step, words)
             length = len(path)-2
+            # Full-lap reversal pairs the opening and closing strokes.
+            # The last gap vanishes and all preceding gap bits form a
+            # palindrome. The middle dwell corrects the half-lap count.
+            for i in range(1, n-1):
+                gs = [part[4] == D for part in words[i]]
+                self.assertFalse(gs[-1])
+                self.assertEqual(gs[:-1], gs[:-1][::-1])
+                m, odd = divmod(len(gs), 2)
+                u = [part[1] for part in words[i]]
+                self.assertEqual(len(words[i+1]), 2*sum(u[:m])+gs[m-1]+odd*u[m])
+                if i == n-2 and odd:
+                    self.assertEqual((length+1) % 2, 0)
+                    self.assertEqual(2*u[m], words[i][m][0]+1)
+            if n > 1 and (length+1) % 2 == 0:
+                self.assertEqual(len(words[n-1]) % 2, path[(length+1)//2][-1] == n-1)
             for cap, rank in ((0, None), (11, n//2+1), (length, None)):
                 cmd = [self.exe, "--wall", str(n), str(cap)]
                 if rank:
@@ -477,17 +492,22 @@ class LocalHistory(unittest.TestCase):
                 out = subprocess.check_output(cmd, text=True).splitlines()
                 steps = min(cap, length)
                 status = "lap" if length == steps else "cap"
-                self.assertEqual(out[:2], [f"{status} {steps}", "rank visits d k"])
-                maximum = Fraction(0)
-                for i, line in zip([rank-1] if rank else range(n), out[2:-1], strict=True):
-                    k = sum(p[i] == i and path[t+1][i] == i-1 for t, p in enumerate(path[:steps]))
+                self.assertEqual(out[:2], [f"{status} {steps}", "rank visits d k bit_d bit_k"])
+                maximum = bit_max = Fraction(0)
+                for i, line in zip([rank-1] if rank else range(n), out[2:-2], strict=True):
+                    bits = tuple(i+1 < n and p[i+1] == i+1 for t, p in enumerate(path[:steps])
+                                 if p[i] == i and path[t+1][i] == i-1)
+                    k = len(bits)
                     d, size = peak(tuple(words.get(i, [])[:k]))
-                    self.assertEqual(tuple(map(int, line.split())), (i+1, k, d, size))
+                    a, b = peak(bits)
+                    self.assertEqual(tuple(map(int, line.split())), (i+1, k, d, size, a, b))
                     maximum = max(maximum, Fraction(d, size))
-                name, _, d, k, ratio = out[-1].split()
-                self.assertEqual(name, "wall")
-                self.assertEqual(Fraction(int(d), int(k)), maximum)
-                self.assertAlmostEqual(float(ratio), float(maximum))
+                    bit_max = max(bit_max, Fraction(a, b))
+                for name, best, line in zip(("wall", "gap"), (maximum, bit_max), out[-2:]):
+                    label, _, d, k, ratio = line.split()
+                    self.assertEqual(label, name)
+                    self.assertEqual(Fraction(int(d), int(k)), best)
+                    self.assertAlmostEqual(float(ratio), float(best))
 
     def test_active_profiles(self):
         from test_carry_return_stars import trace

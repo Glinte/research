@@ -273,7 +273,7 @@ struct WallVisit {
 
 void wall(int width, int cap, int first, int stop) {
     constexpr int batch = 8;
-    Peak best{first+1};
+    Peak best{first+1}, bit{first+1};
     for (int base = first; base < stop; base += batch) {
         int end = std::min(stop, base+batch);
         std::vector<WallVisit> visits(end-base);
@@ -287,17 +287,27 @@ void wall(int width, int cap, int first, int stop) {
             p.swap(next);
         }
         if (base == first)
-            std::cout << (!next.back() ? "lap " : "cap ") << t << "\nrank visits d k\n";
+            std::cout << (!next.back() ? "lap " : "cap ") << t << "\nrank visits d k bit_d bit_k\n";
         for (int i = base; i < end; ++i) {
-            auto& text = visits[i-base].text;
+            auto& v = visits[i-base];
+            auto& text = v.text;
             text.push_back(0);
             auto p = peak(text, i+1);
             if (best < p) best = p;
-            std::cout << i+1 << ' ' << text.size()-1 << ' ' << p.d << ' ' << p.k << '\n';
+            // The final Y step was D iff the current right gap is one.
+            List letters(v.codes.size()+1);
+            for (const auto& [key, c] : v.codes) letters[c] = 1+(key[4] == D);
+            for (int& c : text) c = letters[c];
+            auto b = peak(text, i+1);
+            if (bit < b) bit = b;
+            std::cout << i+1 << ' ' << text.size()-1 << ' ' << p.d << ' ' << p.k
+                      << ' ' << b.d << ' ' << b.k << '\n';
         }
     }
     std::cout << std::setprecision(12) << "wall " << best.site << ' ' << best.d << ' '
               << best.k << ' ' << double(best.d)/best.k << '\n';
+    std::cout << "gap " << bit.site << ' ' << bit.d << ' ' << bit.k << ' '
+              << double(bit.d)/bit.k << '\n';
 }
 
 struct StarPart {
