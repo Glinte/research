@@ -219,3 +219,177 @@ support gives the [parity readout](counting-results.md).
 The [tests](test_support_mirror.py) include correct endpoints,
 malformed proposals and a power of a width-five lap covering
 \(13\cdot 2^{25}\) ticks.
+
+## One extra bit on the transfer list
+
+The [pair counter](support_pairs.py) uses these separate words
+on the full inverse packed lap, times \(0,\ldots,p-1\).
+
+* At each edge keep just the support pair \(P_i=(S,U)\)
+  at every tick.
+* At every positive transfer to a previously empty site, write
+  the amount sent and **one bit** indicating whether the
+  resulting positive run at the receiving site contains more
+  than one discharge. A discharge there means its own pair is
+  10, including when it sends zero units. Keep a separate list
+  for each receiving site.
+
+The amount list and the bit list separately have small grammars
+if the pairs do. The extra hypothesis concerns their **alignment**
+on each list. With \(D\) the maximum substring ratio on these
+words, including the marked amount lists, the cost from \(n\)
+alone is \(\operatorname{poly}(n,1+D)\). The bound on \(D\)
+remains open.
+
+### A record available at the end of a run
+
+Consider a positive run of \(S\) away from the head. It is
+born with a positive incoming amount \(h\) and ends with
+\(L=1,U=0\). Once \(L\) is positive it stays positive
+through this run. Write \(a,b\) for the initial number of
+ticks with \(L=0\) and the remaining number with \(L=1\).
+For \(r\) discharges let \(\chi=[r>1]\).
+
+The counter emits \((b,\chi)\) on completing each run.
+This word is exactly the **reversal** of the marked amount
+list. Indeed use \(Z(j)=A^j R_n=Y(j+1-n)\) as reflected
+columns. At time zero all edge outputs start at column zero.
+On the left edge, the transfer emits 10 then \(h\) copies
+of 11. These 11s start the corresponding reflected positive
+run. The remainder on that edge is \(a\) copies of 01.
+On the right edge, the same reflected run has \(r\) occurrences
+of 10 by the table. The runs correspond in order since each
+ordinary zero at the center gives exactly one reflected zero
+on either edge. Now read \(Z\) backwards from the packed
+root. The trailing overlap becomes \(h\) and the number of
+discharges is preserved. The head has no such records.
+
+### Matching a proposed packed prefix
+
+Propose \(T\) input ticks of the pair words, recording the
+next pair as well. This one-step annotation has small grammars
+by taking neighboring letters. Also propose the reflected
+pair words on \(Y(0),\ldots,Y(T-1)\), equivalent to reversal
+and a shift on a complete lap. Prepend the known ramp
+\(Z(0),\ldots,Z(n-2)\). Use the available run records
+through the last completed run at each site.
+
+Check initial supports, consecutive pairs, neighboring copies
+and exterior bits. In ordinary time at a zero the right bit
+must persist, and at 11 the first bit stays positive. Thus
+each positive run still has the stated left-bit pattern and
+its final tick is a discharge. Each 11 stretch has length
+less than \(n\), which can be required since it drains one
+unit from the right per tick.
+
+Check the matching of non-11 events and the labels at 10
+as in the two-direction test above. **Omit the third-bit test
+at 01.** Each mirrored 11 must follow a 10 or 11. Consuming
+the 11s after each mirrored 10 gives a proposed amount \(q\)
+for the corresponding normal discharge. Let \(m_i\) count
+all positions consumed on edge \(i\). Require
+\(m_{n-1}=T\) and nonnegative endpoint occupancies
+\(m_{i-1}-m_i\) with the proposed supports, using
+\(m_{-1}=T+n\).
+
+In a completed positive run, index the discharges by
+\(j=1,\ldots,r\). Let \(\gamma_j\) be the length of the
+11 stretch immediately preceding discharge \(j\) in the
+ordinary pair on the right. Then
+
+\[
+   \sum_j(1+\gamma_j)=a+b,\qquad
+   \sum_j(1+q_j)=h+a.                                    \tag{2}
+\]
+
+The second identity follows by matching reflected zeros as
+above, now using the proposed \(q\) at the preceding transfer
+for \(h\). At a run ending on the last tick, equality of
+the two consumed lengths follows from the endpoint zero test.
+Check the two fields of each run record separately, using
+the normal left edge for \(b\) and the right edge for \(\chi\).
+Require
+
+\[
+ \gamma_j=q_j\quad(1<j<r),\qquad
+ \gamma_r=q_r+(b-1)\quad(r>1).                            \tag{3}
+\]
+
+The second test is precisely where the extra bit enters.
+Select the last discharges in runs with several discharges
+on each of the two right-edge words. On the marked word
+select \(b-1\) where the bit is set. The
+[additive history test](additive-history.md) compares these
+three lists exactly in polynomial time.
+
+To see sufficiency, if \(r=1\) the amount is already
+\(h+a-1\) by (2). Otherwise (3) gives
+\(\gamma_r\ge b-1\), so all earlier discharges have
+\(L=0\). They leave a singleton. The first sends
+\(q_1=h+\gamma_1-1\) by subtracting (3) in (2). Every
+later discharge starts its preceding 11 stretch with a
+singleton and gains once per tick with \(L=0\). This gives
+exactly the remaining amounts of (3).
+
+In an unfinished run every discharge must still have
+\(L=0\). If any have occurred, check that the trailing
+11 stretch on the right is at least as long as that on the
+left. This places every discharge before left activation.
+Check \(q_1=h+\gamma_1-1\) directly, using the last positive
+transfer from the preceding edge for \(h\), and compare
+\(q_j=\gamma_j\) for all subsequent discharges in this
+run. This includes the head with \(h=n\) and no left
+activation. The checks now certify all normal updates by
+induction from the packed row, including empty sites via
+the transfer bits. Hence consumed lengths give the true
+endpoint by the edge table. Check remaining reflected
+columns directly from that endpoint as before.
+
+The [online loop](idle_history.py) predicts the two sets of
+pair words and the run records separately. It stops before
+an interior packed visit by rejecting a head discharge
+preceded by \(n-1\) consecutive 11s, with width one handled
+directly. The endpoint itself may be packed. A missing run
+record fails exactly at its closing tick. Each tick emits
+pair records, so after binary search the next literal tick
+exposes a failed prediction or an exhausted tape. Counts,
+bounded scans and the additive test cost polynomial work.
+The [tests](test_support_mirror.py) check all prefixes through
+width 12 on packed laps, wrong records, and a compressed
+history of \(28\cdot 2^{22}\) ticks.
+
+### Comparing the growth hypotheses
+
+Small grammars of the earlier \((S,U,LS)\) words imply the
+pair criterion. The two run fields can be read by a finite
+scan with \(O(n)\) states on those words. In the notation
+of the [shorter clocks](idle-history.md), the full-time
+pairs alone give \(E,K,B\), since the next \(S\) determines
+\(L\) at a discharge and the preceding 11 length is visible.
+The argument here avoids the gain list \(F\) by using
+the marked run list. Conversely, the separate \(V,T\) or
+\(E,F,K,B\) clocks omit timing that the present proof uses
+in the full pair words. No implication between the complete
+growth hypotheses in those two approaches is claimed.
+
+### Why local matching of pairs needs care
+
+Consider the two ordinary rows of width eight
+
+    x = 30120101,       y = 30101210.
+
+Both have period three. At site five, numbered from zero,
+both inverse supports and both reflected supports repeat
+110. Take the edges strictly before edge five from the
+trajectory of \(y\) and the others from \(x\), on both
+sides of the reflection. The shared bits agree everywhere.
+The initial row \(30101201\) even has the required initial
+clocks, since both originals have mass seven through site five.
+Thus each individual edge satisfies the emission table with
+its own labels. Yet the initial triple at five is 110, so
+the site must empty, while the splice keeps it positive.
+In this run \(b=2\) from the left and the right gives two
+discharges with \(\gamma_2=0\), violating (3).
+This example addresses local edge rules on general trajectories.
+It leaves open whether the pair words alone suffice for a
+packed counter.
