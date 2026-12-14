@@ -78,6 +78,11 @@ known from \(l-B\) to \(r+B-1\). Update its interior,
 removing one site per side each time, for the prescribed
 number of ticks. At the next sample at least the entire
 strip remains known. Refresh the two outside lists and repeat.
+The [implementation](rank_block_snapshots.py) uses only
+the \(d_j\) nearest piles on each side for gap j. The
+[tests](test_rank_block_snapshots.py) compare all recovered
+ticks with the reversed forward sweep on small laps, including
+irregular sampling and strips crossing the seam.
 
 For strip width at most w, the cost of the initial row is
 at most \(\binom{n+w}w\). A k-tick word starts within B
