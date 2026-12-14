@@ -50,6 +50,8 @@ class Outer(NamedTuple):
     rise: int
     starts: int
     plain_gives: int
+    singleton: int
+    waiting: int
 
 
 class Inner(NamedTuple):
@@ -109,6 +111,8 @@ def _scan(w, columns):
 
 
 class Verify(Check):
+    rises_only = False
+
     def __init__(self, words, n):
         if n < 2 or n % 2:
             raise ValueError('positive even width required')
@@ -117,7 +121,12 @@ class Verify(Check):
 
         @_scan(words, Outer)
         def outer(letter, state):
-            s, nxt, a, p, u, v = letter
+            if self.rises_only:
+                s, nxt, a, p, v = letter
+                u = int(s and not p and nxt)
+                _check(not (u and v))
+            else:
+                s, nxt, a, p, u, v = letter
             _check(all(x in (0, 1) for x in letter))
             _check(state.s == s and a <= s)
             if state.ongoing:
@@ -133,12 +142,15 @@ class Verify(Check):
             after = _OuterState(nxt, s*nxt, p, a, state.parity ^ s)
             return after, Outer(s, nxt, a, (1-s)*nxt, p, p*a, p*(1-nxt),
                                 u, v, s*u, (1-u)*v, p if start else None,
-                                v if s and not p and not nxt else None)
+                                v if s and not p and not nxt else None,
+                                s*(1-state.ongoing)*(1-nxt), s-a)
 
         @_scan(words, Inner)
         def inner(letter, state):
             p, a, u, v = letter
             _check(all(x in (0, 1) for x in letter))
+            if self.rises_only:
+                _check(not (u and v))
             _check(p or not (a or u or v or state.mode))
             mode, g = state
             first = gains = later = None
@@ -205,6 +217,11 @@ class Verify(Check):
     def same(self, a, b):
         _check(self.w.equal(a, b))
 
+    def supports(self, site, x, y, right, zeros):
+        s, nxt = (right.s, right.nxt) if right else (zeros, zeros)
+        self.add(x.u, y.u, s)
+        self.add(x.v, y.v, nxt)
+
     def prefix(self, data, ticks, *, unique=True):
         """Check X,Y tick tapes and consume H exactly at receiver births."""
         if type(ticks) is not int or ticks < 0:
@@ -270,13 +287,13 @@ class Verify(Check):
             empty = self.values(0)[1]
             for i, (x, y, _, base, plain) in enumerate(outputs):
                 if i+1 == n:
-                    s = nxt = c = born = zeros
+                    right = None
+                    c = born = zeros
                     cargo = empty
                 else:
                     right, _, cargo, _, _ = outputs[i+1]
-                    s, nxt, c, born = right.s, right.nxt, right.hit, right.born
-                self.add(x.u, y.u, s)
-                self.add(x.v, y.v, nxt)
+                    c, born = right.hit, right.born
+                self.supports(i, x, y, right, zeros)
                 self.add(x.c, y.c, c)
                 tagged = self.add(x.rise, y.rise, born)
                 self.same(self.image(tagged, _sender), cargo.sender)
@@ -325,7 +342,7 @@ class Positive(Idle):
             if t and tails[0].x == len(tails):
                 return None
             parity ^= tails[-1].x
-            tails, symbols = step(tails)
+            tails, symbols = self.advance(tails)
             for key, value in symbols.items():
                 i = counts[key]
                 if i == w.size[data[key]] or w.at(data[key], i) != value:
