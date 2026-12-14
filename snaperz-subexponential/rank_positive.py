@@ -191,6 +191,9 @@ class Verify(Check):
             return y
 
         self.head = head
+        # Grammar nodes are immutable. Repeated probes often compare exactly
+        # the same projected words at an unchanged site.
+        self.add = cache(self.add)
 
     def add(self, a, b, c):
         w = self.w
@@ -310,3 +313,22 @@ class Positive(Idle):
     @staticmethod
     def horizon(words, data, time, base):
         return min(words.size[word] for (_, k), word in data.items() if k != 2)
+
+    def probe(self, data, ticks, time, tails, parity):
+        if ticks-time > len(tails):
+            return self.verify.prefix(data, ticks)
+        # The two tick tapes determine every H position. A short trial can
+        # therefore be compared literally from the last verified endpoint.
+        w = self.words
+        counts = {key: w.size[history.data] for key, history in self.histories.items()}
+        for t in range(time, ticks):
+            if t and tails[0].x == len(tails):
+                return None
+            parity ^= tails[-1].x
+            tails, symbols = step(tails)
+            for key, value in symbols.items():
+                i = counts[key]
+                if i == w.size[data[key]] or w.at(data[key], i) != value:
+                    return None
+                counts[key] += 1
+        return Frame(tails, counts, parity)
