@@ -185,4 +185,10 @@ the sum of the individual cyclic scores, at most
 The [literal tests](test_rank_mask_lags.py) check the square
 bound, the charges and lag monotonicity on all pairs of binary
 words of length five and test the full product of two pulse
-periods.
+periods. The [full-period measurement](rank_mask_lags.py)
+uses bitsets of starts and pairs only actual binary branches.
+There are fewer than P branches per tree after unary steps
+are discarded. At width 24 for \(M_{12},M_{13}\) without
+classes, it counts 209 complete rectangles summed over all
+prefix lengths, with \(W=4.5\). This is a measurement on
+the supplied lap, outside the period counter.

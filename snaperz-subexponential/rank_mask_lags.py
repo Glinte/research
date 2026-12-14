@@ -38,3 +38,38 @@ def weight(h):
             value = max(value, sum(min(h[sign * d], a) for d in range(a, 2 * a)) / a)
         a *= 2
     return value
+
+
+def splits(word, starts):
+    """Partition bitsets of starts, emitting only actual binary branches."""
+    p = len(word)
+    bits = sum(1 << i for i, x in enumerate(word) if x)
+    groups = [starts]
+    for i in range(p):
+        if not groups:
+            break
+        following = []
+        for g in groups:
+            a, b = g & bits, g & ~bits
+            if a and b:
+                yield i, a, b
+            for child in (a, b):
+                if child.bit_count() > 1:
+                    following.append(child)
+        groups = following
+        bits = (bits >> 1) | ((bits & 1) << (p - 1))
+
+
+def full_counts(x, y, labels):
+    """Full period test with fewer than P² pairs of binary branches."""
+    by_label = defaultdict(int)
+    for i, label in enumerate(labels):
+        by_label[label] |= 1 << i
+    counts = Counter()
+    for starts in by_label.values():
+        right = list(splits(y, starts))
+        for i, a, b in splits(x, starts):
+            for j, c, d in right:
+                if a & c and a & d and b & c and b & d:
+                    counts[i, j] += 1
+    return counts

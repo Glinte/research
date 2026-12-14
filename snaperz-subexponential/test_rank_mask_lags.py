@@ -3,7 +3,9 @@
 from itertools import product
 from math import log2
 
-from rank_mask_lags import heights, rectangles, weight, windows
+from rank_mask_lags import full_counts, heights, rectangles, weight, windows
+from rank_strip_entropy import collisions
+from test_rank_block_mass import lap
 
 
 def factors(word, k):
@@ -28,6 +30,7 @@ def test_binary():
         assert weight(h) <= 3 * score(joint) * log2(p)
         for labels in ([0] * p, [0, 0, 0, 0, 1]):
             r = rectangles(x, y, labels, k)
+            assert full_counts(x, y, labels) == r
             side = [tuple(zip(w, labels, strict=True)) for w in (x, y, joint)]
 
             def leaves(w):
@@ -52,3 +55,11 @@ def test_period_product():
     assert r == {(i, j): 1 for i in range(6) for j in range(10)}
     assert weight(heights(r)) == 3.75
     assert not rectangles(x, y, x, 1)
+
+
+def test_packed():
+    m = list(map(collisions, lap(24)))
+    x, y = ([row >> j & 1 for row in m] for j in (12, 13))
+    r = full_counts(x, y, [0] * len(m))
+    h = heights(r)
+    assert (len(m), r.total(), max(h.values()), weight(h)) == (942, 209, 10, 4.5)
